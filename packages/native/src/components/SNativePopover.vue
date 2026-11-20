@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { GridLayout } from '@nativescript/core'
+import type { NativeMorphDirection } from '../action-state'
 import { computed, h, ref, useTemplateRef, watch } from 'nativescript-vue'
 import { useNativeUI } from '../context'
 import { useNativeModal, type NativeDialogCloseReason, type NativeRestoreFocus } from '../modal'
@@ -23,6 +24,9 @@ const props = withDefaults(defineProps<NativePopoverOptions & {
   detents?: readonly NativeSheetDetent[]
   initialFocus?: NativeRestoreFocus
   stretchTrigger?: boolean
+  anchorWidth?: number
+  backdrop?: 'transparent' | 'dim' | 'blur'
+  morphDirection?: NativeMorphDirection
   beforeClose?: (reason: NativeDialogCloseReason) => boolean | void
 }>(), {
   presentation: 'popover', placement: 'bottom', align: 'start', width: 'content-fit', offset: 8,
@@ -88,6 +92,8 @@ const modal = useNativeModal(anchored, events => h(SNativePopoverSurface, {
   showClose: props.showClose,
   closeLabel: props.closeLabel,
   initialFocus: props.initialFocus,
+  backdrop: props.backdrop,
+  morphDirection: props.morphDirection,
   onReady: view => { rendering = true; events.ready(view) },
   onEntered: opened,
   onLeft: events.dismiss,
@@ -119,7 +125,7 @@ defineExpose({ show, close })
 
 <template>
   <StackLayout :horizontalAlignment="stretchTrigger ? 'stretch' : direction === 'rtl' ? 'right' : 'left'">
-    <GridLayout ref="anchor">
+    <GridLayout ref="anchor" :width="anchorWidth">
       <slot name="trigger" :open="show" :close="close" :visible="open" :disabled="disabled">
         <SNativeButton
           v-if="triggerLabel"

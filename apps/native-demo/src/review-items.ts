@@ -10,6 +10,16 @@ export const collectionReviews = [
   { id: 'N.scroll-shadow', number: '120', label: '滚动边缘提示' },
 ] as const
 
+export const actionReviews = [
+  { id: 'NP.fab', number: '196', label: '浮动操作按钮' },
+  { id: 'NP.morph-button', number: '197', label: '展开式按钮' },
+  { id: 'NP.progress-button', number: '198', label: '进度按钮' },
+  { id: 'NP.slide-button', number: '199', label: '滑动确认' },
+  { id: 'NP.social-auth-button', number: '200', label: '社交登录按钮' },
+  { id: 'NP.toggle-button', number: '201', label: '切换按钮' },
+  { id: 'NP.toggle-button-group', number: '202', label: '切换按钮组' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -46,6 +56,7 @@ export const reviews = [
   { id: 'N.export.sub-menu', number: '128', label: '子菜单入口' },
   { id: 'N.export.glass-view', number: '129', label: '玻璃层' },
   { id: 'N.export.theme-background', number: '130', label: '主题背景' },
+  ...actionReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

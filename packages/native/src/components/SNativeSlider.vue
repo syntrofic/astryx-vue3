@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ScrollView, isAndroid, isIOS, type GridLayout, type TouchGestureEventData } from '@nativescript/core'
+import { type GridLayout, type TouchGestureEventData } from '@nativescript/core'
 import { cancelAnimationFrame, requestAnimationFrame } from '@nativescript/core/animation-frame'
 import { computed, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch } from 'nativescript-vue'
 import { useNativeUI } from '../context'
+import { lockGestureScroll } from '../scroll-gesture'
+import { nativeNumberFormat } from '../text-platform'
 import {
   sliderDomain, sliderGap, sliderIndexAt, sliderPositions, sliderRatios, sliderThumbAt, sliderThumbBounds, sliderValueAt,
   type NativeSliderMark, type NativeSliderValue,
@@ -43,7 +45,7 @@ const reverse = computed(() => vertical.value ? !props.inverted : (direction.val
 const blocked = computed(() => props.disabled || !domain.value.last)
 const gap = computed(() => sliderGap(domain.value, positions.value.length, props.minStepsBetweenThumbs))
 const bounds = computed(() => positions.value.map((_, index) => sliderThumbBounds(positions.value, index, domain.value.last, gap.value)))
-const formatter = computed(() => new Intl.NumberFormat(props.locale, props.formatOptions))
+const formatter = computed(() => nativeNumberFormat(props.locale, props.formatOptions))
 const outputSize = computed(() => {
   const { min, max, step } = domain.value
   const samples = [min, max, min + step, max - step].filter(point => point >= min && point <= max)
@@ -129,23 +131,6 @@ function adjust(index: number, tick: number) {
   if (updated !== undefined) emit('commit', updated)
 }
 
-function lockParentScroll(event: TouchGestureEventData) {
-  if (isAndroid) {
-    const parent = event.view.android?.getParent()
-    parent?.requestDisallowInterceptTouchEvent(true)
-    return () => parent?.requestDisallowInterceptTouchEvent(false)
-  }
-  if (isIOS) {
-    const restored: (() => void)[] = []
-    for (let parent = event.view.parent; parent; parent = parent.parent) {
-      if (!(parent instanceof ScrollView) || !parent.ios?.scrollEnabled) continue
-      const scroll = parent.ios
-      scroll.scrollEnabled = false
-      restored.push(() => { scroll.scrollEnabled = true })
-    }
-    return () => { for (const restore of restored) restore() }
-  }
-}
 
 function finish() {
   const updated = gesture?.changed
@@ -168,7 +153,7 @@ function touch(event: TouchGestureEventData) {
     const captured = Math.abs(difference) <= knob / 2
     gesture = { from: coordinate, offset: captured ? difference : 0, index: overlap && captured ? undefined : closest }
     pressed.value = gesture.index
-    releaseScroll = lockParentScroll(event)
+    releaseScroll = lockGestureScroll(event)
     return
   }
   if (!gesture) return
