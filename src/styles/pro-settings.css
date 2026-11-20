@@ -37,6 +37,7 @@
   }
   .sy-cell-select .sy-field > :is(.sy-field__hint, .sy-field__error) { padding-inline: var(--sy-cell-padding); }
   .sy-cell-select .sy-select__control { border: 1px solid transparent; }
+  .sy-cell-select .sy-select__control:disabled { opacity: .6; cursor: not-allowed; }
   .sy-cell-select .sy-select__control[aria-invalid='true'] { border-color: var(--sy-danger); }
   .sy-cell-switch .sy-choice { justify-content: space-between; padding-block: 6px; }
   .sy-cell-switch .sy-choice__label { order: -1; display: grid; gap: 1px; }
