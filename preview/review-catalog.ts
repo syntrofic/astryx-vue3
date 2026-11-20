@@ -148,6 +148,19 @@ const proActivityItems = [
 
 export const proActivityExamples = new Set<string>(proActivityItems.map(([id]) => id))
 
+const proChartItems = [
+  ['WP.area-chart', '面积图', 'SAreaChart'],
+  ['WP.bar-chart', '柱状图', 'SBarChart'],
+  ['WP.chart-tooltip', '图表提示', 'SChartTooltip'],
+  ['WP.composed-chart', '组合图', 'SComposedChart'],
+  ['WP.line-chart', '折线图', 'SLineChart'],
+  ['WP.pie-chart', '饼图', 'SPieChart'],
+  ['WP.radar-chart', '雷达图', 'SRadarChart'],
+  ['WP.radial-chart', '径向图', 'SRadialChart'],
+] as const
+
+export const proChartExamples = new Set<string>(proChartItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -221,6 +234,7 @@ export const reviewItems = [
   ...proCardsBoardItems,
   ...proItemKpiItems,
   ...proActivityItems,
+  ...proChartItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

@@ -8,7 +8,7 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
-import { colorExamples, dateInputExamples, overlayFeedbackExamples, proActivityExamples, proAppShellExamples, proCardsBoardExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proItemKpiExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
+import { colorExamples, dateInputExamples, overlayFeedbackExamples, proActivityExamples, proAppShellExamples, proCardsBoardExamples, proChartExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proItemKpiExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
@@ -29,6 +29,7 @@ const ProCardsBoardReview = defineAsyncComponent(() => import('./ProCardsBoardRe
 const ProItemKpiReview = defineAsyncComponent(() => import('./ProItemKpiReview.vue'))
 const ProActivityReview = defineAsyncComponent(() => import('./ProActivityReview.vue'))
 const ProMapReview = defineAsyncComponent(() => import('./ProMapReview.vue'))
+const ProChartsReview = defineAsyncComponent(() => import('./ProChartsReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -354,6 +355,7 @@ onBeforeUnmount(() => clearTimeout(pending))
   <ProItemKpiReview v-else-if="proItemKpiExamples.has(id)" :id="id" />
   <ProMapReview v-else-if="id === 'WP.map'" />
   <ProActivityReview v-else-if="proActivityExamples.has(id)" :id="id" />
+  <ProChartsReview v-else-if="proChartExamples.has(id)" :id="id" />
   <RacReview v-else-if="id === 'W.export.rac'" />
   <CollectionsReview v-else :id="id" />
 </template>

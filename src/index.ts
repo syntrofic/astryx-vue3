@@ -181,3 +181,16 @@ export { default as STimelineItem } from './components/STimelineItem.vue'
 export type { TimelineStatus } from './components/STimelineItem.vue'
 export { default as SWidget } from './components/SWidget.vue'
 export type { WidgetLegendItem } from './components/SWidget.vue'
+export { default as SAreaChart } from './components/SAreaChart.vue'
+export { default as SBarChart } from './components/SBarChart.vue'
+export { default as SChartTooltip } from './components/SChartTooltip.vue'
+export { default as SComposedChart } from './components/SComposedChart.vue'
+export { default as SLineChart } from './components/SLineChart.vue'
+export { default as SPieChart } from './components/SPieChart.vue'
+export { default as SRadarChart } from './components/SRadarChart.vue'
+export { default as SRadialChart } from './components/SRadialChart.vue'
+export type {
+  CartesianChartProps, ChartAxis, ChartCurve, ChartDatum, ChartFormatter, ChartIndicator, ChartLegendItem, ChartMark, ChartOptions,
+  ChartRange, ChartReference, ChartSelection, ChartSeries, ChartSlice, ChartTooltipItem, ChartValue, PieChartProps, PieRing,
+  RadarChartProps, RadialChartProps, RadialValue,
+} from './charts/types'
