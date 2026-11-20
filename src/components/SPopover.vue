@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { inject } from 'vue'
 import { PopoverContent, PopoverRoot, PopoverTrigger } from 'reka-ui'
+import { dialogContainer } from '../internal/dialog-container'
 
 withDefaults(defineProps<{
   side?: 'top' | 'right' | 'bottom' | 'left'
@@ -7,18 +9,22 @@ withDefaults(defineProps<{
   modal?: boolean
 }>(), { side: 'bottom', align: 'start' })
 const open = defineModel<boolean>('open')
+const container = inject(dialogContainer, null)
 </script>
 
 <template>
   <PopoverRoot :open="open" :modal="modal" @update:open="open = $event">
     <PopoverTrigger as-child><slot name="trigger" /></PopoverTrigger>
-    <PopoverContent
-      class="sy-floating-panel sy-popover"
-      :side="side"
-      :align="align"
-      :side-offset="6"
-      :collision-padding="12"
-      @escape-key-down.prevent="open = false"
-    ><slot :close="() => { open = false }" /></PopoverContent>
+    <Teleport :to="container ?? 'body'" :disabled="!container">
+      <PopoverContent
+        class="sy-floating-panel sy-popover"
+        :side="side"
+        :align="align"
+        :side-offset="6"
+        :collision-padding="12"
+        :update-position-strategy="container ? 'always' : 'optimized'"
+        @escape-key-down.prevent="open = false"
+      ><slot :close="() => { open = false }" /></PopoverContent>
+    </Teleport>
   </PopoverRoot>
 </template>

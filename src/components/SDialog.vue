@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, useId, useTemplateRef, watchPostEffect } from 'vue'
+import { onBeforeUnmount, provide, useId, useTemplateRef, watchPostEffect } from 'vue'
 import SButton from './SButton.vue'
+import { dialogContainer } from '../internal/dialog-container'
 import { lockDocumentScroll } from '../internal/document-scroll'
 
 const props = withDefaults(defineProps<{
@@ -20,6 +21,7 @@ const props = withDefaults(defineProps<{
 
 const open = defineModel<boolean>('open')
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
+provide(dialogContainer, dialog)
 const panel = useTemplateRef<HTMLDivElement>('panel')
 const id = `sy-dialog-${useId()}`
 let operation = 0
