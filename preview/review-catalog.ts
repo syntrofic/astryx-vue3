@@ -74,6 +74,14 @@ const proFormControlsItems = [
 
 export const proFormControlsExamples = new Set<string>(proFormControlsItems.map(([id]) => id))
 
+const proContentItems = [
+  ['WP.rich-text-editor', '富文本编辑器', 'SRichTextEditor'],
+  ['WP.markdown', 'Markdown 渲染', 'SMarkdown'],
+  ['WP.code-block', '代码块', 'SCodeBlock'],
+] as const
+
+export const proContentExamples = new Set<string>(proContentItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -138,6 +146,7 @@ export const reviewItems = [
   ...proFeedbackItems,
   ...proSettingsItems,
   ...proFormControlsItems,
+  ...proContentItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

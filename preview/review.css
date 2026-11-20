@@ -118,3 +118,6 @@
 .pro-form-review .sy-choice-buttons[data-layout='stack'] { max-inline-size: 22rem; }
 .pro-form-review > .review__row { margin-block-start: 3px; }
 .pro-form-review--stepper { justify-items: start; }
+
+.content-review, .content-review__form { display: grid; min-inline-size: 0; gap: 8px; }
+.content-review__form .review__result { min-block-size: 1.35em; }
