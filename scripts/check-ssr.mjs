@@ -7,6 +7,7 @@ import { renderToString } from 'vue/server-renderer'
 import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SListView, SAreaChart, SBarChart, SChartTooltip, SChainOfThought, SChatAttachment, SChatConversation, SChatListView, SChatLoader, SChatMessage, SComposedChart, SLineChart, SPieChart, SRadarChart, SRadialChart, STimeline, STimelineItem, SWidget, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 import SMap from '../dist/map.js'
+import { SChatMessageActions, SChatSource, SChatTool } from '../dist/index.js'
 
 const chartRows = [{ label: '周一', values: { count: 14 } }, { label: '周二', values: { count: 18 } }]
 const chartSeries = [{ label: '数量', key: 'count' }]
@@ -63,6 +64,10 @@ const app = createSSRApp({
     h(SChatListView, { label: '最近会话', defaultSelected: 'a', items: [{ id: 'a', title: '版本归档', group: '今天' }] }),
     h(SChatLoader, { variant: 'skeleton', label: '载入对话' }),
     h(SChatMessage, { format: 'markdown', source: '正文 <mark data-chat-raw>样例</mark>' }),
+    h(SChatMessageActions, { label: '消息操作', text: '已归档', actions: ['copy', 'like'], feedback: 'like' }),
+    h(SChatSource, { source: { href: '/references/checklist.pdf', title: '交付清单', type: 'document', newWindow: true } }),
+    h(SChatSource, { source: { href: 'javascript:invalid-citation()', title: '无效引用', faviconUrl: 'javascript:invalid-favicon()' } }),
+    h(SChatTool, { defaultOpen: true, tool: { toolName: '登记归档', state: 'requires-action', input: { name: '<archive>' } } }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -110,6 +115,12 @@ assert.match(markup, /<article(?=[^>]*data-role="user")(?=[^>]*data-bubble="true
 assert.match(markup, /<nav(?=[^>]*aria-label="最近会话")[^>]*>/)
 assert.match(markup, /<button(?=[^>]*class="sy-item-card__lead")(?=[^>]*aria-current="true")[^>]*>/)
 assert(markup.includes('&lt;mark data-chat-raw&gt;') && !markup.includes('<mark data-chat-raw>'))
+assert.match(markup, /<div(?=[^>]*role="group")(?=[^>]*aria-label="消息操作")[^>]*>/)
+assert.match(markup, /<a(?=[^>]*href="\/references\/checklist.pdf")(?=[^>]*rel="noopener noreferrer")[^>]*>/)
+assert.match(markup, /<span class="sy-chat-source__pill">(?:<!---->)?<span class="sy-chat-source__title">无效引用<\/span>/)
+assert(!markup.includes('javascript:invalid-'))
+assert.match(markup, /<div(?=[^>]*class="sy-disclosure sy-chat-tool")(?=[^>]*data-tool-state="requires-action")[^>]*>/)
+assert(markup.includes('&lt;archive&gt;') && !markup.includes('<archive>'))
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)

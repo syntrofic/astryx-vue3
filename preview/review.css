@@ -302,6 +302,11 @@
 .review-chat-messages .sy-markdown ul { margin-block: 5px; }
 .review-chat-messages .sy-markdown p { margin-block: 5px; }
 .review-chat-messages__retry { min-block-size: 4rem; }
+.review-chat-actions, .review-chat-citations, .review-chat-tools { inline-size: min(100%, 32rem); gap: 7px; }
+.review-chat-actions > .sy-chat-message { inline-size: 100%; }
+.review-chat-actions .sy-chat-message__actions { margin-inline-start: -4px; }
+.review-chat-action-note { margin: 0; min-block-size: 1.15em; font-size: .74rem; color: var(--sy-text-muted); }
+.review-chat-citations__inline { display: flex; flex-wrap: wrap; gap: 5px; }
 @media (max-width: 440px) {
   .review-chat-loaders__grid { grid-template-columns: minmax(0, 1fr); }
 }

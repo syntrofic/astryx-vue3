@@ -288,18 +288,24 @@ onBeforeUnmount(() => {
       </PopoverAnchor>
       <PopoverPortal :to="portal">
         <PopoverContent
-          :id="id" class="sy-hover-card__panel" :data-warm="shortcut || undefined"
-          :data-sy-theme="portal === themeRoot ? undefined : variant"
+          as-child
           :side="side" :align="align" :side-offset="offset" :collision-padding="10"
-          :aria-label="label" :role="interactive ? 'dialog' : 'tooltip'" tabindex="-1"
           @open-auto-focus="autofocus" @close-auto-focus.prevent
           @pointer-down-outside="outside" @focus-outside="outside"
-          @escape-key-down="escape" @keydown="keyInPanel"
-          @pointerenter="clearTimers" @pointerleave="(event: PointerEvent) => leave(event, panel() ?? null, anchor)" @focusout="focusLeft"
+          @escape-key-down="escape"
         >
-          <PopoverArrow v-if="arrow" class="sy-hover-card__arrow" />
-          <div ref="body" class="sy-hover-card__content">
-            <slot :open="open" :close="() => { change(false); restore() }" />
+          <div
+            :id="id" class="sy-hover-card__panel" :data-warm="shortcut || undefined"
+            :data-sy-theme="portal === themeRoot ? undefined : variant"
+            :aria-label="interactive ? label : undefined" :aria-labelledby="undefined"
+            :role="interactive ? 'dialog' : 'tooltip'" tabindex="-1"
+            @keydown="keyInPanel" @pointerenter="clearTimers"
+            @pointerleave="(event: PointerEvent) => leave(event, panel() ?? null, anchor)" @focusout="focusLeft"
+          >
+            <PopoverArrow v-if="arrow" class="sy-hover-card__arrow" />
+            <div ref="body" class="sy-hover-card__content">
+              <slot :open="open" :close="() => { change(false); restore() }" />
+            </div>
           </div>
         </PopoverContent>
       </PopoverPortal>

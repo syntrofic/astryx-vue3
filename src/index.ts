@@ -201,6 +201,12 @@ export { default as SChatConversation } from './components/SChatConversation.vue
 export { default as SChatListView } from './components/SChatListView.vue'
 export { default as SChatLoader } from './components/SChatLoader.vue'
 export { default as SChatMessage } from './components/SChatMessage.vue'
+export { default as SChatMessageActions } from './components/SChatMessageActions.vue'
+export { default as SChatSource } from './components/SChatSource.vue'
+export { default as SChatSources } from './components/SChatSources.vue'
+export { default as SChatTool } from './components/SChatTool.vue'
+export { default as SChatToolGroup } from './components/SChatToolGroup.vue'
 export { formatChatAttachmentSize, inferChatAttachmentKind } from './chat/attachment'
-export type { ChatActivityStep, ChatAttachmentInfo, ChatAttachmentKind, ChatAttachmentStatus, ChatLoaderVariant,
-  ChatMessageRole, ChatMessageStatus, ChatThread } from './chat/types'
+export type { ChatActivityStep, ChatAttachmentInfo, ChatAttachmentKind, ChatAttachmentStatus, ChatCopyStatus, ChatLoaderVariant,
+  ChatMessageAction, ChatMessageFeedback, ChatMessageRole, ChatMessageStatus, ChatSourceInfo, ChatThread, ChatToolInfo,
+  ChatToolState } from './chat/types'
