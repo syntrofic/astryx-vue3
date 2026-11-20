@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { parseDate } from '@internationalized/date'
 import { renderToString } from 'vue/server-renderer'
-import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SListView, SAreaChart, SBarChart, SChartTooltip, SComposedChart, SLineChart, SPieChart, SRadarChart, SRadialChart, STimeline, STimelineItem, SWidget, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SListView, SAreaChart, SBarChart, SChartTooltip, SChainOfThought, SChatAttachment, SChatConversation, SChatListView, SChatLoader, SChatMessage, SComposedChart, SLineChart, SPieChart, SRadarChart, SRadialChart, STimeline, STimelineItem, SWidget, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 import SMap from '../dist/map.js'
 
@@ -57,6 +57,12 @@ const app = createSSRApp({
     h(SPieChart, { label: '季度占比', data: chartSlices, centerLabel: '合计' }),
     h(SRadarChart, { label: '季度维度', data: chartRows, series: chartSeries }),
     h(SRadialChart, { label: '季度进度', data: chartSlices }),
+    h(SChainOfThought, { title: '准备摘要', elapsed: 12, defaultOpen: true, steps: [{ id: 'checked', title: '核对结果', status: 'current' }] }),
+    h(SChatAttachment, { attachment: { id: 'photo', name: '现场记录.png', src: '/photos/field.png', kind: 'image' } }),
+    h(SChatConversation, { label: '交付对话' }, () => h(SChatMessage, { messageRole: 'user', source: '核对交付数量' })),
+    h(SChatListView, { label: '最近会话', defaultSelected: 'a', items: [{ id: 'a', title: '版本归档', group: '今天' }] }),
+    h(SChatLoader, { variant: 'skeleton', label: '载入对话' }),
+    h(SChatMessage, { format: 'markdown', source: '正文 <mark data-chat-raw>样例</mark>' }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -98,6 +104,12 @@ assert.match(markup, /<path[^>]*class="sy-chart__area"/)
 assert.match(markup, /<rect[^>]*class="sy-chart__bar"/)
 assert.match(markup, /<div(?=[^>]*role="tooltip")(?=[^>]*class="sy-chart-tooltip")[^>]*>/)
 assert.match(markup, /<path[^>]*class="sy-chart__arc"/)
+assert.match(markup, /<img[^>]*src="\/photos\/field.png"/)
+assert.match(markup, /<div(?=[^>]*role="log")(?=[^>]*aria-label="交付对话")[^>]*>/)
+assert.match(markup, /<article(?=[^>]*data-role="user")(?=[^>]*data-bubble="true")[^>]*>/)
+assert.match(markup, /<nav(?=[^>]*aria-label="最近会话")[^>]*>/)
+assert.match(markup, /<button(?=[^>]*class="sy-item-card__lead")(?=[^>]*aria-current="true")[^>]*>/)
+assert(markup.includes('&lt;mark data-chat-raw&gt;') && !markup.includes('<mark data-chat-raw>'))
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)

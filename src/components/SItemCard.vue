@@ -17,6 +17,8 @@ const props = withDefaults(defineProps<{
   as?: 'article' | 'div' | 'li'
   truncate?: boolean
   reserveStatus?: number
+  leadTabindex?: number
+  trackFocus?: boolean
 }>(), { reserveStatus: 0 })
 
 const emit = defineEmits<{ press: [event: MouseEvent] }>()
@@ -35,12 +37,13 @@ function activate(event: MouseEvent) {
 
 <template>
   <component :is="root" class="sy-item-card" :data-variant="variant ?? (grouped ? 'inherit' : 'default')"
-    :data-truncate="truncate || undefined">
+    :data-truncate="truncate || undefined" :data-sy-focus-anchor="trackFocus ? '' : undefined">
     <component :is="lead" class="sy-item-card__lead"
       :href="lead === 'a' && !disabled ? href : undefined" :target="lead === 'a' && !disabled ? target : undefined"
       :rel="lead === 'a' && !disabled ? rel : undefined" :role="lead === 'a' && disabled ? 'link' : undefined"
       :type="lead === 'button' ? 'button' : undefined" :disabled="lead === 'button' && disabled ? true : undefined"
-      :aria-disabled="interactive && disabled ? true : undefined" :aria-current="lead === 'a' && current ? 'page' : undefined"
+      :aria-disabled="interactive && disabled ? true : undefined" :aria-current="interactive && current ? (lead === 'a' ? 'page' : 'true') : undefined"
+      :tabindex="interactive && !disabled ? leadTabindex : undefined" :data-sy-focus-target="interactive && trackFocus && !disabled ? '' : undefined"
       :aria-labelledby="interactive ? id : undefined"
       :aria-describedby="interactive && ($slots.description || description !== undefined) ? `${id}-description` : undefined"
       @click="activate">

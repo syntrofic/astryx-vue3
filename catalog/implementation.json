@@ -1194,5 +1194,41 @@
     "status": "implementation",
     "review": "/?component=WP.radial-chart",
     "reviewNumber": "183"
+  },
+  "WP.chain-of-thought": {
+    "component": "SChainOfThought",
+    "status": "implementation",
+    "review": "/?component=WP.chain-of-thought",
+    "reviewNumber": "184"
+  },
+  "WP.chat-attachment": {
+    "component": "SChatAttachment",
+    "status": "implementation",
+    "review": "/?component=WP.chat-attachment",
+    "reviewNumber": "185"
+  },
+  "WP.chat-conversation": {
+    "component": "SChatConversation",
+    "status": "implementation",
+    "review": "/?component=WP.chat-conversation",
+    "reviewNumber": "186"
+  },
+  "WP.chat-list-view": {
+    "component": "SChatListView",
+    "status": "implementation",
+    "review": "/?component=WP.chat-list-view",
+    "reviewNumber": "187"
+  },
+  "WP.chat-loader": {
+    "component": "SChatLoader",
+    "status": "implementation",
+    "review": "/?component=WP.chat-loader",
+    "reviewNumber": "188"
+  },
+  "WP.chat-message": {
+    "component": "SChatMessage",
+    "status": "implementation",
+    "review": "/?component=WP.chat-message",
+    "reviewNumber": "189"
   }
 }
