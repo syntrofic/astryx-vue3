@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { inject } from 'vue'
+import { computed, inject, provide } from 'vue'
 import { PopoverContent, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { dialogContainer } from '../internal/dialog-container'
+import { openState, OverlayTriggerStateContext } from '../rac/state'
 
 withDefaults(defineProps<{
   side?: 'top' | 'right' | 'bottom' | 'left'
@@ -10,6 +11,7 @@ withDefaults(defineProps<{
 }>(), { side: 'bottom', align: 'start' })
 const open = defineModel<boolean>('open')
 const container = inject(dialogContainer, null)
+provide(OverlayTriggerStateContext, openState(computed(() => Boolean(open.value)), next => { open.value = next }))
 </script>
 
 <template>

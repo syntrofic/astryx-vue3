@@ -11,7 +11,7 @@ pnpm dev
 
 用项目列表试排序、跨页选中、分类筛选、归档和恢复。查找和分类字段之间共用一条移动的焦点框。页面操作使用示例数据。
 
-「组件验收」提供每个组件的独立预览网址。截图按固定编号归档，接入契约见下列文档。[思源截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc) · [Web 基础组件](docs/web-foundation.md) · [Web 导航与集合](docs/web-navigation.md) · [Web 输入与日期](docs/web-date-fields.md) · [Web 浮层与反馈](docs/web-overlay-feedback.md)
+「组件验收」提供每个组件的独立预览网址。截图按固定编号归档，接入契约见下列文档。[思源截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc) · [Web 基础组件](docs/web-foundation.md) · [Web 导航与集合](docs/web-navigation.md) · [Web 输入与日期](docs/web-date-fields.md) · [Web 浮层与反馈](docs/web-overlay-feedback.md) · [Web 颜色与 Vue 辅助入口](docs/web-color-rac.md)
 
 ## 组件包
 
