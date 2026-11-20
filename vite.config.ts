@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 
 const libraryEntries = {
   index: 'src/index.ts',
+  map: 'src/map.ts',
   'color-input-group': 'src/components/SColorInputGroup.vue',
   rac: 'src/rac/index.ts',
   'rich-text-editor': 'src/components/SRichTextEditor.vue',
@@ -29,7 +30,7 @@ export default defineConfig(({ mode }) => ({
   optimizeDeps: {
     include: [
       '@tiptap/core', '@tiptap/pm/state', '@tiptap/vue-3', '@tiptap/vue-3/menus',
-      '@tiptap/extensions', '@tiptap/starter-kit', '@tiptap/suggestion', 'markdown-it', 'lowlight', 'embla-carousel',
+      '@tiptap/extensions', '@tiptap/starter-kit', '@tiptap/suggestion', 'markdown-it', 'lowlight', 'embla-carousel', 'maplibre-gl',
     ],
   },
   build: mode === 'library'
@@ -40,7 +41,7 @@ export default defineConfig(({ mode }) => ({
           fileName: (_, entryName) => `${entryName}.js`,
           cssFileName: 'style',
         },
-        rolldownOptions: { external: id => ['vue', 'reka-ui', '@tanstack/vue-virtual', '@internationalized/date', 'markdown-it', 'lowlight', 'embla-carousel'].includes(id) || id.startsWith('@tiptap/') },
+        rolldownOptions: { external: id => ['vue', 'reka-ui', '@tanstack/vue-virtual', '@internationalized/date', 'markdown-it', 'lowlight', 'embla-carousel', 'maplibre-gl'].includes(id) || id.startsWith('@tiptap/') },
       }
     : { outDir: 'dist-preview' },
 }))

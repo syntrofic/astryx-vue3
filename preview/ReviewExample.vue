@@ -8,7 +8,7 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
-import { colorExamples, dateInputExamples, overlayFeedbackExamples, proAppShellExamples, proCardsBoardExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proItemKpiExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
+import { colorExamples, dateInputExamples, overlayFeedbackExamples, proActivityExamples, proAppShellExamples, proCardsBoardExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proItemKpiExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
@@ -27,6 +27,8 @@ const ProDataDisplayReview = defineAsyncComponent(() => import('./ProDataDisplay
 const ProCollectionsReview = defineAsyncComponent(() => import('./ProCollectionsReview.vue'))
 const ProCardsBoardReview = defineAsyncComponent(() => import('./ProCardsBoardReview.vue'))
 const ProItemKpiReview = defineAsyncComponent(() => import('./ProItemKpiReview.vue'))
+const ProActivityReview = defineAsyncComponent(() => import('./ProActivityReview.vue'))
+const ProMapReview = defineAsyncComponent(() => import('./ProMapReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -350,6 +352,8 @@ onBeforeUnmount(() => clearTimeout(pending))
   <ProCollectionsReview v-else-if="proCollectionsExamples.has(id)" :id="id" />
   <ProCardsBoardReview v-else-if="proCardsBoardExamples.has(id)" :id="id" />
   <ProItemKpiReview v-else-if="proItemKpiExamples.has(id)" :id="id" />
+  <ProMapReview v-else-if="id === 'WP.map'" />
+  <ProActivityReview v-else-if="proActivityExamples.has(id)" :id="id" />
   <RacReview v-else-if="id === 'W.export.rac'" />
   <CollectionsReview v-else :id="id" />
 </template>

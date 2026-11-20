@@ -18,6 +18,10 @@
       "types": "./dist/components/SRichTextEditor.vue.d.ts",
       "import": "./dist/rich-text-editor.js"
     },
+    "./map": {
+      "types": "./dist/map.d.ts",
+      "import": "./dist/map.js"
+    },
     "./markdown": {
       "types": "./dist/markdown.d.ts",
       "import": "./dist/markdown.js"
@@ -107,12 +111,17 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "peerDependencies": {
+    "maplibre-gl": "^6.19.0",
     "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": { "optional": true }
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@vitejs/plugin-vue": "^6.0.11",
     "emojibase-data": "18.0.0",
+    "maplibre-gl": "6.19.0",
     "typescript": "~5.9.3",
     "vite": "^8.3.8",
     "vue": "^3.5.45",
