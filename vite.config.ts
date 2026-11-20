@@ -1,18 +1,34 @@
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
+const libraryEntries = {
+  index: 'src/index.ts',
+  'calendar-year-picker': 'src/components/SCalendarYearPicker.vue',
+  'date-input-group': 'src/components/SDateInputGroup.vue',
+  'empty-state': 'src/components/SEmptyState.vue',
+  'header': 'src/components/SHeader.vue',
+  'list-box-item': 'src/components/SListBoxItem.vue',
+  'list-box-section': 'src/components/SListBoxSection.vue',
+  'menu': 'src/components/SMenu.vue',
+  'menu-item': 'src/components/SMenuItem.vue',
+  'menu-section': 'src/components/SMenuSection.vue',
+  'radio': 'src/components/SRadio.vue',
+  'switch-group': 'src/components/SSwitchGroup.vue',
+  'tag': 'src/components/STag.vue',
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [vue()],
   base: './',
   build: mode === 'library'
     ? {
         lib: {
-          entry: 'src/index.ts',
+          entry: libraryEntries,
           formats: ['es'],
-          fileName: 'index',
+          fileName: (_, entryName) => `${entryName}.js`,
           cssFileName: 'style',
         },
-        rolldownOptions: { external: ['vue', 'reka-ui', '@tanstack/vue-virtual'] },
+        rolldownOptions: { external: ['vue', 'reka-ui', '@tanstack/vue-virtual', '@internationalized/date'] },
       }
     : { outDir: 'dist-preview' },
 }))

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, ref } from 'vue'
 import {
   SAlert, SAvatar, SBadge, SButton, SButtonGroup, SCard, SCheckbox, SCheckboxGroup, SChip, SCloseButton,
   SDescription, SDialog, SErrorMessage, SFieldset, SFocusGroup, SForm, SInput, SInputGroup, SLabel,
@@ -8,9 +8,11 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
+import { dateInputExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
+const DateInputsReview = defineAsyncComponent(() => import('./DateInputsReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -320,5 +322,6 @@ onBeforeUnmount(() => clearTimeout(pending))
       </template>
     </STable>
   </template>
+  <DateInputsReview v-else-if="dateInputExamples.has(id)" :id="id" />
   <CollectionsReview v-else :id="id" />
 </template>

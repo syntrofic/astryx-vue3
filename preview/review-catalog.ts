@@ -1,3 +1,19 @@
+export const dateInputItems = [
+  ['W.input-otp', '验证码输入', 'SInputOTP'],
+  ['W.number-field', '数字输入', 'SNumberField'],
+  ['W.search-field', '搜索输入', 'SSearchField'],
+  ['W.calendar', '日历', 'SCalendar'],
+  ['W.date-field', '日期输入', 'SDateField'],
+  ['W.date-picker', '日期选择器', 'SDatePicker'],
+  ['W.date-range-picker', '日期范围选择器', 'SDateRangePicker'],
+  ['W.range-calendar', '范围日历', 'SRangeCalendar'],
+  ['W.time-field', '时间输入', 'STimeField'],
+  ['W.export.calendar-year-picker', '年份选择器', 'SCalendarYearPicker'],
+  ['W.export.date-input-group', '组合日期输入', 'SDateInputGroup'],
+] as const
+
+export const dateInputExamples = new Set<string>(dateInputItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -56,6 +72,7 @@ export const reviewItems = [
   ['W.autocomplete', '自动补全', 'SAutocomplete'],
   ['W.export.tag', '可交互标签', 'STag'],
   ['W.tag-group', '标签组', 'STagGroup'],
+  ...dateInputItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

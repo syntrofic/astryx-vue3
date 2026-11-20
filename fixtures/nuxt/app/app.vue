@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { SButton, SDialog, SFocusGroup, SInput, SSelect, STable, STextField } from '@syntrofic/ui'
+import { CalendarDate } from '@internationalized/date'
+import { SButton, SDatePicker, SDialog, SFocusGroup, SInput, SSelect, STable, STextField } from '@syntrofic/ui'
+import SCalendarYearPicker from '@syntrofic/ui/calendar-year-picker'
 
 const query = ref('')
 const categories = ref<string[]>(['design'])
 const open = ref(false)
+const release = shallowRef(new CalendarDate(2026, 11, 18))
 const options = [
   { label: '设计', value: 'design' },
   { label: '产品', value: 'product' },
@@ -23,6 +26,8 @@ const columns = [{ key: 'title', label: '项目名称', rowHeader: true, value: 
     </SFocusGroup>
     <SButton @click="open = true">归档项目</SButton>
     <SDialog v-model:open="open" title="归档项目？" dismiss-label="取消" />
+    <SDatePicker v-model="release" locale="zh-CN" label="发布日期" trigger-text="日历" trigger-label="打开发布日期日历" />
+    <SCalendarYearPicker :model-value="release" locale="zh-CN" label="归档年份" readonly />
     <STable
       label="项目列表"
       :rows="rows"
