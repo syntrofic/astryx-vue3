@@ -8,11 +8,12 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
-import { dateInputExamples } from './review-catalog'
+import { dateInputExamples, overlayFeedbackExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
 const DateInputsReview = defineAsyncComponent(() => import('./DateInputsReview.vue'))
+const OverlayFeedbackReview = defineAsyncComponent(() => import('./OverlayFeedbackReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -323,5 +324,6 @@ onBeforeUnmount(() => clearTimeout(pending))
     </STable>
   </template>
   <DateInputsReview v-else-if="dateInputExamples.has(id)" :id="id" />
+  <OverlayFeedbackReview v-else-if="overlayFeedbackExamples.has(id)" :id="id" />
   <CollectionsReview v-else :id="id" />
 </template>
