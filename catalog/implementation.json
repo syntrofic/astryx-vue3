@@ -1080,5 +1080,23 @@
     "status": "implementation",
     "review": "/?component=WP.floating-toc",
     "reviewNumber": "164"
+  },
+  "WP.holo-card": {
+    "component": "SHoloCard",
+    "status": "implementation",
+    "review": "/?component=WP.holo-card",
+    "reviewNumber": "165"
+  },
+  "WP.hover-card": {
+    "component": "SHoverCard",
+    "status": "implementation",
+    "review": "/?component=WP.hover-card",
+    "reviewNumber": "166"
+  },
+  "WP.kanban": {
+    "component": "SKanban",
+    "status": "implementation",
+    "review": "/?component=WP.kanban",
+    "reviewNumber": "167"
   }
 }

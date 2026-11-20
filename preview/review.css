@@ -212,3 +212,31 @@
 .review-toc__document section:nth-child(even) { background: var(--sy-surface-sage); }
 .review-toc__document h3 { margin: 0; font-size: .98rem; }
 .review-toc__document p { margin: 6px 0 0; font-size: .81rem; color: var(--sy-text-muted); line-height: 1.45; }
+
+.review-holo { min-width: 0; width: min(100%, 32rem); display: grid; gap: 11px; }
+.review-holo__controls, .review-hover__row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.review-holo__cards { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
+.review-holo__blocks { position: absolute; inset: 0; display: grid; grid-template-columns: 64% 1fr; align-items: end; gap: 4px; }
+.review-holo__blocks span:first-child { align-self: start; min-block-size: 42%; background: color-mix(in srgb, var(--sy-canvas), transparent 25%); border-end-end-radius: 40px; }
+.review-holo__blocks span:last-child { min-block-size: 61%; background: color-mix(in srgb, var(--sy-accent), transparent 78%); border-start-start-radius: 45px; transition: background-color var(--sy-motion-replace) var(--sy-ease-settle); }
+.review-holo__blocks[data-blue] span:last-child { background: light-dark(#b8c8d1, #485765); }
+.review-holo__texture { position: absolute; inset: auto 0 0 65%; height: 62%; background: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 5px); }
+.review-holo__copy { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; }
+.review-holo__copy div { display: grid; justify-items: start; gap: 2px; font-size: .78rem; }
+.review-holo__copy strong { font-size: clamp(1.12rem, 2.8vw, 1.6rem); }
+.review-holo__copy small { color: var(--sy-text-muted); font-variant-numeric: tabular-nums; }
+.review-holo__alternate .review-holo__copy { justify-content: end; }
+.review-holo__alternate .review-holo__copy strong { font-size: 1.03rem; }
+.review-hover { width: min(100%, 37rem); display: grid; gap: 5px; min-height: 130px; align-content: start; }
+.review-hover__result, .review-kanban__result { min-block-size: 1.2em; font-size: .8rem; color: var(--sy-text-muted); }
+.review-hover__preview { display: grid; justify-items: start; gap: 6px; width: min(13rem, 100%); }
+.review-hover__profile { display: flex; gap: 6px; align-items: center; }
+.review-hover__profile > div, .review-hover__description { display: grid; gap: 2px; }
+.review-hover__profile small, .review-hover__description span { color: var(--sy-text-muted); font-size: .75rem; }
+.review-hover__description { box-sizing: border-box; width: 100%; padding: 6px; border-radius: var(--sy-radius-sm); background: var(--sy-surface); }
+.review-hover__plain { margin: 0; padding: 2px 4px; }
+.review-kanban { display: grid; min-inline-size: 0; gap: 5px; }
+.review-kanban > .sy-choice { justify-self: start; }
+.review-kanban__title { color: inherit; font-weight: 680; font-size: 1em; }
+.review-kanban__detail, .review-kanban__owner { color: var(--sy-text-muted); font-size: .76rem; }
+.review-kanban__owner { margin-top: 2px; }

@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { parseDate } from '@internationalized/date'
 import { renderToString } from 'vue/server-renderer'
-import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
@@ -27,6 +27,11 @@ const app = createSSRApp({
       columns: [{ key: 'name', label: '文件', value: row => row.name }], selectionMode: 'multiple' }),
     h(SFileTree, { label: '文件目录', items: [{ id: 'file', label: '组件说明' }] }),
     h(SFloatingToc, { triggerLabel: '查看目录', items: [{ id: 'overview', label: '概览' }] }),
+    h(SHoloCard, { src: './membership.png', alt: '工作室证件' }),
+    h(SHoverCard, { label: '项目预览', triggerLabel: '查看项目' }),
+    h(SKanban, { label: '项目看板', columns: [{ id: 'queue', title: '待办' }],
+      defaultItems: [{ id: 'first', title: '校对', column: 'queue' }], getTitle: item => item.title,
+      getKey: item => item.id, getColumn: item => item.column, setColumn: (item, column) => ({ ...item, column }) }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -51,6 +56,9 @@ assert.match(markup, /<main[^>]*aria-label="应用内容"/)
 assert.match(markup, /<table(?=[^>]*role="grid")(?=[^>]*aria-label="资料网格")[^>]*>/)
 assert.match(markup, /<div(?=[^>]*role="tree")(?=[^>]*aria-label="文件目录")[^>]*>/)
 assert.match(markup, /<button(?=[^>]*aria-label="查看目录")(?=[^>]*aria-expanded="false")[^>]*>/)
+assert.match(markup, /<img(?=[^>]*class="sy-holo-card__art")(?=[^>]*alt="工作室证件")[^>]*>/)
+assert.match(markup, /<button(?=[^>]*class="sy-hover-card__trigger")(?=[^>]*aria-expanded="false")[^>]*>/)
+assert.match(markup, /<div(?=[^>]*role="row")(?=[^>]*aria-label="校对")[^>]*>/)
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)

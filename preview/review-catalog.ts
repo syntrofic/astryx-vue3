@@ -122,6 +122,14 @@ const proCollectionsItems = [
 
 export const proCollectionsExamples = new Set<string>(proCollectionsItems.map(([id]) => id))
 
+const proCardsBoardItems = [
+  ['WP.holo-card', '互动卡面', 'SHoloCard'],
+  ['WP.hover-card', '悬浮预览卡', 'SHoverCard'],
+  ['WP.kanban', '看板', 'SKanban'],
+] as const
+
+export const proCardsBoardExamples = new Set<string>(proCardsBoardItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -192,6 +200,7 @@ export const reviewItems = [
   ...proComposedItems,
   ...proDataDisplayItems,
   ...proCollectionsItems,
+  ...proCardsBoardItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

@@ -8,7 +8,7 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
-import { colorExamples, dateInputExamples, overlayFeedbackExamples, proAppShellExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
+import { colorExamples, dateInputExamples, overlayFeedbackExamples, proAppShellExamples, proCardsBoardExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
@@ -25,6 +25,7 @@ const ProAppShellReview = defineAsyncComponent(() => import('./ProAppShellReview
 const ProComposedReview = defineAsyncComponent(() => import('./ProComposedReview.vue'))
 const ProDataDisplayReview = defineAsyncComponent(() => import('./ProDataDisplayReview.vue'))
 const ProCollectionsReview = defineAsyncComponent(() => import('./ProCollectionsReview.vue'))
+const ProCardsBoardReview = defineAsyncComponent(() => import('./ProCardsBoardReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -346,6 +347,7 @@ onBeforeUnmount(() => clearTimeout(pending))
   <ProComposedReview v-else-if="proComposedExamples.has(id)" :id="id" />
   <ProDataDisplayReview v-else-if="proDataDisplayExamples.has(id)" :id="id" />
   <ProCollectionsReview v-else-if="proCollectionsExamples.has(id)" :id="id" />
+  <ProCardsBoardReview v-else-if="proCardsBoardExamples.has(id)" :id="id" />
   <RacReview v-else-if="id === 'W.export.rac'" />
   <CollectionsReview v-else :id="id" />
 </template>
