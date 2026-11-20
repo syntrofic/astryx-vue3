@@ -203,7 +203,7 @@
       "name": "Calendar",
       "upstream": "https://heroui.com/en/docs/react/components/calendar",
       "milestone": "M2",
-      "criteria": "浏览年月并选择日期，处理本地化、不可用日及方向键"
+      "criteria": "浏览月、周及日视图并选择日期，验证翻页跨度、本地化、不可用日和方向键"
     },
     {
       "id": "W.date-field",
@@ -221,7 +221,7 @@
       "name": "DatePicker",
       "upstream": "https://heroui.com/en/docs/react/components/date-picker",
       "milestone": "M2",
-      "criteria": "组合日期字段与日历，完成输入、选择和关闭回位"
+      "criteria": "组合日期字段与月、周、日历视图，完成输入、选择和关闭回焦"
     },
     {
       "id": "W.date-range-picker",
@@ -230,7 +230,7 @@
       "name": "DateRangePicker",
       "upstream": "https://heroui.com/en/docs/react/components/date-range-picker",
       "milestone": "M2",
-      "criteria": "组合起止字段和区间选择，确认跨月及边界校验"
+      "criteria": "组合起止字段和月、周、日历视图，确认跨页选择、关闭回焦及边界校验"
     },
     {
       "id": "W.range-calendar",
@@ -239,7 +239,7 @@
       "name": "RangeCalendar",
       "upstream": "https://heroui.com/en/docs/react/components/range-calendar",
       "milestone": "M2",
-      "criteria": "在日历选取起止日，覆盖跨月、不可用日与区间预览"
+      "criteria": "在月、周及日视图选取起止日，覆盖跨页、随起点变化的不可用日与区间预览"
     },
     {
       "id": "W.time-field",

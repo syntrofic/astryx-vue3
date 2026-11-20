@@ -2,24 +2,25 @@
 import { computed, inject, useTemplateRef } from 'vue'
 import {
   DateRangePickerRoot, DateRangePickerAnchor, DateRangePickerField, DateRangePickerTrigger,
-  DateRangePickerContent, DateRangePickerCalendar, type DateValue, type DateRange,
+  DateRangePickerContent, type DateValue, type DateRange,
 } from 'reka-ui'
-import type { DatePickerOptions, RangeOptions } from '../internal/date-controls'
+import { focusPeriodOnOpen, pickerCalendarOptions, type DatePickerOptions, type RangeDateMatcher, type RangeOptions } from '../internal/date-controls'
 import { dialogContainer } from '../internal/dialog-container'
 import { useTextControl, type TextControlProps } from '../internal/field'
 import { onFormReset } from '../internal/form-reset'
-import SCalendarPanel from '../internal/SCalendarPanel.vue'
+import SRangeCalendar from './SRangeCalendar.vue'
 import SDateInputGroup from './SDateInputGroup.vue'
 import SLabel from './SLabel.vue'
 import SDescription from './SDescription.vue'
 import SFieldError from './SFieldError.vue'
 
 defineOptions({ inheritAttrs: false })
-const props = withDefaults(defineProps<TextControlProps & DatePickerOptions & {
+const props = withDefaults(defineProps<TextControlProps & Omit<DatePickerOptions, 'isDateUnavailable'> & {
   name?: string
   startLabel?: string
   endLabel?: string
-} & RangeOptions>(), { triggerText: 'Calendar', triggerLabel: 'Choose date', fixedWeeks: true, closeOnSelect: true, startLabel: 'Start date', endLabel: 'End date' })
+  isDateUnavailable?: RangeDateMatcher
+} & RangeOptions>(), { triggerText: 'Calendar', triggerLabel: 'Choose date', fixedWeeks: true, closeOnSelect: true, startLabel: 'Start date', endLabel: 'End date', pagedNavigation: undefined })
 const value = defineModel<DateRange>()
 const emptyRange: DateRange = { start: undefined, end: undefined }
 const placeholder = defineModel<DateValue>('placeholder')
@@ -28,6 +29,7 @@ const initial = value.value
 const container = inject(dialogContainer, null)
 const root = useTemplateRef<HTMLDivElement>('field')
 const { id, hintId, errorId, disabled, required, invalid, controlAttrs } = useTextControl(props, 'sy-range-picker')
+const calendar = computed(() => pickerCalendarOptions(props, value.value?.start))
 onFormReset(() => root.value?.querySelector('input') ?? null, () => { value.value = initial })
 
 const emit = defineEmits<{ 'start-change': [date: DateValue | undefined] }>()
@@ -37,6 +39,12 @@ const serialized = computed(() => {
 })
 function focusStart() {
   root.value?.querySelector<HTMLElement>('.sy-date-control__field [role="spinbutton"]')?.focus()
+}
+
+function unavailable(date: DateValue) {
+  const { start, end } = value.value ?? {}
+  const anchor = props.fixedDate === 'end' ? end : props.fixedDate === 'start' || !end ? start : undefined
+  return props.isDateUnavailable?.(date, anchor) ?? false
 }
 </script>
 
@@ -59,21 +67,11 @@ function focusStart() {
       :hide-time-zone="hideTimeZone"
       :hour-cycle="hourCycle"
       :step="step"
-      :fixed-weeks="fixedWeeks"
-      :number-of-months="numberOfMonths"
-      :week-starts-on="weekStartsOn"
-      :weekday-format="weekdayFormat"
-      :paged-navigation="pagedNavigation"
-      :prevent-deselect="preventDeselect"
-      :is-date-disabled="isDateDisabled"
-      :is-date-unavailable="isDateUnavailable"
+      :is-date-unavailable="unavailable"
       :close-on-select="closeOnSelect"
       :allow-non-contiguous-ranges="allowNonContiguousRanges"
       :maximum-days="maximumDays"
-      :is-date-highlightable="isDateHighlightable"
-      :fixed-date="fixedDate"
       @update:model-value="value = $event"
-      @update:start-value="emit('start-change', $event)"
     >
       <DateRangePickerAnchor as-child>
         <div class="sy-date-control sy-date-control--picker" :data-disabled="disabled || undefined" :dir="dir">
@@ -101,25 +99,25 @@ function focusStart() {
         :align="align ?? 'start'"
         :side-offset="6"
         :collision-padding="8"
+        @open-auto-focus="focusPeriodOnOpen"
         @escape-key-down.prevent="open = false"
       >
-        <DateRangePickerCalendar v-slot="{ date, grid, weekDays, locale: calendarLocale }" class="sy-calendar">
-          <SCalendarPanel
-            :date="date"
-            :grid="grid"
-            :week-days="weekDays"
-            :locale="calendarLocale"
-            :dir="dir"
-            :min-value="minValue"
-            :max-value="maxValue"
-            :year-picker="yearPicker"
-            :navigation-labels="navigationLabels"
-            range
-            @navigate="placeholder = $event"
-          >
-            <template v-if="$slots.indicator" #indicator="day"><slot name="indicator" v-bind="day" /></template>
-          </SCalendarPanel>
-        </DateRangePickerCalendar>
+        <SRangeCalendar
+          v-bind="calendar"
+          v-model="value"
+          v-model:placeholder="placeholder"
+          :label="label"
+          :disabled="disabled"
+          :invalid="invalid"
+          :allow-non-contiguous-ranges="allowNonContiguousRanges"
+          :maximum-days="maximumDays"
+          :is-date-highlightable="isDateHighlightable"
+          :fixed-date="fixedDate"
+          :is-date-unavailable="isDateUnavailable"
+          @start-change="emit('start-change', $event)"
+        >
+          <template v-if="$slots.indicator" #indicator="day"><slot name="indicator" v-bind="day" /></template>
+        </SRangeCalendar>
       </DateRangePickerContent>
     </DateRangePickerRoot>
     <input
