@@ -7,7 +7,13 @@ import SMenuItem from '../components/SMenuItem.vue'
 import SMenuSection from '../components/SMenuSection.vue'
 import type { MenuEntry } from '../types'
 
-const props = defineProps<{ items: readonly MenuEntry[]; selected: readonly string[] }>()
+const props = defineProps<{
+  items: readonly MenuEntry[]
+  selected: readonly string[]
+  context?: boolean
+  target?: string | HTMLElement
+  theme?: string
+}>()
 const emit = defineEmits<{ action: [id: string]; change: [value: string[]] }>()
 
 function change(id: string, checked: boolean) {
@@ -28,15 +34,18 @@ function selectRadio(items: readonly { id: string }[], id: unknown) {
   <template v-for="entry in items" :key="entry.id">
     <DropdownMenuSeparator v-if="entry.kind === 'separator'" class="sy-menu__separator" />
     <SMenuSection v-else-if="entry.kind === 'section'" :label="entry.label">
-      <SMenuItems :items="entry.items" :selected="selected" @action="emit('action', $event)" @change="emit('change', $event)" />
+      <SMenuItems :items="entry.items" :selected="selected" :context="context" :target="target" :theme="theme" @action="emit('action', $event)" @change="emit('change', $event)" />
     </SMenuSection>
     <DropdownMenuSub v-else-if="entry.kind === 'submenu'">
       <DropdownMenuSubTrigger class="sy-menu__item" :disabled="entry.disabled" :text-value="entry.label">
         {{ entry.label }}<span class="sy-menu__submenu-arrow" aria-hidden="true"></span>
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent class="sy-floating-panel sy-menu" :side-offset="5" :collision-padding="12" loop>
-        <SMenuItems :items="entry.items" :selected="selected" @action="emit('action', $event)" @change="emit('change', $event)" />
-      </DropdownMenuSubContent>
+      <Teleport :to="target ?? 'body'" :disabled="!context">
+        <DropdownMenuSubContent class="sy-floating-panel sy-menu" :class="{ 'sy-context-menu__panel': context }"
+          :data-sy-theme="theme" :side-offset="5" :collision-padding="12" loop>
+          <SMenuItems :items="entry.items" :selected="selected" :context="context" :target="target" :theme="theme" @action="emit('action', $event)" @change="emit('change', $event)" />
+        </DropdownMenuSubContent>
+      </Teleport>
     </DropdownMenuSub>
     <SMenuSection v-else-if="entry.kind === 'radio-group'" :label="entry.label">
       <DropdownMenuRadioGroup

@@ -82,6 +82,14 @@ const proContentItems = [
 
 export const proContentExamples = new Set<string>(proContentItems.map(([id]) => id))
 
+const proNavigationItems = [
+  ['WP.segment', '分段选择', 'SSegment'],
+  ['WP.stepper', '步骤条', 'SStepper'],
+  ['WP.context-menu', '上下文菜单', 'SContextMenu'],
+] as const
+
+export const proNavigationExamples = new Set<string>(proNavigationItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -147,6 +155,7 @@ export const reviewItems = [
   ...proSettingsItems,
   ...proFormControlsItems,
   ...proContentItems,
+  ...proNavigationItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

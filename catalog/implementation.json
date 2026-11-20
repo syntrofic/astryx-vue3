@@ -990,5 +990,23 @@
     "status": "implementation",
     "review": "/?component=WP.code-block",
     "reviewNumber": "149"
+  },
+  "WP.segment": {
+    "component": "SSegment",
+    "status": "implementation",
+    "review": "/?component=WP.segment",
+    "reviewNumber": "150"
+  },
+  "WP.stepper": {
+    "component": "SStepper",
+    "status": "implementation",
+    "review": "/?component=WP.stepper",
+    "reviewNumber": "151"
+  },
+  "WP.context-menu": {
+    "component": "SContextMenu",
+    "status": "implementation",
+    "review": "/?component=WP.context-menu",
+    "reviewNumber": "152"
   }
 }
