@@ -98,6 +98,14 @@ const proAppShellItems = [
 
 export const proAppShellExamples = new Set<string>(proAppShellItems.map(([id]) => id))
 
+const proComposedItems = [
+  ['WP.command', '命令面板', 'SCommand'],
+  ['WP.resizable', '可调整面板', 'SResizable'],
+  ['WP.action-bar', '批量操作栏', 'SActionBar'],
+] as const
+
+export const proComposedExamples = new Set<string>(proComposedItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -165,6 +173,7 @@ export const reviewItems = [
   ...proContentItems,
   ...proNavigationItems,
   ...proAppShellItems,
+  ...proComposedItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

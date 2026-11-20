@@ -3,7 +3,7 @@ import { readFile, access } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { SAppLayout, SButton, SDialog, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAppLayout, SButton, SCommand, SDialog, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
@@ -14,6 +14,10 @@ const app = createSSRApp({
       sidebar: () => h(SSidebar, { groups: [{ id: 'main', items: navItems }] }),
       default: () => '项目概览',
     }),
+    h(SCommand, { title: '命令面板', groups: [{ id: 'files', items: [{ id: 'open', label: '打开文档' }] }] }),
+    h(SResizable, { label: '工作区布局', panels: [{ id: 'files', defaultSize: 25 }, { id: 'preview' }] },
+      { default: ({ panel }) => panel.id }),
+    h(SActionBar, { count: 2, label: '文件操作', actions: [{ label: '共享', id: 'share' }] }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -35,6 +39,9 @@ const markup = await renderToString(app)
 assert.match(markup, /<button[^>]*>.*归档项目/)
 assert.match(markup, /<a[^>]*href="\/work"[^>]*aria-current="page"[^>]*>/)
 assert.match(markup, /<main[^>]*aria-label="应用内容"/)
+assert.match(markup, /role="combobox"[^>]*aria-expanded="false"/)
+assert.match(markup, /role="separator"[^>]*aria-valuetext="25%"/)
+assert.match(markup, /<div(?=[^>]*role="toolbar")(?=[^>]*aria-label="文件操作")[^>]*>/)
 assert.match(markup, /role="combobox"/)
 const inline = markup.match(/<p>前缀 .* 后缀<\/p>/)?.[0]
 assert(inline && inline.includes('每天') && !inline.includes('<div'), 'Inline select must render phrasing content inside a paragraph')
