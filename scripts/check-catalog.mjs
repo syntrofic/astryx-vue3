@@ -18,9 +18,15 @@ const entries = [
 ]
 const ids = new Set(entries.map(entry => entry.id))
 assert.equal(ids.size, entries.length, 'Duplicate catalog IDs')
+const reviewNumbers = new Set()
 for (const [id, entry] of Object.entries(implementation)) {
   assert(ids.has(id), `Unknown coverage ID ${id}`)
   assert(entry.component, `Missing component reference for ${id}`)
   await access(new URL(`../src/components/${entry.component}.vue`, import.meta.url))
+  if (entry.review) {
+    assert(/^\d{3,}$/.test(entry.reviewNumber), `Missing review number for ${id}`)
+    assert(!reviewNumbers.has(entry.reviewNumber), `Duplicate review number ${entry.reviewNumber}`)
+    reviewNumbers.add(entry.reviewNumber)
+  }
 }
 console.log(`${ids.size} tracked items, ${Object.keys(implementation).length} with implementation evidence`)

@@ -7,6 +7,7 @@ import {
   SSwitchGroup, STable, STabs, STextArea, STextField, STooltip,
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
+import CollectionsReview from './CollectionsReview.vue'
 
 defineProps<{ id: string }>()
 
@@ -319,4 +320,5 @@ onBeforeUnmount(() => clearTimeout(pending))
       </template>
     </STable>
   </template>
+  <CollectionsReview v-else :id="id" />
 </template>

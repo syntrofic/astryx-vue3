@@ -11,7 +11,7 @@ pnpm dev
 
 用项目列表试排序、跨页选中、分类筛选、归档和恢复。查找和分类字段之间共用一条移动的焦点框。页面操作使用示例数据。
 
-「组件验收」提供每个组件的独立预览网址。[Web 基础组件](docs/web-foundation.md)列出接入契约与当前自动化场景。
+「组件验收」提供每个组件的独立预览网址。[Web 基础组件](docs/web-foundation.md)与 [Web 导航和集合](docs/web-navigation.md)记录接入契约。[思源截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)按固定编号归档截图。
 
 ## 组件包
 
