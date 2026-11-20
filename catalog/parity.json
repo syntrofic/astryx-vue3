@@ -1373,7 +1373,7 @@
       "name": "Select",
       "upstream": "https://heroui.com/en/docs/native/components/select",
       "milestone": "M3",
-      "criteria": "单选、多选、占位及清空，验证键盘和弹出层焦点"
+      "criteria": "单选、多选、占位及清空，验证锚点或原生底部面板呈现、键盘和焦点"
     },
     {
       "id": "N.text-area",
@@ -1427,7 +1427,7 @@
       "name": "BottomSheet",
       "upstream": "https://heroui.com/en/docs/native/components/bottom-sheet",
       "milestone": "M3",
-      "criteria": "支持吸附点、拖动关闭与嵌套滚动，适配键盘和安全区"
+      "criteria": "使用 iOS 和 Android 原生面板，支持命令打开、变高、关闭和堆栈，按内容或比例吸附，可固定头尾并协调正文滚动、拖动、键盘和安全区"
     },
     {
       "id": "N.dialog",
@@ -1445,7 +1445,7 @@
       "name": "Popover",
       "upstream": "https://heroui.com/en/docs/native/components/popover",
       "milestone": "M3",
-      "criteria": "依锚点定位，边缘避让、外部关闭和嵌套焦点管理"
+      "criteria": "支持锚点与原生底部面板两种呈现，验证边缘避让、外部关闭和嵌套焦点"
     },
     {
       "id": "N.toast",
@@ -1454,7 +1454,7 @@
       "name": "Toast",
       "upstream": "https://heroui.com/en/docs/native/components/toast",
       "milestone": "M3",
-      "criteria": "通知队列、自动消失、操作、级别语义和定时暂停"
+      "criteria": "通知队列、最大可见数量、连续入队、自动消失、操作、级别语义和计时暂停"
     },
     {
       "id": "N.menu",
@@ -1463,7 +1463,7 @@
       "name": "Menu",
       "upstream": "https://heroui.com/en/docs/native/components/menu",
       "milestone": "M3",
-      "criteria": "动作和选择菜单，覆盖长按入口、禁用和移动返回"
+      "criteria": "动作与选择菜单支持锚点或原生底部面板，验证长按、禁用及系统返回"
     },
     {
       "id": "N.tag-group",
@@ -1598,7 +1598,7 @@
       "name": "ScrollShadow",
       "upstream": "https://heroui.com/en/docs/native/components/scroll-shadow",
       "milestone": "M3",
-      "criteria": "按滚动位置提示可滚动内容及边缘，处理横纵方向"
+      "criteria": "按滚动位置显示横向或纵向渐变边缘提示，覆盖减少动效偏好"
     },
     {
       "id": "NP.fab",

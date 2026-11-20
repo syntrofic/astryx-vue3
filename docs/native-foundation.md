@@ -40,3 +40,7 @@ pnpm --filter @syntrofic/native-demo android
 `SNativeProvider` 放在页面内容根节点，支持系统主题、自定义明暗色、方向、字体和减少动态效果。`SNativeFocusGroup` 管理组内输入框的同一个焦点框。用 `SNativeMotionText :reserve="3"` 预留数字位，位数处于预留范围内时保持控件宽度。
 
 当前证据为类型、打包与双平台脚本构建。安装运行、键盘和输入法、系统字号、VoiceOver、TalkBack 与截图仍待实机验证。验收图沿用 088–102，归入同一思源子文档。[组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
+
+## 上游版本复核
+
+Native 开源目录仍为 39 项。v1.1.1 的差异已补入验收清单，包括系统原生 BottomSheet、可固定的头尾和可滚动正文、Select、Menu、Popover 共用底部面板、Toast 的快速入队和最大可见数，以及按滚动位置变化的边缘提示。继续核对首批组件的组合变体，包括 PressableFeedback 的触点扩散和容器组合。[HeroUI Native 组件目录](https://heroui.com/en/docs/native/components) · [v1.1.1 发布说明](https://heroui.com/en/docs/native/releases/v1-1-1) · [PressableFeedback](https://heroui.com/en/docs/native/components/pressable-feedback)
