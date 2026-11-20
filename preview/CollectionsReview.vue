@@ -162,7 +162,7 @@ function removeTag(key: string) {
   </template>
   <template v-else-if="id === 'W.popover'">
     <div class="review__row">
-      <SPopover label="项目筛选">
+      <SPopover>
         <template #trigger><SButton variant="secondary">筛选项目</SButton></template>
         <template #default="{ close }">
           <div class="review__stack">
@@ -174,7 +174,7 @@ function removeTag(key: string) {
       <SButton variant="ghost" @click="open = true">在弹窗中试用</SButton>
     </div>
     <SDialog v-model:open="open" dismiss-label="关闭" title="项目筛选">
-      <SPopover v-model:open="popup" label="筛选详情">
+      <SPopover v-model:open="popup">
         <template #trigger><SButton variant="secondary" size="sm">打开筛选详情</SButton></template>
         <SInput label="负责人" placeholder="输入姓名" />
       </SPopover>
