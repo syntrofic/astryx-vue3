@@ -5,6 +5,9 @@ const libraryEntries = {
   index: 'src/index.ts',
   'color-input-group': 'src/components/SColorInputGroup.vue',
   rac: 'src/rac/index.ts',
+  'rich-text-editor': 'src/components/SRichTextEditor.vue',
+  markdown: 'src/markdown.ts',
+  'code-block': 'src/components/SCodeBlock.vue',
   'number-stepper': 'src/components/SNumberStepper.vue',
   'calendar-year-picker': 'src/components/SCalendarYearPicker.vue',
   'date-input-group': 'src/components/SDateInputGroup.vue',
@@ -31,7 +34,7 @@ export default defineConfig(({ mode }) => ({
           fileName: (_, entryName) => `${entryName}.js`,
           cssFileName: 'style',
         },
-        rolldownOptions: { external: ['vue', 'reka-ui', '@tanstack/vue-virtual', '@internationalized/date'] },
+        rolldownOptions: { external: id => ['vue', 'reka-ui', '@tanstack/vue-virtual', '@internationalized/date', 'markdown-it', 'lowlight'].includes(id) || id.startsWith('@tiptap/') },
       }
     : { outDir: 'dist-preview' },
 }))

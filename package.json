@@ -14,6 +14,18 @@
       "import": "./dist/index.js"
     },
     "./style.css": "./dist/style.css",
+    "./rich-text-editor": {
+      "types": "./dist/components/SRichTextEditor.vue.d.ts",
+      "import": "./dist/rich-text-editor.js"
+    },
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./code-block": {
+      "types": "./dist/components/SCodeBlock.vue.d.ts",
+      "import": "./dist/code-block.js"
+    },
     "./number-stepper": {
       "types": "./dist/components/SNumberStepper.vue.d.ts",
       "import": "./dist/number-stepper.js"
@@ -109,6 +121,14 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@tanstack/vue-virtual": "^3.13.52",
+    "@tiptap/core": "3.34.0",
+    "@tiptap/extensions": "3.34.0",
+    "@tiptap/pm": "3.34.0",
+    "@tiptap/starter-kit": "3.34.0",
+    "@tiptap/suggestion": "3.34.0",
+    "@tiptap/vue-3": "3.34.0",
+    "lowlight": "3.3.0",
+    "markdown-it": "15.0.3",
     "reka-ui": "^2.11.0"
   }
 }

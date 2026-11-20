@@ -1,4 +1,11 @@
 import './styles/index.css'
+import { defineAsyncComponent } from 'vue'
+
+export const SRichTextEditor = defineAsyncComponent(() => import('./components/SRichTextEditor.vue'))
+export const SMarkdown = defineAsyncComponent(() => import('./components/SMarkdown.vue'))
+export const SStreamMarkdown = defineAsyncComponent(() => import('./components/SStreamMarkdown.vue'))
+export const SCodeBlock = defineAsyncComponent(() => import('./components/SCodeBlock.vue'))
+export type { RichTextAction, RichTextDetails, RichTextDocument, RichTextMessages, RichTextSuggestion } from './internal/rich-text-commands'
 
 export { default as SButton } from './components/SButton.vue'
 export { default as SBadge } from './components/SBadge.vue'

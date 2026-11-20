@@ -972,5 +972,23 @@
     "status": "implementation",
     "review": "/?component=WP.drop-zone",
     "reviewNumber": "146"
+  },
+  "WP.rich-text-editor": {
+    "component": "SRichTextEditor",
+    "status": "implementation",
+    "review": "/?component=WP.rich-text-editor",
+    "reviewNumber": "147"
+  },
+  "WP.markdown": {
+    "component": "SMarkdown",
+    "status": "implementation",
+    "review": "/?component=WP.markdown",
+    "reviewNumber": "148"
+  },
+  "WP.code-block": {
+    "component": "SCodeBlock",
+    "status": "implementation",
+    "review": "/?component=WP.code-block",
+    "reviewNumber": "149"
   }
 }
