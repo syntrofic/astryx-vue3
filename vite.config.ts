@@ -26,6 +26,12 @@ const libraryEntries = {
 export default defineConfig(({ mode }) => ({
   plugins: [vue()],
   base: './',
+  optimizeDeps: {
+    include: [
+      '@tiptap/core', '@tiptap/pm/state', '@tiptap/vue-3', '@tiptap/vue-3/menus',
+      '@tiptap/extensions', '@tiptap/starter-kit', '@tiptap/suggestion', 'markdown-it', 'lowlight',
+    ],
+  },
   build: mode === 'library'
     ? {
         lib: {
