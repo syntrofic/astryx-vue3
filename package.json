@@ -83,6 +83,7 @@
     "check:catalog": "node scripts/check-catalog.mjs",
     "check:ssr": "node scripts/check-ssr.mjs",
     "check:nuxt": "node scripts/check-nuxt.mjs",
+    "check:native": "node scripts/check-native.mjs",
     "prepack": "pnpm build"
   },
   "engines": {

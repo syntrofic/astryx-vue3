@@ -528,5 +528,125 @@
     "reviewNumber": "087",
     "componentSource": "src/rac/ListBoxLoadMoreItem.vue",
     "moduleSource": "src/rac/index.ts"
+  },
+  "N.button": {
+    "component": "SNativeButton",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "088",
+    "componentSource": "packages/native/src/components/SNativeButton.vue",
+    "verification": "native-bundle"
+  },
+  "N.close-button": {
+    "component": "SNativeCloseButton",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "089",
+    "componentSource": "packages/native/src/components/SNativeCloseButton.vue",
+    "verification": "native-bundle"
+  },
+  "N.link-button": {
+    "component": "SNativeLinkButton",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "090",
+    "componentSource": "packages/native/src/components/SNativeLinkButton.vue",
+    "verification": "native-bundle"
+  },
+  "N.pressable-feedback": {
+    "component": "SNativePressableFeedback",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "091",
+    "componentSource": "packages/native/src/components/SNativePressableFeedback.vue",
+    "verification": "native-bundle"
+  },
+  "N.input": {
+    "component": "SNativeInput",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "092",
+    "componentSource": "packages/native/src/components/SNativeInput.vue",
+    "verification": "native-bundle"
+  },
+  "N.text-field": {
+    "component": "SNativeTextField",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "093",
+    "componentSource": "packages/native/src/components/SNativeTextField.vue",
+    "verification": "native-bundle"
+  },
+  "N.label": {
+    "component": "SNativeLabel",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "094",
+    "componentSource": "packages/native/src/components/SNativeLabel.vue",
+    "verification": "native-bundle"
+  },
+  "N.description": {
+    "component": "SNativeDescription",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "095",
+    "componentSource": "packages/native/src/components/SNativeDescription.vue",
+    "verification": "native-bundle"
+  },
+  "N.field-error": {
+    "component": "SNativeFieldError",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "096",
+    "componentSource": "packages/native/src/components/SNativeFieldError.vue",
+    "verification": "native-bundle"
+  },
+  "N.text": {
+    "component": "SNativeText",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "097",
+    "componentSource": "packages/native/src/components/SNativeText.vue",
+    "verification": "native-bundle"
+  },
+  "N.surface": {
+    "component": "SNativeSurface",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "098",
+    "componentSource": "packages/native/src/components/SNativeSurface.vue",
+    "verification": "native-bundle"
+  },
+  "N.separator": {
+    "component": "SNativeSeparator",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "099",
+    "componentSource": "packages/native/src/components/SNativeSeparator.vue",
+    "verification": "native-bundle"
+  },
+  "N.card": {
+    "component": "SNativeCard",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "100",
+    "componentSource": "packages/native/src/components/SNativeCard.vue",
+    "verification": "native-bundle"
+  },
+  "N.spinner": {
+    "component": "SNativeSpinner",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "101",
+    "componentSource": "packages/native/src/components/SNativeSpinner.vue",
+    "verification": "native-bundle"
+  },
+  "N.alert": {
+    "component": "SNativeAlert",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "102",
+    "componentSource": "packages/native/src/components/SNativeAlert.vue",
+    "verification": "native-bundle"
   }
 }

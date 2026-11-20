@@ -1,0 +1,100 @@
+<script setup lang="ts">
+import {
+  AccessibilityRole, AccessibilityState, Color,
+  type Button, type GridLayout, type TouchGestureEventData,
+} from '@nativescript/core'
+import { computed, ref, useTemplateRef, watch } from 'nativescript-vue'
+import { useNativeUI } from '../context'
+import { useNativeMotion } from '../motion'
+
+const props = withDefaults(defineProps<{
+  label: string
+  role?: AccessibilityRole
+  disabled?: boolean
+  busy?: boolean
+  busyLabel?: string
+  pressed?: boolean
+  fill?: string
+  pressFill?: string
+  radius?: number
+  minHeight?: number
+  minWidth?: number
+  paddingInline?: number
+}>(), { role: AccessibilityRole.Button, minHeight: 44, minWidth: 44, paddingInline: 14 })
+
+const emit = defineEmits<{ tap: []; 'pressed-change': [pressed: boolean] }>()
+const { theme } = useNativeUI()
+const runMotion = useNativeMotion()
+const visual = useTemplateRef<{ nativeView: GridLayout }>('visual')
+const control = useTemplateRef<{ nativeView: Button }>('control')
+const touching = ref(false)
+const format = computed(() => touching.value || props.pressed
+  ? props.pressFill ?? theme.value.colors.surfaceMuted
+  : props.fill ?? theme.value.colors.surface)
+const initialFill = format.value
+
+watch(format, color => {
+  runMotion(() => visual.value ? [{ target: visual.value.nativeView, backgroundColor: new Color(color) }] : [], 'state')
+})
+watch(() => props.disabled || props.busy, blocked => { if (blocked) setPressed(false) })
+
+function setPressed(next: boolean) {
+  if (touching.value === next) return
+  touching.value = next
+  emit('pressed-change', next)
+}
+
+function touch(event: TouchGestureEventData) {
+  if (props.disabled || props.busy) return
+  if (event.action === 'down') setPressed(true)
+  else if (event.action === 'up' || event.action === 'cancel') setPressed(false)
+}
+
+function tap() {
+  setPressed(false)
+  if (!props.disabled && !props.busy) emit('tap')
+}
+
+defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
+</script>
+
+<template>
+  <GridLayout
+    :minHeight="minHeight"
+    :minWidth="minWidth"
+    :opacity="disabled ? 0.55 : 1"
+    @unloaded="setPressed(false)"
+  >
+    <GridLayout
+      ref="visual"
+      :backgroundColor="initialFill"
+      :borderRadius="radius ?? theme.geometry.radiusMd"
+      :paddingLeft="paddingInline"
+      :paddingRight="paddingInline"
+      :paddingTop="5"
+      :paddingBottom="5"
+      :isUserInteractionEnabled="false"
+      :accessibilityHidden="true"
+    >
+      <slot :pressed="touching || pressed" />
+    </GridLayout>
+    <Button
+      ref="control"
+      :text="label"
+      :isEnabled="!disabled"
+      :accessibilityLabel="label"
+      :accessibilityRole="role"
+      :accessibilityState="disabled ? AccessibilityState.Disabled : pressed ? AccessibilityState.Selected : undefined"
+      :accessibilityValue="busy ? busyLabel : undefined"
+      color="transparent"
+      backgroundColor="transparent"
+      borderWidth="0"
+      margin="0"
+      padding="0"
+      androidElevation="0"
+      androidDynamicElevationOffset="0"
+      @touch="touch"
+      @tap="tap"
+    />
+  </GridLayout>
+</template>
