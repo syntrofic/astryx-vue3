@@ -307,6 +307,15 @@
 .review-chat-actions .sy-chat-message__actions { margin-inline-start: -4px; }
 .review-chat-action-note { margin: 0; min-block-size: 1.15em; font-size: .74rem; color: var(--sy-text-muted); }
 .review-chat-citations__inline { display: flex; flex-wrap: wrap; gap: 5px; }
+.review-prompt-input, .review-prompt-suggestions { inline-size: min(100%, 40rem); gap: 7px; }
+.review-prompt-input > .sy-chat-message { inline-size: 100%; }
+.review-prompt-suggestions > .sy-prompt-suggestion { inline-size: 100%; }
+.review-prompt-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+.review-prompt-result { display: flex; align-items: center; justify-content: space-between; min-block-size: 30px; color: var(--sy-text-muted); font-size: .76rem; }
+.review-prompt-result .sy-button { font-size: .73rem; }
+.review-prompt-shimmer { inline-size: min(100%, 26rem); }
+.review-prompt-shimmer__sample { inline-size: 100%; display: grid; justify-items: start; gap: 5px; padding: 12px; }
+.review-prompt-shimmer__secondary { color: var(--sy-text-muted); font-size: .8rem; }
 @media (max-width: 440px) {
   .review-chat-loaders__grid { grid-template-columns: minmax(0, 1fr); }
 }

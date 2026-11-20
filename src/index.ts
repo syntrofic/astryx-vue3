@@ -206,7 +206,12 @@ export { default as SChatSource } from './components/SChatSource.vue'
 export { default as SChatSources } from './components/SChatSources.vue'
 export { default as SChatTool } from './components/SChatTool.vue'
 export { default as SChatToolGroup } from './components/SChatToolGroup.vue'
+export { default as SPromptInput } from './components/SPromptInput.vue'
+export { default as SPromptQueue } from './components/SPromptQueue.vue'
+export { default as SPromptSuggestion } from './components/SPromptSuggestion.vue'
+export { default as STextShimmer } from './components/STextShimmer.vue'
 export { formatChatAttachmentSize, inferChatAttachmentKind } from './chat/attachment'
 export type { ChatActivityStep, ChatAttachmentInfo, ChatAttachmentKind, ChatAttachmentStatus, ChatCopyStatus, ChatLoaderVariant,
   ChatMessageAction, ChatMessageFeedback, ChatMessageRole, ChatMessageStatus, ChatSourceInfo, ChatThread, ChatToolInfo,
-  ChatToolState } from './chat/types'
+  ChatToolState, PromptLayout, PromptPayload, PromptRunStatus, PromptSuggestionInfo, QueuedPrompt } from './chat/types'
+export type { PromptSegment, PromptTextSegment, PromptTokenSegment, PromptTokenSuggestion } from './chat/prompt-tokens'

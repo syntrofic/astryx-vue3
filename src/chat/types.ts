@@ -1,5 +1,6 @@
 import type { TableKey } from '../types'
 import type { TimelineStatus } from '../components/STimelineItem.vue'
+import type { PromptSegment } from './prompt-tokens'
 
 export type ChatLoaderVariant = 'dots' | 'pulse' | 'spinner' | 'skeleton'
 export type ChatAttachmentKind = 'audio' | 'image' | 'video' | 'document' | 'spreadsheet' | 'archive' | 'code' | 'other'
@@ -71,4 +72,28 @@ export interface ChatToolInfo {
   output?: unknown
   errorText?: string
   triggerPrefix?: string
+}
+
+export interface PromptSuggestionInfo {
+  id: TableKey
+  title: string
+  prompt?: string
+  description?: string
+  meta?: string
+  tags?: readonly string[]
+  accessibleLabel?: string
+  disabled?: boolean
+}
+
+export type PromptRunStatus = 'ready' | 'submitted' | 'streaming' | 'error'
+export type PromptLayout = 'stacked' | 'compact' | 'inline'
+
+export interface PromptPayload {
+  text: string
+  segments?: readonly PromptSegment[]
+  files: readonly File[]
+}
+
+export interface QueuedPrompt extends PromptPayload {
+  id: string
 }

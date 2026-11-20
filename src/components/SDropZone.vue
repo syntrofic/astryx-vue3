@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef, watchPostEffect } from 'vue'
 import { onFormReset } from '../internal/form-reset'
+import { addAcceptedFiles, fileKey as key, filesFromTransfer, type FileRejection } from '../internal/file-acceptance'
 import SButton from './SButton.vue'
 import SMotionText from './SMotionText.vue'
 
-export interface DropZoneRejection {
-  file: File | null
-  name: string
-  reason: 'type' | 'size' | 'limit' | 'directory'
-}
+export type DropZoneRejection = FileRejection
 
 export interface DropZoneFileState {
   status: 'uploading' | 'complete' | 'failed'
@@ -57,14 +54,10 @@ const input = useTemplateRef<HTMLInputElement>('input')
 const list = useTemplateRef<HTMLDivElement>('list')
 const depth = ref(0)
 const rejectionText = ref('')
-const rules = computed(() => props.accept?.toLowerCase().split(',').map(rule => rule.trim()).filter(Boolean) ?? [])
-const sizeLimit = computed(() => Number.isFinite(props.maxSize) ? Math.max(0, props.maxSize!) : Infinity)
-const countLimit = computed(() => Number.isFinite(props.maxFiles) ? Math.max(0, Math.floor(props.maxFiles!)) : Infinity)
 const numberFormat = computed(() => new Intl.NumberFormat(props.locale, { maximumFractionDigits: 1 }))
 const labelId = `${uid}-label`
 const descriptionId = computed(() => props.description ? `${uid}-description` : undefined)
 
-const key = (file: File) => JSON.stringify([file.name, file.size, file.lastModified, file.type])
 const percent = (state: DropZoneFileState) => state.status === 'complete' ? 100 : Math.min(100, Math.max(0, Number.isFinite(state.progress) ? state.progress! : 0))
 const fileSize = (file: File) => file.size < 1000 ? `${numberFormat.value.format(file.size)} B`
   : file.size < 1_000_000 ? `${numberFormat.value.format(file.size / 1000)} kB` : `${numberFormat.value.format(file.size / 1_000_000)} MB`
@@ -74,16 +67,6 @@ function status(state: DropZoneFileState) {
   return props.formatFileState?.(state) ?? state.message ?? ({
     uploading: `Uploading ${Math.round(percent(state))}%`, complete: 'Complete', failed: 'Upload failed',
   })[state.status]
-}
-
-function acceptedType(file: File) {
-  const name = file.name.toLowerCase()
-  const type = file.type.toLowerCase()
-  return !rules.value.length || rules.value.some(rule => {
-    if (rule.startsWith('.')) return name.endsWith(rule)
-    if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1))
-    return type === rule
-  })
 }
 
 function syncInput(next: readonly File[]) {
@@ -109,24 +92,13 @@ function browse() {
   if (!props.disabled) input.value?.click()
 }
 
-function receive(incoming: readonly File[], rejected: DropZoneRejection[] = []) {
+function receive(incoming: readonly File[], invalid: DropZoneRejection[] = []) {
   if (props.disabled) return
-  const current = props.multiple ? [...files.value] : []
-  const existing = new Set(current.map(key))
-  const added: File[] = []
-  const limit = props.multiple ? countLimit.value : Math.min(countLimit.value, 1)
-  for (const file of incoming) {
-    const id = key(file)
-    if (existing.has(id)) continue
-    const reason = !acceptedType(file) ? 'type' : file.size > sizeLimit.value ? 'size' : current.length >= limit ? 'limit' : undefined
-    if (reason) {
-      rejected.push({ file, name: file.name, reason })
-      continue
-    }
-    existing.add(id)
-    current.push(file)
-    added.push(file)
-  }
+  const limit = props.multiple ? props.maxFiles : Number.isFinite(props.maxFiles) ? Math.min(props.maxFiles!, 1) : 1
+  const { files: current, added, rejected: disallowed } = addAcceptedFiles(incoming, props.multiple ? files.value : [], {
+    accept: props.accept, maxFiles: limit, maxSize: props.maxSize,
+  })
+  const rejected = [...invalid, ...disallowed]
   if (added.length) {
     files.value = current
     syncInput(current)
@@ -171,20 +143,8 @@ function dropped(event: DragEvent) {
   event.preventDefault()
   depth.value = 0
   if (props.disabled || !event.dataTransfer) return
-  const { items, files: incoming } = event.dataTransfer
-  const rejected: DropZoneRejection[] = []
-  const incomingFiles: File[] = []
-  for (const item of Array.from(items)) {
-    if (item.kind !== 'file') continue
-    const entry = item.webkitGetAsEntry?.()
-    if (entry?.isDirectory) {
-      rejected.push({ file: null, name: entry.name, reason: 'directory' })
-    } else {
-      const file = item.getAsFile()
-      if (file) incomingFiles.push(file)
-    }
-  }
-  receive(items.length ? incomingFiles : Array.from(incoming), rejected)
+  const { files, rejected } = filesFromTransfer(event.dataTransfer)
+  receive(files, rejected)
 }
 
 function retry(file: File, event: MouseEvent) {

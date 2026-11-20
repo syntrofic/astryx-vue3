@@ -1248,5 +1248,23 @@
     "status": "implementation",
     "review": "/?component=WP.chat-tool",
     "reviewNumber": "192"
+  },
+  "WP.prompt-input": {
+    "component": "SPromptInput",
+    "status": "implementation",
+    "review": "/?component=WP.prompt-input",
+    "reviewNumber": "193"
+  },
+  "WP.prompt-suggestion": {
+    "component": "SPromptSuggestion",
+    "status": "implementation",
+    "review": "/?component=WP.prompt-suggestion",
+    "reviewNumber": "194"
+  },
+  "WP.text-shimmer": {
+    "component": "STextShimmer",
+    "status": "implementation",
+    "review": "/?component=WP.text-shimmer",
+    "reviewNumber": "195"
   }
 }
