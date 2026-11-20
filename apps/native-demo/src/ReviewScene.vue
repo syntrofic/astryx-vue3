@@ -12,6 +12,7 @@ import CollectionReview from './CollectionReview.vue'
 import SliderReview from './SliderReview.vue'
 import OverlayReview from './OverlayReview.vue'
 import ToastReview from './ToastReview.vue'
+import BottomSheetReview from './BottomSheetReview.vue'
 
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
@@ -166,6 +167,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
           </StackLayout>
           <SliderReview v-else-if="id === 'N.slider'" />
           <OverlayReview v-else-if="id === 'N.dialog'" :id="id" />
+          <BottomSheetReview v-else-if="id === 'N.bottom-sheet'" />
           <CollectionReview v-else-if="collection" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>

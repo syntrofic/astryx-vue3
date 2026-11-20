@@ -1,4 +1,4 @@
-import { isAndroid, isIOS, type View } from '@nativescript/core'
+import { Application, View, isAndroid, isIOS } from '@nativescript/core'
 import { $showModal, defineComponent, nextTick, onBeforeUnmount, onMounted, watch, type Ref, type VNode } from 'nativescript-vue'
 import { provideNativeUIContext, useNativeUI } from './context'
 import { provideNativeToast, useOptionalNativeToast } from './toast'
@@ -25,6 +25,12 @@ type AndroidWindow = {
 const platform = globalThis as typeof globalThis & {
   android?: { graphics: { drawable: { ColorDrawable: new (color: number) => unknown } } }
   UIModalPresentationStyle?: { OverFullScreen: number }
+}
+
+export function topNativeOverlay(): View | undefined {
+  const root = Application.getRootView()
+  if (!(root instanceof View)) return
+  return root._getRootModalViews().slice().reverse().find((view): view is View => view instanceof View && view.isLoaded)
 }
 
 function configureWindow(view: View) {
@@ -98,6 +104,7 @@ export function useNativeModal(
       }, 0)
     }
     void $showModal(component, {
+      target: topNativeOverlay(),
       fullscreen: true,
       animated: false,
       cancelable: false,

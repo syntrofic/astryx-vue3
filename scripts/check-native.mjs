@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { basename, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import ts from 'typescript'
 
@@ -148,11 +148,24 @@ async function checkToastQueue() {
   assert.equal(timers.size, 0)
 }
 
+async function checkSheetState() {
+  const { sheetDetents, sheetIndex, sheetHeights } = await nativeStateModule('sheet-state.ts')
+  assert.deepEqual(sheetDetents(), ['auto'])
+  assert.deepEqual(sheetDetents([0, -0.5, 'peek', 0.48, 0.86, 1]), ['peek', 0.48, 0.86])
+  assert.equal(sheetIndex(5, 3), 2)
+  assert.equal(sheetIndex(-1, 3), 0)
+  assert.deepEqual(sheetHeights(['peek', 0.5, 0.86], 600, 105, 500), [105, 300, 516])
+  assert.deepEqual(sheetHeights(['auto'], 600, 105, 200), [305])
+  assert.deepEqual(sheetHeights(['auto'], 235, 155, 300), [235])
+  assert.deepEqual(sheetHeights(['peek', 0.5, 0.86], 220, 220, 500), [218, 219, 220])
+}
+
 try {
   await checkFormState()
   await checkCollectionState()
   await checkSliderState()
   await checkToastQueue()
+  await checkSheetState()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),
@@ -173,6 +186,10 @@ try {
   assert.match(javascript, /from "nativescript-vue"/)
   assert.match(javascript, /from "@nativescript\/core"/)
   assert.doesNotMatch(javascript, /from "(?:vue|@vue\/runtime-dom)"/)
+  assert.match(javascript, /from "@nativescript-community\/ui-bottomsheet"/)
+  const nativeSheet = join(dirname(dirname(await realpath(modules))), '@nativescript-community/ui-bottomsheet')
+  assert.match(await readFile(join(nativeSheet, 'platforms/android/include.gradle'), 'utf8'), /com.google.android.material:material/)
+  assert.match(await readFile(join(nativeSheet, 'index.ios.js'), 'utf8'), /UISheetPresentationControllerDetent/)
   assert.match(await readFile(join(modules, packedManifest.exports['./radio'].import), 'utf8'), / as default/)
   assert.match(await readFile(join(modules, packedManifest.exports['./radio'].types), 'utf8'), /SNativeRadio\.vue/)
   const themeModule = pathToFileURL(join(modules, packedManifest.exports['./theme'].import))
@@ -195,7 +212,9 @@ try {
     const output = join(consumer, 'dist', platform)
     const bundle = await readFile(join(output, 'bundle.js'), 'utf8')
     for (const [id] of reviewed) assert(bundle.includes(id), `Missing ${id} in ${platform} demo`)
-    vendor.push(await readFile(join(output, 'vendor.js')))
+    const platformCode = await readFile(join(output, 'vendor.js'))
+    assert.match(platformCode.toString('utf8'), platform === 'ios' ? /customDetentWithIdentifierResolver/ : /BottomSheetDialogFragment/)
+    vendor.push(platformCode)
   }
   assert.notDeepEqual(vendor[0], vendor[1], 'NativeScript emitted identical platform bundles')
   console.log(`Packed Native components and bundled ${reviewed.length} scenes for iOS and Android.`)

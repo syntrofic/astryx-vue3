@@ -817,5 +817,13 @@
     "reviewNumber": "123",
     "componentSource": "packages/native/src/components/SNativeToast.vue",
     "verification": "native-bundle"
+  },
+  "N.bottom-sheet": {
+    "component": "SNativeBottomSheet",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "124",
+    "componentSource": "packages/native/src/components/SNativeBottomSheet.vue",
+    "verification": "native-bundle"
   }
 }
