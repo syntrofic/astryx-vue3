@@ -1098,5 +1098,29 @@
     "status": "implementation",
     "review": "/?component=WP.kanban",
     "reviewNumber": "167"
+  },
+  "WP.item-card": {
+    "component": "SItemCard",
+    "status": "implementation",
+    "review": "/?component=WP.item-card",
+    "reviewNumber": "168"
+  },
+  "WP.item-card-group": {
+    "component": "SItemCardGroup",
+    "status": "implementation",
+    "review": "/?component=WP.item-card-group",
+    "reviewNumber": "169"
+  },
+  "WP.kpi": {
+    "component": "SKpi",
+    "status": "implementation",
+    "review": "/?component=WP.kpi",
+    "reviewNumber": "170"
+  },
+  "WP.kpi-group": {
+    "component": "SKpiGroup",
+    "status": "implementation",
+    "review": "/?component=WP.kpi-group",
+    "reviewNumber": "171"
   }
 }
