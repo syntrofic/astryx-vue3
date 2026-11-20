@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict'
+import { access, readFile } from 'node:fs/promises'
+
+const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'))
+const catalog = await readJson('../catalog/parity.json')
+const implementation = await readJson('../catalog/implementation.json')
+const counts = { web: 73, 'web-pro': 65, native: 39, 'native-pro': 53 }
+for (const [track, count] of Object.entries(counts)) {
+  assert.equal(catalog.components.filter(entry => entry.track === track).length, count, track)
+}
+assert.equal(catalog.packageExports.length, 18)
+assert.equal(catalog.platform.filter(entry => entry.id.startsWith('T-')).length, 7)
+assert.equal(catalog.agentUI.length, 57)
+assert.equal(catalog.legacyBlocks.length, 34)
+
+const entries = [
+  ...catalog.components, ...catalog.packageExports, ...catalog.platform, ...catalog.agentUI, ...catalog.legacyBlocks,
+]
+const ids = new Set(entries.map(entry => entry.id))
+assert.equal(ids.size, entries.length, 'Duplicate catalog IDs')
+for (const [id, entry] of Object.entries(implementation)) {
+  assert(ids.has(id), `Unknown coverage ID ${id}`)
+  assert(entry.component, `Missing component reference for ${id}`)
+  await access(new URL(`../src/components/${entry.component}.vue`, import.meta.url))
+}
+console.log(`${ids.size} tracked items, ${Object.keys(implementation).length} with implementation evidence`)

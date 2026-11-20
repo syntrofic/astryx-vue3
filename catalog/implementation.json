@@ -1,0 +1,12 @@
+{
+  "W.button": { "component": "SButton", "status": "implementation", "review": "/#projects" },
+  "W.checkbox": { "component": "SCheckbox", "status": "implementation", "review": "/#projects" },
+  "W.input": { "component": "SInput", "status": "implementation", "review": "/#projects" },
+  "W.text-field": { "component": "SInput", "status": "implementation", "review": "/#projects", "remaining": "独立 Label、Description 和 FieldError 部件，中文 IME 和原生表单验收。" },
+  "W.switch": { "component": "SSwitch", "status": "implementation", "review": "/#projects" },
+  "W.card": { "component": "SCard", "status": "implementation" },
+  "W.badge": { "component": "SBadge", "status": "implementation" },
+  "W.select": { "component": "SSelect", "status": "implementation", "review": "/#projects", "remaining": "独立多选预览、原生表单提交和重置、异步及复杂组合验收。" },
+  "W.modal": { "component": "SDialog", "status": "implementation", "review": "/#projects", "remaining": "嵌套、外部关闭策略、多浏览器和 SSR 水合验收。" },
+  "W.table": { "component": "STable", "status": "implementation", "review": "/#projects", "remaining": "虚拟化、内嵌编辑和异步翻页验收。" }
+}
