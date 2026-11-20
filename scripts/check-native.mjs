@@ -84,6 +84,32 @@ async function checkWheelState() {
   assert.equal(settlement.take(), false)
 }
 
+async function checkDateProState() {
+  const dateLibrary = import.meta.resolve('@internationalized/date')
+  const { CalendarDate, parseDateTime } = await import(dateLibrary)
+  const calendarState = await nativeStateURL('calendar-state.ts', { '@internationalized/date': dateLibrary })
+  const { nativeCalendarRows, nativeCalendarWeekday, nativeCalendarCanPage, readNativeDateDraft } = await import(calendarState)
+  const leap = new CalendarDate(2024, 2, 29)
+  const weeks = nativeCalendarRows(leap, 1)
+  assert.equal(weeks.length, 6)
+  assert.equal(weeks[0][0].toString(), '2024-01-29')
+  assert.equal(nativeCalendarWeekday(leap), 4)
+  assert.equal(nativeCalendarCanPage(leap, 1, { maxDate: leap }), false)
+  assert.equal(readNativeDateDraft({ year: '2024', month: '02', day: '30' }, leap.calendar, leap.era), undefined)
+  assert.equal(readNativeDateDraft({ year: '2024', month: '02', day: '29' }, leap.calendar, leap.era).toString(), '2024-02-29')
+  const { nativeAgendaEventsForDay, nativeAgendaLanes, editNativeAgendaEvent } = await nativeStateModule('agenda-state.ts', { './calendar-state': calendarState })
+  const events = [
+    { id: 'overnight', title: 'Overnight', start: parseDateTime('2024-02-28T22:00'), end: parseDateTime('2024-02-29T09:15') },
+    { id: 'review', title: 'Review', start: parseDateTime('2024-02-29T09:00'), end: parseDateTime('2024-02-29T10:00') },
+    { id: 'delivery', title: 'Delivery', start: parseDateTime('2024-02-29T10:00'), end: parseDateTime('2024-02-29T11:00') },
+  ]
+  const items = nativeAgendaEventsForDay(events, leap)
+  assert.deepEqual(items.map(item => [item.event.id, item.minute, item.duration]), [['overnight', 0, 555], ['review', 540, 60], ['delivery', 600, 60]])
+  assert.deepEqual(nativeAgendaLanes(items).map(item => [item.lane, item.lanes]), [[0, 2], [1, 2], [0, 1]])
+  assert.equal(editNativeAgendaEvent(events[1], { kind: 'move', minutes: 22, days: 1 }).start.toString(), '2024-03-01T09:15:00')
+  assert.equal(editNativeAgendaEvent(events[1], { kind: 'end', minutes: -60 }), undefined)
+}
+
 async function checkActionState() {
   const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
   assert.equal(holdRatio(100, 650, 1100), .5)
@@ -272,6 +298,7 @@ try {
   await checkFormState()
   await checkInputProState()
   await checkWheelState()
+  await checkDateProState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()
