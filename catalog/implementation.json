@@ -412,5 +412,71 @@
     "status": "implementation",
     "review": "/?component=W.export.date-input-group",
     "reviewNumber": "068"
+  },
+  "W.drawer": {
+    "component": "SDrawer",
+    "status": "implementation",
+    "review": "/?component=W.drawer",
+    "reviewNumber": "069"
+  },
+  "W.sheet": {
+    "component": "SSheet",
+    "status": "implementation",
+    "review": "/?component=W.sheet",
+    "reviewNumber": "070"
+  },
+  "W.toast": {
+    "component": "SToast",
+    "status": "implementation",
+    "review": "/?component=W.toast",
+    "reviewNumber": "071"
+  },
+  "W.slider": {
+    "component": "SSlider",
+    "status": "implementation",
+    "review": "/?component=W.slider",
+    "reviewNumber": "072"
+  },
+  "W.meter": {
+    "component": "SMeter",
+    "status": "implementation",
+    "review": "/?component=W.meter",
+    "reviewNumber": "073"
+  },
+  "W.progress-bar": {
+    "component": "SProgressBar",
+    "status": "implementation",
+    "review": "/?component=W.progress-bar",
+    "reviewNumber": "074"
+  },
+  "W.progress-circle": {
+    "component": "SProgressCircle",
+    "status": "implementation",
+    "review": "/?component=W.progress-circle",
+    "reviewNumber": "075"
+  },
+  "W.avatar-group": {
+    "component": "SAvatarGroup",
+    "status": "implementation",
+    "review": "/?component=W.avatar-group",
+    "reviewNumber": "076"
+  },
+  "W.kbd": {
+    "component": "SKbd",
+    "status": "implementation",
+    "review": "/?component=W.kbd",
+    "reviewNumber": "077"
+  },
+  "W.typography": {
+    "component": "STypography",
+    "status": "implementation",
+    "review": "/?component=W.typography",
+    "reviewNumber": "078"
+  },
+  "W.scroll-shadow": {
+    "component": "SScrollShadow",
+    "status": "implementation",
+    "review": "/?component=W.scroll-shadow",
+    "reviewNumber": "079"
   }
 }

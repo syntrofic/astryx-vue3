@@ -14,6 +14,22 @@ export const dateInputItems = [
 
 export const dateInputExamples = new Set<string>(dateInputItems.map(([id]) => id))
 
+const overlayFeedbackItems = [
+  ['W.drawer', '抽屉', 'SDrawer'],
+  ['W.sheet', '滑出面板', 'SSheet'],
+  ['W.toast', '轻提示', 'SToast'],
+  ['W.slider', '滑块', 'SSlider'],
+  ['W.meter', '度量条', 'SMeter'],
+  ['W.progress-bar', '线性进度', 'SProgressBar'],
+  ['W.progress-circle', '环形进度', 'SProgressCircle'],
+  ['W.avatar-group', '头像组', 'SAvatarGroup'],
+  ['W.kbd', '快捷键', 'SKbd'],
+  ['W.typography', '排版', 'STypography'],
+  ['W.scroll-shadow', '滚动边缘提示', 'SScrollShadow'],
+] as const
+
+export const overlayFeedbackExamples = new Set<string>(overlayFeedbackItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -73,6 +89,7 @@ export const reviewItems = [
   ['W.export.tag', '可交互标签', 'STag'],
   ['W.tag-group', '标签组', 'STagGroup'],
   ...dateInputItems,
+  ...overlayFeedbackItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]
