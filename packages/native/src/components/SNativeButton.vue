@@ -8,7 +8,7 @@ import SNativePressableFeedback from './SNativePressableFeedback.vue'
 import SNativeSpinner from './SNativeSpinner.vue'
 
 const props = withDefaults(defineProps<NativeButtonOptions>(), { variant: 'primary', size: 'md', loadingLabel: 'Loading' })
-const emit = defineEmits<{ tap: [] }>()
+const emit = defineEmits<{ tap: []; 'accessibility-focus-change': [focused: boolean] }>()
 const { theme, direction, fontFamily, reducedMotion } = useNativeUI()
 const runMotion = useNativeMotion()
 const pressable = useTemplateRef<InstanceType<typeof SNativePressableFeedback>>('pressable')
@@ -64,6 +64,7 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
     :minHeight="sizeStyle.height"
     :horizontalAlignment="fullWidth ? 'stretch' : direction === 'rtl' ? 'right' : 'left'"
     @tap="emit('tap')"
+    @accessibility-focus-change="emit('accessibility-focus-change', $event)"
   >
     <GridLayout horizontalAlignment="center" verticalAlignment="middle">
       <GridLayout ref="labelView" columns="auto,auto,auto" :translateX="initialTranslate" verticalAlignment="middle">

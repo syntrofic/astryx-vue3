@@ -19,6 +19,10 @@ interface NativeUI {
 
 const nativeUI: InjectionKey<NativeUI> = Symbol('Syntrofic Native UI')
 
+export function provideNativeUIContext(ui: NativeUI) {
+  provide(nativeUI, ui)
+}
+
 const platform = globalThis as typeof globalThis & {
   UIAccessibilityIsReduceMotionEnabled?: () => boolean
   android?: { animation: { ValueAnimator: { areAnimatorsEnabled: () => boolean } } }
@@ -56,7 +60,7 @@ export function provideNativeUI(options: NativeProviderOptions) {
       ? options.motion === 'reduced' : parent?.reducedMotion.value ?? reduced.value),
     fontFamily: computed(() => options.fontFamily ?? parent?.fontFamily.value),
   }
-  provide(nativeUI, ui)
+  provideNativeUIContext(ui)
   onMounted(() => {
     refresh()
     Application.on('systemAppearanceChanged', refresh)

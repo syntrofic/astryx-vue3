@@ -801,5 +801,21 @@
     "reviewNumber": "121",
     "componentSource": "packages/native/src/components/SNativeSlider.vue",
     "verification": "native-bundle"
+  },
+  "N.dialog": {
+    "component": "SNativeDialog",
+    "status": "implementation",
+    "review": "apps/native-demo/src/OverlayReview.vue",
+    "reviewNumber": "122",
+    "componentSource": "packages/native/src/components/SNativeDialog.vue",
+    "verification": "native-bundle"
+  },
+  "N.toast": {
+    "component": "SNativeToast",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "123",
+    "componentSource": "packages/native/src/components/SNativeToast.vue",
+    "verification": "native-bundle"
   }
 }

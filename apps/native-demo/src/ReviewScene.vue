@@ -10,6 +10,8 @@ import { collectionReviews, reviews, type ReviewID } from './review-items'
 import FormReview from './FormReview.vue'
 import CollectionReview from './CollectionReview.vue'
 import SliderReview from './SliderReview.vue'
+import OverlayReview from './OverlayReview.vue'
+import ToastReview from './ToastReview.vue'
 
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
@@ -51,7 +53,8 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
   <Page>
     <ActionBar :title="title" />
     <SNativeProvider :appearance="appearance" :motion="reduced ? 'reduced' : 'system'">
-      <component :is="id === 'N.scroll-shadow' ? 'ContentView' : 'ScrollView'">
+      <ToastReview v-if="id === 'N.toast'" />
+      <component v-else :is="id === 'N.scroll-shadow' ? 'ContentView' : 'ScrollView'">
         <StackLayout padding="16">
           <StackLayout orientation="horizontal" marginBottom="12">
             <SNativeButton label="浅色" size="sm" variant="ghost" :pressed="appearance === 'light'" @tap="appearance = 'light'" />
@@ -162,6 +165,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
             </SNativeAlert>
           </StackLayout>
           <SliderReview v-else-if="id === 'N.slider'" />
+          <OverlayReview v-else-if="id === 'N.dialog'" :id="id" />
           <CollectionReview v-else-if="collection" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>

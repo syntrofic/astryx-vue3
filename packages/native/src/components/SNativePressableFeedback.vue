@@ -25,7 +25,11 @@ const props = withDefaults(defineProps<{
   paddingInline?: number
 }>(), { role: AccessibilityRole.Button, minHeight: 44, minWidth: 44, paddingInline: 14 })
 
-const emit = defineEmits<{ tap: []; 'pressed-change': [pressed: boolean] }>()
+const emit = defineEmits<{
+  tap: []
+  'pressed-change': [pressed: boolean]
+  'accessibility-focus-change': [focused: boolean]
+}>()
 const { theme } = useNativeUI()
 const runMotion = useNativeMotion()
 const visual = useTemplateRef<{ nativeView: GridLayout }>('visual')
@@ -99,6 +103,7 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       androidDynamicElevationOffset="0"
       @touch="touch"
       @tap="tap"
+      @accessibilityFocusChanged="emit('accessibility-focus-change', $event.value === true)"
     />
   </GridLayout>
 </template>

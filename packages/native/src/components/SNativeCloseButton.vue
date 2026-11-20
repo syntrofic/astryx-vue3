@@ -4,7 +4,7 @@ import { useNativeUI } from '../context'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
 
 withDefaults(defineProps<{ label?: string; disabled?: boolean }>(), { label: 'Close' })
-const emit = defineEmits<{ tap: [] }>()
+const emit = defineEmits<{ tap: []; 'accessibility-focus-change': [focused: boolean] }>()
 const { theme } = useNativeUI()
 const control = useTemplateRef<InstanceType<typeof SNativePressableFeedback>>('control')
 defineExpose({ focus: () => control.value?.focus() ?? false })
@@ -19,6 +19,7 @@ defineExpose({ focus: () => control.value?.focus() ?? false })
     :paddingInline="5"
     horizontalAlignment="left"
     @tap="emit('tap')"
+    @accessibility-focus-change="emit('accessibility-focus-change', $event)"
   >
     <Label text="×" fontSize="24" :color="theme.colors.text" textAlignment="center" verticalAlignment="middle" />
   </SNativePressableFeedback>
