@@ -1370,5 +1370,29 @@
     "review": "apps/native-demo/src/InputProReview.vue",
     "reviewNumber": "208",
     "verification": "native-bundle"
+  },
+  "NP.radio-button-group": {
+    "component": "SNativeRadioButtonGroup",
+    "componentSource": "packages/native/src/components/SNativeRadioButtonGroup.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/PickerProReview.vue",
+    "reviewNumber": "209",
+    "verification": "native-bundle"
+  },
+  "NP.wheel-picker": {
+    "component": "SNativeWheelPicker",
+    "componentSource": "packages/native/src/components/SNativeWheelPicker.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/PickerProReview.vue",
+    "reviewNumber": "210",
+    "verification": "native-bundle"
+  },
+  "NP.wheel-picker-group": {
+    "component": "SNativeWheelPickerGroup",
+    "componentSource": "packages/native/src/components/SNativeWheelPickerGroup.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/PickerProReview.vue",
+    "reviewNumber": "211",
+    "verification": "native-bundle"
   }
 }
