@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { useNativeUI } from '../context'
+import type { NativeSurfaceMaterial } from '../theme'
 import SNativeSurface from './SNativeSurface.vue'
 import SNativeText from './SNativeText.vue'
 
-defineProps<{ title?: string; description?: string; tone?: 'base' | 'muted' | 'sage' | 'blue'; padding?: number }>()
+defineProps<{ title?: string; description?: string; tone?: 'base' | 'muted' | 'sage' | 'blue'; padding?: number; material?: NativeSurfaceMaterial }>()
 const { theme } = useNativeUI()
 </script>
 
 <template>
-  <SNativeSurface :tone="tone" :padding="padding" :radius="theme.geometry.radiusLg">
+  <SNativeSurface :tone="tone" :padding="padding" :radius="theme.geometry.radiusLg" :material="material">
+    <template v-if="$slots.background" #background="state"><slot name="background" v-bind="state" /></template>
     <StackLayout v-if="$slots.media" :marginBottom="theme.geometry.space3">
       <slot name="media" />
     </StackLayout>

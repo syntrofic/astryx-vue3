@@ -9,7 +9,9 @@
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
     "./theme": { "types": "./dist/theme.d.ts", "import": "./dist/theme.js", "default": "./dist/theme.js" },
     "./radio": { "types": "./dist/radio.d.ts", "import": "./dist/radio.js", "default": "./dist/radio.js" },
-    "./sub-menu": { "types": "./dist/sub-menu.d.ts", "import": "./dist/sub-menu.js", "default": "./dist/sub-menu.js" }
+    "./sub-menu": { "types": "./dist/sub-menu.d.ts", "import": "./dist/sub-menu.js", "default": "./dist/sub-menu.js" },
+    "./glass-view": { "types": "./dist/glass-view.d.ts", "import": "./dist/glass-view.js", "default": "./dist/glass-view.js" },
+    "./theme-background": { "types": "./dist/theme-background.d.ts", "import": "./dist/theme-background.js", "default": "./dist/theme-background.js" }
   },
   "scripts": {
     "typecheck": "vue-tsc --noEmit",

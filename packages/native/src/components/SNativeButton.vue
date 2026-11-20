@@ -66,6 +66,7 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
     @tap="emit('tap')"
     @accessibility-focus-change="emit('accessibility-focus-change', $event)"
   >
+    <template v-if="$slots.background" #background="state"><slot name="background" v-bind="state" /></template>
     <GridLayout horizontalAlignment="center" verticalAlignment="middle">
       <GridLayout ref="labelView" columns="auto,auto,auto" :translateX="initialTranslate" verticalAlignment="middle">
         <ContentView v-if="$slots.start" :col="direction === 'rtl' ? 2 : 0" margin="0 4">

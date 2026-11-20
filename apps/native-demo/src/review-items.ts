@@ -44,6 +44,8 @@ export const reviews = [
   { id: 'N.menu', number: '126', label: '菜单' },
   { id: 'N.select', number: '127', label: '选择器' },
   { id: 'N.export.sub-menu', number: '128', label: '子菜单入口' },
+  { id: 'N.export.glass-view', number: '129', label: '玻璃层' },
+  { id: 'N.export.theme-background', number: '130', label: '主题背景' },
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

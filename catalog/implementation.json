@@ -858,5 +858,41 @@
     "componentSource": "packages/native/src/components/SNativeSubMenu.vue",
     "verification": "native-bundle",
     "moduleSource": "packages/native/src/sub-menu.ts"
+  },
+  "N.export.glass-view": {
+    "component": "SNativeGlassView",
+    "status": "implementation",
+    "review": "apps/native-demo/src/MaterialReview.vue",
+    "reviewNumber": "129",
+    "componentSource": "packages/native/src/components/SNativeGlassView.vue",
+    "verification": "native-bundle",
+    "moduleSource": "packages/native/src/glass-view.ts"
+  },
+  "N.export.theme-background": {
+    "component": "SNativeThemeBackground",
+    "status": "implementation",
+    "review": "apps/native-demo/src/MaterialReview.vue",
+    "reviewNumber": "130",
+    "componentSource": "packages/native/src/components/SNativeThemeBackground.vue",
+    "verification": "native-bundle",
+    "moduleSource": "packages/native/src/theme-background.ts"
+  },
+  "WP.number-value": {
+    "component": "SNumberValue",
+    "status": "implementation",
+    "review": "/?component=WP.number-value",
+    "reviewNumber": "131"
+  },
+  "WP.trend-chip": {
+    "component": "STrendChip",
+    "status": "implementation",
+    "review": "/?component=WP.trend-chip",
+    "reviewNumber": "132"
+  },
+  "WP.pressable-feedback": {
+    "component": "SPressableFeedback",
+    "status": "implementation",
+    "review": "/?component=WP.pressable-feedback",
+    "reviewNumber": "133"
   }
 }

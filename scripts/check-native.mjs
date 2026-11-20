@@ -182,6 +182,23 @@ async function checkAnchoredOverlays() {
   assert.equal(adjacentMenuItem([items[1]], undefined, 'first'), undefined)
 }
 
+async function checkMaterials() {
+  const { glassEffect, surfaceColor } = await nativeStateModule('material-state.ts')
+  const modern = { liquid: true, blur: true, opaque: false }
+  const older = { liquid: false, blur: true, opaque: false }
+  const solid = { liquid: false, blur: false, opaque: false }
+  assert.equal(glassEffect('clear', true, false, modern), 'clear')
+  assert.equal(glassEffect('regular', true, false, older), 'solid')
+  assert.equal(glassEffect('blur', true, false, older), 'blur')
+  assert.equal(glassEffect('blur', true, false, solid), 'solid')
+  assert.equal(glassEffect('regular', true, false, { ...modern, opaque: true }), 'solid')
+  assert.equal(glassEffect('regular', false, false, modern), 'solid')
+  assert.equal(glassEffect('regular', true, true, modern), 'solid')
+  assert.equal(surfaceColor({ surface: '#eee', surfaceSage: '#ada', canvas: '#121' }, 'sage'), '#ada')
+  assert.equal(surfaceColor({ canvas: '#121' }, 'canvas'), '#121')
+  assert.equal(surfaceColor({}, 'plain'), 'transparent')
+}
+
 try {
   await checkFormState()
   await checkCollectionState()
@@ -189,6 +206,7 @@ try {
   await checkToastQueue()
   await checkSheetState()
   await checkAnchoredOverlays()
+  await checkMaterials()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),
@@ -219,6 +237,10 @@ try {
   assert.match(await readFile(join(modules, packedManifest.exports['./radio'].types), 'utf8'), /SNativeRadio\.vue/)
   assert.match(await readFile(join(modules, packedManifest.exports['./sub-menu'].import), 'utf8'), / as default/)
   assert.match(await readFile(join(modules, packedManifest.exports['./sub-menu'].types), 'utf8'), /SNativeSubMenu\.vue/)
+  for (const [subpath, component] of [['./glass-view', 'SNativeGlassView'], ['./theme-background', 'SNativeThemeBackground']]) {
+    assert.match(await readFile(join(modules, packedManifest.exports[subpath].import), 'utf8'), / as default/)
+    assert.match(await readFile(join(modules, packedManifest.exports[subpath].types), 'utf8'), new RegExp(component + '\\.vue'))
+  }
   const themeModule = pathToFileURL(join(modules, packedManifest.exports['./theme'].import))
   const { createNativeTheme } = await import(themeModule)
   const light = createNativeTheme()
@@ -241,6 +263,7 @@ try {
     for (const [id] of reviewed) assert(bundle.includes(id), `Missing ${id} in ${platform} demo`)
     const platformCode = await readFile(join(output, 'vendor.js'))
     assert.match(platformCode.toString('utf8'), platform === 'ios' ? /customDetentWithIdentifierResolver/ : /BottomSheetDialogFragment/)
+    assert.match(bundle + platformCode.toString('utf8'), /UIAccessibilityReduceTransparencyStatusDidChangeNotification/)
     vendor.push(platformCode)
   }
   assert.notDeepEqual(vendor[0], vendor[1], 'NativeScript emitted identical platform bundles')

@@ -3,6 +3,7 @@ import { dark, geometry, light, motion } from './theme-values'
 export type NativeAppearance = 'light' | 'dark'
 export type NativeDirection = 'ltr' | 'rtl'
 export type NativeMotion = 'system' | 'full' | 'reduced'
+export type NativeSurfaceMaterial = 'solid' | 'glass'
 export type NativePalette = { readonly [Key in keyof typeof light]: string }
 
 export interface NativeTheme {

@@ -53,6 +53,7 @@ function guardActivation(event: MouseEvent) {
     :disabled="disabled || group?.disabled"
     :aria-disabled="loading || undefined"
     :aria-busy="loading || undefined"
+    :data-loading="loading || undefined"
     @click.capture="guardActivation"
   >
     <span class="sy-button__inner">

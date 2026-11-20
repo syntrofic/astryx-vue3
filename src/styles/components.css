@@ -91,9 +91,9 @@
     pointer-events: none;
   }
   .sy-button__start + .sy-button__spinner-slot { inset-inline-start: 0; }
-  .sy-button[aria-busy='true'] .sy-button__spinner-slot { transform: translateX(0) scale(1); }
-  .sy-button[aria-busy='true'] :where(.sy-button__start, .sy-button__end) { transform: scale(0); }
-  .sy-button[aria-busy='true'] .sy-button__inner:not(:has(.sy-button__start)) .sy-button__label {
+  .sy-button[data-loading] .sy-button__spinner-slot { transform: translateX(0) scale(1); }
+  .sy-button[data-loading] :where(.sy-button__start, .sy-button__end) { transform: scale(0); }
+  .sy-button[data-loading] .sy-button__inner:not(:has(.sy-button__start)) .sy-button__label {
     transform: translateX(var(--sy-button-shift));
   }
 
@@ -311,7 +311,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sy-button__spinner[data-spinning] { animation: none; }
-    .sy-button[aria-busy='true'] .sy-button__inner:not(:has(.sy-button__start)) .sy-button__label { transform: none; }
+    .sy-button[data-loading] .sy-button__inner:not(:has(.sy-button__start)) .sy-button__label { transform: none; }
     .sy-button__inner:not(:has(.sy-button__start)) .sy-button__spinner-slot { inset-inline-start: -.95em; }
     .sy-dialog .sy-dialog__panel, .sy-dialog[data-visible] .sy-dialog__panel {
       clip-path: none;

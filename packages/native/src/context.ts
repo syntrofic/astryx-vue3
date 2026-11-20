@@ -1,6 +1,6 @@
 import { Application, Device, isAndroid, isIOS } from '@nativescript/core'
 import { computed, inject, onBeforeUnmount, onMounted, provide, shallowRef, type ComputedRef, type InjectionKey } from 'nativescript-vue'
-import { createNativeTheme, type NativeAppearance, type NativeDirection, type NativeMotion, type NativePalette, type NativeTheme } from './theme'
+import { createNativeTheme, type NativeAppearance, type NativeDirection, type NativeMotion, type NativePalette, type NativeSurfaceMaterial, type NativeTheme } from './theme'
 
 export interface NativeProviderOptions {
   appearance?: NativeAppearance | 'system'
@@ -8,6 +8,7 @@ export interface NativeProviderOptions {
   direction?: NativeDirection
   colors?: Partial<NativePalette>
   fontFamily?: string
+  material?: NativeSurfaceMaterial
 }
 
 interface NativeUI {
@@ -15,6 +16,7 @@ interface NativeUI {
   reducedMotion: ComputedRef<boolean>
   direction: ComputedRef<NativeDirection>
   fontFamily: ComputedRef<string | undefined>
+  material: ComputedRef<NativeSurfaceMaterial>
 }
 
 const nativeUI: InjectionKey<NativeUI> = Symbol('Syntrofic Native UI')
@@ -59,6 +61,7 @@ export function provideNativeUI(options: NativeProviderOptions) {
     reducedMotion: computed(() => options.motion === 'system' ? reduced.value : options.motion
       ? options.motion === 'reduced' : parent?.reducedMotion.value ?? reduced.value),
     fontFamily: computed(() => options.fontFamily ?? parent?.fontFamily.value),
+    material: computed(() => options.material ?? parent?.material.value ?? 'solid'),
   }
   provideNativeUIContext(ui)
   onMounted(() => {
@@ -80,6 +83,7 @@ const fallback: NativeUI = {
   reducedMotion: computed(systemReducesMotion),
   direction: computed(() => Application.primaryWindow?.layoutDirection() === 'rtl' ? 'rtl' : 'ltr'),
   fontFamily: computed(() => undefined),
+  material: computed(() => 'solid'),
 }
 
 export function useNativeUI() {

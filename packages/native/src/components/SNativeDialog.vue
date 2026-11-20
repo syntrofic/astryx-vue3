@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<{
   showClose?: boolean
   closeLabel?: string
   backdropColor?: string
+  backdrop?: 'dim' | 'blur'
   maxWidth?: number
   dismissOnOutside?: boolean
   dismissOnBack?: boolean
@@ -36,6 +37,7 @@ const { show, close } = useNativeModal(open, events => {
     showClose: props.showClose,
     closeLabel: props.closeLabel,
     backdropColor: props.backdropColor,
+    backdrop: props.backdrop,
     maxWidth: props.maxWidth,
     dismissOnOutside: props.dismissOnOutside,
     dismissOnBack: props.dismissOnBack,

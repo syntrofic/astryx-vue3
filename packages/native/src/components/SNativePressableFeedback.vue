@@ -3,7 +3,7 @@ import {
   AccessibilityRole, AccessibilityState, Color,
   type Button, type EventData, type GridLayout, type TouchGestureEventData,
 } from '@nativescript/core'
-import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'nativescript-vue'
+import { computed, onBeforeUnmount, ref, useSlots, useTemplateRef, watch } from 'nativescript-vue'
 import { installCollectionKeys, type NativeCollectionNavigation } from '../collection-keys'
 import { useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
@@ -35,6 +35,7 @@ const emit = defineEmits<{
   'long-press': []
 }>()
 const { theme } = useNativeUI()
+const slots = useSlots()
 const runMotion = useNativeMotion()
 const visual = useTemplateRef<{ nativeView: GridLayout }>('visual')
 const control = useTemplateRef<{ nativeView: Button }>('control')
@@ -48,7 +49,7 @@ let removeKeys: (() => void) | undefined
 let controlView: Button | undefined
 
 watch(format, color => {
-  runMotion(() => visual.value ? [{ target: visual.value.nativeView, backgroundColor: new Color(color) }] : [], 'state')
+  runMotion(() => visual.value && !slots.background ? [{ target: visual.value.nativeView, backgroundColor: new Color(color) }] : [], 'state')
 })
 watch(() => props.disabled || props.busy, blocked => { if (blocked) setPressed(false) })
 
@@ -109,16 +110,17 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
   >
     <GridLayout
       ref="visual"
-      :backgroundColor="initialFill"
+      :backgroundColor="$slots.background ? 'transparent' : initialFill"
       :borderRadius="radius ?? theme.geometry.radiusMd"
-      :paddingLeft="paddingInline"
-      :paddingRight="paddingInline"
-      :paddingTop="5"
-      :paddingBottom="5"
       :isUserInteractionEnabled="false"
       :accessibilityHidden="true"
     >
-      <slot :pressed="touching || pressed" />
+      <GridLayout v-if="$slots.background">
+        <slot name="background" :pressed="touching || pressed" :color="format" :radius="radius ?? theme.geometry.radiusMd" />
+      </GridLayout>
+      <GridLayout :paddingLeft="paddingInline" :paddingRight="paddingInline" paddingTop="5" paddingBottom="5">
+        <slot :pressed="touching || pressed" />
+      </GridLayout>
     </GridLayout>
     <Button
       ref="control"
