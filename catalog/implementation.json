@@ -825,5 +825,38 @@
     "reviewNumber": "124",
     "componentSource": "packages/native/src/components/SNativeBottomSheet.vue",
     "verification": "native-bundle"
+  },
+  "N.popover": {
+    "component": "SNativePopover",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChoiceOverlayReview.vue",
+    "reviewNumber": "125",
+    "componentSource": "packages/native/src/components/SNativePopover.vue",
+    "verification": "native-bundle"
+  },
+  "N.menu": {
+    "component": "SNativeMenu",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChoiceOverlayReview.vue",
+    "reviewNumber": "126",
+    "componentSource": "packages/native/src/components/SNativeMenu.vue",
+    "verification": "native-bundle"
+  },
+  "N.select": {
+    "component": "SNativeSelect",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChoiceOverlayReview.vue",
+    "reviewNumber": "127",
+    "componentSource": "packages/native/src/components/SNativeSelect.vue",
+    "verification": "native-bundle"
+  },
+  "N.export.sub-menu": {
+    "component": "SNativeSubMenu",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChoiceOverlayReview.vue",
+    "reviewNumber": "128",
+    "componentSource": "packages/native/src/components/SNativeSubMenu.vue",
+    "verification": "native-bundle",
+    "moduleSource": "packages/native/src/sub-menu.ts"
   }
 }

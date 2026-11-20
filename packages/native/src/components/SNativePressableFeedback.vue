@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import {
   AccessibilityRole, AccessibilityState, Color,
-  type Button, type GridLayout, type TouchGestureEventData,
+  type Button, type EventData, type GridLayout, type TouchGestureEventData,
 } from '@nativescript/core'
-import { computed, ref, useTemplateRef, watch } from 'nativescript-vue'
+import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'nativescript-vue'
+import { installCollectionKeys, type NativeCollectionNavigation } from '../collection-keys'
 import { useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
 
@@ -23,22 +24,28 @@ const props = withDefaults(defineProps<{
   minHeight?: number
   minWidth?: number
   paddingInline?: number
+  allowLongPress?: boolean
+  navigate?: (key: NativeCollectionNavigation) => boolean
 }>(), { role: AccessibilityRole.Button, minHeight: 44, minWidth: 44, paddingInline: 14 })
 
 const emit = defineEmits<{
   tap: []
   'pressed-change': [pressed: boolean]
   'accessibility-focus-change': [focused: boolean]
+  'long-press': []
 }>()
 const { theme } = useNativeUI()
 const runMotion = useNativeMotion()
 const visual = useTemplateRef<{ nativeView: GridLayout }>('visual')
 const control = useTemplateRef<{ nativeView: Button }>('control')
 const touching = ref(false)
+const focused = ref(false)
 const format = computed(() => touching.value || props.pressed
   ? props.pressFill ?? theme.value.colors.surfaceMuted
-  : props.fill ?? theme.value.colors.surface)
+  : focused.value ? theme.value.colors.surfaceSage : props.fill ?? theme.value.colors.surface)
 const initialFill = format.value
+let removeKeys: (() => void) | undefined
+let controlView: Button | undefined
 
 watch(format, color => {
   runMotion(() => visual.value ? [{ target: visual.value.nativeView, backgroundColor: new Color(color) }] : [], 'state')
@@ -61,6 +68,34 @@ function tap() {
   setPressed(false)
   if (!props.disabled && !props.busy) emit('tap')
 }
+
+function held() {
+  setPressed(false)
+  if (!props.disabled && !props.busy) emit('long-press')
+}
+
+function removeListeners() {
+  removeKeys?.()
+  removeKeys = undefined
+  controlView?.off('longPress', held)
+}
+
+function updateListeners() {
+  removeListeners()
+  if (!controlView) return
+  if (props.allowLongPress) controlView.on('longPress', held)
+  if (props.navigate) removeKeys = installCollectionKeys(controlView, key => props.navigate?.(key) ?? false, value => { focused.value = value })
+}
+function loaded(event: EventData) {
+  controlView = event.object as Button
+  updateListeners()
+}
+function unloaded() {
+  removeListeners()
+  controlView = undefined
+}
+watch([() => props.allowLongPress, () => Boolean(props.navigate)], updateListeners)
+onBeforeUnmount(unloaded)
 
 defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
 </script>
@@ -103,6 +138,8 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       androidDynamicElevationOffset="0"
       @touch="touch"
       @tap="tap"
+      @loaded="loaded"
+      @unloaded="unloaded"
       @accessibilityFocusChanged="emit('accessibility-focus-change', $event.value === true)"
     />
   </GridLayout>

@@ -160,12 +160,35 @@ async function checkSheetState() {
   assert.deepEqual(sheetHeights(['peek', 0.5, 0.86], 220, 220, 500), [218, 219, 220])
 }
 
+async function checkAnchoredOverlays() {
+  const { popoverWidth, placePopover } = await nativeStateModule('popover-state.ts')
+  const { adjacentMenuItem } = await nativeStateModule('menu-state.ts')
+  const viewport = { x: 0, y: 0, width: 360, height: 640 }
+  const defaults = { side: 'right', align: 'start', offset: 8, alignOffset: 0, inset: 12, rtl: false, avoidCollisions: true }
+  assert.equal(popoverWidth('trigger', 44, 100, 360), 44)
+  assert.equal(popoverWidth('full', 200, 100, 336), 336)
+  assert.deepEqual(placePopover(viewport, { x: 280, y: 100, width: 60, height: 44 }, { width: 220, height: 100 }, defaults),
+    { x: 52, y: 100, width: 220, height: 100, side: 'left' })
+  assert.deepEqual(placePopover(viewport, { x: 90, y: 100, width: 80, height: 44 }, { width: 120, height: 100 }, {
+    ...defaults, side: 'bottom', rtl: true,
+  }), { x: 50, y: 152, width: 120, height: 100, side: 'bottom' })
+  assert.equal(placePopover(viewport, { x: 100, y: 560, width: 100, height: 40 }, { width: 200, height: 600 },
+    { ...defaults, side: 'bottom' }).height, 540)
+  const items = [{ id: 0 }, { id: 'disabled', disabled: true }, { id: 2 }]
+  assert.equal(adjacentMenuItem(items, 0, 'next').id, 2)
+  assert.equal(adjacentMenuItem(items, 2, 'next').id, 0)
+  assert.equal(adjacentMenuItem(items, 0, 'previous').id, 2)
+  assert.equal(adjacentMenuItem(items, undefined, 'last').id, 2)
+  assert.equal(adjacentMenuItem([items[1]], undefined, 'first'), undefined)
+}
+
 try {
   await checkFormState()
   await checkCollectionState()
   await checkSliderState()
   await checkToastQueue()
   await checkSheetState()
+  await checkAnchoredOverlays()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),
@@ -182,7 +205,9 @@ try {
 
   const modules = join(consumer, 'node_modules/@syntrofic/ui-native')
   const packedManifest = JSON.parse(await readFile(join(modules, 'package.json'), 'utf8'))
-  const javascript = await readFile(join(modules, packedManifest.exports['.'].import), 'utf8')
+  const dist = join(modules, 'dist')
+  const files = (await readdir(dist)).filter(file => file.endsWith('.js'))
+  const javascript = (await Promise.all(files.map(file => readFile(join(dist, file), 'utf8')))).join('\n')
   assert.match(javascript, /from "nativescript-vue"/)
   assert.match(javascript, /from "@nativescript\/core"/)
   assert.doesNotMatch(javascript, /from "(?:vue|@vue\/runtime-dom)"/)
@@ -192,6 +217,8 @@ try {
   assert.match(await readFile(join(nativeSheet, 'index.ios.js'), 'utf8'), /UISheetPresentationControllerDetent/)
   assert.match(await readFile(join(modules, packedManifest.exports['./radio'].import), 'utf8'), / as default/)
   assert.match(await readFile(join(modules, packedManifest.exports['./radio'].types), 'utf8'), /SNativeRadio\.vue/)
+  assert.match(await readFile(join(modules, packedManifest.exports['./sub-menu'].import), 'utf8'), / as default/)
+  assert.match(await readFile(join(modules, packedManifest.exports['./sub-menu'].types), 'utf8'), /SNativeSubMenu\.vue/)
   const themeModule = pathToFileURL(join(modules, packedManifest.exports['./theme'].import))
   const { createNativeTheme } = await import(themeModule)
   const light = createNativeTheme()

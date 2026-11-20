@@ -11,7 +11,7 @@ export default defineConfig({
   build: {
     minify: false,
     target: 'es2022',
-    lib: { entry: { index: 'src/index.ts', theme: 'src/theme.ts', radio: 'src/radio.ts' }, formats: ['es'] },
+    lib: { entry: { index: 'src/index.ts', theme: 'src/theme.ts', radio: 'src/radio.ts', 'sub-menu': 'src/sub-menu.ts' }, formats: ['es'] },
     rolldownOptions: {
       external: id => id === 'nativescript-vue' || id.startsWith('@nativescript/core') || id === '@nativescript-community/ui-bottomsheet',
     },

@@ -13,6 +13,7 @@ interface SheetSettings {
   background: string
   draggable: boolean
   dismissible: boolean
+  dismissOnOutside: boolean
   grabber: boolean
   dimOpacity: number
   reducedMotion: boolean
@@ -105,7 +106,7 @@ export function createSheetPlatform(view: SheetView, size: () => SheetSize, getS
     const factory = platform.UISheetPresentationControllerDetent
     const array = platform.NSArray
     if (!surface || !factory || !array) return
-    controller.modalInPresentation = !settings.dismissible || !settings.draggable
+    controller.modalInPresentation = !settings.dismissible || !settings.dismissOnOutside || !settings.draggable
     surface.prefersGrabberVisible = settings.grabber && settings.draggable
     const { chrome, body } = size()
     const detents = settings.detents
