@@ -5,6 +5,7 @@ import {
 } from 'reka-ui'
 import { computed, nextTick, useTemplateRef, watch } from 'vue'
 import { useTextControl } from '../internal/field'
+import { groupOptions } from '../internal/collection'
 import { onFormReset } from '../internal/form-reset'
 import SButton from './SButton.vue'
 import SMotionText from './SMotionText.vue'
@@ -59,15 +60,7 @@ onFormReset(() => native.value, () => {
   const values = [...defaultValues]
   updateSelection(props.multiple ? values : values[0])
 })
-const groupList = computed(() => {
-  const groups = new Map<string | undefined, SelectOption[]>()
-  for (const option of props.options) {
-    const group = groups.get(option.group) ?? []
-    group.push(option)
-    groups.set(option.group, group)
-  }
-  return [...groups]
-})
+const groupList = computed(() => groupOptions(props.options))
 const hasValue = computed(() => Array.isArray(selected.value) ? selected.value.length > 0 : selected.value !== undefined)
 const valueLabel = computed(() => {
   const labels = new Map(props.options.map(option => [option.value, option.label]))

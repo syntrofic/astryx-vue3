@@ -51,10 +51,18 @@ watchPostEffect(() => {
       content.getBoundingClientRect()
     }
     element.dataset.visible = ''
+    const entry = [...element.getAnimations(), ...content.getAnimations()]
+    void Promise.allSettled(entry.map(animation => animation.finished)).then(() => {
+      if (operation === current && open.value && element.open) element.dataset.settled = ''
+    })
     return
   }
 
   if (!element.open) return
+  if (element.hasAttribute('data-settled')) {
+    delete element.dataset.settled
+    content.getBoundingClientRect()
+  }
   delete element.dataset.visible
   const animations = [...element.getAnimations(), ...content.getAnimations()]
   void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {

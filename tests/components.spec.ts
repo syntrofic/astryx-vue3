@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { reviewHref, reviewItems } from '../preview/review-catalog'
 
 test('opens each component example from its own responsive review URL', async ({ page }) => {
+  test.setTimeout(40_000)
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.setViewportSize({ width: 320, height: 680 })

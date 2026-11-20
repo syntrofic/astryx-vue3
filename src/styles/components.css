@@ -272,6 +272,7 @@
       transform var(--sy-motion-enter) var(--sy-ease-settle),
       opacity var(--sy-duration) var(--sy-ease-settle);
   }
+  .sy-dialog[data-settled] .sy-dialog__panel { clip-path: none; transform: none; }
   .sy-dialog:where([data-size='md'], [data-size='lg']) .sy-dialog__panel { padding: var(--sy-space-5); }
   .sy-dialog__header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
   .sy-dialog__title { flex: 1; margin: 0; font-size: 1.125rem; line-height: 1.25; }

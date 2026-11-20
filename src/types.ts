@@ -51,3 +51,38 @@ export interface TableVirtualOptions {
   overscan?: number
   minWidth?: number
 }
+
+export interface BreadcrumbItem {
+  id: string
+  label: string
+  href?: string
+  disabled?: boolean
+}
+
+export interface ToggleItem {
+  value: string
+  label: string
+  disabled?: boolean
+}
+
+export interface AccordionItemData extends ToggleItem {
+  description?: string
+}
+
+export interface ToolbarItem {
+  id: string
+  label?: string
+  separator?: boolean
+  disabled?: boolean
+  variant?: ButtonVariant
+}
+
+export type MenuEntry =
+  | { id: string; kind: 'separator' }
+  | { id: string; kind: 'section'; label?: string; items: readonly MenuEntry[] }
+  | { id: string; kind: 'submenu'; label: string; disabled?: boolean; items: readonly MenuEntry[] }
+  | { id: string; kind: 'radio-group'; label?: string; items: readonly { id: string; label: string; disabled?: boolean }[] }
+  | { id: string; kind: 'checkbox'; label: string; disabled?: boolean }
+  | { id: string; kind?: 'command'; label: string; disabled?: boolean; tone?: 'neutral' | 'danger' }
+
+export type TagItem = ToggleItem
