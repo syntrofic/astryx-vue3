@@ -17,10 +17,15 @@ function pnpm(args, cwd) {
   assert.equal(result.status, 0, `pnpm ${args.join(' ')} failed`)
 }
 
-async function nativeStateModule(file) {
-  const source = await readFile(join(root, 'packages/native/src', file), 'utf8')
+async function nativeStateURL(file, dependencies = {}) {
+  let source = await readFile(join(root, 'packages/native/src', file), 'utf8')
+  for (const [specifier, url] of Object.entries(dependencies)) source = source.replace(`'${specifier}'`, `'${url}'`)
   const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+  return `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
+}
+
+async function nativeStateModule(file, dependencies) {
+  return import(await nativeStateURL(file, dependencies))
 }
 
 async function checkFormState() {
@@ -32,6 +37,24 @@ async function checkFormState() {
   assert.equal(nextChoiceState('mixed', 'checkbox'), true)
   assert.equal(nextChoiceState(true, 'switch'), false)
   assert.equal(nextChoiceState(true, 'radio'), true)
+}
+
+async function checkInputProState() {
+  const { matchesNativeOption, nextNativeOptionIndex } = await nativeStateModule('option-field.ts')
+  assert.ok(matchesNativeOption({ id: 'file', label: 'Café', keywords: ['archive'] }, 'cafe'))
+  assert.ok(matchesNativeOption({ id: 'file', label: '交付清单', keywords: ['archive'] }, 'ARCH'))
+  assert.equal(nextNativeOptionIndex(2, 3, 'next'), 0)
+  assert.equal(nextNativeOptionIndex(-1, 3, 'previous'), 2)
+  const { applyNativePadKey, commitNativeNumber, stepNativeNumber, nativeNumberAdapter, readFormattedNativeNumber } = await nativeStateModule('number-state.ts', {
+    './control-state': await nativeStateURL('control-state.ts'),
+  })
+  assert.equal(commitNativeNumber(27, { max: 20, step: .25 }), 20)
+  assert.equal(stepNativeNumber(.2, 1, { step: .1 }), .3)
+  assert.equal(readFormattedNativeNumber('؜-١٢٫٥٪؜', nativeNumberAdapter('ar-EG', { style: 'percent' }), true), -.125)
+  assert.equal(readFormattedNativeNumber('−', nativeNumberAdapter('en')), undefined)
+  assert.equal(applyNativePadKey('1,23', '4', { decimal: ',', maxDigits: 3 }), '1,23')
+  assert.equal(applyNativePadKey('1,23', 'delete', { decimal: ',', maxDigits: 3 }), '1,2')
+  assert.equal(applyNativePadKey('', 'decimal', { decimal: ',' }), '0,')
 }
 
 async function checkActionState() {
@@ -220,6 +243,7 @@ async function checkMaterials() {
 
 try {
   await checkFormState()
+  await checkInputProState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()

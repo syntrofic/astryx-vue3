@@ -1322,5 +1322,53 @@
     "review": "apps/native-demo/src/ActionReview.vue",
     "reviewNumber": "202",
     "verification": "native-bundle"
+  },
+  "NP.autocomplete": {
+    "component": "SNativeAutocomplete",
+    "componentSource": "packages/native/src/components/SNativeAutocomplete.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/InputProReview.vue",
+    "reviewNumber": "203",
+    "verification": "native-bundle"
+  },
+  "NP.combo-box": {
+    "component": "SNativeComboBox",
+    "componentSource": "packages/native/src/components/SNativeComboBox.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/InputProReview.vue",
+    "reviewNumber": "204",
+    "verification": "native-bundle"
+  },
+  "NP.number-field": {
+    "component": "SNativeNumberField",
+    "componentSource": "packages/native/src/components/SNativeNumberField.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/InputProReview.vue",
+    "reviewNumber": "205",
+    "verification": "native-bundle"
+  },
+  "NP.number-pad": {
+    "component": "SNativeNumberPad",
+    "componentSource": "packages/native/src/components/SNativeNumberPad.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/InputProReview.vue",
+    "reviewNumber": "206",
+    "verification": "native-bundle"
+  },
+  "NP.number-stepper": {
+    "component": "SNativeNumberStepper",
+    "componentSource": "packages/native/src/components/SNativeNumberStepper.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/InputProReview.vue",
+    "reviewNumber": "207",
+    "verification": "native-bundle"
+  },
+  "NP.phone-number-field": {
+    "component": "SNativePhoneNumberField",
+    "componentSource": "packages/native/src/components/SNativePhoneNumberField.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/InputProReview.vue",
+    "reviewNumber": "208",
+    "verification": "native-bundle"
   }
 }
