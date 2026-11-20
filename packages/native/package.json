@@ -32,6 +32,7 @@
     "vue-tsc": "3.3.14"
   },
   "dependencies": {
-    "@nativescript-community/ui-bottomsheet": "1.6.5"
+    "@nativescript-community/ui-bottomsheet": "1.6.5",
+    "libphonenumber-js": "1.13.17"
   }
 }

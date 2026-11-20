@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { TextField } from '@nativescript/core'
-import { useTemplateRef } from 'nativescript-vue'
+import { onBeforeUnmount, useTemplateRef, watch } from 'nativescript-vue'
+import { installCollectionKeys, type NativeCollectionNavigation } from '../collection-keys'
 import { useNativeEditable } from '../editable'
 import type { NativeInputOptions } from '../form'
 
-const props = defineProps<NativeInputOptions>()
+const props = defineProps<NativeInputOptions & { navigate?: (key: NativeCollectionNavigation) => boolean }>()
 const value = defineModel<string>({ default: '' })
 const emit = defineEmits<{ focus: []; blur: []; submit: [value: string] }>()
 const input = useTemplateRef<{ nativeView: TextField }>('input')
@@ -14,6 +15,18 @@ const { appearance, disabled: inactive, readonly: readOnly, edit, updateFocus, f
 )
 
 defineExpose({ focus, dismissKeyboard })
+let removeKeys: (() => void) | undefined
+function unload() {
+  removeKeys?.()
+  removeKeys = undefined
+}
+function bindKeys() {
+  unload()
+  const field = input.value?.nativeView
+  if (props.navigate && field?.isLoaded) removeKeys = installCollectionKeys(field, key => props.navigate?.(key) ?? false)
+}
+watch(() => Boolean(props.navigate), bindKeys)
+onBeforeUnmount(unload)
 </script>
 
 <template>
@@ -38,6 +51,8 @@ defineExpose({ focus, dismissKeyboard })
     @textChange="edit"
     @focus="updateFocus(true)"
     @blur="updateFocus(false)"
+    @loaded="bindKeys"
+    @unloaded="unload"
     @returnPress="!inactive && emit('submit', value)"
   />
 </template>

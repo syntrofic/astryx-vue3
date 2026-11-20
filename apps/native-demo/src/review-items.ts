@@ -20,6 +20,15 @@ export const actionReviews = [
   { id: 'NP.toggle-button-group', number: '202', label: '切换按钮组' },
 ] as const
 
+export const inputProReviews = [
+  { id: 'NP.autocomplete', number: '203', label: '自动补全' },
+  { id: 'NP.combo-box', number: '204', label: '组合选择框' },
+  { id: 'NP.number-field', number: '205', label: '数字输入框' },
+  { id: 'NP.number-pad', number: '206', label: '数字键盘' },
+  { id: 'NP.number-stepper', number: '207', label: '数字步进器' },
+  { id: 'NP.phone-number-field', number: '208', label: '电话号码输入框' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -57,6 +66,7 @@ export const reviews = [
   { id: 'N.export.glass-view', number: '129', label: '玻璃层' },
   { id: 'N.export.theme-background', number: '130', label: '主题背景' },
   ...actionReviews,
+  ...inputProReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

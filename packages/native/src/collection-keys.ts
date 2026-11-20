@@ -1,4 +1,4 @@
-import { isAndroid, type Button } from '@nativescript/core'
+import { isAndroid, type View } from '@nativescript/core'
 
 export type NativeCollectionNavigation = 'previous' | 'next' | 'first' | 'last' | 'left' | 'right' | 'escape'
 
@@ -19,11 +19,11 @@ const platform = globalThis as typeof globalThis & {
   } } }
 }
 
-export function installCollectionKeys(button: Button, handle: (key: NativeCollectionNavigation) => boolean, focus: (focused: boolean) => void) {
+export function installCollectionKeys(view: View, handle: (key: NativeCollectionNavigation) => boolean, focus?: (focused: boolean) => void) {
   const type = platform.android?.view.View
-  if (!isAndroid || !type || !button.android) return
-  const widget = button.android
-  widget.setOnFocusChangeListener(new type.OnFocusChangeListener({ onFocusChange: (_, focused) => focus(focused) }))
+  if (!isAndroid || !type || !view.android) return
+  const widget = view.android
+  if (focus) widget.setOnFocusChangeListener(new type.OnFocusChangeListener({ onFocusChange: (_, focused) => focus(focused) }))
   widget.setOnKeyListener(new type.OnKeyListener({
     onKey(_, code, event) {
       const key = navigation.get(code)
@@ -32,7 +32,9 @@ export function installCollectionKeys(button: Button, handle: (key: NativeCollec
   }))
   return () => {
     widget.setOnKeyListener(null)
-    widget.setOnFocusChangeListener(null)
-    focus(false)
+    if (focus) {
+      widget.setOnFocusChangeListener(null)
+      focus(false)
+    }
   }
 }
