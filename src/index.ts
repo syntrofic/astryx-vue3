@@ -138,3 +138,8 @@ export { default as SColorSwatchPicker } from './components/SColorSwatchPicker.v
 export type { ColorSwatchOption } from './components/SColorSwatchPicker.vue'
 export type { ColorValue } from './internal/color'
 export type { Color, ColorChannel, ColorFormat, ColorSpace } from 'reka-ui'
+export { default as SAppLayout } from './components/SAppLayout.vue'
+export { default as SNavbar } from './components/SNavbar.vue'
+export { default as SSidebar } from './components/SSidebar.vue'
+export { useAppLayout } from './internal/shell-layout'
+export type { AppLayoutControls, NavigationItem, SidebarGroup, SidebarPage } from './internal/shell-layout'

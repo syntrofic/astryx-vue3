@@ -130,3 +130,22 @@
 .navigation-review__resource { display: grid; gap: 3px; padding: 12px; border-radius: inherit; background: var(--sy-surface-sage); }
 .navigation-review__resource > span { color: var(--sy-text-muted); font-size: .8125rem; }
 .sy-context-menu__trigger[data-disabled] .navigation-review__resource { background: var(--sy-surface-muted); opacity: .64; }
+
+.review-app-shell { min-width: 0; width: 100%; }
+.review-app-shell__main { min-width: 0; padding: 11px 11px 7px; }
+.review-app-shell h3 { margin: 0 0 10px; font-size: 1.17rem; line-height: 1.25; }
+.review-app-shell__totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.review-app-shell__totals div { display: grid; gap: 3px; border-radius: var(--sy-radius-md); padding: 8px 9px; background: var(--sy-surface-sage); }
+.review-app-shell__totals div:nth-child(2) { background: var(--sy-surface-blue); }
+.review-app-shell__totals span, .review-app-shell__records small, .review-app-shell__details dt { color: var(--sy-text-muted); font-size: .74rem; }
+.review-app-shell__totals strong { font-size: clamp(.98rem, 2vw, 1.22rem); font-variant-numeric: tabular-nums; }
+.review-app-shell__records { display: grid; gap: 4px; margin: 7px 0 0; padding: 0; list-style: none; }
+.review-app-shell__records li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 30px; gap: 2px 6px; padding-inline: 8px; border-radius: var(--sy-radius-sm); background: var(--sy-surface); font-size: .81rem; }
+.review-app-shell__details { padding: 4px; }
+.review-app-shell__details h4 { margin: 0 0 9px; font-size: .85rem; }
+.review-app-shell__details dl { margin: 0; font-size: .82rem; }
+.review-app-shell__details dd { margin: 2px 0 8px; overflow-wrap: anywhere; }
+.review-app-shell__nav-body { margin-top: 6px; padding: 10px; border-radius: var(--sy-radius-md); background: var(--sy-canvas); }
+.review-app-shell--sidebar .sy-sidebar__tools { gap: 5px; }
+.review-app-shell--sidebar .sy-sidebar__panel { inline-size: min(100%, 15rem); }
+.review-app-shell__sidebar-body { margin-top: 6px; color: var(--sy-text-muted); font-size: .82rem; }

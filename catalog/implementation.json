@@ -1008,5 +1008,23 @@
     "status": "implementation",
     "review": "/?component=WP.context-menu",
     "reviewNumber": "152"
+  },
+  "WP.app-layout": {
+    "component": "SAppLayout",
+    "status": "implementation",
+    "review": "/?component=WP.app-layout",
+    "reviewNumber": "153"
+  },
+  "WP.navbar": {
+    "component": "SNavbar",
+    "status": "implementation",
+    "review": "/?component=WP.navbar",
+    "reviewNumber": "154"
+  },
+  "WP.sidebar": {
+    "component": "SSidebar",
+    "status": "implementation",
+    "review": "/?component=WP.sidebar",
+    "reviewNumber": "155"
   }
 }

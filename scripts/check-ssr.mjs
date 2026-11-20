@@ -3,11 +3,17 @@ import { readFile, access } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { SButton, SDialog, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNativeSelect, SRichTextEditor, SSelect, STable } from '../dist/index.js'
+import { SAppLayout, SButton, SDialog, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
+const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
   render: () => h('div', [
     h(SButton, null, () => '归档项目'),
+    h(SAppLayout, { mainLabel: '应用内容' }, {
+      navbar: () => h(SNavbar, { items: navItems, currentPath: '/work' }),
+      sidebar: () => h(SSidebar, { groups: [{ id: 'main', items: navItems }] }),
+      default: () => '项目概览',
+    }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -27,6 +33,8 @@ const app = createSSRApp({
 })
 const markup = await renderToString(app)
 assert.match(markup, /<button[^>]*>.*归档项目/)
+assert.match(markup, /<a[^>]*href="\/work"[^>]*aria-current="page"[^>]*>/)
+assert.match(markup, /<main[^>]*aria-label="应用内容"/)
 assert.match(markup, /role="combobox"/)
 const inline = markup.match(/<p>前缀 .* 后缀<\/p>/)?.[0]
 assert(inline && inline.includes('每天') && !inline.includes('<div'), 'Inline select must render phrasing content inside a paragraph')
