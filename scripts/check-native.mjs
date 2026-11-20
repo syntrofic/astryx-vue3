@@ -57,6 +57,33 @@ async function checkInputProState() {
   assert.equal(applyNativePadKey('', 'decimal', { decimal: ',' }), '0,')
 }
 
+async function checkWheelState() {
+  const { nativeWheelMetrics, nativeWheelSettlement, nativeWheelWeight, nearestNativeWheelItem, stepNativeWheelItem } = await nativeStateModule('wheel-state.ts')
+  const items = ['09:00', '10:00', '11:00', '12:00'].map((value, index) => ({ value, label: value, disabled: index === 1 }))
+  assert.deepEqual(nativeWheelMetrics(44, 4), { row: 44, count: 5, viewport: 220, padding: 88 })
+  assert.equal(nearestNativeWheelItem(items, 1, -1), 0)
+  assert.equal(nearestNativeWheelItem(items, 1, 1), 2)
+  assert.equal(nearestNativeWheelItem([{ label: 'Closed', value: 1, disabled: true }], 0), -1)
+  assert.equal(stepNativeWheelItem(items, 0, 1), 2)
+  assert.equal(stepNativeWheelItem(items, 3, 1), 3)
+  assert.equal(nativeWheelWeight(2, 2, 5), 1)
+  assert.equal(nativeWheelWeight(0, 2, 5), 0)
+  const settlement = nativeWheelSettlement()
+  const first = Symbol('first')
+  const second = Symbol('second')
+  settlement.activity(first, true)
+  settlement.activity(second, true)
+  settlement.mark()
+  settlement.activity(first, false)
+  assert.equal(settlement.take(), false)
+  settlement.activity(second, false)
+  assert.equal(settlement.take(), true)
+  assert.equal(settlement.take(), false)
+  settlement.mark()
+  settlement.discard()
+  assert.equal(settlement.take(), false)
+}
+
 async function checkActionState() {
   const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
   assert.equal(holdRatio(100, 650, 1100), .5)
@@ -244,6 +271,7 @@ async function checkMaterials() {
 try {
   await checkFormState()
   await checkInputProState()
+  await checkWheelState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()

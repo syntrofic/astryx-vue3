@@ -29,6 +29,12 @@ export const inputProReviews = [
   { id: 'NP.phone-number-field', number: '208', label: '电话号码输入框' },
 ] as const
 
+export const pickerProReviews = [
+  { id: 'NP.radio-button-group', number: '209', label: '单选按钮组' },
+  { id: 'NP.wheel-picker', number: '210', label: '滚轮选择器' },
+  { id: 'NP.wheel-picker-group', number: '211', label: '滚轮选择器组' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -67,6 +73,7 @@ export const reviews = [
   { id: 'N.export.theme-background', number: '130', label: '主题背景' },
   ...actionReviews,
   ...inputProReviews,
+  ...pickerProReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']
