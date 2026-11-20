@@ -106,6 +106,14 @@ const proComposedItems = [
 
 export const proComposedExamples = new Set<string>(proComposedItems.map(([id]) => id))
 
+const proDataDisplayItems = [
+  ['WP.agenda', '日程', 'SAgenda'],
+  ['WP.carousel', '轮播', 'SCarousel'],
+  ['WP.empty-state', '空状态', 'SEmptyState'],
+] as const
+
+export const proDataDisplayExamples = new Set<string>(proDataDisplayItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -174,6 +182,7 @@ export const reviewItems = [
   ...proNavigationItems,
   ...proAppShellItems,
   ...proComposedItems,
+  ...proDataDisplayItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

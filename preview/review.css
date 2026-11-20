@@ -174,3 +174,23 @@
 .review-pro-composed__batch-list li { display: flex; align-items: center; justify-content: space-between; min-width: 0; min-height: 36px; gap: 4px; border-radius: var(--sy-radius-sm); padding-inline: 7px; background: var(--sy-canvas); }
 .review-pro-composed__batch-list li:has(input:checked) { background: var(--sy-surface-sage); }
 .review-pro-composed__batch-list li > span, .review-pro-composed__batch-empty > span { color: var(--sy-text-muted); font-size: .76rem; }
+
+.review-gallery, .review-empty { min-width: 0; display: grid; gap: 7px; }
+.review-gallery__options { display: flex; gap: 5px 8px; flex-wrap: wrap; align-items: center; }
+.review-gallery__palette { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 152px; height: 100%; background: var(--palette-base); color: #2b302b; }
+.review-gallery__color-field { display: grid; grid-template-columns: 2fr 1fr; gap: 4px; padding: 7px; }
+.review-gallery__color-field span { background: var(--palette-light); border-radius: var(--sy-radius-md); }
+.review-gallery__color-field span + span { background: var(--palette-dark); }
+.review-gallery__caption { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 6px; min-width: 0; padding: 3px 9px 8px; }
+.review-gallery__caption small { color: #2e392e; font-size: .74rem; }
+.review-gallery__thumbnail { display: grid; width: 100%; height: 100%; padding: 4px; box-sizing: border-box; }
+.review-gallery__thumbnail::after { content: ''; background: var(--palette-dark); border-radius: 5px; width: 50%; justify-self: end; }
+.review-empty { justify-items: start; width: 100%; max-width: 27rem; }
+.review-empty__view { position: relative; width: min(100%, 27rem); min-width: 0; min-height: 130px; }
+.review-empty__view .sy-empty-state__actions > .sy-button { min-width: 5.4rem; }
+.sy-empty-reveal-enter-active, .sy-empty-reveal-leave-active { transition: translate var(--sy-motion-replace) var(--sy-ease-settle), opacity var(--sy-motion-exit) var(--sy-ease-exit); }
+.sy-empty-reveal-leave-active { position: absolute; inset: 0 0 auto; }
+.sy-empty-reveal-enter-from { opacity: 0; translate: 0 4px; }
+.sy-empty-reveal-leave-to { opacity: 0; translate: 0 -4px; }
+.review-empty__ready { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 48px; padding: 8px; border-radius: var(--sy-radius-md); background: var(--sy-surface-sage); }
+.review-empty__ready .sy-button { margin-inline-start: auto; }
