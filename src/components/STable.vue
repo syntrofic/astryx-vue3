@@ -3,8 +3,9 @@ import { computed, useId } from 'vue'
 import SButton from './SButton.vue'
 import SCheckbox from './SCheckbox.vue'
 import SMotionText from './SMotionText.vue'
+import { useTableCells } from '../internal/table-cells'
 import { useTableWindow } from '../internal/table-window'
-import type { TableCell, TableColumn, TableKey, TableSort, TableVirtualOptions } from '../types'
+import type { TableColumn, TableKey, TableSort, TableVirtualOptions } from '../types'
 
 const props = withDefaults(defineProps<{
   label: string
@@ -45,24 +46,9 @@ const page = defineModel<number>('page', { default: 1 })
 const captionId = useId()
 const messageKey = Symbol('table-message')
 
-const collator = computed(() => new Intl.Collator(props.locale, { numeric: true, sensitivity: 'base' }))
-const numberFormat = computed(() => new Intl.NumberFormat(props.locale))
-const dateFormat = computed(() => new Intl.DateTimeFormat(props.locale))
+const { numberFormat, formatCell, sortRows } = useTableCells(() => props.locale)
 const selectedKeys = computed(() => new Set(selected.value))
-const orderedRows = computed(() => {
-  const order = sort.value
-  if (!order || props.sortMode === 'manual') return props.rows
-  const column = props.columns.find(item => item.key === order.key && item.sortable)
-  if (!column) return props.rows
-
-  const direction = order.direction === 'ascending' ? 1 : -1
-  return [...props.rows].sort((left, right) => {
-    const result = column.compare
-      ? column.compare(left, right)
-      : compareCells(column.value(left), column.value(right))
-    return direction * result
-  })
-})
+const orderedRows = computed(() => sortRows(props.rows, props.sortMode === 'manual' ? null : sort.value, props.columns))
 const pageSize = computed(() =>
   typeof props.pageSize === 'number' && Number.isFinite(props.pageSize)
     ? Math.max(1, Math.trunc(props.pageSize))
@@ -95,20 +81,6 @@ const selectableKeys = computed(() => visibleRows.value
 const selectedOnPage = computed(() => selectableKeys.value.filter(key => selectedKeys.value.has(key)).length)
 const allSelected = computed(() => selectedOnPage.value > 0 && selectedOnPage.value === selectableKeys.value.length)
 const someSelected = computed(() => selectedOnPage.value > 0 && !allSelected.value)
-
-function compareCells(left: TableCell, right: TableCell) {
-  if (left == null || right == null) return Number(left == null) - Number(right == null)
-  if (typeof left === 'number' && typeof right === 'number') return left - right
-  if (left instanceof Date && right instanceof Date) return left.valueOf() - right.valueOf()
-  return collator.value.compare(String(left), String(right))
-}
-
-function formatCell(value: TableCell) {
-  if (value == null) return ''
-  if (typeof value === 'number') return numberFormat.value.format(value)
-  if (value instanceof Date) return Number.isNaN(value.getTime()) ? '' : dateFormat.value.format(value)
-  return String(value)
-}
 
 function updateSort(column: TableColumn<Row>) {
   if (props.loading || !column.sortable) return

@@ -115,5 +115,9 @@ export function useTableWindow<Row>(
     pinnedKey.value = row === undefined ? undefined : getKey(row)
   }
 
-  return { virtual, layout, viewport, header, measureRow, pinFrom }
+  function scrollTo(index: number) {
+    if (virtual.value) virtualizer.value.scrollToIndex(index, { align: 'auto' })
+  }
+
+  return { virtual, layout, viewport, header, measureRow, pinFrom, scrollTo }
 }

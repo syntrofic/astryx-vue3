@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { parseDate } from '@internationalized/date'
 import { renderToString } from 'vue/server-renderer'
-import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDialog, SEmptyState, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
@@ -23,6 +23,10 @@ const app = createSSRApp({
       defaultView: 'day', events: [{ id: 'review', title: '设计评审', start: parseDate('2026-11-18'), end: parseDate('2026-11-18') }] }),
     h(SCarousel, { label: '作品集', slides: [{ id: 'a', label: '方案一' }, { id: 'b', label: '方案二' }] }),
     h(SEmptyState, { title: '暂无文件', heading: 'h3', appearance: 'surface' }),
+    h(SDataGrid, { label: '资料网格', rows: [{ id: 'file', name: '组件说明' }], rowKey: row => row.id,
+      columns: [{ key: 'name', label: '文件', value: row => row.name }], selectionMode: 'multiple' }),
+    h(SFileTree, { label: '文件目录', items: [{ id: 'file', label: '组件说明' }] }),
+    h(SFloatingToc, { triggerLabel: '查看目录', items: [{ id: 'overview', label: '概览' }] }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -44,6 +48,9 @@ const markup = await renderToString(app)
 assert.match(markup, /<button[^>]*>.*归档项目/)
 assert.match(markup, /<a[^>]*href="\/work"[^>]*aria-current="page"[^>]*>/)
 assert.match(markup, /<main[^>]*aria-label="应用内容"/)
+assert.match(markup, /<table(?=[^>]*role="grid")(?=[^>]*aria-label="资料网格")[^>]*>/)
+assert.match(markup, /<div(?=[^>]*role="tree")(?=[^>]*aria-label="文件目录")[^>]*>/)
+assert.match(markup, /<button(?=[^>]*aria-label="查看目录")(?=[^>]*aria-expanded="false")[^>]*>/)
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)
