@@ -1426,5 +1426,53 @@
     "review": "apps/native-demo/src/DateProReview.vue",
     "reviewNumber": "215",
     "verification": "native-bundle"
+  },
+  "NP.date-range-picker": {
+    "component": "SNativeDateRangePicker",
+    "componentSource": "packages/native/src/components/SNativeDateRangePicker.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/TemporalProReview.vue",
+    "reviewNumber": "216",
+    "verification": "native-bundle"
+  },
+  "NP.date-time-picker": {
+    "component": "SNativeDateTimePicker",
+    "componentSource": "packages/native/src/components/SNativeDateTimePicker.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/TemporalProReview.vue",
+    "reviewNumber": "217",
+    "verification": "native-bundle"
+  },
+  "NP.range-calendar": {
+    "component": "SNativeRangeCalendar",
+    "componentSource": "packages/native/src/components/SNativeRangeCalendar.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/TemporalProReview.vue",
+    "reviewNumber": "218",
+    "verification": "native-bundle"
+  },
+  "NP.time-picker": {
+    "component": "SNativeTimePicker",
+    "componentSource": "packages/native/src/components/SNativeTimePicker.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/TemporalProReview.vue",
+    "reviewNumber": "219",
+    "verification": "native-bundle"
+  },
+  "NP.wheel-date-time-picker": {
+    "component": "SNativeWheelDateTimePicker",
+    "componentSource": "packages/native/src/components/SNativeWheelDateTimePicker.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/TemporalProReview.vue",
+    "reviewNumber": "220",
+    "verification": "native-bundle"
+  },
+  "NP.wheel-time-picker": {
+    "component": "SNativeWheelTimePicker",
+    "componentSource": "packages/native/src/components/SNativeWheelTimePicker.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/TemporalProReview.vue",
+    "reviewNumber": "221",
+    "verification": "native-bundle"
   }
 }

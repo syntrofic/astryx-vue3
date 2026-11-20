@@ -69,3 +69,11 @@ export function nativeWheelSettlement() {
     },
   }
 }
+
+export function nativeWheelWindow(size: number, center: number, visibleCount: number) {
+  const buffer = Math.max(3, visibleCount)
+  const page = Math.floor(center / buffer) * buffer
+  const first = Math.max(0, Math.min(size - 1, page - 2 * buffer))
+  const end = Math.min(size, page + 3 * buffer)
+  return { first, end }
+}
