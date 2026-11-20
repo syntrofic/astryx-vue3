@@ -20,10 +20,11 @@ const props = withDefaults(defineProps<TextControlProps & {
   locale?: string
   formatOptions?: Intl.NumberFormatOptions
   allowWheel?: boolean
+  focusOnChange?: boolean
   decreaseLabel?: string
   increaseLabel?: string
   hideControls?: boolean
-}>(), { decreaseLabel: 'Decrease', increaseLabel: 'Increase', stepSnapping: true })
+}>(), { decreaseLabel: 'Decrease', increaseLabel: 'Increase', stepSnapping: true, focusOnChange: true })
 
 const value = defineModel<number>()
 const initial = value.value
@@ -53,6 +54,8 @@ onFormReset(control, () => { value.value = initial })
       :locale="locale"
       :format-options="formatOptions"
       :disable-wheel-change="!allowWheel"
+      :focus-on-change="focusOnChange"
+      v-slot="{ textValue }"
     >
       <NumberFieldDecrement v-if="!hideControls" class="sy-field-action" :aria-label="decreaseLabel">
         <slot name="decrement">−</slot>
@@ -63,6 +66,9 @@ onFormReset(control, () => { value.value = initial })
         :aria-required="required"
         data-sy-focus-target
       />
+      <span v-if="$slots.display" class="sy-stepped-field__display" aria-hidden="true">
+        <slot name="display" :text="textValue" :value="value" />
+      </span>
       <NumberFieldIncrement v-if="!hideControls" class="sy-field-action" :aria-label="increaseLabel">
         <slot name="increment">+</slot>
       </NumberFieldIncrement>

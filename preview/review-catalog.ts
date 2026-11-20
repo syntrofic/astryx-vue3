@@ -65,6 +65,15 @@ const proSettingsItems = [
 
 export const proSettingsExamples = new Set<string>(proSettingsItems.map(([id]) => id))
 
+const proFormControlsItems = [
+  ['WP.checkbox-button-group', '按钮式复选组', 'SCheckboxButtonGroup'],
+  ['WP.radio-button-group', '按钮式单选组', 'SRadioButtonGroup'],
+  ['WP.number-stepper', '数字步进器', 'SNumberStepper'],
+  ['WP.drop-zone', '文件拖放区', 'SDropZone'],
+] as const
+
+export const proFormControlsExamples = new Set<string>(proFormControlsItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -128,6 +137,7 @@ export const reviewItems = [
   ...colorItems,
   ...proFeedbackItems,
   ...proSettingsItems,
+  ...proFormControlsItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

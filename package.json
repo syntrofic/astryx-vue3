@@ -14,6 +14,10 @@
       "import": "./dist/index.js"
     },
     "./style.css": "./dist/style.css",
+    "./number-stepper": {
+      "types": "./dist/components/SNumberStepper.vue.d.ts",
+      "import": "./dist/number-stepper.js"
+    },
     "./calendar-year-picker": {
       "types": "./dist/components/SCalendarYearPicker.vue.d.ts",
       "import": "./dist/calendar-year-picker.js"
