@@ -37,6 +37,8 @@ export const reviews = [
   { id: 'N.export.radio', number: '111', label: '单选项' },
   ...collectionReviews,
   { id: 'N.slider', number: '121', label: '滑块' },
+  { id: 'N.dialog', number: '122', label: '对话框' },
+  { id: 'N.toast', number: '123', label: '通知' },
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

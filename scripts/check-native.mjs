@@ -81,10 +81,78 @@ async function checkSliderState() {
   assert.equal(sliderThumbAt([0.25, 0.75], 0.5, 1), 1)
 }
 
+async function checkToastQueue() {
+  const { createNativeToastQueue } = await nativeStateModule('toast-queue.ts')
+  const visible = []
+  const timers = new Map()
+  let time = 0
+  let timer = 0
+  const queue = createNativeToastQueue(items => visible.splice(0, visible.length, ...items), () => ({
+    duration: 50, maxVisible: 2,
+  }), {
+    now: () => time,
+    set(callback, delay) {
+      timers.set(++timer, { callback, due: time + delay })
+      return timer
+    },
+    clear: id => timers.delete(id),
+  })
+  const advance = delta => {
+    const until = time + delta
+    for (;;) {
+      const next = [...timers].filter(([, task]) => task.due <= until).sort((a, b) => a[1].due - b[1].due)[0]
+      if (!next) break
+      const [id, { callback, due }] = next
+      time = due
+      timers.delete(id)
+      callback()
+    }
+    time = until
+  }
+  let shown = 0
+  let hidden = 0
+  const first = queue.show({ id: 'first', label: 'First', onShow: () => shown++, onHide: () => hidden++ })
+  assert.equal(queue.show({ id: first, label: 'Duplicate' }), first)
+  const second = queue.show({ label: 'Second', duration: 'persistent' })
+  const third = queue.show('Third')
+  const fourth = queue.show('Fourth')
+  assert.deepEqual(visible.map(item => item.id), [first, second])
+  advance(100)
+  assert.equal(timers.size, 0)
+  queue.entered(first)
+  queue.entered(first)
+  queue.entered(second)
+  advance(20)
+  queue.pause(first, 'touch', true)
+  queue.pauseAll('application', true)
+  queue.pause(first, 'touch', false)
+  advance(100)
+  assert.equal(visible[0].phase, 'visible')
+  queue.pauseAll('application', false)
+  advance(29)
+  assert.equal(visible[0].phase, 'visible')
+  advance(1)
+  assert.equal(visible[0].phase, 'leaving')
+  assert.equal(visible.length, 2)
+  queue.exited(first)
+  assert.deepEqual(visible.map(item => item.id), [second, third])
+  assert.equal(shown, 1)
+  assert.equal(hidden, 1)
+  queue.hide([third, fourth])
+  queue.exited(third)
+  assert.deepEqual(visible.map(item => item.id), [second])
+  queue.hide('all')
+  queue.exited(second)
+  assert.equal(visible.length, 0)
+  queue.dispose()
+  assert.equal(timers.size, 0)
+}
+
 try {
   await checkFormState()
   await checkCollectionState()
   await checkSliderState()
+  await checkToastQueue()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),
