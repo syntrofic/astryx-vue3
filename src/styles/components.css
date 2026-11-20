@@ -289,7 +289,10 @@
   }
 
   .sy-motion-text { position: relative; }
+  .sy-motion-text > .sy-visually-hidden { inset-block-start: 0; inset-inline-start: 0; }
   .sy-motion-text__visual { display: inline-flex; white-space: pre; }
+  .sy-motion-text__group { display: contents; }
+  .sy-motion-text__group[dir='ltr'] { display: inline-flex; }
   .sy-motion-text__place { position: relative; display: grid; overflow: clip; }
   .sy-motion-text__place[data-motion='roll'] { inline-size: 1ch; font-variant-numeric: tabular-nums; }
   .sy-motion-text__glyph { grid-area: 1 / 1; }

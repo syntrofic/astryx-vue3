@@ -8,8 +8,9 @@ import {
   RangeCalendarGridHead, RangeCalendarGridRow, RangeCalendarHeadCell, RangeCalendarHeader,
   RangeCalendarHeading, RangeCalendarNext, RangeCalendarPrev, type DateValue,
 } from 'reka-ui'
-import type { CalendarLabels, CalendarMonth } from './date-controls'
+import { positiveCount, type CalendarLabels, type CalendarMonth } from './date-controls'
 import SCalendarYearPicker from '../components/SCalendarYearPicker.vue'
+import SFocusGroup from '../components/SFocusGroup.vue'
 import SMotionText from '../components/SMotionText.vue'
 
 const props = defineProps<{
@@ -24,6 +25,7 @@ const props = defineProps<{
   minValue?: DateValue
   maxValue?: DateValue
   navigationLabels?: CalendarLabels
+  weeksInMonth?: number
 }>()
 const emit = defineEmits<{ navigate: [date: DateValue] }>()
 defineSlots<{ indicator?: (props: { date: DateValue; selected?: boolean }) => unknown }>()
@@ -43,6 +45,14 @@ const yearOpen = ref(false)
 const yearButton = useTemplateRef<HTMLButtonElement>('yearButton')
 const monthFormat = computed(() => new Intl.DateTimeFormat(props.locale, {
   calendar: props.date.calendar.identifier, month: 'long', year: 'numeric', timeZone: 'UTC',
+}))
+const months = computed(() => props.grid.map(month => {
+  const count = positiveCount(props.weeksInMonth, month.rows.length)
+  const lastDay = month.rows.at(-1)?.at(-1)
+  if (!lastDay || count <= month.rows.length) return month
+  const extra = Array.from({ length: count - month.rows.length }, (_, week) =>
+    Array.from({ length: 7 }, (_, day) => lastDay.add({ days: week * 7 + day + 1 })))
+  return { ...month, rows: [...month.rows, ...extra] }
 }))
 
 function closeYears() {
@@ -99,13 +109,13 @@ function jump(year: DateValue | DateValue[] | undefined) {
     >›</component>
   </component>
   <div class="sy-calendar__stack">
-    <div
+    <SFocusGroup
       class="sy-calendar__months"
       :inert="yearOpen"
       :aria-hidden="yearOpen || undefined"
       :style="{ '--sy-calendar-months': grid.length }"
     >
-      <div v-for="(month, index) in grid" :key="index" class="sy-calendar__month">
+      <div v-for="(month, index) in months" :key="index" class="sy-calendar__month">
         <div v-if="grid.length > 1" class="sy-calendar__month-label">
           <SMotionText :value="monthFormat.format(toCalendarDate(month.value).toDate('UTC'))" motion="roll" />
         </div>
@@ -124,8 +134,8 @@ function jump(year: DateValue | DateValue[] | undefined) {
             <component :is="parts.row" v-for="(week, weekIndex) in month.rows" :key="weekIndex">
               <component
                 :is="parts.cell"
-                v-for="day in week"
-                :key="day.toString()"
+                v-for="(day, dayIndex) in week"
+                :key="dayIndex"
                 :date="day"
                 class="sy-calendar__cell"
               >
@@ -135,8 +145,9 @@ function jump(year: DateValue | DateValue[] | undefined) {
                   :day="day"
                   :month="month.value"
                   class="sy-calendar__day"
+                  data-sy-focus-target
                 >
-                  {{ dayValue }}
+                  <SMotionText :value="dayValue" motion="roll" />
                   <slot name="indicator" :date="day" :selected="selected" />
                 </component>
               </component>
@@ -144,7 +155,7 @@ function jump(year: DateValue | DateValue[] | undefined) {
           </component>
         </component>
       </div>
-    </div>
+    </SFocusGroup>
     <Transition name="sy-calendar-years">
       <div v-if="yearOpen" class="sy-calendar__years" @keydown.escape.stop.prevent="closeYears">
         <SCalendarYearPicker

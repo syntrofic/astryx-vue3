@@ -1,47 +1,93 @@
 <script setup lang="ts">
 import { RangeCalendarRoot, type DateValue, type DateRange } from 'reka-ui'
-import type { CalendarOptions, CalendarPresentation, RangeOptions } from '../internal/date-controls'
+import { computed, shallowRef } from 'vue'
+import { calendarPeriod, mapRange, monthCount, monthPaging, useMonthDates, type CalendarOptions, type CalendarPresentation, type RangeDateMatcher, type RangeOptions } from '../internal/date-controls'
 import SCalendarPanel from '../internal/SCalendarPanel.vue'
+import SCalendarPeriod from '../internal/SCalendarPeriod.vue'
 
-withDefaults(defineProps<CalendarOptions & CalendarPresentation & RangeOptions>(), { fixedWeeks: true })
+const props = withDefaults(defineProps<Omit<CalendarOptions, 'isDateUnavailable'> & CalendarPresentation & RangeOptions & {
+  isDateUnavailable?: RangeDateMatcher
+}>(), { fixedWeeks: true, pagedNavigation: undefined })
 const value = defineModel<DateRange>()
 const placeholder = defineModel<DateValue>('placeholder')
 const emit = defineEmits<{ 'start-change': [date: DateValue | undefined]; 'valid-change': [range: DateRange] }>()
+const period = computed(() => calendarPeriod(props.visibleDuration))
+const pendingStart = shallowRef<DateValue>()
+const { toDisplay, toModel, minValue: monthMin, maxValue: monthMax, defaultMonth } = useMonthDates(
+  props, () => value.value?.start ?? value.value?.end ?? placeholder.value ?? props.defaultPlaceholder,
+)
+const monthValue = computed({
+  get: () => mapRange(value.value, toDisplay),
+  set: date => { value.value = mapRange(date, toModel) },
+})
+const monthPlaceholder = computed({
+  get: () => placeholder.value && toDisplay(placeholder.value),
+  set: date => { placeholder.value = date && toModel(date) },
+})
+
+function unavailable(date: DateValue) {
+  const { start, end } = value.value ?? {}
+  const anchor = props.fixedDate === 'end' ? end : props.fixedDate === 'start' ? start
+    : !end ? pendingStart.value ?? start : undefined
+  return props.isDateUnavailable?.(toModel(date), anchor) ?? false
+}
+
+function startChanged(date: DateValue | undefined) {
+  pendingStart.value = date && toModel(date)
+  emit('start-change', pendingStart.value)
+}
+
+function validChanged(range: DateRange) {
+  emit('valid-change', { start: range.start && toModel(range.start), end: range.end && toModel(range.end) })
+}
 </script>
 
 <template>
-  <RangeCalendarRoot
-    v-slot="{ date, grid, weekDays, locale: calendarLocale }"
-    v-model="value"
+  <SCalendarPeriod
+    v-if="period"
+    v-bind="{ ...props, ...period }"
+    v-model:range-value="value"
     v-model:placeholder="placeholder"
+    range
+    @start-change="emit('start-change', $event)"
+    @valid-change="emit('valid-change', $event)"
+  >
+    <template v-if="$slots.indicator" #indicator="day"><slot name="indicator" v-bind="day" /></template>
+  </SCalendarPeriod>
+  <RangeCalendarRoot
+    v-else
+    v-slot="{ date, grid, weekDays, locale: calendarLocale }"
+    v-model="monthValue"
+    v-model:placeholder="monthPlaceholder"
     class="sy-calendar"
     role="group"
     :calendar-label="label"
+    :aria-invalid="invalid || undefined"
     :disabled="disabled"
     :readonly="readonly"
     :locale="locale"
     :dir="dir"
-    :min-value="minValue"
-    :max-value="maxValue"
-    :default-placeholder="defaultPlaceholder"
-    :fixed-weeks="fixedWeeks"
-    :number-of-months="numberOfMonths"
+    :min-value="monthMin"
+    :max-value="monthMax"
+    :default-placeholder="defaultMonth(value?.start)"
+    :fixed-weeks="weeksInMonth === undefined && fixedWeeks"
+    :number-of-months="monthCount(props)"
     :week-starts-on="weekStartsOn"
     :weekday-format="weekdayFormat"
-    :paged-navigation="pagedNavigation"
+    :paged-navigation="monthPaging(props)"
     :prevent-deselect="preventDeselect"
     :initial-focus="initialFocus"
-    :is-date-disabled="isDateDisabled"
-    :is-date-unavailable="isDateUnavailable"
+    :is-date-disabled="day => isDateDisabled?.(toModel(day)) ?? false"
+    :is-date-unavailable="unavailable"
     :disable-days-outside-current-view="disableDaysOutsideCurrentView"
-    :next-page="nextPage"
-    :prev-page="prevPage"
+    :next-page="nextPage && (day => toDisplay(nextPage!(toModel(day))))"
+    :prev-page="prevPage && (day => toDisplay(prevPage!(toModel(day))))"
     :allow-non-contiguous-ranges="allowNonContiguousRanges"
     :maximum-days="maximumDays"
-    :is-date-highlightable="isDateHighlightable"
+    :is-date-highlightable="day => isDateHighlightable?.(toModel(day)) ?? false"
     :fixed-date="fixedDate"
-    @update:start-value="emit('start-change', $event)"
-    @update:valid-model-value="emit('valid-change', $event)"
+    @update:start-value="startChanged"
+    @update:valid-model-value="validChanged"
   >
     <SCalendarPanel
       :date="date"
@@ -50,14 +96,17 @@ const emit = defineEmits<{ 'start-change': [date: DateValue | undefined]; 'valid
       :locale="calendarLocale"
       :dir="dir"
       :disabled="disabled"
-      :min-value="minValue"
-      :max-value="maxValue"
+      :min-value="monthMin"
+      :max-value="monthMax"
       :year-picker="yearPicker"
       :navigation-labels="navigationLabels"
+      :weeks-in-month="weeksInMonth"
       range
-      @navigate="placeholder = $event"
+      @navigate="monthPlaceholder = $event"
     >
-      <template v-if="$slots.indicator" #indicator="day"><slot name="indicator" v-bind="day" /></template>
+      <template v-if="$slots.indicator" #indicator="{ date: day, selected: marked }">
+        <slot name="indicator" :date="toModel(day)" :selected="marked" />
+      </template>
     </SCalendarPanel>
   </RangeCalendarRoot>
 </template>

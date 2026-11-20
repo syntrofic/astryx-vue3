@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { inject, useTemplateRef } from 'vue'
+import { computed, inject, useTemplateRef } from 'vue'
 import {
   DatePickerRoot, DatePickerAnchor, DatePickerField, DatePickerTrigger,
-  DatePickerContent, DatePickerCalendar, type DateValue,
+  DatePickerContent, type DateValue,
 } from 'reka-ui'
-import type { DatePickerOptions } from '../internal/date-controls'
+import { focusPeriodOnOpen, pickerCalendarOptions, type DatePickerOptions } from '../internal/date-controls'
 import { dialogContainer } from '../internal/dialog-container'
 import { useTextControl, type TextControlProps } from '../internal/field'
 import { onFormReset } from '../internal/form-reset'
-import SCalendarPanel from '../internal/SCalendarPanel.vue'
+import SCalendar from './SCalendar.vue'
 import SDateInputGroup from './SDateInputGroup.vue'
 import SLabel from './SLabel.vue'
 import SDescription from './SDescription.vue'
@@ -17,7 +17,7 @@ import SFieldError from './SFieldError.vue'
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<TextControlProps & DatePickerOptions & {
   name?: string
-}>(), { triggerText: 'Calendar', triggerLabel: 'Choose date', fixedWeeks: true, closeOnSelect: true })
+}>(), { triggerText: 'Calendar', triggerLabel: 'Choose date', fixedWeeks: true, closeOnSelect: true, pagedNavigation: undefined })
 const value = defineModel<DateValue>()
 const placeholder = defineModel<DateValue>('placeholder')
 const open = defineModel<boolean>('open', { default: false })
@@ -25,7 +25,12 @@ const initial = value.value
 const container = inject(dialogContainer, null)
 const root = useTemplateRef<HTMLDivElement>('field')
 const { id, hintId, errorId, disabled, required, invalid, controlAttrs } = useTextControl(props, 'sy-date-picker')
+const calendar = computed(() => pickerCalendarOptions(props, value.value))
 onFormReset(() => root.value?.querySelector('input') ?? null, () => { value.value = initial })
+
+function updateCalendar(date: DateValue | DateValue[] | undefined) {
+  if (!Array.isArray(date)) value.value = date
+}
 </script>
 
 <template>
@@ -49,13 +54,6 @@ onFormReset(() => root.value?.querySelector('input') ?? null, () => { value.valu
       :hide-time-zone="hideTimeZone"
       :hour-cycle="hourCycle"
       :step="step"
-      :fixed-weeks="fixedWeeks"
-      :number-of-months="numberOfMonths"
-      :week-starts-on="weekStartsOn"
-      :weekday-format="weekdayFormat"
-      :paged-navigation="pagedNavigation"
-      :prevent-deselect="preventDeselect"
-      :is-date-disabled="isDateDisabled"
       :is-date-unavailable="isDateUnavailable"
       :close-on-select="closeOnSelect"
     >
@@ -83,24 +81,20 @@ onFormReset(() => root.value?.querySelector('input') ?? null, () => { value.valu
         :align="align ?? 'start'"
         :side-offset="6"
         :collision-padding="8"
+        @open-auto-focus="focusPeriodOnOpen"
         @escape-key-down.prevent="open = false"
       >
-        <DatePickerCalendar v-slot="{ date, grid, weekDays, locale: calendarLocale }" class="sy-calendar">
-          <SCalendarPanel
-            :date="date"
-            :grid="grid"
-            :week-days="weekDays"
-            :locale="calendarLocale"
-            :dir="dir"
-            :min-value="minValue"
-            :max-value="maxValue"
-            :year-picker="yearPicker"
-            :navigation-labels="navigationLabels"
-            @navigate="placeholder = $event"
-          >
-            <template v-if="$slots.indicator" #indicator="day"><slot name="indicator" v-bind="day" /></template>
-          </SCalendarPanel>
-        </DatePickerCalendar>
+        <SCalendar
+          v-bind="calendar"
+          :model-value="value"
+          v-model:placeholder="placeholder"
+          :label="label"
+          :disabled="disabled"
+          :invalid="invalid"
+          @update:model-value="updateCalendar"
+        >
+          <template v-if="$slots.indicator" #indicator="day"><slot name="indicator" v-bind="day" /></template>
+        </SCalendar>
       </DatePickerContent>
     </DatePickerRoot>
     <SDescription v-if="description" :id="hintId">{{ description }}</SDescription>

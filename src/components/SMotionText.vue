@@ -13,19 +13,42 @@ const segmenter = typeof Intl.Segmenter === 'function'
 const versions: number[] = []
 let previous: string[] = []
 let sequence = 0
+const digit = /^\p{Decimal_Number}$/u
+const joiningLetter = /^[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Mandaic}]/u
 
 function readCharacters(value: string) {
-  return segmenter
+  const graphemes = segmenter
     ? Array.from(segmenter.segment(value), part => part.segment)
     : Array.from(value)
+  const places: string[] = []
+  let joins = false
+  for (const grapheme of graphemes) {
+    const nextJoins = joiningLetter.test(grapheme) && /\p{Letter}/u.test(grapheme)
+    if (joins && nextJoins) places[places.length - 1] += grapheme
+    else places.push(grapheme)
+    joins = nextJoins
+  }
+  return places
 }
 
 const characters = computed(() => readCharacters(props.value))
-const placeKeys = computed(() => characters.value.map((character, index) => ({
-  character,
-  key: versions[index] ?? 0,
-  motion: props.motion === 'roll' && /^\p{Decimal_Number}$/u.test(character) ? 'roll' : 'reveal',
-})))
+const placeGroups = computed(() => {
+  const groups: { index: number; numeric: boolean; places: { character: string; key: number; motion: 'roll' | 'reveal' }[] }[] = []
+  for (const [index, character] of characters.value.entries()) {
+    const numeric = digit.test(character)
+    // Keep a run of digits in reading order when the surrounding text is right-to-left.
+    const adjacentDigits = /^[.,\u066b\u066c]$/u.test(character)
+      && digit.test(characters.value[index - 1] ?? '') && digit.test(characters.value[index + 1] ?? '')
+    const numberGroup = numeric || adjacentDigits
+    if (groups.at(-1)?.numeric !== numberGroup) groups.push({ index, numeric: numberGroup, places: [] })
+    groups.at(-1)?.places.push({
+      character,
+      key: versions[index] ?? 0,
+      motion: props.motion === 'roll' && numeric ? 'roll' : 'reveal',
+    })
+  }
+  return groups
+})
 
 watch(characters, next => {
   for (const [index, character] of next.entries()) {
@@ -39,15 +62,17 @@ watch(characters, next => {
   <span class="sy-motion-text">
     <span class="sy-visually-hidden" :aria-live="announce ? 'polite' : undefined">{{ value }}</span>
     <span class="sy-motion-text__visual" aria-hidden="true">
-      <span
-        v-for="({ character, key, motion: animation }, index) in placeKeys"
-        :key="index"
-        class="sy-motion-text__place"
-        :data-motion="animation"
-      >
-        <Transition name="sy-character">
-          <span :key="key" class="sy-motion-text__glyph">{{ character }}</span>
-        </Transition>
+      <span v-for="group in placeGroups" :key="group.index" class="sy-motion-text__group" :dir="group.numeric ? 'ltr' : undefined">
+        <span
+          v-for="({ character, key, motion: animation }, index) in group.places"
+          :key="index"
+          class="sy-motion-text__place"
+          :data-motion="animation"
+        >
+          <Transition name="sy-character">
+            <span :key="key" class="sy-motion-text__glyph">{{ character }}</span>
+          </Transition>
+        </span>
       </span>
     </span>
   </span>

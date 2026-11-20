@@ -5,9 +5,9 @@ import { DateFieldRoot } from 'reka-ui'
 import {
   SButton, SCalendar, SCalendarYearPicker, SDateField, SDateInputGroup, SDatePicker,
   SDateRangePicker, SForm, SInputOTP, SMotionText, SNumberField, SRangeCalendar,
-  SSearchField, STimeField,
+  SSearchField, STimeField, SToggleButtonGroup,
 } from '../src'
-import type { DateRange, DateValue, TimeValue } from '../src'
+import type { CalendarDuration, DateRange, DateValue, TimeValue } from '../src'
 
 defineProps<{ id: string }>()
 
@@ -25,19 +25,52 @@ const amount = ref(120)
 const query = ref('')
 const result = ref('')
 const showTwo = ref(false)
+const calendarView = ref('month')
+const arabic = ref(false)
+const calendarExamples = new Set(['W.calendar', 'W.date-picker', 'W.date-range-picker', 'W.range-calendar'])
+const views = [
+  { value: 'month', label: '月' },
+  { value: 'week', label: '两周' },
+  { value: 'day', label: '单日' },
+  { value: 'days', label: '五日' },
+]
+const durations: Record<string, CalendarDuration> = {
+  week: { weeks: 2 }, day: { days: 1 }, days: { days: 5 },
+}
+const duration = computed(() => durations[calendarView.value])
 const selectedRange = computed(() => range.value.start && range.value.end
   ? `${range.value.start.toString()} 至 ${range.value.end.toString()}`
   : range.value.start?.toString() ?? '选择起始日期')
 
-const navigation = { previousMonth: '上个月', nextMonth: '下个月', chooseYear: '选择年份', previousYears: '更早年份', nextYears: '更晚年份' }
+const navigation = {
+  previousMonth: '上个月', nextMonth: '下个月', previousWeek: '上一页周历', nextWeek: '下一页周历',
+  previousDay: '上一页日期', nextDay: '下一页日期', chooseYear: '选择年份', previousYears: '更早年份', nextYears: '更晚年份',
+}
 const currency = { style: 'currency', currency: 'CNY', minimumFractionDigits: 2 } as const
 function unavailable(day: DateValue) { return day.day === 22 }
+function unavailableForRelease(day: DateValue, anchor?: DateValue) { return !!anchor && day.day === 22 }
 function submit(_: SubmitEvent, data: FormData) {
   result.value = [...data].map(([, value]) => value).join(' · ')
 }
 </script>
 
 <template>
+  <div v-if="calendarExamples.has(id)" class="review__row">
+    <SToggleButtonGroup
+      :model-value="calendarView"
+      :items="views"
+      label="日历视图"
+      @update:model-value="calendarView = $event ?? 'month'"
+    />
+    <SButton
+      v-if="id === 'W.calendar'"
+      size="sm"
+      variant="ghost"
+      :pressed="arabic"
+      @click="arabic = !arabic"
+    >阿拉伯语</SButton>
+  </div>
+
   <SForm v-if="id === 'W.input-otp'" @submit="submit" @reset="result = ''">
     <SInputOTP
       v-model="code"
@@ -96,7 +129,9 @@ function submit(_: SubmitEvent, data: FormData) {
       v-model="date"
       v-model:placeholder="month"
       label="项目日历"
-      locale="zh-CN"
+      :locale="arabic ? 'ar-SA-u-ca-islamic-umalqura' : 'zh-CN'"
+      :dir="arabic ? 'rtl' : 'ltr'"
+      :visible-duration="duration"
       :min-value="min"
       :max-value="max"
       :week-starts-on="1"
@@ -126,6 +161,8 @@ function submit(_: SubmitEvent, data: FormData) {
       name="release"
       label="发布日期"
       locale="zh-CN"
+      :visible-duration="duration"
+      selection-alignment="start"
       trigger-text="日历"
       trigger-label="打开发布日期日历"
       :min-value="min"
@@ -148,6 +185,8 @@ function submit(_: SubmitEvent, data: FormData) {
       name="window"
       label="交付周期"
       locale="zh-CN"
+      :visible-duration="duration"
+      selection-alignment="start"
       trigger-text="日历"
       trigger-label="打开交付周期日历"
       start-label="开始日期"
@@ -172,11 +211,14 @@ function submit(_: SubmitEvent, data: FormData) {
       v-model="range"
       label="交付日期范围"
       locale="zh-CN"
+      :visible-duration="duration"
+      page-behavior="single"
       :min-value="min"
       :max-value="max"
       :week-starts-on="1"
       :navigation-labels="navigation"
       :maximum-days="16"
+      :is-date-unavailable="unavailableForRelease"
       year-picker
     />
     <SMotionText class="review__result" :value="selectedRange" motion="roll" announce />
