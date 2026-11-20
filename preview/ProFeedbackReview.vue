@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SButton, SMotionText, SNumberValue, SPressableFeedback, STrendChip } from '../src'
+import { SButton, SEmojiPicker, SEmojiReactionButton, SMotionText, SNumberValue, SPressableFeedback, SRating, STrendChip, type EmojiChoice } from '../src'
 
 defineProps<{ id: string }>()
 const updated = ref(false)
@@ -8,6 +8,32 @@ const positive = ref(true)
 const report = ref('')
 const percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' }
 const directions = { up: '上升', down: '下降', neutral: '持平' }
+const rating = ref(3.5)
+const customRating = ref(3)
+const submittedRating = ref('')
+const emojiChoice = ref('用鼠标或键盘选择')
+const pickerRecent = ref(['👍', '✨', '🎉'])
+const reactions = ref([
+  { glyph: '👍', label: '赞', count: 99, selected: false },
+  { glyph: '🎉', label: '庆祝', count: 12, selected: true },
+  { glyph: '❤️', label: '红心', count: 4, selected: false },
+])
+const ratingLabel = (value: number, max: number) => `${value} / ${max} 分`
+const reactionLabel = (label: string, count: number) => `${label}，${count} 个反应`
+
+function saveRating(event: SubmitEvent) {
+  submittedRating.value = '已提交 ' + String(new FormData(event.currentTarget as HTMLFormElement).get('rating')) + ' 分'
+}
+
+function addReaction(choice: EmojiChoice) {
+  const existing = reactions.value.find(reaction => reaction.glyph === choice.glyph)
+  if (!existing) {
+    reactions.value.push({ ...choice, count: 1, selected: true })
+  } else if (!existing.selected) {
+    existing.selected = true
+    existing.count++
+  }
+}
 </script>
 
 <template>
@@ -51,5 +77,63 @@ const directions = { up: '上升', down: '下降', neutral: '持平' }
       </SPressableFeedback>
     </div>
     <p class="review__result"><SMotionText :value="report" announce /></p>
+  </div>
+
+  <div v-else-if="id === 'WP.rating'" class="review__stack">
+    <form class="rating-showcase" @submit.prevent="saveRating" @reset="submittedRating = ''">
+      <div class="rating-showcase__row">
+        <span>编辑评分</span>
+        <SRating v-model="rating" label="编辑评分" name="rating" :step=".5" :format-value="ratingLabel" clearable />
+        <SNumberValue :value="rating" :reserve="3" :format-options="{ minimumFractionDigits: 1 }" />
+      </div>
+      <div class="rating-showcase__row">
+        <span>平均评分</span>
+        <SRating readonly :model-value="4.3" label="平均评分" :format-value="ratingLabel" />
+        <SNumberValue :value="4.3" :reserve="3" />
+      </div>
+      <div class="rating-showcase__row">
+        <span>自定义图形</span>
+        <SRating v-model="customRating" label="自定义图形" size="sm" :count="4" :format-value="ratingLabel">
+          <template #glyph>◆</template>
+        </SRating>
+        <SNumberValue :value="customRating" :reserve="3" />
+      </div>
+      <div class="rating-showcase__row">
+        <span>评分已关闭</span>
+        <SRating disabled :model-value="2" name="disabled-rating" label="评分已关闭" size="sm" :format-value="ratingLabel" />
+      </div>
+      <div class="review__row">
+        <SButton size="sm" type="submit">提交评分</SButton>
+        <SButton size="sm" type="reset" variant="secondary">恢复初始值</SButton>
+      </div>
+    </form>
+    <p class="review__result"><SMotionText :value="submittedRating" announce /></p>
+  </div>
+  <div v-else-if="id === 'WP.emoji-picker'" class="emoji-showcase">
+    <SEmojiPicker v-model:recent="pickerRecent" inline locale="zh" @select="emojiChoice = $event.glyph + ' ' + $event.label" />
+    <div class="review__stack">
+      <div class="review__row">
+        <SEmojiPicker v-model:recent="pickerRecent" locale="en" size="sm" label="打开浮层选择器"
+          @select="emojiChoice = $event.glyph + ' ' + $event.label" />
+      </div>
+      <p class="review__result"><SMotionText :value="emojiChoice" announce /></p>
+    </div>
+  </div>
+  <div v-else-if="id === 'WP.emoji-reaction-button'" class="review__stack">
+    <article class="reaction-showcase">
+      <p>品牌资源库已更新，插画和使用规范都已归档。</p>
+      <TransitionGroup name="reaction-list" tag="div" class="review__row">
+        <SEmojiReactionButton v-for="reaction in reactions" :key="reaction.glyph"
+          v-model:selected="reaction.selected" v-model:count="reaction.count" :emoji="reaction.glyph" :label="reaction.label"
+          :format-label="reactionLabel" />
+        <span key="add">
+          <SEmojiPicker locale="zh" size="sm" label="添加表情" @select="addReaction" />
+        </span>
+      </TransitionGroup>
+    </article>
+    <dl class="reaction-showcase__states">
+      <div><dt>只读统计</dt><dd><SEmojiReactionButton readonly emoji="✨" label="闪光" :count="18" :format-label="reactionLabel" /></dd></div>
+      <div><dt>已关闭</dt><dd><SEmojiReactionButton disabled emoji="🙌" label="举双手" :count="8" :format-label="reactionLabel" /></dd></div>
+    </dl>
   </div>
 </template>

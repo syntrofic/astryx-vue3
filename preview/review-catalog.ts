@@ -47,6 +47,9 @@ const proFeedbackItems = [
   ['WP.number-value', '数值显示', 'SNumberValue'],
   ['WP.trend-chip', '趋势标签', 'STrendChip'],
   ['WP.pressable-feedback', '按压反馈', 'SPressableFeedback'],
+  ['WP.rating', '评分', 'SRating'],
+  ['WP.emoji-picker', '表情选择器', 'SEmojiPicker'],
+  ['WP.emoji-reaction-button', '表情反应按钮', 'SEmojiReactionButton'],
 ] as const
 
 export const proFeedbackExamples = new Set<string>(proFeedbackItems.map(([id]) => id))

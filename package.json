@@ -4,7 +4,8 @@
   "description": "Syntrofic UI components for Vue 3",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "LICENSES"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
@@ -95,6 +96,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@vitejs/plugin-vue": "^6.0.11",
+    "emojibase-data": "18.0.0",
     "typescript": "~5.9.3",
     "vite": "^8.3.8",
     "vue": "^3.5.45",
