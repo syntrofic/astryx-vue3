@@ -91,13 +91,14 @@ onBeforeUnmount(() => {
 
   <section v-else class="review-widgets">
     <SWidget title="资源交付" description="近七日统计" tone="sage" :state="widgetState" status-label="正在刷新"
-      class="review-widget__deliveries" min-content-height="7.5rem">
+      class="review-widget__deliveries" min-content-height="6.25rem">
       <template #actions><SButton size="sm" variant="secondary" :loading="widgetState === 'loading'" @click="refresh">刷新</SButton></template>
       <SKpiGroup label="交付指标" :responsive="false" dividers>
         <SKpi title="下载量" :value="downloaded" :reserve="5" suffix="次" locale="zh-CN" tone="sage" />
         <SKpi title="校验完成" :value="72" :reserve="2" suffix="%" locale="zh-CN" tone="blue" />
       </SKpiGroup>
-      <template #footer>每次刷新会更新交付统计。</template>
+      <template #loading="{ label }"><span>{{ label }}</span></template>
+      <template #footer><SMotionText :value="downloaded === 1428 ? '最后同步 16:30' : '最后同步 16:31'" /></template>
     </SWidget>
     <SWidget title="交付记录" tone="blue" :state="retryState"
       :status-label="retryState === 'error' ? '交付记录暂不可用' : retryState === 'loading' ? '正在读取' : '暂无交付记录'"

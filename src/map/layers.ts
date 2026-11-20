@@ -128,7 +128,7 @@ export function routeLayer(prefix: string, route: MapRouteSpec, tone: string): M
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': route.color ?? tone, 'line-opacity': route.opacity ?? .92, 'line-width': route.width ?? 3,
-        'line-dasharray': route.dashArray ? [...route.dashArray] : undefined,
+        ...(route.dashArray ? { 'line-dasharray': [...route.dashArray] } : {}),
       },
     }],
   }
