@@ -120,9 +120,6 @@
   }
   @keyframes sy-map-cluster-in { from { scale: .6; } to { scale: 1; } }
 
-  .sy-map .sy-map__popup { z-index: 3; }
-  .sy-map .sy-map__popup > .maplibregl-popup-tip { display: none; }
-  .sy-map .sy-map__popup > .maplibregl-popup-content { background: transparent; padding: 0; box-shadow: none; }
   .sy-map__popup-panel {
     box-sizing: border-box;
     display: grid;
@@ -156,3 +153,7 @@
   .sy-map__attribution { inset-inline-start: 8px; inset-block-end: 7px; }
   .sy-map__location-error { inset-inline-start: 8px; inset-block-start: 8px; }
 }
+
+.sy-map .sy-map__popup { z-index: 3; }
+.sy-map .sy-map__popup > .maplibregl-popup-tip { display: none; }
+.sy-map .sy-map__popup > .maplibregl-popup-content { background: transparent; padding: 0; box-shadow: none; }
