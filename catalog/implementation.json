@@ -1062,5 +1062,23 @@
     "status": "implementation",
     "review": "/?component=WP.empty-state",
     "reviewNumber": "161"
+  },
+  "WP.data-grid": {
+    "component": "SDataGrid",
+    "status": "implementation",
+    "review": "/?component=WP.data-grid",
+    "reviewNumber": "162"
+  },
+  "WP.file-tree": {
+    "component": "SFileTree",
+    "status": "implementation",
+    "review": "/?component=WP.file-tree",
+    "reviewNumber": "163"
+  },
+  "WP.floating-toc": {
+    "component": "SFloatingToc",
+    "status": "implementation",
+    "review": "/?component=WP.floating-toc",
+    "reviewNumber": "164"
   }
 }

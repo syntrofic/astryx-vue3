@@ -114,6 +114,14 @@ const proDataDisplayItems = [
 
 export const proDataDisplayExamples = new Set<string>(proDataDisplayItems.map(([id]) => id))
 
+const proCollectionsItems = [
+  ['WP.data-grid', '数据网格', 'SDataGrid'],
+  ['WP.file-tree', '文件树', 'SFileTree'],
+  ['WP.floating-toc', '浮动目录', 'SFloatingToc'],
+] as const
+
+export const proCollectionsExamples = new Set<string>(proCollectionsItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -183,6 +191,7 @@ export const reviewItems = [
   ...proAppShellItems,
   ...proComposedItems,
   ...proDataDisplayItems,
+  ...proCollectionsItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]
