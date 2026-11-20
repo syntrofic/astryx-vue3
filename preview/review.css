@@ -121,3 +121,12 @@
 
 .content-review, .content-review__form { display: grid; min-inline-size: 0; gap: 8px; }
 .content-review__form .review__result { min-block-size: 1.35em; }
+
+.navigation-review { display: grid; gap: 10px; inline-size: min(100%, 34rem); }
+.navigation-review__block { display: grid; min-inline-size: 0; gap: 5px; }
+.navigation-review__segment-options { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; align-items: start; gap: 10px 18px; }
+.navigation-review__block > p { margin: 0; font-weight: 620; }
+.navigation-review__tracking { margin-block-start: 2px; padding: 8px 10px; border-radius: var(--sy-radius-md); background: var(--sy-canvas); }
+.navigation-review__resource { display: grid; gap: 3px; padding: 12px; border-radius: inherit; background: var(--sy-surface-sage); }
+.navigation-review__resource > span { color: var(--sy-text-muted); font-size: .8125rem; }
+.sy-context-menu__trigger[data-disabled] .navigation-review__resource { background: var(--sy-surface-muted); opacity: .64; }
