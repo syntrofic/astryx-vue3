@@ -1146,5 +1146,53 @@
     "status": "implementation",
     "review": "/?component=WP.widget",
     "reviewNumber": "175"
+  },
+  "WP.area-chart": {
+    "component": "SAreaChart",
+    "status": "implementation",
+    "review": "/?component=WP.area-chart",
+    "reviewNumber": "176"
+  },
+  "WP.bar-chart": {
+    "component": "SBarChart",
+    "status": "implementation",
+    "review": "/?component=WP.bar-chart",
+    "reviewNumber": "177"
+  },
+  "WP.chart-tooltip": {
+    "component": "SChartTooltip",
+    "status": "implementation",
+    "review": "/?component=WP.chart-tooltip",
+    "reviewNumber": "178"
+  },
+  "WP.composed-chart": {
+    "component": "SComposedChart",
+    "status": "implementation",
+    "review": "/?component=WP.composed-chart",
+    "reviewNumber": "179"
+  },
+  "WP.line-chart": {
+    "component": "SLineChart",
+    "status": "implementation",
+    "review": "/?component=WP.line-chart",
+    "reviewNumber": "180"
+  },
+  "WP.pie-chart": {
+    "component": "SPieChart",
+    "status": "implementation",
+    "review": "/?component=WP.pie-chart",
+    "reviewNumber": "181"
+  },
+  "WP.radar-chart": {
+    "component": "SRadarChart",
+    "status": "implementation",
+    "review": "/?component=WP.radar-chart",
+    "reviewNumber": "182"
+  },
+  "WP.radial-chart": {
+    "component": "SRadialChart",
+    "status": "implementation",
+    "review": "/?component=WP.radial-chart",
+    "reviewNumber": "183"
   }
 }

@@ -4,10 +4,13 @@ import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { parseDate } from '@internationalized/date'
 import { renderToString } from 'vue/server-renderer'
-import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SListView, STimeline, STimelineItem, SWidget, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SListView, SAreaChart, SBarChart, SChartTooltip, SComposedChart, SLineChart, SPieChart, SRadarChart, SRadialChart, STimeline, STimelineItem, SWidget, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 import SMap from '../dist/map.js'
 
+const chartRows = [{ label: '周一', values: { count: 14 } }, { label: '周二', values: { count: 18 } }]
+const chartSeries = [{ label: '数量', key: 'count' }]
+const chartSlices = [{ id: 'release', label: '已交付', value: 18 }]
 const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
   render: () => h('div', [
@@ -46,6 +49,14 @@ const app = createSSRApp({
       h(STimelineItem, { key: 'first', title: '发布', datetime: '2026-11-20', status: 'current' }),
     ]),
     h(SWidget, { title: '本周记录', state: 'empty', statusLabel: '尚无记录' }),
+    h(SAreaChart, { label: '季度发布面积', data: chartRows, series: chartSeries }),
+    h(SBarChart, { label: '季度发布柱形', data: chartRows, series: chartSeries }),
+    h(SChartTooltip, { title: '季度数量', items: [{ key: 'count', label: '发布', value: 18 }] }),
+    h(SComposedChart, { label: '季度组合', data: chartRows, series: [{ ...chartSeries[0], mark: 'bar' }] }),
+    h(SLineChart, { label: '季度走势', data: chartRows, series: chartSeries }),
+    h(SPieChart, { label: '季度占比', data: chartSlices, centerLabel: '合计' }),
+    h(SRadarChart, { label: '季度维度', data: chartRows, series: chartSeries }),
+    h(SRadialChart, { label: '季度进度', data: chartSlices }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -82,6 +93,11 @@ assert.match(markup, /<section(?=[^>]*aria-label="园区位置")(?=[^>]*aria-bus
 assert.match(markup, /<li(?=[^>]*class="sy-timeline__item")(?=[^>]*aria-current="true")[^>]*>/)
 assert.match(markup, /<time[^>]*datetime="2026-11-20">/)
 assert.match(markup, /<section(?=[^>]*class="sy-widget")(?=[^>]*data-state="empty")[^>]*>/)
+assert.match(markup, /<div(?=[^>]*role="slider")(?=[^>]*aria-label="季度发布面积")[^>]*>/)
+assert.match(markup, /<path[^>]*class="sy-chart__area"/)
+assert.match(markup, /<rect[^>]*class="sy-chart__bar"/)
+assert.match(markup, /<div(?=[^>]*role="tooltip")(?=[^>]*class="sy-chart-tooltip")[^>]*>/)
+assert.match(markup, /<path[^>]*class="sy-chart__arc"/)
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)
