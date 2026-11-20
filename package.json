@@ -12,7 +12,55 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./calendar-year-picker": {
+      "types": "./dist/components/SCalendarYearPicker.vue.d.ts",
+      "import": "./dist/calendar-year-picker.js"
+    },
+    "./date-input-group": {
+      "types": "./dist/components/SDateInputGroup.vue.d.ts",
+      "import": "./dist/date-input-group.js"
+    },
+    "./empty-state": {
+      "types": "./dist/components/SEmptyState.vue.d.ts",
+      "import": "./dist/empty-state.js"
+    },
+    "./header": {
+      "types": "./dist/components/SHeader.vue.d.ts",
+      "import": "./dist/header.js"
+    },
+    "./list-box-item": {
+      "types": "./dist/components/SListBoxItem.vue.d.ts",
+      "import": "./dist/list-box-item.js"
+    },
+    "./list-box-section": {
+      "types": "./dist/components/SListBoxSection.vue.d.ts",
+      "import": "./dist/list-box-section.js"
+    },
+    "./menu": {
+      "types": "./dist/components/SMenu.vue.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./menu-item": {
+      "types": "./dist/components/SMenuItem.vue.d.ts",
+      "import": "./dist/menu-item.js"
+    },
+    "./menu-section": {
+      "types": "./dist/components/SMenuSection.vue.d.ts",
+      "import": "./dist/menu-section.js"
+    },
+    "./radio": {
+      "types": "./dist/components/SRadio.vue.d.ts",
+      "import": "./dist/radio.js"
+    },
+    "./switch-group": {
+      "types": "./dist/components/SSwitchGroup.vue.d.ts",
+      "import": "./dist/switch-group.js"
+    },
+    "./tag": {
+      "types": "./dist/components/STag.vue.d.ts",
+      "import": "./dist/tag.js"
+    }
   },
   "sideEffects": [
     "**/*.css"
@@ -44,6 +92,7 @@
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@tanstack/vue-virtual": "^3.13.52",
     "reka-ui": "^2.11.0"
   }

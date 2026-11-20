@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       '@tanstack/vue-virtual':
         specifier: ^3.13.52
         version: 3.13.52(vue@3.5.45(typescript@5.9.3))

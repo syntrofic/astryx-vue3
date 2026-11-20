@@ -346,5 +346,71 @@
     "status": "implementation",
     "review": "/?component=W.tag-group",
     "reviewNumber": "057"
+  },
+  "W.input-otp": {
+    "component": "SInputOTP",
+    "status": "implementation",
+    "review": "/?component=W.input-otp",
+    "reviewNumber": "058"
+  },
+  "W.number-field": {
+    "component": "SNumberField",
+    "status": "implementation",
+    "review": "/?component=W.number-field",
+    "reviewNumber": "059"
+  },
+  "W.search-field": {
+    "component": "SSearchField",
+    "status": "implementation",
+    "review": "/?component=W.search-field",
+    "reviewNumber": "060"
+  },
+  "W.calendar": {
+    "component": "SCalendar",
+    "status": "implementation",
+    "review": "/?component=W.calendar",
+    "reviewNumber": "061"
+  },
+  "W.date-field": {
+    "component": "SDateField",
+    "status": "implementation",
+    "review": "/?component=W.date-field",
+    "reviewNumber": "062"
+  },
+  "W.date-picker": {
+    "component": "SDatePicker",
+    "status": "implementation",
+    "review": "/?component=W.date-picker",
+    "reviewNumber": "063"
+  },
+  "W.date-range-picker": {
+    "component": "SDateRangePicker",
+    "status": "implementation",
+    "review": "/?component=W.date-range-picker",
+    "reviewNumber": "064"
+  },
+  "W.range-calendar": {
+    "component": "SRangeCalendar",
+    "status": "implementation",
+    "review": "/?component=W.range-calendar",
+    "reviewNumber": "065"
+  },
+  "W.time-field": {
+    "component": "STimeField",
+    "status": "implementation",
+    "review": "/?component=W.time-field",
+    "reviewNumber": "066"
+  },
+  "W.export.calendar-year-picker": {
+    "component": "SCalendarYearPicker",
+    "status": "implementation",
+    "review": "/?component=W.export.calendar-year-picker",
+    "reviewNumber": "067"
+  },
+  "W.export.date-input-group": {
+    "component": "SDateInputGroup",
+    "status": "implementation",
+    "review": "/?component=W.export.date-input-group",
+    "reviewNumber": "068"
   }
 }

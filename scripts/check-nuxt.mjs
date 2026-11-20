@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { cp, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -51,11 +51,15 @@ try {
   run(['pack', '--pack-destination', workspace], root)
   const tarball = (await readdir(workspace)).find(file => file.endsWith('.tgz'))
   assert(tarball)
+  const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
   await writeFile(join(workspace, 'package.json'), JSON.stringify({
     name: 'syntrofic-ui-nuxt-consumer',
     type: 'module',
     private: true,
-    dependencies: { nuxt: '4.6.4', vue: '3.5.45', '@syntrofic/ui': `file:${tarball}` },
+    dependencies: {
+      nuxt: '4.6.4', vue: '3.5.45', '@syntrofic/ui': `file:${tarball}`,
+      '@internationalized/date': manifest.dependencies['@internationalized/date'],
+    },
   }))
   run(['install', '--prefer-offline', '--ignore-scripts'], workspace)
   run(['exec', 'nuxt', 'build'], workspace)
@@ -68,6 +72,8 @@ try {
   const markup = await waitForServer(url)
   assert.match(markup, /<h1>项目管理<\/h1>/)
   assert.match(markup, /aria-rowcount="101"/)
+  assert.match(markup, /aria-label="打开发布日期日历"/)
+  assert.match(markup, /data-reka-year-picker-cell-trigger/)
   assert.match(markup, /<table[^>]*>[\s\S]*项目 1/)
 
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE })
@@ -89,6 +95,11 @@ try {
   await page.getByRole('option', { name: '产品' }).click()
   assert.equal(await page.getByRole('option', { name: '产品' }).getAttribute('aria-selected'), 'true')
   await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: '打开发布日期日历' }).click()
+  const datePicker = page.getByRole('dialog', { name: '打开发布日期日历' })
+  await datePicker.locator('[data-value="2026-11-20"]').click()
+  await datePicker.waitFor({ state: 'hidden' })
+  assert.equal(await page.getByRole('group', { name: '发布日期' }).getByRole('spinbutton', { name: '日', exact: true }).getAttribute('aria-valuenow'), '20')
   assert.equal(await query.inputValue(), '品牌')
   assert.deepEqual(errors, [])
   console.log('Nuxt rendered and hydrated the packed controls without mismatch messages.')

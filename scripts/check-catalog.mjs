@@ -4,6 +4,7 @@ import { access, readFile } from 'node:fs/promises'
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'))
 const catalog = await readJson('../catalog/parity.json')
 const implementation = await readJson('../catalog/implementation.json')
+const manifest = await readJson('../package.json')
 const counts = { web: 73, 'web-pro': 65, native: 39, 'native-pro': 53 }
 for (const [track, count] of Object.entries(counts)) {
   assert.equal(catalog.components.filter(entry => entry.track === track).length, count, track)
@@ -23,6 +24,8 @@ for (const [id, entry] of Object.entries(implementation)) {
   assert(ids.has(id), `Unknown coverage ID ${id}`)
   assert(entry.component, `Missing component reference for ${id}`)
   await access(new URL(`../src/components/${entry.component}.vue`, import.meta.url))
+  const subpath = catalog.packageExports.find(item => item.track === 'web' && item.id === id)?.name
+  if (subpath) assert.equal(manifest.exports[subpath]?.types, `./dist/components/${entry.component}.vue.d.ts`, subpath)
   if (entry.review) {
     assert(/^\d{3,}$/.test(entry.reviewNumber), `Missing review number for ${id}`)
     assert(!reviewNumbers.has(entry.reviewNumber), `Duplicate review number ${entry.reviewNumber}`)
