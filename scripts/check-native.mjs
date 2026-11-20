@@ -34,6 +34,25 @@ async function checkFormState() {
   assert.equal(nextChoiceState(true, 'radio'), true)
 }
 
+async function checkActionState() {
+  const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
+  assert.equal(holdRatio(100, 650, 1100), .5)
+  assert.equal(holdRatio(800, 790, 1000), 0)
+  assert.equal(holdRatio(100, 2500, 1000), 1)
+  assert.equal(slideRatio(350, 180, 200, true), .85)
+  assert.equal(slideRatio(0, 4, 0), 0)
+  assert.equal(slideCompleted(.849, .85), false)
+  assert.equal(slideCompleted(.85, .85), true)
+  assert.deepEqual(morphOrigin('top-start'), { x: 1, y: 1 })
+  assert.deepEqual(morphOrigin('top-start', true), { x: 0, y: 1 })
+  assert.deepEqual(morphOrigin('end'), { x: 0, y: .5 })
+  assert.deepEqual(placeMorph({ width: 390, height: 820 }, { x: 117, y: 100, width: 48, height: 48 },
+    { width: 155, height: 130 }, morphOrigin('top-start'), 12), { x: 12, y: 18, width: 155, height: 130 })
+  assert.deepEqual(placeMorph({ width: 320, height: 450 }, { x: 285, y: 407, width: 40, height: 40 },
+    { width: 510, height: 560 }, morphOrigin('bottom-end'), 10), { x: 10, y: 10, width: 300, height: 430 })
+  assert.equal(Object.keys(socialProviders).length, 11)
+}
+
 async function checkCollectionState() {
   const { activeCollectionItem, scrollEdges, tagRemovalTarget, toggleCollectionSelection } = await nativeStateModule('collection-state.ts')
   const items = [
@@ -201,6 +220,7 @@ async function checkMaterials() {
 
 try {
   await checkFormState()
+  await checkActionState()
   await checkCollectionState()
   await checkSliderState()
   await checkToastQueue()
@@ -253,7 +273,7 @@ try {
   assert.equal(light.motion.settle.length, 4)
 
   const entries = JSON.parse(await readFile(join(root, 'catalog/implementation.json'), 'utf8'))
-  const reviewed = Object.entries(entries).filter(([id]) => id.startsWith('N.'))
+  const reviewed = Object.entries(entries).filter(([id]) => /^NP?\./.test(id))
   assert(reviewed.length > 0, 'No Native review entries are recorded')
   const vendor = []
   for (const platform of ['ios', 'android']) {

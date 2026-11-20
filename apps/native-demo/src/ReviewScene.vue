@@ -6,7 +6,8 @@ import {
   SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField,
   type NativeAppearance,
 } from '@syntrofic/ui-native'
-import { collectionReviews, reviews, type ReviewID } from './review-items'
+import { actionReviews, collectionReviews, reviews, type ReviewID } from './review-items'
+import ActionReview from './ActionReview.vue'
 import FormReview from './FormReview.vue'
 import CollectionReview from './CollectionReview.vue'
 import SliderReview from './SliderReview.vue'
@@ -20,6 +21,7 @@ const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
 const title = computed(() => `${item.value.number} ${item.value.label}`)
 const collection = computed(() => collectionReviews.some(example => example.id === props.id))
+const action = computed(() => actionReviews.some(example => example.id === props.id))
 const choiceOverlay = computed(() => ['N.popover', 'N.menu', 'N.select', 'N.export.sub-menu'].includes(props.id))
 const material = computed(() => ['N.export.glass-view', 'N.export.theme-background'].includes(props.id))
 const appearance = ref<NativeAppearance | 'system'>('system')
@@ -61,11 +63,11 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
       <ToastReview v-if="id === 'N.toast'" />
       <component v-else :is="id === 'N.scroll-shadow' ? 'ContentView' : 'ScrollView'">
         <StackLayout padding="16">
-          <StackLayout orientation="horizontal" marginBottom="12">
-            <SNativeButton label="浅色" size="sm" variant="ghost" :pressed="appearance === 'light'" @tap="appearance = 'light'" />
-            <SNativeButton label="深色" size="sm" variant="ghost" :pressed="appearance === 'dark'" @tap="appearance = 'dark'" />
-            <SNativeButton label="减少动效" size="sm" variant="ghost" :pressed="reduced" @tap="reduced = !reduced" />
-          </StackLayout>
+          <GridLayout columns="*,*,*" marginBottom="12">
+            <SNativeButton col="0" label="浅色" size="sm" variant="ghost" :pressed="appearance === 'light'" fullWidth @tap="appearance = 'light'" />
+            <SNativeButton col="1" label="深色" size="sm" variant="ghost" :pressed="appearance === 'dark'" fullWidth @tap="appearance = 'dark'" />
+            <SNativeButton col="2" label="减少动效" size="sm" variant="ghost" :pressed="reduced" fullWidth @tap="reduced = !reduced" />
+          </GridLayout>
 
           <StackLayout v-if="id === 'N.button'">
             <SNativeButton label="保存项目" :loading="saving" loadingLabel="正在保存" @tap="save" />
@@ -175,6 +177,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
           <ChoiceOverlayReview v-else-if="choiceOverlay" :id="id" />
           <MaterialReview v-else-if="material" :id="id" />
           <CollectionReview v-else-if="collection" :id="id" />
+          <ActionReview v-else-if="action" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
       </component>

@@ -3,6 +3,7 @@ import type { Label } from '@nativescript/core'
 import { useTemplateRef, watch } from 'nativescript-vue'
 import { useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
+import { nativeGraphemeWidth } from '../text-platform'
 
 const props = defineProps<{ text: string; size: number; color: string; numeric: boolean }>()
 const { fontFamily } = useNativeUI()
@@ -31,7 +32,7 @@ watch(() => props.text, text => {
 </script>
 
 <template>
-  <GridLayout :clipToBounds="true" :minHeight="Math.ceil(size * 1.4)" :minWidth="numeric ? Math.ceil(size * 0.75) : 0">
+  <GridLayout :clipToBounds="true" :height="Math.ceil(size * 1.55)" :width="nativeGraphemeWidth(text, size, numeric)">
     <Label
       ref="outgoing"
       :fontSize="size"

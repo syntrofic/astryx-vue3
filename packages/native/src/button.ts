@@ -7,6 +7,7 @@ export interface NativeButtonOptions {
   label: string
   accessibilityLabel?: string
   accessibilityRole?: AccessibilityRole
+  accessibilityValue?: string
   variant?: NativeButtonVariant
   size?: NativeButtonSize
   disabled?: boolean

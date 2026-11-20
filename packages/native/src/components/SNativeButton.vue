@@ -8,6 +8,12 @@ import SNativePressableFeedback from './SNativePressableFeedback.vue'
 import SNativeSpinner from './SNativeSpinner.vue'
 
 const props = withDefaults(defineProps<NativeButtonOptions>(), { variant: 'primary', size: 'md', loadingLabel: 'Loading' })
+defineSlots<{
+  start(props: { color: string }): unknown
+  end(props: { color: string }): unknown
+  label(props: { label: string; color: string; size: number }): unknown
+  background(props: { pressed: boolean; color: string; radius: number }): unknown
+}>()
 const emit = defineEmits<{ tap: []; 'accessibility-focus-change': [focused: boolean] }>()
 const { theme, direction, fontFamily, reducedMotion } = useNativeUI()
 const runMotion = useNativeMotion()
@@ -55,6 +61,7 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
     ref="pressable"
     :label="accessibilityLabel ?? label"
     :role="accessibilityRole"
+    :accessibilityValue="accessibilityValue"
     :disabled="disabled"
     :busy="loading"
     :busyLabel="loadingLabel"
@@ -72,18 +79,11 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
         <ContentView v-if="$slots.start" :col="direction === 'rtl' ? 2 : 0" margin="0 4">
           <slot name="start" :color="palette.ink" />
         </ContentView>
-        <Label
-          col="1"
-          :text="label"
-          :fontFamily="fontFamily"
-          :iosAccessibilityAdjustsFontSize="true"
-          :fontSize="sizeStyle.text"
-          fontWeight="600"
-          :color="palette.ink"
-          :textWrap="true"
-          textAlignment="center"
-          verticalAlignment="middle"
-        />
+        <ContentView v-if="$slots.label" col="1">
+          <slot name="label" :label="label" :color="palette.ink" :size="sizeStyle.text" />
+        </ContentView>
+        <Label v-else col="1" :text="label" :fontFamily="fontFamily" :iosAccessibilityAdjustsFontSize="true"
+          :fontSize="sizeStyle.text" fontWeight="600" :color="palette.ink" :textWrap="true" textAlignment="center" verticalAlignment="middle" />
         <ContentView v-if="$slots.end" :col="direction === 'rtl' ? 0 : 2" margin="0 4">
           <slot name="end" :color="palette.ink" />
         </ContentView>

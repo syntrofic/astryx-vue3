@@ -33,6 +33,7 @@ const emit = defineEmits<{
   'pressed-change': [pressed: boolean]
   'accessibility-focus-change': [focused: boolean]
   'long-press': []
+  'native-touch': [event: TouchGestureEventData]
 }>()
 const { theme } = useNativeUI()
 const slots = useSlots()
@@ -61,6 +62,7 @@ function setPressed(next: boolean) {
 
 function touch(event: TouchGestureEventData) {
   if (props.disabled || props.busy) return
+  emit('native-touch', event)
   if (event.action === 'down') setPressed(true)
   else if (event.action === 'up' || event.action === 'cancel') setPressed(false)
 }

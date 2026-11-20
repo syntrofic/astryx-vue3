@@ -1266,5 +1266,61 @@
     "status": "implementation",
     "review": "/?component=WP.text-shimmer",
     "reviewNumber": "195"
+  },
+  "NP.fab": {
+    "component": "SNativeFAB",
+    "componentSource": "packages/native/src/components/SNativeFAB.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "196",
+    "verification": "native-bundle"
+  },
+  "NP.morph-button": {
+    "component": "SNativeMorphButton",
+    "componentSource": "packages/native/src/components/SNativeMorphButton.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "197",
+    "verification": "native-bundle"
+  },
+  "NP.progress-button": {
+    "component": "SNativeProgressButton",
+    "componentSource": "packages/native/src/components/SNativeProgressButton.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "198",
+    "verification": "native-bundle"
+  },
+  "NP.slide-button": {
+    "component": "SNativeSlideButton",
+    "componentSource": "packages/native/src/components/SNativeSlideButton.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "199",
+    "verification": "native-bundle"
+  },
+  "NP.social-auth-button": {
+    "component": "SNativeSocialAuthButton",
+    "componentSource": "packages/native/src/components/SNativeSocialAuthButton.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "200",
+    "verification": "native-bundle"
+  },
+  "NP.toggle-button": {
+    "component": "SNativeToggleButton",
+    "componentSource": "packages/native/src/components/SNativeToggleButton.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "201",
+    "verification": "native-bundle"
+  },
+  "NP.toggle-button-group": {
+    "component": "SNativeToggleButtonGroup",
+    "componentSource": "packages/native/src/components/SNativeToggleButtonGroup.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ActionReview.vue",
+    "reviewNumber": "202",
+    "verification": "native-bundle"
   }
 }

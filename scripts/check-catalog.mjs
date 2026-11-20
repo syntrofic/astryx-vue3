@@ -8,7 +8,8 @@ const manifest = await readJson('../package.json')
 const nativeManifest = await readJson('../packages/native/package.json')
 const nativeExports = await readFile(new URL('../packages/native/src/index.ts', import.meta.url), 'utf8')
 const nativeNumbers = await readFile(new URL('../apps/native-demo/src/review-items.ts', import.meta.url), 'utf8')
-const nativeReview = new Map([...nativeNumbers.matchAll(/id: '(N\.[^']+)', number: '(\d+)'/g)].map(([, id, number]) => [id, number]))
+const isNative = id => /^NP?\./.test(id)
+const nativeReview = new Map([...nativeNumbers.matchAll(/id: '(NP?\.[^']+)', number: '(\d+)'/g)].map(([, id, number]) => [id, number]))
 const counts = { web: 73, 'web-pro': 65, native: 39, 'native-pro': 53 }
 for (const [track, count] of Object.entries(counts)) {
   assert.equal(catalog.components.filter(entry => entry.track === track).length, count, track)
@@ -40,7 +41,7 @@ for (const [id, entry] of Object.entries(implementation)) {
     assert(!reviewNumbers.has(entry.reviewNumber), `Duplicate review number ${entry.reviewNumber}`)
     reviewNumbers.add(entry.reviewNumber)
   }
-  if (id.startsWith('N.')) {
+  if (isNative(id)) {
     assert(nativeExports.includes(`default as ${entry.component} }`), `Missing Native public export for ${id}`)
     assert.equal(nativeReview.get(id), entry.reviewNumber, `Native review number for ${id}`)
     assert.equal(entry.verification, 'native-bundle', `Missing Native build evidence for ${id}`)
@@ -53,5 +54,5 @@ for (const [id, entry] of Object.entries(implementation)) {
     }
   }
 }
-assert.equal(nativeReview.size, Object.keys(implementation).filter(id => id.startsWith('N.')).length)
+assert.equal(nativeReview.size, Object.keys(implementation).filter(isNative).length)
 console.log(`${ids.size} tracked items, ${Object.keys(implementation).length} with implementation evidence`)

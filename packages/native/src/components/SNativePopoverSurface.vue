@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { Utils, type GridLayout, type ShownModallyData, type StackLayout } from '@nativescript/core'
 import { computed, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch } from 'nativescript-vue'
+import { morphOrigin, placeMorph, type NativeMorphDirection } from '../action-state'
 import { useNativeUI } from '../context'
 import type { NativeDialogCloseReason, NativeRestoreFocus } from '../modal'
 import { useNativeMotion } from '../motion'
 import { placePopover, popoverWidth, type NativePopoverAlign, type NativePopoverSide, type NativePopoverWidth, type OverlayRect } from '../popover-state'
 import SNativeCloseButton from './SNativeCloseButton.vue'
 import SNativeDescription from './SNativeDescription.vue'
+import SNativeGlassView from './SNativeGlassView.vue'
 import SNativeText from './SNativeText.vue'
 import SNativeToastViewport from './SNativeToastViewport.vue'
 
@@ -29,6 +31,8 @@ const props = defineProps<{
   showClose: boolean
   closeLabel: string
   initialFocus?: NativeRestoreFocus
+  backdrop?: 'transparent' | 'dim' | 'blur'
+  morphDirection?: NativeMorphDirection
 }>()
 const emit = defineEmits<{
   ready: [view: GridLayout]
@@ -45,7 +49,12 @@ const close = useTemplateRef<InstanceType<typeof SNativeCloseButton>>('close')
 const ready = ref(false)
 const entered = ref(false)
 const bounds = shallowRef<ReturnType<typeof placePopover>>()
+const triggerSize = shallowRef<Pick<OverlayRect, 'width' | 'height'>>()
 const rtl = computed(() => direction.value === 'rtl')
+const origin = computed(() => props.morphDirection ? morphOrigin(props.morphDirection, rtl.value) : {
+  x: bounds.value?.side === 'right' ? 0 : bounds.value?.side === 'left' ? 1 : .5,
+  y: bounds.value?.side === 'bottom' ? 0 : bounds.value?.side === 'top' ? 1 : .5,
+})
 let measureJob: ReturnType<typeof setTimeout> | undefined
 
 function update() {
@@ -78,8 +87,11 @@ function update() {
   }
   const limitHeight = Number.isFinite(props.maxHeight) ? Math.max(40, props.maxHeight) : 420
   const viewport = { x: 0, y: 0, ...size }
+  if (props.morphDirection && anchor) triggerSize.value = { width: relative.width, height: relative.height }
   const at = placePopover(viewport, relative, { width, height: Math.min(dimensions.height, limitHeight) }, options)
-  const fitted = at.width === width ? at : placePopover(viewport, relative, {
+  const fitted = props.morphDirection
+    ? { ...placeMorph(viewport, relative, { width, height: Math.min(dimensions.height, limitHeight) }, origin.value, margin), side: props.placement }
+    : at.width === width ? at : placePopover(viewport, relative, {
     width: at.width, height: Math.min(natural(at.width, layout.EXACTLY).height, limitHeight),
   }, options)
   const previous = bounds.value
@@ -101,15 +113,24 @@ function handleShown(event: ShownModallyData) {
   schedule()
 }
 
-watch(() => [props.placement, props.align, props.width, props.offset, props.alignOffset, props.inset, props.maxHeight, props.avoidCollisions, rtl.value], schedule)
+watch(() => [props.placement, props.align, props.width, props.offset, props.alignOffset, props.inset, props.maxHeight, props.avoidCollisions, props.morphDirection, rtl.value], schedule)
 watch(() => props.visible, schedule)
 watch([ready, () => props.visible, () => Boolean(bounds.value)], ([active, visible, positioned]) => {
   if (!active || visible && !positioned) return
   entered.value = false
-  const scale = visible ? 1 : 0.965
+  const fitted = bounds.value
+  const anchor = triggerSize.value
+  const morph = props.morphDirection && fitted && anchor
+  const collapsed = morph ? { x: Math.min(1, anchor.width / fitted.width), y: Math.min(1, anchor.height / fitted.height) }
+    : { x: .965, y: .965 }
+  const view = panel.value?.nativeView
+  if (morph && view && visible) {
+    view.scaleX = collapsed.x
+    view.scaleY = collapsed.y
+  }
   runMotion(() => {
     const target = panel.value?.nativeView
-    return target ? [{ target, opacity: visible ? 1 : 0, scale: { x: scale, y: scale } }] : []
+    return target ? [{ target, opacity: visible ? 1 : 0, scale: visible ? { x: 1, y: 1 } : collapsed }] : []
   }, visible ? 'enter' : 'exit', () => {
     if (!visible) return emit('left')
     entered.value = true
@@ -130,7 +151,10 @@ onBeforeUnmount(() => { if (measureJob !== undefined) clearTimeout(measureJob) }
 
 <template>
   <GridLayout ref="root" backgroundColor="transparent" @shownModally="handleShown" @layoutChanged="schedule" @activityBackPressed="back">
-    <GridLayout :accessibilityHidden="true" backgroundColor="transparent" @tap="dismissOnOutside && visible && emit('request', 'outside')" />
+    <SNativeGlassView v-if="backdrop === 'blur'" effect="blur" :active="ready && visible" :radius="0"
+      fallbackColor="transparent" :isUserInteractionEnabled="false" :accessibilityHidden="true" iosOverflowSafeArea />
+    <GridLayout :accessibilityHidden="true" :backgroundColor="backdrop && backdrop !== 'transparent' ? '#4024251f' : 'transparent'"
+      :iosOverflowSafeArea="Boolean(backdrop && backdrop !== 'transparent')" @tap="dismissOnOutside && visible && emit('request', 'outside')" />
     <AbsoluteLayout :isPassThroughParentEnabled="true" direction="ltr">
       <GridLayout
         ref="panel"
@@ -138,8 +162,8 @@ onBeforeUnmount(() => { if (measureJob !== undefined) clearTimeout(measureJob) }
         :height="bounds?.height"
         :translateX="bounds?.x ?? 0"
         :translateY="bounds?.y ?? 0"
-        :originX="bounds?.side === 'right' ? 0 : bounds?.side === 'left' ? 1 : 0.5"
-        :originY="bounds?.side === 'bottom' ? 0 : bounds?.side === 'top' ? 1 : 0.5"
+        :originX="origin.x"
+        :originY="origin.y"
         :borderRadius="theme.geometry.radiusMd"
         :backgroundColor="theme.colors.surface"
         :padding="theme.geometry.space2"
