@@ -4,6 +4,7 @@ import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import ts from 'typescript'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const source = fileURLToPath(new URL('../apps/native-demo/', import.meta.url))
@@ -16,7 +17,21 @@ function pnpm(args, cwd) {
   assert.equal(result.status, 0, `pnpm ${args.join(' ')} failed`)
 }
 
+async function checkFormState() {
+  const source = await readFile(join(root, 'packages/native/src/control-state.ts'), 'utf8')
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
+  const { normalizeOTP, nextChoiceState, otpSize } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+  assert.equal(normalizeOTP(' ０١-२ ٣٤５-99', 'numeric', 6), '012345')
+  assert.equal(normalizeOTP('Ａ٠-٢Z', 'alphanumeric', 4), 'A02Z')
+  assert.equal(normalizeOTP('A01', 'numeric', 2), '01')
+  assert.equal(otpSize(Number.NaN), 6)
+  assert.equal(nextChoiceState('mixed', 'checkbox'), true)
+  assert.equal(nextChoiceState(true, 'switch'), false)
+  assert.equal(nextChoiceState(true, 'radio'), true)
+}
+
 try {
+  await checkFormState()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),
@@ -37,6 +52,8 @@ try {
   assert.match(javascript, /from "nativescript-vue"/)
   assert.match(javascript, /from "@nativescript\/core"/)
   assert.doesNotMatch(javascript, /from "(?:vue|@vue\/runtime-dom)"/)
+  assert.match(await readFile(join(modules, packedManifest.exports['./radio'].import), 'utf8'), / as default/)
+  assert.match(await readFile(join(modules, packedManifest.exports['./radio'].types), 'utf8'), /SNativeRadio\.vue/)
   const themeModule = pathToFileURL(join(modules, packedManifest.exports['./theme'].import))
   const { createNativeTheme } = await import(themeModule)
   const light = createNativeTheme()

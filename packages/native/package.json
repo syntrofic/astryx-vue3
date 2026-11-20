@@ -7,7 +7,8 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
-    "./theme": { "types": "./dist/theme.d.ts", "import": "./dist/theme.js", "default": "./dist/theme.js" }
+    "./theme": { "types": "./dist/theme.d.ts", "import": "./dist/theme.js", "default": "./dist/theme.js" },
+    "./radio": { "types": "./dist/radio.d.ts", "import": "./dist/radio.js", "default": "./dist/radio.js" }
   },
   "scripts": {
     "typecheck": "vue-tsc --noEmit",

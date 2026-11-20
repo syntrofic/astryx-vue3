@@ -13,6 +13,9 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   busy?: boolean
   busyLabel?: string
+  accessibilityHint?: string
+  accessibilityState?: AccessibilityState
+  accessibilityValue?: string
   pressed?: boolean
   fill?: string
   pressFill?: string
@@ -84,8 +87,9 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       :isEnabled="!disabled"
       :accessibilityLabel="label"
       :accessibilityRole="role"
-      :accessibilityState="disabled ? AccessibilityState.Disabled : pressed ? AccessibilityState.Selected : undefined"
-      :accessibilityValue="busy ? busyLabel : undefined"
+      :accessibilityHint="accessibilityHint"
+      :accessibilityState="disabled ? AccessibilityState.Disabled : accessibilityState ?? (pressed ? AccessibilityState.Selected : undefined)"
+      :accessibilityValue="busy ? busyLabel : accessibilityValue"
       color="transparent"
       backgroundColor="transparent"
       borderWidth="0"
