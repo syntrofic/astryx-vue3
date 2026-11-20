@@ -66,6 +66,10 @@ importers:
         version: 6.0.1(webpack-bundle-analyzer@4.10.2)(webpack@5.112.2)
 
   packages/native:
+    dependencies:
+      '@nativescript-community/ui-bottomsheet':
+        specifier: 1.6.5
+        version: 1.6.5
     devDependencies:
       '@nativescript/core':
         specifier: 9.1.4
@@ -248,6 +252,17 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
+
+  '@nativescript-community/ui-bottomsheet@1.6.5':
+    resolution: {integrity: sha512-SLBxLWn9vCvX91M4ui+AhtbcU1MI/K0N+Qv7XQ8h7x/l0zPwQkG8eyJZZo4mClOOi17Mmal+XVhGQdi2Gvjwqw==}
+
+  '@nativescript-community/ui-core@1.6.5':
+    resolution: {integrity: sha512-sRKBRbjDCnZ/UJKzShXNG/4MxCpYNkHQJS8ZHFYM0gA/yNq8mncX3W+s9We7zSCOeh0IC4XsgsPoDx02cRx/hg==}
+    peerDependencies:
+      '@nativescript-community/text': '*'
+    peerDependenciesMeta:
+      '@nativescript-community/text':
+        optional: true
 
   '@nativescript/core@9.1.4':
     resolution: {integrity: sha512-S8HQDKi7Md9SIr7rzBHvobS3X3HC9RG5qMCLqnXsOzW1u8Kp8W4TuCVIdjoyRoj5/V8xLMv+ZpMYsJ7K5iE9Ug==}
@@ -2233,6 +2248,14 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.2
       '@tybys/wasm-util': 0.10.5
     optional: true
+
+  '@nativescript-community/ui-bottomsheet@1.6.5':
+    dependencies:
+      '@nativescript-community/ui-core': 1.6.5
+    transitivePeerDependencies:
+      - '@nativescript-community/text'
+
+  '@nativescript-community/ui-core@1.6.5': {}
 
   '@nativescript/core@9.1.4':
     dependencies:

@@ -13,7 +13,7 @@ export default defineConfig({
     target: 'es2022',
     lib: { entry: { index: 'src/index.ts', theme: 'src/theme.ts', radio: 'src/radio.ts' }, formats: ['es'] },
     rolldownOptions: {
-      external: id => id === 'nativescript-vue' || id.startsWith('@nativescript/core'),
+      external: id => id === 'nativescript-vue' || id.startsWith('@nativescript/core') || id === '@nativescript-community/ui-bottomsheet',
     },
   },
 })

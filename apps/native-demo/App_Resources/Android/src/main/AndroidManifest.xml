@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-sdk android:minSdkVersion="23" />
     <application
         android:name="com.tns.NativeScriptApplication"
         android:label="Syntrofic UI"
