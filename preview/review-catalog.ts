@@ -139,6 +139,15 @@ const proItemKpiItems = [
 
 export const proItemKpiExamples = new Set<string>(proItemKpiItems.map(([id]) => id))
 
+const proActivityItems = [
+  ['WP.list-view', '列表视图', 'SListView'],
+  ['WP.map', '地图', 'SMap'],
+  ['WP.timeline', '时间线', 'STimeline'],
+  ['WP.widget', '仪表组件', 'SWidget'],
+] as const
+
+export const proActivityExamples = new Set<string>(proActivityItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -211,6 +220,7 @@ export const reviewItems = [
   ...proCollectionsItems,
   ...proCardsBoardItems,
   ...proItemKpiItems,
+  ...proActivityItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

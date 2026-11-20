@@ -4,7 +4,9 @@ import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { parseDate } from '@internationalized/date'
 import { renderToString } from 'vue/server-renderer'
-import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGrid, SDialog, SEmptyState, SFileTree, SFloatingToc, SHoloCard, SHoverCard, SKanban, SFocusGroup, SItemCard, SItemCardGroup, SKpi, SKpiGroup, SListView, STimeline, STimelineItem, SWidget, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+
+import SMap from '../dist/map.js'
 
 const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
@@ -38,6 +40,12 @@ const app = createSSRApp({
     h(SKpiGroup, { title: '核心指标' }, () => h(SKpi, {
       title: '交付量', value: 38, chart: [3, 8, null, 10, 12], chartLabel: '交付趋势',
     })),
+    h(SListView, { label: '资源列表', items: [{ label: '发布资源' }], getKey: item => item.label, getText: item => item.label }),
+    h(SMap, { label: '园区位置', loadingText: '绘制地图' }),
+    h(STimeline, { 'aria-label': '交付流程' }, () => [
+      h(STimelineItem, { key: 'first', title: '发布', datetime: '2026-11-20', status: 'current' }),
+    ]),
+    h(SWidget, { title: '本周记录', state: 'empty', statusLabel: '尚无记录' }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -69,6 +77,11 @@ assert.match(markup, /<ul[^>]*role="list"[^>]*>[\s\S]*?<li[^>]*class="sy-item-ca
 assert.match(markup, /<dt[^>]*class="sy-kpi__title"[^>]*>[\s\S]*?交付量[\s\S]*?<\/dt><dd/)
 assert.match(markup, /<div(?=[^>]*role="slider")(?=[^>]*aria-label="交付趋势")[^>]*>/)
 assert.match(markup, /<path[^>]*d="M[^"]*M[^"]*"[^>]*vector-effect="non-scaling-stroke"/)
+assert.match(markup, /<div(?=[^>]*role="grid")(?=[^>]*aria-label="资源列表")[^>]*>/)
+assert.match(markup, /<section(?=[^>]*aria-label="园区位置")(?=[^>]*aria-busy="true")[^>]*>/)
+assert.match(markup, /<li(?=[^>]*class="sy-timeline__item")(?=[^>]*aria-current="true")[^>]*>/)
+assert.match(markup, /<time[^>]*datetime="2026-11-20">/)
+assert.match(markup, /<section(?=[^>]*class="sy-widget")(?=[^>]*data-state="empty")[^>]*>/)
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)

@@ -260,3 +260,17 @@
 .review-metric__downloads { grid-column: 1 / -1; }
 .review-metric-groups { gap: 16px; }
 .review-metric-groups__archive { width: min(100%, 20rem); }
+
+.review-list-view, .review-timelines, .review-widgets, .review-map { display: grid; gap: 8px; min-inline-size: 0; }
+.review-list-view, .review-widgets, .review-timelines { width: min(100%, 39rem); }
+.review-list-view__actions { min-block-size: 44px; padding-block-start: 5px; }
+.review-list-view__result, .review-map__result { min-block-size: 1.2em; color: var(--sy-text-muted); font-size: .8rem; }
+.review-map__tools { display: flex; align-items: center; gap: var(--sy-space-4); }
+.review-map__tools > output { min-inline-size: 7ch; color: var(--sy-text-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.review-timelines { gap: var(--sy-space-4); }
+.review-timeline__history .sy-timeline__content { border-radius: var(--sy-radius-md); background: var(--sy-surface-muted); }
+.review-timeline__history .sy-timeline__item[data-status='current'] .sy-timeline__content { background: var(--sy-surface-sage); }
+.review-timeline__history .sy-timeline__item[data-status='warning'] .sy-timeline__content { background: var(--sy-warning-soft); }
+.review-timeline__milestones { padding: 5px 7px; border-radius: var(--sy-radius-md); background: var(--sy-surface-blue); }
+.review-widgets { gap: var(--sy-space-3); }
+.review-widget__deliveries .sy-kpi-group__items { grid-auto-columns: minmax(0, 1fr); }

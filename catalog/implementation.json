@@ -1122,5 +1122,29 @@
     "status": "implementation",
     "review": "/?component=WP.kpi-group",
     "reviewNumber": "171"
+  },
+  "WP.list-view": {
+    "component": "SListView",
+    "status": "implementation",
+    "review": "/?component=WP.list-view",
+    "reviewNumber": "172"
+  },
+  "WP.map": {
+    "component": "SMap",
+    "status": "implementation",
+    "review": "/?component=WP.map",
+    "reviewNumber": "173"
+  },
+  "WP.timeline": {
+    "component": "STimeline",
+    "status": "implementation",
+    "review": "/?component=WP.timeline",
+    "reviewNumber": "174"
+  },
+  "WP.widget": {
+    "component": "SWidget",
+    "status": "implementation",
+    "review": "/?component=WP.widget",
+    "reviewNumber": "175"
   }
 }
