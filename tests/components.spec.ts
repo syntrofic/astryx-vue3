@@ -6,10 +6,17 @@ test('opens each component example from its own responsive review URL', async ({
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.setViewportSize({ width: 320, height: 680 })
+  const contentReady: Record<string, string> = {
+    'WP.rich-text-editor': '.sy-rich-text__editable[contenteditable="true"]',
+    'WP.markdown': '.sy-markdown h2',
+    'WP.code-block': '.sy-code-block pre code',
+  }
   for (const [id, label] of reviewItems) {
     await page.goto('/' + reviewHref(id))
     await expect(page.getByRole('heading', { name: label, exact: true })).toBeVisible()
-    await expect(page.getByRole('region', { name: '组件示例' })).not.toBeEmpty()
+    const sample = page.getByRole('region', { name: '组件示例' })
+    await expect(sample).not.toBeEmpty()
+    if (contentReady[id]) await expect(sample.locator(contentReady[id]).first()).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(320)
   }
   expect(errors).toEqual([])
