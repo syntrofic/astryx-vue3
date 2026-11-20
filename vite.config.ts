@@ -5,6 +5,7 @@ const libraryEntries = {
   index: 'src/index.ts',
   'color-input-group': 'src/components/SColorInputGroup.vue',
   rac: 'src/rac/index.ts',
+  'number-stepper': 'src/components/SNumberStepper.vue',
   'calendar-year-picker': 'src/components/SCalendarYearPicker.vue',
   'date-input-group': 'src/components/SDateInputGroup.vue',
   'empty-state': 'src/components/SEmptyState.vue',

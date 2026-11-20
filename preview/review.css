@@ -113,3 +113,8 @@
 .settings-review__indicator { transition: transform var(--sy-duration) var(--sy-ease-settle); }
 .settings-review__indicator[data-open='true'] { transform: rotate(180deg); }
 .settings-review--native { gap: 10px; }
+
+.pro-form-review { display: grid; gap: 11px; inline-size: min(100%, 32rem); }
+.pro-form-review .sy-choice-buttons[data-layout='stack'] { max-inline-size: 22rem; }
+.pro-form-review > .review__row { margin-block-start: 3px; }
+.pro-form-review--stepper { justify-items: start; }

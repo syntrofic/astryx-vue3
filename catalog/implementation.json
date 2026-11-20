@@ -948,5 +948,29 @@
     "status": "implementation",
     "review": "/?component=WP.native-select",
     "reviewNumber": "142"
+  },
+  "WP.checkbox-button-group": {
+    "component": "SCheckboxButtonGroup",
+    "status": "implementation",
+    "review": "/?component=WP.checkbox-button-group",
+    "reviewNumber": "143"
+  },
+  "WP.radio-button-group": {
+    "component": "SRadioButtonGroup",
+    "status": "implementation",
+    "review": "/?component=WP.radio-button-group",
+    "reviewNumber": "144"
+  },
+  "WP.number-stepper": {
+    "component": "SNumberStepper",
+    "status": "implementation",
+    "review": "/?component=WP.number-stepper",
+    "reviewNumber": "145"
+  },
+  "WP.drop-zone": {
+    "component": "SDropZone",
+    "status": "implementation",
+    "review": "/?component=WP.drop-zone",
+    "reviewNumber": "146"
   }
 }

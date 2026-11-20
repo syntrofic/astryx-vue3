@@ -9,7 +9,7 @@ function measure() {
   const root = group.value
   if (!root || !focused) return
   const bounds = root.getBoundingClientRect()
-  const anchor = focused.closest('.sy-input-group') ?? focused
+  const anchor = focused.closest<HTMLElement>('.sy-input-group, [data-sy-focus-anchor]') ?? focused
   const control = anchor.getBoundingClientRect()
   root.style.setProperty('--sy-focus-x', `${control.left - bounds.left + root.scrollLeft - root.clientLeft}px`)
   root.style.setProperty('--sy-focus-y', `${control.top - bounds.top + root.scrollTop - root.clientTop}px`)

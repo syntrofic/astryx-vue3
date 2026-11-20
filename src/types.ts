@@ -13,6 +13,21 @@ export interface ChoiceGroupProps {
   orientation?: 'horizontal' | 'vertical'
 }
 
+export interface ChoiceButtonOption {
+  value: string
+  label: string
+  description?: string
+  disabled?: boolean
+}
+
+export interface ChoiceButtonGroupProps extends ChoiceGroupProps {
+  options: readonly ChoiceButtonOption[]
+  layout?: 'wrap' | 'grid' | 'stack'
+  appearance?: 'card' | 'pill'
+  indicator?: boolean
+  effect?: 'highlight' | 'ripple' | 'none'
+}
+
 export interface TabItem {
   value: string
   label: string
