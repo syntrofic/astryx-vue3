@@ -8,7 +8,7 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
-import { proChatActionExamples } from './review-catalog'
+import { proChatActionExamples, proPromptExamples } from './review-catalog'
 import { colorExamples, dateInputExamples, overlayFeedbackExamples, proActivityExamples, proAppShellExamples, proCardsBoardExamples, proChartExamples, proChatExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proItemKpiExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
@@ -33,6 +33,7 @@ const ProMapReview = defineAsyncComponent(() => import('./ProMapReview.vue'))
 const ProChartsReview = defineAsyncComponent(() => import('./ProChartsReview.vue'))
 const ProChatReview = defineAsyncComponent(() => import('./ProChatReview.vue'))
 const ProChatActionsReview = defineAsyncComponent(() => import('./ProChatActionsReview.vue'))
+const ProPromptReview = defineAsyncComponent(() => import('./ProPromptReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -361,6 +362,7 @@ onBeforeUnmount(() => clearTimeout(pending))
   <ProChartsReview v-else-if="proChartExamples.has(id)" :id="id" />
   <ProChatReview v-else-if="proChatExamples.has(id)" :id="id" />
   <ProChatActionsReview v-else-if="proChatActionExamples.has(id)" :id="id" />
+  <ProPromptReview v-else-if="proPromptExamples.has(id)" :id="id" />
   <RacReview v-else-if="id === 'W.export.rac'" />
   <CollectionsReview v-else :id="id" />
 </template>

@@ -8,6 +8,7 @@ import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGri
 
 import SMap from '../dist/map.js'
 import { SChatMessageActions, SChatSource, SChatTool } from '../dist/index.js'
+import { SPromptInput, SPromptSuggestion, STextShimmer } from '../dist/index.js'
 
 const chartRows = [{ label: '周一', values: { count: 14 } }, { label: '周二', values: { count: 18 } }]
 const chartSeries = [{ label: '数量', key: 'count' }]
@@ -68,6 +69,11 @@ const app = createSSRApp({
     h(SChatSource, { source: { href: '/references/checklist.pdf', title: '交付清单', type: 'document', newWindow: true } }),
     h(SChatSource, { source: { href: 'javascript:invalid-citation()', title: '无效引用', faviconUrl: 'javascript:invalid-favicon()' } }),
     h(SChatTool, { defaultOpen: true, tool: { toolName: '登记归档', state: 'requires-action', input: { name: '<archive>' } } }),
+    h(SPromptInput, { label: '交付请求', modelValue: '核对交付数量', layout: 'compact' }),
+    h(SPromptInput, { label: '带提及的请求', tokenMode: true,
+      tokens: [{ type: 'text', text: '<mark data-prompt-review>' }, { type: 'token', id: 'review', value: '@复核组' }] }),
+    h(SPromptSuggestion, { title: '建议请求', items: [{ id: 'compare', title: '比较版本' }] }),
+    h(STextShimmer, { text: '正在检查文件' }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -121,6 +127,12 @@ assert.match(markup, /<span class="sy-chat-source__pill">(?:<!---->)?<span class
 assert(!markup.includes('javascript:invalid-'))
 assert.match(markup, /<div(?=[^>]*class="sy-disclosure sy-chat-tool")(?=[^>]*data-tool-state="requires-action")[^>]*>/)
 assert(markup.includes('&lt;archive&gt;') && !markup.includes('<archive>'))
+assert.match(markup, /<form(?=[^>]*aria-label="交付请求")(?=[^>]*data-layout="compact")[^>]*>/)
+assert.match(markup, /<textarea(?=[^>]*aria-label="交付请求")[^>]*>核对交付数量<\/textarea>/)
+assert.match(markup, /<div(?=[^>]*aria-label="带提及的请求")(?=[^>]*role="combobox")[^>]*>/)
+assert(markup.includes('&lt;mark data-prompt-review&gt;@复核组') && !markup.includes('<mark data-prompt-review>'))
+assert.match(markup, /class="sy-prompt-suggestion"/)
+assert.match(markup, /class="sy-text-shimmer__highlight"/)
 assert.match(markup, /data-agenda-day="2026-11-18"/)
 assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
 assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)

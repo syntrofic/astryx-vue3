@@ -180,6 +180,14 @@ const proChatActionItems = [
 
 export const proChatActionExamples = new Set<string>(proChatActionItems.map(([id]) => id))
 
+const proPromptItems = [
+  ['WP.prompt-input', '提示词输入', 'SPromptInput'],
+  ['WP.prompt-suggestion', '提示词建议', 'SPromptSuggestion'],
+  ['WP.text-shimmer', '文字流光', 'STextShimmer'],
+] as const
+
+export const proPromptExamples = new Set<string>(proPromptItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -256,6 +264,7 @@ export const reviewItems = [
   ...proChartItems,
   ...proChatItems,
   ...proChatActionItems,
+  ...proPromptItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]
