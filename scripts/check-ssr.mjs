@@ -3,7 +3,7 @@ import { readFile, access } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
-import { SButton, SDialog, SFocusGroup, SInput, SSelect, STable } from '../dist/index.js'
+import { SButton, SDialog, SFocusGroup, SInlineSelect, SInput, SNativeSelect, SSelect, STable } from '../dist/index.js'
 
 const app = createSSRApp({
   render: () => h('div', [
@@ -12,6 +12,8 @@ const app = createSSRApp({
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
     ]),
+    h('p', ['前缀 ', h(SInlineSelect, { label: '频率', options: [{ label: '每天', value: 'daily' }], modelValue: 'daily' }), ' 后缀']),
+    h(SNativeSelect, { label: '地区', options: [{ label: '上海', value: 'sh' }, { label: '东京', value: 'ty' }], modelValue: 'ty' }),
     h(SDialog, { title: '归档项目？', open: true }, { footer: () => h(SButton, null, () => '取消') }),
     h(STable, {
       label: '项目',
@@ -24,6 +26,9 @@ const app = createSSRApp({
 const markup = await renderToString(app)
 assert.match(markup, /<button[^>]*>.*归档项目/)
 assert.match(markup, /role="combobox"/)
+const inline = markup.match(/<p>前缀 .* 后缀<\/p>/)?.[0]
+assert(inline && inline.includes('每天') && !inline.includes('<div'), 'Inline select must render phrasing content inside a paragraph')
+assert.match(markup, /<select[^>]*>.*<option[^>]*selected[^>]*>东京<\/option>/)
 assert.match(markup, /<table[^>]*>.*品牌资源库/)
 assert.match(markup, /<dialog(?![^>]*\sopen[\s=>])/)
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))

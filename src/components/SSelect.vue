@@ -31,7 +31,16 @@ const props = withDefaults(defineProps<{
   emptyText?: string
   direction?: 'ltr' | 'rtl'
   locale?: string
+  inline?: boolean
+  side?: 'top' | 'right' | 'bottom' | 'left'
+  align?: 'start' | 'center' | 'end'
 }>(), { clearLabel: 'Clear selection', emptyText: 'No options' })
+
+defineSlots<{
+  leading(): unknown
+  value(props: { text: string; selected: string | string[] | undefined }): unknown
+  indicator(props: { open: boolean }): unknown
+}>()
 
 type Selection = Multiple extends true ? string[] : string
 const model = defineModel<Selection>()
@@ -121,9 +130,9 @@ watch(() => list.value, async element => {
 </script>
 
 <template>
-  <div class="sy-field" :data-invalid="invalid">
+  <component :is="inline ? 'span' : 'div'" class="sy-field" :data-invalid="invalid">
     <label v-if="label" class="sy-field__label" :for="controlId">{{ label }}</label>
-    <div class="sy-select__field-content">
+    <component :is="inline ? 'span' : 'div'" class="sy-select__field-content">
       <SelectRoot
         :model-value="rekaValue"
         :open="open ?? false"
@@ -134,7 +143,7 @@ watch(() => list.value, async element => {
         @update:model-value="updateRekaSelection"
         @update:open="open = $event"
       >
-        <div class="sy-select" :data-clearable="clearable || undefined">
+        <component :is="inline ? 'span' : 'div'" class="sy-select" :data-clearable="clearable || undefined">
           <SelectTrigger
             ref="trigger"
             v-bind="controlAttrs()"
@@ -142,10 +151,11 @@ watch(() => list.value, async element => {
             class="sy-field__control sy-select__control"
             data-sy-focus-target
           >
+            <slot name="leading" />
             <SelectValue class="sy-select__value" :placeholder="placeholder">
-              <SMotionText :value="valueLabel" />
+              <slot name="value" :text="valueLabel" :selected="selected"><SMotionText :value="valueLabel" /></slot>
             </SelectValue>
-            <span class="sy-select__arrow" aria-hidden="true"></span>
+            <slot name="indicator" :open="Boolean(open)"><span class="sy-select__arrow" aria-hidden="true"></span></slot>
           </SelectTrigger>
           <SButton
             v-if="clearable"
@@ -158,10 +168,12 @@ watch(() => list.value, async element => {
             :disabled="controlDisabled || !hasValue"
             @click="clear"
           >×</SButton>
-        </div>
+        </component>
         <SelectContent
           class="sy-select__popup"
           position="popper"
+          :side="side"
+          :align="align"
           :side-offset="6"
           :collision-padding="10"
         >
@@ -210,8 +222,8 @@ watch(() => list.value, async element => {
           :defaultSelected.prop="defaultValues.has(option.value)"
         >{{ option.label }}</option>
       </select>
-    </div>
-    <p v-if="description" :id="hintId" class="sy-field__hint">{{ description }}</p>
-    <p v-if="error" :id="errorId" class="sy-field__error">{{ error }}</p>
-  </div>
+    </component>
+    <component :is="inline ? 'span' : 'p'" v-if="description" :id="hintId" class="sy-field__hint">{{ description }}</component>
+    <component :is="inline ? 'span' : 'p'" v-if="error" :id="errorId" class="sy-field__error">{{ error }}</component>
+  </component>
 </template>
