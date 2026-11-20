@@ -10,20 +10,22 @@ import {
 import type { NativeCollectionNavigation } from '../collection-keys'
 import { useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
+import { nativeRangePosition, type NativeDateRange } from '../range-state'
 import SNativeButton from './SNativeButton.vue'
+import SNativeCalendarRangeBand from './SNativeCalendarRangeBand.vue'
 import SNativeMotionText from './SNativeMotionText.vue'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
 import SNativeReveal from './SNativeReveal.vue'
 import SNativeText from './SNativeText.vue'
 import SNativeWheelPicker from './SNativeWheelPicker.vue'
 
-const props = withDefaults(defineProps<NativeCalendarOptions>(), {
+const props = withDefaults(defineProps<NativeCalendarOptions & { activeRange?: NativeDateRange; rangeSelection?: boolean }>(), {
   locale: 'en-US', fixedWeeks: true, showOutsideMonth: true, yearPicker: true,
   previousMonthLabel: 'Previous month', nextMonthLabel: 'Next month', yearPickerLabel: 'Choose a year', closeYearPickerLabel: 'Show calendar',
 })
 const value = defineModel<CalendarDate>()
 const month = defineModel<CalendarDate>('month')
-const emit = defineEmits<{ select: [date: CalendarDate]; 'month-change': [month: CalendarDate] }>()
+const emit = defineEmits<{ select: [date: CalendarDate]; 'month-change': [month: CalendarDate]; 'day-focus': [date: CalendarDate] }>()
 defineSlots<{ day(props: { date: CalendarDate; selected: boolean; today: boolean; outside: boolean; disabled: boolean }): unknown }>()
 const { theme, direction } = useNativeUI()
 const run = useNativeMotion()
@@ -44,10 +46,10 @@ const rows = computed(() => nativeCalendarRows(period.value, weekStart.value, pr
 const days = computed(() => rows.value.flatMap((row, offset) => row.map((date, column) => ({
   date, offset: offset + 1, column: rtl.value ? 6 - column : column,
   key: date.calendar.toJulianDay(date), outside: !isSameMonth(date, period.value),
-  active: value.value?.compare(date) === 0, today: today.compare(date) === 0,
+  active: value.value?.compare(date) === 0, range: nativeRangePosition(date, props.activeRange), today: today.compare(date) === 0,
 }))))
 const weekdays = computed(() => rows.value[0].map(date => nativeDateLabel(date, props.locale, 'weekday')))
-const chosen = computed(() => days.value.find(day => day.active && (!day.outside || props.showOutsideMonth)))
+const chosen = computed(() => !props.rangeSelection ? days.value.find(day => day.active && (!day.outside || props.showOutsideMonth)) : undefined)
 const marker = shallowRef(chosen.value)
 const heading = computed(() => nativeDateLabel(period.value, props.locale, 'month'))
 const tracks = computed(() => ['26', ...rows.value.map(() => '42')].join(','))
@@ -100,7 +102,8 @@ function focus(date: CalendarDate) {
 async function focusDate(date: CalendarDate) {
   if (!isSameMonth(date, period.value)) show(date)
   await nextTick()
-  return focus(date)
+  if (focus(date)) { emit('day-focus', date); return true }
+  return false
 }
 function navigate(date: CalendarDate, key: NativeCollectionNavigation) {
   const column = (nativeCalendarWeekday(date) + 7 - weekStart.value) % 7
@@ -182,13 +185,15 @@ defineExpose({ show, focusDate })
         <SNativeText v-for="(day, index) in weekdays" :key="index" row="0" :col="rtl ? 6 - index : index"
           :text="day" size="caption" textAlignment="center" verticalAlignment="middle" />
         <template v-for="day in days" :key="day.key">
+          <SNativeCalendarRangeBand v-if="rangeSelection && (!day.outside || selectOutsideMonth)" :row="day.offset" :col="day.column"
+            :position="day.range" :column="day.column" marginTop="4" marginBottom="4" />
           <SNativePressableFeedback v-if="!day.outside || showOutsideMonth" :ref="control => remember(day.key, control)"
             :row="day.offset" :col="day.column" :label="nativeDateLabel(day.date, locale)" :disabled="!usable(day.date)"
-            :accessibilityState="day.active ? AccessibilityState.Selected : undefined" :paddingInline="0" :minWidth="0" :minHeight="40"
-            fill="transparent" :pressFill="theme.colors.surfaceSage" :navigate="key => navigate(day.date, key)" @tap="select(day.date)">
-            <slot name="day" :date="day.date" :selected="day.active" :today="day.today" :outside="day.outside" :disabled="!usable(day.date)">
+            :accessibilityState="day.active || day.range ? AccessibilityState.Selected : undefined" :paddingInline="0" :minWidth="0" :minHeight="40"
+            fill="transparent" :pressFill="theme.colors.surfaceSage" :navigate="key => navigate(day.date, key)" @pressed-change="held => held && emit('day-focus', day.date)" @tap="select(day.date)">
+            <slot name="day" :date="day.date" :selected="Boolean(day.active || day.range)" :today="day.today" :outside="day.outside" :disabled="!usable(day.date)">
               <SNativeText :text="nativeDateLabel(day.date, locale, 'day')" textAlignment="center" verticalAlignment="middle"
-                :emphasized="day.active || day.today" :color="day.active || day.today ? theme.colors.accentText : day.outside ? theme.colors.textMuted : theme.colors.text" />
+                :emphasized="day.active || day.today || day.range === 'start' || day.range === 'end'" :color="day.active || day.today || day.range ? theme.colors.accentText : day.outside ? theme.colors.textMuted : theme.colors.text" />
             </slot>
           </SNativePressableFeedback>
         </template>

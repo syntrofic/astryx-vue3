@@ -110,6 +110,35 @@ async function checkDateProState() {
   assert.equal(editNativeAgendaEvent(events[1], { kind: 'end', minutes: -60 }), undefined)
 }
 
+async function checkTemporalState() {
+  const dateLibrary = import.meta.resolve('@internationalized/date')
+  const { CalendarDate, Time, parseDateTime } = await import(dateLibrary)
+  const rangeModule = await nativeStateModule('range-state.ts')
+  const range = rangeModule.nativeOrderedDates(new CalendarDate(2024, 3, 2), new CalendarDate(2024, 2, 28))
+  assert.equal(rangeModule.nativeRangeLength(range), 4)
+  assert.equal(rangeModule.nativeRangePosition(new CalendarDate(2024, 2, 29), range), 'inside')
+  assert.equal(rangeModule.nativeRangeIssue(range, { maximumDays: 3 }), 'length')
+  assert.equal(rangeModule.nativeRangeIssue(range, { isDateUnavailable: day => day.day === 29 }), 'unavailable')
+  assert.equal(rangeModule.nativeRangeIssue(range, { isDateUnavailable: day => day.day === 29, allowNonContiguousRanges: true }), undefined)
+  const timeModule = await nativeStateURL('time-state.ts', { '@internationalized/date': dateLibrary })
+  const { nativeExactTime, nativeTimeOptions, nativeWallHour } = await import(timeModule)
+  assert.equal(nativeWallHour(12, 12, 'am'), 0)
+  assert.equal(nativeWallHour(12, 12, 'pm'), 12)
+  const rules = { minTime: new Time(10, 14), maxTime: new Time(10, 57), minuteInterval: 15 }
+  assert.deepEqual(nativeTimeOptions(10, rules).map(time => time.minute), [15, 30, 45])
+  assert.equal(nativeExactTime(new Time(10, 17), rules), false)
+  const { nativeAvailableDateTime, nativeDayHasSlots } = await nativeStateModule('datetime-state.ts', {
+    '@internationalized/date': dateLibrary, './time-state': timeModule,
+  })
+  const day = new CalendarDate(2026, 11, 21)
+  const options = { minDateTime: parseDateTime('2026-11-21T09:16'), maxDateTime: parseDateTime('2026-11-21T10:10'), minuteInterval: 15 }
+  assert.equal(nativeDayHasSlots(day.subtract({ days: 1 }), options), false)
+  assert.equal(nativeAvailableDateTime(day, new Time(9, 18), options).toString(), '2026-11-21T09:30:00')
+  const { nativeWheelWindow } = await nativeStateModule('wheel-state.ts')
+  assert.deepEqual(nativeWheelWindow(365, 180, 5), { first: 170, end: 195 })
+  assert.deepEqual(nativeWheelWindow(365, 364, 5), { first: 350, end: 365 })
+}
+
 async function checkActionState() {
   const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
   assert.equal(holdRatio(100, 650, 1100), .5)
@@ -299,6 +328,7 @@ try {
   await checkInputProState()
   await checkWheelState()
   await checkDateProState()
+  await checkTemporalState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()

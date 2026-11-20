@@ -5,7 +5,7 @@ import type { NativeCollectionNavigation } from '../collection-keys'
 import { useNativeUI } from '../context'
 import { nativeWheelGroup } from '../wheel'
 import {
-  nativeWheelMetrics, nativeWheelWeight, nearestNativeWheelItem, stepNativeWheelItem,
+  nativeWheelMetrics, nativeWheelWeight, nativeWheelWindow, nearestNativeWheelItem, stepNativeWheelItem,
   type NativeWheelMotion, type NativeWheelOption, type NativeWheelValue,
 } from '../wheel-state'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
@@ -54,6 +54,15 @@ const selectedIndex = computed(() => {
 })
 const center = ref(Math.max(0, selectedIndex.value))
 const selected = ref(selectedIndex.value)
+const renderWindow = computed<{ first: number; end: number }>(previous => {
+  const next = props.items.length <= 64 ? { first: 0, end: props.items.length }
+    : nativeWheelWindow(props.items.length, center.value, metrics.value.count)
+  return previous?.first === next.first && previous.end === next.end ? previous : next
+})
+const rows = computed(() => {
+  const { first, end } = renderWindow.value
+  return props.items.slice(first, end).map((item, offset) => ({ item, index: first + offset }))
+})
 const maskHeight = computed(() => Math.min(metrics.value.padding, Math.max(0, props.maskHeight ?? metrics.value.row * .72)))
 let timer: ReturnType<typeof setTimeout> | undefined
 let mode: 'external' | 'gesture' | 'target' | undefined
@@ -267,8 +276,8 @@ function visual(index: number) {
       :scrollBarIndicatorVisible="false" :accessibilityLabel="label"
       @layoutChanged="initialize" @scroll="scrolled" @touch="touch" @unloaded="clear">
       <StackLayout @layoutChanged="initialize">
-        <ContentView :height="metrics.padding" :accessibilityHidden="true" />
-        <SNativePressableFeedback v-for="(item, index) in items" :key="item.value"
+        <ContentView :height="metrics.padding + renderWindow.first * metrics.row" :accessibilityHidden="true" />
+        <SNativePressableFeedback v-for="{ item, index } in rows" :key="item.value"
           :label="item.label" :height="metrics.row" :minHeight="metrics.row" :minWidth="0"
           :accessibilityState="selected === index ? AccessibilityState.Selected : undefined"
           :disabled="disabled || item.disabled" :navigate="navigate" :paddingInline="4"
@@ -280,7 +289,7 @@ function visual(index: number) {
             </slot>
           </GridLayout>
         </SNativePressableFeedback>
-        <ContentView :height="metrics.padding" :accessibilityHidden="true" />
+        <ContentView :height="metrics.padding + (items.length - renderWindow.end) * metrics.row" :accessibilityHidden="true" />
       </StackLayout>
     </ScrollView>
     <GridLayout v-if="!group && (mask || $slots.mask)" :isUserInteractionEnabled="false" :accessibilityHidden="true">
