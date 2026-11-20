@@ -2,8 +2,9 @@ import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
+import { parseDate } from '@internationalized/date'
 import { renderToString } from 'vue/server-renderer'
-import { SActionBar, SAppLayout, SButton, SCommand, SDialog, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
+import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDialog, SEmptyState, SFocusGroup, SInlineSelect, SInput, SMarkdown, SNavbar, SNativeSelect, SResizable, SRichTextEditor, SSelect, SSidebar, STable } from '../dist/index.js'
 
 const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
@@ -18,6 +19,10 @@ const app = createSSRApp({
     h(SResizable, { label: '工作区布局', panels: [{ id: 'files', defaultSize: 25 }, { id: 'preview' }] },
       { default: ({ panel }) => panel.id }),
     h(SActionBar, { count: 2, label: '文件操作', actions: [{ label: '共享', id: 'share' }] }),
+    h(SAgenda, { label: '项目日程', defaultDate: parseDate('2026-11-18'), timeZone: 'Asia/Shanghai',
+      defaultView: 'day', events: [{ id: 'review', title: '设计评审', start: parseDate('2026-11-18'), end: parseDate('2026-11-18') }] }),
+    h(SCarousel, { label: '作品集', slides: [{ id: 'a', label: '方案一' }, { id: 'b', label: '方案二' }] }),
+    h(SEmptyState, { title: '暂无文件', heading: 'h3', appearance: 'surface' }),
     h(SFocusGroup, null, () => [
       h(SInput, { label: '查找' }),
       h(SSelect, { label: '分类', modelValue: 'design', options: [{ label: '设计', value: 'design' }] }),
@@ -39,6 +44,9 @@ const markup = await renderToString(app)
 assert.match(markup, /<button[^>]*>.*归档项目/)
 assert.match(markup, /<a[^>]*href="\/work"[^>]*aria-current="page"[^>]*>/)
 assert.match(markup, /<main[^>]*aria-label="应用内容"/)
+assert.match(markup, /data-agenda-day="2026-11-18"/)
+assert.match(markup, /aria-label="作品集"[^>]*aria-roledescription="carousel"/)
+assert.match(markup, /<h3 class="sy-empty-state__title">[\s\S]{0,35}暂无文件/)
 assert.match(markup, /role="combobox"[^>]*aria-expanded="false"/)
 assert.match(markup, /role="separator"[^>]*aria-valuetext="25%"/)
 assert.match(markup, /<div(?=[^>]*role="toolbar")(?=[^>]*aria-label="文件操作")[^>]*>/)

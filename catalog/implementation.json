@@ -1044,5 +1044,23 @@
     "status": "implementation",
     "review": "/?component=WP.action-bar",
     "reviewNumber": "158"
+  },
+  "WP.agenda": {
+    "component": "SAgenda",
+    "status": "implementation",
+    "review": "/?component=WP.agenda",
+    "reviewNumber": "159"
+  },
+  "WP.carousel": {
+    "component": "SCarousel",
+    "status": "implementation",
+    "review": "/?component=WP.carousel",
+    "reviewNumber": "160"
+  },
+  "WP.empty-state": {
+    "component": "SEmptyState",
+    "status": "implementation",
+    "review": "/?component=WP.empty-state",
+    "reviewNumber": "161"
   }
 }
