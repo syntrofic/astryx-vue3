@@ -18,6 +18,8 @@ const props = withDefaults(defineProps<{
   showClose?: boolean
   draggable?: boolean
   dismissible?: boolean
+  dismissOnOutside?: boolean
+  dismissOnBack?: boolean
   dimmed?: boolean
   dimOpacity?: number
   grabber?: boolean
@@ -25,8 +27,9 @@ const props = withDefaults(defineProps<{
   scrollExpands?: boolean
   inset?: number
   initialFocus?: NativeRestoreFocus
+  beforeDismiss?: () => boolean | void
 }>(), {
-  closeLabel: 'Close', showClose: true, dismissible: true, draggable: true, dimmed: true,
+  closeLabel: 'Close', showClose: true, dismissible: true, dismissOnOutside: true, dismissOnBack: true, draggable: true, dimmed: true,
   dimOpacity: 0.45, grabber: true, scrollable: true, scrollExpands: true,
 })
 const emit = defineEmits<{
@@ -64,22 +67,23 @@ const { present, dismiss, dismissStack, refresh } = useNativeSheet(open, () => (
   peekHeight: 96, // The adapter replaces the system stops after presentation on iOS 15.
   animated: !reducedMotion.value,
   cornerRadius: theme.value.geometry.radiusLg,
-  dismissOnBackgroundTap: props.dismissible,
+  dismissOnBackgroundTap: props.dismissible && props.dismissOnOutside,
   dismissOnDraggingDownSheet: props.draggable && props.dismissible,
-  dismissOnBackButton: props.dismissible,
+  dismissOnBackButton: props.dismissible && props.dismissOnBack,
   grabber: props.grabber && props.draggable,
   scrollExpands: props.scrollExpands,
   disableDimBackground: !props.dimmed,
   edgeAttachedInCompactHeight: true,
   trackingScrollView: props.scrollable ? 'syntrofic-sheet-body' : undefined,
   windowSoftInputMode: 16, // SOFT_INPUT_ADJUST_RESIZE
-  onWillDismiss: () => props.dismissible,
+  onWillDismiss: () => props.dismissible && props.beforeDismiss?.() !== false,
 }), (view, size) => createSheetPlatform(view, size, () => ({
   detents: stops.value,
   index: index.value,
   background: theme.value.colors.surface,
   draggable: props.draggable,
   dismissible: props.dismissible,
+  dismissOnOutside: props.dismissOnOutside,
   grabber: props.grabber,
   dimOpacity: dim.value,
   reducedMotion: reducedMotion.value,

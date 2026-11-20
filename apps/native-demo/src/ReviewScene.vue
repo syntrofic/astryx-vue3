@@ -13,11 +13,13 @@ import SliderReview from './SliderReview.vue'
 import OverlayReview from './OverlayReview.vue'
 import ToastReview from './ToastReview.vue'
 import BottomSheetReview from './BottomSheetReview.vue'
+import ChoiceOverlayReview from './ChoiceOverlayReview.vue'
 
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
 const title = computed(() => `${item.value.number} ${item.value.label}`)
 const collection = computed(() => collectionReviews.some(example => example.id === props.id))
+const choiceOverlay = computed(() => ['N.popover', 'N.menu', 'N.select', 'N.export.sub-menu'].includes(props.id))
 const appearance = ref<NativeAppearance | 'system'>('system')
 const reduced = ref(false)
 const name = ref('')
@@ -168,6 +170,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
           <SliderReview v-else-if="id === 'N.slider'" />
           <OverlayReview v-else-if="id === 'N.dialog'" :id="id" />
           <BottomSheetReview v-else-if="id === 'N.bottom-sheet'" />
+          <ChoiceOverlayReview v-else-if="choiceOverlay" :id="id" />
           <CollectionReview v-else-if="collection" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
