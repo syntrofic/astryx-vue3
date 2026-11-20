@@ -1,4 +1,4 @@
-/node_modules/
+node_modules/
 /dist/
 /dist-preview/
 /playwright-report/
@@ -6,3 +6,7 @@
 /*.tgz
 /.DS_Store
 /secret/
+/apps/native-demo/dist/
+/apps/native-demo/platforms/
+/apps/native-demo/hooks/
+/packages/native/dist/

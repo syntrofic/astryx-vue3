@@ -39,6 +39,8 @@ const open = ref(false)
 
 `SSelect` 支持字符串单选、数组多选与分组。用 `SFocusGroup` 包裹相邻字段以启用统一焦点框。用 `data-sy-theme="light"` 或 `data-sy-theme="dark"` 配置区域主题。
 
+原生组件使用独立的 `@syntrofic/ui-native` 包。示例应用包含 088–102 的验收页面。 [Native 基础组件](docs/native-foundation.md)
+
 ## 验证
 
 ```sh
@@ -50,6 +52,7 @@ pnpm check:catalog
 pnpm exec playwright install chromium firefox webkit
 pnpm test
 pnpm check:nuxt
+pnpm check:native
 ```
 
 可通过 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指定本机 Chromium 路径。

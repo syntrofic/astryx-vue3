@@ -1,0 +1,18 @@
+import { dark, geometry, light, motion } from './theme-values'
+
+export type NativeAppearance = 'light' | 'dark'
+export type NativeDirection = 'ltr' | 'rtl'
+export type NativeMotion = 'system' | 'full' | 'reduced'
+export type NativePalette = { readonly [Key in keyof typeof light]: string }
+
+export interface NativeTheme {
+  readonly appearance: NativeAppearance
+  readonly colors: NativePalette
+  readonly geometry: typeof geometry
+  readonly motion: typeof motion
+}
+
+export function createNativeTheme(appearance: NativeAppearance = 'light', colors?: Partial<NativePalette>): NativeTheme {
+  const palette = appearance === 'dark' ? dark : light
+  return { appearance, colors: { ...palette, ...colors }, geometry, motion }
+}

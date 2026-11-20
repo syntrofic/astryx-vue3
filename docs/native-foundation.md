@@ -1,0 +1,42 @@
+# Native 基础组件
+
+Native 线使用 Vue 3 和 TypeScript，由 NativeScript-Vue 渲染平台原生控件。独立包为 `@syntrofic/ui-native`，示例应用在 `apps/native-demo`。包入口提供编译后的 ESM 与类型，`@syntrofic/ui-native/theme` 可以独立读取默认配色、间距、圆角和动效参数。调色板和尺寸与 Web 同源，每次构建核对两端 token。
+
+## 打包与预览
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check:native
+```
+
+该命令打包 Native 库，在独立目录安装产物、检查 TypeScript，并编译 iOS 和 Android 两套 NativeScript 脚本。示例目录按固定编号导航，每个页面提供明暗色和减少动效的控制。已安装目标平台 SDK 和设备时，可从工作区启动示例应用。[NativeScript 环境配置](https://docs.nativescript.org/setup/) · [NativeScript-Vue](https://github.com/nativescript-vue/nativescript-vue)
+
+```sh
+pnpm --filter @syntrofic/ui-native build
+pnpm --filter @syntrofic/native-demo ios
+pnpm --filter @syntrofic/native-demo android
+```
+
+## 第一批评审
+
+| 编号 | 组件 | 评审场景 |
+| --- | --- | --- |
+| 088 | `SNativeButton` | 操作层级、禁用、加载时文字让位、指示器进退场 |
+| 089 | `SNativeCloseButton` | 紧凑关闭动作、触达面积与可访问名称 |
+| 090 | `SNativeLinkButton` | 链接语义、系统链接与应用内导航回调 |
+| 091 | `SNativePressableFeedback` | 原生激活、触摸取消和背景色过渡 |
+| 092 | `SNativeInput` | 输入法、键盘类型、自动填充、两个字段共用焦点框 |
+| 093 | `SNativeTextField` | 标签、提示、必填和校验、错误动效 |
+| 094 | `SNativeLabel` | 必填提示、点标签聚焦 |
+| 095 | `SNativeDescription` | 安静的字段辅助说明 |
+| 096 | `SNativeFieldError` | 错误文字、实时播报和出入场 |
+| 097 | `SNativeText` | 标题、正文、系统字号，以及通过 `SNativeMotionText` 逐位更新数字 |
+| 098 | `SNativeSurface` | 独立圆角表面与莫兰迪色块 |
+| 099 | `SNativeSeparator` | 横向或纵向分隔，按需设置可访问标签 |
+| 100 | `SNativeCard` | 媒体、标题、内容与操作区的插槽 |
+| 101 | `SNativeSpinner` | 等待语义、大小和减少动效时的静态状态 |
+| 102 | `SNativeAlert` | 通知色调、说明、动作与播报级别 |
+
+`SNativeProvider` 放在页面内容根节点，支持系统主题、自定义明暗色、方向、字体和减少动态效果。`SNativeFocusGroup` 管理组内输入框的同一个焦点框。用 `SNativeMotionText :reserve="3"` 预留数字位，位数处于预留范围内时保持控件宽度。
+
+当前证据为类型、打包与双平台脚本构建。安装运行、键盘和输入法、系统字号、VoiceOver、TalkBack 与截图仍待实机验证。验收图沿用 088–102，归入同一思源子文档。[组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
