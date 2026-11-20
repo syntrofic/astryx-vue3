@@ -103,3 +103,13 @@
   .rating-showcase__row { grid-template-columns: 5.5em minmax(0, 140px) minmax(2.5ch, max-content); gap: 3px; }
   .rating-showcase__row .sy-rating { --sy-rating-cell: 28px; --sy-rating-font: 22px; }
 }
+
+.settings-review { display: grid; gap: 5px; inline-size: min(100%, 27rem); }
+.settings-review > .review__row { margin-block-start: 6px; }
+.settings-review--inline { gap: 7px; }
+.settings-review--inline p { margin: 0; }
+.settings-review__font--serif { font-family: Georgia, 'Songti SC', serif; }
+.settings-review__font--mono { font-family: ui-monospace, monospace; }
+.settings-review__indicator { transition: transform var(--sy-duration) var(--sy-ease-settle); }
+.settings-review__indicator[data-open='true'] { transform: rotate(180deg); }
+.settings-review--native { gap: 10px; }

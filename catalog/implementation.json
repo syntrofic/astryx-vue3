@@ -912,5 +912,41 @@
     "status": "implementation",
     "review": "/?component=WP.emoji-reaction-button",
     "reviewNumber": "136"
+  },
+  "WP.cell-color-picker": {
+    "component": "SCellColorPicker",
+    "status": "implementation",
+    "review": "/?component=WP.cell-color-picker",
+    "reviewNumber": "137"
+  },
+  "WP.cell-select": {
+    "component": "SCellSelect",
+    "status": "implementation",
+    "review": "/?component=WP.cell-select",
+    "reviewNumber": "138"
+  },
+  "WP.cell-slider": {
+    "component": "SCellSlider",
+    "status": "implementation",
+    "review": "/?component=WP.cell-slider",
+    "reviewNumber": "139"
+  },
+  "WP.cell-switch": {
+    "component": "SCellSwitch",
+    "status": "implementation",
+    "review": "/?component=WP.cell-switch",
+    "reviewNumber": "140"
+  },
+  "WP.inline-select": {
+    "component": "SInlineSelect",
+    "status": "implementation",
+    "review": "/?component=WP.inline-select",
+    "reviewNumber": "141"
+  },
+  "WP.native-select": {
+    "component": "SNativeSelect",
+    "status": "implementation",
+    "review": "/?component=WP.native-select",
+    "reviewNumber": "142"
   }
 }

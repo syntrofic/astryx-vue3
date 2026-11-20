@@ -54,6 +54,17 @@ const proFeedbackItems = [
 
 export const proFeedbackExamples = new Set<string>(proFeedbackItems.map(([id]) => id))
 
+const proSettingsItems = [
+  ['WP.cell-color-picker', '单元格颜色选择器', 'SCellColorPicker'],
+  ['WP.cell-select', '单元格选项', 'SCellSelect'],
+  ['WP.cell-slider', '单元格滑块', 'SCellSlider'],
+  ['WP.cell-switch', '单元格开关', 'SCellSwitch'],
+  ['WP.inline-select', '行内选项', 'SInlineSelect'],
+  ['WP.native-select', '原生下拉选择', 'SNativeSelect'],
+] as const
+
+export const proSettingsExamples = new Set<string>(proSettingsItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -116,6 +127,7 @@ export const reviewItems = [
   ...overlayFeedbackItems,
   ...colorItems,
   ...proFeedbackItems,
+  ...proSettingsItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]
