@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { CalendarDate } from '@internationalized/date'
-import { SButton, SDatePicker, SDialog, SDrawer, SFocusGroup, SInput, SProgressBar, SSelect, STable, STextField } from '@syntrofic/ui'
+import { SButton, SColorPicker, SDatePicker, SDialog, SDrawer, SFocusGroup, SInput, SProgressBar, SSelect, STable, STextField } from '@syntrofic/ui'
 import SCalendarYearPicker from '@syntrofic/ui/calendar-year-picker'
+import SColorInputGroup from '@syntrofic/ui/color-input-group'
+import { I18nProvider, parseColor, type ColorValue } from '@syntrofic/ui/rac'
 
 const query = ref('')
 const categories = ref<string[]>(['design'])
 const open = ref(false)
 const release = shallowRef(new CalendarDate(2026, 11, 18))
+const brand = shallowRef<ColorValue | null>(parseColor('#859589'))
+const hex = ref('#859589')
 const options = [
   { label: '设计', value: 'design' },
   { label: '产品', value: 'product' },
@@ -32,6 +36,15 @@ const columns = [{ key: 'title', label: '项目名称', rowHeader: true, value: 
       <template #trigger><SButton>查看发布设置</SButton></template>
       <SProgressBar label="同步进度" :value="72" locale="zh-CN" />
     </SDrawer>
+    <I18nProvider locale="zh-CN">
+      <STextField label="备用颜色">
+        <SColorInputGroup>
+          <SInput v-model="hex" />
+          <template #end>HEX</template>
+        </SColorInputGroup>
+      </STextField>
+      <SColorPicker v-model="brand" label="打开品牌色" field-label="品牌色值" done-label="完成取色" />
+    </I18nProvider>
     <STable
       label="项目列表"
       :rows="rows"

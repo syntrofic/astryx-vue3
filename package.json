@@ -60,6 +60,14 @@
     "./tag": {
       "types": "./dist/components/STag.vue.d.ts",
       "import": "./dist/tag.js"
+    },
+    "./color-input-group": {
+      "types": "./dist/components/SColorInputGroup.vue.d.ts",
+      "import": "./dist/color-input-group.js"
+    },
+    "./rac": {
+      "types": "./dist/rac/index.d.ts",
+      "import": "./dist/rac.js"
     }
   },
   "sideEffects": [

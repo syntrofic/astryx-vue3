@@ -23,9 +23,14 @@ const reviewNumbers = new Set()
 for (const [id, entry] of Object.entries(implementation)) {
   assert(ids.has(id), `Unknown coverage ID ${id}`)
   assert(entry.component, `Missing component reference for ${id}`)
-  await access(new URL(`../src/components/${entry.component}.vue`, import.meta.url))
+  const componentSource = entry.componentSource ?? `src/components/${entry.component}.vue`
+  await access(new URL(`../${componentSource}`, import.meta.url))
+  if (entry.moduleSource) await access(new URL(`../${entry.moduleSource}`, import.meta.url))
   const subpath = catalog.packageExports.find(item => item.track === 'web' && item.id === id)?.name
-  if (subpath) assert.equal(manifest.exports[subpath]?.types, `./dist/components/${entry.component}.vue.d.ts`, subpath)
+  if (subpath) {
+    const declaration = (entry.moduleSource ?? componentSource).replace(/^src\//, './dist/').replace(/\.ts$/, '') + '.d.ts'
+    assert.equal(manifest.exports[subpath]?.types, declaration, subpath)
+  }
   if (entry.review) {
     assert(/^\d{3,}$/.test(entry.reviewNumber), `Missing review number for ${id}`)
     assert(!reviewNumbers.has(entry.reviewNumber), `Duplicate review number ${entry.reviewNumber}`)

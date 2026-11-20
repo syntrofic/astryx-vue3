@@ -478,5 +478,55 @@
     "status": "implementation",
     "review": "/?component=W.scroll-shadow",
     "reviewNumber": "079"
+  },
+  "W.color-area": {
+    "component": "SColorArea",
+    "status": "implementation",
+    "review": "/?component=W.color-area",
+    "reviewNumber": "080"
+  },
+  "W.color-field": {
+    "component": "SColorField",
+    "status": "implementation",
+    "review": "/?component=W.color-field",
+    "reviewNumber": "081"
+  },
+  "W.color-picker": {
+    "component": "SColorPicker",
+    "status": "implementation",
+    "review": "/?component=W.color-picker",
+    "reviewNumber": "082"
+  },
+  "W.color-slider": {
+    "component": "SColorSlider",
+    "status": "implementation",
+    "review": "/?component=W.color-slider",
+    "reviewNumber": "083"
+  },
+  "W.color-swatch": {
+    "component": "SColorSwatch",
+    "status": "implementation",
+    "review": "/?component=W.color-swatch",
+    "reviewNumber": "084"
+  },
+  "W.color-swatch-picker": {
+    "component": "SColorSwatchPicker",
+    "status": "implementation",
+    "review": "/?component=W.color-swatch-picker",
+    "reviewNumber": "085"
+  },
+  "W.export.color-input-group": {
+    "component": "SColorInputGroup",
+    "status": "implementation",
+    "review": "/?component=W.export.color-input-group",
+    "reviewNumber": "086"
+  },
+  "W.export.rac": {
+    "component": "ListBoxLoadMoreItem",
+    "status": "implementation",
+    "review": "/?component=W.export.rac",
+    "reviewNumber": "087",
+    "componentSource": "src/rac/ListBoxLoadMoreItem.vue",
+    "moduleSource": "src/rac/index.ts"
   }
 }

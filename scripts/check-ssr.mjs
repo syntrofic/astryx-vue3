@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
+import { runInNewContext } from 'node:vm'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { SButton, SDialog, SFocusGroup, SInput, SSelect, STable } from '../dist/index.js'
@@ -29,7 +30,28 @@ const manifest = JSON.parse(await readFile(new URL('../package.json', import.met
 for (const [path, conditions] of Object.entries(manifest.exports)) {
   if (path === '.' || typeof conditions === 'string') continue
   await access(new URL(`../${conditions.types}`, import.meta.url))
-  const { default: component } = await import(`${manifest.name}${path.slice(1)}`)
-  assert.equal(typeof component, 'object', path)
+  const entry = await import(`${manifest.name}${path.slice(1)}`)
+  if (path !== './rac') {
+    assert.equal(typeof entry.default, 'object', path)
+  } else {
+    for (const name of ['Collection', 'ListBoxLoadMoreItem', 'RouterProvider', 'I18nProvider', 'Pressable', 'Focusable']) {
+      assert.equal(typeof entry[name], 'object', name)
+    }
+    for (const name of ['isRTL', 'useLocale', 'useFilter', 'ListLayout', 'TableLayout', 'Virtualizer', 'parseColor', 'getLocalizationScript']) {
+      assert.equal(typeof entry[name], 'function', name)
+    }
+    assert.equal(entry.isRTL('fa-IR'), true)
+    assert.equal(entry.isRTL('az-Latn'), false)
+    assert.equal(entry.formatColor(entry.parseColor('rgb(0 30% 200 / 50%)')), '#004DC880')
+    assert.equal(entry.formatColor(entry.parseColor('#af48')), '#AAFF4488')
+    assert.throws(() => entry.parseColor('rgb(1, 2, 3) trailing'))
+    assert.throws(() => entry.parseColor('rgb(1e999 2 3)'))
+    const source = entry.getLocalizationScript('ar', { label: '</script>\u2028document' })
+    assert(!source.includes('</script>'))
+    const isolated = {}
+    runInNewContext(source, isolated)
+    assert.equal(isolated.__SYNTROFIC_LOCALE__.direction, 'rtl')
+    assert.equal(isolated.__SYNTROFIC_LOCALE__.messages.label, '</script>\u2028document')
+  }
 }
 console.log('SSR rendered the library entry and resolved all component subpaths without browser globals')

@@ -30,6 +30,19 @@ const overlayFeedbackItems = [
 
 export const overlayFeedbackExamples = new Set<string>(overlayFeedbackItems.map(([id]) => id))
 
+const colorItems = [
+  ['W.color-area', '二维调色区', 'SColorArea'],
+  ['W.color-field', '颜色输入', 'SColorField'],
+  ['W.color-picker', '颜色选择器', 'SColorPicker'],
+  ['W.color-slider', '颜色滑块', 'SColorSlider'],
+  ['W.color-swatch', '色样', 'SColorSwatch'],
+  ['W.color-swatch-picker', '色板选择器', 'SColorSwatchPicker'],
+  ['W.export.color-input-group', '组合颜色输入', 'SColorInputGroup'],
+  ['W.export.rac', 'Vue 辅助入口', 'ListBoxLoadMoreItem'],
+] as const
+
+export const colorExamples = new Set<string>(colorItems.filter(([id]) => id !== 'W.export.rac').map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -90,6 +103,7 @@ export const reviewItems = [
   ['W.tag-group', '标签组', 'STagGroup'],
   ...dateInputItems,
   ...overlayFeedbackItems,
+  ...colorItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]
