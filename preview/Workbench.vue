@@ -110,7 +110,10 @@ function applyChanges() {
   <div class="workbench" :data-sy-theme="theme ? 'dark' : 'light'">
     <header class="workbench__top">
       <a class="workbench__brand" href="#projects">Syntrofic UI</a>
-      <SSwitch v-model="theme">深色</SSwitch>
+      <div class="workbench__links">
+        <a href="?component=W.button">组件验收</a>
+        <SSwitch v-model="theme">深色</SSwitch>
+      </div>
     </header>
 
     <main id="projects" class="workbench__main">

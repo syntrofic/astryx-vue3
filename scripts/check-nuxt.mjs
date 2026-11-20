@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict'
+import { spawn, spawnSync } from 'node:child_process'
+import { cp, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout } from 'node:timers/promises'
+import { fileURLToPath } from 'node:url'
+import { chromium } from '@playwright/test'
+
+const root = fileURLToPath(new URL('..', import.meta.url))
+const fixture = fileURLToPath(new URL('../fixtures/nuxt/', import.meta.url))
+const workspace = await mkdtemp(join(tmpdir(), 'syntrofic-nuxt-'))
+const env = { ...process.env, NUXT_TELEMETRY_DISABLED: '1' }
+let child
+let browser
+
+function run(args, cwd) {
+  const result = spawnSync('pnpm', args, { cwd, env, stdio: 'inherit' })
+  if (result.error) throw result.error
+  assert.equal(result.status, 0, `pnpm ${args.join(' ')} failed`)
+}
+
+async function freePort() {
+  const probe = createServer()
+  await new Promise((resolve, reject) => {
+    probe.once('error', reject)
+    probe.listen(0, '127.0.0.1', resolve)
+  })
+  const address = probe.address()
+  await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()))
+  return address.port
+}
+
+async function waitForServer(url) {
+  for (let attempt = 0; attempt < 75; attempt++) {
+    assert.equal(child.exitCode, null, 'Nuxt preview process exited before it was ready')
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(1000) })
+      if (response.ok) return await response.text()
+    } catch (error) {
+      if (!['TypeError', 'TimeoutError'].includes(error.name)) throw error
+    }
+    await setTimeout(200)
+  }
+  throw new Error('Nuxt preview did not respond before the timeout')
+}
+
+try {
+  await cp(fixture, workspace, { recursive: true })
+  run(['pack', '--pack-destination', workspace], root)
+  const tarball = (await readdir(workspace)).find(file => file.endsWith('.tgz'))
+  assert(tarball)
+  await writeFile(join(workspace, 'package.json'), JSON.stringify({
+    name: 'syntrofic-ui-nuxt-consumer',
+    type: 'module',
+    private: true,
+    dependencies: { nuxt: '4.6.4', vue: '3.5.45', '@syntrofic/ui': `file:${tarball}` },
+  }))
+  run(['install', '--prefer-offline', '--ignore-scripts'], workspace)
+  run(['exec', 'nuxt', 'build'], workspace)
+
+  const port = await freePort()
+  child = spawn(process.execPath, ['.output/server/index.mjs'], {
+    cwd: workspace, env: { ...env, NITRO_PORT: String(port), NITRO_HOST: '127.0.0.1' }, stdio: 'inherit',
+  })
+  const url = `http://127.0.0.1:${port}/`
+  const markup = await waitForServer(url)
+  assert.match(markup, /<h1>项目管理<\/h1>/)
+  assert.match(markup, /aria-rowcount="101"/)
+  assert.match(markup, /<table[^>]*>[\s\S]*项目 1/)
+
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE })
+  const page = await browser.newPage()
+  page.setDefaultTimeout(4000)
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => {
+    if (/hydration.*mismatch|mismatch.*hydration/i.test(message.text())) errors.push(message.text())
+  })
+  await page.goto(url)
+  const query = page.getByRole('textbox', { name: '查找项目' })
+  await query.fill('品牌')
+  await page.getByRole('button', { name: '归档项目' }).click()
+  const dialog = page.getByRole('dialog', { name: '归档项目？' })
+  await dialog.getByRole('button', { name: '取消' }).click()
+  await dialog.waitFor({ state: 'hidden' })
+  await page.getByRole('combobox', { name: '分类' }).press('ArrowDown')
+  await page.getByRole('option', { name: '产品' }).click()
+  assert.equal(await page.getByRole('option', { name: '产品' }).getAttribute('aria-selected'), 'true')
+  await page.keyboard.press('Escape')
+  assert.equal(await query.inputValue(), '品牌')
+  assert.deepEqual(errors, [])
+  console.log('Nuxt rendered and hydrated the packed controls without mismatch messages.')
+} finally {
+  await browser?.close()
+  if (child && child.exitCode === null && child.signalCode === null) {
+    await new Promise(resolve => {
+      child.once('exit', resolve)
+      child.kill('SIGTERM')
+    })
+  }
+  await rm(workspace, { recursive: true, force: true })
+}

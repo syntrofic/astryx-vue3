@@ -9,12 +9,13 @@ function measure() {
   const root = group.value
   if (!root || !focused) return
   const bounds = root.getBoundingClientRect()
-  const control = focused.getBoundingClientRect()
+  const anchor = focused.closest('.sy-input-group') ?? focused
+  const control = anchor.getBoundingClientRect()
   root.style.setProperty('--sy-focus-x', `${control.left - bounds.left + root.scrollLeft - root.clientLeft}px`)
   root.style.setProperty('--sy-focus-y', `${control.top - bounds.top + root.scrollTop - root.clientTop}px`)
   root.style.setProperty('--sy-focus-width', `${control.width}px`)
   root.style.setProperty('--sy-focus-height', `${control.height}px`)
-  root.style.setProperty('--sy-focus-radius', getComputedStyle(focused).borderRadius)
+  root.style.setProperty('--sy-focus-radius', getComputedStyle(anchor).borderRadius)
 }
 
 function control(target: EventTarget | null) {

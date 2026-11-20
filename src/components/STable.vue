@@ -3,7 +3,8 @@ import { computed, useId } from 'vue'
 import SButton from './SButton.vue'
 import SCheckbox from './SCheckbox.vue'
 import SMotionText from './SMotionText.vue'
-import type { TableCell, TableColumn, TableKey, TableSort } from '../types'
+import { useTableWindow } from '../internal/table-window'
+import type { TableCell, TableColumn, TableKey, TableSort, TableVirtualOptions } from '../types'
 
 const props = withDefaults(defineProps<{
   label: string
@@ -25,6 +26,7 @@ const props = withDefaults(defineProps<{
   selectionColumnLabel?: string
   pageLabel?: string
   locale?: string
+  virtual?: TableVirtualOptions
 }>(), {
   selectionMode: 'none',
   emptyText: 'No rows',
@@ -76,6 +78,17 @@ const visibleRows = computed(() => {
   const offset = (currentPage.value - 1) * pageSize.value
   return orderedRows.value.slice(offset, offset + pageSize.value)
 })
+const { virtual: windowOptions, layout, viewport, header, measureRow, pinFrom } = useTableWindow(
+  () => visibleRows.value,
+  row => props.rowKey(row),
+  () => props.virtual,
+)
+const pageLabelValue = computed(() => {
+  const last = numberFormat.value.format(pages.value)
+  const current = numberFormat.value.format(currentPage.value).padStart(last.length, '\u2007')
+  return `${current} / ${last}`
+})
+const columnCount = computed(() => props.columns.length + Number(props.selectionMode === 'multiple'))
 const selectableKeys = computed(() => visibleRows.value
   .filter(row => !props.isRowDisabled?.(row))
   .map(props.rowKey))
@@ -117,17 +130,34 @@ function updateSelection(keys: readonly TableKey[], active: boolean) {
 }
 
 function updatePage(next: number) {
-  if (!props.loading && next >= 1 && next <= pages.value) page.value = next
+  if (!props.loading && next >= 1 && next <= pages.value) {
+    page.value = next
+    if (windowOptions.value && viewport.value) viewport.value.scrollTop = 0
+  }
 }
 </script>
 
 <template>
-  <div class="sy-table">
-    <div class="sy-table__scroll" role="region" :aria-labelledby="captionId" tabindex="0">
-      <table class="sy-table__grid" :aria-busy="loading || undefined">
+  <div class="sy-table" :data-virtual="Boolean(windowOptions) || undefined">
+    <div
+      ref="viewport"
+      class="sy-table__scroll"
+      role="region"
+      :aria-labelledby="captionId"
+      tabindex="0"
+      :style="{ maxHeight: windowOptions ? `${windowOptions.height}px` : undefined }"
+      @focusin="pinFrom($event.target)"
+      @focusout="pinFrom($event.relatedTarget)"
+    >
+      <table
+        class="sy-table__grid"
+        :aria-busy="loading || undefined"
+        :aria-rowcount="windowOptions ? visibleRows.length + 1 : undefined"
+        :style="{ minWidth: windowOptions?.minimumWidth ? `${windowOptions.minimumWidth}px` : undefined }"
+      >
         <caption :id="captionId" class="sy-visually-hidden">{{ label }}</caption>
-        <thead>
-          <tr>
+        <thead ref="header">
+          <tr :aria-rowindex="windowOptions ? 1 : undefined">
             <th v-if="selectionMode === 'multiple'" class="sy-table__check-cell" scope="col">
               <SCheckbox
                 :aria-label="selectAllLabel"
@@ -161,30 +191,41 @@ function updatePage(next: number) {
             </th>
           </tr>
         </thead>
-        <TransitionGroup tag="tbody" name="sy-table-row">
-          <tr v-for="row in visibleRows" :key="rowKey(row)" :data-selected="selectedKeys.has(rowKey(row)) || undefined">
-            <td v-if="selectionMode === 'multiple'" class="sy-table__check-cell">
-              <SCheckbox
-                :aria-label="rowLabel?.(row) ?? String(rowKey(row))"
-                :model-value="selectedKeys.has(rowKey(row))"
-                :disabled="loading || isRowDisabled?.(row)"
-                @update:model-value="updateSelection([rowKey(row)], Boolean($event))"
-              />
-            </td>
-            <component
-              :is="column.rowHeader ? 'th' : 'td'"
-              v-for="column in columns"
-              :key="column.key"
-              :scope="column.rowHeader ? 'row' : undefined"
-              :data-align="column.align"
+        <TransitionGroup tag="tbody" name="sy-table-row" :css="!windowOptions">
+          <template v-for="item in layout" :key="item.key">
+            <tr v-if="item.kind === 'space'" class="sy-table__spacer" aria-hidden="true">
+              <td :colspan="columnCount" :style="{ height: `${item.height}px` }"></td>
+            </tr>
+            <tr
+              v-else
+              :ref="windowOptions ? measureRow : undefined"
+              :data-index="windowOptions ? item.index : undefined"
+              :aria-rowindex="windowOptions ? item.index + 2 : undefined"
+              :data-selected="selectedKeys.has(rowKey(item.row)) || undefined"
             >
-              <slot name="cell" :row="row" :column="column" :value="column.value(row)">
-                {{ formatCell(column.value(row)) }}
-              </slot>
-            </component>
-          </tr>
+              <td v-if="selectionMode === 'multiple'" class="sy-table__check-cell">
+                <SCheckbox
+                  :aria-label="rowLabel?.(item.row) ?? String(rowKey(item.row))"
+                  :model-value="selectedKeys.has(rowKey(item.row))"
+                  :disabled="loading || isRowDisabled?.(item.row)"
+                  @update:model-value="updateSelection([rowKey(item.row)], Boolean($event))"
+                />
+              </td>
+              <component
+                :is="column.rowHeader ? 'th' : 'td'"
+                v-for="column in columns"
+                :key="column.key"
+                :scope="column.rowHeader ? 'row' : undefined"
+                :data-align="column.align"
+              >
+                <slot name="cell" :row="item.row" :column="column" :value="column.value(item.row)">
+                  {{ formatCell(column.value(item.row)) }}
+                </slot>
+              </component>
+            </tr>
+          </template>
           <tr v-if="!visibleRows.length" :key="messageKey">
-            <td class="sy-table__empty" :colspan="columns.length + Number(selectionMode === 'multiple')">
+            <td class="sy-table__empty" :colspan="columnCount">
               <slot v-if="loading" name="loading">{{ loadingText }}</slot>
               <slot v-else name="empty">{{ emptyText }}</slot>
             </td>
@@ -197,7 +238,7 @@ function updatePage(next: number) {
       <SButton size="sm" variant="secondary" :aria-disabled="currentPage <= 1 || loading || undefined" @click="updatePage(currentPage - 1)">
         {{ previousLabel }}
       </SButton>
-      <SMotionText :value="`${numberFormat.format(currentPage)} / ${numberFormat.format(pages)}`" motion="roll" announce />
+      <SMotionText :value="pageLabelValue" motion="roll" announce />
       <SButton size="sm" variant="secondary" :aria-disabled="currentPage >= pages || loading || undefined" @click="updatePage(currentPage + 1)">
         {{ nextLabel }}
       </SButton>

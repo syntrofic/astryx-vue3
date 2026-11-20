@@ -11,6 +11,8 @@ pnpm dev
 
 用项目列表试排序、跨页选中、分类筛选、归档和恢复。查找和分类字段之间共用一条移动的焦点框。页面操作使用示例数据。
 
+「组件验收」提供每个组件的独立预览网址。[Web 基础组件](docs/web-foundation.md)列出接入契约与当前自动化场景。
+
 ## 组件包
 
 ```vue
@@ -45,11 +47,14 @@ pnpm build
 pnpm check:ssr
 pnpm build:preview
 pnpm check:catalog
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium firefox webkit
 pnpm test
+pnpm check:nuxt
 ```
 
 可通过 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指定本机 Chromium 路径。
+
+`check:nuxt` 从打包产物创建独立消费应用并测试生产模式下的服务端 HTML 和浏览器接管。首次执行会安装固定版本的 Nuxt。
 
 ## 对标进度
 

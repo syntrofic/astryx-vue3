@@ -83,7 +83,7 @@ test('keeps the table scroll local on a narrow display and supports reduced moti
   await expect(dialog).toBeHidden()
 })
 
-test('moves one focus frame between fields and supports keyboard select', async ({ page }) => {
+test('moves one focus frame between fields and supports keyboard select', async ({ page, browserName }) => {
   await page.goto('/')
   const search = page.getByRole('textbox', { name: '查找' })
   const select = page.getByRole('combobox', { name: '分类' })
@@ -93,7 +93,7 @@ test('moves one focus frame between fields and supports keyboard select', async 
   await expect(focus).toHaveAttribute('data-active', '')
   const element = focus.locator('.sy-focus-group__ring')
   const first = await element.evaluate(el => el.getBoundingClientRect().left)
-  await page.keyboard.press('Tab')
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
   await expect(select).toBeFocused()
   await expect(focus).toHaveAttribute('data-moving', '')
   await element.evaluate(el => Promise.allSettled(el.getAnimations().map(animation => animation.finished)))
