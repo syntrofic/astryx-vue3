@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef, watch } from 'vue'
+import { inject, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { buttonGroup } from '../internal/button-group'
 import type { ButtonSize, ButtonVariant } from '../types'
 
 const props = withDefaults(defineProps<{
@@ -9,11 +10,10 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   loading?: boolean
 }>(), {
-  variant: 'primary',
-  size: 'md',
   type: 'button',
 })
 
+const group = inject(buttonGroup, null)
 const spinnerSlot = useTemplateRef<HTMLSpanElement>('spinnerSlot')
 const spinning = ref(props.loading)
 
@@ -34,6 +34,12 @@ function guardActivation(event: MouseEvent) {
   if (props.loading) {
     event.preventDefault()
     event.stopImmediatePropagation()
+    return
+  }
+
+  const button = event.currentTarget as HTMLButtonElement
+  if (event.detail > 0 && button.ownerDocument.activeElement !== button) {
+    button.focus({ preventScroll: true })
   }
 }
 </script>
@@ -41,10 +47,10 @@ function guardActivation(event: MouseEvent) {
 <template>
   <button
     class="sy-button"
-    :data-variant="variant"
-    :data-size="size"
+    :data-variant="variant ?? group?.variant ?? 'primary'"
+    :data-size="size ?? group?.size ?? 'md'"
     :type="type"
-    :disabled="disabled"
+    :disabled="disabled || group?.disabled"
     :aria-disabled="loading || undefined"
     :aria-busy="loading || undefined"
     @click.capture="guardActivation"

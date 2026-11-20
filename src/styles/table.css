@@ -26,7 +26,12 @@
   .sy-table__grid tbody th { font-weight: 600; }
   .sy-table__grid tbody tr { transition: background-color var(--sy-duration) var(--sy-ease-settle); }
   .sy-table__grid tbody tr[data-selected] { background: var(--sy-accent-soft); }
-  .sy-table__grid .sy-table-row-move { transition: transform var(--sy-motion-replace) var(--sy-ease-settle); }
+  .sy-table:not([data-virtual]) .sy-table-row-move { transition: transform var(--sy-motion-replace) var(--sy-ease-settle); }
+  .sy-table[data-virtual] .sy-table__scroll { overflow-anchor: none; }
+  .sy-table[data-virtual] .sy-table__grid { table-layout: fixed; min-width: 0; }
+  .sy-table[data-virtual] .sy-table__grid td { overflow-wrap: anywhere; }
+  .sy-table[data-virtual] thead { position: sticky; top: 0; z-index: 2; }
+  .sy-table__grid .sy-table__spacer > td { padding: 0; border: 0; }
   .sy-table__grid [data-align='end'] { text-align: end; font-variant-numeric: tabular-nums; }
 
   .sy-table__sort {
@@ -59,6 +64,7 @@
   [data-sort='descending'] .sy-table__sort-indicator { transform: translateY(-2px) rotate(45deg); opacity: 1; }
 
   .sy-table__grid .sy-table__check-cell { width: 1px; padding-inline: 12px 4px; }
+  .sy-table[data-virtual] .sy-table__check-cell { box-sizing: border-box; width: 44px; }
   .sy-table__check-cell .sy-choice {
     min-inline-size: 20px;
     min-block-size: 20px;

@@ -26,6 +26,7 @@
     "test": "playwright test",
     "check:catalog": "node scripts/check-catalog.mjs",
     "check:ssr": "node scripts/check-ssr.mjs",
+    "check:nuxt": "node scripts/check-nuxt.mjs",
     "prepack": "pnpm build"
   },
   "engines": {
@@ -43,6 +44,7 @@
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
+    "@tanstack/vue-virtual": "^3.13.52",
     "reka-ui": "^2.11.0"
   }
 }

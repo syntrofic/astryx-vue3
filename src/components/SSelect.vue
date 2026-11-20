@@ -3,7 +3,9 @@ import {
   SelectContent, SelectGroup, SelectItem, SelectItemText, SelectLabel, SelectRoot,
   SelectTrigger, SelectValue, SelectViewport,
 } from 'reka-ui'
-import { computed, nextTick, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, useTemplateRef, watch } from 'vue'
+import { useTextControl } from '../internal/field'
+import { onFormReset } from '../internal/form-reset'
 import SButton from './SButton.vue'
 import SMotionText from './SMotionText.vue'
 import type { SelectOption } from '../types'
@@ -22,7 +24,7 @@ const props = withDefaults(defineProps<{
   options: readonly SelectOption[]
   disabled?: boolean
   required?: boolean
-  multiple?: Multiple
+  multiple?: Multiple & boolean
   clearable?: boolean
   clearLabel?: string
   emptyText?: string
@@ -33,13 +35,30 @@ const props = withDefaults(defineProps<{
 type Selection = Multiple extends true ? string[] : string
 const model = defineModel<Selection>()
 const open = defineModel<boolean>('open')
-const fieldId = `sy-select-${useId()}`
 const list = useTemplateRef<HTMLDivElement>('list')
 const trigger = useTemplateRef<InstanceType<typeof SelectTrigger>>('trigger')
+const native = useTemplateRef<HTMLSelectElement>('native')
+const { id: controlId, hintId, errorId, disabled: controlDisabled, required: controlRequired, invalid, controlAttrs }
+  = useTextControl(props, 'sy-select')
 const selected = computed(() => props.multiple
   ? (Array.isArray(model.value) ? model.value : [])
   : typeof model.value === 'string' ? model.value : undefined)
+const encode = (value: string) => `option:${value}`
+const decode = (value: string) => value.slice('option:'.length)
+const rekaValue = computed(() => {
+  const value = selected.value
+  return Array.isArray(value) ? value.map(encode) : typeof value === 'string' ? encode(value) : undefined
+})
 const chosen = computed(() => new Set(Array.isArray(selected.value) ? selected.value : [selected.value]))
+const defaultValues = new Set(chosen.value)
+const nativeValue = computed({
+  get: () => selected.value ?? '',
+  set: updateSelection,
+})
+onFormReset(() => native.value, () => {
+  const values = [...defaultValues]
+  updateSelection(props.multiple ? values : values[0])
+})
 const groupList = computed(() => {
   const groups = new Map<string | undefined, SelectOption[]>()
   for (const option of props.options) {
@@ -60,10 +79,6 @@ const valueLabel = computed(() => {
   return value === undefined ? props.placeholder ?? '' : labels.get(value) ?? value
 })
 
-function describedBy(...ids: unknown[]) {
-  return ids.filter(Boolean).join(' ') || undefined
-}
-
 function updateSelection(value: unknown) {
   const current = props.multiple
     ? (Array.isArray(value) ? value.filter(key => typeof key === 'string') : [])
@@ -71,8 +86,15 @@ function updateSelection(value: unknown) {
   model.value = current as Selection | undefined
 }
 
+function updateRekaSelection(value: unknown) {
+  const decoded = Array.isArray(value)
+    ? value.filter((option): option is string => typeof option === 'string').map(decode)
+    : typeof value === 'string' ? decode(value) : undefined
+  updateSelection(decoded)
+}
+
 function clear() {
-  if (props.disabled || !hasValue.value) return
+  if (controlDisabled.value || !hasValue.value) return
   updateSelection(undefined)
   trigger.value?.$el.focus()
 }
@@ -106,34 +128,26 @@ watch(() => list.value, async element => {
 </script>
 
 <template>
-  <div class="sy-field" :data-invalid="Boolean(error)">
-    <label v-if="label" class="sy-field__label" :for="id ?? fieldId">{{ label }}</label>
+  <div class="sy-field" :data-invalid="invalid">
+    <label v-if="label" class="sy-field__label" :for="controlId">{{ label }}</label>
     <div class="sy-select__field-content">
       <SelectRoot
-        :model-value="selected"
+        :model-value="rekaValue"
         :open="open ?? false"
-        :name="name"
-        :form="form"
-        :autocomplete="autocomplete"
-        :required="required"
-        :disabled="disabled"
+        :required="controlRequired"
+        :disabled="controlDisabled"
         :multiple="Boolean(multiple)"
         :dir="direction"
-        @update:model-value="updateSelection"
+        @update:model-value="updateRekaSelection"
         @update:open="open = $event"
       >
         <div class="sy-select" :data-clearable="clearable || undefined">
           <SelectTrigger
             ref="trigger"
-            v-bind="error ? { ...$attrs, 'aria-invalid': true } : $attrs"
-            :id="id ?? fieldId"
+            v-bind="controlAttrs()"
+            :id="controlId"
             class="sy-field__control sy-select__control"
             data-sy-focus-target
-            :aria-describedby="describedBy(
-              $attrs['aria-describedby'],
-              description && `${fieldId}-description`,
-              error && `${fieldId}-error`,
-            )"
           >
             <SelectValue class="sy-select__value" :placeholder="placeholder">
               <SMotionText :value="valueLabel" />
@@ -148,7 +162,7 @@ watch(() => list.value, async element => {
             :aria-label="clearLabel"
             :data-visible="hasValue || undefined"
             :aria-hidden="!hasValue || undefined"
-            :disabled="disabled || !hasValue"
+            :disabled="controlDisabled || !hasValue"
             @click="clear"
           >×</SButton>
         </div>
@@ -165,7 +179,7 @@ watch(() => list.value, async element => {
                 <SelectItem
                   v-for="option in items"
                   :key="option.value"
-                  :value="option.value"
+                  :value="encode(option.value)"
                   :disabled="option.disabled"
                   class="sy-select__option"
                   data-sy-option
@@ -179,8 +193,32 @@ watch(() => list.value, async element => {
           </SelectViewport>
         </SelectContent>
       </SelectRoot>
+      <select
+        v-if="name || controlRequired"
+        ref="native"
+        v-model="nativeValue"
+        tabindex="-1"
+        aria-hidden="true"
+        class="sy-visually-hidden"
+        :name="name"
+        :form="form"
+        :autocomplete="autocomplete"
+        :multiple="Boolean(multiple)"
+        :required="controlRequired"
+        :disabled="controlDisabled"
+        @invalid="trigger?.$el.focus()"
+      >
+        <option v-if="!multiple && !options.some(option => option.value === '')" value="" disabled :defaultSelected.prop="defaultValues.has(undefined)"></option>
+        <option
+          v-for="option in options"
+          :key="option.value"
+          :value="option.value"
+          :disabled="option.disabled"
+          :defaultSelected.prop="defaultValues.has(option.value)"
+        >{{ option.label }}</option>
+      </select>
     </div>
-    <p v-if="description" :id="`${fieldId}-description`" class="sy-field__hint">{{ description }}</p>
-    <p v-if="error" :id="`${fieldId}-error`" class="sy-field__error">{{ error }}</p>
+    <p v-if="description" :id="hintId" class="sy-field__hint">{{ description }}</p>
+    <p v-if="error" :id="errorId" class="sy-field__error">{{ error }}</p>
   </div>
 </template>

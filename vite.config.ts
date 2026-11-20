@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => ({
           fileName: 'index',
           cssFileName: 'style',
         },
-        rolldownOptions: { external: ['vue', 'reka-ui'] },
+        rolldownOptions: { external: ['vue', 'reka-ui', '@tanstack/vue-virtual'] },
       }
     : { outDir: 'dist-preview' },
 }))

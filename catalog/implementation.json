@@ -1,12 +1,171 @@
 {
-  "W.button": { "component": "SButton", "status": "implementation", "review": "/#projects" },
-  "W.checkbox": { "component": "SCheckbox", "status": "implementation", "review": "/#projects" },
-  "W.input": { "component": "SInput", "status": "implementation", "review": "/#projects" },
-  "W.text-field": { "component": "SInput", "status": "implementation", "review": "/#projects", "remaining": "独立 Label、Description 和 FieldError 部件，中文 IME 和原生表单验收。" },
-  "W.switch": { "component": "SSwitch", "status": "implementation", "review": "/#projects" },
-  "W.card": { "component": "SCard", "status": "implementation" },
-  "W.badge": { "component": "SBadge", "status": "implementation" },
-  "W.select": { "component": "SSelect", "status": "implementation", "review": "/#projects", "remaining": "独立多选预览、原生表单提交和重置、异步及复杂组合验收。" },
-  "W.modal": { "component": "SDialog", "status": "implementation", "review": "/#projects", "remaining": "嵌套、外部关闭策略、多浏览器和 SSR 水合验收。" },
-  "W.table": { "component": "STable", "status": "implementation", "review": "/#projects", "remaining": "虚拟化、内嵌编辑和异步翻页验收。" }
+  "W.button": {
+    "component": "SButton",
+    "status": "implementation",
+    "review": "/?component=W.button"
+  },
+  "W.button-group": {
+    "component": "SButtonGroup",
+    "status": "implementation",
+    "review": "/?component=W.button-group"
+  },
+  "W.close-button": {
+    "component": "SCloseButton",
+    "status": "implementation",
+    "review": "/?component=W.close-button"
+  },
+  "W.checkbox": {
+    "component": "SCheckbox",
+    "status": "implementation",
+    "review": "/?component=W.checkbox"
+  },
+  "W.checkbox-group": {
+    "component": "SCheckboxGroup",
+    "status": "implementation",
+    "review": "/?component=W.checkbox-group"
+  },
+  "W.description": {
+    "component": "SDescription",
+    "status": "implementation",
+    "review": "/?component=W.description"
+  },
+  "W.error-message": {
+    "component": "SErrorMessage",
+    "status": "implementation",
+    "review": "/?component=W.error-message"
+  },
+  "W.field-error": {
+    "component": "SFieldError",
+    "status": "implementation",
+    "review": "/?component=W.field-error"
+  },
+  "W.fieldset": {
+    "component": "SFieldset",
+    "status": "implementation",
+    "review": "/?component=W.fieldset"
+  },
+  "W.form": {
+    "component": "SForm",
+    "status": "implementation",
+    "review": "/?component=W.form"
+  },
+  "W.input": {
+    "component": "SInput",
+    "status": "implementation",
+    "review": "/?component=W.input"
+  },
+  "W.input-group": {
+    "component": "SInputGroup",
+    "status": "implementation",
+    "review": "/?component=W.input-group"
+  },
+  "W.label": {
+    "component": "SLabel",
+    "status": "implementation",
+    "review": "/?component=W.label"
+  },
+  "W.radio-group": {
+    "component": "SRadioGroup",
+    "status": "implementation",
+    "review": "/?component=W.radio-group"
+  },
+  "W.text-area": {
+    "component": "STextArea",
+    "status": "implementation",
+    "review": "/?component=W.text-area"
+  },
+  "W.text-field": {
+    "component": "STextField",
+    "status": "implementation",
+    "review": "/?component=W.text-field",
+    "remaining": "中文 IME、自动填充和跨浏览器验收。"
+  },
+  "W.tabs": {
+    "component": "STabs",
+    "status": "implementation",
+    "review": "/?component=W.tabs"
+  },
+  "W.modal": {
+    "component": "SDialog",
+    "status": "implementation",
+    "review": "/?component=W.modal",
+    "remaining": "嵌套、外部关闭策略、多浏览器和 SSR 水合验收。"
+  },
+  "W.tooltip": {
+    "component": "STooltip",
+    "status": "implementation",
+    "review": "/?component=W.tooltip"
+  },
+  "W.switch": {
+    "component": "SSwitch",
+    "status": "implementation",
+    "review": "/?component=W.switch"
+  },
+  "W.alert": {
+    "component": "SAlert",
+    "status": "implementation",
+    "review": "/?component=W.alert"
+  },
+  "W.skeleton": {
+    "component": "SSkeleton",
+    "status": "implementation",
+    "review": "/?component=W.skeleton"
+  },
+  "W.spinner": {
+    "component": "SSpinner",
+    "status": "implementation",
+    "review": "/?component=W.spinner"
+  },
+  "W.card": {
+    "component": "SCard",
+    "status": "implementation",
+    "review": "/?component=W.card"
+  },
+  "W.separator": {
+    "component": "SSeparator",
+    "status": "implementation",
+    "review": "/?component=W.separator"
+  },
+  "W.surface": {
+    "component": "SSurface",
+    "status": "implementation",
+    "review": "/?component=W.surface"
+  },
+  "W.avatar": {
+    "component": "SAvatar",
+    "status": "implementation",
+    "review": "/?component=W.avatar"
+  },
+  "W.badge": {
+    "component": "SBadge",
+    "status": "implementation",
+    "review": "/?component=W.badge"
+  },
+  "W.chip": {
+    "component": "SChip",
+    "status": "implementation",
+    "review": "/?component=W.chip"
+  },
+  "W.export.radio": {
+    "component": "SRadio",
+    "status": "implementation",
+    "review": "/?component=W.export.radio"
+  },
+  "W.export.switch-group": {
+    "component": "SSwitchGroup",
+    "status": "implementation",
+    "review": "/?component=W.export.switch-group"
+  },
+  "W.select": {
+    "component": "SSelect",
+    "status": "implementation",
+    "review": "/?component=W.select",
+    "remaining": "异步数据、浮层嵌套、更多组合场景和跨浏览器验收。"
+  },
+  "W.table": {
+    "component": "STable",
+    "status": "implementation",
+    "review": "/?component=W.table",
+    "remaining": "服务端分页流程、长表格跨浏览器和读屏验收。"
+  }
 }

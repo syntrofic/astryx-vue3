@@ -2,6 +2,23 @@ export type ButtonSize = 'sm' | 'md' | 'lg'
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger'
 
+export interface ChoiceGroupProps {
+  name?: string
+  label?: string
+  description?: string
+  error?: string
+  disabled?: boolean
+  required?: boolean
+  requiredMessage?: string
+  orientation?: 'horizontal' | 'vertical'
+}
+
+export interface TabItem {
+  value: string
+  label: string
+  disabled?: boolean
+}
+
 export interface SelectOption {
   label: string
   value: string
@@ -26,4 +43,11 @@ export interface TableColumn<Row> {
 export interface TableSort {
   key: string
   direction: 'ascending' | 'descending'
+}
+
+export interface TableVirtualOptions {
+  height: number
+  estimatedRowHeight?: number
+  overscan?: number
+  minWidth?: number
 }
