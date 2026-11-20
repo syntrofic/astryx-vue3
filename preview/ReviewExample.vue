@@ -8,7 +8,7 @@ import {
 } from '../src'
 import type { TableColumn, TableKey } from '../src'
 import CollectionsReview from './CollectionsReview.vue'
-import { colorExamples, dateInputExamples, overlayFeedbackExamples, proAppShellExamples, proContentExamples, proFeedbackExamples, proFormControlsExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
+import { colorExamples, dateInputExamples, overlayFeedbackExamples, proAppShellExamples, proComposedExamples, proContentExamples, proFeedbackExamples, proFormControlsExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
@@ -22,6 +22,7 @@ const ProFormControlsReview = defineAsyncComponent(() => import('./ProFormContro
 const ProContentReview = defineAsyncComponent(() => import('./ProContentReview.vue'))
 const ProNavigationReview = defineAsyncComponent(() => import('./ProNavigationReview.vue'))
 const ProAppShellReview = defineAsyncComponent(() => import('./ProAppShellReview.vue'))
+const ProComposedReview = defineAsyncComponent(() => import('./ProComposedReview.vue'))
 const name = ref('品牌资源库')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
@@ -340,6 +341,7 @@ onBeforeUnmount(() => clearTimeout(pending))
   <ProContentReview v-else-if="proContentExamples.has(id)" :id="id" />
   <ProNavigationReview v-else-if="proNavigationExamples.has(id)" :id="id" />
   <ProAppShellReview v-else-if="proAppShellExamples.has(id)" :id="id" />
+  <ProComposedReview v-else-if="proComposedExamples.has(id)" :id="id" />
   <RacReview v-else-if="id === 'W.export.rac'" />
   <CollectionsReview v-else :id="id" />
 </template>

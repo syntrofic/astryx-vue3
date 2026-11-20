@@ -1,4 +1,5 @@
 import { computed, inject, onMounted, onScopeDispose, ref, watch, type InjectionKey, type Ref } from 'vue'
+import { matchesShortcut } from './keyboard-shortcut'
 import { routerContext, type RouterConfig } from './router'
 
 export interface NavigationItem {
@@ -81,6 +82,7 @@ export function useShellPreference<T>(
   value: Ref<T | undefined>,
   fallback: () => T,
   deserialize: (raw: string) => T | undefined,
+  getStorage?: () => Pick<Storage, 'getItem' | 'setItem'> | undefined,
 ) {
   const saved = ref<T>()
   let mounted = false
@@ -91,7 +93,7 @@ export function useShellPreference<T>(
       value.value = next
     },
   })
-  const storage = () => root.value?.ownerDocument.defaultView?.localStorage
+  const storage = () => getStorage?.() ?? root.value?.ownerDocument.defaultView?.localStorage
   const restore = () => {
     saved.value = undefined
     const name = key()
@@ -131,19 +133,10 @@ export function useShellShortcut(
 ) {
   let document: Document | undefined
   function handle(event: KeyboardEvent) {
-    const combo = shortcut()
     const focused = event.target as HTMLElement | null
-    if (!combo || event.defaultPrevented || event.repeat || event.isComposing || !focused ||
-      !root.value?.contains(focused) || focused.closest('button[disabled], input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
-    const tokens = combo.toLowerCase().split('+').map(part => part.trim())
-    const key = tokens.pop()
-    const apple = /Mac|iPod|iPhone|iPad/.test(document?.defaultView?.navigator.platform ?? '')
-    const mod = tokens.includes('mod')
-    if (event.key.toLowerCase() !== key ||
-      event.metaKey !== (tokens.includes('meta') || (mod && apple)) ||
-      event.ctrlKey !== (tokens.includes('ctrl') || (mod && !apple)) ||
-      event.shiftKey !== tokens.includes('shift') ||
-      event.altKey !== tokens.includes('alt')) return
+    if (!document || !focused || !root.value?.contains(focused) ||
+      focused.closest('button[disabled], input, textarea, select, [contenteditable]:not([contenteditable="false"])') ||
+      !matchesShortcut(event, shortcut(), document)) return
     event.preventDefault()
     toggle()
   }

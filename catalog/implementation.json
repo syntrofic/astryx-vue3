@@ -1026,5 +1026,23 @@
     "status": "implementation",
     "review": "/?component=WP.sidebar",
     "reviewNumber": "155"
+  },
+  "WP.command": {
+    "component": "SCommand",
+    "status": "implementation",
+    "review": "/?component=WP.command",
+    "reviewNumber": "156"
+  },
+  "WP.resizable": {
+    "component": "SResizable",
+    "status": "implementation",
+    "review": "/?component=WP.resizable",
+    "reviewNumber": "157"
+  },
+  "WP.action-bar": {
+    "component": "SActionBar",
+    "status": "implementation",
+    "review": "/?component=WP.action-bar",
+    "reviewNumber": "158"
   }
 }

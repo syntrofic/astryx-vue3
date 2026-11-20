@@ -109,8 +109,8 @@
     transition: background-color var(--sy-duration) var(--sy-ease-settle);
   }
 
-  .sy-app-layout:not(.sy-app-layout--reverse) .sy-app-layout__track--aside .sy-shell-resize,
-  .sy-app-layout--reverse .sy-app-layout__track--sidebar .sy-shell-resize {
+  .sy-app-layout:not(.sy-app-layout--reverse) .sy-app-layout__track--aside > .sy-shell-resize,
+  .sy-app-layout--reverse .sy-app-layout__track--sidebar > .sy-shell-resize {
     inset-inline: 0 auto;
   }
 
