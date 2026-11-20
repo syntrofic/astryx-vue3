@@ -46,7 +46,7 @@ toast.show({
 })
 ```
 
-`pnpm check:native` 覆盖队列容量、重复编号、后台与触摸同时暂停、剩余时间恢复、退场后补位和清除队列，并在独立安装后构建 iOS 和 Android 示例脚本。设备验收仍需核对键盘、系统返回、拖动、读屏、原生窗口背景以及从对话框触发通知，再补截图。对话框目前提供实色遮罩，iOS 模糊遮罩列入玻璃效果能力的验收。[HeroUI Native Dialog](https://heroui.com/en/docs/native/components/dialog) · [HeroUI Native Toast](https://heroui.com/en/docs/native/components/toast)
+`pnpm check:native` 覆盖队列容量、重复编号、后台与触摸同时暂停、剩余时间恢复、退场后补位和清除队列，并在独立安装后构建 iOS 和 Android 示例脚本。设备验收仍需核对键盘、系统返回、拖动、读屏、原生窗口背景以及从对话框触发通知，再补截图。对话框默认使用实色调暗遮罩，可选择 iOS 系统模糊。[Native 材质与背景](native-materials.md) · [HeroUI Native Dialog](https://heroui.com/en/docs/native/components/dialog) · [HeroUI Native Toast](https://heroui.com/en/docs/native/components/toast)
 
 ## 底部面板
 

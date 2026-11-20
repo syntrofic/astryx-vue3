@@ -6,6 +6,7 @@ import { useNativeMotion } from '../motion'
 import type { NativeDialogCloseReason, NativeRestoreFocus } from '../modal'
 import SNativeCloseButton from './SNativeCloseButton.vue'
 import SNativeDescription from './SNativeDescription.vue'
+import SNativeGlassView from './SNativeGlassView.vue'
 import SNativeText from './SNativeText.vue'
 import SNativeToastViewport from './SNativeToastViewport.vue'
 
@@ -16,6 +17,7 @@ const props = defineProps<{
   showClose: boolean
   closeLabel: string
   backdropColor?: string
+  backdrop?: 'dim' | 'blur'
   maxWidth: number
   dismissOnOutside: boolean
   dismissOnBack: boolean
@@ -168,6 +170,16 @@ onBeforeUnmount(() => {
     @layoutChanged="measure"
     @activityBackPressed="back"
   >
+    <SNativeGlassView
+      v-if="backdrop === 'blur'"
+      effect="blur"
+      :active="ready && visible"
+      :radius="0"
+      fallbackColor="transparent"
+      :isUserInteractionEnabled="false"
+      :accessibilityHidden="true"
+      iosOverflowSafeArea
+    />
     <GridLayout
       ref="veil"
       :backgroundColor="backdropColor ?? '#24251f'"

@@ -63,3 +63,17 @@
   .review__layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .review__nav { flex-direction: row; max-height: none; }
 }
+.feedback-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  inline-size: 100%;
+  margin: 0;
+  gap: 6px;
+}
+.feedback-showcase > div { padding: 9px 12px; border-radius: var(--sy-radius-md); background: var(--sy-surface-muted); }
+.feedback-showcase dt { color: var(--sy-text-muted); font-size: .8125rem; }
+.feedback-showcase dd { display: flex; align-items: center; min-block-size: 1.625rem; margin: 3px 0 0; font-weight: 590; }
+@media (max-width: 640px) {
+  .feedback-showcase > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .feedback-showcase dd { margin: 0; }
+}

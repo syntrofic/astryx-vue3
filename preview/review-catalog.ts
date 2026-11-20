@@ -43,6 +43,14 @@ const colorItems = [
 
 export const colorExamples = new Set<string>(colorItems.filter(([id]) => id !== 'W.export.rac').map(([id]) => id))
 
+const proFeedbackItems = [
+  ['WP.number-value', '数值显示', 'SNumberValue'],
+  ['WP.trend-chip', '趋势标签', 'STrendChip'],
+  ['WP.pressable-feedback', '按压反馈', 'SPressableFeedback'],
+] as const
+
+export const proFeedbackExamples = new Set<string>(proFeedbackItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -104,6 +112,7 @@ export const reviewItems = [
   ...dateInputItems,
   ...overlayFeedbackItems,
   ...colorItems,
+  ...proFeedbackItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

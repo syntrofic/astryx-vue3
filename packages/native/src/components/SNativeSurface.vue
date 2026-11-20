@@ -1,31 +1,35 @@
 <script setup lang="ts">
 import { computed } from 'nativescript-vue'
 import { useNativeUI } from '../context'
+import { surfaceColor, type NativeBackgroundTone } from '../material-state'
+import type { NativeSurfaceMaterial } from '../theme'
+import SNativeThemeBackground from './SNativeThemeBackground.vue'
 
 const props = withDefaults(defineProps<{
-  tone?: 'base' | 'muted' | 'sage' | 'blue' | 'plain'
+  tone?: NativeBackgroundTone
   padding?: number
   radius?: number
+  material?: NativeSurfaceMaterial
+  orientation?: 'vertical' | 'horizontal'
 }>(), { tone: 'base' })
-const { theme } = useNativeUI()
-const fill = computed(() => {
-  const colors = theme.value.colors
-  switch (props.tone) {
-    case 'muted': return colors.surfaceMuted
-    case 'sage': return colors.surfaceSage
-    case 'blue': return colors.surfaceBlue
-    case 'plain': return 'transparent'
-    default: return colors.surface
-  }
-})
+const { theme, material } = useNativeUI()
+const fill = computed(() => surfaceColor(theme.value.colors, props.tone))
+const style = computed(() => props.material ?? material.value)
+const corner = computed(() => props.radius ?? theme.value.geometry.radiusMd)
 </script>
 
 <template>
-  <StackLayout
-    :backgroundColor="fill"
-    :borderRadius="radius ?? theme.geometry.radiusMd"
-    :padding="padding ?? theme.geometry.space4"
-  >
-    <slot />
-  </StackLayout>
+  <GridLayout :backgroundColor="$slots.background || style === 'glass' ? 'transparent' : fill" :borderRadius="corner">
+    <SNativeThemeBackground
+      v-if="$slots.background || style === 'glass' && tone !== 'plain'"
+      :material="style"
+      :fallbackColor="fill"
+      :radius="corner"
+    >
+      <template v-if="$slots.background" #default="state"><slot name="background" v-bind="state" /></template>
+    </SNativeThemeBackground>
+    <StackLayout :padding="padding ?? theme.geometry.space4" :orientation="orientation ?? 'vertical'">
+      <slot />
+    </StackLayout>
+  </GridLayout>
 </template>
