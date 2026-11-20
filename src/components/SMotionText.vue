@@ -5,6 +5,7 @@ const props = withDefaults(defineProps<{
   value: string
   motion?: 'reveal' | 'roll'
   announce?: boolean
+  appear?: boolean
 }>(), { motion: 'reveal' })
 
 const segmenter = typeof Intl.Segmenter === 'function'
@@ -69,7 +70,7 @@ watch(characters, next => {
           class="sy-motion-text__place"
           :data-motion="animation"
         >
-          <Transition name="sy-character">
+          <Transition name="sy-character" :appear="appear">
             <span :key="key" class="sy-motion-text__glyph">{{ character }}</span>
           </Transition>
         </span>

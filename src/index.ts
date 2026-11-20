@@ -194,3 +194,13 @@ export type {
   ChartRange, ChartReference, ChartSelection, ChartSeries, ChartSlice, ChartTooltipItem, ChartValue, PieChartProps, PieRing,
   RadarChartProps, RadialChartProps, RadialValue,
 } from './charts/types'
+export { default as SChainOfThought } from './components/SChainOfThought.vue'
+export { default as SChatAttachment } from './components/SChatAttachment.vue'
+export { default as SChatAttachmentGroup } from './components/SChatAttachmentGroup.vue'
+export { default as SChatConversation } from './components/SChatConversation.vue'
+export { default as SChatListView } from './components/SChatListView.vue'
+export { default as SChatLoader } from './components/SChatLoader.vue'
+export { default as SChatMessage } from './components/SChatMessage.vue'
+export { formatChatAttachmentSize, inferChatAttachmentKind } from './chat/attachment'
+export type { ChatActivityStep, ChatAttachmentInfo, ChatAttachmentKind, ChatAttachmentStatus, ChatLoaderVariant,
+  ChatMessageRole, ChatMessageStatus, ChatThread } from './chat/types'

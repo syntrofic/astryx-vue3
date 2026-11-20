@@ -161,6 +161,17 @@ const proChartItems = [
 
 export const proChartExamples = new Set<string>(proChartItems.map(([id]) => id))
 
+const proChatItems = [
+  ['WP.chain-of-thought', '活动摘要', 'SChainOfThought'],
+  ['WP.chat-attachment', '对话附件', 'SChatAttachment'],
+  ['WP.chat-conversation', '对话消息流', 'SChatConversation'],
+  ['WP.chat-list-view', '会话列表', 'SChatListView'],
+  ['WP.chat-loader', '对话加载', 'SChatLoader'],
+  ['WP.chat-message', '对话消息', 'SChatMessage'],
+] as const
+
+export const proChatExamples = new Set<string>(proChatItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -235,6 +246,7 @@ export const reviewItems = [
   ...proItemKpiItems,
   ...proActivityItems,
   ...proChartItems,
+  ...proChatItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]

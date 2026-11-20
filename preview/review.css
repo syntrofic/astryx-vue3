@@ -280,3 +280,28 @@
 .review-chart-controls { display: flex; align-items: center; gap: 8px; }
 .review-tooltip-specimen { display: grid; grid-template-columns: minmax(0, 16rem) auto; justify-content: start; align-items: start; gap: 8px; min-inline-size: 0; }
 .review-chart-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; min-inline-size: 0; }
+
+.review-chat-review { display: grid; align-content: start; justify-items: start; gap: 8px; inline-size: min(100%, 39rem); min-inline-size: 0; }
+.review-chat-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.review-chat-files { inline-size: min(100%, 32rem); }
+.review-chat-files > .sy-chat-attachments, .review-chat-feed > .sy-chat-conversation, .review-chat-threads > .sy-field { inline-size: 100%; }
+.review-chat-threads { inline-size: min(100%, 28rem); }
+.review-chat-threads > .sy-chat-list-view { min-block-size: 15rem; }
+.review-chat-threads__footer { inline-size: 100%; justify-content: space-between; }
+.review-chat-threads__footer > output { color: var(--sy-text-muted); font-size: .79rem; }
+.review-chat-loaders { inline-size: min(100%, 33rem); }
+.review-chat-loaders__grid { display: grid; inline-size: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.review-chat-loader { min-block-size: 70px; padding: 8px; background: var(--sy-surface-muted); border-radius: var(--sy-radius-md); }
+.review-chat-loader[data-mode='pulse'] { background: var(--sy-surface-blue); }
+.review-chat-loader[data-mode='spinner'] { background: var(--sy-surface-sage); }
+.review-chat-loader[data-mode='skeleton'] { background: var(--sy-warning-soft); }
+.review-chat-loader h3 { margin: 0 0 5px; font-size: .78rem; font-weight: 660; }
+.review-chat-messages { gap: 10px; }
+.review-chat-messages > .sy-chat-message { inline-size: 100%; }
+.review-chat-messages .sy-markdown h1 { margin: 0 0 7px; font-size: 1rem; }
+.review-chat-messages .sy-markdown ul { margin-block: 5px; }
+.review-chat-messages .sy-markdown p { margin-block: 5px; }
+.review-chat-messages__retry { min-block-size: 4rem; }
+@media (max-width: 440px) {
+  .review-chat-loaders__grid { grid-template-columns: minmax(0, 1fr); }
+}
