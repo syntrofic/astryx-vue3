@@ -35,6 +35,13 @@ export const pickerProReviews = [
   { id: 'NP.wheel-picker-group', number: '211', label: '滚轮选择器组' },
 ] as const
 
+export const dateProReviews = [
+  { id: 'NP.agenda', number: '212', label: '日程' },
+  { id: 'NP.calendar', number: '213', label: '日历' },
+  { id: 'NP.date-field', number: '214', label: '日期输入框' },
+  { id: 'NP.date-picker', number: '215', label: '日期选择器' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -74,6 +81,7 @@ export const reviews = [
   ...actionReviews,
   ...inputProReviews,
   ...pickerProReviews,
+  ...dateProReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

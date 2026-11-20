@@ -100,6 +100,9 @@ importers:
 
   packages/native:
     dependencies:
+      '@internationalized/date':
+        specifier: 3.12.4
+        version: 3.12.4
       '@nativescript-community/ui-bottomsheet':
         specifier: 1.6.5
         version: 1.6.5
