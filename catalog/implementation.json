@@ -1230,5 +1230,23 @@
     "status": "implementation",
     "review": "/?component=WP.chat-message",
     "reviewNumber": "189"
+  },
+  "WP.chat-message-actions": {
+    "component": "SChatMessageActions",
+    "status": "implementation",
+    "review": "/?component=WP.chat-message-actions",
+    "reviewNumber": "190"
+  },
+  "WP.chat-source": {
+    "component": "SChatSource",
+    "status": "implementation",
+    "review": "/?component=WP.chat-source",
+    "reviewNumber": "191"
+  },
+  "WP.chat-tool": {
+    "component": "SChatTool",
+    "status": "implementation",
+    "review": "/?component=WP.chat-tool",
+    "reviewNumber": "192"
   }
 }

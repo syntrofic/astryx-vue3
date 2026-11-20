@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineComponent, h, onBeforeUnmount, ref, watch } from 'vue'
 import { renderCode } from '../internal/code-highlight'
+import { writeClipboard } from '../internal/clipboard'
 import SButton from './SButton.vue'
 import SMotionText from './SMotionText.vue'
 
@@ -40,38 +41,12 @@ function reset() {
 watch(() => props.code, reset)
 onBeforeUnmount(reset)
 
-function copyLegacy(code: string) {
-  const selection = document.getSelection()
-  const selected = selection ? Array.from({ length: selection.rangeCount }, (_, index) => selection.getRangeAt(index).cloneRange()) : []
-  const focused = document.activeElement
-  const field = document.createElement('textarea')
-  field.value = code
-  field.readOnly = true
-  field.style.cssText = 'position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0;pointer-events:none'
-  const container = focused?.closest('dialog[open]') ?? document.body
-  container.appendChild(field)
-  field.select()
-  try {
-    if (!document.execCommand('copy')) throw new Error('Clipboard is unavailable')
-  } finally {
-    field.remove()
-    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true })
-    if (selection && selected.length) {
-      selection.removeAllRanges()
-      for (const range of selected) selection.addRange(range)
-    }
-  }
-}
-
 async function copy() {
   const request = ++attempt
   const source = props.code
   clearTimeout(timer)
   try {
-    if (!navigator.clipboard?.writeText) copyLegacy(source)
-    else {
-      try { await navigator.clipboard.writeText(source) } catch { copyLegacy(source) }
-    }
+    await writeClipboard(source, document)
     if (request !== attempt) return
     state.value = 'copied'
     emit('copy', source)

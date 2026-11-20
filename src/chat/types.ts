@@ -44,3 +44,31 @@ export interface ChatThread {
 
 export type ChatMessageRole = 'assistant' | 'user' | 'system'
 export type ChatMessageStatus = 'ready' | 'pending' | 'streaming' | 'error'
+
+export type ChatMessageAction = 'copy' | 'like' | 'dislike' | 'retry' | 'share'
+export type ChatMessageFeedback = 'like' | 'dislike' | null
+export type ChatCopyStatus = 'idle' | 'copied' | 'error'
+
+export interface ChatSourceInfo {
+  id?: TableKey
+  title?: string
+  href?: string
+  description?: string
+  faviconUrl?: string
+  type?: 'url' | 'document'
+  newWindow?: boolean
+  actionable?: boolean
+}
+
+export type ChatToolState = 'input-streaming' | 'input-available' | 'output-available' | 'output-error' | 'requires-action'
+
+export interface ChatToolInfo {
+  id?: TableKey
+  toolName: string
+  state: ChatToolState
+  input?: unknown
+  argsText?: string
+  output?: unknown
+  errorText?: string
+  triggerPrefix?: string
+}
