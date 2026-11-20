@@ -8,6 +8,7 @@ import { useNativeMotion } from '../motion'
 const root = useTemplateRef<{ nativeView: GridLayout }>('root')
 const ring = useTemplateRef<{ nativeView: View }>('ring')
 const { theme } = useNativeUI()
+const props = withDefaults(defineProps<{ inset?: number; radius?: number }>(), { inset: 2 })
 const runMotion = useNativeMotion()
 let target: View | undefined
 let settle: ReturnType<typeof setTimeout> | undefined
@@ -20,8 +21,9 @@ function measure() {
   if (!target || !outline || !host) return
   const point = target.getLocationRelativeTo(host)
   const size = target.getActualSize()
-  if (!point || !size.width || !size.height) return
-  const bounds = { x: point.x - 2, y: point.y - 2, width: size.width + 4, height: size.height + 4 }
+  if (!point || !size?.width || !size.height) return
+  const inset = props.inset
+  const bounds = { x: point.x - inset, y: point.y - inset, width: size.width + inset * 2, height: size.height + inset * 2 }
   const key = Object.values(bounds).join('/')
   if (key === last) return
   last = key
@@ -51,18 +53,23 @@ function clearTimer() {
   settle = undefined
 }
 
-provide(nativeFocusGroup, {
-  focus(view) {
+const focusScope = {
+  focus(view: View) {
+    if (target === view && settle === undefined) {
+      measure()
+      return
+    }
     clearTimer()
     target?.off('layoutChanged', measure)
     target = view
     view.on('layoutChanged', measure)
     measure()
   },
-  blur(view) {
+  blur(view: View) {
     if (target !== view) return
     clearTimer()
     settle = setTimeout(() => {
+      settle = undefined
       view.off('layoutChanged', measure)
       target = undefined
       last = ''
@@ -74,7 +81,9 @@ provide(nativeFocusGroup, {
       }
     }, 0)
   },
-})
+}
+provide(nativeFocusGroup, focusScope)
+defineExpose(focusScope)
 
 onBeforeUnmount(() => {
   clearTimer()
@@ -90,7 +99,7 @@ onBeforeUnmount(() => {
       <ContentView
         ref="ring"
         :borderColor="theme.colors.focus"
-        :borderRadius="theme.geometry.radiusMd + 2"
+        :borderRadius="radius ?? theme.geometry.radiusMd + inset"
         :borderWidth="2"
         :opacity="0"
         :width="0"

@@ -7,6 +7,7 @@ import {
   type NativeAppearance,
 } from '@syntrofic/ui-native'
 import { reviews, type ReviewID } from './review-items'
+import FormReview from './FormReview.vue'
 
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
@@ -157,6 +158,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
               <SNativeButton label="标记已读" variant="ghost" size="sm" :pressed="saved" @tap="saved = true" />
             </SNativeAlert>
           </StackLayout>
+          <FormReview v-else :id="id" />
         </StackLayout>
       </ScrollView>
     </SNativeProvider>

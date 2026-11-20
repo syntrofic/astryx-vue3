@@ -14,6 +14,15 @@ export const reviews = [
   { id: 'N.card', number: '100', label: '卡片' },
   { id: 'N.spinner', number: '101', label: '等待指示' },
   { id: 'N.alert', number: '102', label: '状态提示' },
+  { id: 'N.input-group', number: '103', label: '组合输入' },
+  { id: 'N.search-field', number: '104', label: '搜索输入' },
+  { id: 'N.input-otp', number: '105', label: '验证码输入' },
+  { id: 'N.text-area', number: '106', label: '文本域' },
+  { id: 'N.checkbox', number: '107', label: '复选框' },
+  { id: 'N.switch', number: '108', label: '开关' },
+  { id: 'N.control-field', number: '109', label: '控制字段' },
+  { id: 'N.radio-group', number: '110', label: '单选组' },
+  { id: 'N.export.radio', number: '111', label: '单选项' },
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

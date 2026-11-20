@@ -648,5 +648,78 @@
     "reviewNumber": "102",
     "componentSource": "packages/native/src/components/SNativeAlert.vue",
     "verification": "native-bundle"
+  },
+  "N.input-group": {
+    "component": "SNativeInputGroup",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "103",
+    "componentSource": "packages/native/src/components/SNativeInputGroup.vue",
+    "verification": "native-bundle"
+  },
+  "N.search-field": {
+    "component": "SNativeSearchField",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "104",
+    "componentSource": "packages/native/src/components/SNativeSearchField.vue",
+    "verification": "native-bundle"
+  },
+  "N.input-otp": {
+    "component": "SNativeInputOTP",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "105",
+    "componentSource": "packages/native/src/components/SNativeInputOTP.vue",
+    "verification": "native-bundle"
+  },
+  "N.text-area": {
+    "component": "SNativeTextArea",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "106",
+    "componentSource": "packages/native/src/components/SNativeTextArea.vue",
+    "verification": "native-bundle"
+  },
+  "N.checkbox": {
+    "component": "SNativeCheckbox",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "107",
+    "componentSource": "packages/native/src/components/SNativeCheckbox.vue",
+    "verification": "native-bundle"
+  },
+  "N.switch": {
+    "component": "SNativeSwitch",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "108",
+    "componentSource": "packages/native/src/components/SNativeSwitch.vue",
+    "verification": "native-bundle"
+  },
+  "N.control-field": {
+    "component": "SNativeControlField",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "109",
+    "componentSource": "packages/native/src/components/SNativeControlField.vue",
+    "verification": "native-bundle"
+  },
+  "N.radio-group": {
+    "component": "SNativeRadioGroup",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "110",
+    "componentSource": "packages/native/src/components/SNativeRadioGroup.vue",
+    "verification": "native-bundle"
+  },
+  "N.export.radio": {
+    "component": "SNativeRadio",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FormReview.vue",
+    "reviewNumber": "111",
+    "componentSource": "packages/native/src/components/SNativeRadio.vue",
+    "verification": "native-bundle",
+    "moduleSource": "packages/native/src/radio.ts"
   }
 }

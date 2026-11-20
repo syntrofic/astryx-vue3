@@ -5,8 +5,8 @@ const readJson = async path => JSON.parse(await readFile(new URL(path, import.me
 const catalog = await readJson('../catalog/parity.json')
 const implementation = await readJson('../catalog/implementation.json')
 const manifest = await readJson('../package.json')
+const nativeManifest = await readJson('../packages/native/package.json')
 const nativeExports = await readFile(new URL('../packages/native/src/index.ts', import.meta.url), 'utf8')
-const nativeScenes = await readFile(new URL('../apps/native-demo/src/ReviewScene.vue', import.meta.url), 'utf8')
 const nativeNumbers = await readFile(new URL('../apps/native-demo/src/review-items.ts', import.meta.url), 'utf8')
 const nativeReview = new Map([...nativeNumbers.matchAll(/id: '(N\.[^']+)', number: '(\d+)'/g)].map(([, id, number]) => [id, number]))
 const counts = { web: 73, 'web-pro': 65, native: 39, 'native-pro': 53 }
@@ -44,8 +44,13 @@ for (const [id, entry] of Object.entries(implementation)) {
     assert(nativeExports.includes(`default as ${entry.component} }`), `Missing Native public export for ${id}`)
     assert.equal(nativeReview.get(id), entry.reviewNumber, `Native review number for ${id}`)
     assert.equal(entry.verification, 'native-bundle', `Missing Native build evidence for ${id}`)
-    assert(nativeScenes.includes(`id === '${id}'`), `Missing Native review scene for ${id}`)
-    await access(new URL(`../${entry.review}`, import.meta.url))
+    const scene = await readFile(new URL(`../${entry.review}`, import.meta.url), 'utf8')
+    assert(scene.includes(`id === '${id}'`), `Missing Native review scene for ${id}`)
+    const nativeSubpath = catalog.packageExports.find(item => item.track === 'native' && item.id === id)?.name
+    if (nativeSubpath) {
+      const declaration = (entry.moduleSource ?? componentSource).replace(/^packages\/native\/src\//, './dist/').replace(/\.ts$/, '') + '.d.ts'
+      assert.equal(nativeManifest.exports[nativeSubpath]?.types, declaration, nativeSubpath)
+    }
   }
 }
 assert.equal(nativeReview.size, Object.keys(implementation).filter(id => id.startsWith('N.')).length)
