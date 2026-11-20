@@ -17,10 +17,14 @@ function pnpm(args, cwd) {
   assert.equal(result.status, 0, `pnpm ${args.join(' ')} failed`)
 }
 
-async function checkFormState() {
-  const source = await readFile(join(root, 'packages/native/src/control-state.ts'), 'utf8')
+async function nativeStateModule(file) {
+  const source = await readFile(join(root, 'packages/native/src', file), 'utf8')
   const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
-  const { normalizeOTP, nextChoiceState, otpSize } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+}
+
+async function checkFormState() {
+  const { normalizeOTP, nextChoiceState, otpSize } = await nativeStateModule('control-state.ts')
   assert.equal(normalizeOTP(' ０١-२ ٣٤５-99', 'numeric', 6), '012345')
   assert.equal(normalizeOTP('Ａ٠-٢Z', 'alphanumeric', 4), 'A02Z')
   assert.equal(normalizeOTP('A01', 'numeric', 2), '01')
@@ -30,8 +34,31 @@ async function checkFormState() {
   assert.equal(nextChoiceState(true, 'radio'), true)
 }
 
+async function checkCollectionState() {
+  const { activeCollectionItem, scrollEdges, tagRemovalTarget, toggleCollectionSelection } = await nativeStateModule('collection-state.ts')
+  const items = [
+    { id: 0, label: 'Summary' },
+    { id: 1, label: 'Archive', disabled: true },
+    { id: 2, label: 'Project' },
+  ]
+  assert.equal(activeCollectionItem(items, 1), items[0])
+  assert.equal(activeCollectionItem(items, 2), items[2])
+  assert.equal(activeCollectionItem([items[1]], undefined), undefined)
+  assert.deepEqual(toggleCollectionSelection([0], 0, 'single', false), [0])
+  assert.deepEqual(toggleCollectionSelection([0], '0', 'single', false), ['0'])
+  assert.deepEqual(toggleCollectionSelection([0, 2], 0, 'multiple', false), [2])
+  assert.deepEqual(toggleCollectionSelection([0], 2, 'none'), [0])
+  assert.equal(tagRemovalTarget(items, 1, new Set()), items[2])
+  assert.equal(tagRemovalTarget(items, 1, new Set([2])), items[0])
+  assert.deepEqual(scrollEdges(0, 0, 20), { leading: 0, trailing: 0 })
+  assert.deepEqual(scrollEdges(-10, 40, 20), { leading: 0, trailing: 1 })
+  assert.deepEqual(scrollEdges(30, 40, 20), { leading: 1, trailing: 0.5 })
+  assert.deepEqual(scrollEdges(50, 40, 20), { leading: 1, trailing: 0 })
+}
+
 try {
   await checkFormState()
+  await checkCollectionState()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),
