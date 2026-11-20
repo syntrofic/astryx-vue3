@@ -793,5 +793,13 @@
     "reviewNumber": "120",
     "componentSource": "packages/native/src/components/SNativeScrollShadow.vue",
     "verification": "native-bundle"
+  },
+  "N.slider": {
+    "component": "SNativeSlider",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ReviewScene.vue",
+    "reviewNumber": "121",
+    "componentSource": "packages/native/src/components/SNativeSlider.vue",
+    "verification": "native-bundle"
   }
 }
