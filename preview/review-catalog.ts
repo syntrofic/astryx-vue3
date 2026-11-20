@@ -90,6 +90,14 @@ const proNavigationItems = [
 
 export const proNavigationExamples = new Set<string>(proNavigationItems.map(([id]) => id))
 
+const proAppShellItems = [
+  ['WP.app-layout', '应用布局', 'SAppLayout'],
+  ['WP.navbar', '顶部导航', 'SNavbar'],
+  ['WP.sidebar', '侧边栏', 'SSidebar'],
+] as const
+
+export const proAppShellExamples = new Set<string>(proAppShellItems.map(([id]) => id))
+
 export const reviewItems = [
   ['W.button', '按钮', 'SButton'],
   ['W.button-group', '按钮组', 'SButtonGroup'],
@@ -156,6 +164,7 @@ export const reviewItems = [
   ...proFormControlsItems,
   ...proContentItems,
   ...proNavigationItems,
+  ...proAppShellItems,
 ] as const
 
 export type ReviewItem = typeof reviewItems[number]
