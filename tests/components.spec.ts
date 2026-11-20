@@ -126,7 +126,8 @@ test('virtualizes large tables while preserving edited rows, focus and selection
   const editor = page.getByRole('textbox', { name: '编辑第一行文件名' })
   await editor.fill('新文件名')
   await editor.focus()
-  await region.evaluate(el => { el.scrollTop = 35_000 })
+  await region.hover()
+  await page.mouse.wheel(0, 35_000)
   await expect.poll(async () => table.locator('tbody tr[data-index]').evaluateAll(elements =>
     Math.max(...elements.map(el => Number(el.getAttribute('data-index')))),
   )).toBeGreaterThan(200)
