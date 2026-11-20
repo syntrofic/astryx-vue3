@@ -39,7 +39,7 @@ pnpm --filter @syntrofic/native-demo android
 
 `SNativeProvider` 放在页面内容根节点，支持系统主题、自定义明暗色、方向、字体和减少动态效果。`SNativeFocusGroup` 管理组内输入框的同一个焦点框。用 `SNativeMotionText :reserve="3"` 预留数字位，位数处于预留范围内时保持控件宽度。
 
-当前证据为类型、打包与双平台脚本构建。安装运行、键盘和输入法、系统字号、VoiceOver、TalkBack 与截图仍待实机验证。验收图沿用 088–102，归入同一思源子文档。[组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
+Native 包已通过类型检查、打包和双平台脚本构建。Android 15 模拟器已安装工作台并打开 088–102 的验收场景，截图按编号归档。iOS 运行、辅助读屏、系统字号和键盘输入仍待各平台设备验收。[组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
 
 ## 上游版本复核
 

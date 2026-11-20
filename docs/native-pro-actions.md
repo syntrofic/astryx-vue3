@@ -18,4 +18,4 @@
 
 `SNativeToggleButton` 用原生按钮的选中状态表达开关，可受控或设为默认选中。`SNativeToggleButtonGroup` 支持单选、多选和禁用项，面向横向或纵向布局，也可使用分离或全宽排列。Android 硬件方向键采用已有集合导航。[ToggleButton](https://heroui.pro/docs/native/components/toggle-button) · [ToggleButtonGroup](https://heroui.pro/docs/native/components/toggle-button-group)
 
-组件按固定编号加入原生验收工作台。`pnpm check:native` 打包并分别生成 Android 和 iOS 预览脚本，包含进度阈值、RTL 锚点和边界位置的断言。实际设备截图单独归档。[原生预览](native-foundation.md) · [组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
+组件按固定编号加入原生验收工作台。`pnpm check:native` 打包并分别生成 Android 和 iOS 预览脚本，包含进度阈值、RTL 锚点和边界位置的断言。Android 15 模拟器已打开 196–202，并验证短按取消、按住完成、滑动未达阈值和达标确认等交互。17 张 Android 截图已归档。iOS 运行和读屏仍待设备验收。[原生预览](native-foundation.md) · [组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
