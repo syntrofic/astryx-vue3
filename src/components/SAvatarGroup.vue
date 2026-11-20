@@ -32,7 +32,7 @@ const overflowName = computed(() => props.overflowLabel?.(overflow.value) ?? `${
   <div class="sy-avatar-group" :data-layout="layout" :data-size="size" :data-seam="seam" :role="label ? 'group' : undefined" :aria-label="label">
     <div v-for="person in shown" :key="person.id" class="sy-avatar-group__item">
       <slot name="avatar" :person="person" :size="size">
-        <SAvatar :name="person.name" :initials="person.initials" :src="person.src" :size="size" :data-avatar-tone="person.tone" />
+        <SAvatar :name="person.name" :initials="person.initials" :src="person.src" :size="size" :data-avatar-tone="person.tone ?? 'sage'" />
       </slot>
     </div>
     <div v-if="overflow > 0" class="sy-avatar-group__item">
