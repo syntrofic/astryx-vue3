@@ -39,7 +39,7 @@ const open = ref(false)
 
 `SSelect` 支持字符串单选、数组多选与分组。用 `SFocusGroup` 包裹相邻字段以启用统一焦点框。用 `data-sy-theme="light"` 或 `data-sy-theme="dark"` 配置区域主题。
 
-原生组件使用独立的 `@syntrofic/ui-native` 包。示例应用包含 088–120 的验收页面。[Native 基础组件](docs/native-foundation.md) · [Native 表单与选择控件](docs/native-forms.md) · [Native 导航与内容组件](docs/native-content.md)
+原生组件使用独立的 `@syntrofic/ui-native` 包。示例应用包含 088–121 的验收页面。[Native 基础组件](docs/native-foundation.md) · [Native 表单与选择控件](docs/native-forms.md) · [Native 导航与内容组件](docs/native-content.md)
 
 ## 验证
 

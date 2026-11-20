@@ -56,9 +56,35 @@ async function checkCollectionState() {
   assert.deepEqual(scrollEdges(50, 40, 20), { leading: 1, trailing: 0 })
 }
 
+async function checkSliderState() {
+  const {
+    sliderDomain, sliderGap, sliderIndexAt, sliderPositions, sliderRatios, sliderThumbAt, sliderThumbBounds, sliderValueAt,
+  } = await nativeStateModule('slider-state.ts')
+  const decimals = sliderDomain(-0.1, 1, 0.3)
+  assert.equal(decimals.last, 4)
+  assert.deepEqual([0, 1, 2, 3, 4].map(index => sliderValueAt(decimals, index)), [-0.1, 0.2, 0.5, 0.8, 1])
+  assert.equal(sliderIndexAt(decimals, 0.89), 3)
+  assert.equal(sliderIndexAt(decimals, 0.91), 4)
+  assert.equal(sliderIndexAt(decimals, 2), 4)
+  assert.equal(sliderDomain(0, 0.3, 0.1).last, 3)
+  const largeOffset = sliderDomain(1e13, 1e13 + 1, 0.01)
+  assert.equal(sliderValueAt(largeOffset, 1), 1e13 + 0.01)
+  assert.deepEqual(sliderRatios(sliderDomain(1, 1, 0), [0]), [0])
+  const range = sliderDomain(0, 100, 10)
+  assert.deepEqual(sliderPositions(range, [89, 88], 3), [7, 10])
+  assert.deepEqual(sliderPositions(range, [], 0), [0])
+  assert.equal(sliderGap(range, 4, 10), 3)
+  assert.deepEqual(sliderThumbBounds([2, 5, 9], 1, range.last, 2), { min: 4, max: 7 })
+  assert.equal(sliderThumbAt([0.2, 0.5, 0.5, 0.8], 0.5, -1), 1)
+  assert.equal(sliderThumbAt([0.2, 0.5, 0.5, 0.8], 0.5, 1), 2)
+  assert.equal(sliderThumbAt([0.25, 0.75], 0.5, -1), 0)
+  assert.equal(sliderThumbAt([0.25, 0.75], 0.5, 1), 1)
+}
+
 try {
   await checkFormState()
   await checkCollectionState()
+  await checkSliderState()
   await cp(source, consumer, {
     recursive: true,
     filter: path => !['dist', 'hooks', 'node_modules', 'platforms'].includes(basename(path)),

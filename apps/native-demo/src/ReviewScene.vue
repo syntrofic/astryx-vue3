@@ -9,6 +9,7 @@ import {
 import { collectionReviews, reviews, type ReviewID } from './review-items'
 import FormReview from './FormReview.vue'
 import CollectionReview from './CollectionReview.vue'
+import SliderReview from './SliderReview.vue'
 
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
@@ -160,6 +161,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
               <SNativeButton label="标记已读" variant="ghost" size="sm" :pressed="saved" @tap="saved = true" />
             </SNativeAlert>
           </StackLayout>
+          <SliderReview v-else-if="id === 'N.slider'" />
           <CollectionReview v-else-if="collection" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
