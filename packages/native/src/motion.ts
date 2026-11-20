@@ -4,10 +4,11 @@ import { useNativeUI } from './context'
 
 type MotionTarget = AnimationDefinition & { target: View }
 
-function apply({ target, opacity, translate, scale, backgroundColor, width, height }: MotionTarget) {
+function apply({ target, opacity, translate, scale, backgroundColor, width, height, rotate }: MotionTarget) {
   if (opacity !== undefined) target.opacity = opacity
   if (width !== undefined) target.width = width
   if (height !== undefined) target.height = height
+  if (typeof rotate === 'number') target.rotate = rotate
   if (translate) {
     target.translateX = translate.x
     target.translateY = translate.y

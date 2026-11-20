@@ -1,3 +1,15 @@
+export const collectionReviews = [
+  { id: 'N.accordion', number: '112', label: '折叠面板' },
+  { id: 'N.list-group', number: '113', label: '列表组' },
+  { id: 'N.tabs', number: '114', label: '选项卡' },
+  { id: 'N.tag-group', number: '115', label: '标签组' },
+  { id: 'N.chip', number: '116', label: '状态标签' },
+  { id: 'N.skeleton', number: '117', label: '骨架屏' },
+  { id: 'N.skeleton-group', number: '118', label: '骨架屏组' },
+  { id: 'N.avatar', number: '119', label: '头像' },
+  { id: 'N.scroll-shadow', number: '120', label: '滚动边缘提示' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -23,6 +35,7 @@ export const reviews = [
   { id: 'N.control-field', number: '109', label: '控制字段' },
   { id: 'N.radio-group', number: '110', label: '单选组' },
   { id: 'N.export.radio', number: '111', label: '单选项' },
+  ...collectionReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

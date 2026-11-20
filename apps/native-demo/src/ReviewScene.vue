@@ -6,12 +6,14 @@ import {
   SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField,
   type NativeAppearance,
 } from '@syntrofic/ui-native'
-import { reviews, type ReviewID } from './review-items'
+import { collectionReviews, reviews, type ReviewID } from './review-items'
 import FormReview from './FormReview.vue'
+import CollectionReview from './CollectionReview.vue'
 
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
 const title = computed(() => `${item.value.number} ${item.value.label}`)
+const collection = computed(() => collectionReviews.some(example => example.id === props.id))
 const appearance = ref<NativeAppearance | 'system'>('system')
 const reduced = ref(false)
 const name = ref('')
@@ -48,7 +50,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
   <Page>
     <ActionBar :title="title" />
     <SNativeProvider :appearance="appearance" :motion="reduced ? 'reduced' : 'system'">
-      <ScrollView>
+      <component :is="id === 'N.scroll-shadow' ? 'ContentView' : 'ScrollView'">
         <StackLayout padding="16">
           <StackLayout orientation="horizontal" marginBottom="12">
             <SNativeButton label="浅色" size="sm" variant="ghost" :pressed="appearance === 'light'" @tap="appearance = 'light'" />
@@ -158,9 +160,10 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
               <SNativeButton label="标记已读" variant="ghost" size="sm" :pressed="saved" @tap="saved = true" />
             </SNativeAlert>
           </StackLayout>
+          <CollectionReview v-else-if="collection" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
-      </ScrollView>
+      </component>
     </SNativeProvider>
   </Page>
 </template>
