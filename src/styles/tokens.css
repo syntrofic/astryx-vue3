@@ -1,0 +1,58 @@
+@layer syntrofic.tokens {
+  :where(:root, [data-sy-theme]) {
+    color-scheme: light dark;
+    --sy-font: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --sy-radius-sm: 8px;
+    --sy-radius-md: 13px;
+    --sy-radius-lg: 23px;
+    --sy-space-1: 4px;
+    --sy-space-2: 8px;
+    --sy-space-3: 12px;
+    --sy-space-4: 16px;
+    --sy-space-5: 20px;
+    --sy-space-6: 24px;
+    --sy-duration: 170ms;
+    --sy-motion-enter: 255ms;
+    --sy-motion-exit: 185ms;
+    --sy-motion-replace: 220ms;
+    --sy-ease-settle: cubic-bezier(.23, .72, .24, 1);
+    --sy-ease-exit: cubic-bezier(.44, .05, .72, .48);
+
+    --sy-canvas: light-dark(#f9f7f2, #1d1e1b);
+    --sy-surface: light-dark(#f6f2eb, #2a2825);
+    --sy-surface-muted: light-dark(#ebe7df, #393732);
+    --sy-surface-sage: light-dark(#e0e6db, #303c33);
+    --sy-surface-blue: light-dark(#e5e9ec, #303840);
+    --sy-text: light-dark(#2b302b, #f2ede6);
+    --sy-text-muted: light-dark(#565b52, #c5ccc0);
+    --sy-border: light-dark(#dcd9d0, #494b42);
+    --sy-border-strong: light-dark(#818880, #89978a);
+    --sy-accent: light-dark(#425849, #a8bda9);
+    --sy-accent-hover: light-dark(#354b3c, #bed0bd);
+    --sy-accent-on: light-dark(#fffdf9, #1c2e22);
+    --sy-accent-soft: light-dark(#d4dfd2, #435749);
+    --sy-accent-text: light-dark(#344b3c, #d5e4d4);
+    --sy-focus: light-dark(#546a61, #bccfc5);
+    --sy-success-soft: light-dark(#dbe5d5, #35493b);
+    --sy-success: light-dark(#385640, #bfdbc1);
+    --sy-warning-soft: light-dark(#eae0cb, #4d4231);
+    --sy-warning: light-dark(#654e2b, #e9d2a9);
+    --sy-danger-soft: light-dark(#eddfda, #4d3b38);
+    --sy-danger: light-dark(#794f50, #deb0a8);
+    --sy-danger-hover: light-dark(#684142, #f0c2ba);
+    --sy-danger-on: light-dark(#fffaf8, #362120);
+    --sy-scrim: light-dark(rgb(50 53 47 / .42), rgb(8 10 9 / .67));
+  }
+
+  :where([data-sy-theme='light']) { color-scheme: light; }
+  :where([data-sy-theme='dark']) { color-scheme: dark; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root, [data-sy-theme]) {
+      --sy-duration: 0ms;
+      --sy-motion-enter: 80ms;
+      --sy-motion-exit: 80ms;
+      --sy-motion-replace: 0ms;
+    }
+  }
+}
