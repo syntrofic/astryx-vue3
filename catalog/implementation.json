@@ -894,5 +894,23 @@
     "status": "implementation",
     "review": "/?component=WP.pressable-feedback",
     "reviewNumber": "133"
+  },
+  "WP.rating": {
+    "component": "SRating",
+    "status": "implementation",
+    "review": "/?component=WP.rating",
+    "reviewNumber": "134"
+  },
+  "WP.emoji-picker": {
+    "component": "SEmojiPicker",
+    "status": "implementation",
+    "review": "/?component=WP.emoji-picker",
+    "reviewNumber": "135"
+  },
+  "WP.emoji-reaction-button": {
+    "component": "SEmojiReactionButton",
+    "status": "implementation",
+    "review": "/?component=WP.emoji-reaction-button",
+    "reviewNumber": "136"
   }
 }
