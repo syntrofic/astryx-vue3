@@ -12,10 +12,27 @@ const tools = [
     type: 'object', properties: { file: { enum: Object.keys(docsBundle()) } }, required: ['file'], additionalProperties: false,
   } },
 ]
+const workspaceAddress = process.env.SYNTROFIC_WORKSPACE_ADDRESS
+const workspaceToken = process.env.SYNTROFIC_WORKSPACE_TOKEN
+if (workspaceAddress && workspaceToken) tools.push(
+  { name: 'list_workspace_snapshots', description: 'List snapshots available to the configured workspace identity', inputSchema: { type: 'object', additionalProperties: false } },
+  { name: 'get_workspace_snapshot', description: 'Read a snapshot manifest or selected file in the configured workspace', inputSchema: {
+    type: 'object', properties: { id: { type: 'string' }, file: { type: 'string' } }, required: ['id'], additionalProperties: false,
+  } },
+)
+async function workspace(path) {
+  if (!workspaceAddress || !workspaceToken) return contents('Workspace is not configured', true)
+  try {
+    const base = new URL(workspaceAddress)
+    if (!(base.protocol === 'https:' || base.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(base.hostname))) return contents('Invalid workspace endpoint', true)
+    const response = await fetch(new URL(path, base), { headers: { authorization: 'Bearer ' + workspaceToken }, redirect: 'error', signal: AbortSignal.timeout(5000) })
+    return contents(await response.text(), !response.ok)
+  } catch { return contents('Workspace request failed', true) }
+}
 const versions = ['2025-11-25', '2025-06-18', '2025-03-26']
 const write = response => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...response }) + '\n')
 function contents(text, isError = false) { return { content: [{ type: 'text', text }], ...(isError && { isError: true }) } }
-function call(params) {
+async function call(params) {
   const input = params?.arguments ?? {}
   switch (params?.name) {
     case 'search_components':
@@ -25,6 +42,10 @@ function call(params) {
       const entry = typeof input.id === 'string' && component(input.id)
       return entry ? contents(documentEntry(entry)) : contents('Unknown component', true)
     }
+    case 'list_workspace_snapshots': return workspace('/snapshots')
+    case 'get_workspace_snapshot':
+      return typeof input.id === 'string' ? workspace('/snapshots/' + encodeURIComponent(input.id) +
+        (typeof input.file === 'string' ? '?file=' + encodeURIComponent(input.file) : '')) : contents('Snapshot ID required', true)
     case 'get_documentation': {
       const files = docsBundle()
       return typeof input.file === 'string' && Object.hasOwn(files, input.file) ? contents(files[input.file]) : contents('Unknown file', true)
@@ -49,7 +70,7 @@ for await (const line of input) {
   }
   if (request.method === 'ping') result = {}
   if (request.method === 'tools/list') result = { tools }
-  if (request.method === 'tools/call') result = call(request.params)
+  if (request.method === 'tools/call') result = await call(request.params)
   if (result === undefined) write({ id: request.id, error: { code: -32601, message: 'Method or tool not found' } })
   else write({ id: request.id, result })
 }

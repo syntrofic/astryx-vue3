@@ -127,6 +127,7 @@ export function brandThemeStyle(theme: BrandTheme, mode: BrandMode) {
   }
 }
 export function exportBrandTheme(theme: BrandTheme) {
+  if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(theme.id)) throw new TypeError('Invalid theme identifier')
   const selector = `[data-sy-brand="${theme.id}"]`
   const css = (['light', 'dark'] as const).map(mode => `${selector}[data-sy-theme="${mode}"] {\n${Object.entries(brandThemeStyle(theme, mode))
     .map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`).join('\n\n')

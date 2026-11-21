@@ -19,3 +19,11 @@
   .sy-agent-plot svg { width: 100%; max-height: 13rem; }
   .sy-agent-divider { width: 100%; border: 0; border-top: 1px solid var(--sy-border, #ddd9d0); }
 }
+
+@layer syntrofic.components {
+  .sy-agent-panel { display: grid; gap: .5rem; }
+  .sy-agent-panel[data-placement='floating'] { position: fixed; z-index: 20; inset-inline-end: 1rem; inset-block-end: 1rem; width: min(24rem, calc(100vw - 2rem)); justify-items: end; }
+  .sy-agent-panel[data-placement='floating'] aside { order: -1; inline-size: 100%; max-block-size: 75dvh; overflow: auto; }
+  .sy-agent-panel[data-placement='sidebar'] { width: min(100%, 30rem); resize: horizontal; overflow: auto; }
+  .sy-agent-panel aside { font-family: var(--sy-font); }
+}

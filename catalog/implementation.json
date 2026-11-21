@@ -2570,5 +2570,61 @@
     "review": "apps/native-demo/src/NativeTemplateReview.vue",
     "reviewNumber": "366",
     "verification": "native-template"
+  },
+  "B-01": {
+    "component": "BuilderReview",
+    "componentSource": "preview/BuilderReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "367",
+    "verification": "platform-browser"
+  },
+  "B-02": {
+    "component": "BuilderReview",
+    "componentSource": "preview/BuilderReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "368",
+    "verification": "platform-browser"
+  },
+  "B-03": {
+    "component": "WorkspaceOpsReview",
+    "componentSource": "preview/WorkspaceOpsReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "369",
+    "verification": "platform-browser"
+  },
+  "B-04": {
+    "component": "WorkspaceOpsReview",
+    "componentSource": "preview/WorkspaceOpsReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "370",
+    "verification": "platform-browser"
+  },
+  "A-01": {
+    "component": "SAgentPanel",
+    "componentSource": "src/platform/SAgentPanel.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "371",
+    "verification": "platform-browser"
+  },
+  "A-04": {
+    "component": "WorkspaceOpsReview",
+    "componentSource": "preview/WorkspaceOpsReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "374",
+    "verification": "platform-browser"
+  },
+  "A-05": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "375",
+    "verification": "platform-browser"
   }
 }
