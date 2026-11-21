@@ -66,3 +66,5 @@ pnpm check:native
 `catalog/parity.json` 固定 2026-11-20 的对标基线，记录 230 项四套平台组件、18 个额外发行入口、平台与模板能力、57 个 Agent UI 条目以及 34 类旧版积木。`catalog/implementation.json` 记录实现入口、评审路径和差距。只有通过对应验收的条目才能标为完成。
 
 [视觉与动效规范](https://kb.syntrofic.com/?id=20261120151827-bltwp9o) · [分阶段实施与验收计划](https://kb.syntrofic.com/?id=20261120144950-pbwwxry)
+
+[贡献指南](CONTRIBUTING.md) · [路线图与展示](docs/community-and-roadmap.md) · [生产力工作台接入](docs/productivity-workspace.md)

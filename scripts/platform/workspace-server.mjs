@@ -1,5 +1,9 @@
 import { createServer } from 'node:http'
 import { timingSafeEqual } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { createConnectors, serviceUrl } from './connectors.mjs'
+import { createModelGateway } from './model-gateway.mjs'
+import { createRemoteMcp } from './remote-mcp.mjs'
 import { createWorkspaceRelay } from './webhooks.mjs'
 import { workspaceApprovals, workspaceIdentity, workspaceUsage } from './workspace-security.mjs'
 
@@ -11,6 +15,13 @@ const accounts = workspaceUsage({ free: 20, plus: 100, pro: 500, team: 2000 })
 const snapshots = new Map()
 const records = new Map()
 const agents = new Map()
+const modelRuns = new Map()
+const configPath = process.env.SYNTROFIC_WORKSPACE_CONFIG
+const settings = configPath ? JSON.parse(await readFile(configPath,'utf8')) : {}
+const connectors = createConnectors(settings.connectors)
+const inference = createModelGateway(settings.models)
+const releases = (settings.releases ?? []).map(release => ({version:release.version,platform:release.platform,
+  changes:release.changes,url:serviceUrl(release.url).href}))
 const webhookEndpoint = process.env.SYNTROFIC_WORKSPACE_WEBHOOK
 const webhookKey = process.env.SYNTROFIC_WORKSPACE_WEBHOOK_KEY
 const relay = webhookEndpoint && webhookKey ? createWorkspaceRelay({endpoint:webhookEndpoint,secret:webhookKey}) : undefined
@@ -27,7 +38,8 @@ const approvals = workspaceApprovals([
     },
   },
 ])
-const scopes = new Set(['read', 'write', 'approve', 'audit', 'exports:read', 'exports:write', 'usage'])
+const remote = settings.mcp ? createRemoteMcp(settings.mcp, {approvals}) : undefined
+const scopes = new Set(['read', 'write', 'approve', 'audit', 'exports:read', 'exports:write', 'usage', 'connect', 'infer', 'team'])
 const safe = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/
 function admin(headers) {
   const input = Buffer.from(headers.authorization?.replace(/^Bearer /, '') ?? '')
@@ -82,6 +94,15 @@ const server = createServer(async (request, response) => {
     }
     const post = request.method === 'POST'
     const get = request.method === 'GET'
+    if (remote && url.pathname==='/mcp') return await remote.handle(request,response,body,send)
+    if (remote && get && url.pathname==='/.well-known/oauth-protected-resource/mcp') return send(200,remote.metadata())
+    if (remote && get && url.pathname==='/mcp/activity') return send(200,remote.events(bearer(request,'audit').workspace))
+    if (remote && post && url.pathname==='/sso/exchange') {
+      if (!clientOrigin || request.headers.origin!==clientOrigin) throw new RequestError(403,'Workspace site required')
+      const claims=await remote.authorize(request,true)
+      if (!claims) throw new RequestError(401,'Workspace membership required')
+      return send(201,identity.sign({...claims,agent:'workspace',site:clientOrigin},300))
+    }
     if (post && url.pathname === '/identity') {
       admin(request.headers)
       const payload = await body(request)
@@ -103,6 +124,59 @@ const server = createServer(async (request, response) => {
       return send(200, accounts.status(payload.workspace))
     }
     if (get && url.pathname === '/health') return send(200,{status:'ready'})
+    if (get && url.pathname==='/connectors/callback') {
+      return send(200,await connectors.complete(url.searchParams.get('state'),url.searchParams.get('code')))
+    }
+    if (get && url.pathname==='/connectors') return send(200,connectors.list(bearer(request,'connect')))
+    if (get && url.pathname==='/connectors/activity') return send(200,connectors.events(bearer(request,'connect')))
+    if (post && url.pathname.startsWith('/connectors/')) {
+      const claims=bearer(request,'connect')
+      const [, , provider, action]=url.pathname.split('/')
+      if (action==='authorize') return send(200,connectors.start(claims,provider))
+      if (action==='key') return send(200,connectors.apiKey(claims,provider,(await body(request)).key))
+      if (action==='sync') return send(200,await connectors.sync(claims,provider))
+      if (action==='disconnect') return send(200,await connectors.disconnect(claims,provider))
+    }
+    if (get && url.pathname==='/models') {
+      const claims=bearer(request,'infer')
+      return send(200,{models:inference.models(),subscription:accounts.status(claims.workspace),releases})
+    }
+    if (post && url.pathname==='/models/generate') {
+      const claims=bearer(request,'infer')
+      const input=await body(request)
+      if (typeof input.id!=='string' || !safe.test(input.id) || !inference.models().some(model=>model.intent===input.intent))
+        throw new RequestError(400,'Valid model and request ID required')
+      const receipt=accounts.claim(claims.workspace,claims.subject+':'+input.id)
+      const previous=modelRuns.get(receipt.key+'@'+claims.subject)
+      if (previous) return send(200,previous)
+      if (receipt.state!=='pending') throw new RequestError(409,'Request has already been settled')
+      const runKey=receipt.key+'@'+claims.subject
+      if (modelRuns.has(runKey)) throw new RequestError(409,'Request is running')
+      modelRuns.set(runKey,null)
+      const stop=new AbortController()
+      response.once('close',()=>{if (!response.writableEnded) stop.abort()})
+      try {
+        const result=await inference.generate(input.intent,input.messages,stop.signal)
+        accounts.settle(receipt.key,'completed')
+        modelRuns.set(runKey,result)
+        if (modelRuns.size>2000) {
+          const finished=[...modelRuns].find(([,value])=>value!==null)
+          if (finished) modelRuns.delete(finished[0])
+        }
+        return send(200,result)
+      } catch {
+        accounts.settle(receipt.key,stop.signal.aborted?'cancelled':'failed')
+        modelRuns.delete(runKey)
+        if (!response.destroyed) return send(502,{error:'Model request failed'})
+        return
+      }
+    }
+    if (get && url.pathname==='/team') {
+      const claims=bearer(request,'team')
+      const members=Object.hasOwn(settings.teams??{},claims.workspace)?settings.teams[claims.workspace]:[]
+      return send(200,{members,subscription:accounts.status(claims.workspace),
+        shared:(records.get(claims.workspace)??[]).filter(item=>item.status==='support')})
+    }
     if (get && url.pathname === '/agents') {
       const claims=bearer(request,'read')
       return send(200,[...(agents.get(claims.workspace)?.values() ?? [])])

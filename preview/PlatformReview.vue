@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import parity from '../catalog/parity.json'
 import implementation from '../catalog/implementation.json'
-import { SButton, SCode, SImage, SInput, SMotionText, SAgentPanel, SSnippet, SSpacer, SUser, SWorkspaceTemplate, type WorkspaceTemplateKind } from '../src'
+import { SButton, SCode, SImage, SInput, SMotionText, SAgentPanel, SSnippet, SSpacer, SUser, SWorkspaceTemplate, SProductivityWorkspace, type WorkArea, type WorkspaceTemplateKind } from '../src'
 import ThemeWorkspace from './ThemeWorkspace.vue'
 import BuilderReview from './BuilderReview.vue'
 import WorkspaceOpsReview from './WorkspaceOpsReview.vue'
@@ -10,6 +10,7 @@ import VariantReview from './VariantReview.vue'
 import AgentExamplesReview from './AgentExamplesReview.vue'
 import AgentStudioReview from './AgentStudioReview.vue'
 import ProAccessReview from './ProAccessReview.vue'
+import SuiteServicesReview from './SuiteServicesReview.vue'
 import { reviewAgentNode } from './agent-review'
 import deliveryArea from './assets/delivery-area.png'
 
@@ -27,6 +28,8 @@ const commands = {
   'DX-03': ['syntrofic init vue --out ./demo', 'syntrofic init --native --out ./native-demo', 'syntrofic doctor --out ./demo', 'syntrofic docs export --out ./docs'],
   'DX-04': ['syntrofic docs export --out ./docs', 'node scripts/platform/mcp.mjs', 'node scripts/platform/docs-server.mjs'],
 }
+const suiteAreas:Record<string,WorkArea>={'S-01':'up-next','S-03':'inbox','S-04':'calendar','S-05':'crm','S-08':'inbox'}
+const suiteServices:Record<string,'connectors'|'mcp'|'models'|'team'>={'S-02':'connectors','S-06':'mcp','S-07':'models','S-09':'team'}
 const agentSample = { version: 1, nodes: [reviewAgentNode('kpi-grid')] }
 const commandList = computed(() => active.value ? commands[active.value.id as keyof typeof commands] ?? [] : [])
 </script>
@@ -54,6 +57,18 @@ import { SCode as Code } from '@syntrofic/ui'</pre>
         </section>
         <ProAccessReview v-else-if="active.id === 'DX-05' || active.id === 'DX-06' || active.id === 'DX-07'"
           :mode="active.id === 'DX-05' ? 'docs' : active.id === 'DX-06' ? 'install' : 'license'" />
+        <section v-else-if="active.id === 'DX-08'" class="sy-agent-card">
+          <h2>项目与贡献</h2>
+          <ul>
+            <li><a href="https://gitlab.syntrofic.com/syntrofic/syntrofic-ui/-/blob/main/CONTRIBUTING.md">贡献指南与支持入口</a></li>
+            <li><a href="https://gitlab.syntrofic.com/syntrofic/syntrofic-ui/-/issues/new?issuable_template=Component%20report">报告组件问题</a></li>
+            <li><a href="?platform=T-W1">模板展示</a> · <a href="?platform=S-01">工作台展示</a></li>
+            <li><a href="https://gitlab.syntrofic.com/syntrofic/syntrofic-ui/-/blob/main/docs/community-and-roadmap.md">路线图与企业接入</a></li>
+            <li><a href="https://gitlab.syntrofic.com/syntrofic/syntrofic-ui/-/blob/main/CHANGELOG.md">版本记录</a></li>
+          </ul>
+        </section>
+        <SProductivityWorkspace v-else-if="suiteAreas[active.id]" :area="suiteAreas[active.id]" :advanced="active.id==='S-08'" />
+        <SuiteServicesReview v-else-if="suiteServices[active.id]" :mode="suiteServices[active.id]" />
         <VariantReview v-else-if="active.id === 'DX-09'" />
         <AgentStudioReview v-else-if="active.id === 'A-02' || active.id === 'A-03' || active.id === 'A-06'"
           :panel="active.id === 'A-02' ? 'agents' : active.id === 'A-03' ? 'knowledge' : 'events'" />
