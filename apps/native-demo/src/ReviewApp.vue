@@ -2,8 +2,12 @@
 import { $navigateTo } from 'nativescript-vue'
 import { SNativeButton, SNativeProvider, SNativeText } from '@syntrofic/ui-native'
 import ReviewScene from './ReviewScene.vue'
+import NativeTemplateReview from './NativeTemplateReview.vue'
 import { reviews, type ReviewID } from './review-items'
 
+function openTemplate(kind: 'wallet' | 'fitness', label: string) {
+  void $navigateTo(NativeTemplateReview, { props: { kind, label } })
+}
 function open(id: ReviewID) {
   void $navigateTo(ReviewScene, { props: { id } })
 }
@@ -26,6 +30,8 @@ function open(id: ReviewID) {
               fullWidth
               @tap="open(item.id)"
             />
+            <SNativeButton label="365 模拟钱包" variant="secondary" fullWidth marginBottom="6" @tap="openTemplate('wallet', '365 模拟钱包')" />
+            <SNativeButton label="366 健身工作台" variant="secondary" fullWidth @tap="openTemplate('fitness', '366 健身工作台')" />
           </StackLayout>
         </ScrollView>
       </SNativeProvider>

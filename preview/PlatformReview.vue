@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import parity from '../catalog/parity.json'
 import implementation from '../catalog/implementation.json'
-import { SButton, SCode, SImage, SInput, SMotionText, SSnippet, SSpacer, SUser } from '../src'
+import { SButton, SCode, SImage, SInput, SMotionText, SSnippet, SSpacer, SUser, SWorkspaceTemplate, type WorkspaceTemplateKind } from '../src'
 import ThemeWorkspace from './ThemeWorkspace.vue'
 import deliveryArea from './assets/delivery-area.png'
 
@@ -15,6 +15,7 @@ const seen = ref(false)
 const components = [...parity.components, ...parity.packageExports]
 const matches = computed(() => components.filter(item => !query.value || [item.id, item.name, item.track].some(value =>
   value.toLowerCase().includes(query.value.toLowerCase()))).slice(0, 12))
+const templates: Record<string, WorkspaceTemplateKind> = { 'T-W1':'dashboard', 'T-W2':'mail', 'T-W3':'chat', 'T-W4':'crm', 'T-W5':'finances' }
 const commands = {
   'DX-03': ['syntrofic init vue --out ./demo', 'syntrofic init --native --out ./native-demo', 'syntrofic doctor --out ./demo', 'syntrofic docs export --out ./docs'],
   'DX-04': ['syntrofic docs export --out ./docs', 'node scripts/platform/mcp.mjs', 'node scripts/platform/docs-server.mjs'],
@@ -42,6 +43,7 @@ const commandList = computed(() => active.value ? commands[active.value.id as ke
           <SButton variant="secondary" size="sm" @click="seen = !seen">查看安装选项</SButton>
           <SMotionText v-if="seen" value="支持 pnpm、npm、yarn 和 bun，使用 --source 指定私有包版本。" />
         </section>
+        <SWorkspaceTemplate v-else-if="templates[active.id]" :kind="templates[active.id]" />
         <p v-else-if="active.id === 'legacy-component.code'">执行 <SCode>pnpm check:catalog</SCode> 检查清单。</p>
         <SImage v-else-if="active.id === 'legacy-component.image'" :src="deliveryArea" alt="配送区域示意图" :width="350" caption="配送服务范围" />
         <SSnippet v-else-if="active.id === 'legacy-component.snippet'" value="pnpm check:catalog" copy-label="复制" copied-label="已复制" error-label="复制失败" />

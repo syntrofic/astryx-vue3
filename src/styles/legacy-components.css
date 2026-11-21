@@ -12,3 +12,8 @@
   .sy-spacer { display: inline-block; flex-shrink: 0; }
   .sy-spacer[data-direction='vertical'] { display: block; }
 }
+
+@layer syntrofic.components {
+  .sy-workspace-template { display: grid; gap: .875rem; min-width: 0; }
+  .sy-workspace-template h2, .sy-workspace-template p { margin: 0; }
+}
