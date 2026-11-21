@@ -99,11 +99,15 @@ test('navigates the carousel with keyboard, thumbnails, drag and the looping mod
   await snap(3).click()
   await expect(snap(3)).toHaveAttribute('aria-current', 'true')
   const viewport = gallery.locator('.sy-carousel__viewport')
-  await expect.poll(async () => gallery.getByRole('group', { name: /陶土/ }).count()).toBe(1)
+  const selectedSlide = gallery.getByRole('group', { name: /陶土/ })
   const box = (await viewport.boundingBox())!
-  await page.mouse.move(box.x + box.width * .7, box.y + 55)
+  await expect.poll(async () => {
+    const slide = await selectedSlide.boundingBox()
+    return slide ? Math.abs(slide.x - box.x) : Number.POSITIVE_INFINITY
+  }).toBeLessThan(1)
+  await page.mouse.move(box.x + box.width * .8, box.y + 55)
   await page.mouse.down()
-  await page.mouse.move(box.x + box.width * .22, box.y + 55, { steps: 10 })
+  await page.mouse.move(box.x + box.width * .15, box.y + 55, { steps: 10 })
   await page.mouse.up()
   await expect(snap(4)).toHaveAttribute('aria-current', 'true')
   await expect(next).toHaveAttribute('aria-disabled', 'true')

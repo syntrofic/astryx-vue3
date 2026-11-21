@@ -14,6 +14,15 @@ function openTemplate(kind: 'wallet' | 'fitness', label: string) {
 function open(id: ReviewID) {
   void $navigateTo(ReviewScene, { props: { id } })
 }
+
+const entries = [
+  { label: '386 移动工作台', open: () => $navigateTo(NativeProductivityReview) },
+  ...reviews.map(item => ({ label: `${item.number} ${item.label}`, open: () => open(item.id) })),
+  { label: '344 原生配置', open: () => $navigateTo(NativeToolsReview) },
+  { label: '348 原生主题预览', open: () => $navigateTo(NativeThemeReview) },
+  { label: '365 模拟钱包', open: () => openTemplate('wallet', '365 模拟钱包') },
+  { label: '366 健身工作台', open: () => openTemplate('fitness', '366 健身工作台') },
+]
 </script>
 
 <template>
@@ -21,25 +30,16 @@ function open(id: ReviewID) {
     <Page>
       <ActionBar title="Syntrofic UI Native" />
       <SNativeProvider>
-        <ScrollView>
-          <StackLayout padding="16">
-            <SNativeText text="组件验收" size="headline" heading marginBottom="12" />
-            <SNativeButton label="386 移动工作台" variant="secondary" fullWidth marginBottom="6" @tap="$navigateTo(NativeProductivityReview)" />
-            <SNativeButton
-              v-for="item in reviews"
-              :key="item.id"
-              :label="`${item.number} ${item.label}`"
-              variant="secondary"
-              marginBottom="6"
-              fullWidth
-              @tap="open(item.id)"
-            />
-            <SNativeButton label="344 原生配置" variant="secondary" fullWidth marginBottom="6" @tap="$navigateTo(NativeToolsReview)" />
-            <SNativeButton label="348 原生主题预览" variant="secondary" fullWidth marginBottom="6" @tap="$navigateTo(NativeThemeReview)" />
-            <SNativeButton label="365 模拟钱包" variant="secondary" fullWidth marginBottom="6" @tap="openTemplate('wallet', '365 模拟钱包')" />
-            <SNativeButton label="366 健身工作台" variant="secondary" fullWidth @tap="openTemplate('fitness', '366 健身工作台')" />
-          </StackLayout>
-        </ScrollView>
+        <GridLayout rows="auto,*" padding="16">
+          <SNativeText text="组件验收" size="headline" heading marginBottom="12" />
+          <ListView row="1" :items="entries" rowHeight="54" separatorColor="transparent">
+            <template #default="{ item }">
+              <GridLayout paddingBottom="6">
+                <SNativeButton :label="item.label" variant="secondary" fullWidth @tap="item.open()" />
+              </GridLayout>
+            </template>
+          </ListView>
+        </GridLayout>
       </SNativeProvider>
     </Page>
   </Frame>
