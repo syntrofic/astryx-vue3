@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 
 const libraryEntries = {
   index: 'src/index.ts',
+  variants: 'src/platform/variants.ts',
   map: 'src/map.ts',
   'color-input-group': 'src/components/SColorInputGroup.vue',
   rac: 'src/rac/index.ts',

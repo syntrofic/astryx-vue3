@@ -36,3 +36,11 @@ node scripts/platform/mcp.mjs
 | User | `SUser` | `<SUser name="林舟" description="品牌规范" />` |
 
 [组件截图与验收](https://kb.syntrofic.com/?id=20261120170405-zcmv5nc)
+
+## 单独样式、变体和原生布局
+
+`@syntrofic/ui-styles` 提供完整 CSS、Token 文件、按主题和组件类型拆分的文件，以及 Tailwind 色彩和尺度映射。静态发布可以使用同包的 `cdn.css` 入口。TypeScript 变体工具由 `@syntrofic/ui/variants` 导出，支持默认值、组合条件、插槽、继承、响应式类及类名冲突合并。[Tailwind Merge](https://github.com/dcastil/tailwind-merge/blob/main/README.md)
+
+用 `syntrofic migrate ./src/legacy.vue --dry-run` 查看报告。加 `--write` 会更新 Syntrofic 旧组件的导入，保留原有 Vue 绑定名。HeroUI 和 NextUI 的导入会得到 Vue 组件映射及 JSX 移植提示。
+
+Native 保留 Provider 配置层。可以用 `SNativeScope` 设置局部主题，用 `SNativeSafeArea` 给指定边缘留出设备安全区。作为 `SNativePortalHost` 后代的 `SNativePortal` 会把内容挂到当前宿主的根层。
