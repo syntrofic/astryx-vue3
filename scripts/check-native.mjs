@@ -177,6 +177,29 @@ async function checkFeedbackState() {
   assert.deepEqual(nativeCompactValue(1250000, 'en-US', true), { value: 1.25, suffix: ' million' })
 }
 
+async function checkDisplayState() {
+  const { nativeBadgePosition, nativeBadgeText, nativeFlipFrame, nativeFlipSwipe } = await nativeStateModule('display-state.ts')
+  assert.deepEqual(nativeBadgePosition('bottom-end', true, 3), { horizontal: 'left', vertical: 'bottom', x: -3, y: 3 })
+  assert.equal(nativeBadgeText(127, 99, false, String), '99+')
+  assert.equal(nativeBadgeText(0, 99, false, String), '')
+  assert.equal(nativeBadgeText(0, 99, true, String), '0')
+  assert.deepEqual(nativeFlipFrame(.25), { back: false, angle: 45 })
+  assert.deepEqual(nativeFlipFrame(.75, true), { back: true, angle: 45 })
+  assert.equal(nativeFlipSwipe(80, 20, true, false), false)
+  assert.equal(nativeFlipSwipe(80, 20, true, true), true)
+  assert.equal(nativeFlipSwipe(25, 75, true, false), undefined)
+  const { nativeCarouselLayout, nativeCarouselOffset, nativeCarouselProgress,
+    nativeCarouselVisible, nearestNativeCarouselSnap } = await nativeStateModule('carousel-state.ts')
+  assert.deepEqual(nativeCarouselLayout(360, 3, { gap: 12 }).snap, [0, 372, 744])
+  const layout = nativeCarouselLayout(360, 4, { padding: 16, perView: 2, align: 'center' })
+  assert.deepEqual(layout.snap, [0, 86, 258, 344])
+  assert.equal(nearestNativeCarouselSnap(layout.snap, 250, 1), 2)
+  assert.equal(nativeCarouselProgress(layout.snap, 172, 1), 1.5)
+  assert.equal(nativeCarouselProgress([0, 90, 90], 90, 2), 2)
+  assert.equal(nativeCarouselOffset(90, layout.max, true), 254)
+  assert.equal(nativeCarouselVisible(10, 100, 60, 360), .5)
+}
+
 async function checkActionState() {
   const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
   assert.equal(holdRatio(100, 650, 1100), .5)
@@ -369,6 +392,7 @@ try {
   await checkTemporalState()
   await checkNavigationState()
   await checkFeedbackState()
+  await checkDisplayState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()

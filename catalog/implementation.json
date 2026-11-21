@@ -1554,5 +1554,37 @@
     "review": "apps/native-demo/src/FeedbackProReview.vue",
     "reviewNumber": "231",
     "verification": "native-bundle"
+  },
+  "NP.badge": {
+    "component": "SNativeBadge",
+    "componentSource": "packages/native/src/components/SNativeBadge.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DisplayProReview.vue",
+    "reviewNumber": "232",
+    "verification": "native-bundle"
+  },
+  "NP.carousel": {
+    "component": "SNativeCarousel",
+    "componentSource": "packages/native/src/components/SNativeCarousel.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DisplayProReview.vue",
+    "reviewNumber": "233",
+    "verification": "native-bundle"
+  },
+  "NP.empty-state": {
+    "component": "SNativeEmptyState",
+    "componentSource": "packages/native/src/components/SNativeEmptyState.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DisplayProReview.vue",
+    "reviewNumber": "234",
+    "verification": "native-bundle"
+  },
+  "NP.flip-card": {
+    "component": "SNativeFlipCard",
+    "componentSource": "packages/native/src/components/SNativeFlipCard.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DisplayProReview.vue",
+    "reviewNumber": "235",
+    "verification": "native-bundle"
   }
 }

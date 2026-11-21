@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { type ScrollEventData, type GridLayout, type ScrollView, type TouchGestureEventData } from '@nativescript/core'
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch } from 'nativescript-vue'
+import {
+  nativeCarouselLayout, nativeCarouselOffset, nativeCarouselProgress, nativeCarouselVisible, type NativeCarouselLayoutOptions,
+} from '../carousel-state'
 import { type NativeCollectionKey } from '../collection-state'
 import { useNativeUI } from '../context'
 import { nativePagerOffset, nativePagerPosition, nearestNativePage } from '../navigation-state'
@@ -11,19 +14,24 @@ const props = withDefaults(defineProps<{
   items: readonly NativeTabItem[]
   selected?: NativeCollectionKey
   height?: number
+  layoutOptions?: NativeCarouselLayoutOptions
   disabled?: boolean
   swipeEnabled?: boolean
   animated?: boolean
   lazy?: boolean
   keepAlive?: boolean
 }>(), { height: 220, swipeEnabled: true, animated: true, lazy: true, keepAlive: true })
-const emit = defineEmits<{ progress: [position: number]; change: [key: NativeCollectionKey]; settled: [] }>()
+const emit = defineEmits<{ progress: [position: number]; change: [key: NativeCollectionKey]; settled: []; interaction: [] }>()
 defineSlots<{ default(props: { item: NativeTabItem; selected: boolean }): unknown; placeholder(props: { item: NativeTabItem }): unknown }>()
 const { direction, reducedMotion } = useNativeUI()
 const frame = useTemplateRef<{ nativeView: GridLayout }>('frame')
 const viewport = useTemplateRef<{ nativeView: ScrollView }>('viewport')
 const width = ref(0)
 const ready = ref(false)
+const logicalOffset = ref(0)
+const carousel = computed(() => props.layoutOptions && nativeCarouselLayout(width.value, props.items.length, props.layoutOptions))
+const itemWidth = computed(() => carousel.value?.item ?? width.value)
+const stackWidth = computed(() => carousel.value?.content ?? width.value * Math.max(1, props.items.length))
 const visited = shallowRef(new Set<NativeCollectionKey>())
 const rtl = computed(() => direction.value === 'rtl')
 const physicalItems = computed(() => rtl.value ? [...props.items].reverse() : props.items)
@@ -59,12 +67,29 @@ function publish(next: number) {
     show(Math.ceil(next))
   }
 }
+function pointOf(physical: number) {
+  const geometry = carousel.value
+  if (!geometry) return nativePagerPosition(physical, width.value, props.items.length, rtl.value)
+  const point = nativeCarouselOffset(physical, geometry.max, rtl.value)
+  return nativeCarouselProgress(geometry.snap, point, target?.index ?? previousIndex)
+}
+function offsetOf(next: number) {
+  const geometry = carousel.value
+  return geometry ? nativeCarouselOffset(geometry.snap[next] ?? 0, geometry.max, rtl.value)
+    : nativePagerOffset(next, width.value, props.items.length, rtl.value)
+}
+function updateOffset(physical: number) {
+  const geometry = carousel.value
+  if (geometry) logicalOffset.value = nativeCarouselOffset(physical, geometry.max, rtl.value)
+}
 function move(next: number, smooth: boolean) {
   const view = viewport.value?.nativeView
   if (!view) return
   const enabled = view.isScrollEnabled
   if (!enabled) view.isScrollEnabled = true
-  view.scrollToHorizontalOffset(nativePagerOffset(next, width.value, props.items.length, rtl.value), smooth)
+  const x = offsetOf(next)
+  view.scrollToHorizontalOffset(x, smooth)
+  if (!smooth) updateOffset(x)
   if (!enabled) view.isScrollEnabled = false
 }
 function afterIdle() {
@@ -90,11 +115,11 @@ function goTo(key: NativeCollectionKey, animated = true) {
 function settle() {
   const view = viewport.value?.nativeView
   if (!view || touchStart || !ready.value) return
-  const point = nativePagerPosition(view.horizontalOffset, width.value, props.items.length, rtl.value)
+  const point = pointOf(view.horizontalOffset)
   const next = target?.index ?? nearestNativePage(props.items, point, travel)
   if (next < 0) return
   const user = target?.user ?? true
-  const finalOffset = nativePagerOffset(next, width.value, props.items.length, rtl.value)
+  const finalOffset = offsetOf(next)
   if (Math.abs(view.horizontalOffset - finalOffset) > 1 && !target) {
     target = { index: next, user }
     move(next, allowAnimation.value)
@@ -131,7 +156,8 @@ async function layout() {
 }
 function scroll(event: ScrollEventData) {
   if (!ready.value) return
-  publish(nativePagerPosition(event.scrollX, width.value, props.items.length, rtl.value))
+  updateOffset(event.scrollX)
+  publish(pointOf(event.scrollX))
   afterIdle()
 }
 function release() {
@@ -146,6 +172,7 @@ function touch(event: TouchGestureEventData) {
     touchStart = { x: event.getX(), y: event.getY() }
     clearTimeout(resting)
     target = undefined
+    emit('interaction')
     show(Math.max(0, previousIndex - 1))
     show(Math.min(props.items.length - 1, previousIndex + 1))
   } else if (event.action === 'move' && touchStart && !unlock) {
@@ -158,9 +185,16 @@ function touch(event: TouchGestureEventData) {
   }
 }
 function shown(item: NativeTabItem) { return Object.is(props.items[index.value]?.id, item.id) }
+function visibleFraction(offset: number) {
+  const geometry = carousel.value
+  return geometry ? nativeCarouselVisible(geometry.padding + offset * geometry.pitch, geometry.item, logicalOffset.value, width.value) : 0
+}
+function accessible(item: NativeTabItem) {
+  return shown(item) || !item.disabled && visibleFraction(positions.value.get(item.id) ?? 0) >= .92
+}
 function render(item: NativeTabItem, offset: number) {
   return !props.lazy || shown(item) || props.keepAlive && visited.value.has(item.id) ||
-    Math.abs(offset - position.value) <= .95
+    Math.abs(offset - position.value) <= .95 || visibleFraction(offset) > 0
 }
 function reset() {
   release()
@@ -173,7 +207,7 @@ watch(index, next => {
   if (previousIndex === next) return
   goTo(props.items[next].id)
 }, { immediate: true })
-watch([rtl, () => props.items, swipe], () => {
+watch([rtl, () => props.items, () => props.layoutOptions, swipe], () => {
   ready.value = false
   void nextTick(layout)
 })
@@ -189,10 +223,12 @@ defineExpose({ goTo })
     <ScrollView ref="viewport" horizontalAlignment="stretch" orientation="horizontal" direction="ltr" :height="height" :isScrollEnabled="swipe"
       :scrollBarIndicatorVisible="false" :iosOverflowSafeArea="false"
       @layoutChanged="layout" @scroll="scroll" @touch="touch" @unloaded="reset">
-      <StackLayout v-if="width" orientation="horizontal" :width="width * Math.max(1, items.length)" :height="height"
+      <StackLayout v-if="width" orientation="horizontal" :width="stackWidth" :height="height"
+        :paddingLeft="carousel?.padding ?? 0" :paddingRight="carousel?.padding ?? 0"
         direction="ltr" horizontalAlignment="left">
-        <GridLayout v-for="item in physicalItems" :key="item.id" :width="width" :height="height" :clipToBounds="true"
-          :accessibilityHidden="!shown(item)" :isUserInteractionEnabled="shown(item)" :direction="direction">
+        <GridLayout v-for="(item, index) in physicalItems" :key="item.id" :width="itemWidth" :height="height" :clipToBounds="true"
+          :marginRight="carousel && index < physicalItems.length - 1 ? carousel.gap : 0"
+          :accessibilityHidden="!accessible(item)" :isUserInteractionEnabled="accessible(item)" :direction="direction">
           <slot v-if="render(item, positions.get(item.id) ?? 0)" :item="item" :selected="shown(item)" />
           <slot v-else name="placeholder" :item="item" />
         </GridLayout>
