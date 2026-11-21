@@ -155,6 +155,28 @@ async function checkNavigationState() {
   assert.equal(nearestNativeSplitPoint([100, 200, 300], 140, .5), 1)
 }
 
+async function checkFeedbackState() {
+  const { nativeProgressRange, nativeProgressArc, nativeRatingValue, nativeRatingFill,
+    nativeRatingTouch, nativeTrend, nativeCompactValue, nativeScientificValue } = await nativeStateModule('feedback-state.ts')
+  assert.deepEqual(nativeProgressRange(15, 10, 30), { min: 10, max: 30, value: 15, ratio: .25 })
+  assert.equal(nativeProgressRange(40, 10, 30).ratio, 1)
+  assert.equal(nativeProgressRange(NaN, 10, 5).ratio, 0)
+  assert.deepEqual(nativeProgressArc(58, 6, .25), { diameter: 58, line: 6, radius: 26, center: 29, start: -90, sweep: 90 })
+  assert.equal(nativeProgressArc(40, 100, 2, 45).line, 20)
+  assert.equal(nativeRatingValue(4.73, 5, .5), 4.5)
+  assert.equal(nativeRatingValue(5, 5, .7), 5)
+  assert.equal(nativeRatingFill(3.5, 3), .5)
+  assert.equal(nativeRatingTouch(3, .2, 5, .5), 3.5)
+  assert.equal(nativeRatingTouch(3, .8, 5, .5), 4)
+  assert.equal(nativeTrend(.008, .01), 'flat')
+  assert.equal(nativeTrend(-.04), 'down')
+  assert.equal(nativeTrend(.04), 'up')
+  assert.deepEqual(nativeScientificValue(.0000125, true), { value: 12.5, exponent: -6 })
+  assert.deepEqual(nativeScientificValue(-125000, false), { value: -1.25, exponent: 5 })
+  assert.deepEqual(nativeCompactValue(-12300, 'zh-CN'), { value: -1.23, suffix: '万' })
+  assert.deepEqual(nativeCompactValue(1250000, 'en-US', true), { value: 1.25, suffix: ' million' })
+}
+
 async function checkActionState() {
   const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
   assert.equal(holdRatio(100, 650, 1100), .5)
@@ -346,6 +368,7 @@ try {
   await checkDateProState()
   await checkTemporalState()
   await checkNavigationState()
+  await checkFeedbackState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()

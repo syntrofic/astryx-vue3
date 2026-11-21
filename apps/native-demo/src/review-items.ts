@@ -59,6 +59,14 @@ export const navigationProReviews = [
   { id: 'NP.swipeable-tabs', number: '226', label: '滑动标签页' },
 ] as const
 
+export const feedbackProReviews = [
+  { id: 'NP.number-value', number: '227', label: '数值显示' },
+  { id: 'NP.progress-bar', number: '228', label: '线性进度条' },
+  { id: 'NP.progress-circle', number: '229', label: '环形进度' },
+  { id: 'NP.rating', number: '230', label: '评分' },
+  { id: 'NP.trend-chip', number: '231', label: '趋势标签' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -101,6 +109,7 @@ export const reviews = [
   ...dateProReviews,
   ...temporalProReviews,
   ...navigationProReviews,
+  ...feedbackProReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']
