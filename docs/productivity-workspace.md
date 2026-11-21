@@ -45,4 +45,5 @@ Google 账户默认以只读权限连接。部署方启用某供应商的 `write
 - [Google Contacts 同步](https://developers.google.com/people/api/rest/v1/people.connections/list)
 - [Plain 支持工作台示例](https://github.com/team-plain/example-headless-support-app)
 - [Granola API](https://www.granola.ai/blog/granola-api-for-enterprise-audit-api-usage-analytics-and-compliance-archives)
+- [Cal.com 预约列表](https://cal.com/docs/api-reference/v2/bookings/get-all-bookings)
 - [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) · [MCP 授权](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
