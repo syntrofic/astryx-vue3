@@ -6,12 +6,13 @@ import {
   SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField,
   type NativeAppearance,
 } from '@syntrofic/ui-native'
-import { actionReviews, collectionReviews, dateProReviews, inputProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
+import { actionReviews, collectionReviews, dateProReviews, inputProReviews, navigationProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
 import ActionReview from './ActionReview.vue'
 import InputProReview from './InputProReview.vue'
 import PickerProReview from './PickerProReview.vue'
 import DateProReview from './DateProReview.vue'
 import TemporalProReview from './TemporalProReview.vue'
+import NavigationProReview from './NavigationProReview.vue'
 import FormReview from './FormReview.vue'
 import CollectionReview from './CollectionReview.vue'
 import SliderReview from './SliderReview.vue'
@@ -30,6 +31,7 @@ const inputPro = computed(() => inputProReviews.some(example => example.id === p
 const pickerPro = computed(() => pickerProReviews.some(example => example.id === props.id))
 const datePro = computed(() => dateProReviews.some(example => example.id === props.id))
 const temporalPro = computed(() => temporalProReviews.some(example => example.id === props.id))
+const navigationPro = computed(() => navigationProReviews.some(example => example.id === props.id))
 const choiceOverlay = computed(() => ['N.popover', 'N.menu', 'N.select', 'N.export.sub-menu'].includes(props.id))
 const material = computed(() => ['N.export.glass-view', 'N.export.theme-background'].includes(props.id))
 const appearance = ref<NativeAppearance | 'system'>('system')
@@ -190,6 +192,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
           <PickerProReview v-else-if="pickerPro" :id="id" />
           <DateProReview v-else-if="datePro" :id="id" />
           <TemporalProReview v-else-if="temporalPro" :id="id" />
+          <NavigationProReview v-else-if="navigationPro" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
       </component>

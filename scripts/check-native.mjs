@@ -139,6 +139,22 @@ async function checkTemporalState() {
   assert.deepEqual(nativeWheelWindow(365, 364, 5), { first: 350, end: 365 })
 }
 
+async function checkNavigationState() {
+  const { nativePagerPosition, nativePagerOffset, nativePagerIndicator, nativeSplitBounds, nativeSplitPoints,
+    nearestNativeSplitPoint, nativeMorphWidths, nearestNativePage } = await nativeStateModule('navigation-state.ts')
+  assert.equal(nativePagerPosition(180, 360, 3), .5)
+  assert.equal(nativePagerPosition(180, 360, 3, true), 1.5)
+  assert.equal(nativePagerOffset(0, 360, 3, true), 720)
+  assert.equal(nativePagerPosition(1200, 360, 3), 2)
+  assert.deepEqual(nativePagerIndicator([{ x: 10, width: 88 }, { x: 104, width: 100 }], .25), { x: 33.5, width: 91 })
+  assert.deepEqual(nativeMorphWidths(3, 340, 50, .25), [192.5, 97.5, 50])
+  assert.equal(nearestNativePage([{}, { disabled: true }, {}], 1, 1), 2)
+  assert.equal(nearestNativePage([{}, { disabled: true }, {}], 1, -1), 0)
+  assert.deepEqual(nativeSplitBounds(210, 10, 160, 160), { space: 200, min: 100, max: 100 })
+  assert.deepEqual(nativeSplitPoints([.33, 150, .75], 410, 10, 130, 150), [132, 150, 250])
+  assert.equal(nearestNativeSplitPoint([100, 200, 300], 140, .5), 1)
+}
+
 async function checkActionState() {
   const { holdRatio, slideRatio, slideCompleted, morphOrigin, placeMorph, socialProviders } = await nativeStateModule('action-state.ts')
   assert.equal(holdRatio(100, 650, 1100), .5)
@@ -329,6 +345,7 @@ try {
   await checkWheelState()
   await checkDateProState()
   await checkTemporalState()
+  await checkNavigationState()
   await checkActionState()
   await checkCollectionState()
   await checkSliderState()
