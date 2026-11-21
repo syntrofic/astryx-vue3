@@ -1,8 +1,8 @@
 ui.syntrofic.com {
 	encode zstd gzip
+	header ?Cache-Control "no-cache"
 
 	header {
-		Cache-Control "no-cache"
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "SAMEORIGIN"
@@ -10,11 +10,15 @@ ui.syntrofic.com {
 		-Server
 	}
 
-	respond /healthz "ok" 200
+	handle /healthz {
+		respond "ok" 200
+	}
 
 	handle /assets/* {
 		root * /var/www/syntrofic-ui
-		header Cache-Control "public, max-age=31536000, immutable"
+		header Cache-Control "public, max-age=31536000, immutable" {
+			match status 2xx 304
+		}
 		file_server
 	}
 
@@ -25,6 +29,7 @@ ui.syntrofic.com {
 
 	handle_errors 404 {
 		root * /var/www/syntrofic-ui/current
+		header Cache-Control "no-cache"
 		rewrite * /404.html
 		file_server {
 			status 404
