@@ -4,12 +4,13 @@ import { access, readFile, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { basename, resolve } from 'node:path'
 import { component, docsBundle, documentEntry, matchRecords } from './catalog.mjs'
+import { designKit } from './design-kit.mjs'
 import { migrationPlan, updateLegacyImports } from './migration.mjs'
 import { emitFiles, scaffold } from './scaffold.mjs'
 
 const { positionals: [command = 'help', ...params], values } = parseArgs({
   allowPositionals: true, options: {
-    json: { type: 'boolean' }, write: { type: 'boolean' }, native: { type: 'boolean' }, out: { type: 'string' }, source: { type: 'string' },
+    json: { type: 'boolean' }, id: { type: 'string' }, write: { type: 'boolean' }, native: { type: 'boolean' }, out: { type: 'string' }, source: { type: 'string' },
     manager: { type: 'string' }, 'dry-run': { type: 'boolean' },
   },
 })
@@ -50,6 +51,16 @@ try {
       const run = spawnSync(manager, args, { cwd: directory, stdio: 'inherit' })
       if (run.error || run.status) throw run.error ?? new Error(`Package manager exited with status ${run.status}`)
     }
+  } else if (command === 'figma') {
+    if (!/^\d{6,24}$/.test(values.id ?? '')) throw new Error('Specify the ID of the local Figma development plugin using --id')
+    const config = { name: 'Syntrofic Theme Sync', id: values.id, api: '1.0.0', main: 'code.js', ui: 'ui.html',
+      editorType: ['figma'], documentAccess: 'dynamic-page', networkAccess: { allowedDomains: ['none'] } }
+    const files = { 'manifest.json': JSON.stringify(config, null, 2) + '\n',
+      'code.js': await readFile(new URL('./figma/code.js', import.meta.url),'utf8'),
+      'ui.html': await readFile(new URL('./figma/ui.html', import.meta.url),'utf8'),
+      'design-kit.json': JSON.stringify(designKit(), null, 2) + '\n' }
+    if (!values['dry-run']) await emitFiles(directory, files)
+    summary({ directory, files: Object.keys(files) })
   } else if (command === 'migrate') {
     if (!params[0]) throw new Error('Specify a source file')
     const path = resolve(directory, params[0])
@@ -74,7 +85,7 @@ try {
       : '# Syntrofic UI\n\n优先查组件目录和可运行示例。重用控件语义，支持键盘、读屏和减少动效。\n'
     if (!values['dry-run']) await emitFiles(directory, { [name]: content })
     console.log(name)
-  } else console.log('syntrofic <init|install|remove|upgrade|list|info|docs|migrate|doctor|design|agents> [entry] [--native] [--out path] [--json] [--dry-run]')
+  } else console.log('syntrofic <init|install|remove|upgrade|list|info|docs|figma|migrate|doctor|design|agents> [entry] [--native] [--out path] [--json] [--dry-run]')
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error))
   process.exitCode = 1

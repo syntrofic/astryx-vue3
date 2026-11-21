@@ -2658,5 +2658,45 @@
     "review": "preview/PlatformReview.vue",
     "reviewNumber": "359",
     "verification": "platform-browser"
+  },
+  "DS-06": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "345",
+    "verification": "platform-browser"
+  },
+  "DS-08": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "347",
+    "verification": "platform-browser"
+  },
+  "DS-09": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "348",
+    "verification": "platform-browser"
+  },
+  "DS-10": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "349",
+    "verification": "platform-browser"
+  },
+  "DS-11": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "350",
+    "verification": "platform-browser"
   }
 }

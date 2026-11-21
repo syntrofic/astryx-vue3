@@ -150,6 +150,7 @@
     "embla-carousel": "^8.6.0",
     "lowlight": "3.3.0",
     "markdown-it": "15.0.3",
+    "qrcode-generator": "2.0.4",
     "reka-ui": "^2.11.0",
     "tailwind-merge": "3.7.1"
   }

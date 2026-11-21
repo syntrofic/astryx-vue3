@@ -4,6 +4,7 @@ import { SNativeButton, SNativeProvider, SNativeText } from '@syntrofic/ui-nativ
 import ReviewScene from './ReviewScene.vue'
 import NativeTemplateReview from './NativeTemplateReview.vue'
 import NativeToolsReview from './NativeToolsReview.vue'
+import NativeThemeReview from './NativeThemeReview.vue'
 import { reviews, type ReviewID } from './review-items'
 
 function openTemplate(kind: 'wallet' | 'fitness', label: string) {
@@ -32,6 +33,7 @@ function open(id: ReviewID) {
               @tap="open(item.id)"
             />
             <SNativeButton label="344 原生配置" variant="secondary" fullWidth marginBottom="6" @tap="$navigateTo(NativeToolsReview)" />
+            <SNativeButton label="348 原生主题预览" variant="secondary" fullWidth marginBottom="6" @tap="$navigateTo(NativeThemeReview)" />
             <SNativeButton label="365 模拟钱包" variant="secondary" fullWidth marginBottom="6" @tap="openTemplate('wallet', '365 模拟钱包')" />
             <SNativeButton label="366 健身工作台" variant="secondary" fullWidth @tap="openTemplate('fitness', '366 健身工作台')" />
           </StackLayout>
