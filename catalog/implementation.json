@@ -2514,5 +2514,61 @@
     "review": "preview/PlatformReview.vue",
     "reviewNumber": "391",
     "verification": "platform-browser"
+  },
+  "T-W1": {
+    "component": "SWorkspaceTemplate",
+    "componentSource": "src/platform/SWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "360",
+    "verification": "platform-browser"
+  },
+  "T-W2": {
+    "component": "SWorkspaceTemplate",
+    "componentSource": "src/platform/SWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "361",
+    "verification": "platform-browser"
+  },
+  "T-W3": {
+    "component": "SWorkspaceTemplate",
+    "componentSource": "src/platform/SWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "362",
+    "verification": "platform-browser"
+  },
+  "T-W4": {
+    "component": "SWorkspaceTemplate",
+    "componentSource": "src/platform/SWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "363",
+    "verification": "platform-browser"
+  },
+  "T-W5": {
+    "component": "SWorkspaceTemplate",
+    "componentSource": "src/platform/SWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "364",
+    "verification": "platform-browser"
+  },
+  "T-N1": {
+    "component": "SNativeWorkspaceTemplate",
+    "componentSource": "packages/native/src/components/SNativeWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NativeTemplateReview.vue",
+    "reviewNumber": "365",
+    "verification": "native-template"
+  },
+  "T-N2": {
+    "component": "SNativeWorkspaceTemplate",
+    "componentSource": "packages/native/src/components/SNativeWorkspaceTemplate.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NativeTemplateReview.vue",
+    "reviewNumber": "366",
+    "verification": "native-template"
   }
 }

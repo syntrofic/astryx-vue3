@@ -144,3 +144,4 @@ export { default as SNativeStackedMeter } from './components/SNativeStackedMeter
 export type { NativeChartSample } from './components/SNativeLiveChart.vue'
 export type { NativeMeterSegment } from './components/SNativeStackedMeter.vue'
 export type { CartesianChartProps, ChartDatum, ChartSeries, ChartSlice, ChartSelection, PieChartProps, RadarChartProps, RadialChartProps } from './chart-model/types'
+export { default as SNativeWorkspaceTemplate } from './components/SNativeWorkspaceTemplate.vue'
