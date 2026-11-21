@@ -2626,5 +2626,37 @@
     "review": "preview/PlatformReview.vue",
     "reviewNumber": "375",
     "verification": "platform-browser"
+  },
+  "DS-02": {
+    "component": "PlatformReview",
+    "componentSource": "preview/PlatformReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "341",
+    "verification": "platform-browser"
+  },
+  "DS-05": {
+    "component": "SNativePortalHost",
+    "componentSource": "packages/native/src/components/SNativePortalHost.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NativeToolsReview.vue",
+    "reviewNumber": "344",
+    "verification": "native-tools"
+  },
+  "DX-02": {
+    "component": "PlatformReview",
+    "componentSource": "preview/PlatformReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "352",
+    "verification": "platform-browser"
+  },
+  "DX-09": {
+    "component": "VariantReview",
+    "componentSource": "preview/VariantReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "359",
+    "verification": "platform-browser"
   }
 }

@@ -6,6 +6,7 @@ import { SButton, SCode, SImage, SInput, SMotionText, SAgentPanel, SSnippet, SSp
 import ThemeWorkspace from './ThemeWorkspace.vue'
 import BuilderReview from './BuilderReview.vue'
 import WorkspaceOpsReview from './WorkspaceOpsReview.vue'
+import VariantReview from './VariantReview.vue'
 import { reviewAgentNode } from './agent-review'
 import deliveryArea from './assets/delivery-area.png'
 
@@ -33,6 +34,22 @@ const commandList = computed(() => active.value ? commands[active.value.id as ke
       <article v-if="active" :data-platform-review="active.id">
         <h1>{{ active.number }} {{ active.name }}</h1>
         <ThemeWorkspace v-if="themeKinds.has(active.id)" />
+        <section v-else-if="active.id === 'DS-02'" class="sy-agent-card">
+          <h2>独立样式入口</h2>
+          <code>@syntrofic/ui-styles/tokens.css</code><code>@syntrofic/ui-styles/components/components.css</code>
+          <code>@syntrofic/ui-styles/cdn.css</code><code>@syntrofic/ui-styles/tailwind.css</code>
+          <button class="sy-button" type="button" data-variant="secondary" @click="seen = !seen">原生 HTML 按钮</button>
+          <SMotionText v-if="seen" value="按钮已触发" announce />
+        </section>
+        <section v-else-if="active.id === 'DX-02'" class="sy-agent-card">
+          <h2>迁移命令</h2>
+          <code>syntrofic migrate ./src/legacy.vue --dry-run</code>
+          <code>syntrofic migrate ./src/legacy.vue --write</code>
+          <pre>import { Code } from '@syntrofic/ui'
+import { SCode as Code } from '@syntrofic/ui'</pre>
+          <p>报告包含组件映射和需要移植的 JSX。</p>
+        </section>
+        <VariantReview v-else-if="active.id === 'DX-09'" />
         <BuilderReview v-else-if="active.id === 'B-01' || active.id === 'B-02'" />
         <WorkspaceOpsReview v-else-if="active.id === 'B-03' || active.id === 'B-04' || active.id === 'A-04'"
           :mode="active.id === 'B-03' ? 'exports' : active.id === 'B-04' ? 'usage' : 'approval'" />

@@ -9,7 +9,9 @@
     "catalog",
     "scripts/platform"
   ],
-  "bin": { "syntrofic": "./scripts/platform/cli.mjs" },
+  "bin": {
+    "syntrofic": "./scripts/platform/cli.mjs"
+  },
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
@@ -17,6 +19,10 @@
       "import": "./dist/index.js"
     },
     "./style.css": "./dist/style.css",
+    "./variants": {
+      "types": "./dist/platform/variants.d.ts",
+      "import": "./dist/variants.js"
+    },
     "./rich-text-editor": {
       "types": "./dist/components/SRichTextEditor.vue.d.ts",
       "import": "./dist/rich-text-editor.js"
@@ -118,7 +124,9 @@
     "vue": "^3.5.0"
   },
   "peerDependenciesMeta": {
-    "maplibre-gl": { "optional": true }
+    "maplibre-gl": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -142,6 +150,7 @@
     "embla-carousel": "^8.6.0",
     "lowlight": "3.3.0",
     "markdown-it": "15.0.3",
-    "reka-ui": "^2.11.0"
+    "reka-ui": "^2.11.0",
+    "tailwind-merge": "3.7.1"
   }
 }
