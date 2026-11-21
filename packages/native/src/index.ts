@@ -1,5 +1,5 @@
 export { createNativeTheme } from './theme'
-export type { NativeAppearance, NativeDirection, NativeMotion, NativePalette, NativeSurfaceMaterial, NativeTheme } from './theme'
+export type { NativeAppearance, NativeDirection, NativeGeometry, NativeMotion, NativePalette, NativeSurfaceMaterial, NativeTheme } from './theme'
 export type { NativeBackgroundTone, NativeGlassEffect } from './material-state'
 export type { NativeProviderOptions } from './context'
 export type { NativeButtonOptions, NativeButtonSize, NativeButtonVariant } from './button'

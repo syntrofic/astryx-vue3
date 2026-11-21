@@ -1,12 +1,13 @@
 import { Application, Device, isAndroid, isIOS } from '@nativescript/core'
 import { computed, inject, onBeforeUnmount, onMounted, provide, shallowRef, type ComputedRef, type InjectionKey } from 'nativescript-vue'
-import { createNativeTheme, type NativeAppearance, type NativeDirection, type NativeMotion, type NativePalette, type NativeSurfaceMaterial, type NativeTheme } from './theme'
+import { createNativeTheme, type NativeAppearance, type NativeDirection, type NativeGeometry, type NativeMotion, type NativePalette, type NativeSurfaceMaterial, type NativeTheme } from './theme'
 
 export interface NativeProviderOptions {
   appearance?: NativeAppearance | 'system'
   motion?: NativeMotion
   direction?: NativeDirection
   colors?: Partial<NativePalette>
+  geometry?: Partial<NativeGeometry>
   fontFamily?: string
   material?: NativeSurfaceMaterial
 }
@@ -52,8 +53,8 @@ export function provideNativeUI(options: NativeProviderOptions) {
 
   const theme = computed(() => {
     if (!options.appearance && parent)
-      return createNativeTheme(parent.theme.value.appearance, { ...parent.theme.value.colors, ...options.colors })
-    return createNativeTheme(!options.appearance || options.appearance === 'system' ? appearance.value : options.appearance, options.colors)
+      return createNativeTheme(parent.theme.value.appearance, { ...parent.theme.value.colors, ...options.colors }, { ...parent.theme.value.geometry, ...options.geometry })
+    return createNativeTheme(!options.appearance || options.appearance === 'system' ? appearance.value : options.appearance, options.colors, options.geometry)
   })
   const ui: NativeUI = {
     theme,
