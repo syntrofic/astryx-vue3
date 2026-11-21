@@ -4,13 +4,14 @@ import { access, readFile, writeFile } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { basename, resolve } from 'node:path'
 import { component, docsBundle, documentEntry, matchRecords } from './catalog.mjs'
+import { installPro } from './pro-install.mjs'
 import { designKit } from './design-kit.mjs'
 import { migrationPlan, updateLegacyImports } from './migration.mjs'
 import { emitFiles, scaffold } from './scaffold.mjs'
 
 const { positionals: [command = 'help', ...params], values } = parseArgs({
   allowPositionals: true, options: {
-    json: { type: 'boolean' }, id: { type: 'string' }, write: { type: 'boolean' }, native: { type: 'boolean' }, out: { type: 'string' }, source: { type: 'string' },
+    json: { type: 'boolean' }, id: { type: 'string' }, ci: { type: 'boolean' }, write: { type: 'boolean' }, native: { type: 'boolean' }, out: { type: 'string' }, source: { type: 'string' },
     manager: { type: 'string' }, 'dry-run': { type: 'boolean' },
   },
 })
@@ -41,6 +42,10 @@ try {
       if (values.json) summary(entry)
       else console.log(documentEntry(entry))
     }
+  } else if (command === 'install-pro') {
+    summary(await installPro(directory, params[0] ?? '', params[1] ?? '', {
+      manager:values.manager, channel:values.ci?'ci':'personal', dryRun:values['dry-run'],
+    }))
   } else if (['install', 'upgrade', 'remove'].includes(command)) {
     const manager = values.manager ?? 'pnpm'
     if (!['pnpm', 'npm', 'yarn', 'bun'].includes(manager)) throw new Error('Unsupported package manager')
@@ -85,7 +90,7 @@ try {
       : '# Syntrofic UI\n\n优先查组件目录和可运行示例。重用控件语义，支持键盘、读屏和减少动效。\n'
     if (!values['dry-run']) await emitFiles(directory, { [name]: content })
     console.log(name)
-  } else console.log('syntrofic <init|install|remove|upgrade|list|info|docs|figma|migrate|doctor|design|agents> [entry] [--native] [--out path] [--json] [--dry-run]')
+  } else console.log('syntrofic <init|install|install-pro|remove|upgrade|list|info|docs|figma|migrate|doctor|design|agents> [entry] [--native] [--out path] [--json] [--dry-run]')
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error))
   process.exitCode = 1
