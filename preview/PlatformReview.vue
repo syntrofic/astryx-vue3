@@ -1,0 +1,61 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import parity from '../catalog/parity.json'
+import implementation from '../catalog/implementation.json'
+import { SButton, SCode, SImage, SInput, SMotionText, SSnippet, SSpacer, SUser } from '../src'
+import ThemeWorkspace from './ThemeWorkspace.vue'
+import deliveryArea from './assets/delivery-area.png'
+
+const props = defineProps<{ selected: string }>()
+const records = parity.platform.map((item, index) => ({ ...item, number: String(340 + index) }))
+const active = computed(() => records.find(item => item.id === props.selected))
+const themeKinds = new Set(['DS-01', 'DS-03', 'DS-04', 'DS-07', 'DS-08', 'DS-09', 'DS-10', 'DS-11'])
+const query = ref('')
+const seen = ref(false)
+const components = [...parity.components, ...parity.packageExports]
+const matches = computed(() => components.filter(item => !query.value || [item.id, item.name, item.track].some(value =>
+  value.toLowerCase().includes(query.value.toLowerCase()))).slice(0, 12))
+const commands = {
+  'DX-03': ['syntrofic init vue --out ./demo', 'syntrofic init --native --out ./native-demo', 'syntrofic doctor --out ./demo', 'syntrofic docs export --out ./docs'],
+  'DX-04': ['syntrofic docs export --out ./docs', 'node scripts/platform/mcp.mjs', 'node scripts/platform/docs-server.mjs'],
+}
+const commandList = computed(() => active.value ? commands[active.value.id as keyof typeof commands] ?? [] : [])
+</script>
+<template>
+  <div class="workbench">
+    <header class="workbench__top"><a class="workbench__brand" href="./">Syntrofic UI</a><a href="?platform=all">平台能力</a></header>
+    <main class="workbench__main">
+      <article v-if="active" :data-platform-review="active.id">
+        <h1>{{ active.number }} {{ active.name }}</h1>
+        <ThemeWorkspace v-if="themeKinds.has(active.id)" />
+        <section v-else-if="active.id === 'DX-01' || active.id === 'DX-04'" class="sy-agent-card">
+          <SInput label="查组件" v-model="query" />
+          <ul><li v-for="entry in matches" :key="entry.id">
+            <a v-if="entry.track.startsWith('web')" :href="'?component=' + entry.id">{{ entry.name }}</a>
+            <span v-else>{{ entry.name }}</span> · {{ entry.id }}
+          </li></ul>
+          <pre v-if="commandList.length"><code>{{ commandList.join('\n') }}</code></pre>
+        </section>
+        <section v-else-if="commandList.length" class="sy-agent-card">
+          <h2>脚手架与诊断</h2>
+          <pre><code>{{ commandList.join('\n') }}</code></pre>
+          <SButton variant="secondary" size="sm" @click="seen = !seen">查看安装选项</SButton>
+          <SMotionText v-if="seen" value="支持 pnpm、npm、yarn 和 bun，使用 --source 指定私有包版本。" />
+        </section>
+        <p v-else-if="active.id === 'legacy-component.code'">执行 <SCode>pnpm check:catalog</SCode> 检查清单。</p>
+        <SImage v-else-if="active.id === 'legacy-component.image'" :src="deliveryArea" alt="配送区域示意图" :width="350" caption="配送服务范围" />
+        <SSnippet v-else-if="active.id === 'legacy-component.snippet'" value="pnpm check:catalog" copy-label="复制" copied-label="已复制" error-label="复制失败" />
+        <div v-else-if="active.id === 'legacy-component.spacer'"><p>交付说明</p><SSpacer :size="26" /><p>材料清单</p></div>
+        <SUser v-else-if="active.id === 'legacy-component.user'" name="林舟" description="负责品牌规范" />
+        <p v-else>{{ active.criteria }}</p>
+      </article>
+      <template v-else>
+        <h1>平台能力</h1>
+        <ul><li v-for="item in records" :key="item.id">
+          <a :href="'?platform=' + item.id">{{ item.number }} {{ item.name }}</a>
+          <small v-if="!Object.hasOwn(implementation, item.id)"> · 待验收</small>
+        </li></ul>
+      </template>
+    </main>
+  </div>
+</template>

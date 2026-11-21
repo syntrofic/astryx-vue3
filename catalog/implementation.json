@@ -2418,5 +2418,101 @@
     "review": "preview/LegacyReview.vue",
     "reviewNumber": "339",
     "verification": "block-browser"
+  },
+  "DS-01": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "340",
+    "verification": "platform-browser"
+  },
+  "DS-03": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "342",
+    "verification": "platform-browser"
+  },
+  "DS-04": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "343",
+    "verification": "platform-browser"
+  },
+  "DS-07": {
+    "component": "ThemeWorkspace",
+    "componentSource": "preview/ThemeWorkspace.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "346",
+    "verification": "platform-browser"
+  },
+  "DX-01": {
+    "component": "PlatformReview",
+    "componentSource": "preview/PlatformReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "351",
+    "verification": "platform-browser"
+  },
+  "DX-03": {
+    "component": "PlatformReview",
+    "componentSource": "preview/PlatformReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "353",
+    "verification": "platform-browser"
+  },
+  "DX-04": {
+    "component": "PlatformReview",
+    "componentSource": "preview/PlatformReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "354",
+    "verification": "platform-browser"
+  },
+  "legacy-component.code": {
+    "component": "SCode",
+    "componentSource": "src/components/SCode.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "387",
+    "verification": "platform-browser"
+  },
+  "legacy-component.image": {
+    "component": "SImage",
+    "componentSource": "src/components/SImage.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "388",
+    "verification": "platform-browser"
+  },
+  "legacy-component.snippet": {
+    "component": "SSnippet",
+    "componentSource": "src/components/SSnippet.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "389",
+    "verification": "platform-browser"
+  },
+  "legacy-component.spacer": {
+    "component": "SSpacer",
+    "componentSource": "src/components/SSpacer.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "390",
+    "verification": "platform-browser"
+  },
+  "legacy-component.user": {
+    "component": "SUser",
+    "componentSource": "src/components/SUser.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "391",
+    "verification": "platform-browser"
   }
 }

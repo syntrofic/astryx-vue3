@@ -5,8 +5,11 @@
   "type": "module",
   "files": [
     "dist",
-    "LICENSES"
+    "LICENSES",
+    "catalog",
+    "scripts/platform"
   ],
+  "bin": { "syntrofic": "./scripts/platform/cli.mjs" },
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
