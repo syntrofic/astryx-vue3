@@ -6,7 +6,7 @@ import {
   SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField,
   type NativeAppearance,
 } from '@syntrofic/ui-native'
-import { actionReviews, collectionReviews, dateProReviews, displayProReviews, feedbackProReviews, inputProReviews, navigationProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
+import { actionReviews, chartProReviews, collectionReviews, dataProReviews, dateProReviews, displayProReviews, feedbackProReviews, inputProReviews, navigationProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
 import ActionReview from './ActionReview.vue'
 import InputProReview from './InputProReview.vue'
 import PickerProReview from './PickerProReview.vue'
@@ -15,6 +15,8 @@ import TemporalProReview from './TemporalProReview.vue'
 import NavigationProReview from './NavigationProReview.vue'
 import FeedbackProReview from './FeedbackProReview.vue'
 import DisplayProReview from './DisplayProReview.vue'
+import DataProReview from './DataProReview.vue'
+import ChartProReview from './ChartProReview.vue'
 import FormReview from './FormReview.vue'
 import CollectionReview from './CollectionReview.vue'
 import SliderReview from './SliderReview.vue'
@@ -36,6 +38,8 @@ const temporalPro = computed(() => temporalProReviews.some(example => example.id
 const navigationPro = computed(() => navigationProReviews.some(example => example.id === props.id))
 const feedbackPro = computed(() => feedbackProReviews.some(example => example.id === props.id))
 const displayPro = computed(() => displayProReviews.some(example => example.id === props.id))
+const dataPro = computed(() => dataProReviews.some(example => example.id === props.id))
+const chartPro = computed(() => chartProReviews.some(example => example.id === props.id))
 const choiceOverlay = computed(() => ['N.popover', 'N.menu', 'N.select', 'N.export.sub-menu'].includes(props.id))
 const material = computed(() => ['N.export.glass-view', 'N.export.theme-background'].includes(props.id))
 const appearance = ref<NativeAppearance | 'system'>('system')
@@ -199,6 +203,8 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
           <NavigationProReview v-else-if="navigationPro" :id="id" />
           <FeedbackProReview v-else-if="feedbackPro" :id="id" />
           <DisplayProReview v-else-if="displayPro" :id="id" />
+          <DataProReview v-else-if="dataPro" :id="id" />
+          <ChartProReview v-else-if="chartPro" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
       </component>
