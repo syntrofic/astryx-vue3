@@ -7,8 +7,9 @@ export const providerProfiles = {
   contacts: {label:'Google Contacts',type:'oauth',url:'https://people.googleapis.com/v1/people/me/connections?personFields=names,emailAddresses,organizations,metadata&requestSyncToken=true',scope:google+'contacts.readonly',items:'connections',page:'pageToken',next:'nextPageToken',cursor:'syncToken',checkpoint:'nextSyncToken'},
   plain: {label:'Plain',type:'key',url:'https://core-api.uk.plain.com/graphql/v1',items:'data.threads.edges',next:'data.threads.pageInfo.endCursor',
     query:'query WorkspaceThreads($after:String) { threads(first:25, after:$after) { edges { node { id title status } } pageInfo { endCursor hasNextPage } } }',hasPage:'data.threads.pageInfo.hasNextPage'},
-  granola: {label:'Granola',type:'key',url:'https://public-api.granola.ai/v1/notes',items:'notes',page:'cursor',next:'next_cursor'},
-  cal: {label:'Cal.com',type:'key',url:'https://api.cal.com/v2/bookings?take=25',items:'data',page:'skip',offset:25,headers:{'cal-api-version':'2024-08-13'}},
+  granola: {label:'Granola',type:'key',url:'https://public-api.granola.ai/v1/notes',items:'notes',page:'cursor',next:'cursor',hasPage:'hasMore'},
+  cal: {label:'Cal.com',type:'key',url:'https://api.cal.com/v2/bookings',items:'data',page:'cursor',next:'pagination.nextCursor',
+    hasPage:'pagination.hasMore',headers:{'cal-api-version':'2026-05-01'}},
 }
 const googleOAuth = { authorization:'https://accounts.google.com/o/oauth2/v2/auth', token:'https://oauth2.googleapis.com/token',
   revoke:'https://oauth2.googleapis.com/revoke', parameters:{access_type:'offline',prompt:'consent'} }
@@ -134,9 +135,17 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     if (config.offset&&rows.length>=config.offset) next=(Number(link.page)||0)+config.offset
     if (id==='plain') rows=rows.map(row=>row.node)
     if (id==='gmail'&&!config.testFeed) {
-      const deleted=new Set(delta?rows.flatMap(row=>(row.messagesDeleted??[]).map(entry=>entry.message.id)):[])
-      const ids=[...new Set(delta?rows.flatMap(row=>(row.messages??[]).map(entry=>entry.id)):rows.map(row=>row.id))]
-      rows=await Promise.all(ids.filter(item=>!deleted.has(item)).map(async message=>{
+      const deleted=new Set()
+      const changed=new Set()
+      for (const row of rows) {
+        if (!delta) { changed.add(row.id);continue }
+        for (const message of row.messages??[]) changed.add(message.id)
+        for (const update of [...(row.messagesAdded??[]),...(row.labelsAdded??[]),...(row.labelsRemoved??[])]) {
+          changed.add(update.message.id)
+        }
+        for (const {message} of row.messagesDeleted??[]) deleted.add(message.id)
+      }
+      rows=await Promise.all([...changed].filter(id=>!deleted.has(id)).map(async message=>{
         const detail=serviceUrl('https://gmail.googleapis.com/gmail/v1/users/me/messages/'+encodeURIComponent(message))
         detail.searchParams.set('format','metadata')
         detail.searchParams.append('metadataHeaders','Subject')
