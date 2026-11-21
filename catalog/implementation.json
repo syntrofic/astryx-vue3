@@ -2754,5 +2754,76 @@
     "review": "preview/PlatformReview.vue",
     "reviewNumber": "377",
     "verification": "platform-browser"
+  },
+  "DX-08": {
+    "component": "PlatformReview",
+    "componentSource": "preview/PlatformReview.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "358",
+    "verification": "platform-browser"
+  },
+  "S-01": {
+    "component": "SProductivityWorkspace",
+    "componentSource": "src/platform/SProductivityWorkspace.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "378",
+    "verification": "platform-browser"
+  },
+  "S-02": {
+    "component": "SuiteServicesReview",
+    "componentSource": "preview/SuiteServicesReview.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "379",
+    "verification": "platform-browser"
+  },
+  "S-03": {
+    "component": "SProductivityWorkspace",
+    "componentSource": "src/platform/SProductivityWorkspace.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "380",
+    "verification": "platform-browser"
+  },
+  "S-04": {
+    "component": "SProductivityWorkspace",
+    "componentSource": "src/platform/SProductivityWorkspace.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "381",
+    "verification": "platform-browser"
+  },
+  "S-05": {
+    "component": "SProductivityWorkspace",
+    "componentSource": "src/platform/SProductivityWorkspace.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "382",
+    "verification": "platform-browser"
+  },
+  "S-06": {
+    "component": "SuiteServicesReview",
+    "componentSource": "preview/SuiteServicesReview.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "383",
+    "verification": "platform-browser"
+  },
+  "S-07": {
+    "component": "SuiteServicesReview",
+    "componentSource": "preview/SuiteServicesReview.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "384",
+    "verification": "platform-browser"
+  },
+  "S-08": {
+    "component": "SProductivityWorkspace",
+    "componentSource": "src/platform/SProductivityWorkspace.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "385",
+    "verification": "platform-browser"
+  },
+  "S-09": {
+    "component": "SuiteServicesReview",
+    "componentSource": "preview/SuiteServicesReview.vue",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "386",
+    "verification": "platform-browser",
+    "moduleSource": "apps/native-demo/src/NativeProductivityReview.vue"
   }
 }

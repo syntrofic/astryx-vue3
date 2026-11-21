@@ -5,6 +5,7 @@ import ReviewScene from './ReviewScene.vue'
 import NativeTemplateReview from './NativeTemplateReview.vue'
 import NativeToolsReview from './NativeToolsReview.vue'
 import NativeThemeReview from './NativeThemeReview.vue'
+import NativeProductivityReview from './NativeProductivityReview.vue'
 import { reviews, type ReviewID } from './review-items'
 
 function openTemplate(kind: 'wallet' | 'fitness', label: string) {
@@ -23,6 +24,7 @@ function open(id: ReviewID) {
         <ScrollView>
           <StackLayout padding="16">
             <SNativeText text="组件验收" size="headline" heading marginBottom="12" />
+            <SNativeButton label="386 移动工作台" variant="secondary" fullWidth marginBottom="6" @tap="$navigateTo(NativeProductivityReview)" />
             <SNativeButton
               v-for="item in reviews"
               :key="item.id"
