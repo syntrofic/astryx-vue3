@@ -28,11 +28,19 @@ Remote MCP 通过 `/.well-known/oauth-protected-resource/mcp` 发布元数据。
 
 模型端点需要 `infer` 范围和已配置的工作区额度。失败或断开会释放预留额度。同一工作区、成员和请求号去重。Free、Plus、Pro、Team 用量和下载列表随工作区返回。实际模型由部署方配置，账单结算需连接部署方计费系统。
 
+## 邮件和日程写入
+
+Google 账户默认以只读权限连接。部署方启用某供应商的 `write` 并设置明确的写入 scope 后，提交 `POST /actions`。`schedule_mail` 需要 `to`、`subject`、`text`，可选 `scheduledAt` 为毫秒时间戳。 `reschedule_event` 需要事件 `id`、带时区的 `start` 和 `end`、同步得到的 `etag`，可选 `calendar`。Gmail 使用 `gmail.send`，Calendar 使用 `calendar.events`。
+
+审批人通过 `GET /actions/pending` 查阅内容，再调用 `POST /actions/decide`。邮件批准后至少保留十秒撤回时间，提交者可在 `GET /deliveries` 查看等待中的邮件并通过 `POST /deliveries/cancel` 撤回。日程写入校验原事件的版本。通过 `GET /deliveries/activity` 查看写入审计。
+
 ## 待联调环境
 
-第三方连接器、企业身份和托管模型需要部署方测试账号、预注册客户端及其授予的权限。工作台已提供本地操作、权限和失败路径；实际邮件投递、外部日程写入、多人同时操作和 iPhone 实机依赖接入环境。
+第三方连接器、企业身份和托管模型需要部署方测试账号、预注册客户端及其授予的权限。工作台已提供本地操作、权限和失败路径；供应商真实投递和日程写入、多人同时操作和 iPhone 实机仍待接入环境验证。
 
 - [Gmail 同步](https://developers.google.com/workspace/gmail/api/guides/sync)
+- [Gmail 发送](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send)
+- [Google Calendar 更新事件](https://developers.google.com/workspace/calendar/api/v3/reference/events/patch)
 - [Google Calendar 增量同步](https://developers.google.com/workspace/calendar/api/v3/reference/events/list)
 - [Google Contacts 同步](https://developers.google.com/people/api/rest/v1/people.connections/list)
 - [Plain 支持工作台示例](https://github.com/team-plain/example-headless-support-app)

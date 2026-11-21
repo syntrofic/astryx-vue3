@@ -95,7 +95,14 @@ export function workspaceApprovals(definitions, { now = latest } = {}) {
     event(request)
     return item(request)
   }
-  return { submit, decide, events: claims => { auth(claims, 'audit'); return audit.filter(entry => entry.workspace === claims.workspace).map(entry => ({ ...entry })) } }
+  return {
+    submit,decide,
+    pending: claims => {
+      auth(claims,'approve')
+      return [...requests.values()].filter(entry=>entry.workspace===claims.workspace&&entry.status==='pending').map(entry=>structuredClone(item(entry)))
+    },
+    events: claims => { auth(claims, 'audit'); return audit.filter(entry => entry.workspace === claims.workspace).map(entry => ({ ...entry })) },
+  }
 }
 
 export function workspaceUsage(plans) {

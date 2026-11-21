@@ -14,6 +14,16 @@ const googleOAuth = { authorization:'https://accounts.google.com/o/oauth2/v2/aut
   revoke:'https://oauth2.googleapis.com/revoke', parameters:{access_type:'offline',prompt:'consent'} }
 const field = (result,path) => path?.split('.').reduce((entry,key)=>entry?.[key],result)
 const proof = value => createHash('sha256').update(value).digest('base64url')
+function encodedSubject(text) {
+  const parts=[]
+  let part=''
+  for (const character of text) {
+    if (Buffer.byteLength(part+character)>42) {parts.push(part);part=''}
+    part+=character
+  }
+  if (part) parts.push(part)
+  return parts.map(value=>'=?UTF-8?B?'+Buffer.from(value,'utf8').toString('base64')+'?=').join('\r\n ')
+}
 export function serviceUrl(value) {
   const url = new URL(value)
   if (url.username || url.password || url.hash || !(url.protocol === 'https:' ||
@@ -26,6 +36,7 @@ class ProviderError extends Error {
 
 export function createConnectors(settings = {},{http = fetch,now = Date.now}={}) {
   const flows = new Map()
+  const exchanges = new Map()
   const connections = new Map()
   const running = new Set()
   const events = []
@@ -52,6 +63,13 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     if (typeof result.access_token!=='string' || !result.access_token || result.token_type && result.token_type.toLowerCase()!=='bearer') throw new Error('Invalid token response')
     return {token:result.access_token,refresh:result.refresh_token,expires:result.expires_in?now()+Number(result.expires_in)*1000:Infinity}
   }
+  async function refresh(config,claims,id,link) {
+    if (link.expires>now()+10000) return
+    if (!link.refresh) throw new Error('Reconnect this account')
+    const next=await tokenFor(config,{refresh_token:link.refresh,grant_type:'refresh_token'})
+    Object.assign(link,next,{refresh:next.refresh??link.refresh})
+    record(claims,id,'renewed')
+  }
   function start(claims,id) {
     const config=configuration(id)
     if (config.type!=='oauth' || !config.clientId || !config.callback) throw new Error('OAuth client configuration required')
@@ -61,6 +79,9 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     if (flows.size>=2000) throw new Error('Too many pending connections')
     const state=randomBytes(32).toString('base64url')
     const verifier=randomBytes(48).toString('base64url')
+    const key=keyFor(claims,id)
+    exchanges.delete(key)
+    for (const [previous,flow] of flows) if (keyFor(flow.claims,flow.id)===key) flows.delete(previous)
     flows.set(state,{claims,id,verifier,callback,expires:now()+600000})
     for (const [name,value] of Object.entries({...config.parameters,client_id:config.clientId,response_type:'code',scope:config.scope,
       redirect_uri:callback,state,code_challenge:proof(verifier),code_challenge_method:'S256'})) url.searchParams.set(name,value)
@@ -72,12 +93,16 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     flows.delete(state)
     if (!flow || flow.expires<=now() || !code) throw new Error('Unknown or expired authorization')
     const {id,claims}=flow
+    const key=keyFor(claims,id)
+    exchanges.set(key,state)
     try {
       const tokens=await tokenFor(configuration(id),{code,grant_type:'authorization_code',code_verifier:flow.verifier,redirect_uri:flow.callback})
-      connections.set(keyFor(claims,id),{...tokens,synced:null})
+      if (exchanges.get(key)!==state) throw new Error('Authorization superseded')
+      connections.set(key,{...tokens,synced:null})
       record(claims,id,'connected')
       return {provider:id,connected:true}
     } catch (error) { record(claims,id,'authorization-failed');throw error }
+    finally {if (exchanges.get(key)===state) exchanges.delete(key)}
   }
   function apiKey(claims,id,token) {
     const config=configuration(id)
@@ -130,12 +155,7 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     if (!link || running.has(idKey)) throw new Error('Connector unavailable or already syncing')
     running.add(idKey)
     try {
-      if (link.expires<=now()+10000) {
-        if (!link.refresh) throw new Error('Reconnect this account')
-        const next=await tokenFor(config,{refresh_token:link.refresh,grant_type:'refresh_token'})
-        Object.assign(link,next,{refresh:next.refresh??link.refresh})
-        record(claims,id,'renewed')
-      }
+      await refresh(config,claims,id,link)
       let result
       let reset=false
       try { result=await page(config,id,link) }
@@ -160,6 +180,7 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     const key=keyFor(claims,id)
     const link=connections.get(key)
     connections.delete(key)
+    exchanges.delete(key)
     for (const [state,flow] of flows) if (keyFor(flow.claims,flow.id)===key) flows.delete(state)
     let revoked=false
     if (link&&config.revoke) {
@@ -169,7 +190,35 @@ export function createConnectors(settings = {},{http = fetch,now = Date.now}={})
     record(claims,id,'disconnected')
     return {provider:id,connected:false,providerRevoked:revoked}
   }
-  return {start,complete,apiKey,sync,disconnect,list:claims=>Object.entries(providerProfiles).map(([id,profile])=>{
+  const canWrite=(claims,id)=>['gmail','calendar'].includes(id)&&settings[id]?.write===true&&connections.has(keyFor(claims,id))
+  async function write(claims,id,input) {
+    const key=keyFor(claims,id)
+    const link=connections.get(key)
+    if (!canWrite(claims,id) || running.has(key)) throw new Error('Writable account unavailable')
+    const config=configuration(id)
+    running.add(key)
+    try {
+      await refresh(config,claims,id,link)
+      if (connections.get(key)!==link) throw new Error('Connection changed')
+      const headers={'Content-Type':'application/json',Authorization:'Bearer '+link.token}
+      let result
+      if (id==='gmail') {
+        const value=['To: '+input.to,'Subject: '+encodedSubject(input.subject),'MIME-Version: 1.0',
+          'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
+          Buffer.from(input.text,'utf8').toString('base64').match(/.{1,76}/g).join('\r\n')].join('\r\n')
+        const url=config.writeUrl??'https://gmail.googleapis.com/gmail/v1/users/me/messages/send'
+        result=await request(url,{method:'POST',headers,body:JSON.stringify({raw:Buffer.from(value).toString('base64url')})})
+      } else {
+        const root=serviceUrl(config.writeUrl??'https://www.googleapis.com/calendar/v3/calendars/')
+        const url=new URL(encodeURIComponent(input.calendar??'primary')+'/events/'+encodeURIComponent(input.id),root)
+        url.searchParams.set('sendUpdates','none')
+        result=await request(url,{method:'PATCH',headers:{...headers,'If-Match':input.etag},body:JSON.stringify({
+          start:{dateTime:input.start},end:{dateTime:input.end}})})
+      }
+      return result.json()
+    } finally {running.delete(key)}
+  }
+  return {start,complete,apiKey,sync,disconnect,write,canWrite,list:claims=>Object.entries(providerProfiles).map(([id,profile])=>{
     const link=connections.get(keyFor(claims,id))
     return {id,label:profile.label,type:settings[id]?.type??profile.type,configured:Object.hasOwn(settings,id),
       connected:Boolean(link),synced:link?.synced??null}
