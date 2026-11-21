@@ -5,7 +5,7 @@ import { useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
 import { nativeGraphemeWidth } from '../text-platform'
 
-const props = defineProps<{ text: string; size: number; color: string; numeric: boolean }>()
+const props = withDefaults(defineProps<{ text: string; size: number; color: string; numeric: boolean; animated?: boolean; cellWidth?: number }>(), { animated: true })
 const { fontFamily } = useNativeUI()
 const runMotion = useNativeMotion()
 const active = useTemplateRef<{ nativeView: Label }>('active')
@@ -17,6 +17,12 @@ watch(() => props.text, text => {
     const next = active.value?.nativeView
     const previous = outgoing.value?.nativeView
     if (!next || !previous || next.text === text) return []
+    if (props.animated === false) {
+      previous.opacity = 0
+      next.text = text
+      next.translateY = 0
+      return []
+    }
     const step = Math.max(next.getActualSize()?.height ?? 0, props.size * 1.4)
     previous.text = next.text
     previous.opacity = 1
@@ -32,7 +38,7 @@ watch(() => props.text, text => {
 </script>
 
 <template>
-  <GridLayout :clipToBounds="true" :height="Math.ceil(size * 1.55)" :width="nativeGraphemeWidth(text, size, numeric)">
+  <GridLayout :clipToBounds="true" :height="Math.ceil(size * 1.55)" :width="cellWidth ?? nativeGraphemeWidth(text, size, numeric)">
     <Label
       ref="outgoing"
       :fontSize="size"

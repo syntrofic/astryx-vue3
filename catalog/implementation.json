@@ -1514,5 +1514,45 @@
     "review": "apps/native-demo/src/NavigationProReview.vue",
     "reviewNumber": "226",
     "verification": "native-bundle"
+  },
+  "NP.number-value": {
+    "component": "SNativeNumberValue",
+    "componentSource": "packages/native/src/components/SNativeNumberValue.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FeedbackProReview.vue",
+    "reviewNumber": "227",
+    "verification": "native-bundle"
+  },
+  "NP.progress-bar": {
+    "component": "SNativeProgressBar",
+    "componentSource": "packages/native/src/components/SNativeProgressBar.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FeedbackProReview.vue",
+    "reviewNumber": "228",
+    "verification": "native-bundle"
+  },
+  "NP.progress-circle": {
+    "component": "SNativeProgressCircle",
+    "componentSource": "packages/native/src/components/SNativeProgressCircle.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FeedbackProReview.vue",
+    "reviewNumber": "229",
+    "verification": "native-bundle"
+  },
+  "NP.rating": {
+    "component": "SNativeRating",
+    "componentSource": "packages/native/src/components/SNativeRating.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FeedbackProReview.vue",
+    "reviewNumber": "230",
+    "verification": "native-bundle"
+  },
+  "NP.trend-chip": {
+    "component": "SNativeTrendChip",
+    "componentSource": "packages/native/src/components/SNativeTrendChip.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/FeedbackProReview.vue",
+    "reviewNumber": "231",
+    "verification": "native-bundle"
   }
 }

@@ -12,7 +12,8 @@ const props = withDefaults(defineProps<{
   size?: number
   color?: string
   announce?: boolean
-}>(), { reserve: 0, size: 15 })
+  animated?: boolean
+}>(), { reserve: 0, size: 15, animated: true })
 const { theme, direction } = useNativeUI()
 const segmenter = nativeSegmenter()
 const ink = computed(() => props.color ?? theme.value.colors.text)
@@ -54,6 +55,7 @@ const totalWidth = computed(() => runs.value.reduce((width, run) => width + widt
         :key="index"
         :text="character"
         :numeric="run.numeric"
+        :animated="animated"
         :size="size"
         :color="ink"
       />
