@@ -1474,5 +1474,45 @@
     "review": "apps/native-demo/src/TemporalProReview.vue",
     "reviewNumber": "221",
     "verification": "native-bundle"
+  },
+  "NP.morph-tabs": {
+    "component": "SNativeMorphTabs",
+    "componentSource": "packages/native/src/components/SNativeMorphTabs.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NavigationProReview.vue",
+    "reviewNumber": "222",
+    "verification": "native-bundle"
+  },
+  "NP.segment": {
+    "component": "SNativeSegment",
+    "componentSource": "packages/native/src/components/SNativeSegment.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NavigationProReview.vue",
+    "reviewNumber": "223",
+    "verification": "native-bundle"
+  },
+  "NP.split-view": {
+    "component": "SNativeSplitView",
+    "componentSource": "packages/native/src/components/SNativeSplitView.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NavigationProReview.vue",
+    "reviewNumber": "224",
+    "verification": "native-bundle"
+  },
+  "NP.stepper": {
+    "component": "SNativeStepper",
+    "componentSource": "packages/native/src/components/SNativeStepper.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NavigationProReview.vue",
+    "reviewNumber": "225",
+    "verification": "native-bundle"
+  },
+  "NP.swipeable-tabs": {
+    "component": "SNativeSwipeableTabs",
+    "componentSource": "packages/native/src/components/SNativeSwipeableTabs.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/NavigationProReview.vue",
+    "reviewNumber": "226",
+    "verification": "native-bundle"
   }
 }

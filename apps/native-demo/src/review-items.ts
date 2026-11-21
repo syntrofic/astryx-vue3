@@ -51,6 +51,14 @@ export const temporalProReviews = [
   { id: 'NP.wheel-time-picker', number: '221', label: '时间滚轮' },
 ] as const
 
+export const navigationProReviews = [
+  { id: 'NP.morph-tabs', number: '222', label: '变形标签页' },
+  { id: 'NP.segment', number: '223', label: '分段选择' },
+  { id: 'NP.split-view', number: '224', label: '可拖动分栏' },
+  { id: 'NP.stepper', number: '225', label: '步骤条' },
+  { id: 'NP.swipeable-tabs', number: '226', label: '滑动标签页' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -92,6 +100,7 @@ export const reviews = [
   ...pickerProReviews,
   ...dateProReviews,
   ...temporalProReviews,
+  ...navigationProReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']
