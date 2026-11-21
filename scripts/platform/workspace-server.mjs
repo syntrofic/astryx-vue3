@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createConnectors, serviceUrl } from './connectors.mjs'
 import { createModelGateway } from './model-gateway.mjs'
+import { createOutbound } from './outbound.mjs'
 import { createRemoteMcp } from './remote-mcp.mjs'
 import { createWorkspaceRelay } from './webhooks.mjs'
 import { workspaceApprovals, workspaceIdentity, workspaceUsage } from './workspace-security.mjs'
@@ -19,6 +20,7 @@ const modelRuns = new Map()
 const configPath = process.env.SYNTROFIC_WORKSPACE_CONFIG
 const settings = configPath ? JSON.parse(await readFile(configPath,'utf8')) : {}
 const connectors = createConnectors(settings.connectors)
+const outbound = createOutbound(connectors)
 const inference = createModelGateway(settings.models)
 const releases = (settings.releases ?? []).map(release => ({version:release.version,platform:release.platform,
   changes:release.changes,url:serviceUrl(release.url).href}))
@@ -27,6 +29,7 @@ const webhookKey = process.env.SYNTROFIC_WORKSPACE_WEBHOOK_KEY
 const relay = webhookEndpoint && webhookKey ? createWorkspaceRelay({endpoint:webhookEndpoint,secret:webhookKey}) : undefined
 const customFields = new Set(['id', 'title', 'status'])
 const approvals = workspaceApprovals([
+  ...outbound.tools,
   { name: 'list_records', scope: 'read', policy: 'allow', validate: value => value && Object.keys(value).length === 0,
     run: (_, { workspace }) => records.get(workspace) ?? [] },
   { name: 'save_record', scope: 'write', policy: 'approve', validate: value => value && typeof value.id === 'string' &&
@@ -211,6 +214,14 @@ const server = createServer(async (request, response) => {
       const payload = await body(request)
       return send(201, await approvals.submit(claims, payload.tool, payload.input, payload.key))
     }
+    if (get && url.pathname==='/actions/pending') return send(200,approvals.pending(bearer(request,'approve')))
+    if (get && url.pathname==='/deliveries') return send(200,outbound.deliveries(bearer(request,'write')))
+    if (get && url.pathname==='/deliveries/activity') return send(200,outbound.events(bearer(request,'audit')))
+    if (post && url.pathname==='/deliveries/cancel') {
+      const claims=bearer(request,'write')
+      const input=await body(request)
+      return send(200,outbound.cancel(claims,input.id))
+    }
     if (post && url.pathname === '/actions/decide') {
       const claims = bearer(request, 'approve')
       const payload = await body(request)
@@ -256,4 +267,5 @@ const server = createServer(async (request, response) => {
     return send(status, { error: error instanceof RequestError ? error.message : 'Request rejected' })
   }
 })
+server.once('close',outbound.start())
 server.listen(port, '127.0.0.1', () => console.error('Syntrofic workspace API on http://127.0.0.1:' + port))
