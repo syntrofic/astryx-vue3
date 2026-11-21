@@ -2,6 +2,18 @@
 
 自有 Vue 3 + TypeScript 组件库。默认主题使用莫兰迪色、独立圆角色块与扁平表面。确认弹窗采用紧凑布局。逐项验收依据以思源的设计规范和对标计划为准。
 
+## 官网
+
+[Syntrofic UI](https://ui.syntrofic.com/) 提供 Vue 和 Native 组件目录、交互示例、接入文档、主题实验室和应用模板。源码位于 `site/`，静态产物生成到 `dist-site/`。
+
+```sh
+pnpm dev:site
+pnpm build:site
+pnpm preview:site
+```
+
+[Contabo 发布与回滚](site/deploy/README.md)
+
 ## 本地工作台
 
 ```sh

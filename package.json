@@ -105,9 +105,12 @@
   ],
   "scripts": {
     "dev": "vite",
+    "dev:site": "vite --config site/vite.config.mjs",
     "typecheck": "vue-tsc --noEmit",
     "build": "vite build --mode library && vue-tsc -p tsconfig.lib.json",
     "build:preview": "vite build",
+    "build:site": "vite build --config site/vite.config.mjs",
+    "preview:site": "vite preview --config site/vite.config.mjs",
     "preview": "vite preview",
     "test": "playwright test",
     "check:catalog": "node scripts/check-catalog.mjs",

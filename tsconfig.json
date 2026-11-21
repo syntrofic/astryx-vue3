@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "preview/**/*.ts", "preview/**/*.vue", "vite.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "preview/**/*.ts", "preview/**/*.vue", "site/**/*.ts", "site/**/*.vue", "vite.config.ts"]
 }
