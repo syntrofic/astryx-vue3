@@ -252,22 +252,24 @@ const deliveryText={scheduled:'待发送',sent:'示例已发送',cancelled:'已�
 </template>
 
 <style scoped>
-.sy-workspace { --work-surface:#f1eee7;--work-paper:#fbf9f4;--work-tint:#dce4da;--work-ink:#28302b;--work-muted:#535e56;display:grid;gap:10px;padding:12px;border-radius:20px;background:var(--work-surface);color:var(--work-ink) }
-.sy-workspace[data-workspace-theme=dark] { --work-surface:#252d2a;--work-paper:#303a35;--work-tint:#415649;--work-ink:#f0eee5;--work-muted:#c1cbbd }
+.sy-workspace { color-scheme:light;display:grid;container-type:inline-size;gap:var(--sy-layout-gap);padding:var(--sy-inset);border-radius:var(--sy-radius-lg) / calc(var(--sy-radius-lg) * .78);background:var(--sy-canvas);color:var(--sy-text);font-family:var(--sy-font) }
+.sy-workspace[data-workspace-theme=dark] { color-scheme:dark }
 .sy-workspace__top,.sy-workspace__toolbar,.sy-workspace__prefs,.sy-workspace__history,nav { display:flex;align-items:center;gap:8px;flex-wrap:wrap }
 .sy-workspace__top { justify-content:space-between }
-.sy-workspace__grid { display:grid;grid-template-columns:minmax(175px,1fr) minmax(0,2fr);gap:10px }
-.sy-workspace__list { display:grid;align-content:start;gap:4px }
-.sy-workspace__list button,.sy-workspace__lanes button,nav button { display:grid;gap:3px;text-align:left;padding:8px 10px;border:0;border-radius:10px;color:inherit;background:transparent;font:inherit;cursor:pointer;transition:background-color 170ms cubic-bezier(.2,.8,.3,1) }
-.sy-workspace__list button:hover,.sy-workspace__list button[aria-pressed=true],nav button[aria-current] { background:var(--work-tint) }
-.sy-workspace__list small,.sy-workspace__meta { color:var(--work-muted) }
-.sy-workspace__detail,.sy-workspace__prefs,.sy-workspace__lanes section { display:grid;align-content:start;gap:8px;background:var(--work-paper);padding:12px;border-radius:14px }
+.sy-workspace__grid { display:grid;grid-template-columns:minmax(min(100%, 11rem),1fr) minmax(0,2fr);gap:var(--sy-layout-gap) }
+.sy-workspace__list { display:grid;align-content:start;gap:4px;padding:6px;background:var(--sy-surface-blue);border-radius:var(--sy-radius-md) / calc(var(--sy-radius-md) * .78) }
+.sy-workspace__list button,.sy-workspace__lanes button,nav button { display:grid;gap:3px;text-align:start;padding:8px 10px;border:0;border-radius:var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);color:inherit;background:transparent;font:inherit;cursor:pointer;transition:background-color var(--sy-duration) var(--sy-ease-settle) }
+nav button { border-radius:var(--sy-radius-pill) }
+.sy-workspace__list button:hover { background:var(--sy-surface) }
+.sy-workspace__list button[aria-pressed=true],nav button[aria-current] { background:var(--sy-accent-soft);color:var(--sy-accent-text) }
+.sy-workspace__list small,.sy-workspace__meta { color:var(--sy-text-muted) }
+.sy-workspace__detail,.sy-workspace__prefs,.sy-workspace__lanes section { display:grid;align-content:start;gap:8px;min-inline-size:0;background:var(--sy-surface);padding:var(--sy-inset);border-radius:var(--sy-radius-md) / calc(var(--sy-radius-md) * .78) }
+.sy-workspace__prefs { background:var(--sy-surface-lavender) }
 .sy-workspace__detail :is(h2,h3,p,ul),.sy-workspace__status,.sy-workspace__lanes h3 { margin:0 }
 .sy-workspace__prefs { display:flex }
-.sy-workspace__toolbar input,.sy-workspace select,.sy-workspace input[type=datetime-local] { max-width:100%;font:inherit;color:inherit;border:0;border-radius:8px;background:var(--work-paper);padding:7px 9px }
-.sy-workspace__detail :is(select,input[type=datetime-local]) { background:var(--work-surface) }
-.sy-workspace__lanes { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px }
+.sy-workspace__toolbar input,.sy-workspace select,.sy-workspace input[type=datetime-local] { max-width:100%;font:inherit;color:inherit;border:0;border-radius:var(--sy-radius-pill);background:var(--sy-control);padding:7px 11px }
+.sy-workspace__lanes { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 10rem),1fr));gap:var(--sy-layout-gap) }
 .sy-workspace__status { min-height:1.45em }
-@media(max-width:640px) { .sy-workspace__grid { grid-template-columns:1fr } }
+@container(max-width:34rem) { .sy-workspace__grid { grid-template-columns:minmax(0,1fr) } }
 @media(prefers-reduced-motion:reduce) { .sy-workspace button { transition:none } }
 </style>

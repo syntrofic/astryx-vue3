@@ -79,7 +79,7 @@ function scrub(event: TouchGestureEventData) {
         </GridLayout>
       </WrapLayout>
     </slot>
-    <GridLayout v-if="selection" :backgroundColor="theme.colors.surfaceSage" :borderRadius="theme.geometry.radiusSm" padding="6" marginTop="4">
+    <GridLayout v-if="selection" :backgroundColor="theme.colors.surfaceSage" :borderRadius="theme.geometry.radiusSm" cornerShape="squircle" padding="6" marginTop="4">
       <slot name="tooltip" :selection="selection" :index="active!">
         <SNativeMotionText :value="[selection.label, ...selection.items.map(item => item.label + ' ' + value(item))].join(' · ')" announce />
       </slot>

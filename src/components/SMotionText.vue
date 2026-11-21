@@ -15,6 +15,7 @@ const versions: number[] = []
 let previous: string[] = []
 let sequence = 0
 const digit = /^\p{Decimal_Number}$/u
+const sign = /^[+\-\u2212]$/u
 const joiningLetter = /^[\p{Script=Arabic}\p{Script=Syriac}\p{Script=Mandaic}]/u
 
 function readCharacters(value: string) {
@@ -34,7 +35,11 @@ function readCharacters(value: string) {
 
 const characters = computed(() => readCharacters(props.value))
 const placeGroups = computed(() => {
-  const groups: { index: number; numeric: boolean; places: { character: string; key: number; motion: 'roll' | 'reveal' }[] }[] = []
+  const groups: {
+    index: number
+    numeric: boolean
+    places: { character: string; key: number; motion: 'roll' | 'reveal'; sign: boolean }[]
+  }[] = []
   for (const [index, character] of characters.value.entries()) {
     const numeric = digit.test(character)
     // Keep a run of digits in reading order when the surrounding text is right-to-left.
@@ -46,6 +51,8 @@ const placeGroups = computed(() => {
       character,
       key: versions[index] ?? 0,
       motion: props.motion === 'roll' && numeric ? 'roll' : 'reveal',
+      sign: props.motion === 'roll' && sign.test(character)
+        && digit.test(characters.value[index - 1] ?? '') !== digit.test(characters.value[index + 1] ?? ''),
     })
   }
   return groups
@@ -65,10 +72,11 @@ watch(characters, next => {
     <span class="sy-motion-text__visual" aria-hidden="true">
       <span v-for="group in placeGroups" :key="group.index" class="sy-motion-text__group" :dir="group.numeric ? 'ltr' : undefined">
         <span
-          v-for="({ character, key, motion: animation }, index) in group.places"
+          v-for="({ character, key, motion: animation, sign: numberSign }, index) in group.places"
           :key="index"
           class="sy-motion-text__place"
           :data-motion="animation"
+          :data-number-sign="numberSign || undefined"
         >
           <Transition name="sy-character" :appear="appear">
             <span :key="key" class="sy-motion-text__glyph">{{ character }}</span>

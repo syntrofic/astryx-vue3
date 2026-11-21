@@ -14,13 +14,14 @@
     min-inline-size: 0;
     margin: 0;
     padding: 10px 12px 12px;
-    border: 1px solid var(--sy-border);
-    border-radius: var(--sy-radius-md);
+    border: 1px solid transparent;
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
+    background: var(--sy-surface);
   }
   .sy-fieldset > legend { padding-inline: 4px; }
   .sy-fieldset > .sy-field__hint { margin-block-end: 6px; }
   .sy-fieldset > .sy-field__error { margin-block-start: 6px; }
-  .sy-choice-group { padding: 0; border: 0; }
+  .sy-choice-group { padding: 0; border: 0; background: transparent; }
   .sy-choice-group > legend { padding: 0; }
   .sy-choice-group .sy-fieldset__body { gap: 2px 14px; }
   .sy-choice-group[data-orientation='horizontal'] > .sy-fieldset__body { display: flex; flex-wrap: wrap; }
@@ -39,9 +40,11 @@
     min-width: 0;
     min-height: 42px;
     padding-inline: 10px;
-    border: 1px solid var(--sy-border-strong);
-    border-radius: var(--sy-radius-md);
-    background: var(--sy-surface);
+    border: 1px solid transparent;
+    border-radius: var(--sy-radius-pill);
+    background: var(--sy-control);
+    transition: background-color var(--sy-duration) var(--sy-ease-settle),
+      border-color var(--sy-duration) var(--sy-ease-settle);
   }
   .sy-input-group:focus-within { outline: 2px solid var(--sy-focus); outline-offset: 2px; }
   .sy-focus-group[data-active] .sy-input-group:has([data-sy-focus-target]:focus) { outline: none; }
@@ -84,7 +87,7 @@
 
   .sy-surface {
     box-sizing: border-box;
-    border-radius: var(--sy-radius-lg);
+    border-radius: var(--sy-radius-lg) / calc(var(--sy-radius-lg) * .78);
     background: var(--sy-surface-color, var(--sy-surface));
   }
   .sy-surface[data-tone='muted'] { --sy-surface-color: var(--sy-surface-muted); }
@@ -113,7 +116,7 @@
     justify-content: space-between;
     gap: 8px 16px;
     padding: 12px 14px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     font-size: .875rem;
     line-height: 1.45;
   }
@@ -127,7 +130,7 @@
     align-items: center;
     gap: 4px;
     padding: 3px 8px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     font-size: .8125rem;
     font-weight: 570;
   }
@@ -193,7 +196,7 @@
     overflow: hidden;
     inline-size: var(--sy-skeleton-width, auto);
     min-block-size: var(--sy-skeleton-height, 1em);
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
   }
   .sy-skeleton[data-shape='circle'] { border-radius: 50%; aspect-ratio: 1; }
   .sy-skeleton[data-shape='line'] { border-radius: 999px; }
@@ -231,7 +234,7 @@
     overflow: auto;
     padding: 3px;
     box-sizing: border-box;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface-muted);
   }
   .sy-tabs__list[data-orientation='vertical'] { flex-direction: column; }
@@ -239,7 +242,7 @@
     min-height: 34px;
     padding: 0 12px;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: var(--sy-text-muted);
     font: 600 .875rem var(--sy-font);
@@ -258,7 +261,7 @@
     width: var(--reka-tabs-indicator-size);
     height: var(--reka-tabs-indicator-thickness);
     translate: var(--reka-tabs-indicator-position) 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-accent-soft);
     transition: translate var(--sy-motion-replace) var(--sy-ease-settle), width var(--sy-motion-replace) var(--sy-ease-settle), height var(--sy-motion-replace) var(--sy-ease-settle);
     pointer-events: none;
@@ -284,7 +287,7 @@
     width: max-content;
     max-width: min(16rem, var(--reka-tooltip-content-available-width));
     padding: 6px 9px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-text);
     color: var(--sy-canvas);
     font-size: .75rem;

@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
     <GridLayout
       ref="card"
       :columns="options.render ? '*' : rtl ? 'auto,auto,*' : '*,auto,auto'"
-      :borderRadius="theme.geometry.radiusMd"
+      :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
       :backgroundColor="fill"
       :opacity="0"
       :padding="theme.geometry.space2"

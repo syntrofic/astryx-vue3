@@ -69,7 +69,7 @@
     box-sizing: border-box;
     min-block-size: 32px;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     padding: 4px 9px;
     color: var(--sy-accent-text);
     background: var(--sy-accent-soft);
@@ -87,7 +87,7 @@
     min-inline-size: min(145px, var(--reka-popover-content-available-width, 145px));
     max-inline-size: min(var(--reka-popover-content-available-width, 320px), calc(100vw - 22px), 21rem);
     max-block-size: min(var(--reka-popover-content-available-height, 420px), 70dvh);
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     padding: 8px;
     background: var(--sy-surface-muted);
     color: var(--sy-text);
@@ -154,7 +154,7 @@
     display: grid;
     gap: 4px;
     padding: var(--sy-kanban-padding);
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-kanban-column, var(--sy-surface-muted));
     min-inline-size: 0;
   }
@@ -168,12 +168,12 @@
     position: relative;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
   }
   .sy-kanban__card {
     position: relative;
     min-inline-size: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     color: var(--sy-text);
     background: var(--sy-canvas);
     transition: background-color var(--sy-duration) var(--sy-ease-settle), opacity var(--sy-duration) var(--sy-ease-settle);
@@ -190,7 +190,7 @@
     inset-block-end: 4px;
     min-block-size: 24px;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     padding: 2px 5px;
     background: var(--sy-canvas);
     color: var(--sy-text-muted);
@@ -218,7 +218,7 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     color: var(--sy-text-muted);
     font-size: .8em;
   }

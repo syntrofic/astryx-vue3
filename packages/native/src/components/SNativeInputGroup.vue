@@ -19,7 +19,7 @@ const border = computed(() => {
   const colors = theme.value.colors
   if (props.invalid) return colors.danger
   if (focused.value && !focusGroup) return colors.focus
-  return props.variant === 'filled' ? 'transparent' : colors.borderStrong
+  return props.variant === 'outline' ? colors.borderStrong : 'transparent'
 })
 provide(nativeInputGroup, {
   anchor: () => root.value?.nativeView,
@@ -42,9 +42,9 @@ defineExpose({
     :minHeight="44"
     :paddingLeft="theme.geometry.space1"
     :paddingRight="theme.geometry.space1"
-    :backgroundColor="variant === 'filled' ? theme.colors.surfaceMuted : theme.colors.surface"
+    :backgroundColor="variant === 'outline' ? theme.colors.surface : theme.colors.control"
     :borderColor="border"
-    :borderRadius="theme.geometry.radiusMd"
+    :borderRadius="22"
     :borderWidth="1"
     :opacity="disabled ? 0.55 : 1"
   >

@@ -12,12 +12,13 @@ function joiningPattern() {
 export const isNativeJoiningLetter = joiningPattern()
 
 export function nativeGraphemeWidth(text: string, size: number, numeric: boolean) {
-  if (numeric) return Math.ceil(size * .76)
+  if (numeric) return Math.ceil(size * (/^[０-９]$/u.test(text) ? 1.08 : .62))
   const width = Array.from(text).reduce((total, point) => {
     const value = point.codePointAt(0)!
     if (/^[\u0300-\u036f\u200c\u200d\ufe00-\ufe0f]$/.test(point)) return total
     if (value >= 0x2e7f || /[MW@%]/.test(point)) return total + 1.08
-    if (/[ ilI!.,:;']/u.test(point)) return total + .42
+    if (/[.:/\\-]/u.test(point)) return total + .32
+    if (/[ ilI!,;']/u.test(point)) return total + .42
     return total + .76
   }, 0)
   return Math.max(1, Math.ceil(size * width))

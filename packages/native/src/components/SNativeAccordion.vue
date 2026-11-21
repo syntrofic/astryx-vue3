@@ -57,7 +57,7 @@ function toggle(item: NativeAccordionItem) {
       v-for="(item, index) in items"
       :key="item.id"
       :backgroundColor="variant === 'surface' ? theme.colors.surfaceMuted : 'transparent'"
-      :borderRadius="theme.geometry.radiusMd"
+      :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
       :marginTop="index && variant === 'surface' ? theme.geometry.space1 : 0"
     >
       <SNativePressableFeedback

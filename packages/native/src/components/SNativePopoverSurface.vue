@@ -164,7 +164,7 @@ onBeforeUnmount(() => { if (measureJob !== undefined) clearTimeout(measureJob) }
         :translateY="bounds?.y ?? 0"
         :originX="origin.x"
         :originY="origin.y"
-        :borderRadius="theme.geometry.radiusMd"
+        :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
         :backgroundColor="theme.colors.surface"
         :padding="theme.geometry.space2"
         :opacity="0"

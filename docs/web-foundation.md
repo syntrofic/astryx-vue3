@@ -2,6 +2,14 @@
 
 工作台的「组件验收」提供独立示例。每个示例通过 `?component=W.<id>` 定位，完整 ID 和组件出口见 [实现清单](../catalog/implementation.json)。
 
+## 默认视觉与动效
+
+浅色模式使用白色页面底色。中性表面、灰绿选中状态、灰蓝列表和灰紫设置区用色块分组。轮廓保留给键盘焦点、错误和需要明确边界的控件。按钮和单行输入优先使用胶囊圆角，内容表面用横纵半径不同的弧线。按钮圆角可通过 `--sy-button-radius` 覆盖。圆角分级和流动间距的参考见 [Radix Themes](https://www.radix-ui.com/themes/docs/theme/radius) 和 [Open Props](https://github.com/argyleink/open-props)。
+
+英文优先使用 Arial，再回退到包内的 Arimo。中文优先使用微软雅黑，再回退到包内的思源黑体 SC。加载按钮保留外框尺寸，文字让位与指示器出入场用非线性过渡。数值逐位更新，日期和时间的分隔符贴近相邻数字。窄屏下，内容列按空间自动换行。响应系统减少动态效果设置。
+
+## 接入方式
+
 | 用途 | 组件 | 接入方式 |
 | --- | --- | --- |
 | 操作 | SButton、SButtonGroup、SCloseButton | 按钮使用原生 `type` 和 `disabled`。按钮组提供 `size`、`variant` 和 `disabled` 的默认值。加载时焦点保留在按钮上，事件会被拦截直到加载结束。 |

@@ -60,7 +60,7 @@ watch(fill, value => {
 <template>
   <GridLayout ref="surface" :columns="`${textSize + 3},auto`" :minHeight="height" paddingLeft="8" paddingRight="9"
     :horizontalAlignment="direction === 'rtl' ? 'right' : 'left'"
-    :borderRadius="theme.geometry.radiusSm" :backgroundColor="initialFill"
+    :borderRadius="theme.geometry.radiusSm" cornerShape="squircle" :backgroundColor="initialFill"
     :borderColor="saturated" :borderWidth="variant === 'outline' ? 1 : 0"
     :accessible="true" :accessibilityRole="AccessibilityRole.StaticText" :accessibilityLabel="label" :accessibilityValue="valueText"
     :accessibilityLiveRegion="announce ? AccessibilityLiveRegion.Polite : AccessibilityLiveRegion.None">

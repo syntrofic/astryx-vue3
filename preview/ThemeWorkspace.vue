@@ -84,7 +84,7 @@ const previewStyle = computed(() => brandThemeStyle(current.value, mode.value))
 const suggestions = computed(() => brandThemeSuggestions(imports.value, mode.value))
 const shortColors = ['canvas', 'surface', 'text', 'accent', 'accent-on', 'border', 'focus', 'danger'] as const
 const baseColors: Record<BrandMode, string[]> = {
-  light: ['#f9f7f2', '#f6f2eb', '#2b302b', '#425849', '#fffdf9', '#dcd9d0', '#546a61', '#794f50'],
+  light: ['#ffffff', '#f6f5f3', '#2b302b', '#425849', '#fffdf9', '#dcd9d0', '#546a61', '#794f50'],
   dark: ['#1d1e1b', '#2a2825', '#f2ede6', '#a8bda9', '#1c2e22', '#494b42', '#bccfc5', '#deb0a8'],
 }
 function colors(key: BrandColor, index: number) { return current.value.modes[mode.value][key] ?? baseColors[mode.value][index] ?? '#888888' }
@@ -265,5 +265,5 @@ function download(file: keyof ReturnType<typeof exportBrandTheme>) {
 .theme-workspace label { display: flex; align-items: center; gap: .5rem; }
 .theme-workspace input[type='number'] { width: 5.5rem; }
 .theme-workspace input[type='color'] { width: 2.5rem; }
-.theme-workspace [data-sy-brand] { background: var(--sy-canvas); color: var(--sy-text); border-radius: var(--sy-radius-md); font-size: var(--sy-font-size); box-shadow: var(--sy-shadow); }
+.theme-workspace [data-sy-brand] { background: var(--sy-canvas); color: var(--sy-text); border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78); font: var(--sy-font-size)/1.5 var(--sy-font); box-shadow: var(--sy-shadow); }
 </style>

@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
         rows="auto,auto,auto"
         :maxWidth="bodyWidth"
         :padding="padding"
-        :borderRadius="theme.geometry.radiusLg"
+        :borderRadius="theme.geometry.radiusLg" cornerShape="squircle"
         :backgroundColor="theme.colors.surface"
         :opacity="0"
         :scaleX="1.035"

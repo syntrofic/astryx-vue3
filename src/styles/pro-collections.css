@@ -39,7 +39,7 @@
     min-inline-size: 0;
     inline-size: 100%;
     min-height: 24px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     border: 0;
     outline: 2px solid var(--sy-focus);
     outline-offset: -2px;
@@ -55,7 +55,7 @@
     inline-size: 20px;
     flex: none;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: var(--sy-text-muted);
     padding: 0;
@@ -120,7 +120,7 @@
     align-items: center;
     gap: 3px;
     padding-inline: 4px 7px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: var(--sy-text);
     cursor: default;
@@ -183,7 +183,7 @@
     min-inline-size: 35px;
     min-block-size: 35px;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     padding: 6px;
     background: var(--sy-surface-muted);
     color: var(--sy-text);
@@ -212,7 +212,7 @@
     inline-size: min(238px, calc(100vw - 22px), var(--reka-popover-content-available-width, 238px));
     background: var(--sy-surface);
     color: var(--sy-text);
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     padding: 6px;
     transform-origin: var(--reka-popover-content-transform-origin, center);
   }
@@ -229,7 +229,7 @@
     align-items: center;
     box-sizing: border-box;
     min-height: 32px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     padding: 4px 6px;
     padding-inline-start: calc(6px + min(var(--sy-toc-level), 5) * 9px);
     color: var(--sy-text);

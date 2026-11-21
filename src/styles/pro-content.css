@@ -26,10 +26,10 @@
   .sy-prose blockquote > :last-child { margin-block-end: 0; }
   .sy-prose :not(pre) > code { border-radius: 5px; padding: 1px 4px; background: var(--sy-surface-muted); font-size: .96em; }
   .sy-prose hr { border: 0; border-block-start: 1px solid var(--sy-border); margin: .75em 0; }
-  .sy-prose img { max-inline-size: 100%; block-size: auto; border-radius: var(--sy-radius-sm); }
+  .sy-prose img { max-inline-size: 100%; block-size: auto; border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78); }
   .sy-markdown__task { list-style: none; }
   .sy-markdown__task > input { margin-inline: -1.25em .45em; accent-color: var(--sy-accent); }
-  .sy-markdown__table { overflow-x: auto; margin: 0 0 .65em; border-radius: var(--sy-radius-sm); }
+  .sy-markdown__table { overflow-x: auto; margin: 0 0 .65em; border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78); }
   .sy-markdown__table table { inline-size: 100%; border-collapse: collapse; background: var(--sy-canvas); }
   .sy-markdown__table :is(th, td) { padding: 6px 9px; border-block-end: 1px solid var(--sy-border); text-align: start; }
   .sy-markdown__table th { background: var(--sy-surface-muted); font-weight: 650; }
@@ -46,7 +46,7 @@
     max-inline-size: 100%;
     margin: 0 0 .65em;
     overflow: hidden;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-canvas);
     color: var(--sy-text);
     font: .8125rem/var(--sy-code-line) ui-monospace, 'SFMono-Regular', monospace;
@@ -91,7 +91,7 @@
   .sy-code-block :is(.hljs-title, .hljs-type, .hljs-property, .hljs-variable, .hljs-function) { color: var(--sy-token-title); }
 
   .sy-rich-text { display: grid; gap: 5px; min-inline-size: 0; color: var(--sy-text); font: .875rem/1.45 var(--sy-font); }
-  .sy-rich-text__shell { border-radius: var(--sy-radius-md); background: var(--sy-canvas); }
+  .sy-rich-text__shell { border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78); background: var(--sy-canvas); }
   .sy-rich-text[data-variant='secondary'] .sy-rich-text__shell { background: var(--sy-surface-muted); }
   .sy-rich-text[data-disabled] .sy-rich-text__shell { opacity: .63; }
   .sy-rich-text__toolbar {
@@ -126,7 +126,7 @@
     min-block-size: 112px;
     margin: 0;
     padding: 10px 12px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     outline: none;
     white-space: pre-wrap;
   }
@@ -140,7 +140,7 @@
     pointer-events: none;
     content: attr(data-placeholder);
   }
-  .sy-rich-text__editable pre { overflow-x: auto; padding: 5px 7px; border-radius: var(--sy-radius-sm); background: var(--sy-surface-muted); }
+  .sy-rich-text__editable pre { overflow-x: auto; padding: 5px 7px; border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78); background: var(--sy-surface-muted); }
   .sy-rich-text__placeholder { color: var(--sy-text-muted); }
   .sy-rich-text__footer { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; padding: 4px 10px 6px; color: var(--sy-text-muted); font-size: .75rem; }
   .sy-rich-text__footer[data-over-limit] { color: var(--sy-danger); }
@@ -151,13 +151,13 @@
   .sy-rich-text__float-body, .sy-rich-text__suggestions {
     box-sizing: border-box;
     padding: 4px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface-muted);
     color: var(--sy-text);
   }
   .sy-rich-text__float-body { display: flex; gap: 2px; animation: sy-rich-float-in var(--sy-motion-enter) var(--sy-ease-settle); }
   .sy-rich-text__suggestions { max-block-size: 200px; max-inline-size: 230px; overflow: auto; font: .8125rem/1.4 var(--sy-font); }
-  .sy-rich-text__suggestions [role='option'], .sy-rich-text__no-suggestions { padding: 5px 8px; border-radius: var(--sy-radius-sm); }
+  .sy-rich-text__suggestions [role='option'], .sy-rich-text__no-suggestions { padding: 5px 8px; border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78); }
   .sy-rich-text__suggestions [role='option'] { cursor: pointer; transition: background-color var(--sy-duration) var(--sy-ease-settle); }
   .sy-rich-text__suggestions [role='option'][aria-selected='true'] { background: var(--sy-accent-soft); color: var(--sy-accent-text); }
   .sy-rich-text__suggestions [role='option']:hover { background: var(--sy-surface-sage); }

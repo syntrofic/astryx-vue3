@@ -14,7 +14,7 @@ const emit = defineEmits<{ focus: []; blur: [] }>()
 const input = useTemplateRef<{ nativeView: TextView }>('input')
 const { appearance, disabled: inactive, readonly: readOnly, edit, updateFocus, focus, dismissKeyboard } = useNativeEditable(
   props, () => input.value?.nativeView, () => value.value, text => { value.value = text },
-  active => active ? emit('focus') : emit('blur'),
+  active => active ? emit('focus') : emit('blur'), true,
 )
 
 const minRows = computed(() => Number.isFinite(props.rows) ? Math.max(1, Math.floor(props.rows)) : 3)

@@ -117,7 +117,7 @@ defineExpose({ focus: () => trigger.value?.focus(), show: () => menu.value?.show
       @error="emit('error', $event)"
     >
       <template #trigger="{ open: show, visible, navigate }">
-        <GridLayout :columns="clearable ? rtl ? 'auto,*' : '*,auto' : '*'" direction="ltr" :backgroundColor="theme.colors.surfaceMuted" :borderRadius="theme.geometry.radiusMd">
+        <GridLayout :columns="clearable ? rtl ? 'auto,*' : '*,auto' : '*'" direction="ltr" :backgroundColor="theme.colors.surfaceMuted" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle">
           <SNativePressableFeedback
             ref="trigger"
             :col="clearable && rtl ? 1 : 0"

@@ -2,7 +2,7 @@
 import type { GridLayout } from '@nativescript/core'
 import { computed, nextTick, ref, useTemplateRef, watch } from 'nativescript-vue'
 import type { NativeButtonOptions } from '../button'
-import { useNativeUI } from '../context'
+import { nativeTextFont, useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
 import SNativeSpinner from './SNativeSpinner.vue'
@@ -69,6 +69,7 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
     :fill="palette.fill"
     :pressFill="palette.press"
     :minHeight="sizeStyle.height"
+    :radius="sizeStyle.height / 2"
     :horizontalAlignment="fullWidth ? 'stretch' : direction === 'rtl' ? 'right' : 'left'"
     @tap="emit('tap')"
     @accessibility-focus-change="emit('accessibility-focus-change', $event)"
@@ -82,7 +83,7 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
         <ContentView v-if="$slots.label" col="1">
           <slot name="label" :label="label" :color="palette.ink" :size="sizeStyle.text" />
         </ContentView>
-        <Label v-else col="1" :text="label" :fontFamily="fontFamily" :iosAccessibilityAdjustsFontSize="true"
+        <Label v-else col="1" :text="label" :fontFamily="nativeTextFont(label, fontFamily)" :iosAccessibilityAdjustsFontSize="true"
           :fontSize="sizeStyle.text" fontWeight="600" :color="palette.ink" :textWrap="true" textAlignment="center" verticalAlignment="middle" />
         <ContentView v-if="$slots.end" :col="direction === 'rtl' ? 0 : 2" margin="0 4">
           <slot name="end" :color="palette.ink" />

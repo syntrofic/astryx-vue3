@@ -36,7 +36,7 @@
     max-inline-size: 100%;
     background: var(--sy-surface-muted);
     color: var(--sy-text);
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     border: 0;
     text-decoration: none;
     font: 540 .77rem/1.35 var(--sy-font);

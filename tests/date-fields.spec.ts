@@ -100,6 +100,17 @@ test('edits and submits individual date and time segments', async ({ page }) => 
   expect(await field.boundingBox()).toEqual(dimensions)
   await page.getByRole('button', { name: '保存时间' }).click()
   await expect(page.locator('.review__result .sy-visually-hidden')).toHaveText('09:35:00')
+  const timeSpacing = await field.evaluate(group => {
+    const segments = [...group.querySelectorAll<HTMLElement>('.sy-date-segment')]
+      .map(segment => ({ part: segment.dataset.syPart, text: segment.textContent, bounds: segment.getBoundingClientRect() }))
+      .filter(segment => segment.bounds.width > 0)
+    return {
+      separators: segments.filter(segment => segment.part === 'literal').map(segment => segment.text),
+      gap: Math.max(0, ...segments.slice(1).map((segment, index) => segment.bounds.left - segments[index].bounds.right)),
+    }
+  })
+  expect(timeSpacing.separators).toEqual([':', ':'])
+  expect(timeSpacing.gap).toBeLessThanOrEqual(1)
 })
 
 test('picks single dates and complete date ranges within the narrow viewport', async ({ page }) => {

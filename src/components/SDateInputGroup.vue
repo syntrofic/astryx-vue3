@@ -39,7 +39,7 @@ function segmentName(part: DateInputSegment['part']) {
       class="sy-date-segment"
       :data-sy-part="segment.part"
     >
-      <template v-if="segment.part === 'literal'">{{ segment.value }}</template>
+      <template v-if="segment.part === 'literal'">{{ segment.value.replace(/^\s*([/:.\uFF0F\uFF1A])\s*$/u, '$1') }}</template>
       <SMotionText v-else :value="segment.value" aria-hidden="true" motion="roll" />
     </component>
     <span v-if="$slots.end" class="sy-date-segments__affix"><slot name="end" /></span>

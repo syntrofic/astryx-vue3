@@ -155,7 +155,7 @@ watch(marker, () => { prior = ''; present = false; void nextTick(indicator) })
     <component :is="scrollable ? 'ScrollView' : 'ContentView'" ref="scroll" direction="ltr"
       v-bind="scrollable ? { orientation: 'horizontal', scrollBarIndicatorVisible: false } : {}" :accessibilityLabel="label" @layoutChanged="layout">
       <GridLayout ref="rail" :height="tall" :backgroundColor="line || morph ? 'transparent' : theme.colors.surfaceMuted"
-        :borderRadius="theme.geometry.radiusMd" @layoutChanged="layout">
+        :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" @layoutChanged="layout">
         <AbsoluteLayout :isUserInteractionEnabled="false" :accessibilityHidden="true">
           <ContentView ref="marker" :width="0" :height="0" :opacity="0" :borderRadius="line ? 3 : theme.geometry.radiusMd"
             :backgroundColor="line ? theme.colors.accent : theme.colors.accentSoft" />

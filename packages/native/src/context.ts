@@ -90,3 +90,11 @@ const fallback: NativeUI = {
 export function useNativeUI() {
   return inject(nativeUI, fallback)
 }
+
+export function nativeTextFont(text: string, override?: string) {
+  if (override) return override
+  // The Android runtime can be built without ICU script-property support.
+  const chinese = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\u{20000}-\u{323af}]/u.test(text)
+  if (isAndroid) return chinese ? 'NotoSansSC, sans-serif' : 'Arimo, sans-serif'
+  return chinese ? 'Noto Sans SC, Arial, sans-serif' : 'Arial, Arimo, sans-serif'
+}

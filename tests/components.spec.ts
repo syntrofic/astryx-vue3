@@ -4,7 +4,7 @@ import { reviewHref, reviewItems } from '../preview/review-catalog'
 test('opens each component example from its own responsive review URL', async ({ page }) => {
   test.setTimeout(Math.max(40_000, reviewItems.length * 1_000))
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
+  page.on('pageerror', error => errors.push(`${new URL(page.url()).search}: ${error.message}`))
   await page.setViewportSize({ width: 320, height: 680 })
   const contentReady: Record<string, string> = {
     'WP.rich-text-editor': '.sy-rich-text__editable[contenteditable="true"]',

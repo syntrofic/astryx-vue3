@@ -95,7 +95,7 @@
   .sy-type[data-variant='prose'] :where(pre) {
     padding: .7em;
     overflow: auto;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-surface-muted);
   }
 

@@ -125,7 +125,7 @@ defineExpose({ goTo: change, next, previous, complete: mark })
         :paddingInline="0" fill="transparent" pressFill="transparent" :navigate="keyboard" @tap="change(item.id)">
         <GridLayout :columns="vertical ? (rtl ? '*,36' : '36,*') : '*'" :rows="vertical ? '*' : '32,*'" :minHeight="vertical ? 49 : 50">
           <GridLayout :col="vertical && rtl ? 1 : 0" horizontalAlignment="center"
-            verticalAlignment="top" width="29" height="29" :borderRadius="theme.geometry.radiusSm"
+            verticalAlignment="top" width="29" height="29" :borderRadius="theme.geometry.radiusSm" cornerShape="squircle"
             :backgroundColor="current === index ? theme.colors.accentSoft : done.has(item.id) ? theme.colors.surfaceSage : theme.colors.surfaceMuted">
             <slot name="indicator" :item="item" :index="index" :status="status(item, index)">
               <SNativeMotionText :value="String(index + 1)" :size="13" :color="current === index ? theme.colors.accentText : theme.colors.text"

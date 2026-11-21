@@ -128,7 +128,7 @@ function shown(id: NativeCollectionKey) {
     >
       <GridLayout
         ref="rail"
-        :borderRadius="theme.geometry.radiusMd"
+        :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
         :backgroundColor="line ? 'transparent' : theme.colors.surfaceMuted"
         @layoutChanged="measure"
       >

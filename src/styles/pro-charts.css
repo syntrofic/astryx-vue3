@@ -29,7 +29,7 @@
     isolation: isolate;
     display: block;
     min-inline-size: 0;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: color-mix(in srgb, var(--sy-canvas), var(--sy-surface-muted) 34%);
     touch-action: pan-y pinch-zoom;
   }
@@ -119,7 +119,7 @@
     box-sizing: border-box;
     min-inline-size: 0;
     padding: 7px 9px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface-muted);
     font-size: .76rem;
     line-height: 1.36;

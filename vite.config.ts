@@ -28,6 +28,25 @@ const libraryEntries = {
 export default defineConfig(({ mode }) => ({
   plugins: [vue()],
   base: './',
+  experimental: mode === 'library' ? {
+    renderBuiltUrl(filename, { hostType }) {
+      // Library CSS and its font files are emitted in the same directory.
+      if (hostType === 'css' && filename.endsWith('.woff2')) return `./${filename}`
+    },
+  } : undefined,
+  css: {
+    postcss: {
+      plugins: [{
+        postcssPlugin: 'syntrofic-font-assets',
+        Once(root) {
+          root.walkDecls('src', declaration => {
+            if (!declaration.source?.input.file?.includes('@fontsource-variable')) return
+            declaration.value = declaration.value.replace(/\.woff2(?=[)'"])/g, '.woff2?no-inline')
+          })
+        },
+      }],
+    },
+  },
   optimizeDeps: {
     include: [
       '@tiptap/core', '@tiptap/pm/state', '@tiptap/vue-3', '@tiptap/vue-3/menus',

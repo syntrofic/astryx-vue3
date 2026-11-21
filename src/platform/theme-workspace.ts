@@ -30,16 +30,17 @@ export type BrandChange =
 export interface BrandPatch { revision: number; changes: readonly BrandChange[] }
 
 const palette: Record<BrandPreset, [string, string, string, string]> = {
-  morandi: ['#425849', '#a8bda9', '#f9f7f2', '#1d1e1b'],
+  morandi: ['#425849', '#a8bda9', '#ffffff', '#1d1e1f'],
   slate: ['#3f5861', '#adbec9', '#f2f3ef', '#1e2529'],
   mist: ['#51647c', '#b4c6e0', '#f1f3f7', '#20252d'],
   clay: ['#744f45', '#d5aaa0', '#fbf2eb', '#28201e'],
 }
+const defaultFont = 'Arial, Arimo Variable, Microsoft YaHei, Noto Sans SC Variable, Noto Sans CJK SC, sans-serif'
 const presetSettings: Record<BrandPreset, Pick<BrandTheme, 'font' | 'radius' | 'spacing' | 'borderWidth' | 'shadow'>> = {
-  morandi: { font: 'system-ui', radius: 13, spacing: 4, borderWidth: 1, shadow: 'none' },
-  slate: { font: 'system-ui', radius: 6, spacing: 4, borderWidth: 2, shadow: 'none' },
-  mist: { font: 'system-ui', radius: 19, spacing: 5, borderWidth: 1, shadow: 'soft' },
-  clay: { font: 'Georgia, serif', radius: 16, spacing: 5, borderWidth: 1, shadow: 'none' },
+  morandi: { font: defaultFont, radius: 18, spacing: 4, borderWidth: 0, shadow: 'none' },
+  slate: { font: defaultFont, radius: 13, spacing: 4, borderWidth: 0, shadow: 'none' },
+  mist: { font: defaultFont, radius: 21, spacing: 5, borderWidth: 0, shadow: 'none' },
+  clay: { font: defaultFont, radius: 16, spacing: 5, borderWidth: 0, shadow: 'none' },
 }
 const selectors: Record<BrandPart, string> = {
   'button-primary': ".sy-button[data-variant='primary']", card: '.sy-card', field: '.sy-field', dialog: '.sy-dialog',
@@ -137,7 +138,7 @@ export function exportBrandTheme(theme: BrandTheme) {
     return `${selector} ${selectors[key]} { ${value.radius !== undefined ? 'border-radius:' + value.radius + 'px;' : ''}${value.background ? 'background:' + value.background + ';' : ''}${value.foreground ? 'color:' + value.foreground + ';' : ''} }`
   }).join('\n')
   const native = Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, {
-    appearance: mode, fontFamily: theme.font,
+    appearance: mode, fontFamily: theme.font === defaultFont ? undefined : theme.font,
     colors: Object.fromEntries(Object.entries(theme.modes[mode]).map(([key, value]) => [key.replace(/-([a-z])/g, (_, point: string) => point.toUpperCase()), value])),
     geometry: { radiusSm: Math.round(theme.radius * .62), radiusMd: theme.radius, radiusLg: Math.round(theme.radius * 1.77),
       ...Object.fromEntries(Array.from({ length: 6 }, (_, index) => [`space${index + 1}`, (index + 1) * theme.spacing])) },

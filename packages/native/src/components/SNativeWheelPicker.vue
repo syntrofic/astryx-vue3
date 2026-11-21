@@ -269,7 +269,7 @@ function visual(index: number) {
     <GridLayout v-if="!group && showIndicator" :height="metrics.row" verticalAlignment="middle"
       :isUserInteractionEnabled="false" :accessibilityHidden="true">
       <slot name="indicator" :height="metrics.row">
-        <ContentView :backgroundColor="indicatorColor ?? theme.colors.accentSoft" :borderRadius="theme.geometry.radiusMd" />
+        <ContentView :backgroundColor="indicatorColor ?? theme.colors.accentSoft" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" />
       </slot>
     </GridLayout>
     <ScrollView ref="scroll" :height="metrics.viewport" :isScrollEnabled="!disabled" :direction="direction"
