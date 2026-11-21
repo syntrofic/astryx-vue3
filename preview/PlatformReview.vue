@@ -2,8 +2,11 @@
 import { computed, ref } from 'vue'
 import parity from '../catalog/parity.json'
 import implementation from '../catalog/implementation.json'
-import { SButton, SCode, SImage, SInput, SMotionText, SSnippet, SSpacer, SUser, SWorkspaceTemplate, type WorkspaceTemplateKind } from '../src'
+import { SButton, SCode, SImage, SInput, SMotionText, SAgentPanel, SSnippet, SSpacer, SUser, SWorkspaceTemplate, type WorkspaceTemplateKind } from '../src'
 import ThemeWorkspace from './ThemeWorkspace.vue'
+import BuilderReview from './BuilderReview.vue'
+import WorkspaceOpsReview from './WorkspaceOpsReview.vue'
+import { reviewAgentNode } from './agent-review'
 import deliveryArea from './assets/delivery-area.png'
 
 const props = defineProps<{ selected: string }>()
@@ -20,6 +23,7 @@ const commands = {
   'DX-03': ['syntrofic init vue --out ./demo', 'syntrofic init --native --out ./native-demo', 'syntrofic doctor --out ./demo', 'syntrofic docs export --out ./docs'],
   'DX-04': ['syntrofic docs export --out ./docs', 'node scripts/platform/mcp.mjs', 'node scripts/platform/docs-server.mjs'],
 }
+const agentSample = { version: 1, nodes: [reviewAgentNode('kpi-grid')] }
 const commandList = computed(() => active.value ? commands[active.value.id as keyof typeof commands] ?? [] : [])
 </script>
 <template>
@@ -29,6 +33,11 @@ const commandList = computed(() => active.value ? commands[active.value.id as ke
       <article v-if="active" :data-platform-review="active.id">
         <h1>{{ active.number }} {{ active.name }}</h1>
         <ThemeWorkspace v-if="themeKinds.has(active.id)" />
+        <BuilderReview v-else-if="active.id === 'B-01' || active.id === 'B-02'" />
+        <WorkspaceOpsReview v-else-if="active.id === 'B-03' || active.id === 'B-04' || active.id === 'A-04'"
+          :mode="active.id === 'B-03' ? 'exports' : active.id === 'B-04' ? 'usage' : 'approval'" />
+        <SAgentPanel v-else-if="active.id === 'A-01' || active.id === 'A-05'" :document="agentSample"
+          label="交付助手" welcome="核对本周材料。" placement="sidebar" :open="true" />
         <section v-else-if="active.id === 'DX-01' || active.id === 'DX-04'" class="sy-agent-card">
           <SInput label="查组件" v-model="query" />
           <ul><li v-for="entry in matches" :key="entry.id">
