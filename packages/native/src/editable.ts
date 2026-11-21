@@ -1,6 +1,6 @@
 import type { EditableTextBase, EventData, View } from '@nativescript/core'
 import { computed, inject, onBeforeUnmount, ref, type InjectionKey } from 'nativescript-vue'
-import { useNativeUI } from './context'
+import { nativeTextFont, useNativeUI } from './context'
 import { nativeFocusGroup } from './focus'
 import type { NativeInputOptions } from './form'
 
@@ -17,6 +17,7 @@ export function useNativeEditable(
   read: () => string,
   write: (value: string) => void,
   announce: (focused: boolean) => void,
+  multiline = false,
 ) {
   const { theme, fontFamily, direction } = useNativeUI()
   const group = inject(nativeInputGroup, undefined)
@@ -27,19 +28,20 @@ export function useNativeEditable(
     const colors = theme.value.colors
     if (props.invalid) return colors.danger
     if (focused.value && !focusGroup) return colors.focus
-    return props.variant === 'filled' ? 'transparent' : colors.borderStrong
+    return props.variant === 'outline' ? colors.borderStrong : 'transparent'
   })
   const appearance = computed(() => ({
     color: theme.value.colors.text,
-    backgroundColor: group ? 'transparent' : props.variant === 'filled' ? theme.value.colors.surfaceMuted : theme.value.colors.surface,
+    backgroundColor: group ? 'transparent' : props.variant === 'outline' ? theme.value.colors.surface : theme.value.colors.control,
     placeholderColor: theme.value.colors.textMuted,
     borderColor: borderColor.value,
     borderWidth: group ? 0 : 1,
-    borderRadius: group ? 0 : theme.value.geometry.radiusMd,
+    borderRadius: group ? 0 : multiline ? theme.value.geometry.radiusMd : 22,
+    cornerShape: multiline ? 'squircle' as const : 'round' as const,
     minHeight: 44,
     padding: group ? theme.value.geometry.space2 : theme.value.geometry.space3,
     opacity: disabled.value && !group ? 0.55 : 1,
-    fontFamily: fontFamily.value,
+    fontFamily: nativeTextFont((read() || props.placeholder) ?? '', fontFamily.value),
     fontSize: 15,
     iosAccessibilityAdjustsFontSize: true,
     direction: direction.value,

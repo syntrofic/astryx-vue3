@@ -17,7 +17,7 @@ const region = computed(() => props.live === 'off' ? AccessibilityLiveRegion.Non
 </script>
 
 <template>
-  <StackLayout :backgroundColor="surface" :padding="theme.geometry.space3" :borderRadius="theme.geometry.radiusMd">
+  <StackLayout :backgroundColor="surface" :padding="theme.geometry.space3" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle">
     <SNativeText
       :text="title"
       :tone="tone === 'info' ? 'default' : tone"

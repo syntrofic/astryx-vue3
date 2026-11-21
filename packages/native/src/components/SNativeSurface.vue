@@ -19,7 +19,7 @@ const corner = computed(() => props.radius ?? theme.value.geometry.radiusMd)
 </script>
 
 <template>
-  <GridLayout :backgroundColor="$slots.background || style === 'glass' ? 'transparent' : fill" :borderRadius="corner">
+  <GridLayout :backgroundColor="$slots.background || style === 'glass' ? 'transparent' : fill" :borderRadius="corner" cornerShape="squircle">
     <SNativeThemeBackground
       v-if="$slots.background || style === 'glass' && tone !== 'plain'"
       :material="style"

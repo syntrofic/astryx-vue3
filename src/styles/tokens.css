@@ -1,16 +1,19 @@
 @layer syntrofic.tokens {
   :where(:root, [data-sy-theme]) {
     color-scheme: light dark;
-    --sy-font: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    --sy-radius-sm: 8px;
-    --sy-radius-md: 13px;
-    --sy-radius-lg: 23px;
+    --sy-font: Arial, 'Arimo Variable', 'Microsoft YaHei', 'Noto Sans SC Variable', 'Noto Sans CJK SC', sans-serif;
+    --sy-radius-sm: 11px;
+    --sy-radius-md: 18px;
+    --sy-radius-lg: 30px;
+    --sy-radius-pill: 999px;
     --sy-space-1: 4px;
     --sy-space-2: 8px;
     --sy-space-3: 12px;
     --sy-space-4: 16px;
     --sy-space-5: 20px;
     --sy-space-6: 24px;
+    --sy-layout-gap: clamp(8px, 2vw, 18px);
+    --sy-inset: clamp(12px, 3vw, 26px);
     --sy-duration: 170ms;
     --sy-motion-enter: 255ms;
     --sy-motion-exit: 185ms;
@@ -18,11 +21,14 @@
     --sy-ease-settle: cubic-bezier(.23, .72, .24, 1);
     --sy-ease-exit: cubic-bezier(.44, .05, .72, .48);
 
-    --sy-canvas: light-dark(#f9f7f2, #1d1e1b);
-    --sy-surface: light-dark(#f6f2eb, #2a2825);
-    --sy-surface-muted: light-dark(#ebe7df, #393732);
-    --sy-surface-sage: light-dark(#e0e6db, #303c33);
-    --sy-surface-blue: light-dark(#e5e9ec, #303840);
+    --sy-canvas: light-dark(#ffffff, #1d1e1f);
+    --sy-surface: light-dark(#f6f5f3, #29292b);
+    --sy-surface-muted: light-dark(#eeefec, #363638);
+    --sy-surface-sage: light-dark(#e9eee8, #303c33);
+    --sy-surface-blue: light-dark(#e9edf4, #303843);
+    --sy-surface-clay: light-dark(#f2e8e5, #463837);
+    --sy-surface-lavender: light-dark(#eeebf3, #383444);
+    --sy-control: light-dark(#eceeeb, #383b38);
     --sy-text: light-dark(#2b302b, #f2ede6);
     --sy-text-muted: light-dark(#565b52, #c5ccc0);
     --sy-border: light-dark(#dcd9d0, #494b42);

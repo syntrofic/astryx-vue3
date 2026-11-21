@@ -17,7 +17,7 @@ const offset = computed(() => isSwitch.value ? (on.value ? 8 : -8) * (direction.
 const fill = computed(() => {
   const colors = theme.value.colors
   if (on.value) return props.invalid ? colors.danger : colors.accent
-  return isSwitch.value ? colors.surfaceMuted : colors.surface
+  return isSwitch.value ? colors.surfaceMuted : colors.control
 })
 const stroke = computed(() => props.invalid ? theme.value.colors.danger : on.value ? theme.value.colors.accent : theme.value.colors.borderStrong)
 const ink = computed(() => props.invalid ? theme.value.colors.dangerOn : theme.value.colors.accentOn)
@@ -45,7 +45,8 @@ watch([fill, offset, on], ([color, x, checked]) => {
     ref="well"
     :width="isSwitch ? 38 : 20"
     :height="isSwitch ? 23 : 20"
-    :borderRadius="kind === 'checkbox' ? 6 : 99"
+    :borderRadius="kind === 'checkbox' ? 8 : isSwitch ? 11.5 : 10"
+    :cornerShape="kind === 'checkbox' ? 'squircle' : 'round'"
     :backgroundColor="initialFill"
     :borderColor="stroke"
     :borderWidth="1"

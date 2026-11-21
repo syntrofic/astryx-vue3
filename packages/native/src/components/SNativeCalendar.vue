@@ -181,7 +181,7 @@ defineExpose({ show, focusDate })
     <GridLayout ref="host" :clipToBounds="true">
       <GridLayout ref="grid" :rows="tracks" columns="*,*,*,*,*,*,*" direction="ltr" @swipe="swipe">
         <GridLayout v-if="marker" ref="mark" :row="marker.offset" :col="marker.column" margin="2"
-          :borderRadius="theme.geometry.radiusMd" :backgroundColor="theme.colors.accentSoft" :isUserInteractionEnabled="false" :accessibilityHidden="true" />
+          :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" :backgroundColor="theme.colors.accentSoft" :isUserInteractionEnabled="false" :accessibilityHidden="true" />
         <SNativeText v-for="(day, index) in weekdays" :key="index" row="0" :col="rtl ? 6 - index : index"
           :text="day" size="caption" textAlignment="center" verticalAlignment="middle" />
         <template v-for="day in days" :key="day.key">

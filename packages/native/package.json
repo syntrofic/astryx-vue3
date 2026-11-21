@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "description": "Syntrofic UI controls for NativeScript-Vue",
   "type": "module",
-  "files": ["dist"],
+  "files": ["dist", "fonts", "nativescript.webpack.js"],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
+    "./package.json": "./package.json",
     "./theme": { "types": "./dist/theme.d.ts", "import": "./dist/theme.js", "default": "./dist/theme.js" },
     "./radio": { "types": "./dist/radio.d.ts", "import": "./dist/radio.js", "default": "./dist/radio.js" },
     "./sub-menu": { "types": "./dist/sub-menu.d.ts", "import": "./dist/sub-menu.js", "default": "./dist/sub-menu.js" },

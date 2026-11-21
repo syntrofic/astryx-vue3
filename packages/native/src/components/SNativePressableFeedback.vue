@@ -114,6 +114,7 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       ref="visual"
       :backgroundColor="$slots.background ? 'transparent' : initialFill"
       :borderRadius="radius ?? theme.geometry.radiusMd"
+      :cornerShape="radius === undefined ? 'squircle' : 'round'"
       :isUserInteractionEnabled="false"
       :accessibilityHidden="true"
     >

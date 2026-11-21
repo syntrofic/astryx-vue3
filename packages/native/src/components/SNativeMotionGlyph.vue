@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Label } from '@nativescript/core'
 import { useTemplateRef, watch } from 'nativescript-vue'
-import { useNativeUI } from '../context'
+import { nativeTextFont, useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
 import { nativeGraphemeWidth } from '../text-platform'
 
@@ -42,7 +42,7 @@ watch(() => props.text, text => {
     <Label
       ref="outgoing"
       :fontSize="size"
-      :fontFamily="numeric ? 'monospace' : fontFamily"
+      :fontFamily="nativeTextFont(text, fontFamily)"
       :iosAccessibilityAdjustsFontSize="true"
       :color="color"
       :opacity="0"
@@ -54,7 +54,7 @@ watch(() => props.text, text => {
       ref="active"
       :text="initial"
       :fontSize="size"
-      :fontFamily="numeric ? 'monospace' : fontFamily"
+      :fontFamily="nativeTextFont(text, fontFamily)"
       :iosAccessibilityAdjustsFontSize="true"
       :color="color"
       verticalAlignment="middle"

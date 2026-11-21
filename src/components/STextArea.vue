@@ -18,6 +18,7 @@ const initialValue = model.value
 const input = useTemplateRef<HTMLTextAreaElement>('input')
 const { id, hintId, errorId, disabled, required, invalid, controlAttrs } = useTextControl(props, 'sy-textarea')
 let observer: ResizeObserver | undefined
+let resizeFrame = 0
 let lastWidth = 0
 
 function fit() {
@@ -40,17 +41,23 @@ watch([model, () => props.rows, () => props.maxRows, () => props.autoGrow], fit,
 onMounted(() => {
   const area = input.value
   if (area && typeof ResizeObserver === 'function') {
+    lastWidth = area.clientWidth
     observer = new ResizeObserver(() => {
-      if (area.clientWidth !== lastWidth) {
+      if (area.clientWidth === lastWidth || resizeFrame) return
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0
         lastWidth = area.clientWidth
         fit()
-      }
+      })
     })
     observer.observe(area)
   }
   fit()
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  cancelAnimationFrame(resizeFrame)
+})
 onFormReset(() => input.value, () => { model.value = initialValue })
 defineExpose({ input, focus: () => input.value?.focus() })
 </script>

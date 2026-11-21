@@ -38,7 +38,7 @@ function change(next?: number) {
 
 <template>
   <GridLayout :columns="`44,${width},44`" :width="88 + width" height="44" direction="ltr" :accessibilityLabel="label"
-    :backgroundColor="theme.colors.surface" :borderRadius="theme.geometry.radiusMd"
+    :backgroundColor="theme.colors.surface" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
     :horizontalAlignment="rtl ? 'right' : 'left'">
     <SNativeNumberRepeat :col="rtl ? 2 : 0" :label="decreaseLabel" symbol="−" :repeat="repeat" :disabled="disabled || smaller === value" @step="change(smaller)" />
     <GridLayout col="1" horizontalAlignment="center" verticalAlignment="middle">

@@ -17,7 +17,7 @@
     min-height: 40px;
     padding: 0 var(--sy-space-4);
     border: 1px solid transparent;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-button-radius, var(--sy-radius-pill));
     box-sizing: border-box;
     color: var(--sy-button-fg);
     background: var(--sy-button-bg);
@@ -129,13 +129,13 @@
   .sy-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
   .sy-card {
-    border: 1px solid var(--sy-border);
-    border-radius: var(--sy-radius-lg);
+    border: 1px solid transparent;
+    border-radius: var(--sy-radius-lg) / calc(var(--sy-radius-lg) * .78);
     background: var(--sy-surface);
   }
 
-  :where(.sy-card__header, .sy-card__body, .sy-card__footer) { padding: var(--sy-space-5); }
-  :where(.sy-card__header, .sy-card__body) + :where(.sy-card__body, .sy-card__footer) { border-top: 1px solid var(--sy-border); }
+  :where(.sy-card__header, .sy-card__body, .sy-card__footer) { padding: var(--sy-inset); }
+  :where(.sy-card__header, .sy-card__body) + :where(.sy-card__body, .sy-card__footer) { padding-block-start: 0; }
 
   .sy-field { display: grid; gap: 6px; min-width: 0; font-size: .875rem; }
   .sy-field__label { font-weight: 650; }
@@ -145,11 +145,13 @@
     min-height: 42px;
     box-sizing: border-box;
     padding: 8px var(--sy-space-3);
-    border: 1px solid var(--sy-border-strong);
-    border-radius: var(--sy-radius-md);
-    background: var(--sy-surface);
+    border: 1px solid transparent;
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
+    background: var(--sy-control);
     color: var(--sy-text);
     font: inherit;
+    transition: background-color var(--sy-duration) var(--sy-ease-settle),
+      border-color var(--sy-duration) var(--sy-ease-settle);
   }
 
   .sy-field__control::placeholder { color: var(--sy-text-muted); opacity: 1; }
@@ -190,7 +192,7 @@
     transition: background-color var(--sy-duration), border-color var(--sy-duration);
   }
 
-  .sy-checkbox__box { width: 18px; height: 18px; border-radius: 5px; background: var(--sy-surface); }
+  .sy-checkbox__box { width: 18px; height: 18px; border-radius: 7px / 5px; background: var(--sy-control); }
   .sy-checkbox__box::after {
     position: absolute;
     inset: 2px auto auto 5px;
@@ -231,8 +233,9 @@
   .sy-choice__input:checked + .sy-switch__track::after { transform: translateX(15px); background: var(--sy-accent-on); }
 
   .sy-dialog {
-    --sy-dialog-width: 280px;
-    --sy-dialog-radius: 16px;
+    --sy-dialog-width: 17.5rem;
+    --sy-dialog-radius: var(--sy-radius-md);
+    --sy-dialog-corners: var(--sy-dialog-radius) / calc(var(--sy-dialog-radius) * .78);
     box-sizing: border-box;
     width: min(var(--sy-dialog-width), calc(100% - 28px));
     max-height: calc(100% - 28px);
@@ -240,8 +243,8 @@
     border: 0;
     background: transparent;
   }
-  .sy-dialog[data-size='md'] { --sy-dialog-width: 420px; --sy-dialog-radius: 20px; }
-  .sy-dialog[data-size='lg'] { --sy-dialog-width: 640px; --sy-dialog-radius: 23px; }
+  .sy-dialog[data-size='md'] { --sy-dialog-width: 27rem; --sy-dialog-radius: calc(var(--sy-radius-md) + 5px); }
+  .sy-dialog[data-size='lg'] { --sy-dialog-width: 40rem; --sy-dialog-radius: var(--sy-radius-lg); }
 
   .sy-dialog::backdrop {
     background: transparent;
@@ -253,9 +256,9 @@
     display: grid;
     gap: var(--sy-space-2);
     padding: 14px 16px;
-    border-radius: var(--sy-dialog-radius);
+    border-radius: var(--sy-dialog-corners);
     background: var(--sy-surface);
-    clip-path: inset(14% 4% round var(--sy-dialog-radius));
+    clip-path: inset(14% 4% round var(--sy-dialog-corners));
     transform: translateY(7px) scale(.965);
     opacity: 0;
     transition:
@@ -264,7 +267,7 @@
       opacity var(--sy-motion-exit) var(--sy-ease-exit);
   }
   .sy-dialog[data-visible] .sy-dialog__panel {
-    clip-path: inset(0 0 round var(--sy-dialog-radius));
+    clip-path: inset(0 0 round var(--sy-dialog-corners));
     transform: translateY(0) scale(1);
     opacity: 1;
     transition:
@@ -273,7 +276,7 @@
       opacity var(--sy-duration) var(--sy-ease-settle);
   }
   .sy-dialog[data-settled] .sy-dialog__panel { clip-path: none; transform: none; }
-  .sy-dialog:where([data-size='md'], [data-size='lg']) .sy-dialog__panel { padding: var(--sy-space-5); }
+  .sy-dialog:where([data-size='md'], [data-size='lg']) .sy-dialog__panel { padding: var(--sy-inset); }
   .sy-dialog__header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
   .sy-dialog__title { flex: 1; margin: 0; font-size: 1.125rem; line-height: 1.25; }
   .sy-dialog__description { flex-basis: 100%; margin: 0; color: var(--sy-text-muted); font-size: .875rem; line-height: 1.45; }
@@ -295,6 +298,7 @@
   .sy-motion-text__group[dir='ltr'] { display: inline-flex; }
   .sy-motion-text__place { position: relative; display: grid; overflow: clip; }
   .sy-motion-text__place[data-motion='roll'] { inline-size: 1ch; font-variant-numeric: tabular-nums; }
+  .sy-motion-text__place[data-number-sign] { min-inline-size: .65em; text-align: center; }
   .sy-motion-text__glyph { grid-area: 1 / 1; }
   .sy-character-enter-active, .sy-character-leave-active {
     transition: transform var(--sy-motion-replace) var(--sy-ease-settle);

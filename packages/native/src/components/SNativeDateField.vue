@@ -12,6 +12,7 @@ import SNativeDatePopup from './SNativeDatePopup.vue'
 import SNativeDescription from './SNativeDescription.vue'
 import SNativeFieldError from './SNativeFieldError.vue'
 import SNativeInput from './SNativeInput.vue'
+import SNativeInputGroup from './SNativeInputGroup.vue'
 import SNativeLabel from './SNativeLabel.vue'
 import SNativeText from './SNativeText.vue'
 
@@ -42,10 +43,7 @@ const order = computed(() => nativeDatePartOrder(props.locale))
 const visualOrder = computed(() => direction.value === 'rtl' ? [...order.value].reverse() : order.value)
 const defaults = { year: 'Year', month: 'Month', day: 'Day' }
 const hints = { year: 'yyyy', month: 'mm', day: 'dd' }
-const columns = computed(() => {
-  const tracks = visualOrder.value.map(part => part === 'year' ? '1.35*' : '*').join(',12,')
-  return tracks + (props.picker ? ',44' : '') + (props.clearable ? ',44' : '')
-})
+const literal = computed(() => /^\s*[.\/:／：-]\s*$/u.test(props.separator) ? props.separator.trim() : props.separator)
 const draft = ref<NativeDateDraft>(nativeDateDraft(date.value))
 const focused = ref<NativeDatePart>()
 const checked = ref(false)
@@ -133,26 +131,35 @@ defineExpose({ check: commit, clear, show, focus: () => fields.get(order.value[0
   <StackLayout>
     <SNativeLabel :text="label" :required="required" :requiredLabel="requiredLabel" marginBottom="4"
       @tap="fields.get(order[0])?.focus()" />
-    <GridLayout :columns="columns" direction="ltr">
-      <template v-for="(part, index) in visualOrder" :key="part">
-        <SNativeText v-if="index" :col="index * 2 - 1" :text="separator" textAlignment="center" verticalAlignment="middle" />
-        <SNativeInput :ref="control => remember(part, control)" :col="index * 2" :model-value="draft[part]"
-          :label="segmentLabels?.[part] ?? defaults[part]" :placeholder="segmentPlaceholders?.[part] ?? hints[part]"
-          :disabled="disabled" :readonly="readonly" :invalid="Boolean(status)" :maxLength="part === 'year' ? 4 : 2"
-          keyboardType="number" :returnKeyType="order.at(-1) === part ? 'done' : 'next'" textAlignment="center"
-          paddingLeft="2" paddingRight="2" @update:model-value="input(part, $event)" @focus="focus(part)" @blur="blur(part)" @submit="submit(part)" />
+    <SNativeInputGroup :disabled="disabled" :readonly="readonly" :invalid="Boolean(status)">
+      <template #default>
+        <GridLayout columns="auto,auto,auto,auto,auto" direction="ltr"
+          :horizontalAlignment="direction === 'rtl' ? 'right' : 'left'" paddingLeft="6" paddingRight="6">
+          <template v-for="(part, index) in visualOrder" :key="part">
+            <SNativeText v-if="index" :col="index * 2 - 1" :text="literal" tone="muted" :wrap="false"
+              textAlignment="center" verticalAlignment="middle" :accessibilityHidden="true" />
+            <SNativeInput :ref="control => remember(part, control)" :col="index * 2" :model-value="draft[part]"
+              :label="segmentLabels?.[part] ?? defaults[part]" :placeholder="segmentPlaceholders?.[part] ?? hints[part]"
+              :disabled="disabled" :readonly="readonly" :invalid="Boolean(status)" :maxLength="part === 'year' ? 4 : 2"
+              keyboardType="number" :returnKeyType="order.at(-1) === part ? 'done' : 'next'" textAlignment="center"
+              :minWidth="part === 'year' ? 37 : 20" paddingLeft="0" paddingRight="0"
+              @update:model-value="input(part, $event)" @focus="focus(part)" @blur="blur(part)" @submit="submit(part)" />
+          </template>
+        </GridLayout>
       </template>
-      <SNativeDatePopup v-if="picker" ref="popup" col="5" v-model:open="opened" :date="allowed ? parsed : date"
-        :options="nativePopupCalendar(props)" :disabled="inactive" :close-on-select="closeOnSelect" :done-label="doneLabel"
-        :overlay="overlay" :detents="detents" anchor-align="end" @select="choose" @opened="emit('opened')" @closed="emit('closed', $event)" @error="emit('popupError', $event)">
-        <template #trigger="{ visible }">
-          <SNativeButton ref="trigger" label="▦" :accessibilityLabel="pickerLabel" :disabled="inactive"
-            :pressed="visible" size="sm" variant="ghost" fullWidth @tap="show" />
-        </template>
-      </SNativeDatePopup>
-      <SNativeButton v-if="clearable" :col="picker ? 6 : 5" label="×" :accessibilityLabel="clearLabel"
-        :disabled="inactive || blank" size="sm" variant="ghost" fullWidth @tap="clear" />
-    </GridLayout>
+      <template #suffix>
+        <SNativeDatePopup v-if="picker" ref="popup" v-model:open="opened" :date="allowed ? parsed : date"
+          :options="nativePopupCalendar(props)" :disabled="inactive" :close-on-select="closeOnSelect" :done-label="doneLabel"
+          :overlay="overlay" :detents="detents" anchor-align="end" @select="choose" @opened="emit('opened')" @closed="emit('closed', $event)" @error="emit('popupError', $event)">
+          <template #trigger="{ visible }">
+            <SNativeButton ref="trigger" label="▦" :accessibilityLabel="pickerLabel" :disabled="inactive"
+              :pressed="visible" size="sm" variant="ghost" minWidth="44" @tap="show" />
+          </template>
+        </SNativeDatePopup>
+        <SNativeButton v-if="clearable" label="×" :accessibilityLabel="clearLabel"
+          :disabled="inactive || blank" size="sm" variant="ghost" minWidth="44" @tap="clear" />
+      </template>
+    </SNativeInputGroup>
     <SNativeDescription v-if="description" :text="description" marginTop="4" />
     <SNativeFieldError :text="status" :minHeight="16" />
   </StackLayout>

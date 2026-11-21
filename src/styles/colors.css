@@ -13,7 +13,7 @@
     position: relative;
     min-inline-size: 0;
     block-size: var(--sy-color-area-height, 134px);
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     touch-action: none;
     cursor: crosshair;
   }
@@ -80,7 +80,7 @@
     overflow: hidden;
     isolation: isolate;
     border: 1px solid color-mix(in srgb, var(--sy-border-strong) 38%, transparent);
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-color-check-base);
   }
   .sy-color-swatch[data-size='xs'] { --sy-swatch-size: 15px; border-radius: 5px; }
@@ -117,7 +117,7 @@
     gap: 7px;
     min-inline-size: 0;
     padding: 3px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     cursor: pointer;
   }
   .sy-color-swatch-picker__item[data-disabled] { opacity: .55; cursor: default; }

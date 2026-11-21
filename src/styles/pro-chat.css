@@ -34,7 +34,7 @@
     --sy-attachment-surface: var(--sy-surface-muted);
     display: grid;
     min-inline-size: 0;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     overflow: clip;
     background: var(--sy-attachment-surface);
     transition: background-color var(--sy-motion-replace) var(--sy-ease-settle);
@@ -85,7 +85,7 @@
     overflow-anchor: none;
     scrollbar-gutter: stable;
     overscroll-behavior-block: contain;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface);
   }
   .sy-chat-conversation__viewport:focus-visible { outline: 2px solid var(--sy-focus); outline-offset: -2px; }
@@ -160,7 +160,7 @@
   .sy-chat-message__body { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
   .sy-chat-message[data-bubble] .sy-chat-message__body {
     padding: 6px 9px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface-blue);
   }
   .sy-chat-message__plain, .sy-chat-text__visual { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -175,14 +175,14 @@
     align-items: center;
     gap: 5px 8px;
     padding: 5px 7px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-danger-soft);
     color: var(--sy-danger);
     font-size: .76rem;
   }
   .sy-chat-message__actions { display: flex; flex-wrap: wrap; gap: 4px; }
   .sy-chat-message__footer { color: var(--sy-text-muted); font-size: .73rem; }
-  .sy-chat-message:focus-visible { outline: 2px solid var(--sy-focus); outline-offset: 2px; border-radius: var(--sy-radius-sm); }
+  .sy-chat-message:focus-visible { outline: 2px solid var(--sy-focus); outline-offset: 2px; border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78); }
 
   @media (prefers-reduced-motion: reduce) {
     .sy-chat-loader__dots > i, .sy-chat-loader__pulse { animation: none; }

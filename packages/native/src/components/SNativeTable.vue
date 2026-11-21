@@ -59,7 +59,7 @@ function rowProps(row: NativeTableRow, index: number) {
       <SNativeText v-if="label" :text="label" heading marginBottom="5" />
       <ScrollView orientation="horizontal" :scrollBarIndicatorVisible="true" direction="ltr">
         <StackLayout :width="geometry.width">
-          <GridLayout :columns="tracks" minHeight="44" :backgroundColor="theme.colors.surfaceSage" :borderRadius="theme.geometry.radiusSm">
+          <GridLayout :columns="tracks" minHeight="44" :backgroundColor="theme.colors.surfaceSage" :borderRadius="theme.geometry.radiusSm" cornerShape="squircle">
             <GridLayout v-for="(column, index) in columns" :key="column.key" :col="index + Number(selectable)" padding="0 3">
               <SNativeButton v-if="column.sortable" :label="column.label" size="sm" variant="ghost" fullWidth
                 :pressed="sort?.column === column.key"

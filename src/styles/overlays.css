@@ -36,7 +36,7 @@
     max-block-size: min(100%, var(--sy-panel-max-height, 100dvh));
     padding: 16px;
     overflow: clip;
-    border-radius: var(--sy-radius-lg);
+    border-radius: var(--sy-radius-lg) / calc(var(--sy-radius-lg) * .78);
     outline: none;
     background: var(--sy-surface);
     color: var(--sy-text);
@@ -76,7 +76,7 @@
     box-sizing: border-box;
     padding: 0;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: var(--sy-border-strong);
     cursor: grab;
@@ -161,7 +161,7 @@
     box-sizing: border-box;
     min-block-size: 50px;
     padding: 7px 8px 7px 12px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     outline: none;
     background: var(--sy-toast-surface);
     color: var(--sy-toast-text);

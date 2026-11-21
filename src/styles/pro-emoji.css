@@ -11,7 +11,7 @@
   .sy-rating[data-size='sm'] { --sy-rating-cell: 27px; --sy-rating-font: 20px; }
   .sy-rating[data-size='lg'] { --sy-rating-cell: 44px; --sy-rating-font: 32px; }
   .sy-rating[data-disabled] { opacity: .55; }
-  .sy-rating__row { display: inline-flex; flex-wrap: wrap; border-radius: var(--sy-radius-sm); }
+  .sy-rating__row { display: inline-flex; flex-wrap: wrap; border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78); }
   .sy-rating[data-interactive] .sy-rating__cell { cursor: pointer; }
   .sy-rating__input:focus-visible + .sy-rating__row { outline: 2px solid var(--sy-focus); outline-offset: 3px; }
   .sy-rating__cell {
@@ -38,7 +38,7 @@
     inline-size: min(100%, 21rem);
     gap: 6px;
     padding: 10px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface);
     color: var(--sy-text);
     font: .8125rem/1.35 var(--sy-font);
@@ -74,7 +74,7 @@
   .sy-emoji-picker__categories button, .sy-emoji-picker__status button {
     border: 0;
     padding: 4px 7px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: var(--sy-text-muted);
     font: inherit;
@@ -104,7 +104,7 @@
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-gutter: stable;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-canvas);
   }
   .sy-emoji-picker__spacer { position: relative; }
@@ -120,7 +120,7 @@
     display: grid;
     place-items: center;
     min-inline-size: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     font-size: clamp(1rem, 6vw, 1.375rem);
     line-height: 1;
     cursor: pointer;
@@ -135,7 +135,7 @@
     display: inline-flex;
     align-items: center;
     padding-inline: .625rem;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     white-space: nowrap;
     font: 600 .8125rem/1.35 var(--sy-font);
   }

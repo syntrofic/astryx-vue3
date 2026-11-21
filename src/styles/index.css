@@ -1,3 +1,5 @@
+@import '@fontsource-variable/arimo';
+@import '@fontsource-variable/noto-sans-sc';
 @import './tokens.css';
 @import './components.css';
 @import './table.css';

@@ -46,7 +46,7 @@
     max-width: var(--reka-select-content-available-width);
     max-height: var(--reka-select-content-available-height);
     overflow: hidden;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface-muted);
     color: var(--sy-text);
     font: .875rem/1.4 var(--sy-font);
@@ -57,12 +57,12 @@
   .sy-select__popup[data-state='open'] { animation: sy-select-in var(--sy-motion-enter) var(--sy-ease-settle); }
   .sy-select__popup[data-state='closed'] { animation: sy-select-out var(--sy-motion-exit) var(--sy-ease-exit); }
   @keyframes sy-select-in {
-    from { transform: translateY(var(--sy-select-offset)); clip-path: inset(0 0 22% round var(--sy-radius-md)); opacity: .25; }
-    to { transform: translateY(0); clip-path: inset(0 0 0 round var(--sy-radius-md)); opacity: 1; }
+    from { transform: translateY(var(--sy-select-offset)); clip-path: inset(0 0 22% round var(--sy-radius-md) / calc(var(--sy-radius-md) * .78)); opacity: .25; }
+    to { transform: translateY(0); clip-path: inset(0 0 0 round var(--sy-radius-md) / calc(var(--sy-radius-md) * .78)); opacity: 1; }
   }
   @keyframes sy-select-out {
-    from { transform: translateY(0); clip-path: inset(0 0 0 round var(--sy-radius-md)); opacity: 1; }
-    to { transform: translateY(var(--sy-select-offset)); clip-path: inset(0 0 22% round var(--sy-radius-md)); opacity: 0; }
+    from { transform: translateY(0); clip-path: inset(0 0 0 round var(--sy-radius-md) / calc(var(--sy-radius-md) * .78)); opacity: 1; }
+    to { transform: translateY(var(--sy-select-offset)); clip-path: inset(0 0 22% round var(--sy-radius-md) / calc(var(--sy-radius-md) * .78)); opacity: 0; }
   }
 
   .sy-select__viewport { max-height: min(18rem, var(--reka-select-content-available-height)); }
@@ -74,7 +74,7 @@
     transform: translateY(var(--sy-option-y, 0px)) scale(.96);
     opacity: 0;
     pointer-events: none;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: var(--sy-accent-soft);
     content: '';
     transition:

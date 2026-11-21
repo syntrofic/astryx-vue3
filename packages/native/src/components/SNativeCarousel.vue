@@ -193,7 +193,7 @@ defineExpose({ goTo: choose, previous: () => step(-1), next: () => step(1), paus
           <GridLayout v-if="indicators === 'thumbnails'">
             <slot name="thumbnail" :item="item" :selected="index === key" :position="key + 1">
               <Image v-if="item.thumbnail" :src="item.thumbnail" width="54" height="32" stretch="aspectFill"
-                :borderRadius="theme.geometry.radiusSm" />
+                :borderRadius="theme.geometry.radiusSm" cornerShape="squircle" />
               <SNativeText v-else :text="item.shortLabel ?? item.label" :tone="index === key ? 'accent' : 'muted'"
                 size="caption" :emphasized="index === key" verticalAlignment="middle" horizontalAlignment="center" />
             </slot>

@@ -452,6 +452,10 @@ try {
   for (const platform of ['ios', 'android']) {
     pnpm([`bundle:${platform}`], consumer)
     const output = join(consumer, 'dist', platform)
+    for (const font of ['Arimo.ttf', 'NotoSansSC.ttf']) {
+      const bundled = await readFile(join(output, 'fonts', font))
+      assert(bundled.subarray(0, 4).equals(Buffer.from([0, 1, 0, 0])), `Invalid ${font} in ${platform} demo`)
+    }
     const bundle = await readFile(join(output, 'bundle.js'), 'utf8')
     for (const [id] of reviewed) assert(bundle.includes(id), `Missing ${id} in ${platform} demo`)
     const platformCode = await readFile(join(output, 'vendor.js'))

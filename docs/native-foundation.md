@@ -2,6 +2,8 @@
 
 Native 线使用 Vue 3 和 TypeScript，由 NativeScript-Vue 渲染平台原生控件。独立包为 `@syntrofic/ui-native`，示例应用在 `apps/native-demo`。包入口提供编译后的 ESM 与类型，`@syntrofic/ui-native/theme` 可以独立读取默认配色、间距、圆角和动效参数。调色板和尺寸与 Web 同源，每次构建核对两端 token。
 
+浅色模式使用白底和低饱和色块。按钮、单行输入使用胶囊形状，iOS 内容表面使用连续圆角，Android 内容表面使用原生背景绘制。中文使用随包分发的思源黑体 SC，纯英文在 iOS 优先用 Arial、在 Android 用随包分发的 Arimo。`SNativeProvider` 的 `fontFamily` 属性支持覆盖。NativeScript Webpack 构建会把两种字体和开源授权文件复制到应用包的 `fonts/` 目录。
+
 ## 打包与预览
 
 ```sh

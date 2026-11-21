@@ -13,7 +13,7 @@
     min-block-size: 32px;
     padding-inline: 6px;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: var(--sy-text-muted);
     font: inherit;
@@ -56,7 +56,7 @@
     place-items: center;
     min-block-size: 40px;
     border: 1px solid transparent;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background-color: var(--sy-surface-muted);
     font-size: 1rem;
     font-weight: 600;
@@ -73,7 +73,7 @@
     inset-inline-start: calc(var(--sy-otp-active) * (100% + 4px) / var(--sy-otp-count) + var(--sy-otp-active-split));
     inline-size: calc((100% + 4px) / var(--sy-otp-count) - 4px - var(--sy-otp-active-split));
     border: 2px solid var(--sy-focus);
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     opacity: 0;
     transform: scale(.91);
     pointer-events: none;
@@ -104,9 +104,11 @@
     min-inline-size: 0;
     min-block-size: 42px;
     padding: 3px 5px;
-    border: 1px solid var(--sy-border-strong);
-    border-radius: var(--sy-radius-md);
-    background: var(--sy-surface);
+    border: 1px solid transparent;
+    border-radius: var(--sy-radius-pill);
+    background: var(--sy-control);
+    transition: background-color var(--sy-duration) var(--sy-ease-settle),
+      border-color var(--sy-duration) var(--sy-ease-settle);
   }
   .sy-stepped-field:focus-within, .sy-date-control:focus-within {
     outline: 2px solid var(--sy-focus);
@@ -155,14 +157,14 @@
     box-sizing: border-box;
     place-items: center;
     inline-size: max-content;
-    min-inline-size: calc(2ch + 4px);
+    min-inline-size: 2ch;
     min-block-size: 28px;
-    padding-inline: 2px;
-    border-radius: 5px;
+    border-radius: 7px / 5px;
     white-space: pre;
     caret-color: transparent;
+    transition: background-color var(--sy-duration) var(--sy-ease-settle);
   }
-  .sy-date-segment[data-sy-part='year'] { min-inline-size: calc(4ch + 4px); }
+  .sy-date-segment[data-sy-part='year'] { min-inline-size: 4ch; }
   .sy-date-segment[data-sy-part='literal'] { min-inline-size: 0; color: var(--sy-text-muted); }
   .sy-date-segments__affix { padding-inline: 2px; color: var(--sy-text-muted); }
   .sy-date-segment:focus { outline: 1px solid var(--sy-focus); outline-offset: -1px; background: var(--sy-accent-soft); }
@@ -174,7 +176,7 @@
     max-inline-size: 100%;
     inline-size: fit-content;
     padding: 6px;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface);
     font-size: .875rem;
     font-variant-numeric: tabular-nums;
@@ -195,7 +197,7 @@
     max-inline-size: 100%;
     padding-inline: 4px;
     border: 0;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -225,7 +227,7 @@
     place-items: center;
     min-inline-size: 0;
     min-block-size: 31px;
-    border-radius: var(--sy-radius-sm);
+    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
     color: inherit;
     white-space: nowrap;
     text-align: center;
@@ -254,7 +256,7 @@
     border-radius: 50%;
     background: currentColor;
   }
-  .sy-calendar__years { position: absolute; inset: 0; display: grid; background: var(--sy-surface); border-radius: var(--sy-radius-md); }
+  .sy-calendar__years { position: absolute; inset: 0; display: grid; background: var(--sy-surface); border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78); }
   .sy-calendar__years > .sy-year-picker {
     display: grid;
     grid-template-rows: min-content 1fr;

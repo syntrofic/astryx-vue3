@@ -35,7 +35,7 @@
     min-height: 36px;
     padding: 0 12px;
     border: 0;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: var(--sy-surface-muted);
     color: var(--sy-text-muted);
     font-size: .875rem;
@@ -50,7 +50,7 @@
   .sy-toolbar[data-orientation='vertical'] .sy-toolbar__separator { width: auto; height: 1px; margin: 2px 4px; }
 
   .sy-disclosure-group, .sy-accordion { display: grid; gap: 5px; }
-  .sy-disclosure, .sy-accordion__item { min-width: 0; border-radius: var(--sy-radius-md); background: var(--sy-surface-muted); }
+  .sy-disclosure, .sy-accordion__item { min-width: 0; border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78); background: var(--sy-surface-muted); }
   .sy-disclosure__heading { margin: 0; }
   .sy-disclosure__trigger {
     box-sizing: border-box;
@@ -62,7 +62,7 @@
     min-height: 38px;
     padding: 7px 12px;
     border: 0;
-    border-radius: var(--sy-radius-md);
+    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
     background: transparent;
     color: var(--sy-text);
     font: 600 .875rem/1.4 var(--sy-font);

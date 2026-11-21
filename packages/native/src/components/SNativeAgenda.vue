@@ -174,7 +174,7 @@ watch([day, view], async ([current, mode], [previous, oldMode], cleanup) => {
             </template>
           </SNativeCalendar>
           <SNativeReveal :open="Boolean(picked)" :transition-key="picked?.id">
-            <StackLayout v-if="renderedEvent" :backgroundColor="theme.colors.surfaceMuted" :borderRadius="theme.geometry.radiusMd" padding="7" marginBottom="6">
+            <StackLayout v-if="renderedEvent" :backgroundColor="theme.colors.surfaceMuted" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" padding="7" marginBottom="6">
               <SNativeMotionText :value="renderedEvent.title" announce />
               <SNativeDescription v-if="renderedEvent.description" :text="renderedEvent.description" marginTop="2" />
               <GridLayout v-if="editing && !renderedEvent.disabled" columns="*,*,*" marginTop="4">
