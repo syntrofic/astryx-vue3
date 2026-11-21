@@ -1,6 +1,6 @@
 import type { EditableTextBase, EventData, View } from '@nativescript/core'
 import { computed, inject, onBeforeUnmount, ref, type InjectionKey } from 'nativescript-vue'
-import { nativeTextFont, useNativeUI } from './context'
+import { nativeTextStyle, useNativeUI } from './context'
 import { nativeFocusGroup } from './focus'
 import type { NativeInputOptions } from './form'
 
@@ -41,7 +41,7 @@ export function useNativeEditable(
     minHeight: 44,
     padding: group ? theme.value.geometry.space2 : theme.value.geometry.space3,
     opacity: disabled.value && !group ? 0.55 : 1,
-    fontFamily: nativeTextFont((read() || props.placeholder) ?? '', fontFamily.value),
+    style: nativeTextStyle((read() || props.placeholder) ?? '', fontFamily.value),
     fontSize: 15,
     iosAccessibilityAdjustsFontSize: true,
     direction: direction.value,

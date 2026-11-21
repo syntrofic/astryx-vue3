@@ -153,11 +153,11 @@ defineExpose({ check: commit, clear, show, focus: () => fields.get(order.value[0
           :overlay="overlay" :detents="detents" anchor-align="end" @select="choose" @opened="emit('opened')" @closed="emit('closed', $event)" @error="emit('popupError', $event)">
           <template #trigger="{ visible }">
             <SNativeButton ref="trigger" label="▦" :accessibilityLabel="pickerLabel" :disabled="inactive"
-              :pressed="visible" size="sm" variant="ghost" minWidth="44" @tap="show" />
+              :pressed="visible" size="sm" variant="ghost" width="44" @tap="show" />
           </template>
         </SNativeDatePopup>
         <SNativeButton v-if="clearable" label="×" :accessibilityLabel="clearLabel"
-          :disabled="inactive || blank" size="sm" variant="ghost" minWidth="44" @tap="clear" />
+          :disabled="inactive || blank" size="sm" variant="ghost" width="44" @tap="clear" />
       </template>
     </SNativeInputGroup>
     <SNativeDescription v-if="description" :text="description" marginTop="4" />

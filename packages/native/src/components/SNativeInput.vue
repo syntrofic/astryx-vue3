@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { TextField } from '@nativescript/core'
+import type { EventData, TextField } from '@nativescript/core'
 import { onBeforeUnmount, useTemplateRef, watch } from 'nativescript-vue'
 import { installCollectionKeys, type NativeCollectionNavigation } from '../collection-keys'
 import { useNativeEditable } from '../editable'
 import type { NativeInputOptions } from '../form'
+import { centerNativeText } from '../text-alignment'
 
 const props = defineProps<NativeInputOptions & { navigate?: (key: NativeCollectionNavigation) => boolean }>()
 const value = defineModel<string>({ default: '' })
@@ -24,6 +25,10 @@ function bindKeys() {
   unload()
   const field = input.value?.nativeView
   if (props.navigate && field?.isLoaded) removeKeys = installCollectionKeys(field, key => props.navigate?.(key) ?? false)
+}
+function loaded(event: EventData) {
+  centerNativeText(event)
+  bindKeys()
 }
 watch(() => Boolean(props.navigate), bindKeys)
 onBeforeUnmount(unload)
@@ -51,7 +56,7 @@ onBeforeUnmount(unload)
     @textChange="edit"
     @focus="updateFocus(true)"
     @blur="updateFocus(false)"
-    @loaded="bindKeys"
+    @loaded="loaded"
     @unloaded="unload"
     @returnPress="!inactive && emit('submit', value)"
   />

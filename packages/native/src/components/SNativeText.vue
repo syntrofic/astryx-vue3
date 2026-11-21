@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { AccessibilityRole } from '@nativescript/core'
 import { computed } from 'nativescript-vue'
-import { nativeTextFont, useNativeUI } from '../context'
+import { nativeTextStyle, useNativeUI } from '../context'
 
 const props = withDefaults(defineProps<{
   text: string
@@ -26,9 +26,8 @@ const color = computed(() => {
   <Label
     :text="text"
     :fontSize="sizes[size]"
-    :fontFamily="nativeTextFont(text, fontFamily)"
+    :style="nativeTextStyle(text, fontFamily, emphasized || heading ? '600' : '400')"
     :iosAccessibilityAdjustsFontSize="true"
-    :fontWeight="emphasized || heading ? '600' : '400'"
     :color="color"
     :textWrap="wrap"
     :textAlignment="direction === 'rtl' ? 'right' : 'left'"

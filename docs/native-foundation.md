@@ -4,6 +4,8 @@ Native 线使用 Vue 3 和 TypeScript，由 NativeScript-Vue 渲染平台原生�
 
 浅色模式使用白底和低饱和色块。按钮、单行输入使用胶囊形状，iOS 内容表面使用连续圆角，Android 内容表面使用原生背景绘制。中文使用随包分发的思源黑体 SC，纯英文在 iOS 优先用 Arial、在 Android 用随包分发的 Arimo。`SNativeProvider` 的 `fontFamily` 属性支持覆盖。NativeScript Webpack 构建会把两种字体和开源授权文件复制到应用包的 `fonts/` 目录。
 
+Android 正文和单行输入使用 15 sp，按钮的三档字号为 14、15、17 sp。Android 8 及以上为随包字体显式指定正文 400 和强调文字 600 的字重，较旧版本使用系统无衬线字体。按钮行按实际内容和最小高度布局，文字、图标及加载指示器在行内垂直居中。
+
 ## 打包与预览
 
 ```sh

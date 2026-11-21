@@ -2,8 +2,9 @@
 import type { GridLayout } from '@nativescript/core'
 import { computed, nextTick, ref, useTemplateRef, watch } from 'nativescript-vue'
 import type { NativeButtonOptions } from '../button'
-import { nativeTextFont, useNativeUI } from '../context'
+import { nativeTextStyle, useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
+import { centerNativeText } from '../text-alignment'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
 import SNativeSpinner from './SNativeSpinner.vue'
 
@@ -25,7 +26,7 @@ const initialOpacity = props.loading ? 1 : 0
 const initialScale = props.loading ? 1 : 0.7
 const offset = computed(() => direction.value === 'rtl' ? -11 : 11)
 const initialTranslate = props.loading ? offset.value : 0
-const dimensions = { sm: { height: 44, text: 13 }, md: { height: 48, text: 15 }, lg: { height: 54, text: 17 } }
+const dimensions = { sm: { height: 44, text: 14 }, md: { height: 48, text: 15 }, lg: { height: 54, text: 17 } }
 const sizeStyle = computed(() => dimensions[props.size])
 
 const palette = computed(() => {
@@ -83,8 +84,8 @@ defineExpose({ focus: () => pressable.value?.focus() ?? false })
         <ContentView v-if="$slots.label" col="1">
           <slot name="label" :label="label" :color="palette.ink" :size="sizeStyle.text" />
         </ContentView>
-        <Label v-else col="1" :text="label" :fontFamily="nativeTextFont(label, fontFamily)" :iosAccessibilityAdjustsFontSize="true"
-          :fontSize="sizeStyle.text" fontWeight="600" :color="palette.ink" :textWrap="true" textAlignment="center" verticalAlignment="middle" />
+        <Label v-else col="1" :text="label" :style="nativeTextStyle(label, fontFamily, '600')" :iosAccessibilityAdjustsFontSize="true"
+          :fontSize="sizeStyle.text" :color="palette.ink" :textWrap="true" textAlignment="center" verticalAlignment="middle" @loaded="centerNativeText" />
         <ContentView v-if="$slots.end" :col="direction === 'rtl' ? 0 : 2" margin="0 4">
           <slot name="end" :color="palette.ink" />
         </ContentView>

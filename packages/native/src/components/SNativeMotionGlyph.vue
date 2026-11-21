@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { Label } from '@nativescript/core'
 import { useTemplateRef, watch } from 'nativescript-vue'
-import { nativeTextFont, useNativeUI } from '../context'
+import { nativeTextStyle, useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
+import { centerNativeText } from '../text-alignment'
 import { nativeGraphemeWidth } from '../text-platform'
 
 const props = withDefaults(defineProps<{ text: string; size: number; color: string; numeric: boolean; animated?: boolean; cellWidth?: number }>(), { animated: true })
@@ -42,24 +43,26 @@ watch(() => props.text, text => {
     <Label
       ref="outgoing"
       :fontSize="size"
-      :fontFamily="nativeTextFont(text, fontFamily)"
+      :style="nativeTextStyle(text, fontFamily)"
       :iosAccessibilityAdjustsFontSize="true"
       :color="color"
       :opacity="0"
       verticalAlignment="middle"
       horizontalAlignment="center"
       :accessibilityHidden="true"
+      @loaded="centerNativeText"
     />
     <Label
       ref="active"
       :text="initial"
       :fontSize="size"
-      :fontFamily="nativeTextFont(text, fontFamily)"
+      :style="nativeTextStyle(text, fontFamily)"
       :iosAccessibilityAdjustsFontSize="true"
       :color="color"
       verticalAlignment="middle"
       horizontalAlignment="center"
       :accessibilityHidden="true"
+      @loaded="centerNativeText"
     />
   </GridLayout>
 </template>

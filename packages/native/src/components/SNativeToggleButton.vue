@@ -3,7 +3,8 @@ import { AccessibilityRole, AccessibilityState } from '@nativescript/core'
 import { computed, useTemplateRef } from 'nativescript-vue'
 import type { NativeButtonSize } from '../button'
 import type { NativeCollectionNavigation } from '../collection-keys'
-import { useNativeUI } from '../context'
+import { nativeTextStyle, useNativeUI } from '../context'
+import { centerNativeText } from '../text-alignment'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
 
 const props = withDefaults(defineProps<{
@@ -26,7 +27,7 @@ defineSlots<{ start(state: { selected: boolean; color: string }): unknown; end(s
 const { theme, direction, fontFamily } = useNativeUI()
 const control = useTemplateRef<InstanceType<typeof SNativePressableFeedback>>('control')
 const selected = computed(() => model.value ?? props.defaultSelected ?? false)
-const dimensions = computed(() => ({ sm: { height: 44, text: 13 }, md: { height: 48, text: 15 }, lg: { height: 54, text: 17 } })[props.size])
+const dimensions = computed(() => ({ sm: { height: 44, text: 14 }, md: { height: 48, text: 15 }, lg: { height: 54, text: 17 } })[props.size])
 const fill = computed(() => selected.value ? props.selectedFill ?? theme.value.colors.accentSoft
   : props.variant === 'ghost' ? 'transparent' : theme.value.colors.surfaceMuted)
 const ink = computed(() => selected.value ? props.selectedColor ?? theme.value.colors.accentText : theme.value.colors.text)
@@ -52,8 +53,8 @@ defineExpose({ focus: () => control.value?.focus() ?? false })
         <slot name="start" :selected="selected" :color="ink" />
       </ContentView>
       <Label v-if="!iconOnly || !$slots.start && !$slots.end" col="1" :text="label" :color="ink" :fontSize="dimensions.text"
-        :fontFamily="fontFamily" :iosAccessibilityAdjustsFontSize="true" fontWeight="600" textWrap="true"
-        textAlignment="center" verticalAlignment="middle" />
+        :style="nativeTextStyle(label, fontFamily, '600')" :iosAccessibilityAdjustsFontSize="true" textWrap="true"
+        textAlignment="center" verticalAlignment="middle" @loaded="centerNativeText" />
       <ContentView v-if="$slots.end" col="2" :margin="iconOnly ? '0' : '0 3'">
         <slot name="end" :selected="selected" :color="ink" />
       </ContentView>
