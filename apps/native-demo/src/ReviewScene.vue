@@ -76,7 +76,9 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
 
 <template>
   <Page>
-    <ActionBar :title="title" />
+    <ActionBar>
+      <SNativeText :text="title" size="title" heading verticalAlignment="middle" />
+    </ActionBar>
     <SNativeProvider :appearance="appearance" :motion="reduced ? 'reduced' : 'system'">
       <ToastReview v-if="id === 'N.toast'" />
       <component v-else :is="id === 'N.scroll-shadow' ? 'ContentView' : 'ScrollView'">

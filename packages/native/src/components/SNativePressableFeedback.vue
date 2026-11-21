@@ -112,6 +112,7 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
   >
     <GridLayout
       ref="visual"
+      :minHeight="minHeight"
       :backgroundColor="$slots.background ? 'transparent' : initialFill"
       :borderRadius="radius ?? theme.geometry.radiusMd"
       :cornerShape="radius === undefined ? 'squircle' : 'round'"
@@ -121,7 +122,9 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       <GridLayout v-if="$slots.background">
         <slot name="background" :pressed="touching || pressed" :color="format" :radius="radius ?? theme.geometry.radiusMd" />
       </GridLayout>
-      <GridLayout :paddingLeft="paddingInline" :paddingRight="paddingInline" paddingTop="5" paddingBottom="5">
+      <!-- A child sizes the grid row even when Android measures it without a height constraint. -->
+      <ContentView :height="minHeight" />
+      <GridLayout verticalAlignment="middle" :paddingLeft="paddingInline" :paddingRight="paddingInline" paddingTop="5" paddingBottom="5">
         <slot :pressed="touching || pressed" />
       </GridLayout>
     </GridLayout>
@@ -137,6 +140,8 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       color="transparent"
       backgroundColor="transparent"
       borderWidth="0"
+      :minHeight="0"
+      :minWidth="0"
       margin="0"
       padding="0"
       androidElevation="0"

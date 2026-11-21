@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'nativescript-vue'
-import { useNativeUI } from '../context'
+import { nativeTextStyle, useNativeUI } from '../context'
+import { centerNativeText } from '../text-alignment'
 
 const props = withDefaults(defineProps<{
   label?: string
@@ -43,7 +44,8 @@ const palette = computed(() => {
     </GridLayout>
     <GridLayout col="1" verticalAlignment="middle">
       <slot :color="palette.ink">
-        <Label :text="label" :fontFamily="fontFamily" :fontSize="size.font" :color="palette.ink" :iosAccessibilityAdjustsFontSize="true" fontWeight="600" />
+        <Label :text="label" :style="nativeTextStyle(label ?? '', fontFamily, '600')" :fontSize="size.font" :color="palette.ink"
+          :iosAccessibilityAdjustsFontSize="true" verticalAlignment="middle" @loaded="centerNativeText" />
       </slot>
     </GridLayout>
     <GridLayout v-if="$slots.end" :col="direction === 'rtl' ? 0 : 2" verticalAlignment="middle">

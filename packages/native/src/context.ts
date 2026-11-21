@@ -91,10 +91,22 @@ export function useNativeUI() {
   return inject(nativeUI, fallback)
 }
 
-export function nativeTextFont(text: string, override?: string) {
-  if (override) return override
+export function nativeTextStyle(text: string, override?: string, weight: '400' | '600' = '400') {
+  if (override) return { fontFamily: override, fontWeight: weight }
   // The Android runtime can be built without ICU script-property support.
   const chinese = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\u{20000}-\u{323af}]/u.test(text)
-  if (isAndroid) return chinese ? 'NotoSansSC, sans-serif' : 'Arimo, sans-serif'
-  return chinese ? 'Noto Sans SC, Arial, sans-serif' : 'Arial, Arimo, sans-serif'
+  if (!isAndroid) {
+    return {
+      fontFamily: chinese ? 'Noto Sans SC, Arial, sans-serif' : 'Arial, Arimo, sans-serif',
+      fontWeight: weight,
+    }
+  }
+  // Android needs the axis value as well as the typeface weight for bundled variable fonts.
+  const variableFonts = Number.parseInt(Device.sdkVersion, 10) >= 26
+  const family = chinese ? 'NotoSansSC' : 'Arimo'
+  return {
+    fontFamily: variableFonts ? `${family}, sans-serif` : 'sans-serif',
+    fontWeight: weight,
+    fontVariationSettings: variableFonts ? `'wght' ${weight}` : undefined,
+  }
 }
