@@ -37,4 +37,4 @@ printf '%s\n' "$release"
 SCRIPT
 )
 
-COPYFILE_DISABLE=1 tar -C "$build" -czf - . | ssh "$@" "release=$release bash -c $(printf '%q' "$remote")"
+COPYFILE_DISABLE=1 tar --format=ustar -C "$build" -czf - . | ssh "$@" "release=$release bash -c $(printf '%q' "$remote")"
