@@ -11,7 +11,7 @@ export default defineConfig({
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
   webServer: {
-    command: 'pnpm dev --host 127.0.0.1 --port 4177 --strictPort',
+    command: 'pnpm build:preview && pnpm preview --host 127.0.0.1 --port 4177 --strictPort',
     url: baseURL,
   },
 })
