@@ -15,7 +15,7 @@
   },
   "scripts": {
     "typecheck": "vue-tsc --noEmit",
-    "build": "node ../../scripts/sync-native-theme.mjs --check && vite build && vue-tsc -p tsconfig.build.json",
+    "build": "node ../../scripts/sync-native-theme.mjs --check && node ../../scripts/sync-native-charts.mjs --check && vite build && vue-tsc -p tsconfig.build.json",
     "prepack": "pnpm build"
   },
   "peerDependencies": {

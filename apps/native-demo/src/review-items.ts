@@ -74,6 +74,25 @@ export const displayProReviews = [
   { id: 'NP.flip-card', number: '235', label: '翻转卡片' },
 ] as const
 
+export const dataProReviews = [
+  { id: 'NP.swipeable-row', number: '236', label: '滑动操作行' },
+  { id: 'NP.table', number: '237', label: '表格' },
+  { id: 'NP.timeline', number: '238', label: '时间线' },
+  { id: 'NP.widget', number: '239', label: '小部件' },
+] as const
+
+export const chartProReviews = [
+  { id: 'NP.area-chart', number: '240', label: '面积图' },
+  { id: 'NP.bar-chart', number: '241', label: '柱状图' },
+  { id: 'NP.composed-chart', number: '242', label: '组合图' },
+  { id: 'NP.line-chart', number: '243', label: '折线图' },
+  { id: 'NP.live-chart', number: '244', label: '实时图' },
+  { id: 'NP.pie-chart', number: '245', label: '饼图' },
+  { id: 'NP.radar-chart', number: '246', label: '雷达图' },
+  { id: 'NP.radial-chart', number: '247', label: '径向图' },
+  { id: 'NP.stacked-meter', number: '248', label: '堆叠仪表' },
+] as const
+
 export const reviews = [
   { id: 'N.button', number: '088', label: '按钮' },
   { id: 'N.close-button', number: '089', label: '关闭按钮' },
@@ -118,6 +137,8 @@ export const reviews = [
   ...navigationProReviews,
   ...feedbackProReviews,
   ...displayProReviews,
+  ...dataProReviews,
+  ...chartProReviews,
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

@@ -1586,5 +1586,109 @@
     "review": "apps/native-demo/src/DisplayProReview.vue",
     "reviewNumber": "235",
     "verification": "native-bundle"
+  },
+  "NP.swipeable-row": {
+    "component": "SNativeSwipeableRow",
+    "componentSource": "packages/native/src/components/SNativeSwipeableRow.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DataProReview.vue",
+    "reviewNumber": "236",
+    "verification": "native-bundle"
+  },
+  "NP.table": {
+    "component": "SNativeTable",
+    "componentSource": "packages/native/src/components/SNativeTable.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DataProReview.vue",
+    "reviewNumber": "237",
+    "verification": "native-bundle"
+  },
+  "NP.timeline": {
+    "component": "SNativeTimeline",
+    "componentSource": "packages/native/src/components/SNativeTimeline.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DataProReview.vue",
+    "reviewNumber": "238",
+    "verification": "native-bundle"
+  },
+  "NP.widget": {
+    "component": "SNativeWidget",
+    "componentSource": "packages/native/src/components/SNativeWidget.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/DataProReview.vue",
+    "reviewNumber": "239",
+    "verification": "native-bundle"
+  },
+  "NP.area-chart": {
+    "component": "SNativeAreaChart",
+    "componentSource": "packages/native/src/components/SNativeAreaChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "240",
+    "verification": "native-bundle"
+  },
+  "NP.bar-chart": {
+    "component": "SNativeBarChart",
+    "componentSource": "packages/native/src/components/SNativeBarChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "241",
+    "verification": "native-bundle"
+  },
+  "NP.composed-chart": {
+    "component": "SNativeComposedChart",
+    "componentSource": "packages/native/src/components/SNativeComposedChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "242",
+    "verification": "native-bundle"
+  },
+  "NP.line-chart": {
+    "component": "SNativeLineChart",
+    "componentSource": "packages/native/src/components/SNativeLineChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "243",
+    "verification": "native-bundle"
+  },
+  "NP.live-chart": {
+    "component": "SNativeLiveChart",
+    "componentSource": "packages/native/src/components/SNativeLiveChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "244",
+    "verification": "native-bundle"
+  },
+  "NP.pie-chart": {
+    "component": "SNativePieChart",
+    "componentSource": "packages/native/src/components/SNativePieChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "245",
+    "verification": "native-bundle"
+  },
+  "NP.radar-chart": {
+    "component": "SNativeRadarChart",
+    "componentSource": "packages/native/src/components/SNativeRadarChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "246",
+    "verification": "native-bundle"
+  },
+  "NP.radial-chart": {
+    "component": "SNativeRadialChart",
+    "componentSource": "packages/native/src/components/SNativeRadialChart.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "247",
+    "verification": "native-bundle"
+  },
+  "NP.stacked-meter": {
+    "component": "SNativeStackedMeter",
+    "componentSource": "packages/native/src/components/SNativeStackedMeter.vue",
+    "status": "implementation",
+    "review": "apps/native-demo/src/ChartProReview.vue",
+    "reviewNumber": "248",
+    "verification": "native-bundle"
   }
 }
