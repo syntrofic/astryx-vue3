@@ -1690,5 +1690,733 @@
     "review": "apps/native-demo/src/ChartProReview.vue",
     "reviewNumber": "248",
     "verification": "native-bundle"
+  },
+  "agent-ui.dashboard": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "249",
+    "verification": "agent-browser"
+  },
+  "agent-ui.kpi-grid": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "250",
+    "verification": "agent-browser"
+  },
+  "agent-ui.metric-grid": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "251",
+    "verification": "agent-browser"
+  },
+  "agent-ui.line-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "252",
+    "verification": "agent-browser"
+  },
+  "agent-ui.area-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "253",
+    "verification": "agent-browser"
+  },
+  "agent-ui.bar-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "254",
+    "verification": "agent-browser"
+  },
+  "agent-ui.composed-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "255",
+    "verification": "agent-browser"
+  },
+  "agent-ui.candlestick-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "256",
+    "verification": "agent-browser"
+  },
+  "agent-ui.pie-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "257",
+    "verification": "agent-browser"
+  },
+  "agent-ui.donut-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "258",
+    "verification": "agent-browser"
+  },
+  "agent-ui.funnel-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "259",
+    "verification": "agent-browser"
+  },
+  "agent-ui.radar-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "260",
+    "verification": "agent-browser"
+  },
+  "agent-ui.radial-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "261",
+    "verification": "agent-browser"
+  },
+  "agent-ui.gauge-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "262",
+    "verification": "agent-browser"
+  },
+  "agent-ui.sunburst-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "263",
+    "verification": "agent-browser"
+  },
+  "agent-ui.sankey-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "264",
+    "verification": "agent-browser"
+  },
+  "agent-ui.scatter-chart": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "265",
+    "verification": "agent-browser"
+  },
+  "agent-ui.heatmap": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "266",
+    "verification": "agent-browser"
+  },
+  "agent-ui.data-table": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "267",
+    "verification": "agent-browser"
+  },
+  "agent-ui.comparison-list": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "268",
+    "verification": "agent-browser"
+  },
+  "agent-ui.meter-list": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "269",
+    "verification": "agent-browser"
+  },
+  "agent-ui.card": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "270",
+    "verification": "agent-browser"
+  },
+  "agent-ui.text": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "271",
+    "verification": "agent-browser"
+  },
+  "agent-ui.callout": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "272",
+    "verification": "agent-browser"
+  },
+  "agent-ui.image": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "273",
+    "verification": "agent-browser"
+  },
+  "agent-ui.tag-list": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "274",
+    "verification": "agent-browser"
+  },
+  "agent-ui.list": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "275",
+    "verification": "agent-browser"
+  },
+  "agent-ui.list-block": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "276",
+    "verification": "agent-browser"
+  },
+  "agent-ui.accordion": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "277",
+    "verification": "agent-browser"
+  },
+  "agent-ui.steps": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "278",
+    "verification": "agent-browser"
+  },
+  "agent-ui.code-block": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "279",
+    "verification": "agent-browser"
+  },
+  "agent-ui.diagram": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "280",
+    "verification": "agent-browser"
+  },
+  "agent-ui.tabs": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "281",
+    "verification": "agent-browser"
+  },
+  "agent-ui.generated-composition": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "282",
+    "verification": "agent-browser"
+  },
+  "agent-ui.product-card": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "283",
+    "verification": "agent-browser"
+  },
+  "agent-ui.record-card": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "284",
+    "verification": "agent-browser"
+  },
+  "agent-ui.item-card": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "285",
+    "verification": "agent-browser"
+  },
+  "agent-ui.item-card-group": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "286",
+    "verification": "agent-browser"
+  },
+  "agent-ui.product-signals": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "287",
+    "verification": "agent-browser"
+  },
+  "agent-ui.composition-api": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "288",
+    "verification": "agent-browser"
+  },
+  "agent-ui.map": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "289",
+    "verification": "agent-browser"
+  },
+  "agent-ui.row": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "290",
+    "verification": "agent-browser"
+  },
+  "agent-ui.column": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "291",
+    "verification": "agent-browser"
+  },
+  "agent-ui.grid": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "292",
+    "verification": "agent-browser"
+  },
+  "agent-ui.spacer": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "293",
+    "verification": "agent-browser"
+  },
+  "agent-ui.divider": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "294",
+    "verification": "agent-browser"
+  },
+  "agent-ui.heading": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "295",
+    "verification": "agent-browser"
+  },
+  "agent-ui.badge": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "296",
+    "verification": "agent-browser"
+  },
+  "agent-ui.icon": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "297",
+    "verification": "agent-browser"
+  },
+  "agent-ui.rating": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "298",
+    "verification": "agent-browser"
+  },
+  "agent-ui.progress": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "299",
+    "verification": "agent-browser"
+  },
+  "agent-ui.form": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "300",
+    "verification": "agent-browser"
+  },
+  "agent-ui.switch-group": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "301",
+    "verification": "agent-browser"
+  },
+  "agent-ui.toggle-group": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "302",
+    "verification": "agent-browser"
+  },
+  "agent-ui.action-group": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "303",
+    "verification": "agent-browser"
+  },
+  "agent-ui.follow-up": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "304",
+    "verification": "agent-browser"
+  },
+  "agent-ui.button": {
+    "component": "SAgentUI",
+    "componentSource": "src/agent-ui/SAgentUI.vue",
+    "status": "implementation",
+    "review": "preview/AgentReview.vue",
+    "reviewNumber": "305",
+    "verification": "agent-browser"
+  },
+  "legacy-block.charts.bars-and-circles": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "306",
+    "verification": "block-browser"
+  },
+  "legacy-block.charts.graphs": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "307",
+    "verification": "block-browser"
+  },
+  "legacy-block.charts.kpi-stats": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "308",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.calendar": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "309",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.authentication": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "310",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.cards": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "311",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.command-menus": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "312",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.layouts": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "313",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.navigation-headers": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "314",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.scrolling-banners": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "315",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.sidebars": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "316",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.tables": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "317",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.feedbacks": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "318",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.forms": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "319",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.navbars": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "320",
+    "verification": "block-browser"
+  },
+  "legacy-block.application.steppers": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "321",
+    "verification": "block-browser"
+  },
+  "legacy-block.ai.prompt-containers": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "322",
+    "verification": "block-browser"
+  },
+  "legacy-block.ai.playgrounds": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "323",
+    "verification": "block-browser"
+  },
+  "legacy-block.ai.features": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "324",
+    "verification": "block-browser"
+  },
+  "legacy-block.ai.prompt-inputs": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "325",
+    "verification": "block-browser"
+  },
+  "legacy-block.ai.messages": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "326",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.faqs": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "327",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.pricing": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "328",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.footers": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "329",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.hero-sections": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "330",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.pricing-comparison": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "331",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.teams": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "332",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.banners": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "333",
+    "verification": "block-browser"
+  },
+  "legacy-block.marketing.cookie-consents": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "334",
+    "verification": "block-browser"
+  },
+  "legacy-block.ecommerce.filters": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "335",
+    "verification": "block-browser"
+  },
+  "legacy-block.ecommerce.product-list": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "336",
+    "verification": "block-browser"
+  },
+  "legacy-block.ecommerce.checkouts": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "337",
+    "verification": "block-browser"
+  },
+  "legacy-block.ecommerce.product-view": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "338",
+    "verification": "block-browser"
+  },
+  "legacy-block.ecommerce.reviews": {
+    "component": "LegacyReview",
+    "componentSource": "preview/LegacyReview.vue",
+    "status": "implementation",
+    "review": "preview/LegacyReview.vue",
+    "reviewNumber": "339",
+    "verification": "block-browser"
   }
 }

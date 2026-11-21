@@ -215,3 +215,6 @@ export type { ChatActivityStep, ChatAttachmentInfo, ChatAttachmentKind, ChatAtta
   ChatMessageAction, ChatMessageFeedback, ChatMessageRole, ChatMessageStatus, ChatSourceInfo, ChatThread, ChatToolInfo,
   ChatToolState, PromptLayout, PromptPayload, PromptRunStatus, PromptSuggestionInfo, QueuedPrompt } from './chat/types'
 export type { PromptSegment, PromptTextSegment, PromptTokenSegment, PromptTokenSuggestion } from './chat/prompt-tokens'
+export { default as SAgentUI } from './agent-ui/SAgentUI.vue'
+export { agentNodeKinds, parseAgentDocument } from './agent-ui/schema'
+export type { AgentAction, AgentActionEvent, AgentDocument, AgentEntry, AgentField, AgentFieldType, AgentNode, AgentNodeKind, AgentValue } from './agent-ui/schema'
