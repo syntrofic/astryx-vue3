@@ -2698,5 +2698,61 @@
     "review": "preview/PlatformReview.vue",
     "reviewNumber": "350",
     "verification": "platform-browser"
+  },
+  "DX-05": {
+    "component": "ProAccessReview",
+    "componentSource": "preview/ProAccessReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "355",
+    "verification": "platform-browser"
+  },
+  "DX-06": {
+    "component": "ProAccessReview",
+    "componentSource": "preview/ProAccessReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "356",
+    "verification": "platform-browser"
+  },
+  "DX-07": {
+    "component": "ProAccessReview",
+    "componentSource": "preview/ProAccessReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "357",
+    "verification": "platform-browser"
+  },
+  "A-02": {
+    "component": "AgentStudioReview",
+    "componentSource": "preview/AgentStudioReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "372",
+    "verification": "platform-browser"
+  },
+  "A-03": {
+    "component": "AgentStudioReview",
+    "componentSource": "preview/AgentStudioReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "373",
+    "verification": "platform-browser"
+  },
+  "A-06": {
+    "component": "AgentStudioReview",
+    "componentSource": "preview/AgentStudioReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "376",
+    "verification": "platform-browser"
+  },
+  "A-07": {
+    "component": "AgentExamplesReview",
+    "componentSource": "preview/AgentExamplesReview.vue",
+    "status": "implementation",
+    "review": "preview/PlatformReview.vue",
+    "reviewNumber": "377",
+    "verification": "platform-browser"
   }
 }

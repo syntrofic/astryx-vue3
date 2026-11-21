@@ -7,6 +7,9 @@ import ThemeWorkspace from './ThemeWorkspace.vue'
 import BuilderReview from './BuilderReview.vue'
 import WorkspaceOpsReview from './WorkspaceOpsReview.vue'
 import VariantReview from './VariantReview.vue'
+import AgentExamplesReview from './AgentExamplesReview.vue'
+import AgentStudioReview from './AgentStudioReview.vue'
+import ProAccessReview from './ProAccessReview.vue'
 import { reviewAgentNode } from './agent-review'
 import deliveryArea from './assets/delivery-area.png'
 
@@ -49,7 +52,12 @@ const commandList = computed(() => active.value ? commands[active.value.id as ke
 import { SCode as Code } from '@syntrofic/ui'</pre>
           <p>报告包含组件映射和需要移植的 JSX。</p>
         </section>
+        <ProAccessReview v-else-if="active.id === 'DX-05' || active.id === 'DX-06' || active.id === 'DX-07'"
+          :mode="active.id === 'DX-05' ? 'docs' : active.id === 'DX-06' ? 'install' : 'license'" />
         <VariantReview v-else-if="active.id === 'DX-09'" />
+        <AgentStudioReview v-else-if="active.id === 'A-02' || active.id === 'A-03' || active.id === 'A-06'"
+          :panel="active.id === 'A-02' ? 'agents' : active.id === 'A-03' ? 'knowledge' : 'events'" />
+        <AgentExamplesReview v-else-if="active.id === 'A-07'" />
         <BuilderReview v-else-if="active.id === 'B-01' || active.id === 'B-02'" />
         <WorkspaceOpsReview v-else-if="active.id === 'B-03' || active.id === 'B-04' || active.id === 'A-04'"
           :mode="active.id === 'B-03' ? 'exports' : active.id === 'B-04' ? 'usage' : 'approval'" />

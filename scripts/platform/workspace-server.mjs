@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { timingSafeEqual } from 'node:crypto'
+import { createWorkspaceRelay } from './webhooks.mjs'
 import { workspaceApprovals, workspaceIdentity, workspaceUsage } from './workspace-security.mjs'
 
 const key = process.env.SYNTROFIC_IDENTITY_KEY
@@ -9,6 +10,10 @@ const identity = workspaceIdentity(key)
 const accounts = workspaceUsage({ free: 20, plus: 100, pro: 500, team: 2000 })
 const snapshots = new Map()
 const records = new Map()
+const agents = new Map()
+const webhookEndpoint = process.env.SYNTROFIC_WORKSPACE_WEBHOOK
+const webhookKey = process.env.SYNTROFIC_WORKSPACE_WEBHOOK_KEY
+const relay = webhookEndpoint && webhookKey ? createWorkspaceRelay({endpoint:webhookEndpoint,secret:webhookKey}) : undefined
 const customFields = new Set(['id', 'title', 'status'])
 const approvals = workspaceApprovals([
   { name: 'list_records', scope: 'read', policy: 'allow', validate: value => value && Object.keys(value).length === 0,
@@ -97,6 +102,21 @@ const server = createServer(async (request, response) => {
       accounts.configure(payload.workspace, payload.plan, payload.period)
       return send(200, accounts.status(payload.workspace))
     }
+    if (get && url.pathname === '/health') return send(200,{status:'ready'})
+    if (get && url.pathname === '/agents') {
+      const claims=bearer(request,'read')
+      return send(200,[...(agents.get(claims.workspace)?.values() ?? [])])
+    }
+    if (post && url.pathname === '/agents') {
+      const claims=bearer(request,'write')
+      const input=await body(request)
+      if (typeof input.id!=='string'||!safe.test(input.id)||typeof input.name!=='string'||typeof input.model!=='string')
+        throw new RequestError(400,'Invalid Agent settings')
+      const agent={id:input.id,name:input.name.slice(0,120),model:input.model.slice(0,120),prompt:String(input.prompt??'').slice(0,12000)}
+      if (!agents.has(claims.workspace)) agents.set(claims.workspace,new Map())
+      agents.get(claims.workspace).set(agent.id,agent)
+      return send(201,agent)
+    }
     if (get && url.pathname === '/usage') {
       const claims = bearer(request, 'usage')
       return send(200, { status: accounts.status(claims.workspace), receipts: accounts.history(claims.workspace) })
@@ -121,7 +141,11 @@ const server = createServer(async (request, response) => {
       const claims = bearer(request, 'approve')
       const payload = await body(request)
       if (typeof payload.accepted !== 'boolean') throw new RequestError(400, 'Specify the approval decision')
-      return send(200, await approvals.decide(claims, payload.id, payload.accepted))
+      const result=await approvals.decide(claims,payload.id,payload.accepted)
+      if (relay && ['completed','failed','rejected'].includes(result.status)) {
+        void relay.dispatch({id:result.id,type:'workspace.action.'+result.status,workspace:claims.workspace,time:new Date().toISOString()})
+      }
+      return send(200,result)
     }
     if (get && url.pathname === '/audit') return send(200, approvals.events(bearer(request, 'audit')))
     if (post && url.pathname === '/snapshots') {
