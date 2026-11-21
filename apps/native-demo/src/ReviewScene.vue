@@ -6,7 +6,7 @@ import {
   SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField,
   type NativeAppearance,
 } from '@syntrofic/ui-native'
-import { actionReviews, collectionReviews, dateProReviews, feedbackProReviews, inputProReviews, navigationProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
+import { actionReviews, collectionReviews, dateProReviews, displayProReviews, feedbackProReviews, inputProReviews, navigationProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
 import ActionReview from './ActionReview.vue'
 import InputProReview from './InputProReview.vue'
 import PickerProReview from './PickerProReview.vue'
@@ -14,6 +14,7 @@ import DateProReview from './DateProReview.vue'
 import TemporalProReview from './TemporalProReview.vue'
 import NavigationProReview from './NavigationProReview.vue'
 import FeedbackProReview from './FeedbackProReview.vue'
+import DisplayProReview from './DisplayProReview.vue'
 import FormReview from './FormReview.vue'
 import CollectionReview from './CollectionReview.vue'
 import SliderReview from './SliderReview.vue'
@@ -34,6 +35,7 @@ const datePro = computed(() => dateProReviews.some(example => example.id === pro
 const temporalPro = computed(() => temporalProReviews.some(example => example.id === props.id))
 const navigationPro = computed(() => navigationProReviews.some(example => example.id === props.id))
 const feedbackPro = computed(() => feedbackProReviews.some(example => example.id === props.id))
+const displayPro = computed(() => displayProReviews.some(example => example.id === props.id))
 const choiceOverlay = computed(() => ['N.popover', 'N.menu', 'N.select', 'N.export.sub-menu'].includes(props.id))
 const material = computed(() => ['N.export.glass-view', 'N.export.theme-background'].includes(props.id))
 const appearance = ref<NativeAppearance | 'system'>('system')
@@ -196,6 +198,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
           <TemporalProReview v-else-if="temporalPro" :id="id" />
           <NavigationProReview v-else-if="navigationPro" :id="id" />
           <FeedbackProReview v-else-if="feedbackPro" :id="id" />
+          <DisplayProReview v-else-if="displayPro" :id="id" />
           <FormReview v-else :id="id" />
         </StackLayout>
       </component>
