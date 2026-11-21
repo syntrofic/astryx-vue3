@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef } from 'vue'
+import makeQRCode from 'qrcode-generator'
 import {
   SButton, SInput, SProgressBar, SRating, SSwitch, STextArea, applyBrandPatch, brandColors, brandThemeStyle,
   brandThemeSuggestions, createBrandTheme, exportBrandTheme,
@@ -21,6 +22,52 @@ const part = ref<BrandPart>('button-primary')
 const asset = ref('')
 const assetName = ref('')
 const license = ref('')
+const phoneHost = ref(typeof location === 'undefined' ? '' : location.origin + location.pathname)
+const agentJSON = ref('')
+const endpoint = ref('http://127.0.0.1:4481')
+const token = ref('')
+const phoneLink = computed(() => {
+  try {
+    const link = new URL(phoneHost.value)
+    if (!['http:', 'https:'].includes(link.protocol) || link.username || link.password) return ''
+    link.search = ''
+    link.searchParams.set('theme-preview','1')
+    link.searchParams.set('theme',mode.value)
+    link.searchParams.set('radius',String(current.value.radius))
+    for (const [key,value] of Object.entries(current.value.modes[mode.value])) if (value) link.searchParams.set(key,value)
+    return link.href
+  } catch { return '' }
+})
+const phoneQR = computed(() => {
+  try {
+    if (!phoneLink.value) return ''
+    const qr = makeQRCode(0, 'M')
+    qr.addData(phoneLink.value)
+    qr.make()
+    return qr.createDataURL(3, 10)
+  } catch { return '' }
+})
+function applyAgentPatch() {
+  try {
+    const value = JSON.parse(agentJSON.value)
+    if (!value || value.revision !== current.value.revision || !Array.isArray(value.changes) || value.changes.length > 60)
+      throw new Error('建议的修订与当前草稿不一致')
+    patch(value.changes as BrandChange[])
+  } catch (error) { message.value = error instanceof Error ? error.message : '无法应用建议' }
+}
+async function saveShared() {
+  try {
+    const url = new URL('/snapshots',endpoint.value)
+    if (!(url.protocol === 'https:' || url.protocol === 'http:' && ['127.0.0.1','localhost'].includes(url.hostname)) || url.username || url.password || !token.value)
+      throw new Error('需要有效的工作区地址和令牌')
+    const response = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json',authorization:'Bearer '+token.value},
+      body:JSON.stringify({ id: current.value.id+'-v'+current.value.revision, files: exported.value }),
+      redirect:'error',signal:AbortSignal.timeout(5000)})
+    if (!response.ok) throw new Error('保存共享修订失败')
+    message.value = '已把版本保存到授权工作区'
+  } catch (error) { message.value = error instanceof Error ? error.message : '保存共享修订失败' }
+}
+
 const previewPart = computed(() => {
   const item = current.value.parts['button-primary']
   return item ? { background: item.background, color: item.foreground, borderRadius: item.radius === undefined ? undefined : item.radius + 'px' } : {}
@@ -185,6 +232,27 @@ function download(file: keyof ReturnType<typeof exportBrandTheme>) {
         <a :href="item.url" rel="noreferrer">{{ item.label }}</a><small>{{ item.license }}</small>
         <SButton variant="ghost" size="sm" @click="patch([{ type:'settings', value:{ assets: current.assets.filter((_, i) => i !== index) } }])">移除</SButton>
       </div>
+    </section>
+    <section class="sy-agent-card">
+      <h3>手机验收</h3>
+      <SInput label="手机可访问的预览地址" v-model="phoneHost" />
+      <a v-if="phoneLink" :href="phoneLink" target="_blank" rel="noreferrer">打开手机主题</a>
+      <img v-if="phoneQR" :src="phoneQR" alt="手机主题预览二维码" width="138" height="138">
+    </section>
+    <section class="sy-agent-card">
+      <h3>编辑代理</h3>
+      <p>当前草稿修订 {{ current.revision }}</p>
+      <STextArea label="建议 JSON" v-model="agentJSON" :rows="3" />
+      <div class="sy-agent-actions">
+        <SButton size="sm" variant="secondary" @click="download('manifest.json')">导出当前草稿</SButton>
+        <SButton size="sm" variant="secondary" :disabled="!agentJSON" @click="applyAgentPatch">应用建议</SButton>
+      </div>
+    </section>
+    <section class="sy-agent-card">
+      <h3>保存共享主题</h3>
+      <code>syntrofic figma --id &lt;开发插件 ID&gt; --out ./figma-plugin</code>
+      <div class="sy-agent-actions"><SInput label="工作区地址" v-model="endpoint" /><SInput label="授权令牌" v-model="token" type="password" />
+        <SButton variant="secondary" size="sm" :disabled="!token" @click="saveShared">保存共享修订</SButton></div>
     </section>
     <p v-if="message" role="status">{{ message }}</p>
   </div>

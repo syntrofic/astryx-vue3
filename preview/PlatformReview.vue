@@ -13,7 +13,7 @@ import deliveryArea from './assets/delivery-area.png'
 const props = defineProps<{ selected: string }>()
 const records = parity.platform.map((item, index) => ({ ...item, number: String(340 + index) }))
 const active = computed(() => records.find(item => item.id === props.selected))
-const themeKinds = new Set(['DS-01', 'DS-03', 'DS-04', 'DS-07', 'DS-08', 'DS-09', 'DS-10', 'DS-11'])
+const themeKinds = new Set(['DS-01', 'DS-03', 'DS-04', 'DS-06', 'DS-07', 'DS-08', 'DS-09', 'DS-10', 'DS-11'])
 const query = ref('')
 const seen = ref(false)
 const components = [...parity.components, ...parity.packageExports]
