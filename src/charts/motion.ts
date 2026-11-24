@@ -1,3 +1,4 @@
+import { useReducedMotion } from '../internal/reduced-motion'
 import { onBeforeUnmount, shallowRef, watch, type Ref } from 'vue'
 import type { ChartDatum, ChartValue } from './types'
 import { cleanValue, lerp } from './values'
@@ -22,6 +23,7 @@ export function mixRows(from: readonly ChartDatum[], to: readonly ChartDatum[], 
 export function useChartMotion<T>(source: Readonly<Ref<T>>, enabled: () => boolean, root: Readonly<Ref<HTMLElement | null>>,
   mix: (from: T, to: T, t: number) => T): Readonly<Ref<T>> {
   const painted = shallowRef(source.value)
+  const reduced = useReducedMotion(root)
   let owner: Window | null | undefined
   let frame: number | undefined
   function cancel() {
@@ -31,7 +33,7 @@ export function useChartMotion<T>(source: Readonly<Ref<T>>, enabled: () => boole
   watch(source, next => {
     cancel()
     owner = root.value?.ownerDocument.defaultView
-    if (!owner || !enabled() || owner.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!owner || !enabled() || reduced.value) {
       painted.value = next
       return
     }
@@ -45,6 +47,7 @@ export function useChartMotion<T>(source: Readonly<Ref<T>>, enabled: () => boole
     }
     frame = view.requestAnimationFrame(paint)
   })
+  watch(reduced, value => { if (value) { cancel(); painted.value = source.value } })
   onBeforeUnmount(cancel)
   return painted
 }

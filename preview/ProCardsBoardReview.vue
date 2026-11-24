@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import { SAvatar, SButton, SHoloCard, SHoverCard, SKanban, SMotionText, SSwitch, useKanban,
   type KanbanColumn, type KanbanMove, type TableKey } from '../src'
+import HoverToolsReview from './HoverToolsReview.vue'
+import ReferenceScenariosReview from './ReferenceScenariosReview.vue'
 
 defineProps<{ id: string }>()
 const motion = ref(true)
@@ -100,7 +102,7 @@ function announce(tasks: readonly Task[], column: KanbanColumn, phase: 'grab' | 
         </template>
         <template #default="{ close }">
           <div class="review-hover__preview">
-            <div class="review-hover__profile"><SAvatar :name="person.name" :initials="person.initials" /><div><strong>{{ person.name }}</strong><small>{{ person.role }}</small></div></div>
+            <div class="review-hover__profile"><SAvatar :name="person.name" :initials="person.initials" :tooltip="false" /><div><strong>{{ person.name }}</strong><small>{{ person.role }}</small></div></div>
             <div class="review-hover__description"><strong>{{ person.project }}</strong><span>{{ person.detail }}</span></div>
             <SButton size="sm" variant="secondary" @click="previewResult = `已打开${person.project}`; close()">查看项目</SButton>
           </div>
@@ -112,6 +114,8 @@ function announce(tasks: readonly Task[], column: KanbanColumn, phase: 'grab' | 
       </SHoverCard>
     </div>
     <output class="review-hover__result"><SMotionText :value="previewResult" /></output>
+    <HoverToolsReview />
+    <ReferenceScenariosReview kind="hover" />
   </section>
 
   <section v-else class="review-kanban">

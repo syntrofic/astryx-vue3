@@ -1,0 +1,8 @@
+<section xmlns:th="https://www.thymeleaf.org" th:fragment="collection(title, description, cover, result, product)" class="collection">
+  <header class="page-head"><h1 th:text="${title}"></h1><p class="standfirst" th:if="${not #strings.isEmpty(description)}" th:text="${description}"></p></header>
+  <figure class="article-photo photo" th:if="${not #strings.isEmpty(cover)}"><img th:src="${cover}" alt=""></figure>
+  <th:block th:if="${product}"><th:block th:replace="~{modules/list :: cards(${result.items}, false)}"/></th:block>
+  <th:block th:unless="${product}"><ul th:replace="~{modules/list :: rows(${result.items})}"></ul></th:block>
+  <p class="empty" th:if="${#lists.isEmpty(result.items)}">暂无文章。</p>
+  <nav th:replace="~{modules/list :: pager(${result})}"></nav>
+</section>

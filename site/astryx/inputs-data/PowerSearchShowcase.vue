@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SPowerSearch, type SearchFilter } from '../../../src'; const filters=ref<SearchFilter[]>([]); const fields=[{key:'status',label:'Status',type:'string' as const},{key:'title',label:'Title',type:'string' as const}]</script><template><SPowerSearch v-model="filters" :fields="fields" placeholder="Search by status or title…" /></template>

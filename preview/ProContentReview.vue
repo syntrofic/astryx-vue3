@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import StreamingTextReview from './StreamingTextReview.vue'
 import { onBeforeUnmount, ref } from 'vue'
-import { SButton, SCodeBlock, SMotionText, SRichTextEditor, SStreamMarkdown, type RichTextDocument } from '../src'
+import { SButton, SCodeBlock, SMotionText, SRichTextEditor, SRichTextView, SStreamMarkdown, type RichTextDocument } from '../src'
+import ThemeContextReview from './ThemeContextReview.vue'
+import CodeBlockScenariosReview from './CodeBlockScenariosReview.vue'
+import MarkdownScenariosReview from './MarkdownScenariosReview.vue'
 
 defineProps<{ id: string }>()
 const initial: RichTextDocument = {
@@ -18,10 +22,11 @@ const initial: RichTextDocument = {
   ],
 }
 const document = ref(initial)
-const saved = ref<RichTextDocument>({ type: 'doc', content: [
+const saved = ref(JSON.stringify({ type: 'doc', content: [
   { type: 'paragraph', content: [{ type: 'text', text: '暂无已保存的草稿。' }] },
-] })
+] }))
 const result = ref('')
+const autoLink = { patterns: [{ pattern: /\bTEAM-\d+\b/g, href: (match: RegExpExecArray) => `/docs/standard-design/#${match[0]}` }] }
 const messages = {
   toolbar: '文本格式', selection: '选区格式', insert: '插入段落', blockStyle: '段落样式',
   paragraph: '段落', h1: '一级标题', h2: '二级标题', h3: '三级标题',
@@ -35,7 +40,7 @@ const messages = {
 function save(event: SubmitEvent) {
   const field = new FormData(event.currentTarget as HTMLFormElement).get('body')
   if (typeof field === 'string') {
-    saved.value = JSON.parse(field) as RichTextDocument
+    saved.value = field
     result.value = '草稿已保存'
   }
 }
@@ -90,21 +95,25 @@ const copyLabels = { copyLabel: '复制代码', copiedLabel: '已复制', failur
   <div v-if="id === 'WP.rich-text-editor'" class="content-review">
     <form class="content-review__form" @submit.prevent="save" @reset="result = ''">
       <SRichTextEditor v-model="document" name="body" label="编辑交付说明" placeholder="写下交付说明…" :max-length="250"
-        show-word-count locale="zh-CN" :messages="messages" />
+        show-word-count locale="zh-CN" :messages="messages" :auto-link="autoLink" />
       <div class="review__row">
         <SButton type="submit" size="sm">保存内容</SButton>
         <SButton type="reset" size="sm" variant="secondary">恢复草稿</SButton>
       </div>
       <p class="review__result"><SMotionText :value="result" announce /></p>
     </form>
-    <SRichTextEditor :model-value="saved" readonly variant="secondary" label="已保存内容" :show-count="false" :messages="messages" />
+    <SRichTextView :value="saved" label="已保存内容" error-fallback="无法读取草稿。" />
   </div>
   <div v-else-if="id === 'WP.markdown'" class="content-review">
-    <SStreamMarkdown :source="source" :streaming="streaming" v-bind="copyLabels" table-label="资源格式" />
+    <SStreamMarkdown data-review-streamed-document :source="source" :streaming="streaming" v-bind="copyLabels" table-label="资源格式" />
     <div class="review__row"><SButton size="sm" variant="secondary" :disabled="streaming" @click="send">继续输出</SButton></div>
+    <StreamingTextReview />
+    <MarkdownScenariosReview />
   </div>
   <div v-else class="content-review">
     <SCodeBlock :code="sampleCode" label="TypeScript · 评审主题" language="typescript" line-numbers v-bind="copyLabels" />
     <SCodeBlock code="pnpm check:catalog" language="shell" label="命令行" wrap :copyable="false" v-bind="copyLabels" />
+    <ThemeContextReview />
+    <CodeBlockScenariosReview />
   </div>
 </template>

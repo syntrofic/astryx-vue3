@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { STreeList } from '../../../src'; const items=[{id:'src',label:'src',kind:'folder' as const,expanded:true,children:[{id:'index',label:'index.ts',kind:'file' as const},{id:'app',label:'App.vue',kind:'file' as const}]},{id:'readme',label:'README.md',kind:'file' as const}]</script><template><STreeList :items="items" label="Project files" density="compact"/></template>

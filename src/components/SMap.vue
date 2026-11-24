@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { prefersReducedMotion } from '../internal/reduced-motion'
 import type { GeoJSONSource, Map as LibreMap, MapMouseEvent, MapOptions, Marker, Popup } from 'maplibre-gl'
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId, useTemplateRef, watch } from 'vue'
 import SButton from './SButton.vue'
@@ -128,7 +129,7 @@ function measureTheme() {
 }
 
 function motionDuration() {
-  return root.value?.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300
+  return root.value && prefersReducedMotion(root.value) ? 0 : 300
 }
 
 function removeLayers(instance: LibreMap) {

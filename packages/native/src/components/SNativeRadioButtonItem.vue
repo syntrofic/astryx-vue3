@@ -54,7 +54,7 @@ defineExpose({ focus: () => button.value?.focus() ?? false })
     :accessibilityHint="description"
     :disabled="inactive"
     :fill="fill"
-    :pressFill="theme.colors.surfaceSage"
+    :pressFill="theme.colors.surfaceMuted"
     :paddingInline="theme.geometry.space2"
     @tap="select"
   >

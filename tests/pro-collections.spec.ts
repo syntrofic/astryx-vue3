@@ -28,14 +28,34 @@ test('sorts, expands and edits grid rows with the keyboard and resizes columns',
   await editor.press('Escape')
   await expect(owner).toHaveAccessibleName('许澄')
 
+  await grid.evaluate(root => {
+    const animate = HTMLElement.prototype.animate
+    HTMLElement.prototype.animate = function (frames, options) {
+      if (this.tagName === 'TR' && root.contains(this) && Array.isArray(frames) && frames.some(frame => frame?.translate)) {
+        root.setAttribute('data-test-grid-row-motion', 'true')
+      }
+      return animate.call(this, frames, options)
+    }
+  })
   const pages = grid.getByRole('columnheader', { name: /页数/ })
   await pages.getByRole('button', { name: '页数' }).click()
   await expect(pages).toHaveAttribute('aria-sort', 'ascending')
   await expect(grid.getByRole('rowheader').first()).toHaveAccessibleName('评审记录')
+  await expect(grid).toHaveAttribute('data-test-grid-row-motion', 'true')
   const handle = grid.getByRole('separator', { name: '调整资料宽度' })
   await expect(handle).toHaveAttribute('aria-valuenow', '137')
-  await handle.press('ArrowRight')
+  await handle.scrollIntoViewIfNeeded()
+  const area = (await handle.locator('.sy-shell-resize__grab').boundingBox())!
+  expect(area.width).toBeCloseTo(16, 0)
+  const x = area.x + 2
+  const y = area.y + area.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 8, y, { steps: 3 })
+  await page.mouse.up()
   await expect(handle).toHaveAttribute('aria-valuenow', '145')
+  await handle.press('ArrowRight')
+  await expect(handle).toHaveAttribute('aria-valuenow', '153')
 })
 
 test('reorders and filters rows and applies a bulk action to selected rows', async ({ page }) => {

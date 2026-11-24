@@ -1,10 +1,17 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import ScrollHooksReview from './ScrollHooksReview.vue'
+import { nextTick, onBeforeUnmount, ref } from 'vue'
 import {
-  SAvatarGroup, SButton, SDrawer, SInput, SKbd, SMeter, SProgressBar, SProgressCircle,
-  SScrollShadow, SSelect, SSheet, SSlider, SSwitch, SToastProvider, STypography, createToastQueue,
+  SAvatarGroup, SBottomSheetSwitcher, SButton, SDialog, SDrawer, SHeading, SInput, SKbd, SMeter, SProgressBar, SProgressCircle,
+  SScrollShadow, SSelect, SSheet, SSlider, SSwitch, SToastProvider, STypography, createToastQueue, useToast,
 } from '../src'
 import type { AvatarPerson, PanelSide, PanelSnapPoint } from '../src'
+import IdentityMediaReview from './IdentityMediaReview.vue'
+import OverlayPresentationReview from './OverlayPresentationReview.vue'
+import MeasurementScenariosReview from './MeasurementScenariosReview.vue'
+import ToastScenariosReview from './ToastScenariosReview.vue'
+import AnnotationScenariosReview from './AnnotationScenariosReview.vue'
+import ContentScenariosReview from './ContentScenariosReview.vue'
 
 defineProps<{ id: string }>()
 const positions: { side: PanelSide; caption: string }[] = [
@@ -16,15 +23,27 @@ const drawerSide = ref<PanelSide>('right')
 const sheetOpen = ref(false)
 const sheetSide = ref<PanelSide>('bottom')
 const sheetPoint = ref<PanelSnapPoint | null | undefined>(undefined)
+const sheetFlow = ref<string | null>(null)
+const deliveryAddress = ref('')
+const flowSteps = [
+  { id: 'details', title: '配送设置', description: '填写配送地址。', purpose: 'form' as const, size: 'md' as const },
+  { id: 'confirm', title: '核对配送地址', size: 'md' as const },
+]
 const detached = ref(true)
 const work = ref('')
 const channel = ref('team')
 const toastQueue = createToastQueue()
 const toastStatus = ref('')
+const toastDialog = ref(false)
+const toastDrawer = ref(false)
+const notify = useToast()
+let dismissNotice: (() => void) | undefined
 const progress = ref(62)
 const pending = ref(false)
 const quota = ref<number | number[]>([25, 65])
 const temperature = ref<number | number[]>(45)
+const coastCount = ref(0)
+const coastCommitted = ref<number>()
 const vertical = ref(false)
 const avatarGrid = ref(false)
 const horizontalScroll = ref(false)
@@ -83,6 +102,24 @@ function saveToast() {
   })
 }
 
+function showNotice() {
+  dismissNotice = notify({ body: '连接检查通过', uniqueID: 'connection-check', isAutoHide: false,
+    onHide: reason => { toastStatus.value = reason === 'manual' ? '已关闭连接提示' : '连接提示已自动关闭' } })
+  notify({ body: '重复的连接提示', uniqueID: 'connection-check', collisionBehavior: 'ignore', isAutoHide: false })
+}
+
+function replaceNotice() {
+  notify({ body: '连接复核已完成', uniqueID: 'connection-check', isAutoHide: false,
+    onHide: () => { toastStatus.value = '已关闭复核提示' } })
+}
+
+async function finishNoticeWithDuplicate() {
+  const dismiss = notify({ body: '正在完成退出', uniqueID: 'leaving-toast', isAutoHide: false })
+  await nextTick()
+  dismiss()
+  notify({ body: '应忽略正在退出的重复提示', uniqueID: 'leaving-toast', collisionBehavior: 'ignore', isAutoHide: false })
+}
+
 function advance() {
   progress.value = progress.value >= 100 ? 20 : Math.min(100, progress.value + 12)
 }
@@ -105,6 +142,7 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
       </div>
       <template #footer="{ close }"><SButton size="sm" @click="close">保存设置</SButton></template>
     </SDrawer>
+    <OverlayPresentationReview kind="drawer" />
   </div>
 
   <div v-else-if="id === 'W.sheet'" class="review__stack">
@@ -148,6 +186,23 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
         </dl>
       </div>
     </SSheet>
+    <SButton size="sm" variant="ghost" @click="sheetFlow = 'details'">打开配送流程</SButton>
+    <SBottomSheetSwitcher v-model:active-sheet="sheetFlow" :steps="flowSteps" dismiss-label="关闭流程" detached>
+      <template #default="{ step, activate, close }">
+        <div v-if="step.id === 'details'" class="review__stack">
+          <SInput v-model="deliveryAddress" label="街道地址" autofocus />
+          <SButton size="sm" :disabled="!deliveryAddress.trim()" @click="activate('confirm')">核对地址</SButton>
+        </div>
+        <div v-else class="review__stack">
+          <p>{{ deliveryAddress }}</p>
+          <div class="review__row">
+            <SButton size="sm" variant="secondary" @click="activate('details')">返回修改</SButton>
+            <SButton size="sm" @click="close">完成配送设置</SButton>
+          </div>
+        </div>
+      </template>
+    </SBottomSheetSwitcher>
+    <OverlayPresentationReview kind="sheet" />
   </div>
 
   <SToastProvider
@@ -166,8 +221,19 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
         <SButton size="sm" variant="secondary" @click="showToast('action')">归档项目</SButton>
         <SButton size="sm" variant="secondary" @click="saveToast">同步更改</SButton>
         <SButton size="sm" variant="ghost" @click="showToast('short')">短时提示</SButton>
+        <SButton size="sm" variant="ghost" @click="showNotice">全局连接提示</SButton>
+        <SButton size="sm" variant="ghost" @click="dismissNotice?.()">关闭全局提示</SButton>
+        <SButton size="sm" variant="ghost" @click="replaceNotice">替换全局提示</SButton>
+        <SButton size="sm" variant="ghost" @click="finishNoticeWithDuplicate">测试退出提示去重</SButton>
+        <SButton size="sm" variant="secondary" @click="toastDialog = true">打开通知对话框</SButton>
       </div>
       <span v-if="toastStatus" class="review__result" role="status">{{ toastStatus }}</span>
+      <SDialog v-model:open="toastDialog" title="通知与对话框">
+        <SButton size="sm" variant="secondary" @click="toastDrawer = true">打开通知副面板</SButton>
+        <SButton size="sm" variant="ghost" @click="toastDialog = false">关闭通知对话框</SButton>
+        <SDrawer v-model:open="toastDrawer" title="通知副面板" modal dismiss-label="关闭通知副面板" />
+      </SDialog>
+      <ToastScenariosReview />
     </div>
   </SToastProvider>
 
@@ -189,11 +255,15 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
       v-model="temperature"
       label="环境照度"
       orientation="vertical"
+      coast
       :step="5"
       :marks="marks"
       show-steps
+      @commit="coastCount++; coastCommitted = Number($event)"
     />
+    <output v-if="vertical" aria-label="最终照度">{{ coastCommitted ?? '未提交' }} · {{ coastCount }}</output>
     <SSwitch v-model="vertical">纵向</SSwitch>
+    <MeasurementScenariosReview kind="slider" />
   </div>
 
   <div v-else-if="id === 'W.meter'" class="review__stack">
@@ -231,6 +301,7 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
       <SButton size="sm" variant="secondary" @click="advance">更新进度</SButton>
       <SSwitch v-model="pending">进度未知</SSwitch>
     </div>
+    <MeasurementScenariosReview v-if="id === 'W.progress-bar'" kind="progress" />
   </div>
 
   <div v-else-if="id === 'W.avatar-group'" class="review__stack">
@@ -242,21 +313,26 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
       :overflow-label="describeOverflow"
     />
     <SSwitch v-model="avatarGrid">展开协作者</SSwitch>
+    <IdentityMediaReview kind="group" />
   </div>
 
   <div v-else-if="id === 'W.kbd'" class="review__stack">
     <div class="review__row"><span>打开项目搜索</span><SKbd :keys="['command', 'K']" label="Command 加 K" /></div>
     <div class="review__row"><span>切换搜索结果</span><SKbd :keys="['up', 'down']" separator="/" label="上或下方向键" /></div>
     <div class="review__row"><span>关闭搜索</span><SKbd :keys="['escape']" /></div>
+    <AnnotationScenariosReview kind="kbd" />
   </div>
 
-  <STypography v-else-if="id === 'W.typography'" as="article" variant="prose">
-    <STypography variant="h2" balance>品牌资源库</STypography>
-    <STypography variant="lead">统一图形、色彩和文字素材的使用方式。</STypography>
-    <STypography variant="h3">文件与授权</STypography>
-    <STypography>发布前检查素材的授权范围，并将最终版本存入 <STypography variant="code">assets/brand</STypography>。</STypography>
-    <STypography variant="caption" tone="muted">更新于 2026 年 11 月 20 日</STypography>
-  </STypography>
+  <template v-else-if="id === 'W.typography'">
+    <STypography as="article" variant="prose">
+      <SHeading :level="2" type="display-2" balance>品牌资源库</SHeading>
+      <STypography variant="lead">统一图形、色彩和文字素材的使用方式。</STypography>
+      <SHeading :level="3">文件与授权</SHeading>
+      <STypography>发布前检查素材的授权范围，并将最终版本存入 <STypography variant="code">assets/brand</STypography>。</STypography>
+      <STypography variant="caption" tone="muted">更新于 2026 年 11 月 20 日</STypography>
+    </STypography>
+    <ContentScenariosReview kind="typography" />
+  </template>
 
   <div v-else class="review__stack">
     <SScrollShadow
@@ -278,6 +354,7 @@ onBeforeUnmount(() => { if (timer) clearTimeout(timer) })
       <SSwitch v-model="horizontalScroll">横向</SSwitch>
       <SSwitch v-model="recentOnly" :disabled="horizontalScroll">仅看最近</SSwitch>
     </div>
+    <ScrollHooksReview kind="strip" />
   </div>
 </template>
 

@@ -1,12 +1,28 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue'
+import MenuPressReview from './MenuPressReview.vue'
+import MenuPresentationReview from './MenuPresentationReview.vue'
+import PopoverScenariosReview from './PopoverScenariosReview.vue'
+import DisclosureScenariosReview from './DisclosureScenariosReview.vue'
+import LinkScenariosReview from './LinkScenariosReview.vue'
+import ToggleScenariosReview from './ToggleScenariosReview.vue'
+import ToolbarScenariosReview from './ToolbarScenariosReview.vue'
+import BreadcrumbScenariosReview from './BreadcrumbScenariosReview.vue'
+import MoreMenuScenariosReview from './MoreMenuScenariosReview.vue'
+import TypeaheadScenariosReview from './TypeaheadScenariosReview.vue'
+import PaginationScenariosReview from './PaginationScenariosReview.vue'
+import EmptyAlertScenariosReview from './EmptyAlertScenariosReview.vue'
+import CompoundMenuScenariosReview from './CompoundMenuScenariosReview.vue'
+import { onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import {
   SAccordion, SAlertDialog, SAutocomplete, SBreadcrumbs, SButton, SCheckbox, SComboBox,
   SDialog, SDisclosure, SDisclosureGroup, SDropdown, SEmptyState, SHeader, SInput,
   SLink, SListBox, SMenu, SMenuItem, SMenuSection, SMotionText, SPagination, SPopover, SSurface,
-  STag, STagGroup, SToggleButton, SToggleButtonGroup, SToolbar,
+  STag, STagGroup, SToggleButton, SToggleButtonGroup, SToolbar, usePopover,
 } from '../src'
 import type { MenuEntry, SelectOption, TagItem } from '../src'
+import CollectionFocusReview from './CollectionFocusReview.vue'
+import LinkContextReview from './LinkContextReview.vue'
+import ComboboxToolsReview from './ComboboxToolsReview.vue'
 
 defineProps<{ id: string }>()
 
@@ -20,6 +36,11 @@ const choices = ref<readonly string[]>(['author', 'asc'])
 const note = ref('')
 const open = ref(false)
 const popup = ref(false)
+const anchorVisible = ref(false)
+const recordAnchor = useTemplateRef<HTMLSpanElement>('recordAnchor')
+const fileAnchor = useTemplateRef<HTMLSpanElement>('fileAnchor')
+const recordPopover = usePopover({ anchor: () => recordAnchor.value, label: '记录详情', dismissOnOutside: false,
+  tabBehavior: 'contain', closeButton: true, closeLabel: '关闭记录详情' })
 const showLongList = ref(false)
 const picked = ref<string[]>(['design'])
 const combo = ref('design')
@@ -112,12 +133,19 @@ function removeTag(key: string) {
 </script>
 
 <template>
-  <div v-if="id === 'W.link'" class="review__row">
-    <SLink href="./#projects">查看项目列表</SLink>
-    <SLink href="./#projects" target="_blank">在新窗口打开项目</SLink>
-    <SLink href="./#projects" disabled>归档受限</SLink>
-  </div>
-  <SBreadcrumbs v-else-if="id === 'W.breadcrumbs'" :items="crumbs" label="项目位置" />
+  <template v-if="id === 'W.link'">
+    <div class="review__row">
+      <SLink href="./#projects">查看项目列表</SLink>
+      <SLink href="./#projects" target="_blank">在新窗口打开项目</SLink>
+      <SLink href="./#projects" disabled>归档受限</SLink>
+    </div>
+    <LinkContextReview />
+    <LinkScenariosReview />
+  </template>
+  <template v-else-if="id === 'W.breadcrumbs'">
+    <SBreadcrumbs :items="crumbs" label="项目位置" />
+    <BreadcrumbScenariosReview />
+  </template>
   <template v-else-if="id === 'W.pagination'">
     <SPagination
       v-model="page"
@@ -129,25 +157,37 @@ function removeTag(key: string) {
       :jump-label="number => `跳到第 ${number} 页`"
     />
     <p class="review__result"><SMotionText :value="`当前为第 ${page} 页`" motion="roll" announce /></p>
+    <PaginationScenariosReview />
   </template>
-  <div v-else-if="id === 'W.toggle-button'" class="review__row">
-    <SToggleButton v-model="enabled">只看收藏</SToggleButton>
-    <SToggleButton :model-value="true" disabled>团队可见</SToggleButton>
-  </div>
+  <template v-else-if="id === 'W.toggle-button'">
+    <div class="review__row">
+      <SToggleButton v-model="enabled">只看收藏</SToggleButton>
+      <SToggleButton :model-value="true" disabled>团队可见</SToggleButton>
+    </div>
+    <ToggleScenariosReview />
+  </template>
   <div v-else-if="id === 'W.toggle-button-group'" class="review__stack">
     <SToggleButtonGroup v-model="single" :items="toggleItems" label="可见范围" />
     <SToggleButtonGroup v-model="multi" multiple :items="groups" label="订阅分类" />
+    <ToggleScenariosReview group />
   </div>
   <template v-else-if="id === 'W.toolbar'">
     <SToolbar label="文件操作" :items="toolbar" @action="key => note = toolbar.find(item => item.id === key)?.label ?? ''" />
     <p class="review__result"><SMotionText :value="note" announce /></p>
+    <ToolbarScenariosReview />
   </template>
   <SAccordion v-else-if="id === 'W.accordion'" v-model="panel" :items="sections" label="项目详情" />
-  <SDisclosure v-else-if="id === 'W.disclosure'" title="文档说明" default-open>这里保存品牌手册和素材的更新记录。</SDisclosure>
-  <SDisclosureGroup v-else-if="id === 'W.disclosure-group'" v-model="disclosures" label="品牌资源库">
-    <SDisclosure title="发布资料" value="assets">标志、字体、电邮签名和社交媒体素材。</SDisclosure>
-    <SDisclosure title="字体授权" value="license">团队可查看到期时间和续期记录。</SDisclosure>
-  </SDisclosureGroup>
+  <template v-else-if="id === 'W.disclosure'">
+    <SDisclosure title="文档说明" default-open>这里保存品牌手册和素材的更新记录。</SDisclosure>
+    <DisclosureScenariosReview kind="disclosure" />
+  </template>
+  <template v-else-if="id === 'W.disclosure-group'">
+    <SDisclosureGroup v-model="disclosures" label="品牌资源库">
+      <SDisclosure title="发布资料" value="assets">标志、字体、电邮签名和社交媒体素材。</SDisclosure>
+      <SDisclosure title="字体授权" value="license">团队可查看到期时间和续期记录。</SDisclosure>
+    </SDisclosureGroup>
+    <DisclosureScenariosReview kind="group" />
+  </template>
   <template v-else-if="id === 'W.alert-dialog'">
     <SButton variant="danger" @click="open = true">删除草稿</SButton>
     <SAlertDialog
@@ -157,8 +197,10 @@ function removeTag(key: string) {
       confirm-label="删除"
       cancel-label="取消"
       @confirm="note = '草稿已删除'"
+      @cancel="note = '草稿已保留'"
     />
     <p class="review__result"><SMotionText :value="note" announce /></p>
+    <EmptyAlertScenariosReview kind="alert" />
   </template>
   <template v-else-if="id === 'W.popover'">
     <div class="review__row">
@@ -179,10 +221,27 @@ function removeTag(key: string) {
         <SInput label="负责人" placeholder="输入姓名" />
       </SPopover>
     </SDialog>
+    <div class="review__row">
+      <SButton size="sm" variant="secondary" aria-haspopup="dialog" :aria-expanded="recordPopover.isOpen.value"
+        @click="anchorVisible = true; recordPopover.show(() => recordAnchor)">查看记录详情</SButton>
+      <SButton size="sm" variant="ghost" @click="recordPopover.show(() => fileAnchor)">移动到文件标记</SButton>
+    </div>
+    <div class="review__row">
+      <span v-if="anchorVisible" ref="recordAnchor">交付记录标记</span>
+      <span ref="fileAnchor">待审文件标记</span>
+    </div>
+    <component :is="recordPopover.element">
+      <SInput label="记录说明" />
+    </component>
+    <PopoverScenariosReview />
   </template>
   <template v-else-if="id === 'W.dropdown'">
     <div class="review__row"><SDropdown v-model="choices" label="文件操作" :items="items" @action="menuAction" /></div>
     <p class="review__result"><SMotionText :value="note" announce /></p>
+    <MenuPresentationReview kind="dropdown" />
+    <MoreMenuScenariosReview />
+    <CompoundMenuScenariosReview kind="dropdown" />
+    <MenuPressReview />
   </template>
   <template v-else-if="id === 'W.export.menu' || id === 'W.export.menu-item' || id === 'W.export.menu-section'">
     <div class="review__row">
@@ -204,6 +263,7 @@ function removeTag(key: string) {
         </template>
       </SMenu>
     </div>
+    <MenuPressReview v-if="id === 'W.export.menu'" />
     <p class="review__result"><SMotionText :value="note" announce /></p>
   </template>
   <SSurface v-else-if="id === 'W.export.header'" class="review__block" tone="sage">
@@ -224,18 +284,13 @@ function removeTag(key: string) {
       label="项目分类"
       empty-text="暂无分类"
     />
+    <CollectionFocusReview v-if="id === 'W.list-box'" variant="list" />
   </template>
-  <SComboBox
-    v-else-if="id === 'W.combo-box'"
-    v-model="combo"
-    label="项目分类"
-    :options="groups"
-    placeholder="搜索分类"
-    clear-label="清除分类"
-    trigger-label="显示分类"
-    empty-text="暂无匹配分类"
-    clearable
-  />
+  <template v-else-if="id === 'W.combo-box'">
+    <SComboBox v-model="combo" label="项目分类" :options="groups" placeholder="搜索分类" clear-label="清除分类"
+      trigger-label="显示分类" empty-text="暂无匹配分类" clearable />
+    <ComboboxToolsReview />
+  </template>
   <template v-else-if="id === 'W.autocomplete'">
     <SAutocomplete
       v-model="autoText"
@@ -251,6 +306,7 @@ function removeTag(key: string) {
       @select="record => note = record.label"
     />
     <p class="review__result"><SMotionText :value="note" announce /></p>
+    <TypeaheadScenariosReview />
   </template>
   <template v-else-if="id === 'W.export.tag'">
     <div class="review__row">

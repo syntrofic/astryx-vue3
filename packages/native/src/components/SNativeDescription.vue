@@ -5,5 +5,5 @@ defineProps<{ text: string }>()
 </script>
 
 <template>
-  <SNativeText :text="text" size="caption" tone="muted" />
+  <SNativeText :text="text" tone="muted" />
 </template>

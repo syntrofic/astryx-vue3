@@ -31,7 +31,7 @@ let lastWidth = 0
 function measure() {
   const rootSize = root.value?.nativeView.getActualSize()
   if (!rootSize?.width) return
-  const width = Math.max(1, rootSize.width - theme.value.geometry.space4 * 2)
+  const width = Math.max(1, rootSize.width - theme.value.geometry.space3 * 2)
   const head = header.value?.nativeView.getActualSize()?.height ?? 0
   const tail = footer.value?.nativeView.getActualSize()?.height ?? 0
   const content = body.value?.nativeView
@@ -67,8 +67,8 @@ watch(() => props.shown, shown => {
       rows="auto,*,auto"
       :height="height"
       :verticalAlignment="height === undefined ? 'stretch' : 'top'"
-      :paddingLeft="theme.geometry.space4"
-      :paddingRight="theme.geometry.space4"
+      :paddingLeft="theme.geometry.space3"
+      :paddingRight="theme.geometry.space3"
       :paddingTop="theme.geometry.space3"
       :paddingBottom="inset"
     >

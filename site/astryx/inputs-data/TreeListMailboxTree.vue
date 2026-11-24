@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { STreeList } from '../../../src'; const items=[{id:'inbox',label:'Inbox',kind:'folder' as const,expanded:true,children:[{id:'primary',label:'Primary',kind:'file' as const},{id:'social',label:'Social',kind:'file' as const}]},{id:'sent',label:'Sent',kind:'file' as const},{id:'archive',label:'Archive',kind:'folder' as const}]</script><template><STreeList :items="items" label="Mailbox" density="balanced"/></template>

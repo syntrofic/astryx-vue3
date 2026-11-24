@@ -169,9 +169,9 @@ defineExpose({ show, focusDate })
         <SNativeMotionText :value="heading" :size="17" verticalAlignment="middle" />
       </SNativePressableFeedback>
       <SNativeMotionText v-else :col="rtl ? 2 : 0" :value="heading" :size="17" verticalAlignment="middle" />
-      <SNativeButton col="1" :label="rtl ? '›' : '‹'" :accessibilityLabel="previousMonthLabel" size="sm" variant="ghost" fullWidth
+      <SNativeButton col="1" :label="previousMonthLabel" :icon="rtl ? 'chevron-right' : 'chevron-left'" size="sm" variant="ghost" fullWidth
         :disabled="disabled || !nativeCalendarCanPage(period, -1, props)" @tap="page(-1)" />
-      <SNativeButton :col="rtl ? 0 : 2" :label="rtl ? '‹' : '›'" :accessibilityLabel="nextMonthLabel" size="sm" variant="ghost" fullWidth
+      <SNativeButton :col="rtl ? 0 : 2" :label="nextMonthLabel" :icon="rtl ? 'chevron-left' : 'chevron-right'" size="sm" variant="ghost" fullWidth
         :disabled="disabled || !nativeCalendarCanPage(period, 1, props)" @tap="page(1)" />
     </GridLayout>
     <SNativeReveal :open="yearOpen">
@@ -181,7 +181,7 @@ defineExpose({ show, focusDate })
     <GridLayout ref="host" :clipToBounds="true">
       <GridLayout ref="grid" :rows="tracks" columns="*,*,*,*,*,*,*" direction="ltr" @swipe="swipe">
         <GridLayout v-if="marker" ref="mark" :row="marker.offset" :col="marker.column" margin="2"
-          :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" :backgroundColor="theme.colors.accentSoft" :isUserInteractionEnabled="false" :accessibilityHidden="true" />
+          :borderRadius="theme.geometry.radiusMd" :backgroundColor="theme.colors.accentSoft" :isUserInteractionEnabled="false" :accessibilityHidden="true" />
         <SNativeText v-for="(day, index) in weekdays" :key="index" row="0" :col="rtl ? 6 - index : index"
           :text="day" size="caption" textAlignment="center" verticalAlignment="middle" />
         <template v-for="day in days" :key="day.key">
@@ -190,7 +190,7 @@ defineExpose({ show, focusDate })
           <SNativePressableFeedback v-if="!day.outside || showOutsideMonth" :ref="control => remember(day.key, control)"
             :row="day.offset" :col="day.column" :label="nativeDateLabel(day.date, locale)" :disabled="!usable(day.date)"
             :accessibilityState="day.active || day.range ? AccessibilityState.Selected : undefined" :paddingInline="0" :minWidth="0" :minHeight="40"
-            fill="transparent" :pressFill="theme.colors.surfaceSage" :navigate="key => navigate(day.date, key)" @pressed-change="held => held && emit('day-focus', day.date)" @tap="select(day.date)">
+            fill="transparent" :pressFill="theme.colors.surfaceMuted" :navigate="key => navigate(day.date, key)" @pressed-change="held => held && emit('day-focus', day.date)" @tap="select(day.date)">
             <slot name="day" :date="day.date" :selected="Boolean(day.active || day.range)" :today="day.today" :outside="day.outside" :disabled="!usable(day.date)">
               <SNativeText :text="nativeDateLabel(day.date, locale, 'day')" textAlignment="center" verticalAlignment="middle"
                 :emphasized="day.active || day.today || day.range === 'start' || day.range === 'end'" :color="day.active || day.today || day.range ? theme.colors.accentText : day.outside ? theme.colors.textMuted : theme.colors.text" />

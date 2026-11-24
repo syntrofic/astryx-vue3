@@ -4,6 +4,7 @@ import { computed, nextTick, shallowRef, useTemplateRef, watch } from 'nativescr
 import { useNativeUI } from '../context'
 import { useNativeMotion } from '../motion'
 import SNativeMotionText from './SNativeMotionText.vue'
+import SNativeAvatarStatusDot, { type NativePresence } from './SNativeAvatarStatusDot.vue'
 
 const props = withDefaults(defineProps<{
   src?: string | ImageSource | null
@@ -13,21 +14,25 @@ const props = withDefaults(defineProps<{
   size?: number | 'sm' | 'md' | 'lg'
   shape?: 'circle' | 'rounded'
   tone?: 'neutral' | 'sage' | 'blue'
-}>(), { size: 'md', shape: 'circle', tone: 'sage' })
+  presence?: NativePresence
+  presenceLabel?: string
+}>(), { size: 'md', shape: 'circle', tone: 'neutral' })
 const emit = defineEmits<{ 'status-change': [state: 'fallback' | 'loading' | 'loaded' | 'error'] }>()
-const { theme } = useNativeUI()
+const { theme, direction } = useNativeUI()
 const runMotion = useNativeMotion()
 const image = useTemplateRef<{ nativeView: Image }>('image')
 const loaded = shallowRef<ImageSource>()
 const status = shallowRef<'fallback' | 'loading' | 'loaded' | 'error'>('fallback')
 const label = computed(() => props.alt ?? props.name ?? '')
+const presenceNames = { online: 'Online', away: 'Away', busy: 'Busy', offline: 'Offline' }
+const accessibilityLabel = computed(() => [label.value, props.presenceLabel ?? (props.presence && presenceNames[props.presence])].filter(Boolean).join(', '))
 const fallback = computed(() => props.initials ?? Array.from((props.name ?? label.value).trim()).slice(0, 2).join(''))
-const dimensions = { sm: 30, md: 40, lg: 54 }
+const dimensions = { sm: 30, md: 36, lg: 54 }
 const size = computed(() => typeof props.size === 'number'
   ? Number.isFinite(props.size) ? Math.max(16, props.size) : 40
   : dimensions[props.size])
 const base = computed(() => props.tone === 'blue' ? theme.value.colors.surfaceBlue
-  : props.tone === 'neutral' ? theme.value.colors.surfaceMuted : theme.value.colors.surfaceSage)
+  : props.tone === 'neutral' ? theme.value.colors.control : theme.value.colors.surfaceSage)
 
 function report(state: typeof status.value) {
   if (state === status.value) return
@@ -79,12 +84,12 @@ watch(() => props.src, async (source, _, onCleanup) => {
   <GridLayout
     :width="size"
     :height="size"
-    :borderRadius="shape === 'circle' ? size / 2 : theme.geometry.radiusMd"
-    :clipToBounds="true"
+    :borderRadius="shape === 'circle' ? size / 2 : theme.geometry.radiusSm"
+    :clipToBounds="!presence"
     :backgroundColor="base"
-    :accessible="Boolean(label)"
-    :accessibilityHidden="!label"
-    :accessibilityLabel="label || undefined"
+    :accessible="Boolean(accessibilityLabel)"
+    :accessibilityHidden="!accessibilityLabel"
+    :accessibilityLabel="accessibilityLabel || undefined"
     :accessibilityRole="AccessibilityRole.Image"
   >
     <GridLayout horizontalAlignment="center" verticalAlignment="middle" :accessibilityHidden="true">
@@ -96,11 +101,13 @@ watch(() => props.src, async (source, _, onCleanup) => {
       ref="image"
       :src="loaded"
       :opacity="0"
-      :borderRadius="shape === 'circle' ? size / 2 : theme.geometry.radiusMd"
+      :borderRadius="shape === 'circle' ? size / 2 : theme.geometry.radiusSm"
       stretch="aspectFill"
       :accessibilityHidden="true"
       :isUserInteractionEnabled="false"
       @loaded="showImage"
     />
+    <SNativeAvatarStatusDot v-if="presence" :presence="presence" :size="Math.min(14, Math.max(8, size * .28))"
+      :horizontalAlignment="direction === 'rtl' ? 'left' : 'right'" verticalAlignment="bottom" />
   </GridLayout>
 </template>

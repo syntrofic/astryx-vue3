@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { SActionBar, SButton, SInput, SKpi, SKpiGroup, SListView, SMotionText, STimeline, STimelineItem, SWidget,
   type TableKey, type TimelineStatus } from '../src'
+import SemanticListScenariosReview from './SemanticListScenariosReview.vue'
 
 defineProps<{ id: string }>()
 const summary = ref('')
@@ -75,6 +76,7 @@ onBeforeUnmount(() => {
       </template>
     </SListView>
     <output class="review-list-view__result"><SMotionText :value="summary" /></output>
+    <SemanticListScenariosReview />
   </section>
 
   <section v-else-if="id === 'WP.timeline'" class="review-timelines">

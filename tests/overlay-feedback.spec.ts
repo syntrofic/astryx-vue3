@@ -95,6 +95,59 @@ test('resizes sheets on either axis and keeps the parent open after closing a ne
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 })
 
+test('sheets use release momentum and preserve the current detent during a slow pull toward dismissal', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 720 })
+  await page.goto('/?component=W.sheet')
+  await page.getByRole('button', { name: '底部面板' }).click()
+  const panel = page.getByRole('dialog', { name: '版本记录' })
+  const handle = panel.getByRole('button', { name: '调整面板大小' })
+  await expect.poll(async () => (await box(panel)).height).toBeCloseTo(278.4, 0)
+  await expect.poll(async () => (await box(panel)).y).toBeCloseTo(429.6, 0)
+
+  async function release(distance: number, elapsed: number) {
+    const bounds = await box(handle)
+    const x = bounds.x + bounds.width / 2
+    const y = bounds.y + bounds.height / 2
+    await handle.evaluate(node => {
+      node.addEventListener('pointerdown', event => {
+        const pointer = event as PointerEvent
+        const element = node as HTMLElement
+        element.dataset.testPointer = String(pointer.pointerId)
+        element.dataset.testStart = String(pointer.timeStamp)
+      }, { once: true })
+    })
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await handle.evaluate((node, data) => {
+      const { testPointer, testStart } = (node as HTMLElement).dataset
+      const pointerId = Number(testPointer)
+      for (const [type, time] of [['pointermove', data.elapsed], ['pointerup', data.elapsed + 2]] as const) {
+        const event = new PointerEvent(type, { pointerId, isPrimary: true, pointerType: 'mouse', clientX: data.x, clientY: data.y, bubbles: true })
+        Object.defineProperty(event, 'timeStamp', { value: Number(testStart) + time })
+        node.dispatchEvent(event)
+      }
+    }, { x, y: y + distance, elapsed })
+    await page.mouse.up()
+  }
+
+  await release(-26, 160)
+  await expect.poll(async () => (await box(panel)).height).toBeCloseTo(278.4, 0)
+  await expect(panel).not.toHaveAttribute('data-settling', 'true')
+  await release(-26, 5)
+  await expect.poll(async () => (await box(panel)).height).toBeCloseTo(487.2, 0)
+  await handle.press('Home')
+  await expect.poll(async () => (await box(panel)).height).toBeCloseTo(278.4, 0)
+  const bounds = await box(handle)
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2 + 43)
+  await expect.poll(async () => (await box(panel)).height).toBeCloseTo(278.4, 0)
+  await expect.poll(async () => (await box(panel)).y).toBeGreaterThan(450)
+  await page.waitForTimeout(105)
+  await page.mouse.up()
+  await expect.poll(async () => (await box(panel)).y).toBeCloseTo(429.6, 0)
+})
+
 test('expands the toast stack, runs actions, and pauses automatic closing on hover', async ({ page }) => {
   await page.goto('/?component=W.toast')
   const toasts = page.locator('.sy-toast')
@@ -122,6 +175,83 @@ test('expands the toast stack, runs actions, and pauses automatic closing on hov
   await expect(toasts.filter({ hasText: '同步完成' })).toBeVisible()
 })
 
+test('changes bottom-sheet steps inside one dialog and preserves form state', async ({ page }) => {
+  await page.goto('/?component=W.sheet')
+  const opener = page.getByRole('button', { name: '打开配送流程' })
+  await opener.click()
+  const details = page.getByRole('dialog', { name: '配送设置' })
+  const address = details.getByRole('textbox', { name: '街道地址' })
+  await address.fill('品牌街 12 号')
+  const panel = await details.elementHandle()
+  await details.getByRole('button', { name: '核对地址', exact: true }).click()
+  const confirmation = page.getByRole('dialog', { name: '核对配送地址' })
+  await expect(confirmation.getByText('品牌街 12 号')).toBeVisible()
+  expect(await confirmation.evaluate((element, previous) => element === previous, panel)).toBe(true)
+  await expect(confirmation.getByRole('region', { name: '核对配送地址' })).toBeFocused()
+  await confirmation.getByRole('button', { name: '返回修改' }).click()
+  await expect(address).toHaveValue('品牌街 12 号')
+  await expect(address).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(details).toBeHidden()
+  await expect(opener).toBeFocused()
+})
+
+test('the toast hook provides a fallback viewport and ignores duplicate notifications', async ({ page }) => {
+  await page.goto('/?component=W.toast')
+  await page.getByRole('button', { name: '全局连接提示' }).click()
+  const fallback = page.locator('.sy-toast-fallback')
+  await expect(fallback.locator('.sy-toast')).toHaveCount(1)
+  await expect(fallback.getByText('连接检查通过', { exact: true }).first()).toBeVisible()
+  await expect(fallback.getByText('重复的连接提示', { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '关闭全局提示' }).click()
+  await expect(fallback.locator('.sy-toast')).toHaveCount(0)
+  await expect(page.getByText('已关闭连接提示')).toBeVisible()
+})
+
+test('the toast hook overwrites an existing notification in place and ignores duplicates during exit', async ({ page }) => {
+  await page.goto('/?component=W.toast')
+  const toast = page.locator('.sy-toast-fallback .sy-toast')
+  await page.getByRole('button', { name: '全局连接提示' }).click()
+  await expect(toast).toBeVisible()
+  const card = await toast.elementHandle()
+  await page.getByRole('button', { name: '替换全局提示' }).click()
+  await expect(toast).toContainText('连接复核已完成')
+  expect(await toast.evaluate((current, old) => current === old, card)).toBe(true)
+  await page.getByRole('button', { name: '关闭全局提示' }).click()
+  await expect(toast).toBeVisible()
+  await toast.getByRole('button', { name: 'Dismiss notification' }).click()
+  await expect(toast).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: '已关闭复核提示' })).toBeVisible()
+  await page.getByRole('button', { name: '测试退出提示去重' }).click()
+  await expect(toast).toHaveCount(0)
+})
+
+test('top-layer notifications move into the active modal and keep the same card and controls', async ({ page }) => {
+  await page.goto('/?component=W.toast')
+  await page.getByRole('button', { name: '全局连接提示' }).click()
+  const fallback = page.locator('.sy-toast-fallback')
+  const toast = page.locator('.sy-toast-surface[data-top] .sy-toast')
+  await expect(fallback.locator('.sy-toast')).toBeVisible()
+  const card = await toast.elementHandle()
+  await page.getByRole('button', { name: '打开通知对话框' }).click()
+  const dialog = page.getByRole('dialog', { name: '通知与对话框' })
+  await expect(dialog.locator('.sy-toast')).toBeVisible()
+  const openDrawer = dialog.getByRole('button', { name: '打开通知副面板' })
+  await openDrawer.click()
+  const drawer = page.getByRole('dialog', { name: '通知副面板' })
+  await expect(drawer.locator('.sy-toast')).toBeVisible()
+  expect(await toast.evaluate((current, old) => current === old, card)).toBe(true)
+  await drawer.getByRole('button', { name: '关闭通知副面板' }).click()
+  await expect(dialog.locator(':scope > .sy-toast-surface .sy-toast')).toBeVisible()
+  await openDrawer.focus()
+  await page.keyboard.press('F6')
+  const closeToast = toast.getByRole('button', { name: 'Dismiss notification' })
+  await expect(closeToast).toBeFocused()
+  await closeToast.press('Enter')
+  await expect(toast).toHaveCount(0)
+  await expect(openDrawer).toBeFocused()
+})
+
 test('changes slider handles with the keyboard and pointer while keeping range and step limits', async ({ page }) => {
   await page.goto('/?component=W.slider')
   const lower = page.getByRole('slider', { name: '最小分配' })
@@ -132,8 +262,8 @@ test('changes slider handles with the keyboard and pointer while keeping range a
   await expect(upper).toHaveAttribute('aria-valuenow', '65')
   for (let index = 0; index < 11; index++) await lower.press('ArrowRight')
   await expect(lower).toHaveAttribute('aria-valuenow', '55')
-  await expect(page.locator('.sy-slider__step')).toHaveCount(21)
-  const rail = page.locator('.sy-slider')
+  const rail = page.locator('.sy-slider').filter({ has: lower })
+  await expect(rail.locator('.sy-slider__step')).toHaveCount(21)
   const bounds = await box(rail)
   await page.mouse.click(bounds.x + bounds.width * .9, bounds.y + bounds.height / 2)
   await expect(upper).toHaveAttribute('aria-valuenow', '90')
@@ -143,6 +273,43 @@ test('changes slider handles with the keyboard and pointer while keeping range a
   await expect(vertical).toHaveAttribute('aria-orientation', 'vertical')
   await vertical.press('ArrowUp')
   await expect(vertical).toHaveAttribute('aria-valuenow', '50')
+})
+
+test('a kinetic slider carries pointer velocity to a stepped value and commits once', async ({ page }) => {
+  await page.goto('/?component=W.slider')
+  await page.getByRole('switch', { name: '纵向' }).click()
+  const slider = page.getByRole('slider', { name: '环境照度' })
+  const point = await box(slider)
+  const x = point.x + point.width / 2
+  const y = point.y + point.height / 2
+  await slider.evaluate(node => {
+    const document = node.ownerDocument
+    let pointer: number | undefined
+    function stamp(event: PointerEvent) {
+      if (event.type === 'pointerdown' && node.contains(event.target as Node)) pointer = event.pointerId
+      if (pointer !== event.pointerId) return
+      const samples: Record<string, number> = { pointerdown: 100, pointermove: 116, pointerup: 132 }
+      Object.defineProperty(event, 'timeStamp', { value: samples[event.type] })
+      if (event.type === 'pointerup') {
+        node.setAttribute('data-value-at-release', node.getAttribute('aria-valuenow') ?? '')
+        for (const type of ['pointerdown', 'pointermove', 'pointerup'] as const) document.removeEventListener(type, stamp, true)
+      }
+    }
+    for (const type of ['pointerdown', 'pointermove', 'pointerup'] as const) document.addEventListener(type, stamp, true)
+  })
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await expect(slider).toHaveAttribute('data-pointer-pressed', 'true')
+  await page.mouse.move(x, y - 32)
+  await page.mouse.up()
+  const atLift = Number(await slider.getAttribute('data-value-at-release'))
+  await expect.poll(async () => Number(await slider.getAttribute('aria-valuenow'))).toBeGreaterThan(atLift)
+  const output = page.getByLabel('最终照度')
+  await expect(output).toHaveText(/^\d+ · 1$/)
+  const [value, count] = (await output.textContent())!.split(' · ').map(Number)
+  expect(value % 5).toBe(0)
+  expect(count).toBe(1)
+  await expect(slider).not.toHaveAttribute('data-pointer-pressed')
 })
 
 test('distinguishes meters and progress indicators and reserves space for an unknown value', async ({ page }) => {
@@ -169,6 +336,71 @@ test('distinguishes meters and progress indicators and reserves space for an unk
     await pending.click()
     await expect(progress).toHaveAttribute('aria-valuenow', '74')
   }
+})
+
+test('progress retargets its eased fill from the displayed position and uses a stationary pulse with reduced motion', async ({ page }) => {
+  await page.goto('/?component=W.progress-bar')
+  const progress = page.getByRole('progressbar', { name: '素材上传' })
+  const paint = await progress.evaluate(async node => {
+    const fill = node.querySelector('.sy-measure__fill')!
+    const change = [...document.querySelectorAll('button')].find(button => button.textContent?.trim() === '更新进度')!
+    change.click()
+    await Promise.resolve()
+    const first = fill.getAnimations()[0]
+    const duration = Number(first.effect?.getTiming().duration)
+    const easing = first.effect?.getTiming().easing
+    first.pause()
+    await first.ready
+    first.currentTime = duration / 2
+    const displayed = parseFloat(getComputedStyle(fill).getPropertyValue('--sy-measure-fraction'))
+    change.click()
+    await Promise.resolve()
+    const second = fill.getAnimations()[0].effect as KeyframeEffect
+    return { duration, easing, displayed, from: Number(second.getKeyframes()[0]['--sy-measure-fraction']) }
+  })
+  expect(paint.duration).toBeCloseTo(120, 2)
+  expect(paint.easing).toContain('cubic-bezier')
+  expect(paint.displayed).toBeGreaterThan(.7)
+  expect(paint.displayed).toBeLessThan(.74)
+  expect(paint.from).toBeCloseTo(paint.displayed, 3)
+  await expect(progress).toHaveAttribute('aria-valuenow', '86')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.getByRole('switch', { name: '进度未知' }).click()
+  const fill = progress.locator('.sy-measure__sweep > span')
+  await expect(fill).toHaveCSS('animation-name', 'sy-measure-pulse')
+  await expect(fill).toHaveCSS('transform', 'none')
+})
+
+test('switch drag previews the next value and toggles the native input once in either direction', async ({ page }) => {
+  await page.goto('/?component=W.switch')
+  const control = page.getByRole('switch', { name: '邮件提醒' })
+  const track = control.locator('+ .sy-switch__track')
+  await expect(control).toBeChecked()
+  await control.evaluate(node => {
+    node.setAttribute('data-changes', '0')
+    node.addEventListener('change', () => node.setAttribute('data-changes', String(Number(node.getAttribute('data-changes')) + 1)))
+  })
+  const bounds = await box(track)
+  const x = bounds.x + bounds.width / 2
+  const y = bounds.y + bounds.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - 13, y, { steps: 4 })
+  await expect(track).toHaveAttribute('data-preview', 'false')
+  await expect(control).toBeChecked()
+  await page.mouse.up()
+  await expect(control).not.toBeChecked()
+  await expect(control).toHaveAttribute('data-changes', '1')
+  await expect(track).not.toHaveAttribute('data-dragging')
+  await control.press('Space')
+  await expect(control).toBeChecked()
+  await control.locator('..').evaluate(node => node.setAttribute('dir', 'rtl'))
+  await drag(page, track, 13, 0)
+  await expect(control).not.toBeChecked()
+  await expect(control).toHaveAttribute('data-changes', '3')
+  await control.click()
+  await expect(control).toBeChecked()
+  await expect(control).toHaveAttribute('data-changes', '4')
 })
 
 test('shows avatar overflow counts, keyboard labels and semantic heading levels', async ({ page }) => {

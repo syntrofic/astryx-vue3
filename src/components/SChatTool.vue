@@ -5,6 +5,7 @@ import SButton from './SButton.vue'
 import SCodeBlock from './SCodeBlock.vue'
 import SMotionText from './SMotionText.vue'
 import type { ChatToolInfo, ChatToolState } from '../chat/types'
+import { labelDirection } from '../internal/label-direction'
 
 const props = defineProps<{
   tool: ChatToolInfo
@@ -72,7 +73,7 @@ watch(() => props.tool.state, (state, prior) => {
     <template #title>
       <slot name="title" :tool="tool" :status="status" :pending="pending">
         <span class="sy-chat-tool__header">
-          <span class="sy-chat-tool__title">
+          <span class="sy-chat-tool__title" :dir="labelDirection(tool.triggerPrefix ? tool.triggerPrefix + ' ' + tool.toolName : tool.toolName)">
             <span v-if="tool.triggerPrefix">{{ tool.triggerPrefix }} </span><strong>{{ tool.toolName }}</strong>
           </span>
           <span class="sy-chat-tool__state">

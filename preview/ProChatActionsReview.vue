@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import { SButton, SChatMessage, SChatMessageActions, SChatSource, SChatSources, SChatTool, SChatToolGroup, SMotionText } from '../src'
 import type { ChatMessageFeedback, ChatSourceInfo, ChatToolInfo, ChatToolState } from '../src'
 import chartFavicon from './assets/delivery-area.png'
+import ReferenceScenariosReview from './ReferenceScenariosReview.vue'
+import ChatToolCallScenariosReview from './ChatToolCallScenariosReview.vue'
 
 defineProps<{ id: string }>()
 const labels = { copy: '复制', copied: '已复制', 'copy-error': '复制失败', like: '有帮助', dislike: '没帮助', retry: '重试', share: '分享' }
@@ -77,6 +79,7 @@ const liveTool = computed<ChatToolInfo>(() => ({
         <SChatSource :source="source" @activate="item => { if (item.id === checklist.id) openedSource = !openedSource }" />
       </template>
     </SChatSources>
+    <ReferenceScenariosReview kind="citation" />
   </section>
 
   <section v-else class="review-chat-review review-chat-tools">
@@ -86,5 +89,6 @@ const liveTool = computed<ChatToolInfo>(() => ({
       approve-label="确认登记" reject-label="取消登记" approval-text="确认后会登记本次交付。"
       @approve="actionState = 'output-available'" @reject="actionState = 'output-error'" />
     <SChatToolGroup :tools="group" :state-labels="states" input-label="输入参数" output-label="复核结果" title="复核工具" />
+    <ChatToolCallScenariosReview />
   </section>
 </template>

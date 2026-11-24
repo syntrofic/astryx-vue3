@@ -9,6 +9,7 @@ const props = withDefaults(defineProps<{
   label: string
   size?: 'sm' | 'md' | 'lg'
   readonly?: boolean
+  controlled?: boolean
   disabled?: boolean
   reserve?: number
   formatLabel?: (label: string, count: number) => string
@@ -24,8 +25,10 @@ function toggle() {
   if (props.disabled || props.readonly) return
   const next = !selected.value
   const total = Math.max(0, number.value + (next ? 1 : -1))
-  selected.value = next
-  count.value = total
+  if (!props.controlled) {
+    selected.value = next
+    count.value = total
+  }
   emit('toggle', { emoji: props.emoji, selected: next, count: total })
 }
 </script>

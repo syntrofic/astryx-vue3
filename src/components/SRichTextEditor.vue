@@ -6,16 +6,15 @@ import { BubbleMenu, FloatingMenu } from '@tiptap/vue-3/menus'
 import { Plugin } from '@tiptap/pm/state'
 import { Placeholder } from '@tiptap/extensions'
 import StarterKit from '@tiptap/starter-kit'
-import { ToolbarButton, ToolbarRoot } from 'reka-ui'
 import { contentUrl } from '../internal/content-url'
-import { actions, blockStyles, currentBlock, editorCommands, marks, richTextMessages,
+import { blockStyles, editorCommands, marks, richTextMessages,
   type RichTextAction, type RichTextDetails, type RichTextDocument, type RichTextMessages, type RichTextSuggestion } from '../internal/rich-text-commands'
 import { useRichTextSuggestions } from '../internal/rich-text-suggestions'
+import { createRichTextAutoLink, type RichTextAutoLinkOptions } from '../internal/rich-text-auto-link'
 import { onFormReset } from '../internal/form-reset'
 import SButton from './SButton.vue'
-import SMotionText from './SMotionText.vue'
 import SNumberValue from './SNumberValue.vue'
-import SPopover from './SPopover.vue'
+import SRichTextEditorToolbar from './SRichTextEditorToolbar.vue'
 
 const props = withDefaults(defineProps<{
   label?: string
@@ -32,6 +31,7 @@ const props = withDefaults(defineProps<{
   suggestions?: readonly RichTextSuggestion[] | false
   messages?: Partial<RichTextMessages>
   extensions?: Extensions
+  autoLink?: RichTextAutoLinkOptions | false
   locale?: string
   defaultValue?: RichTextDocument
   variant?: 'primary' | 'secondary'
@@ -50,12 +50,10 @@ const uid = useId()
 const suggestionId = `sy-editor-${uid}-suggestions`
 const native = useTemplateRef<HTMLInputElement>('native')
 const documentRegion = useTemplateRef<HTMLDivElement>('documentRegion')
+const toolbar = useTemplateRef<InstanceType<typeof SRichTextEditorToolbar>>('toolbar')
 const messages = computed(() => ({ ...richTextMessages, ...props.messages }))
 const canEdit = computed(() => !props.disabled && !props.readonly)
 const step = ref(0)
-const linkOpen = ref(false)
-const linkText = ref('')
-const invalidLink = ref(false)
 const normalizedLimit = computed(() => typeof props.maxLength === 'number' && Number.isFinite(props.maxLength) ? Math.max(0, Math.floor(props.maxLength)) : undefined)
 
 const segmenters = computed(() => ({
@@ -93,10 +91,11 @@ const editor = useEditor({
   extensions: [
     StarterKit.configure({
       heading: { levels: [1, 2, 3] },
-      link: { openOnClick: false, defaultProtocol: 'https', isAllowedUri: url => contentUrl(url) !== undefined },
+      link: { openOnClick: false, defaultProtocol: 'https', autolink: false, shouldAutoLink: () => false,
+        linkOnPaste: props.autoLink !== false, isAllowedUri: url => contentUrl(url) !== undefined },
     }),
     Placeholder.configure({ placeholder: () => props.placeholder }),
-    sizeLimit, suggestions.extension, ...(props.extensions ?? []).map(item => markRaw(item)),
+    sizeLimit, suggestions.extension, createRichTextAutoLink(() => props.autoLink ?? {}), ...(props.extensions ?? []).map(item => markRaw(item)),
   ],
   editorProps: {
     attributes: { class: 'sy-rich-text__editable sy-prose', role: 'textbox', 'aria-multiline': 'true' },
@@ -134,7 +133,7 @@ watch(() => [editor.value, value.value] as const, ([instance, document], [previo
 onFormReset(() => native.value, () => {
   replace(initial)
   value.value = initial
-  linkOpen.value = false
+  toolbar.value?.closeLink()
 })
 watch([editor, canEdit, () => props.disabled], ([instance, editable, disabled]) => {
   if (!instance) return
@@ -144,7 +143,6 @@ watch([editor, canEdit, () => props.disabled], ([instance, editable, disabled]) 
   dom.setAttribute('aria-readonly', String(!editable))
   dom.setAttribute('aria-disabled', String(Boolean(disabled)))
   dom.setAttribute('tabindex', disabled ? '-1' : '0')
-  if (!editable) linkOpen.value = false
 }, { flush: 'post', immediate: true })
 
 const count = computed(() => { void step.value; return charactersOf(editor.value?.state.doc.textContent ?? plainText(initial)) })
@@ -156,17 +154,11 @@ watch([editor, overLimit, () => props.showCount], ([instance, invalid, countShow
   if (countShown) instance.view.dom.setAttribute('aria-describedby', `${uid}-count`)
   else instance.view.dom.removeAttribute('aria-describedby')
 }, { flush: 'post', immediate: true })
-const block = computed(() => { void step.value; return currentBlock(editor.value) })
-const linked = computed(() => { void step.value; return Boolean(editor.value?.isActive('link')) })
 
 function plainText(document: RichTextDocument): string {
   return document.text ?? document.content?.map(plainText).join(document.type === 'doc' ? '\n' : '') ?? ''
 }
 
-function permitted(action: RichTextAction) {
-  void step.value
-  return Boolean(canEdit.value && editor.value && editorCommands[action](editor.value.can().chain()).run())
-}
 function selected(action: typeof marks[number]) {
   void step.value
   return Boolean(editor.value?.isActive(action))
@@ -177,35 +169,6 @@ function run(action: RichTextAction) {
   editorCommands[action](instance.chain()).run()
   instance.view.focus()
 }
-function updateLink(open: boolean | undefined) {
-  if (open) {
-    linkText.value = String(editor.value?.getAttributes('link').href ?? '')
-    invalidLink.value = false
-  }
-  linkOpen.value = Boolean(open)
-}
-function linkKey(event: KeyboardEvent) {
-  if (event.isComposing) return
-  event.preventDefault()
-  event.stopPropagation()
-  applyLink()
-}
-function applyLink() {
-  if (!editor.value || !canEdit.value) return
-  const input = linkText.value.trim()
-  const href = contentUrl(/^[\w.-]+\.[a-z]{2,}(?:[/?#]|$)/i.test(input) ? 'https://' + input : input)
-  if (!href) {
-    invalidLink.value = true
-    return
-  }
-  editor.value.chain().extendMarkRange('link').setLink({ href }).run()
-  linkOpen.value = false
-}
-function unlink() {
-  if (!editor.value || !canEdit.value) return
-  editor.value.chain().extendMarkRange('link').unsetLink().run()
-  linkOpen.value = false
-}
 </script>
 
 <template>
@@ -214,44 +177,15 @@ function unlink() {
     <div class="sy-rich-text__shell">
       <div v-if="!readonly" class="sy-rich-text__toolbar">
         <slot name="toolbar" :editor="editor" :run="run">
-          <select class="sy-field__control sy-rich-text__block" :aria-label="messages.blockStyle" :value="block" :disabled="!canEdit || !editor"
-            @change="run(($event.target as HTMLSelectElement).value as RichTextAction)">
-            <option v-for="option in blockStyles" :key="option" :value="option">{{ messages[option] }}</option>
-          </select>
-          <ToolbarRoot class="sy-rich-text__tools" :aria-label="messages.toolbar">
-            <ToolbarButton v-for="item in marks" :key="item" as-child :disabled="!permitted(item)">
-              <SButton size="sm" variant="ghost" :aria-pressed="selected(item)" :disabled="!permitted(item)"
-                @mousedown.prevent @click="run(item)">{{ messages[item] }}</SButton>
-            </ToolbarButton>
-            <SPopover :open="linkOpen" @update:open="updateLink">
-              <template #trigger>
-                <ToolbarButton as-child :disabled="!canEdit || !editor">
-                  <SButton size="sm" variant="ghost" :disabled="!canEdit || !editor" @mousedown.prevent>{{ messages.link }}</SButton>
-                </ToolbarButton>
-              </template>
-              <div class="sy-rich-text__link">
-                <div class="sy-rich-text__link-fields">
-                  <label :for="uid + '-url'" class="sy-field__label">{{ messages.url }}</label>
-                  <input :id="uid + '-url'" v-model="linkText" class="sy-field__control" :aria-invalid="invalidLink || undefined"
-                    :aria-describedby="invalidLink ? uid + '-url-error' : undefined" inputmode="url" @input="invalidLink = false" @keydown.enter="linkKey">
-                  <span :id="uid + '-url-error'" class="sy-rich-text__link-error"><SMotionText :value="invalidLink ? messages.invalidUrl : ''" announce /></span>
-                  <div class="sy-rich-text__tools">
-                    <SButton size="sm" @click="applyLink">{{ messages.apply }}</SButton>
-                    <SButton size="sm" variant="secondary" :disabled="!linked" @click="unlink">{{ messages.unlink }}</SButton>
-                  </div>
-                </div>
-              </div>
-            </SPopover>
-            <ToolbarButton v-for="item in actions" :key="item" as-child :disabled="!permitted(item)">
-              <SButton size="sm" variant="ghost" :disabled="!permitted(item)" @mousedown.prevent @click="run(item)">{{ messages[item] }}</SButton>
-            </ToolbarButton>
-          </ToolbarRoot>
+          <SRichTextEditorToolbar ref="toolbar" :editor="editor" :disabled="!canEdit" :messages="messages" embedded />
         </slot>
       </div>
       <div ref="documentRegion" class="sy-rich-text__document">
         <EditorContent v-if="editor" :editor="editor" class="sy-rich-text__body" />
         <p v-else class="sy-rich-text__editable sy-rich-text__placeholder">{{ plainText(initial) || placeholder }}</p>
-        <BubbleMenu v-if="editor && canEdit && bubble" :editor="editor" class="sy-rich-text__float" :options="{ placement: 'top', offset: 7, shift: { padding: 8, boundary: documentRegion ?? 'clippingAncestors' } }">
+        <BubbleMenu v-if="editor && canEdit && bubble" :editor="editor" class="sy-rich-text__float" :options="{ placement: 'top', offset: 7,
+          flip: { padding: 8, boundary: documentRegion ?? 'clippingAncestors' },
+          shift: { padding: 8, crossAxis: true, boundary: documentRegion ?? 'clippingAncestors' } }">
           <div class="sy-rich-text__float-body" role="toolbar" :aria-label="messages.selection">
             <slot name="bubble" :editor="editor" :run="run">
               <SButton v-for="item in (['bold', 'italic', 'code'] as const)" :key="item" size="sm" variant="ghost"

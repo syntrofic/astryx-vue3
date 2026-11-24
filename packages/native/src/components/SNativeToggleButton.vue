@@ -44,7 +44,7 @@ defineExpose({ focus: () => control.value?.focus() ?? false })
 <template>
   <SNativePressableFeedback ref="control"
     :label="accessibilityLabel ?? label" :disabled="disabled" :role="AccessibilityRole.Button"
-    :accessibilityState="selected ? AccessibilityState.Selected : undefined" :fill="fill" :pressFill="theme.colors.surfaceSage"
+    :accessibilityState="selected ? AccessibilityState.Selected : undefined" :fill="fill" :pressFill="theme.colors.surfaceMuted"
     :radius="radius" :minHeight="dimensions.height" :minWidth="dimensions.height" :paddingInline="iconOnly ? 0 : 9"
     :horizontalAlignment="fullWidth ? 'stretch' : direction === 'rtl' ? 'right' : 'left'" :navigate="navigate"
     @tap="toggle" @accessibility-focus-change="emit('accessibility-focus-change', $event)">

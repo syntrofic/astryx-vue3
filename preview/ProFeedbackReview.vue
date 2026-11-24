@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SButton, SEmojiPicker, SEmojiReactionButton, SMotionText, SNumberValue, SPressableFeedback, SRating, STrendChip, type EmojiChoice } from '../src'
+import { SButton, SEmojiPicker, SEmojiReactionButton, SMotionText, SNumberValue, SPressableFeedback, SRating, STrendChip, usePressFeedback, type EmojiChoice } from '../src'
+import RatingHintHookReview from './RatingHintHookReview.vue'
 
 defineProps<{ id: string }>()
 const updated = ref(false)
 const positive = ref(true)
 const report = ref('')
+const pressable = usePressFeedback()
+const flipped = ref(false)
 const percent: Intl.NumberFormatOptions = { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' }
 const directions = { up: '上升', down: '下降', neutral: '持平' }
 const rating = ref(3.5)
@@ -77,6 +80,15 @@ function addReaction(choice: EmojiChoice) {
       </SPressableFeedback>
     </div>
     <p class="review__result"><SMotionText :value="report" announce /></p>
+    <div class="review-touch-press" role="region" aria-label="滚动区域按压反馈">
+      <button v-bind="pressable" type="button" class="sy-press-background" @click="report = '已查看交付记录'">查看交付记录</button>
+      <p>项目资料、审核结果和交付说明。</p>
+      <p>设计资源和开发验收记录。</p>
+    </div>
+    <button v-bind="pressable" class="sy-press-background hook-press-card" type="button" aria-label="翻转校验卡片"
+      :aria-pressed="flipped" @click="flipped = !flipped">
+      <SMotionText :value="flipped ? '复核完成 · 可以发布' : '交付复核 · 待确认'" />
+    </button>
   </div>
 
   <div v-else-if="id === 'WP.rating'" class="review__stack">
@@ -108,6 +120,7 @@ function addReaction(choice: EmojiChoice) {
       </div>
     </form>
     <p class="review__result"><SMotionText :value="submittedRating" announce /></p>
+    <RatingHintHookReview />
   </div>
   <div v-else-if="id === 'WP.emoji-picker'" class="emoji-showcase">
     <SEmojiPicker v-model:recent="pickerRecent" inline locale="zh" @select="emojiChoice = $event.glyph + ' ' + $event.label" />
@@ -137,3 +150,18 @@ function addReaction(choice: EmojiChoice) {
     </dl>
   </div>
 </template>
+
+<style scoped>
+.hook-press-card { justify-self: start; padding: .75rem 1rem; min-block-size: 3rem; border: 1px solid var(--sy-border); border-radius: var(--sy-radius-md); background: var(--sy-canvas); color: inherit; cursor: pointer; font: inherit; }
+.hook-press-card:focus-visible { outline: 2px solid var(--sy-focus); outline-offset: -2px; }
+.review-touch-press { max-block-size: 5rem; max-inline-size: 16rem; overflow: auto; }
+.review-touch-press button {
+  padding: 8px 12px;
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-sm);
+  background: var(--sy-surface);
+  color: var(--sy-text);
+  font: inherit;
+  cursor: pointer;
+}
+</style>

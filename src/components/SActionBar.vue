@@ -22,9 +22,12 @@ const props = withDefaults(defineProps<{
   defaultOpen?: boolean
   label?: string
   selectedLabel?: string
+  renderSelectionLabel?: (count: number) => string
   unitLabel?: string
   clearLabel?: string
   countDigits?: number
+  countPosition?: 'start' | 'end'
+  size?: 'sm' | 'md' | 'lg'
   actions?: readonly ActionBarAction[]
   attached?: boolean
   dismissible?: boolean
@@ -36,13 +39,14 @@ const props = withDefaults(defineProps<{
   returnFocus?: () => HTMLElement | null
 }>(), {
   label: 'Selection actions', selectedLabel: 'Selected', clearLabel: 'Clear selection', countDigits: 3,
-  actions: () => [], attached: true, dismissible: true, position: 'floating', orientation: 'horizontal', loop: true,
+  actions: () => [], attached: true, dismissible: true, position: 'floating', orientation: 'horizontal', loop: true, size: 'sm', countPosition: 'start',
 })
 
 const open = defineModel<boolean | undefined>('open', { default: undefined })
 const emit = defineEmits<{ action: [action: ActionBarAction, event: MouseEvent]; clear: [event: Event] }>()
 const count = computed(() => Number.isFinite(props.count) ? Math.max(0, Math.floor(props.count ?? 0)) : undefined)
-const countLabel = computed(() => count.value === undefined ? '' : [props.selectedLabel, count.value, props.unitLabel].filter(part => part !== undefined).join(' '))
+const countLabel = computed(() => count.value === undefined ? '' : props.renderSelectionLabel?.(count.value)
+  ?? [props.selectedLabel, count.value, props.unitLabel].filter(part => part !== undefined).join(' '))
 const visible = computed(() => open.value ?? (count.value === undefined ? props.defaultOpen ?? false : count.value > 0))
 const anchor = ref<HTMLElement | null>(null)
 let previous: HTMLElement | null = null
@@ -86,12 +90,13 @@ watch(visible, async (next, before) => {
     <Transition name="sy-action-bar">
       <div v-show="visible" class="sy-action-bar__position" :inert="!visible" :aria-hidden="!visible || undefined">
         <ToolbarRoot
-          class="sy-action-bar__surface" :data-attached="attached || undefined" :data-orientation="orientation"
+          class="sy-action-bar__surface" :data-attached="attached || undefined" :data-orientation="orientation" :data-count-position="countPosition"
           :orientation="orientation" :dir="direction" :loop="loop" :aria-label="label" @keydown.esc="escape"
         >
           <div v-if="$slots.prefix || count !== undefined" class="sy-action-bar__prefix">
             <slot name="prefix" :count="count">
-              <span class="sy-action-bar__count" aria-hidden="true">
+              <SMotionText v-if="renderSelectionLabel" :value="countLabel" motion="roll" class="sy-action-bar__count" aria-hidden="true" />
+              <span v-else class="sy-action-bar__count" aria-hidden="true">
                 <span>{{ selectedLabel }}</span>
                 <span class="sy-action-bar__number" :style="{ '--sy-action-count-width': `${Math.max(1, countDigits)}ch` }">
                   <SMotionText :value="String(count)" motion="roll" />
@@ -104,7 +109,7 @@ watch(visible, async (next, before) => {
             <slot :count="count">
               <ToolbarButton v-for="action in actions" :key="action.id" as-child :disabled="disabled || action.disabled">
                 <SButton
-                  size="sm" :variant="action.variant ?? 'ghost'" :disabled="disabled || action.disabled" :loading="action.loading"
+                  :size="size" :variant="action.variant ?? 'ghost'" :disabled="disabled || action.disabled" :loading="action.loading"
                   :aria-label="action.label" @click="activate(action, $event)"
                 >
                   <slot name="action" :action="action" :count="count">
@@ -118,7 +123,7 @@ watch(visible, async (next, before) => {
           <div v-if="$slots.suffix || dismissible" class="sy-action-bar__suffix">
             <slot name="suffix" :count="count" :clear="clear">
               <ToolbarButton v-if="dismissible" as-child :disabled="disabled">
-                <SButton size="sm" variant="secondary" :disabled="disabled" @click="clear">{{ clearLabel }}</SButton>
+                <SButton :size="size" variant="secondary" :disabled="disabled" @click="clear">{{ clearLabel }}</SButton>
               </ToolbarButton>
             </slot>
           </div>

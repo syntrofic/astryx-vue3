@@ -10,7 +10,7 @@ const value = defineModel<DateValue | DateValue[]>()
 const placeholder = defineModel<DateValue>('placeholder')
 const period = computed(() => calendarPeriod(props.visibleDuration))
 const selected = computed(() => Array.isArray(value.value) ? value.value.at(-1) : value.value)
-const { toDisplay, toModel, minValue: monthMin, maxValue: monthMax, defaultMonth } = useMonthDates(
+const { locale: calendarLanguage, display, toDisplay, toModel, minValue: monthMin, maxValue: monthMax, defaultMonth } = useMonthDates(
   props, () => selected.value ?? placeholder.value ?? props.defaultPlaceholder,
 )
 const monthValue = computed({
@@ -33,12 +33,14 @@ const monthPlaceholder = computed({
     v-model="monthValue"
     v-model:placeholder="monthPlaceholder"
     class="sy-calendar"
+    :data-sy-calendar-selection="multiple ? 'multiple' : 'single'"
+    :data-calendar="display.identifier"
     role="group"
     :calendar-label="label"
     :aria-invalid="invalid || undefined"
     :disabled="disabled"
     :readonly="readonly"
-    :locale="locale"
+    :locale="calendarLanguage"
     :dir="dir"
     :min-value="monthMin"
     :max-value="monthMax"

@@ -6,7 +6,9 @@ export const records = Object.values(registry).filter(Array.isArray).flat().filt
   ...entry, implementation: build[entry.id],
 }))
 export function component(id) {
-  return records.find(entry => entry.id.toLowerCase() === id.toLowerCase() || entry.name.toLowerCase() === id.toLowerCase())
+  const key = id.toLowerCase()
+  return records.find(entry => entry.id.toLowerCase() === key || entry.name.toLowerCase() === key)
+    ?? records.find(entry => entry.implementation?.component?.toLowerCase() === key || entry.implementation?.related?.some(name => name.toLowerCase() === key))
 }
 export function matchRecords(query = '') {
   const key = query.trim().toLowerCase()
@@ -22,8 +24,20 @@ export function documentEntry(entry) {
     entry.upstream && '[对标资料](' + entry.upstream + ')',
   ].filter(Boolean).join('\n\n') + '\n'
 }
+export async function astryxCoverage(query = '') {
+  const catalog = JSON.parse(await readFile(new URL('catalog/astryx.json', root), 'utf8'))
+  const { repository, revision } = catalog
+  const search = query.trim().toLowerCase()
+  const entries = Object.entries(catalog.groups).flatMap(([group, rows]) => rows.map(([name, source, status, symbol, id]) => ({
+    group, name, status, source: repository + '/blob/' + revision + '/' + source,
+    symbol: symbol || undefined, id: id || undefined,
+  }))).filter(entry => [entry.group, entry.name, entry.status, entry.symbol, entry.id]
+    .some(value => value?.toLowerCase().includes(search)))
+  return { repository, revision, entries }
+}
+
 export function docsBundle() {
-  const all = records.map(entry => `- [${entry.name}](./components/#${entry.id}) — ${entry.id}`).join('\n')
+  const all = records.map(entry => `- [${entry.name}](./components.md#${entry.id}) — ${entry.id}`).join('\n')
   const pages = records.map(entry => documentEntry(entry).replace(/^# /, `<a id="${entry.id}"></a>\n\n## `)).join('\n')
   return {
     'llms.txt': '# Syntrofic UI\n\n> Vue 3、TypeScript 和 NativeScript 组件库。\n\n' + all + '\n',

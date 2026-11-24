@@ -2,7 +2,7 @@
 import { onMounted, ref, useTemplateRef } from 'vue'
 import { SSwitch } from '../src'
 import ReviewExample from './ReviewExample.vue'
-import { reviewHref, reviewItems, type ReviewItem } from './review-catalog'
+import { reviewHref, reviewItems, standardExamples, type ReviewItem } from './review-catalog'
 
 defineProps<{ item: ReviewItem }>()
 const dark = ref(false)
@@ -38,7 +38,7 @@ onMounted(() => {
           <h1>{{ item[1] }}</h1>
           <code>{{ item[2] }}</code>
         </header>
-        <section class="review__example" aria-label="组件示例">
+        <section class="review__example" :data-standard="standardExamples.has(item[0]) || undefined" aria-label="组件示例">
           <ReviewExample :id="item[0]" />
         </section>
       </main>

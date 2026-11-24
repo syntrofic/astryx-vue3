@@ -128,7 +128,7 @@ function shown(id: NativeCollectionKey) {
     >
       <GridLayout
         ref="rail"
-        :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
+        :borderRadius="theme.geometry.radiusMd"
         :backgroundColor="line ? 'transparent' : theme.colors.surfaceMuted"
         @layoutChanged="measure"
       >
@@ -160,7 +160,7 @@ function shown(id: NativeCollectionKey) {
               :disabled="disabled || item.disabled"
               :paddingInline="theme.geometry.space3"
               fill="transparent"
-              :pressFill="theme.colors.surfaceSage"
+              :pressFill="theme.colors.surfaceMuted"
               @tap="select(item)"
             >
               <slot name="trigger" :item="item" :selected="shown(item.id)">

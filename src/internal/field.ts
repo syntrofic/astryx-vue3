@@ -1,4 +1,5 @@
 import { computed, inject, useAttrs, useId, type ComputedRef, type InjectionKey } from 'vue'
+import { toolbarContext } from './toolbar-context'
 
 export interface FieldContext {
   id: ComputedRef<string>
@@ -26,12 +27,13 @@ export function joinIds(...values: unknown[]) {
 
 export function useTextControl(props: TextControlProps, prefix: string) {
   const inherited = inject(fieldContext, null)
+  const toolbar = inject(toolbarContext, null)
   const unique = `${prefix}-${useId()}`
   const hintId = `${unique}-hint`
   const errorId = `${unique}-error`
   const attrs = useAttrs()
   const id = computed(() => props.id ?? inherited?.id.value ?? unique)
-  const disabled = computed(() => props.disabled || inherited?.disabled.value || undefined)
+  const disabled = computed(() => props.disabled || inherited?.disabled.value || toolbar?.disabled.value || undefined)
   const required = computed(() => props.required || inherited?.required.value || undefined)
   const invalid = computed(() => Boolean(props.error || inherited?.invalid.value))
 

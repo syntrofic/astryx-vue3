@@ -1,0 +1,28 @@
+<svg xmlns:th="https://www.thymeleaf.org" th:fragment="arrow" class="arrow" aria-hidden="true"><use th:href="@{/assets/ui/icons.svg#arrow-right}"/></svg>
+<div xmlns:th="https://www.thymeleaf.org" th:fragment="productIndex(items)" class="product-index">
+  <details class="product-entry" name="homepage-products" th:each="entry, position : ${items}" th:attr="open=${position.first ? 'open' : null}">
+    <summary><h3><span th:text="${entry.spec.title}"></span><span class="fold-mark" aria-hidden="true"></span></h3></summary>
+    <div class="product-entry-body">
+      <div class="product-thumb" aria-hidden="true">
+        <svg class="placeholder-icon"><use th:href="@{/assets/ui/icons.svg#image}"/></svg>
+        <img th:if="${not #strings.isEmpty(entry.spec.cover)}" th:src="${entry.spec.cover}" alt="" loading="lazy" decoding="async">
+      </div>
+      <div><p th:text="${entry.status.excerpt}"></p><a class="text-link" th:href="@{${entry.status.permalink}}" th:aria-label="|阅读${entry.spec.title}的产品规划|">阅读产品规划<svg th:replace="~{modules/edition :: arrow}"></svg></a></div>
+    </div>
+  </details>
+</div>
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="journal(items)" class="journal-grid" th:unless="${#lists.isEmpty(items)}">
+  <li th:each="entry, position : ${items}"><a class="journal-entry" th:href="@{${entry.status.permalink}}">
+    <img th:if="${not #strings.isEmpty(entry.spec.cover)}" class="journal-cover" th:src="${entry.spec.cover}" alt="" loading="lazy" decoding="async">
+    <div class="journal-meta"><span th:if="${not #lists.isEmpty(entry.tags)}" th:text="${entry.tags[0].spec.displayName}"></span><time th:if="${entry.spec.publishTime != null}" th:datetime="${entry.spec.publishTime}" th:text="${#temporals.format(entry.spec.publishTime,'yyyy.MM.dd')}"></time></div>
+    <h3 th:text="${entry.spec.title}"></h3><p th:if="${not #strings.isEmpty(entry.status.excerpt)}" th:text="${entry.status.excerpt}"></p>
+    <span class="journal-cue" aria-hidden="true"><span th:if="${position.first}">阅读全文</span><svg th:replace="~{modules/edition :: arrow}"></svg></span>
+  </a></li>
+</ul>
+<ul xmlns:th="https://www.thymeleaf.org" th:fragment="resources(items)" class="resource-grid" th:unless="${#lists.isEmpty(items)}">
+  <li th:each="entry : ${items}"><a th:href="@{${entry.status.permalink}}">
+    <img th:if="${not #strings.isEmpty(entry.spec.cover)}" class="resource-cover" th:src="${entry.spec.cover}" alt="" loading="lazy" decoding="async">
+    <div class="resource-title"><h3 th:text="${entry.spec.title}"></h3><svg th:replace="~{modules/edition :: arrow}"></svg></div>
+    <p th:text="${entry.status.excerpt}"></p>
+  </a></li>
+</ul>

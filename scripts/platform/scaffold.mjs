@@ -2,30 +2,33 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 
 const webScene = `<script setup lang="ts">
-import { ref } from 'vue'
-import { SButton, SProgressBar } from '@syntrofic/ui'
-const value = ref(56)
+import { SButton, SCard, SHeading, SStack, SText } from '@syntrofic/ui'
 </script>
 <template>
-  <main style="max-width:26rem;margin:4rem auto;display:grid;gap:1rem">
-    <h1>交付工作台</h1>
-    <SProgressBar label="归档进度" :value="value" />
-    <SButton @click="value = Math.min(100, value + 5)">更新进度</SButton>
+  <main data-sy-theme="system" style="padding:var(--sy-space-6)">
+    <SCard :max-width="480" elevation="low">
+      <SStack direction="vertical" :gap="12" align="start">
+        <SHeading :level="1">Hello from Syntrofic UI</SHeading>
+        <SText>An Astryx starter for Vue.</SText>
+        <SButton label="Try me" variant="primary" />
+      </SStack>
+    </SCard>
   </main>
 </template>
 `
 const nativeScene = `<script setup lang="ts">
-import { ref } from 'nativescript-vue'
-import { SNativeButton, SNativeProgressBar, SNativeProvider } from '@syntrofic/ui-native'
-const value = ref(56)
+import { SNativeButton, SNativeCard, SNativeHeading, SNativeProvider, SNativeText } from '@syntrofic/ui-native'
 </script>
 <template>
   <Page>
-    <ActionBar title="交付工作台" />
+    <ActionBar title="Syntrofic UI" />
     <SNativeProvider>
-      <StackLayout padding="16">
-        <SNativeProgressBar label="归档进度" :value="value" />
-        <SNativeButton label="更新进度" marginTop="7" @tap="value = Math.min(100, value + 5)" />
+      <StackLayout padding="24">
+        <SNativeCard :padding="16">
+          <SNativeHeading text="Hello from Syntrofic UI" :level="1" />
+          <SNativeText text="An Astryx starter for NativeScript-Vue." marginTop="12" />
+          <SNativeButton label="Try me" variant="primary" marginTop="12" horizontalAlignment="left" />
+        </SNativeCard>
       </StackLayout>
     </SNativeProvider>
   </Page>
@@ -66,7 +69,7 @@ export function scaffold(type, name, source) {
     'nuxt.config.ts': "export default defineNuxtConfig({ css: ['@syntrofic/ui/style.css'], build: { transpile: ['@syntrofic/ui'] } })\n" }
   return { 'package.json': packageJson, 'src/App.vue': webScene,
     'src/main.ts': "import { createApp } from 'vue'\nimport '@syntrofic/ui/style.css'\nimport App from './App.vue'\ncreateApp(App).mount('#app')\n",
-    'index.html': '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="app"></div><script type="module" src="/src/main.ts"></script></html>\n',
+    'index.html': '<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="app"></div><script type="module" src="/src/main.ts"></script></html>\n',
     'vite.config.ts': "import vue from '@vitejs/plugin-vue'\nimport { defineConfig } from 'vite'\nexport default defineConfig({ plugins: [vue()] })\n",
   }
 }

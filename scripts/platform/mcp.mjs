@@ -1,7 +1,8 @@
 import readline from 'node:readline'
 import { component, docsBundle, documentEntry, matchRecords } from './catalog.mjs'
+import { cliMcpCommands } from './mcp-command-tools.mjs'
 
-const tools = [
+const catalogTools = [
   { name: 'search_components', description: 'Search the versioned Syntrofic UI catalog', inputSchema: {
     type: 'object', properties: { query: { type: 'string' }, track: { type: 'string' } }, additionalProperties: false,
   } },
@@ -14,12 +15,12 @@ const tools = [
 ]
 const workspaceAddress = process.env.SYNTROFIC_WORKSPACE_ADDRESS
 const workspaceToken = process.env.SYNTROFIC_WORKSPACE_TOKEN
-if (workspaceAddress && workspaceToken) tools.push(
+const workspaceTools = workspaceAddress && workspaceToken ? [
   { name: 'list_workspace_snapshots', description: 'List snapshots available to the configured workspace identity', inputSchema: { type: 'object', additionalProperties: false } },
   { name: 'get_workspace_snapshot', description: 'Read a snapshot manifest or selected file in the configured workspace', inputSchema: {
     type: 'object', properties: { id: { type: 'string' }, file: { type: 'string' } }, required: ['id'], additionalProperties: false,
   } },
-)
+] : []
 async function workspace(path) {
   if (!workspaceAddress || !workspaceToken) return contents('Workspace is not configured', true)
   try {
@@ -53,24 +54,32 @@ async function call(params) {
     default: return undefined
   }
 }
-const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity })
-for await (const line of input) {
-  let request
-  try { request = JSON.parse(line) }
-  catch { write({ id: null, error: { code: -32700, message: 'Parse error' } }); continue }
-  if (request?.jsonrpc !== '2.0' || typeof request.method !== 'string') {
-    write({ id: request?.id ?? null, error: { code: -32600, message: 'Invalid request' } })
-    continue
+export async function serveMcp(directory, docsOnly = false) {
+  const commands = await cliMcpCommands(directory, docsOnly)
+  const tools = [...catalogTools, ...commands.tools, ...(docsOnly ? [] : workspaceTools)]
+  const names = new Set(tools.map(tool => tool.name))
+  const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity })
+  for await (const line of input) {
+    let request
+    try { request = JSON.parse(line) }
+    catch { write({ id: null, error: { code: -32700, message: 'Parse error' } }); continue }
+    if (request?.jsonrpc !== '2.0' || typeof request.method !== 'string') {
+      write({ id: request?.id ?? null, error: { code: -32600, message: 'Invalid request' } })
+      continue
+    }
+    if (request.id === undefined) continue
+    let result
+    if (request.method === 'initialize') result = {
+      protocolVersion: versions.includes(request.params?.protocolVersion) ? request.params.protocolVersion : versions[0],
+      capabilities: { tools: {} }, serverInfo: { name: 'syntrofic-docs', version: '0.1.0' },
+    }
+    if (request.method === 'ping') result = {}
+    if (request.method === 'tools/list') result = { tools }
+    if (request.method === 'tools/call' && names.has(request.params?.name)) {
+      const invoked = await commands.invoke(request.params.name, request.params.arguments ?? {})
+      result = invoked ? contents(invoked.text, invoked.error) : await call(request.params)
+    }
+    if (result === undefined) write({ id: request.id, error: { code: -32601, message: 'Method or tool not found' } })
+    else write({ id: request.id, result })
   }
-  if (request.id === undefined) continue
-  let result
-  if (request.method === 'initialize') result = {
-    protocolVersion: versions.includes(request.params?.protocolVersion) ? request.params.protocolVersion : versions[0],
-    capabilities: { tools: {} }, serverInfo: { name: 'syntrofic-docs', version: '0.1.0' },
-  }
-  if (request.method === 'ping') result = {}
-  if (request.method === 'tools/list') result = { tools }
-  if (request.method === 'tools/call') result = await call(request.params)
-  if (result === undefined) write({ id: request.id, error: { code: -32601, message: 'Method or tool not found' } })
-  else write({ id: request.id, result })
 }

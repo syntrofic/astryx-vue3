@@ -5,4 +5,4 @@ export const buttonGroup: InjectionKey<{
   readonly size?: ButtonSize
   readonly variant?: ButtonVariant
   readonly disabled?: boolean
-}> = Symbol('Syntrofic button group')
+} | null> = Symbol('Syntrofic button group')

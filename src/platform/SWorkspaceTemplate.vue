@@ -22,6 +22,7 @@ const detail = ref<string>()
 const checked = ref(false)
 const notice = ref('')
 const filter = ref('all')
+const months = [{ label: '全部', value: 'all' }, { label: '10月', value: '10月' }, { label: '11月', value: '11月' }]
 const orders = [
   { id:'1016', label:'品牌规范', value:490, detail:'已交付', values:{ 金额:490, 状态:'已交付', 月份:'11月' } },
   { id:'1017', label:'版式样张', value:320, detail:'运输中', values:{ 金额:320, 状态:'运输中', 月份:'11月' } },
@@ -34,7 +35,12 @@ const docs = computed<AgentDocument>(() => ({
     { id:'finance-kpi', kind:'metric-grid', title:'组合指标', values:[{id:'net',label:'组合金额',value:950},{id:'delta',label:'当月收入',value:810}] },
     { id:'finance-pie', kind:'donut-chart', title:'支出分布', values:rows.value },
   ] : [
-    { id:'dash-kpi', kind:'kpi-grid', title:'订单指标', values:[{id:'delivered',label:'已交付',value:1,series:[0,0,1,1]},{id:'total',label:'合计订单',value:3,series:[1,2,2,3]}] },
+    { id:'dash-kpi', kind:'kpi-grid', title:'订单指标', values:[
+      { id:'delivered', label:'已交付', value: rows.value.filter(order => order.detail === '已交付').length,
+        series: rows.value.map((_, index) => rows.value.slice(0, index + 1).filter(order => order.detail === '已交付').length) },
+      { id:'total', label:'合计订单', value: rows.value.length, series: rows.value.map((_, index) => index + 1) },
+    ] },
+    { id:'dash-amount', kind:'bar-chart', title:'订单金额', values:rows.value },
     { id:'dash-table', kind:'data-table', title:'订单', values:rows.value },
   ],
 }))
@@ -96,10 +102,16 @@ function navigate(tab: number) { active.value = tab; detail.value = undefined; o
         <p v-else>按订单编号查看跟踪记录，修改前可核对当前状态。</p>
       </template>
       <template v-else>
-        <SAgentUI v-if="active === 0" :document="docs" />
+        <template v-if="active === 0">
+          <div v-if="kind === 'dashboard'" class="sy-agent-actions">
+            <SInput v-model="search" label="搜索订单" />
+            <SSelect v-model="filter" label="月份" :options="months" />
+          </div>
+          <SAgentUI :document="docs" />
+        </template>
         <div v-else class="sy-agent-card">
           <SInput v-model="search" label="搜索记录" />
-          <SSelect v-if="kind === 'finances'" v-model="filter" label="月份" :options="[{label:'全部',value:'all'},{label:'10月',value:'10月'},{label:'11月',value:'11月'}]" />
+          <SSelect v-if="kind === 'finances'" v-model="filter" label="月份" :options="months" />
           <SButton v-for="order in rows" :key="order.id" size="sm" variant="ghost" @click="detail = order.id">{{ order.label }} · ¥{{ order.value }}</SButton>
           <p v-if="!rows.length">暂无匹配记录</p>
           <p v-if="detail">编号 {{ detail }} · {{ rows.find(order => order.id === detail)?.detail }}</p>

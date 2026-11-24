@@ -61,7 +61,9 @@ watch(pageIndex, async (index, previous) => {
               <div class="sy-sidebar__reveal-inner">
                 <SSidebarItems :items="group.items" :rail="rail" :is-current="isCurrent" :expand-label="expandLabel" @activate="(item, event) => emit('activate', item, event)">
                   <template #default="scope"><slot name="item" v-bind="scope">{{ scope.item.label }}</slot></template>
-                  <template #rail="scope"><slot name="rail" v-bind="scope">{{ scope.item.shortLabel ?? Array.from(scope.item.label)[0] }}</slot></template>
+                  <template v-if="$slots.rail" #rail="scope"><slot name="rail" v-bind="scope" /></template>
+                  <template v-if="$slots['item-end']" #end="scope"><slot name="item-end" v-bind="scope" /></template>
+                  <template v-if="$slots['item-actions']" #actions="scope"><slot name="item-actions" v-bind="scope" /></template>
                 </SSidebarItems>
               </div>
             </div>

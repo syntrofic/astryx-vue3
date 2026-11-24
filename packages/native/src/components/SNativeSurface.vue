@@ -19,7 +19,7 @@ const corner = computed(() => props.radius ?? theme.value.geometry.radiusMd)
 </script>
 
 <template>
-  <GridLayout :backgroundColor="$slots.background || style === 'glass' ? 'transparent' : fill" :borderRadius="corner" cornerShape="squircle">
+  <GridLayout :backgroundColor="$slots.background || style === 'glass' ? 'transparent' : fill" :borderRadius="corner">
     <SNativeThemeBackground
       v-if="$slots.background || style === 'glass' && tone !== 'plain'"
       :material="style"
@@ -28,7 +28,7 @@ const corner = computed(() => props.radius ?? theme.value.geometry.radiusMd)
     >
       <template v-if="$slots.background" #default="state"><slot name="background" v-bind="state" /></template>
     </SNativeThemeBackground>
-    <StackLayout :padding="padding ?? theme.geometry.space4" :orientation="orientation ?? 'vertical'">
+    <StackLayout :padding="padding ?? theme.geometry.space2" :orientation="orientation ?? 'vertical'">
       <slot />
     </StackLayout>
   </GridLayout>

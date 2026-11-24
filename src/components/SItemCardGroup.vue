@@ -11,7 +11,7 @@ withDefaults(defineProps<{
   columns?: 2 | 3
   variant?: Exclude<ItemCardVariant, 'inherit'>
   dividers?: boolean
-}>(), { heading: 'h3', layout: 'list', columns: 2, variant: 'default', dividers: true })
+}>(), { heading: 'h3', layout: 'list', columns: 2, variant: 'default' })
 
 provide(itemCardGroup, true)
 const id = `sy-item-group-${useId()}`

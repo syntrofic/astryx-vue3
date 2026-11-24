@@ -1,6 +1,7 @@
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/vue-virtual'
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, type ComponentPublicInstance } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, type ComponentPublicInstance, type ComputedRef } from 'vue'
 import type { TableKey, TableVirtualOptions } from '../types'
+import { useTableFixedMeasurement, type TableRowsVirtualizationOptions } from './table-row-geometry'
 
 interface VisibleRow<Row> {
   kind: 'row'
@@ -23,13 +24,15 @@ export function useTableWindow<Row>(
   readRows: () => readonly Row[],
   getKey: (row: Row) => TableKey,
   readOptions: () => TableVirtualOptions | undefined,
+  fixedGeometry?: ComputedRef<TableRowsVirtualizationOptions | undefined>,
 ) {
   const viewport = useTemplateRef<HTMLDivElement>('viewport')
   const header = useTemplateRef<HTMLTableSectionElement>('header')
   const headerHeight = ref(0)
   const pinnedKey = ref<TableKey>()
+  const fixed = fixedGeometry && useTableFixedMeasurement(viewport, fixedGeometry, () => layout.value)
   const virtual = computed(() => {
-    const options = readOptions()
+    const options = readOptions() ?? fixed?.measurement.value
     if (!options) return undefined
     const overscan = options.overscan ?? 5
     return {
@@ -119,5 +122,5 @@ export function useTableWindow<Row>(
     if (virtual.value) virtualizer.value.scrollToIndex(index, { align: 'auto' })
   }
 
-  return { virtual, layout, viewport, header, measureRow, pinFrom, scrollTo }
+  return { virtual, layout, viewport, header, measureRow, pinFrom, scrollTo, fixed }
 }

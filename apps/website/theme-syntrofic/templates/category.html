@@ -1,0 +1,16 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(~{::title}, ~{::content})}">
+<title th:text="|${category.spec.displayName} · ${site.title}|"></title>
+<th:block th:fragment="content">
+  <section class="collection" th:if="${category.metadata.name == theme.config.home?.journal}">
+    <header class="page-head"><h1 th:text="${category.spec.displayName}"></h1><p class="standfirst" th:text="${category.spec.description}"></p></header>
+    <figure class="article-photo photo" th:if="${not #strings.isEmpty(category.spec.cover)}"><img th:src="${category.spec.cover}" alt=""></figure>
+    <nav class="topic-list" aria-label="按主题阅读" th:with="topics=${theme.config.home?.topics}">
+      <th:block th:if="${topics != null and not #lists.isEmpty(topics)}"><a th:each="topic : ${tagFinder.getByNames(topics)}" th:href="@{${topic.status.permalink}}" th:text="${topic.spec.displayName}"></a></th:block>
+    </nav>
+    <ul th:replace="~{modules/list :: rows(${posts.items})}"></ul>
+    <p class="empty" th:if="${#lists.isEmpty(posts.items)}">暂无文章。</p><nav th:replace="~{modules/list :: pager(${posts})}"></nav>
+  </section>
+  <th:block th:unless="${category.metadata.name == theme.config.home?.journal}"><section th:replace="~{modules/collection :: collection(${category.spec.displayName}, ${category.spec.description}, ${category.spec.cover}, ${posts}, ${category.metadata.name == theme.config.home?.products})}"></section></th:block>
+</th:block>
+</html>

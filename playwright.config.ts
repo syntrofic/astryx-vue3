@@ -10,8 +10,8 @@ export default defineConfig({
     { name: 'firefox', use: { browserName: 'firefox' } },
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
-  webServer: {
-    command: 'pnpm build:preview && pnpm preview --host 127.0.0.1 --port 4177 --strictPort',
-    url: baseURL,
-  },
+  webServer: [
+    { command: 'pnpm build:preview && pnpm preview --host 127.0.0.1 --port 4177 --strictPort', url: baseURL },
+    { command: 'pnpm build:site && pnpm preview:site --host 127.0.0.1 --port 4188 --strictPort', url: 'http://127.0.0.1:4188' },
+  ],
 })

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef, useTemplateRef, watch } from 'vue'
 import SMotionText from '../components/SMotionText.vue'
 import { sparkPoints, sparkSegments, type KpiDatum, type SparkPoint } from './kpi'
+import { useReducedMotion } from './reduced-motion'
 
 const props = withDefaults(defineProps<{
   data: readonly KpiDatum[]
@@ -16,6 +17,7 @@ const props = withDefaults(defineProps<{
 defineSlots<{ tooltip(props: { point: SparkPoint; text: string }): unknown }>()
 
 const plot = useTemplateRef<HTMLDivElement>('plot')
+const reducedMotion = useReducedMotion(plot)
 const points = computed(() => sparkPoints(props.data))
 const painted = shallowRef(points.value)
 const lastSample = computed(() => points.value.reduce((index, point) => point.value === null ? index : point.index, -1))
@@ -97,7 +99,7 @@ watch(points, next => {
   if (active.value !== undefined) active.value = next.length ? Math.min(active.value, next.length - 1) : undefined
   if (!animationView || previous.length !== next.length ||
     next.some((point, at) => (point.value === null) !== (previous[at].value === null)) ||
-    animationView.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    reducedMotion.value ||
     next.every((point, at) => point.y === previous[at].y)) {
     painted.value = next
     return
@@ -115,6 +117,11 @@ watch(points, next => {
   frame = view.requestAnimationFrame(animate)
 })
 
+watch(reducedMotion, reduced => {
+  if (!reduced) return
+  cancelMotion()
+  painted.value = points.value
+})
 onBeforeUnmount(cancelMotion)
 </script>
 

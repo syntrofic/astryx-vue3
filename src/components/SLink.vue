@@ -1,40 +1,42 @@
 <script setup lang="ts">
-import { computed, inject, useAttrs } from 'vue'
-import { navigateLink, routerContext } from '../internal/router'
+import { useAttrs } from 'vue'
+import { useLinkComponent, validLinkDestination, type LinkComponent, type LinkDestination } from '../internal/link-component'
+import SIcon from './SIcon.vue'
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{
-  href?: string
+  href?: LinkDestination
+  to?: LinkDestination
+  as?: LinkComponent
   disabled?: boolean
+  standalone?: boolean
+  underline?: boolean
+  color?: 'primary' | 'secondary' | 'accent' | 'disabled' | 'placeholder' | 'inherit'
   target?: string
   rel?: string
+  externalIndicator?: boolean
+  externalLabel?: string
 }>()
 const attrs = useAttrs()
-const router = inject(routerContext, null)
-const href = computed(() => props.href === undefined ? undefined : router?.useHref?.(props.href) ?? props.href)
-const relationship = computed(() => {
-  const tokens = props.rel?.split(/\s+/).filter(Boolean) ?? []
-  if (props.target === '_blank' && !tokens.includes('noopener') && !tokens.includes('noreferrer')) tokens.push('noopener')
-  return tokens.join(' ') || undefined
-})
-
-function click(event: MouseEvent) {
-  if (!props.disabled) return
-  event.preventDefault()
-  event.stopImmediatePropagation()
-}
+const Link = useLinkComponent(() => props.as)
 </script>
 
 <template>
-  <a
+  <Link
     v-bind="attrs"
     class="sy-link"
-    :href="disabled ? undefined : href"
+    :data-standalone="standalone || undefined"
+    :data-underline="underline || undefined"
+    :data-color="color"
+    :href="href"
+    :to="to"
+    :disabled="disabled"
     :target="target"
-    :rel="relationship"
-    :role="disabled ? 'link' : undefined"
-    :aria-disabled="disabled || undefined"
-    :tabindex="disabled ? -1 : undefined"
-    @click.capture="click"
-    @click="navigateLink(router, $props.href, $event)"
-  ><slot /></a>
+    :rel="rel"
+  >
+    <span class="sy-link__label"><slot /></span>
+    <template v-if="externalIndicator && (href || to) && !disabled && validLinkDestination(href) && validLinkDestination(to)">
+      <span class="sy-link__indicator"><SIcon name="externalLink" size=".9em" /></span>
+      <span v-if="target === '_blank'" class="sy-visually-hidden"> {{ externalLabel ?? 'Opens in a new tab' }}</span>
+    </template>
+  </Link>
 </template>

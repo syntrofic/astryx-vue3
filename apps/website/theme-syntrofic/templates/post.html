@@ -1,0 +1,16 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(~{::title}, ~{::content})}">
+<title th:text="|${post.spec.title} · ${site.title}|"></title>
+<th:block th:fragment="content">
+  <article th:replace="~{modules/story :: story(${post}, true)}"></article>
+  <th:block th:if="${not #lists.isEmpty(post.categories)}" th:with="related=${postFinder.listByCategory(1,3,post.categories[0].metadata.name)}">
+    <nav class="section-block further-reading" aria-label="延伸阅读" th:if="${related.total > 1}">
+      <div class="section-title"><h2>延伸阅读</h2><a class="text-link" th:href="@{${post.categories[0].status.permalink}}" th:text="|浏览${post.categories[0].spec.displayName}|"></a></div>
+      <ul class="resource-grid"><li th:each="entry : ${related.items}" th:if="${entry.metadata.name != post.metadata.name}"><a th:href="@{${entry.status.permalink}}">
+        <div class="resource-title"><h3 th:text="${entry.spec.title}"></h3><svg th:replace="~{modules/edition :: arrow}"></svg></div>
+        <p th:text="${entry.status.excerpt}"></p>
+      </a></li></ul>
+    </nav>
+  </th:block>
+</th:block>
+</html>

@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId,
 import type { ChatAttachmentInfo, ChatAttachmentKind } from '../chat/types'
 import { formatChatAttachmentSize, inferChatAttachmentKind } from '../chat/attachment'
 import { contentUrl } from '../internal/content-url'
+import { labelDirection } from '../internal/label-direction'
 import SButton from './SButton.vue'
 import SMotionText from './SMotionText.vue'
 import SProgressBar from './SProgressBar.vue'
@@ -104,7 +105,7 @@ onBeforeUnmount(() => stop?.())
     </div>
     <div class="sy-chat-attachment__body">
       <div class="sy-chat-attachment__info">
-        <strong :id="id" class="sy-chat-attachment__name">{{ attachment.name }}</strong>
+        <strong :id="id" class="sy-chat-attachment__name" :dir="labelDirection(attachment.name)">{{ attachment.name }}</strong>
         <div class="sy-chat-attachment__meta">
           <span>{{ typeLabels?.[kind] ?? defaultTypes[kind] }}</span>
           <SMotionText v-if="size" :value="size" motion="roll" />

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ResizableToolsReview from './ResizableToolsReview.vue'
+import CommandScenariosReview from './CommandScenariosReview.vue'
 import { computed, ref } from 'vue'
 import {
   SActionBar, SButton, SCheckbox, SCommand, SKbd, SMotionText, SResizable, SSegment, SSwitch,
@@ -112,6 +114,7 @@ function restoreFiles() {
       <SKbd :keys="['command', 'K']" label="Command 或 Control 加 K" variant="light" />
     </div>
     <output class="review-pro-composed__result"><SMotionText :value="lastAction" /></output>
+    <CommandScenariosReview />
   </section>
 
   <section v-else-if="id === 'WP.resizable'" class="review-pro-composed review-pro-composed--resizable">
@@ -142,6 +145,7 @@ function restoreFiles() {
         <button class="review-pro-composed__restore-pane" type="button" aria-label="展开文件列表" @click="expand">文件</button>
       </template>
     </SResizable>
+    <ResizableToolsReview />
   </section>
 
   <section v-else class="review-pro-composed review-pro-composed--batch">

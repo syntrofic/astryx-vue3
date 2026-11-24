@@ -161,7 +161,7 @@ defineExpose({ show, close })
         <template v-if="$slots.item" #default="{ item, selected: picked }"><slot name="item" :item="item" :selected="picked" /></template>
       </SNativeMenuItems>
       <slot v-if="groups.every(group => !group.items.length)" name="empty">
-        <SNativeDescription v-if="emptyText" :text="emptyText" padding="8" />
+        <SNativeDescription v-if="emptyText" :text="emptyText" :padding="theme.geometry.space2" />
       </slot>
     </SNativeReveal>
     <template v-if="$slots.footer" #footer="{ close: dismiss }"><slot name="footer" :close="dismiss" /></template>

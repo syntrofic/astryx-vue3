@@ -3,9 +3,17 @@ set -euo pipefail
 
 repository=$(cd "$(dirname "$0")/../.." && pwd)
 build="$repository/dist-site"
+skip_tests=false
+if [[ ${1:-} == --skip-tests ]]; then
+  skip_tests=true
+  shift
+fi
 if [[ ! -s "$build/index.html" || ! -d "$build/assets" || ! -s "$build/sitemap.xml" ]]; then
   echo "先运行 pnpm build:site。" >&2
   exit 1
+fi
+if [[ "$skip_tests" == false ]]; then
+  pnpm --dir "$repository" check:site-stability
 fi
 
 if [[ $# == 0 ]]; then

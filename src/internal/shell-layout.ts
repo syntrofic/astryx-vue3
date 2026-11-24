@@ -1,14 +1,20 @@
 import { computed, inject, onMounted, onScopeDispose, ref, watch, type InjectionKey, type Ref } from 'vue'
 import { matchesShortcut } from './keyboard-shortcut'
+import type { LinkComponent } from './link-component'
 import { routerContext, type RouterConfig } from './router'
 
 export interface NavigationItem {
   id: string
   label: string
   href?: string
+  as?: LinkComponent
   target?: string
   disabled?: boolean
   shortLabel?: string
+  icon?: string
+  iconOnly?: boolean
+  selectedIcon?: string
+  defaultExpanded?: boolean
   children?: readonly NavigationItem[]
 }
 
@@ -25,8 +31,22 @@ export interface SidebarPage {
   groups: readonly SidebarGroup[]
 }
 
+export interface AppShellMobileControls {
+  isMobile: Readonly<Ref<boolean>>
+  isMobileNavOpen: Readonly<Ref<boolean>>
+  mobileNavId: Readonly<Ref<string | undefined>>
+  isMobileNavEnabled: Readonly<Ref<boolean>>
+  hasAutoToggle: Readonly<Ref<boolean>>
+  toggleMobileNav: () => void
+  openMobileNav: () => void
+  closeMobileNav: () => void
+}
+
+export interface AppShellMobileOptions { hasToggle?: boolean }
+
 export interface AppLayoutControls {
   compact: Readonly<Ref<boolean>>
+  sidebarAvailable?: Readonly<Ref<boolean>>
   sidebarOpen: Readonly<Ref<boolean>>
   sidebarCollapsed: Readonly<Ref<boolean>>
   asideOpen: Readonly<Ref<boolean>>
@@ -35,12 +55,36 @@ export interface AppLayoutControls {
   asideId: Readonly<Ref<string | undefined>>
   toggleSidebar: () => void
   toggleAside: () => void
+  mobile?: AppShellMobileControls
 }
 
 export const appLayoutContext: InjectionKey<AppLayoutControls> = Symbol('app-layout')
+export const sidebarControls: InjectionKey<{
+  open: Readonly<Ref<boolean>>
+  disabled: Readonly<Ref<boolean>>
+  controls: Readonly<Ref<string | undefined>>
+  toggle: () => void
+}> = Symbol('sidebar controls')
+export const mobileNavClose: InjectionKey<() => void> = Symbol('mobile-navigation-close')
+export const sideNavDepth: InjectionKey<number> = Symbol('side-navigation-depth')
+export const navMenuCommit: InjectionKey<() => void> = Symbol('navigation-menu-commit')
+export const topNavCompact: InjectionKey<Readonly<Ref<boolean>>> = Symbol('top-navigation-compact')
+export const topNavPopups: InjectionKey<{ claim: (close: () => void) => void; release: (close: () => void) => void }> = Symbol('top-navigation-popups')
+export const megaMenuSelect: InjectionKey<(event: MouseEvent, closeOnSelect?: boolean) => void> = Symbol('mega-menu-select')
 
 export function useAppLayout() {
   return inject(appLayoutContext, null)
+}
+
+const off = computed(() => false)
+const noop = () => {}
+const mobileDefaults: AppShellMobileControls = {
+  isMobile: off, isMobileNavOpen: off, mobileNavId: computed(() => undefined), isMobileNavEnabled: off, hasAutoToggle: off,
+  toggleMobileNav: noop, openMobileNav: noop, closeMobileNav: noop,
+}
+
+export function useAppShellMobile() {
+  return useAppLayout()?.mobile ?? mobileDefaults
 }
 
 export function useShellRouter(local: () => RouterConfig | undefined) {

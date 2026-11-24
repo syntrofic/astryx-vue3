@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
+import { cliManifest } from './platform/cli-reference.mjs'
 
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'))
 const catalog = await readJson('../catalog/parity.json')
@@ -12,7 +13,7 @@ const isNative = id => /^NP?\./.test(id)
 const nativeReview = new Map([...nativeNumbers.matchAll(/id: '(NP?\.[^']+)', number: '(\d+)'/g)].map(([, id, number]) => [id, number]))
 const counts = { web: 73, 'web-pro': 65, native: 39, 'native-pro': 53 }
 for (const [track, count] of Object.entries(counts)) {
-  assert.equal(catalog.components.filter(entry => entry.track === track).length, count, track)
+  assert.equal(catalog.components.filter(entry => entry.track === track && entry.milestone !== 'Astryx').length, count, track)
 }
 assert.equal(catalog.packageExports.length, 18)
 assert.equal(catalog.platform.filter(entry => entry.id.startsWith('T-')).length, 7)
@@ -56,3 +57,72 @@ for (const [id, entry] of Object.entries(implementation)) {
 }
 assert.equal(nativeReview.size, Object.keys(implementation).filter(isNative).length)
 console.log(`${ids.size} tracked items, ${Object.keys(implementation).length} with implementation evidence`)
+
+const astryx = await readJson('../catalog/astryx.json')
+assert.match(astryx.revision, /^[\da-f]{40}$/)
+assert.equal(catalog.sources.astryx, astryx.repository + '/tree/' + astryx.revision)
+const webExports = await readFile(new URL('../src/index.ts', import.meta.url), 'utf8')
+const helpers = await readFile(new URL('../src/rac/index.ts', import.meta.url), 'utf8')
+const toolingExports = await readFile(new URL(manifest.exports['./vite'].import, new URL('../', import.meta.url)), 'utf8')
+const toolManifest = new Map(cliManifest().commands.map(entry => [entry.name, entry]))
+toolManifest.set('postinstall', { name: 'postinstall' })
+for (const [group, rows] of Object.entries(astryx.groups)) {
+  assert.equal(new Set(rows.map(([name]) => name)).size, rows.length, 'Duplicate Astryx name in ' + group)
+  for (const [name, source, status, symbol, id] of rows) {
+    assert.match(source, /^packages\/[\w./-]+$/)
+    assert(['mapped', 'partial', 'gap'].includes(status), name)
+    assert.equal(Boolean(symbol), status !== 'gap', name)
+    if (group === 'tool' && symbol?.startsWith('syntrofic ')) {
+      const [, command, ...args] = symbol.split(' ')
+      const entry = toolManifest.get(command)
+      assert(entry && (!args.length || entry.subcommands?.some(item => (item + ' ').startsWith(args.join(' ') + ' '))), name)
+      continue
+    }
+    if (id) {
+      const entry = implementation[id]
+      assert(entry && (entry.component === symbol || entry.related?.includes(symbol)), name)
+      if (entry.component !== symbol) assert(new RegExp('\\b' + symbol + '\\b').test(webExports), name)
+    }
+    if (symbol && !id) assert(new RegExp('\\b' + symbol + '\\b').test(webExports + helpers + nativeExports + toolingExports), name)
+  }
+}
+const standardScenes = await readFile(new URL('../preview/StandardReview.vue', import.meta.url), 'utf8')
+for (const { id } of catalog.components.filter(entry => entry.milestone === 'Astryx' && entry.track === 'web')) {
+  assert(implementation[id] && standardScenes.includes("id === '" + id + "'"), 'Missing standard preview ' + id)
+  assert(webExports.includes(implementation[id].component), 'Missing Vue public export ' + id)
+}
+console.log(Object.values(astryx.groups).flat().length + ' Astryx reference entries')
+
+const astryxExamples = await readJson('../catalog/astryx-examples.json')
+assert.equal(astryxExamples.revision, astryx.revision)
+const exampleReferences = new Set()
+for (const [component, examples] of Object.entries(astryxExamples.groups)) {
+  assert.match(component, /^[\w-]+$/)
+  assert(examples.length, component)
+  assert.equal(new Set(examples).size, examples.length, component)
+  for (const example of examples) {
+    assert.match(example, /^[\w-]+$/)
+    exampleReferences.add(component + '/' + example)
+  }
+}
+for (const [example, id] of Object.entries(astryxExamples.verified)) {
+  assert(exampleReferences.has(example), 'Unknown Astryx example ' + example)
+  assert(id.startsWith('W') && implementation[id]?.review, 'Missing Web preview for ' + example)
+}
+console.log(`${exampleReferences.size} Astryx standalone examples, ${Object.keys(astryxExamples.verified).length} with reviewed examples`)
+
+const { standardTemplates } = await import('../site/template-catalog.mjs')
+const templateReferences = new Map(astryx.groups.template.map(row => [row[0], row]))
+assert.equal(new Set(standardTemplates.map(template => template.id)).size, standardTemplates.length)
+for (const { id, component, island } of standardTemplates) {
+  assert.equal(templateReferences.get(id)?.[3], component, 'Missing Astryx template reference for ' + id)
+  assert.match(webExports, new RegExp('\\b' + component + '\\b'))
+  assert.match(island, /^[a-z]+-template$/)
+}
+const { components, templates } = await import('../site/content.mjs')
+const sitePreviews = new Set(components.filter(component => component.preview).map(component => component.id))
+for (const [example, id] of Object.entries(astryxExamples.verified)) {
+  assert(sitePreviews.has(id), 'Missing official site preview for ' + example)
+}
+const siteTemplates = new Set(templates.map(template => template.id))
+for (const id of templateReferences.keys()) assert(siteTemplates.has(id), 'Missing Astryx template preview ' + id)

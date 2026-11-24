@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { SOutline } from '../../../src'; const items=[{id:'overview',label:'Overview',level:2},{id:'installation',label:'Installation',level:2},{id:'usage',label:'Usage',level:2,children:[{id:'basic',label:'Basic usage',level:3},{id:'advanced',label:'Advanced usage',level:3}]},{id:'api',label:'API',level:2}]</script><template><SOutline :items="items" label="On this page" :scroll-on-click="false"/></template>

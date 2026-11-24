@@ -1,11 +1,13 @@
 <script setup lang="ts" generic="Item">
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/vue-virtual'
-import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, type ComponentPublicInstance } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, useTemplateRef, watch, type ComponentPublicInstance } from 'vue'
 import { gridFold } from '../internal/data-grid'
 import { treeElementKey } from '../internal/tree-data'
+import { validLinkDestination } from '../internal/link-component'
 import type { TableKey } from '../types'
 import SCheckbox from './SCheckbox.vue'
 import SFocusGroup from './SFocusGroup.vue'
+import SLink from './SLink.vue'
 
 const props = withDefaults(defineProps<{
   label: string
@@ -102,6 +104,14 @@ const engine = useVirtualizer<HTMLElement, HTMLElement>(computed(() => {
 }))
 const rendered = computed(() => !props.virtualized ? rows.value.map((row, index) => ({ row, index, top: undefined })) :
   engine.value.getVirtualItems().flatMap(item => rows.value[item.index] ? [{ row: rows.value[item.index], index: item.index, top: item.start }] : []))
+watch(() => rows.value.length, (count, previous) => {
+  if (!props.virtualized || count > 0 && previous > 0) return
+  focusRequest++
+  virtualPin.value = undefined
+  active.value = undefined
+  if (view.value) view.value.scrollTop = 0
+  engine.value.scrollToOffset(0)
+}, { flush: 'post' })
 
 function disabled(item: Item) { return props.loading || disabledKeys.value.has(props.getKey(item)) || Boolean(props.isDisabled?.(item)) }
 
@@ -142,12 +152,12 @@ function setSelection(item: Item, event: Pick<MouseEvent, 'shiftKey' | 'ctrlKey'
 }
 
 function activate(row: Extract<Row, { type: 'item' }>, event: Event) {
-  if (disabled(row.item)) return
+  const href = props.getHref?.(row.item)
+  if (disabled(row.item) || !validLinkDestination(href)) return
   emit('action', row.item, row.key, event)
   if (event.defaultPrevented) return
-  const href = props.getHref?.(row.item)
   const anchor = root.value?.ownerDocument.getElementById(`${row.id}-link`) as HTMLAnchorElement | null
-  if (href && anchor && event.target !== anchor) anchor.click()
+  if (href && anchor && !(event.target instanceof Node && anchor.contains(event.target))) anchor.click()
 }
 
 function click(row: Extract<Row, { type: 'item' }>, event: MouseEvent) {
@@ -233,8 +243,8 @@ onBeforeUnmount(() => clearTimeout(searchTimer))
                 :tabindex="-1" @update:model-value="setSelection(row.item, { shiftKey: false, ctrlKey: false, metaKey: false }, Boolean($event))" />
               <div class="sy-list-view__text">
                 <slot :item="row.item" :selected="selectedKeys.has(row.key)" :disabled="disabled(row.item)">
-                  <a v-if="getHref?.(row.item) && !disabled(row.item)" :id="`${row.id}-link`" class="sy-list-view__title" :href="getHref(row.item)"
-                    tabindex="-1" @click="activate(row, $event)">{{ getText(row.item) }}</a>
+                  <SLink v-if="getHref?.(row.item) && !disabled(row.item)" :id="`${row.id}-link`" class="sy-list-view__title" :href="getHref(row.item)"
+                    tabindex="-1" @click="activate(row, $event)">{{ getText(row.item) }}</SLink>
                   <span v-else class="sy-list-view__title">{{ getText(row.item) }}</span>
                   <span v-if="getDescription?.(row.item)" class="sy-list-view__description">{{ getDescription(row.item) }}</span>
                 </slot>

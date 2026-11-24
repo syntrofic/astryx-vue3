@@ -43,6 +43,25 @@ test('retains a moving selection indicator across keyboard choices, form submiss
   await expect(filter.locator('.sy-segment__indicator')).toHaveCSS('opacity', '0')
 })
 
+test('dragging the active segment previews its neighbour and updates selection only on release', async ({ page }) => {
+  await page.goto('/?component=WP.segment')
+  const group = page.getByRole('group', { name: '统计范围' })
+  const week = group.getByRole('button', { name: '最近一周' })
+  const month = group.getByRole('button', { name: '本月' })
+  const first = (await week.boundingBox())!
+  const target = (await month.boundingBox())!
+  const y = first.y + first.height / 2
+  await page.mouse.move(first.x + first.width / 2, y)
+  await page.mouse.down()
+  await expect(group).toHaveAttribute('data-lifted', 'true')
+  await page.mouse.move(target.x + target.width / 2, y, { steps: 6 })
+  await expect(month).toHaveAttribute('data-preview-selected', 'true')
+  await expect(week).toHaveAttribute('aria-pressed', 'true')
+  await page.mouse.up()
+  await expect(month).toHaveAttribute('aria-pressed', 'true')
+  await expect(group).not.toHaveAttribute('data-dragging')
+})
+
 test('moves between reachable steps and exposes current, completed and partial progress states', async ({ page }) => {
   await page.goto('/?component=WP.stepper')
   const list = page.getByRole('list', { name: '发布流程' })

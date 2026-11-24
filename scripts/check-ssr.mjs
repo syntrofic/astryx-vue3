@@ -8,7 +8,11 @@ import { SActionBar, SAgenda, SAppLayout, SButton, SCarousel, SCommand, SDataGri
 
 import SMap from '../dist/map.js'
 import { SChatMessageActions, SChatSource, SChatTool } from '../dist/index.js'
+import { SBanner, SButtonGroup, SDateTimeInput, SSelectableCard, STimestamp, SPowerSearch, STimer } from '../dist/index.js'
 import { SPromptInput, SPromptSuggestion, STextShimmer } from '../dist/index.js'
+import { SListInput, SMediaPlayer, useTableColumnResize, useTableColumnSettings, useTableGroupedRows, useTableInfiniteScroll,
+  useTableRowExpansion, useTableRowIndex, useTableTreeData, useTableTreeState } from '../dist/index.js'
+import { applyBrandPatch, createBrandTheme, defineBrandTheme, resolveThemeToken, resolveThemeTokens, SBrandTheme, SSyntaxTheme, syntaxThemes, tokenVar, tokenVars, useSyntaxTheme, useTheme } from '../dist/index.js'
 
 const chartRows = [{ label: '周一', values: { count: 14 } }, { label: '周二', values: { count: 18 } }]
 const chartSeries = [{ label: '数量', key: 'count' }]
@@ -17,8 +21,19 @@ const navItems = [{ id: 'home', label: '工作区', href: '/work' }]
 const app = createSSRApp({
   render: () => h('div', [
     h(SButton, null, () => '归档项目'),
+    h(SBanner, { title: '标准设计已更新', tone: 'success' }),
+    h(SDateTimeInput, { label: '交付时刻' }),
+    h(SSelectableCard, { label: '收藏项目', modelValue: true }, () => '项目资料'),
+    h(STimestamp, { value: '2026-11-21T10:00:00Z', format: 'system_date_time', timeZone: 'UTC', tooltip: false }),
+    h(STimer, { format: 'clock' }),
+    h(SPowerSearch, { label: '筛选项目', fields: [{ key: 'name', label: '名称' }] }),
+    h(SListInput, { label: '访客名单', columns: [{ key: 'name', label: '姓名' }], getItemKey: item => item.id,
+      createItem: () => ({ id: 1 }), labels: { empty: '暂无访客' } }),
+    h(SMediaPlayer, { title: '交付录音', type: 'audio', src: '/fixtures/review.wav' }),
     h(SAppLayout, { mainLabel: '应用内容' }, {
-      navbar: () => h(SNavbar, { items: navItems, currentPath: '/work' }),
+      navbar: () => h(SNavbar, { items: navItems, currentPath: '/work' }, {
+        center: () => h('input', { type: 'search', 'aria-label': '查找工作区' }),
+      }),
       sidebar: () => h(SSidebar, { groups: [{ id: 'main', items: navItems }] }),
       default: () => '项目概览',
     }),
@@ -92,8 +107,29 @@ const app = createSSRApp({
   ]),
 })
 const markup = await renderToString(app)
+const inlineDialog = await renderToString(h(SButtonGroup, { size: 'lg', variant: 'danger', disabled: true }, {
+  default: () => h(SDialog, { inline: true, open: true, title: '发布清单', padding: 2 }, {
+    default: () => h(SButton, null, () => '核对附件'),
+  }),
+}))
+assert.match(inlineDialog, /<section(?=[^>]*\bdata-inline="true")(?=[^>]*\baria-labelledby="[^"]+")[^>]*>/)
+assert.match(inlineDialog, /--sy-dialog-padding-override:var\(--sy-space-2\)/)
+assert.doesNotMatch(inlineDialog, /<dialog\b/)
+assert.match(inlineDialog, /<button(?=[^>]*data-variant="primary")(?=[^>]*data-size="md")(?![^>]*\bdisabled)[^>]*>/)
+assert.equal(markup.match(/aria-label="查找工作区"/g)?.length, 1)
+assert.match(markup, /class="sy-navbar__center">[^<]*(?:<!--[^>]*-->)*<input type="search" aria-label="查找工作区">/)
 assert.match(markup, /<button[^>]*>.*归档项目/)
-assert.match(markup, /<a[^>]*href="\/work"[^>]*aria-current="page"[^>]*>/)
+assert.match(markup, /<section[^>]+class="sy-banner"[^>]*>/)
+assert.match(markup, /aria-label="收藏项目"/)
+assert.match(markup, /aria-label="筛选项目"/)
+assert.match(markup, /暂无访客/)
+assert.match(markup, /<audio[^>]*src="\/fixtures\/review\.wav"/)
+assert.match(markup, /aria-label="交付录音"/)
+const timestamp = markup.match(/<time\b[^>]*\bdatetime="2026-11-21T10:00:00\.000Z"[^>]*>([\s\S]*?)<\/time>/)?.[1]
+assert.equal(timestamp?.replace(/<[^>]*>/g, ''), '2026-11-21 10:00:00')
+const timer = markup.match(/<time\b[^>]*\bdatetime="PT0S"[^>]*>([\s\S]*?)<\/time>/)?.[1] ?? ''
+assert.match(timer, /class="sy-visually-hidden">0:00<\/span>/)
+assert.match(markup, /<a(?=[^>]*href="\/work")(?=[^>]*aria-current="page")[^>]*>/)
 assert.match(markup, /<main[^>]*aria-label="应用内容"/)
 assert.match(markup, /<table(?=[^>]*role="grid")(?=[^>]*aria-label="资料网格")[^>]*>/)
 assert.match(markup, /<div(?=[^>]*role="tree")(?=[^>]*aria-label="文件目录")[^>]*>/)
@@ -149,12 +185,86 @@ assert(!markup.includes('href="file:'))
 assert(markup.includes('hljs-keyword') && markup.includes('已保存草稿'))
 assert.match(markup, /<table[^>]*>.*品牌资源库/)
 assert.match(markup, /<dialog(?![^>]*\sopen[\s=>])/)
+
+let requestedOnServer = 0
+const tables = await renderToString(createSSRApp({ setup() {
+  const rows = [{ id: 'root', name: '资料目录', children: [{ id: 'guide', name: '指南文件' }] }]
+  const rowKey = row => row.id
+  const columns = [{ key: 'name', label: '文件名', value: row => row.name }]
+  const tree = useTableTreeState({ data: rows, idKey: 'id', defaultExpandedIds: ['root'] })
+  const treeData = useTableTreeData(() => ({ ...tree.treeConfig.value, getRowLabel: row => row.name }))
+  const paginationRows = [{ id: 'sample', name: '归档资料' }]
+  const groups = useTableGroupedRows({ data: paginationRows, groupBy: () => '11 月' })
+  const index = useTableRowIndex({ label: '编号' })
+  const expansion = useTableRowExpansion({ expandedKeys: new Set(['sample']), onToggle() {}, getRowKey: rowKey,
+    renderExpanded: () => h('p', '归档资料详情') })
+  const loader = useTableInfiniteScroll({ hasMore: true, isLoading: false, async onLoadMore() { requestedOnServer++ } })
+  const settings = useTableColumnSettings({ columns: [{ key: 'name', label: '文件名', isAlwaysVisible: true }], activeColumnKeys: [] })
+  const resizer = useTableColumnResize({ getResizeLabel: () => '调整名称列宽' })
+  return () => h('main', [
+    h(STable, { label: '目录', rows: tree.visibleData.value, rowKey, columns, tree: treeData.value }),
+    h(STable, { label: '分组归档', rows: paginationRows, rowKey, columns, rowGroups: groups.control, rowIndex: index, rowExpansion: expansion.value }),
+    h(STable, { label: '动态记录', rows: paginationRows, rowKey, columns, infiniteScroll: loader, loadMoreLabel: '加载更多样例',
+      columnSettings: settings.control, columnResize: resizer }),
+  ])
+} }))
+assert.match(tables, /aria-expanded="true"[^>]*aria-controls="[^"]+"[^>]*>/)
+assert(tables.includes('指南文件') && tables.includes('11 月 (1)') && tables.includes('归档资料详情'))
+assert.match(tables, /<th[^>]*class="sy-table__row-index"[^>]*>编号<\/th>/)
+assert(tables.includes('加载更多样例') && requestedOnServer === 0)
+assert.match(tables, /role="separator"[^>]*aria-label="调整名称列宽"/)
+
+const seed = createBrandTheme('packed-theme')
+const authoredTheme = defineBrandTheme({ id: 'authored', base: 'stone', radius: 13, modes: { dark: { accent: '#b6abc7' } },
+  parts: { 'button-ghost': { states: { hover: { background: '#e5eef0' } } } } })
+const forkedTheme = defineBrandTheme({ id: 'forked', base: authoredTheme, parts: { 'button-ghost': { states: { hover: { foreground: '#333333' } } } } })
+assert.equal(forkedTheme.radius, 13)
+assert.equal(resolveThemeToken(forkedTheme, '--sy-canvas'), '#ffffff')
+assert.equal(resolveThemeToken(forkedTheme, '--sy-accent', { mode: 'dark' }), '#b6abc7')
+assert.equal(resolveThemeToken(forkedTheme, '--sy-brand-button-ghost-hover-background'), '#e5eef0')
+assert.equal(resolveThemeToken(forkedTheme, '--sy-brand-button-ghost-hover-foreground'), '#333333')
+const derived = applyBrandPatch(seed, { revision: 0, changes: [
+  { type: 'settings', value: { motion: { timings: { enter: { duration: 420 } } } } },
+  { type: 'color', mode: 'light', key: 'text', value: '#000000' },
+  { type: 'part', key: 'button-primary', value: { background: '#ffffff' } },
+] })
+assert.equal(tokenVar('--review-color'), 'var(--review-color)')
+assert.equal(tokenVars['--sy-canvas'], 'var(--sy-canvas)')
+assert.equal(resolveThemeToken(null, '--sy-motion-enter'), '255ms')
+assert.equal(resolveThemeToken(derived, '--sy-motion-enter'), '420ms')
+assert.equal(resolveThemeToken(derived, '--sy-brand-button-primary-hover'), 'rgb(216.75 216.75 216.75)')
+assert.equal(resolveThemeToken(derived, '--unknown', { fallback: '#ffffff' }), '#ffffff')
+const theme = applyBrandPatch(seed, { revision: 0, changes: [{ type: 'settings', value: {
+  motion: { tempo: 1.15, character: 'crisp' }, syntax: syntaxThemes.standard,
+} }] })
+const themeReadout = {
+  setup() {
+    const theme = useTheme()
+    const syntax = useSyntaxTheme()
+    return () => h('output', { 'data-name': theme.name.value, 'data-mode': theme.mode.value }, [
+      theme.token('--sy-canvas'), syntax.token('keyword'), theme.token('--sy-motion-tempo'),
+    ].join(' · '))
+  },
+}
+const themed = await renderToString(createSSRApp({ render: () => h(SBrandTheme, { theme, mode: 'dark' },
+  () => h(SSyntaxTheme, { theme: syntaxThemes.ink }, () => h(themeReadout))) }))
+assert.equal(resolveThemeTokens()['--sy-canvas'], '#ffffff')
+assert.match(themed, /data-name="packed-theme" data-mode="dark">#1d1e1f · #9cbee9 · 1.15/)
+assert.match(themed, /--sy-motion-tempo:1.15/)
+
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
 for (const [path, conditions] of Object.entries(manifest.exports)) {
   if (path === '.' || typeof conditions === 'string') continue
   await access(new URL(`../${conditions.types}`, import.meta.url))
+  if (!conditions.import) continue
   const entry = await import(`${manifest.name}${path.slice(1)}`)
-  if (path !== './rac') {
+  if (path === './variants') {
+    assert.equal(typeof entry.createVariants, 'function', path)
+  } else if (path === './vite') {
+    assert.equal(typeof entry.syntroficThemePlugin, 'function', path)
+  } else if (path === './postcss') {
+    assert.equal(typeof entry.syntroficThemePostcss, 'function', path)
+  } else if (path !== './rac') {
     assert.equal(typeof entry.default, 'object', path)
   } else {
     for (const name of ['Collection', 'ListBoxLoadMoreItem', 'RouterProvider', 'I18nProvider', 'Pressable', 'Focusable']) {

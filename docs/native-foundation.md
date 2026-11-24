@@ -2,7 +2,7 @@
 
 Native 线使用 Vue 3 和 TypeScript，由 NativeScript-Vue 渲染平台原生控件。独立包为 `@syntrofic/ui-native`，示例应用在 `apps/native-demo`。包入口提供编译后的 ESM 与类型，`@syntrofic/ui-native/theme` 可以独立读取默认配色、间距、圆角和动效参数。调色板和尺寸与 Web 同源，每次构建核对两端 token。
 
-浅色模式使用白底和低饱和色块。按钮、单行输入使用胶囊形状，iOS 内容表面使用连续圆角，Android 内容表面使用原生背景绘制。中文使用随包分发的思源黑体 SC，纯英文在 iOS 优先用 Arial、在 Android 用随包分发的 Arimo。`SNativeProvider` 的 `fontFamily` 属性支持覆盖。NativeScript Webpack 构建会把两种字体和开源授权文件复制到应用包的 `fonts/` 目录。
+浅色模式使用纯白页面底色。`SNativeCard` 默认用与 Web 同源的微灰底区分内容，`SNativeSurface` 的默认内边距为 12 个设备无关像素。卡片描述和表单辅助文字与正文同号。按钮和单行输入使用胶囊形状，iOS 内容表面使用连续圆角，Android 内容表面使用原生背景绘制。中文使用随包分发的思源黑体 SC，纯英文在 iOS 优先用 Arial、在 Android 用随包分发的 Arimo。`SNativeProvider` 的 `fontFamily` 属性支持覆盖。NativeScript Webpack 构建会把两种字体和开源授权文件复制到应用包的 `fonts/` 目录。
 
 Android 正文和单行输入使用 15 sp，按钮的三档字号为 14、15、17 sp。Android 8 及以上为随包字体显式指定正文 400 和强调文字 600 的字重，较旧版本使用系统无衬线字体。按钮行按实际内容和最小高度布局，文字、图标及加载指示器在行内垂直居中。
 

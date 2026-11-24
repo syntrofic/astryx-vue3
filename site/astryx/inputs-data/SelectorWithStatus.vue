@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SSelect } from '../../../src'; const value=ref(); const options=[{label:'Draft',value:'draft'},{label:'Published',value:'published'}]</script><template><SSelect v-model="value" label="Status" :options="options" :status="{type:'info',message:'Choose the visibility for this page.'}" /></template>

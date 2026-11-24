@@ -8,8 +8,8 @@
   .sy-choice-button {
     min-inline-size: 0;
     max-inline-size: 100%;
-    border: 1px solid transparent;
-    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
+    border: var(--sy-border-width) solid transparent;
+    border-radius: var(--sy-radius-md);
     color: var(--sy-text);
     background: var(--sy-canvas);
     transition: background-color var(--sy-duration) var(--sy-ease-settle), border-color var(--sy-duration) var(--sy-ease-settle);
@@ -102,13 +102,57 @@
     gap: 7px 12px;
     justify-content: space-between;
     padding: 12px;
-    border: 1px dashed var(--sy-border-strong);
-    border-radius: var(--sy-radius-md) / calc(var(--sy-radius-md) * .78);
+    border: var(--sy-border-width) dashed var(--sy-border-strong);
+    border-radius: var(--sy-radius-md);
     background: var(--sy-canvas);
-    transition: background-color var(--sy-duration) var(--sy-ease-settle), border-color var(--sy-duration) var(--sy-ease-settle);
+    transition: background-color var(--sy-duration) var(--sy-ease-settle), border-color var(--sy-duration) var(--sy-ease-settle),
+      padding var(--sy-motion-replace) var(--sy-ease-settle), min-height var(--sy-motion-replace) var(--sy-ease-settle),
+      box-shadow var(--sy-duration) var(--sy-ease-settle);
   }
   .sy-drop-zone__area[data-dragging] { border-color: var(--sy-accent); background: var(--sy-accent-soft); }
   .sy-drop-zone__area[data-disabled] { opacity: .62; }
+  .sy-file-input { display: grid; gap: var(--sy-astryx-spacing-1); }
+  .sy-file-input > .sy-drop-zone__area {
+    flex-wrap: nowrap;
+    gap: var(--sy-astryx-spacing-2);
+    justify-content: flex-start;
+    border-color: var(--sy-astryx-color-border-emphasized);
+    border-radius: var(--sy-astryx-radius-element);
+    background: var(--sy-surface);
+    cursor: pointer;
+  }
+  .sy-file-input > .sy-drop-zone__area:is([data-disabled], [data-busy]) { cursor: default; }
+  .sy-file-input > .sy-drop-zone__area[data-disabled] { opacity: .5; }
+  .sy-file-input > .sy-drop-zone__area:focus-within { border-color: var(--sy-accent); }
+  .sy-file-input > .sy-drop-zone__area[data-status='error']:not(:focus-within) { border-color: var(--sy-danger); }
+  .sy-file-input > .sy-drop-zone__area[data-status='warning']:not(:focus-within) { border-color: var(--sy-warning); }
+  .sy-file-input[data-mode='input'] > .sy-drop-zone__area {
+    --sy-file-field-height: var(--sy-control-height-md, var(--sy-astryx-size-element-md));
+    box-sizing: border-box;
+    min-block-size: var(--sy-file-field-height);
+    padding: max(0px, calc((var(--sy-file-field-height) - 1lh - 2 * var(--sy-border-width)) / 2)) var(--sy-astryx-spacing-2);
+    border-style: solid;
+  }
+  .sy-file-input[data-mode='input'] .sy-file-input__prompt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sy-file-input[data-mode='dropzone'] > .sy-drop-zone__area {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: var(--sy-astryx-spacing-6) var(--sy-astryx-spacing-4);
+    text-align: center;
+  }
+  .sy-file-input[data-mode='dropzone'] > .sy-drop-zone__area[data-dragging] {
+    border-color: var(--sy-accent);
+    background: var(--sy-astryx-color-accent-muted);
+  }
+  .sy-file-input__prompt { min-inline-size: 0; overflow-wrap: anywhere; color: var(--sy-text-muted); }
+  .sy-file-input [data-filled] .sy-file-input__prompt { color: var(--sy-text); }
+  .sy-file-input .sy-file-input__clear { --sy-button-height: var(--sy-astryx-spacing-5); }
+  @media (hover: hover) {
+    .sy-file-input[data-mode='dropzone'] > .sy-drop-zone__area:not([data-disabled], [data-dragging], [data-busy]):hover {
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sy-accent) 20%, transparent);
+    }
+  }
   .sy-drop-zone__copy { display: grid; flex: 1; gap: 2px; min-inline-size: min(12rem, 100%); }
   .sy-drop-zone__description { color: var(--sy-text-muted); font-size: .75rem; }
   .sy-drop-zone__label { font-weight: 610; }
@@ -131,7 +175,7 @@
     column-gap: 7px;
     row-gap: 3px;
     padding: 4px 7px;
-    border-radius: var(--sy-radius-sm) / calc(var(--sy-radius-sm) * .78);
+    border-radius: var(--sy-radius-sm);
     background: var(--sy-surface-muted);
   }
   .sy-drop-zone__file-info { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; min-inline-size: 0; }

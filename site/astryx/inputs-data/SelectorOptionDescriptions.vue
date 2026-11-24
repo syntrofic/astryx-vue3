@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SSelect } from '../../../src'; const value=ref(); const options=[{label:'Standard',value:'standard',description:'Ships in 3–5 business days'},{label:'Express',value:'express',description:'Ships the next business day'}]</script><template><SSelect v-model="value" label="Shipping speed" :options="options" /></template>

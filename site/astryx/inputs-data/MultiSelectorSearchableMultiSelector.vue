@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SSelect } from '../../../src'; const value=ref([]); const options=['Analytics','Billing','Design','Engineering','Support'].map(x=>({label:x,value:x}))</script><template><SSelect v-model="value" label="Teams" :options="options" multiple searchable select-all /></template>

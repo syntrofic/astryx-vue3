@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { SButton, SContextMenu, SMotionText, SSegment, SStepper, type MenuEntry, type StepperItem } from '../src'
+import MenuPresentationReview from './MenuPresentationReview.vue'
+import SegmentScenariosReview from './SegmentScenariosReview.vue'
+import CompoundMenuScenariosReview from './CompoundMenuScenariosReview.vue'
+import StepperScenariosReview from './StepperScenariosReview.vue'
 
 defineProps<{ id: string }>()
 
@@ -80,6 +84,7 @@ function save(event: SubmitEvent) {
       <SButton type="reset" size="sm" variant="secondary">恢复默认</SButton>
     </div>
     <p class="review__result"><SMotionText :value="result" announce /></p>
+    <SegmentScenariosReview />
   </form>
   <div v-else-if="id === 'WP.stepper'" class="navigation-review">
     <div class="navigation-review__block">
@@ -96,6 +101,7 @@ function save(event: SubmitEvent) {
       <SStepper label="交付记录" :steps="tracking" default-value="editing" marker="bullet" size="sm" orientation="vertical"
         :status-labels="status" style="--sy-step-active: var(--sy-warning); --sy-step-finished: var(--sy-warning); --sy-step-finished-surface: var(--sy-warning-soft)" />
     </div>
+    <StepperScenariosReview />
   </div>
   <div v-else class="navigation-review">
     <SContextMenu v-model:open="menuOpen" v-model:selected="preferences" label="文件操作" trigger-label="品牌资源库"
@@ -117,5 +123,7 @@ function save(event: SubmitEvent) {
     </SContextMenu>
     <div class="review__row"><SButton size="sm" variant="secondary" @click="menuOpen = true">打开文件操作</SButton></div>
     <p class="review__result"><SMotionText :value="result" announce /></p>
+    <MenuPresentationReview kind="context" />
+    <CompoundMenuScenariosReview kind="context" />
   </div>
 </template>

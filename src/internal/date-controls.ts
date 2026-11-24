@@ -2,11 +2,13 @@ import {
   createCalendar, getLocalTimeZone, GregorianCalendar, toCalendar, toCalendarDateTime, today,
   type Calendar, type CalendarIdentifier,
 } from '@internationalized/date'
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useLocale, type DateRange, type DateValue, type SegmentPart } from 'reka-ui'
+import { localeContext, localeWithCalendar } from '../rac/locale'
 
 export interface DateFormatOptions {
   locale?: string
+  calendar?: string
   dir?: 'ltr' | 'rtl'
   hourCycle?: 12 | 24
   step?: { year?: number; month?: number; day?: number; hour?: number; minute?: number; second?: number }
@@ -37,6 +39,7 @@ export interface CalendarPagingOptions {
 
 export interface CalendarOptions extends CalendarPagingOptions {
   locale?: string
+  calendar?: string
   dir?: 'ltr' | 'rtl'
   minValue?: DateValue
   maxValue?: DateValue
@@ -148,8 +151,14 @@ export function calendarForLocale(locale: string, original: Calendar = gregorian
   return local.calendar || calendar !== 'gregory' ? createCalendar(calendar as CalendarIdentifier) : original
 }
 
-export function useMonthDates(options: CalendarOptions, source: () => DateValue | undefined) {
+export function useCalendarLocale(options: { locale?: string; calendar?: string }) {
   const locale = useLocale(computed(() => options.locale))
+  const local = inject(localeContext, null)
+  return computed(() => localeWithCalendar(locale.value, options.calendar ?? local?.calendar?.value))
+}
+
+export function useMonthDates(options: CalendarOptions, source: () => DateValue | undefined) {
+  const locale = useCalendarLocale(options)
   const original = computed(() => source()?.calendar ?? gregorian)
   const display = computed(() => calendarForLocale(locale.value, original.value))
   const toDisplay = (date: DateValue) => toCalendar(date, display.value)
@@ -162,7 +171,7 @@ export function useMonthDates(options: CalendarOptions, source: () => DateValue 
     const date = source()
     return !date && display.value.identifier !== 'gregory' ? toDisplay(today(getLocalTimeZone())) : undefined
   }
-  return { toDisplay, toModel, minValue, maxValue, defaultMonth }
+  return { locale, display, toDisplay, toModel, minValue, maxValue, defaultMonth }
 }
 
 export function mapRange(range: DateRange | undefined, convert: (date: DateValue) => DateValue) {
@@ -175,6 +184,7 @@ export function pickerCalendarOptions(options: DatePickerOptions, selection: Dat
     : undefined
   return {
     locale: options.locale,
+    calendar: options.calendar,
     dir: options.dir,
     defaultPlaceholder: options.defaultPlaceholder ?? dateTime,
     minValue: options.minValue,

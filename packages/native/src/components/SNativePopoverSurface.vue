@@ -153,7 +153,7 @@ onBeforeUnmount(() => { if (measureJob !== undefined) clearTimeout(measureJob) }
   <GridLayout ref="root" backgroundColor="transparent" @shownModally="handleShown" @layoutChanged="schedule" @activityBackPressed="back">
     <SNativeGlassView v-if="backdrop === 'blur'" effect="blur" :active="ready && visible" :radius="0"
       fallbackColor="transparent" :isUserInteractionEnabled="false" :accessibilityHidden="true" iosOverflowSafeArea />
-    <GridLayout :accessibilityHidden="true" :backgroundColor="backdrop && backdrop !== 'transparent' ? '#4024251f' : 'transparent'"
+    <GridLayout :accessibilityHidden="true" :backgroundColor="backdrop && backdrop !== 'transparent' ? theme.colors.scrim : 'transparent'"
       :iosOverflowSafeArea="Boolean(backdrop && backdrop !== 'transparent')" @tap="dismissOnOutside && visible && emit('request', 'outside')" />
     <AbsoluteLayout :isPassThroughParentEnabled="true" direction="ltr">
       <GridLayout
@@ -164,8 +164,9 @@ onBeforeUnmount(() => { if (measureJob !== undefined) clearTimeout(measureJob) }
         :translateY="bounds?.y ?? 0"
         :originX="origin.x"
         :originY="origin.y"
-        :borderRadius="theme.geometry.radiusMd" cornerShape="squircle"
+        :borderRadius="theme.geometry.radiusMd"
         :backgroundColor="theme.colors.surface"
+        :boxShadow="theme.appearance === 'dark' ? '0 2 4 #59000000, 0 4 8 #80000000' : '0 2 4 #0D000000, 0 4 8 #1A000000'"
         :padding="theme.geometry.space2"
         :opacity="0"
         :scaleX="0.965"
@@ -185,7 +186,7 @@ onBeforeUnmount(() => { if (measureJob !== undefined) clearTimeout(measureJob) }
               <StackLayout :col="showClose && rtl ? 1 : 0" :padding="theme.geometry.space1" verticalAlignment="middle">
                 <slot name="header">
                   <SNativeText v-if="title" :text="title" heading />
-                  <SNativeDescription v-if="description" :text="description" marginTop="2" />
+                  <SNativeDescription v-if="description" :text="description" :marginTop="theme.geometry.space1 / 2" />
                 </slot>
               </StackLayout>
               <SNativeCloseButton v-if="showClose" ref="close" :col="rtl ? 0 : 1" :label="closeLabel" @tap="emit('request', 'close-button')" />

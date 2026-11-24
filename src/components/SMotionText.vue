@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
+import { labelDirection } from '../internal/label-direction'
 
 const props = withDefaults(defineProps<{
   value: string
   motion?: 'reveal' | 'roll'
   announce?: boolean
   appear?: boolean
-}>(), { motion: 'reveal' })
+  wrap?: boolean
+  truncate?: boolean
+  animate?: boolean
+}>(), { motion: 'reveal', animate: true })
 
 const segmenter = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
@@ -67,9 +71,12 @@ watch(characters, next => {
 </script>
 
 <template>
-  <span class="sy-motion-text">
+  <span class="sy-motion-text" :data-wrap="wrap && !truncate || undefined" :data-truncate="truncate || undefined">
     <span class="sy-visually-hidden" :aria-live="announce ? 'polite' : undefined">{{ value }}</span>
-    <span class="sy-motion-text__visual" aria-hidden="true">
+    <Transition v-if="truncate" name="sy-truncated-text" :appear="appear && animate" :css="animate">
+      <span :key="value" class="sy-motion-text__truncated" :dir="labelDirection(value)" aria-hidden="true">{{ value }}</span>
+    </Transition>
+    <span v-else class="sy-motion-text__visual" aria-hidden="true">
       <span v-for="group in placeGroups" :key="group.index" class="sy-motion-text__group" :dir="group.numeric ? 'ltr' : undefined">
         <span
           v-for="({ character, key, motion: animation, sign: numberSign }, index) in group.places"
@@ -78,7 +85,7 @@ watch(characters, next => {
           :data-motion="animation"
           :data-number-sign="numberSign || undefined"
         >
-          <Transition name="sy-character" :appear="appear">
+          <Transition name="sy-character" :appear="appear && animate" :css="animate">
             <span :key="key" class="sy-motion-text__glyph">{{ character }}</span>
           </Transition>
         </span>

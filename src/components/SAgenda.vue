@@ -3,7 +3,7 @@ import {
   fromAbsolute, getLocalTimeZone, isSameDay, isSameMonth, now, toCalendarDate, type CalendarDate, type CalendarDateTime,
 } from '@internationalized/date'
 import { computed, onBeforeUnmount, onMounted, provide, ref, shallowRef, useId, type CSSProperties } from 'vue'
-import { isRTL, useLocale } from '../rac/locale'
+import { isRTL, localeWithCalendar, useLocale } from '../rac/locale'
 import {
   agendaCivil, agendaContext, agendaDays, agendaMinute, agendaSpans, agendaWeeks, agendaWeekStart,
   dayMinute, eventsOnDay, eventTimes, isAgendaWeekend, minuteSpan, timedAgendaEvents,
@@ -86,7 +86,7 @@ let stopClickUntil = 0
 let clockTimer: ReturnType<typeof setInterval> | undefined
 
 const contextLocale = useLocale()
-const locale = computed(() => props.locale ?? contextLocale.locale.value)
+const locale = computed(() => localeWithCalendar(props.locale ?? contextLocale.locale.value, contextLocale.calendar?.value))
 const direction = computed(() => props.direction ?? (props.locale ? (isRTL(props.locale) ? 'rtl' : 'ltr') : contextLocale.direction.value))
 const zone = computed(() => props.timeZone ?? getLocalTimeZone())
 const wallNow = computed(() => props.referenceTime ? agendaCivil(props.referenceTime, zone.value) :

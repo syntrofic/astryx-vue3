@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { STokenizer } from '../../../src'; const values=ref(['red','blue']); const options=['red','blue','green','amber'].map(x=>({label:x,value:x}))</script><template><STokenizer v-model="values" label="Colors" :options="options" :max-entries="3" limit-text="You can choose up to three colors." /></template>

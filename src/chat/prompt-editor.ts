@@ -1,4 +1,4 @@
-import { normalizePromptSegments, promptText, type PromptSegment, type PromptTokenSegment } from './prompt-tokens'
+import { normalizePromptSegments, promptText, promptTokenAttributes, type PromptSegment, type PromptTokenSegment } from './prompt-tokens'
 
 function asToken(node: ChildNode): PromptTokenSegment | undefined {
   if (node.nodeType !== 1) return
@@ -6,7 +6,7 @@ function asToken(node: ChildNode): PromptTokenSegment | undefined {
   const id = element.dataset.promptTokenId
   const value = element.dataset.promptTokenValue
   if (id === undefined || value === undefined) return
-  return { type: 'token', id, value, label: element.dataset.promptTokenLabel }
+  return { type: 'token', id, value, label: element.dataset.promptTokenLabel, expandedText: element.dataset.promptTokenExpanded }
 }
 
 export function writePromptEditor(editor: HTMLElement, segments: readonly PromptSegment[]) {
@@ -20,9 +20,9 @@ export function writePromptEditor(editor: HTMLElement, segments: readonly Prompt
     const chip = document.createElement('span')
     chip.className = 'sy-prompt-input__token'
     chip.contentEditable = 'false'
-    chip.dataset.promptTokenId = segment.id
-    chip.dataset.promptTokenValue = segment.value
-    if (segment.label !== undefined) chip.dataset.promptTokenLabel = segment.label
+    for (const [name, value] of Object.entries(promptTokenAttributes(segment))) {
+      if (value !== undefined) chip.setAttribute(name, value)
+    }
     chip.textContent = segment.label || segment.value
     fragment.append(chip)
   }

@@ -29,7 +29,7 @@ const phase = group?.phase ?? useSkeletonClock(() => mounted.value && animated.v
 const initialOpacity = loading.value ? 1 : 0
 const radius = computed(() => props.radius ?? (props.shape === 'rounded' ? theme.value.geometry.radiusSm : 999))
 const base = computed(() => props.color ?? theme.value.colors.surfaceMuted)
-const shine = computed(() => props.highlight ?? theme.value.colors.surfaceSage)
+const shine = computed(() => props.highlight ?? theme.value.colors.surfaceMuted)
 const pulse = computed(() => animated.value && variant.value === 'pulse' ? 0.74 + (1 - Math.cos(phase.value * 2 * Math.PI)) * 0.13 : 1)
 const travel = computed(() => {
   const progress = phase.value ** 2 * (3 - 2 * phase.value)

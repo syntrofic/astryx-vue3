@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { inject, onMounted, ref, watch } from 'vue'
+import { noteOutsidePress } from '../internal/backdrop-press'
+import { useLayerCollisionPadding } from '../internal/layer-context'
+import { ThemePortalOrigin, usePortalTheme } from '../internal/portal-theme'
+import { inject, onMounted, useTemplateRef, watch } from 'vue'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { dialogContainer } from '../internal/dialog-container'
 import type { EmojiCategory, EmojiChoice, EmojiLocale, EmojiTone } from '../internal/emoji-data'
 import SButton from './SButton.vue'
 import SEmojiPickerPanel from './SEmojiPickerPanel.vue'
+import SThemePortalScope from '../internal/SThemePortalScope.vue'
 
 const props = withDefaults(defineProps<{
   inline?: boolean
@@ -20,8 +24,9 @@ const emit = defineEmits<{ select: [choice: EmojiChoice] }>()
 const open = defineModel<boolean>('open', { default: false })
 const recent = defineModel<string[]>('recent', { default: () => [] })
 const tone = defineModel<EmojiTone>('tone', { default: 0 })
-const theme = ref<string>()
 const container = inject(dialogContainer, null)
+const themeOrigin = useTemplateRef<{ $el: Comment }>('themeOrigin')
+const portalTheme = usePortalTheme(() => container?.value ?? 'body', () => themeOrigin.value?.$el.parentElement)
 let storageReady = false
 
 onMounted(() => {
@@ -50,27 +55,29 @@ function select(choice: EmojiChoice) {
   if (!props.inline) open.value = false
 }
 
-function inheritTheme(event: Event) {
-  theme.value = (event.currentTarget as HTMLElement).closest('[data-sy-theme]')?.getAttribute('data-sy-theme') ?? undefined
-}
+const collisionPadding = useLayerCollisionPadding(10)
 </script>
 
 <template>
   <SEmojiPickerPanel v-if="inline" :locale="locale" :size="size" :categories="categories" :recent="recent" :tone="tone"
     @select="select" @tone="tone = $event" />
   <PopoverRoot v-else :open="open" @update:open="open = $event">
-    <PopoverTrigger as-child :disabled="disabled" @focus="inheritTheme" @pointerdown="inheritTheme">
+    <ThemePortalOrigin ref="themeOrigin" />
+    <PopoverTrigger as-child :disabled="disabled">
       <slot name="trigger">
         <SButton variant="secondary" :size="size" :disabled="disabled">{{ label ?? (locale === 'zh' ? '添加表情' : 'Add emoji') }}</SButton>
       </slot>
     </PopoverTrigger>
     <PopoverPortal :to="container ?? 'body'">
-      <PopoverContent class="sy-floating-panel sy-emoji-picker-popover" :data-size="size" :data-sy-theme="theme"
-        align="start" :side-offset="6" :collision-padding="10"
-        :aria-label="label ?? (locale === 'zh' ? '添加表情' : 'Add emoji')">
-        <SEmojiPickerPanel :locale="locale" :size="size" :categories="categories" :recent="recent" :tone="tone"
-          autofocus @select="select" @tone="tone = $event" />
-      </PopoverContent>
+      <SThemePortalScope :theme="portalTheme" persistent>
+        <PopoverContent class="sy-floating-panel sy-emoji-picker-popover" :data-size="size"
+          align="start" :side-offset="6" :collision-padding="collisionPadding"
+          @pointer-down-outside="noteOutsidePress($event, themeOrigin?.$el.parentElement)"
+          :aria-label="label ?? (locale === 'zh' ? '添加表情' : 'Add emoji')">
+          <SEmojiPickerPanel :locale="locale" :size="size" :categories="categories" :recent="recent" :tone="tone"
+            autofocus @select="select" @tone="tone = $event" />
+        </PopoverContent>
+      </SThemePortalScope>
     </PopoverPortal>
   </PopoverRoot>
 </template>

@@ -43,8 +43,9 @@ const entered = ref(false)
 const available = ref<number>()
 const keyboardTop = ref<number>()
 const rtl = computed(() => direction.value === 'rtl')
-const padding = computed(() => theme.value.geometry.space4)
-const opacity = computed(() => theme.value.appearance === 'dark' ? 0.52 : 0.36)
+const windowPadding = computed(() => theme.value.geometry.space4)
+const padding = computed(() => theme.value.geometry.space3)
+const opacity = computed(() => theme.value.appearance === 'dark' ? 0.65 : 0.72)
 let translation = 0
 let dragging = false
 
@@ -84,10 +85,11 @@ function measureBody() {
   if (!window) return
   const headerSize = heading.value?.nativeView.getActualSize()?.height ?? 0
   const footerSize = footer.value?.nativeView.getActualSize()?.height ?? 0
-  const next = Math.max(36, window - headerSize - footerSize - padding.value * 4 - theme.value.geometry.space2)
+  const next = Math.max(36, window - headerSize - footerSize
+    - (windowPadding.value + padding.value) * 2 - theme.value.geometry.space2)
   if (next !== bodyHeight.value) bodyHeight.value = next
 }
-watch([available, padding], measureBody)
+watch([available, windowPadding, padding], measureBody)
 
 watch([ready, () => props.visible], ([mounted, visible]) => {
   if (!mounted) return
@@ -182,20 +184,21 @@ onBeforeUnmount(() => {
     />
     <GridLayout
       ref="veil"
-      :backgroundColor="backdropColor ?? '#24251f'"
+      :backgroundColor="backdropColor ?? theme.colors.scrim"
       :opacity="0"
       :accessibilityHidden="true"
       iosOverflowSafeArea
       @tap="dismissOnOutside && request('outside')"
     />
-    <GridLayout :height="available" verticalAlignment="top" :padding="padding" :isPassThroughParentEnabled="true">
+    <GridLayout :height="available" verticalAlignment="top" :padding="windowPadding" :isPassThroughParentEnabled="true">
       <GridLayout
         ref="panel"
         rows="auto,auto,auto"
         :maxWidth="bodyWidth"
         :padding="padding"
-        :borderRadius="theme.geometry.radiusLg" cornerShape="squircle"
+        :borderRadius="theme.geometry.radiusLg"
         :backgroundColor="theme.colors.surface"
+        :boxShadow="theme.appearance === 'dark' ? '0 4 6 #80000000, 0 12 24 #B3000000' : '0 4 6 #1A000000, 0 12 24 #26000000'"
         :opacity="0"
         :scaleX="1.035"
         :scaleY="1.035"

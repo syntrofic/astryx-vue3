@@ -1,6 +1,7 @@
 {
   "name": "@syntrofic/ui-styles",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Syntrofic UI tokens and framework-independent CSS",
   "type": "module",
   "files": ["dist"],

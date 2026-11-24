@@ -2,7 +2,7 @@
 import { computed, ref, shallowRef } from 'vue'
 import makeQRCode from 'qrcode-generator'
 import {
-  SButton, SInput, SProgressBar, SRating, SSwitch, STextArea, applyBrandPatch, brandColors, brandThemeStyle,
+  SButton, SInput, SProgressBar, SRating, SSwitch, STextArea, applyBrandPatch, brandColors, brandPartTargets, brandThemeStyle,
   brandThemeSuggestions, createBrandTheme, exportBrandTheme,
   type BrandChange, type BrandColor, type BrandMode, type BrandPart, type BrandPreset, type BrandTheme,
 } from '../src'
@@ -19,6 +19,10 @@ const version = ref<number | undefined>(list.value[0]?.revision)
 const mode = ref<BrandMode>('light')
 const preset = ref<BrandPreset>('morandi')
 const part = ref<BrandPart>('button-primary')
+const partLabels: Record<BrandPart, string> = {
+  'button-primary': '主要按钮', 'button-secondary': '次级按钮', 'button-ghost': '文字按钮', 'button-danger': '危险按钮',
+  card: '卡片', field: '字段', dialog: '对话框', badge: '徽章', tooltip: '工具提示', popover: '浮层',
+}
 const asset = ref('')
 const assetName = ref('')
 const license = ref('')
@@ -217,7 +221,7 @@ function download(file: keyof ReturnType<typeof exportBrandTheme>) {
     </section>
     <section class="sy-agent-card">
       <h3>组件覆盖</h3>
-      <label>部件 <select v-model="part"><option value="button-primary">主要按钮</option><option value="card">卡片</option><option value="field">字段</option><option value="dialog">对话框</option></select></label>
+      <label>部件 <select v-model="part"><option v-for="(_, key) in brandPartTargets" :key="key" :value="key">{{ partLabels[key] }}</option></select></label>
       <label>圆角 <input type="number" :value="current.parts[part]?.radius ?? current.radius"
         @change="patch([{ type:'part', key:part, value:{ ...current.parts[part], radius: Number(($event.target as HTMLInputElement).value) } }])"></label>
       <label>底色 <input type="color" :value="current.parts[part]?.background ?? colors('accent', 3)"

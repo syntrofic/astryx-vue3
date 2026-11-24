@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import SIcon from '../components/SIcon.vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { toCalendarDate } from '@internationalized/date'
 import {
   CalendarCell, CalendarCellTrigger, CalendarGrid, CalendarGridBody, CalendarGridHead,
@@ -9,6 +10,7 @@ import {
   RangeCalendarHeading, RangeCalendarNext, RangeCalendarPrev, type DateValue,
 } from 'reka-ui'
 import { positiveCount, type CalendarLabels, type CalendarMonth } from './date-controls'
+import { createAnimator } from './motion'
 import SCalendarYearPicker from '../components/SCalendarYearPicker.vue'
 import SFocusGroup from '../components/SFocusGroup.vue'
 import SMotionText from '../components/SMotionText.vue'
@@ -43,6 +45,7 @@ const rangeParts = {
 const parts = computed(() => props.range ? rangeParts : dayParts)
 const yearOpen = ref(false)
 const yearButton = useTemplateRef<HTMLButtonElement>('yearButton')
+const stack = useTemplateRef<HTMLDivElement>('stack')
 const monthFormat = computed(() => new Intl.DateTimeFormat(props.locale, {
   calendar: props.date.calendar.identifier, month: 'long', year: 'numeric', timeZone: 'UTC',
 }))
@@ -54,6 +57,16 @@ const months = computed(() => props.grid.map(month => {
     Array.from({ length: 7 }, (_, day) => lastDay.add({ days: week * 7 + day + 1 })))
   return { ...month, rows: [...month.rows, ...extra] }
 }))
+
+watch(() => props.grid[0]?.value, (page, previous, onCleanup) => {
+  if (!page || !previous || page.compare(previous) === 0 || yearOpen.value) return
+  const track = stack.value?.querySelector<HTMLElement>('.sy-calendar__months')
+  if (typeof track?.animate !== 'function') return
+  const direction = (page.compare(previous) > 0 ? 1 : -1) * (props.dir === 'rtl' ? -1 : 1)
+  const animator = createAnimator(track)
+  animator.animate('calendar-page', [{ opacity: .25, translate: `${direction * 8}px 0` }, { opacity: 1, translate: '0 0' }], { role: 'move' })
+  onCleanup(animator.dispose)
+}, { flush: 'post' })
 
 function closeYears() {
   yearOpen.value = false
@@ -85,7 +98,7 @@ function jump(year: DateValue | DateValue[] | undefined) {
       :aria-hidden="yearOpen || undefined"
       :inert="yearOpen"
       :aria-label="navigationLabels?.previousMonth ?? 'Previous month'"
-    >‹</component>
+    ><SIcon name="chevron-left" /></component>
     <component :is="parts.heading" v-slot="{ headingValue }" class="sy-calendar__title">
       <button
         v-if="yearPicker"
@@ -106,9 +119,9 @@ function jump(year: DateValue | DateValue[] | undefined) {
       :aria-hidden="yearOpen || undefined"
       :inert="yearOpen"
       :aria-label="navigationLabels?.nextMonth ?? 'Next month'"
-    >›</component>
+    ><SIcon name="chevron-right" /></component>
   </component>
-  <div class="sy-calendar__stack">
+  <div ref="stack" class="sy-calendar__stack">
     <SFocusGroup
       class="sy-calendar__months"
       :inert="yearOpen"

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, useId, watch } from 'vue'
+import { computed, provide, ref, useId, watch } from 'vue'
 import SDrawer from './SDrawer.vue'
 import SSidebarContents from '../internal/SSidebarContents.vue'
 import {
-  parseShellBoolean, useAppLayout, useShellCompact, useShellPreference, useShellShortcut,
+  parseShellBoolean, sidebarControls, useAppLayout, useShellCompact, useShellPreference, useShellShortcut,
   type NavigationItem, type SidebarGroup, type SidebarPage,
 } from '../internal/shell-layout'
 
@@ -54,6 +54,12 @@ const desktopOpen = useShellPreference(root, () => props.storageKey && `${props.
 const opened = computed(() => compact.value ? mobileOpen.value : props.mode === 'none' || desktopOpen.value)
 const rail = computed(() => app?.sidebarCollapsed.value ?? (!compact.value && props.mode === 'rail' && !opened.value))
 const id = useId()
+provide(sidebarControls, {
+  open: computed(() => app?.sidebarOpen.value ?? opened.value),
+  disabled: computed(() => Boolean(compact.value || app?.compact.value || !app && props.mode === 'none')),
+  controls: computed(() => app?.sidebarId.value ?? (!compact.value ? id : undefined)),
+  toggle,
+})
 
 function isCurrent(item: NavigationItem) {
   return props.currentPath !== undefined ? props.currentPath === item.href : item.id === (selected.value ?? props.defaultCurrent)
@@ -117,6 +123,8 @@ useShellShortcut(root, () => app ? false : props.toggleShortcut, toggle)
           <template v-if="$slots.end" #end="scope"><slot name="end" v-bind="scope" /></template>
           <template v-if="$slots.group" #group="scope"><slot name="group" v-bind="scope" /></template>
           <template v-if="$slots.item" #item="scope"><slot name="item" v-bind="scope" /></template>
+          <template v-if="$slots['item-end']" #item-end="scope"><slot name="item-end" v-bind="scope" /></template>
+          <template v-if="$slots['item-actions']" #item-actions="scope"><slot name="item-actions" v-bind="scope" /></template>
           <template v-if="$slots.rail" #rail="scope"><slot name="rail" v-bind="scope" /></template>
         </SSidebarContents>
       </div>
@@ -134,6 +142,8 @@ useShellShortcut(root, () => app ? false : props.toggleShortcut, toggle)
           <template v-if="$slots.end" #end="scope"><slot name="end" v-bind="scope" /></template>
           <template v-if="$slots.group" #group="scope"><slot name="group" v-bind="scope" /></template>
           <template v-if="$slots.item" #item="scope"><slot name="item" v-bind="scope" /></template>
+          <template v-if="$slots['item-end']" #item-end="scope"><slot name="item-end" v-bind="scope" /></template>
+          <template v-if="$slots['item-actions']" #item-actions="scope"><slot name="item-actions" v-bind="scope" /></template>
         </SSidebarContents>
       </div>
     </SDrawer>

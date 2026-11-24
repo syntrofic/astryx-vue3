@@ -8,12 +8,19 @@
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
 pnpm build:site
 ./site/deploy/publish.sh contabo-fr
 curl -fsS https://ui.syntrofic.com/healthz
 ```
 
-脚本把构建产物上传到 `/var/www/syntrofic-ui/releases/`，按指纹追加静态资源，最后原子切换 `current` 软链。各次发布共用 `/var/www/syntrofic-ui/assets/`，已打开页面仍可加载上一个版本的指纹资源。
+发布脚本先在启用传统滚动条的 Chromium 中检查构建产物。下拉框、模态浮层或组件目录切换影响共享页面坐标时，检查会阻止上传。也可单独运行 `pnpm check:site-stability`。
+
+明确要求跳过测试的发布可以在构建后运行 `./site/deploy/publish.sh --skip-tests contabo-fr`。
+
+如果工作机未配置 `contabo-fr`，在机器管理仓库查 Contabo-FR 的 SSH 端口和身份。发布脚本的剩余参数会直接传给 SSH。
+
+检查通过后，脚本把构建产物上传到 `/var/www/syntrofic-ui/releases/`，按指纹追加静态资源，最后原子切换 `current` 软链。各次发布共用 `/var/www/syntrofic-ui/assets/`，已打开页面仍可加载上一个版本的指纹资源。
 
 首次启用站点时，将本目录的 `Caddyfile` 装到 `/etc/caddy/syntrofic-ui.caddy`，在主配置中添加 `import /etc/caddy/syntrofic-ui.caddy`。用 `caddy validate --config /etc/caddy/Caddyfile` 验证后运行 `systemctl reload caddy`。日常更新运行发布命令即可。
 
