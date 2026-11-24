@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'nativescript-vue'
 import {
-  SNativeAccordion, SNativeAvatar, SNativeButton, SNativeChip, SNativeDescription, SNativeListGroup,
+  SNativeAccordion, SNativeAvatar, SNativeButton, SNativeChip, SNativeDescription, SNativeHStack, SNativeListGroup,
   SNativeMotionText, SNativeScrollShadow, SNativeSkeleton, SNativeSkeletonGroup, SNativeSurface,
   SNativeTabs, SNativeTagGroup, SNativeText, type NativeCollectionKey, type NativeTagItem,
 } from '@syntrofic/ui-native'
@@ -130,11 +130,11 @@ function resetTags() {
     <SNativeButton label="切换加载状态" :pressed="loading" variant="secondary" size="sm" marginTop="8" @tap="loading = !loading" />
   </StackLayout>
 
-  <StackLayout v-else-if="id === 'N.avatar'" orientation="horizontal">
-    <SNativeAvatar :src="photo" name="李青" alt="李青的头像" size="lg" marginRight="8" />
-    <SNativeAvatar name="顾宁" shape="rounded" tone="blue" size="lg" marginRight="8" />
+  <SNativeHStack v-else-if="id === 'N.avatar'" :gap="8" align="center">
+    <SNativeAvatar :src="photo" name="李青" alt="李青的头像" size="lg" presence="online" presence-label="在线" />
+    <SNativeAvatar name="顾宁" shape="rounded" tone="blue" size="lg" presence="away" presence-label="离开" />
     <SNativeAvatar src="data:image/png;base64,AA==" name="宋然" tone="neutral" size="lg" />
-  </StackLayout>
+  </SNativeHStack>
 
   <StackLayout v-else-if="id === 'N.scroll-shadow'">
     <SNativeScrollShadow :height="144" label="项目活动">

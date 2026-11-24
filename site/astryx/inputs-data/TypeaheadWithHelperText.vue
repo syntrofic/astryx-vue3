@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SAutocomplete } from '../../../src'; const value=ref(''); const options=['Canada','France','Japan'].map(x=>({label:x,value:x}))</script><template><SAutocomplete v-model="value" label="Country" description="Start typing to find a country." :options="options" /></template>

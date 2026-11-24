@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue'
 import { disclosureGroup } from '../internal/disclosure'
+import { useListFocus } from '../internal/list-focus'
 
-const props = defineProps<{ label: string; multiple?: boolean; disabled?: boolean }>()
-const selected = defineModel<readonly string[]>({ default: () => [] })
-const opened = computed(() => new Set(props.multiple ? selected.value : selected.value.slice(0, 1)))
+const props = defineProps<{
+  label: string
+  multiple?: boolean
+  disabled?: boolean
+  defaultValue?: string | readonly string[]
+  dividers?: boolean
+  density?: 'compact' | 'balanced' | 'spacious'
+}>()
+const selected = defineModel<readonly string[]>()
+const initial = typeof props.defaultValue === 'string' ? [props.defaultValue] : props.defaultValue ?? []
+const current = computed(() => selected.value ?? initial)
+const opened = computed(() => new Set(props.multiple ? current.value : current.value.slice(0, 1)))
 function setOpen(value: string, open: boolean) {
   if (open && !props.multiple) {
     selected.value = [value]
@@ -22,20 +32,13 @@ provide(disclosureGroup, {
   setOpen,
 })
 
+const { listRef, handleKeyDown } = useListFocus({ itemSelector: 'button[data-sy-disclosure-trigger]', boundarySelector: '.sy-disclosure-group' })
 function navigate(event: KeyboardEvent) {
-  const root = event.currentTarget as HTMLElement
-  if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
-  const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-sy-disclosure-trigger]:not(:disabled)')]
-    .filter(button => button.closest('.sy-disclosure-group') === root)
-  const index = buttons.findIndex(button => button === event.target)
-  if (index < 0) return
-  event.preventDefault()
-  const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 :
-    (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
-  buttons[next]?.focus()
+  if (event.target instanceof Element && event.target.matches('button[data-sy-disclosure-trigger]')) handleKeyDown(event)
 }
 </script>
 
 <template>
-  <div class="sy-disclosure-group" role="group" :aria-label="label" @keydown="navigate"><slot /></div>
+  <div ref="listRef" class="sy-disclosure-group" role="group" :aria-label="label" :data-dividers="dividers || undefined"
+    :data-density="density ?? (dividers ? 'balanced' : undefined)" @keydown="navigate"><slot /></div>
 </template>

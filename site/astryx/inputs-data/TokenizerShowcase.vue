@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { STokenizer } from '../../../src'; const values=ref(['design']); const options=['Design','Engineering','Product','Research'].map(x=>({label:x,value:x.toLowerCase()}))</script><template><STokenizer v-model="values" label="Teams" :options="options" placeholder="Add a team…" /></template>

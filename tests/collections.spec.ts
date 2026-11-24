@@ -1,5 +1,29 @@
 import { expect, test } from '@playwright/test'
 
+test('links select the nearest router, preserve route objects and block invalid destinations before rendering', async ({ page }) => {
+  await page.goto('/?component=W.link')
+  const demo = page.getByRole('region', { name: '链接路由示例' })
+  const project = demo.getByRole('link', { name: '路由项目' })
+  await expect(project).toHaveAttribute('data-router', 'workspace')
+  await project.press('Enter')
+  await expect(demo.getByRole('status')).toHaveText('/projects')
+  await expect(demo.getByRole('link', { name: '交付资源' })).toHaveAttribute('data-same-location', 'true')
+  await expect(demo.getByRole('link', { name: '局部设置路由' })).toHaveAttribute('data-router', 'dialog')
+  await expect(demo.getByRole('link', { name: '自定义文档链接' })).toHaveAttribute('data-router', 'workspace')
+  await expect(demo.getByRole('link', { name: 'Markdown 参考' })).toHaveAttribute('data-router', 'workspace')
+  const native = demo.getByRole('link', { name: '原生片段' })
+  await expect(native).toHaveAttribute('href', '#native-demo')
+  await expect(native).not.toHaveAttribute('data-router')
+  for (const label of ['已拦截链接', '未开放项目']) {
+    const rejected = demo.getByRole('link', { name: label })
+    await expect(rejected).toHaveAttribute('aria-disabled', 'true')
+    await expect(rejected).not.toHaveAttribute('href')
+    await expect(rejected).not.toHaveAttribute('data-router')
+    await rejected.dispatchEvent('click')
+  }
+  await expect(demo.getByRole('status')).toHaveText('/projects')
+})
+
 test('navigates pages including gap jumps and keeps the navigation footprint', async ({ page }) => {
   await page.goto('/?component=W.pagination')
   const nav = page.getByRole('navigation', { name: '文件分页' })
@@ -127,6 +151,72 @@ test('opens a popover inside a modal and restores focus after closing', async ({
   await alert.getByRole('button', { name: '取消' }).click()
   await expect(alert).toBeHidden()
   await expect(deleteDraft).toBeFocused()
+})
+
+test('anchored overlays grow from their trigger and alert touch presses cancel outside the action', async ({ page }) => {
+  await page.goto('/?component=W.popover')
+  const open = page.getByRole('button', { name: '筛选项目', exact: true })
+  await open.click()
+  const popup = page.getByRole('dialog', { name: '筛选项目' })
+  await expect(popup).toHaveCSS('animation-name', 'sy-anchor-panel-in')
+  await expect(popup).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await page.keyboard.press('Escape')
+  await expect(popup).toBeHidden()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open.click()
+  await expect(popup).toHaveCSS('animation-name', 'none')
+
+  await page.goto('/?component=W.alert-dialog')
+  const opener = page.getByRole('button', { name: '删除草稿' })
+  await opener.click()
+  const alert = page.getByRole('alertdialog', { name: '删除草稿？' })
+  const confirm = alert.getByRole('button', { name: '删除', exact: true })
+  await confirm.evaluate(node => {
+    const bounds = node.getBoundingClientRect()
+    node.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles: true, pointerId: 42, isPrimary: true, pointerType: 'touch', button: 0,
+      clientX: bounds.left + bounds.width / 2, clientY: bounds.top + bounds.height / 2,
+    }))
+  })
+  await expect(confirm).toHaveAttribute('data-alert-pressed', 'true')
+  await confirm.evaluate(node => node.dispatchEvent(new PointerEvent('pointermove', {
+    bubbles: true, pointerId: 42, isPrimary: true, pointerType: 'touch', clientX: 1, clientY: 1,
+  })))
+  await expect(confirm).not.toHaveAttribute('data-alert-pressed')
+  await confirm.evaluate(node => {
+    node.dispatchEvent(new PointerEvent('pointerup', {
+      bubbles: true, pointerId: 42, isPrimary: true, pointerType: 'touch', clientX: 1, clientY: 1,
+    }))
+    node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }))
+  })
+  await expect(alert).toBeVisible()
+  await expect(page.getByText('草稿已删除')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(alert).toBeHidden()
+  await expect(page.locator('.review__result')).toContainText('草稿已保留')
+  await expect(opener).toBeFocused()
+})
+
+test('a managed popover waits for its anchor, can move while open, and keeps keyboard focus within its controls', async ({ page }) => {
+  await page.goto('/?component=W.popover')
+  const opener = page.getByRole('button', { name: '查看记录详情' })
+  await opener.click()
+  const popup = page.getByRole('dialog', { name: '记录详情' })
+  const entry = popup.getByRole('textbox', { name: '记录说明' })
+  const close = popup.getByRole('button', { name: '关闭记录详情' })
+  await expect(entry).toBeFocused()
+  await entry.fill('等待确认')
+  await entry.press('Tab')
+  await expect(close).toBeFocused()
+  await close.press('Tab')
+  await expect(entry).toBeFocused()
+  await page.getByRole('button', { name: '移动到文件标记' }).click()
+  const target = page.getByText('待审文件标记', { exact: true })
+  await expect.poll(async () => Math.abs((await popup.boundingBox())!.x - (await target.boundingBox())!.x)).toBeLessThan(3)
+  await expect(entry).toHaveValue('等待确认')
+  await entry.press('Escape')
+  await expect(popup).toBeHidden()
+  await expect(opener).toBeFocused()
 })
 
 test('filters comboboxes and waits for remote autocomplete suggestions', async ({ page }) => {

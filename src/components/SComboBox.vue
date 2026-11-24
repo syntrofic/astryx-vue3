@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SIcon from './SIcon.vue'
 import { computed } from 'vue'
 import { ComboboxAnchor, ComboboxCancel, ComboboxInput, ComboboxRoot, ComboboxTrigger, useFilter } from 'reka-ui'
 import { useTextControl, type TextControlProps } from '../internal/field'
@@ -24,6 +25,7 @@ const props = withDefaults(defineProps<TextControlProps & {
 const value = defineModel<string>()
 const query = defineModel<string>('query')
 const open = defineModel<boolean>('open')
+defineSlots<{ label?(): unknown; option?(scope: { option: SelectOption }): unknown }>()
 const { id, hintId, errorId, required, disabled, invalid, controlAttrs } = useTextControl(props, 'sy-combo')
 const { contains } = useFilter({ sensitivity: 'base' })
 const result = computed(() => props.remote || !query.value || query.value === optionLabel(value.value)
@@ -67,12 +69,14 @@ function optionLabel(key: unknown) {
           class="sy-combo__action"
           :aria-label="clearLabel"
           :data-hidden="!query || undefined"
-        >×</ComboboxCancel>
+        ><SIcon name="close" /></ComboboxCancel>
         <ComboboxTrigger class="sy-combo__action" :aria-label="triggerLabel">
           <span class="sy-disclosure__arrow" aria-hidden="true"></span>
         </ComboboxTrigger>
       </ComboboxAnchor>
-      <SCandidates :options="result" :loading="loading" :loading-text="loadingText" :empty-text="emptyText" />
+      <SCandidates :options="result" :loading="loading" :loading-text="loadingText" :empty-text="emptyText">
+        <template v-if="$slots.option" #option="scope"><slot name="option" v-bind="scope" /></template>
+      </SCandidates>
     </ComboboxRoot>
     <SDescription v-if="description" :id="hintId">{{ description }}</SDescription>
     <SFieldError v-if="error" :id="errorId">{{ error }}</SFieldError>

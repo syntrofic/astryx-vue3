@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useId, watch, type CSSProperties } from 'vue'
 import { isFileFolder, type FileTreeMove, type FileTreeNode, type FileTreeSection } from '../internal/file-tree'
 import { flattenTree, moveTree, type TreeDropPosition, type TreeEntry } from '../internal/tree-data'
 import SFocusGroup from './SFocusGroup.vue'
 
 const props = withDefaults(defineProps<{
   label: string
+  labelledby?: string
   items?: readonly FileTreeNode[]
   sections?: readonly FileTreeSection[]
   defaultExpanded?: readonly string[]
@@ -19,6 +20,11 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   reduceMotion?: boolean
   draggable?: boolean
+  activateBranches?: boolean
+  activateOnClick?: boolean
+  flushFlat?: boolean
+  rowClass?: (item: FileTreeNode) => string | undefined
+  rowStyle?: (item: FileTreeNode) => CSSProperties | undefined
   emptyText?: string
   moveLabel?: (items: readonly string[], target: FileTreeNode | null, position?: TreeDropPosition) => string
   canDrop?: (keys: readonly string[], target: FileTreeNode, position: TreeDropPosition) => boolean
@@ -33,6 +39,8 @@ const emit = defineEmits<{
   activate: [item: FileTreeNode]
   context: [item: FileTreeNode, event: MouseEvent | KeyboardEvent]
   move: [event: FileTreeMove]
+  beforeExpand: [item: FileTreeNode, expanded: boolean]
+  expand: [item: FileTreeNode, expanded: boolean]
 }>()
 const root = ref<HTMLElement | null>(null)
 const live = ref('')
@@ -41,6 +49,7 @@ const sections = computed(() => props.sections ?? [{ id, items: props.items }])
 const data = computed(() => sections.value.map(section => section.items))
 const lookup = computed(() => new Map(flattenTree(data.value, node => node.id, node => node.children)
   .map(entry => [entry.item.id, entry])))
+const showSpacer = computed(() => !props.flushFlat || [...lookup.value.values()].some(entry => isFileFolder(entry.item)))
 const selected = computed(() => selectedModel.value ?? props.defaultSelected)
 const expanded = computed(() => expandedModel.value ?? props.defaultExpanded)
 const visible = computed(() => flattenTree(data.value, node => node.id, node => node.children,
@@ -69,8 +78,11 @@ async function focusKey(key: string) {
 function toggleFolder(item: FileTreeNode, force?: boolean) {
   if (props.disabled || item.disabled || !isFileFolder(item)) return
   const next = force ?? !expanded.value.includes(item.id)
+  if (next === expanded.value.includes(item.id)) return
+  emit('beforeExpand', item, next)
   if (!next && activeKey.value && activeKey.value !== item.id && descends(activeKey.value, item.id)) void focusKey(item.id)
   expandedModel.value = next ? [...new Set([...expanded.value, item.id])] : expanded.value.filter(key => key !== item.id)
+  emit('expand', item, next)
 }
 
 function descends(key: string, ancestor: string) {
@@ -106,7 +118,7 @@ function select(item: FileTreeNode, event: Pick<KeyboardEvent, 'ctrlKey' | 'meta
 
 function activate(item: FileTreeNode) {
   if (props.disabled || item.disabled) return
-  if (isFileFolder(item)) toggleFolder(item)
+  if (isFileFolder(item) && !props.activateBranches) toggleFolder(item)
   else emit('activate', item)
 }
 
@@ -115,6 +127,8 @@ function click(entry: TreeEntry<FileTreeNode>, event: MouseEvent) {
     (event.target as Element).closest('.sy-file-tree__toggle, .sy-file-tree__actions')) return
   void focusKey(entry.item.id)
   select(entry.item, event)
+  if (props.activateOnClick && (!isFileFolder(entry.item) || props.activateBranches)
+    && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) activate(entry.item)
 }
 
 function focused(event: FocusEvent) {
@@ -299,7 +313,7 @@ onBeforeUnmount(() => clearTimeout(typeahead))
 
 <template>
   <div
-    ref="root" class="sy-file-tree" role="tree" :aria-label="label" :dir="direction" :aria-disabled="disabled || undefined"
+    ref="root" class="sy-file-tree" role="tree" :aria-label="label" :aria-labelledby="labelledby" :dir="direction" :aria-disabled="disabled || undefined"
     :aria-multiselectable="selectionMode === 'multiple' || undefined" :tabindex="!disabled && !effectiveKey ? 0 : undefined"
     :data-size="size" :data-guides="guideLines" :data-reduced="reduceMotion || undefined"
     @focusin="focused"
@@ -313,7 +327,7 @@ onBeforeUnmount(() => clearTimeout(typeahead))
           @before-leave="element => { element.setAttribute('inert', ''); element.setAttribute('aria-hidden', 'true') }">
           <div
             v-for="entry in bySection[index]" :id="`${id}-${entry.item.id}`" :key="entry.item.id" role="treeitem" data-sy-focus-target
-            class="sy-file-tree__row" :data-tree-id="entry.item.id" :aria-label="entry.item.label"
+            class="sy-file-tree__row" :class="rowClass?.(entry.item)" :data-tree-id="entry.item.id" :aria-label="entry.item.label"
             :data-drop="scrim?.target === entry.item.id ? scrim.position : undefined"
             :data-dragging="scrim?.keys.includes(entry.item.id) || undefined"
             :aria-level="entry.level" :aria-posinset="entry.position" :aria-setsize="entry.size"
@@ -322,8 +336,8 @@ onBeforeUnmount(() => clearTimeout(typeahead))
             :aria-selected="selectionMode === 'none' ? undefined : selected.includes(entry.item.id)"
             :aria-expanded="isFileFolder(entry.item) ? expanded.includes(entry.item.id) : undefined"
             :tabindex="!disabled && effectiveKey === entry.item.id ? 0 : -1"
-            :style="{ '--sy-file-level': entry.level - 1 }"
-            @click="click(entry, $event)" @dblclick="!($event.target as Element).closest('.sy-file-tree__toggle, .sy-file-tree__actions') && activate(entry.item)"
+            :style="{ '--sy-file-level': entry.level - 1, ...rowStyle?.(entry.item) }"
+            @click="click(entry, $event)" @dblclick="!activateOnClick && !($event.target as Element).closest('.sy-file-tree__toggle, .sy-file-tree__actions, [data-sy-tree-link]') && activate(entry.item)"
             @keydown="keyboard($event, entry)" @contextmenu="emit('context', entry.item, $event)"
             @dragstart="startDrag($event, entry.item)" @dragover="over($event, entry.item)"
             @dragleave="leave($event, entry.item)" @drop="drop($event, entry.item)" @dragend="scrim = undefined"
@@ -333,7 +347,7 @@ onBeforeUnmount(() => clearTimeout(typeahead))
               :disabled="disabled || entry.item.disabled" aria-hidden="true" @mousedown.prevent @click="toggleFolder(entry.item)">
               <slot name="indicator" :item="entry.item" :expanded="expanded.includes(entry.item.id)"><span /></slot>
             </button>
-            <span v-else class="sy-file-tree__spacer" aria-hidden="true" />
+            <span v-else-if="showSpacer" class="sy-file-tree__spacer" aria-hidden="true" />
             <div class="sy-file-tree__label">
               <slot name="icon" :item="entry.item" :expanded="expanded.includes(entry.item.id)" />
               <slot name="label" :item="entry.item" :selected="selected.includes(entry.item.id)"><span>{{ entry.item.label }}</span></slot>

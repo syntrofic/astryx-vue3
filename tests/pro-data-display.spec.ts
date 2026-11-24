@@ -155,6 +155,61 @@ test('keeps rotation controls stable, pauses for the user and presents multiple 
   await expect(modal.getByRole('button', { name: '第 1 张，共 4 张' })).toHaveAttribute('aria-current', 'true')
 })
 
+test('carousel paging advances a view or one item, hands mouse wheels back, and mirrors touch in RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 850 })
+  await page.goto('/?component=WP.carousel')
+  const gallery = page.getByRole('region', { name: '按距离吸附轮播' })
+  const viewport = gallery.locator('.sy-carousel__viewport')
+  const selected = gallery.locator('[data-sy-carousel-page][aria-current="true"]')
+  const leadingSlide = (index: number) => gallery.locator('.sy-carousel__slide').nth(index)
+  async function alignment(index: number, rtl = false) {
+    const area = (await viewport.boundingBox())!
+    const slide = await leadingSlide(index).boundingBox()
+    return slide ? Math.abs(rtl ? slide.x + slide.width - area.x - area.width : slide.x - area.x) : Infinity
+  }
+  async function trackpad(direction: number) {
+    for (let index = 0; index < 25; index++) await viewport.dispatchEvent('wheel', { deltaX: direction * 14, deltaMode: 0, cancelable: true })
+  }
+  await expect(gallery).toHaveAttribute('data-snap-paging', 'true')
+  await expect(selected).toHaveAttribute('data-sy-carousel-page', '0')
+  await trackpad(1)
+  await expect(selected).toHaveAttribute('data-sy-carousel-page', '2')
+  await expect.poll(() => alignment(2)).toBeLessThan(2)
+  await expect(viewport).not.toHaveAttribute('data-snap-held')
+  await page.getByRole('button', { name: '每次一项' }).press('Space')
+  await trackpad(1)
+  await expect(selected).toHaveAttribute('data-sy-carousel-page', '3')
+  await expect.poll(() => alignment(3)).toBeLessThan(2)
+  await expect(viewport).not.toHaveAttribute('data-snap-held')
+
+  await viewport.scrollIntoViewIfNeeded()
+  await viewport.press('Home')
+  await expect.poll(() => alignment(0)).toBeLessThan(2)
+  await viewport.hover()
+  await page.mouse.wheel(400, 0)
+  await expect.poll(() => viewport.evaluate(node => node.scrollLeft)).toBeGreaterThan(180)
+  await expect(selected).not.toHaveAttribute('data-sy-carousel-page', '0')
+
+  await page.getByRole('switch', { name: '从右向左分页' }).click()
+  await viewport.press('Home')
+  await expect.poll(() => alignment(0, true)).toBeLessThan(2)
+  await viewport.evaluate(async node => {
+    const send = (type: string, x: number) => node.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true,
+      button: 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x, clientY: 30,
+    }))
+    send('pointerdown', 40)
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    send('pointermove', 180)
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    send('pointermove', 290)
+    send('pointerup', 290)
+  })
+  await expect(selected).toHaveAttribute('data-sy-carousel-page', '1')
+  await expect.poll(() => alignment(1, true)).toBeLessThan(2)
+  await expect(viewport).not.toHaveAttribute('data-snap-held')
+})
+
 test('shows initial, empty and error scenes and keeps focus through recovery', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 720 })
   await page.goto('/?component=WP.empty-state')

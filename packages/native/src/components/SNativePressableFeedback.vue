@@ -24,9 +24,10 @@ const props = withDefaults(defineProps<{
   minHeight?: number
   minWidth?: number
   paddingInline?: number
+  paddingBlock?: number
   allowLongPress?: boolean
   navigate?: (key: NativeCollectionNavigation) => boolean
-}>(), { role: AccessibilityRole.Button, minHeight: 44, minWidth: 44, paddingInline: 14 })
+}>(), { role: AccessibilityRole.Button, minHeight: 44, minWidth: 44, paddingInline: 14, paddingBlock: 5 })
 
 const emit = defineEmits<{
   tap: []
@@ -44,7 +45,7 @@ const touching = ref(false)
 const focused = ref(false)
 const format = computed(() => touching.value || props.pressed
   ? props.pressFill ?? theme.value.colors.surfaceMuted
-  : focused.value ? theme.value.colors.surfaceSage : props.fill ?? theme.value.colors.surface)
+  : props.fill ?? theme.value.colors.surface)
 const initialFill = format.value
 let removeKeys: (() => void) | undefined
 let controlView: Button | undefined
@@ -107,7 +108,7 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
   <GridLayout
     :minHeight="minHeight"
     :minWidth="minWidth"
-    :opacity="disabled ? 0.55 : 1"
+    :opacity="disabled ? 0.5 : 1"
     @unloaded="setPressed(false)"
   >
     <GridLayout
@@ -115,7 +116,8 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       :minHeight="minHeight"
       :backgroundColor="$slots.background ? 'transparent' : initialFill"
       :borderRadius="radius ?? theme.geometry.radiusMd"
-      :cornerShape="radius === undefined ? 'squircle' : 'round'"
+      :borderColor="focused ? theme.colors.focus : 'transparent'"
+      :borderWidth="focused ? 2 : 0"
       :isUserInteractionEnabled="false"
       :accessibilityHidden="true"
     >
@@ -124,7 +126,7 @@ defineExpose({ focus: () => control.value?.nativeView.focus() ?? false })
       </GridLayout>
       <!-- A child sizes the grid row even when Android measures it without a height constraint. -->
       <ContentView :height="minHeight" />
-      <GridLayout verticalAlignment="middle" :paddingLeft="paddingInline" :paddingRight="paddingInline" paddingTop="5" paddingBottom="5">
+      <GridLayout verticalAlignment="middle" :paddingLeft="paddingInline" :paddingRight="paddingInline" :paddingTop="paddingBlock" :paddingBottom="paddingBlock">
         <slot :pressed="touching || pressed" />
       </GridLayout>
     </GridLayout>

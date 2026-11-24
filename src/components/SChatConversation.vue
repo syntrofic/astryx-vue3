@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
-import SButton from './SButton.vue'
+import SChatScrollButton from './SChatScrollButton.vue'
+import { useReducedMotion } from '../internal/reduced-motion'
 
 const props = withDefaults(defineProps<{
   label?: string
@@ -11,23 +12,33 @@ const props = withDefaults(defineProps<{
   threshold?: number
   showJump?: boolean
   jumpLabel?: string
+  newMessagesLabel?: string
+  compactJump?: boolean
   animateJump?: boolean
   announce?: boolean
+  density?: 'compact' | 'balanced' | 'spacious'
+  gap?: number | string
+  layout?: 'feed' | 'panel'
 }>(), {
   label: 'Conversation', height: '25rem', contentWidth: '43rem', follow: true, initialPosition: 'end',
-  threshold: 18, showJump: true, jumpLabel: 'Back to latest', animateJump: true,
+  threshold: 18, showJump: true, jumpLabel: 'Back to latest', animateJump: true, newMessagesLabel: 'New messages',
+  density: 'balanced', layout: 'feed',
 })
 const emit = defineEmits<{ positionChange: [atEnd: boolean]; scroll: [event: Event] }>()
 defineSlots<{
   default(): unknown
-  jump(props: { scrollToEnd: () => void; label: string; controls: string }): unknown
+  header?(): unknown
+  composer?(props: { scrollToEnd: () => void; atEnd: boolean }): unknown
+  jump(props: { scrollToEnd: () => void; label: string; controls: string; hasNewMessages: boolean }): unknown
 }>()
 
 const viewport = useTemplateRef<HTMLDivElement>('viewport')
+const reducedMotion = useReducedMotion(viewport)
 const body = useTemplateRef<HTMLDivElement>('body')
 const jumpControl = useTemplateRef<HTMLDivElement>('jumpControl')
 const id = `sy-chat-conversation-${useId()}`
 const atEnd = ref(true)
+const hasNewMessages = ref(false)
 const jumping = ref(false)
 const tolerance = computed(() => Number.isFinite(props.threshold) ? Math.max(2, props.threshold) : 18)
 const jumpVisible = computed(() => props.showJump && !atEnd.value && !jumping.value)
@@ -43,6 +54,7 @@ const distance = (node: HTMLElement) => end(node) - Math.max(0, node.scrollTop)
 
 function updatePosition(node: HTMLDivElement) {
   const next = distance(node) <= tolerance.value
+  if (next) hasNewMessages.value = false
   if (next !== atEnd.value) {
     atEnd.value = next
     emit('positionChange', next)
@@ -128,7 +140,7 @@ function scrollToEnd(animate = props.animateJump) {
   following = true
   pinned = undefined
   const origin = node.scrollTop
-  if (!animate || win.matchMedia('(prefers-reduced-motion: reduce)').matches || distance(node) < 2) {
+  if (!animate || reducedMotion.value || distance(node) < 2) {
     scrollTop(node, end(node))
     updatePosition(node)
     return
@@ -162,7 +174,12 @@ onMounted(() => {
   const resize = typeof win.ResizeObserver === 'function' ? new win.ResizeObserver(schedule) : undefined
   resize?.observe(node)
   resize?.observe(content)
-  const mutation = new win.MutationObserver(schedule)
+  const mutation = new win.MutationObserver(records => {
+    if (!following && props.compactJump && records.some(record => record.target === content && [...record.addedNodes].some(node => (
+      node instanceof Element && node.nextElementSibling?.matches('.sy-chat-conversation__anchor')
+    )))) hasNewMessages.value = true
+    schedule()
+  })
   mutation.observe(content, { childList: true, subtree: true, characterData: true })
   content.addEventListener('load', schedule, true)
   win.addEventListener('resize', schedule)
@@ -178,24 +195,35 @@ onMounted(() => {
   contentChanged()
 })
 watch(() => [props.follow, props.threshold], schedule)
+watch(reducedMotion, reduced => {
+  if (reduced && animation !== undefined) scrollToEnd(false)
+})
 onBeforeUnmount(() => disconnect?.())
 defineExpose({ scrollToEnd, atEnd, viewport })
 </script>
 
 <template>
-  <div class="sy-chat-conversation" :data-at-end="atEnd || undefined"
-    :style="{ '--sy-chat-height': height, '--sy-chat-content-width': contentWidth }">
-    <div :id="id" ref="viewport" role="log" class="sy-chat-conversation__viewport" :aria-label="label"
-      :aria-live="announce ? 'polite' : 'off'" aria-relevant="additions" tabindex="0"
-      @scroll.passive="scroll" @wheel.passive="cancelJump" @pointerdown="cancelJump" @keydown="handleKey">
-      <div ref="body" class="sy-chat-conversation__content"><slot /><span class="sy-chat-conversation__anchor" aria-hidden="true" /></div>
-    </div>
-    <Transition name="sy-chat-control">
-      <div v-show="jumpVisible" ref="jumpControl" class="sy-chat-conversation__jump" :inert="!jumpVisible" :aria-hidden="!jumpVisible || undefined">
-        <slot name="jump" :scroll-to-end="() => scrollToEnd()" :label="jumpLabel" :controls="id">
-          <SButton size="sm" variant="secondary" :aria-controls="id" @click="scrollToEnd()">{{ jumpLabel }}</SButton>
-        </slot>
+  <div class="sy-chat-conversation" :data-at-end="atEnd || undefined" :data-density="density" :data-layout="layout"
+    :style="{ '--sy-chat-height': height, '--sy-chat-content-width': contentWidth,
+      '--sy-chat-message-gap': typeof gap === 'number' ? Math.max(0, gap) + 'px' : gap }">
+    <div v-if="$slots.header" class="sy-chat-conversation__header"><slot name="header" /></div>
+    <div class="sy-chat-conversation__frame">
+      <div :id="id" ref="viewport" role="log" class="sy-chat-conversation__viewport" :aria-label="label"
+        :aria-live="announce ? 'polite' : 'off'" aria-relevant="additions" tabindex="0"
+        @scroll.passive="scroll" @wheel.passive="cancelJump" @pointerdown="cancelJump" @keydown="handleKey">
+        <div ref="body" class="sy-chat-conversation__content"><slot /><span class="sy-chat-conversation__anchor" aria-hidden="true" /></div>
       </div>
-    </Transition>
+      <Transition name="sy-chat-control">
+        <div v-show="jumpVisible" ref="jumpControl" class="sy-chat-conversation__jump" :inert="!jumpVisible" :aria-hidden="!jumpVisible || undefined">
+          <slot name="jump" :scroll-to-end="() => scrollToEnd()" :label="jumpLabel" :controls="id" :has-new-messages="hasNewMessages">
+            <SChatScrollButton :accessible-label="jumpLabel" :label="compactJump ? (hasNewMessages ? newMessagesLabel : undefined) : jumpLabel"
+              :controls="id" @click="scrollToEnd()" />
+          </slot>
+        </div>
+      </Transition>
+    </div>
+    <div v-if="$slots.composer" class="sy-chat-conversation__composer">
+      <slot name="composer" :scroll-to-end="() => scrollToEnd()" :at-end="atEnd" />
+    </div>
   </div>
 </template>

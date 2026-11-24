@@ -139,6 +139,9 @@ export const reviews = [
   ...displayProReviews,
   ...dataProReviews,
   ...chartProReviews,
+  { id: 'N.thumbnail', number: '435', label: '原生缩略图' },
+  { id: 'N.icon', number: '434', label: '原生图标' },
+  { id: 'N.item', number: '458', label: '原生条目' },
 ] as const
 
 export type ReviewID = typeof reviews[number]['id']

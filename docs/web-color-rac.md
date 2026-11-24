@@ -32,6 +32,8 @@ const color = ref<ColorValue | null>('#859589')
 ## Vue 辅助入口
 
 - `I18nProvider` 将语言和方向同步到 DOM 与组件上下文。`isRTL`、`useLocale` 和 `useFilter` 可供业务组件使用。`getLocalizationScript` 生成可放进 HTML 的初始化脚本，`readLocalization` 读取初始化数据，服务端和客户端使用一致的语言参数。
+- 将内置 `frFR` 消息包传入 SInternationalizationProvider 的 `messages` 或 I18nProvider 的 `catalogs`，即可为使用消息目录的控件启用法语。`overrides` 可以调整指定语言的消息，例如 `select.placeholder`。单个 SSelect 的 `placeholder` 优先于目录。提供 `as="div"` 时，SInternationalizationProvider 也会将 `lang` 和 `dir` 写到容器。
+- 自定义内容可以用 `useLocale` 把当前语言传给 Intl 日期和数字格式器，用 `useCollator` 比较名称。通过 `useTranslator` 读取业务消息，并用命名参数填入数量等数据。
 - `Collection` 为业务集合提供键类型和插槽渲染。`Virtualizer` 暴露 TanStack 的 Vue 虚拟化组合式函数。`ListLayout` 封装行项目、滚动元素、测量估算及稳定键。`TableLayout` 使用自有表格布局，需要 `viewport` 和 `header` 的模板引用。
 - `ListBoxLoadMoreItem` 可放在列表后，用按钮或可见性监听驱动下一页。请求进行中合并重复触发，传入的函数可用 `AbortSignal` 处理卸载。
 - `RouterProvider` 向 `SLink` 提供同站路由，保留外链、下载、原生锚点和带修饰键的浏览器操作。

@@ -152,7 +152,7 @@ defineExpose({ focus: () => !props.disabled && (input.value?.nativeView.focus() 
           :col="part.column"
           :margin="2"
           :minHeight="40"
-          :borderRadius="theme.geometry.radiusSm" cornerShape="squircle"
+          :borderRadius="theme.geometry.radiusSm"
           :borderColor="invalid ? theme.colors.danger : theme.colors.border"
           :borderWidth="1"
           :backgroundColor="theme.colors.surface"

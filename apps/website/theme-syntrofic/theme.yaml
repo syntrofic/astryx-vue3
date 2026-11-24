@@ -1,0 +1,17 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-syntrofic
+spec:
+  displayName: 联觉律动官网
+  author:
+    name: 上海联觉律动科技有限公司
+    website: https://www.syntrofic.com
+  description: 面向科研与运维的企业官网主题，使用 Syntrofic UI 的设计规范。
+  settingName: theme-syntrofic-settings
+  configMapName: theme-syntrofic-config
+  version: 1.1.1
+  requires: ">=2.26.0"
+  license:
+    - name: MIT
+      url: https://opensource.org/licenses/MIT

@@ -100,7 +100,7 @@ function anchor(index: number) {
 <template>
   <div ref="host" class="sy-chart-host">
     <SChartFrame v-bind="{ ...frameOptions(chart), ...$attrs }" :options="target.options" :legend="target.legend"
-      :is-empty="target.empty" :hit="hit" :anchor="anchor" :supplement="center ? [center.label, centerText].filter(Boolean).join(' ') : undefined"
+      :is-empty="target.empty" placeholder-shape="circle" :hit="hit" :anchor="anchor" :supplement="center ? [center.label, centerText].filter(Boolean).join(' ') : undefined"
       @resize="width = $event" @inspect="(...args) => emit('inspect', ...args)">
       <template #plot="{ active }">
         <svg v-if="!target.empty" class="sy-chart__svg" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="none" aria-hidden="true" focusable="false">

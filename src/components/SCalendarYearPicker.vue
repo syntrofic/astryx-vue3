@@ -1,16 +1,19 @@
 <script setup lang="ts">
+import SIcon from './SIcon.vue'
 import {
   YearPickerRoot, YearPickerHeader, YearPickerHeading, YearPickerPrev, YearPickerNext,
   YearPickerGrid, YearPickerGridBody, YearPickerGridRow, YearPickerCell, YearPickerCellTrigger,
   type DateValue,
 } from 'reka-ui'
 import SMotionText from './SMotionText.vue'
+import { useCalendarLocale } from '../internal/date-controls'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   label?: string
   previousLabel?: string
   nextLabel?: string
   locale?: string
+  calendar?: string
   dir?: 'ltr' | 'rtl'
   yearsPerPage?: number
   minValue?: DateValue
@@ -26,6 +29,7 @@ withDefaults(defineProps<{
 }>(), { previousLabel: 'Previous years', nextLabel: 'Next years' })
 
 const value = defineModel<DateValue | DateValue[]>()
+const calendarLanguage = useCalendarLocale(props)
 const placeholder = defineModel<DateValue>('placeholder')
 </script>
 
@@ -36,7 +40,7 @@ const placeholder = defineModel<DateValue>('placeholder')
     v-model:placeholder="placeholder"
     class="sy-calendar sy-year-picker"
     :calendar-label="label"
-    :locale="locale"
+    :locale="calendarLanguage"
     :dir="dir"
     :years-per-page="yearsPerPage"
     :min-value="minValue"
@@ -51,11 +55,11 @@ const placeholder = defineModel<DateValue>('placeholder')
     :is-year-unavailable="isYearUnavailable"
   >
     <YearPickerHeader class="sy-calendar__header">
-      <YearPickerPrev class="sy-field-action sy-calendar__previous" :aria-label="previousLabel">‹</YearPickerPrev>
+      <YearPickerPrev class="sy-field-action sy-calendar__previous" :aria-label="previousLabel"><SIcon name="chevron-left" /></YearPickerPrev>
       <YearPickerHeading v-slot="{ headingValue }" class="sy-calendar__title">
         <SMotionText :value="headingValue" motion="roll" />
       </YearPickerHeading>
-      <YearPickerNext class="sy-field-action sy-calendar__next" :aria-label="nextLabel">›</YearPickerNext>
+      <YearPickerNext class="sy-field-action sy-calendar__next" :aria-label="nextLabel"><SIcon name="chevron-right" /></YearPickerNext>
     </YearPickerHeader>
     <YearPickerGrid class="sy-calendar__grid">
       <YearPickerGridBody>

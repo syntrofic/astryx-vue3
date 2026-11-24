@@ -2,9 +2,9 @@
 import { computed, onBeforeUnmount, ref, useTemplateRef } from 'nativescript-vue'
 import {
   SNativeAlert, SNativeButton, SNativeCard, SNativeCloseButton, SNativeDescription,
-  SNativeFieldError, SNativeFocusGroup, SNativeInput, SNativeLabel, SNativeLinkButton, SNativeMotionText, SNativePressableFeedback,
-  SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField,
-  type NativeAppearance,
+  SNativeFieldError, SNativeFocusGroup, SNativeHeading, SNativeIcon, SNativeItem, SNativeThumbnail, SNativeInput, SNativeLabel, SNativeLinkButton, SNativeMotionText, SNativePressableFeedback,
+  SNativeProvider, SNativeSeparator, SNativeSpinner, SNativeSurface, SNativeText, SNativeTextField, SNativeVStack,
+  provideNativeIcons, type NativeAppearance,
 } from '@syntrofic/ui-native'
 import { actionReviews, chartProReviews, collectionReviews, dataProReviews, dateProReviews, displayProReviews, feedbackProReviews, inputProReviews, navigationProReviews, pickerProReviews, reviews, temporalProReviews, type ReviewID } from './review-items'
 import ActionReview from './ActionReview.vue'
@@ -26,6 +26,8 @@ import BottomSheetReview from './BottomSheetReview.vue'
 import ChoiceOverlayReview from './ChoiceOverlayReview.vue'
 import MaterialReview from './MaterialReview.vue'
 
+provideNativeIcons({ 'review:archive': { glyph: '▤', variants: { filled: '▣' } } })
+
 const props = defineProps<{ id: ReviewID }>()
 const item = computed(() => reviews.find(example => example.id === props.id)!)
 const title = computed(() => `${item.value.number} ${item.value.label}`)
@@ -42,7 +44,7 @@ const dataPro = computed(() => dataProReviews.some(example => example.id === pro
 const chartPro = computed(() => chartProReviews.some(example => example.id === props.id))
 const choiceOverlay = computed(() => ['N.popover', 'N.menu', 'N.select', 'N.export.sub-menu'].includes(props.id))
 const material = computed(() => ['N.export.glass-view', 'N.export.theme-background'].includes(props.id))
-const appearance = ref<NativeAppearance | 'system'>('system')
+const appearance = ref<NativeAppearance | 'system'>('light')
 const reduced = ref(false)
 const name = ref('')
 const email = ref('')
@@ -94,6 +96,26 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
             <SNativeMotionText :value="`${count}`" :reserve="3" marginTop="8" announce />
             <SNativeButton label="取消" variant="secondary" size="sm" marginTop="8" />
             <SNativeButton label="归档项目" variant="danger" marginTop="8" disabled />
+          </StackLayout>
+          <StackLayout v-else-if="id === 'N.icon'" orientation="horizontal">
+            <SNativeIcon name="check" label="已完成" color="success" marginRight="10" />
+            <SNativeIcon name="search" label="搜索" color="secondary" size="sm" marginRight="10" />
+            <SNativeIcon name="review:archive" variant="filled" label="已归档" color="accent" size="lg" marginRight="10" />
+            <SNativeIcon name="chevron" label="下一页" />
+          </StackLayout>
+          <StackLayout v-else-if="id === 'N.item'">
+            <SNativeItem label="交付资料" description="待评审" density="compact" layout="inline" interactive :selected="saved" @activate="saved = !saved">
+              <template #marker><SNativeText text="1." size="caption" tone="muted" marginRight="6" /></template>
+              <template #start><SNativeIcon name="check" /></template>
+              <template #end><SNativeButton label="详情" size="sm" variant="ghost" @tap="count++" /></template>
+            </SNativeItem>
+            <SNativeItem label="项目归档" description="仅项目负责人可访问" density="spacious" interactive disabled />
+            <SNativeText :text="`详情打开 ${count} 次`" tone="muted" />
+          </StackLayout>
+          <StackLayout v-else-if="id === 'N.thumbnail'">
+            <SNativeThumbnail v-if="!saved" label="文件预览" removeLabel="移除文件预览" :loading="saving" actionable removable
+              @tap="save" @remove="saved = true" />
+            <SNativeButton v-else label="恢复文件预览" @tap="saved = false" />
           </StackLayout>
           <StackLayout v-else-if="id === 'N.close-button'">
             <SNativeSurface tone="muted" :padding="9">
@@ -155,7 +177,7 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
             <SNativeFieldError text="请输入有效的邮箱地址。" marginTop="4" />
           </StackLayout>
           <StackLayout v-else-if="id === 'N.text'">
-            <SNativeText text="品牌资源库" size="headline" heading />
+            <SNativeHeading text="品牌资源库" :level="1" />
             <SNativeText text="交付前可在这里核对最新资源。" marginTop="4" />
             <StackLayout orientation="horizontal" marginTop="4">
               <SNativeDescription text="已整理" marginRight="6" verticalAlignment="middle" />
@@ -163,18 +185,18 @@ onBeforeUnmount(() => { if (job) clearTimeout(job) })
             </StackLayout>
             <SNativeButton label="增加一项" variant="secondary" size="sm" marginTop="8" @tap="count++" />
           </StackLayout>
-          <StackLayout v-else-if="id === 'N.surface'">
+          <SNativeVStack v-else-if="id === 'N.surface'" align="stretch" :gap="8">
             <SNativeSurface tone="sage"><SNativeText text="待发布" emphasized /></SNativeSurface>
-            <SNativeSurface tone="blue" marginTop="8"><SNativeText text="待校对" emphasized /></SNativeSurface>
-            <SNativeSurface tone="muted" marginTop="8"><SNativeText text="已归档" emphasized /></SNativeSurface>
-          </StackLayout>
+            <SNativeSurface tone="blue"><SNativeText text="待校对" emphasized /></SNativeSurface>
+            <SNativeSurface tone="muted"><SNativeText text="已归档" emphasized /></SNativeSurface>
+          </SNativeVStack>
           <SNativeSurface v-else-if="id === 'N.separator'">
             <SNativeText text="品牌资源库" emphasized />
             <SNativeSeparator marginTop="10" marginBottom="10" />
             <SNativeText text="交付文稿" emphasized />
           </SNativeSurface>
-          <SNativeCard v-else-if="id === 'N.card'" title="品牌资源库" description="市场团队" tone="sage">
-            <SNativeText text="素材和规范文档已整理。" />
+          <SNativeCard v-else-if="id === 'N.card'" title="品牌资源库">
+            <SNativeText text="12 份素材 · 3 份规范" />
             <template #footer>
               <SNativeButton label="同步项目" size="sm" :loading="saving" loadingLabel="正在同步" @tap="save" />
             </template>

@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { STreeList } from '../../../src'; const items=[{id:'overview',label:'Overview',kind:'file' as const,href:'#overview'},{id:'guides',label:'Guides',kind:'folder' as const,expanded:true,children:[{id:'start',label:'Getting started',kind:'file' as const,href:'#start'},{id:'api',label:'API reference',kind:'file' as const,href:'#api'}]}]</script><template><STreeList :items="items" label="Documentation navigation" selection-mode="none" activate-on-click/></template>

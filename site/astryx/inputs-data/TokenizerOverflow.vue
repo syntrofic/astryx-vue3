@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { STokenizer } from '../../../src'; const values=ref(['one','two','three','four']); const options=['one','two','three','four','five'].map(x=>({label:x,value:x}))</script><template><STokenizer v-model="values" label="Labels" :options="options" token-overflow-behavior="unfocusedLayer" /></template>

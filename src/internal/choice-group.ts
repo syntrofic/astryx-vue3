@@ -1,15 +1,22 @@
-import { computed, inject, useTemplateRef, type InjectionKey, type Ref } from 'vue'
+import { computed, inject, useAttrs, useTemplateRef, type InjectionKey, type Ref } from 'vue'
+import type { ChoiceFieldProps, ChoiceListProps, MultipleChoiceListProps } from '../types'
 import { onFormReset } from './form-reset'
 
 type ChoiceKind = 'checkbox' | 'switch'
+type ChoicePresentation = Pick<ChoiceListProps, 'disabled' | 'disabledMessage' | 'readOnly' | 'size'>
 
-export interface ChoiceGroupContext {
+interface ChoiceSettings {
+  presentation: Ref<ChoicePresentation>
+}
+
+export interface ChoiceGroupContext extends ChoiceSettings {
   value: Ref<readonly string[]>
   initial: readonly string[]
   name: Ref<string | undefined>
+  action: Ref<MultipleChoiceListProps['changeAction']>
 }
 
-export interface RadioGroupContext {
+export interface RadioGroupContext extends ChoiceSettings {
   value: Ref<string | undefined>
   initial: string | undefined
   name: Ref<string>
@@ -20,9 +27,23 @@ export const radioGroup: InjectionKey<RadioGroupContext> = Symbol('Syntrofic rad
 export const checkboxGroup: InjectionKey<ChoiceGroupContext> = Symbol('Syntrofic checkbox group')
 export const switchGroup: InjectionKey<ChoiceGroupContext> = Symbol('Syntrofic switch group')
 
+export function useChoiceOptions(props: ChoiceFieldProps, group: ChoiceSettings | null, action?: () => ChoiceFieldProps['changeAction']) {
+  const attrs = useAttrs()
+  const options = computed(() => {
+    const context = group?.presentation.value
+    return { ...props, readOnly: props.readOnly || context?.readOnly, size: props.size ?? context?.size,
+      disabledMessage: context?.disabled ? context.disabledMessage ?? props.disabledMessage : props.disabledMessage,
+      changeAction: props.changeAction ?? action?.() }
+  })
+  function controlAttrs() {
+    return { ...attrs, ...(group?.presentation.value.disabled && options.value.disabledMessage && { disabled: true }) }
+  }
+  return { options, controlAttrs }
+}
+
 export function useChoice(
   kind: ChoiceKind,
-  props: { value?: string | number; name?: string },
+  props: ChoiceFieldProps & { value?: string | number; name?: string },
   model: Ref<boolean | undefined>,
 ) {
   const group = inject(kind === 'checkbox' ? checkboxGroup : switchGroup, null)
@@ -48,5 +69,9 @@ export function useChoice(
   onFormReset(() => input.value, () => {
     if (!group || key.value === undefined) model.value = initial
   })
-  return { input, name, checked, defaultChecked }
+  const presentation = useChoiceOptions(props, group, () => {
+    const action = group?.action.value
+    return action && ((_, event, signal) => action(group.value.value, event, signal))
+  })
+  return { input, name, checked, defaultChecked, ...presentation }
 }

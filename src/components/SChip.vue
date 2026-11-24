@@ -1,20 +1,33 @@
 <script setup lang="ts">
-import type { BadgeTone } from '../types'
+import type { AnnotationTone } from '../types'
+import SIcon from './SIcon.vue'
+import SInlineLabel from '../internal/SInlineLabel'
 
 withDefaults(defineProps<{
-  tone?: BadgeTone
+  tone?: AnnotationTone
+  size?: 'sm' | 'md' | 'lg'
   label?: string
+  hideLabel?: boolean
+  href?: string
+  icon?: string
+  clickable?: boolean
   removable?: boolean
   selected?: boolean
   removeLabel?: string
   disabled?: boolean
-}>(), { tone: 'neutral' })
-const emit = defineEmits<{ remove: [event: MouseEvent] }>()
+}>(), { tone: 'neutral', size: 'md', selected: undefined })
+const emit = defineEmits<{ activate: [event: MouseEvent]; remove: [event: MouseEvent] }>()
 </script>
 
 <template>
-  <span class="sy-chip" :data-tone="tone" :data-selected="selected || undefined">
-    <span><slot>{{ label }}</slot></span>
+  <span class="sy-chip" :data-tone="tone" :data-size="size" :data-selected="selected || undefined" :data-disabled="disabled || undefined"
+    :data-removable="removable || undefined">
+    <component :is="href && !disabled ? 'a' : clickable ? 'button' : 'span'" class="sy-chip__body"
+      v-bind="href && !disabled ? { href } : clickable ? { type: 'button', disabled, 'aria-pressed': selected } : {}" @click="clickable && emit('activate', $event)">
+      <slot name="start"><SIcon v-if="icon" :name="icon" size="sm" /></slot>
+      <SInlineLabel class="sy-chip__label" :class="{ 'sy-visually-hidden': hideLabel }" :text="label"><template v-if="$slots.default" #default><slot /></template></SInlineLabel>
+      <slot name="end" />
+    </component>
     <button
       v-if="removable"
       type="button"
@@ -22,6 +35,6 @@ const emit = defineEmits<{ remove: [event: MouseEvent] }>()
       :disabled="disabled"
       :aria-label="removeLabel ?? (label ? `Remove ${label}` : 'Remove tag')"
       @click.stop="emit('remove', $event)"
-    ><span aria-hidden="true">×</span></button>
+    ><SIcon name="close" /></button>
   </span>
 </template>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(null, ~{::content})}">
+<th:block th:fragment="content" th:with="home=${theme.config.home},
+  products=${#strings.isEmpty(home?.products) ? null : categoryFinder.getByName(home.products)},
+  journal=${#strings.isEmpty(home?.journal) ? null : categoryFinder.getByName(home.journal)},
+  resources=${#strings.isEmpty(home?.resources) ? null : categoryFinder.getByName(home.resources)},
+  news=${#strings.isEmpty(home?.news) ? null : categoryFinder.getByName(home.news)},
+  about=${#strings.isEmpty(home?.about) ? null : singlePageFinder.getByName(home.about)},
+  vision=${#strings.isEmpty(home?.vision) ? null : singlePageFinder.getByName(home.vision)}">
+  <th:block th:if="${posts.page == 1}">
+    <section class="hero" aria-labelledby="home-title" th:with="headline=${home?.heading ?: site.title}, focus=${home?.heading_focus}, emphasize=${not #strings.isEmpty(focus) and #strings.endsWith(headline,focus)}">
+      <div>
+        <p class="eyebrow brand-line" th:text="${company}"></p>
+        <h1 id="home-title"><th:block th:if="${emphasize}"><span th:text="${#strings.substring(headline,0,#strings.length(headline) - #strings.length(focus))}"></span><span class="hero-focus" th:text="${focus}"></span></th:block><th:block th:unless="${emphasize}" th:text="${headline}"/></h1>
+      </div>
+      <div class="hero-intro">
+        <p th:if="${not #strings.isEmpty(home?.introduction)}" th:text="${home.introduction}"></p>
+        <div class="actions" th:if="${products != null or about != null}">
+          <a th:if="${products != null}" class="sy-button" data-variant="primary" href="#products"><span th:text="|了解${products.spec.displayName}|"></span><svg class="arrow arrow-down" aria-hidden="true"><use th:href="@{/assets/ui/icons.svg#arrow-down}"/></svg></a>
+          <a th:if="${about != null}" class="action-link" th:href="@{${about.status.permalink}}">关于我们<svg th:replace="~{modules/edition :: arrow}"></svg></a>
+        </div>
+      </div>
+    </section>
+    <figure class="home-photo photo" th:if="${not #strings.isEmpty(home?.feature_image)}">
+      <img th:src="${home.feature_image}" th:alt="${home.feature_alt ?: ''}" fetchpriority="high">
+    </figure>
+    <section class="vision-strip" th:if="${vision != null}" aria-label="专题选读">
+      <a th:href="@{${vision.status.permalink}}">
+        <span class="feature-label">专题选读</span>
+        <span class="vision-copy"><strong th:text="${vision.spec.title}"></strong><span th:if="${not #strings.isEmpty(vision.spec.excerpt?.raw)}" th:text="${vision.spec.excerpt.raw}"></span></span>
+        <svg th:replace="~{modules/edition :: arrow}"></svg>
+      </a>
+    </section>
+    <section class="section-block product-block" id="products" th:if="${products != null}" aria-labelledby="product-title">
+      <div class="product-caption"><h2 id="product-title" th:text="${products.spec.displayName}"></h2><p class="section-desc" th:text="${products.spec.description}"></p><a class="text-link" th:href="@{${products.status.permalink}}">查看全部产品方向<svg th:replace="~{modules/edition :: arrow}"></svg></a></div>
+      <div th:with="entries=${postFinder.listByCategory(1,3,products.metadata.name)}">
+        <div th:replace="~{modules/edition :: productIndex(${entries.items})}"></div>
+        <p class="empty" th:if="${#lists.isEmpty(entries.items)}">暂无产品条目。</p>
+      </div>
+    </section>
+    <section class="section-block" id="research" th:if="${journal != null}">
+      <div class="section-title"><div><h2 th:text="${journal.spec.displayName}"></h2><p class="section-desc" th:text="${journal.spec.description}"></p></div><a class="text-link" th:href="@{${journal.status.permalink}}">浏览全部文章<svg th:replace="~{modules/edition :: arrow}"></svg></a></div>
+      <div th:with="entries=${postFinder.listByCategory(1,4,journal.metadata.name)}">
+        <ul th:replace="~{modules/edition :: journal(${entries.items})}"></ul>
+        <p class="empty" th:if="${#lists.isEmpty(entries.items)}">暂无文章。</p>
+      </div>
+    </section>
+    <section class="section-block resource-block" id="resources" th:if="${resources != null}">
+      <div class="section-title"><div><h2 th:text="${resources.spec.displayName}"></h2><p class="section-desc" th:text="${resources.spec.description}"></p></div><a class="text-link" th:href="@{${resources.status.permalink}}">查看资源目录<svg th:replace="~{modules/edition :: arrow}"></svg></a></div>
+      <div th:with="entries=${postFinder.listByCategory(1,3,resources.metadata.name)}">
+        <ul th:replace="~{modules/edition :: resources(${entries.items})}"></ul>
+        <p class="empty" th:if="${#lists.isEmpty(entries.items)}">暂无资源。</p>
+      </div>
+    </section>
+    <section class="section-block news-block" id="news" th:if="${news != null}">
+      <div><h2 th:text="${news.spec.displayName}"></h2><a class="text-link" th:href="@{${news.status.permalink}}">查看全部动态<svg th:replace="~{modules/edition :: arrow}"></svg></a></div>
+      <div th:with="entries=${postFinder.list({page: 1, size: 3, categoryName: news.metadata.name, sort: {'spec.publishTime,desc'}})}">
+        <ul th:replace="~{modules/list :: rows(${entries.items})}"></ul>
+        <p class="empty" th:if="${#lists.isEmpty(entries.items)}">暂无动态。</p>
+      </div>
+    </section>
+  </th:block>
+  <section class="section-block" th:if="${posts.page > 1 or (products == null and journal == null and resources == null and news == null)}">
+    <h1 th:if="${posts.page > 1}">最新文章</h1><h2 th:unless="${posts.page > 1}">最新文章</h2>
+    <ul th:replace="~{modules/list :: rows(${posts.items})}"></ul>
+    <p class="empty" th:if="${#lists.isEmpty(posts.items)}">暂无文章。</p>
+    <nav th:replace="~{modules/list :: pager(${posts})}"></nav>
+  </section>
+</th:block>
+</html>

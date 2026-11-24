@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { useReducedMotion } from '../internal/reduced-motion'
 import EmblaCarousel, { type EmblaCarouselType, type EmblaOptionsType, type EmblaPluginType } from 'embla-carousel'
 import { computed, onBeforeUnmount, onMounted, provide, ref, shallowRef, useId, watch, type CSSProperties } from 'vue'
 import { carouselContext, type CarouselControls, type CarouselSlide } from '../internal/carousel'
+import { createCarouselScroll, type NativeCarouselPosition, type NativeCarouselScroll } from '../internal/carousel-scroll'
+import type { SnapPaging } from '../internal/snap-paging'
 import SButton from './SButton.vue'
 import SMotionText from './SMotionText.vue'
 
@@ -14,10 +17,12 @@ const props = withDefaults(defineProps<{
   direction?: 'ltr' | 'rtl'
   loop?: boolean
   slidesPerView?: number
+  slideWidth?: number | string
   gap?: string
   height?: string
   navigation?: 'dots' | 'thumbnails' | 'none'
   showControls?: boolean
+  fadeEdges?: boolean
   autoplay?: boolean
   delay?: number
   pauseOnHover?: boolean
@@ -33,9 +38,11 @@ const props = withDefaults(defineProps<{
   pageLabel?: (index: number, count: number) => string
   options?: EmblaOptionsType
   plugins?: readonly EmblaPluginType[]
+  hasSnap?: boolean | SnapPaging
 }>(), {
   defaultIndex: 0, type: 'in-place', orientation: 'horizontal', loop: false,
   slidesPerView: 1, gap: '8px', navigation: 'dots', showControls: true,
+  fadeEdges: undefined,
   autoplay: false, delay: 4500, pauseOnHover: true, stopOnInteraction: true,
   previousLabel: 'Previous', nextLabel: 'Next', playLabel: 'Play', pauseLabel: 'Pause',
   navigationLabel: 'Choose a slide', carouselDescription: 'carousel', slideDescription: 'slide',
@@ -47,12 +54,18 @@ const viewport = ref<HTMLElement | null>(null)
 const rotationButton = ref<HTMLElement | null>(null)
 const viewportId = `sy-carousel-${useId()}`
 const api = shallowRef<EmblaCarouselType>()
+const snap = props.hasSnap
+const nativeSnap = Boolean(snap)
+const nativeReady = ref(false)
+const pagingAttached = ref(false)
+let scroll: NativeCarouselScroll | undefined
+let pager: ReturnType<typeof import('../internal/carousel-pager').attachCarouselPager> | undefined
 const visible = ref<number[]>([])
 const selectedIndex = ref(0)
 const scrollSnapCount = ref(0)
 const canScrollPrevious = ref(false)
 const canScrollNext = ref(false)
-const prefersReduce = ref(false)
+const prefersReduce = useReducedMotion(viewport)
 const explicitPlay = ref(false)
 const paused = ref(false)
 const hovering = ref(false)
@@ -62,14 +75,16 @@ const intersecting = ref(false)
 const resolvedDirection = ref<'ltr' | 'rtl'>('ltr')
 const orientation = computed(() => props.options?.axis === 'y' || (props.options?.axis === undefined && props.orientation === 'vertical') ? 'vertical' : 'horizontal')
 const perView = computed(() => Number.isFinite(props.slidesPerView) ? Math.max(1, props.slidesPerView) : 1)
+const fades = computed(() => props.fadeEdges ?? (nativeSnap || perView.value > 1))
 const trackStyle = computed<CSSProperties>(() => ({
   '--sy-carousel-height': props.height,
   '--sy-carousel-gap': props.gap,
   '--sy-carousel-per-view': perView.value,
+  '--sy-carousel-slide-width': typeof props.slideWidth === 'number' ? props.slideWidth + 'px' : props.slideWidth,
 }))
 const initial = computed(() => indexInRange(model.value ?? props.options?.startIndex ?? props.defaultIndex, Math.max(1, props.slides.length - Math.ceil(perView.value) + 1)))
-const current = computed(() => api.value ? selectedIndex.value : initial.value)
-const total = computed(() => api.value ? scrollSnapCount.value : Math.max(0, props.slides.length - Math.ceil(perView.value) + 1))
+const current = computed(() => api.value || nativeReady.value ? selectedIndex.value : initial.value)
+const total = computed(() => api.value || nativeReady.value ? scrollSnapCount.value : Math.max(0, props.slides.length - Math.ceil(perView.value) + 1))
 const requestedPlay = computed(() => props.autoplay && !paused.value && (!prefersReduce.value || explicitPlay.value) && total.value > 1)
 const playing = computed(() => requestedPlay.value && pageVisible.value && intersecting.value &&
   (!props.pauseOnHover || !hovering.value) && !focusedInside.value)
@@ -135,22 +150,53 @@ function interacted() {
   if (props.autoplay && props.stopOnInteraction) paused.value = true
 }
 
+function syncNative(position: NativeCarouselPosition, settled: boolean) {
+  const indices = position.visible
+  if (indices.length !== visible.value.length || indices.some((index, place) => index !== visible.value[place])) {
+    const focused = viewport.value?.ownerDocument.activeElement
+    const slides = viewport.value?.firstElementChild?.children
+    if (focused && slides && indices.length && Array.from(slides).some((slide, index) => slide.contains(focused) && !indices.includes(index))) {
+      viewport.value?.focus({ preventScroll: true })
+    }
+    visible.value = [...indices]
+  }
+  if (!settled) return
+  const previous = selectedIndex.value
+  scrollSnapCount.value = position.count
+  selectedIndex.value = position.selected
+  const wrap = props.loop && position.count > 1
+  canScrollPrevious.value = wrap || position.selected > 0
+  canScrollNext.value = wrap || position.selected + 1 < position.count
+  if (nativeReady.value && previous !== position.selected) {
+    if (!syncingFromModel) model.value = position.selected
+    emit('change', position.selected)
+  }
+}
+
+function jumpNative(index: number, animate = true) {
+  pager?.cancel()
+  scroll?.go(index, animate)
+}
+
 function previous() {
-  if (!api.value?.canScrollPrev()) return
+  if (!canScrollPrevious.value) return
   interacted()
-  api.value.scrollPrev(prefersReduce.value)
+  if (scroll) jumpNative(current.value ? current.value - 1 : total.value - 1)
+  else api.value?.scrollPrev(prefersReduce.value)
 }
 
 function next() {
-  if (!api.value?.canScrollNext()) return
+  if (!canScrollNext.value) return
   interacted()
-  api.value.scrollNext(prefersReduce.value)
+  if (scroll) jumpNative((current.value + 1) % total.value)
+  else api.value?.scrollNext(prefersReduce.value)
 }
 
 function goTo(index: number) {
-  if (!api.value) return
   interacted()
-  api.value.scrollTo(indexInRange(index, total.value), prefersReduce.value)
+  const target = indexInRange(index, total.value)
+  if (scroll) jumpNative(target)
+  else api.value?.scrollTo(target, prefersReduce.value)
 }
 
 function play() {
@@ -201,39 +247,58 @@ onMounted(() => {
   const view = document?.defaultView
   if (!node || !view || !document) return
   resolvedDirection.value = view.getComputedStyle(node).direction === 'rtl' ? 'rtl' : 'ltr'
-  const media = view.matchMedia('(prefers-reduced-motion: reduce)')
-  const syncMotion = () => { prefersReduce.value = media.matches }
   const syncVisibility = () => { pageVisible.value = !document.hidden }
   const observer = new IntersectionObserver(entries => { intersecting.value = entries[0]?.isIntersecting ?? false })
-  syncMotion()
   syncVisibility()
-  media.addEventListener('change', syncMotion)
   document.addEventListener('visibilitychange', syncVisibility)
   if (root.value) observer.observe(root.value)
 
-  const instance = EmblaCarousel(node, readOptions(), [...(props.plugins ?? [])])
-  api.value = instance
-  instance.on('select', selectionChanged).on('slidesInView', measureVisible).on('reInit', sync).on('pointerDown', interacted)
-  sync(instance)
-  emit('ready', instance)
+  let instance: EmblaCarouselType | undefined
+  let detachPaging: (() => void) | undefined
+  let active = true
+  if (nativeSnap) {
+    scroll = createCarouselScroll(node, { initial: () => initial.value, axis: () => orientation.value === 'vertical' ? 'y' : 'x',
+      update: syncNative, interact: interacted })
+    nativeReady.value = true
+    if (snap && typeof snap === 'object') {
+      void import('../internal/carousel-pager').then(({ attachCarouselPager }) => {
+        if (!active || !scroll) return
+        detachPaging = watch(orientation, (_, __, release) => {
+          pager = attachCarouselPager(scroll!, snap)
+          pagingAttached.value = true
+          release(() => { pager?.destroy(); pager = undefined; pagingAttached.value = false })
+        }, { immediate: true, flush: 'post' })
+      }).catch(() => { pagingAttached.value = false })
+    }
+  } else {
+    instance = EmblaCarousel(node, readOptions(), [...(props.plugins ?? [])])
+    api.value = instance
+    instance.on('select', selectionChanged).on('slidesInView', measureVisible).on('reInit', sync).on('pointerDown', interacted)
+    sync(instance)
+    emit('ready', instance)
+  }
   cleanup = () => {
-    instance.destroy()
+    active = false
+    detachPaging?.()
+    scroll?.destroy()
+    instance?.destroy()
     observer.disconnect()
-    media.removeEventListener('change', syncMotion)
     document.removeEventListener('visibilitychange', syncVisibility)
   }
 })
 onBeforeUnmount(() => cleanup?.())
-watch(() => [props.options, props.plugins, props.direction, props.loop, props.slides, perView.value, orientation.value], () => {
-  api.value?.reInit(readOptions(), [...(props.plugins ?? [])])
+watch(() => [props.options, props.plugins, props.direction, props.loop, props.slides, props.slideWidth, perView.value, orientation.value], () => {
+  if (scroll) scroll.measure()
+  else api.value?.reInit(readOptions(), [...(props.plugins ?? [])])
 }, { flush: 'post' })
 watch(model, value => {
-  if (value === undefined || !api.value) return
+  if (value === undefined || !scroll && !api.value) return
   const index = indexInRange(value, scrollSnapCount.value)
   if (selectedIndex.value === index) return
   syncingFromModel = true
   try {
-    api.value.scrollTo(index, prefersReduce.value)
+    if (scroll) jumpNative(index)
+    else api.value?.scrollTo(index, prefersReduce.value)
   } finally {
     syncingFromModel = false
   }
@@ -248,7 +313,8 @@ watch([playing, current, () => props.delay], ([active], _, onCleanup) => {
   if (!active) return
   const duration = Number.isFinite(props.delay) ? Math.max(250, props.delay) : 4500
   const timer = setTimeout(() => {
-    if (api.value?.canScrollNext()) api.value.scrollNext(prefersReduce.value)
+    if (scroll) jumpNative((current.value + 1) % total.value)
+    else if (api.value?.canScrollNext()) api.value.scrollNext(prefersReduce.value)
     else api.value?.scrollTo(0, prefersReduce.value)
   }, duration)
   onCleanup(() => clearTimeout(timer))
@@ -257,22 +323,26 @@ watch([playing, current, () => props.delay], ([active], _, onCleanup) => {
 
 <template>
   <section
-    ref="root" class="sy-carousel" :data-type="type" :data-orientation="orientation"
+    ref="root" class="sy-carousel" :data-type="type" :data-orientation="orientation" :data-native-snap="nativeSnap || undefined"
+    :data-snap-paging="pagingAttached || undefined"
     :style="trackStyle" :dir="options?.direction ?? direction" :aria-label="label" :aria-roledescription="carouselDescription"
     @pointerenter="hovering = $event.pointerType === 'mouse'" @pointerleave="hovering = false"
     @focusin="focusUpdated" @focusout="focusUpdated" @keydown="keyboard"
   >
-    <div :id="viewportId" ref="viewport" class="sy-carousel__viewport" tabindex="0">
-      <div class="sy-carousel__track">
-        <div
-          v-for="(slide, index) in slides" :key="slide.id" class="sy-carousel__slide" role="group"
-          :aria-roledescription="slideDescription" :aria-label="slideName(slide, index)"
-          :inert="!isVisible(index)" :aria-hidden="!isVisible(index) || undefined"
-        >
-          <slot name="slide" :slide="slide" :index="index" :selected="current === index">
-            <img v-if="slide.src" :src="slide.src" :alt="slide.alt ?? ''" draggable="false" />
-            <span v-else>{{ slide.label }}</span>
-          </slot>
+    <div class="sy-carousel__window" :data-fade-start="fades && canScrollPrevious || undefined" :data-fade-end="fades && canScrollNext || undefined">
+      <div :id="viewportId" ref="viewport" class="sy-carousel__viewport" role="group" :aria-label="label"
+        :tabindex="canScrollPrevious || canScrollNext ? 0 : -1">
+        <div class="sy-carousel__track">
+          <div
+            v-for="(slide, index) in slides" :key="slide.id" class="sy-carousel__slide" role="group"
+            :aria-roledescription="slideDescription" :aria-label="slideName(slide, index)"
+            :inert="!isVisible(index)" :aria-hidden="!isVisible(index) || undefined"
+          >
+            <slot name="slide" :slide="slide" :index="index" :selected="current === index">
+              <img v-if="slide.src" :src="slide.src" :alt="slide.alt ?? ''" draggable="false" />
+              <span v-else>{{ slide.label }}</span>
+            </slot>
+          </div>
         </div>
       </div>
     </div>

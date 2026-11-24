@@ -1,5 +1,10 @@
-export type ResizableSize = number | `${number}${'%' | 'px' | 'rem' | 'em'}`
+export interface PixelSize { type: 'pixel'; value: number }
+type PercentBound = { min: PixelSize; max?: never } | { min?: never; max: PixelSize }
+export type PercentSize = { type: 'percent'; value: number } & PercentBound
+export type ResizableSize = number | `${number}${'%' | 'px' | 'rem' | 'em'}` | PixelSize | PercentSize
 export type ResizableLayout = Readonly<Record<string, number>>
+export function pixel(value: number): PixelSize { return { type: 'pixel', value } }
+export function percent(value: number, limit: PercentBound): PercentSize { return { type: 'percent', value, ...limit } }
 
 export interface ResizablePanel {
   id: string
@@ -18,16 +23,39 @@ export interface ResizeBounds {
 }
 
 const epsilon = 0.0001
+const sizeToken = /^(\d+(?:\.\d+)?|\.\d+)(px|%|em|rem)$/
 export const sumSizes = (sizes: readonly number[]) => sizes.reduce((sum, size) => sum + size, 0)
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
 
+export function needsResizableBasis(size: ResizableSize | string | undefined) {
+  if (typeof size === 'string') {
+    const token = sizeToken.exec(size.trim())
+    return Boolean(token && token[2] !== 'px' && Number.isFinite(Number(token[1])))
+  }
+  return typeof size === 'object' && size?.type === 'percent' && resolveResizableSize(size, 100) !== undefined
+}
+
+export function resolveResizableSize(size: ResizableSize | string | undefined, basis: number, units = { em: 16, rem: 16 }): number | undefined {
+  if (typeof size === 'number') return Number.isFinite(size) && size >= 0 ? size : undefined
+  if (typeof size === 'string') {
+    const token = sizeToken.exec(size.trim())
+    if (!token) return
+    const scale = token[2] === '%' ? basis / 100 : token[2] === 'rem' ? units.rem : token[2] === 'em' ? units.em : 1
+    const value = Number(token[1]) * scale
+    return Number.isFinite(value) ? value : undefined
+  }
+  if (!size || !Number.isFinite(size.value) || size.value < 0) return
+  if (size.type === 'pixel') return size.value
+  if (size.type !== 'percent' || size.value > 100 || (size.min === undefined) === (size.max === undefined)) return
+  const limit = size.min ?? size.max
+  if (limit?.type !== 'pixel' || !Number.isFinite(limit.value) || limit.value < 0) return
+  const value = size.value * basis / 100
+  if (Number.isFinite(value)) return size.min ? Math.max(limit.value, value) : Math.min(limit.value, value)
+}
+
 export function readPanelSize(size: ResizableSize | undefined, available: number, fallback: number, units = { em: 16, rem: 16 }) {
-  if (size === undefined) return fallback
-  const value = typeof size === 'number' ? size : Number.parseFloat(size)
-  if (!Number.isFinite(value)) return fallback
-  const unit = typeof size === 'string' ? size.match(/[a-z]+$/i)?.[0] : undefined
-  const scale = unit === 'px' ? 1 : unit === 'rem' ? units.rem : unit === 'em' ? units.em : available / 100
-  return clamp(value * scale, 0, available)
+  const pixels = resolveResizableSize(typeof size === 'number' ? `${size}%` : size, available, units)
+  return pixels === undefined ? fallback : clamp(pixels, 0, available)
 }
 
 export function panelBounds(panels: readonly ResizablePanel[], collapsed: readonly string[], extent: number, units?: { em: number; rem: number }) {

@@ -3,6 +3,9 @@ import { computed, nextTick, ref, shallowRef, useId, watch, type CSSProperties }
 import { gridFold, gridTracks, type DataGridColumn, type DataGridEdit, type DataGridReorder, type DataGridWidths } from '../internal/data-grid'
 import { useShellMeasurement } from '../internal/shell-layout'
 import { useTableCells } from '../internal/table-cells'
+import { useTableInfiniteScroll } from '../internal/table-features'
+import { useTableContentMotion } from '../internal/table-motion'
+import { useTableStickyColumns } from '../internal/table-column-sticky'
 import { useTableWindow } from '../internal/table-window'
 import { flattenTree, moveTree, treeElementKey, type TreeChildren, type TreeEntry, type TreeReplace } from '../internal/tree-data'
 import type { TableCell, TableKey, TableSort, TableVirtualOptions } from '../types'
@@ -119,15 +122,14 @@ const entryByKey = computed(() => new Map(visible.value.map(entry => [entry.key,
 const { viewport, header, virtual, layout, measureRow, pinFrom, scrollTo } = useTableWindow(
   () => visible.value, entry => entry.key, () => props.virtual,
 )
+useTableContentMotion(viewport, () => visible.value.length ? 'rows' : props.loading ? `loading:${props.loadingText}` : `empty:${props.emptyText}`,
+  () => visible.value.map(entry => entry.key), () => Boolean(virtual.value))
 const width = useShellMeasurement(viewport, node => node.clientWidth)
 const controlWidth = 34
 const controls = computed(() => controlWidth * (Number(checkable.value) + Number(rearrange.value)))
 const tracks = computed(() => gridTracks(columns.value, widths.value, Math.max(0, Math.max(width.value ?? 640, virtual.value?.minimumWidth ?? 0) - controls.value)))
 const totalWidth = computed(() => tracks.value.reduce((sum, track) => sum + track.pixels, controls.value))
-const pinnedWidths = computed(() => ({
-  start: tracks.value.filter(track => track.column.pinned === 'start').reduce((sum, track) => sum + track.pixels, controls.value),
-  end: tracks.value.filter(track => track.column.pinned === 'end').reduce((sum, track) => sum + track.pixels, 0),
-}))
+const pinnedWidths = useTableStickyColumns(tracks, controls)
 const columnCount = computed(() => columns.value.length + Number(checkable.value) + Number(rearrange.value))
 const availableColumns = computed(() => columns.value.map(column => column.key))
 const eligible = computed(() => visible.value.filter(entry => !disabled(entry)).map(entry => entry.key))
@@ -140,7 +142,6 @@ const focusCell = computed(() => {
   return first ? { row: visible.value[0]?.key ?? null, column: first } : undefined
 })
 let focusRequest = 0
-let requestedCount = -1
 
 function ordered(rows: readonly Row[]) {
   const list = matched.value ? rows.filter(row => matched.value!.has(props.rowKey(row))) : rows
@@ -173,10 +174,7 @@ function resize(track: (typeof tracks.value)[number], next: number, final: boole
 function trackStyle(track: (typeof tracks.value)[number]): CSSProperties {
   const style: CSSProperties = { width: `${track.pixels}px` }
   if (!track.column.pinned) return style
-  const sameSide = tracks.value.filter(item => item.column.pinned === track.column.pinned)
-  const index = sameSide.indexOf(track)
-  const adjacent = track.column.pinned === 'start' ? sameSide.slice(0, index) : sameSide.slice(index + 1)
-  const offset = adjacent.reduce((sum, item) => sum + item.pixels, track.column.pinned === 'start' ? controls.value : 0)
+  const offset = pinnedWidths.value.offsets.get(track.column.key) ?? 0
   return { ...style, [track.column.pinned === 'start' ? 'insetInlineStart' : 'insetInlineEnd']: `${offset}px` }
 }
 
@@ -298,6 +296,10 @@ function finishEdit(commit: boolean, restore = true) {
 watch(visible, () => {
   const state = editor.value
   if (state && !entryByKey.value.has(state.key)) finishEdit(false)
+  else if (active.value && active.value.row !== null && !entryByKey.value.has(active.value.row) &&
+    viewport.value?.contains(viewport.value.ownerDocument.activeElement)) {
+    void focus(visible.value[0]?.key ?? null, focusCell.value?.column)
+  }
 })
 
 function rowLabel(item: Row) { return props.rowLabel?.(item) ?? String(props.rowKey(item)) }
@@ -417,20 +419,8 @@ function cellClick(entry: Entry, column: DataGridColumn<Row>, event: MouseEvent)
   choose(entry, event)
 }
 
-function requestMore(manual = false) {
-  if (!props.hasMore || props.loadingMore || props.loading || (!manual && requestedCount === allEntries.value.length)) return
-  requestedCount = allEntries.value.length
-  emit('loadMore')
-}
-watch([sentinel, viewport, () => props.hasMore, () => props.loadingMore, allEntries], ([node, container, enabled], _, onCleanup) => {
-  if (!node || !container || !enabled) return
-  const observer = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) requestMore()
-  }, { root: container, rootMargin: '0px 0px 20px' })
-  observer.observe(node)
-  onCleanup(() => observer.disconnect())
-}, { flush: 'post' })
-watch(() => props.hasMore, next => { if (!next) requestedCount = -1 })
+const requestMore = useTableInfiniteScroll({ sentinel, viewport, hasMore: () => props.hasMore,
+  loading: () => props.loading || props.loadingMore, count: () => allEntries.value.length, load: () => emit('loadMore') })
 </script>
 
 <template>
@@ -482,7 +472,7 @@ watch(() => props.hasMore, next => { if (!next) requestedCount = -1 })
               </div>
               <SShellResizeHandle
                 v-if="columnResize && track.column.resizable !== false"
-                class="sy-data-grid__resize" :controls="cellId(null, track.column.key)" edge="start"
+                class="sy-data-grid__resize" :controls="cellId(null, track.column.key)" edge="start" position="overlay" pill-placement="none"
                 :label="resizeLabel?.(track.column) ?? `Resize ${track.column.label}`" :value="track.pixels"
                 :min="track.min" :max="track.max" :disabled="loading"
                 :data-active="resizeColumn === track.column.key || undefined"
@@ -492,7 +482,7 @@ watch(() => props.hasMore, next => { if (!next) requestedCount = -1 })
             </th>
           </tr>
         </thead>
-        <TransitionGroup tag="tbody" name="sy-table-row" :css="!virtual">
+        <tbody>
           <template v-for="item in layout" :key="item.key">
             <tr v-if="item.kind === 'space'" class="sy-table__spacer" aria-hidden="true">
               <td :colspan="columnCount" :style="{ height: `${item.height}px` }" />
@@ -562,7 +552,7 @@ watch(() => props.hasMore, next => { if (!next) requestedCount = -1 })
               <slot v-else name="empty">{{ emptyText }}</slot>
             </td>
           </tr>
-        </TransitionGroup>
+        </tbody>
         <tfoot v-if="hasMore">
           <tr ref="sentinel" class="sy-data-grid__sentinel" :aria-busy="loadingMore || undefined">
             <td :colspan="Math.max(1, columnCount)">

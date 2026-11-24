@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { ToastProvider, type GlobalToastManager } from 'reka-ui'
+import { computed, provide } from 'vue'
+import { createToastManager, ToastProvider, type GlobalToastManager } from 'reka-ui'
 import SToastViewport from '../internal/SToastViewport.vue'
+import { toastQueueContext } from '../internal/toast-context'
+import type { LayerInset } from '../internal/layer-context'
 
 const props = withDefaults(defineProps<{
   queue?: GlobalToastManager
@@ -14,20 +16,25 @@ const props = withDefaults(defineProps<{
   hotkey?: string[]
   expanded?: boolean
   disableSwipe?: boolean
+  inset?: LayerInset
+  topLayer?: boolean
 }>(), {
   label: 'Notification',
   viewportLabel: 'Notifications ({hotkey})',
   maxVisible: 3,
   placement: 'bottom',
 })
-const limit = computed(() => Number.isFinite(props.maxVisible) ? Math.max(1, Math.floor(props.maxVisible)) : 3)
+const limit = computed(() => props.maxVisible === 0 ? Infinity : Number.isFinite(props.maxVisible) ? Math.max(1, Math.floor(props.maxVisible)) : 3)
+const localQueue = createToastManager()
+const activeQueue = computed(() => props.queue ?? localQueue)
+provide(toastQueueContext, activeQueue)
 const swipeDirection = computed(() => props.placement.endsWith('-start') ? 'left' : props.placement.endsWith('-end') ? 'right'
   : props.placement === 'top' ? 'up' : 'down')
 </script>
 
 <template>
   <ToastProvider
-    :toast-manager="queue"
+    :toast-manager="activeQueue"
     :label="label"
     :duration="duration"
     :limit="limit"
@@ -42,6 +49,8 @@ const swipeDirection = computed(() => props.placement.endsWith('-start') ? 'left
       :max-visible="limit"
       :hotkey="hotkey"
       :expanded="expanded"
+      :inset="inset"
+      :top-layer="topLayer"
     />
   </ToastProvider>
 </template>

@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { SToolbar, SToolbarButton, SCard } from '../../../src'</script><template><SCard><SToolbar label="Document toolbar" :dividers="['bottom']"><template #start><SToolbarButton>Back</SToolbarButton></template><template #center><strong>Untitled document</strong></template><template #end><SToolbarButton>Discard</SToolbarButton><SToolbarButton variant="primary">Save</SToolbarButton></template></SToolbar><p>Document content</p></SCard></template>

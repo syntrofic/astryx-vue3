@@ -1,4 +1,6 @@
-@import '@fontsource-variable/arimo';
+@import './astryx/reset.css';
+@import './astryx/fonts.css';
+@import './astryx/neutral.css';
 @import '@fontsource-variable/noto-sans-sc';
 @import './tokens.css';
 @import './components.css';
@@ -33,3 +35,7 @@
 @import './pro-prompt.css';
 @import './agent-ui.css';
 @import './legacy-components.css';
+@import './standard.css';
+
+@import './standard-templates.css';
+@import './astryx/neutral-parts.css';

@@ -13,7 +13,7 @@ const placeholder = defineModel<DateValue>('placeholder')
 const emit = defineEmits<{ 'start-change': [date: DateValue | undefined]; 'valid-change': [range: DateRange] }>()
 const period = computed(() => calendarPeriod(props.visibleDuration))
 const pendingStart = shallowRef<DateValue>()
-const { toDisplay, toModel, minValue: monthMin, maxValue: monthMax, defaultMonth } = useMonthDates(
+const { locale: calendarLanguage, toDisplay, toModel, minValue: monthMin, maxValue: monthMax, defaultMonth } = useMonthDates(
   props, () => value.value?.start ?? value.value?.end ?? placeholder.value ?? props.defaultPlaceholder,
 )
 const monthValue = computed({
@@ -60,12 +60,13 @@ function validChanged(range: DateRange) {
     v-model="monthValue"
     v-model:placeholder="monthPlaceholder"
     class="sy-calendar"
+    data-sy-calendar-selection="range"
     role="group"
     :calendar-label="label"
     :aria-invalid="invalid || undefined"
     :disabled="disabled"
     :readonly="readonly"
-    :locale="locale"
+    :locale="calendarLanguage"
     :dir="dir"
     :min-value="monthMin"
     :max-value="monthMax"

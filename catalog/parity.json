@@ -4,7 +4,8 @@
     "web": "https://kb.syntrofic.com/?id=20261120144948-e2kfm2r",
     "native": "https://kb.syntrofic.com/?id=20261120144949-i6ct2z4",
     "platform": "https://kb.syntrofic.com/?id=20261120144948-sg0k6ju",
-    "packages": "https://kb.syntrofic.com/?id=20261120145415-60p3nqk"
+    "packages": "https://kb.syntrofic.com/?id=20261120145415-60p3nqk",
+    "astryx": "https://github.com/meta/astryx/tree/00c318190dc79442e184382e1283dbad9561369d"
   },
   "components": [
     {
@@ -663,6 +664,654 @@
       "upstream": "https://heroui.com/en/docs/react/components/scroll-shadow",
       "milestone": "M2",
       "criteria": "按滚动位置提示可滚动内容及边缘，处理横纵方向"
+    },
+    {
+      "id": "W.aspect-ratio",
+      "track": "web",
+      "category": "Layout",
+      "name": "AspectRatio",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/AspectRatio/AspectRatio.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "以声明式比例容纳媒体，支持裁切、留白和椭圆外形。"
+    },
+    {
+      "id": "W.stack",
+      "track": "web",
+      "category": "Layout",
+      "name": "Stack",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Stack/Stack.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "沿水平或垂直轴排列内容，配置对齐、间距和换行。"
+    },
+    {
+      "id": "W.grid",
+      "track": "web",
+      "category": "Layout",
+      "name": "Grid",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Grid/Grid.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "使用固定列数、CSS 列轨或随容器自动调整的列数。"
+    },
+    {
+      "id": "W.blockquote",
+      "track": "web",
+      "category": "Typography",
+      "name": "Blockquote",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Blockquote/Blockquote.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "标出引文与出处，边界随书写方向调整。"
+    },
+    {
+      "id": "W.metadata-list",
+      "track": "web",
+      "category": "Data Display",
+      "name": "MetadataList",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/MetadataList/MetadataList.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "显示成对的字段和数据，支持自定义内容及折叠。"
+    },
+    {
+      "id": "W.status-dot",
+      "track": "web",
+      "category": "Feedback",
+      "name": "StatusDot",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/StatusDot/StatusDot.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用语义色、可访问名称和可选的短脉冲提示状态。"
+    },
+    {
+      "id": "W.info-tip",
+      "track": "web",
+      "category": "Overlays",
+      "name": "InfoTip",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/InfoTip/InfoTip.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "通过带名称的帮助按钮打开补充信息。"
+    },
+    {
+      "id": "W.clickable-card",
+      "track": "web",
+      "category": "Data Display",
+      "name": "ClickableCard",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/ClickableCard/ClickableCard.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "卡片主体带链接或操作，卡片内的交互控件可独立使用。"
+    },
+    {
+      "id": "W.selectable-card",
+      "track": "web",
+      "category": "Controls",
+      "name": "SelectableCard",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/SelectableCard/SelectableCard.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "整卡复选、键盘切换和原生表单提交。"
+    },
+    {
+      "id": "W.banner",
+      "track": "web",
+      "category": "Feedback",
+      "name": "Banner",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Banner/Banner.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "常驻状态提示，支持操作、关闭和展开详情。"
+    },
+    {
+      "id": "W.overlay",
+      "track": "web",
+      "category": "Overlays",
+      "name": "Overlay",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Overlay/Overlay.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "在内容上显示可控的遮罩和操作，支持悬停与键盘聚焦。"
+    },
+    {
+      "id": "W.scrollable-area",
+      "track": "web",
+      "category": "Layout",
+      "name": "ScrollableArea",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/ScrollableArea/ScrollableArea.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "按逻辑轴滚动，可在溢出时用键盘访问，并限制滚动链。"
+    },
+    {
+      "id": "W.timer",
+      "track": "web",
+      "category": "Date and Time",
+      "name": "Timer",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Timer/Timer.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "以本地化时长或时钟格式显示实时已用时间。"
+    },
+    {
+      "id": "W.timestamp",
+      "track": "web",
+      "category": "Date and Time",
+      "name": "Timestamp",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Timestamp/Timestamp.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "显示绝对或相对时间，支持时区、详情和复制。"
+    },
+    {
+      "id": "W.thumbnail",
+      "track": "web",
+      "category": "Media",
+      "name": "Thumbnail",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Thumbnail/Thumbnail.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "统一媒体预览的比例、选择、移除和加载状态。"
+    },
+    {
+      "id": "W.lightbox",
+      "track": "web",
+      "category": "Media",
+      "name": "Lightbox",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Lightbox/Lightbox.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "通过键盘或手势浏览图片和视频，支持图注与图片缩放。"
+    },
+    {
+      "id": "W.date-time-input",
+      "track": "web",
+      "category": "Date and Time",
+      "name": "DateTimeInput",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/DateTimeInput/DateTimeInput.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用分段输入和日历选择日期及时间。"
+    },
+    {
+      "id": "W.file-input",
+      "track": "web",
+      "category": "Forms",
+      "name": "FileInput",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/FileInput/FileInput.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "使用紧凑文件选择、拖放、大小与类型校验及上传状态。"
+    },
+    {
+      "id": "W.tokenizer",
+      "track": "web",
+      "category": "Forms",
+      "name": "Tokenizer",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Tokenizer/Tokenizer.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "通过自动补全添加和移除多选令牌，并可提交表单。"
+    },
+    {
+      "id": "W.power-search",
+      "track": "web",
+      "category": "Forms",
+      "name": "PowerSearch",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/PowerSearch/PowerSearch.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "编辑结构化字段、条件、值及关键词，由调用方执行查询。"
+    },
+    {
+      "id": "W.overflow-list",
+      "track": "web",
+      "category": "Collections",
+      "name": "OverflowList",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/OverflowList/OverflowList.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "按容器宽度重排列表，把超出的选项收纳到可交互浮层。"
+    },
+    {
+      "id": "W.snap-paging",
+      "track": "web",
+      "category": "Navigation",
+      "name": "SnapPaging",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/SnapPaging/SnapPaging.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用原生滚动、键盘和按钮在面板间分页。"
+    },
+    {
+      "id": "W.swipe-actions",
+      "track": "web",
+      "category": "Navigation",
+      "name": "SwipeActions",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Swipe/createSwipe.ts",
+      "milestone": "Astryx",
+      "criteria": "通过滑动或按钮打开行操作，支持键盘和书写方向。"
+    },
+    {
+      "id": "W.transfer-list",
+      "track": "web",
+      "category": "Collections",
+      "name": "TransferList",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/TransferList/TransferList.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持分组筛选、单项和批量穿梭、已选排序，以及立即提交或确认后应用的弹出选择器。"
+    },
+    {
+      "id": "W.navigation-stack",
+      "track": "web",
+      "category": "Navigation",
+      "name": "NavigationStack",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/NavigationStack/NavigationStack.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持分层导航、内容区拖动返回、逐页滚动恢复、大标题切换和触发控件焦点恢复。"
+    },
+    {
+      "id": "W.tour",
+      "track": "web",
+      "category": "Overlays",
+      "name": "Tour",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Tour/Tour.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "在分步弹窗中解释目标元素，并提供前进、返回和完成操作。"
+    },
+    {
+      "id": "W.log-stream",
+      "track": "web",
+      "category": "Data Display",
+      "name": "LogStream",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/LogStream/LogStream.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "显示时间、级别、来源和可展开详情，支持暂停跟随、跳转到最新日志和设置保留数量。"
+    },
+    {
+      "id": "W.icon",
+      "track": "web",
+      "category": "Media",
+      "name": "Icon",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Icon/Icon.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用可继承颜色的图标表达操作，支持 RTL 镜像和自定义路径。"
+    },
+    {
+      "id": "W.nav-icon",
+      "track": "web",
+      "category": "Navigation",
+      "name": "NavIcon",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/NavIcon/NavIcon.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用圆形主题容器显示内置图标或插槽内容，支持读屏名称。"
+    },
+    {
+      "id": "W.nav-menu",
+      "track": "web",
+      "category": "Navigation",
+      "name": "NavHeadingMenu",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/NavMenu/NavMenu.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持方向键循环、首尾跳转和按名称定位。禁用项可聚焦，且不可激活。"
+    },
+    {
+      "id": "W.top-nav-menu",
+      "track": "web",
+      "category": "Navigation",
+      "name": "TopNavMenu",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/TopNav/TopNavMenu.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持悬停延迟、键盘和触屏打开、富文本菜单项及按输入方式关闭。"
+    },
+    {
+      "id": "W.mobile-nav",
+      "track": "web",
+      "category": "Navigation",
+      "name": "MobileNav",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/MobileNav/MobileNav.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "提供限制宽度的模态抽屉、方向适配、自定义页头、关闭后的焦点恢复及应用布局开关。"
+    },
+    {
+      "id": "W.side-nav-heading",
+      "track": "web",
+      "category": "Navigation",
+      "name": "SideNavHeading",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/SideNav/SideNavHeading.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "为标题链接、辅助链接、尾部动作及弹出菜单分配独立的操作区，支持收起为图标。"
+    },
+    {
+      "id": "W.side-nav-item",
+      "track": "web",
+      "category": "Navigation",
+      "name": "SideNavItem",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/SideNav/SideNavItem.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "提供选中图标、折叠子项、内容尾部和与主要目的地独立的按钮。"
+    },
+    {
+      "id": "W.side-nav-section",
+      "track": "web",
+      "category": "Navigation",
+      "name": "SideNavSection",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/SideNav/SideNavSection.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "分组可带标题、说明和尾部操作，隐藏标题时保留辅助技术名称。"
+    },
+    {
+      "id": "W.tab-menu",
+      "track": "web",
+      "category": "Navigation",
+      "name": "TabMenu",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/TabList/TabMenu.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "在选项卡菜单内选择溢出面板，触发按钮显示选中标题并接收宿主属性。"
+    },
+    {
+      "id": "W.layout",
+      "track": "web",
+      "category": "Layout",
+      "name": "Layout",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Layout/Layout.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "布局可控制宽度、间距和分隔线。隐藏面板后释放空间，存在溢出时区域可独立滚动。"
+    },
+    {
+      "id": "W.section",
+      "track": "web",
+      "category": "Layout",
+      "name": "Section",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Section/Section.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持宽高限制、逻辑边间距、分隔线、透明面及区域名称，并将内边距传给子区域。"
+    },
+    {
+      "id": "W.form-layout",
+      "track": "web",
+      "category": "Layout",
+      "name": "FormLayout",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/FormLayout/FormLayout.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "字段支持垂直、并排和左侧标签布局，可嵌套，在窄容器内收成单列并保留输入状态。"
+    },
+    {
+      "id": "W.field-status",
+      "track": "web",
+      "category": "Form Controls",
+      "name": "FieldStatus",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/FieldStatus/FieldStatus.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "字段可用附着或独立状态，错误高优先级播报并关联控件，重复内容仅保留一次。"
+    },
+    {
+      "id": "W.top-nav-mega-menu",
+      "track": "web",
+      "category": "Navigation",
+      "name": "TopNavMegaMenu",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/TopNav/TopNavMegaMenu.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "同一组导航条目支持桌面全宽悬浮和移动端内嵌展开，并提供推荐内容与焦点恢复。"
+    },
+    {
+      "id": "W.outline",
+      "track": "web",
+      "category": "Navigation",
+      "name": "Outline",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Outline/Outline.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "具有滑动定位指示器，支持自定义滚动容器、目标偏移、链接更新与成对的导航事件。"
+    },
+    {
+      "id": "W.selector-option",
+      "track": "web",
+      "category": "Form Controls",
+      "name": "SelectorOption",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Selector/SelectorOption.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "选项内容包含标题、图标、说明和可替换的尾部，键盘选择保留文字名称。"
+    },
+    {
+      "id": "W.typeahead-item",
+      "track": "web",
+      "category": "Form Controls",
+      "name": "TypeaheadItem",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Typeahead/TypeaheadItem.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "搜索建议支持分组、头像、图标、说明与禁用状态，可通过插槽重用。"
+    },
+    {
+      "id": "W.complex-selector",
+      "track": "web",
+      "category": "Form Controls",
+      "name": "ComplexSelector",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/ComplexSelector/ComplexSelector.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "提供自定义浮层与触发器，支持异步选择、失败回退、状态消息、禁用解释和焦点恢复。"
+    },
+    {
+      "id": "W.text",
+      "track": "web",
+      "category": "Content",
+      "name": "Text",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Text/Text.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "提供语义文本、尺寸和字重、可访问标题级别及截断说明。"
+    },
+    {
+      "id": "W.command-input",
+      "track": "web",
+      "category": "Form Controls",
+      "name": "CommandPaletteInput",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/CommandPalette/CommandPaletteInput.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "具备独立搜索及命令列表语义，可继承筛选状态、显示延迟加载指示，内联面板保留现有焦点。"
+    },
+    {
+      "id": "W.chat-composer-drawer",
+      "track": "web",
+      "category": "AI",
+      "name": "ChatComposerDrawer",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Chat/ChatComposerDrawer.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "在对话输入上方显示可折叠内容，自定义计数摘要，并隐藏已收起的嵌套键盘操作。"
+    },
+    {
+      "id": "W.chat-composer-token",
+      "track": "web",
+      "category": "AI",
+      "name": "ChatComposerTokenElement",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Chat/ChatComposerTokenElement.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "提供可自定义的令牌标签与图标，并使用与编辑器相同的序列化属性。"
+    },
+    {
+      "id": "W.chat-composer-input",
+      "track": "web",
+      "category": "AI",
+      "name": "ChatComposerInput",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Chat/ChatComposerInput.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持异步搜索、令牌和历史、文件粘贴与拖入、长文本摘要及输入法安全的提交。"
+    },
+    {
+      "id": "W.tree-list",
+      "track": "web",
+      "category": "Navigation",
+      "name": "TreeList",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/TreeList/TreeList.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用递归数据组织可展开层级，具有键盘导航、链接、密度、引导线及联动布局动画。"
+    },
+    {
+      "id": "W.item",
+      "track": "web",
+      "category": "Collections",
+      "name": "Item",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Item/Item.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "通用条目支持标签、行内描述、链接、委托给内部控件的点击及独立尾部操作。"
+    },
+    {
+      "id": "W.chat-reaction-bar",
+      "track": "web",
+      "category": "AI",
+      "name": "ChatReactionBar",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Chat/ChatReactionBar.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "显示可切换的回应与计数，支持从弹出的表情选择器添加回应。"
+    },
+    {
+      "id": "W.comment-composer",
+      "track": "web",
+      "category": "AI",
+      "name": "CommentComposer",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Comments/CommentComposer.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "评论支持引用、提及和命令、图片附件、表情、错误重试与受控提交。"
+    },
+    {
+      "id": "W.comment-thread",
+      "track": "web",
+      "category": "AI",
+      "name": "CommentThread",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Comments/CommentThread.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持引用状态、未读回复、协作者输入、编辑与删除、版本历史异步重试和草稿关闭提示。"
+    },
+    {
+      "id": "W.indicator",
+      "track": "web",
+      "category": "Feedback",
+      "name": "Indicator",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Indicator/Indicator.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "展示关闭、开启、半选和禁用的复选及单选指示状态。"
+    },
+    {
+      "id": "W.visually-hidden",
+      "track": "web",
+      "category": "Utilities",
+      "name": "VisuallyHidden",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/VisuallyHidden/VisuallyHidden.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "保留辅助技术可读的内容，可在键盘聚焦时恢复显示。"
+    },
+    {
+      "id": "W.chat-dictation-button",
+      "track": "web",
+      "category": "AI",
+      "name": "ChatDictationButton",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/Chat/ChatDictationButton.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "通过浏览器语音识别提交阶段性或最终转写。"
+    },
+    {
+      "id": "W.mega-menu",
+      "track": "web",
+      "category": "Navigation",
+      "name": "MegaMenu",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/TopNav/TopNavMegaMenu.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "在响应式导航浮层中呈现链接分组、说明和推荐卡片。"
+    },
+    {
+      "id": "W.code-editor",
+      "track": "web",
+      "category": "Forms",
+      "name": "CodeEditor",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/CodeEditor/CodeEditor.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "用原生文本域编辑代码，支持语法高亮、缩进及表单字段。"
+    },
+    {
+      "id": "W.diff-viewer",
+      "track": "web",
+      "category": "Data Display",
+      "name": "DiffViewer",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/DiffViewer/DiffViewer.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "以颜色和行号展示增删，支持折叠未修改的上下文。"
+    },
+    {
+      "id": "W.comments",
+      "track": "web",
+      "category": "Data Display",
+      "name": "Comments",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Comments/Comments.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "评论线程与活动同序显示，支持宿主联动选中、折叠时保留草稿、分页加载与重试、发布回复及解决和重新打开。"
+    },
+    {
+      "id": "W.candlestick-chart",
+      "track": "web",
+      "category": "Charts",
+      "name": "CandlestickChart",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Chart/ChartCandlestick.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "以蜡烛显示开高低收，提供键盘检查及数据表。"
+    },
+    {
+      "id": "W.vega-chart",
+      "track": "web",
+      "category": "Charts",
+      "name": "VegaChart",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/vega/src/VegaChart.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "加载 Vega 或 Vega-Lite 规范，支持 SVG 与 Canvas 渲染和语义配色。"
+    },
+    {
+      "id": "W.sankey-chart",
+      "track": "web",
+      "category": "Charts",
+      "name": "SankeyChart",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Sankey/SankeyChart.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "以流带展示有向数据关系，支持节点检查和数据表。"
+    },
+    {
+      "id": "W.spatial-chart",
+      "track": "web",
+      "category": "Charts",
+      "name": "SpatialChart",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/ThreeD/ThreeDChart.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "通过 WebGL 绘制散点、柱形和曲面，支持旋转、缩放和数据表。"
+    },
+    {
+      "id": "W.comment-pin",
+      "track": "web",
+      "category": "AI",
+      "name": "CommentPin",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/CommentPin/CommentPin.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "显示评论参与人、讨论数量及未读状态，支持切换当前批注。"
+    },
+    {
+      "id": "W.webgl-chart",
+      "track": "web",
+      "category": "Charts",
+      "name": "WebGLChart",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/lab/src/Chart/ChartDotGL.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "绘制密集散点、热力单元及滚动折线，提供点位检查与数据回退。"
+    },
+    {
+      "id": "W.motion",
+      "track": "web",
+      "category": "Utilities",
+      "name": "Motion",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/hooks/useAnimatedLayout.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "演示通道隔离、按压反馈和列表位置过渡。"
+    },
+    {
+      "id": "W.internationalization-provider",
+      "track": "web",
+      "category": "Utilities",
+      "name": "Internationalization Provider",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/i18n/InternationalizationProvider.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "支持语言包、消息覆盖、左右阅读方向及不同历法下的日期输入。"
+    },
+    {
+      "id": "W.brand-theme",
+      "track": "web",
+      "category": "Utilities",
+      "name": "Brand Theme",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/theme/Theme.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "在局部应用、嵌套和切换主题，读取最近的主题名称和解析后的样式变量。"
+    },
+    {
+      "id": "W.interaction-tools",
+      "track": "web",
+      "category": "Utilities",
+      "name": "Interaction Utilities",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/core/src/hooks/useHotkeys.doc.mjs",
+      "milestone": "Astryx",
+      "criteria": "处理全局键盘快捷键、筛选结果播报与剪贴板反馈。"
     },
     {
       "id": "WP.emoji-reaction-button",
@@ -2076,6 +2725,33 @@
       "upstream": "https://heroui.pro/docs/native/components/stacked-meter",
       "milestone": "M5",
       "criteria": "分段展示构成比例、图例及总量"
+    },
+    {
+      "id": "N.icon",
+      "track": "native",
+      "category": "Media",
+      "name": "Icon",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/native/src/components/Icon.ts",
+      "milestone": "Astryx",
+      "criteria": "原生图标支持主题色、显示方向及辅助技术名称。"
+    },
+    {
+      "id": "N.thumbnail",
+      "track": "native",
+      "category": "Media",
+      "name": "Thumbnail",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/native/src/components/Thumbnail.ts",
+      "milestone": "Astryx",
+      "criteria": "原生缩略图支持点击、移除、加载和辅助技术名称。"
+    },
+    {
+      "id": "N.item",
+      "track": "native",
+      "category": "Collections",
+      "name": "Item",
+      "upstream": "https://github.com/meta/astryx/blob/00c318190dc79442e184382e1283dbad9561369d/packages/native/src/components/Item.ts",
+      "milestone": "Astryx",
+      "criteria": "原生条目支持紧凑与宽松布局、行级按压、选中状态和独立尾部操作。"
     }
   ],
   "packageExports": [

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { parseDate, parseDateTime } from '@internationalized/date'
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import EmptyAlertScenariosReview from './EmptyAlertScenariosReview.vue'
+import CarouselScenariosReview from './CarouselScenariosReview.vue'
 import {
   SAgenda, SAvatar, SAvatarGroup, SButton, SCarousel, SDialog, SEmptyState, SMotionText, SSegment, SSwitch,
-  type AgendaEvent, type AgendaInterval, type AgendaLabels, type CarouselSlide,
+  useSnapPaging, type AgendaEvent, type AgendaInterval, type AgendaLabels, type CarouselSlide,
 } from '../src'
 
 defineProps<{ id: string }>()
@@ -52,6 +54,13 @@ const galleryLabels = {
   navigationLabel: '选择配色', carouselDescription: '轮播', slideDescription: '配色方案', pageLabel,
 }
 function palette(id: string) { return palettes.find(slide => slide.id === id) ?? palettes[0] }
+const snapMode = ref<'view' | 'item'>('view')
+const carouselPaging = useSnapPaging(() => ({ pages: snapMode.value }))
+const snapModeOptions = [{ value: 'view', label: '每次一屏' }, { value: 'item', label: '每次一项' }]
+const snapDirection = ref(false)
+const snapSlides = Array.from({ length: 8 }, (_, index) => ({
+  ...palettes[index % palettes.length], id: 'variant-' + (index + 1), label: '色板 ' + (index + 1),
+}))
 
 const emptyScene = ref('initial')
 const emptyScenes = [{ value: 'initial', label: '初始' }, { value: 'filter', label: '无结果' }, { value: 'error', label: '异常' }]
@@ -147,6 +156,20 @@ onBeforeUnmount(() => clearTimeout(resend))
         </template>
       </SCarousel>
     </SDialog>
+    <div class="review-gallery__snap">
+      <div class="review-gallery__options">
+        <SSegment :model-value="snapMode" :items="snapModeOptions" label="滑动步幅" size="sm"
+          @update:model-value="snapMode = $event === 'item' ? 'item' : 'view'" />
+        <SSwitch v-model="snapDirection">从右向左分页</SSwitch>
+      </div>
+      <SCarousel :slides="snapSlides" :slides-per-view="2" :has-snap="carouselPaging" :direction="snapDirection ? 'rtl' : 'ltr'"
+        v-bind="galleryLabels" label="按距离吸附轮播">
+        <template #slide="{ index, slide }">
+          <article class="review-gallery__snap-slide" :style="{ '--palette-base': snapSlides[index].colors[0] }">{{ slide.label }}</article>
+        </template>
+      </SCarousel>
+    </div>
+    <CarouselScenariosReview />
   </div>
   <div v-else class="review-empty">
     <SSegment :model-value="emptyScene" :items="emptyScenes" label="空状态场景" size="sm" @update:model-value="setScene" />
@@ -172,5 +195,6 @@ onBeforeUnmount(() => clearTimeout(resend))
       </div>
       </Transition>
     </div>
+    <EmptyAlertScenariosReview kind="empty" />
   </div>
 </template>

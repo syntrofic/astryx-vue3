@@ -84,7 +84,7 @@ watch([() => props.editable, blocked], ([editable, disabled]) => {
   <GridLayout :height="height" :translateX="shift.x" :translateY="shift.y" :zIndex="shift.x || shift.y || stretch ? 4 : 0">
     <SNativePressableFeedback :label="block.event.title" :accessibilityHint="block.event.description"
       :accessibilityState="selected ? AccessibilityState.Selected : undefined" :disabled="blocked"
-      :fill="selected ? theme.colors.accentSoft : theme.colors.surfaceBlue" :pressFill="theme.colors.surfaceSage"
+      :fill="selected ? theme.colors.accentSoft : theme.colors.surfaceBlue" :pressFill="theme.colors.surfaceMuted"
       :minHeight="0" :minWidth="0" :height="height + stretch" :padding-inline="5" verticalAlignment="top"
       @native-touch="touch" @tap="select">
       <GridLayout :clipToBounds="true">

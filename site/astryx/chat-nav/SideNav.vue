@@ -1,0 +1,8 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SSideNavItem, SSideNavSection, SSideNavHeading } from '../../../src'
+defineProps<{example:string}>()
+const compact=ref(false); const active=ref('inbox')
+</script>
+<template><div class="side-layout"><aside :class="{compact}"><SSideNavHeading heading="Acme Workspace" subheading="Team plan" :collapsed="compact"/><button class="collapse" @click="compact=!compact">{{compact?'Expand':'Collapse'}}</button><SSideNavSection title="Workspace"><SSideNavItem label="Inbox" icon="inbox" :current="active==='inbox'" @activate="active='inbox'"/><SSideNavItem label="Projects" icon="folder" :current="active==='projects'" :collapsible="example==='SideNavNestedItems'" default-expanded @activate="active='projects'"><SSideNavItem label="Website refresh" href="#website"/><SSideNavItem label="Mobile app" href="#mobile"/></SSideNavItem><SSideNavItem label="Reports" icon="chart"/></SSideNavSection><SSideNavSection v-if="example==='SideNavEndContent'" title="Personal"><SSideNavItem label="Saved items" icon="bookmark"/></SSideNavSection><SSideNavSection v-if="example==='SideNavWithHeaderMenu'" title="Recent"><SSideNavItem label="Q4 planning" icon="document"/></SSideNavSection></aside><main><h2>{{active==='inbox'?'Inbox':'Projects'}}</h2><p>Navigation selection and collapse control are interactive.</p></main></div></template>
+<style scoped>.side-layout{display:flex;min-height:20rem;border:1px solid var(--sy-color-border,#ddd);border-radius:.75rem;overflow:hidden}.side-layout aside{width:16rem;padding:1rem;border-right:1px solid var(--sy-color-border,#ddd)}.side-layout aside.compact{width:7rem}.side-layout main{padding:2rem}</style>

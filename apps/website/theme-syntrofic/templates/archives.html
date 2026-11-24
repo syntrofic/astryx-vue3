@@ -1,0 +1,13 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(~{::title}, ~{::content})}">
+<title th:text="|文章归档 · ${site.title}|"></title>
+<section th:fragment="content" class="collection">
+  <header class="page-head"><h1>文章归档</h1></header>
+  <div class="archive-year" th:each="year : ${archives.items}">
+    <h2 th:text="${year.year}"></h2>
+    <div><th:block th:each="month : ${year.months}"><ul th:replace="~{modules/list :: rows(${month.posts})}"></ul></th:block></div>
+  </div>
+  <p class="empty" th:if="${#lists.isEmpty(archives.items)}">暂无文章。</p>
+  <nav th:replace="~{modules/list :: pager(${archives})}"></nav>
+</section>
+</html>

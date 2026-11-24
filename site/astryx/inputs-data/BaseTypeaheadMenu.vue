@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SBaseTypeahead } from '../../../src'; const query=ref(''); const options=[{label:'Open',value:'open'},{label:'In progress',value:'progress'},{label:'Done',value:'done'}]</script><template><SBaseTypeahead v-model="query" label="Filter by status" :options="options" menu-label="Statuses" /></template>

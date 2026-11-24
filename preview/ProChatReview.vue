@@ -1,14 +1,29 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, useTemplateRef } from 'vue'
 import {
-  SButton, SChainOfThought, SChatAttachmentGroup, SChatConversation, SChatListView, SChatLoader, SChatMessage, SInput, SMotionText, SSwitch,
+  SButton, SChainOfThought, SChatAttachmentGroup, SChatConversation, SChatListView, SChatLoader, SChatMessage, SChatSystemMessage, SChatVirtualizer, SInput, SMotionText, SSwitch,
   type ChatActivityStep, type ChatAttachmentInfo, type ChatAttachmentKind, type ChatMessageRole, type ChatMessageStatus, type ChatThread, type TableKey,
 } from '../src'
 import chartPreview from './assets/delivery-area.png'
+import ConversationLayoutScenariosReview from './ConversationLayoutScenariosReview.vue'
+import ChatMessageScenariosReview from './ChatMessageScenariosReview.vue'
 
 defineProps<{ id: string }>()
 const locale = 'zh-CN'
 const roles = { user: '你', assistant: '助手', system: '会话记录' }
+const longConversation = ref(false)
+const archive = ref(Array.from({ length: 1200 }, (_, index) => ({ id: index + 1, text: `交付记录 ${index + 1}` })))
+const history = useTemplateRef<{ anchorToKey: (key: number) => boolean; scrollToEnd: () => void }>('history')
+let archived = false
+function prependArchive() {
+  if (archived) return
+  archive.value = [...Array.from({ length: 100 }, (_, index) => ({ id: index - 100, text: `较早记录 ${index + 1}` })), ...archive.value]
+  archived = true
+}
+function appendArchive() {
+  const id = (archive.value.at(-1)?.id ?? 0) + 1
+  archive.value = [...archive.value, { id, text: `交付记录 ${id}` }]
+}
 const typeLabels: Record<ChatAttachmentKind, string> = {
   image: '图片', video: '视频', audio: '音频', document: '文档', spreadsheet: '表格', archive: '压缩包', code: '代码', other: '文件',
 }
@@ -170,10 +185,24 @@ onBeforeUnmount(() => {
       <SButton variant="secondary" size="sm" :disabled="preloaded" @click="loadOlder">载入较早消息</SButton>
       <SButton variant="secondary" size="sm" :loading="adding" @click="appendReply">追加回复</SButton>
     </div>
-    <SChatConversation height="21rem" label="交付讨论" jump-label="回到最新消息" :threshold="14">
+    <SChatConversation height="21rem" label="交付讨论" jump-label="回到最新消息" new-messages-label="有新消息" :threshold="14" compact-jump>
       <SChatMessage v-for="message in messages" :key="message.id" :data-review-message="message.id"
         :message-role="message.role" :source="message.source" :status="message.status" :role-labels="roles" :locale="locale" />
     </SChatConversation>
+    <SButton variant="ghost" size="sm" @click="longConversation = !longConversation">{{ longConversation ? '收起长会话' : '查看长会话' }}</SButton>
+    <template v-if="longConversation">
+      <div class="review-chat-toolbar">
+        <SButton variant="secondary" size="sm" @click="prependArchive">载入归档历史</SButton>
+        <SButton variant="secondary" size="sm" @click="appendArchive">添加归档记录</SButton>
+        <SButton variant="ghost" size="sm" @click="history?.anchorToKey(640)">定位第 640 条</SButton>
+        <SButton variant="ghost" size="sm" @click="history?.scrollToEnd()">查看最新记录</SButton>
+      </div>
+      <SChatVirtualizer ref="history" :data="archive" :get-row-key="item => item.id" label="长会话记录" :height="300" :estimated-item-size="42">
+        <template #default="{ item }"><SChatMessage :source="item.text" :animated-text="false" /></template>
+      </SChatVirtualizer>
+    </template>
+    <ConversationLayoutScenariosReview />
+    <ChatMessageScenariosReview kind="transcript" />
   </section>
 
   <section v-else-if="id === 'WP.chat-list-view'" class="review-chat-review review-chat-threads">
@@ -197,9 +226,12 @@ onBeforeUnmount(() => {
   </section>
 
   <section v-else class="review-chat-review review-chat-messages">
-    <SChatMessage message-role="user" :role-labels="roles" source="帮我列一下这周需要交付的材料。" time="16:20" datetime="2026-11-20T16:20:00+08:00" />
+    <SChatSystemMessage variant="divider" text="11 月 20 日" />
+    <SChatMessage message-role="user" :role-labels="roles" source="@交付助手 帮我列一下这周需要交付的材料。" time="16:20" datetime="2026-11-20T16:20:00+08:00"
+      :tokens="[{ id: 'assistant', value: '@交付助手', label: '交付助手' }]" delivery="read" :delivery-labels="{ read: '已读' }" />
     <SChatMessage :role-labels="roles" :source="response" format="markdown" time="16:21" datetime="2026-11-20T16:21:00+08:00" />
     <SChatMessage :role-labels="roles" author="归档查询" :status="recovery" :source="recoveredText" class="review-chat-messages__retry"
       pending-label="正在读取归档" error-text="归档记录读取超时" retry-label="重试" retryable @retry="retryMessage" />
+    <ChatMessageScenariosReview kind="messages" />
   </section>
 </template>

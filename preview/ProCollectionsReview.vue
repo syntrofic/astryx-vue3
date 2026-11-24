@@ -5,6 +5,7 @@ import {
   type ActionBarAction, type DataGridColumn, type DataGridEdit, type DataGridReorder, type FileTreeMove,
   type FileTreeNode, type FileTreeSection, type TableKey, type TocItem,
 } from '../src'
+import CollectionFocusReview from './CollectionFocusReview.vue'
 
 defineProps<{ id: string }>()
 
@@ -145,8 +146,9 @@ onBeforeUnmount(() => clearTimeout(loadTimer))
 </script>
 
 <template>
+  <template v-if="id === 'WP.data-grid'">
   <SDataGrid
-    v-if="id === 'WP.data-grid'" v-model:selected="selectedRows" v-bind="{ rows: gridRows, columns, rowKey }"
+    v-model:selected="selectedRows" v-bind="{ rows: gridRows, columns, rowKey }"
     :get-children="assetChildren" :with-children="replaceAssetChildren" :row-label="row => row.name" :query="filter"
     :default-expanded="['brand']" :scroll-height="305" :virtual="longGrid ? { height: 286, estimatedRowHeight: 35 } : undefined"
     :reorderable="!longGrid" :has-more="longGrid && batches < 2 && !filter" :loading-more="fetching"
@@ -173,14 +175,19 @@ onBeforeUnmount(() => clearTimeout(loadTimer))
       </div>
     </template>
   </SDataGrid>
-  <div v-else-if="id === 'WP.file-tree'" class="review-file-tree">
-    <SFileTree
-      v-model:selected="picked" :sections="folders" :default-expanded="['design']"
-      label="项目文件" selection-mode="multiple" draggable size="sm"
-      :move-label="announceMove" @move="moveFile" @activate="item => { openedFile = `已打开${item.label}` }"
-    />
-    <output><SMotionText :value="openedFile" /></output>
-  </div>
+  <CollectionFocusReview variant="grid" />
+  </template>
+  <template v-else-if="id === 'WP.file-tree'">
+    <div class="review-file-tree">
+      <SFileTree
+        v-model:selected="picked" :sections="folders" :default-expanded="['design']"
+        label="项目文件" selection-mode="multiple" draggable size="sm"
+        :move-label="announceMove" @move="moveFile" @activate="item => { openedFile = `已打开${item.label}` }"
+      />
+      <output><SMotionText :value="openedFile" /></output>
+    </div>
+    <CollectionFocusReview variant="tree" />
+  </template>
   <div v-else class="review-toc">
     <div class="review-toc__tools">
       <SSwitch v-model="pressMode">点击展开</SSwitch>

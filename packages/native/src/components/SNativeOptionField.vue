@@ -185,7 +185,7 @@ defineExpose({ focus, show, hide, clear })
     <SNativeDescription v-if="description" :text="description" marginTop="4" />
     <SNativeMotionText v-if="multiple && selectionText" :value="selectionText" :size="12" :color="theme.colors.accentText" marginTop="4" />
     <SNativeReveal :open="visible" :transition-key="visible ? status || Math.min(5, matches.length) : 0">
-      <GridLayout :backgroundColor="theme.colors.surface" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" padding="4" marginTop="5">
+      <GridLayout :backgroundColor="theme.colors.surface" :borderRadius="theme.geometry.radiusMd" padding="4" marginTop="5">
         <SNativeText v-if="status" :text="status" :color="failure ? theme.colors.danger : theme.colors.textMuted" margin="5" />
         <ScrollView v-else ref="scroll" :height="Math.min(5, matches.length) * 51">
           <StackLayout>
@@ -193,7 +193,7 @@ defineExpose({ focus, show, hide, clear })
               :label="item.label" :accessibilityHint="item.description" :disabled="item.disabled"
               :accessibilityState="isSelected(entries, item.id) ? AccessibilityState.Selected : undefined"
               :fill="Object.is(item.id, active) || isSelected(entries, item.id) ? theme.colors.accentSoft : theme.colors.surfaceMuted"
-              :pressFill="theme.colors.surfaceSage" height="48" :minHeight="48" marginBottom="3" @tap="choose(item)">
+              :pressFill="theme.colors.surfaceMuted" height="48" :minHeight="48" marginBottom="3" @tap="choose(item)">
               <slot name="option" :item="item" :selected="isSelected(entries, item.id)" :active="Object.is(item.id, active)">
                 <StackLayout verticalAlignment="middle">
                   <SNativeText :text="item.label" />

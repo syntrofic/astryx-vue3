@@ -1,69 +1,76 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { createResizeHandleGesture, useResizeMaximum } from './resize-handle-gesture'
+import { useResizeGrabSpace } from './resize-grab'
+import { resizeHandleState } from './resize-pane'
+import type { ResizableControl } from './use-resizable'
+import { useTranslator } from '../rac/locale'
 
 const props = withDefaults(defineProps<{
   controls: string
   label: string
-  value: number
-  min: number
-  max: number
-  edge: 'start' | 'end'
+  value?: number
+  min?: number
+  max?: number
+  edge?: 'start' | 'end'
   axis?: 'horizontal' | 'vertical'
   step?: number
   disabled?: boolean
   canToggle?: boolean
   valueText?: string
-}>(), { axis: 'horizontal', step: 8 })
-const emit = defineEmits<{ resize: [size: number, rawSize?: number]; dragging: [value: boolean]; toggle: [] }>()
+  preserveRaw?: boolean
+  resizable?: ResizableControl | ResizableControl['props']['value']
+  readDragSize?: (handle: HTMLElement) => number | undefined
+  position?: 'inline' | 'overlay'
+  hasDivider?: boolean
+  alwaysVisible?: boolean
+  pillPlacement?: 'auto' | 'start' | 'center' | 'end' | 'none'
+}>(), { edge: 'start', step: 8, canToggle: undefined, preserveRaw: undefined, hasDivider: undefined, alwaysVisible: true, pillPlacement: 'auto' })
+const emit = defineEmits<{
+  resize: [size: number, rawSize?: number]
+  dragging: [value: boolean, event?: PointerEvent, size?: number]
+  keydown: [event: KeyboardEvent]
+  toggle: []
+}>()
+const translate = useTranslator({ 'resize.collapsed': 'Collapsed' })
 const handle = ref<HTMLElement | null>(null)
-let drag: { id: number; coordinate: number; width: number; direction: number } | undefined
-const value = computed(() => Math.min(Math.max(props.value, props.min), props.max))
-function direction() {
-  const node = handle.value
-  const rtl = props.axis === 'horizontal' && node && node.ownerDocument.defaultView?.getComputedStyle(node).direction === 'rtl'
-  return (props.edge === 'start' ? 1 : -1) * (rtl ? -1 : 1)
-}
-function coordinate(event: PointerEvent) {
-  return props.axis === 'horizontal' ? event.clientX : event.clientY
-}
-function resize(next: number, byPointer = false) {
-  if (props.disabled) return
-  emit('resize', Math.round(Math.min(Math.max(next, props.min), props.max)), byPointer ? next : undefined)
-}
-function pointerDown(event: PointerEvent) {
-  if (props.disabled || event.button !== 0 || drag) return
-  const node = handle.value
-  if (!node) return
-  drag = { id: event.pointerId, coordinate: coordinate(event), width: value.value, direction: direction() }
-  node.setPointerCapture(event.pointerId)
-  emit('dragging', true)
-}
-function pointerMove(event: PointerEvent) {
-  if (drag?.id !== event.pointerId) return
-  resize(drag.width + (coordinate(event) - drag.coordinate) * drag.direction, true)
-}
-function stop(event: PointerEvent) {
-  if (drag?.id !== event.pointerId) return
-  drag = undefined
-  emit('dragging', false)
-}
+const region = computed(() => props.resizable && ('props' in props.resizable ? props.resizable.props.value : props.resizable))
+const dragSizeReader = computed(() => props.readDragSize ?? region.value?.readDragSize)
+const resizeState = computed(() => resizeHandleState(dragSizeReader.value))
+const axis = computed(() => props.axis ?? region.value?.axis ?? 'horizontal')
+const min = computed(() => props.min ?? region.value?.min ?? 0)
+const max = computed(() => props.max ?? region.value?.max ?? Infinity)
+const value = computed(() => Math.min(Math.max(props.value ?? region.value?.value ?? 0, min.value), max.value))
+const canToggle = computed(() => props.canToggle ?? region.value?.canToggle ?? false)
+const valueText = computed(() => props.valueText ?? (resizeState.value?.collapsed.value
+  ? resizeState.value.collapsedLabel.value ?? translate('resize.collapsed')
+  : undefined))
+const closed = computed(() => Boolean(resizeState.value?.collapsed.value && value.value === 0))
+const accessibleMaximum = useResizeMaximum(handle, () => ({
+  axis: axis.value, value: value.value, max: max.value,
+  min: resizeState.value?.minimum.value ?? min.value,
+  measuredExtent: resizeState.value?.measuredExtent.value,
+}))
+const gripSide = computed(() => {
+  if (props.pillPlacement !== 'auto') return props.pillPlacement
+  const towards = props.edge === 'start' ? 'start' : 'end'
+  return closed.value ? (towards === 'start' ? 'end' : 'start') : towards
+})
+useResizeGrabSpace(handle, () => ({ controls: props.controls, axis: axis.value, position: props.position, closed: closed.value }))
+const gesture = createResizeHandleGesture(() => handle.value, () => ({
+  axis: axis.value, edge: props.edge, step: props.step, value: value.value, min: min.value, max: max.value,
+  accessibleMaximum: accessibleMaximum.value, disabled: props.disabled, canToggle: canToggle.value,
+  preserveRaw: props.preserveRaw ?? region.value?.preserveRaw, readDragSize: dragSizeReader.value,
+  onResize(size, raw) { region.value?.onResize(size, raw); emit('resize', size, raw) },
+  onDragging(active, event, size) { region.value?.onDragging(active, event, size); emit('dragging', active, event, size) },
+  onToggle() { region.value?.onToggle(); emit('toggle') },
+}))
+const { dragging, pointerDown, pointerMove, stop, toggle } = gesture
+watch(() => props.disabled, disabled => { if (disabled) gesture.dispose() })
+onBeforeUnmount(gesture.dispose)
 function keyboard(event: KeyboardEvent) {
-  if (props.disabled) return
-  const step = props.step * (event.shiftKey ? 3 : 1)
-  const previous = props.axis === 'horizontal' ? 'ArrowLeft' : 'ArrowUp'
-  const next = props.axis === 'horizontal' ? 'ArrowRight' : 'ArrowDown'
-  switch (event.key) {
-    case previous: resize(value.value - step * direction()); break
-    case next: resize(value.value + step * direction()); break
-    case 'Home': resize(props.min); break
-    case 'End': resize(props.max); break
-    case 'Enter':
-      if (!props.canToggle) return
-      emit('toggle')
-      break
-    default: return
-  }
-  event.preventDefault()
+  emit('keydown', event)
+  gesture.keyboard(event)
 }
 </script>
 
@@ -71,22 +78,33 @@ function keyboard(event: KeyboardEvent) {
   <div
     ref="handle"
     class="sy-shell-resize"
+    :data-resize-axis="axis"
+    :data-resize-edge="edge"
+    :data-resize-position="position"
+    :data-resize-divider="(hasDivider ?? position === 'inline') || undefined"
+    :data-resize-grip="(!alwaysVisible && gripSide !== 'none' ? 'hover' : undefined)"
+    :data-dragging="dragging || undefined"
     role="separator"
-    :tabindex="disabled ? -1 : 0"
+    tabindex="0"
     :aria-disabled="disabled || undefined"
     :aria-orientation="axis === 'horizontal' ? 'vertical' : 'horizontal'"
     :aria-label="label"
     :aria-controls="controls"
     :aria-valuemin="min"
-    :aria-valuemax="max"
+    :aria-valuemax="accessibleMaximum"
     :aria-valuenow="value"
     :aria-valuetext="valueText"
-    @dblclick="!disabled && canToggle && emit('toggle')"
+    @dblclick="toggle"
     @pointerdown="pointerDown"
     @pointermove="pointerMove"
     @pointerup="stop"
     @pointercancel="stop"
     @lostpointercapture="stop"
     @keydown="keyboard"
-  ><slot /></div>
+  >
+    <span class="sy-shell-resize__grab" aria-hidden="true" />
+    <span v-if="gripSide !== 'none' || $slots.default" class="sy-shell-resize__grip"
+      :class="{ 'sy-shell-resize__pill': !$slots.default }" :data-side="gripSide === 'none' ? 'center' : gripSide"
+      :aria-hidden="!$slots.default || undefined"><slot /></span>
+  </div>
 </template>

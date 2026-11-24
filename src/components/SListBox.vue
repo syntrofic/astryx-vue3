@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{
   label: string
   multiple?: Multiple & boolean
   disabled?: boolean
+  highlightOnHover?: boolean
   virtual?: boolean
   direction?: 'ltr' | 'rtl'
   emptyText?: string
@@ -32,16 +33,17 @@ function update(value: unknown) {
 </script>
 
 <template>
-  <ListboxRoot :model-value="model" :multiple="Boolean(multiple)" :disabled="disabled" :dir="direction" loop @update:model-value="update">
+  <ListboxRoot :model-value="model" :multiple="Boolean(multiple)" :disabled="disabled" :dir="direction"
+    :highlight-on-hover="highlightOnHover" loop @update:model-value="update">
     <ListboxContent class="sy-listbox" :aria-label="label">
       <ListboxVirtualizer v-if="virtual && options.length" :options="virtualKeys" :estimate-size="34" :text-content="key => lookup.get(key)?.label ?? key">
         <template #default="{ option: key }">
-          <SListBoxItem :value="key" :label="lookup.get(key)?.label" :disabled="lookup.get(key)?.disabled" />
+          <SListBoxItem :value="key" :label="lookup.get(key)?.label" :description="lookup.get(key)?.description" :disabled="lookup.get(key)?.disabled" />
         </template>
       </ListboxVirtualizer>
       <template v-else>
         <SListBoxSection v-for="([heading, items], index) in groups" :key="heading ?? index" :label="heading">
-          <SListBoxItem v-for="item in items" :key="item.value" :value="item.value" :label="item.label" :disabled="item.disabled">
+          <SListBoxItem v-for="item in items" :key="item.value" :value="item.value" :label="item.label" :description="item.description" :disabled="item.disabled">
             <slot name="item" :item="item">{{ item.label }}</slot>
           </SListBoxItem>
         </SListBoxSection>

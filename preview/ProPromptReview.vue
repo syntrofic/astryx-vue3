@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { SButton, SChatMessage, SMotionText, SPromptInput, SPromptSuggestion, SSegment, SSurface, SSwitch, STextShimmer } from '../src'
+import ComposerScenariosReview from './ComposerScenariosReview.vue'
 import type { DropZoneRejection, PromptLayout, PromptPayload, PromptRunStatus, PromptSegment, PromptSuggestionInfo, PromptTokenSuggestion, QueuedPrompt } from '../src'
 
 defineProps<{ id: string }>()
@@ -99,6 +100,7 @@ onBeforeUnmount(() => clearTimeout(stream))
     </SPromptInput>
     <SChatMessage v-if="lastSent" message-role="user" :role-labels="responseRoles"
       :source="lastSent.text || `${lastSent.files.length} 个附件`" data-review-prompt-sent />
+    <ComposerScenariosReview kind="prompt" />
   </section>
 
   <section v-else-if="id === 'WP.prompt-suggestion'" class="review-chat-review review-prompt-suggestions">

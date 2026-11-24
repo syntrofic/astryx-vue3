@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<template><div style="display:grid;gap:1rem"><STreeList :items="items" label="Compact tree" density="compact"/><STreeList :items="items" label="Spacious tree" density="spacious" variant="noGuides"/></div></template><script setup lang="ts">import { STreeList } from '../../../src'; const items=[{id:'one',label:'One',children:[{id:'child',label:'Child'}]}]</script>

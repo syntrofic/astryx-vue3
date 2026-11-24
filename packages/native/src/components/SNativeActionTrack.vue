@@ -55,9 +55,9 @@ defineExpose({ focus: () => control.value?.focus() ?? false })
     <SNativePressableFeedback ref="control" :label="label" :accessibilityHint="hint" :accessibilityValue="accessibilityValue"
       :disabled="disabled" :fill="colors.background" :pressFill="colors.background" :minWidth="minWidth" :minHeight="48" :paddingInline="0"
       @native-touch="emit('touch', $event)" @tap="emit('activate')">
-      <GridLayout height="48" margin="-5 0" :clipToBounds="true" :borderRadius="theme.geometry.radiusMd" cornerShape="squircle">
+      <GridLayout height="48" margin="-5 0" :clipToBounds="true" :borderRadius="theme.geometry.radiusMd">
         <GridLayout height="48" :width="width * progress" :horizontalAlignment="inReverse ? 'right' : 'left'" :backgroundColor="colors.fill"
-          :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" />
+          :borderRadius="theme.geometry.radiusMd" />
         <ContentView :margin="thumb ? '0 42' : '0 12'" horizontalAlignment="center" verticalAlignment="middle">
           <slot name="label" :progress="progress" :color="colors.ink" :label="label">
             <SNativeMotionText :value="label" :color="colors.ink" :size="14" />
@@ -65,7 +65,7 @@ defineExpose({ focus: () => control.value?.focus() ?? false })
         </ContentView>
         <GridLayout v-if="thumb" :width="knob" :height="34" :margin="inReverse ? '0 5 0 0' : '0 0 0 5'"
           :horizontalAlignment="inReverse ? 'right' : 'left'" verticalAlignment="middle" :translateX="move"
-          :borderRadius="theme.geometry.radiusSm" cornerShape="squircle" :backgroundColor="colors.thumb">
+          :borderRadius="theme.geometry.radiusSm" :backgroundColor="colors.thumb">
           <slot name="thumb" :progress="progress" :color="colors.thumbInk" />
         </GridLayout>
       </GridLayout>

@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<template><div style="display:grid;gap:2rem"><SOutline :items="items" label="Default density" :scroll-on-click="false"/><SOutline :items="items" label="Compact density" density="compact" :scroll-on-click="false"/></div></template><script setup lang="ts">import { SOutline } from '../../../src'; const items=[{id:'intro',label:'Introduction'},{id:'details',label:'Details'},{id:'summary',label:'Summary'}]</script>

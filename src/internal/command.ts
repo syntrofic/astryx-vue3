@@ -2,6 +2,8 @@ export interface CommandItem {
   id: string
   label: string
   description?: string
+  icon?: string
+  group?: string
   keywords?: readonly string[]
   shortcut?: readonly string[]
   disabled?: boolean
@@ -12,6 +14,16 @@ export interface CommandGroup {
   id: string
   label?: string
   items: readonly CommandItem[]
+}
+
+export function groupCommandItems(items: readonly CommandItem[]): CommandGroup[] {
+  const groups = new Map<string | undefined, CommandItem[]>()
+  for (const item of items) {
+    const group = groups.get(item.group) ?? []
+    group.push(item)
+    groups.set(item.group, group)
+  }
+  return [...groups].map(([label, entries]) => ({ id: label === undefined ? 'flat' : 'section:' + label, label, items: entries }))
 }
 
 function fold(text: string) {
@@ -37,7 +49,7 @@ function scoreTerm(source: string, term: string) {
 
 export function searchCommands(groups: readonly CommandGroup[], query: string, filter?: (item: CommandItem, query: string) => boolean) {
   const terms = fold(query).split(/[\s,，]+/u).filter(Boolean)
-  if (!terms.length) return groups
+  if (!terms.length) return groups.filter(group => group.items.length)
   return groups.map(group => {
     const items = filter ? group.items.filter(item => filter(item, query)) : group.items.map(item => {
       const fields = [item.label, ...(item.keywords ?? []), item.description ?? ''].map(fold)

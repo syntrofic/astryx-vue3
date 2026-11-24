@@ -67,7 +67,7 @@ function navigate(key: NativeCollectionNavigation, item: NativeCollectionItem) {
     :horizontalAlignment="fullWidth ? 'stretch' : direction === 'rtl' ? 'right' : 'left'"
     :accessibilityLabel="label"
     :backgroundColor="detached ? 'transparent' : theme.colors.surface"
-    :borderRadius="theme.geometry.radiusMd" cornerShape="squircle" :clipToBounds="!detached">
+    :borderRadius="theme.geometry.radiusMd" :clipToBounds="!detached">
     <SNativeToggleButton v-for="(item, index) in items" :key="item.id" :ref="value => remember(item.id, value)"
       :row="vertical ? index : 0" :col="vertical ? 0 : index"
       :marginLeft="!vertical && index && direction !== 'rtl' ? gap : 0"

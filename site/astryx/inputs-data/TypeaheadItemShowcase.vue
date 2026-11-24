@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { STypeaheadItem } from '../../../src'; const items=[{label:'React',value:'react',description:'UI library'},{label:'Remix',value:'remix',description:'Web framework'},{label:'Next.js',value:'next',description:'Web framework'}]</script><template><div style="display:grid;gap:.5rem"><STypeaheadItem v-for="item in items" :key="item.value" :item="item"/><STypeaheadItem :item="{label:'Disabled result',value:'disabled'}" disabled/></div></template>

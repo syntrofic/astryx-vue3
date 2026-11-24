@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import { useLayerCollisionPadding } from '../internal/layer-context'
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui'
+import { usePortalTheme } from '../internal/portal-theme'
+import SThemePortalScope from '../internal/SThemePortalScope.vue'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { useKeyboardReveal } from '../internal/keyboard-reveal'
 import { dialogContainer } from '../internal/dialog-container'
 import { promptCaretRect, promptEditorSelection, readPromptEditor, setPromptEditorCaret, writePromptEditor } from './prompt-editor'
 import { filterPromptSuggestions, findPromptTrigger, normalizePromptSegments, promptText, replacePromptRange, samePromptSegments, type PromptSegment, type PromptTokenSuggestion, type PromptTriggerRange } from './prompt-tokens'
@@ -18,20 +22,29 @@ const props = withDefaults(defineProps<{
   suggestionsLabel?: string
   popupSide?: 'top' | 'bottom'
   popupAlign?: 'start' | 'center' | 'end'
+  filterSuggestions?: boolean
+  loading?: boolean
+  loadingText?: string
+  emptyText?: string
+  enterKeyHint?: 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'
+  resolveSuggestion?: (suggestion: PromptTokenSuggestion) => Extract<PromptSegment, { type: 'token' }> | undefined
 }>(), {
   triggers: () => ['@', '/'], suggestions: () => [], suggestionsLabel: 'Suggestions', popupSide: 'bottom', popupAlign: 'start',
+  filterSuggestions: true, loadingText: 'Loading suggestions…',
 })
 
 const model = defineModel<PromptSegment[]>({ default: () => [] })
-const emit = defineEmits<{ key: [event: KeyboardEvent]; paste: [event: ClipboardEvent]; layout: [] }>()
+const emit = defineEmits<{ key: [event: KeyboardEvent]; paste: [event: ClipboardEvent]; layout: []; search: [range?: PromptTriggerRange] }>()
 defineSlots<{ option(props: { suggestion: PromptTokenSuggestion; active: boolean }): unknown }>()
 
 const editor = useTemplateRef<HTMLDivElement>('editor')
+useKeyboardReveal(editor)
 const id = useId()
 const menuId = `sy-prompt-tokens-${id}`
 const dialog = inject(dialogContainer, null)
 const theme = ref<HTMLElement>()
 const portal = computed(() => dialog?.value ?? theme.value)
+const portalTheme = usePortalTheme(() => portal.value ?? 'body', editor)
 const ready = ref(false)
 const focused = ref(false)
 const composing = ref(false)
@@ -41,10 +54,11 @@ const active = ref<string>()
 const dismissed = ref<string>()
 const text = computed(() => promptText(model.value))
 const rangeKey = computed(() => range.value ? JSON.stringify([range.value.trigger, range.value.from]) : undefined)
-const options = computed(() => range.value ? filterPromptSuggestions(props.suggestions, range.value) : [])
+const options = computed(() => range.value
+  ? props.filterSuggestions ? filterPromptSuggestions(props.suggestions, range.value) : props.suggestions : [])
 const enabled = computed(() => options.value.filter(item => !item.disabled))
 const visible = computed(() => focused.value && !props.disabled && !props.readonly && !composing.value && Boolean(bounds.value)
-  && options.value.length > 0 && dismissed.value !== rangeKey.value)
+  && Boolean(range.value) && (options.value.length > 0 || props.loading || Boolean(props.emptyText)) && dismissed.value !== rangeKey.value)
 const optionId = (index: number) => `${menuId}-${index}`
 const activeId = computed(() => {
   const index = options.value.findIndex(item => item.id === active.value)
@@ -57,6 +71,8 @@ const anchor = computed(() => {
 const initial = text.value
 
 watch(rangeKey, next => { if (next !== dismissed.value) dismissed.value = undefined }, { flush: 'sync' })
+watch(() => range.value ? JSON.stringify([range.value.trigger, range.value.query, range.value.from, range.value.to]) : undefined,
+  () => emit('search', range.value))
 watch([enabled, rangeKey], ([items, key], previous) => {
   if (key !== previous?.[1] || !items.some(item => item.id === active.value)) active.value = items[0]?.id
 })
@@ -86,7 +102,7 @@ function input() {
 
 function apply(segments: readonly PromptSegment[], from?: number, to?: number) {
   const node = editor.value
-  if (!node || props.disabled || props.readonly || composing.value) return
+  if (!node || props.disabled || props.readonly || composing.value) return false
   const selection = promptEditorSelection(node)
   const start = from ?? selection?.start ?? text.value.length
   const end = to ?? selection?.end ?? start
@@ -94,6 +110,7 @@ function apply(segments: readonly PromptSegment[], from?: number, to?: number) {
   writePromptEditor(node, edited.parts)
   setPromptEditorCaret(node, edited.caret)
   update(edited.parts)
+  return true
 }
 
 function pick(suggestion: PromptTokenSuggestion) {
@@ -101,8 +118,11 @@ function pick(suggestion: PromptTokenSuggestion) {
   if (!match || !visible.value || suggestion.disabled) return
   const following = text.value[match.to]
   const gap = !following || !/[\s\p{Pe}\p{Po}]/u.test(following) ? ' ' : ''
+  const token = props.resolveSuggestion ? props.resolveSuggestion(suggestion) :
+    { type: 'token' as const, id: suggestion.id, label: suggestion.label, value: suggestion.value }
+  if (!token) return
   apply([
-    { type: 'token', id: suggestion.id, label: suggestion.label, value: suggestion.value },
+    token,
     { type: 'text', text: gap },
   ], match.from, match.to)
 }
@@ -132,6 +152,7 @@ function keydown(event: KeyboardEvent) {
       pick(option)
       return
     }
+    if (props.loading || props.emptyText) { event.preventDefault(); return }
   }
   emit('key', event)
   if (event.key === 'Enter' && !event.defaultPrevented && !props.readonly && !props.disabled) {
@@ -189,7 +210,8 @@ onBeforeUnmount(() => {
   node?.ownerDocument.removeEventListener('selectionchange', scheduleSelection)
   node?.ownerDocument.defaultView?.removeEventListener('scroll', scheduleSelection, true)
 })
-defineExpose({ editor, focus: () => editor.value?.focus() })
+defineExpose({ editor, focus: () => editor.value?.focus(), insertSegments: apply })
+const collisionPadding = useLayerCollisionPadding(9)
 </script>
 
 <template>
@@ -201,25 +223,30 @@ defineExpose({ editor, focus: () => editor.value?.focus() })
         :aria-controls="visible ? menuId : undefined" :aria-activedescendant="activeId" aria-autocomplete="list"
         :aria-readonly="readonly || undefined" :aria-disabled="disabled || undefined"
         :aria-invalid="invalid || undefined" :aria-describedby="describedBy"
+        :enterkeyhint="enterKeyHint"
         :data-placeholder="placeholder" :data-empty="(!text && !composing) || undefined" spellcheck="false"
         @input="input" @focus="focused = true; scheduleSelection()" @blur="blur" @keydown="keydown" @keyup="scheduleSelection"
         @paste="paste" @drop="drop" @scroll.passive="scheduleSelection"
         @compositionstart="composing = true" @compositionend="composing = false; input()"><span v-if="!ready && initial">{{ initial }}</span></div>
     </PopoverAnchor>
     <PopoverPortal :to="portal">
-      <PopoverContent as-child :side="popupSide" :align="popupAlign" :side-offset="6" :collision-padding="9"
-        update-position-strategy="always" @open-auto-focus.prevent @close-auto-focus.prevent
-        @escape-key-down.prevent="dismissed = rangeKey">
-        <div :id="menuId" class="sy-prompt-input__suggestions" role="listbox" :aria-label="suggestionsLabel" :aria-labelledby="undefined">
-          <div v-for="(option, index) in options" :id="optionId(index)" :key="option.id" role="option"
-            :aria-selected="option.id === active" :aria-disabled="option.disabled || undefined"
-            @pointerdown.prevent @pointermove="!option.disabled && (active = option.id)" @click="pick(option)">
-            <slot name="option" :suggestion="option" :active="option.id === active">
-              <span>{{ option.label }}</span><small v-if="option.description">{{ option.description }}</small>
-            </slot>
+      <SThemePortalScope :theme="portalTheme">
+        <PopoverContent as-child :side="popupSide" :align="popupAlign" :side-offset="6" :collision-padding="collisionPadding"
+          update-position-strategy="always" @open-auto-focus.prevent @close-auto-focus.prevent
+          @escape-key-down.prevent="dismissed = rangeKey">
+          <div :id="menuId" class="sy-prompt-input__suggestions"
+            role="listbox" :aria-label="suggestionsLabel" :aria-labelledby="undefined" :aria-busy="loading || undefined">
+            <div v-if="loading || !options.length" class="sy-prompt-input__suggestion-status" role="status">{{ loading ? loadingText : emptyText }}</div>
+            <div v-for="(option, index) in options" :id="optionId(index)" :key="option.id" role="option"
+              :aria-selected="option.id === active" :aria-disabled="option.disabled || undefined"
+              @pointerdown.prevent @pointermove="!option.disabled && (active = option.id)" @click="pick(option)">
+              <slot name="option" :suggestion="option" :active="option.id === active">
+                <span>{{ option.label }}</span><small v-if="option.description">{{ option.description }}</small>
+              </slot>
+            </div>
           </div>
-        </div>
-      </PopoverContent>
+        </PopoverContent>
+      </SThemePortalScope>
     </PopoverPortal>
   </PopoverRoot>
 </template>

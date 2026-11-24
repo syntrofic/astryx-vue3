@@ -1,0 +1,46 @@
+{
+  "description": "上海联觉律动科技有限公司关注人工智能在科研与服务器运维中的应用。了解 ai4science 科研工作区、智能体服务器运维和内网穿透管理的产品规划，以及团队的研究与工程记录。",
+  "categories": [
+    {"slug":"products","title":"产品方向","description":"我们规划了三条产品线，分别关注科研项目、服务器运维和内部服务的接入。"},
+    {"slug":"research","title":"研究与工程","description":"我们如何组织长期任务、验证模型表现，以及设计这些工具的界面。"},
+    {"slug":"resources","title":"开源与资源","description":"从 Syntrofic UI 的设计规范、页面模板和接入文档开始，把界面放进自己的项目。"},
+    {"slug":"news","title":"公司动态","description":"联觉律动的产品、设计和工程更新。"}
+  ],
+  "tags": [
+    {"slug":"science","title":"科研工作流"},
+    {"slug":"infrastructure","title":"基础设施"},
+    {"slug":"collaboration","title":"人机协作"},
+    {"slug":"interfaces","title":"界面设计"}
+  ],
+  "posts": [
+    {"slug":"ai4science","category":"products","title":"ai4science 科研工作区","excerpt":"围绕文献阅读、论文润色、科研绘图和基金申请，规划一组可独立使用的科研工具。"},
+    {"slug":"operations","category":"products","title":"智能体服务器运维","excerpt":"探索让智能体参与日常巡检和故障排查，并为下一位维护者留下可复查的记录。"},
+    {"slug":"connectivity","category":"products","title":"内网穿透管理","excerpt":"为实验室、办公室和个人机器上的服务规划统一入口，让维护者掌握服务的连接状态。"},
+    {"slug":"research-memory","category":"research","title":"科研项目里，哪些记录值得留下？","excerpt":"从一次论文返修出发，讨论原始资料、研究决定和待办事项如何一起交接。"},
+    {"slug":"research-models","category":"research","title":"怎样验证小模型能做好一项具体工作","excerpt":"从文献归类和稿件修改入手，讨论任务边界、证据与复核标准。"},
+    {"slug":"design-system","category":"research","title":"Syntrofic UI 设计系统","excerpt":"了解联觉律动的 Web 与 Native 组件、主题和设计规范。"},
+    {"slug":"research-figures","category":"research","title":"把一张科研图连回原始数据","excerpt":"论文返修时，能沿一张图找回数据版本、处理步骤和图注里的判断，比单独保存成图更有用。"},
+    {"slug":"operations-handover","category":"research","title":"一次服务器交班，要留下哪些证据？","excerpt":"从一张值班记录谈起，区分监控现象、待验证的推测，以及需要维护者决定的操作。"},
+    {"slug":"service-inventory","category":"research","title":"内部服务换了入口，谁需要知道？","excerpt":"让负责人、访问者和接手维护的人从同一份记录里，找到各自需要的信息。"},
+    {"slug":"lab-workspace","category":"research","priority":108,"title":"从一次组会，到一份基金申请书","excerpt":"在 ai4science 的工作区设想中，学生按课题记录进展，导师沿时间线复核材料，同一张图表也能找回最初的出处。"},
+    {"slug":"native-operations","category":"research","priority":102,"title":"运维智能体为什么需要自己的任务记录","excerpt":"一次巡检可能由一个智能体完成。排查跨过多台机器时，目标、证据和授权范围需要由平台持续保存。"},
+    {"slug":"design-handbook","category":"resources","title":"界面与动效规范","excerpt":"查看白色画布、语义颜色、焦点和局部动效在同一套界面里的用法。"},
+    {"slug":"interface-templates","category":"resources","title":"页面模板与交互示例","excerpt":"从仪表盘、资料表和表单等可运行示例，找到与手头任务接近的页面结构。"},
+    {"slug":"ui-integration","category":"resources","title":"Web 与 Native 接入","excerpt":"为浏览器和原生界面选择入口，核对主题、字体，以及两端各自的交互方式。"},
+    {"slug":"ui-standard-design","category":"news","title":"Syntrofic UI 的标准设计示例","date":"2026-11-21T12:00:00+08:00","excerpt":"组件库的更新记录整理了白色画布、交互动效、图表和页面模板的使用示例。"},
+    {"slug":"ui-theme-tooling","category":"news","title":"用项目清单管理主题与图标","date":"2026-11-21T12:00:00+08:00","excerpt":"Syntrofic UI 的工具说明介绍了主题导出、语义图标映射和集成包的分发检查。"}
+  ],
+  "pages": [
+    {"slug":"about","title":"关于联觉律动"},
+    {"slug":"vision","title":"从一次交接，到全智能组织","excerpt":"如果每个岗位都有智能体，交给下一位成员的应该是什么？我们的长期设想从这个问题开始。"},
+    {"slug":"approach","title":"我们怎样做产品","excerpt":"先把一件具体工作做通，再整理可复用的工具、授权边界和验收方法。"}
+  ],
+  "postTags": {
+    "ai4science":["science","collaboration"], "operations":["infrastructure","collaboration"], "connectivity":["infrastructure"],
+    "research-memory":["science","collaboration"], "research-models":["science"], "design-system":["interfaces"],
+    "research-figures":["science"], "operations-handover":["infrastructure","collaboration"], "service-inventory":["infrastructure"],
+    "lab-workspace":["science","collaboration"], "native-operations":["infrastructure","collaboration"],
+    "design-handbook":["interfaces"], "interface-templates":["interfaces"], "ui-integration":["interfaces"],
+    "ui-standard-design":["interfaces"], "ui-theme-tooling":["interfaces"]
+  }
+}

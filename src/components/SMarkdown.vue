@@ -8,7 +8,7 @@ const props = withDefaults(defineProps<MarkdownDisplayOptions & {
 }>(), { copyCode: true, scrollLabel: 'Code', tableLabel: 'Table' })
 defineSlots<{ footer(props: { streaming: boolean }): unknown }>()
 const blocks = computed<Array<{ tokens: ReturnType<typeof markdownBlocks>[number]; signature: string }>>(previous => (
-  markdownBlocks(props.source).map((tokens, index) => {
+  markdownBlocks(props.source, props, !props.streaming).map((tokens, index) => {
     const signature = props.streaming ? JSON.stringify(tokens) : ''
     const stable = previous?.[index]
     return signature && stable?.signature === signature ? stable : { tokens, signature }
@@ -18,6 +18,8 @@ const options = computed<MarkdownDisplayOptions>(() => ({
   externalLinks: props.externalLinks, copyCode: props.copyCode,
   copyLabel: props.copyLabel, copiedLabel: props.copiedLabel, failureLabel: props.failureLabel,
   scrollLabel: props.scrollLabel, tableLabel: props.tableLabel,
+  headingLevelStart: props.headingLevelStart, sources: props.sources, citationStyle: props.citationStyle,
+  citationNumberLabel: props.citationNumberLabel,
 }))
 const Block = defineComponent({
   props: {
@@ -29,7 +31,7 @@ const Block = defineComponent({
 </script>
 
 <template>
-  <article class="sy-markdown sy-prose" :aria-busy="streaming || undefined">
+  <article class="sy-markdown sy-prose" :data-density="density" :aria-busy="streaming || undefined">
     <Block v-for="(block, index) in blocks" :key="index" :tokens="block.tokens" :options="options" />
     <slot name="footer" :streaming="Boolean(streaming)" />
   </article>

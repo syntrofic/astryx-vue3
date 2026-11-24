@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { noteOutsidePress } from '../internal/backdrop-press'
+import { useLayerCollisionPadding } from '../internal/layer-context'
 import { PopoverAnchor, PopoverArrow, PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { dialogContainer } from '../internal/dialog-container'
 import { activatePreview, isPreviewWarm, previewCorridor, releasePreview } from '../internal/hover-preview'
+import { usePortalTheme } from '../internal/portal-theme'
+import SThemePortalScope from '../internal/SThemePortalScope.vue'
 
 const props = withDefaults(defineProps<{
   label: string
@@ -33,13 +37,12 @@ const body = ref<HTMLElement | null>(null)
 const themeRoot = ref<HTMLElement>()
 const dialog = inject(dialogContainer, null)
 const portal = computed(() => props.portalTarget ?? dialog?.value ?? themeRoot.value)
-const variant = ref<string>()
+const portalTheme = usePortalTheme(() => portal.value ?? 'body', anchor)
 const shortcut = ref(false)
 const id = `sy-hover-${useId()}`
 const identity = Symbol('hover-preview')
 const focusable = 'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]'
 let owner: Document | undefined
-let themeObserver: MutationObserver | undefined
 let showTimer: ReturnType<typeof setTimeout> | undefined
 let closeTimer: ReturnType<typeof setTimeout> | undefined
 let holdTimer: ReturnType<typeof setTimeout> | undefined
@@ -236,18 +239,13 @@ function keyInPanel(event: KeyboardEvent) {
 
 function outside(event: CustomEvent<{ originalEvent: Event }>) {
   if (inside(event.detail.originalEvent.target)) event.preventDefault()
+  if (props.interactive || openedBy === 'touch' || openedBy === 'programmatic') noteOutsidePress(event, anchor.value)
 }
 
 onMounted(() => {
   owner = anchor.value?.ownerDocument
   const theme = anchor.value?.closest<HTMLElement>('[data-sy-theme]')
   themeRoot.value = theme ?? owner?.body
-  if (theme && owner?.defaultView) {
-    const updateTheme = () => { variant.value = theme.getAttribute('data-sy-theme') ?? undefined }
-    updateTheme()
-    themeObserver = new owner.defaultView.MutationObserver(updateTheme)
-    themeObserver.observe(theme, { attributes: true, attributeFilter: ['data-sy-theme'] })
-  }
   if (owner && open.value && props.sharedWarmup) activatePreview(owner, identity, () => change(false))
 })
 watch(open, shown => {
@@ -264,9 +262,9 @@ watch(() => props.disabled, disabled => {
 onBeforeUnmount(() => {
   clearTimers()
   cancelHold()
-  themeObserver?.disconnect()
   if (owner) releasePreview(owner, identity)
 })
+const collisionPadding = useLayerCollisionPadding(10)
 </script>
 
 <template>
@@ -287,27 +285,28 @@ onBeforeUnmount(() => {
         </span>
       </PopoverAnchor>
       <PopoverPortal :to="portal">
-        <PopoverContent
-          as-child
-          :side="side" :align="align" :side-offset="offset" :collision-padding="10"
-          @open-auto-focus="autofocus" @close-auto-focus.prevent
-          @pointer-down-outside="outside" @focus-outside="outside"
-          @escape-key-down="escape"
-        >
-          <div
-            :id="id" class="sy-hover-card__panel" :data-warm="shortcut || undefined"
-            :data-sy-theme="portal === themeRoot ? undefined : variant"
-            :aria-label="interactive ? label : undefined" :aria-labelledby="undefined"
-            :role="interactive ? 'dialog' : 'tooltip'" tabindex="-1"
-            @keydown="keyInPanel" @pointerenter="clearTimers"
-            @pointerleave="(event: PointerEvent) => leave(event, panel() ?? null, anchor)" @focusout="focusLeft"
+        <SThemePortalScope :theme="portalTheme" persistent>
+          <PopoverContent
+            as-child
+            :side="side" :align="align" :side-offset="offset" :collision-padding="collisionPadding"
+            @open-auto-focus="autofocus" @close-auto-focus.prevent
+            @pointer-down-outside="outside" @focus-outside="outside"
+            @escape-key-down="escape"
           >
-            <PopoverArrow v-if="arrow" class="sy-hover-card__arrow" />
-            <div ref="body" class="sy-hover-card__content">
-              <slot :open="open" :close="() => { change(false); restore() }" />
+            <div
+              :id="id" class="sy-hover-card__panel" :data-warm="shortcut || undefined"
+              :aria-label="interactive ? label : undefined" :aria-labelledby="undefined"
+              :role="interactive ? 'dialog' : 'tooltip'" tabindex="-1"
+              @keydown="keyInPanel" @pointerenter="clearTimers"
+              @pointerleave="(event: PointerEvent) => leave(event, panel() ?? null, anchor)" @focusout="focusLeft"
+            >
+              <PopoverArrow v-if="arrow" class="sy-hover-card__arrow" />
+              <div ref="body" class="sy-hover-card__content">
+                <slot :open="open" :close="() => { change(false); restore() }" />
+              </div>
             </div>
-          </div>
-        </PopoverContent>
+          </PopoverContent>
+        </SThemePortalScope>
       </PopoverPortal>
     </PopoverRoot>
   </span>

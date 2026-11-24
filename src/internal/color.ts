@@ -75,6 +75,24 @@ export function readColor(value?: ColorValue | null): Color | undefined {
   return undefined
 }
 
+export function relativeLight({ r, g, b }: { r: number; g: number; b: number }) {
+  const channel = (value: number) => value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4
+  return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b)
+}
+
+export function colorContrast(foreground: ColorValue, background: ColorValue): number | undefined {
+  const front = readColor(foreground)
+  const back = readColor(background)
+  if (!front || !back || back.alpha !== 1) return
+  const ink = colorInSpace(front, 'rgb')
+  const surface = colorInSpace(back, 'rgb')
+  if (ink.space !== 'rgb' || surface.space !== 'rgb') return
+  const blend = (channel: 'r' | 'g' | 'b') => ink[channel] * ink.alpha + surface[channel] * (1 - ink.alpha)
+  const a = relativeLight({ r: blend('r'), g: blend('g'), b: blend('b') })
+  const b = relativeLight(surface)
+  return (Math.max(a, b) + .05) / (Math.min(a, b) + .05)
+}
+
 export function formatColor(value: Color, format: ColorFormat = 'hex') {
   const color = format === 'hsl' || format === 'hsb' ? colorInSpace(value, format) : value
   const output = colorToString(color, format)

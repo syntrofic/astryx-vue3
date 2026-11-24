@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useReducedMotion } from '../internal/reduced-motion'
 import { computed, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from 'vue'
 import { holoLimit, neutralHoloMotion, stepHolo, type HoloMotion, type HoloSpring } from '../internal/holo-motion'
 
@@ -32,7 +33,7 @@ const props = withDefaults(defineProps<{
 
 const root = ref<HTMLElement | null>(null)
 const mounted = ref(false)
-const reduced = ref(false)
+const reduced = useReducedMotion(root)
 const engaged = ref(false)
 const settling = ref(false)
 const enabled = computed(() => mounted.value && props.interactive && !props.disabled && !reduced.value)
@@ -51,7 +52,6 @@ const style = computed<CSSProperties>(() => ({
 }))
 
 let view: Window | null | undefined
-let media: MediaQueryList | undefined
 let frame = 0
 let lastTime = 0
 let pointer: number | undefined
@@ -136,8 +136,6 @@ function leave(event: PointerEvent) {
   if (event.pointerType === 'mouse' && pointer === undefined) settle()
 }
 
-function syncPreference() { reduced.value = media?.matches ?? false }
-
 watch([enabled, reduced], ([next, prefersReduced]) => {
   if (next) return
   if (pointer !== undefined && root.value?.hasPointerCapture(pointer)) root.value.releasePointerCapture(pointer)
@@ -158,13 +156,9 @@ watch([enabled, reduced], ([next, prefersReduced]) => {
 })
 onMounted(() => {
   view = root.value?.ownerDocument.defaultView
-  media = view?.matchMedia('(prefers-reduced-motion: reduce)')
-  media?.addEventListener('change', syncPreference)
-  syncPreference()
   mounted.value = true
 })
 onBeforeUnmount(() => {
-  media?.removeEventListener('change', syncPreference)
   if (frame) view?.cancelAnimationFrame(frame)
 })
 defineExpose({ focusAt, settle })

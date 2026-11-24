@@ -1,5 +1,21 @@
 import { expect, test } from '@playwright/test'
 
+test('localization merges regional catalogs and switches calendars independently of the locale', async ({ page }) => {
+  await page.goto('/?component=W.export.rac')
+  const demo = page.getByRole('region', { name: '多语言目录示例' })
+  const command = demo.getByRole('searchbox', { name: 'Trouver une commande' })
+  await expect(command).toHaveAttribute('placeholder', 'Filtrer les commandes')
+  await expect(demo.locator('[data-catalog-sample]')).toHaveAttribute('dir', 'ltr')
+  const calendar = demo.getByRole('group', { name: '项目日期' })
+  await expect(calendar).toHaveAttribute('data-calendar', 'gregory')
+  await demo.getByRole('checkbox', { name: '切换至波斯语' }).check()
+  await expect(demo.getByRole('searchbox', { name: 'Find commands' })).toHaveAttribute('placeholder', 'Filter commands')
+  await expect(demo.locator('[data-catalog-sample]')).toHaveAttribute('dir', 'rtl')
+  await expect(calendar).toHaveAttribute('data-calendar', 'gregory')
+  await demo.getByRole('checkbox', { name: '使用波斯日历' }).check()
+  await expect(calendar).toHaveAttribute('data-calendar', 'persian')
+})
+
 test('validates modern color formats, edits channels and submits a stable color value', async ({ page }) => {
   await page.goto('/?component=W.color-field')
   const field = page.getByRole('textbox', { name: '颜色代码' })

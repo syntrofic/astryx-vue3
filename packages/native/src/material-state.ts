@@ -1,10 +1,10 @@
 import type { NativePalette } from './theme'
 
 export type NativeGlassEffect = 'regular' | 'clear' | 'blur'
-export type NativeBackgroundTone = 'base' | 'muted' | 'sage' | 'blue' | 'canvas' | 'plain'
+export type NativeBackgroundTone = 'base' | 'subtle' | 'muted' | 'sage' | 'blue' | 'canvas' | 'plain'
 
 export function surfaceColor(colors: NativePalette, tone: NativeBackgroundTone) {
-  const named = { base: 'surface', muted: 'surfaceMuted', sage: 'surfaceSage', blue: 'surfaceBlue', canvas: 'canvas' } as const
+  const named = { base: 'surface', subtle: 'surfaceSubtle', muted: 'surfaceMuted', sage: 'surfaceSage', blue: 'surfaceBlue', canvas: 'canvas' } as const
   return tone === 'plain' ? 'transparent' : colors[named[tone]]
 }
 

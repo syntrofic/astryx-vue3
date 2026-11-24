@@ -12,6 +12,7 @@ test('application layout keeps desktop preferences while the mobile drawers come
   const details = example.getByRole('button', { name: '详情', exact: true })
   const sidebar = example.getByRole('navigation', { name: '工作区链接' })
   const main = example.getByRole('main', { name: '工作区内容' })
+  await expect(example.locator('.sy-app-layout__pane--aside')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await expect(sidebar.getByRole('link', { name: '概览', exact: true })).toHaveAttribute('aria-current', 'page')
   const handle = example.getByRole('separator', { name: '调整侧栏宽度' })
   await expect(handle).toHaveAttribute('aria-valuenow', '145')
@@ -61,11 +62,37 @@ test('application layout keeps desktop preferences while the mobile drawers come
   await expect(handle).toHaveAttribute('aria-valuenow', '183')
 })
 
+test('selecting a route keeps the application sidebar and its visible rows in place', async ({ page }) => {
+  await page.setViewportSize({ width: 1160, height: 760 })
+  await page.goto('/?component=WP.app-layout')
+  const shell = page.getByRole('region', { name: '组件示例' })
+  const pane = shell.locator('.sy-app-layout__pane--sidebar')
+  const projects = pane.getByRole('link', { name: '项目', exact: true })
+  await expect(pane).toHaveCSS('scrollbar-gutter', 'stable')
+  await pane.evaluate(node => {
+    node.style.maxBlockSize = '110px'
+    node.scrollTop = 28
+  })
+  const position = () => projects.evaluate(node => {
+    const sidebar = node.closest<HTMLElement>('.sy-app-layout__pane--sidebar')!
+    const row = node.getBoundingClientRect()
+    const pane = sidebar.getBoundingClientRect()
+    return { scroll: sidebar.scrollTop, pane: pane.top, left: row.left, top: row.top, width: row.width, height: row.height }
+  })
+  const before = await position()
+  expect(before.scroll).toBeGreaterThan(0)
+  await projects.click()
+  await expect(projects).toHaveAttribute('aria-current', 'page')
+  await expect(shell.getByRole('main', { name: '工作区内容' }).getByRole('heading', { name: '项目' })).toBeVisible()
+  expect(await position()).toEqual(before)
+})
+
 test('top navigation keeps a stable mobile trigger and shares current selection', async ({ page }) => {
   await page.setViewportSize({ width: 1060, height: 720 })
   await page.goto('/?component=WP.navbar')
   const nav = page.getByRole('navigation', { name: '项目顶部导航' })
   const trigger = nav.getByRole('button', { name: '菜单' })
+  await expect(nav).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await expect(nav.getByRole('button', { name: '概览' })).toHaveAttribute('aria-current', 'page')
   await nav.getByRole('button', { name: '项目', exact: true }).click()
   await expect(nav.getByRole('button', { name: '项目', exact: true })).toHaveAttribute('aria-current', 'page')
@@ -88,6 +115,35 @@ test('top navigation keeps a stable mobile trigger and shares current selection'
   await expect(trigger).toBeFocused()
   await page.setViewportSize({ width: 1060, height: 720 })
   await expect(nav.getByRole('button', { name: '文件', exact: true })).toHaveAttribute('aria-current', 'page')
+})
+
+test('shell descendants can open, close and disable mobile navigation with the drawer id', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 })
+  await page.goto('/?component=WP.app-layout')
+  const shell = page.getByRole('region', { name: '组件示例' })
+  const custom = page.locator('button[data-auto-toggle]').filter({ hasText: '打开应用导航' })
+  const choice = shell.getByLabel('移动导航触发器')
+  const dialog = page.getByRole('dialog', { name: '工作区导航' })
+  await choice.selectOption('manual')
+  await expect(custom).toHaveAttribute('data-auto-toggle', 'false')
+  await expect(shell.getByRole('button', { name: '导航', exact: true })).toHaveCount(0)
+  await custom.press('Enter')
+  await expect(dialog).toBeVisible()
+  await expect(custom).toHaveAttribute('aria-expanded', 'true')
+  expect(await custom.getAttribute('aria-controls')).toBe(await dialog.getAttribute('id'))
+  await dialog.getByRole('button', { name: '返回应用内容' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(custom).toBeFocused()
+  await choice.selectOption('auto')
+  const automatic = shell.getByRole('button', { name: 'Toggle navigation', exact: true })
+  await expect(automatic).toBeVisible()
+  await automatic.click()
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await choice.selectOption('disabled')
+  await expect(custom).toBeDisabled()
+  await expect(automatic).toHaveCount(0)
 })
 
 test('sidebar groups, nested links, page switches and rail retain accessible selection', async ({ page }) => {

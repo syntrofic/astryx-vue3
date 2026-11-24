@@ -1,0 +1,20 @@
+<article xmlns:th="https://www.thymeleaf.org" th:fragment="story(entry, isPost)" class="article-page">
+  <header class="article-head">
+    <div class="article-meta" th:if="${isPost}">
+      <a th:each="category : ${entry.categories}" th:href="@{${category.status.permalink}}" th:text="${category.spec.displayName}"></a>
+      <time th:if="${entry.spec.publishTime != null}" th:datetime="${entry.spec.publishTime}" th:text="${#temporals.format(entry.spec.publishTime,'yyyy.MM.dd')}"></time>
+    </div>
+    <h1 th:text="${entry.spec.title}"></h1>
+    <p class="standfirst" th:if="${not #strings.isEmpty(entry.spec.excerpt?.raw)}" th:text="${entry.spec.excerpt.raw}"></p>
+  </header>
+  <figure class="article-photo photo" th:if="${not #strings.isEmpty(entry.spec.cover)}">
+    <img th:src="${entry.spec.cover}" alt="" decoding="async">
+  </figure>
+  <div class="reading-layout" th:if="${entry.content != null}">
+    <nav class="contents" aria-label="本文目录" hidden><p>本文目录</p><ol></ol></nav>
+    <div class="prose" th:utext="${entry.content.content}"></div>
+  </div>
+  <nav th:if="${isPost and not #lists.isEmpty(entry.tags)}" class="tags" aria-label="文章标签">
+    <a th:each="tag : ${entry.tags}" th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}"></a>
+  </nav>
+</article>

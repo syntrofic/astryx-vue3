@@ -44,9 +44,9 @@ defineExpose({
     :paddingRight="theme.geometry.space1"
     :backgroundColor="variant === 'outline' ? theme.colors.surface : theme.colors.control"
     :borderColor="border"
-    :borderRadius="22"
-    :borderWidth="1"
-    :opacity="disabled ? 0.55 : 1"
+    :borderRadius="theme.geometry.radiusSm"
+    :borderWidth="focused && !focusGroup ? 2 : 1"
+    :opacity="disabled ? 0.5 : 1"
   >
     <StackLayout v-if="$slots.prefix" :col="direction === 'rtl' ? 2 : 0" orientation="horizontal" verticalAlignment="middle">
       <slot name="prefix" :focused="focused" :disabled="disabled" />

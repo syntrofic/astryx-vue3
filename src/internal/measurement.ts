@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 
 export type MeasureTone = 'accent' | 'success' | 'warning' | 'danger' | 'neutral'
+export const progressFillDuration = 1000
 
 export interface MeasurementProps {
   value?: number | null
@@ -9,6 +10,7 @@ export interface MeasurementProps {
   label?: string
   locale?: string
   formatOptions?: Intl.NumberFormatOptions
+  formatValue?: (value: number, max: number, min: number) => string
   showValue?: boolean
   size?: 'sm' | 'md' | 'lg'
   tone?: MeasureTone
@@ -37,6 +39,7 @@ export function useMeasurement(props: MeasurementProps, allowIndeterminate: bool
   )))
   const display = computed(() => {
     if (value.value === undefined) return ''
+    if (props.formatValue) return props.formatValue(value.value, bounds.value.upper, bounds.value.lower)
     return formatter.value.format(percentage && !props.formatOptions ? fraction.value : value.value)
   })
   const bars = computed(() => ({
@@ -50,5 +53,5 @@ export function useMeasurement(props: MeasurementProps, allowIndeterminate: bool
     'aria-valuetext': display.value || undefined,
   }))
 
-  return { value, display, bars, aria }
+  return { value, fraction, display, bars, aria }
 }

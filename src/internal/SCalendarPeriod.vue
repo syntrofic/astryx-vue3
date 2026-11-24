@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import SIcon from '../components/SIcon.vue'
 import { computed, nextTick, onMounted, ref, shallowRef, toRef, useId, useTemplateRef, watch } from 'vue'
 import {
   DateFormatter, getLocalTimeZone, isSameDay,
   isToday, startOfWeek, toCalendar, toCalendarDate, today, type DayOfWeek,
 } from '@internationalized/date'
-import { useDirection, useLocale, type DateRange, type DateValue } from 'reka-ui'
+import { useDirection, type DateRange, type DateValue } from 'reka-ui'
 import SCalendarYearPicker from '../components/SCalendarYearPicker.vue'
 import SFocusGroup from '../components/SFocusGroup.vue'
 import SMotionText from '../components/SMotionText.vue'
-import { calendarForLocale, type CalendarOptions, type CalendarPresentation, type RangeDateMatcher, type RangeOptions } from './date-controls'
+import { calendarForLocale, useCalendarLocale, type CalendarOptions, type CalendarPresentation, type RangeDateMatcher, type RangeOptions } from './date-controls'
 
 const props = withDefaults(defineProps<Omit<CalendarOptions, 'isDateUnavailable'> & CalendarPresentation & RangeOptions & {
   unit: 'days' | 'weeks'
@@ -23,7 +24,7 @@ const placeholder = defineModel<DateValue>('placeholder')
 const emit = defineEmits<{ 'start-change': [date: DateValue | undefined]; 'valid-change': [range: DateRange] }>()
 defineSlots<{ indicator?: (props: { date: DateValue; selected?: boolean }) => unknown }>()
 
-const locale = useLocale(toRef(props, 'locale'))
+const locale = useCalendarLocale(props)
 const direction = useDirection(toRef(props, 'dir'))
 const weekdays: DayOfWeek[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
 const firstWeekday = computed(() => props.weekStartsOn === undefined ? undefined : weekdays[props.weekStartsOn])
@@ -337,12 +338,14 @@ function jumpToYear(year: DateValue | DateValue[] | undefined) {
 <template>
   <div
     class="sy-calendar sy-calendar--period"
+    :data-calendar="displayCalendar.identifier"
     role="group"
     :aria-label="label"
     :aria-labelledby="label ? undefined : headingId"
     :aria-invalid="invalid || undefined"
     :data-invalid="invalid || undefined"
     :data-range="range || undefined"
+    :data-sy-calendar-selection="range ? 'range' : multiple ? 'multiple' : 'single'"
     :data-view="unit === 'weeks' ? 'week' : 'day'"
     :data-single-day="unit === 'days' && count === 1 || undefined"
     :dir="direction"
@@ -356,7 +359,7 @@ function jumpToYear(year: DateValue | DateValue[] | undefined) {
         :tabindex="canPage(-1) ? undefined : -1"
         :inert="yearOpen"
         @click="page(-1)"
-      >‹</button>
+      ><SIcon name="chevron-left" /></button>
       <div class="sy-calendar__title">
         <button
           v-if="yearPicker"
@@ -379,7 +382,7 @@ function jumpToYear(year: DateValue | DateValue[] | undefined) {
         :tabindex="canPage(1) ? undefined : -1"
         :inert="yearOpen"
         @click="page(1)"
-      >›</button>
+      ><SIcon name="chevron-right" /></button>
     </div>
     <div class="sy-calendar__stack">
       <SFocusGroup :inert="yearOpen">

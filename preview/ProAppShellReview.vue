@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { SAppLayout, SButton, SMotionText, SNavbar, SSidebar, type NavigationItem, type SidebarGroup, type SidebarPage } from '../src'
+import { SAppLayout, SButton, SMobileNavToggle, SMotionText, SNavbar, SSelect, SSidebar, type NavigationItem, type SidebarGroup, type SidebarPage } from '../src'
+import MobileShellActions from './MobileShellActions.vue'
+import TopNavScenariosReview from './TopNavScenariosReview.vue'
+import ShellScenariosReview from './ShellScenariosReview.vue'
+import SideNavScenariosReview from './SideNavScenariosReview.vue'
 
 defineProps<{ id: string }>()
 
@@ -8,6 +12,17 @@ const route = ref('/workspace/overview')
 const top = ref('overview')
 const page = ref('workspace')
 const active = ref('overview')
+const shellExample = ref('workbench')
+const shellExamples = [
+  { value: 'workbench', label: '项目工作台' },
+  { value: 'content', label: '仅正文' },
+  { value: 'top', label: '仅顶部导航' },
+  { value: 'side', label: '仅侧栏导航' },
+  { value: 'paired', label: '顶部与侧栏导航' },
+  { value: 'notice', label: '带公告栏的工作台' },
+]
+const mobileBehavior = ref<'auto' | 'manual' | 'disabled' | 'managed'>('managed')
+const mobileNav = computed(() => mobileBehavior.value === 'disabled' ? false as const : { hasToggle: mobileBehavior.value !== 'manual' })
 const items: NavigationItem[] = [
   { id: 'overview', label: '概览', shortLabel: '概', href: '/workspace/overview' },
   { id: 'projects', label: '项目', shortLabel: '项', href: '/workspace/projects' },
@@ -64,21 +79,27 @@ function switchPage() {
 
 <template>
   <div v-if="id === 'WP.app-layout'" class="review-app-shell">
+    <SSelect v-model="shellExample" label="应用布局示例" :options="shellExamples" class="review-app-shell__choice" />
+    <Transition name="shell-preview" mode="out-in">
     <SAppLayout
+      v-if="shellExample === 'workbench'"
       :breakpoint="610" :sidebar-size="145" :sidebar-min="128" :sidebar-max="248" :aside-size="132" :aside-min="118"
       variant="inset" resize-sidebar :navigate="navigate" sidebar-title="工作区导航" aside-title="项目详情"
       sidebar-resize-label="调整侧栏宽度" dismiss-label="关闭" main-label="工作区内容"
+      :mobile-nav="mobileNav"
     >
-      <template #navbar="{ sidebarOpen, asideOpen, sidebarId, asideId, toggleSidebar, toggleAside }">
+      <template #navbar="{ compact, sidebarOpen, asideOpen, sidebarId, asideId, toggleSidebar, toggleAside }">
         <SNavbar brand="工作台" label="顶部导航" menu-label="菜单" :items="items" :current-path="route">
-          <template #end>
-            <SButton size="sm" variant="secondary" :aria-expanded="sidebarOpen" :aria-controls="sidebarId" @click="toggleSidebar">导航</SButton>
+          <template v-if="mobileBehavior !== 'auto'" #end>
+            <SButton v-if="!compact" size="sm" variant="secondary" :aria-expanded="sidebarOpen" :aria-controls="sidebarId" @click="toggleSidebar">导航</SButton>
+            <SMobileNavToggle v-if="mobileBehavior !== 'manual'" label="导航" />
             <SButton size="sm" variant="secondary" :aria-expanded="asideOpen" :aria-controls="asideId" @click="toggleAside">详情</SButton>
           </template>
         </SNavbar>
       </template>
       <template #sidebar>
         <SSidebar :groups="groups" :current-path="route" label="工作区链接" expand-label="展开" />
+        <MobileShellActions variant="close" />
       </template>
       <section class="review-app-shell__main">
         <h3><SMotionText :value="selectedTitle" /></h3>
@@ -89,6 +110,17 @@ function switchPage() {
         <ul class="review-app-shell__records">
           <li v-for="[name, detail] in rows" :key="name"><span>{{ name }}</span><small>{{ detail }}</small></li>
         </ul>
+        <div class="review__row">
+          <label>移动导航触发器
+            <select v-model="mobileBehavior">
+              <option value="managed">指定位置</option>
+              <option value="manual">自定义</option>
+              <option value="auto">自动</option>
+              <option value="disabled">关闭</option>
+            </select>
+          </label>
+          <MobileShellActions variant="trigger" />
+        </div>
       </section>
       <template #aside>
         <div class="review-app-shell__details">
@@ -97,6 +129,8 @@ function switchPage() {
         </div>
       </template>
     </SAppLayout>
+    <ShellScenariosReview v-else :key="shellExample" :layout="shellExample ?? 'content'" />
+    </Transition>
   </div>
   <div v-else-if="id === 'WP.navbar'" class="review-app-shell review-app-shell--nav">
     <SNavbar
@@ -111,8 +145,10 @@ function switchPage() {
         <li v-for="[name, detail] in records[top]" :key="name"><span>{{ name }}</span><small>{{ detail }}</small></li>
       </ul>
     </section>
+    <TopNavScenariosReview />
   </div>
-  <div v-else class="review-app-shell review-app-shell--sidebar">
+  <template v-else>
+  <div class="review-app-shell review-app-shell--sidebar">
     <SSidebar
       v-model="active" v-model:page="page" :pages="pages" :breakpoint="420" label="项目侧栏" toggle-label="导航"
       expand-label="展开" dismiss-label="关闭" show-toggle
@@ -124,4 +160,17 @@ function switchPage() {
     </SSidebar>
     <div class="review-app-shell__sidebar-body"><SMotionText :value="names[active] ?? '概览'" announce /></div>
   </div>
+  <SideNavScenariosReview />
+  </template>
 </template>
+
+<style scoped>
+.review-app-shell__choice { margin-block-end: var(--sy-space-3); }
+.shell-preview-enter-active, .shell-preview-leave-active {
+  transition: opacity var(--sy-motion-replace) var(--sy-ease-settle), translate var(--sy-motion-replace) var(--sy-ease-settle);
+}
+.shell-preview-enter-from, .shell-preview-leave-to { opacity: 0; translate: 0 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .shell-preview-enter-from, .shell-preview-leave-to { translate: none; }
+}
+</style>

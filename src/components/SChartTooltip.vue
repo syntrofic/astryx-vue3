@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import SMotionText from './SMotionText.vue'
+import SChartSwatch from './SChartSwatch.vue'
 import type { ChartFormatter, ChartIndicator, ChartTooltipItem } from '../charts/types'
 import { textValue } from '../charts/values'
 
@@ -33,8 +34,7 @@ const rows = computed(() => props.items.map(item => ({ item, text: textValue(ite
       <div v-for="{ item, text } in rows" :key="item.key" class="sy-chart-tooltip__row">
         <slot name="item" :item="item" :text="text">
           <dt>
-            <span v-if="(item.indicator ?? indicator) !== 'none'" class="sy-chart__indicator"
-              :data-indicator="item.indicator ?? indicator" :style="{ '--sy-chart-ink': item.color }" aria-hidden="true" />
+            <SChartSwatch :variant="item.indicator ?? indicator" :color="item.color" />
             <span>{{ item.label }}</span>
           </dt>
           <dd><SMotionText :value="text" motion="roll" /></dd>

@@ -17,6 +17,7 @@ const data: ChartDatum[] = [
   { label: '周四', values: { received: 45, complete: 28, band: [34, 52] } },
   { label: '周五', values: { received: 41, complete: 36, band: [32, 48] } },
 ]
+const continuous = data.map((row, index) => ({ ...row, x: [0, 2, 3, 7, 9][index] }))
 const slices = [
   { id: 'visual', label: '图稿', value: 46 }, { id: 'text', label: '文本', value: 28 }, { id: 'licenses', label: '授权', value: 14 },
 ]
@@ -50,7 +51,8 @@ const common = { height: 174, locale: 'zh-CN', dataLabel: '查看数据', emptyT
         :orientation="horizontal ? 'horizontal' : 'vertical'" />
       <SNativeButton label="切换方向" size="sm" variant="secondary" @tap="horizontal = !horizontal" />
     </StackLayout>
-    <SNativeComposedChart v-else-if="id === 'NP.composed-chart'" v-bind="common" label="交付与归档对照" :data="data"
+    <SNativeComposedChart v-else-if="id === 'NP.composed-chart'" v-bind="common" label="交付与归档对照" :data="continuous"
+      :x-domain="[0, 10]" :x-format="value => value + ' 日'" :references="[{ x: 3, endX: 5, label: '复核期间' }]"
       :series="[{ ...series[0], mark: 'bar' }, { ...series[1], mark: 'line', axis: 'right', connectNulls: true }]" />
     <SNativeLineChart v-else-if="id === 'NP.line-chart'" v-bind="common" label="本周处理趋势" :data="data" :series="series" />
     <StackLayout v-else-if="id === 'NP.live-chart'">

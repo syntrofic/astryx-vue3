@@ -71,3 +71,35 @@ test('reflects pointer and keyboard presses, ignores disabled actions, and reduc
   await expect(sample.locator('.review__result .sy-visually-hidden')).toHaveText('已完成校验')
   await expect(progress).toHaveAttribute('data-complete', 'true')
 })
+
+test('shared press feedback distinguishes a scroll from a deliberate touch', async ({ page }) => {
+  await page.goto('/?component=WP.pressable-feedback')
+  const sample = page.getByRole('region', { name: '滚动区域按压反馈' })
+  const button = sample.getByRole('button', { name: '查看交付记录' })
+  const press = (type: string, x = 20) => button.dispatchEvent(type, {
+    pointerId: 14, pointerType: 'touch', isPrimary: true, bubbles: true, button: 0, clientX: x, clientY: 36,
+  })
+  await expect(button).toHaveAttribute('data-sy-pressable', '')
+  await press('pointerdown')
+  await expect(button).not.toHaveAttribute('data-sy-press')
+  await press('pointermove', 55)
+  await expect(button).toHaveAttribute('data-sy-press', 'cancelled')
+  await press('pointerup', 55)
+  await expect(button).not.toHaveAttribute('data-sy-press')
+
+  await press('pointerdown')
+  await expect(button).toHaveAttribute('data-sy-press', 'held')
+  await press('pointerup')
+  await expect(button).not.toHaveAttribute('data-sy-press')
+  const quickTap = await button.evaluate(node => {
+    const event = (type: string) => new PointerEvent(type, {
+      pointerId: 15, pointerType: 'touch', isPrimary: true, bubbles: true, button: 0,
+    })
+    node.dispatchEvent(event('pointerdown'))
+    const before = node.getAttribute('data-sy-press')
+    node.dispatchEvent(event('pointerup'))
+    return [before, node.getAttribute('data-sy-press')]
+  })
+  expect(quickTap).toEqual([null, 'held'])
+  await expect(button).not.toHaveAttribute('data-sy-press')
+})

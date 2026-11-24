@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SBaseTypeahead } from '../../../src'; const query=ref(''); const options=[{label:'React',value:'react'},{label:'Remix',value:'remix'},{label:'Next.js',value:'next'}]</script><template><SBaseTypeahead v-model="query" label="Search frameworks" :options="options" :search="async q=>options.filter(x=>x.label.toLowerCase().includes(q.toLowerCase()))" /></template>

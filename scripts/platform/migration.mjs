@@ -35,3 +35,40 @@ export function updateLegacyImports(source) {
     return 'import { ' + names.join(', ') + ' } from ' + quote + name + quote
   })
 }
+
+const formatPlugins = ['typescript', 'jsx', 'decorators-legacy', 'importAttributes']
+
+export async function upgradeLegacyImports(source, filename) {
+  if (!source.includes('@syntrofic/ui')) return source
+  const { babelParse, parse } = await import('vue/compiler-sfc')
+  let blocks = [{ content: source, start: 0, lang: filename.split('.').at(-1) }]
+  if (filename.endsWith('.vue')) {
+    const { descriptor, errors } = parse(source, { filename })
+    if (errors.length) throw new Error(String(errors[0]))
+    blocks = [descriptor.script, descriptor.scriptSetup].filter(Boolean).map(block => ({
+      content: block.content, start: block.loc.start.offset, lang: block.lang,
+    }))
+  }
+  const changes = []
+  for (const { content, start, lang } of blocks) {
+    if (!content.includes('@syntrofic/ui')) continue
+    const plugins = formatPlugins.filter(plugin => plugin !== 'jsx' || lang !== 'ts')
+    const { program } = babelParse(content, { sourceType: 'unambiguous', plugins, allowUndeclaredExports: true })
+    for (const node of program.body) {
+      if (node.type !== 'ImportDeclaration' || node.source.value !== '@syntrofic/ui') continue
+      for (const specifier of node.specifiers) {
+        if (specifier.type !== 'ImportSpecifier' || specifier.imported.type !== 'Identifier') continue
+        const original = specifier.imported.name
+        const target = legacy.get(original)
+        if (!target) continue
+        const aliases = specifier.local.start !== specifier.imported.start
+        changes.push({ start: start + specifier.imported.start, end: start + specifier.imported.end,
+          text: aliases || original === target ? target : target + ' as ' + original })
+      }
+    }
+  }
+  for (const change of changes.sort((a, b) => b.start - a.start)) {
+    source = source.slice(0, change.start) + change.text + source.slice(change.end)
+  }
+  return source
+}

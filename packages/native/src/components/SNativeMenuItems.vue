@@ -4,9 +4,10 @@ import { computed, nextTick } from 'nativescript-vue'
 import type { NativeCollectionNavigation } from '../collection-keys'
 import { isSelected, type NativeCollectionKey, type NativeSelectionMode } from '../collection-state'
 import { useNativeUI } from '../context'
+import { nativeIconGlyphs } from '../icon-glyphs'
 import { adjacentMenuItem, type NativeMenuItem, type NativeMenuSection } from '../menu-state'
 import SNativeDescription from './SNativeDescription.vue'
-import SNativeMotionText from './SNativeMotionText.vue'
+import SNativeMotionGlyph from './SNativeMotionGlyph.vue'
 import SNativePressableFeedback from './SNativePressableFeedback.vue'
 import SNativeSeparator from './SNativeSeparator.vue'
 import SNativeText from './SNativeText.vue'
@@ -26,6 +27,13 @@ const rtl = computed(() => direction.value === 'rtl')
 const controls = new Map<NativeCollectionKey, InstanceType<typeof SNativePressableFeedback>>()
 const entries = computed(() => props.groups.flatMap(group => group.disabled ? [] : group.items))
 const presentation = computed(() => props.indicator !== 'none' || entries.value.some(item => Boolean(item.children?.length)))
+
+function indicatorGlyph(item: NativeMenuItem, group: NativeMenuSection) {
+  if (item.children?.length) return nativeIconGlyphs[rtl.value ? 'chevron-left' : 'chevron-right']
+  if (item.action || (group.selectionMode ?? props.selectionMode) === 'none' || !isSelected(props.selected, item.id)) return ''
+  if (props.indicator === 'none') return ''
+  return nativeIconGlyphs[props.indicator]
+}
 
 function record(id: NativeCollectionKey, instance: unknown) {
   if (instance) controls.set(id, instance as InstanceType<typeof SNativePressableFeedback>)
@@ -61,8 +69,8 @@ defineExpose({ focus })
 <template>
   <StackLayout>
     <StackLayout v-for="(group, groupIndex) in groups" :key="group.id">
-      <SNativeSeparator v-if="groupIndex" marginTop="4" marginBottom="4" />
-      <SNativeDescription v-if="group.label" :text="group.label" padding="5 8" />
+      <SNativeSeparator v-if="groupIndex" :marginTop="theme.geometry.space1" :marginBottom="theme.geometry.space1" />
+      <SNativeDescription v-if="group.label" :text="group.label" :padding="`${theme.geometry.space1} ${theme.geometry.space2}`" />
       <SNativePressableFeedback
         v-for="item in group.items"
         :key="item.id"
@@ -81,21 +89,23 @@ defineExpose({ focus })
           <StackLayout :col="rtl ? presentation ? 2 : 1 : 0" verticalAlignment="middle">
             <slot :item="item" :selected="isSelected(selected, item.id)">
               <SNativeText :text="item.label" :tone="item.tone ?? 'default'" />
-              <SNativeDescription v-if="item.description" :text="item.description" marginTop="2" />
+              <SNativeDescription v-if="item.description" :text="item.description" :marginTop="theme.geometry.space1 / 2" />
             </slot>
           </StackLayout>
-          <SNativeDescription v-if="item.meta" :col="rtl && !presentation ? 0 : 1" :text="item.meta" margin="0 6" verticalAlignment="middle" />
+          <SNativeDescription v-if="item.meta" :col="rtl && !presentation ? 0 : 1" :text="item.meta" :margin="`0 ${theme.geometry.space1}`" verticalAlignment="middle" />
           <GridLayout
             v-if="presentation"
             :col="rtl ? 0 : 2"
             :accessibilityHidden="true"
             verticalAlignment="middle"
           >
-            <SNativeMotionText
-              :value="item.children?.length ? rtl ? '‹' : '›' : !item.action && (group.selectionMode ?? selectionMode) !== 'none' && isSelected(selected, item.id) ? indicator === 'dot' ? '•' : indicator === 'check' ? '✓' : '' : ''"
+            <SNativeMotionGlyph
+              :text="indicatorGlyph(item, group)"
               :color="theme.colors.accentText"
-              :reserve="1"
+              :cellWidth="20"
               :size="15"
+              :numeric="false"
+              vector
               horizontalAlignment="center"
             />
           </GridLayout>

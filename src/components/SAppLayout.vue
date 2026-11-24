@@ -1,21 +1,24 @@
 <script setup lang="ts">
 import { computed, provide, ref, useId, useSlots, watch, type CSSProperties } from 'vue'
 import SDrawer from './SDrawer.vue'
+import SMobileNavToggle from './SMobileNavToggle.vue'
 import SShellResizeHandle from '../internal/SShellResizeHandle.vue'
+import { layoutPadding, type LayoutSize } from '../internal/layout-spacing'
 import { routerContext, type RouterConfig } from '../internal/router'
 import {
   appLayoutContext, parseShellBoolean, parseShellWidth, useShellCompact, useShellPreference, useShellRouter,
-  useShellMeasurement, useShellShortcut,
+  useShellMeasurement, useShellShortcut, type AppShellMobileOptions,
 } from '../internal/shell-layout'
 
 const props = withDefaults(defineProps<{
   breakpoint?: number
   sidebarMode?: 'rail' | 'offcanvas' | 'none'
   sidebarSide?: 'start' | 'end'
-  variant?: 'default' | 'inset' | 'floating'
+  variant?: 'wash' | 'surface' | 'section' | 'elevated' | 'default' | 'inset' | 'floating'
   defaultSidebarOpen?: boolean
   defaultAsideOpen?: boolean
   asideMobile?: 'drawer' | 'hide'
+  mobileNav?: AppShellMobileOptions | false
   sidebarSize?: number
   asideSize?: number
   railSize?: number
@@ -26,6 +29,7 @@ const props = withDefaults(defineProps<{
   resizeSidebar?: boolean
   resizeAside?: boolean
   scrollMode?: 'page' | 'content'
+  contentPadding?: LayoutSize
   stickyNavbar?: boolean
   height?: string
   stickyOffset?: string
@@ -40,22 +44,24 @@ const props = withDefaults(defineProps<{
   navigate?: RouterConfig['navigate']
   useHref?: RouterConfig['useHref']
 }>(), {
-  breakpoint: 760,
+  breakpoint: 768,
   sidebarMode: 'rail',
   sidebarSide: 'start',
-  variant: 'default',
+  variant: 'elevated',
   defaultSidebarOpen: true,
   defaultAsideOpen: true,
   asideMobile: 'drawer',
-  sidebarSize: 224,
+  mobileNav: undefined,
+  sidebarSize: 260,
   asideSize: 214,
-  railSize: 52,
+  railSize: 48,
   sidebarMin: 160,
   sidebarMax: 360,
   asideMin: 160,
   asideMax: 340,
   stickyNavbar: true,
-  scrollMode: 'page',
+  scrollMode: 'content',
+  height: '100dvh',
   stickyOffset: '0px',
   toggleShortcut: 'mod+b',
   sidebarTitle: 'Workspace navigation',
@@ -84,11 +90,15 @@ const id = useId()
 const compact = useShellCompact(root, () => props.breakpoint)
 const hasSidebar = computed(() => !!slots.sidebar || (compact.value && !!slots.mobileSidebar))
 const hasAside = computed(() => !!slots.aside || (compact.value && !!slots.mobileAside))
+const isMobileNavEnabled = computed(() => props.mobileNav !== false && !slots.mobileNav && Boolean(slots.sidebar || slots.mobileSidebar))
+const hasAutoToggle = computed(() => isMobileNavEnabled.value && props.mobileNav !== false && props.mobileNav?.hasToggle !== false)
+const isMobileNavOpen = computed(() => compact.value && isMobileNavEnabled.value && mobileSidebar.value)
+const mobileNavId = computed(() => isMobileNavEnabled.value ? `${id}-sidebar-drawer` : undefined)
 const desktopSidebar = useShellPreference(root, () => storage('sidebar'), sidebarModel, () => props.defaultSidebarOpen, parseShellBoolean)
 const desktopAside = useShellPreference(root, () => storage('aside'), asideModel, () => props.defaultAsideOpen, parseShellBoolean)
 const storedSidebarWidth = useShellPreference(root, () => storage('sidebar-width'), sidebarWidth, () => props.sidebarSize, parseShellWidth)
 const storedAsideWidth = useShellPreference(root, () => storage('aside-width'), asideWidth, () => props.asideSize, parseShellWidth)
-const sidebarOpen = computed(() => hasSidebar.value && (compact.value ? mobileSidebar.value :
+const sidebarOpen = computed(() => hasSidebar.value && (compact.value ? isMobileNavOpen.value :
   props.sidebarMode === 'none' || desktopSidebar.value))
 const asideOpen = computed(() => hasAside.value && (compact.value ? props.asideMobile === 'drawer' && mobileAside.value : desktopAside.value))
 const sidebarCollapsed = computed(() => !compact.value && hasSidebar.value && props.sidebarMode === 'rail' && !sidebarOpen.value)
@@ -104,8 +114,8 @@ const styles = computed<CSSProperties>(() => ({
   '--sy-shell-sticky-offset': props.stickyOffset,
   '--sy-shell-sidebar-size': `${sidebarPixels.value}px`,
   '--sy-shell-aside-size': `${asidePixels.value}px`,
-  '--sy-shell-sidebar-track': `${sidebarOpen.value ? sidebarPixels.value : sidebarCollapsed.value ? props.railSize : 0}px`,
-  '--sy-shell-aside-track': `${asideOpen.value ? asidePixels.value : 0}px`,
+  '--sy-shell-sidebar-track': `${!compact.value && sidebarOpen.value ? sidebarPixels.value : sidebarCollapsed.value ? props.railSize : 0}px`,
+  '--sy-shell-aside-track': `${!compact.value && asideOpen.value ? asidePixels.value : 0}px`,
 }))
 const router = useShellRouter(() => props.navigate ? { navigate: props.navigate, useHref: props.useHref } : undefined)
 provide(routerContext, {
@@ -114,7 +124,10 @@ provide(routerContext, {
   useHref: href => router.value?.useHref?.(href) ?? href,
 })
 const scrollTarget = computed(() => props.scrollMode === 'content' ? main.value : null)
-provide(appLayoutContext, { compact, sidebarOpen, sidebarCollapsed, asideOpen, scrollTarget, sidebarId, asideId, toggleSidebar, toggleAside })
+const mainInsets = computed(() => props.contentPadding === undefined ? undefined : layoutPadding({ padding: props.contentPadding }))
+provide(appLayoutContext, { compact, sidebarAvailable: hasSidebar, sidebarOpen, sidebarCollapsed, asideOpen, scrollTarget, sidebarId, asideId, toggleSidebar, toggleAside,
+  mobile: { isMobile: compact, isMobileNavEnabled, isMobileNavOpen, mobileNavId, hasAutoToggle, openMobileNav, closeMobileNav, toggleMobileNav },
+})
 
 function storage(part: string) {
   return props.storageKey && `${props.storageKey}:${part}`
@@ -126,15 +139,23 @@ function updateDrawerSide() {
   drawerSide.value = (props.sidebarSide === 'start') === (direction !== 'rtl') ? 'left' : 'right'
 }
 
+function openMobileNav() {
+  if (!compact.value || !isMobileNavEnabled.value) return
+  updateDrawerSide()
+  mobileAside.value = false
+  mobileSidebar.value = true
+}
+
+function closeMobileNav() { mobileSidebar.value = false }
+
+function toggleMobileNav() {
+  if (isMobileNavOpen.value) closeMobileNav()
+  else openMobileNav()
+}
+
 function toggleSidebar() {
-  if (!hasSidebar.value) return
-  if (compact.value) {
-    updateDrawerSide()
-    if (!mobileSidebar.value) mobileAside.value = false
-    mobileSidebar.value = !mobileSidebar.value
-  } else if (props.sidebarMode !== 'none') {
-    desktopSidebar.value = !desktopSidebar.value
-  }
+  if (compact.value) toggleMobileNav()
+  else if (hasSidebar.value && props.sidebarMode !== 'none') desktopSidebar.value = !desktopSidebar.value
 }
 
 function toggleAside() {
@@ -165,6 +186,7 @@ watch(asideOpen, (open, wasOpen) => {
   if (!open) dragging.value = false
 }, { flush: 'sync' })
 watch([root, compact, () => props.sidebarSide], updateDrawerSide, { flush: 'post' })
+watch(isMobileNavEnabled, enabled => { if (!enabled) closeMobileNav() })
 watch(compact, narrow => {
   if (!narrow) {
     mobileSidebar.value = false
@@ -202,6 +224,7 @@ useShellShortcut(root, () => props.toggleShortcut, toggleSidebar)
         :toggle-aside="toggleAside"
       />
     </div>
+    <div v-if="$slots.banner" class="sy-app-layout__banner"><slot name="banner" /></div>
     <div class="sy-app-layout__body">
       <div v-if="!compact && $slots.sidebar" class="sy-app-layout__track sy-app-layout__track--sidebar">
         <aside
@@ -216,6 +239,8 @@ useShellShortcut(root, () => props.toggleShortcut, toggleSidebar)
         </aside>
         <SShellResizeHandle
           v-if="resizeSidebar && sidebarOpen && sidebarId"
+          position="overlay"
+          :always-visible="false"
           :controls="sidebarId"
           :label="sidebarResizeLabel"
           :edge="sidebarSide"
@@ -226,7 +251,8 @@ useShellShortcut(root, () => props.toggleShortcut, toggleSidebar)
           @dragging="dragging = $event"
         />
       </div>
-      <main ref="main" class="sy-app-layout__main" :aria-label="mainLabel" tabindex="-1">
+      <main ref="main" class="sy-app-layout__main" :aria-label="mainLabel" :style="mainInsets" tabindex="-1">
+        <SMobileNavToggle v-if="compact && hasAutoToggle && !$slots.navbar" :label="sidebarTitle" />
         <slot :compact="compact" :toggle-sidebar="toggleSidebar" :toggle-aside="toggleAside" />
         <slot name="footer" />
       </main>
@@ -236,6 +262,8 @@ useShellShortcut(root, () => props.toggleShortcut, toggleSidebar)
         </aside>
         <SShellResizeHandle
           v-if="resizeAside && asideOpen && asideId"
+          position="overlay"
+          :always-visible="false"
           :controls="asideId"
           :label="asideResizeLabel"
           :edge="sidebarSide === 'start' ? 'end' : 'start'"
@@ -247,14 +275,15 @@ useShellShortcut(root, () => props.toggleShortcut, toggleSidebar)
         />
       </div>
     </div>
+    <slot v-if="compact" name="mobileNav" />
     <SDrawer
-      v-if="hasSidebar" :open="compact && mobileSidebar" :side="drawerSide" size="sm"
-      :title="sidebarTitle" :dismiss-label="dismissLabel" :draggable="false" class="sy-app-layout__drawer"
+      v-if="isMobileNavEnabled" :open="isMobileNavOpen" :side="drawerSide" size="sm"
+      :content-id="mobileNavId" :title="sidebarTitle" :dismiss-label="dismissLabel" :draggable="false" class="sy-app-layout__drawer"
       @update:open="mobileSidebar = $event"
     >
-      <div :id="`${id}-sidebar-drawer`">
-        <slot name="mobileSidebar" :collapsed="false" :compact="true" :close="() => { mobileSidebar = false }">
-          <slot name="sidebar" :collapsed="false" :compact="true" :close="() => { mobileSidebar = false }" />
+      <div>
+        <slot name="mobileSidebar" :collapsed="false" :compact="true" :close="closeMobileNav">
+          <slot name="sidebar" :collapsed="false" :compact="true" :close="closeMobileNav" />
         </slot>
       </div>
     </SDrawer>

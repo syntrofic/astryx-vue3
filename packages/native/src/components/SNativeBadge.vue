@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<{
   announce?: boolean
   animated?: boolean
 }>(), {
-  max: 99, visible: true, tone: 'accent', variant: 'soft', size: 'sm',
+  max: 99, visible: true, tone: 'neutral', variant: 'soft', size: 'sm',
   placement: 'top-end', inset: 2, animated: true,
 })
 defineSlots<{
@@ -51,7 +51,7 @@ function margins(distance: number) {
 }
 const anchorMargin = computed(() => margins(Number.isFinite(props.inset) ? props.inset : 0))
 const badgeMargin = computed(() => margins(Number.isFinite(props.inset) ? -props.inset : 0))
-const fontSize = computed(() => ({ sm: 11, md: 13, lg: 15 })[props.size])
+const fontSize = computed(() => ({ sm: 12, md: 14, lg: 16 })[props.size])
 const dotSize = computed(() => ({ sm: 7, md: 9, lg: 11 })[props.size])
 const dotColor = computed(() => props.tone === 'neutral' ? theme.value.colors.textMuted : theme.value.colors[props.tone])
 const visibility = useActionMeter(computed(() => Number(shown.value)), computed(() => !props.animated))

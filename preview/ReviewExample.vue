@@ -1,18 +1,40 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, ref } from 'vue'
+import { computed, defineAsyncComponent, h, ref } from 'vue'
 import {
-  SAlert, SAvatar, SBadge, SButton, SButtonGroup, SCard, SCheckbox, SCheckboxGroup, SChip, SCloseButton,
-  SDescription, SDialog, SErrorMessage, SFieldset, SFocusGroup, SForm, SInput, SInputGroup, SLabel,
-  SMotionText, SRadio, SRadioGroup, SSelect, SSeparator, SSkeleton, SSpinner, SSurface, SSwitch,
-  SSwitchGroup, STable, STabs, STextArea, STextField, STooltip,
+  SAlert, SBadge, SButton, SButtonGroup, SCard, SCheckbox, SCheckboxGroup, SChip, SCloseButton,
+  SDescription, SDialog, SDisclosure, SErrorMessage, SFieldset, SFocusGroup, SForm, SIcon, SInput, SInputGroup, SInputGroupText, SLabel,
+  SMotionText, SRadio, SRadioGroup, SSelect, SSeparator, SSkeleton, SSurface, SSwitch,
+  SSwitchGroup, STabBar, STabBarMoreList, STable, STabs, STextArea, STextField, STooltip, useImperativeAlertDialog, useImperativeDialog,
 } from '../src'
-import type { TableColumn, TableKey } from '../src'
+import type { TabBarItem, TableColumn, TableKey } from '../src'
+import TooltipReview from './TooltipReview.vue'
+import TabScenariosReview from './TabScenariosReview.vue'
+import ContentScenariosReview from './ContentScenariosReview.vue'
 import CollectionsReview from './CollectionsReview.vue'
-import { proChatActionExamples, proPromptExamples } from './review-catalog'
+import ComboboxToolsReview from './ComboboxToolsReview.vue'
+import ChoiceReview from './ChoiceReview.vue'
+import EditableFieldReview from './EditableFieldReview.vue'
+import FieldHooksReview from './FieldHooksReview.vue'
+import OverlayHooksReview from './OverlayHooksReview.vue'
+import FieldScenariosReview from './FieldScenariosReview.vue'
+import OverlayPresentationReview from './OverlayPresentationReview.vue'
+import DialogPlacementReview from './DialogPlacementReview.vue'
+import deliveryArea from './assets/delivery-area.png'
+import { proChatActionExamples, proPromptExamples, standardExamples } from './review-catalog'
 import { colorExamples, dateInputExamples, overlayFeedbackExamples, proActivityExamples, proAppShellExamples, proCardsBoardExamples, proChartExamples, proChatExamples, proCollectionsExamples, proComposedExamples, proContentExamples, proDataDisplayExamples, proFeedbackExamples, proFormControlsExamples, proItemKpiExamples, proNavigationExamples, proSettingsExamples } from './review-catalog'
 
 defineProps<{ id: string }>()
 
+const StandardReview = defineAsyncComponent(() => import('./StandardReview.vue'))
+const AnnotationScenariosReview = defineAsyncComponent(() => import('./AnnotationScenariosReview.vue'))
+const SelectorScenariosReview = defineAsyncComponent(() => import('./SelectorScenariosReview.vue'))
+const SelectorHooksReview = defineAsyncComponent(() => import('./SelectorHooksReview.vue'))
+const IdentityMediaReview = defineAsyncComponent(() => import('./IdentityMediaReview.vue'))
+const SurfaceReview = defineAsyncComponent(() => import('./SurfaceReview.vue'))
+const LoadingScenariosReview = defineAsyncComponent(() => import('./LoadingScenariosReview.vue'))
+const TableExpansionReview = defineAsyncComponent(() => import('./TableExpansionReview.vue'))
+const TableLoadingReview = defineAsyncComponent(() => import('./TableLoadingReview.vue'))
+const TableScenariosReview = defineAsyncComponent(() => import('./TableScenariosReview.vue'))
 const DateInputsReview = defineAsyncComponent(() => import('./DateInputsReview.vue'))
 const OverlayFeedbackReview = defineAsyncComponent(() => import('./OverlayFeedbackReview.vue'))
 const ColorReview = defineAsyncComponent(() => import('./ColorReview.vue'))
@@ -35,25 +57,37 @@ const ProChatReview = defineAsyncComponent(() => import('./ProChatReview.vue'))
 const ProChatActionsReview = defineAsyncComponent(() => import('./ProChatActionsReview.vue'))
 const ProPromptReview = defineAsyncComponent(() => import('./ProPromptReview.vue'))
 const name = ref('品牌资源库')
+const price = ref('')
+const website = ref('release')
 const note = ref('')
 const textError = computed(() => name.value.trim() ? undefined : '请输入项目名称。')
-const checked = ref(false)
-const enabled = ref(true)
 const topics = ref<readonly string[]>(['design'])
 const visibility = ref('team')
 const notices = ref<readonly string[]>(['email'])
 const open = ref(false)
-const working = ref(false)
+const heroOpen = ref(false)
+const heroFullscreen = ref(false)
+const notesDialog = useImperativeDialog()
+const verifyDialog = useImperativeAlertDialog()
+let previewRequests = 0
+const buttonStyles = [{ variant: 'primary', label: '发布' }, { variant: 'secondary', label: '预览草稿' },
+  { variant: 'ghost', label: '查看详情' }, { variant: 'danger', label: '移除草稿' }] as const
+const buttonSizes = [{ size: 'sm', label: '小尺寸' }, { size: 'md', label: '中尺寸' }, { size: 'lg', label: '大尺寸' }] as const
+const buttonStates = [{ value: 'ready', label: '默认' }, { value: 'disabled', label: '不可用' }, { value: 'loading', label: '加载中' }]
+const buttonState = ref('ready')
+const iconActions = [{ icon: 'copy', label: '复制当前选区', result: '已复制当前选区' },
+  { icon: 'link', label: '查看共享链接', result: '已查看共享链接' }, { icon: 'wrench', label: '打开编辑工具', result: '已打开编辑工具' }]
 const showing = ref(true)
 const result = ref('')
 const tab = ref('overview')
+const mobileTab = ref('today')
 const kind = ref('design')
 const categories = ref<string[]>(['design'])
 const selection = ref<readonly TableKey[]>([])
 const virtualTable = ref(false)
+const tablePageSize = ref(2)
 const nameEdit = ref('设计文件 1')
 const date = ref('2026-11-20')
-let pending: ReturnType<typeof setTimeout> | undefined
 
 const options = [
   { value: 'design', label: '设计', group: '项目分类' },
@@ -64,13 +98,19 @@ const options = [
 const tabs = [
   { value: 'overview', label: '概况' }, { value: 'files', label: '文件' }, { value: 'activity', label: '动态', disabled: true },
 ]
+const mobileTabs: TabBarItem[] = [
+  { value: 'today', label: '今日', icon: 'menu' }, { value: 'assets', label: '素材', icon: 'file' },
+  { value: 'review', label: '评审', icon: 'check', badge: 3, badgeLabel: '3 项待评审' }, { value: 'delivery', label: '交付', icon: 'link', disabled: true },
+  { value: 'history', label: '历史记录', icon: 'info' }, { value: 'drafts', label: '草稿箱', icon: 'file', disabled: true },
+]
+const activeMobileTab = computed(() => mobileTabs.find(item => item.value === mobileTab.value))
 const files = [
   { id: 1, name: '品牌规范', editor: '林舟', size: 1.3 },
   { id: 2, name: '组件规范', editor: '周昱', size: 2.6 },
   { id: 3, name: '产品说明', editor: '许然', size: 0.8 },
 ]
 const columns: TableColumn<(typeof files)[number]>[] = [
-  { key: 'name', label: '文件名', rowHeader: true, value: row => row.name },
+  { key: 'name', label: '文件名', rowHeader: true, value: row => row.name, sortable: true },
   { key: 'editor', label: '负责人', value: row => row.editor },
   { key: 'size', label: '大小（MB）', value: row => row.size, sortable: true, align: 'end' },
 ]
@@ -81,13 +121,35 @@ const longList = Array.from({ length: 2_000 }, (_, index) => ({
   size: (index % 80 + 1) / 10,
 }))
 
-function save() {
-  if (working.value) return
-  working.value = true
-  pending = setTimeout(() => {
-    working.value = false
-    result.value = '已保存'
-  }, 700)
+function pause(signal: AbortSignal) {
+  return new Promise<void>(resolve => {
+    const timer = setTimeout(resolve, 700)
+    signal.addEventListener('abort', () => { clearTimeout(timer); resolve() }, { once: true })
+  })
+}
+
+async function save(_event: MouseEvent, signal: AbortSignal) {
+  result.value = '正在保存修改'
+  await pause(signal)
+  if (!signal.aborted) result.value = '已保存'
+}
+
+async function refreshPreview(_event: MouseEvent, signal: AbortSignal) {
+  const request = ++previewRequests
+  result.value = `正在生成第 ${request} 次预览`
+  await pause(signal)
+  if (!signal.aborted) result.value = `第 ${request} 次预览已就绪`
+}
+
+async function syncFiles(_event: MouseEvent, signal: AbortSignal) {
+  await pause(signal)
+  if (!signal.aborted) result.value = '已同步选中的文件'
+}
+
+function chooseButton({ variant, label }: (typeof buttonStyles)[number]) {
+  if (variant === 'danger') {
+    verifyDialog.show({ title: '移除这份草稿？', cancelLabel: '保留草稿', confirmLabel: '移除', onConfirm: () => result.value = '草稿已移除' })
+  } else result.value = '已选择' + label
 }
 
 function submit(_: SubmitEvent, data: FormData) {
@@ -100,24 +162,61 @@ function submitCategories(_: SubmitEvent, data: FormData) {
   result.value = `已查询：${labels.join('、') || '所有分类'}`
 }
 
-onBeforeUnmount(() => clearTimeout(pending))
 </script>
 
 <template>
   <template v-if="id === 'W.button'">
     <div class="review__row">
-      <SButton :loading="working" @click="save">保存修改</SButton>
+      <SButton :click-action="save">保存修改</SButton>
       <SButton variant="secondary" @click="result = '已打开预览'">预览</SButton>
+      <SButton variant="ghost" :click-action="refreshPreview" interruptible>刷新预览</SButton>
       <SButton variant="danger" disabled>删除项目</SButton>
     </div>
+    <div class="review__row" role="group" aria-label="按钮变体">
+      <SSelect v-model="buttonState" label="演示状态" :options="buttonStates" />
+      <SButton v-for="item in buttonStyles" :key="item.variant" :variant="item.variant"
+        :loading="buttonState === 'loading'" :disabled="buttonState === 'disabled'" @click="chooseButton(item)">
+        {{ item.label }}
+      </SButton>
+    </div>
+    <div class="review__row" role="group" aria-label="按钮尺寸">
+      <SButton v-for="{ size, label } in buttonSizes" :key="size" :size="size" variant="secondary" @click="result = '已选择' + label">{{ label }}</SButton>
+    </div>
+    <div class="review__row" role="group" aria-label="浮起、图标与角标">
+      <SButton elevation="med" @click="result = '已添加一份草稿'">
+        <template #start><SIcon name="plus" /></template>
+        添加草稿
+      </SButton>
+      <SButton variant="secondary" @click="result = '有 12 项待评审'">
+        待评审
+        <template #end><SBadge tone="accent">12</SBadge></template>
+      </SButton>
+    </div>
+    <div class="review__row" role="group" aria-label="图标操作">
+      <SButton icon-only elevation="high" @click="result = '已添加一份草稿'">
+        <template #start><SIcon name="plus" /></template>快速添加草稿
+      </SButton>
+      <STooltip v-for="item in iconActions" :key="item.icon" :text="item.label">
+        <template #trigger>
+          <SButton icon-only variant="ghost" @click="result = item.result"><template #start><SIcon :name="item.icon" /></template>{{ item.label }}</SButton>
+        </template>
+      </STooltip>
+      <SButton icon-only variant="secondary" :click-action="syncFiles"><template #start><SIcon name="upload" /></template>同步文件</SButton>
+    </div>
+    <component :is="verifyDialog.element" />
     <p class="review__result"><SMotionText :value="result" announce /></p>
   </template>
 
   <template v-else-if="id === 'W.button-group'">
-    <SButtonGroup label="对齐方式" variant="secondary" size="sm">
+    <SButtonGroup label="对齐方式" variant="secondary" size="sm" joined>
       <SButton @click="result = '左对齐'">左对齐</SButton>
       <SButton @click="result = '居中'">居中</SButton>
       <SButton @click="result = '右对齐'">右对齐</SButton>
+    </SButtonGroup>
+    <SButtonGroup label="浮起的编辑工具" variant="secondary" size="sm" elevation="med" joined>
+      <SButton elevation="high" @click="result = '已复制选区'">复制选区</SButton>
+      <SButton @click="result = '已创建副本'">创建副本</SButton>
+      <SButton icon-only @click="result = '已查看创建记录'"><template #start><SIcon name="info" /></template>查看创建记录</SButton>
     </SButtonGroup>
     <p class="review__result"><SMotionText :value="result" announce /></p>
   </template>
@@ -130,17 +229,9 @@ onBeforeUnmount(() => clearTimeout(pending))
     <p class="review__result"><SMotionText :value="result" announce /></p>
   </template>
 
-  <div v-else-if="id === 'W.checkbox'" class="review__stack">
-    <SCheckbox v-model="checked">选择品牌资源库</SCheckbox>
-    <SCheckbox :indeterminate="true">部分文件已选择</SCheckbox>
-    <SCheckbox disabled>供应商合同</SCheckbox>
-  </div>
+  <ChoiceReview v-else-if="id === 'W.checkbox'" kind="checkbox" />
 
-  <SCheckboxGroup v-else-if="id === 'W.checkbox-group'" v-model="topics" label="订阅内容" description="可选择多项。" name="topics">
-    <SCheckbox value="design">设计更新</SCheckbox>
-    <SCheckbox value="product">产品公告</SCheckbox>
-    <SCheckbox value="engineering" disabled>工程公告</SCheckbox>
-  </SCheckboxGroup>
+  <ChoiceReview v-else-if="id === 'W.checkbox-group'" kind="checkbox-group" />
 
   <template v-else-if="id === 'W.description'">
     <SInput v-model="name" label="项目名称" aria-describedby="review-description" />
@@ -183,43 +274,63 @@ onBeforeUnmount(() => clearTimeout(pending))
     <p class="review__result">{{ result }}</p>
   </SForm>
 
-  <SFocusGroup v-else-if="id === 'W.input'" class="review__stack">
-    <SInput v-model="name" label="项目名称" autocomplete="organization" />
-    <SInput type="email" label="联系邮箱" placeholder="name@example.com" autocomplete="email" />
-  </SFocusGroup>
+  <EditableFieldReview v-else-if="id === 'W.input'" kind="text" />
 
-  <STextField v-else-if="id === 'W.input-group'" label="工作区路径">
-    <SInputGroup>
-      <template #start>syntrofic.com/</template>
-      <SInput v-model="name" />
-      <template #end><SButton variant="ghost" size="sm" @click="name = ''">清除</SButton></template>
+  <div v-else-if="id === 'W.input-group'" class="review__editable">
+    <STextField label="工作区路径">
+      <SInputGroup>
+        <template #start>syntrofic.com/</template>
+        <SInput v-model="name" />
+        <template #end><SButton variant="ghost" size="sm" @click="name = ''">清除</SButton></template>
+      </SInputGroup>
+    </STextField>
+    <SInputGroup label="单次授权价格" description="按美元记录，可输入两位小数。">
+      <template #start><SInputGroupText>$</SInputGroupText></template>
+      <SInput v-model="price" label="授权金额" hide-label inputmode="decimal" placeholder="0.00" />
+      <template #end><SInputGroupText>USD</SInputGroupText></template>
     </SInputGroup>
-  </STextField>
+    <SInputGroup label="交付站点" description="编辑发布子域名。">
+      <template #start><SInputGroupText>https://</SInputGroupText></template>
+      <SInput v-model="website" label="站点名称" hide-label placeholder="release" />
+      <template #end><SInputGroupText>.example.com</SInputGroupText></template>
+    </SInputGroup>
+    <FieldHooksReview kind="input" />
+  </div>
 
   <template v-else-if="id === 'W.label'">
     <SLabel for="review-name">项目名称</SLabel>
     <SInput id="review-name" v-model="name" />
+    <FieldScenariosReview kind="label" />
   </template>
 
-  <SRadioGroup v-else-if="id === 'W.radio-group' || id === 'W.export.radio'" v-model="visibility" label="可见范围" name="visibility">
+  <ChoiceReview v-else-if="id === 'W.radio-group'" kind="radio" />
+
+  <SRadioGroup v-else-if="id === 'W.export.radio'" v-model="visibility" label="可见范围" name="visibility">
     <SRadio value="team">团队可见</SRadio>
     <SRadio value="private">仅自己</SRadio>
     <SRadio value="external" disabled>公开</SRadio>
   </SRadioGroup>
 
-  <STextArea v-else-if="id === 'W.text-area'" v-model="note" label="项目备注" description="可输入多行。" :rows="2" :max-rows="5" auto-grow />
+  <EditableFieldReview v-else-if="id === 'W.text-area'" kind="textarea" />
 
-  <STextField v-else-if="id === 'W.text-field'" label="项目名称" description="名称将出现在团队列表。" :error="textError" required>
-    <SInput v-model="name" />
-  </STextField>
+  <FieldScenariosReview v-else-if="id === 'W.text-field'" kind="field" />
 
-  <STabs v-else-if="id === 'W.tabs'" v-model="tab" label="项目详情" :tabs="tabs" activation="manual">
-    <template #panel="{ tab: panel }">
-      <SSurface class="review__block" tone="sage">
-        {{ panel.value === 'overview' ? '本项目保存品牌设计规范及发布资料。' : '品牌手册、字体授权和发布素材。' }}
-      </SSurface>
-    </template>
-  </STabs>
+  <template v-else-if="id === 'W.tabs'">
+    <STabs v-model="tab" label="项目详情" :tabs="tabs" activation="manual">
+      <template #panel="{ tab: panel }">
+        <SSurface class="review__block" tone="sage">
+          {{ panel.value === 'overview' ? '本项目保存品牌设计规范及发布资料。' : '品牌手册、字体授权和发布素材。' }}
+        </SSurface>
+      </template>
+    </STabs>
+    <div v-if="mobileTab === 'more' || activeMobileTab" id="demo-mobile-tab-panel" role="tabpanel" :aria-label="activeMobileTab?.label ?? '更多功能'">
+      <STabBarMoreList v-if="mobileTab === 'more'" v-model="mobileTab" :items="mobileTabs" label="更多功能" />
+      <p v-else>{{ activeMobileTab?.label }}</p>
+    </div>
+    <STabBar v-model="mobileTab" :items="mobileTabs.map(item => ({ ...item, panelId: 'demo-mobile-tab-panel' }))" label="移动导航"
+      more-label="更多" more-panel-id="demo-mobile-tab-panel" inline />
+    <TabScenariosReview />
+  </template>
 
   <template v-else-if="id === 'W.modal'">
     <SButton @click="open = true">归档项目</SButton>
@@ -229,17 +340,35 @@ onBeforeUnmount(() => clearTimeout(pending))
         <SButton variant="danger" size="sm" @click="close(); result = '项目已归档'">归档项目</SButton>
       </template>
     </SDialog>
+    <SButton variant="secondary" @click="heroFullscreen = false; heroOpen = true">查看交付量</SButton>
+    <SDialog v-model:open="heroOpen" title="每日交付量" dismiss-label="关闭交付量预览"
+      :variant="heroFullscreen ? 'fullscreen' : 'standard'" size="md" hero-mode="light" show-close-button>
+      <template #hero><img :src="deliveryArea" alt="使用规范与源文件的每日交付量趋势图"></template>
+      <template #footer="{ close }">
+        <SButton variant="ghost" size="sm" @click="heroFullscreen = !heroFullscreen">
+          <SMotionText :value="heroFullscreen ? '退出全屏' : '全屏查看'" />
+        </SButton>
+        <SButton variant="secondary" size="sm" @click="close">完成</SButton>
+      </template>
+    </SDialog>
+    <SButton variant="ghost" @click="notesDialog.show(h('p', '交付前请核对地址和接收人。'), { title: '配送须知', dismissLabel: '关闭须知' })">打开配送须知</SButton>
+    <component :is="notesDialog.element" />
+    <SButton variant="ghost" @click="verifyDialog.show({ title: '确认配送信息？', cancelLabel: '稍后确认', confirmLabel: '确认信息', onConfirm: () => result = '配送信息已确认' })">确认配送方案</SButton>
+    <component :is="verifyDialog.element" />
     <p class="review__result"><SMotionText :value="result" announce /></p>
+    <OverlayPresentationReview kind="dialog" />
+    <DialogPlacementReview />
+    <OverlayHooksReview />
   </template>
 
-  <STooltip v-else-if="id === 'W.tooltip'" text="保留历史记录，可在归档中恢复。" side="bottom">
-    <template #trigger><SButton variant="secondary">归档说明</SButton></template>
-  </STooltip>
+  <template v-else-if="id === 'W.tooltip'">
+    <STooltip text="保留历史记录，可在归档中恢复。" side="bottom">
+      <template #trigger><SButton variant="secondary">归档说明</SButton></template>
+    </STooltip>
+    <TooltipReview />
+  </template>
 
-  <div v-else-if="id === 'W.switch'" class="review__stack">
-    <SSwitch v-model="enabled">邮件提醒</SSwitch>
-    <SSwitch disabled>外部共享</SSwitch>
-  </div>
+  <ChoiceReview v-else-if="id === 'W.switch'" kind="switch" />
 
   <SAlert v-else-if="id === 'W.alert'" tone="warning" title="授权即将到期" description="字体授权将于 11 月 30 日到期。">
     <template #actions>
@@ -256,41 +385,40 @@ onBeforeUnmount(() => clearTimeout(pending))
     <SSkeleton :loading="showing" shape="block">
       <SSurface class="review__block" tone="sage">项目包含品牌手册与授权文件。</SSurface>
     </SSkeleton>
+    <LoadingScenariosReview kind="skeleton" />
   </template>
 
-  <div v-else-if="id === 'W.spinner'" class="review__row">
-    <SSpinner size="sm" decorative />
-    <SSpinner size="lg" label="正在生成项目预览" />
-    <span>正在生成项目预览</span>
-  </div>
+  <LoadingScenariosReview v-else-if="id === 'W.spinner'" kind="spinner" />
 
-  <SCard v-else-if="id === 'W.card'">
-    <template #header><strong>品牌资源库</strong></template>
-    标志、字体和发布素材。
-    <template #footer>
-      <SButton size="sm" variant="secondary" class="review__wide-action" @click="result = '已打开资料'">
-        <SMotionText :value="result || '打开资料'" />
-      </SButton>
-    </template>
-  </SCard>
+  <template v-else-if="id === 'W.card'">
+    <SCard>
+      <template #header><strong>品牌资源库</strong></template>
+      标志、字体和发布素材。
+      <template #footer>
+        <SButton size="sm" variant="secondary" class="review__wide-action" @click="result = '已打开资料'">
+          <SMotionText :value="result || '打开资料'" />
+        </SButton>
+      </template>
+    </SCard>
+    <SurfaceReview kind="card" />
+  </template>
 
-  <div v-else-if="id === 'W.separator'" class="review__row">
-    团队资料 <SSeparator orientation="vertical" decorative /> 品牌资源库
-  </div>
+  <template v-else-if="id === 'W.separator'">
+    <div class="review__row">团队资料 <SSeparator orientation="vertical" decorative /> 品牌资源库</div>
+    <ContentScenariosReview kind="separator" />
+  </template>
 
   <div v-else-if="id === 'W.surface'" class="review__columns">
     <SSurface class="review__block" tone="sage">品牌资源库</SSurface>
     <SSurface class="review__block" tone="blue">项目文档</SSurface>
   </div>
 
-  <div v-else-if="id === 'W.avatar'" class="review__row">
-    <SAvatar name="林舟" />
-    <span>林舟</span>
-  </div>
+  <IdentityMediaReview v-else-if="id === 'W.avatar'" kind="avatar" />
 
-  <div v-else-if="id === 'W.badge'" class="review__row">
-    <span>未读通知</span><SBadge tone="accent">3</SBadge>
-  </div>
+  <template v-else-if="id === 'W.badge'">
+    <div class="review__row"><span>未读通知</span><SBadge tone="accent">3</SBadge></div>
+    <AnnotationScenariosReview kind="badge" />
+  </template>
 
   <template v-else-if="id === 'W.chip'">
     <div class="review__row">
@@ -300,6 +428,7 @@ onBeforeUnmount(() => clearTimeout(pending))
     <div class="review__result">
       <SButton variant="ghost" size="sm" :aria-disabled="showing || undefined" @click="showing = true">恢复标签</SButton>
     </div>
+    <AnnotationScenariosReview kind="chip" />
   </template>
 
   <SSwitchGroup v-else-if="id === 'W.export.switch-group'" v-model="notices" label="通知渠道" name="channel">
@@ -307,17 +436,23 @@ onBeforeUnmount(() => clearTimeout(pending))
     <SSwitch value="inbox">站内通知</SSwitch>
   </SSwitchGroup>
 
-  <SForm v-else-if="id === 'W.select'" @submit="submitCategories" @reset="result = ''">
-    <div class="review__columns">
-      <SSelect v-model="kind" name="category" label="项目分类" :options="options" locale="zh-CN" />
-      <SSelect v-model="categories" name="categories" multiple clearable clear-label="清除分类" label="浏览分类" :options="options" placeholder="选择分类" locale="zh-CN" />
-    </div>
-    <div class="review__row">
-      <SButton size="sm" type="submit">查询</SButton>
-      <SButton size="sm" type="reset" variant="secondary">重置</SButton>
-    </div>
-    <p class="review__result">{{ result }}</p>
-  </SForm>
+  <template v-else-if="id === 'W.select'">
+    <SForm @submit="submitCategories" @reset="result = ''">
+      <div class="review__columns">
+        <SSelect v-model="kind" name="category" label="项目分类" :options="options" locale="zh-CN" />
+        <SSelect v-model="categories" name="categories" multiple clearable clear-label="清除分类" label="浏览分类" :options="options" placeholder="选择分类" locale="zh-CN" />
+      </div>
+      <div class="review__row">
+        <SButton size="sm" type="submit">查询</SButton>
+        <SButton size="sm" type="reset" variant="secondary">重置</SButton>
+      </div>
+      <p class="review__result">{{ result }}</p>
+    </SForm>
+    <ComboboxToolsReview multiple />
+    <SelectorScenariosReview />
+    <SelectorHooksReview />
+    <SelectorHooksReview multiple />
+  </template>
 
   <template v-else-if="id === 'W.table'">
     <SCheckbox v-model="virtualTable">查看 2,000 行</SCheckbox>
@@ -330,8 +465,15 @@ onBeforeUnmount(() => clearTimeout(pending))
       :row-key="row => virtualTable ? `long:${row.id}` : row.id"
       :row-label="row => `选择${row.name}`"
       selection-mode="multiple"
+      multi-sort
+      :sort-priority-label="(priority, direction) => `第 ${priority} 排序优先级，${direction === 'ascending' ? '升序' : '降序'}`"
+      allow-unsorted
       select-all-label="选择当前列表所有文件"
-      :page-size="virtualTable ? undefined : 2"
+      :page-size="virtualTable ? undefined : tablePageSize"
+      :page-size-options="virtualTable ? undefined : [1, 2, 3]"
+      page-size-label="每页文件数"
+      :is-row-selectable="row => virtualTable || row.id !== 2"
+      @update:page-size="tablePageSize = $event"
       :virtual="virtualTable ? { height: 310, estimatedRowHeight: 39, minWidth: 415 } : undefined"
       previous-label="上一页"
       next-label="下一页"
@@ -342,7 +484,11 @@ onBeforeUnmount(() => clearTimeout(pending))
         <template v-else>{{ value }}</template>
       </template>
     </STable>
+    <SDisclosure title="树形表格与详情行"><TableExpansionReview /></SDisclosure>
+    <SDisclosure title="加载更多的表格"><TableLoadingReview /></SDisclosure>
+    <SDisclosure title="表格样式、筛选与批量操作"><TableScenariosReview /></SDisclosure>
   </template>
+  <StandardReview v-else-if="standardExamples.has(id)" :id="id" />
   <DateInputsReview v-else-if="dateInputExamples.has(id)" :id="id" />
   <OverlayFeedbackReview v-else-if="overlayFeedbackExamples.has(id)" :id="id" />
   <ColorReview v-else-if="colorExamples.has(id)" :id="id" />

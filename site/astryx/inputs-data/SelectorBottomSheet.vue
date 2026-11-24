@@ -1,0 +1,2 @@
+<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
+<script setup lang="ts">import { ref } from 'vue'; import { SSelect } from '../../../src'; const value=ref(); const options=[{label:'Design',value:'design'},{label:'Engineering',value:'engineering'},{label:'Operations',value:'operations'}]</script><template><SSelect v-model="value" label="Department" :options="options" presentation="bottom-sheet" panel-title="Choose a department" /></template>

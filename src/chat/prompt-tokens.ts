@@ -8,6 +8,7 @@ export interface PromptTokenSegment {
   id: string
   value: string
   label?: string
+  expandedText?: string
 }
 
 export type PromptSegment = PromptTextSegment | PromptTokenSegment
@@ -32,6 +33,11 @@ export interface PromptTriggerRange {
 export const segmentText = (segment: PromptSegment) => segment.type === 'text' ? segment.text : segment.value
 export const promptText = (segments: readonly PromptSegment[]) => segments.map(segmentText).join('')
 
+export function promptTokenAttributes(token: Pick<PromptTokenSegment, 'id' | 'value' | 'label' | 'expandedText'>) {
+  return { 'data-prompt-token-id': token.id, 'data-prompt-token-value': token.value, 'data-prompt-token-label': token.label,
+    'data-prompt-token-expanded': token.expandedText }
+}
+
 export function normalizePromptSegments(segments: readonly PromptSegment[]) {
   const result: PromptSegment[] = []
   for (const segment of segments) {
@@ -47,7 +53,8 @@ export function samePromptSegments(previous: readonly PromptSegment[], next: rea
   return previous.length === next.length && previous.every((segment, index) => {
     const counterpart = next[index]
     if (segment.type === 'text') return counterpart.type === 'text' && counterpart.text === segment.text
-    return counterpart.type === 'token' && counterpart.id === segment.id && counterpart.value === segment.value && counterpart.label === segment.label
+    return counterpart.type === 'token' && counterpart.id === segment.id && counterpart.value === segment.value
+      && counterpart.label === segment.label && counterpart.expandedText === segment.expandedText
   })
 }
 

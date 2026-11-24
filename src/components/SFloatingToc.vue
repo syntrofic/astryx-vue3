@@ -9,11 +9,15 @@ export interface TocItem {
 </script>
 
 <script setup lang="ts">
+import { prefersReducedMotion } from '../internal/reduced-motion'
+import SInlineLabel from '../internal/SInlineLabel'
+import { useLayerCollisionPadding } from '../internal/layer-context'
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/vue-virtual'
 import { PopoverAnchor, PopoverContent, PopoverRoot } from 'reka-ui'
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { flattenTree } from '../internal/tree-data'
 
+const collisionPadding = useLayerCollisionPadding(10)
 const props = withDefaults(defineProps<{
   items: readonly TocItem[]
   label?: string
@@ -311,7 +315,7 @@ function action(item: TocItem, event: MouseEvent | KeyboardEvent) {
   const previous = scroller?.scrollTop ?? view.scrollY
   const extent = (scroller?.scrollHeight ?? document.documentElement.scrollHeight) - (scroller?.clientHeight ?? view.innerHeight)
   const top = Math.min(Math.max(0, extent), Math.max(0, previous + destination.getBoundingClientRect().top - baseline - Math.max(0, props.scrollOffset)))
-  const behavior = view.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : props.behavior
+  const behavior = prefersReducedMotion(root.value ?? destination) ? 'instant' : props.behavior
   pending = { start: previous, until: Date.now() + 1250, top }
   const viaKeyboard = event.type === 'keydown' || event.detail === 0
   selectActive(item.id)
@@ -362,7 +366,7 @@ onBeforeUnmount(() => clearTimeout(hover))
       </PopoverAnchor>
       <PopoverContent
         :id="id" class="sy-floating-toc__panel" :side="side" align="center" :side-offset="offset"
-        :collision-padding="10" :aria-label="label"
+        :collision-padding="collisionPadding" :aria-label="label"
         @open-auto-focus="ready" @close-auto-focus.prevent
         @pointer-down-outside="outside" @focus-outside="outside"
         @escape-key-down.prevent="close(true)"
@@ -379,7 +383,11 @@ onBeforeUnmount(() => clearTimeout(hover))
                 :tabindex="entry.item.disabled ? -1 : undefined"
                 :style="{ '--sy-toc-level': entry.level - 1, translate: virtual ? `0 ${start}px` : undefined }"
                 @focus="focused = index" @click="action(entry.item, $event)" @keydown.enter="action(entry.item, $event)"
-              ><slot name="item" :item="entry.item" :level="entry.level" :active="entry.item.id === active">{{ entry.item.label }}</slot></a>
+              >
+                <SInlineLabel class="sy-floating-toc__label" :text="entry.item.label" keep-rich-layout>
+                  <template v-if="$slots.item" #default><slot name="item" :item="entry.item" :level="entry.level" :active="entry.item.id === active" /></template>
+                </SInlineLabel>
+              </a>
             </div>
           </div>
         </nav>

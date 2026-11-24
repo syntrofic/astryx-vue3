@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<{
   height: number
   width: number
   drawing: string
+  isEmpty?: boolean
   options: readonly ChartSelection[]
   legend: readonly ChartLegendItem[]
   showLegend?: boolean
@@ -26,7 +27,7 @@ const props = withDefaults(defineProps<{
   locale?: string
   dataLabel?: string
   hit?: (x: number, y: number) => number | undefined
-}>(), { showLegend: true, showData: true, inspect: true, emptyText: 'No data', missingText: '—', dataLabel: 'View values' })
+}>(), { showLegend: true, showData: true, inspect: true, isEmpty: undefined, emptyText: 'No data', missingText: '—', dataLabel: 'View values' })
 defineSlots<{
   legend(props: { items: readonly ChartLegendItem[] }): unknown
   tooltip(props: { selection: ChartSelection; index: number }): unknown
@@ -40,6 +41,7 @@ const plot = useTemplateRef<{ nativeView: GridLayout }>('plot')
 const { theme } = useNativeUI()
 const textFormatter = computed(() => nativeFeedbackFormatter(props.locale, { maximumFractionDigits: 2 }))
 const details = ref(false)
+const empty = computed(() => props.isEmpty ?? !props.drawing)
 const selection = computed(() => active.value === undefined ? undefined : props.options[active.value])
 const markup = computed(() => nativeChartHTML(props.width, props.height, props.drawing))
 function measure() {
@@ -65,11 +67,11 @@ function scrub(event: TouchGestureEventData) {
     <SNativeText v-if="description" :text="description" tone="muted" size="caption" />
     <GridLayout ref="plot" :height="height" marginTop="4" @layoutChanged="measure">
       <WebView v-if="drawing" :src="markup" :isUserInteractionEnabled="false" :accessibilityHidden="true" />
-      <slot v-else name="empty">
+      <slot v-if="empty" name="empty">
         <SNativeText :text="emptyText" tone="muted" horizontalAlignment="center" verticalAlignment="middle" />
       </slot>
       <GridLayout horizontalAlignment="center" verticalAlignment="middle"><slot name="center" /></GridLayout>
-      <ContentView v-if="inspect && drawing" backgroundColor="transparent" :accessibilityHidden="true" @tap="inspect" @touch="scrub" />
+      <ContentView v-if="inspect && !empty" backgroundColor="transparent" :accessibilityHidden="true" @tap="inspect" @touch="scrub" />
     </GridLayout>
     <slot v-if="showLegend && legend.length" name="legend" :items="legend">
       <WrapLayout>
@@ -79,7 +81,7 @@ function scrub(event: TouchGestureEventData) {
         </GridLayout>
       </WrapLayout>
     </slot>
-    <GridLayout v-if="selection" :backgroundColor="theme.colors.surfaceSage" :borderRadius="theme.geometry.radiusSm" cornerShape="squircle" padding="6" marginTop="4">
+    <GridLayout v-if="selection" :backgroundColor="theme.colors.surfaceMuted" :borderRadius="theme.geometry.radiusSm" padding="6" marginTop="4">
       <slot name="tooltip" :selection="selection" :index="active!">
         <SNativeMotionText :value="[selection.label, ...selection.items.map(item => item.label + ' ' + value(item))].join(' · ')" announce />
       </slot>

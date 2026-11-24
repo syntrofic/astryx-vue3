@@ -1,6 +1,6 @@
-import type { TableKey } from '../types'
+import type { AnnotationTone, TableKey } from '../types'
 import type { TimelineStatus } from '../components/STimelineItem.vue'
-import type { PromptSegment } from './prompt-tokens'
+import type { PromptSegment, PromptTokenSegment, PromptTokenSuggestion } from './prompt-tokens'
 
 export type ChatLoaderVariant = 'dots' | 'pulse' | 'spinner' | 'skeleton'
 export type ChatAttachmentKind = 'audio' | 'image' | 'video' | 'document' | 'spreadsheet' | 'archive' | 'code' | 'other'
@@ -43,6 +43,8 @@ export interface ChatThread {
   unread?: number
 }
 
+export type ChatTextToken = (PromptTokenSegment | PromptTokenSuggestion | { id?: string; value: string; label?: string }) & { tone?: AnnotationTone }
+
 export type ChatMessageRole = 'assistant' | 'user' | 'system'
 export type ChatMessageStatus = 'ready' | 'pending' | 'streaming' | 'error'
 
@@ -74,6 +76,21 @@ export interface ChatToolInfo {
   triggerPrefix?: string
 }
 
+export type ChatToolCallStatus = 'pending' | 'running' | 'complete' | 'error'
+
+export interface ChatToolCall {
+  id: TableKey
+  name: string
+  target?: string
+  status?: ChatToolCallStatus
+  node?: string
+  duration?: string
+  additions?: number
+  deletions?: number
+  errorMessage?: string
+  detail?: boolean
+}
+
 export interface PromptSuggestionInfo {
   id: TableKey
   title: string
@@ -86,6 +103,7 @@ export interface PromptSuggestionInfo {
 }
 
 export type PromptRunStatus = 'ready' | 'submitted' | 'streaming' | 'error'
+export interface PromptFeedback { type: 'error' | 'warning'; message: string }
 export type PromptLayout = 'stacked' | 'compact' | 'inline'
 
 export interface PromptPayload {
