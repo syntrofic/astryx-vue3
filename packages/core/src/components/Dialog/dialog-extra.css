@@ -1,0 +1,37 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * 共享焦点环：官方 Dialog 的 `focusOutlineProps.focusVisible`（src/utils/focusOutline.stylex.ts）。
+ *
+ * @file dialog-extra.css
+ * @input 无（纯样式表，由 Dialog/index.ts import 进入构建产物）
+ * @output `.astryx-dialog` 的键盘焦点环（共享 focusOutline 模块的 dialog 使用点）
+ * @position Dialog 独立样式表（与 CodeBlock/codeblock-extra.css、TabList/tab-extra.css 同机制）。
+ *
+ * 为什么不写进 Dialog.vue 的 `<style>`：官方这个环来自**共享样式模块**的 props
+ * 构建器（`focusOutlineProps` 是普通对象、不是 `stylex.create`），
+ * `docs/specs/css/Dialog.json` 的 `importedStyleModules` 没有登记它，L3 会把
+ * `outline-*` 判成「多余属性」。与 Tooltip 的 `tooltipFocusStyles.ts` 同策略
+ * （见该文件注释），把共享模块的样式放在 L3 扫描范围外、但仍随构建产物分发，
+ * 让 L3 只比较组件自有声明。
+ *
+ * 症状（L5 交互态 2026-11-25 发现）：`showModal()` 后 dialog 是键盘可聚焦的
+ * （官方打开态截图有 2px 焦点环），Vue 版完全没有该规则 → 打开态逐像素差 0.12%。
+ * 该环只在 `:focus-visible` 出现（指针打开的模态不显示），与官方语义一致。
+ */
+
+@layer astryx-base {
+  /* 官方 focusOutlineStyles.focusVisible 的默认值（非键盘焦点时清空 outline，
+   * 与 Button/ClickableCard 的等价翻译一致）。 */
+  .astryx-dialog {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-dialog:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+}

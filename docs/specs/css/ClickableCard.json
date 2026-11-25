@@ -1,0 +1,585 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ClickableCard",
+  "sources": [
+    "src/ClickableCard/ClickableCard.tsx",
+    "src/ClickableCard/index.ts"
+  ],
+  "source": "src/ClickableCard/ClickableCard.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Card",
+      "module": "src/Card/Card.tsx",
+      "names": [
+        "Card"
+      ],
+      "spec": "Card.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    }
+  ],
+  "tokens": [
+    "--_press-overlay",
+    "--_press-paint-image",
+    "--border-width",
+    "--color-border",
+    "--color-border-emphasized",
+    "--color-overlay-hover",
+    "--color-overlay-pressed",
+    "--container-padding-block-end",
+    "--container-padding-block-start",
+    "--container-padding-inline-end",
+    "--container-padding-inline-start",
+    "--duration-exit",
+    "--duration-fast",
+    "--ease-exit",
+    "--ease-standard"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ClickableCard#styles",
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "variable": "styles",
+      "styles": {
+        "interactive": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          }
+        ],
+        "overlay": [
+          {
+            "prop": "--_press-overlay",
+            "value": "transparent"
+          }
+        ],
+        "borderless": [
+          {
+            "prop": "border-width",
+            "value": "0"
+          }
+        ],
+        "bordered": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--container-padding-inline-start) - var(--border-width))"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "calc(var(--container-padding-inline-end) - var(--border-width))"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "calc(var(--container-padding-block-start) - var(--border-width))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--container-padding-block-end) - var(--border-width))"
+          },
+          {
+            "prop": "transition-property",
+            "value": "border-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "srOnly": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "interactive": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "overlay": [
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "transparent"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "transition-property",
+                "value": "background-color"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "var(--duration-fast)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-standard)"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_press-overlay)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-exit)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "borderedHoverOnPointer": [
+          {
+            "path": [
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-emphasized)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "bordered": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-exit)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "interactive": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 77
+        },
+        "overlay": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 89
+        },
+        "borderless": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 175
+        },
+        "bordered": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 183
+        },
+        "borderedHoverOnPointer": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 212
+        },
+        "disabled": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 219
+        },
+        "srOnly": {
+          "file": "src/ClickableCard/ClickableCard.tsx",
+          "line": 223
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "interactive": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-decoration": "none",
+        "color": "inherit"
+      }
+    },
+    "overlay": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_press-overlay": [
+          "transparent",
+          "var(--color-overlay-pressed)",
+          "var(--color-overlay-hover)"
+        ],
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "0",
+        "pointer-events": "none",
+        "transition-property": [
+          "background-color",
+          "none",
+          "opacity"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-exit), 200ms)",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "var(--ease-exit)"
+        ],
+        "background-color": [
+          "var(--_press-overlay)",
+          "transparent"
+        ],
+        "background-image": "var(--_press-paint-image)"
+      }
+    },
+    "borderless": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-width": "0"
+      }
+    },
+    "bordered": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border)",
+        "padding-inline-start": "calc(var(--container-padding-inline-start) - var(--border-width))",
+        "padding-inline-end": "calc(var(--container-padding-inline-end) - var(--border-width))",
+        "padding-block-start": "calc(var(--container-padding-block-start) - var(--border-width))",
+        "padding-block-end": "calc(var(--container-padding-block-end) - var(--border-width))",
+        "transition-property": [
+          "border-color",
+          "opacity"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-exit), 200ms)",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "var(--ease-exit)"
+        ]
+      }
+    },
+    "borderedHoverOnPointer": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-emphasized)"
+      }
+    },
+    "disabled": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5"
+      }
+    },
+    "srOnly": {
+      "file": "src/ClickableCard/ClickableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "padding": "0",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "clip": "rect(0, 0, 0, 0)",
+        "white-space": "nowrap",
+        "border-width": "0"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 7,
+    "expectedStyleKeys": 7,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 53,
+    "staticDeclarations": 53,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 15,
+    "coveragePercent": 100
+  }
+}

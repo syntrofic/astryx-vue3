@@ -1,0 +1,327 @@
+{
+  "name": "FileInput",
+  "displayName": "File Input",
+  "group": "FileInput",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [
+    "fileinput",
+    "file",
+    "upload",
+    "drag",
+    "drop",
+    "dropzone",
+    "attachment",
+    "browse"
+  ],
+  "description": "FileInput provides file upload with optional drag-and-drop support. Use it for single or multiple file selection with built-in validation for file type, size, and count. Pair with validation status for upload feedback.",
+  "usage": {
+    "description": "FileInput provides file upload with optional drag-and-drop support. Use it for single or multiple file selection with built-in validation for file type, size, and count. Pair with validation status for upload feedback.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Always specify an accept prop to guide users toward valid file types."
+      },
+      {
+        "guidance": true,
+        "description": "Use maxSize and maxFiles to prevent oversized uploads; the component handles validation and error display automatically."
+      },
+      {
+        "guidance": true,
+        "description": "Add a description to communicate constraints like file size limits or accepted formats."
+      },
+      {
+        "guidance": true,
+        "description": "Use changeAction for immediate upload workflows that benefit from optimistic UI."
+      },
+      {
+        "guidance": false,
+        "description": "Don't use FileInput for directory or folder uploads; that is not supported in v1."
+      },
+      {
+        "guidance": false,
+        "description": "Don't avoid dropzone mode unless space is constrained; drag-and-drop is the expected interaction for file uploads."
+      },
+      {
+        "guidance": false,
+        "description": "Don't wrap a disabled FileInput in Tooltip to explain why it's disabled; disabled controls swallow the hover events the wrapper needs. Use the disabledMessage prop instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Label",
+        "required": true,
+        "description": "Text that identifies the field. Always rendered for accessibility even when visually hidden."
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "description": "Helper text between the label and the drop zone explaining accepted formats or size limits."
+      },
+      {
+        "name": "Drop zone",
+        "required": true,
+        "description": "The clickable area for file selection. In dropzone mode, also accepts dragged files."
+      },
+      {
+        "name": "Upload icon",
+        "required": false,
+        "description": "An upload-to-tray icon in the drop zone hinting at the upload action."
+      },
+      {
+        "name": "Placeholder",
+        "required": false,
+        "description": "Hint text shown when no files are selected."
+      },
+      {
+        "name": "File name display",
+        "required": false,
+        "description": "Shows the name(s) of selected files."
+      },
+      {
+        "name": "Clear button",
+        "required": false,
+        "description": "A close button that removes selected files and returns focus to the file-selection trigger."
+      },
+      {
+        "name": "Spinner",
+        "required": false,
+        "description": "Loading indicator that appears during async upload actions."
+      },
+      {
+        "name": "Status message",
+        "required": false,
+        "description": "Validation feedback showing error, warning, or success with a message."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Accessible label for the file input."
+    },
+    {
+      "name": "value",
+      "type": "File | File[] | null",
+      "required": true,
+      "default": null,
+      "description": "Currently selected file(s). Controlled component."
+    },
+    {
+      "name": "onChange",
+      "type": "(files: File | File[] | null) => void",
+      "required": true,
+      "default": null,
+      "description": "Callback fired when files are selected or removed."
+    },
+    {
+      "name": "changeAction",
+      "type": "(files: File | File[] | null) => Promise<void>",
+      "required": false,
+      "default": null,
+      "description": "Async change action (React 19 transitions pattern). Use for immediate upload on file selection."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accepted file types. Uses the HTML accept attribute format (e.g. \"image/*\", \".pdf,.doc\")."
+    },
+    {
+      "name": "isMultiple",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether multiple files can be selected. When true, value and onChange use File[] instead of File."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Maximum file size in bytes. Files exceeding this are rejected with an error status."
+    },
+    {
+      "name": "maxFiles",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Maximum number of files (only applies when isMultiple is true)."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hides the label while keeping it accessible to screen readers."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Description text displayed between the label and input."
+    },
+    {
+      "name": "isOptional",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Displays an \"Optional\" indicator next to the label. Mutually exclusive with isRequired."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Displays a \"Required\" indicator next to the label and adds a screen-reader-only \"Required\" description to the trigger (assistive tech does not reliably announce aria-required on the trigger). Mutually exclusive with isOptional."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the input, preventing interaction and dimming the element."
+    },
+    {
+      "name": "disabledMessage",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Explains why the input is disabled. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the trigger focusable via aria-disabled (opening the file picker stays blocked). Use this instead of wrapping a disabled FileInput in Tooltip; disabled controls swallow the hover events an external Tooltip needs."
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Puts the input in a loading state, showing a spinner and setting aria-busy."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "\"Choose file\" or \"Choose files\"",
+      "description": "Placeholder text shown when no file is selected."
+    },
+    {
+      "name": "mode",
+      "type": "'input' | 'dropzone'",
+      "required": false,
+      "default": "'input'",
+      "description": "Visual mode. 'input' is a compact inline style; 'dropzone' is a larger area with drag-and-drop support."
+    },
+    {
+      "name": "status",
+      "type": "{type: 'error' | 'warning' | 'success', message?: string}",
+      "required": false,
+      "default": null,
+      "description": "Validation status: applies a colored border. If message is provided, displays a floating message below the input. Error type also sets aria-invalid."
+    },
+    {
+      "name": "statusVariant",
+      "type": "'attached' | 'detached' | 'tooltip'",
+      "required": false,
+      "default": "'attached' in input mode; 'detached' in dropzone mode",
+      "description": "How the status message is placed relative to the input. attached overlaps directly below the input (bordered treatment); detached floats below as a separate element with spacing; tooltip hides the message box and surfaces it in a tooltip on the status icon. Dropzone mode does not support attached, so a dropzone defaults to detached; an explicit attached keeps its released rendering until the next minor release, which resolves it to detached."
+    },
+    {
+      "name": "labelTooltip",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Tooltip text displayed in an info icon at the end of the label."
+    },
+    {
+      "name": "width",
+      "type": "SizeValue",
+      "required": false,
+      "default": null,
+      "description": "Width of the field (number = pixels, string used as-is, e.g. \"100%\"). Sizes the whole field (label, control, and status) so they stay aligned."
+    },
+    {
+      "name": "containerXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the field container (label, control, and status together). No effect inside InputGroup (style the InputGroup instead) or in a `horizontal-labels` FormLayout. Root `xstyle`, `className`, and `style` are not accepted."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "controlXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the visual control box: the element that paints the border and background and holds icons and end controls. Never the native input."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the visual control box."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the visual control box."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-file-input",
+        "visualProps": [
+          "mode",
+          "status"
+        ]
+      },
+      {
+        "className": "astryx-file-input-icon",
+        "visualProps": [
+          "mode"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "FileInput",
+    "docDir": "FileInput",
+    "files": [
+      "FileInput.doc.mjs",
+      "FileInput.tsx",
+      "index.ts"
+    ],
+    "loc": 1063,
+    "exports": [
+      "FileInput",
+      "FileInputProps",
+      "FileInputStatus",
+      "FileInputStatusType"
+    ]
+  },
+  "publicNames": [
+    "FileInput"
+  ]
+}

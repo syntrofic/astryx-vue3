@@ -1,0 +1,20 @@
+{
+  "reason": "未移植子系统保留官方声明面（TEMP-PENDING）：触发菜单 / tool-call 堆叠卡片 / 默认 textarea 分支",
+  "notes": [
+    "排期归属：未派工。触发菜单依赖 Menu/Popover 子系统；pile 卡片依赖 ChatToolCalls 视觉补全",
+    "n/a 登记为 TEMP-PENDING：实现落地后 parity:css 会报「n/a 登记已失效」，届时删除对应 key"
+  ],
+  "n/aKeys": {
+    "textarea": "官方 ChatComposer.styles.textarea 的默认 <textarea> 分支未启用（输入由 ChatComposerInput 渲染）；规则保留以对齐声明面",
+    "listIndented": "ChatToolCalls 的缩进列表（pile 展开态）未移植；声明镜像保留",
+    "pileCard": "ChatToolCalls 堆叠卡片（pile）视觉未移植；声明镜像保留",
+    "pileCard1": "ChatToolCalls 堆叠卡片层 1 视觉未移植；声明镜像保留",
+    "pileCard2": "ChatToolCalls 堆叠卡片层 2 视觉未移植；声明镜像保留",
+    "dropdown": "ChatComposer 触发菜单（useTriggerMenu）UI 未移植；声明镜像保留",
+    "popoverSurface": "ChatComposer 触发菜单（useTriggerMenu）UI 未移植；声明镜像保留",
+    "item": "ChatComposer 触发菜单（useTriggerMenu）UI 未移植；声明镜像保留",
+    "useTriggerMenu.styles.emptyState": "ChatComposer 触发菜单（useTriggerMenu）UI 未移植；声明镜像保留",
+    "loadingState": "ChatComposer 触发菜单（useTriggerMenu）UI 未移植；声明镜像保留",
+    "groupHeading": "ChatComposer 触发菜单（useTriggerMenu）UI 未移植；声明镜像保留"
+  }
+}

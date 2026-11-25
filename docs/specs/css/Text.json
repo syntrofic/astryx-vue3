@@ -1,0 +1,1653 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Text",
+  "sources": [
+    "src/Text/Text.tsx",
+    "src/Text/TruncationTooltip.tsx",
+    "src/Text/index.ts",
+    "src/Text/text.stylex.ts",
+    "src/Text/textClampContext.ts",
+    "src/Text/useTruncation.ts"
+  ],
+  "source": "src/Text/Text.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "textSizeVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Layer",
+      "module": "src/Layer/gestureCounter.ts",
+      "names": [
+        "useTapRecognizer"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "tokens": [
+    "--_astryx-text-overflow-wrap",
+    "--color-text-accent",
+    "--color-text-disabled",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-code",
+    "--font-size-2xl",
+    "--font-size-2xs",
+    "--font-size-3xl",
+    "--font-size-3xs",
+    "--font-size-4xl",
+    "--font-size-4xs",
+    "--font-size-base",
+    "--font-size-lg",
+    "--font-size-sm",
+    "--font-size-xl",
+    "--font-size-xs",
+    "--font-weight-bold",
+    "--font-weight-medium",
+    "--font-weight-normal",
+    "--font-weight-semibold",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-body-weight",
+    "--text-code-leading",
+    "--text-code-size",
+    "--text-code-weight",
+    "--text-display-1-leading",
+    "--text-display-1-size",
+    "--text-display-1-weight",
+    "--text-display-2-leading",
+    "--text-display-2-size",
+    "--text-display-2-weight",
+    "--text-display-3-leading",
+    "--text-display-3-size",
+    "--text-display-3-weight",
+    "--text-heading-1-leading",
+    "--text-heading-1-size",
+    "--text-heading-1-weight",
+    "--text-heading-2-leading",
+    "--text-heading-2-size",
+    "--text-heading-2-weight",
+    "--text-heading-3-leading",
+    "--text-heading-3-size",
+    "--text-heading-3-weight",
+    "--text-heading-4-leading",
+    "--text-heading-4-size",
+    "--text-heading-4-weight",
+    "--text-heading-5-leading",
+    "--text-heading-5-size",
+    "--text-heading-5-weight",
+    "--text-heading-6-leading",
+    "--text-heading-6-size",
+    "--text-heading-6-weight",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-label-weight",
+    "--text-large-leading",
+    "--text-large-size",
+    "--text-large-weight",
+    "--text-supporting-leading",
+    "--text-supporting-size",
+    "--text-supporting-weight"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "text#colorStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "colorStyles",
+      "styles": {
+        "primary": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "secondary": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          }
+        ],
+        "placeholder": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "accent": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-accent)"
+          }
+        ],
+        "colorStyles.inherit": [
+          {
+            "prop": "color",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "primary": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 27
+        },
+        "secondary": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 30
+        },
+        "disabled": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 33
+        },
+        "placeholder": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 36
+        },
+        "accent": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 39
+        },
+        "colorStyles.inherit": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 42
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#weightStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "weightStyles",
+      "styles": {
+        "normal": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          }
+        ],
+        "medium": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ],
+        "semibold": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          }
+        ],
+        "bold": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-bold)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "normal": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 52
+        },
+        "medium": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 55
+        },
+        "semibold": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 58
+        },
+        "bold": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 61
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#defaultWeightByTypeStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "defaultWeightByTypeStyles",
+      "styles": {
+        "defaultWeightByTypeStyles.body": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-body-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.large": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-large-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.label": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-label-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.code": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-code-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.supporting": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-supporting-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.display-1": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-display-1-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.display-2": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-display-2-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.display-3": [
+          {
+            "prop": "font-weight",
+            "value": "var(--text-display-3-weight)"
+          }
+        ],
+        "defaultWeightByTypeStyles.inherit": [
+          {
+            "prop": "font-weight",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "defaultWeightByTypeStyles.body": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 71
+        },
+        "defaultWeightByTypeStyles.large": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 74
+        },
+        "defaultWeightByTypeStyles.label": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 77
+        },
+        "defaultWeightByTypeStyles.code": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 80
+        },
+        "defaultWeightByTypeStyles.supporting": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 83
+        },
+        "defaultWeightByTypeStyles.display-1": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 86
+        },
+        "defaultWeightByTypeStyles.display-2": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 89
+        },
+        "defaultWeightByTypeStyles.display-3": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 92
+        },
+        "defaultWeightByTypeStyles.inherit": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 95
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#sizeByTypeStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "sizeByTypeStyles",
+      "styles": {
+        "sizeByTypeStyles.body": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          }
+        ],
+        "sizeByTypeStyles.large": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-large-leading)"
+          }
+        ],
+        "sizeByTypeStyles.label": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          }
+        ],
+        "sizeByTypeStyles.code": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-code-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-code-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-code)"
+          }
+        ],
+        "sizeByTypeStyles.supporting": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "sizeByTypeStyles.display-1": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-display-1-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-display-1-leading)"
+          }
+        ],
+        "sizeByTypeStyles.display-2": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-display-2-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-display-2-leading)"
+          }
+        ],
+        "sizeByTypeStyles.display-3": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-display-3-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-display-3-leading)"
+          }
+        ],
+        "sizeByTypeStyles.inherit": [
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sizeByTypeStyles.body": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 109
+        },
+        "sizeByTypeStyles.large": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 113
+        },
+        "sizeByTypeStyles.label": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 117
+        },
+        "sizeByTypeStyles.code": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 121
+        },
+        "sizeByTypeStyles.supporting": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 126
+        },
+        "sizeByTypeStyles.display-1": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 130
+        },
+        "sizeByTypeStyles.display-2": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 134
+        },
+        "sizeByTypeStyles.display-3": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 138
+        },
+        "sizeByTypeStyles.inherit": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 142
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#sizeStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "sizeStyles",
+      "styles": {
+        "4xs": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-4xs)"
+          }
+        ],
+        "3xs": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-3xs)"
+          }
+        ],
+        "2xs": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-2xs)"
+          }
+        ],
+        "xsm": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-xs)"
+          }
+        ],
+        "sm": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-sm)"
+          }
+        ],
+        "base": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-base)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-lg)"
+          }
+        ],
+        "xl": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-xl)"
+          }
+        ],
+        "2xl": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-2xl)"
+          }
+        ],
+        "3xl": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-3xl)"
+          }
+        ],
+        "4xl": [
+          {
+            "prop": "font-size",
+            "value": "var(--font-size-4xl)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "4xs": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 153
+        },
+        "3xs": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 156
+        },
+        "2xs": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 159
+        },
+        "xsm": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 162
+        },
+        "sm": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 165
+        },
+        "base": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 168
+        },
+        "lg": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 171
+        },
+        "xl": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 174
+        },
+        "2xl": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 177
+        },
+        "3xl": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 180
+        },
+        "4xl": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 183
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#sizeByLevelStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "sizeByLevelStyles",
+      "styles": {
+        "1": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-1-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-1-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-1-weight)"
+          }
+        ],
+        "2": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-2-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-2-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-2-weight)"
+          }
+        ],
+        "3": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-3-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-3-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-3-weight)"
+          }
+        ],
+        "4": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-4-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-4-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-4-weight)"
+          }
+        ],
+        "5": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-5-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-5-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-5-weight)"
+          }
+        ],
+        "6": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-6-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-6-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-6-weight)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "1": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 196
+        },
+        "2": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 201
+        },
+        "3": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 206
+        },
+        "4": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 211
+        },
+        "5": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 216
+        },
+        "6": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 221
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#displayStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "displayStyles",
+      "styles": {
+        "inline": [
+          {
+            "prop": "display",
+            "value": "inline"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "var(--_astryx-text-overflow-wrap, break-word)"
+          }
+        ],
+        "block": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "var(--_astryx-text-overflow-wrap, break-word)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inline": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 243
+        },
+        "block": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 247
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#truncationStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "truncationStyles",
+      "styles": {
+        "singleLine": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ],
+        "multiLine": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "display",
+            "value": "-webkit-box"
+          },
+          {
+            "prop": "-webkit-box-orient",
+            "value": "vertical"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "singleLine": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 259
+        },
+        "multiLine": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 267
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#wordBreakStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "wordBreakStyles",
+      "styles": {
+        "break-word": [
+          {
+            "prop": "word-break",
+            "value": "normal"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          }
+        ],
+        "break-all": [
+          {
+            "prop": "word-break",
+            "value": "break-all"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "break-word": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 279
+        },
+        "break-all": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 283
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#textWrapStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "textWrapStyles",
+      "styles": {
+        "wrap": [
+          {
+            "prop": "text-wrap",
+            "value": "wrap"
+          }
+        ],
+        "nowrap": [
+          {
+            "prop": "text-wrap",
+            "value": "nowrap"
+          }
+        ],
+        "balance": [
+          {
+            "prop": "text-wrap",
+            "value": "balance"
+          }
+        ],
+        "pretty": [
+          {
+            "prop": "text-wrap",
+            "value": "pretty"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrap": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 293
+        },
+        "nowrap": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 296
+        },
+        "balance": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 299
+        },
+        "pretty": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 302
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#capsizeStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "capsizeStyles",
+      "styles": {
+        "capsizeStyles.enabled": [
+          {
+            "prop": "text-box-edge",
+            "value": "cap alphabetic"
+          },
+          {
+            "prop": "text-box-trim",
+            "value": "trim-both"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "capsizeStyles.enabled": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 312
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#decorationStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "decorationStyles",
+      "styles": {
+        "strikethrough": [
+          {
+            "prop": "text-decoration",
+            "value": "line-through"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "strikethrough": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 324
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#tabularNumbersStyle",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "tabularNumbersStyle",
+      "styles": {
+        "tabularNumbersStyle.enabled": [
+          {
+            "prop": "font-variant-numeric",
+            "value": "tabular-nums"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "tabularNumbersStyle.enabled": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 334
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#justifyStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "justifyStyles",
+      "styles": {
+        "start": [
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "center": [
+          {
+            "prop": "text-align",
+            "value": "center"
+          }
+        ],
+        "end": [
+          {
+            "prop": "text-align",
+            "value": "end"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "start": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 344
+        },
+        "center": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 347
+        },
+        "end": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 350
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "text#truncationTooltipStyles",
+      "file": "src/Text/text.stylex.ts",
+      "variable": "truncationTooltipStyles",
+      "styles": {
+        "content": [
+          {
+            "prop": "max-width",
+            "value": "300px"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-word"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "content": {
+          "file": "src/Text/text.stylex.ts",
+          "line": 360
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "1": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByLevelStyles",
+      "declarations": {
+        "font-size": "var(--text-heading-1-size)",
+        "line-height": "var(--text-heading-1-leading)",
+        "font-weight": "var(--text-heading-1-weight)"
+      }
+    },
+    "2": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByLevelStyles",
+      "declarations": {
+        "font-size": "var(--text-heading-2-size)",
+        "line-height": "var(--text-heading-2-leading)",
+        "font-weight": "var(--text-heading-2-weight)"
+      }
+    },
+    "3": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByLevelStyles",
+      "declarations": {
+        "font-size": "var(--text-heading-3-size)",
+        "line-height": "var(--text-heading-3-leading)",
+        "font-weight": "var(--text-heading-3-weight)"
+      }
+    },
+    "4": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByLevelStyles",
+      "declarations": {
+        "font-size": "var(--text-heading-4-size)",
+        "line-height": "var(--text-heading-4-leading)",
+        "font-weight": "var(--text-heading-4-weight)"
+      }
+    },
+    "5": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByLevelStyles",
+      "declarations": {
+        "font-size": "var(--text-heading-5-size)",
+        "line-height": "var(--text-heading-5-leading)",
+        "font-weight": "var(--text-heading-5-weight)"
+      }
+    },
+    "6": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByLevelStyles",
+      "declarations": {
+        "font-size": "var(--text-heading-6-size)",
+        "line-height": "var(--text-heading-6-leading)",
+        "font-weight": "var(--text-heading-6-weight)"
+      }
+    },
+    "primary": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "secondary": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "disabled": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-disabled)"
+      }
+    },
+    "placeholder": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "accent": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-accent)"
+      }
+    },
+    "colorStyles.inherit": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "inherit"
+      }
+    },
+    "normal": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "weightStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-normal)"
+      }
+    },
+    "medium": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "weightStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-medium)"
+      }
+    },
+    "semibold": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "weightStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-semibold)"
+      }
+    },
+    "bold": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "weightStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-bold)"
+      }
+    },
+    "defaultWeightByTypeStyles.body": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-body-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.large": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-large-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.label": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-label-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.code": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-code-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.supporting": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-supporting-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.display-1": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-display-1-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.display-2": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-display-2-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.display-3": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "var(--text-display-3-weight)"
+      }
+    },
+    "defaultWeightByTypeStyles.inherit": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "defaultWeightByTypeStyles",
+      "declarations": {
+        "font-weight": "inherit"
+      }
+    },
+    "sizeByTypeStyles.body": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)"
+      }
+    },
+    "sizeByTypeStyles.large": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-large-size)",
+        "line-height": "var(--text-large-leading)"
+      }
+    },
+    "sizeByTypeStyles.label": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)"
+      }
+    },
+    "sizeByTypeStyles.code": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-code-size)",
+        "line-height": "var(--text-code-leading)",
+        "font-family": "var(--font-family-code)"
+      }
+    },
+    "sizeByTypeStyles.supporting": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "sizeByTypeStyles.display-1": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-display-1-size)",
+        "line-height": "var(--text-display-1-leading)"
+      }
+    },
+    "sizeByTypeStyles.display-2": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-display-2-size)",
+        "line-height": "var(--text-display-2-leading)"
+      }
+    },
+    "sizeByTypeStyles.display-3": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "var(--text-display-3-size)",
+        "line-height": "var(--text-display-3-leading)"
+      }
+    },
+    "sizeByTypeStyles.inherit": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeByTypeStyles",
+      "declarations": {
+        "font-size": "inherit",
+        "line-height": "inherit"
+      }
+    },
+    "4xs": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-4xs)"
+      }
+    },
+    "3xs": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-3xs)"
+      }
+    },
+    "2xs": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-2xs)"
+      }
+    },
+    "xsm": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-xs)"
+      }
+    },
+    "sm": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-sm)"
+      }
+    },
+    "base": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-base)"
+      }
+    },
+    "lg": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-lg)"
+      }
+    },
+    "xl": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-xl)"
+      }
+    },
+    "2xl": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-2xl)"
+      }
+    },
+    "3xl": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-3xl)"
+      }
+    },
+    "4xl": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "var(--font-size-4xl)"
+      }
+    },
+    "inline": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "displayStyles",
+      "declarations": {
+        "display": "inline",
+        "overflow-wrap": "var(--_astryx-text-overflow-wrap, break-word)"
+      }
+    },
+    "block": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "displayStyles",
+      "declarations": {
+        "display": "block",
+        "overflow-wrap": "var(--_astryx-text-overflow-wrap, break-word)"
+      }
+    },
+    "singleLine": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "truncationStyles",
+      "declarations": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "display": "block"
+      }
+    },
+    "multiLine": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "truncationStyles",
+      "declarations": {
+        "overflow": "hidden",
+        "display": "-webkit-box",
+        "-webkit-box-orient": "vertical"
+      }
+    },
+    "break-word": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "wordBreakStyles",
+      "declarations": {
+        "word-break": "normal",
+        "overflow-wrap": "break-word"
+      }
+    },
+    "break-all": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "wordBreakStyles",
+      "declarations": {
+        "word-break": "break-all"
+      }
+    },
+    "wrap": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "textWrapStyles",
+      "declarations": {
+        "text-wrap": "wrap"
+      }
+    },
+    "nowrap": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "textWrapStyles",
+      "declarations": {
+        "text-wrap": "nowrap"
+      }
+    },
+    "balance": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "textWrapStyles",
+      "declarations": {
+        "text-wrap": "balance"
+      }
+    },
+    "pretty": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "textWrapStyles",
+      "declarations": {
+        "text-wrap": "pretty"
+      }
+    },
+    "capsizeStyles.enabled": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "capsizeStyles",
+      "declarations": {
+        "text-box-edge": "cap alphabetic",
+        "text-box-trim": "trim-both",
+        "display": "block"
+      }
+    },
+    "strikethrough": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "decorationStyles",
+      "declarations": {
+        "text-decoration": "line-through"
+      }
+    },
+    "tabularNumbersStyle.enabled": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "tabularNumbersStyle",
+      "declarations": {
+        "font-variant-numeric": "tabular-nums"
+      }
+    },
+    "start": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "justifyStyles",
+      "declarations": {
+        "text-align": "start"
+      }
+    },
+    "center": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "justifyStyles",
+      "declarations": {
+        "text-align": "center"
+      }
+    },
+    "end": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "justifyStyles",
+      "declarations": {
+        "text-align": "end"
+      }
+    },
+    "content": {
+      "file": "src/Text/text.stylex.ts",
+      "group": "truncationTooltipStyles",
+      "declarations": {
+        "max-width": "300px",
+        "word-break": "break-word"
+      }
+    }
+  },
+  "keyAliases": {
+    "colorStyles.inherit": {
+      "scope": "text#colorStyles",
+      "key": "inherit"
+    },
+    "defaultWeightByTypeStyles.body": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "body"
+    },
+    "defaultWeightByTypeStyles.large": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "large"
+    },
+    "defaultWeightByTypeStyles.label": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "label"
+    },
+    "defaultWeightByTypeStyles.code": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "code"
+    },
+    "defaultWeightByTypeStyles.supporting": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "supporting"
+    },
+    "defaultWeightByTypeStyles.display-1": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "display-1"
+    },
+    "defaultWeightByTypeStyles.display-2": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "display-2"
+    },
+    "defaultWeightByTypeStyles.display-3": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "display-3"
+    },
+    "defaultWeightByTypeStyles.inherit": {
+      "scope": "text#defaultWeightByTypeStyles",
+      "key": "inherit"
+    },
+    "sizeByTypeStyles.body": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "body"
+    },
+    "sizeByTypeStyles.large": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "large"
+    },
+    "sizeByTypeStyles.label": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "label"
+    },
+    "sizeByTypeStyles.code": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "code"
+    },
+    "sizeByTypeStyles.supporting": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "supporting"
+    },
+    "sizeByTypeStyles.display-1": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "display-1"
+    },
+    "sizeByTypeStyles.display-2": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "display-2"
+    },
+    "sizeByTypeStyles.display-3": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "display-3"
+    },
+    "sizeByTypeStyles.inherit": {
+      "scope": "text#sizeByTypeStyles",
+      "key": "inherit"
+    },
+    "capsizeStyles.enabled": {
+      "scope": "text#capsizeStyles",
+      "key": "enabled"
+    },
+    "tabularNumbersStyle.enabled": {
+      "scope": "text#tabularNumbersStyle",
+      "key": "enabled"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 15,
+    "styleKeys": 62,
+    "expectedStyleKeys": 62,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 95,
+    "staticDeclarations": 95,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 63,
+    "coveragePercent": 100
+  }
+}

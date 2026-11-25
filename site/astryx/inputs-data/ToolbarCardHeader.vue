@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { SToolbar, SToolbarButton, SCard } from '../../../src'</script><template><SCard><SToolbar label="Project actions" :dividers="['bottom']"><template #start><strong>Project overview</strong></template><template #end><SToolbarButton>Share</SToolbarButton><SToolbarButton variant="primary">New project</SToolbarButton></template></SToolbar><p>Quarterly planning and delivery status.</p></SCard></template>

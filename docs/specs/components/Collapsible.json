@@ -1,0 +1,281 @@
+{
+  "name": "Collapsible",
+  "displayName": "Collapsible",
+  "group": "Collapsible",
+  "category": "Container",
+  "tier": 4,
+  "keywords": [
+    "accordion",
+    "collapse",
+    "expandable",
+    "disclosure",
+    "toggle",
+    "panel",
+    "foldable",
+    "expander",
+    "expand"
+  ],
+  "description": "A primitive that makes any content collapsible: a trigger button toggles visibility of the content area, managing its own state or deferring to a parent CollapsibleGroup.",
+  "usage": {
+    "description": "Collapsible hides and reveals content behind a trigger button. Use it in settings panels, FAQ pages, or detail views to keep the page scannable while letting users drill into sections they care about. Wrap multiple collapsibles in CollapsibleGroup for accordion behavior. For custom collapsible components, use the `useCollapsible` hook directly (`astryx hook useCollapsible`).",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Give every trigger a meaningful accessible name. Visible text usually supplies it; custom trigger content should include VisuallyHidden text when its visuals do not."
+      },
+      {
+        "guidance": true,
+        "description": "Use hasDividers on CollapsibleGroup for FAQ-style lists: built-in row hairlines with themed border tokens, no hand-rolled borders."
+      },
+      {
+        "guidance": true,
+        "description": "Wrap each Collapsible in an Card for visual separation in accordion layouts, or use CollapsibleGroup's hasDividers for flat lists; don't combine both."
+      },
+      {
+        "guidance": true,
+        "description": "Use CollapsibleGroup with type=\"single\" for settings or FAQ pages where only one section should be open at a time."
+      },
+      {
+        "guidance": true,
+        "description": "Use type=\"multiple\" when users need to compare content across sections, like feature lists or pricing tiers."
+      },
+      {
+        "guidance": true,
+        "description": "Start sections open (defaultIsOpen) when the content is likely needed on first view; don't make users click to see essential info."
+      },
+      {
+        "guidance": false,
+        "description": "Hide critical or required content behind a collapsible; users may not discover it."
+      },
+      {
+        "guidance": false,
+        "description": "Nest collapsibles more than two levels deep; it makes content hard to find and navigate."
+      },
+      {
+        "guidance": false,
+        "description": "Use a collapsible for a single short paragraph; just show the text directly instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Container",
+        "required": true,
+        "description": "The root that contains one trigger and its controlled content and, in a divided group, paints the item divider."
+      },
+      {
+        "name": "Trigger",
+        "required": true,
+        "description": "The always-visible button that toggles the content. Shows a label and a chevron indicator."
+      },
+      {
+        "name": "Chevron",
+        "required": false,
+        "description": "Animated disclosure arrow. It follows the label by default; chevronPosition=\"start\" moves it ahead of the label, points inward when collapsed (mirrored under RTL), and turns down when expanded."
+      },
+      {
+        "name": "Content",
+        "required": false,
+        "description": "The area that hides or reveals when the trigger is clicked."
+      },
+      {
+        "name": "Group container",
+        "required": false,
+        "description": "The CollapsibleGroup wrapper rendered when dividers are enabled. It contains the coordinated items and carries their density."
+      }
+    ],
+    "accessibility": [
+      {
+        "name": "Trigger label",
+        "category": "Color contrast",
+        "criterion": "1.4.3 Contrast (Minimum)",
+        "requirement": "4.5:1",
+        "states": [
+          "Rest",
+          "Pointer down"
+        ],
+        "description": "The trigger text must have at least 4.5:1 contrast with the surface behind it. For Pointer down, measure against the pressed overlay the trigger row paints while it is pressed."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "trigger",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Content shown in the trigger area (always visible).",
+      "slotElements": [
+        {
+          "__element": "Text",
+          "props": {
+            "type": "body"
+          },
+          "children": "Trigger"
+        }
+      ]
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content that collapses and expands."
+    },
+    {
+      "name": "defaultIsOpen",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Default open state for standalone uncontrolled usage. Ignored when value binds the item to a surrounding CollapsibleGroup."
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Controlled open state for standalone usage. Ignored when value binds the item to a surrounding CollapsibleGroup."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disable the item so its trigger can't be toggled (dimmed, aria-disabled, and out of the tab order). Doesn't collapse an already-open item."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(isOpen: boolean) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback invoked when standalone open state changes. A surrounding CollapsibleGroup owns grouped state and calls its onChange instead."
+    },
+    {
+      "name": "chevronPosition",
+      "type": "'start' | 'end'",
+      "required": false,
+      "default": "'end'",
+      "description": "Logical position of Collapsible's disclosure chevron. `end` (default) follows the label, pointing down when collapsed and up when expanded. `start` precedes the label, pointing inward toward content when collapsed (mirrored under RTL) and down when expanded. Inside a CollapsibleGroup this defaults to the group's chevronPosition."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Identifier used for group coordination. When set inside a CollapsibleGroup, the group owns open state and its onChange is the notification callback."
+    },
+    {
+      "name": "animatedLayout",
+      "type": "AnimatedLayout",
+      "required": false,
+      "default": null,
+      "description": "The handle from useAnimatedLayout({containerRef}). With it, opening and closing glides the content after this Collapsible, up to that container, on one shared motion role instead of jumping, and the revealed content and the chevron move on the same motion. Without it, the content after it takes its place at once."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the root collapsible element."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be a stylex.create() value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the root element. Prefer xstyle for styling."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles. Prefer xstyle for StyleX-optimized styling."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector for automated testing frameworks."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-collapsible",
+        "visualProps": [
+          "density"
+        ],
+        "states": [
+          "divided"
+        ]
+      },
+      {
+        "className": "astryx-collapsible-trigger",
+        "visualProps": [
+          "density",
+          "chevronPosition"
+        ],
+        "states": [
+          "open",
+          "disabled"
+        ]
+      },
+      {
+        "className": "astryx-collapsible-content",
+        "visualProps": [
+          "density"
+        ],
+        "states": [
+          "open"
+        ]
+      },
+      {
+        "className": "astryx-collapsible-group",
+        "visualProps": [
+          "density"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 1,
+  "source": {
+    "dir": "Collapsible",
+    "docDir": "Collapsible",
+    "files": [
+      "Collapsible.doc.mjs",
+      "Collapsible.tsx",
+      "CollapsibleGroup.doc.mjs",
+      "CollapsibleGroup.tsx",
+      "CollapsibleGroupContext.tsx",
+      "index.ts",
+      "useCollapsible.doc.mjs",
+      "useCollapsible.ts"
+    ],
+    "loc": 1160,
+    "exports": [
+      "Collapsible",
+      "CollapsibleProps",
+      "CollapsibleGroup",
+      "CollapsibleGroupProps",
+      "CollapsibleChevronPosition",
+      "CollapsibleGroupDensity",
+      "useCollapsible",
+      "CollapsibleConfig",
+      "UseCollapsibleOptions",
+      "UseCollapsibleReturn"
+    ]
+  },
+  "publicNames": [
+    "Collapsible",
+    "CollapsibleGroup"
+  ]
+}

@@ -1,0 +1,12 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+.layout-story-nav-item {
+  background-color: transparent;
+}
+
+.layout-story-nav-item:hover {
+  background-color: var(--color-overlay-hover);
+}
+
+.layout-story-nav-item.layout-story-nav-item--active {
+  background-color: var(--color-accent-muted);
+}

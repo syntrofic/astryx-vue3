@@ -1,0 +1,47 @@
+{
+  "name": "@syntrofic/richtext",
+  "version": "0.7.17",
+  "private": true,
+  "description": "Lexical rich text editor and viewer for Syntrofic Vue applications.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["**/*.css", "**/*.vue"],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./markdown": {
+      "types": "./src/markdown.ts",
+      "default": "./src/markdown.ts"
+    },
+    "./richtext.css": "./dist/richtext.css"
+  },
+  "files": ["src", "dist", "README.md"],
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@lexical/code": "0.52.0",
+    "@lexical/extension": "0.52.0",
+    "@lexical/headless": "0.52.0",
+    "@lexical/history": "0.52.0",
+    "@lexical/html": "0.52.0",
+    "@lexical/link": "0.52.0",
+    "@lexical/list": "0.52.0",
+    "@lexical/markdown": "0.52.0",
+    "@lexical/rich-text": "0.52.0",
+    "@lexical/selection": "0.52.0",
+    "@lexical/table": "0.52.0",
+    "@lexical/utils": "0.52.0",
+    "lexical": "0.52.0"
+  },
+  "peerDependencies": {
+    "@syntrofic/core": "workspace:*",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@syntrofic/core": "workspace:*",
+    "vue": "^3.5.0"
+  }
+}

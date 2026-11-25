@@ -1,0 +1,694 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Toolbar",
+  "sources": [
+    "src/Toolbar/Toolbar.tsx",
+    "src/Toolbar/index.ts"
+  ],
+  "source": "src/Toolbar/Toolbar.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "sizeVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layout/edgeCompensation.stylex.ts",
+      "names": [
+        "edgeCompSlot"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Section",
+      "module": "src/Section/Section.tsx",
+      "names": [
+        "Section"
+      ],
+      "spec": "Section.json"
+    }
+  ],
+  "tokens": [
+    "--size-element-sm"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Toolbar#styles",
+      "file": "src/Toolbar/Toolbar.tsx",
+      "variable": "styles",
+      "styles": {
+        "baseFlex": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          }
+        ],
+        "baseThreeLane": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "verticalThreeLane": [
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          }
+        ],
+        "startSlot": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "centerSlot": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1000"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "min-content"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "max-content"
+          }
+        ],
+        "sideLane": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "fit-content",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "-webkit-fit-content"
+            ]
+          }
+        ],
+        "endSlot": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-end"
+          }
+        ],
+        "twoLane": [
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "fit-content",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "-webkit-fit-content"
+            ]
+          }
+        ],
+        "twoLaneEnd": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          }
+        ],
+        "startOnly": [
+          {
+            "prop": "flex",
+            "value": "1 1 0%"
+          }
+        ],
+        "twoLaneStart": [
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "fit-content",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "-webkit-fit-content"
+            ]
+          }
+        ],
+        "endOnly": [
+          {
+            "prop": "margin-inline-start",
+            "value": "auto"
+          }
+        ]
+      },
+      "selectors": {
+        "startFolds": [
+          {
+            "path": [
+              ":has(> .astryx-overflow-list)"
+            ],
+            "suffix": ":has(> .astryx-overflow-list)",
+            "decls": [
+              {
+                "prop": "flex-grow",
+                "value": "1"
+              },
+              {
+                "prop": "flex-basis",
+                "value": "0%"
+              },
+              {
+                "prop": "min-width",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "twoLaneStart": [
+          {
+            "path": [
+              ":has(> .astryx-overflow-list)"
+            ],
+            "suffix": ":has(> .astryx-overflow-list)",
+            "decls": [
+              {
+                "prop": "flex-wrap",
+                "value": "nowrap"
+              },
+              {
+                "prop": "min-width",
+                "value": "0"
+              },
+              {
+                "prop": "flex-grow",
+                "value": "1000000"
+              },
+              {
+                "prop": "flex-basis",
+                "value": "0%"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "baseFlex": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 62
+        },
+        "baseThreeLane": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 72
+        },
+        "verticalThreeLane": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 79
+        },
+        "vertical": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 83
+        },
+        "startSlot": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 89
+        },
+        "centerSlot": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 97
+        },
+        "sideLane": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 110
+        },
+        "endSlot": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 117
+        },
+        "twoLane": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 124
+        },
+        "twoLaneEnd": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 130
+        },
+        "startOnly": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 134
+        },
+        "startFolds": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 140
+        },
+        "twoLaneStart": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 150
+        },
+        "endOnly": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 160
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Toolbar#sizeStyles",
+      "file": "src/Toolbar/Toolbar.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "base": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 166
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Toolbar#dynamicStyles",
+      "file": "src/Toolbar/Toolbar.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "gap": {
+          "params": [
+            "gapValue"
+          ],
+          "decls": [
+            {
+              "prop": "gap",
+              "value": "gapValue",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "sideLaneBasis": {
+          "params": [
+            "amount"
+          ],
+          "decls": [
+            {
+              "prop": "flex-basis",
+              "value": "0px"
+            }
+          ],
+          "selectors": [
+            {
+              "path": [
+                ":has(> [data-astryx-edge-comp]:first-child)"
+              ],
+              "suffix": ":has(> [data-astryx-edge-comp]:first-child)",
+              "decls": [
+                {
+                  "prop": "flex-basis",
+                  "value": "amount",
+                  "dynamic": true,
+                  "numericUnit": "px"
+                }
+              ]
+            },
+            {
+              "path": [
+                ":has(> [data-astryx-edge-comp]:last-child)"
+              ],
+              "suffix": ":has(> [data-astryx-edge-comp]:last-child)",
+              "decls": [
+                {
+                  "prop": "flex-basis",
+                  "value": "amount",
+                  "dynamic": true,
+                  "numericUnit": "px"
+                }
+              ]
+            },
+            {
+              "path": [
+                ":has(> [data-astryx-edge-comp]:first-child):has(> [data-astryx-edge-comp]:last-child)"
+              ],
+              "suffix": ":has(> [data-astryx-edge-comp]:first-child):has(> [data-astryx-edge-comp]:last-child)",
+              "decls": [
+                {
+                  "prop": "flex-basis",
+                  "value": "calc(2 * {{amount}})",
+                  "dynamic": true,
+                  "numericUnit": "px"
+                }
+              ]
+            }
+          ],
+          "media": []
+        },
+        "tabIndicatorBottom": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "--_tab-indicator-bottom",
+              "value": "offset",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "gap": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 178
+        },
+        "sideLaneBasis": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 184
+        },
+        "tabIndicatorBottom": {
+          "file": "src/Toolbar/Toolbar.tsx",
+          "line": 192
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "baseFlex": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "justify-content": "space-between"
+      }
+    },
+    "baseThreeLane": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center"
+      }
+    },
+    "verticalThreeLane": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "stretch"
+      }
+    },
+    "vertical": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "column",
+        "flex-wrap": "nowrap",
+        "align-items": "stretch"
+      }
+    },
+    "startSlot": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center"
+      }
+    },
+    "centerSlot": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-grow": "1000",
+        "flex-shrink": "1",
+        "flex-basis": "min-content",
+        "min-width": "0",
+        "max-width": "max-content"
+      }
+    },
+    "sideLane": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "flex-wrap": "wrap",
+        "min-width": [
+          "fit-content",
+          "-webkit-fit-content"
+        ]
+      }
+    },
+    "endSlot": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "flex-end"
+      }
+    },
+    "twoLane": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-wrap": "wrap",
+        "min-width": [
+          "fit-content",
+          "-webkit-fit-content"
+        ]
+      }
+    },
+    "twoLaneEnd": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1"
+      }
+    },
+    "startOnly": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1 1 0%"
+      }
+    },
+    "startFolds": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-basis": "0%",
+        "min-width": "0"
+      }
+    },
+    "twoLaneStart": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-wrap": [
+          "wrap",
+          "nowrap"
+        ],
+        "min-width": [
+          "fit-content",
+          "-webkit-fit-content",
+          "0"
+        ],
+        "flex-grow": "1000000",
+        "flex-basis": "0%"
+      }
+    },
+    "endOnly": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "auto"
+      }
+    },
+    "base": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)"
+      }
+    },
+    "gap": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "gapValue"
+      ],
+      "declarations": {
+        "gap": {
+          "unresolved": true,
+          "expression": "gapValue"
+        }
+      }
+    },
+    "sideLaneBasis": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "amount"
+      ],
+      "declarations": {
+        "flex-basis": [
+          "0px",
+          {
+            "unresolved": true,
+            "expression": "amount"
+          },
+          {
+            "unresolved": true,
+            "expression": "amount"
+          },
+          {
+            "unresolved": true,
+            "expression": "calc(2 * {{amount}})"
+          }
+        ]
+      }
+    },
+    "tabIndicatorBottom": {
+      "file": "src/Toolbar/Toolbar.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "--_tab-indicator-bottom": {
+          "unresolved": true,
+          "expression": "offset"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 18,
+    "expectedStyleKeys": 18,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 3,
+    "declarations": 49,
+    "staticDeclarations": 44,
+    "dynamicDeclarations": 5,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 1,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,845 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Thumbnail",
+  "sources": [
+    "src/Thumbnail/Thumbnail.tsx",
+    "src/Thumbnail/index.ts"
+  ],
+  "source": "src/Thumbnail/Thumbnail.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Skeleton",
+      "module": "src/Skeleton/index.ts",
+      "names": [
+        "Skeleton"
+      ],
+      "spec": "Skeleton.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/Tooltip.tsx",
+      "names": [
+        "Tooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--_press-overlay",
+    "--_press-paint-image",
+    "--_thumbnail-hit-inset",
+    "--color-border",
+    "--color-icon-secondary",
+    "--color-neutral",
+    "--color-on-dark",
+    "--color-overlay",
+    "--color-overlay-hover",
+    "--color-overlay-pressed",
+    "--duration-exit",
+    "--duration-fast",
+    "--ease-exit",
+    "--ease-standard",
+    "--radius-element",
+    "--spacing-1"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Thumbnail#styles",
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "width",
+            "value": "64px"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "imageContainer": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "aspect-ratio",
+            "value": "1"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          }
+        ],
+        "image": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "object-fit",
+            "value": "cover"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ],
+        "insetBorder": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "inherit"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "inset 0 0 0 1px var(--color-border)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "placeholder": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-icon-secondary)"
+          }
+        ],
+        "interactive": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "overlay": [
+          {
+            "prop": "--_press-overlay",
+            "value": "transparent"
+          }
+        ],
+        "interactiveButton": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "removeSlot": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "line-height",
+            "value": "0"
+          }
+        ],
+        "removeButtonOverrides": [
+          {
+            "prop": "--_button-radius",
+            "value": "calc(var(--radius-element) - var(--spacing-1))"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "min-width",
+            "value": "20px"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-dark)"
+          },
+          {
+            "prop": "--_thumbnail-hit-inset",
+            "value": "0px"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "uploadOverlay": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "inherit"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "line-height",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "interactive": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "overlay": [
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "transparent"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "transition-property",
+                "value": "background-color"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "var(--duration-fast)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-standard)"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_press-overlay)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-exit)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "interactiveButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "removeButtonOverrides": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "var(--_thumbnail-hit-inset)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "removeButtonOverrides": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "--_thumbnail-hit-inset",
+                "value": "-2px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 143
+        },
+        "imageContainer": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 151
+        },
+        "image": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 159
+        },
+        "insetBorder": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 165
+        },
+        "placeholder": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 172
+        },
+        "interactive": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 180
+        },
+        "overlay": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 190
+        },
+        "interactiveButton": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 272
+        },
+        "removeSlot": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 284
+        },
+        "removeButtonOverrides": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 291
+        },
+        "disabled": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 311
+        },
+        "uploadOverlay": {
+          "file": "src/Thumbnail/Thumbnail.tsx",
+          "line": 315
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-flex",
+        "flex-direction": "column",
+        "width": "64px",
+        "flex-shrink": "0",
+        "isolation": "isolate"
+      }
+    },
+    "imageContainer": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "width": "100%",
+        "aspect-ratio": "1",
+        "border-radius": "var(--radius-element)",
+        "overflow": "hidden",
+        "background-color": "var(--color-neutral)"
+      }
+    },
+    "image": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "height": "100%",
+        "object-fit": "cover",
+        "display": "block"
+      }
+    },
+    "insetBorder": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "border-radius": "inherit",
+        "box-shadow": "inset 0 0 0 1px var(--color-border)",
+        "pointer-events": "none"
+      }
+    },
+    "placeholder": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "width": "100%",
+        "height": "100%",
+        "color": "var(--color-icon-secondary)"
+      }
+    },
+    "interactive": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "overlay": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_press-overlay": [
+          "transparent",
+          "var(--color-overlay-pressed)",
+          "var(--color-overlay-hover)"
+        ],
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "0",
+        "border-radius": "inherit",
+        "pointer-events": "none",
+        "transition-property": [
+          "background-color",
+          "none",
+          "opacity"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-exit), 200ms)",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "var(--ease-exit)"
+        ],
+        "background-color": [
+          "var(--_press-overlay)",
+          "transparent"
+        ],
+        "background-image": "var(--_press-paint-image)"
+      }
+    },
+    "interactiveButton": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "display": "block",
+        "width": "100%",
+        "height": "100%",
+        "border-radius": "var(--radius-element)",
+        "overflow": "hidden"
+      }
+    },
+    "removeSlot": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "var(--spacing-1)",
+        "inset-inline-end": "var(--spacing-1)",
+        "z-index": "1",
+        "line-height": "0"
+      }
+    },
+    "removeButtonOverrides": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_button-radius": "calc(var(--radius-element) - var(--spacing-1))",
+        "position": [
+          "relative",
+          "absolute"
+        ],
+        "height": "20px",
+        "min-width": "20px",
+        "background-color": "var(--color-overlay)",
+        "color": "var(--color-on-dark)",
+        "--_thumbnail-hit-inset": [
+          "0px",
+          "-2px"
+        ],
+        "content": "\"\"",
+        "inset": "var(--_thumbnail-hit-inset)"
+      }
+    },
+    "disabled": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "pointer-events": "none"
+      }
+    },
+    "uploadOverlay": {
+      "file": "src/Thumbnail/Thumbnail.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "background-color": "var(--color-overlay)",
+        "border-radius": "inherit",
+        "z-index": "1",
+        "line-height": "0"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 12,
+    "expectedStyleKeys": 12,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 87,
+    "staticDeclarations": 87,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 16,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,10 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@keyframes layer-dismissal-story-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.layer-dismissal-story-pulse {
+  display: inline-block;
+  animation: layer-dismissal-story-pulse 600ms infinite;
+}

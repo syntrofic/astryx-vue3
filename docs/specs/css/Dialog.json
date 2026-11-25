@@ -1,0 +1,1273 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Dialog",
+  "sources": [
+    "src/Dialog/Dialog.tsx",
+    "src/Dialog/DialogContext.ts",
+    "src/Dialog/DialogHeader.tsx",
+    "src/Dialog/index.ts",
+    "src/Dialog/useImperativeDialog.tsx"
+  ],
+  "source": "src/Dialog/Dialog.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Layer/layerTextReset.stylex.ts",
+      "names": [
+        "layerTextReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerStructureReset.stylex.ts",
+      "names": [
+        "layerStructureReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layout/containerCorners.stylex.ts",
+      "names": [
+        "containerCornerStyles"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "containerPaddingBlockEndVarStyles",
+        "containerPaddingBlockStartVarStyles",
+        "containerPaddingInlineVarStyles",
+        "overlayPaddingReset",
+        "paddingStyles"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/Heading.tsx",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/layerScopedContext.tsx",
+      "names": [
+        "LayerContentBoundary",
+        "LayerDepthProvider",
+        "useBackdropPress",
+        "useLayerDismissal",
+        "useModalOutlet"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Layout",
+      "module": "src/Layout/LayoutHeader.tsx",
+      "names": [
+        "LayoutHeader"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--_dialog-header-end-offset",
+    "--_dialog-header-title-offset",
+    "--_dialog-radius",
+    "--_dialog-radius-bottom-left",
+    "--_dialog-radius-bottom-right",
+    "--_dialog-radius-end-end",
+    "--_dialog-radius-end-start",
+    "--_dialog-radius-start-end",
+    "--_dialog-radius-start-start",
+    "--_dialog-radius-top-left",
+    "--_dialog-radius-top-right",
+    "--astryx-dialog-padding",
+    "--astryx-dialog-padding-block-end",
+    "--astryx-dialog-padding-block-start",
+    "--astryx-dialog-padding-inline",
+    "--astryx-dialog-padding-inline-end",
+    "--astryx-dialog-padding-inline-start",
+    "--color-background-surface",
+    "--color-overlay",
+    "--color-text-primary",
+    "--duration-medium-max",
+    "--ease-standard",
+    "--radius-container",
+    "--shadow-high",
+    "--size-element-md",
+    "--spacing-0",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--text-heading-2-leading",
+    "--text-heading-2-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Dialog#styles",
+      "file": "src/Dialog/Dialog.tsx",
+      "variable": "styles",
+      "styles": {
+        "dialog": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "margin",
+            "value": "auto"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "--_dialog-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dialog-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dialog-radius)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-high)"
+          },
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "height",
+            "value": "fit-content"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-medium-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          }
+        ],
+        "open": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "animation-name",
+            "value": "enterDirectional",
+            "keyframes": true
+          }
+        ],
+        "openSettled": [
+          {
+            "prop": "animation-name",
+            "value": "none"
+          }
+        ],
+        "fullscreen": [
+          {
+            "prop": "width",
+            "value": "100dvw"
+          },
+          {
+            "prop": "height",
+            "value": "100dvh"
+          },
+          {
+            "prop": "max-width",
+            "value": "100dvw"
+          },
+          {
+            "prop": "max-height",
+            "value": "100dvh"
+          },
+          {
+            "prop": "--_dialog-radius",
+            "value": "0px"
+          },
+          {
+            "prop": "border-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          }
+        ],
+        "fullscreenOpen": [
+          {
+            "prop": "animation-name",
+            "value": "enterFullscreen",
+            "keyframes": true
+          }
+        ],
+        "fullscreenSafeArea": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--astryx-dialog-padding-block-end, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-bottom, 0px))))"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))))"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))))"
+          }
+        ],
+        "inner": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex",
+            "value": "1 1 auto"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "border-radius",
+            "value": "inherit"
+          }
+        ],
+        "innerCorners": [
+          {
+            "prop": "--_container-host-radius",
+            "value": "var(--_dialog-radius)"
+          },
+          {
+            "prop": "--_container-host-radius-top-left",
+            "value": "var(--_dialog-radius-top-left)"
+          },
+          {
+            "prop": "--_container-host-radius-top-right",
+            "value": "var(--_dialog-radius-top-right)"
+          },
+          {
+            "prop": "--_container-host-radius-bottom-right",
+            "value": "var(--_dialog-radius-bottom-right)"
+          },
+          {
+            "prop": "--_container-host-radius-bottom-left",
+            "value": "var(--_dialog-radius-bottom-left)"
+          },
+          {
+            "prop": "--_container-host-radius-start-start",
+            "value": "var(--_dialog-radius-start-start)"
+          },
+          {
+            "prop": "--_container-host-radius-start-end",
+            "value": "var(--_dialog-radius-start-end)"
+          },
+          {
+            "prop": "--_container-host-radius-end-start",
+            "value": "var(--_dialog-radius-end-start)"
+          },
+          {
+            "prop": "--_container-host-radius-end-end",
+            "value": "var(--_dialog-radius-end-end)"
+          }
+        ],
+        "inlineWrapper": [
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "--_dialog-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dialog-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dialog-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dialog-radius)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-high)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "height",
+            "value": "fit-content"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ]
+      },
+      "selectors": {
+        "backdrop": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay)"
+              }
+            ]
+          }
+        ],
+        "fullscreenSafeArea": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))))"
+              },
+              {
+                "prop": "padding-inline-end",
+                "value": "var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "dialog": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "200ms"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "cubic-bezier(0.42, 0, 0.58, 1)"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "enterFullscreen",
+                "keyframes": true
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "fullscreenOpen": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "enterFullscreen",
+                "keyframes": true
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "inlineWrapper": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "dialog": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 206
+        },
+        "open": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 267
+        },
+        "openSettled": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 282
+        },
+        "backdrop": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 286
+        },
+        "fullscreen": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 291
+        },
+        "fullscreenOpen": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 303
+        },
+        "fullscreenSafeArea": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 312
+        },
+        "inner": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 324
+        },
+        "innerCorners": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 333
+        },
+        "inlineWrapper": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 346
+        }
+      },
+      "keyframes": {
+        "enterDirectional": {
+          "file": "src/Dialog/Dialog.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(var(--dialog-dir-x, 0px), var(--dialog-dir-y, 16px)) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "enterFullscreen": {
+          "file": "src/Dialog/Dialog.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Dialog#dynamicStyles",
+      "file": "src/Dialog/Dialog.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "sizing": {
+          "params": [
+            "width",
+            "maxWidth",
+            "maxHeight"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-height",
+              "value": "maxHeight",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "position": {
+          "params": [
+            "top",
+            "insetInlineStart",
+            "insetInlineEnd",
+            "bottom"
+          ],
+          "decls": [
+            {
+              "prop": "margin",
+              "value": "0"
+            },
+            {
+              "prop": "top",
+              "value": "top",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "inset-inline-start",
+              "value": "insetInlineStart",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "inset-inline-end",
+              "value": "insetInlineEnd",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "bottom",
+              "value": "bottom",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "sizing": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 402
+        },
+        "position": {
+          "file": "src/Dialog/Dialog.tsx",
+          "line": 407
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DialogHeader#styles",
+      "file": "src/Dialog/DialogHeader.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "--_dialog-header-title-offset",
+            "value": "calc(var(--size-element-md) / 2 - var(--spacing-2) - var(--text-heading-2-size) * var(--text-heading-2-leading) / 2)"
+          },
+          {
+            "prop": "--_dialog-header-end-offset",
+            "value": "0px"
+          },
+          {
+            "prop": "margin-block",
+            "value": "min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px)"
+          }
+        ],
+        "endBlockEdgeCompensation": [
+          {
+            "prop": "--_dialog-header-end-offset",
+            "value": "calc(-1 * var(--spacing-2))"
+          }
+        ],
+        "endInlineEdgeCompensation": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--spacing-2))"
+          }
+        ],
+        "titleWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0)"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block",
+            "value": "calc(var(--_dialog-header-title-offset) - min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px))"
+          }
+        ],
+        "titleFocusable": [
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "actions": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "startSlot": [
+          {
+            "prop": "margin-block",
+            "value": "calc(0px - min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px))"
+          }
+        ],
+        "endSlot": [
+          {
+            "prop": "margin-block",
+            "value": "calc(var(--_dialog-header-end-offset) - min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 52
+        },
+        "endBlockEdgeCompensation": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 65
+        },
+        "endInlineEdgeCompensation": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 68
+        },
+        "titleWrapper": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 71
+        },
+        "titleFocusable": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 79
+        },
+        "actions": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 82
+        },
+        "startSlot": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 88
+        },
+        "endSlot": {
+          "file": "src/Dialog/DialogHeader.tsx",
+          "line": 91
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "dialog": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "margin": "auto",
+        "padding": "0",
+        "border-width": [
+          "0",
+          "1px"
+        ],
+        "border-style": [
+          "none",
+          "solid"
+        ],
+        "background-color": "var(--color-background-surface)",
+        "color": "var(--color-text-primary)",
+        "--_dialog-radius": "var(--radius-container)",
+        "--_dialog-radius-top-left": "initial",
+        "--_dialog-radius-top-right": "initial",
+        "--_dialog-radius-bottom-right": "initial",
+        "--_dialog-radius-bottom-left": "initial",
+        "--_dialog-radius-start-start": "initial",
+        "--_dialog-radius-start-end": "initial",
+        "--_dialog-radius-end-start": "initial",
+        "--_dialog-radius-end-end": "initial",
+        "border-radius": "var(--_dialog-radius)",
+        "box-shadow": "var(--shadow-high)",
+        "display": "none",
+        "flex-direction": "column",
+        "height": "fit-content",
+        "overscroll-behavior": "contain",
+        "opacity": "0",
+        "animation-duration": [
+          "var(--duration-medium-max)",
+          "200ms"
+        ],
+        "animation-timing-function": [
+          "var(--ease-standard)",
+          "cubic-bezier(0.42, 0, 0.58, 1)"
+        ],
+        "animation-fill-mode": "backwards",
+        "border-color": "CanvasText"
+      }
+    },
+    "open": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "opacity": "1",
+        "animation-name": "none"
+      }
+    },
+    "openSettled": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-name": "none"
+      }
+    },
+    "backdrop": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay)"
+      }
+    },
+    "fullscreen": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100dvw",
+        "height": "100dvh",
+        "max-width": "100dvw",
+        "max-height": "100dvh",
+        "--_dialog-radius": "0px",
+        "border-radius": "0",
+        "border-width": "0",
+        "margin": "0",
+        "inset": "0"
+      }
+    },
+    "fullscreenOpen": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-name": "none"
+      }
+    },
+    "fullscreenSafeArea": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))))",
+        "padding-block-end": "var(--astryx-dialog-padding-block-end, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-bottom, 0px))))",
+        "padding-inline-start": [
+          "var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))))",
+          "var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))))"
+        ],
+        "padding-inline-end": [
+          "var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))))",
+          "var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))))"
+        ]
+      }
+    },
+    "inner": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex": "1 1 auto",
+        "min-height": "0",
+        "overflow": "hidden",
+        "border-radius": "inherit"
+      }
+    },
+    "innerCorners": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_container-host-radius": "var(--_dialog-radius)",
+        "--_container-host-radius-top-left": "var(--_dialog-radius-top-left)",
+        "--_container-host-radius-top-right": "var(--_dialog-radius-top-right)",
+        "--_container-host-radius-bottom-right": "var(--_dialog-radius-bottom-right)",
+        "--_container-host-radius-bottom-left": "var(--_dialog-radius-bottom-left)",
+        "--_container-host-radius-start-start": "var(--_dialog-radius-start-start)",
+        "--_container-host-radius-start-end": "var(--_dialog-radius-start-end)",
+        "--_container-host-radius-end-start": "var(--_dialog-radius-end-start)",
+        "--_container-host-radius-end-end": "var(--_dialog-radius-end-end)"
+      }
+    },
+    "inlineWrapper": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "0",
+        "background-color": "var(--color-background-surface)",
+        "--_dialog-radius": "var(--radius-container)",
+        "--_dialog-radius-top-left": "initial",
+        "--_dialog-radius-top-right": "initial",
+        "--_dialog-radius-bottom-right": "initial",
+        "--_dialog-radius-bottom-left": "initial",
+        "--_dialog-radius-start-start": "initial",
+        "--_dialog-radius-start-end": "initial",
+        "--_dialog-radius-end-start": "initial",
+        "--_dialog-radius-end-end": "initial",
+        "border-radius": "var(--_dialog-radius)",
+        "box-shadow": "var(--shadow-high)",
+        "border-width": [
+          "0",
+          "1px"
+        ],
+        "border-style": [
+          "none",
+          "solid"
+        ],
+        "display": "flex",
+        "flex-direction": "column",
+        "height": "fit-content",
+        "overscroll-behavior": "contain",
+        "border-color": "CanvasText"
+      }
+    },
+    "sizing": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width",
+        "maxWidth",
+        "maxHeight"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        },
+        "max-height": {
+          "unresolved": true,
+          "expression": "maxHeight"
+        }
+      }
+    },
+    "position": {
+      "file": "src/Dialog/Dialog.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "top",
+        "insetInlineStart",
+        "insetInlineEnd",
+        "bottom"
+      ],
+      "declarations": {
+        "margin": "0",
+        "top": {
+          "unresolved": true,
+          "expression": "top"
+        },
+        "inset-inline-start": {
+          "unresolved": true,
+          "expression": "insetInlineStart"
+        },
+        "inset-inline-end": {
+          "unresolved": true,
+          "expression": "insetInlineEnd"
+        },
+        "bottom": {
+          "unresolved": true,
+          "expression": "bottom"
+        }
+      }
+    },
+    "container": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "flex-start",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-3)",
+        "--_dialog-header-title-offset": "calc(var(--size-element-md) / 2 - var(--spacing-2) - var(--text-heading-2-size) * var(--text-heading-2-leading) / 2)",
+        "--_dialog-header-end-offset": "0px",
+        "margin-block": "min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px)"
+      }
+    },
+    "endBlockEdgeCompensation": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_dialog-header-end-offset": "calc(-1 * var(--spacing-2))"
+      }
+    },
+    "endInlineEdgeCompensation": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "calc(-1 * var(--spacing-2))"
+      }
+    },
+    "titleWrapper": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0)",
+        "flex": "1",
+        "min-width": "0",
+        "margin-block": "calc(var(--_dialog-header-title-offset) - min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px))"
+      }
+    },
+    "titleFocusable": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline": "none"
+      }
+    },
+    "actions": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "flex-shrink": "0"
+      }
+    },
+    "startSlot": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "calc(0px - min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px))"
+      }
+    },
+    "endSlot": {
+      "file": "src/Dialog/DialogHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "calc(var(--_dialog-header-end-offset) - min(var(--_dialog-header-title-offset), var(--_dialog-header-end-offset), 0px))"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 20,
+    "expectedStyleKeys": 20,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 2,
+    "declarations": 123,
+    "staticDeclarations": 116,
+    "dynamicDeclarations": 7,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 2,
+    "tokens": 31,
+    "coveragePercent": 100
+  }
+}

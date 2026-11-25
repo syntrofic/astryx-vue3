@@ -1,0 +1,35 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * @file hoverCard.css
+ * @input 无
+ * @output HoverCard 的表面样式（容器背景/圆角/阴影 + 内容内边距）
+ * @position `useHoverCard` 的样式依赖：composable 消费者（不渲染 HoverCard.vue）
+ *   通过本文件拿到与官方 `useHoverCard` 的 `styles.container` / `styles.content`
+ *   等价的表面，类名与 HoverCard.vue 使用的 `.astryx-hover-card` /
+ *   `.astryx-hover-card__content` 相同。
+ *
+ * 为什么单独成文件：parity:css 只扫描组件目录下 `.vue` 的 `<style>` 块，
+ * HoverCard.vue 必须保留自己的声明（L3 校验源）；而 `useHoverCard` 的消费者
+ * （Timestamp 的悬停卡片）不会加载 HoverCard.vue，需要一份可 side-effect import
+ * 的表面样式。两处声明逐条一致，避免运行时形态分叉。
+ */
+
+@layer astryx-base {
+  /* 官方 useHoverCard.tsx styles.container（主题表面：背景/圆角/阴影）。 */
+  .astryx-hover-card {
+    background-color: var(--color-background-surface);
+    --_hovercard-radius: var(--radius-container);
+    border-radius: var(--_hovercard-radius);
+    box-shadow: var(--shadow-med);
+  }
+
+  /* 官方 useHoverCard.tsx styles.content（内容内边距）。 */
+  .astryx-hover-card__content {
+    display: block;
+    padding-block-start: var(--spacing-3);
+    padding-block-end: var(--spacing-3);
+    padding-inline-start: var(--spacing-3);
+    padding-inline-end: var(--spacing-3);
+  }
+}

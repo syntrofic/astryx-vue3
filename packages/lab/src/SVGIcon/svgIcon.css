@@ -1,0 +1,81 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  .astryx-svg-icon, .astryx-weighted-svg-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .astryx-svg-icon {
+    --icon-layer-primary-fill: none;
+    --icon-layer-primary-stroke: currentColor;
+    --icon-layer-primary-opacity: 1;
+    --icon-layer-primary-stroke-role-fill: none;
+    --icon-layer-primary-stroke-role-stroke: currentColor;
+    --icon-layer-primary-stroke-role-opacity: 1;
+    --icon-layer-primary-stroke-role-width: 1.5;
+    --icon-layer-secondary-fill: none;
+    --icon-layer-secondary-stroke: currentColor;
+    --icon-layer-secondary-opacity: 1;
+    --icon-layer-secondary-stroke-role-fill: none;
+    --icon-layer-secondary-stroke-role-stroke: currentColor;
+    --icon-layer-secondary-stroke-role-opacity: 1;
+    --icon-layer-secondary-stroke-role-width: 1.5;
+    --icon-stroke-linecap: round;
+    --icon-stroke-linejoin: round;
+    --icon-padding: 0px;
+    --icon-inline-offset: 0px;
+    --icon-block-offset: 0px;
+    --icon-bold-stroke-boost: 0.5;
+    --icon-gap: 0.75;
+    --icon-gap-linejoin: round;
+    padding-inline-start: var(--icon-inline-offset);
+    padding-block-start: var(--icon-block-offset);
+  }
+
+  .astryx-weighted-svg-icon {
+    vertical-align: middle;
+    font-family: AstryxWeightProbe;
+    font-synthesis: none;
+    overflow: clip;
+  }
+
+  .astryx-weighted-svg-icon__probe {
+    container: astryx-icon-weight / inline-size;
+    flex-shrink: 0;
+    width: 1ch;
+    height: 100%;
+  }
+
+  .astryx-weighted-svg-icon__svg {
+    display: block;
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: currentColor;
+  }
+
+  .astryx-weighted-icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  @container astryx-icon-weight (width > 1em) and (width < 1.35em) {
+    .astryx-weighted-svg-icon__svg { --astryx-icon-weight-read: 300; }
+  }
+  @container astryx-icon-weight (width >= 1.35em) and (width < 1.45em) {
+    .astryx-weighted-svg-icon__svg { --astryx-icon-weight-read: 400; }
+  }
+  @container astryx-icon-weight (width >= 1.45em) and (width < 1.55em) {
+    .astryx-weighted-svg-icon__svg { --astryx-icon-weight-read: 500; }
+  }
+  @container astryx-icon-weight (width >= 1.55em) and (width < 1.65em) {
+    .astryx-weighted-svg-icon__svg { --astryx-icon-weight-read: 600; }
+  }
+  @container astryx-icon-weight (width >= 1.65em) and (width < 2.1em) {
+    .astryx-weighted-svg-icon__svg { --astryx-icon-weight-read: 700; }
+  }
+}

@@ -1,0 +1,41 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/utils/focusOutline.stylex.ts +
+ *   src/internal/touchHitArea.stylex.ts（TabList 家族共用的焦点环 / 命中带）。
+ *
+ * @file tab-extra.css
+ * @output Tab / TabMenu / 滚动按钮的键盘焦点环；触屏命中外扩。
+ * @position 这些声明来自共享 utils/internal 模块，不在
+ *   docs/specs/css/TabList.json 的本地 styleKeys 里；写进 .vue 会被 parity:css
+ *   判为「多余属性」❌，因此独立 CSS 由 index.ts 引入。
+ */
+
+@layer astryx-base {
+  .astryx-tab:focus-visible,
+  .astryx-tab-menu:focus-visible,
+  .astryx-tab-scroll-button:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-tab:focus:not(:focus-visible),
+  .astryx-tab-menu:focus:not(:focus-visible),
+  .astryx-tab-scroll-button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  @media (pointer: coarse) {
+    .astryx-tab::after,
+    .astryx-tab-menu::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(-1 * var(--astryx-touch-hit-inset-block, 0px));
+      inset-inline: calc(-1 * var(--astryx-touch-hit-inset-inline, 0px));
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+}

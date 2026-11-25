@@ -1,0 +1,163 @@
+[
+  {
+    "slug": "packages/core",
+    "title": "Astryx Core",
+    "description": "The Astryx component library: accessible, themeable React components with built-in spacing, dark mode, and StyleX styling.",
+    "keywords": [
+      "@astryxdesign/core",
+      "upstream",
+      "package reference"
+    ],
+    "upstream": {
+      "name": "@astryxdesign/core",
+      "version": "0.7.17",
+      "source": "https://github.com/meta/astryx/blob/0b48882df9c0bf8e49c8f7306737b6972c8dcd15/packages/core/README.md"
+    },
+    "sections": [
+      {
+        "id": "component-docs",
+        "title": "Component Docs",
+        "content": [
+          {
+            "type": "prose",
+            "text": "Look up any component's full API (props, variants, examples, best practices, and theming) via the Astryx CLI:\n\n```bash\nnpx @astryxdesign/cli init                   # one-time: writes the component guide into AGENTS.md / CLAUDE.md\nnpx @astryxdesign/cli component Button        # full docs for a component\nnpx @astryxdesign/cli component --list        # list all components\n```\n\n> Use the scoped `@astryxdesign/cli`: it runs with or without installing, while the unscoped `astryx` resolves to an unrelated npm package until the CLI is a dependency."
+          }
+        ]
+      },
+      {
+        "id": "page-layouts",
+        "title": "Page Layouts",
+        "content": [
+          {
+            "type": "prose",
+            "text": "Building a full page? Start with a template rather than composing from scratch.\nTemplates are content-only; they compose `Layout` with header, content, and\npanel slots into common page patterns (dashboards, settings, forms, detail pages).\nWrap them in your own app chrome (`AppShell`, `TopNav`, `SideNav`) to add\nglobal navigation.\n\nRequires `@astryxdesign/cli` at Core's version: `npm install -D -E @astryxdesign/cli@<core version>` (leave out `-E` when Core has a `^` or `~` range).\n\n```bash\nastryx template --list              # browse all page and block templates\nastryx template dashboard           # emit full page source\nastryx template settings --skeleton # layout skeleton with spatial annotations\n```"
+          }
+        ]
+      },
+      {
+        "id": "related-packages",
+        "title": "Related Packages",
+        "content": [
+          {
+            "type": "prose",
+            "text": "| Package                                                                                           | Description                                                   |\n| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |\n| [`@astryxdesign/cli`](#/docs/packages/cli)                      | CLI tooling: component docs, templates, scaffolding, codemods |\n| [`@astryxdesign/theme-neutral`](https://github.com/meta/astryx/tree/main/packages/themes/neutral) | Muted, minimal theme (Lucide icons)                           |"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "packages/cli",
+    "title": "Astryx CLI",
+    "description": "The Astryx CLI: scaffold projects, browse templates, generate themes, and get agent-ready docs from the command line.",
+    "keywords": [
+      "@astryxdesign/cli",
+      "upstream",
+      "package reference"
+    ],
+    "upstream": {
+      "name": "@astryxdesign/cli",
+      "version": "0.7.17",
+      "source": "https://github.com/meta/astryx/blob/0b48882df9c0bf8e49c8f7306737b6972c8dcd15/packages/cli/README.md"
+    },
+    "sections": [
+      {
+        "id": "install-it-once-for-your-computer",
+        "title": "Install it once for your computer",
+        "content": [
+          {
+            "type": "prose",
+            "text": "```bash\nnpm i -g @astryxdesign/cli\n```\n\nThen `astryx` works in any folder, for you and for every coding agent on your computer. In a project, Astryx runs the project's own version, so a global install never changes what a project gets; outside a project, your global version answers. It tells you when a newer version is out, and never upgrades itself or a project.\n\n- Project install, global install, or both (recommended)? `astryx docs global/project-global-or-both` compares them.\n- How it works, and what it prints: `astryx docs global`.\n- Something looks wrong: `astryx docs global/problems`. Uninstall: `astryx docs global/uninstall`."
+          }
+        ]
+      },
+      {
+        "id": "reading-the-clis-own-docs",
+        "title": "Reading the CLI's own docs",
+        "content": [
+          {
+            "type": "prose",
+            "text": "The CLI documents itself, so these commands print what the installed version does:\n\n- `astryx <command> --help`: one command's arguments and options.\n- `astryx manifest --json`: every command, option, and response type, as JSON.\n- `astryx docs cli`: the CLI's docs tree, one level at a time.\n  `astryx docs cli/commands` lists every command, `astryx docs cli/api` lists\n  the API's functions, schemas, and enums, and a route such as\n  `astryx docs cli/api/functions/search` prints one.\n- `astryx docs authoring/field-reference --index`: the field reference, with one\n  section for each file an author writes: the `astryx.config.*` file, the\n  `astryx.integration.*` manifest, codemods, and every doc type (`ComponentDoc`,\n  `TemplateDoc`, `ThemeDoc`, and the rest). Read one section with\n  `astryx docs authoring <section>`, for example `astryx docs authoring config`.\n- `astryx docs authoring`: the guides to building an integration package,\n  from a quick start to publishing.\n- `astryx docs`: every docs topic, including the design-system guides (for\n  example `tokens`, `theme`, and `layout`)."
+          }
+        ]
+      },
+      {
+        "id": "finding-things-astryx-search",
+        "title": "Finding things: astryx search",
+        "content": [
+          {
+            "type": "prose",
+            "text": "When you don't know whether what you need is a component, a hook, a docs topic,\nor a template, search across all of them at once. Results are ranked by\nrelevance: keyword and fuzzy matching (typos included) score each match.\nBetween score bands results keep the lexical order, whose domain priority can\nput a weaker component, hook, template, or theme above a stronger doc, and a\nquery that is an entry's exact name answers with that entry first. The one\nexception: a family's root can move directly before a part of its own family\nwhen the part adds nothing the query asked for (`code sample` lists CodeBlock\nbefore Code). Inside a\nband, fixed weights order the matches, so a description match can lead a\nkeyword match in the same band. Each result is tagged with its domain plus the\nfollow-up command to run:\n\n```bash\n$ astryx search button\n\nResults for \"button\" (20 of 239):\n\n  [component]  Button\n               Button triggers an action when clicked. Use it for form submissions…\n               → astryx component Button\n\n  [component]  IconButton\n               A button that shows only an icon with no visible text…\n               → astryx component IconButton\n\n  [hook]       useClickableContainer\n               Makes a container element clickable while preserving nested…\n               → astryx hook useClickableContainer\n\n  [template]   Banner — Collapsible\n               Combine an action button, dismiss control, and expandable detail area…\n               → astryx template BannerCollapsibleContent\n```\n\n(The CLI prints the follow-up commands so they reach the release that answered — the project's runner, such as `pnpm exec astryx …`, when the project's own CLI answered, `astryx …` outside a project for the copy installed for your computer, or the package pinned to the answering release, such as `npx @astryxdesign/cli@0.7.2 …`, otherwise — or with the command an installed integration sets as its `cliCommand`.)\n\nOptions:\n\n- `--type <component|hook|doc|template|theme>`: restrict to a single domain (`doc` and `theme` work outside an app too)\n- `--limit <n>`: cap the number of results (default 20)\n- `--verbose`: also print each result's match score and reason, and its whole description\n- `--json`: typed `{ apiVersion, type: 'search', data: { query, matchCount, results } }` envelope — `matchCount` is how many candidates matched in total, `results` the slice `--limit` allowed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "packages/richtext",
+    "title": "Astryx Rich Text",
+    "description": "Astryx rich text — a Lexical-based rich text editor and viewer, styled with Astryx design tokens.",
+    "keywords": [
+      "@astryxdesign/richtext",
+      "upstream",
+      "package reference"
+    ],
+    "upstream": {
+      "name": "@astryxdesign/richtext",
+      "version": "0.7.17",
+      "source": "https://github.com/meta/astryx/blob/0b48882df9c0bf8e49c8f7306737b6972c8dcd15/packages/richtext/README.md"
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "content": [
+          {
+            "type": "prose",
+            "text": "Astryx rich text — a Lexical-based rich text editor and read-only viewer, styled\nwith Astryx design tokens.\n\n```tsx\nimport {RichTextEditor, RichTextView} from '@astryxdesign/richtext';\n\n<RichTextEditor label=\"Notes\" onChange={setState} />;\n<RichTextView value={serializedState} />;\n```\n\nThe editor is deliberately minimal and extensible: pass `nodes` and `plugins` to\nlayer richer behaviour (toolbars, mentions, hover cards) on top without forking.\n`RichTextEditorToolbar` is a composable formatting toolbar for the editor's\n`toolbar` slot, and `markdownToEditorStateJSON` / `editorStateJSONToMarkdown`\nconvert Markdown to and from serialized editor state headlessly (no mounted\neditor required). The server-safe serializers are also available from\n`@astryxdesign/richtext/markdown`.\n\n`RichTextView` and core `Markdown` render the same document the same way, and\nMarkdown imported into the editor exports back byte for byte when nothing was\nedited.\n\nServer rendering outputs no document content: `RichTextView` and\n`RichTextEditor` fill their blocks on the client. For content that must be in\nthe server HTML, render it with core `Markdown`, which renders the same\nMarkdown document on the server (affordances only RichText draws appear in\ntheir Markdown form), or convert it with `@astryxdesign/richtext/markdown`."
+          }
+        ]
+      },
+      {
+        "id": "built-on-lexical",
+        "title": "Built on Lexical",
+        "content": [
+          {
+            "type": "prose",
+            "text": "RichText is built on [Lexical](https://lexical.dev) and does not hide it:\n`nodes` and `transformers` take Lexical types, `plugins` takes Lexical React\nplugins, and `onChange(editorState, editor)` and the editor ref's\n`getEditorState()` report Lexical types, so you extend the editor with Lexical\ndirectly. The value you store is serialized Lexical editor state;\n`markdownToEditorStateJSON` and `editorStateJSONToMarkdown` convert it to and\nfrom Markdown.\n\nRichText supports one Lexical minor at a time, named by its `lexical` and\n`@lexical/*` peer ranges. Those are **optional** peer dependencies, so your\npackage manager does not add them: install them at that minor alongside\nrichtext. See the RFC:\n[meta/astryx#3899](https://github.com/meta/astryx/issues/3899)."
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Install",
+        "content": [
+          {
+            "type": "prose",
+            "text": "```bash\nnpm install @astryxdesign/richtext @astryxdesign/core\n```\n\nThen install every `lexical` and `@lexical/*` package listed in richtext's\n`peerDependencies`, at the range shown there (`npm view @astryxdesign/richtext\npeerDependencies` prints them).\n\n`@astryxdesign/richtext` is released together with `@astryxdesign/core` at the\nsame version; install matching versions. `lexical` and the `@lexical/*` packages\nare optional peer dependencies, so a project that only uses the headless\nMarkdown serializers installs just those.\n\nRichText ships prebuilt CSS and JS, like `@astryxdesign/core`: import its\nstylesheet beside Core's and your theme's, with no StyleX or Babel setup. Never\ncompile richtext's source.\n\n```tsx\nimport '@astryxdesign/core/reset.css';\nimport '@astryxdesign/core/astryx.css';\nimport '@astryxdesign/theme-neutral/theme.css'; // or your theme's CSS\nimport '@astryxdesign/richtext/richtext.css';\n```\n\n`richtext.css` emits into `@layer astryx-base`, the layer `astryx.css` opens,\nso your theme's token overrides (`@layer astryx-theme`) win over it, as long\nas Core's `reset.css` (or a `@layer reset, astryx-base, astryx-theme;` line,\nif your app has its own reset) loads first."
+          }
+        ]
+      },
+      {
+        "id": "editing-code-blocks",
+        "title": "Editing code blocks",
+        "content": [
+          {
+            "type": "prose",
+            "text": "In a code block, Tab and Shift+Tab indent and outdent every line the selection\ntouches, by the indent the block already uses: a tab when one of its lines\nstarts with a tab, otherwise the fewest leading spaces of any indented line,\nkept between 2 and 8, otherwise 2 spaces. Press Escape, then Tab, to move focus\nout of the editor.\n\nBackspace at the very start of a code block turns it into a paragraph of its\nlines, instead of merging the code into the block above.\n\nPasting rich content into a code block inserts its plain text, one line per\nblock: headings, lists, tables, and formatting never land inside the code."
+          }
+        ]
+      },
+      {
+        "id": "examples",
+        "title": "Examples",
+        "content": [
+          {
+            "type": "prose",
+            "text": "Interactive examples live in Storybook under **RichText/RichTextEditor**\n(`apps/storybook/stories/RichTextEditor.stories.tsx`)."
+          }
+        ]
+      }
+    ]
+  }
+]

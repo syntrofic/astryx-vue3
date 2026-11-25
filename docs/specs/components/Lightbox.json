@@ -1,0 +1,184 @@
+{
+  "name": "Lightbox",
+  "displayName": "Lightbox",
+  "group": "Lightbox",
+  "category": "Overlay",
+  "tier": 4,
+  "keywords": [
+    "lightbox",
+    "image",
+    "video",
+    "viewer",
+    "gallery",
+    "zoom",
+    "fullscreen",
+    "media",
+    "photo",
+    "preview"
+  ],
+  "description": "A fullscreen overlay for viewing images and videos at full resolution. Supports single-item and gallery modes with prev/next navigation and swiping, optional zoom and pan for images, and native video controls.",
+  "usage": {
+    "description": "A fullscreen overlay for viewing images and videos at full resolution. Supports single-item and gallery modes with prev/next navigation and swiping, optional zoom and pan for images, and native video controls.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Always provide alt text for every image for screen reader accessibility."
+      },
+      {
+        "guidance": true,
+        "description": "Use gallery mode with onIndexChange for multi-image sets."
+      },
+      {
+        "guidance": true,
+        "description": "Enable hasZoom only when viewing high-resolution images that benefit from close inspection."
+      },
+      {
+        "guidance": false,
+        "description": "Use the lightbox for content other than images and videos; it shows one media item at a time."
+      },
+      {
+        "guidance": false,
+        "description": "Nest interactive content inside captions; keep them plain text."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Viewer overlay",
+        "required": true,
+        "description": "Full-viewport dialog overlay that contains the active media and controls."
+      },
+      {
+        "name": "Media",
+        "required": true,
+        "description": "Active image or video presented inside the viewer."
+      },
+      {
+        "name": "Close button",
+        "required": true,
+        "description": "Button that closes the viewer."
+      },
+      {
+        "name": "Previous button",
+        "required": false,
+        "description": "Gallery button that moves to the previous media item."
+      },
+      {
+        "name": "Next button",
+        "required": false,
+        "description": "Gallery button that moves to the next media item."
+      },
+      {
+        "name": "Caption",
+        "required": false,
+        "description": "Caller-provided caption displayed below the active media, in a band at the bottom of the viewer. It shows at most two lines, for a single photo as for a gallery; a longer caption ends in an inline \"more\" link that opens it in full over the photo."
+      },
+      {
+        "name": "Counter",
+        "required": false,
+        "description": "Current position and total shown in gallery mode."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": true,
+      "default": null,
+      "description": "Whether the lightbox is open."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(isOpen: boolean) => void",
+      "required": true,
+      "default": null,
+      "description": "Callback when the lightbox open state changes: the Close button, Escape, a tap beside the media, or, on a phone or tablet, dragging a photo down from its fitted size."
+    },
+    {
+      "name": "media",
+      "type": "LightboxMedia | LightboxMedia[]",
+      "required": true,
+      "default": null,
+      "description": "Media to display. Pass a single object for one item, or an array for gallery mode with prev/next navigation (on a phone or tablet, a swipe moves between items too). Each item is {src: string, alt: string, caption?: ReactNode, type?: 'image' | 'video'}; type defaults to 'image', and zoom/pan is disabled for 'video'."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Current index in gallery mode (when media is an array)."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback when the gallery index changes: prev/next, the arrow keys, or a swipe."
+    },
+    {
+      "name": "hasZoom",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Enable zoom (images only): pinch (or ctrl-wheel), or double-tap or double-click to zoom in at that point and back; Enter/Space/+/- zoom 2× about the centre and back, and 0 returns to the fitted size. When zoomed, drag or scroll a trackpad to pan, or use arrow keys; on a phone or a tablet, the pan has momentum."
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Initial image index in gallery mode for uncontrolled usage."
+    },
+    {
+      "name": "hasAutoPlay",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Automatically start video playback when a video media item is shown."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be stylex.create() value."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-lightbox",
+        "visualProps": []
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Lightbox",
+    "docDir": "Lightbox",
+    "files": [
+      "Lightbox.doc.mjs",
+      "Lightbox.tsx",
+      "index.ts",
+      "useLightbox.doc.mjs",
+      "useLightbox.tsx",
+      "useZoomCore.ts",
+      "useZoomStage.ts",
+      "zoomStage.ts"
+    ],
+    "loc": 4586,
+    "exports": [
+      "Lightbox",
+      "LightboxProps",
+      "LightboxMedia",
+      "LightboxMediaType",
+      "useLightbox",
+      "UseLightboxOptions",
+      "UseLightboxReturn"
+    ]
+  },
+  "publicNames": [
+    "Lightbox"
+  ]
+}

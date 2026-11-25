@@ -1,0 +1,870 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "TimeInput",
+  "sources": [
+    "src/TimeInput/TimeInput.tsx",
+    "src/TimeInput/TimeWheels.tsx",
+    "src/TimeInput/TouchTimeField.tsx",
+    "src/TimeInput/index.ts",
+    "src/TimeInput/timeWheelRules.ts",
+    "src/TimeInput/useTypedTime.ts"
+  ],
+  "source": "src/TimeInput/TimeInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/InputGroup/groupStyles.ts",
+      "names": [
+        "groupStyles"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "module": "src/DateInput/tokens.stylex.ts",
+      "names": [
+        "dateInputTouchGeometry"
+      ],
+      "spec": "DateInput.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "BottomSheet",
+      "module": "src/BottomSheet/index.ts",
+      "names": [
+        "BottomSheet"
+      ],
+      "spec": "BottomSheet.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "DateInput",
+      "module": "src/DateInput/Wheel.tsx",
+      "names": [
+        "TimeWheels",
+        "Wheel"
+      ],
+      "spec": "DateInput.json"
+    },
+    {
+      "component": "DateTimeInput",
+      "module": "src/DateTimeInput/NativeTimeSegment.tsx",
+      "names": [
+        "NativeTimeSegment"
+      ],
+      "spec": "DateTimeInput.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/useEntryErrorBehavior.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "useEntryErrorBehavior",
+        "useEntryErrorReport",
+        "useFieldInputStyling",
+        "useValueReplacesEntry"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/InputGroupContext.ts",
+      "names": [
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "TimeInput#styles",
+      "file": "src/TimeInput/TimeInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "icon": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "TimeInput.styles.input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "inputInvalid": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {
+        "TimeInput.styles.input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "TimeInput.styles.input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "icon": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 109
+        },
+        "TimeInput.styles.input": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 115
+        },
+        "inputDisabled": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 140
+        },
+        "inputInvalid": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 143
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TimeInput#sizeStyles",
+      "file": "src/TimeInput/TimeInput.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "TimeInput.sizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "min-width",
+            "value": "120px"
+          }
+        ],
+        "TimeInput.sizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "min-width",
+            "value": "120px"
+          }
+        ],
+        "TimeInput.sizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "min-width",
+            "value": "120px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "TimeInput.sizeStyles.sm": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 149
+        },
+        "TimeInput.sizeStyles.md": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 153
+        },
+        "TimeInput.sizeStyles.lg": {
+          "file": "src/TimeInput/TimeInput.tsx",
+          "line": 157
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TouchTimeField#sizeStyles",
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "TouchTimeField.sizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "min-width",
+            "value": "120px"
+          }
+        ],
+        "TouchTimeField.sizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "min-width",
+            "value": "120px"
+          }
+        ],
+        "TouchTimeField.sizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "min-width",
+            "value": "120px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "TouchTimeField.sizeStyles.sm": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 91
+        },
+        "TouchTimeField.sizeStyles.md": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 92
+        },
+        "TouchTimeField.sizeStyles.lg": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 93
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TouchTimeField#styles",
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "variable": "styles",
+      "styles": {
+        "iconButton": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "TouchTimeField.styles.input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "sheetBody": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "wheels": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "block-size",
+            "value": "calc(6 * 44px)"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "footer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "auto"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "iconButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "TouchTimeField.styles.input": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "iconButton": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 97
+        },
+        "TouchTimeField.styles.input": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 112
+        },
+        "sheetBody": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 130
+        },
+        "wheels": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 142
+        },
+        "footer": {
+          "file": "src/TimeInput/TouchTimeField.tsx",
+          "line": 149
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "icon": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "TimeInput.styles.input": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "background-color": "transparent",
+        "outline": "none"
+      }
+    },
+    "inputDisabled": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "inputInvalid": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "TimeInput.sizeStyles.sm": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)",
+        "min-width": "120px"
+      }
+    },
+    "TimeInput.sizeStyles.md": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)",
+        "min-width": "120px"
+      }
+    },
+    "TimeInput.sizeStyles.lg": {
+      "file": "src/TimeInput/TimeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)",
+        "min-width": "120px"
+      }
+    },
+    "TouchTimeField.sizeStyles.sm": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)",
+        "min-width": "120px"
+      }
+    },
+    "TouchTimeField.sizeStyles.md": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)",
+        "min-width": "120px"
+      }
+    },
+    "TouchTimeField.sizeStyles.lg": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)",
+        "min-width": "120px"
+      }
+    },
+    "iconButton": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "flex-shrink": "0"
+      }
+    },
+    "TouchTimeField.styles.input": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "background-color": "transparent",
+        "outline": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "sheetBody": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "gap": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block-start": "0",
+        "padding-block-end": "var(--spacing-4)"
+      }
+    },
+    "wheels": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "block-size": "calc(6 * 44px)",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "footer": {
+      "file": "src/TimeInput/TouchTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "margin-block-start": "auto",
+        "padding-block-start": "var(--spacing-1)"
+      }
+    }
+  },
+  "keyAliases": {
+    "TimeInput.styles.input": {
+      "scope": "TimeInput#styles",
+      "key": "input"
+    },
+    "TimeInput.sizeStyles.sm": {
+      "scope": "TimeInput#sizeStyles",
+      "key": "sm"
+    },
+    "TimeInput.sizeStyles.md": {
+      "scope": "TimeInput#sizeStyles",
+      "key": "md"
+    },
+    "TimeInput.sizeStyles.lg": {
+      "scope": "TimeInput#sizeStyles",
+      "key": "lg"
+    },
+    "TouchTimeField.sizeStyles.sm": {
+      "scope": "TouchTimeField#sizeStyles",
+      "key": "sm"
+    },
+    "TouchTimeField.sizeStyles.md": {
+      "scope": "TouchTimeField#sizeStyles",
+      "key": "md"
+    },
+    "TouchTimeField.sizeStyles.lg": {
+      "scope": "TouchTimeField#sizeStyles",
+      "key": "lg"
+    },
+    "TouchTimeField.styles.input": {
+      "scope": "TouchTimeField#styles",
+      "key": "input"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 15,
+    "expectedStyleKeys": 15,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 70,
+    "staticDeclarations": 70,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 11,
+    "coveragePercent": 100
+  }
+}

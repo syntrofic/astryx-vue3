@@ -1,0 +1,318 @@
+{
+  "name": "Calendar",
+  "displayName": "Calendar",
+  "group": "Calendar",
+  "category": "Form Controls",
+  "tier": 4,
+  "keywords": [
+    "calendar",
+    "datepicker",
+    "date picker",
+    "rangepicker",
+    "date range",
+    "monthview",
+    "daypicker"
+  ],
+  "description": "Calendar lets the user pick a date or date range from a month grid. Use it in booking flows, scheduling UIs, date filters, or anywhere the user needs to see surrounding dates for context.",
+  "usage": {
+    "description": "Calendar lets the user pick a date or date range from a month grid. Use it in booking flows, scheduling UIs, date filters, or anywhere the user needs to see surrounding dates for context.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Set min and max dates to limit selection to a valid window, like only future dates for a booking or the current quarter for a report."
+      },
+      {
+        "guidance": true,
+        "description": "Use range mode when the user needs to pick a start and end date, like a trip or a time-off request."
+      },
+      {
+        "guidance": true,
+        "description": "Use dateConstraints to disable specific dates like weekends or holidays, and explain why they are unavailable."
+      },
+      {
+        "guidance": true,
+        "description": "Show two months side by side when the user frequently selects dates that span a month boundary."
+      },
+      {
+        "guidance": true,
+        "description": "For a custom month view, use useCalendarNavigation and useCalendarDays from @astryxdesign/core/Calendar. To show another calendar system, pass the same calendar to both and feed visibleCalendarMonths into useCalendarDays. The hooks default to gregory and never read the InternationalizationProvider calendar."
+      },
+      {
+        "guidance": false,
+        "description": "Use a calendar for dates far in the past or future like a birth date. A text input is faster for open-ended entry."
+      },
+      {
+        "guidance": false,
+        "description": "Disable large blocks of dates without context. The user should understand why dates are unavailable."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Calendar root",
+        "required": true,
+        "description": "The container that holds the month header and the day grid."
+      },
+      {
+        "name": "Month header",
+        "required": true,
+        "description": "The month name and year with navigation arrows to move between months. The arrows mirror automatically under dir=\"rtl\"."
+      },
+      {
+        "name": "Day grid",
+        "required": true,
+        "description": "A 7-column grid of days with column headers for the day names."
+      },
+      {
+        "name": "Day button",
+        "required": true,
+        "description": "One day in the grid; the control a date is picked with."
+      },
+      {
+        "name": "Range band",
+        "required": false,
+        "description": "The band behind the days of a selected range, rounded at its first and last day."
+      },
+      {
+        "name": "Range preview band",
+        "required": false,
+        "description": "The band behind the days a hover would select, before the range is picked."
+      },
+      {
+        "name": "Selected day",
+        "required": false,
+        "description": "The currently selected date, highlighted. In range mode, the start and end dates plus the days between them."
+      },
+      {
+        "name": "Today marker",
+        "required": false,
+        "description": "A subtle indicator on the current date for orientation."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "mode",
+      "type": "'single' | 'range'",
+      "required": false,
+      "default": "'single'",
+      "description": "Selection mode."
+    },
+    {
+      "name": "value",
+      "type": "ISODateString | DateRange | null",
+      "required": false,
+      "default": null,
+      "description": "Controlled selected value. Use null for no selection; omit value or pass undefined for uncontrolled mode."
+    },
+    {
+      "name": "defaultValue",
+      "type": "ISODateString | DateRange",
+      "required": false,
+      "default": null,
+      "description": "Uncontrolled default value."
+    },
+    {
+      "name": "onChange",
+      "type": "Function",
+      "required": false,
+      "default": null,
+      "description": "Selection callback."
+    },
+    {
+      "name": "numberOfMonths",
+      "type": "1 | 2",
+      "required": false,
+      "default": "1",
+      "description": "Number of months to display."
+    },
+    {
+      "name": "min",
+      "type": "ISODateString",
+      "required": false,
+      "default": null,
+      "description": "Minimum selectable date."
+    },
+    {
+      "name": "max",
+      "type": "ISODateString",
+      "required": false,
+      "default": null,
+      "description": "Maximum selectable date."
+    },
+    {
+      "name": "dateConstraints",
+      "type": "Array<(date: Date) => boolean>",
+      "required": false,
+      "default": null,
+      "description": "Custom constraint functions."
+    },
+    {
+      "name": "maxRangeSpan",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Range mode: max days a range may span, both endpoints counted (7 = a 7-day window). Caps the window from the picked start; before a start is picked every day stays selectable."
+    },
+    {
+      "name": "minRangeSpan",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Range mode: min days a range must span, both endpoints counted (2 forbids a single-day range). Clicking the start again commits a one-day range when allowed, or cancels the in-progress selection when the minimum is longer. Default 1."
+    },
+    {
+      "name": "focusDate",
+      "type": "ISODateString",
+      "required": false,
+      "default": null,
+      "description": "Controlled visible month. Unset, the calendar opens on the selected date, else on today clamped into the min/max window."
+    },
+    {
+      "name": "onFocusDateChange",
+      "type": "(focusDate: ISODateString) => void",
+      "required": false,
+      "default": null,
+      "description": "Navigation callback."
+    },
+    {
+      "name": "handleRef",
+      "type": "React.Ref<CalendarHandle>",
+      "required": false,
+      "default": null,
+      "description": "Imperative handle for calendar navigation, including navigateTo()."
+    },
+    {
+      "name": "hasOutsideDays",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show days from adjacent months."
+    },
+    {
+      "name": "hasWeekNumbers",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show ISO 8601 week numbers. They are ISO 8601 week numbers in every calendar system."
+    },
+    {
+      "name": "hasVariableRowCount",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Give each month only the rows it needs. The default fixed 6-row grid keeps the same height from month to month; a variable row count trades that fixed height for a more compact grid."
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "0 | 1 | 2 | 3 | 4 | 5 | 6 | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat'",
+      "required": false,
+      "default": "0",
+      "description": "First day of week. Accepts a number (0=Sunday) or a three-letter day name (e.g. \"mon\")."
+    },
+    {
+      "name": "calendar",
+      "type": "'gregory' | 'iso8601' | 'buddhist' | 'roc' | 'japanese' | 'persian' | 'indian' | 'hebrew' | 'chinese' | 'dangi' | 'coptic' | 'ethiopic' | 'ethioaa' | 'islamic-civil' | 'islamic-tbla' | 'islamic-umalqura'",
+      "required": false,
+      "default": "the InternationalizationProvider calendar, else gregory",
+      "description": "Calendar system the grid shows, such as 'persian', 'hebrew', or 'islamic-umalqura'. It sets the months, their names, and month and year navigation. value, min, max, focusDate, and every callback stay Gregorian ISO dates. Calendars other than gregory, iso8601, buddhist, roc, and japanese need Temporal; where the runtime lacks it, load a polyfill such as temporal-polyfill/full/global on the server and in the browser, or the grid shows Gregorian months. Month starts in the Chinese and Dangi calendars come from the runtime's Temporal, and some polyfills start a few months one day apart from native Temporal; when server and browser markup must match, use one implementation on both sides, such as installImplementation() from temporal-polyfill/full/shim, which replaces a native Temporal."
+    }
+  ],
+  "examples": [
+    {
+      "label": "A custom month view in the Persian calendar",
+      "code": "import {Button} from '@astryxdesign/core/Button';\nimport {\n  useCalendarDays,\n  useCalendarNavigation,\n} from '@astryxdesign/core/Calendar';\n\nfunction PersianMonth() {\n  const {monthYearLabel, visibleCalendarMonths, navigateMonth} =\n    useCalendarNavigation({initialValue: '2026-10-30', calendar: 'persian'});\n  // visibleCalendarMonths[0] is {year: 1405, month: 8}: Aban 1405.\n  const {weeks} = useCalendarDays({\n    ...visibleCalendarMonths[0],\n    calendar: 'persian',\n  });\n  return (\n    <section aria-label={monthYearLabel}>\n      <Button label=\"Previous month\" onClick={() => navigateMonth(-1)} />\n      <Button label=\"Next month\" onClick={() => navigateMonth(1)} />\n      {weeks.map(week => (\n        <div key={week[0].iso}>\n          {week.map(day => (\n            <span key={day.iso} data-date={day.iso}>\n              {day.isOutside ? '' : day.dayNumber}\n            </span>\n          ))}\n        </div>\n      ))}\n    </section>\n  );\n}"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-calendar",
+        "visualProps": [
+          "mode"
+        ]
+      },
+      {
+        "className": "astryx-calendar-nav",
+        "visualProps": [
+          "nav"
+        ],
+        "states": [
+          "disabled"
+        ]
+      },
+      {
+        "className": "astryx-calendar-day",
+        "states": [
+          "selected",
+          "today",
+          "disabled",
+          "in-range",
+          "marker"
+        ]
+      },
+      {
+        "className": "astryx-calendar-range",
+        "states": [
+          "start",
+          "end"
+        ]
+      },
+      {
+        "className": "astryx-calendar-range-preview",
+        "states": [
+          "start",
+          "end"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Calendar",
+    "docDir": "Calendar",
+    "files": [
+      "Calendar.doc.mjs",
+      "Calendar.tsx",
+      "dayCellUtils.ts",
+      "getInitialFocusDate.ts",
+      "getWeekdayHeaderNames.ts",
+      "hooks/index.ts",
+      "hooks/useCalendarConstraints.ts",
+      "hooks/useCalendarDays.ts",
+      "hooks/useCalendarNavigation.ts",
+      "index.ts",
+      "styles.ts",
+      "useCalendarConstraints.doc.mjs",
+      "useCalendarDays.doc.mjs",
+      "useCalendarNavigation.doc.mjs",
+      "utils.ts",
+      "weekdayHeaderNames.generated.ts"
+    ],
+    "loc": 3131,
+    "exports": [
+      "Calendar",
+      "CalendarProps",
+      "CalendarHandle",
+      "ISODateString",
+      "DayOfWeek",
+      "DayOfWeekName",
+      "DateRange",
+      "useCalendarDays",
+      "useCalendarConstraints",
+      "useCalendarNavigation",
+      "CalendarDay",
+      "UseCalendarDaysOptions",
+      "UseCalendarDaysReturn",
+      "UseCalendarConstraintsOptions",
+      "UseCalendarConstraintsReturn",
+      "UseCalendarNavigationOptions",
+      "UseCalendarNavigationReturn",
+      "isSameDay",
+      "isDateInRange",
+      "getWeekNumber"
+    ]
+  },
+  "publicNames": [
+    "Calendar"
+  ]
+}

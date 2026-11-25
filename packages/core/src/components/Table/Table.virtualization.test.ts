@@ -1,0 +1,517 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// Table 行/列窗口化的验收用例（docs/02 §7、docs/parity/Table.md）。
+//
+// jsdom 没有布局：`viewport.clientHeight/clientWidth` 为 0，几何永远「未测量」，
+// Table 必须**全量渲染**（fallback 路径）。窗口化路径用 stub 几何模拟真实浏览器
+// 测量结果：viewport 尺寸、scrollTop/scrollLeft、body 相对视口的位置。
+// 两条路径都必须被覆盖。
+
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import {mount, type DOMWrapper, type VueWrapper} from '@vue/test-utils';
+import {h} from 'vue';
+import Table from './Table.vue';
+import TableBody from './TableBody.vue';
+import TableRow from './TableRow.vue';
+import TableCell from './TableCell.vue';
+import {
+  useTableColumnsVirtualization,
+  useTableRowsVirtualization,
+} from './plugins/virtualization';
+import {useTableStickyColumns} from './plugins/stickyColumns';
+import {useTableSelection} from './plugins/selection';
+
+const ROW_HEIGHT = 40;
+const HEADER_HEIGHT = 40;
+const rows = Array.from({length: 100}, (_, index) => ({
+  id: index + 1,
+  name: `User ${index + 1}`,
+}));
+const columns = [
+  {key: 'id', header: 'ID'},
+  {key: 'name', header: 'Name'},
+];
+const manyColumns = Array.from({length: 12}, (_, index) => ({
+  key: `c${index}`,
+  header: `C${index}`,
+  width: {type: 'pixel' as const, value: 100},
+}));
+const wideRows = Array.from({length: 3}, (_, rowIndex) => ({
+  id: rowIndex + 1,
+  ...Object.fromEntries(manyColumns.map((column, index) => [column.key, `r${rowIndex}-c${index}`])),
+})) as Record<string, unknown>[];
+
+const mounted: VueWrapper[] = [];
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  while (mounted.length > 0) {
+    mounted.pop()?.unmount();
+  }
+});
+
+/** 让 rAF / 微任务 / MutationObserver 排队的测量帧全部落地。 */
+async function flush(): Promise<void> {
+  for (let index = 0; index < 5; index++) {
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+}
+
+/** 模拟真实浏览器里已测量的滚动 viewport（jsdom 无布局）。 */
+function stubGeometry(
+  wrapper: VueWrapper,
+  options: {
+    height?: number;
+    width?: number;
+    scrollTop?: number;
+    scrollLeft?: number;
+    contentHeight?: number;
+    contentWidth?: number;
+  } = {},
+): HTMLElement {
+  const viewport = wrapper.element as HTMLElement;
+  const body = viewport.querySelector('tbody') as HTMLElement | null;
+  const width = options.width ?? 400;
+  const height = options.height ?? 200;
+  const scrollTop = options.scrollTop ?? 0;
+  Object.defineProperties(viewport, {
+    isConnected: {value: true, configurable: true},
+    clientWidth: {value: width, configurable: true},
+    clientHeight: {value: height, configurable: true},
+    clientTop: {value: 0, configurable: true},
+    scrollWidth: {value: options.contentWidth ?? width, configurable: true},
+    scrollHeight: {
+      value: options.contentHeight ?? HEADER_HEIGHT + rows.length * ROW_HEIGHT,
+      configurable: true,
+    },
+    scrollTop: {value: scrollTop, configurable: true, writable: true},
+    scrollLeft: {value: options.scrollLeft ?? 0, configurable: true, writable: true},
+  });
+  viewport.getBoundingClientRect = () =>
+    ({
+      top: 0,
+      left: 0,
+      width,
+      height,
+      bottom: height,
+      right: width,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    }) as DOMRect;
+  if (body != null) {
+    body.getBoundingClientRect = () =>
+      ({
+        top: HEADER_HEIGHT - scrollTop,
+        left: 0,
+        width,
+        height: rows.length * ROW_HEIGHT,
+        bottom: HEADER_HEIGHT - scrollTop + rows.length * ROW_HEIGHT,
+        right: width,
+        x: 0,
+        y: HEADER_HEIGHT - scrollTop,
+        toJSON: () => ({}),
+      }) as DOMRect;
+  }
+  return viewport;
+}
+
+function stubComputedStyle(): void {
+  vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+    display: 'block',
+    writingMode: 'horizontal-tb',
+    direction: 'ltr',
+    overflowX: 'auto',
+    overflowY: 'auto',
+    overflowInline: 'auto',
+    overflowBlock: 'auto',
+  } as CSSStyleDeclaration);
+}
+
+/** jsdom 的 style 序列化会在冒号/分号后补空格；断言前归一化空白。 */
+function styleOf(wrapper: {attributes: (name: string) => string | undefined}): string {
+  return (wrapper.attributes('style') ?? '').replace(/:\s+/g, ':').replace(/;\s*/g, ';').trim();
+}
+
+function mountTable(props: Record<string, unknown>): VueWrapper {
+  const wrapper = mount(Table, {props: props as never, attachTo: document.body});
+  mounted.push(wrapper);
+  return wrapper;
+}
+
+function bodyRowsOf(wrapper: VueWrapper): DOMWrapper<Element>[] {
+  return wrapper.findAll('tbody > tr');
+}
+
+function dataRowsOf(wrapper: VueWrapper): DOMWrapper<Element>[] {
+  return wrapper.findAll('tbody > tr:not([aria-hidden="true"])');
+}
+
+function gapRowsOf(wrapper: VueWrapper): DOMWrapper<Element>[] {
+  return wrapper.findAll('tbody > tr[aria-hidden="true"]');
+}
+
+async function mountWindowed(props: Record<string, unknown>): Promise<VueWrapper> {
+  stubComputedStyle();
+  const wrapper = mountTable(props);
+  await flush();
+  stubGeometry(wrapper);
+  window.dispatchEvent(new Event('resize'));
+  await flush();
+  return wrapper;
+}
+
+describe('Table 行窗口化', () => {
+  it('jsdom 无布局：退回全量渲染（无 gap / 无窗口化 aria）', async () => {
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: rows,
+      columns,
+      idKey: 'id',
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    await flush();
+    // 全量：100 行全部挂载，没有 spacer 行。
+    expect(dataRowsOf(wrapper).length).toBe(100);
+    expect(gapRowsOf(wrapper).length).toBe(0);
+    const table = wrapper.find('table');
+    expect(table.attributes('aria-rowcount')).toBeUndefined();
+    expect(table.attributes('aria-colcount')).toBeUndefined();
+    // 窗口化专属行标记不存在。
+    expect(wrapper.find('tbody tr[data-table-logical-index]').exists()).toBe(false);
+    // 窗口化准入后默认单行（truncate）——全量渲染下也不丢数据。
+    expect(wrapper.findAll('tbody tr:first-child td').length).toBe(2);
+  });
+
+  it('测得 viewport 后只挂载窗口行 + gap spacer 行，ARIA 行索引保持全表位置', async () => {
+    const wrapper = await mountWindowed({
+      data: rows,
+      columns,
+      idKey: 'id',
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+
+    const dataRows = dataRowsOf(wrapper);
+    const gapRows = gapRowsOf(wrapper);
+    // 200px 视口 + 40px 行高 + 4 行 overscan：首窗口 8 行（末尾一个 gap）。
+    expect(dataRows.length).toBe(8);
+    expect(gapRows.length).toBe(1);
+    expect(dataRows.length + gapRows.length).toBeLessThan(100);
+
+    // 表头占 1 行，数据行 aria-rowindex 从 2 开始（full-table 位置）。
+    expect(dataRows[0]?.attributes('aria-rowindex')).toBe('2');
+    expect(dataRows[7]?.attributes('aria-rowindex')).toBe('9');
+    expect(wrapper.find('thead tr').attributes('aria-rowindex')).toBe('1');
+    expect(wrapper.find('table').attributes('aria-rowcount')).toBe('101');
+
+    // 固定行高 + 逻辑位置标记（官方窗口化行契约）。
+    expect(styleOf(dataRows[0] as never)).toContain('height:40px');
+    expect(dataRows[0]?.attributes('data-table-logical-index')).toBe('0');
+    expect(dataRows[0]?.attributes('data-table-final-row')).toBe('false');
+
+    // gap 行：aria-hidden + 单 cell colspan 覆盖全列 + spacer 高度。
+    const gap = gapRows[0];
+    expect(gap?.attributes('aria-hidden')).toBe('true');
+    const spacerCell = gap?.find('td');
+    expect(spacerCell?.attributes('colspan')).toBe('2');
+    const spacerStyle = styleOf(spacerCell as never);
+    expect(spacerStyle).toContain('height:3680px');
+    expect(spacerStyle).toContain('padding:0');
+    expect(spacerStyle).toContain('border-width:0');
+    expect(spacerStyle).toContain('line-height:0');
+  });
+
+  it('滚动同步：scrollTop 改变后窗口跟随，滚动回顶部恢复首窗口', async () => {
+    const wrapper = await mountWindowed({
+      data: rows,
+      columns,
+      idKey: 'id',
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    const viewport = wrapper.element as HTMLElement;
+    expect(dataRowsOf(wrapper)[0]?.attributes('aria-rowindex')).toBe('2');
+
+    // 滚到 2000px：第一个可见行是 (2000 - 表头 40) / 40 = 49 行（0 基）。
+    Object.defineProperty(viewport, 'scrollTop', {value: 2000, configurable: true});
+    stubGeometry(wrapper, {scrollTop: 2000});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+
+    const scrolled = dataRowsOf(wrapper);
+    // 窗口从第 45 行（49 - overscan 4）开始 → aria-rowindex = 45 + 2。
+    expect(scrolled[0]?.attributes('aria-rowindex')).toBe('47');
+    expect(Number(scrolled[0]?.attributes('aria-rowindex'))).toBeGreaterThan(2);
+    // 前后各一个 gap（中间窗口两侧都有未挂载行）。
+    expect(gapRowsOf(wrapper).length).toBe(2);
+    // 挂载行 + gap 行的高度合计 = 全表 100 行。
+    const spacerHeights = gapRowsOf(wrapper).map(gap =>
+      Number(/height:\s*(\d+(?:\.\d+)?)px/.exec(styleOf(gap.find('td') as never))?.[1] ?? NaN),
+    );
+    const mountedHeight = scrolled.length * ROW_HEIGHT;
+    expect(mountedHeight + spacerHeights.reduce((sum, value) => sum + value, 0)).toBe(
+      rows.length * ROW_HEIGHT,
+    );
+
+    // 回到顶部：窗口恢复。
+    Object.defineProperty(viewport, 'scrollTop', {value: 0, configurable: true});
+    stubGeometry(wrapper, {scrollTop: 0});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+    expect(dataRowsOf(wrapper)[0]?.attributes('aria-rowindex')).toBe('2');
+  });
+
+  it('非法几何 / 缺失 idKey / children 模式：全部退回全量渲染', async () => {
+    stubComputedStyle();
+    // rowHeight 非正：几何非法。
+    const invalid = mountTable({
+      data: rows,
+      columns,
+      idKey: 'id',
+      virtualization: useTableRowsVirtualization({
+        rowHeight: 0,
+        initialViewportHeight: 200,
+      }),
+    });
+    stubGeometry(invalid);
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+    expect(dataRowsOf(invalid).length).toBe(100);
+    expect(gapRowsOf(invalid).length).toBe(0);
+
+    // 没有显式 idKey：窗口化要求显式唯一身份。
+    const noKey = mountTable({
+      data: rows,
+      columns,
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    stubGeometry(noKey);
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+    expect(dataRowsOf(noKey).length).toBe(100);
+
+    // children 模式不支持窗口化。
+    const children = mount(Table, {
+      props: {
+        virtualization: useTableRowsVirtualization({
+          rowHeight: ROW_HEIGHT,
+          initialViewportHeight: 200,
+        }),
+      } as never,
+      slots: {default: () => h(TableBody, {}, () => h(TableRow, {}, () => h(TableCell, {}, () => 'x')))},
+      attachTo: document.body,
+    });
+    mounted.push(children);
+    stubGeometry(children);
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+    expect(children.find('tbody tr').exists()).toBe(true);
+    expect(gapRowsOf(children).length).toBe(0);
+  });
+
+  it('selection 插件（rowModel flat）可与行窗口化共存', async () => {
+    stubComputedStyle();
+    const plugin = useTableSelection({
+      getIsItemSelected: () => false,
+      onSelectItem: () => {},
+      onSelectAll: () => {},
+      getIsAllSelected: () => false,
+    });
+    const wrapper = mountTable({
+      data: rows,
+      columns,
+      idKey: 'id',
+      plugins: {selection: plugin},
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    await flush();
+    stubGeometry(wrapper);
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+    expect(dataRowsOf(wrapper).length).toBe(8);
+    // 选择列（synthetic column）也参与窗口化；表头全选仍在。
+    expect(wrapper.find('thead input[type="checkbox"]').exists()).toBe(true);
+  });
+});
+
+describe('Table 列窗口化', () => {
+  function mountColumns(props: Record<string, unknown> = {}): VueWrapper {
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: wideRows,
+      columns: manyColumns,
+      idKey: 'id',
+      virtualization: useTableColumnsVirtualization({initialViewportWidth: 300}),
+      ...props,
+    });
+    return wrapper;
+  }
+
+  async function measureInline(wrapper: VueWrapper, scrollLeft = 0): Promise<HTMLElement> {
+    await flush();
+    const viewport = stubGeometry(wrapper, {
+      width: 300,
+      height: 400,
+      contentWidth: 1200,
+      scrollLeft,
+    });
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+    return viewport;
+  }
+
+  it('jsdom 无布局：全列渲染（无 spacer / 无 aria-colcount）', async () => {
+    const wrapper = mountColumns();
+    await flush();
+    expect(wrapper.find('thead th').exists()).toBe(true);
+    expect(wrapper.findAll('thead th').length).toBe(12);
+    expect(wrapper.find('table').attributes('aria-colcount')).toBeUndefined();
+    expect(wrapper.findAll('thead [aria-hidden="true"]').length).toBe(0);
+  });
+
+  it('测得 inline 宽度后只挂载窗口列 + spacer cell，aria-colcount/colindex 准确', async () => {
+    const wrapper = mountColumns();
+    await measureInline(wrapper);
+
+    const table = wrapper.find('table');
+    expect(table.attributes('aria-colcount')).toBe('12');
+
+    // 300px 视口 / 100px 列宽 + 2 列 overscan：前 5 列 + 1 个尾部 spacer。
+    const headerCells = wrapper.findAll('thead tr:first-child > *');
+    expect(headerCells.length).toBeLessThan(12);
+    expect(headerCells.length).toBe(6);
+    const spacers = wrapper.findAll('thead tr:first-child > [aria-hidden="true"]');
+    expect(spacers.length).toBe(1);
+    const spacerStyle = styleOf(spacers[0] as never);
+    expect(spacerStyle).toContain('width:700px');
+    expect(spacerStyle).toContain('min-width:700px');
+    expect(spacerStyle).toContain('max-width:700px');
+
+    // 已挂载表头 cell 携带 full-table aria-colindex（1 基）。
+    const mountedHeaders = wrapper.findAll('thead th');
+    expect(mountedHeaders.length).toBe(5);
+    expect(mountedHeaders.map(cell => cell.attributes('aria-colindex'))).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+    ]);
+    // 窗口化表头用像素 pitch 而不是百分比。
+    const headerStyle = styleOf(mountedHeaders[0] as never);
+    expect(headerStyle).toContain('width:100px');
+    expect(headerStyle).toContain('min-width:100px');
+
+    // 每一行的列布局与表头一致（spacer + 已挂载 cell）。
+    const firstRowCells = wrapper.findAll('tbody tr:first-child > *');
+    expect(firstRowCells.length).toBe(6);
+    expect(wrapper.findAll('tbody tr:first-child > [aria-hidden="true"]').length).toBe(1);
+    // 3 行 × 5 个已挂载列。
+    expect(wrapper.findAll('tbody td[aria-colindex]').length).toBe(15);
+  });
+
+  it('横向滚动同步：窗口跟随 scrollLeft，前后出现 gap spacer', async () => {
+    const wrapper = mountColumns();
+    const viewport = await measureInline(wrapper);
+
+    Object.defineProperty(viewport, 'scrollLeft', {value: 600, configurable: true});
+    stubGeometry(wrapper, {width: 300, height: 400, contentWidth: 1200, scrollLeft: 600});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+
+    // 600px 起可见列 6..8，overscan 2 → 4..10；前后各一个 spacer。
+    const spacers = wrapper.findAll('thead tr:first-child > [aria-hidden="true"]');
+    expect(spacers.length).toBe(2);
+    const mountedHeaders = wrapper.findAll('thead th');
+    expect(mountedHeaders[0]?.attributes('aria-colindex')).not.toBe('1');
+    expect(Number(mountedHeaders[0]?.attributes('aria-colindex'))).toBeGreaterThan(1);
+    // spacer 宽度合计 + 已挂载列宽 = 全表 1200px。
+    const spacerWidths = spacers.map(spacer =>
+      Number(/width:\s*(\d+(?:\.\d+)?)px/.exec(styleOf(spacer as never))?.[1] ?? NaN),
+    );
+    const total =
+      spacerWidths.reduce((sum, value) => sum + value, 0) + mountedHeaders.length * 100;
+    expect(total).toBe(1200);
+  });
+
+  it('stickyColumns 固定列始终挂载（不被列窗口化卸载）', async () => {
+    const sticky = useTableStickyColumns({startKeys: ['c0']});
+    const wrapper = mountColumns({plugins: {sticky}});
+    const viewport = await measureInline(wrapper);
+
+    Object.defineProperty(viewport, 'scrollLeft', {value: 600, configurable: true});
+    stubGeometry(wrapper, {width: 300, height: 400, contentWidth: 1200, scrollLeft: 600});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+
+    // 固定列 c0 始终在表头与每一行里（即使滚动到 600px）。
+    expect(wrapper.find('thead th[data-column-key="c0"]').exists()).toBe(true);
+    expect(wrapper.findAll('tbody td').some(cell => cell.text().startsWith('r0-c0'))).toBe(true);
+    // 中间 / 末尾列被窗口化卸载（c11 在窗口外）。
+    expect(wrapper.find('thead th[data-column-key="c11"]').exists()).toBe(false);
+  });
+
+  it('表格 min-width 宽于列地板时退回全列渲染', async () => {
+    const wrapper = mountColumns({style: {minWidth: '2000px'}});
+    await measureInline(wrapper);
+    expect(wrapper.findAll('thead th').length).toBe(12);
+    expect(wrapper.find('table').attributes('aria-colcount')).toBeUndefined();
+  });
+
+  it('自定义 renderCell 列没有单行准入 → 全列渲染', async () => {
+    const customColumns = manyColumns.map((column, index) =>
+      index === 0 ? {...column, renderCell: () => 'custom'} : column,
+    );
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: wideRows,
+      columns: customColumns,
+      idKey: 'id',
+      virtualization: useTableColumnsVirtualization({initialViewportWidth: 300}),
+    });
+    await measureInline(wrapper);
+    expect(wrapper.findAll('thead th').length).toBe(12);
+    expect(wrapper.find('table').attributes('aria-colcount')).toBeUndefined();
+  });
+});
+
+describe('Table 行列组合窗口化', () => {
+  it('行 + 列同时窗口化：gap 行 colspan 覆盖窗口化后的 cell 数', async () => {
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: Array.from({length: 100}, (_, index) => ({
+        id: index + 1,
+        ...Object.fromEntries(manyColumns.map((column, columnIndex) => [column.key, `r${index}-c${columnIndex}`])),
+      })) as Record<string, unknown>[],
+      columns: manyColumns,
+      idKey: 'id',
+      virtualization: [
+        useTableRowsVirtualization({rowHeight: ROW_HEIGHT, initialViewportHeight: 200}),
+        useTableColumnsVirtualization({initialViewportWidth: 300}),
+      ],
+    });
+    await flush();
+    stubGeometry(wrapper, {width: 300});
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+
+    expect(wrapper.find('table').attributes('aria-rowcount')).toBe('101');
+    expect(wrapper.find('table').attributes('aria-colcount')).toBe('12');
+    const gap = gapRowsOf(wrapper)[0];
+    const cellCount = wrapper.findAll('tbody tr:first-child > *').length;
+    expect(gap?.find('td').attributes('colspan')).toBe(String(cellCount));
+  });
+});

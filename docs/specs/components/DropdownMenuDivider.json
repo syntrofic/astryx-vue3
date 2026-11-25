@@ -1,0 +1,107 @@
+{
+  "name": "DropdownMenuDivider",
+  "displayName": "Dropdown Menu Divider",
+  "group": "DropdownMenu",
+  "category": "Action",
+  "tier": 4,
+  "keywords": [],
+  "description": "A horizontal rule separating groups of rows in a compound menu. Renders role=\"separator\", so it is never a stop in the arrow-key order. The data-driven equivalent is the `{type: \"divider\"}` entry in `items`; both modes render this component, so they look and theme identically. Host attributes and DOM handlers (id, data-*, aria-*) reach the separator; its role and orientation stay component-owned.",
+  "props": [
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles applied after the menu spacing. Must be a stylex.create() value: not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-dropdown-menu-divider"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "DropdownMenu",
+    "docDir": "DropdownMenu",
+    "files": [
+      "DropdownMenu.doc.mjs",
+      "DropdownMenu.tsx",
+      "DropdownMenuCheckboxItem.doc.mjs",
+      "DropdownMenuCheckboxItem.tsx",
+      "DropdownMenuContext.tsx",
+      "DropdownMenuDivider.doc.mjs",
+      "DropdownMenuDivider.tsx",
+      "DropdownMenuGroup.doc.mjs",
+      "DropdownMenuGroup.tsx",
+      "DropdownMenuItem.doc.mjs",
+      "DropdownMenuItem.tsx",
+      "DropdownMenuRadioGroup.doc.mjs",
+      "DropdownMenuRadioGroup.tsx",
+      "DropdownMenuRadioItem.doc.mjs",
+      "DropdownMenuRadioItem.tsx",
+      "DropdownMenuSubMenu.doc.mjs",
+      "DropdownMenuSubMenu.tsx",
+      "MenuBottomSheet.tsx",
+      "MenuBottomSheetActionList.tsx",
+      "index.ts",
+      "lazyMenuBottomSheet.ts",
+      "menuBottomSheet.stylex.ts",
+      "menuItemHover.ts",
+      "menuItemRoles.ts",
+      "menuRegionStops.ts",
+      "menuRowCorners.stylex.ts",
+      "menuTouchAction.stylex.ts",
+      "menuWidth.ts",
+      "renderDropdownItems.tsx",
+      "useMenuDrillIn.tsx",
+      "useMenuOverflow.ts"
+    ],
+    "loc": 6109,
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuProps",
+      "DropdownMenuPresentation",
+      "DropdownMenuButtonProps",
+      "DropdownMenuTriggerProps",
+      "DropdownMenuItemData",
+      "DropdownMenuDividerData",
+      "DropdownMenuSection",
+      "DropdownMenuOption",
+      "MenuPresentation",
+      "DropdownMenuItem",
+      "DropdownMenuItemProps",
+      "DropdownMenuDivider",
+      "DropdownMenuDividerProps",
+      "DropdownMenuGroup",
+      "DropdownMenuGroupProps",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuCheckboxItemProps",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioGroupProps",
+      "DropdownMenuRadioItem",
+      "DropdownMenuRadioItemProps",
+      "DropdownMenuSubMenu",
+      "DropdownMenuSubMenuProps",
+      "DropdownMenuSubMenuPresentation",
+      "DropdownMenuContext",
+      "useDropdownMenuContext",
+      "DropdownMenuContextValue",
+      "DropdownMenuSize"
+    ]
+  },
+  "publicNames": [
+    "DropdownMenu",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuDivider",
+    "DropdownMenuGroup",
+    "DropdownMenuItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuSubMenu"
+  ],
+  "categoryInherited": true
+}

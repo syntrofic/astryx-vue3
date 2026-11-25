@@ -1,0 +1,252 @@
+{
+  "name": "ChatComposerDrawer",
+  "displayName": "Chat Composer Drawer",
+  "group": "Chat",
+  "category": "Chat",
+  "tier": 4,
+  "keywords": [],
+  "description": "Collapsible drawer panel that sits above the chat input inside ChatComposer. Pass it to the composer's `drawer` slot to show attachments, context chips, or any supplementary content. When `count` is provided the drawer gains a collapse toggle: collapsed state shows the default Badge and label or caller-provided `collapsedSummary`, while expanded state shows all children.",
+  "usage": {
+    "description": "Use ChatComposerDrawer in the ChatComposer drawer slot for supplementary content such as attachments, context chips, or previews. Provide count only when people should be able to collapse that content.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Give label a concrete plural noun such as \"Attachments\" so the expand and collapse actions have a useful accessible name."
+      },
+      {
+        "guidance": true,
+        "description": "Use controlled isCollapsed with onCollapsedChange when another part of the page owns drawer state; otherwise use defaultIsCollapsed."
+      },
+      {
+        "guidance": false,
+        "description": "Put primary composer actions in the drawer; use ChatComposer footer or send-action slots so those controls remain available when the drawer is collapsed."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Root surface",
+        "required": true,
+        "description": "The drawer surface that composes above the ChatComposer body."
+      },
+      {
+        "name": "Disclosure toggle",
+        "required": false,
+        "description": "The keyboard- and pointer-operable collapse control rendered when count is provided."
+      },
+      {
+        "name": "Collapsed summary",
+        "required": false,
+        "description": "The default count Badge and label, or caller-provided visual content, presented while the drawer is collapsed."
+      },
+      {
+        "name": "Content area",
+        "required": true,
+        "description": "The caller-provided supplementary content; collapsed descendants are unavailable to keyboard and assistive technology."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Content to render inside the drawer: tokens, chips, previews, or any React elements."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Total item count shown in the collapsed badge. When provided, the drawer gains a collapse/expand toggle."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "'Items'",
+      "description": "Label shown next to the count in the default collapsed summary and used to name the expand/collapse action."
+    },
+    {
+      "name": "collapsedSummary",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Visual content for the complete Collapsed summary anatomy part. When count enables collapse, this replaces the default neutral Badge and label while the component retains disclosure behavior and accessible naming."
+    },
+    {
+      "name": "isCollapsed",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Controlled collapsed state. Use with `onCollapsedChange` for external control."
+    },
+    {
+      "name": "defaultIsCollapsed",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Initial collapsed state for uncontrolled usage."
+    },
+    {
+      "name": "onCollapsedChange",
+      "type": "(isCollapsed: boolean) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired when the user toggles the drawer."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-chat-composer-drawer",
+        "visualProps": [
+          "collapsed"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Chat",
+    "docDir": "Chat",
+    "files": [
+      "Chat.doc.mjs",
+      "ChatComposer.doc.mjs",
+      "ChatComposer.tsx",
+      "ChatComposerDrawer.doc.mjs",
+      "ChatComposerDrawer.tsx",
+      "ChatComposerInput.doc.mjs",
+      "ChatComposerInput.tsx",
+      "ChatComposerTokenElement.doc.mjs",
+      "ChatContext.tsx",
+      "ChatDictationButton.doc.mjs",
+      "ChatDictationButton.tsx",
+      "ChatLayout.doc.mjs",
+      "ChatLayout.tsx",
+      "ChatLayoutScrollButton.doc.mjs",
+      "ChatLayoutScrollButton.tsx",
+      "ChatMessage.doc.mjs",
+      "ChatMessage.tsx",
+      "ChatMessageBubble.doc.mjs",
+      "ChatMessageBubble.tsx",
+      "ChatMessageList.doc.mjs",
+      "ChatMessageList.tsx",
+      "ChatMessageMetadata.doc.mjs",
+      "ChatMessageMetadata.tsx",
+      "ChatPastedTextToken.tsx",
+      "ChatSendButton.doc.mjs",
+      "ChatSendButton.tsx",
+      "ChatSystemMessage.doc.mjs",
+      "ChatSystemMessage.tsx",
+      "ChatTokenizedText.doc.mjs",
+      "ChatTokenizedText.tsx",
+      "ChatToolCalls.doc.mjs",
+      "ChatToolCalls.tsx",
+      "chatComposerSelection.ts",
+      "chatMessage.vars.stylex.ts",
+      "index.ts",
+      "keyboardSurface.ts",
+      "pastedTextLabel.ts",
+      "useChatComposerTokens.ts",
+      "useChatDictation.doc.mjs",
+      "useChatDictation.ts",
+      "useChatKeyboard.ts",
+      "useChatNewMessages.ts",
+      "useChatPasteAsToken.doc.mjs",
+      "useChatPasteAsToken.ts",
+      "useChatStreamScroll.ts",
+      "useSpeechRecognition.doc.mjs",
+      "useSpeechRecognition.ts",
+      "useTriggerMenu.tsx"
+    ],
+    "loc": 9706,
+    "exports": [
+      "ChatComposer",
+      "ChatComposerProps",
+      "ChatComposerStatus",
+      "ChatComposerDensity",
+      "ChatSendButton",
+      "ChatSendButtonProps",
+      "ChatComposerDrawer",
+      "ChatComposerDrawerProps",
+      "ChatComposerInput",
+      "ChatComposerTokenElement",
+      "ChatComposerInputProps",
+      "ChatComposerInputHandle",
+      "ChatComposerTokenElementProps",
+      "ChatComposerToken",
+      "ChatComposerTrigger",
+      "ChatComposerTriggerItem",
+      "ChatTokenizedText",
+      "ChatTokenizedTextProps",
+      "ChatMessageList",
+      "ChatMessageListProps",
+      "ChatMessage",
+      "ChatMessageProps",
+      "ChatMessageBubble",
+      "ChatMessageBubbleProps",
+      "ChatMessageBubbleVariant",
+      "ChatMessageMetadata",
+      "ChatMessageMetadataProps",
+      "ChatMessageStatus",
+      "ChatSystemMessage",
+      "ChatSystemMessageProps",
+      "ChatSystemMessageVariant",
+      "useChatStreamScroll",
+      "ChatScrollToBottomOptions",
+      "UseChatStreamScrollOptions",
+      "UseChatStreamScrollReturn",
+      "useChatNewMessages",
+      "UseChatNewMessagesOptions",
+      "UseChatNewMessagesReturn",
+      "useChatPasteAsToken",
+      "UseChatPasteAsTokenOptions",
+      "UseChatPasteAsTokenReturn",
+      "useChatComposerTokens",
+      "UseChatComposerTokensOptions",
+      "UseChatComposerTokensReturn",
+      "TokenPortal",
+      "ChatMessageSender",
+      "ChatDensity",
+      "useChatLayoutContext",
+      "useChatComposerContext",
+      "ChatComposerContextValue",
+      "ChatComposerInputControl",
+      "ChatToolCalls",
+      "ChatToolCallsProps",
+      "ChatToolCallItem",
+      "ChatToolCallStatus",
+      "ChatLayout",
+      "ChatLayoutScrollButton",
+      "ChatLayoutScrollButtonProps",
+      "ChatLayoutProps",
+      "useSpeechRecognition",
+      "UseSpeechRecognitionOptions",
+      "UseSpeechRecognitionReturn",
+      "useChatDictation",
+      "UseChatDictationOptions",
+      "UseChatDictationReturn",
+      "ChatDictationButton",
+      "ChatDictationButtonProps"
+    ]
+  },
+  "publicNames": [
+    "ChatComposer",
+    "ChatComposerDrawer",
+    "ChatComposerInput",
+    "ChatDictationButton",
+    "ChatLayout",
+    "ChatLayoutScrollButton",
+    "ChatMessage",
+    "ChatMessageBubble",
+    "ChatMessageList",
+    "ChatMessageMetadata",
+    "ChatSendButton",
+    "ChatSystemMessage",
+    "ChatTokenizedText",
+    "ChatToolCalls"
+  ],
+  "categoryInherited": true
+}

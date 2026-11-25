@@ -1,0 +1,737 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Pagination",
+  "sources": [
+    "src/Pagination/Pagination.tsx",
+    "src/Pagination/index.ts"
+  ],
+  "source": "src/Pagination/Pagination.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "NumberInput",
+      "module": "src/NumberInput/index.ts",
+      "names": [
+        "NumberInput"
+      ],
+      "spec": "NumberInput.json"
+    },
+    {
+      "component": "Selector",
+      "module": "src/Selector/index.ts",
+      "names": [
+        "Selector"
+      ],
+      "spec": "Selector.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/index.ts",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--color-accent",
+    "--color-neutral",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--font-weight-medium",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--spacing-4",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Pagination#styles",
+      "file": "src/Pagination/Pagination.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "controls": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "compactFirst": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--spacing-1))"
+          }
+        ],
+        "compactLast": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--spacing-1))"
+          }
+        ],
+        "ellipsis": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "min-width",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "ellipsisSm": [
+          {
+            "prop": "min-width",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "infoText": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "dotsContainer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "dot": [
+          {
+            "prop": "width",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "dotSm": [
+          {
+            "prop": "width",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "dotActive": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "dotDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "activePage": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ],
+        "inputGroup": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "inputLabel": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "inputLabelSm": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "inputTotal": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "inputTotalSm": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "pageSizeSelector": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "dot": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 207
+        },
+        "controls": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 214
+        },
+        "compactFirst": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 223
+        },
+        "compactLast": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 226
+        },
+        "ellipsis": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 229
+        },
+        "ellipsisSm": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 240
+        },
+        "infoText": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 246
+        },
+        "dotsContainer": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 251
+        },
+        "dot": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 256
+        },
+        "dotSm": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 272
+        },
+        "dotActive": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 276
+        },
+        "dotDisabled": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 279
+        },
+        "activePage": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 283
+        },
+        "inputGroup": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 287
+        },
+        "inputLabel": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 293
+        },
+        "inputLabelSm": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 299
+        },
+        "inputTotal": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 303
+        },
+        "inputTotalSm": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 309
+        },
+        "pageSizeSelector": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 313
+        },
+        "disabled": {
+          "file": "src/Pagination/Pagination.tsx",
+          "line": 318
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-4)"
+      }
+    },
+    "controls": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "min-width": "0"
+      }
+    },
+    "compactFirst": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "calc(-1 * var(--spacing-1))"
+      }
+    },
+    "compactLast": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(-1 * var(--spacing-1))"
+      }
+    },
+    "ellipsis": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "min-width": "var(--size-element-md)",
+        "min-height": "var(--size-element-md)",
+        "color": "var(--color-text-secondary)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "user-select": "none"
+      }
+    },
+    "ellipsisSm": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "var(--size-element-sm)",
+        "min-height": "var(--size-element-sm)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "infoText": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "white-space": "nowrap"
+      }
+    },
+    "dotsContainer": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "dot": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "var(--spacing-2)",
+        "height": "var(--spacing-2)",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "border-radius": "50%",
+        "background-color": "var(--color-neutral)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "transition-property": "background-color",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "dotSm": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "var(--spacing-1-5)",
+        "height": "var(--spacing-1-5)"
+      }
+    },
+    "dotActive": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-accent)"
+      }
+    },
+    "dotDisabled": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5"
+      }
+    },
+    "activePage": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-neutral)",
+        "font-weight": "var(--font-weight-medium)"
+      }
+    },
+    "inputGroup": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "white-space": "nowrap"
+      }
+    },
+    "inputLabel": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "user-select": "none"
+      }
+    },
+    "inputLabelSm": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "inputTotal": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "user-select": "none"
+      }
+    },
+    "inputTotalSm": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "pageSizeSelector": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "disabled": {
+      "file": "src/Pagination/Pagination.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "pointer-events": "none"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 20,
+    "expectedStyleKeys": 20,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 71,
+    "staticDeclarations": 71,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 16,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "TopNavMenu",
+  "displayName": "Top Nav Menu",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "Navigation item that displays a hover-triggered popover menu with rich items containing an icon, title, and optional description.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Visible label for the trigger button."
+    },
+    {
+      "name": "items",
+      "type": "TopNavMenuItemData[]",
+      "required": true,
+      "default": null,
+      "description": "Menu items to display in the hover popover. Item href values follow the shared navigation rule described on Link; rejected destinations remain visible without navigation. Picking an item with the keyboard, a finger or a pen closes the menu and returns focus to the trigger (a mouse pick leaves it open); set the item's `hasCloseOnSelect` to false to keep the menu open for an action that reports its result on the item."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "default": "150",
+      "description": "Delay in milliseconds before showing the menu on hover."
+    },
+    {
+      "name": "hideDelay",
+      "type": "number",
+      "required": false,
+      "default": "200",
+      "description": "Delay in milliseconds before hiding the menu after the mouse leaves."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "TopNav",
+    "docDir": "TopNav",
+    "files": [
+      "TopNav.doc.mjs",
+      "TopNav.tsx",
+      "TopNavContext.ts",
+      "TopNavHeading.doc.mjs",
+      "TopNavHeading.tsx",
+      "TopNavItem.doc.mjs",
+      "TopNavItem.tsx",
+      "TopNavMegaMenu.doc.mjs",
+      "TopNavMegaMenu.tsx",
+      "TopNavMegaMenuFeaturedCard.doc.mjs",
+      "TopNavMegaMenuFeaturedCard.tsx",
+      "TopNavMegaMenuItem.doc.mjs",
+      "TopNavMegaMenuItem.tsx",
+      "TopNavMenu.doc.mjs",
+      "TopNavMenu.tsx",
+      "TopNavMobileContentContext.ts",
+      "TopNavRenderContext.ts",
+      "index.ts"
+    ],
+    "loc": 3651,
+    "exports": [
+      "TopNav",
+      "TopNavProps",
+      "TopNavHeading",
+      "TopNavHeadingProps",
+      "TopNavItem",
+      "TopNavItemProps",
+      "TopNavMenu",
+      "TopNavMenuProps",
+      "TopNavMenuItemData",
+      "TopNavMegaMenu",
+      "TopNavMegaMenuProps",
+      "TopNavMegaMenuItem",
+      "TopNavMegaMenuItemProps",
+      "TopNavMegaMenuFeaturedCard",
+      "TopNavMegaMenuFeaturedCardProps",
+      "TopNavRenderContext",
+      "useTopNavRenderMode",
+      "TopNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "TopNav",
+    "TopNavHeading",
+    "TopNavItem",
+    "TopNavMegaMenu",
+    "TopNavMegaMenuFeaturedCard",
+    "TopNavMegaMenuItem",
+    "TopNavMenu"
+  ],
+  "categoryInherited": true
+}

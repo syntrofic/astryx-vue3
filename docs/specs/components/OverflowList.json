@@ -1,0 +1,165 @@
+{
+  "name": "OverflowList",
+  "displayName": "Overflow List",
+  "group": "OverflowList",
+  "category": "Table & List",
+  "tier": 1,
+  "keywords": [
+    "overflow",
+    "truncate",
+    "collapse",
+    "breadcrumb",
+    "toolbar",
+    "tag-list",
+    "pill-list",
+    "more",
+    "clamp",
+    "responsive"
+  ],
+  "description": "A horizontal list that automatically hides items when they exceed the available width. Use OverflowList for breadcrumbs, toolbars, tag lists, or any row that needs to collapse gracefully at smaller sizes.",
+  "usage": {
+    "description": "A horizontal list that automatically hides items when they exceed the available width. Use OverflowList for breadcrumbs, toolbars, tag lists, or any row that needs to collapse gracefully at smaller sizes.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Provide a meaningful overflowRenderer: a \"+N more\" badge, a dropdown, or a count indicator."
+      },
+      {
+        "guidance": true,
+        "description": "When the row already has its own menu, use onOverflowChange to feed the collapsed items into it instead of adding a second anchor with overflowRenderer."
+      },
+      {
+        "guidance": true,
+        "description": "Set minVisibleItems to keep key items visible, and maxVisibleItems to cap the row at a fixed count regardless of available width."
+      },
+      {
+        "guidance": true,
+        "description": "Use maxRows to let items wrap onto a bounded number of rows (e.g. a two-row tag cloud) before collapsing the rest into the indicator."
+      },
+      {
+        "guidance": false,
+        "description": "Use OverflowList for a vertical stack; horizontal multi-row wrap is supported via maxRows, but items still flow left-to-right, not top-to-bottom."
+      },
+      {
+        "guidance": false,
+        "description": "Render a count-only indicator when people need the collapsed items: make the indicator a control, such as a dropdown menu, so keyboard and screen reader users can reach them."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "List",
+        "required": true,
+        "description": "Visible horizontal list container for the currently shown content."
+      },
+      {
+        "name": "Items",
+        "required": true,
+        "description": "Caller-supplied items selected for visible display by the current width and count limits."
+      },
+      {
+        "name": "Overflow indicator",
+        "required": false,
+        "description": "Optional caller-rendered indicator for items collapsed by width or count limits."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Items to render. Each child should be a single element."
+    },
+    {
+      "name": "overflowRenderer",
+      "type": "(overflowItems: OverflowItem[]) => ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Render function for the overflow indicator. Receives the list of hidden items (each with child and index). Only called when items are overflowing."
+    },
+    {
+      "name": "onOverflowChange",
+      "type": "(overflowItems: OverflowItem[]) => void",
+      "required": false,
+      "default": null,
+      "description": "Called whenever the collapsed set changes: with the collapsed items once something collapses, and with an empty array once the row widens back out. Membership and order changes report even when the count stays the same; unrelated re-renders and callback identity changes do not. Silent while nothing overflows, including on mount. Use stable React keys for dynamic items."
+    },
+    {
+      "name": "gap",
+      "type": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+      "required": false,
+      "default": "2",
+      "description": "Gap between items as a spacing token step (0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10)."
+    },
+    {
+      "name": "minVisibleItems",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Minimum number of items to always show, even when overflowing."
+    },
+    {
+      "name": "maxVisibleItems",
+      "type": "number",
+      "required": false,
+      "default": "undefined (no cap)",
+      "description": "Maximum number of items to ever show, even when they all fit. The ceiling partner to minVisibleItems; extra items collapse into the overflow indicator. If less than minVisibleItems, the floor wins."
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "required": false,
+      "default": "undefined (single line)",
+      "description": "Wrap items across up to this many rows before collapsing the rest into the overflow indicator. A number, not a boolean. Leave undefined (or set 1) for single-line behavior. Assumes uniform row height."
+    },
+    {
+      "name": "collapseFrom",
+      "type": "'start' | 'end'",
+      "required": false,
+      "default": "'end'",
+      "description": "Which end to collapse items from when overflow occurs."
+    },
+    {
+      "name": "behavior",
+      "type": "'observeSelf' | 'observeParent'",
+      "required": false,
+      "default": "'observeSelf'",
+      "description": "Controls which element is measured for available width. 'observeSelf' uses the container's own width. 'observeParent' observes the parent element, useful when the list should stay content-sized while still detecting available space."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-overflow-list"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "OverflowList",
+    "docDir": "OverflowList",
+    "files": [
+      "OverflowList.doc.mjs",
+      "OverflowList.tsx",
+      "index.ts"
+    ],
+    "loc": 472,
+    "exports": [
+      "OverflowList",
+      "OverflowListProps",
+      "OverflowItem"
+    ]
+  },
+  "publicNames": [
+    "OverflowList"
+  ]
+}

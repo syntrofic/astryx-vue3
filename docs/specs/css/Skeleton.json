@@ -1,0 +1,569 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Skeleton",
+  "sources": [
+    "src/Skeleton/Skeleton.tsx",
+    "src/Skeleton/index.ts"
+  ],
+  "source": "src/Skeleton/Skeleton.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "radiusVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--_astryx-pre-tempo-duration-medium-max",
+    "--color-skeleton",
+    "--color-text-primary",
+    "--duration-medium-max",
+    "--radius-container",
+    "--radius-element",
+    "--radius-full",
+    "--radius-inner",
+    "--radius-none"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Skeleton#styles",
+      "file": "src/Skeleton/Skeleton.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-skeleton)"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.25"
+          }
+        ],
+        "animate": [
+          {
+            "prop": "animation-direction",
+            "value": "alternate"
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--_astryx-pre-tempo-duration-medium-max, var(--duration-medium-max))"
+          },
+          {
+            "prop": "animation-iteration-count",
+            "value": "infinite"
+          },
+          {
+            "prop": "animation-name",
+            "value": "skeletonFade",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "linear"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "root": [
+          {
+            "path": [
+              "@media (prefers-contrast: more)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-skeleton), var(--color-text-primary) 30%)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "GrayText"
+              },
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "animate": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 79
+        },
+        "animate": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 98
+        }
+      },
+      "keyframes": {
+        "skeletonFade": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "frames": {
+            "0%": [
+              {
+                "prop": "opacity",
+                "value": "0.25"
+              }
+            ],
+            "9.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.25"
+              }
+            ],
+            "10%": [
+              {
+                "prop": "opacity",
+                "value": "0.325"
+              }
+            ],
+            "19.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.325"
+              }
+            ],
+            "20%": [
+              {
+                "prop": "opacity",
+                "value": "0.4"
+              }
+            ],
+            "29.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.4"
+              }
+            ],
+            "30%": [
+              {
+                "prop": "opacity",
+                "value": "0.475"
+              }
+            ],
+            "39.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.475"
+              }
+            ],
+            "40%": [
+              {
+                "prop": "opacity",
+                "value": "0.55"
+              }
+            ],
+            "49.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.55"
+              }
+            ],
+            "50%": [
+              {
+                "prop": "opacity",
+                "value": "0.625"
+              }
+            ],
+            "59.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.625"
+              }
+            ],
+            "60%": [
+              {
+                "prop": "opacity",
+                "value": "0.7"
+              }
+            ],
+            "69.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.7"
+              }
+            ],
+            "70%": [
+              {
+                "prop": "opacity",
+                "value": "0.775"
+              }
+            ],
+            "79.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.775"
+              }
+            ],
+            "80%": [
+              {
+                "prop": "opacity",
+                "value": "0.85"
+              }
+            ],
+            "89.99%": [
+              {
+                "prop": "opacity",
+                "value": "0.85"
+              }
+            ],
+            "90%": [
+              {
+                "prop": "opacity",
+                "value": "0.925"
+              }
+            ],
+            "100%": [
+              {
+                "prop": "opacity",
+                "value": "0.925"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Skeleton#radiusStyles",
+      "file": "src/Skeleton/Skeleton.tsx",
+      "variable": "radiusStyles",
+      "styles": {
+        "0": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-none)"
+          }
+        ],
+        "1": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-inner)"
+          }
+        ],
+        "2": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "3": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-container)"
+          }
+        ],
+        "4": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-container)"
+          }
+        ],
+        "none": [
+          {
+            "prop": "border-radius",
+            "value": "0"
+          }
+        ],
+        "rounded": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "0": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 120
+        },
+        "1": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 123
+        },
+        "2": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 126
+        },
+        "3": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 129
+        },
+        "4": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 132
+        },
+        "none": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 117
+        },
+        "rounded": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 135
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Skeleton#dynamicStyles",
+      "file": "src/Skeleton/Skeleton.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "animationDelay": {
+          "params": [
+            "index"
+          ],
+          "decls": [
+            {
+              "prop": "animation-delay",
+              "value": "{{1000 + (100 * index)}}ms",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "dimensions": {
+          "params": [
+            "width",
+            "height"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "{{typeof width === 'number' ? `${width}px` : width}}",
+              "dynamic": true,
+              "runtime": true
+            },
+            {
+              "prop": "height",
+              "value": "{{typeof height === 'number' ? `${height}px` : height}}",
+              "dynamic": true,
+              "runtime": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "animationDelay": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 141
+        },
+        "dimensions": {
+          "file": "src/Skeleton/Skeleton.tsx",
+          "line": 144
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": [
+        {
+          "file": "Skeleton/Skeleton.tsx",
+          "scope": "Skeleton#dynamicStyles",
+          "styleKey": "dimensions",
+          "prop": "width",
+          "path": [],
+          "reason": "dynamic-runtime-expression",
+          "expr": "typeof width === 'number' ? `${width}px` : width"
+        },
+        {
+          "file": "Skeleton/Skeleton.tsx",
+          "scope": "Skeleton#dynamicStyles",
+          "styleKey": "dimensions",
+          "prop": "height",
+          "path": [],
+          "reason": "dynamic-runtime-expression",
+          "expr": "typeof height === 'number' ? `${height}px` : height"
+        }
+      ]
+    }
+  ],
+  "styleKeys": {
+    "0": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "var(--radius-none)"
+      }
+    },
+    "1": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "var(--radius-inner)"
+      }
+    },
+    "2": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "3": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "var(--radius-container)"
+      }
+    },
+    "4": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "var(--radius-container)"
+      }
+    },
+    "root": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-skeleton)",
+          "color-mix(in srgb, var(--color-skeleton), var(--color-text-primary) 30%)",
+          "GrayText"
+        ],
+        "opacity": [
+          "0.25",
+          "1"
+        ]
+      }
+    },
+    "animate": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-direction": "alternate",
+        "animation-duration": "var(--_astryx-pre-tempo-duration-medium-max, var(--duration-medium-max))",
+        "animation-iteration-count": "infinite",
+        "animation-timing-function": "linear",
+        "animation-name": "none"
+      }
+    },
+    "none": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "0"
+      }
+    },
+    "rounded": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "radiusStyles",
+      "declarations": {
+        "border-radius": "var(--radius-full)"
+      }
+    },
+    "animationDelay": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "index"
+      ],
+      "declarations": {
+        "animation-delay": {
+          "unresolved": true,
+          "expression": "{{1000 + (100 * index)}}ms"
+        }
+      }
+    },
+    "dimensions": {
+      "file": "src/Skeleton/Skeleton.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width",
+        "height"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "{{typeof width === 'number' ? `${width}px` : width}}"
+        },
+        "height": {
+          "unresolved": true,
+          "expression": "{{typeof height === 'number' ? `${height}px` : height}}"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [
+    {
+      "file": "Skeleton/Skeleton.tsx",
+      "scope": "Skeleton#dynamicStyles",
+      "styleKey": "dimensions",
+      "prop": "width",
+      "path": [],
+      "reason": "dynamic-runtime-expression",
+      "expr": "typeof width === 'number' ? `${width}px` : width"
+    },
+    {
+      "file": "Skeleton/Skeleton.tsx",
+      "scope": "Skeleton#dynamicStyles",
+      "styleKey": "dimensions",
+      "prop": "height",
+      "path": [],
+      "reason": "dynamic-runtime-expression",
+      "expr": "typeof height === 'number' ? `${height}px` : height"
+    }
+  ],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 11,
+    "expectedStyleKeys": 11,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 2,
+    "declarations": 21,
+    "staticDeclarations": 18,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 2,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 2,
+    "keyframes": 1,
+    "tokens": 9,
+    "coveragePercent": 100
+  }
+}

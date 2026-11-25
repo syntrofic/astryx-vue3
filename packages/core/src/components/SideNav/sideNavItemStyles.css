@@ -1,0 +1,73 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/NavItem/navItemStyles.stylex.ts
+ * （SideNavItem / TopNavItem 共享的导航行外观）。
+ *
+ * 为什么独立 CSS 文件：navItemStyles 属于官方 `src/NavItem/`，不在 SideNav
+ * 目录的 parity:css 官方声明集（`src/SideNav/`）内；若放进 SideNav.vue 的
+ * <style> 会被 L3 判为「多余属性」。导航行外观是跨组件共享声明 → 放共享 CSS，
+ * 由 index.ts 引入（与 Card/container.css 同一做法）。
+ */
+@layer astryx-base {
+  .astryx-side-nav-item__item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    min-height: var(--size-element-md);
+    padding-inline: var(--spacing-2);
+    padding-block: 0;
+    border-radius: var(--radius-element);
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-label-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--text-label-leading);
+    text-align: start;
+    box-sizing: border-box;
+  }
+  .astryx-side-nav-item__item:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+  .astryx-side-nav-item__selected {
+    background-color: var(--color-neutral);
+    font-weight: var(--font-weight-medium);
+  }
+  @media (forced-colors: active) {
+    .astryx-side-nav-item__selected {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+  .astryx-side-nav-item__selected:active {
+    background-color: var(--color-neutral);
+  }
+  .astryx-side-nav-item__selected[data-astryx-press='on'],
+  .astryx-side-nav-item__selected[data-astryx-press='fading'] {
+    background-color: var(--color-neutral);
+    background-image: none;
+  }
+  .astryx-side-nav-item__disabled {
+    color: var(--color-text-disabled);
+    cursor: default;
+    pointer-events: none;
+  }
+  .astryx-side-nav-item__item-sm {
+    min-height: var(--size-element-sm);
+    padding-inline: var(--spacing-1);
+  }
+  .astryx-side-nav-item__item-md {
+    min-height: var(--size-element-md);
+    padding-inline: var(--spacing-2);
+  }
+  .astryx-side-nav-item__item-lg {
+    min-height: var(--size-element-lg);
+    padding-inline: var(--spacing-2);
+  }
+}

@@ -1,0 +1,204 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * 移植自 @astryxdesign/core@0.7.17 src/Swipe/SwipeActionsLayer.tsx（stylex.create 部分）
+ *          + src/Swipe/useSwipeAction.ts（CSS 属性名）
+ *
+ * @file swipe.css
+ * @output 滑动面板/轨道/条目的声明；行根上的位移与确认变量由
+ *   `useSwipeAction` 写入（`--_item-swipe-*`）。
+ * @position `components/Swipe/` 是内部模块（无可独立渲染的公开组件），因此
+ *   样式与 Item 的 pressLayer.css 同形态放独立 CSS 文件，由 index.ts 引入。
+ *
+ * SYNC：属性名与 useSwipeAction.ts 保持一致。
+ */
+
+@layer astryx-base {
+  /* 官方 swipeHostStyles.root（静态样式 → 类）：行根由手势写入位移；
+     `pan-y` 让浏览器继续滚动列表，`pinch-zoom` 保留页面缩放（WCAG 1.4.4）。 */
+  .astryx-item--swipe-host {
+    touch-action: pan-y pinch-zoom;
+    transform: translate3d(var(--_item-swipe-travel, 0px), 0, 0);
+  }
+
+  /* 一侧的窗口：行的静止盒子。它按位移反向平移，所以停在行静止的位置，
+     并把轨道裁剪到该盒子与其圆角。透明、不接收命中：只有条目接收触摸。 */
+  .astryx-swipe__panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+    transform: translate3d(calc(-1 * var(--_item-swipe-travel, 0px)), 0, 0);
+  }
+
+  /* 轨道：静止时在窗口旁，一像素都不露。它随行移动，所以窗口内露出的部分
+     恰好是行让出的空间。条目只在那里显示。两倍行宽覆盖所有位移。 */
+  .astryx-item-swipe-panel {
+    position: absolute;
+    inset-block: 0;
+    width: 200%;
+    overflow: clip;
+    border-radius: inherit;
+    display: flex;
+    isolation: isolate;
+    background-color: var(--color-background-surface);
+    transform: translate3d(var(--_item-swipe-travel, 0px), 0, 0);
+  }
+
+  /* 覆盖填充：覆盖该面板的条目的颜色，只在覆盖时显示。 */
+  .astryx-item-swipe-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .astryx-item-swipe-panel--covered::before {
+    opacity: 1;
+  }
+
+  .astryx-item-swipe-panel--fill-neutral::before {
+    background-color: var(--color-neutral);
+  }
+
+  .astryx-item-swipe-panel--fill-accent::before {
+    background-color: var(--color-accent);
+  }
+
+  .astryx-item-swipe-panel--fill-destructive::before {
+    background-color: var(--color-error);
+  }
+
+  /* 最外层条目在最后、靠外边缘。leading 侧是 inline 起点，所以条目从轨道的
+     inline 末端开始反向排列。 */
+  .astryx-item-swipe-panel[data-side='leading'] {
+    inset-inline-end: 100%;
+    flex-direction: row-reverse;
+  }
+
+  .astryx-item-swipe-panel[data-side='trailing'] {
+    inset-inline-start: 100%;
+  }
+
+  /* 条目贴住外边缘：随轨道反向平移，直到行揭开全部条目（打开宽度），
+     之后随行移动。公式与官方 SWIPE_ENTRIES_X 逐字符一致。 */
+  .astryx-swipe__panel {
+    --_astryx-swipe-entries-x: calc(
+      var(--_item-swipe-pin, 0px) -
+        var(--_item-swipe-sign, 1) *
+        min(
+          var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px),
+          var(--_item-swipe-open, 0px)
+        )
+    );
+  }
+
+  .astryx-item-swipe-action {
+    transform: translate3d(var(--_astryx-swipe-entries-x, 0px), 0, 0);
+    flex-shrink: 0;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1);
+    min-width: 72px;
+    height: 100%;
+    padding-inline: var(--spacing-3);
+    box-sizing: border-box;
+    margin: 0;
+    border-width: 0;
+    border-style: none;
+    appearance: none;
+    cursor: pointer;
+    font-family: var(--font-family-body);
+    font-size: var(--text-supporting-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-supporting-leading);
+    white-space: nowrap;
+  }
+
+  .astryx-item-swipe-action:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  /* 一个条目被另一个覆盖：立即隐藏、无淡出，颜色不会混在一起。 */
+  .astryx-item-swipe-action--covered {
+    opacity: 0;
+  }
+
+  /* 半强度滤镜，让条目自身 opacity 留给覆盖。 */
+  .astryx-item-swipe-action--disabled {
+    filter: opacity(0.5);
+  }
+
+  /* 最外层条目：它的颜色画到行外边缘之外，填满行在打开宽度之后揭开的
+     空间；滑出时用它的颜色填满行。仅装饰，在伪元素上。 */
+  .astryx-item-swipe-action--outer {
+    position: relative;
+    transform: translate3d(
+      calc(
+        var(--_astryx-swipe-entries-x, 0px) +
+          var(--_item-swipe-slide, 0px) * var(--_item-swipe-confirm, 0)
+      ),
+      0,
+      0
+    );
+  }
+
+  .astryx-item-swipe-action--outer-leading::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    width: 100vw;
+    background-color: inherit;
+    pointer-events: none;
+  }
+
+  .astryx-item-swipe-action--outer-trailing::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: 100vw;
+    background-color: inherit;
+    pointer-events: none;
+  }
+
+  /* 动词颜色：普通、你意图的、危险的。最外层条目在滑出时用它的颜色填满行。 */
+  .astryx-item-swipe-action[data-variant='neutral'] {
+    background-color: var(--color-neutral);
+    color: var(--color-text-primary);
+  }
+
+  .astryx-item-swipe-action[data-variant='accent'] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .astryx-item-swipe-action[data-variant='destructive'] {
+    background-color: var(--color-error);
+    color: var(--color-on-error);
+  }
+
+  /* 强制颜色模式用 Canvas 替换填充；边框保住 destructive 填充的形状。 */
+  @media (forced-colors: active) {
+    .astryx-item-swipe-action[data-variant='destructive'] {
+      border-width: 1px;
+      border-style: solid;
+      border-color: CanvasText;
+    }
+  }
+
+  /* 共享焦点环（官方 focusOutlineProps.focusVisible）。 */
+  .astryx-item-swipe-action:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+}

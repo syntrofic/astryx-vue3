@@ -1,0 +1,127 @@
+{
+  "name": "TopNavMegaMenuItem",
+  "displayName": "Top Nav Mega Menu Item",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "An individual item inside an TopNavMegaMenu. Renders itself in both desktop (popover grid) and mobile drawer modes via render mode context.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Display title for the menu item."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Optional description text displayed below the title."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Optional icon element displayed to the left.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "URL to navigate to when clicked."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "default": null,
+      "description": "Callback when item is clicked."
+    },
+    {
+      "name": "hasCloseOnSelect",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether picking the item with the keyboard, a finger or a pen closes the mega menu panel and returns focus to its trigger (a mouse pick leaves it open). Set false for an action that reports its result on the item itself."
+    },
+    {
+      "name": "as",
+      "type": "LinkComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom component to render instead of <a> for link items. Overrides the provider-level default set by LinkProvider."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "TopNav",
+    "docDir": "TopNav",
+    "files": [
+      "TopNav.doc.mjs",
+      "TopNav.tsx",
+      "TopNavContext.ts",
+      "TopNavHeading.doc.mjs",
+      "TopNavHeading.tsx",
+      "TopNavItem.doc.mjs",
+      "TopNavItem.tsx",
+      "TopNavMegaMenu.doc.mjs",
+      "TopNavMegaMenu.tsx",
+      "TopNavMegaMenuFeaturedCard.doc.mjs",
+      "TopNavMegaMenuFeaturedCard.tsx",
+      "TopNavMegaMenuItem.doc.mjs",
+      "TopNavMegaMenuItem.tsx",
+      "TopNavMenu.doc.mjs",
+      "TopNavMenu.tsx",
+      "TopNavMobileContentContext.ts",
+      "TopNavRenderContext.ts",
+      "index.ts"
+    ],
+    "loc": 3651,
+    "exports": [
+      "TopNav",
+      "TopNavProps",
+      "TopNavHeading",
+      "TopNavHeadingProps",
+      "TopNavItem",
+      "TopNavItemProps",
+      "TopNavMenu",
+      "TopNavMenuProps",
+      "TopNavMenuItemData",
+      "TopNavMegaMenu",
+      "TopNavMegaMenuProps",
+      "TopNavMegaMenuItem",
+      "TopNavMegaMenuItemProps",
+      "TopNavMegaMenuFeaturedCard",
+      "TopNavMegaMenuFeaturedCardProps",
+      "TopNavRenderContext",
+      "useTopNavRenderMode",
+      "TopNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "TopNav",
+    "TopNavHeading",
+    "TopNavItem",
+    "TopNavMegaMenu",
+    "TopNavMegaMenuFeaturedCard",
+    "TopNavMegaMenuItem",
+    "TopNavMenu"
+  ],
+  "categoryInherited": true
+}

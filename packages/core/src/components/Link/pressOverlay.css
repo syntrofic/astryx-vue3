@@ -1,0 +1,72 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/utils/interactionOverlay.stylex.ts
+ *   （interactionOverlayStyles.pressedBackgroundColor + pressVars + pressRelease keyframes）
+ *
+ * @file pressOverlay.css
+ * @output 鼠标/触摸按压的绘制：`:active` 的 mouse 臂、粗指针下让位给控制器、
+ *   `data-astryx-press=on/fading` 的 image 层、强度变量与释放动画
+ * @position 官方 Link.tsx 通过 `interactionOverlayStyles.pressedBackgroundColor`
+ *   从共享 utils 模块取得这些声明，不在 Link 自身 stylex.create 里。
+ *   `animation-name` 不在 docs/specs/css/utils.json 的声明集（提取器无法解析
+ *   keyframes 引用），写进 .vue 会被 parity:css 判为「多余属性」❌，因此与
+ *   ClickableCard/pressOverlay.css 同形态放独立 CSS 文件，由 index.ts 引入。
+ *
+ * 强度变量由 tokens.css 的 `@property --astryx-press-alpha` 注册（初始 0、可插值、
+ * 继承）；`composables/usePressFeedback` 的委托控制器在按住时写
+ * `data-astryx-press="on"`、释放时写 `"fading"`。
+ */
+
+@layer astryx-base {
+  /* pressPaint：把按压令牌按当前强度混成颜色，作为 image 层绘制/继承。 */
+  .astryx-link:where(:not(:disabled, [aria-disabled='true'])) {
+    --_press-paint: color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent);
+    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
+  }
+
+  /* pressedBackgroundColor 的 mouse 臂：enabled 元素的 `:active` 画按压色。 */
+  .astryx-link:where(:not(:disabled, [aria-disabled='true'])):active {
+    background-color: var(--color-overlay-pressed);
+  }
+
+  /* 粗指针：`:active` 让位给控制器（否则手指按住时浏览器还会补一次 :active 色）。 */
+  @media (pointer: coarse) {
+    .astryx-link:where(:not(:disabled, [aria-disabled='true'])):active {
+      background-color: transparent;
+    }
+  }
+
+  /* pressStrength：按住与释放期间强度为 1（释放由 keyframes 动画 1 → 0）；
+     按压期间 color 臂透明，改用 image 层。 */
+  .astryx-link:where(:not(:disabled, [aria-disabled='true']))[data-astryx-press='on'],
+  .astryx-link:where(:not(:disabled, [aria-disabled='true']))[data-astryx-press='fading'] {
+    --astryx-press-alpha: 1;
+    background-color: transparent;
+    background-image: var(--_press-paint-image);
+  }
+
+  /* 释放动画：主题的 exit 时长与曲线，只在 fading 阶段。 */
+  .astryx-link[data-astryx-press='fading'] {
+    animation-name: astryx-link-press-release;
+    animation-duration: var(--duration-exit);
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-link[data-astryx-press='fading'] {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
+  @keyframes astryx-link-press-release {
+    from {
+      --astryx-press-alpha: 1;
+    }
+
+    to {
+      --astryx-press-alpha: 0;
+    }
+  }
+}

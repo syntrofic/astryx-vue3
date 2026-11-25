@@ -1,0 +1,21 @@
+<!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
+
+<script setup lang="ts">
+import {ContextMenu, type ContextMenuOption} from '@syntrofic/core';
+
+const items: ContextMenuOption[] = [
+  {label: 'Cut', onClick: () => {}},
+  {label: 'Copy', onClick: () => {}},
+  {label: 'Paste', onClick: () => {}},
+  {type: 'divider'},
+  {label: 'Delete', onClick: () => {}},
+];
+</script>
+
+<template>
+  <ContextMenu presentation="adaptive" :items="items">
+    <div style="padding: 48px; border: 2px dashed var(--color-border-emphasized); border-radius: 8px; text-align: center; color: var(--color-text-secondary); user-select: none">
+      Long-press or right-click this area
+    </div>
+  </ContextMenu>
+</template>

@@ -1,0 +1,41 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/utils/focusOutline.stylex.ts +
+ *   src/utils/interactionOverlay.stylex.ts
+ *
+ * @file token-extra.css
+ * @output Token 的键盘焦点环与按压 overlay（共享 utils 声明不在 Token spec 内）。
+ */
+
+@layer astryx-base {
+  .astryx-token:focus-visible,
+  .astryx-token__control:focus-visible,
+  .astryx-token__remove:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-token {
+    --_press-paint: color-mix(
+      in srgb,
+      var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),
+      transparent
+    );
+    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
+  }
+
+  .astryx-token[data-astryx-press='on'],
+  .astryx-token[data-astryx-press='fading'] {
+    --astryx-press-alpha: 1;
+    background-image: var(--_press-paint-image);
+  }
+
+  @media (hover: hover) {
+    .astryx-token--interactive:not([aria-disabled='true']):hover {
+      background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
+    }
+  }
+}

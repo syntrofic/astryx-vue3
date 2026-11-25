@@ -1,0 +1,36 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  .astryx-keyboard-hint {
+    margin: 0;
+    border: 0;
+    background-color: var(--color-background-popover);
+    border-radius: var(--radius-element);
+    box-shadow: var(--shadow-low);
+    padding-block: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+    font-size: var(--text-supporting-size);
+    line-height: var(--text-supporting-leading);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: 150ms;
+    transition-behavior: allow-discrete;
+  }
+
+  .astryx-keyboard-hint:popover-open,
+  .astryx-keyboard-hint[data-open="true"] {
+    opacity: 1;
+  }
+
+  .astryx-keyboard-hint__keys {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+  }
+
+  .astryx-keyboard-hint__label {
+    margin-inline-start: var(--spacing-1);
+  }
+}

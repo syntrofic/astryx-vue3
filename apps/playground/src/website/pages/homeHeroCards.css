@@ -1,0 +1,41 @@
+/* Astryx v0.7.17 HeroFloatingCards: the desktop reel enters once.
+   The resting 0.85 scale is already baked into the local card sizes. */
+.s-hero__floating-cards {
+  display: contents;
+}
+
+.s-hero__floating-cards > * {
+  opacity: 1;
+  transform: translateY(0);
+  transform-origin: top left;
+  transition:
+    transform var(--duration-slow, 600ms) var(--ease-standard, ease),
+    opacity var(--duration-slow, 600ms) var(--ease-standard, ease);
+}
+
+.s-hero__floating-cards[data-entering='waiting'] > * {
+  opacity: 0;
+  transform: translateY(14px) scale(0.9647058824);
+}
+
+/* The glow is blurred behind the cards, independently of their motion. */
+.s-hero__backdrop {
+  filter: blur(60px);
+  transition: background-image 800ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-hero__backdrop {
+    transition: none;
+  }
+
+  .s-hero__floating-cards[data-entering] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .s-hero-chat__typing i {
+    animation: none;
+  }
+}

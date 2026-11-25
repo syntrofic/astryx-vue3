@@ -1,8 +1,0 @@
-<!doctype html>
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(~{::title}, ~{::content})}">
-<title th:text="|页面未找到 · ${site.title}|"></title>
-<section th:fragment="content" class="collection">
-  <header class="page-head"><p class="eyebrow">404</p><h1>页面未找到</h1></header>
-  <a class="sy-button" data-variant="primary" th:href="@{/}">返回首页</a>
-</section>
-</html>

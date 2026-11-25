@@ -1,0 +1,395 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Divider",
+  "sources": [
+    "src/Divider/Divider.tsx",
+    "src/Divider/index.ts"
+  ],
+  "source": "src/Divider/Divider.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--border-width",
+    "--color-border",
+    "--color-border-emphasized",
+    "--color-text-secondary",
+    "--container-padding-block-end",
+    "--container-padding-block-start",
+    "--container-padding-inline-end",
+    "--container-padding-inline-start",
+    "--spacing-3",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Divider#baseStyles",
+      "file": "src/Divider/Divider.tsx",
+      "variable": "baseStyles",
+      "styles": {
+        "baseStyles.horizontal": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "baseStyles.vertical": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "baseStyles.horizontal": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 71
+        },
+        "baseStyles.vertical": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 76
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Divider#lineStyles",
+      "file": "src/Divider/Divider.tsx",
+      "variable": "lineStyles",
+      "styles": {
+        "horizontalLine": [
+          {
+            "prop": "height",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          }
+        ],
+        "verticalLine": [
+          {
+            "prop": "width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          }
+        ],
+        "subtle": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "strong": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "horizontalLine": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 85
+        },
+        "verticalLine": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 90
+        },
+        "subtle": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 95
+        },
+        "strong": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 98
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Divider#labelStyles",
+      "file": "src/Divider/Divider.tsx",
+      "variable": "labelStyles",
+      "styles": {
+        "label": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "verticalLabel": [
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "label": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 104
+        },
+        "verticalLabel": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 112
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Divider#fullBleedStyles",
+      "file": "src/Divider/Divider.tsx",
+      "variable": "fullBleedStyles",
+      "styles": {
+        "fullBleedStyles.horizontal": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--container-padding-inline-start, 0px))"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--container-padding-inline-end, 0px))"
+          },
+          {
+            "prop": "width",
+            "value": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))"
+          }
+        ],
+        "fullBleedStyles.vertical": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc(-1 * var(--container-padding-block-start, 0px))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--container-padding-block-end, 0px))"
+          },
+          {
+            "prop": "height",
+            "value": "calc(100% + var(--container-padding-block-start, 0px) + var(--container-padding-block-end, 0px))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "fullBleedStyles.horizontal": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 119
+        },
+        "fullBleedStyles.vertical": {
+          "file": "src/Divider/Divider.tsx",
+          "line": 125
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "baseStyles.horizontal": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "baseStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "width": "100%"
+      }
+    },
+    "baseStyles.vertical": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "baseStyles",
+      "declarations": {
+        "display": "inline-flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "height": "100%"
+      }
+    },
+    "horizontalLine": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "lineStyles",
+      "declarations": {
+        "height": "var(--border-width)",
+        "flex-grow": "1",
+        "flex-shrink": "1"
+      }
+    },
+    "verticalLine": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "lineStyles",
+      "declarations": {
+        "width": "var(--border-width)",
+        "flex-grow": "1",
+        "flex-shrink": "1"
+      }
+    },
+    "subtle": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "lineStyles",
+      "declarations": {
+        "background-color": "var(--color-border)"
+      }
+    },
+    "strong": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "lineStyles",
+      "declarations": {
+        "background-color": "var(--color-border-emphasized)"
+      }
+    },
+    "label": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "labelStyles",
+      "declarations": {
+        "flex-shrink": "0",
+        "padding-inline": "var(--spacing-3)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "verticalLabel": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "labelStyles",
+      "declarations": {
+        "padding-inline": "0",
+        "padding-block": "var(--spacing-3)"
+      }
+    },
+    "fullBleedStyles.horizontal": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "fullBleedStyles",
+      "declarations": {
+        "margin-inline-start": "calc(-1 * var(--container-padding-inline-start, 0px))",
+        "margin-inline-end": "calc(-1 * var(--container-padding-inline-end, 0px))",
+        "width": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))"
+      }
+    },
+    "fullBleedStyles.vertical": {
+      "file": "src/Divider/Divider.tsx",
+      "group": "fullBleedStyles",
+      "declarations": {
+        "margin-block-start": "calc(-1 * var(--container-padding-block-start, 0px))",
+        "margin-block-end": "calc(-1 * var(--container-padding-block-end, 0px))",
+        "height": "calc(100% + var(--container-padding-block-start, 0px) + var(--container-padding-block-end, 0px))"
+      }
+    }
+  },
+  "keyAliases": {
+    "baseStyles.horizontal": {
+      "scope": "Divider#baseStyles",
+      "key": "horizontal"
+    },
+    "baseStyles.vertical": {
+      "scope": "Divider#baseStyles",
+      "key": "vertical"
+    },
+    "fullBleedStyles.horizontal": {
+      "scope": "Divider#fullBleedStyles",
+      "key": "horizontal"
+    },
+    "fullBleedStyles.vertical": {
+      "scope": "Divider#fullBleedStyles",
+      "key": "vertical"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 10,
+    "expectedStyleKeys": 10,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 28,
+    "staticDeclarations": 28,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 11,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,1797 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "BottomSheet",
+  "sources": [
+    "src/BottomSheet/BottomSheet.tsx",
+    "src/BottomSheet/BottomSheetEdgeTint.tsx",
+    "src/BottomSheet/BottomSheetHostContext.ts",
+    "src/BottomSheet/BottomSheetPanel.tsx",
+    "src/BottomSheet/BottomSheetSwitcher.tsx",
+    "src/BottomSheet/BottomSheetSwitcherContext.ts",
+    "src/BottomSheet/bottomSheetEscape.ts",
+    "src/BottomSheet/bottomSheetStack.ts",
+    "src/BottomSheet/index.ts",
+    "src/BottomSheet/snapOffsets.ts",
+    "src/BottomSheet/useSheetGestures.ts"
+  ],
+  "source": "src/BottomSheet/BottomSheet.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "radiusVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Layer/layerTextReset.stylex.ts",
+      "names": [
+        "layerTextReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerStructureReset.stylex.ts",
+      "names": [
+        "layerStructureReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "containerPaddingBlockEndVarStyles",
+        "containerPaddingInlineVarStyles",
+        "overlayPaddingReset",
+        "paddingStyles"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Layer",
+      "module": "src/Layer/LayerDepthContext.tsx",
+      "names": [
+        "LayerContentBoundary",
+        "LayerDepthProvider",
+        "useLayerDismissal",
+        "useModalOutlet",
+        "useModalOutletWithoutRef"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "tokens": [
+    "--_sheet-budget",
+    "--_sheet-reserve",
+    "--_sheet-scrim-duration",
+    "--_sheet-scrim-easing",
+    "--_sheet-scrim-opacity",
+    "--border-width",
+    "--color-background-surface",
+    "--color-border",
+    "--color-overlay",
+    "--color-text-primary",
+    "--container-padding-block-start",
+    "--duration-medium",
+    "--ease-exit",
+    "--ease-standard",
+    "--focus-outline-width",
+    "--radius-container",
+    "--radius-full",
+    "--shadow-high",
+    "--size-element-lg",
+    "--spacing-0",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-10",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--spacing-6",
+    "--spacing-8"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "BottomSheet#styles",
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "variable": "styles",
+      "styles": {
+        "dialog": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100dvw"
+          },
+          {
+            "prop": "height",
+            "value": "100dvh"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "max-height",
+            "value": "none"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "dialogOpen": [
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ],
+        "dialogPanelHost": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-end"
+          }
+        ],
+        "dialogNonModal": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ],
+        "dialogNonModalItem": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ],
+        "dialogNonModalItemTop": [
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "positioner": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "positionerHidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ],
+        "positionerTop": [
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "positionerStackMotion": [
+          {
+            "prop": "transform-origin",
+            "value": "50% 0"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "positionerReceded1": [
+          {
+            "prop": "transform",
+            "value": "translateY(calc(-1 * var(--spacing-2))) scale(0.96)"
+          }
+        ],
+        "positionerReceded2": [
+          {
+            "prop": "transform",
+            "value": "translateY(calc(-2 * var(--spacing-2))) scale(0.92)"
+          }
+        ]
+      },
+      "selectors": {
+        "scrim": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay)"
+              },
+              {
+                "prop": "opacity",
+                "value": "var(--_sheet-scrim-opacity, 1)"
+              },
+              {
+                "prop": "transition-property",
+                "value": "opacity, display"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "var(--_sheet-scrim-duration, var(--duration-medium))"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-standard)"
+              },
+              {
+                "prop": "transition-behavior",
+                "value": "allow-discrete"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::backdrop",
+              "@starting-style"
+            ],
+            "suffix": "@starting-style",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::backdrop",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "var(--_sheet-scrim-duration, 0.01s)"
+              }
+            ]
+          }
+        ],
+        "scrimSettled": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s"
+              }
+            ]
+          }
+        ],
+        "scrimClosing": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--_sheet-scrim-easing, linear)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "positionerStackMotion": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "dialog": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 137
+        },
+        "dialogOpen": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 153
+        },
+        "dialogPanelHost": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 165
+        },
+        "dialogNonModal": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 173
+        },
+        "dialogNonModalItem": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 178
+        },
+        "dialogNonModalItemTop": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 183
+        },
+        "scrim": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 186
+        },
+        "scrimSettled": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 207
+        },
+        "scrimClosing": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 219
+        },
+        "positioner": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 224
+        },
+        "positionerHidden": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 232
+        },
+        "positionerTop": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 235
+        },
+        "positionerStackMotion": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 242
+        },
+        "positionerReceded1": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 254
+        },
+        "positionerReceded2": {
+          "file": "src/BottomSheet/BottomSheet.tsx",
+          "line": 257
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "BottomSheetEdgeTint#styles",
+      "file": "src/BottomSheet/BottomSheetEdgeTint.tsx",
+      "variable": "styles",
+      "styles": {
+        "tint": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "12px"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "z-index",
+            "value": "2"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(transparent, transparent)"
+          },
+          {
+            "prop": "-webkit-mask-image",
+            "value": "linear-gradient(transparent, transparent)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "tint": {
+          "file": "src/BottomSheet/BottomSheetEdgeTint.tsx",
+          "line": 37
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "BottomSheetPanel#pastGrabBarStyles",
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "variable": "pastGrabBarStyles",
+      "styles": {
+        "0": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-0) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "1": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-1) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "2": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-2) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "3": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-3) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "4": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-4) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "5": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-5) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "6": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-6) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "8": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-8) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "10": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-10) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "0.5": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-0-5) - var(--spacing-6)), 0px)"
+          }
+        ],
+        "1.5": [
+          {
+            "prop": "--container-padding-block-start",
+            "value": "max(calc(var(--spacing-1-5) - var(--spacing-6)), 0px)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "0": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 287
+        },
+        "1": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 293
+        },
+        "2": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 299
+        },
+        "3": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 302
+        },
+        "4": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 305
+        },
+        "5": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 308
+        },
+        "6": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 311
+        },
+        "8": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 314
+        },
+        "10": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 317
+        },
+        "0.5": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 290
+        },
+        "1.5": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 296
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "BottomSheetPanel#styles",
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "variable": "styles",
+      "styles": {
+        "sheet": [
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-width",
+            "value": "640px"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "border-block-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "border-inline-end-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-end-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-end-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-high)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(env(safe-area-inset-bottom, 0px) + var(--_sheet-reserve, 48px))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--_sheet-reserve, 48px))"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(0)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform, opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "will-change",
+            "value": "transform, opacity"
+          },
+          {
+            "prop": "--_sheet-scrim-opacity",
+            "value": "initial"
+          },
+          {
+            "prop": "--_sheet-scrim-duration",
+            "value": "initial"
+          },
+          {
+            "prop": "--_sheet-scrim-easing",
+            "value": "initial"
+          }
+        ],
+        "sheetSettled": [
+          {
+            "prop": "transition-duration",
+            "value": "0.01s"
+          }
+        ],
+        "sheetClosing": [
+          {
+            "prop": "transform",
+            "value": "translateY(100%)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-exit)"
+          }
+        ],
+        "sheetClosingCrossFade": [
+          {
+            "prop": "transform",
+            "value": "translateY(0)"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "0.01s, 200ms"
+          }
+        ],
+        "sheetFading": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          }
+        ],
+        "sheetInactive": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "handleBar": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "background-image",
+            "value": "linear-gradient(to bottom, var(--color-background-surface) 60%, transparent)"
+          },
+          {
+            "prop": "will-change",
+            "value": "transform"
+          },
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          },
+          {
+            "prop": "cursor",
+            "value": "grab"
+          }
+        ],
+        "body": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "0"
+          }
+        ],
+        "clearsGrabBar": [
+          {
+            "prop": "padding-block-start",
+            "value": "calc(var(--container-padding-block-start, 0px) + var(--spacing-6))"
+          }
+        ],
+        "content": [
+          {
+            "prop": "display",
+            "value": "flow-root"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "min-height",
+            "value": "fit-content"
+          }
+        ],
+        "tallKeyboardBody": [
+          {
+            "prop": "scroll-padding-block-end",
+            "value": "48px"
+          }
+        ],
+        "budget": [
+          {
+            "prop": "height",
+            "value": "calc(var(--_sheet-budget) + var(--_sheet-reserve, 48px))"
+          }
+        ],
+        "hugHeight": [
+          {
+            "prop": "height",
+            "value": "fit-content"
+          },
+          {
+            "prop": "max-height",
+            "value": "calc(92dvh + var(--_sheet-reserve, 48px))"
+          }
+        ]
+      },
+      "selectors": {
+        "handleBar": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "width",
+                "value": "var(--size-element-lg)"
+              },
+              {
+                "prop": "height",
+                "value": "var(--spacing-1)"
+              },
+              {
+                "prop": "border-radius",
+                "value": "var(--radius-full)"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--color-border)"
+              }
+            ]
+          }
+        ],
+        "body": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "tallKeyboardContent": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "display",
+                "value": "block"
+              },
+              {
+                "prop": "block-size",
+                "value": "0"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "sheet": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(100%)"
+              },
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@starting-style",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@starting-style",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)",
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s, 200ms"
+              }
+            ]
+          }
+        ],
+        "sheetClosing": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-timing-function",
+                "value": "cubic-bezier(0.3, 0, 0.6, 0.6)"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "keyboardInset": {
+          "params": [
+            "inset"
+          ],
+          "decls": [],
+          "selectors": [
+            {
+              "path": [
+                "::after"
+              ],
+              "suffix": "::after",
+              "decls": [
+                {
+                  "prop": "block-size",
+                  "value": "inset",
+                  "dynamic": true,
+                  "numericUnit": "px"
+                }
+              ]
+            }
+          ],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "sheet": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 333
+        },
+        "sheetSettled": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 406
+        },
+        "sheetClosing": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 418
+        },
+        "sheetClosingCrossFade": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 441
+        },
+        "sheetFading": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 446
+        },
+        "sheetInactive": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 449
+        },
+        "handleBar": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 452
+        },
+        "body": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 489
+        },
+        "clearsGrabBar": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 512
+        },
+        "content": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 515
+        },
+        "tallKeyboardBody": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 533
+        },
+        "tallKeyboardContent": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 545
+        },
+        "keyboardInset": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 553
+        },
+        "budget": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 558
+        },
+        "hugHeight": {
+          "file": "src/BottomSheet/BottomSheetPanel.tsx",
+          "line": 561
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "BottomSheetSwitcher#styles",
+      "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
+      "variable": "styles",
+      "styles": {
+        "flow": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "flowNonModal": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "z-index",
+            "value": "1000"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "flow": {
+          "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
+          "line": 104
+        },
+        "flowNonModal": {
+          "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
+          "line": 113
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "0": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-0) - var(--spacing-6)), 0px)"
+      }
+    },
+    "1": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-1) - var(--spacing-6)), 0px)"
+      }
+    },
+    "2": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-2) - var(--spacing-6)), 0px)"
+      }
+    },
+    "3": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-3) - var(--spacing-6)), 0px)"
+      }
+    },
+    "4": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-4) - var(--spacing-6)), 0px)"
+      }
+    },
+    "5": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-5) - var(--spacing-6)), 0px)"
+      }
+    },
+    "6": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-6) - var(--spacing-6)), 0px)"
+      }
+    },
+    "8": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-8) - var(--spacing-6)), 0px)"
+      }
+    },
+    "10": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-10) - var(--spacing-6)), 0px)"
+      }
+    },
+    "dialog": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "inset": "0",
+        "width": "100dvw",
+        "height": "100dvh",
+        "max-width": "none",
+        "max-height": "none",
+        "margin": "0",
+        "padding": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "overflow": "visible",
+        "display": "none",
+        "outline": "none"
+      }
+    },
+    "dialogOpen": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block"
+      }
+    },
+    "dialogPanelHost": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "justify-content": "center",
+        "align-items": "flex-end"
+      }
+    },
+    "dialogNonModal": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none",
+        "width": "100%",
+        "height": "100%"
+      }
+    },
+    "dialogNonModalItem": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none",
+        "width": "100%",
+        "height": "100%"
+      }
+    },
+    "dialogNonModalItemTop": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "z-index": "1"
+      }
+    },
+    "scrim": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay)",
+        "opacity": [
+          "var(--_sheet-scrim-opacity, 1)",
+          "0"
+        ],
+        "transition-property": "opacity, display",
+        "transition-duration": [
+          "var(--_sheet-scrim-duration, var(--duration-medium))",
+          "var(--_sheet-scrim-duration, 0.01s)"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "transition-behavior": "allow-discrete"
+      }
+    },
+    "scrimSettled": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-duration": "0.01s"
+      }
+    },
+    "scrimClosing": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-timing-function": "var(--_sheet-scrim-easing, linear)"
+      }
+    },
+    "positioner": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-inline": "0",
+        "inset-block-end": "0",
+        "display": "flex",
+        "justify-content": "center",
+        "pointer-events": "none"
+      }
+    },
+    "positionerHidden": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "positionerTop": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "z-index": "1"
+      }
+    },
+    "positionerStackMotion": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform-origin": "50% 0",
+        "transition-property": "transform",
+        "transition-duration": [
+          "var(--duration-medium)",
+          "0.01s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "positionerReceded1": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(calc(-1 * var(--spacing-2))) scale(0.96)"
+      }
+    },
+    "positionerReceded2": {
+      "file": "src/BottomSheet/BottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(calc(-2 * var(--spacing-2))) scale(0.92)"
+      }
+    },
+    "tint": {
+      "file": "src/BottomSheet/BottomSheetEdgeTint.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "inset-inline": "0",
+        "inset-block-end": "0",
+        "height": "12px",
+        "background-color": "var(--color-background-surface)",
+        "z-index": "2",
+        "pointer-events": "none",
+        "mask-image": "linear-gradient(transparent, transparent)",
+        "-webkit-mask-image": "linear-gradient(transparent, transparent)"
+      }
+    },
+    "0.5": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-0-5) - var(--spacing-6)), 0px)"
+      }
+    },
+    "1.5": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "pastGrabBarStyles",
+      "declarations": {
+        "--container-padding-block-start": "max(calc(var(--spacing-1-5) - var(--spacing-6)), 0px)"
+      }
+    },
+    "sheet": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "auto",
+        "box-sizing": "border-box",
+        "position": "relative",
+        "display": "flex",
+        "flex-direction": "column",
+        "min-height": "0",
+        "width": "100%",
+        "max-width": "640px",
+        "background-color": "var(--color-background-surface)",
+        "color": "var(--color-text-primary)",
+        "border-block-start-width": "var(--border-width)",
+        "border-block-start-style": "solid",
+        "border-block-start-color": "var(--color-border)",
+        "border-inline-start-width": "var(--border-width)",
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border)",
+        "border-inline-end-width": "var(--border-width)",
+        "border-inline-end-style": "solid",
+        "border-inline-end-color": "var(--color-border)",
+        "border-start-start-radius": "var(--radius-container)",
+        "border-start-end-radius": "var(--radius-container)",
+        "box-shadow": "var(--shadow-high)",
+        "outline": "none",
+        "overflow": "hidden",
+        "padding-block-end": "calc(env(safe-area-inset-bottom, 0px) + var(--_sheet-reserve, 48px))",
+        "margin-block-end": "calc(-1 * var(--_sheet-reserve, 48px))",
+        "transform": [
+          "translateY(0)",
+          "translateY(100%)"
+        ],
+        "opacity": [
+          "1",
+          "0"
+        ],
+        "transition-property": "transform, opacity",
+        "transition-duration": [
+          "var(--duration-medium)",
+          "0.01s",
+          "0.01s, 200ms"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "will-change": "transform, opacity",
+        "--_sheet-scrim-opacity": "initial",
+        "--_sheet-scrim-duration": "initial",
+        "--_sheet-scrim-easing": "initial"
+      }
+    },
+    "sheetSettled": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-duration": "0.01s"
+      }
+    },
+    "sheetClosing": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateY(100%)",
+          "translateY(0)"
+        ],
+        "transition-timing-function": [
+          "var(--ease-exit)",
+          "cubic-bezier(0.3, 0, 0.6, 0.6)"
+        ],
+        "opacity": "0"
+      }
+    },
+    "sheetClosingCrossFade": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(0)",
+        "opacity": "0",
+        "transition-duration": "0.01s, 200ms"
+      }
+    },
+    "sheetFading": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0"
+      }
+    },
+    "sheetInactive": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none"
+      }
+    },
+    "handleBar": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block-start": "0",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "z-index": "1",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "height": [
+          "var(--spacing-6)",
+          "var(--spacing-1)"
+        ],
+        "background-image": "linear-gradient(to bottom, var(--color-background-surface) 60%, transparent)",
+        "will-change": "transform",
+        "touch-action": "pinch-zoom",
+        "cursor": [
+          "grab",
+          "default"
+        ],
+        "content": "\"\"",
+        "width": "var(--size-element-lg)",
+        "border-radius": "var(--radius-full)",
+        "background-color": "var(--color-border)"
+      }
+    },
+    "body": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-height": "0",
+        "box-sizing": "border-box",
+        "touch-action": "pan-y pinch-zoom",
+        "outline-offset": [
+          "0",
+          "calc(-1 * var(--focus-outline-width))"
+        ],
+        "background-color": "var(--color-background-surface)",
+        "padding-block-end": "0"
+      }
+    },
+    "clearsGrabBar": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "calc(var(--container-padding-block-start, 0px) + var(--spacing-6))"
+      }
+    },
+    "content": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flow-root",
+        "box-sizing": "border-box",
+        "height": "100%",
+        "min-height": "fit-content"
+      }
+    },
+    "tallKeyboardBody": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "scroll-padding-block-end": "48px"
+      }
+    },
+    "tallKeyboardContent": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "display": "block",
+        "block-size": "0",
+        "pointer-events": "none"
+      }
+    },
+    "keyboardInset": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "inset"
+      ],
+      "declarations": {
+        "block-size": {
+          "unresolved": true,
+          "expression": "inset"
+        }
+      }
+    },
+    "budget": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "calc(var(--_sheet-budget) + var(--_sheet-reserve, 48px))"
+      }
+    },
+    "hugHeight": {
+      "file": "src/BottomSheet/BottomSheetPanel.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "fit-content",
+        "max-height": "calc(92dvh + var(--_sheet-reserve, 48px))"
+      }
+    },
+    "flow": {
+      "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "flowNonModal": {
+      "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "position": "fixed",
+        "inset": "0",
+        "width": "100%",
+        "height": "100%",
+        "pointer-events": "none",
+        "isolation": "isolate",
+        "z-index": "1000"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 5,
+    "styleKeys": 44,
+    "expectedStyleKeys": 44,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 172,
+    "staticDeclarations": 171,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 30,
+    "coveragePercent": 100
+  }
+}

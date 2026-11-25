@@ -1,0 +1,271 @@
+// Demo fixtures from the official library template.
+interface LibraryItem {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  type: 'Component' | 'Pattern' | 'Utility';
+  imageUrl?: string;
+}
+
+export const CATEGORIES = ['All', 'Layout', 'Forms', 'Navigation', 'Feedback', 'Data'];
+
+export const ITEMS: LibraryItem[] = [
+  {
+    id: '1',
+    name: 'Stack',
+    description:
+      'Vertical and horizontal stack layouts with configurable gap and alignment.',
+    category: 'Layout',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-home-horizontal-1.png',
+  },
+  {
+    id: '2',
+    name: 'Grid',
+    description:
+      'Responsive grid container with auto-fit columns and gap control.',
+    category: 'Layout',
+    type: 'Component',
+    imageUrl: '/template-assets/illustrative-horizontal-3.png',
+  },
+  {
+    id: '3',
+    name: 'Card',
+    description:
+      'Surface container with optional padding, border, and shadow variants.',
+    category: 'Layout',
+    type: 'Component',
+    imageUrl: '/template-assets/light-working-horizontal-2.png',
+  },
+  {
+    id: '4',
+    name: 'Center',
+    description: 'Centers its child both horizontally and vertically.',
+    category: 'Layout',
+    type: 'Utility',
+    imageUrl: '/template-assets/moody-scene-horizontal-1.png',
+  },
+  {
+    id: '5',
+    name: 'Section',
+    description: 'Semantic page section with optional heading and divider.',
+    category: 'Layout',
+    type: 'Pattern',
+    imageUrl: '/template-assets/colorful-lifestyle-horizontal-2.png',
+  },
+  {
+    id: '6',
+    name: 'Collapsible',
+    description: 'Expandable region with animated height transition.',
+    category: 'Layout',
+    type: 'Component',
+    imageUrl: '/template-assets/light-scene-horizontal-1.png',
+  },
+  {
+    id: '7',
+    name: 'TextInput',
+    description:
+      'Single-line text field with label, placeholder, and validation states.',
+    category: 'Forms',
+    type: 'Component',
+    imageUrl: '/template-assets/moody-working-horizontal-1.png',
+  },
+  {
+    id: '8',
+    name: 'TextArea',
+    description: 'Multi-line text field with auto-resize and character count.',
+    category: 'Forms',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-working-horizontal-3.png',
+  },
+  {
+    id: '9',
+    name: 'CheckboxInput',
+    description: 'Checkbox with label, indeterminate state, and group support.',
+    category: 'Forms',
+    type: 'Component',
+    imageUrl: '/template-assets/illustrative-horizontal-1.png',
+  },
+  {
+    id: '10',
+    name: 'RadioList',
+    description: 'Group of radio buttons with accessible fieldset wrapper.',
+    category: 'Forms',
+    type: 'Component',
+    imageUrl: '/template-assets/light-home-horizontal-1.png',
+  },
+  {
+    id: '11',
+    name: 'Switch',
+    description: 'Toggle switch for binary on/off settings.',
+    category: 'Forms',
+    type: 'Component',
+    imageUrl: '/template-assets/moody-home-horizontal-2.png',
+  },
+  {
+    id: '12',
+    name: 'Selector',
+    description:
+      'Dropdown or inline option selector with single and multi-select modes.',
+    category: 'Forms',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-product-1.png',
+  },
+  {
+    id: '13',
+    name: 'TabList',
+    description:
+      'Horizontal tab navigation with underline indicator and keyboard support.',
+    category: 'Navigation',
+    type: 'Component',
+    imageUrl: '/template-assets/illustrative-horizontal-5.png',
+  },
+  {
+    id: '14',
+    name: 'TopNav',
+    description: 'Application top bar with logo, nav links, and action slots.',
+    category: 'Navigation',
+    type: 'Pattern',
+    imageUrl: '/template-assets/light-working-horizontal-1.png',
+  },
+  {
+    id: '15',
+    name: 'SideNav',
+    description:
+      'Vertical sidebar navigation with collapsible groups and active states.',
+    category: 'Navigation',
+    type: 'Pattern',
+    imageUrl: '/template-assets/moody-lifestyle-horizontal-1.png',
+  },
+  {
+    id: '16',
+    name: 'Breadcrumbs',
+    description: 'Path trail navigation with separator and truncation support.',
+    category: 'Navigation',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-home-horizontal-2.png',
+  },
+  {
+    id: '17',
+    name: 'Pagination',
+    description:
+      'Page navigation with prev/next controls and page count display.',
+    category: 'Navigation',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-working-horizontal-1.png',
+  },
+  {
+    id: '18',
+    name: 'MobileNav',
+    description: 'Slide-out navigation drawer for mobile viewports.',
+    category: 'Navigation',
+    type: 'Pattern',
+    imageUrl: '/template-assets/light-working-horizontal-3.png',
+  },
+  {
+    id: '19',
+    name: 'Badge',
+    description:
+      'Compact label for status, count, or category with semantic color variants.',
+    category: 'Feedback',
+    type: 'Component',
+    imageUrl: '/template-assets/moody-working-horizontal-2.png',
+  },
+  {
+    id: '20',
+    name: 'Banner',
+    description:
+      'Full-width alert bar for info, success, warning, and error messages.',
+    category: 'Feedback',
+    type: 'Component',
+    imageUrl: '/template-assets/illustrative-horizontal-2.png',
+  },
+  {
+    id: '21',
+    name: 'Spinner',
+    description: 'Animated loading indicator with size and color variants.',
+    category: 'Feedback',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-lifestyle-horizontal-1.png',
+  },
+  {
+    id: '22',
+    name: 'ProgressBar',
+    description: 'Horizontal bar indicating task completion percentage.',
+    category: 'Feedback',
+    type: 'Component',
+    imageUrl: '/template-assets/light-lifestyle-horizontal-1.png',
+  },
+  {
+    id: '23',
+    name: 'StatusDot',
+    description:
+      'Small dot indicator for presence, health, or pipeline status.',
+    category: 'Feedback',
+    type: 'Component',
+    imageUrl: '/template-assets/moody-home-horizontal-1.png',
+  },
+  {
+    id: '24',
+    name: 'Tooltip',
+    description:
+      'Contextual label that appears on hover with configurable placement.',
+    category: 'Feedback',
+    type: 'Component',
+    imageUrl: '/template-assets/colorful-working-horizontal-2.png',
+  },
+  {
+    id: '25',
+    name: 'Table',
+    description:
+      'Feature-rich data table with sorting, selection, and column resizing.',
+    category: 'Data',
+    type: 'Component',
+    imageUrl: '/template-assets/illustrative-horizontal-4.png',
+  },
+  {
+    id: '26',
+    name: 'Avatar',
+    description:
+      'User profile image with fallback initials and status dot support.',
+    category: 'Data',
+    type: 'Component',
+    imageUrl: '/template-assets/light-working-horizontal-4.png',
+  },
+  {
+    id: '27',
+    name: 'Skeleton',
+    description:
+      'Placeholder shimmer for loading states matching content shapes.',
+    category: 'Data',
+    type: 'Utility',
+    imageUrl: '/template-assets/moody-lifestyle-horizontal-2.png',
+  },
+  {
+    id: '28',
+    name: 'HoverCard',
+    description: 'Rich popover that appears on hover with arbitrary content.',
+    category: 'Data',
+    type: 'Component',
+    imageUrl: '/template-assets/moody-scene-horizontal-2.png',
+  },
+  {
+    id: '29',
+    name: 'PowerSearch',
+    description:
+      'Command-palette style search with grouped results and keyboard nav.',
+    category: 'Data',
+    type: 'Pattern',
+    imageUrl: '/template-assets/colorful-product-2.png',
+  },
+  {
+    id: '30',
+    name: 'Typeahead',
+    description:
+      'Autocomplete input with async suggestion loading and selection.',
+    category: 'Data',
+    type: 'Component',
+    imageUrl: '/template-assets/moody-working-horizontal-3.png',
+  },
+];

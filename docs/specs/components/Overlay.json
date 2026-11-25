@@ -1,0 +1,213 @@
+{
+  "name": "Overlay",
+  "displayName": "Overlay",
+  "group": "Overlay",
+  "category": "Overlay",
+  "tier": 2,
+  "keywords": [
+    "overlay",
+    "scrim",
+    "media",
+    "hover",
+    "focus",
+    "image",
+    "card"
+  ],
+  "description": "Overlay layers action or supporting content over media, cards, video, or other bounded surfaces with an optional scrim and reveal behavior. Host attributes and DOM handlers (id, data-*, aria-*) reach the root element.",
+  "usage": {
+    "description": "Overlay layers action or supporting content over media, cards, video, or other bounded surfaces with an optional scrim and reveal behavior. Host attributes and DOM handlers (id, data-*, aria-*) reach the root element.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use overlays for short, contextual actions or labels that belong directly to the underlying media or surface."
+      },
+      {
+        "guidance": true,
+        "description": "Keep overlay content compact so it remains legible over the scrim and does not obscure important visual information."
+      },
+      {
+        "guidance": false,
+        "description": "Do not use Overlay for floating content anchored outside the surface. Use Popover, Tooltip, or Dialog for those patterns."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Base content",
+        "required": false,
+        "description": "The media, card, or bounded surface that the overlay sits on top of."
+      },
+      {
+        "name": "Scrim",
+        "required": false,
+        "description": "Optional dark or light overlay background that improves content contrast."
+      },
+      {
+        "name": "Overlay content",
+        "required": true,
+        "description": "Actions, labels, or supporting content rendered above the base surface."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Content rendered inside the overlay scrim.",
+      "slotElements": [
+        {
+          "__element": "Button",
+          "props": {
+            "label": "Quick view",
+            "variant": "secondary",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Text",
+          "props": {
+            "type": "body",
+            "weight": "bold"
+          },
+          "children": "Overlay content"
+        }
+      ]
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Base content such as an image, video, card, or media surface that the overlay sits on top of.",
+      "slotElements": [
+        {
+          "__element": "AspectRatio",
+          "props": {
+            "ratio": 1.7777777777777777,
+            "style": {
+              "width": 320
+            }
+          },
+          "children": {
+            "__element": "div",
+            "props": {
+              "style": {
+                "width": "100%",
+                "height": "100%",
+                "background": "linear-gradient(135deg, #172554 0%, #2563eb 55%, #67e8f9 100%)"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "showOn",
+      "type": "'hover' | 'always' | 'focus' | 'hover-or-focus'",
+      "required": false,
+      "default": "'always'",
+      "description": "Visibility trigger. Hover mode also reveals on focus for keyboard accessibility; hover-or-focus is an alias for hover."
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Controlled visibility override. When set, this takes precedence over showOn and touch toggle behavior."
+    },
+    {
+      "name": "scrim",
+      "type": "'dark' | 'light' | false",
+      "required": false,
+      "default": "'dark'",
+      "description": "Scrim background mode. Set to false to render overlay content without a scrim background."
+    },
+    {
+      "name": "position",
+      "type": "'fill' | 'bottom' | 'top'",
+      "required": false,
+      "default": "'fill'",
+      "description": "Where the scrim appears within the base surface."
+    },
+    {
+      "name": "align",
+      "type": "'start' | 'center' | 'end'",
+      "required": false,
+      "default": "'end'",
+      "description": "Alignment of the overlay content within the scrim."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name(s) appended to the root element. Prefer xstyle for styling when possible."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles applied to the root element. Prefer xstyle for design-system styling."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the overlay root element."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-overlay"
+      },
+      {
+        "className": "astryx-overlay-scrim",
+        "visualProps": [
+          "position"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Overlay",
+    "docDir": "Overlay",
+    "files": [
+      "Overlay.doc.mjs",
+      "Overlay.tsx",
+      "OverlayScrim.tsx",
+      "index.ts",
+      "overlay.markers.stylex.ts",
+      "useOverlay.doc.mjs",
+      "useOverlay.tsx"
+    ],
+    "loc": 734,
+    "exports": [
+      "Overlay",
+      "OverlayProps",
+      "useOverlay",
+      "UseOverlayOptions",
+      "UseOverlayResult",
+      "OverlayContainerProps",
+      "OverlayScrimMode",
+      "OverlayPosition",
+      "OverlayAlign",
+      "OverlayShowOn"
+    ]
+  },
+  "publicNames": [
+    "Overlay"
+  ]
+}

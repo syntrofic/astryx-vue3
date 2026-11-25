@@ -1,0 +1,1612 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Layer",
+  "sources": [
+    "src/Layer/LayerContext.ts",
+    "src/Layer/LayerDepthContext.tsx",
+    "src/Layer/LayerProvider.tsx",
+    "src/Layer/LayerTouch.ts",
+    "src/Layer/anchorName.ts",
+    "src/Layer/clampInlineSize.ts",
+    "src/Layer/gestureCounter.ts",
+    "src/Layer/holdEntranceInput.ts",
+    "src/Layer/index.ts",
+    "src/Layer/inputHold.ts",
+    "src/Layer/layerAnimations.stylex.ts",
+    "src/Layer/layerClickBoundary.ts",
+    "src/Layer/layerEntranceSide.ts",
+    "src/Layer/layerExitCopy.ts",
+    "src/Layer/layerHost.ts",
+    "src/Layer/layerInset.ts",
+    "src/Layer/layerKeyboardClearance.ts",
+    "src/Layer/layerScopedContext.tsx",
+    "src/Layer/layerSlideRules.ts",
+    "src/Layer/layerStack.ts",
+    "src/Layer/layerStructureReset.stylex.ts",
+    "src/Layer/layerSurfacePress.ts",
+    "src/Layer/layerTextReset.stylex.ts",
+    "src/Layer/layerViewportInset.stylex.ts",
+    "src/Layer/modalOutlet.ts",
+    "src/Layer/outsidePanClaim.ts",
+    "src/Layer/outsidePress.ts",
+    "src/Layer/popoverOperations.ts",
+    "src/Layer/presentationHold.ts",
+    "src/Layer/preserveAnimations.ts",
+    "src/Layer/settledBox.ts",
+    "src/Layer/toastHost.tsx",
+    "src/Layer/useBackdropPress.ts",
+    "src/Layer/useLayer.tsx",
+    "src/Layer/useLayerDismissal.ts",
+    "src/Layer/useLayerKeyboardClearance.ts",
+    "src/Layer/useTouchTrigger.ts"
+  ],
+  "source": "src/Layer/LayerContext.ts",
+  "importedStyleModules": [
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionFadeConsts"
+      ],
+      "spec": "motion.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "durationVars",
+        "easeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layout/overlayPaddingReset.stylex.ts",
+      "names": [
+        "overlayPaddingReset"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--_astryx-layer-enter-origin",
+    "--_astryx-layer-lift",
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
+    "--duration-fast-max",
+    "--ease-standard",
+    "--font-family-body",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-body-weight"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "layerAnimations#layerAnimations",
+      "file": "src/Layer/layerAnimations.stylex.ts",
+      "variable": "layerAnimations",
+      "styles": {
+        "below": [
+          {
+            "prop": "animation-name",
+            "value": "enterBelow",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "var(--_astryx-layer-enter-origin, 50% 50%)"
+          }
+        ],
+        "above": [
+          {
+            "prop": "animation-name",
+            "value": "enterAbove",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "var(--_astryx-layer-enter-origin, 50% 50%)"
+          }
+        ],
+        "end": [
+          {
+            "prop": "animation-name",
+            "value": "enterEnd",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "var(--_astryx-layer-enter-origin, 50% 50%)"
+          }
+        ],
+        "start": [
+          {
+            "prop": "animation-name",
+            "value": "enterStart",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "var(--_astryx-layer-enter-origin, 50% 50%)"
+          }
+        ]
+      },
+      "selectors": {
+        "end": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "enterEndRtl",
+                "keyframes": true
+              }
+            ]
+          }
+        ],
+        "start": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "enterStartRtl",
+                "keyframes": true
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "below": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "fadeIn",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "200ms"
+              }
+            ]
+          }
+        ],
+        "above": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "fadeIn",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "200ms"
+              }
+            ]
+          }
+        ],
+        "end": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "fadeIn",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "200ms"
+              }
+            ]
+          }
+        ],
+        "start": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "fadeIn",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "200ms"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "below": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "line": 144
+        },
+        "above": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "line": 153
+        },
+        "end": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "line": 162
+        },
+        "start": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "line": 172
+        }
+      },
+      "keyframes": {
+        "enterBelow": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(var(--_astryx-layer-enter-x, 0) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2)))), calc(var(--_astryx-layer-enter-y, -1) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2))))) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "enterAbove": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(var(--_astryx-layer-enter-x, 0) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2)))), calc(var(--_astryx-layer-enter-y, 1) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2))))) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "enterEnd": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(var(--_astryx-layer-enter-x, -1) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2)))), calc(var(--_astryx-layer-enter-y, 0) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2))))) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "enterStart": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(var(--_astryx-layer-enter-x, 1) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2)))), calc(var(--_astryx-layer-enter-y, 0) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2))))) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "enterEndRtl": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(var(--_astryx-layer-enter-x, 1) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2)))), calc(var(--_astryx-layer-enter-y, 0) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2))))) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "enterStartRtl": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(var(--_astryx-layer-enter-x, -1) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2)))), calc(var(--_astryx-layer-enter-y, 0) * min(var(--spacing-2), var(--_astryx-layer-enter-gap, var(--spacing-2))))) scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(0, 0) scale(1)"
+              }
+            ]
+          }
+        },
+        "fadeIn": {
+          "file": "src/Layer/layerAnimations.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "cubic-bezier(0.42, 0, 0.58, 1)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "layerStructureReset#layerStructureReset",
+      "file": "src/Layer/layerStructureReset.stylex.ts",
+      "variable": "layerStructureReset",
+      "styles": {
+        "layerStructureReset.reset": [
+          {
+            "prop": "--step-connector-gap",
+            "value": "initial"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "initial"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "layerStructureReset.reset": {
+          "file": "src/Layer/layerStructureReset.stylex.ts",
+          "line": 23
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "layerTextReset#layerTextReset",
+      "file": "src/Layer/layerTextReset.stylex.ts",
+      "variable": "layerTextReset",
+      "styles": {
+        "layerTextReset.reset": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-body-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "font-style",
+            "value": "normal"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "text-align-last",
+            "value": "auto"
+          },
+          {
+            "prop": "text-indent",
+            "value": "0"
+          },
+          {
+            "prop": "text-transform",
+            "value": "none"
+          },
+          {
+            "prop": "letter-spacing",
+            "value": "normal"
+          },
+          {
+            "prop": "word-spacing",
+            "value": "normal"
+          },
+          {
+            "prop": "text-shadow",
+            "value": "none"
+          },
+          {
+            "prop": "white-space",
+            "value": "normal"
+          },
+          {
+            "prop": "word-break",
+            "value": "normal"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "normal"
+          },
+          {
+            "prop": "hyphens",
+            "value": "manual"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "layerTextReset.reset": {
+          "file": "src/Layer/layerTextReset.stylex.ts",
+          "line": 19
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useLayer#styles",
+      "file": "src/Layer/useLayer.tsx",
+      "variable": "styles",
+      "styles": {
+        "scrollsOnOverflow": [
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          }
+        ],
+        "base": [
+          {
+            "prop": "margin-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "fixed": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          }
+        ],
+        "farBelow": [
+          {
+            "prop": "margin-block-end",
+            "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+          }
+        ],
+        "farAbove": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+          }
+        ],
+        "farEnd": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+          }
+        ],
+        "farStart": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+          }
+        ],
+        "viewportFit": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-inline-size",
+            "value": "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+            ]
+          },
+          {
+            "prop": "max-block-size",
+            "value": "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "sideBelow": [
+          {
+            "prop": "inset-block-start",
+            "value": "calc(anchor(outside) - var(--_astryx-layer-lift, 0px))"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "calc(var(--_astryx-layer-lift, 0px))"
+          }
+        ],
+        "sideAbove": [
+          {
+            "prop": "inset-block-start",
+            "value": "calc(0px - var(--_astryx-layer-lift, 0px))"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "calc(anchor(outside) + var(--_astryx-layer-lift, 0px))"
+          }
+        ],
+        "sideEnd": [
+          {
+            "prop": "inset-inline-start",
+            "value": "anchor(outside)"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          }
+        ],
+        "sideStart": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "anchor(outside)"
+          }
+        ],
+        "alignInlineStart": [
+          {
+            "prop": "inset-inline-start",
+            "value": "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+            ]
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+            ]
+          }
+        ],
+        "alignInlineEnd": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+            ]
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+            ]
+          }
+        ],
+        "alignBlockStart": [
+          {
+            "prop": "inset-block-start",
+            "value": "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))"
+            ]
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "calc(var(--_astryx-layer-lift, 0px))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+            ]
+          }
+        ],
+        "alignBlockEnd": [
+          {
+            "prop": "inset-block-start",
+            "value": "calc(0px - var(--_astryx-layer-lift, 0px))"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))"
+            ]
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+            ]
+          }
+        ],
+        "heldInlineStart": [
+          {
+            "prop": "inset-inline-start",
+            "value": "anchor(inside)"
+          }
+        ],
+        "heldInlineEnd": [
+          {
+            "prop": "inset-inline-end",
+            "value": "anchor(inside)"
+          }
+        ],
+        "heldBlockStart": [
+          {
+            "prop": "inset-block-start",
+            "value": "calc(anchor(inside) - var(--_astryx-layer-lift, 0px))"
+          }
+        ],
+        "heldBlockEnd": [
+          {
+            "prop": "inset-block-end",
+            "value": "calc(anchor(inside) + var(--_astryx-layer-lift, 0px))"
+          }
+        ],
+        "centerInline": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+            ]
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+            ]
+          }
+        ],
+        "centerBlock": [
+          {
+            "prop": "inset-block-start",
+            "value": "calc(0px - var(--_astryx-layer-lift, 0px))"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "calc(var(--_astryx-layer-lift, 0px))"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+            ]
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+            ]
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "keyboardCap": {
+          "params": [
+            "cap",
+            "overflow",
+            "inset"
+          ],
+          "decls": [
+            {
+              "prop": "--_layer-keyboard-max-block-size",
+              "value": "cap",
+              "dynamic": true
+            },
+            {
+              "prop": "--_layer-keyboard-overflow",
+              "value": "overflow",
+              "dynamic": true
+            },
+            {
+              "prop": "--_layer-keyboard-inset-block-end",
+              "value": "inset",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "placementBelow": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "margin-block-start",
+              "value": "offset",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "margin-block-end",
+              "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "placementAbove": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "margin-block-start",
+              "value": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+            },
+            {
+              "prop": "margin-block-end",
+              "value": "offset",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "placementEnd": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "margin-inline-start",
+              "value": "offset",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "margin-inline-end",
+              "value": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "placementStart": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "margin-inline-start",
+              "value": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+            },
+            {
+              "prop": "margin-inline-end",
+              "value": "offset",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "keyboardCap": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 106
+        },
+        "scrollsOnOverflow": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 115
+        },
+        "base": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 119
+        },
+        "fixed": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 135
+        },
+        "placementBelow": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 147
+        },
+        "placementAbove": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 151
+        },
+        "placementEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 155
+        },
+        "placementStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 159
+        },
+        "farBelow": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 164
+        },
+        "farAbove": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 165
+        },
+        "farEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 166
+        },
+        "farStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 167
+        },
+        "viewportFit": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 177
+        },
+        "sideBelow": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 198
+        },
+        "sideAbove": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 202
+        },
+        "sideEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 206
+        },
+        "sideStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 210
+        },
+        "alignInlineStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 218
+        },
+        "alignInlineEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 229
+        },
+        "alignBlockStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 240
+        },
+        "alignBlockEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 251
+        },
+        "heldInlineStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 265
+        },
+        "heldInlineEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 268
+        },
+        "heldBlockStart": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 271
+        },
+        "heldBlockEnd": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 274
+        },
+        "centerInline": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 279
+        },
+        "centerBlock": {
+          "file": "src/Layer/useLayer.tsx",
+          "line": 291
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "below": {
+      "file": "src/Layer/layerAnimations.stylex.ts",
+      "group": "layerAnimations",
+      "declarations": {
+        "animation-duration": [
+          "var(--duration-fast-max)",
+          "200ms"
+        ],
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
+        "animation-name": "none"
+      }
+    },
+    "above": {
+      "file": "src/Layer/layerAnimations.stylex.ts",
+      "group": "layerAnimations",
+      "declarations": {
+        "animation-duration": [
+          "var(--duration-fast-max)",
+          "200ms"
+        ],
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
+        "animation-name": "none"
+      }
+    },
+    "end": {
+      "file": "src/Layer/layerAnimations.stylex.ts",
+      "group": "layerAnimations",
+      "declarations": {
+        "animation-duration": [
+          "var(--duration-fast-max)",
+          "200ms"
+        ],
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
+        "animation-name": "none"
+      }
+    },
+    "start": {
+      "file": "src/Layer/layerAnimations.stylex.ts",
+      "group": "layerAnimations",
+      "declarations": {
+        "animation-duration": [
+          "var(--duration-fast-max)",
+          "200ms"
+        ],
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "transform-origin": "var(--_astryx-layer-enter-origin, 50% 50%)",
+        "animation-name": "none"
+      }
+    },
+    "layerStructureReset.reset": {
+      "file": "src/Layer/layerStructureReset.stylex.ts",
+      "group": "layerStructureReset",
+      "declarations": {
+        "--step-connector-gap": "initial",
+        "--_astryx-text-overflow-wrap": "initial"
+      }
+    },
+    "layerTextReset.reset": {
+      "file": "src/Layer/layerTextReset.stylex.ts",
+      "group": "layerTextReset",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "font-weight": "var(--text-body-weight)",
+        "line-height": "var(--text-body-leading)",
+        "font-style": "normal",
+        "text-align": "start",
+        "text-align-last": "auto",
+        "text-indent": "0",
+        "text-transform": "none",
+        "letter-spacing": "normal",
+        "word-spacing": "normal",
+        "text-shadow": "none",
+        "white-space": "normal",
+        "word-break": "normal",
+        "overflow-wrap": "normal",
+        "hyphens": "manual"
+      }
+    },
+    "keyboardCap": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "cap",
+        "overflow",
+        "inset"
+      ],
+      "declarations": {
+        "--_layer-keyboard-max-block-size": {
+          "unresolved": true,
+          "expression": "cap"
+        },
+        "--_layer-keyboard-overflow": {
+          "unresolved": true,
+          "expression": "overflow"
+        },
+        "--_layer-keyboard-inset-block-end": {
+          "unresolved": true,
+          "expression": "inset"
+        }
+      }
+    },
+    "scrollsOnOverflow": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow-y": "auto"
+      }
+    },
+    "base": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "0",
+        "margin-block-end": "0",
+        "margin-inline-start": "0",
+        "margin-inline-end": "0",
+        "padding-block-start": "0",
+        "padding-block-end": "0",
+        "padding-inline-start": "0",
+        "padding-inline-end": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "overflow": "visible",
+        "background-color": "transparent"
+      }
+    },
+    "fixed": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed"
+      }
+    },
+    "placementBelow": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "margin-block-start": {
+          "unresolved": true,
+          "expression": "offset"
+        },
+        "margin-block-end": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+      }
+    },
+    "placementAbove": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "margin-block-start": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))",
+        "margin-block-end": {
+          "unresolved": true,
+          "expression": "offset"
+        }
+      }
+    },
+    "placementEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "margin-inline-start": {
+          "unresolved": true,
+          "expression": "offset"
+        },
+        "margin-inline-end": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+      }
+    },
+    "placementStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "margin-inline-start": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))",
+        "margin-inline-end": {
+          "unresolved": true,
+          "expression": "offset"
+        }
+      }
+    },
+    "farBelow": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-end": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+      }
+    },
+    "farAbove": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px)))"
+      }
+    },
+    "farEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+      }
+    },
+    "farStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px)))"
+      }
+    },
+    "viewportFit": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-inline-size": [
+          "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+        ],
+        "max-block-size": [
+          "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "sideBelow": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "calc(anchor(outside) - var(--_astryx-layer-lift, 0px))",
+        "inset-block-end": "calc(var(--_astryx-layer-lift, 0px))"
+      }
+    },
+    "sideAbove": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "calc(0px - var(--_astryx-layer-lift, 0px))",
+        "inset-block-end": "calc(anchor(outside) + var(--_astryx-layer-lift, 0px))"
+      }
+    },
+    "sideEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "anchor(outside)",
+        "inset-inline-end": "0"
+      }
+    },
+    "sideStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": "anchor(outside)"
+      }
+    },
+    "alignInlineStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": [
+          "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+          "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+        ],
+        "inset-inline-end": "0",
+        "margin-inline-end": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+        ]
+      }
+    },
+    "alignInlineEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": [
+          "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+          "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+        ],
+        "margin-inline-start": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+        ]
+      }
+    },
+    "alignBlockStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": [
+          "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))",
+          "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) - var(--_astryx-layer-lift, 0px))"
+        ],
+        "inset-block-end": "calc(var(--_astryx-layer-lift, 0px))",
+        "margin-block-end": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+        ]
+      }
+    },
+    "alignBlockEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "calc(0px - var(--_astryx-layer-lift, 0px))",
+        "inset-block-end": [
+          "calc(max(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))",
+          "calc(max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))), anchor(inside)) + var(--_astryx-layer-lift, 0px))"
+        ],
+        "margin-block-start": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+        ]
+      }
+    },
+    "heldInlineStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "anchor(inside)"
+      }
+    },
+    "heldInlineEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-end": "anchor(inside)"
+      }
+    },
+    "heldBlockStart": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "calc(anchor(inside) - var(--_astryx-layer-lift, 0px))"
+      }
+    },
+    "heldBlockEnd": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-end": "calc(anchor(inside) + var(--_astryx-layer-lift, 0px))"
+      }
+    },
+    "centerInline": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "margin-inline-start": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+        ],
+        "margin-inline-end": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+        ]
+      }
+    },
+    "centerBlock": {
+      "file": "src/Layer/useLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "calc(0px - var(--_astryx-layer-lift, 0px))",
+        "inset-block-end": "calc(var(--_astryx-layer-lift, 0px))",
+        "margin-block-start": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+        ],
+        "margin-block-end": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-block-start, 0px), var(--astryx-layer-inset-block-end, 0px))))"
+        ]
+      }
+    }
+  },
+  "keyAliases": {
+    "layerStructureReset.reset": {
+      "scope": "layerStructureReset#layerStructureReset",
+      "key": "reset"
+    },
+    "layerTextReset.reset": {
+      "scope": "layerTextReset#layerTextReset",
+      "key": "reset"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 33,
+    "expectedStyleKeys": 33,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 5,
+    "declarations": 116,
+    "staticDeclarations": 109,
+    "dynamicDeclarations": 7,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 7,
+    "tokens": 14,
+    "coveragePercent": 100
+  }
+}

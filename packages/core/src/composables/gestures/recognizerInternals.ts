@@ -1,0 +1,80 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// 移植自 @astryxdesign/core@0.7.17 `src/gestures/recognizerInternals.ts`（84 行，逐行等价）。
+
+/**
+ * @file recognizerInternals.ts
+ * @input GestureRecognizer
+ * @output internals(recognizer): the members the arena, the host and the Vue
+ *   composables drive, and RecognizerFamily, the brand the host reads
+ *   instead of `instanceof`
+ * @position Internal to composables/gestures
+ *
+ * A recognizer's arena plumbing (its arena, a pending recognition, touch
+ * delivery, approved transitions) is `protected` on the class, so the
+ * published type offers it to subclasses only. The arena and the host reach
+ * it through this view.
+ *
+ * SYNC: When modified, update the `protected` members of GestureRecognizer.ts.
+ */
+
+import type {GestureArena} from './GestureArena';
+import type {GestureRecognizer} from './GestureRecognizer';
+import type {
+  GestureEventContext,
+  GestureState,
+  GestureTouch,
+  Point,
+} from './types';
+
+/**
+ * The kinds of recognizer the host and touch-action treat specially.
+ */
+export type RecognizerFamily = 'tap' | 'longPress' | 'pan' | 'pinch';
+
+/** The members of a recognizer only the gesture system calls. */
+export interface RecognizerInternals {
+  /** The recognizer's family, when the host treats it specially. */
+  readonly family?: RecognizerFamily;
+  /** A pan's direction rule for a translation, `axisRatio` included. */
+  classify?(translation: Point): 'begin' | 'fail' | 'wait';
+  arena: GestureArena | null;
+  pending: 'began' | 'ended' | null;
+  readonly seenTouchIds: Set<number>;
+  readonly acceptsTouchInput: boolean;
+  requiresFailureOf(other: GestureRecognizer): boolean;
+  allowsSimultaneous(other: GestureRecognizer): boolean;
+  shouldBegin(): boolean;
+  keepsTouch(touchId: number): boolean;
+  wantsTouch(touch: GestureTouch): boolean;
+  deliverBegan(
+    touches: ReadonlyArray<GestureTouch>,
+    event: GestureEventContext,
+  ): void;
+  deliverBeganElsewhere(
+    touches: ReadonlyArray<GestureTouch>,
+    event: GestureEventContext,
+  ): void;
+  deliverMoved(
+    touches: ReadonlyArray<GestureTouch>,
+    event: GestureEventContext,
+  ): void;
+  deliverEnded(
+    touches: ReadonlyArray<GestureTouch>,
+    event: GestureEventContext,
+  ): void;
+  deliverCancelled(
+    touches: ReadonlyArray<GestureTouch>,
+    event: GestureEventContext,
+  ): void;
+  deliverTakenByBrowser(
+    touches: ReadonlyArray<GestureTouch>,
+    event: GestureEventContext,
+  ): void;
+  applyState(next: GestureState): void;
+  resetToPossible(): void;
+}
+
+/** The gesture system's view of `recognizer`. */
+export function internals(recognizer: GestureRecognizer): RecognizerInternals {
+  return recognizer as unknown as RecognizerInternals;
+}

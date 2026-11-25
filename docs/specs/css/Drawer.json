@@ -1,0 +1,1028 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Drawer",
+  "sources": [
+    "src/Drawer/Drawer.tsx",
+    "src/Drawer/DrawerHeader.tsx",
+    "src/Drawer/index.ts",
+    "src/Drawer/useDrawerDialogPresence.ts"
+  ],
+  "source": "src/Drawer/Drawer.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layer/layerTextReset.stylex.ts",
+      "names": [
+        "layerTextReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerStructureReset.stylex.ts",
+      "names": [
+        "layerStructureReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layout/index.ts",
+      "names": [
+        "overlayPaddingReset"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "containerPaddingBlockEndVarStyles",
+        "containerPaddingBlockStartVarStyles",
+        "containerPaddingInlineVarStyles",
+        "paddingStyles"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/index.ts",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/index.ts",
+      "names": [
+        "LayerContentBoundary",
+        "LayerDepthProvider",
+        "useBackdropPress",
+        "useLayerDismissal",
+        "useModalOutlet"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Layout",
+      "module": "src/Layout/index.ts",
+      "names": [
+        "LayoutHeader"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/index.ts",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--_drawer-header-end-offset",
+    "--_drawer-header-title-offset",
+    "--border-width",
+    "--color-background-surface",
+    "--color-border",
+    "--color-overlay",
+    "--color-text-primary",
+    "--container-padding-block-end",
+    "--duration-medium",
+    "--ease-standard",
+    "--shadow-high",
+    "--size-element-md",
+    "--spacing-0",
+    "--spacing-2",
+    "--spacing-3",
+    "--text-heading-2-leading",
+    "--text-heading-2-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Drawer#styles",
+      "file": "src/Drawer/Drawer.tsx",
+      "variable": "styles",
+      "styles": {
+        "dialog": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "border-radius",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "max-height",
+            "value": "none"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-high)"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "100dvh"
+          },
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "rendered": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "end": [
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "auto"
+          },
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(100%)"
+          }
+        ],
+        "endOpen": [
+          {
+            "prop": "transform",
+            "value": "translateX(0)"
+          }
+        ],
+        "start": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "auto"
+          },
+          {
+            "prop": "border-inline-end-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-end-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-end-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(-100%)"
+          }
+        ],
+        "startOpen": [
+          {
+            "prop": "transform",
+            "value": "translateX(0)"
+          }
+        ],
+        "openSettled": [
+          {
+            "prop": "transition-duration",
+            "value": "0.01s"
+          }
+        ],
+        "content": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overflow-x",
+            "value": "hidden"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          },
+          {
+            "prop": "touch-action",
+            "value": "pan-y"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "contentSafeArea": [
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px))"
+          }
+        ]
+      },
+      "selectors": {
+        "end": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(-100%)"
+              }
+            ]
+          }
+        ],
+        "endOpen": [
+          {
+            "path": [
+              "@starting-style",
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(-100%)"
+              }
+            ]
+          }
+        ],
+        "start": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(100%)"
+              }
+            ]
+          }
+        ],
+        "startOpen": [
+          {
+            "path": [
+              "@starting-style",
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(100%)"
+              }
+            ]
+          }
+        ],
+        "openSettled": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s"
+              }
+            ]
+          }
+        ],
+        "scrim": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay)"
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "var(--duration-medium)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-standard)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)",
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s"
+              }
+            ]
+          }
+        ],
+        "scrimOpen": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::backdrop",
+              "@starting-style"
+            ],
+            "suffix": "@starting-style",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "dialog": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0.01s"
+              }
+            ]
+          }
+        ],
+        "endOpen": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(100%)"
+              }
+            ]
+          }
+        ],
+        "startOpen": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(-100%)"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "dialog": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 117
+        },
+        "rendered": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 174
+        },
+        "end": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 180
+        },
+        "endOpen": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 191
+        },
+        "start": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 200
+        },
+        "startOpen": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 211
+        },
+        "openSettled": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 222
+        },
+        "scrim": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 229
+        },
+        "scrimOpen": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 244
+        },
+        "content": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 258
+        },
+        "contentSafeArea": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 284
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Drawer#dynamicStyles",
+      "file": "src/Drawer/Drawer.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "inlineSize": {
+          "params": [
+            "desktopWidth",
+            "mobileWidth"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "desktopWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "100dvw"
+            }
+          ],
+          "selectors": [],
+          "media": [
+            {
+              "path": [
+                "@media (max-width: 640px)"
+              ],
+              "decls": [
+                {
+                  "prop": "width",
+                  "value": "mobileWidth",
+                  "dynamic": true,
+                  "numericUnit": "px"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "styleLocations": {
+        "inlineSize": {
+          "file": "src/Drawer/Drawer.tsx",
+          "line": 294
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DrawerHeader#styles",
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "--_drawer-header-title-offset",
+            "value": "calc(var(--size-element-md) / 2 - var(--spacing-2) - var(--text-heading-2-size) * var(--text-heading-2-leading) / 2)"
+          },
+          {
+            "prop": "--_drawer-header-end-offset",
+            "value": "0px"
+          },
+          {
+            "prop": "margin-block",
+            "value": "min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px)"
+          }
+        ],
+        "endBlockEdgeCompensation": [
+          {
+            "prop": "--_drawer-header-end-offset",
+            "value": "calc(-1 * var(--spacing-2))"
+          }
+        ],
+        "endInlineEdgeCompensation": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--spacing-2))"
+          }
+        ],
+        "titleWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0)"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block",
+            "value": "calc(var(--_drawer-header-title-offset) - min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px))"
+          }
+        ],
+        "actions": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "startSlot": [
+          {
+            "prop": "margin-block",
+            "value": "calc(0px - min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px))"
+          }
+        ],
+        "endSlot": [
+          {
+            "prop": "margin-block",
+            "value": "calc(var(--_drawer-header-end-offset) - min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 57
+        },
+        "endBlockEdgeCompensation": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 69
+        },
+        "endInlineEdgeCompensation": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 72
+        },
+        "titleWrapper": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 75
+        },
+        "actions": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 83
+        },
+        "startSlot": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 89
+        },
+        "endSlot": {
+          "file": "src/Drawer/DrawerHeader.tsx",
+          "line": 92
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "dialog": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "margin": "0",
+        "padding": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "border-radius": "0",
+        "max-width": "none",
+        "max-height": "none",
+        "box-sizing": "border-box",
+        "flex-direction": "column",
+        "background-color": "var(--color-background-surface)",
+        "color": "var(--color-text-primary)",
+        "box-shadow": "var(--shadow-high)",
+        "overflow": "clip",
+        "outline": "none",
+        "inset-block-start": "0",
+        "inset-block-end": "0",
+        "height": "100dvh",
+        "display": "none",
+        "transition-property": "transform",
+        "transition-duration": [
+          "var(--duration-medium)",
+          "0.01s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "rendered": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex"
+      }
+    },
+    "end": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-end": "0",
+        "inset-inline-start": "auto",
+        "border-inline-start-width": "var(--border-width)",
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border)",
+        "transform": [
+          "translateX(100%)",
+          "translateX(-100%)"
+        ]
+      }
+    },
+    "endOpen": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateX(0)",
+          "translateX(100%)",
+          "translateX(-100%)"
+        ]
+      }
+    },
+    "start": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": "auto",
+        "border-inline-end-width": "var(--border-width)",
+        "border-inline-end-style": "solid",
+        "border-inline-end-color": "var(--color-border)",
+        "transform": [
+          "translateX(-100%)",
+          "translateX(100%)"
+        ]
+      }
+    },
+    "startOpen": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateX(0)",
+          "translateX(-100%)",
+          "translateX(100%)"
+        ]
+      }
+    },
+    "openSettled": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-duration": "0.01s"
+      }
+    },
+    "scrim": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay)",
+        "opacity": "0",
+        "transition-property": "opacity",
+        "transition-duration": [
+          "var(--duration-medium)",
+          "0.01s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "scrimOpen": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "1",
+          "0"
+        ]
+      }
+    },
+    "content": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-height": "0",
+        "width": "100%",
+        "overflow-y": "auto",
+        "overflow-x": "hidden",
+        "overscroll-behavior": "contain",
+        "touch-action": "pan-y",
+        "outline": "none",
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "contentSafeArea": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-end": "calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px))"
+      }
+    },
+    "inlineSize": {
+      "file": "src/Drawer/Drawer.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "desktopWidth",
+        "mobileWidth"
+      ],
+      "declarations": {
+        "width": [
+          {
+            "unresolved": true,
+            "expression": "desktopWidth"
+          },
+          {
+            "unresolved": true,
+            "expression": "mobileWidth"
+          }
+        ],
+        "max-width": "100dvw"
+      }
+    },
+    "container": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "flex-start",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-3)",
+        "--_drawer-header-title-offset": "calc(var(--size-element-md) / 2 - var(--spacing-2) - var(--text-heading-2-size) * var(--text-heading-2-leading) / 2)",
+        "--_drawer-header-end-offset": "0px",
+        "margin-block": "min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px)"
+      }
+    },
+    "endBlockEdgeCompensation": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_drawer-header-end-offset": "calc(-1 * var(--spacing-2))"
+      }
+    },
+    "endInlineEdgeCompensation": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "calc(-1 * var(--spacing-2))"
+      }
+    },
+    "titleWrapper": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0)",
+        "flex": "1",
+        "min-width": "0",
+        "margin-block": "calc(var(--_drawer-header-title-offset) - min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px))"
+      }
+    },
+    "actions": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "flex-shrink": "0"
+      }
+    },
+    "startSlot": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "calc(0px - min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px))"
+      }
+    },
+    "endSlot": {
+      "file": "src/Drawer/DrawerHeader.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "calc(var(--_drawer-header-end-offset) - min(var(--_drawer-header-title-offset), var(--_drawer-header-end-offset), 0px))"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 19,
+    "expectedStyleKeys": 19,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 88,
+    "staticDeclarations": 86,
+    "dynamicDeclarations": 2,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 17,
+    "coveragePercent": 100
+  }
+}

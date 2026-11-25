@@ -1,0 +1,165 @@
+{
+  "name": "Timer",
+  "displayName": "Timer",
+  "group": "Timer",
+  "category": "Content",
+  "tier": 2,
+  "keywords": [
+    "timer",
+    "elapsed",
+    "duration",
+    "seconds",
+    "minutes",
+    "hours",
+    "stopwatch",
+    "waiting",
+    "loading",
+    "processing"
+  ],
+  "description": "Displays a standardized elapsed duration for active work without scheduling a React render on every tick. Elapsed format updates by second below one hour and by minute after one hour; clock format remains second-precise.",
+  "usage": {
+    "description": "Displays a standardized elapsed duration for active work without scheduling a React render on every tick. Elapsed format updates by second below one hour and by minute after one hour; clock format remains second-precise.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use elapsed for compact duration text that may span seconds, minutes, or hours."
+      },
+      {
+        "guidance": true,
+        "description": "Use clock for stopwatch-like surfaces where seconds remain meaningful after an hour."
+      },
+      {
+        "guidance": true,
+        "description": "Pass startTime when the operation began before Timer mounted so the display reflects the complete wait."
+      },
+      {
+        "guidance": false,
+        "description": "Do not use Timer for dates, time zones, or relative calendar language; use Timestamp instead."
+      },
+      {
+        "guidance": false,
+        "description": "Do not add aria-live unless hearing an announcement every tick is appropriate for the specific task."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Elapsed time",
+        "required": true,
+        "description": "Semantic time element containing a standardized elapsed duration."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "startTime",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Unix time in milliseconds when the measured operation began. Omit it to start from this Timer's mount."
+    },
+    {
+      "name": "format",
+      "type": "'elapsed' | 'clock'",
+      "required": false,
+      "default": "'elapsed'",
+      "description": "Standard duration representation. Elapsed uses compact units and drops seconds after one hour; clock uses m:ss or h:mm:ss."
+    },
+    {
+      "name": "type",
+      "type": "'body' | 'large' | 'label' | 'supporting' | 'code' | 'display-1' | 'display-2' | 'display-3' | 'inherit'",
+      "required": false,
+      "default": "'supporting'",
+      "description": "Semantic text type. Uses the same typography behavior as Timestamp."
+    },
+    {
+      "name": "size",
+      "type": "'4xs' | '3xs' | '2xs' | 'xsm' | 'sm' | 'base' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'",
+      "required": false,
+      "default": null,
+      "description": "Explicit font size override. Overrides the size from type."
+    },
+    {
+      "name": "color",
+      "type": "'primary' | 'secondary' | 'disabled' | 'placeholder' | 'accent' | 'inherit'",
+      "required": false,
+      "default": "'secondary'",
+      "description": "Text color."
+    },
+    {
+      "name": "weight",
+      "type": "'normal' | 'medium' | 'semibold' | 'bold'",
+      "required": false,
+      "default": null,
+      "description": "Font weight override."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the Text wrapper. Must be a stylex.create() value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the Text wrapper. Prefer xstyle for styling."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the Text wrapper. Prefer xstyle for styling."
+    }
+  ],
+  "examples": [
+    {
+      "label": "Elapsed duration",
+      "code": "<Timer />"
+    },
+    {
+      "label": "Stopwatch clock",
+      "code": "<Timer format=\"clock\" />"
+    },
+    {
+      "label": "Operation that started before mount",
+      "code": "<Timer startTime={operationStartedAt} />"
+    },
+    {
+      "label": "Match surrounding text",
+      "code": "<Text>\n  Processing for <Timer type=\"inherit\" color=\"inherit\" />\n</Text>"
+    },
+    {
+      "label": "Prominent elapsed time",
+      "code": "<Timer type=\"body\" size=\"lg\" color=\"primary\" weight=\"semibold\" />"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-timer"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Timer",
+    "docDir": "Timer",
+    "files": [
+      "Timer.doc.mjs",
+      "Timer.tsx",
+      "index.ts"
+    ],
+    "loc": 285,
+    "exports": [
+      "Timer",
+      "TimerFormat",
+      "TimerProps"
+    ]
+  },
+  "publicNames": [
+    "Timer"
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "name": "@syntrofic/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.vue",
+    "**/*.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./reset.css": "./src/styles/reset.css",
+    "./styles.css": "./dist/core.css",
+    "./theme": {
+      "types": "./src/theme/index.ts",
+      "default": "./src/theme/index.ts"
+    },
+    "./*": {
+      "types": "./src/components/*/index.ts",
+      "default": "./src/components/*/index.ts"
+    },
+    "./tokens.css": "./src/styles/tokens.css",
+    "./i18n": {
+      "types": "./src/i18n/index.ts",
+      "default": "./src/i18n/index.ts"
+    },
+    "./locales/*.generated": "./src/i18n/generated-locales/*.generated.ts",
+    "./utils": {
+      "types": "./src/utils/index.ts",
+      "default": "./src/utils/index.ts"
+    },
+    "./composables": {
+      "types": "./src/composables/index.ts",
+      "default": "./src/composables/index.ts"
+    },
+    "./InteractiveRoleContext": {
+      "types": "./src/composables/interactiveRoleContext.ts",
+      "default": "./src/composables/interactiveRoleContext.ts"
+    },
+    "./SnapPaging": {
+      "types": "./src/components/Carousel/useSnapPaging.ts",
+      "default": "./src/components/Carousel/useSnapPaging.ts"
+    },
+    "./motion": {
+      "types": "./src/motion/index.ts",
+      "default": "./src/motion/index.ts"
+    },
+    "./hooks": {
+      "types": "./src/composables/index.ts",
+      "default": "./src/composables/index.ts"
+    },
+    "./theme/syntax": {
+      "types": "./src/theme/syntax/index.ts",
+      "default": "./src/theme/syntax/index.ts"
+    },
+    "./internal/touch": {
+      "types": "./src/internal/touch.ts",
+      "default": "./src/internal/touch.ts"
+    },
+    "./internal/chartScales": {
+      "types": "./src/internal/chartScales.ts",
+      "default": "./src/internal/chartScales.ts"
+    },
+    "./internal/touchHitArea.stylex": {
+      "types": "./src/internal/touchHitArea.stylex.ts",
+      "default": "./src/internal/touchHitArea.stylex.ts"
+    },
+    "./internal/indicatorPress.stylex": {
+      "types": "./src/internal/indicatorPress.stylex.ts",
+      "default": "./src/internal/indicatorPress.stylex.ts"
+    },
+    "./internal/clipboard-copy": {
+      "types": "./src/internal/clipboard-copy.ts",
+      "default": "./src/internal/clipboard-copy.ts"
+    },
+    "./internal/calendar-system": {
+      "types": "./src/internal/calendar-system.ts",
+      "default": "./src/internal/calendar-system.ts"
+    },
+    "./internal/line-clamp": {
+      "types": "./src/internal/line-clamp.ts",
+      "default": "./src/internal/line-clamp.ts"
+    },
+    "./internal/dialog-context": {
+      "types": "./src/internal/dialog-context.ts",
+      "default": "./src/internal/dialog-context.ts"
+    },
+    "./internal/page-scroller": {
+      "types": "./src/internal/page-scroller.ts",
+      "default": "./src/internal/page-scroller.ts"
+    },
+    "./internal/scroll-anchoring": {
+      "types": "./src/internal/scroll-anchoring.ts",
+      "default": "./src/internal/scroll-anchoring.ts"
+    },
+    "./internal/selectable-card": {
+      "types": "./src/internal/selectable-card.ts",
+      "default": "./src/internal/selectable-card.ts"
+    },
+    "./internal/committed-ref": {
+      "types": "./src/internal/committed-ref.ts",
+      "default": "./src/internal/committed-ref.ts"
+    },
+    "./internal/shared-context": {
+      "types": "./src/internal/shared-context.ts",
+      "default": "./src/internal/shared-context.ts"
+    },
+    "./internal/reorder": {
+      "types": "./src/internal/reorder.ts",
+      "default": "./src/internal/reorder.ts"
+    },
+    "./internal/spinner-rotor": {
+      "types": "./src/internal/spinner-rotor.ts",
+      "default": "./src/internal/spinner-rotor.ts"
+    },
+    "./internal/virtualization": {
+      "types": "./src/internal/virtualization.ts",
+      "default": "./src/internal/virtualization.ts"
+    },
+    "./palette": {
+      "types": "./src/theme/palette/index.ts",
+      "default": "./src/theme/palette/index.ts"
+    },
+    "./Markdown/parser": {
+      "types": "./src/components/Markdown/Markdown.parserEntry.ts",
+      "default": "./src/components/Markdown/Markdown.parserEntry.ts"
+    },
+    "./Markdown/utils": {
+      "types": "./src/components/Markdown/Markdown.utils.ts",
+      "default": "./src/components/Markdown/Markdown.utils.ts"
+    },
+    "./Markdown/plugins": {
+      "types": "./src/components/Markdown/Markdown.plugins.ts",
+      "default": "./src/components/Markdown/Markdown.plugins.ts"
+    },
+    "./Markdown/plugin-renderer": {
+      "types": "./src/components/Markdown/Markdown.pluginRendererEntry.ts",
+      "default": "./src/components/Markdown/Markdown.pluginRendererEntry.ts"
+    },
+    "./Markdown/remark": {
+      "types": "./src/components/Markdown/Markdown.remark.ts",
+      "default": "./src/components/Markdown/Markdown.remark.ts"
+    },
+    "./theme/tokens": {
+      "types": "./src/theme/tokens.ts",
+      "default": "./src/theme/tokens.ts"
+    },
+    "./theme/tokens.stylex": {
+      "types": "./src/theme/tokens.stylex.ts",
+      "default": "./src/theme/tokens.stylex.ts"
+    },
+    "./Calendar/utils": {
+      "types": "./src/components/Calendar/utils.ts",
+      "default": "./src/components/Calendar/utils.ts"
+    },
+    "./PowerSearch/utils": {
+      "types": "./src/components/PowerSearch/utils.ts",
+      "default": "./src/components/PowerSearch/utils.ts"
+    },
+    "./Selector/utils": {
+      "types": "./src/components/Selector/utils.ts",
+      "default": "./src/components/Selector/utils.ts"
+    },
+    "./Table/utils": {
+      "types": "./src/components/Table/utils.ts",
+      "default": "./src/components/Table/utils.ts"
+    },
+    "./Typeahead/utils": {
+      "types": "./src/components/Typeahead/utils.ts",
+      "default": "./src/components/Typeahead/utils.ts"
+    },
+    "./Resizable/utils": {
+      "types": "./src/components/Resizable/Resizable.utils.ts",
+      "default": "./src/components/Resizable/Resizable.utils.ts"
+    },
+    "./theme/dataTokens.stylex": {
+      "types": "./src/theme/dataTokens.stylex.ts",
+      "default": "./src/theme/dataTokens.stylex.ts"
+    },
+    "./Layer/layerAnimations.stylex": {
+      "types": "./src/components/Layer/layerAnimations.stylex.ts",
+      "default": "./src/components/Layer/layerAnimations.stylex.ts"
+    },
+    "./Layer/layerTextReset.stylex": {
+      "types": "./src/components/Layer/layerTextReset.stylex.ts",
+      "default": "./src/components/Layer/layerTextReset.stylex.ts"
+    },
+    "./Layer/layerViewportInset.stylex": {
+      "types": "./src/components/Layer/layerViewportInset.stylex.ts",
+      "default": "./src/components/Layer/layerViewportInset.stylex.ts"
+    },
+    "./astryx.css": "./dist/core.css",
+    "./tailwind-theme.css": {
+      "types": "./src/styles/tailwind-theme.css.d.ts",
+      "default": "./src/styles/tailwind-theme.css"
+    },
+    "./DateInput/tokens.stylex": {
+      "types": "./src/components/DateInput/tokens.stylex.ts",
+      "default": "./src/components/DateInput/tokens.stylex.ts"
+    },
+    "./Icon/IconSize.stylex": {
+      "types": "./src/components/Icon/IconSize.stylex.ts",
+      "default": "./src/components/Icon/IconSize.stylex.ts"
+    },
+    "./Indicator/indicator.markers.stylex": {
+      "types": "./src/components/Indicator/indicator.markers.stylex.ts",
+      "default": "./src/components/Indicator/indicator.markers.stylex.ts"
+    },
+    "./Layout/container.stylex": {
+      "types": "./src/components/Layout/container.stylex.ts",
+      "default": "./src/components/Layout/container.stylex.ts"
+    },
+    "./Layout/edgeCompensation.stylex": {
+      "types": "./src/components/Layout/edgeCompensation.stylex.ts",
+      "default": "./src/components/Layout/edgeCompensation.stylex.ts"
+    },
+    "./Layout/padding.stylex": {
+      "types": "./src/components/Layout/padding.stylex.ts",
+      "default": "./src/components/Layout/padding.stylex.ts"
+    },
+    "./NavItem/navItemStyles.stylex": {
+      "types": "./src/components/NavItem/navItemStyles.stylex.ts",
+      "default": "./src/components/NavItem/navItemStyles.stylex.ts"
+    },
+    "./Selector/selectorPresentation.stylex": {
+      "types": "./src/components/Selector/selectorPresentation.stylex.ts",
+      "default": "./src/components/Selector/selectorPresentation.stylex.ts"
+    },
+    "./Stack/stack.stylex": {
+      "types": "./src/components/Stack/stack.stylex.ts",
+      "default": "./src/components/Stack/stack.stylex.ts"
+    },
+    "./Stack/stackItem.stylex": {
+      "types": "./src/components/Stack/stackItem.stylex.ts",
+      "default": "./src/components/Stack/stackItem.stylex.ts"
+    },
+    "./Text/text.stylex": {
+      "types": "./src/components/Text/text.stylex.ts",
+      "default": "./src/components/Text/text.stylex.ts"
+    },
+    "./utils/focusOutline.stylex": {
+      "types": "./src/utils/focusOutline.stylex.ts",
+      "default": "./src/utils/focusOutline.stylex.ts"
+    },
+    "./utils/interactionOverlay.stylex": {
+      "types": "./src/utils/interactionOverlay.stylex.ts",
+      "default": "./src/utils/interactionOverlay.stylex.ts"
+    },
+    "./docs.mjs": "./docs.mjs",
+    "./groups.doc.mjs": "./groups.doc.mjs",
+    "./locales/*.json": "./locales/*.json",
+    "./locales/*.generated.js": {
+      "types": "./src/i18n/generated-locales/*.generated.ts",
+      "default": "./src/i18n/generated-locales/*.generated.ts"
+    },
+    "./BaseProps": {
+      "types": "./src/BaseProps.ts",
+      "default": "./src/BaseProps.ts"
+    },
+    "./naming": {
+      "types": "./src/utils/naming.ts",
+      "default": "./src/utils/naming.ts"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "d3-scale": "4.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-scale": "4.0.9"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

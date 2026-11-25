@@ -1,0 +1,787 @@
+{
+  "ledgerVersion": 1,
+  "rubricVersion": "1",
+  "updated": "2026-08-11",
+  "about": "Seed for a central collection of Astryx page and block template audits. Template identity is type/slug, for example page/centered-hero.",
+  "caveats": [
+    "The wiki template-scores.json file is not published yet; this bundled seed is the current source.",
+    "The initial 25 entries were recovered from merge records and have not been re-run at the current HEAD.",
+    "Unpublished category detail remains blank rather than being inferred from the total score."
+  ],
+  "templates": [
+    {
+      "id": "page/centered-hero",
+      "score": 95,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "4348786581c77255909acf4055d919771ad6f66b",
+      "pr": 2583,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Remaining custom CSS is image fill, cap, and radius styling with no component-prop equivalent; tracked by #2582."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/4348786581c77255909acf4055d919771ad6f66b"
+        },
+        {
+          "label": "Pull request #2583",
+          "href": "https://github.com/meta/astryx/pull/2583"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/contact-form",
+      "score": 92,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-05-02",
+      "commit": "09be607225ce7bdefdcdce31e6f238dd38a26900",
+      "pr": 1967,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Improved from 75 to 92 with a responsive Grid, fewer page-level styles, and better card semantics.",
+        "Three justified image declarations remained because no general image component existed."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/09be607225ce7bdefdcdce31e6f238dd38a26900"
+        },
+        {
+          "label": "Pull request #1967",
+          "href": "https://github.com/meta/astryx/pull/1967"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/detail-page",
+      "score": 97,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "c065d978ddaaa914f258d392c25440aee853468a",
+      "pr": 2624,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Zero raw HTML, proper Layout slots, Thumbnail usage, and responsive panels.",
+        "The only recorded deduction was negative-margin tab-row CSS without a component prop; tracked by #2622."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/c065d978ddaaa914f258d392c25440aee853468a"
+        },
+        {
+          "label": "Pull request #2624",
+          "href": "https://github.com/meta/astryx/pull/2624"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/documentation",
+      "score": 97,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-04-20",
+      "commit": "568f239a0a4b4e3c42fd3eb4132fe31f01b885bd",
+      "pr": 1509,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Custom CSS fell from six to three justified declarations; centering and wrapping moved to Astryx props."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/568f239a0a4b4e3c42fd3eb4132fe31f01b885bd"
+        },
+        {
+          "label": "Pull request #1509",
+          "href": "https://github.com/meta/astryx/pull/1509"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/editor",
+      "score": 87,
+      "grade": "B",
+      "status": "historical",
+      "lastAudited": "2026-06-19",
+      "commit": "42db6476fb6150c3a9f8d893314c117d87d6d1ae",
+      "pr": 2627,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "intermediate",
+          "note": "An intermediate pass reported 5/15 at ten declarations; the final implementation had eleven and did not publish final category points."
+        }
+      },
+      "findings": [
+        "Improved from 68 to 87 with a proper Layout root and removal of the raw sidebar structure.",
+        "Responsive and mobile-dialog behavior still required custom CSS; tracked by #2623."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/42db6476fb6150c3a9f8d893314c117d87d6d1ae"
+        },
+        {
+          "label": "Pull request #2627",
+          "href": "https://github.com/meta/astryx/pull/2627"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/file-explorer",
+      "score": 90,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-12",
+      "commit": "55693c176f5d0d1e953d733721d42680aca41510",
+      "pr": 2620,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "inferred",
+          "note": "The commit stated every category except Custom CSS was maxed."
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "inferred",
+          "note": "The commit stated every category except Custom CSS was maxed."
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "inferred",
+          "note": "The commit stated every category except Custom CSS was maxed."
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "inferred",
+          "note": "The commit stated every category except Custom CSS was maxed."
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "inferred",
+          "note": "The commit stated every category except Custom CSS was maxed."
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "inferred",
+          "note": "The commit stated every category except Custom CSS was maxed."
+        }
+      },
+      "findings": [
+        "Custom CSS scored 5/15; five declarations were described as multi-pane layout plumbing tracked by #2594 and #2623.",
+        "An earlier subcommit claimed 97; the final merge message explicitly records 90."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/55693c176f5d0d1e953d733721d42680aca41510"
+        },
+        {
+          "label": "Pull request #2620",
+          "href": "https://github.com/meta/astryx/pull/2620"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/form-two-column",
+      "score": 92,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "4b2088e3963194fa86491d56a46ab3e3ead637aa",
+      "pr": 2614,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "custom_css": {
+          "score": 12,
+          "status": "published",
+          "note": "Improved from 8/15."
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published",
+          "note": "Improved from 8/15."
+        }
+      },
+      "findings": [
+        "Improved from 81 to 92 through responsive grids, corrected image behavior and alt text, and fewer custom styles.",
+        "The remaining cap was image markup and fill CSS without a dedicated image component."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/4b2088e3963194fa86491d56a46ab3e3ead637aa"
+        },
+        {
+          "label": "Pull request #2614",
+          "href": "https://github.com/meta/astryx/pull/2614"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/gallery-hero",
+      "score": 85,
+      "grade": "B",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "8044501e0412cc9ac8901557fc2ca9804e15f3eb",
+      "pr": 2609,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Final review explicitly retained 85, overriding an intermediate 95 claim.",
+        "The recorded cap was missing image primitives plus image-fill CSS; responsive grid and side padding were fixed."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/8044501e0412cc9ac8901557fc2ca9804e15f3eb"
+        },
+        {
+          "label": "Pull request #2609",
+          "href": "https://github.com/meta/astryx/pull/2609"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/side-gallery",
+      "score": 85,
+      "grade": "B",
+      "status": "historical",
+      "lastAudited": "2026-06-12",
+      "commit": "4fb82bf12fe5f376f58963a1d018cd6402d09a0d",
+      "pr": 2617,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Improved from 70 to 85 after responsive Grid replaced a raw CSS-grid div and media query.",
+        "Image-fill CSS remained because no general image component existed."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/4fb82bf12fe5f376f58963a1d018cd6402d09a0d"
+        },
+        {
+          "label": "Pull request #2617",
+          "href": "https://github.com/meta/astryx/pull/2617"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/table-grouped",
+      "score": 85,
+      "grade": "B",
+      "status": "historical",
+      "lastAudited": "2026-06-15",
+      "commit": "9aabd5599daded11fc180de2babff47458f5e49a",
+      "pr": 2619,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "component_purity": {
+          "score": 25,
+          "status": "published",
+          "note": "Improved from 15/30."
+        }
+      },
+      "findings": [
+        "Improved from 72 to 85 after raw table cells, a stray resize-handle line, and dead styles were removed.",
+        "Raw colgroup/col and group-header CSS remained because Table lacked the required grouping API."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/9aabd5599daded11fc180de2babff47458f5e49a"
+        },
+        {
+          "label": "Pull request #2619",
+          "href": "https://github.com/meta/astryx/pull/2619"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/login",
+      "score": 97,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-09",
+      "commit": "dd2ec3ee1390a8cc6ce9d81103d47716519675bf",
+      "pr": 2585,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "A final body-background declaration changed the recorded total from 100 to 97, overriding the squash subject."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/dd2ec3ee1390a8cc6ce9d81103d47716519675bf"
+        },
+        {
+          "label": "Pull request #2585",
+          "href": "https://github.com/meta/astryx/pull/2585"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/login-card",
+      "score": 92,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "14d9b8cef381f3e09d7333e3775dc13635cd72f2",
+      "pr": 2587,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": null,
+          "status": "unresolved",
+          "note": "An intermediate pass reported 15/15, but the final implementation restored inline SVG logos without publishing final category points."
+        }
+      },
+      "findings": [
+        "The body background moved an intermediate overall score from 100 to 97; later inline-logo changes produced the final recorded 92."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/14d9b8cef381f3e09d7333e3775dc13635cd72f2"
+        },
+        {
+          "label": "Pull request #2587",
+          "href": "https://github.com/meta/astryx/pull/2587"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/login-split",
+      "score": 75,
+      "grade": "B",
+      "recordedGrade": "C",
+      "status": "historical",
+      "lastAudited": "2026-06-12",
+      "commit": "c2d0935e20146694b76a549725ea66a756915c71",
+      "pr": 2597,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "icon_purity": {
+          "score": 15,
+          "status": "published",
+          "note": "Last explicitly published category value."
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "intermediate",
+          "note": "Published before later implementation changes."
+        },
+        "layout_structure": {
+          "score": 8,
+          "status": "intermediate",
+          "note": "Published before later responsive-layout work."
+        }
+      },
+      "findings": [
+        "The merge message contains intermediate totals near 83 and 90; the squash subject explicitly records the final 75."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/c2d0935e20146694b76a549725ea66a756915c71"
+        },
+        {
+          "label": "Pull request #2597",
+          "href": "https://github.com/meta/astryx/pull/2597"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this C; the table derives B from the current thresholds."
+    },
+    {
+      "id": "page/login-sso",
+      "score": 97,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "b1bc4edd273ec01c016d9add5878f3d82e54c39a",
+      "pr": 2595,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "Custom CSS fell from seven to three declarations; the remaining full-bleed background image had no component-prop equivalent."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/b1bc4edd273ec01c016d9add5878f3d82e54c39a"
+        },
+        {
+          "label": "Pull request #2595",
+          "href": "https://github.com/meta/astryx/pull/2595"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/mixed-gallery",
+      "score": 75,
+      "grade": "B",
+      "recordedGrade": "C",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "e9a6850df979fef3bc47e12960a670a0bb84fb47",
+      "pr": 2608,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "An intermediate pass claimed 85, but later correctness work lowered the squash-subject score to 75.",
+        "Responsive masonry required container-query grid behavior that the Grid component could not express."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/e9a6850df979fef3bc47e12960a670a0bb84fb47"
+        },
+        {
+          "label": "Pull request #2608",
+          "href": "https://github.com/meta/astryx/pull/2608"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this C; the table derives B from the current thresholds."
+    },
+    {
+      "id": "page/product-detail",
+      "score": 82,
+      "grade": "B",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "3386904fec282fa63d5a45e059fe50dcbc5f8a3a",
+      "pr": 2612,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {
+        "layout_structure": {
+          "score": 15,
+          "status": "published",
+          "note": "Improved from 8/15."
+        }
+      },
+      "findings": [
+        "Remaining styles covered image fill/radius, selected-thumbnail outline, and a sticky information column without component-prop equivalents."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/3386904fec282fa63d5a45e059fe50dcbc5f8a3a"
+        },
+        {
+          "label": "Pull request #2612",
+          "href": "https://github.com/meta/astryx/pull/2612"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/product-gallery",
+      "score": 85,
+      "grade": "B",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "9abdb9ddb04c8363c4d1649b4ec1fada822705da",
+      "pr": 2618,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "The merge message described this as the template ceiling; missing image primitives capped two categories."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/9abdb9ddb04c8363c4d1649b4ec1fada822705da"
+        },
+        {
+          "label": "Pull request #2618",
+          "href": "https://github.com/meta/astryx/pull/2618"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/settings",
+      "score": 97,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-10",
+      "commit": "53d0aae2201b5147559eefca8c917e7f184a3bcc",
+      "pr": 2621,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "The only recorded remaining style constrained and centered the outer shell because Layout contentWidth could not cap it."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/53d0aae2201b5147559eefca8c917e7f184a3bcc"
+        },
+        {
+          "label": "Pull request #2621",
+          "href": "https://github.com/meta/astryx/pull/2621"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/settings-dialog",
+      "score": 95,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-19",
+      "commit": "15bb7c05f3b4c3b5a14c9b60e373b20b07f07618",
+      "pr": 2629,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "The remaining prop-less rules were icon box, sticky header, content width, side-nav heading, and dialog height."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/15bb7c05f3b4c3b5a14c9b60e373b20b07f07618"
+        },
+        {
+          "label": "Pull request #2629",
+          "href": "https://github.com/meta/astryx/pull/2629"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/settings-sidebar",
+      "score": 97,
+      "grade": "A",
+      "status": "historical",
+      "lastAudited": "2026-06-19",
+      "commit": "72ba77982e915e5257106cddb0f3c47e77e30894",
+      "pr": 2628,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Remaining styles covered a prop-less icon box and min-height needed in a content-sized host."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/72ba77982e915e5257106cddb0f3c47e77e30894"
+        },
+        {
+          "label": "Pull request #2628",
+          "href": "https://github.com/meta/astryx/pull/2628"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "block/PowerSearchShowcase",
+      "score": 100,
+      "grade": "A",
+      "recordedGrade": "A+",
+      "status": "historical",
+      "lastAudited": "2026-04-21",
+      "commit": "07483336979c458581b820e50192cebfd1364969",
+      "pr": 1625,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Added controlled state and initial filter tokens, plus missing description and componentsUsed metadata."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/07483336979c458581b820e50192cebfd1364969"
+        },
+        {
+          "label": "Pull request #1625",
+          "href": "https://github.com/meta/astryx/pull/1625"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this A+; the table derives A from the current thresholds."
+    },
+    {
+      "id": "block/PowerSearchFullFeatured",
+      "score": 100,
+      "grade": "A",
+      "recordedGrade": "A+",
+      "status": "historical",
+      "lastAudited": "2026-04-21",
+      "commit": "07483336979c458581b820e50192cebfd1364969",
+      "pr": 1625,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Removed a hardcoded-width overflow wrapper and compacted the configuration under 100 lines."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/07483336979c458581b820e50192cebfd1364969"
+        },
+        {
+          "label": "Pull request #1625",
+          "href": "https://github.com/meta/astryx/pull/1625"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this A+; the table derives A from the current thresholds."
+    },
+    {
+      "id": "block/PowerSearchContentSearch",
+      "score": 100,
+      "grade": "A",
+      "recordedGrade": "A+",
+      "status": "historical",
+      "lastAudited": "2026-04-21",
+      "commit": "07483336979c458581b820e50192cebfd1364969",
+      "pr": 1625,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "The merge message explicitly records 100 after fixes."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/07483336979c458581b820e50192cebfd1364969"
+        },
+        {
+          "label": "Pull request #1625",
+          "href": "https://github.com/meta/astryx/pull/1625"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this A+; the table derives A from the current thresholds."
+    },
+    {
+      "id": "block/PowerSearchPresetFilters",
+      "score": 100,
+      "grade": "A",
+      "recordedGrade": "A+",
+      "status": "historical",
+      "lastAudited": "2026-04-21",
+      "commit": "07483336979c458581b820e50192cebfd1364969",
+      "pr": 1625,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "The merge message explicitly records 100 after fixes."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/07483336979c458581b820e50192cebfd1364969"
+        },
+        {
+          "label": "Pull request #1625",
+          "href": "https://github.com/meta/astryx/pull/1625"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this A+; the table derives A from the current thresholds."
+    },
+    {
+      "id": "block/PowerSearchSearchWithTable",
+      "score": 100,
+      "grade": "A",
+      "recordedGrade": "A+",
+      "status": "historical",
+      "lastAudited": "2026-04-21",
+      "commit": "07483336979c458581b820e50192cebfd1364969",
+      "pr": 1625,
+      "rubricVersion": "Historical template rubric · unversioned",
+      "categories": {},
+      "findings": [
+        "Replaced a raw layout wrapper and inline style with VStack and added Layout to componentsUsed."
+      ],
+      "topFixes": [],
+      "evidence": [
+        {
+          "label": "Historical merge-commit audit claim",
+          "href": "https://github.com/meta/astryx/commit/07483336979c458581b820e50192cebfd1364969"
+        },
+        {
+          "label": "Pull request #1625",
+          "href": "https://github.com/meta/astryx/pull/1625"
+        }
+      ],
+      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this A+; the table derives A from the current thresholds."
+    }
+  ]
+}

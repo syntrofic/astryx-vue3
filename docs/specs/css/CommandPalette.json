@@ -1,0 +1,944 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "CommandPalette",
+  "sources": [
+    "src/CommandPalette/CommandPalette.tsx",
+    "src/CommandPalette/CommandPaletteContext.ts",
+    "src/CommandPalette/CommandPaletteEmpty.tsx",
+    "src/CommandPalette/CommandPaletteFooter.tsx",
+    "src/CommandPalette/CommandPaletteGroup.tsx",
+    "src/CommandPalette/CommandPaletteInput.tsx",
+    "src/CommandPalette/CommandPaletteItem.tsx",
+    "src/CommandPalette/CommandPaletteList.tsx",
+    "src/CommandPalette/busyStartSettle.ts",
+    "src/CommandPalette/index.ts"
+  ],
+  "source": "src/CommandPalette/CommandPalette.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Dialog",
+      "module": "src/Dialog/index.ts",
+      "names": [
+        "Dialog",
+        "useDialogContext"
+      ],
+      "spec": "Dialog.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Kbd",
+      "module": "src/Kbd/index.ts",
+      "names": [
+        "Kbd"
+      ],
+      "spec": "Kbd.json"
+    },
+    {
+      "component": "Layout",
+      "module": "src/Layout/index.ts",
+      "names": [
+        "Layout",
+        "LayoutContent",
+        "LayoutFooter",
+        "LayoutHeader"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "component": "Selector",
+      "module": "src/Selector/index.ts",
+      "names": [
+        "useCombobox"
+      ],
+      "spec": "Selector.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    }
+  ],
+  "tokens": [
+    "--color-accent-muted",
+    "--color-overlay-hover",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--radius-inner",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-8",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "CommandPaletteEmpty#styles",
+      "file": "src/CommandPalette/CommandPaletteEmpty.tsx",
+      "variable": "styles",
+      "styles": {
+        "empty": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-8)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "empty": {
+          "file": "src/CommandPalette/CommandPaletteEmpty.tsx",
+          "line": 28
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CommandPaletteFooter#styles",
+      "file": "src/CommandPalette/CommandPaletteFooter.tsx",
+      "variable": "styles",
+      "styles": {
+        "footer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "hint": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "footer": {
+          "file": "src/CommandPalette/CommandPaletteFooter.tsx",
+          "line": 36
+        },
+        "hint": {
+          "file": "src/CommandPalette/CommandPaletteFooter.tsx",
+          "line": 50
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CommandPaletteGroup#styles",
+      "file": "src/CommandPalette/CommandPaletteGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "heading": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/CommandPalette/CommandPaletteGroup.tsx",
+          "line": 28
+        },
+        "heading": {
+          "file": "src/CommandPalette/CommandPaletteGroup.tsx",
+          "line": 34
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CommandPaletteInput#styles",
+      "file": "src/CommandPalette/CommandPaletteInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "end": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "spinner": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "1ms"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "150ms"
+          }
+        ],
+        "input": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "spinner": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/CommandPalette/CommandPaletteInput.tsx",
+          "line": 53
+        },
+        "icon": {
+          "file": "src/CommandPalette/CommandPaletteInput.tsx",
+          "line": 62
+        },
+        "end": {
+          "file": "src/CommandPalette/CommandPaletteInput.tsx",
+          "line": 69
+        },
+        "spinner": {
+          "file": "src/CommandPalette/CommandPaletteInput.tsx",
+          "line": 78
+        },
+        "input": {
+          "file": "src/CommandPalette/CommandPaletteInput.tsx",
+          "line": 87
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CommandPaletteItem#styles",
+      "file": "src/CommandPalette/CommandPaletteItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "item": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-inner)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "itemHighlighted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "itemDisabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "itemSelected": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          }
+        ]
+      },
+      "selectors": {
+        "item": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "item": {
+          "file": "src/CommandPalette/CommandPaletteItem.tsx",
+          "line": 35
+        },
+        "itemHighlighted": {
+          "file": "src/CommandPalette/CommandPaletteItem.tsx",
+          "line": 58
+        },
+        "itemDisabled": {
+          "file": "src/CommandPalette/CommandPaletteItem.tsx",
+          "line": 61
+        },
+        "itemSelected": {
+          "file": "src/CommandPalette/CommandPaletteItem.tsx",
+          "line": 65
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CommandPaletteList#styles",
+      "file": "src/CommandPalette/CommandPaletteList.tsx",
+      "variable": "styles",
+      "styles": {
+        "list": [
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "max-height",
+            "value": "100%"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "list": {
+          "file": "src/CommandPalette/CommandPaletteList.tsx",
+          "line": 32
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "empty": {
+      "file": "src/CommandPalette/CommandPaletteEmpty.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding-block": "var(--spacing-8)",
+        "padding-inline": "var(--spacing-4)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "text-align": "center",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere"
+      }
+    },
+    "footer": {
+      "file": "src/CommandPalette/CommandPaletteFooter.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "gap": "var(--spacing-4)",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block": "var(--spacing-2)",
+        "flex-shrink": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "hint": {
+      "file": "src/CommandPalette/CommandPaletteFooter.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "group": {
+      "file": "src/CommandPalette/CommandPaletteGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "padding-block": "var(--spacing-1)"
+      }
+    },
+    "heading": {
+      "file": "src/CommandPalette/CommandPaletteGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-3)",
+        "padding-block": "var(--spacing-1)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "user-select": "none"
+      }
+    },
+    "wrapper": {
+      "file": "src/CommandPalette/CommandPaletteInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block": "var(--spacing-3)",
+        "flex-shrink": "0"
+      }
+    },
+    "icon": {
+      "file": "src/CommandPalette/CommandPaletteInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex-shrink": "0",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "end": {
+      "file": "src/CommandPalette/CommandPaletteInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "flex-shrink": "0"
+      }
+    },
+    "spinner": {
+      "file": "src/CommandPalette/CommandPaletteInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "1",
+          "0"
+        ],
+        "transition-property": "opacity",
+        "transition-duration": "1ms",
+        "transition-delay": "150ms"
+      }
+    },
+    "input": {
+      "file": "src/CommandPalette/CommandPaletteInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "padding": "0"
+      }
+    },
+    "item": {
+      "file": "src/CommandPalette/CommandPaletteItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "padding-inline": "var(--spacing-3)",
+        "padding-block": "var(--spacing-2)",
+        "border-radius": "var(--radius-inner)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": "transparent",
+        "border-width": "0",
+        "border-style": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "outline": "none",
+        "user-select": "none"
+      }
+    },
+    "itemHighlighted": {
+      "file": "src/CommandPalette/CommandPaletteItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "itemDisabled": {
+      "file": "src/CommandPalette/CommandPaletteItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "itemSelected": {
+      "file": "src/CommandPalette/CommandPaletteItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-accent-muted)"
+      }
+    },
+    "list": {
+      "file": "src/CommandPalette/CommandPaletteList.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow-y": "auto",
+        "max-height": "100%",
+        "padding": "var(--spacing-1)",
+        "flex": "1",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 6,
+    "styleKeys": 15,
+    "expectedStyleKeys": 15,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 98,
+    "staticDeclarations": 98,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 18,
+    "coveragePercent": 100
+  }
+}

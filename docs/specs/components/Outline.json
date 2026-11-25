@@ -1,0 +1,144 @@
+{
+  "name": "Outline",
+  "displayName": "Outline",
+  "group": "Outline",
+  "category": "Navigation",
+  "tier": 4,
+  "keywords": [
+    "outline",
+    "table of contents",
+    "toc",
+    "heading navigation",
+    "scroll spy",
+    "documentation",
+    "anchors",
+    "sliding indicator"
+  ],
+  "description": "A table-of-contents sidebar for documentation pages, help centers, wikis, and long settings pages. Use it for navigation within a single page, not for app routes. Features a sliding indicator track that animates to the active heading. Each link is in the normal Tab order, and Enter/Space activate.",
+  "usage": {
+    "description": "A table-of-contents sidebar for documentation pages, help centers, wikis, and long settings pages. Use it for navigation within a single page, not for app routes. Features a sliding indicator track that animates to the active heading. Each link is in the normal Tab order, and Enter/Space activate.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Pass a flat ordered list of headings and let level control indentation."
+      },
+      {
+        "guidance": true,
+        "description": "Use activeId when custom scroll logic owns the active section."
+      },
+      {
+        "guidance": true,
+        "description": "Use density=\"compact\" in dense sidebars where vertical space is tight."
+      },
+      {
+        "guidance": true,
+        "description": "Use useOutlineFromMarkdown or useOutlineFromDOM when headings are generated from content. For linkable Markdown headings, pass the same createMarkdownHeadingLinks() entry to Markdown and Outline; configure headingIdPrefix on that plugin for multiple roots."
+      },
+      {
+        "guidance": true,
+        "description": "Pass scrollContainerRef when the content scrolls in a split pane, modal, or panel instead of the viewport."
+      },
+      {
+        "guidance": true,
+        "description": "Set offset to the height of a fixed header that overlays the content, so headings land below it instead of underneath it."
+      },
+      {
+        "guidance": true,
+        "description": "Give each Outline a distinct label when a page has more than one navigation landmark, so screen reader users can tell them apart."
+      },
+      {
+        "guidance": false,
+        "description": "Use Outline for application navigation - use SideNav or TopNav for routes."
+      },
+      {
+        "guidance": false,
+        "description": "Use Outline for expandable hierarchy - use TreeList when nodes need expand and collapse."
+      },
+      {
+        "guidance": false,
+        "description": "Rely on onNavigateEnd to mean \"arrived\" - it also fires when the user interrupts the scroll."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Outline",
+        "required": true,
+        "description": "Navigation container for the same-page heading links and indicator."
+      },
+      {
+        "name": "Heading link",
+        "required": true,
+        "description": "Anchor for one heading, indented by level and marked when active."
+      },
+      {
+        "name": "Label",
+        "required": true,
+        "description": "Heading text displayed inside its heading link."
+      },
+      {
+        "name": "Indicator track",
+        "required": true,
+        "description": "Painted vertical rule behind the active indicator."
+      },
+      {
+        "name": "Active indicator",
+        "required": true,
+        "description": "Sliding bar positioned beside the currently active heading link."
+      }
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-outline",
+        "visualProps": [
+          "density"
+        ]
+      },
+      {
+        "className": "astryx-outline-indicator"
+      },
+      {
+        "className": "astryx-outline-item",
+        "visualProps": [
+          "level"
+        ],
+        "states": [
+          "active"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Outline",
+    "docDir": "Outline",
+    "files": [
+      "Outline.doc.mjs",
+      "Outline.tsx",
+      "index.ts",
+      "parseOutlineFromMarkdown.ts",
+      "types.ts",
+      "useOutlineFromDOM.doc.mjs",
+      "useOutlineFromDOM.ts",
+      "useOutlineFromMarkdown.doc.mjs",
+      "useOutlineFromMarkdown.ts",
+      "useScrollSpy.ts"
+    ],
+    "loc": 1166,
+    "exports": [
+      "Outline",
+      "OutlineProps",
+      "OutlineItem",
+      "parseOutlineFromMarkdown",
+      "ParseOutlineFromMarkdownOptions",
+      "useOutlineFromMarkdown",
+      "useOutlineFromDOM"
+    ]
+  },
+  "publicNames": [
+    "Outline"
+  ]
+}

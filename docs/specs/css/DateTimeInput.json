@@ -1,0 +1,2736 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "DateTimeInput",
+  "sources": [
+    "src/DateTimeInput/DateTimeInput.tsx",
+    "src/DateTimeInput/NativeDateSegment.tsx",
+    "src/DateTimeInput/NativeTimeSegment.tsx",
+    "src/DateTimeInput/TouchDateTimeField.tsx",
+    "src/DateTimeInput/index.ts",
+    "src/DateTimeInput/nativePickerSegmentStyles.ts"
+  ],
+  "source": "src/DateTimeInput/DateTimeInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/rtlStyles.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/DateInput/tokens.stylex.ts",
+      "names": [
+        "dateInputTouchGeometry",
+        "dateInputTouchSizes"
+      ],
+      "spec": "DateInput.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "BottomSheet",
+      "module": "src/BottomSheet/index.ts",
+      "names": [
+        "BottomSheet"
+      ],
+      "spec": "BottomSheet.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Calendar",
+      "module": "src/Calendar/index.ts",
+      "names": [
+        "Calendar",
+        "useCalendarConstraints"
+      ],
+      "spec": "Calendar.json"
+    },
+    {
+      "component": "DateInput",
+      "module": "src/DateInput/useTypedDate.ts",
+      "names": [
+        "MonthScroller",
+        "MonthYearWheels",
+        "TimeWheels",
+        "Wheel",
+        "useCalendarPresentation",
+        "useNativeDateRejection",
+        "useTypedDateField"
+      ],
+      "spec": "DateInput.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/useEntryErrorBehavior.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "useEntryErrorBehavior",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/index.ts",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/outsidePress.ts",
+      "names": [
+        "useOutsidePress"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/index.ts",
+      "names": [
+        "usePopover"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "SegmentedControl",
+      "module": "src/SegmentedControl/index.ts",
+      "names": [
+        "SegmentedControl",
+        "SegmentedControlItem"
+      ],
+      "spec": "SegmentedControl.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "TimeInput",
+      "module": "src/TimeInput/useTypedTime.ts",
+      "names": [
+        "useTypedTime"
+      ],
+      "spec": "TimeInput.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--color-overlay-hover",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--font-weight-medium",
+    "--font-weight-normal",
+    "--font-weight-semibold",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-large-leading",
+    "--text-large-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "DateTimeInput#styles",
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "row": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "nativeRow": [
+          {
+            "prop": "min-inline-size",
+            "value": "180px"
+          }
+        ],
+        "DateTimeInput.styles.iconButton": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "DateTimeInput.styles.iconButtonDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "DateTimeInput.styles.input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "DateTimeInput.styles.inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "DateTimeInput.styles.inputInvalid": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "dateWrapper": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "196px"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "timeWrapper": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "196px"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "timeListbox": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-height",
+            "value": "300px"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "anchor-size(width)"
+          }
+        ],
+        "timeOption": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "timeOptionHighlighted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "timeOptionSelected": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ]
+      },
+      "selectors": {
+        "DateTimeInput.styles.iconButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "DateTimeInput.styles.input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ],
+        "timeOption": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "DateTimeInput.styles.input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "row": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 171
+        },
+        "nativeRow": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 176
+        },
+        "DateTimeInput.styles.iconButton": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 181
+        },
+        "DateTimeInput.styles.iconButtonDisabled": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 196
+        },
+        "icon": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 199
+        },
+        "DateTimeInput.styles.input": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 205
+        },
+        "DateTimeInput.styles.inputDisabled": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 230
+        },
+        "DateTimeInput.styles.inputInvalid": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 233
+        },
+        "dateWrapper": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 236
+        },
+        "timeWrapper": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 241
+        },
+        "timeListbox": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 248
+        },
+        "timeOption": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 255
+        },
+        "timeOptionHighlighted": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 274
+        },
+        "timeOptionSelected": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 277
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DateTimeInput#timeOptionSizeStyles",
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "variable": "timeOptionSizeStyles",
+      "styles": {
+        "timeOptionSizeStyles.sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "timeOptionSizeStyles.md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "timeOptionSizeStyles.lg": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "timeOptionSizeStyles.sm": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 287
+        },
+        "timeOptionSizeStyles.md": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 291
+        },
+        "timeOptionSizeStyles.lg": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 294
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DateTimeInput#sizeStyles",
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "DateTimeInput.sizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "DateTimeInput.sizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "DateTimeInput.sizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "DateTimeInput.sizeStyles.sm": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 302
+        },
+        "DateTimeInput.sizeStyles.md": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 305
+        },
+        "DateTimeInput.sizeStyles.lg": {
+          "file": "src/DateTimeInput/DateTimeInput.tsx",
+          "line": 308
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "nativePickerSegmentStyles#nativePickerSegmentStyles",
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "variable": "nativePickerSegmentStyles",
+      "styles": {
+        "nativePickerSegmentStyles.iconButton": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "nativePickerSegmentStyles.iconButtonDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "nativePickerSegmentStyles.input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "height",
+            "value": "1lh",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(var(--text-body-size) * var(--text-body-leading))"
+            ]
+          },
+          {
+            "prop": "-webkit-appearance",
+            "value": "none"
+          },
+          {
+            "prop": "appearance",
+            "value": "none"
+          }
+        ],
+        "nativePickerSegmentStyles.inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "nativePickerSegmentStyles.inputInvalid": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "inputTextHidden": [
+          {
+            "prop": "color",
+            "value": "transparent"
+          },
+          {
+            "prop": "-webkit-text-fill-color",
+            "value": "transparent"
+          }
+        ],
+        "slot": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          }
+        ],
+        "overlay": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          }
+        ],
+        "overlayValue": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "overlayPlaceholder": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {
+        "nativePickerSegmentStyles.iconButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "nativePickerSegmentStyles.input": [
+          {
+            "path": [
+              "::-webkit-calendar-picker-indicator"
+            ],
+            "suffix": "::-webkit-calendar-picker-indicator",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::-webkit-date-and-time-value"
+            ],
+            "suffix": "::-webkit-date-and-time-value",
+            "decls": [
+              {
+                "prop": "text-align",
+                "value": "start"
+              },
+              {
+                "prop": "margin-block",
+                "value": "0"
+              },
+              {
+                "prop": "margin-inline",
+                "value": "0"
+              },
+              {
+                "prop": "padding-block",
+                "value": "0"
+              },
+              {
+                "prop": "padding-inline",
+                "value": "0"
+              },
+              {
+                "prop": "line-height",
+                "value": "inherit"
+              },
+              {
+                "prop": "min-height",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::-webkit-datetime-edit"
+            ],
+            "suffix": "::-webkit-datetime-edit",
+            "decls": [
+              {
+                "prop": "padding-block",
+                "value": "0"
+              },
+              {
+                "prop": "padding-inline",
+                "value": "0"
+              },
+              {
+                "prop": "line-height",
+                "value": "inherit"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "nativePickerSegmentStyles.input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              },
+              {
+                "prop": "height",
+                "value": "1lh",
+                "firstThatWorks": true,
+                "fallbacks": [
+                  "calc(max(1rem, var(--text-body-size)) * var(--text-body-leading))"
+                ]
+              }
+            ]
+          }
+        ],
+        "overlay": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "nativePickerSegmentStyles.iconButton": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 19
+        },
+        "nativePickerSegmentStyles.iconButtonDisabled": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 34
+        },
+        "nativePickerSegmentStyles.input": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 37
+        },
+        "nativePickerSegmentStyles.inputDisabled": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 94
+        },
+        "nativePickerSegmentStyles.inputInvalid": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 97
+        },
+        "inputTextHidden": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 100
+        },
+        "slot": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 104
+        },
+        "overlay": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 111
+        },
+        "overlayValue": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 130
+        },
+        "overlayPlaceholder": {
+          "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+          "line": 133
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TouchDateTimeField#sizeStyles",
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "TouchDateTimeField.sizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "TouchDateTimeField.sizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "TouchDateTimeField.sizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "TouchDateTimeField.sizeStyles.sm": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 176
+        },
+        "TouchDateTimeField.sizeStyles.md": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 179
+        },
+        "TouchDateTimeField.sizeStyles.lg": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 182
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TouchDateTimeField#styles",
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "variable": "styles",
+      "styles": {
+        "TouchDateTimeField.styles.iconButton": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "TouchDateTimeField.styles.iconButtonDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "TouchDateTimeField.styles.input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "TouchDateTimeField.styles.inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "touchRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "touchDateWrapper": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "196px"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          }
+        ],
+        "touchTimeWrapper": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "196px"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          }
+        ],
+        "touchInput": [
+          {
+            "prop": "caret-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "touchSheetBody": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "touchSurface": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "touchPanelStack": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          }
+        ],
+        "touchPanel": [
+          {
+            "prop": "grid-area",
+            "value": "1 / 1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "touchPanelHidden": [
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "touchHeader": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "block-size",
+            "value": "var(--size-element-lg)"
+          }
+        ],
+        "touchTitle": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-large-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "touchTitleText": [
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "touchHeaderActions": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "auto"
+          }
+        ],
+        "touchHeaderActionsHidden": [
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "touchArrowUnavailable": [
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          }
+        ],
+        "touchArrowIcon": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          }
+        ],
+        "touchDateSurfaceStack": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          }
+        ],
+        "touchDateSurface": [
+          {
+            "prop": "grid-area",
+            "value": "1 / 1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "touchDateSurfaceHidden": [
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "touchWeekdays": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "repeat(7, 1fr)"
+          },
+          {
+            "prop": "block-size",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "touchWeekday": [
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "touchWheelSpacer": [
+          {
+            "prop": "block-size",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "touchTimeWheels": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "0"
+          },
+          {
+            "prop": "block-size",
+            "value": "calc(6 * 44px)"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "touchFooter": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "auto"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "TouchDateTimeField.styles.iconButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "TouchDateTimeField.styles.input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ],
+        "touchInput": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "touchTitle": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "TouchDateTimeField.styles.input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ],
+        "touchArrow": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "min-block-size",
+                "value": "44px"
+              },
+              {
+                "prop": "min-inline-size",
+                "value": "44px"
+              }
+            ]
+          }
+        ],
+        "touchResetButton": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "min-block-size",
+                "value": "44px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "TouchDateTimeField.styles.iconButton": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 190
+        },
+        "TouchDateTimeField.styles.iconButtonDisabled": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 205
+        },
+        "TouchDateTimeField.styles.input": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 208
+        },
+        "TouchDateTimeField.styles.inputDisabled": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 233
+        },
+        "touchRow": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 236
+        },
+        "touchDateWrapper": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 243
+        },
+        "touchTimeWrapper": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 248
+        },
+        "touchInput": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 253
+        },
+        "touchSheetBody": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 261
+        },
+        "touchSurface": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 270
+        },
+        "touchPanelStack": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 277
+        },
+        "touchPanel": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 282
+        },
+        "touchPanelHidden": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 290
+        },
+        "touchHeader": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 295
+        },
+        "touchTitle": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 301
+        },
+        "touchTitleText": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 321
+        },
+        "touchHeaderActions": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 327
+        },
+        "touchHeaderActionsHidden": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 333
+        },
+        "touchArrow": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 338
+        },
+        "touchArrowUnavailable": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 348
+        },
+        "touchArrowIcon": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 351
+        },
+        "touchResetButton": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 354
+        },
+        "touchDateSurfaceStack": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 360
+        },
+        "touchDateSurface": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 365
+        },
+        "touchDateSurfaceHidden": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 373
+        },
+        "touchWeekdays": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 378
+        },
+        "touchWeekday": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 384
+        },
+        "touchWheelSpacer": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 391
+        },
+        "touchTimeWheels": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 394
+        },
+        "touchFooter": {
+          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+          "line": 401
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "row": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "nativeRow": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-inline-size": "180px"
+      }
+    },
+    "DateTimeInput.styles.iconButton": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "DateTimeInput.styles.iconButtonDisabled": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "icon": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "DateTimeInput.styles.input": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "background-color": "transparent",
+        "outline": "none"
+      }
+    },
+    "DateTimeInput.styles.inputDisabled": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "DateTimeInput.styles.inputInvalid": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "dateWrapper": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "flex-basis": "196px",
+        "min-width": "0"
+      }
+    },
+    "timeWrapper": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "flex-basis": "196px",
+        "min-width": "0"
+      }
+    },
+    "timeListbox": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-height": "300px",
+        "overflow-y": "auto",
+        "padding": "var(--spacing-1)",
+        "min-width": "anchor-size(width)"
+      }
+    },
+    "timeOption": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "width": "100%",
+        "padding-block": "var(--spacing-1-5)",
+        "padding-inline": "var(--spacing-2)",
+        "border-radius": "var(--radius-element)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": "transparent"
+      }
+    },
+    "timeOptionHighlighted": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "timeOptionSelected": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-weight": "var(--font-weight-medium)"
+      }
+    },
+    "timeOptionSizeStyles.sm": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "timeOptionSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "timeOptionSizeStyles.md": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "timeOptionSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1-5)"
+      }
+    },
+    "timeOptionSizeStyles.lg": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "timeOptionSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "DateTimeInput.sizeStyles.sm": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "DateTimeInput.sizeStyles.md": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "DateTimeInput.sizeStyles.lg": {
+      "file": "src/DateTimeInput/DateTimeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    },
+    "TouchDateTimeField.sizeStyles.sm": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "TouchDateTimeField.sizeStyles.md": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "TouchDateTimeField.sizeStyles.lg": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    },
+    "TouchDateTimeField.styles.iconButton": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "TouchDateTimeField.styles.iconButtonDisabled": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "TouchDateTimeField.styles.input": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "background-color": "transparent",
+        "outline": "none"
+      }
+    },
+    "TouchDateTimeField.styles.inputDisabled": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "touchRow": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "touchDateWrapper": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "flex-basis": "196px",
+        "min-inline-size": "0"
+      }
+    },
+    "touchTimeWrapper": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "flex-basis": "196px",
+        "min-inline-size": "0"
+      }
+    },
+    "touchInput": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "caret-color": "transparent",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "user-select": "none"
+      }
+    },
+    "touchSheetBody": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block-start": "0",
+        "padding-block-end": "var(--spacing-4)"
+      }
+    },
+    "touchSurface": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "touchPanelStack": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "inline-size": "100%",
+        "min-inline-size": "0"
+      }
+    },
+    "touchPanel": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-area": "1 / 1",
+        "display": "flex",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "flex-direction": "column",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "touchPanelHidden": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "visibility": "hidden",
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "touchHeader": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "block-size": "var(--size-element-lg)"
+      }
+    },
+    "touchTitle": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "min-inline-size": "0",
+        "padding-inline": "var(--spacing-2)",
+        "border-width": "0",
+        "border-style": "none",
+        "border-radius": "var(--radius-element)",
+        "background-color": "transparent",
+        "color": "var(--color-text-primary)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-large-size)",
+        "line-height": "var(--text-large-leading)",
+        "font-weight": "var(--font-weight-semibold)",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "touchTitleText": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-inline-size": "0",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap"
+      }
+    },
+    "touchHeaderActions": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-0-5)",
+        "margin-inline-start": "auto"
+      }
+    },
+    "touchHeaderActionsHidden": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "visibility": "hidden",
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "touchArrow": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-block-size": "44px",
+        "min-inline-size": "44px"
+      }
+    },
+    "touchArrowUnavailable": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "visibility": "hidden"
+      }
+    },
+    "touchArrowIcon": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex"
+      }
+    },
+    "touchResetButton": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-block-size": "44px"
+      }
+    },
+    "touchDateSurfaceStack": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "inline-size": "100%",
+        "min-inline-size": "0"
+      }
+    },
+    "touchDateSurface": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-area": "1 / 1",
+        "display": "flex",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "flex-direction": "column",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "touchDateSurfaceHidden": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "visibility": "hidden",
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "touchWeekdays": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "repeat(7, 1fr)",
+        "block-size": "var(--size-element-sm)",
+        "align-items": "center"
+      }
+    },
+    "touchWeekday": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-align": "center",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "touchWheelSpacer": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "block-size": "var(--size-element-sm)"
+      }
+    },
+    "touchTimeWheels": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "inline-size": "100%",
+        "min-inline-size": "0",
+        "block-size": "calc(6 * 44px)",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "touchFooter": {
+      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "margin-block-start": "auto",
+        "padding-block-start": "var(--spacing-1)"
+      }
+    },
+    "nativePickerSegmentStyles.iconButton": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "nativePickerSegmentStyles.iconButtonDisabled": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "nativePickerSegmentStyles.input": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "display": [
+          "block",
+          "none"
+        ],
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": [
+          "var(--text-body-leading)",
+          "inherit"
+        ],
+        "color": "var(--color-text-primary)",
+        "background-color": "transparent",
+        "outline": "none",
+        "height": [
+          "1lh",
+          "calc(var(--text-body-size) * var(--text-body-leading))",
+          "calc(max(1rem, var(--text-body-size)) * var(--text-body-leading))"
+        ],
+        "-webkit-appearance": "none",
+        "appearance": "none",
+        "text-align": "start",
+        "margin-block": "0",
+        "margin-inline": "0",
+        "padding-block": "0",
+        "padding-inline": "0",
+        "min-height": "0"
+      }
+    },
+    "nativePickerSegmentStyles.inputDisabled": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "nativePickerSegmentStyles.inputInvalid": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "inputTextHidden": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "color": "transparent",
+        "-webkit-text-fill-color": "transparent"
+      }
+    },
+    "slot": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "flex": "1",
+        "min-inline-size": "0"
+      }
+    },
+    "overlay": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "position": "absolute",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "inset-block": "0",
+        "display": "block",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "pointer-events": "none",
+        "overflow": "hidden",
+        "white-space": "nowrap",
+        "text-overflow": "ellipsis"
+      }
+    },
+    "overlayValue": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "overlayPlaceholder": {
+      "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
+      "group": "nativePickerSegmentStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    }
+  },
+  "keyAliases": {
+    "DateTimeInput.styles.iconButton": {
+      "scope": "DateTimeInput#styles",
+      "key": "iconButton"
+    },
+    "DateTimeInput.styles.iconButtonDisabled": {
+      "scope": "DateTimeInput#styles",
+      "key": "iconButtonDisabled"
+    },
+    "DateTimeInput.styles.input": {
+      "scope": "DateTimeInput#styles",
+      "key": "input"
+    },
+    "DateTimeInput.styles.inputDisabled": {
+      "scope": "DateTimeInput#styles",
+      "key": "inputDisabled"
+    },
+    "DateTimeInput.styles.inputInvalid": {
+      "scope": "DateTimeInput#styles",
+      "key": "inputInvalid"
+    },
+    "timeOptionSizeStyles.sm": {
+      "scope": "DateTimeInput#timeOptionSizeStyles",
+      "key": "sm"
+    },
+    "timeOptionSizeStyles.md": {
+      "scope": "DateTimeInput#timeOptionSizeStyles",
+      "key": "md"
+    },
+    "timeOptionSizeStyles.lg": {
+      "scope": "DateTimeInput#timeOptionSizeStyles",
+      "key": "lg"
+    },
+    "DateTimeInput.sizeStyles.sm": {
+      "scope": "DateTimeInput#sizeStyles",
+      "key": "sm"
+    },
+    "DateTimeInput.sizeStyles.md": {
+      "scope": "DateTimeInput#sizeStyles",
+      "key": "md"
+    },
+    "DateTimeInput.sizeStyles.lg": {
+      "scope": "DateTimeInput#sizeStyles",
+      "key": "lg"
+    },
+    "TouchDateTimeField.sizeStyles.sm": {
+      "scope": "TouchDateTimeField#sizeStyles",
+      "key": "sm"
+    },
+    "TouchDateTimeField.sizeStyles.md": {
+      "scope": "TouchDateTimeField#sizeStyles",
+      "key": "md"
+    },
+    "TouchDateTimeField.sizeStyles.lg": {
+      "scope": "TouchDateTimeField#sizeStyles",
+      "key": "lg"
+    },
+    "TouchDateTimeField.styles.iconButton": {
+      "scope": "TouchDateTimeField#styles",
+      "key": "iconButton"
+    },
+    "TouchDateTimeField.styles.iconButtonDisabled": {
+      "scope": "TouchDateTimeField#styles",
+      "key": "iconButtonDisabled"
+    },
+    "TouchDateTimeField.styles.input": {
+      "scope": "TouchDateTimeField#styles",
+      "key": "input"
+    },
+    "TouchDateTimeField.styles.inputDisabled": {
+      "scope": "TouchDateTimeField#styles",
+      "key": "inputDisabled"
+    },
+    "nativePickerSegmentStyles.iconButton": {
+      "scope": "nativePickerSegmentStyles#nativePickerSegmentStyles",
+      "key": "iconButton"
+    },
+    "nativePickerSegmentStyles.iconButtonDisabled": {
+      "scope": "nativePickerSegmentStyles#nativePickerSegmentStyles",
+      "key": "iconButtonDisabled"
+    },
+    "nativePickerSegmentStyles.input": {
+      "scope": "nativePickerSegmentStyles#nativePickerSegmentStyles",
+      "key": "input"
+    },
+    "nativePickerSegmentStyles.inputDisabled": {
+      "scope": "nativePickerSegmentStyles#nativePickerSegmentStyles",
+      "key": "inputDisabled"
+    },
+    "nativePickerSegmentStyles.inputInvalid": {
+      "scope": "nativePickerSegmentStyles#nativePickerSegmentStyles",
+      "key": "inputInvalid"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 6,
+    "styleKeys": 63,
+    "expectedStyleKeys": 63,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 268,
+    "staticDeclarations": 268,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 23,
+    "coveragePercent": 100
+  }
+}

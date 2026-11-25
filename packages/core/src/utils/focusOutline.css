@@ -1,0 +1,80 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  .astryx-focus-outline--focus-visible {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-focus-outline--focus-visible:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-focus-outline--focus-within {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-focus-outline--focus-within:has(:focus-visible) {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-focus-outline--focus-within-first-child {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-focus-outline--focus-within-first-child:has(> :first-child:focus-visible) {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-focus-outline--focus-within-combobox {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-focus-outline--focus-within-combobox:has(> [role="combobox"]:focus-visible) {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-focus-outline--suppressed {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-focus-outline--publish-focus-visible-vars {
+    --_focus-outline: none;
+    --_focus-outline-offset: 0;
+  }
+
+  .astryx-focus-outline--publish-focus-visible-vars:focus-visible {
+    --_focus-outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    --_focus-outline-offset: var(--focus-outline-offset);
+  }
+
+  .astryx-focus-outline--focus-within-or-published {
+    outline: var(--_focus-outline, none);
+    outline-offset: var(--_focus-outline-offset, 0);
+  }
+
+  .astryx-focus-outline--focus-within-or-published:has(:focus-visible) {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+}

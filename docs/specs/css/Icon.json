@@ -1,0 +1,887 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Icon",
+  "sources": [
+    "src/Icon/ComponentIcon.tsx",
+    "src/Icon/Icon.tsx",
+    "src/Icon/IconDefaultSizeContext.ts",
+    "src/Icon/IconSize.stylex.ts",
+    "src/Icon/defaultIcons.tsx",
+    "src/Icon/globalIconRegistry.tsx",
+    "src/Icon/index.ts",
+    "src/Icon/useIcon.ts"
+  ],
+  "source": "src/Icon/ComponentIcon.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--_icon-height",
+    "--_icon-width",
+    "--color-accent",
+    "--color-icon-blue",
+    "--color-icon-cyan",
+    "--color-icon-disabled",
+    "--color-icon-error",
+    "--color-icon-gray",
+    "--color-icon-green",
+    "--color-icon-info",
+    "--color-icon-orange",
+    "--color-icon-pink",
+    "--color-icon-primary",
+    "--color-icon-purple",
+    "--color-icon-red",
+    "--color-icon-secondary",
+    "--color-icon-success",
+    "--color-icon-teal",
+    "--color-icon-warning",
+    "--color-icon-yellow"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Icon#styles",
+      "file": "src/Icon/Icon.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "span": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 55
+        },
+        "span": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 59
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Icon#registrySizeStyles",
+      "file": "src/Icon/Icon.tsx",
+      "variable": "registrySizeStyles",
+      "styles": {
+        "registrySizeStyles.xsm": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 0.75rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 0.75rem)"
+          },
+          {
+            "prop": "font-size",
+            "value": "min(var(--_icon-width, 0.75rem), var(--_icon-height, 0.75rem))"
+          }
+        ],
+        "registrySizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 1rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 1rem)"
+          },
+          {
+            "prop": "font-size",
+            "value": "min(var(--_icon-width, 1rem), var(--_icon-height, 1rem))"
+          }
+        ],
+        "registrySizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 1.25rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 1.25rem)"
+          },
+          {
+            "prop": "font-size",
+            "value": "min(var(--_icon-width, 1.25rem), var(--_icon-height, 1.25rem))"
+          }
+        ],
+        "registrySizeStyles.lg": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 1.5rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 1.5rem)"
+          },
+          {
+            "prop": "font-size",
+            "value": "min(var(--_icon-width, 1.5rem), var(--_icon-height, 1.5rem))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "registrySizeStyles.xsm": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 75
+        },
+        "registrySizeStyles.sm": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 80
+        },
+        "registrySizeStyles.md": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 85
+        },
+        "registrySizeStyles.lg": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 90
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Icon#colorStyles",
+      "file": "src/Icon/Icon.tsx",
+      "variable": "colorStyles",
+      "styles": {
+        "primary": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-primary)"
+          }
+        ],
+        "secondary": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-secondary)"
+          }
+        ],
+        "tertiary": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-secondary)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-disabled)"
+          }
+        ],
+        "accent": [
+          {
+            "prop": "color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "info": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-info)"
+          }
+        ],
+        "success": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-success)"
+          }
+        ],
+        "error": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-error)"
+          }
+        ],
+        "warning": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-warning)"
+          }
+        ],
+        "inherit": [
+          {
+            "prop": "color",
+            "value": "inherit"
+          }
+        ],
+        "blue": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-blue)"
+          }
+        ],
+        "red": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-red)"
+          }
+        ],
+        "green": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-green)"
+          }
+        ],
+        "gray": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-gray)"
+          }
+        ],
+        "cyan": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-cyan)"
+          }
+        ],
+        "teal": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-teal)"
+          }
+        ],
+        "yellow": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-yellow)"
+          }
+        ],
+        "orange": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-orange)"
+          }
+        ],
+        "pink": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-pink)"
+          }
+        ],
+        "purple": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-purple)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "primary": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 98
+        },
+        "secondary": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 101
+        },
+        "tertiary": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 104
+        },
+        "disabled": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 107
+        },
+        "accent": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 110
+        },
+        "info": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 113
+        },
+        "success": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 116
+        },
+        "error": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 119
+        },
+        "warning": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 122
+        },
+        "inherit": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 125
+        },
+        "blue": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 129
+        },
+        "red": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 132
+        },
+        "green": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 135
+        },
+        "gray": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 138
+        },
+        "cyan": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 141
+        },
+        "teal": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 144
+        },
+        "yellow": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 147
+        },
+        "orange": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 150
+        },
+        "pink": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 153
+        },
+        "purple": {
+          "file": "src/Icon/Icon.tsx",
+          "line": 156
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "IconSize#iconSizeStyles",
+      "file": "src/Icon/IconSize.stylex.ts",
+      "variable": "iconSizeStyles",
+      "styles": {
+        "iconSizeStyles.xsm": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 0.75rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 0.75rem)"
+          }
+        ],
+        "iconSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 1rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 1rem)"
+          }
+        ],
+        "iconSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 1.25rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 1.25rem)"
+          }
+        ],
+        "iconSizeStyles.lg": [
+          {
+            "prop": "width",
+            "value": "var(--_icon-width, 1.5rem)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_icon-height, 1.5rem)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "iconSizeStyles.xsm": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 43
+        },
+        "iconSizeStyles.sm": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 47
+        },
+        "iconSizeStyles.md": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 51
+        },
+        "iconSizeStyles.lg": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 55
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "IconSize#iconBoxSizeStyles",
+      "file": "src/Icon/IconSize.stylex.ts",
+      "variable": "iconBoxSizeStyles",
+      "styles": {
+        "iconBoxSizeStyles.xsm": [
+          {
+            "prop": "width",
+            "value": "0.75rem"
+          },
+          {
+            "prop": "height",
+            "value": "0.75rem"
+          },
+          {
+            "prop": "font-size",
+            "value": "0.75rem"
+          }
+        ],
+        "iconBoxSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "1rem"
+          },
+          {
+            "prop": "height",
+            "value": "1rem"
+          },
+          {
+            "prop": "font-size",
+            "value": "1rem"
+          }
+        ],
+        "iconBoxSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "1.25rem"
+          },
+          {
+            "prop": "height",
+            "value": "1.25rem"
+          },
+          {
+            "prop": "font-size",
+            "value": "1.25rem"
+          }
+        ],
+        "iconBoxSizeStyles.lg": [
+          {
+            "prop": "width",
+            "value": "1.5rem"
+          },
+          {
+            "prop": "height",
+            "value": "1.5rem"
+          },
+          {
+            "prop": "font-size",
+            "value": "1.5rem"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "iconBoxSizeStyles.xsm": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 66
+        },
+        "iconBoxSizeStyles.sm": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 71
+        },
+        "iconBoxSizeStyles.md": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 76
+        },
+        "iconBoxSizeStyles.lg": {
+          "file": "src/Icon/IconSize.stylex.ts",
+          "line": 81
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0"
+      }
+    },
+    "span": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "registrySizeStyles.xsm": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "registrySizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 0.75rem)",
+        "height": "var(--_icon-height, 0.75rem)",
+        "font-size": "min(var(--_icon-width, 0.75rem), var(--_icon-height, 0.75rem))"
+      }
+    },
+    "registrySizeStyles.sm": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "registrySizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 1rem)",
+        "height": "var(--_icon-height, 1rem)",
+        "font-size": "min(var(--_icon-width, 1rem), var(--_icon-height, 1rem))"
+      }
+    },
+    "registrySizeStyles.md": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "registrySizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 1.25rem)",
+        "height": "var(--_icon-height, 1.25rem)",
+        "font-size": "min(var(--_icon-width, 1.25rem), var(--_icon-height, 1.25rem))"
+      }
+    },
+    "registrySizeStyles.lg": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "registrySizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 1.5rem)",
+        "height": "var(--_icon-height, 1.5rem)",
+        "font-size": "min(var(--_icon-width, 1.5rem), var(--_icon-height, 1.5rem))"
+      }
+    },
+    "primary": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-primary)"
+      }
+    },
+    "secondary": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-secondary)"
+      }
+    },
+    "tertiary": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-secondary)"
+      }
+    },
+    "disabled": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-disabled)"
+      }
+    },
+    "accent": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-accent)"
+      }
+    },
+    "info": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-info)"
+      }
+    },
+    "success": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-success)"
+      }
+    },
+    "error": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-error)"
+      }
+    },
+    "warning": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-warning)"
+      }
+    },
+    "inherit": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "inherit"
+      }
+    },
+    "blue": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-blue)"
+      }
+    },
+    "red": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-red)"
+      }
+    },
+    "green": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-green)"
+      }
+    },
+    "gray": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-gray)"
+      }
+    },
+    "cyan": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-cyan)"
+      }
+    },
+    "teal": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-teal)"
+      }
+    },
+    "yellow": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-yellow)"
+      }
+    },
+    "orange": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-orange)"
+      }
+    },
+    "pink": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-pink)"
+      }
+    },
+    "purple": {
+      "file": "src/Icon/Icon.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-icon-purple)"
+      }
+    },
+    "iconSizeStyles.xsm": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 0.75rem)",
+        "height": "var(--_icon-height, 0.75rem)"
+      }
+    },
+    "iconSizeStyles.sm": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 1rem)",
+        "height": "var(--_icon-height, 1rem)"
+      }
+    },
+    "iconSizeStyles.md": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 1.25rem)",
+        "height": "var(--_icon-height, 1.25rem)"
+      }
+    },
+    "iconSizeStyles.lg": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "var(--_icon-width, 1.5rem)",
+        "height": "var(--_icon-height, 1.5rem)"
+      }
+    },
+    "iconBoxSizeStyles.xsm": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconBoxSizeStyles",
+      "declarations": {
+        "width": "0.75rem",
+        "height": "0.75rem",
+        "font-size": "0.75rem"
+      }
+    },
+    "iconBoxSizeStyles.sm": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconBoxSizeStyles",
+      "declarations": {
+        "width": "1rem",
+        "height": "1rem",
+        "font-size": "1rem"
+      }
+    },
+    "iconBoxSizeStyles.md": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconBoxSizeStyles",
+      "declarations": {
+        "width": "1.25rem",
+        "height": "1.25rem",
+        "font-size": "1.25rem"
+      }
+    },
+    "iconBoxSizeStyles.lg": {
+      "file": "src/Icon/IconSize.stylex.ts",
+      "group": "iconBoxSizeStyles",
+      "declarations": {
+        "width": "1.5rem",
+        "height": "1.5rem",
+        "font-size": "1.5rem"
+      }
+    }
+  },
+  "keyAliases": {
+    "registrySizeStyles.xsm": {
+      "scope": "Icon#registrySizeStyles",
+      "key": "xsm"
+    },
+    "registrySizeStyles.sm": {
+      "scope": "Icon#registrySizeStyles",
+      "key": "sm"
+    },
+    "registrySizeStyles.md": {
+      "scope": "Icon#registrySizeStyles",
+      "key": "md"
+    },
+    "registrySizeStyles.lg": {
+      "scope": "Icon#registrySizeStyles",
+      "key": "lg"
+    },
+    "iconSizeStyles.xsm": {
+      "scope": "IconSize#iconSizeStyles",
+      "key": "xsm"
+    },
+    "iconSizeStyles.sm": {
+      "scope": "IconSize#iconSizeStyles",
+      "key": "sm"
+    },
+    "iconSizeStyles.md": {
+      "scope": "IconSize#iconSizeStyles",
+      "key": "md"
+    },
+    "iconSizeStyles.lg": {
+      "scope": "IconSize#iconSizeStyles",
+      "key": "lg"
+    },
+    "iconBoxSizeStyles.xsm": {
+      "scope": "IconSize#iconBoxSizeStyles",
+      "key": "xsm"
+    },
+    "iconBoxSizeStyles.sm": {
+      "scope": "IconSize#iconBoxSizeStyles",
+      "key": "sm"
+    },
+    "iconBoxSizeStyles.md": {
+      "scope": "IconSize#iconBoxSizeStyles",
+      "key": "md"
+    },
+    "iconBoxSizeStyles.lg": {
+      "scope": "IconSize#iconBoxSizeStyles",
+      "key": "lg"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 5,
+    "styleKeys": 34,
+    "expectedStyleKeys": 34,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 57,
+    "staticDeclarations": 57,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 20,
+    "coveragePercent": 100
+  }
+}

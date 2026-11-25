@@ -1,0 +1,39 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "keyboard",
+  "sources": [
+    "src/keyboard/index.ts",
+    "src/keyboard/keyboardHeight.ts",
+    "src/keyboard/keyboardLayoutGuide.ts",
+    "src/keyboard/keyboardModel.ts",
+    "src/keyboard/keyboardTarget.ts",
+    "src/keyboard/revealBand.ts",
+    "src/keyboard/rideKeyboard.ts",
+    "src/keyboard/useMobileKeyboard.ts"
+  ],
+  "source": "src/keyboard/index.ts",
+  "importedStyleModules": [],
+  "componentDependencies": [],
+  "tokens": [],
+  "markers": {},
+  "scopes": [],
+  "styleKeys": {},
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 0,
+    "styleKeys": 0,
+    "expectedStyleKeys": 0,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 0,
+    "staticDeclarations": 0,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

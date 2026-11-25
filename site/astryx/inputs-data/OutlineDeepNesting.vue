@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { SOutline } from '../../../src'; const items=[{id:'guide',label:'Guide',level:1,children:[{id:'setup',label:'Setup',level:2,children:[{id:'install',label:'Install',level:3},{id:'configure',label:'Configure',level:3}]},{id:'usage',label:'Usage',level:2}]}]</script><template><SOutline :items="items" label="Guide outline" density="compact" :scroll-on-click="false"/></template>

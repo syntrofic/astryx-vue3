@@ -1,0 +1,184 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "FormLayout",
+  "sources": [
+    "src/FormLayout/FormLayout.tsx",
+    "src/FormLayout/FormLayoutContext.ts",
+    "src/FormLayout/index.ts"
+  ],
+  "source": "src/FormLayout/FormLayout.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--spacing-3",
+    "--spacing-4"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "FormLayout#styles",
+      "file": "src/FormLayout/FormLayout.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "horizontal": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-auto-flow",
+            "value": "column"
+          },
+          {
+            "prop": "grid-auto-columns",
+            "value": "1fr"
+          }
+        ],
+        "horizontalLabels": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "auto 1fr"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3) var(--spacing-4)"
+          },
+          {
+            "prop": "align-items",
+            "value": "start"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "horizontalLabels": [
+          {
+            "path": [
+              "@media (max-width: 480px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "flex"
+              },
+              {
+                "prop": "flex-direction",
+                "value": "column"
+              },
+              {
+                "prop": "gap",
+                "value": "var(--spacing-4)"
+              },
+              {
+                "prop": "align-items",
+                "value": "stretch"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/FormLayout/FormLayout.tsx",
+          "line": 46
+        },
+        "horizontal": {
+          "file": "src/FormLayout/FormLayout.tsx",
+          "line": 51
+        },
+        "horizontalLabels": {
+          "file": "src/FormLayout/FormLayout.tsx",
+          "line": 56
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/FormLayout/FormLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-4)"
+      }
+    },
+    "horizontal": {
+      "file": "src/FormLayout/FormLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-auto-flow": "column",
+        "grid-auto-columns": "1fr"
+      }
+    },
+    "horizontalLabels": {
+      "file": "src/FormLayout/FormLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": [
+          "grid",
+          "flex"
+        ],
+        "grid-template-columns": "auto 1fr",
+        "gap": [
+          "var(--spacing-3) var(--spacing-4)",
+          "var(--spacing-4)"
+        ],
+        "align-items": [
+          "start",
+          "stretch"
+        ],
+        "flex-direction": "column"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 3,
+    "expectedStyleKeys": 3,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 14,
+    "staticDeclarations": 14,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 2,
+    "coveragePercent": 100
+  }
+}

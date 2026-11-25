@@ -1,0 +1,130 @@
+{
+  "name": "Code",
+  "displayName": "Code",
+  "group": "Code",
+  "category": "Content",
+  "tier": 1,
+  "keywords": [
+    "inlinecode",
+    "monospace"
+  ],
+  "description": "Inline code element with a monospace font and muted background. Use it for short code references within prose.",
+  "usage": {
+    "description": "Code marks short inline references such as function names, variables, file paths, and command-line flags. Use CodeBlock for standalone or multi-line snippets.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use Code for short technical terms inside prose, such as a function name, prop, file path, or command-line flag."
+      },
+      {
+        "guidance": true,
+        "description": "Set size to 'inherit' when inline code should match the surrounding text size and line height."
+      },
+      {
+        "guidance": false,
+        "description": "Use Code for multi-line or standalone snippets. Use CodeBlock instead so readers get appropriate block formatting and syntax support."
+      },
+      {
+        "guidance": false,
+        "description": "Use Code as an interactive copy or navigation control. Pair it with the appropriate Button or Link when an action is required."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Container",
+        "required": true,
+        "description": "The semantic code element that contains the inline code content and paints the background, typography, padding, and radius."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "The inline code content."
+    },
+    {
+      "name": "color",
+      "type": "'primary' | 'secondary' | 'inherit'",
+      "required": false,
+      "default": "'primary'",
+      "description": "Text color. Use 'inherit' to take the surrounding text color."
+    },
+    {
+      "name": "size",
+      "type": "'inherit'",
+      "required": false,
+      "default": null,
+      "description": "Set to 'inherit' to take the surrounding font size and line height. Omit it to use the code type-scale size."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the semantic code element."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be a stylex.create() value, not an inline style object like style={{}}."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the root element. Prefer xstyle for styling."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the root element. Prefer xstyle for StyleX-optimized styling."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector for automated testing frameworks."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-code",
+        "visualProps": [
+          "color",
+          "size"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Code",
+    "docDir": "Code",
+    "files": [
+      "Code.doc.mjs",
+      "Code.tsx",
+      "index.ts"
+    ],
+    "loc": 145,
+    "exports": [
+      "Code",
+      "CodeProps",
+      "CodeColor",
+      "CodeSize"
+    ]
+  },
+  "publicNames": [
+    "Code"
+  ]
+}

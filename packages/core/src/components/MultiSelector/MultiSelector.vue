@@ -1,0 +1,1537 @@
+<template>
+  <!--
+    官方 MultiSelector DOM（SSR 关闭态，逐节点对齐）：
+    <div class="astryx-field"> → label + [input-status wrapper]
+      <div data-astryx-pressable class="astryx-multi-selector"
+           data-variant data-size [data-status] [data-disabled] [data-readonly]>
+        <button role=combobox aria-haspopup=listbox aria-expanded …>
+          <span class="astryx-multi-selector__content">
+            <span class="astryx-multi-selector__text">"N selected" | placeholder</span>
+          </span>
+        </button>
+        [hidden inputs] [Spinner] [clear Button]
+        [status icon | chevron with themeProps('multi-selector-indicator-icon')]
+      </div>
+      <template>（Layer 关闭态惰性哨兵）
+    </div>
+  -->
+  <component
+    :is="renderTrigger || inputGroup ? AnchorOnly : Field"
+    :label="label"
+    :is-label-hidden="isLabelHidden"
+    :description="description"
+    :input-i-d="ids.triggerId"
+    :label-i-d="fieldLabelId"
+    :description-i-d="description ? ids.descriptionId : undefined"
+    :is-optional="isOptional"
+    :is-required="isRequired"
+    :is-disabled="isDisabled"
+    :status="fieldStatus"
+    :status-variant="effectiveStatusVariant"
+    :label-tooltip="labelTooltip"
+    :width="width"
+    :xstyle="container.xstyle"
+    :class="container.className"
+    :style="container.style">
+    <div
+      v-if="!renderTrigger"
+      :ref="setAnchorEl"
+      v-bind="rootBindings"
+      :class="rootClasses"
+      :style="controlBoxStyle"
+      @click="handleControlBoxClick">
+      <Rendered v-if="startIconNode != null" :content="startIconNode" />
+      <VisuallyHidden v-if="inputGroup" :id="ids.inputLabelId">{{ label }}</VisuallyHidden>
+      <VisuallyHidden v-if="inputGroup && description" :id="ids.descriptionId">{{ description }}</VisuallyHidden>
+      <VisuallyHidden v-if="isEffectivelyReadOnly" :id="ids.readOnlyDescriptionId">
+        {{ t('@astryx.input.readOnly') }}
+      </VisuallyHidden>
+      <VisuallyHidden
+        v-if="hasRequiredDescription"
+        :id="ids.requiredDescriptionId">
+        {{ t('@astryx.field.required') }}
+      </VisuallyHidden>
+      <button
+        :ref="setTriggerEl"
+        v-bind="buttonAttrs"
+        :id="ids.triggerId"
+        type="button"
+        :role="triggerRole"
+        :aria-haspopup="triggerAriaHaspopup"
+        :aria-expanded="isOpen"
+        :aria-controls="isEffectivelyReadOnly ? undefined : ids.listboxId"
+        :aria-activedescendant="triggerActiveDescendant"
+        :aria-describedby="describedBy"
+        :aria-labelledby="triggerLabelledBy"
+        :aria-required="triggerAriaRequired"
+        :aria-invalid="status?.type === 'error' ? 'true' : undefined"
+        :aria-busy="isBusy ? 'true' : undefined"
+        :aria-disabled="isDisabled ? 'true' : undefined"
+        :aria-readonly="isEffectivelyReadOnly ? 'true' : undefined"
+        @focus="props.onFocus?.($event)"
+        tabindex="0"
+        class="astryx-multi-selector__trigger"
+        @click="handleTriggerClick"
+        @keydown="handleTriggerKeyDown">
+        <span class="astryx-multi-selector__content">
+          <template v-if="triggerDisplay === 'badges' && selectedItems.length > 0">
+            <span class="astryx-multi-selector__badges">
+              <Badge
+                v-for="item in displayedBadges"
+                :key="item.value"
+                :label="item.label"
+                variant="neutral" />
+              <span
+                v-if="overflowBadgeCount > 0"
+                class="astryx-multi-selector__overflow">
+                +{{ overflowBadgeCount }}
+              </span>
+            </span>
+          </template>
+          <span v-else class="astryx-multi-selector__text">{{ summaryText }}</span>
+        </span>
+      </button>
+      <template v-if="htmlName != null && !isDisabled">
+        <input
+          v-for="entry in value"
+          :key="entry"
+          type="hidden"
+          :name="htmlName"
+          :value="entry" />
+      </template>
+      <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
+      <InputClearButton
+        v-if="showClear"
+        v-bind="clearButtonInvoker"
+        class="astryx-multi-selector__clear"
+        :label="t('@astryx.multiSelector.clearAll', {label})"
+        @click="handleClear" />
+      <button
+        v-if="showsStatusTooltip && status"
+        ref="statusButtonEl"
+        class="astryx-multi-selector__status-button"
+        type="button"
+        :aria-label="t(`@astryx.input.statusButton.${status.type}`)"
+        :aria-describedby="statusTipId"
+        @click.stop>
+        <Icon :icon="STATUS_ICON_MAP[status.type]" size="sm" :color="STATUS_ICON_COLOR_MAP[status.type]" />
+      </button>
+      <Icon
+        v-else-if="showStatusIcon"
+        :icon="STATUS_ICON_MAP[status!.type]"
+        size="sm"
+        :color="STATUS_ICON_COLOR_MAP[status!.type]" />
+      <Icon
+        v-else-if="!isEffectivelyReadOnly"
+        icon="chevronDown"
+        size="sm"
+        color="secondary"
+        :class="[
+          'astryx-multi-selector__trigger-icon',
+          {'astryx-multi-selector__trigger-icon--open': isOpen},
+        ]"
+        v-bind="themeProps('multi-selector-indicator-icon', {
+          state: isOpen ? 'expanded' : 'collapsed',
+        })" />
+    </div>
+    <template v-else>
+      <CustomTrigger />
+      <template v-if="htmlName != null && !isDisabled">
+        <input v-for="entry in value" :key="entry" type="hidden" :name="htmlName" :value="entry" />
+      </template>
+    </template>
+
+    <SelectorBottomSheet
+      v-if="isSheetPresented"
+      :open="isOpen"
+      :label="label"
+      :final-focus-ref="sheetFinalFocus"
+      :initial-focus-ref="sheetInitialFocus"
+      @open-change="handleLayerOpenChange"
+      @settled="releaseSheet">
+      <Panel />
+    </SelectorBottomSheet>
+    <Layer
+      v-else-if="!usesSheet && !isEffectivelyReadOnly"
+      :open="isOpen"
+      :id="popupId"
+      :anchor="anchorEl"
+      :placement="placement ?? 'below'"
+      alignment="start"
+      :offset="'var(--spacing-1)'"
+      :light-dismiss="true"
+      :dismiss-on-escape="true"
+      :trap-focus="false"
+      :autofocus="false"
+      :return-focus="false"
+      v-bind="themeProps('multi-selector-popup')"
+      class="astryx-multi-selector__popup"
+      @update:open="handleLayerOpenChange">
+      <Panel />
+    </Layer>
+    <Tooltip
+      v-if="!renderTrigger && showsStatusTooltip"
+      :id="statusTipId"
+      :anchor="statusButtonEl"
+      :content="status?.message" />
+    <Tooltip
+      v-if="!renderTrigger && showsDisabledTooltip"
+      :id="disabledTipId"
+      :anchor="triggerEl"
+      :content="disabledMessage"
+      focus-trigger="always" />
+  </component>
+</template>
+
+<script setup lang="ts">
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// 移植自 @astryxdesign/core@0.7.17 src/MultiSelector/MultiSelector.tsx（2897 行）
+//           + hooks.ts（395 行）+ types.ts
+
+/**
+ * @file MultiSelector.vue
+ * @input props: label / options / value / onChange→change / triggerDisplay /
+ *   formatValue / maxBadges / hasSelectAll / hasSelect / status / variant /
+ *   size / isDisabled / isReadOnly / isLoading / hasClear / htmlName /
+ *   renderTrigger（函数 prop）/ 等
+ * @output 多选选择器：Field 盒 + 控件盒（combobox）+ 多选 listbox
+ *   （checkbox 行 / 全选行 / 分组 / 分隔线 / 搜索 / 空态）。
+ * @position MultiSelector 家族入口。
+ *
+ * 行为逐条对齐官方（核心子集）：
+ * - trigger 关闭态按 `triggerDisplay` 渲染 summary：count（"N selected"）/
+ *   labels（"A, B, +N"）/ badges（Badge + "+N"）；
+ * - 点击/Enter 切换选项并保持面板打开（多选语义）；Escape/Tab/外部点击关闭；
+ * - `hasSelectAll` 提供全选/全不选行；`hasClear` 清除全部；
+ * - aria：trigger combobox + listbox/option + aria-activedescendant；
+ *   `hasSearch` 把 combobox 语义移到面板搜索框。
+ *
+ * popover 的选中项覆盖测量仍待对齐（见 docs/parity/MultiSelector.md）。
+ */
+
+import {useSize} from '../SizeContext';
+import {
+  computed,
+  createTextVNode,
+  defineComponent,
+  Fragment,
+  h,
+  inject,
+  isVNode,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  toValue,
+  useId,
+  useAttrs,
+  watch,
+  type Component,
+  type FunctionalComponent,
+  type VNode,
+  type VNodeChild,
+} from 'vue';
+import {isImeKeyEvent, themeProps, toStyle} from '../../utils';
+import {withholdCallerHandlers} from '../../utils/disabledInteraction';
+import {getInputARIA, joinAriaIDs} from '../../utils/inputAria';
+import {activeElementFor, isHTMLElement, useAnnounce, useDevWarning, usePressFeedback} from '../../composables';
+import {isDocument, isShadowRoot} from '../../composables/nodeType';
+import {useAnnounceAt} from '../../composables/useAnnounce';
+import {useAnnounceRenderedText} from '../../composables/useAnnounceRenderedText';
+import {useImperativeHandle} from '../../composables/useMergedRefs';
+import {returnFocusForLastInput} from '../../utils/focusReturn';
+import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
+import english from '../../i18n/generated-english/MultiSelector/MultiSelector.generated';
+import {Badge} from '../Badge';
+import {CheckboxInput} from '../CheckboxInput';
+import {Tooltip} from '../Tooltip';
+import {Divider} from '../Divider';
+import {Field, InputClearButton, inputWrapperClasses, PanelSearchInput, useFieldInputStyling, useResolvedOptionality} from '../Field';
+import {
+  Icon,
+  renderIconSlot,
+  type IconColor,
+  type IconName,
+} from '../Icon';
+import {useClearButtonLayerInvoker} from '../../composables/useClearButtonLayerInvoker';
+import {Layer, resolveAnchor, useLayerId} from '../Layer';
+import {groupStyles, InputGroupInternalContext, inputGroupItemProps, useInputGroupContext} from '../InputGroup';
+import SelectorBottomSheet from '../Selector/SelectorBottomSheet.vue';
+import {usePresentationHold} from '../Popover/usePresentationHold';
+import {Spinner} from '../Spinner';
+import {VisuallyHidden} from '../VisuallyHidden';
+import {getSelectableOptionEntries, isDivider, isOptionData, isSection} from '../Selector';
+import {useMultiCombobox} from './hooks';
+import type {
+  MultiSelectorHandle,
+  MultiSelectorOptionData,
+  MultiSelectorOptionType,
+  MultiSelectorProps,
+  MultiSelectorStatusType,
+} from './MultiSelector.types';
+
+registerEnglishFallback(english);
+
+defineOptions({name: 'AstryxMultiSelector', inheritAttrs: false});
+
+const props = withDefaults(defineProps<MultiSelectorProps>(), {
+  isLabelHidden: false,
+  isOptional: false,
+  isRequired: false,
+  isDisabled: false,
+  isReadOnly: false,
+  isLoading: false,
+  hasClear: false,
+  hasSelectAll: false,
+  hasCreate: false,
+  hasSearch: false,
+  triggerDisplay: 'count',
+  maxBadges: 3,
+  indicatorPosition: 'start',
+  variant: 'input',
+  statusVariant: 'attached',
+  presentation: 'popover',
+  isDefaultOpen: false,
+  value: () => [],
+  options: () => [],
+});
+
+const size = useSize(() => props.size, 'md');
+const inputGroup = useInputGroupContext();
+const inputGroupState = inject(InputGroupInternalContext, null);
+const isDisabled = computed(() => props.isDisabled || toValue(inputGroupState)?.isDisabled === true);
+
+const emit = defineEmits<{
+  (e: 'change', value: string[], change?: {type: 'create'; query: string}): void;
+  (e: 'update:value', value: string[]): void;
+  (e: 'openChange', isOpen: boolean): void;
+}>();
+
+const t = useComponentTranslator();
+
+const attrs = useAttrs() as Record<string, unknown>;
+const pressable = usePressFeedback();
+const announce = useAnnounce();
+const announceSearch = useAnnounceAt(() => listboxEl.value ?? triggerEl.value, {hasReplace: true});
+
+// ---- ids（React 同形；悬空 aria-controls 需逐字符一致） ---------------------
+const base = useId();
+const root = /^v-(\d+)$/.exec(base)?.[1] ?? base.replace(/^v-/, '');
+const make = (suffix: string) => `_R_${root}${suffix}_`;
+const callerId = attrs.id as string | undefined;
+const ids = {
+  triggerId: callerId ?? make(''),
+  listboxId: make('H1'),
+  descriptionId: make('H2'),
+  statusMessageId: make('H3'),
+  fieldLabelId: make('H4'),
+  requiredDescriptionId: make('H5'),
+  inputLabelId: make('H6'),
+  readOnlyDescriptionId: make('H7'),
+  searchId: make('H8'),
+};
+
+// ---- 状态 ------------------------------------------------------------------
+const isOpen = ref(false);
+const {usesSheet, isSheetPresented, releaseSheet} = usePresentationHold(
+  () => props.presentation,
+  isOpen,
+);
+const searchQuery = ref('');
+const optimisticValue = shallowRef<string[] | null>(null);
+const currentValue = computed(() => optimisticValue.value ?? props.value);
+const isBusy = computed(() => props.isLoading || optimisticValue.value !== null);
+let changeVersion = 0;
+const isEffectivelyReadOnly = computed(
+  () => props.isReadOnly && !isDisabled.value,
+);
+
+const resolvedOptionality = useResolvedOptionality({
+  isRequired: () => props.isRequired,
+  isOptional: () => props.isOptional,
+});
+const isEffectivelyRequired = computed(() => resolvedOptionality.value.isRequired);
+const showsRequiredMarker = computed(
+  () => resolvedOptionality.value.showsRequiredMarker,
+);
+const isSearchTrigger = computed(() => props.hasSearch && !isEffectivelyReadOnly.value);
+const triggerAriaRequired = computed(() => isEffectivelyRequired.value && !isSearchTrigger.value ? 'true' : undefined);
+
+const effectiveStatusVariant = computed(() =>
+  props.variant !== 'input' && props.statusVariant === 'attached'
+    ? 'detached'
+    : props.statusVariant,
+);
+
+// ---- 选项 / 选中态 ---------------------------------------------------------
+const entries = computed(() =>
+  getSelectableOptionEntries(props.options as MultiSelectorOptionType[]),
+);
+const selectableItems = computed(() => entries.value.map(entry => entry.item));
+const hasActions = computed(() => selectableItems.value.some(item => item.action != null && item.action !== false));
+const isGrid = ref(hasActions.value);
+watch(hasActions, hasAction => { if (hasAction) isGrid.value = true; }, {flush: 'sync'});
+const selectedSet = computed(() => new Set(currentValue.value));
+const selectedItems = computed(() =>
+  currentValue.value.map(value => ({
+    value,
+    label: selectableItems.value.find(item => item.value === value)?.label ?? value,
+  })),
+);
+const displayedBadges = computed(() =>
+  selectedItems.value.slice(0, props.maxBadges),
+);
+const overflowBadgeCount = computed(() =>
+  Math.max(0, selectedItems.value.length - props.maxBadges),
+);
+
+const summaryText = computed(() => {
+  if (selectedItems.value.length === 0) return props.placeholder ?? t('@astryx.multiSelector.selectPlaceholder');
+  const formatted = props.formatValue?.(selectedItems.value);
+  if (formatted != null) return formatted;
+  if (props.triggerDisplay === 'labels') {
+    const labels = selectedItems.value.map(item => item.label ?? item.value);
+    const displayed = labels.slice(0, 3);
+    const remaining = labels.length - displayed.length;
+    return remaining > 0
+      ? `${displayed.join(', ')}, +${remaining}`
+      : displayed.join(', ');
+  }
+  return t('@astryx.multiSelector.selectedCount', {count: selectedItems.value.length});
+});
+
+const filteredItems = computed(() => {
+  const query = searchQuery.value.toLowerCase();
+  if (!query) return selectableItems.value;
+  return selectableItems.value.filter(item =>
+    (item.label ?? item.value).toLowerCase().includes(query),
+  );
+});
+
+const createQuery = computed(() => {
+  if (!props.hasCreate || !props.hasSearch || props.isLoading) return null;
+  const query = searchQuery.value.trim();
+  if (!query) return null;
+  const lower = query.toLocaleLowerCase();
+  return selectableItems.value.some(item => (item.label ?? item.value).toLocaleLowerCase() === lower)
+    ? null
+    : query;
+});
+const createItem = computed<MultiSelectorOptionData | null>(() =>
+  createQuery.value === null ? null : {
+    value: createQuery.value,
+    label: t('@astryx.multiSelector.createOption', {query: createQuery.value}),
+  },
+);
+const selectAllItem = computed<MultiSelectorOptionData | null>(() =>
+  props.hasSelectAll && filteredItems.value.length ? {
+    value: '',
+    label: props.selectAllLabel ?? t('@astryx.multiSelector.selectAll'),
+  } : null,
+);
+const leadingItems = computed(() => [createItem.value, selectAllItem.value].filter(
+  (item): item is MultiSelectorOptionData => item != null,
+));
+const rows = computed(buildRows);
+const navigableItems = computed(() => [
+  ...leadingItems.value,
+  ...rows.value.flatMap(row => row.kind === 'option' ? [row.item] :
+    row.kind === 'section' ? row.rows.map(entry => entry.item) : []),
+]);
+const emptyStateEl = shallowRef<HTMLElement | null>(null);
+useAnnounceRenderedText(
+  emptyStateEl,
+  () => isOpen.value && !props.isLoading && filteredItems.value.length === 0 && createItem.value == null,
+  searchQuery,
+  {announce: announceSearch, observeChanges: true},
+);
+
+const allEnabledSelected = computed(() => {
+  const enabled = selectableItems.value.filter(item => !item.disabled);
+  return enabled.length > 0 && enabled.every(item => selectedSet.value.has(item.value));
+});
+const someEnabledSelected = computed(() =>
+  selectableItems.value.some(
+    item => !item.disabled && selectedSet.value.has(item.value),
+  ),
+);
+
+// ---- 图标 / 内容 -----------------------------------------------------------
+const STATUS_ICON_MAP: Record<MultiSelectorStatusType, IconName> = {
+  warning: 'warning',
+  error: 'error',
+  success: 'success',
+};
+
+/** 官方 STATUS_ICON_COLOR_MAP（状态色与 icon name 同形）。 */
+const STATUS_ICON_COLOR_MAP: Record<MultiSelectorStatusType, IconColor> = {
+  warning: 'warning',
+  error: 'error',
+  success: 'success',
+};
+
+function toVNodeContent(value: unknown): VNode | null {
+  if (value == null || typeof value === 'boolean') return null;
+  if (isVNode(value)) return value as VNode;
+  if (Array.isArray(value)) return h(Fragment, null, value as VNodeChild[]);
+  if (typeof value === 'string' || typeof value === 'number') {
+    return createTextVNode(String(value));
+  }
+  if (typeof value === 'function' || typeof value === 'object') {
+    return h(value as Component);
+  }
+  return null;
+}
+
+const Rendered: FunctionalComponent<{content: unknown}> = componentProps =>
+  toVNodeContent(componentProps.content);
+Rendered.props = ['content'];
+
+const startIconNode = computed<VNode | null>(() =>
+  props.startIcon == null || typeof props.startIcon === 'boolean'
+    ? null
+    : (renderIconSlot(props.startIcon as never, {
+        size: 'sm',
+        color: 'secondary',
+      }) as VNode),
+);
+
+// ---- Field 盒 / 控件盒 ------------------------------------------------------
+const {container} = useFieldInputStyling('MultiSelector', attrs, props);
+const controlBoxStyle = computed(() => toStyle(props.controlXstyle, props.controlStyle));
+const isGroupedControl = computed(() => inputGroup.value != null && props.variant !== 'ghost');
+useDevWarning(
+  'MultiSelector',
+  '`container*` and `control*` styling props have no effect with `renderTrigger`. Style the control you render instead.',
+  () => props.renderTrigger != null && (
+    props.containerXstyle != null || props.containerClassName != null || props.containerStyle != null ||
+    props.controlXstyle != null || props.controlClassName != null || props.controlStyle != null
+  ),
+);
+
+const fieldStatus = computed(() =>
+  props.status == null
+    ? undefined
+    : {
+        type: props.status.type,
+        message: props.status.message,
+        messageID: props.status.message ? ids.statusMessageId : undefined,
+      },
+);
+
+const statusTipId = useLayerId();
+const disabledTipId = useLayerId();
+const popupId = ids.listboxId + '-popup';
+const clearButtonInvoker = useClearButtonLayerInvoker(popupId, () => isOpen.value && !usesSheet.value);
+const statusButtonEl = shallowRef<HTMLButtonElement | null>(null);
+const showsStatusTooltip = computed(() => effectiveStatusVariant.value === 'tooltip' && Boolean(props.status?.message));
+const showsDisabledTooltip = computed(() => isDisabled.value && Boolean(props.disabledMessage));
+
+const showStatusIcon = computed(
+  () => props.status != null && effectiveStatusVariant.value !== 'detached',
+);
+const showClear = computed(
+  () =>
+    props.hasClear &&
+    currentValue.value.length > 0 &&
+    !isDisabled.value &&
+    !isEffectivelyReadOnly.value,
+);
+
+const triggerRole = computed(() =>
+  isEffectivelyReadOnly.value || !props.hasSearch ? 'combobox' : undefined,
+);
+const triggerAriaHaspopup = computed(() =>
+  isEffectivelyReadOnly.value ? undefined : usesSheet.value ? 'dialog' : isGrid.value ? 'grid' : 'listbox',
+);
+
+const triggerActiveDescendant = computed(() =>
+  !isEffectivelyReadOnly.value &&
+  !props.hasSearch &&
+  !usesSheet.value
+    ? activeDescendantId.value
+    : undefined,
+);
+
+const callerAriaLabel = attrs['aria-label'] as string | undefined;
+const callerAriaLabelledBy = attrs['aria-labelledby'] as string | undefined;
+const callerAriaDescribedBy = attrs['aria-describedby'] as string | undefined;
+
+// 官方 MultiSelector 与 Selector 不同：**没有** isValueInTriggerName
+// （搜索态的 trigger 不把值并入可访问名），labelID 只在调用方传
+// aria-labelledby 时给 Field。
+const fieldLabelId = computed(() =>
+  callerAriaLabelledBy != null ? ids.fieldLabelId : undefined,
+);
+
+const hasRequiredDescription = computed(
+  () =>
+    isSearchTrigger.value &&
+    isEffectivelyRequired.value &&
+    (!showsRequiredMarker.value || inputGroup.value != null || (callerAriaLabel != null && callerAriaLabelledBy == null)),
+);
+
+const statusDescription = computed(() => {
+  if (showsStatusTooltip.value) return statusTipId;
+  return !inputGroup.value && props.status?.message ? ids.statusMessageId : undefined;
+});
+const fieldAria = computed(() => getInputARIA(ids.inputLabelId, [
+  props.description ? ids.descriptionId : null,
+  statusDescription.value,
+  showsDisabledTooltip.value ? disabledTipId : null,
+  isEffectivelyReadOnly.value ? ids.readOnlyDescriptionId : null,
+], inputGroup.value));
+const triggerLabelledBy = computed(() => callerAriaLabelledBy == null
+  ? fieldAria.value.ariaLabelledBy
+  : joinAriaIDs(fieldAria.value.ariaLabelledBy ?? ids.fieldLabelId, callerAriaLabelledBy));
+const describedBy = computed(() => joinAriaIDs(
+  callerAriaDescribedBy,
+  fieldAria.value.ariaDescribedBy,
+  hasRequiredDescription.value ? ids.requiredDescriptionId : null,
+));
+
+// ---- 打开 / 关闭 -----------------------------------------------------------
+const anchorEl = shallowRef<HTMLElement | null>(null);
+const triggerEl = shallowRef<HTMLElement | null>(null);
+const searchEl = shallowRef<HTMLInputElement | null>(null);
+const listboxEl = shallowRef<HTMLDivElement | null>(null);
+const sheetFinalFocus = {get current() { return triggerEl.value; }};
+const sheetInitialFocus = {get current() { return props.hasSearch ? searchEl.value : listboxEl.value; }};
+const combobox = useMultiCombobox({
+  selectableItems: navigableItems,
+  isOpen,
+  hasSearch: () => props.hasSearch,
+  isDisabled: () => isDisabled.value || isEffectivelyReadOnly.value,
+  isGrid,
+  hasValue: () => currentValue.value.length > 0,
+  onOpen: showSurface,
+  onClose: hideSurface,
+  get onClear() { return props.hasClear ? handleClear : undefined; },
+  onToggle: (_value, index) => {
+    const item = navigableItems.value[index];
+    if (item) toggleValue(item);
+  },
+  listboxId: ids.listboxId,
+  listboxRef: listboxEl,
+  rowHasAction: index => navigableItems.value[index]?.action != null,
+  onActivateAction: index => {
+    const listbox = listboxEl.value;
+    const root = listbox?.getRootNode();
+    const cell = isDocument(root) || isShadowRoot(root) ? root.getElementById(combobox.getActionCellId(index)) : null;
+    if (cell && listbox?.contains(cell)) {
+      cell.querySelector<HTMLElement>('button, a, input, [role="button"], [tabindex]')?.click();
+    }
+  },
+});
+const {activeDescendantId, highlightedIndex, highlightedCell, keyboardHighlight, getItemId: itemId} = combobox;
+
+function setAnchorEl(instance: unknown): void {
+  anchorEl.value = (instance as HTMLElement | null) ?? null;
+}
+function setTriggerEl(instance: unknown): void {
+  triggerEl.value = resolveAnchor(instance);
+}
+function setExternalTrigger(instance: unknown): void {
+  const element = resolveAnchor(instance);
+  triggerEl.value = element;
+  anchorEl.value = element;
+  if (element && !element.matches('button, [tabindex], a[href], input, select, textarea, [contenteditable]')) {
+    element.tabIndex = -1;
+  }
+}
+
+const AnchorOnly = defineComponent({
+  name: 'AstryxMultiSelectorAnchorOnly',
+  inheritAttrs: false,
+  setup(_props, {slots}) {
+    return () => slots.default?.();
+  },
+});
+
+function CustomTrigger() {
+  const callerClick = props.onClick;
+  const callerKeyDown = props.onKeyDown ?? (attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined);
+  const readOnly = isEffectivelyReadOnly.value;
+  return props.renderTrigger?.({
+    ...buttonAttrs.value,
+    ref: setExternalTrigger,
+    id: ids.triggerId,
+    onClick: readOnly
+      ? callerClick && ((event) => { if (event) callerClick(event as MouseEvent); })
+      : handleTriggerClick,
+    onKeyDown: readOnly ? callerKeyDown : handleTriggerKeyDown,
+    onFocus: event => props.onFocus?.(event),
+    'aria-describedby': callerAriaDescribedBy,
+    ...(callerAriaLabelledBy != null ? {'aria-labelledby': callerAriaLabelledBy} : {}),
+    'aria-haspopup': triggerAriaHaspopup.value,
+    'aria-expanded': !readOnly && isOpen.value,
+    'aria-controls': isEffectivelyReadOnly.value ? undefined : ids.listboxId,
+    'aria-busy': isBusy.value || undefined,
+    'aria-disabled': isDisabled.value || attrs['aria-disabled'] as boolean | string | undefined,
+    'aria-readonly': isEffectivelyReadOnly.value || undefined,
+  });
+}
+
+function showSurface(): boolean {
+  if (isDisabled.value || isEffectivelyReadOnly.value) return false;
+  if (!isOpen.value) {
+    isOpen.value = true;
+    emit('openChange', true);
+    if (!usesSheet.value) {
+      if (props.hasSearch && searchQuery.value === '') {
+        void nextTick(() => searchEl.value?.focus());
+      } else if (props.renderTrigger) {
+        void nextTick(() => listboxEl.value?.focus({preventScroll: true}));
+      }
+    }
+  }
+  return true;
+}
+
+function hideSurface(): void {
+  if (!isOpen.value) return;
+  isOpen.value = false;
+  searchQuery.value = '';
+  combobox.setHighlightedIndex(-1);
+  emit('openChange', false);
+  if (usesSheet.value) return;
+  const trigger = triggerEl.value;
+  if (!trigger?.isConnected) return;
+  const active = activeElementFor(trigger);
+  const popup = listboxEl.value?.closest('[data-astryx-layer-root]') ?? null;
+  const focusLandedElsewhere = isHTMLElement(active) &&
+    active !== trigger.ownerDocument.body && active !== trigger &&
+    !popup?.contains(active) &&
+    (active.tabIndex >= 0 || popup == null || !active.contains(popup));
+  if (props.renderTrigger || !focusLandedElsewhere) returnFocusForLastInput(trigger);
+}
+
+function handleLayerOpenChange(open: boolean): void {
+  if (open) showSurface();
+  else hideSurface();
+}
+
+watch(isEffectivelyReadOnly, readOnly => {
+  if (readOnly && isOpen.value) hideSurface();
+});
+
+onMounted(() => {
+  if (props.isDefaultOpen && !isDisabled.value && !isEffectivelyReadOnly.value) {
+    showSurface();
+  }
+});
+
+onBeforeUnmount(() => {
+  announce('');
+});
+
+// ---- 选择 ------------------------------------------------------------------
+function commitValue(next: string[], change?: {type: 'create'; query: string}): void {
+  emit('update:value', next);
+  if (change) emit('change', next, change);
+  else emit('change', next);
+  const action = props.changeAction;
+  if (!action) return;
+  const version = ++changeVersion;
+  optimisticValue.value = next;
+  void Promise.resolve().then(() => action(next)).then(settle, settle);
+  function settle(): void {
+    if (version === changeVersion) optimisticValue.value = null;
+  }
+}
+
+function toggleValue(item: MultiSelectorOptionData): void {
+  if (isDisabled.value || isEffectivelyReadOnly.value || item.disabled) return;
+  if (item === selectAllItem.value) {
+    toggleSelectAll();
+    return;
+  }
+  if (item === createItem.value) {
+    const query = createQuery.value;
+    if (query === null) return;
+    commitValue(selectedSet.value.has(query) ? currentValue.value : [...currentValue.value, query], {
+      type: 'create',
+      query,
+    });
+    searchQuery.value = '';
+    combobox.setHighlightedIndex(-1);
+    announce(t('@astryx.multiSelector.optionCreated', {label: query}));
+    return;
+  }
+  const next = selectedSet.value.has(item.value)
+    ? currentValue.value.filter(entry => entry !== item.value)
+    : [...currentValue.value, item.value];
+  commitValue(next);
+  announce(t('@astryx.multiSelector.selectionCount', {count: next.length, total: selectableItems.value.length}));
+}
+
+function toggleSelectAll(): void {
+  if (isDisabled.value || isEffectivelyReadOnly.value) return;
+  const enabled = selectableItems.value.filter(item => !item.disabled);
+  const next = allEnabledSelected.value
+    ? currentValue.value.filter(entry => !enabled.some(item => item.value === entry))
+    : [...new Set([...currentValue.value, ...enabled.map(item => item.value)])];
+  commitValue(next);
+}
+
+function handleClear(event?: MouseEvent): void {
+  event?.stopPropagation();
+  if (isDisabled.value || isEffectivelyReadOnly.value) return;
+  commitValue([]);
+  announce(t('@astryx.multiSelector.selectionCleared'));
+  if (!event || event.detail === 0) triggerEl.value?.focus();
+}
+
+// ---- 事件 ------------------------------------------------------------------
+function handleTriggerClick(event?: {preventDefault?: () => void; stopPropagation?: () => void}): void {
+  if (isDisabled.value) {
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
+    return;
+  }
+  combobox.onTriggerClick();
+  if (event) props.onClick?.(event as MouseEvent);
+}
+
+function handleTriggerKeyDown(event: KeyboardEvent): void {
+  if (usesSheet.value && isOpen.value && event.key === 'Tab') return;
+  if (isDisabled.value) {
+    if (event.key === 'Enter' || event.key === ' ') event.preventDefault();
+    return;
+  }
+  combobox.onKeyDown(event);
+  if (!event.defaultPrevented) {
+    const caller = props.onKeyDown ?? (attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined);
+    caller?.(event);
+  }
+}
+
+function handleControlBoxClick(event: MouseEvent): void {
+  if (isDisabled.value) {
+    event.stopPropagation();
+    return;
+  }
+  if (triggerEl.value?.contains(event.target as Node)) return;
+  triggerEl.value?.click();
+}
+
+// ---- 搜索 ------------------------------------------------------------------
+function handleSearchChange(next: string): void {
+  if (searchQuery.value === next) return;
+  searchQuery.value = next;
+  combobox.setHighlightedIndex(-1);
+  if (searchQuery.value === '' || props.isLoading) {
+    announceSearch('');
+    return;
+  }
+  const count = filteredItems.value.length;
+  if (count > 0) announceSearch(t('@astryx.multiSelector.resultCount', {count}));
+  else if (createQuery.value != null) announceSearch(t('@astryx.multiSelector.createOption', {query: createQuery.value}));
+}
+
+function handleSearchKeyDown(event: KeyboardEvent): void {
+  if (isImeKeyEvent(event) || isDisabled.value || isEffectivelyReadOnly.value) return;
+  const {key} = event;
+  if (key === 'Tab') {
+    if (!usesSheet.value && (event.shiftKey || searchQuery.value === '')) combobox.onKeyDown(event);
+    return;
+  }
+  if (key === 'Enter' && highlightedIndex.value < 0 && createItem.value) {
+    event.preventDefault();
+    toggleValue(createItem.value);
+    return;
+  }
+  const gridArrow = isGrid.value && highlightedIndex.value >= 0 && (key === 'ArrowLeft' || key === 'ArrowRight');
+  if (!gridArrow && key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'PageUp' &&
+      key !== 'PageDown' && key !== 'Enter' && key !== 'Escape') return;
+  combobox.onKeyDown(event);
+  if (key === 'Escape' && !usesSheet.value) triggerEl.value?.focus();
+}
+
+function handleSearchContainerKeyDown(event: KeyboardEvent): void {
+  if (event.target === searchEl.value || usesSheet.value || isImeKeyEvent(event)) return;
+  if (event.key === 'Tab' && !event.shiftKey) combobox.onKeyDown(event);
+}
+
+// ---- 面板 ------------------------------------------------------------------
+type PanelOption = {kind: 'option'; item: MultiSelectorOptionData; index: number};
+interface PanelSection {
+  kind: 'section';
+  key: string;
+  title: string | undefined;
+  rows: PanelOption[];
+}
+type PanelRow = PanelOption | {kind: 'divider'; key: string} | PanelSection;
+
+function buildRows(): PanelRow[] {
+  const query = searchQuery.value.toLowerCase();
+  const isSearching = props.hasSearch && query !== '';
+  const rows: PanelRow[] = [];
+  let flatIndex = leadingItems.value.length;
+  const normalizedOf = new Map<string, MultiSelectorOptionData>();
+  for (const item of selectableItems.value) normalizedOf.set(item.value, item);
+  const matches = (item: MultiSelectorOptionData) =>
+    !isSearching || (item.label ?? item.value).toLowerCase().includes(query);
+  for (let i = 0; i < props.options.length; i++) {
+    const option = props.options[i] as MultiSelectorOptionType;
+    if (isDivider(option)) {
+      if (isSearching) continue;
+      rows.push({kind: 'divider', key: `divider-${i}`});
+    } else if (isSection(option)) {
+      const sectionRows: PanelOption[] = [];
+      for (const opt of option.options) {
+        const normalized = normalizedOf.get(opt.value) ?? {
+          ...opt,
+          label: opt.label ?? opt.value,
+        };
+        if (!matches(normalized)) continue;
+        sectionRows.push({kind: 'option', item: normalized, index: flatIndex});
+        flatIndex++;
+      }
+      if (sectionRows.length === 0) continue;
+      rows.push({
+        kind: 'section',
+        key: `section-${i}`,
+        title: option.title,
+        rows: sectionRows,
+      });
+    } else if (isOptionData(option)) {
+      const normalized =
+        typeof option === 'string'
+          ? (normalizedOf.get(option) ?? {value: option, label: option})
+          : (normalizedOf.get(option.value) ??
+            {...option, label: option.label ?? option.value});
+      if (!matches(normalized)) continue;
+      rows.push({kind: 'option', item: normalized, index: flatIndex});
+      flatIndex++;
+    }
+  }
+  return rows;
+}
+
+function renderCheckbox(item: MultiSelectorOptionData): VNode {
+  const isSelectAll = item === selectAllItem.value;
+  const checked = isSelectAll ? allEnabledSelected.value : selectedSet.value.has(item.value);
+  const value = isSelectAll && !checked && someEnabledSelected.value ? 'indeterminate' : checked;
+  return h('div', {
+    class: 'astryx-multi-selector__checkbox-wrap',
+    inert: true,
+  }, [h(CheckboxInput, {
+    label: '',
+    isLabelHidden: true,
+    value,
+    isDisabled: item.disabled,
+    size: size.value === 'lg' ? 'md' : size.value,
+  })]);
+}
+
+function renderOptionRow(row: PanelOption): VNode {
+  const {item, index} = row;
+  const isHighlighted = index === highlightedIndex.value;
+  const isSelectAll = item === selectAllItem.value;
+  const isCreate = item === createItem.value;
+  const isSelected = isSelectAll ? allEnabledSelected.value : !isCreate && selectedSet.value.has(item.value);
+  const themed = themeProps('multi-selector-option', {
+    size: size.value,
+    'select-all': isSelectAll ? 'select-all' : null,
+    highlighted: isHighlighted ? 'highlighted' : null,
+    selected: isSelected ? 'selected' : null,
+    disabled: item.disabled ? 'disabled' : null,
+  });
+  const mark = isCreate ? null : renderCheckbox(item);
+  const label = h('span', {class: 'astryx-multi-selector__option-label'}, [
+    h(Rendered, {
+      content: props.renderOption && !isSelectAll && !isCreate ? toVNodeContent(props.renderOption(item)) : item.label ?? item.value,
+    }),
+  ]);
+  return h('div', {
+    id: itemId(index),
+    role: isGrid.value ? 'row' : 'option',
+    'aria-labelledby': isGrid.value && !(isSelectAll && !isSelected && someEnabledSelected.value)
+      ? `${itemId(index)}-option`
+      : undefined,
+    'aria-selected': isSelected ? 'true' : 'false',
+    'aria-label': isSelectAll && !isSelected && someEnabledSelected.value
+      ? t('@astryx.multiSelector.selectAllPartiallySelected', {label: item.label ?? ''})
+      : undefined,
+    'aria-disabled': item.disabled ? 'true' : undefined,
+    onClick: isGrid.value ? undefined : () => toggleValue(item),
+    onMouseenter: isGrid.value ? undefined : () => combobox.onItemMouseEnter(item, index),
+    ...themed,
+    class: [
+      themed.class,
+      isSelectAll && 'astryx-multi-selector__select-all',
+      'astryx-multi-selector__option',
+      isHighlighted ? 'astryx-multi-selector__option--highlighted' : null,
+      item.disabled ? 'astryx-multi-selector__option--disabled' : null,
+    ],
+  }, isGrid.value ? [
+    h('div', {
+      id: `${itemId(index)}-option`,
+      role: 'gridcell',
+      class: 'astryx-multi-selector__option-cell',
+      onClick: () => toggleValue(item),
+      onMouseenter: () => combobox.onItemMouseEnter(item, index),
+    }, props.indicatorPosition === 'start' ? [mark, label] : [label, mark]),
+    h('div', {
+      id: combobox.getActionCellId(index),
+      role: 'gridcell',
+      'data-multi-selector-action-cell': '',
+      class: [
+        'astryx-multi-selector__action-cell',
+        isHighlighted && highlightedCell.value === 'action' && keyboardHighlight.value
+          && 'astryx-multi-selector__action-cell--active',
+      ],
+      onMouseenter: item.action != null ? () => combobox.onItemMouseEnter(item, index, 'action') : undefined,
+    }, [isSelectAll || isCreate ? null : toVNodeContent(item.action)]),
+  ] : props.indicatorPosition === 'start' ? [mark, label] : [label, mark]);
+}
+
+function renderRows(): VNode[] | VNode {
+  if (navigableItems.value.length === 0 && !props.isLoading) {
+    const themed = themeProps('multi-selector-empty-state');
+    return h('div', {
+      ref: (element: unknown) => { emptyStateEl.value = element as HTMLElement | null; },
+      role: 'presentation',
+      ...themed,
+      class: [themed.class, 'astryx-multi-selector__empty'],
+    }, [
+      toVNodeContent(
+        searchQuery.value !== ''
+          ? (props.emptySearchText ?? t('@astryx.multiSelector.emptySearchResults'))
+          : (props.emptyText ?? t('@astryx.multiSelector.empty')),
+      ),
+    ]);
+  }
+  const nodes = leadingItems.value.map((item, index) => renderOptionRow({kind: 'option', item, index}));
+  for (const row of rows.value) {
+    if (row.kind === 'divider') {
+      nodes.push(h(Divider, {class: 'astryx-multi-selector__divider', key: row.key}));
+    } else if (row.kind === 'section') {
+      const themed = themeProps('multi-selector-section-heading');
+      nodes.push(
+        h('div', {role: 'group', 'aria-label': row.title, key: row.key}, [
+          row.title
+            ? h('div', {
+                'aria-hidden': 'true',
+                ...themed,
+                class: [themed.class, 'astryx-multi-selector__section-heading'],
+              }, row.title)
+            : null,
+          ...row.rows.map(renderOptionRow),
+        ]),
+      );
+    } else {
+      nodes.push(renderOptionRow(row));
+    }
+  }
+  return nodes;
+}
+
+const Panel = defineComponent({
+  name: 'MultiSelectorPanel',
+  setup() {
+    return () => renderPanel();
+  },
+});
+
+function renderPanel(): VNode {
+  const listbox = h('div', {
+    id: ids.listboxId,
+    ref: (el: unknown) => { listboxEl.value = el as HTMLDivElement | null; },
+    role: isGrid.value ? 'grid' : 'listbox',
+    tabindex: (usesSheet.value || props.renderTrigger) && !props.hasSearch ? 0 : undefined,
+    onKeydown: (usesSheet.value || props.renderTrigger) && !props.hasSearch ? handleTriggerKeyDown : undefined,
+    'aria-label': props.label,
+    'aria-multiselectable': 'true',
+    'aria-activedescendant': activeDescendantId.value,
+    class: 'astryx-multi-selector__dropdown',
+    onMousedown: (event: MouseEvent) => {
+      if (!(event.target as Element | null)?.closest('[data-multi-selector-action-cell]')) {
+        event.preventDefault();
+      }
+    },
+  }, [renderRows()]);
+  if (!props.hasSearch) return listbox;
+  const label = t('@astryx.multiSelector.searchOptions');
+  const search = h(PanelSearchInput, {
+    ...themeProps('multi-selector-search'),
+    ref: (instance: unknown) => {
+      searchEl.value = (instance as {el: HTMLInputElement | null} | null)?.el ?? null;
+    },
+    id: ids.searchId,
+    label,
+    clearLabel: t('@astryx.textInput.clearLabel', {label}),
+    role: 'combobox',
+    'aria-autocomplete': 'list',
+    'aria-haspopup': isGrid.value ? 'grid' : undefined,
+    'aria-expanded': String(isOpen.value),
+    'aria-required': isEffectivelyRequired.value ? 'true' : undefined,
+    'aria-controls': ids.listboxId,
+    'aria-activedescendant': activeDescendantId.value,
+    placeholder: props.searchPlaceholder ?? t('@astryx.multiSelector.searchPlaceholder'),
+    value: searchQuery.value,
+    onValueChange: handleSearchChange,
+    onKeyDown: handleSearchKeyDown,
+    onContainerKeyDown: handleSearchContainerKeyDown,
+  });
+  return h('div', {class: 'astryx-multi-selector__search-panel'}, [search, h(Divider), listbox]);
+}
+
+// ---- 根元素 ----------------------------------------------------------------
+const buttonAttrs = computed(() => {
+  const {
+    class: _class,
+    style: _style,
+    id: _id,
+    onClick: _onClick,
+    onKeyDown: _onKeyDown,
+    onKeydown: _onKeydown,
+    'aria-describedby': _ad,
+    'aria-labelledby': _al,
+    ...rest
+  } = attrs;
+  return withholdCallerHandlers(rest, isDisabled.value);
+});
+
+const rootBindings = computed(() => ({
+  ...pressable,
+  ...(inputGroup.value ? inputGroupItemProps : {}),
+  ...themeProps('multi-selector', {
+    variant: props.variant,
+    size: size.value,
+    status: props.status?.type ?? null,
+    disabled: isDisabled.value ? 'disabled' : null,
+    readonly: isEffectivelyReadOnly.value ? 'readonly' : null,
+  }),
+}));
+
+const rootClasses = computed(() => [
+  ...inputWrapperClasses({
+    isDisabled: isDisabled.value,
+    status: props.variant === 'input' ? (props.status?.type ?? null) : null,
+    hasStatusHoverShadow: props.variant === 'input',
+  }),
+  'astryx-multi-selector',
+  currentValue.value.length === 0 ? 'astryx-multi-selector--placeholder' : null,
+  isEffectivelyReadOnly.value ? 'astryx-multi-selector--readonly' : null,
+  props.variant === 'secondary' ? 'astryx-multi-selector--secondary' : null,
+  props.variant === 'ghost' ? 'astryx-multi-selector--ghost' : null,
+  isGroupedControl.value ? groupStyles.inGroup : null,
+  props.controlClassName,
+]);
+
+const handle: MultiSelectorHandle = {
+  open: () => { showSurface(); },
+  close: hideSurface,
+  toggle: () => {
+    if (isOpen.value) hideSurface();
+    else showSurface();
+  },
+  isOpen: () => isOpen.value,
+};
+useImperativeHandle(() => props.handleRef, handle);
+defineExpose({el: triggerEl, ...handle});
+</script>
+
+<style>
+@layer astryx-base {
+  .astryx-multi-selector__option-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    align-self: stretch;
+  }
+
+  .astryx-multi-selector__action-cell {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-element);
+  }
+
+  .astryx-multi-selector__action-cell--active {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* 官方 MultiSelector.tsx styles / sizeStyles / itemSizeStyles /
+     selectAllSizeStyles 逐条翻译（43 个 style key）。 */
+
+  .astryx-multi-selector__status-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: var(--radius-element);
+  }
+
+  .astryx-multi-selector__status-button:is(:disabled,[aria-disabled="true"]) {
+    cursor: default;
+  }
+
+  /* ---- triggerContainer -------------------------------------------------- */
+  .astryx-multi-selector {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+    width: 100%;
+    padding-block: var(--spacing-2);
+    padding-inline: var(--spacing-3);
+    font-family: var(--font-family-body);
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-leading);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  .astryx-multi-selector[data-disabled='disabled'] {
+    cursor: default;
+  }
+
+  /* ---- trigger ----------------------------------------------------------- */
+  .astryx-multi-selector__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+    border-radius: var(--radius-element);
+  }
+  .astryx-multi-selector__trigger:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+  .astryx-multi-selector--placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  /* ---- triggerContent / triggerText / badges ---------------------------- */
+  .astryx-multi-selector__content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .astryx-multi-selector__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .astryx-multi-selector__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-1);
+    align-items: center;
+  }
+  .astryx-multi-selector__overflow {
+    flex-shrink: 0;
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-leading);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* ---- triggerIcon / rotation / open ------------------------------------ */
+  .astryx-multi-selector__trigger-icon {
+    flex-shrink: 0;
+  }
+  .astryx-multi-selector__trigger-icon {
+    transition-property: transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+    transform-origin: center;
+  }
+  .astryx-multi-selector__trigger-icon--open {
+    transform: rotate(180deg);
+  }
+
+  /* ---- triggerGhost / triggerSecondary / 状态变体 ----------------------- */
+  .astryx-multi-selector--ghost {
+    width: auto;
+    border-width: 0;
+    background-color: transparent;
+    box-shadow: none;
+    font-weight: var(--font-weight-medium);
+    transition-property: background-image, background-color, color, opacity, transform;
+    transition-property: background-image, background-color, color, opacity;
+    transform: scale(1);
+  }
+  .astryx-multi-selector--ghost[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
+    transform: scale(0.98);
+  }
+  .astryx-multi-selector--secondary {
+    border-width: 0;
+    background-color: var(--color-neutral);
+    box-shadow: none;
+    font-weight: var(--font-weight-medium);
+    transition-property: background-image, background-color, color, opacity, transform;
+    transition-property: background-image, background-color, color, opacity;
+    transform: scale(1);
+  }
+  .astryx-multi-selector--secondary[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
+    transform: scale(0.98);
+  }
+  .astryx-multi-selector--ghost[data-disabled='disabled'] {
+    background-image: none;
+    transform: none;
+  }
+  .astryx-multi-selector--readonly {
+    cursor: default;
+  }
+  .astryx-multi-selector--ghost[data-readonly='readonly'] {
+    background-image: none;
+    transform: none;
+  }
+
+  /* ---- statusButton ------------------------------------------------------ */
+  .astryx-multi-selector__status-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: var(--radius-element);
+  }
+  .astryx-multi-selector__status-button:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  /* ---- 浮层 -------------------------------------------------------------- */
+  .astryx-multi-selector__popup {
+    min-width: min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
+    min-width: min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
+    min-width: anchor-size(width);
+  }
+  .astryx-multi-selector__search-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+  }
+  .astryx-multi-selector__dropdown {
+    box-sizing: border-box;
+    min-height: 0;
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+    overflow-y: auto;
+    padding: var(--spacing-1);
+  }
+  .astryx-multi-selector__listbox {
+    outline: none;
+  }
+  /* ---- selectAll / section / divider / empty ---------------------------- */
+  .astryx-multi-selector__select-all {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    cursor: pointer;
+  }
+  .astryx-multi-selector__select-all[data-disabled='disabled'] {
+    cursor: default;
+  }
+  .astryx-multi-selector__section-heading {
+    padding-block: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+    font-family: var(--font-family-body);
+    font-size: var(--text-supporting-size);
+    line-height: var(--text-supporting-leading);
+    color: var(--color-text-secondary);
+    user-select: none;
+  }
+  .astryx-multi-selector__divider {
+    margin-block: var(--spacing-1);
+  }
+  .astryx-multi-selector__empty {
+    padding: var(--spacing-3);
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-body);
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-leading);
+  }
+
+  /* ---- 选项行 ------------------------------------------------------------ */
+  .astryx-multi-selector__option {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    border-radius: var(--radius-element);
+    cursor: pointer;
+    font-family: var(--font-family-body);
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-leading);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    background-color: transparent;
+    border-width: 0;
+    border-style: none;
+    outline: none;
+  }
+  .astryx-multi-selector__option[data-size='sm'] {
+    padding: var(--spacing-1);
+  }
+  .astryx-multi-selector__option[data-size='md'] {
+    padding-block: var(--spacing-1-5);
+    padding-inline: var(--spacing-2);
+  }
+  .astryx-multi-selector__option[data-size='lg'] {
+    padding: var(--spacing-2);
+  }
+  .astryx-multi-selector__select-all[data-size='sm'] {
+    padding-inline: var(--spacing-1);
+    padding-block: var(--spacing-0-5);
+  }
+  .astryx-multi-selector__select-all:is([data-size='md'], [data-size='lg']) {
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-1);
+  }
+  .astryx-multi-selector__option:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+  .astryx-multi-selector__option--highlighted {
+    background-color: var(--color-overlay-hover);
+  }
+  .astryx-multi-selector__option--disabled {
+    opacity: 0.5;
+    color: var(--color-text-disabled);
+    cursor: default;
+  }
+  .astryx-multi-selector__checkbox-wrap {
+    pointer-events: none;
+    display: flex;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+  .astryx-multi-selector__checkbox {
+    pointer-events: none;
+    display: flex;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-inner);
+    border-width: var(--border-width);
+    border-style: solid;
+    border-color: var(--color-border-emphasized);
+    color: var(--color-on-accent);
+  }
+  .astryx-multi-selector__checkbox[data-state='checked'] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .astryx-multi-selector__option-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---- 网格行 / action cell（官方 AST-058，Vue 版暂未渲染 action） -------- */
+  .astryx-multi-selector__grid-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+  .astryx-multi-selector__option-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    align-self: stretch;
+  }
+  .astryx-multi-selector__action-cell {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-element);
+  }
+  .astryx-multi-selector__action-cell--active {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* ---- size token（高度） ------------------------------------------------ */
+  .astryx-multi-selector[data-size='sm'] {
+    height: var(--size-element-sm);
+  }
+  .astryx-multi-selector[data-size='md'] {
+    height: var(--size-element-md);
+  }
+  .astryx-multi-selector[data-size='lg'] {
+    height: var(--size-element-lg);
+  }
+
+  /* ---- itemSizeStyles / selectAllSizeStyles ------------------------------ */
+  .astryx-multi-selector[data-size='sm'] .astryx-multi-selector__option {
+    padding: var(--spacing-1);
+  }
+  .astryx-multi-selector[data-size='md'] .astryx-multi-selector__option {
+    padding-block: var(--spacing-1-5);
+    padding-inline: var(--spacing-2);
+  }
+  .astryx-multi-selector[data-size='lg'] .astryx-multi-selector__option {
+    padding: var(--spacing-2);
+  }
+  .astryx-multi-selector[data-size='sm'] .astryx-multi-selector__select-all {
+    padding-inline: var(--spacing-1);
+    padding-block: var(--spacing-0-5);
+  }
+  .astryx-multi-selector[data-size='md'] .astryx-multi-selector__select-all {
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-1);
+  }
+  .astryx-multi-selector[data-size='lg'] .astryx-multi-selector__select-all {
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-1);
+  }
+
+  /* ---- InputGroup 与触发器聚焦 ---- */
+  .astryx-multi-selector[data-variant='ghost']:focus-within,
+  .astryx-multi-selector--secondary:focus-within {
+    box-shadow: none;
+  }
+}
+</style>

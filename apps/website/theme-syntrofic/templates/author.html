@@ -1,7 +1,0 @@
-<!doctype html>
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(~{::title}, ~{::content})}">
-<title th:text="|${author.spec.displayName} · ${site.title}|"></title>
-<th:block th:fragment="content">
-  <section th:replace="~{modules/collection :: collection(${author.spec.displayName}, ${author.spec.bio}, null, ${posts}, false)}"></section>
-</th:block>
-</html>

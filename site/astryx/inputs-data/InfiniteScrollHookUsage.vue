@@ -1,3 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { useTableInfiniteScroll } from '../../../src'; const loading=ref(false); const count=ref(20); const loader=useTableInfiniteScroll(()=>({hasMore:true,isLoading:loading.value,onLoadMore:async()=>{loading.value=true;await Promise.resolve();count.value+=10;loading.value=false}})); const load=()=>loader.request(()=>count.value,true)</script>
-<template><section><p>{{count}} rows loaded</p><button type="button" :disabled="loader.busy" @click="load">Load more</button></section></template>

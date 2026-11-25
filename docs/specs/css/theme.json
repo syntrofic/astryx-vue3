@@ -1,0 +1,251 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "theme",
+  "sources": [
+    "src/theme/MediaDarkPage.tsx",
+    "src/theme/MediaTheme.tsx",
+    "src/theme/Theme.tsx",
+    "src/theme/contrast.ts",
+    "src/theme/dataTokens.stylex.ts",
+    "src/theme/declarationBoundary.ts",
+    "src/theme/defineTheme.ts",
+    "src/theme/derivedVarRegistry.ts",
+    "src/theme/domainTokens/dataTokens.ts",
+    "src/theme/domainTokens/domainTokenDefaults.ts",
+    "src/theme/domainTokens/index.ts",
+    "src/theme/dynamicType.ts",
+    "src/theme/expandColorScale.ts",
+    "src/theme/expandMotionScale.ts",
+    "src/theme/expandRadiusScale.ts",
+    "src/theme/expandTypeScale.ts",
+    "src/theme/generateThemeRules.ts",
+    "src/theme/hct.ts",
+    "src/theme/index.ts",
+    "src/theme/invertedSurfaceSide.ts",
+    "src/theme/localTokens.ts",
+    "src/theme/mergeComponents.ts",
+    "src/theme/motionKnobs.ts",
+    "src/theme/onMediaTokens.ts",
+    "src/theme/resolveThemeValues.ts",
+    "src/theme/statusColor.ts",
+    "src/theme/statusRoleDefaults.ts",
+    "src/theme/statusRoleDerivation.ts",
+    "src/theme/syntax/SyntaxTheme.tsx",
+    "src/theme/syntax/defineSyntaxTheme.ts",
+    "src/theme/syntax/index.ts",
+    "src/theme/syntax/presets.ts",
+    "src/theme/syntax/tokens.ts",
+    "src/theme/themeAdaptations.ts",
+    "src/theme/themeMotion.ts",
+    "src/theme/themeRegistry.ts",
+    "src/theme/tokenDefaults.ts",
+    "src/theme/tokenReferences.ts",
+    "src/theme/tokenValues.ts",
+    "src/theme/tokens.stylex.ts",
+    "src/theme/tokens.ts",
+    "src/theme/types.ts",
+    "src/theme/uikitTypography.ts",
+    "src/theme/useTheme.ts"
+  ],
+  "source": "src/theme/MediaDarkPage.tsx",
+  "importedStyleModules": [],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-text-primary",
+    "--font-family-body",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "MediaTheme#styles",
+      "file": "src/theme/MediaTheme.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "active": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/theme/MediaTheme.tsx",
+          "line": 48
+        },
+        "active": {
+          "file": "src/theme/MediaTheme.tsx",
+          "line": 51
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Theme#wrapperStyles",
+      "file": "src/theme/Theme.tsx",
+      "variable": "wrapperStyles",
+      "styles": {
+        "base": [
+          {
+            "prop": "display",
+            "value": "contents"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          }
+        ],
+        "light": [
+          {
+            "prop": "color-scheme",
+            "value": "light"
+          }
+        ],
+        "dark": [
+          {
+            "prop": "color-scheme",
+            "value": "dark"
+          }
+        ],
+        "system": [
+          {
+            "prop": "color-scheme",
+            "value": "light dark"
+          }
+        ],
+        "reducedMotion": [
+          {
+            "prop": "--_astryx-reduced-motion",
+            "value": "1"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/theme/Theme.tsx",
+          "line": 96
+        },
+        "light": {
+          "file": "src/theme/Theme.tsx",
+          "line": 105
+        },
+        "dark": {
+          "file": "src/theme/Theme.tsx",
+          "line": 108
+        },
+        "system": {
+          "file": "src/theme/Theme.tsx",
+          "line": 111
+        },
+        "reducedMotion": {
+          "file": "src/theme/Theme.tsx",
+          "line": 116
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/theme/MediaTheme.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "active": {
+      "file": "src/theme/MediaTheme.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "base": {
+      "file": "src/theme/Theme.tsx",
+      "group": "wrapperStyles",
+      "declarations": {
+        "display": "contents",
+        "color": "var(--color-text-primary)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)"
+      }
+    },
+    "light": {
+      "file": "src/theme/Theme.tsx",
+      "group": "wrapperStyles",
+      "declarations": {
+        "color-scheme": "light"
+      }
+    },
+    "dark": {
+      "file": "src/theme/Theme.tsx",
+      "group": "wrapperStyles",
+      "declarations": {
+        "color-scheme": "dark"
+      }
+    },
+    "system": {
+      "file": "src/theme/Theme.tsx",
+      "group": "wrapperStyles",
+      "declarations": {
+        "color-scheme": "light dark"
+      }
+    },
+    "reducedMotion": {
+      "file": "src/theme/Theme.tsx",
+      "group": "wrapperStyles",
+      "declarations": {
+        "--_astryx-reduced-motion": "1"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 7,
+    "expectedStyleKeys": 7,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 11,
+    "staticDeclarations": 11,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 4,
+    "coveragePercent": 100
+  }
+}

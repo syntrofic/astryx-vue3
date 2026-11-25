@@ -1,0 +1,71 @@
+{
+  "name": "LinkProvider",
+  "displayName": "Link Provider",
+  "group": "Utilities",
+  "category": "Utility",
+  "tier": 1,
+  "keywords": [
+    "link",
+    "provider",
+    "router",
+    "nextjs",
+    "client-side-routing"
+  ],
+  "description": "Wraps your app to replace the default <a> tag with a framework-specific link component (e.g. Next.js Link) for client-side routing across all Astryx components.",
+  "usage": {
+    "description": "Wraps your app to replace the default <a> tag with a framework-specific link component (e.g. Next.js Link) for client-side routing across all Astryx components."
+  },
+  "props": [
+    {
+      "name": "component",
+      "type": "LinkComponentType",
+      "required": true,
+      "default": null,
+      "description": "Link component to use for all link elements in the subtree (e.g. Next.js Link). It receives accepted `href` and `to` values under the shared navigation rule described on the Link `href` prop. Supported structured destinations, including their `protocol`, are checked without changing object identity. If either supplied destination is rejected, Astryx renders inert content without invoking this component; it does not pass undefined or fall back to the other destination."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "The subtree. Astryx links in it that render through `useLinkComponent`, such as Link and Button with `href`, use `component`, unless a link sets its own `as` or a nearer LinkProvider sets another component. A disabled Link does not use it."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Link",
+    "docDir": "Link",
+    "files": [
+      "Link.doc.mjs",
+      "Link.tsx",
+      "LinkContext.ts",
+      "LinkProvider.doc.mjs",
+      "LinkProvider.tsx",
+      "computeTargetAndRel.ts",
+      "index.ts",
+      "types.ts",
+      "useLinkComponent.doc.mjs",
+      "useLinkComponent.ts",
+      "useLinkify.doc.mjs",
+      "useLinkify.tsx"
+    ],
+    "loc": 1016,
+    "exports": [
+      "Link",
+      "LinkProps",
+      "LinkProvider",
+      "LinkProviderProps",
+      "useLinkComponent",
+      "LinkComponentType",
+      "useLinkify",
+      "LinkifyPattern",
+      "UseLinkifyOptions"
+    ]
+  },
+  "publicNames": [
+    "Link",
+    "LinkProvider"
+  ]
+}

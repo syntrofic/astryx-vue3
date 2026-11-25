@@ -1,0 +1,113 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// 移植自 @astryxdesign/core@0.7.17 src/hooks/focusableSelector.ts
+
+/**
+ * @file focusableSelector.ts
+ * @output FOCUSABLE_SELECTOR / isDisabledWithin / preferTabStops /
+ *   isVisiblyFocusable / getFocusableElements
+ * @position 焦点管理的规范选择器与可达性判定：useFocusTrap 与需要自行走 Tab
+ *   停靠点的菜单共用同一份实现，避免各组件重复声明选择器而行为漂移。
+ *
+ * 官方语义（逐条保留）：
+ * - 选择器覆盖浏览器原生 Tab 序：button/link/input/select/textarea/[tabindex]，
+ *   以及 contenteditable、带 controls 的媒体、iframe、打开 `<details>` 的
+ *   `<summary>` —— 朴素选择器会漏掉这些，让焦点逃出 trap。
+ * - `isDisabledWithin`：元素自身或到 container 为止的祖先带
+ *   `aria-disabled="true"`。
+ * - `isVisiblyFocusable`：排除 display:none / visibility:hidden / `[hidden]` /
+ *   `[inert]` 子树、关闭且不展示的 `<dialog>`、`aria-hidden="true"` 子树。
+ * - `preferTabStops`：带 `tabindex="0"` 的停靠点排在 `tabindex="-1"` 之前，
+ *   各自保持文档顺序（jsdom 的 querySelectorAll 可能按选择器分组，必须自己排序）。
+ *
+ * 语义差异：无行为差异；`Node.DOCUMENT_POSITION_FOLLOWING` 等常量仍从全局
+ * Node 读取（与官方一致），SSR 下这些函数不会被调用。
+ */
+
+import {isDialogShown, isDisplayedWhileClosed} from './nodeType';
+
+/**
+ * 常见可聚焦元素的规范 CSS 选择器。焦点管理优先 import 这里，不要再复制字符串。
+ */
+export const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled]), [contenteditable]:not([contenteditable="false"]), audio[controls], video[controls], iframe, details > summary:first-child';
+
+/**
+ * `element` 是否在 `container` 内被 aria-disabled 禁用：它自身或到 container
+ * 为止的祖先带 `aria-disabled="true"`。Popover 选初始焦点时会跳过这类元素；
+ * Tab 仍然能到达。
+ */
+export function isDisabledWithin(
+  element: Element,
+  container: Element,
+): boolean {
+  const disabled = element.closest('[aria-disabled="true"]');
+  return disabled != null && container.contains(disabled);
+}
+
+/**
+ * `elements` 中 Tab 停靠点在前，组内保持文档顺序。
+ * 在带 roving tab stop 的复合组件（grid、toolbar）里，持有 `tabindex="0"` 的
+ * 成员排在持有 `-1` 的成员之前。
+ */
+export function preferTabStops<T extends Element>(
+  elements: ReadonlyArray<T>,
+): T[] {
+  // 浏览器的 querySelectorAll 返回文档顺序；jsdom 可能按选择器分组。这里排序。
+  const inDocumentOrder = [...elements].sort((a, b) =>
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+  );
+  const isTabStop = (element: T): boolean =>
+    element.getAttribute('tabindex') !== '-1';
+  return [
+    ...inDocumentOrder.filter(isTabStop),
+    ...inDocumentOrder.filter(element => !isTabStop(element)),
+  ];
+}
+
+/**
+ * 元素当前是否可被感知/聚焦：排除 display:none / visibility:hidden、
+ * `[inert]`/`[hidden]` 子树、关闭且不展示的 `<dialog>`，以及
+ * `aria-hidden="true"` 子树（WCAG 4.1.2：可聚焦内容必须暴露给辅助技术）。
+ */
+export function isVisiblyFocusable(el: HTMLElement): boolean {
+  if (el.hasAttribute('inert') || el.closest('[inert]')) {
+    return false;
+  }
+  if (el.hidden || el.closest('[hidden]')) {
+    return false;
+  }
+  // 关闭且不展示的 <dialog> 什么都不渲染，里面也无法获得焦点。
+  for (
+    let dialog = el.closest('dialog');
+    dialog != null;
+    dialog = dialog.parentElement?.closest('dialog') ?? null
+  ) {
+    if (
+      !isDialogShown(dialog as HTMLDialogElement) &&
+      !isDisplayedWhileClosed(dialog as HTMLDialogElement)
+    ) {
+      return false;
+    }
+  }
+  // closest() 同时匹配元素自身与祖先。
+  if (el.closest('[aria-hidden="true"]')) {
+    return false;
+  }
+  if (typeof window !== 'undefined' && window.getComputedStyle) {
+    const style = window.getComputedStyle(el);
+    if (style.visibility === 'hidden' || style.display === 'none') {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * 取 container 内所有可聚焦元素（官方同名导出，供菜单等自行走 Tab 停靠点时
+ * 使用同一判定）。
+ */
+export function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter(isVisiblyFocusable);
+}

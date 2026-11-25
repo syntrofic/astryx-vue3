@@ -1,0 +1,121 @@
+{
+  "name": "RadioListItem",
+  "displayName": "Radio List Item",
+  "group": "Radio",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [],
+  "description": "Individual radio item with label, description, and content slots. Under a coarse pointer an enabled option’s target grows toward 44 px through an invisible hit area. It never shrinks below the row and stops at half the gap to a closer neighbour; the row keeps its size. That hit area is the row’s `::after`, so decorate a row with a child.",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Primary label for the radio item. Rich labels may contain links or buttons, which keep their own behavior without selecting the item. The label text names the radio; use aria-label only when that text is absent, or retain every visible label word in the override."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Plain-text accessible name for the radio, applied to the control rather than the row. It overrides the name derived from the label. Use it when a rich label has no visible text; otherwise retain every visible label word."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Value of this radio item."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary content displayed below the label. Links and buttons keep their own click behaviour — the row only delegates clicks from its non-interactive surface to the radio."
+    },
+    {
+      "name": "align",
+      "type": "'center' | 'start' | 'first-line'",
+      "required": false,
+      "default": "'center'",
+      "description": "Vertical alignment of the start and end content against the label, passed through to Item unchanged. `first-line` keeps a small mark (a radio) level with the first line of a wrapped label. See Item.align."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this individual radio item is disabled."
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content to render before the radio circle.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content to render after the label.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "chevronDown",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Badge",
+          "props": {
+            "label": "3"
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "RadioList",
+    "docDir": "RadioList",
+    "files": [
+      "RadioList.doc.mjs",
+      "RadioList.tsx",
+      "RadioListItem.doc.mjs",
+      "RadioListItem.tsx",
+      "RadioListReasonContext.ts",
+      "index.ts"
+    ],
+    "loc": 1003,
+    "exports": [
+      "RadioList",
+      "RadioListContext",
+      "RadioListProps",
+      "RadioListSize",
+      "RadioListContextValue",
+      "RadioListItem",
+      "RadioListItemProps"
+    ]
+  },
+  "publicNames": [
+    "RadioList",
+    "RadioListItem"
+  ],
+  "categoryInherited": true
+}

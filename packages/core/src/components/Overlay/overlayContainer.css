@@ -1,0 +1,7 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  .astryx-overlay__scope {
+    position: relative;
+    overflow: clip;
+  }
+}

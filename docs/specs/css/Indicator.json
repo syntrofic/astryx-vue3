@@ -1,0 +1,1322 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Indicator",
+  "sources": [
+    "src/Indicator/CheckIndicator.tsx",
+    "src/Indicator/CheckboxIndicator.tsx",
+    "src/Indicator/RadioIndicator.tsx",
+    "src/Indicator/index.ts",
+    "src/Indicator/indicator.markers.stylex.ts",
+    "src/Indicator/indicatorRegistry.ts",
+    "src/Indicator/themeIndicators.ts",
+    "src/Indicator/types.ts",
+    "src/Indicator/useIndicator.ts",
+    "src/Indicator/useThemeIndicator.ts"
+  ],
+  "source": "src/Indicator/CheckIndicator.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    }
+  ],
+  "tokens": [
+    "--border-width",
+    "--color-accent",
+    "--color-background-muted",
+    "--color-background-surface",
+    "--color-border",
+    "--color-border-emphasized",
+    "--color-icon-disabled",
+    "--color-on-accent",
+    "--color-tint-hover",
+    "--duration-fast",
+    "--ease-standard",
+    "--radius-full",
+    "--radius-inner"
+  ],
+  "markers": {
+    "indicatorScope": {
+      "name": "indicatorScope",
+      "module": "src/Indicator/indicator.markers.stylex.ts"
+    }
+  },
+  "scopes": [
+    {
+      "id": "CheckboxIndicator#styles",
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "variable": "styles",
+      "styles": {
+        "box": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-inner)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color, border-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "CheckboxIndicator.styles.unchecked": [
+          {
+            "prop": "color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "CheckboxIndicator.styles.checked": [
+          {
+            "prop": "color",
+            "value": "var(--color-on-accent)"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "CheckboxIndicator.styles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "CheckboxIndicator.styles.disabledUnchecked": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          }
+        ],
+        "checkmark": [
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-accent)"
+          }
+        ],
+        "checkmarkVisible": [
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ],
+        "indeterminateMark": [
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-on-accent)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "indeterminateMarkVisible": [
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ]
+      },
+      "selectors": {
+        "CheckboxIndicator.styles.unchecked": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+              },
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%)"
+              }
+            ]
+          }
+        ],
+        "CheckboxIndicator.styles.checked": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+              },
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+              }
+            ]
+          }
+        ],
+        "CheckboxIndicator.styles.disabled": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border)"
+              }
+            ]
+          }
+        ],
+        "CheckboxIndicator.styles.disabledUnchecked": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-background-muted)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "box": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "checkmark": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ],
+        "indeterminateMark": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "box": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 26
+        },
+        "CheckboxIndicator.styles.unchecked": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 43
+        },
+        "CheckboxIndicator.styles.checked": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 60
+        },
+        "CheckboxIndicator.styles.disabled": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 77
+        },
+        "CheckboxIndicator.styles.disabledUnchecked": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 86
+        },
+        "checkmark": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 94
+        },
+        "checkmarkVisible": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 106
+        },
+        "indeterminateMark": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 109
+        },
+        "indeterminateMarkVisible": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 121
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "CheckboxIndicator#boxSizeStyles",
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "variable": "boxSizeStyles",
+      "styles": {
+        "boxSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          }
+        ],
+        "boxSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "24px"
+          },
+          {
+            "prop": "height",
+            "value": "24px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "boxSizeStyles.sm": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 127
+        },
+        "boxSizeStyles.md": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 131
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "CheckboxIndicator#checkmarkSizeStyles",
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "variable": "checkmarkSizeStyles",
+      "styles": {
+        "checkmarkSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "calc((100% + 2 * var(--border-width)) * 12 / 20)"
+          },
+          {
+            "prop": "height",
+            "value": "calc((100% + 2 * var(--border-width)) * 12 / 20)"
+          }
+        ],
+        "checkmarkSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "calc((100% + 2 * var(--border-width)) * 14 / 24)"
+          },
+          {
+            "prop": "height",
+            "value": "calc((100% + 2 * var(--border-width)) * 14 / 24)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "checkmarkSizeStyles.sm": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 143
+        },
+        "checkmarkSizeStyles.md": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 147
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "CheckboxIndicator#indeterminateSizeStyles",
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "variable": "indeterminateSizeStyles",
+      "styles": {
+        "indeterminateSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "calc((100% + 2 * var(--border-width)) / 2)"
+          },
+          {
+            "prop": "height",
+            "value": "2px"
+          }
+        ],
+        "indeterminateSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "calc((100% + 2 * var(--border-width)) / 2)"
+          },
+          {
+            "prop": "height",
+            "value": "2px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "indeterminateSizeStyles.sm": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 154
+        },
+        "indeterminateSizeStyles.md": {
+          "file": "src/Indicator/CheckboxIndicator.tsx",
+          "line": 158
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "CheckIndicator#styles",
+      "file": "src/Indicator/CheckIndicator.tsx",
+      "variable": "styles",
+      "styles": {
+        "slot": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "1rem"
+          },
+          {
+            "prop": "height",
+            "value": "1rem"
+          }
+        ],
+        "enabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "CheckIndicator.styles.disabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-disabled)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "slot": {
+          "file": "src/Indicator/CheckIndicator.tsx",
+          "line": 51
+        },
+        "enabled": {
+          "file": "src/Indicator/CheckIndicator.tsx",
+          "line": 62
+        },
+        "CheckIndicator.styles.disabled": {
+          "file": "src/Indicator/CheckIndicator.tsx",
+          "line": 65
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "RadioIndicator#styles",
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "variable": "styles",
+      "styles": {
+        "circle": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color, border-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "RadioIndicator.styles.unchecked": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "RadioIndicator.styles.checked": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "RadioIndicator.styles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "RadioIndicator.styles.disabledUnchecked": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          }
+        ],
+        "dot": [
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-on-accent)"
+          }
+        ]
+      },
+      "selectors": {
+        "RadioIndicator.styles.unchecked": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+              },
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%)"
+              }
+            ]
+          }
+        ],
+        "RadioIndicator.styles.checked": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+              },
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+              }
+            ]
+          }
+        ],
+        "RadioIndicator.styles.disabled": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border)"
+              }
+            ]
+          }
+        ],
+        "RadioIndicator.styles.disabledUnchecked": [
+          {
+            "path": [
+              ":where-ancestor(:hover, indicatorScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-background-muted)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "circle": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "dot": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "circle": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 25
+        },
+        "RadioIndicator.styles.unchecked": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 43
+        },
+        "RadioIndicator.styles.checked": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 57
+        },
+        "RadioIndicator.styles.disabled": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 71
+        },
+        "RadioIndicator.styles.disabledUnchecked": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 80
+        },
+        "dot": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 88
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "RadioIndicator#circleSizeStyles",
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "variable": "circleSizeStyles",
+      "styles": {
+        "circleSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          }
+        ],
+        "circleSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "24px"
+          },
+          {
+            "prop": "height",
+            "value": "24px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "circleSizeStyles.sm": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 102
+        },
+        "circleSizeStyles.md": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 106
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "RadioIndicator#dotSizeStyles",
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "variable": "dotSizeStyles",
+      "styles": {
+        "dotSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "calc((100% + 2 * var(--border-width)) * 8 / 20)"
+          },
+          {
+            "prop": "height",
+            "value": "calc((100% + 2 * var(--border-width)) * 8 / 20)"
+          }
+        ],
+        "dotSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "calc((100% + 2 * var(--border-width)) * 10 / 24)"
+          },
+          {
+            "prop": "height",
+            "value": "calc((100% + 2 * var(--border-width)) * 10 / 24)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "dotSizeStyles.sm": [
+          {
+            "path": [
+              "@supports (width: round(1px, 1px))"
+            ],
+            "decls": [
+              {
+                "prop": "width",
+                "value": "round(calc((100% + 2 * var(--border-width)) * 8 / 20), 1px)"
+              },
+              {
+                "prop": "height",
+                "value": "round(calc((100% + 2 * var(--border-width)) * 8 / 20), 1px)"
+              }
+            ]
+          }
+        ],
+        "dotSizeStyles.md": [
+          {
+            "path": [
+              "@supports (width: round(1px, 1px))"
+            ],
+            "decls": [
+              {
+                "prop": "width",
+                "value": "round(calc((100% + 2 * var(--border-width)) * 10 / 24), 1px)"
+              },
+              {
+                "prop": "height",
+                "value": "round(calc((100% + 2 * var(--border-width)) * 10 / 24), 1px)"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "dotSizeStyles.sm": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 128
+        },
+        "dotSizeStyles.md": {
+          "file": "src/Indicator/RadioIndicator.tsx",
+          "line": 138
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "slot": {
+      "file": "src/Indicator/CheckIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "1rem",
+        "height": "1rem"
+      }
+    },
+    "enabled": {
+      "file": "src/Indicator/CheckIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-accent)"
+      }
+    },
+    "CheckIndicator.styles.disabled": {
+      "file": "src/Indicator/CheckIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-icon-disabled)"
+      }
+    },
+    "box": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-radius": "var(--radius-inner)",
+        "transition-property": "background-color, border-color",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "CheckboxIndicator.styles.unchecked": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-accent)",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+        ],
+        "background-color": [
+          "var(--color-background-surface)",
+          "color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%)"
+        ]
+      }
+    },
+    "CheckboxIndicator.styles.checked": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-on-accent)",
+        "border-color": [
+          "var(--color-accent)",
+          "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+        ],
+        "background-color": [
+          "var(--color-accent)",
+          "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+        ]
+      }
+    },
+    "CheckboxIndicator.styles.disabled": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "border-color": "var(--color-border)"
+      }
+    },
+    "CheckboxIndicator.styles.disabledUnchecked": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-muted)"
+      }
+    },
+    "checkmark": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none",
+        "color": [
+          "var(--color-on-accent)",
+          "CanvasText"
+        ]
+      }
+    },
+    "checkmarkVisible": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block"
+      }
+    },
+    "indeterminateMark": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none",
+        "background-color": [
+          "var(--color-on-accent)",
+          "CanvasText"
+        ],
+        "border-radius": "var(--radius-full)"
+      }
+    },
+    "indeterminateMarkVisible": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block"
+      }
+    },
+    "boxSizeStyles.sm": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "boxSizeStyles",
+      "declarations": {
+        "width": "20px",
+        "height": "20px"
+      }
+    },
+    "boxSizeStyles.md": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "boxSizeStyles",
+      "declarations": {
+        "width": "24px",
+        "height": "24px"
+      }
+    },
+    "checkmarkSizeStyles.sm": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "checkmarkSizeStyles",
+      "declarations": {
+        "width": "calc((100% + 2 * var(--border-width)) * 12 / 20)",
+        "height": "calc((100% + 2 * var(--border-width)) * 12 / 20)"
+      }
+    },
+    "checkmarkSizeStyles.md": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "checkmarkSizeStyles",
+      "declarations": {
+        "width": "calc((100% + 2 * var(--border-width)) * 14 / 24)",
+        "height": "calc((100% + 2 * var(--border-width)) * 14 / 24)"
+      }
+    },
+    "indeterminateSizeStyles.sm": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "indeterminateSizeStyles",
+      "declarations": {
+        "width": "calc((100% + 2 * var(--border-width)) / 2)",
+        "height": "2px"
+      }
+    },
+    "indeterminateSizeStyles.md": {
+      "file": "src/Indicator/CheckboxIndicator.tsx",
+      "group": "indeterminateSizeStyles",
+      "declarations": {
+        "width": "calc((100% + 2 * var(--border-width)) / 2)",
+        "height": "2px"
+      }
+    },
+    "circle": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-radius": "50%",
+        "transition-property": "background-color, border-color",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "RadioIndicator.styles.unchecked": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+        ],
+        "background-color": [
+          "var(--color-background-surface)",
+          "color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%)"
+        ]
+      }
+    },
+    "RadioIndicator.styles.checked": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": [
+          "var(--color-accent)",
+          "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+        ],
+        "background-color": [
+          "var(--color-accent)",
+          "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+        ]
+      }
+    },
+    "RadioIndicator.styles.disabled": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "border-color": "var(--color-border)"
+      }
+    },
+    "RadioIndicator.styles.disabledUnchecked": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-muted)"
+      }
+    },
+    "dot": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-radius": "50%",
+        "background-color": [
+          "var(--color-on-accent)",
+          "CanvasText"
+        ]
+      }
+    },
+    "circleSizeStyles.sm": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "circleSizeStyles",
+      "declarations": {
+        "width": "20px",
+        "height": "20px"
+      }
+    },
+    "circleSizeStyles.md": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "circleSizeStyles",
+      "declarations": {
+        "width": "24px",
+        "height": "24px"
+      }
+    },
+    "dotSizeStyles.sm": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "dotSizeStyles",
+      "declarations": {
+        "width": [
+          "calc((100% + 2 * var(--border-width)) * 8 / 20)",
+          "round(calc((100% + 2 * var(--border-width)) * 8 / 20), 1px)"
+        ],
+        "height": [
+          "calc((100% + 2 * var(--border-width)) * 8 / 20)",
+          "round(calc((100% + 2 * var(--border-width)) * 8 / 20), 1px)"
+        ]
+      }
+    },
+    "dotSizeStyles.md": {
+      "file": "src/Indicator/RadioIndicator.tsx",
+      "group": "dotSizeStyles",
+      "declarations": {
+        "width": [
+          "calc((100% + 2 * var(--border-width)) * 10 / 24)",
+          "round(calc((100% + 2 * var(--border-width)) * 10 / 24), 1px)"
+        ],
+        "height": [
+          "calc((100% + 2 * var(--border-width)) * 10 / 24)",
+          "round(calc((100% + 2 * var(--border-width)) * 10 / 24), 1px)"
+        ]
+      }
+    }
+  },
+  "keyAliases": {
+    "CheckIndicator.styles.disabled": {
+      "scope": "CheckIndicator#styles",
+      "key": "disabled"
+    },
+    "CheckboxIndicator.styles.unchecked": {
+      "scope": "CheckboxIndicator#styles",
+      "key": "unchecked"
+    },
+    "CheckboxIndicator.styles.checked": {
+      "scope": "CheckboxIndicator#styles",
+      "key": "checked"
+    },
+    "CheckboxIndicator.styles.disabled": {
+      "scope": "CheckboxIndicator#styles",
+      "key": "disabled"
+    },
+    "CheckboxIndicator.styles.disabledUnchecked": {
+      "scope": "CheckboxIndicator#styles",
+      "key": "disabledUnchecked"
+    },
+    "boxSizeStyles.sm": {
+      "scope": "CheckboxIndicator#boxSizeStyles",
+      "key": "sm"
+    },
+    "boxSizeStyles.md": {
+      "scope": "CheckboxIndicator#boxSizeStyles",
+      "key": "md"
+    },
+    "checkmarkSizeStyles.sm": {
+      "scope": "CheckboxIndicator#checkmarkSizeStyles",
+      "key": "sm"
+    },
+    "checkmarkSizeStyles.md": {
+      "scope": "CheckboxIndicator#checkmarkSizeStyles",
+      "key": "md"
+    },
+    "indeterminateSizeStyles.sm": {
+      "scope": "CheckboxIndicator#indeterminateSizeStyles",
+      "key": "sm"
+    },
+    "indeterminateSizeStyles.md": {
+      "scope": "CheckboxIndicator#indeterminateSizeStyles",
+      "key": "md"
+    },
+    "RadioIndicator.styles.unchecked": {
+      "scope": "RadioIndicator#styles",
+      "key": "unchecked"
+    },
+    "RadioIndicator.styles.checked": {
+      "scope": "RadioIndicator#styles",
+      "key": "checked"
+    },
+    "RadioIndicator.styles.disabled": {
+      "scope": "RadioIndicator#styles",
+      "key": "disabled"
+    },
+    "RadioIndicator.styles.disabledUnchecked": {
+      "scope": "RadioIndicator#styles",
+      "key": "disabledUnchecked"
+    },
+    "circleSizeStyles.sm": {
+      "scope": "RadioIndicator#circleSizeStyles",
+      "key": "sm"
+    },
+    "circleSizeStyles.md": {
+      "scope": "RadioIndicator#circleSizeStyles",
+      "key": "md"
+    },
+    "dotSizeStyles.sm": {
+      "scope": "RadioIndicator#dotSizeStyles",
+      "key": "sm"
+    },
+    "dotSizeStyles.md": {
+      "scope": "RadioIndicator#dotSizeStyles",
+      "key": "md"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 8,
+    "styleKeys": 28,
+    "expectedStyleKeys": 28,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 96,
+    "staticDeclarations": 96,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 13,
+    "coveragePercent": 100
+  }
+}

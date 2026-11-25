@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { SOutline } from '../../../src'; const markdownHeadings=[{id:'getting-started',label:'Getting started',level:2},{id:'installation',label:'Installation',level:3},{id:'configuration',label:'Configuration',level:2}]</script><template><SOutline :items="markdownHeadings" label="Markdown contents" :scroll-on-click="false"/></template>

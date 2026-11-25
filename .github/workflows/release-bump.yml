@@ -1,0 +1,50 @@
+name: Vue release bump
+
+on:
+  pull_request:
+    branches: ['release/v*']
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  release-bump:
+    name: Verify generated release changes or an exact test repair
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Fetch candidate objects and run the base branch policy
+        env:
+          RELEASE_BRANCH: ${{ github.base_ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_BASE: ${{ github.event.pull_request.base.sha }}
+          CANDIDATE_HEAD: ${{ github.event.pull_request.head.sha }}
+          CANDIDATE_NUMBER: ${{ github.event.number }}
+        run: |
+          if [[ ! "$CANDIDATE_NUMBER" =~ ^[0-9]+$ ]]; then exit 1; fi
+          git fetch --no-tags origin "refs/pull/$CANDIDATE_NUMBER/head"
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$CANDIDATE_HEAD" ]]; then
+            echo '::error::The pull request moved while fetching the candidate.'
+            exit 1
+          fi
+          node scripts/release/active-release.mjs validate-diff --branch "$RELEASE_BRANCH" \
+            --default-branch "$DEFAULT_BRANCH" --base "$RELEASE_BASE" --expected-head "$CANDIDATE_HEAD" \
+            | tee "$RUNNER_TEMP/vue-release-bump.json"
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vue-release-bump
+          path: ${{ runner.temp }}/vue-release-bump.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true

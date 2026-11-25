@@ -1,0 +1,88 @@
+{
+  "name": "NavIcon",
+  "displayName": "Nav Icon",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [
+    "navicon",
+    "iconbutton",
+    "toolbar icon",
+    "appbar icon",
+    "nav button"
+  ],
+  "description": "NavIcon is a circular icon container with an accent-colored background. Use it in navigation headers such as TopNavHeading and PageNavHeader to visually identify a section or application.",
+  "usage": {
+    "description": "NavIcon is a circular icon container with an accent-colored background. Use it in navigation headers such as TopNavHeading and PageNavHeader to visually identify a section or application.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use in navigation headers to provide a recognizable visual anchor for the section."
+      },
+      {
+        "guidance": true,
+        "description": "Pass an Icon or similarly sized icon component to ensure proper proportions."
+      },
+      {
+        "guidance": false,
+        "description": "Use NavIcon for interactive purposes; it is a display-only container, not a button."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Container",
+        "required": true,
+        "description": "Circular painted container for the supplied icon."
+      },
+      {
+        "name": "Icon",
+        "required": true,
+        "description": "Caller-supplied visual content rendered inside the container."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "The icon element to render inside the circular background. Should be an Icon or similar icon component.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-nav-icon"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "NavIcon",
+    "docDir": "NavIcon",
+    "files": [
+      "NavIcon.doc.mjs",
+      "NavIcon.tsx",
+      "index.ts"
+    ],
+    "loc": 106,
+    "exports": [
+      "NavIcon",
+      "NavIconProps"
+    ]
+  },
+  "publicNames": [
+    "NavIcon"
+  ]
+}

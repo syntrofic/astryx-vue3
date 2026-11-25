@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { SAutocomplete } from '../../../src'; const value=ref(''); const options=['Ada Lovelace','Alan Turing','Grace Hopper'].map(x=>({label:x,value:x}))</script><template><SAutocomplete v-model="value" label="Search people" placeholder="Type a name…" :options="options" /></template>

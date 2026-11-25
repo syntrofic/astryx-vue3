@@ -1,0 +1,393 @@
+{
+  "name": "ChatComposer",
+  "displayName": "Chat Composer",
+  "group": "Chat",
+  "category": "Chat",
+  "tier": 4,
+  "keywords": [],
+  "description": "Layout shell for a chat composer. Arranges named slots (drawer, header, input, footer, send) with chat-radius container, elevation, a keyboard-only editor focus ring, and concentric inner radius for child elements.",
+  "usage": {
+    "description": "ChatComposer is the message-entry shell for a chat surface. It coordinates a controlled or uncontrolled draft, provides a default token-capable input and send/stop action, and arranges optional drawer, header, footer, and status content. Custom inputs and send controls can join the same value, submission, disabled, stop, and focus contract through useChatComposerContext().",
+    "anatomy": [
+      {
+        "name": "Composer frame",
+        "required": true,
+        "description": "Outer composition root that groups the body with an optional status message above or below it."
+      },
+      {
+        "name": "Composer body",
+        "required": true,
+        "description": "Rounded, elevated surface containing the header, input, and footer."
+      },
+      {
+        "name": "Drawer",
+        "required": false,
+        "description": "Content before the body for attachments or other expandable context, typically ChatComposerDrawer."
+      },
+      {
+        "name": "Header",
+        "required": false,
+        "description": "Row for start-aligned actions and end-aligned contextual information."
+      },
+      {
+        "name": "Input",
+        "required": true,
+        "description": "Default ChatComposerInput or a custom editor connected through useChatComposerContext()."
+      },
+      {
+        "name": "Footer",
+        "required": true,
+        "description": "Row for caller-supplied footer and send actions plus the primary action."
+      },
+      {
+        "name": "Send or stop action",
+        "required": true,
+        "description": "Default ChatSendButton or a custom sendButton; it submits the current draft or requests interruption."
+      },
+      {
+        "name": "Status message",
+        "required": false,
+        "description": "Error or warning feedback rendered before or after the composer body."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "onSubmit",
+      "type": "(value: string) => void",
+      "required": true,
+      "default": null,
+      "description": "Called when the user submits a message."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false,
+      "default": null,
+      "description": "Called when the user requests to stop generation."
+    },
+    {
+      "name": "isStopShown",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the stop button is shown instead of the send button."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Controlled input value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "default": null,
+      "description": "Change handler for controlled mode."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "'Type a message...'",
+      "description": "Placeholder text shown when the input is empty."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the composer."
+    },
+    {
+      "name": "density",
+      "type": "'compact' | 'balanced' | 'spacious'",
+      "required": false,
+      "default": "'balanced'",
+      "description": "Visual density."
+    },
+    {
+      "name": "elevation",
+      "type": "'none' | 'low'",
+      "required": false,
+      "default": "'low'",
+      "description": "Resting elevation of the composer body. `low` (the default) keeps today's raised look: low at rest, bumping to med on hover / focus. `none` flattens it and draws a border. Keyboard focus in the editor adds the shared focus ring in either presentation; pointer focus does not add that ring."
+    },
+    {
+      "name": "drawer",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: collapsible drawer above the input: attachments, context chips, etc. Use ChatComposerDrawer.",
+      "slotElements": [
+        {
+          "__element": "Text",
+          "props": {
+            "type": "body"
+          },
+          "children": "Drawer content"
+        }
+      ]
+    },
+    {
+      "name": "headerActions",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: left-aligned header actions (attach, mention buttons). Use icon-only size=\"sm\" buttons.",
+      "slotElements": [
+        {
+          "__element": "Button",
+          "props": {
+            "label": "Action",
+            "variant": "ghost",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "headerContext",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: right-aligned contextual info in the header (context window usage, ProgressBar, supporting text).",
+      "slotElements": [
+        {
+          "__element": "Text",
+          "props": {
+            "type": "body"
+          },
+          "children": "Context"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: custom input element. Replaces the default input. Use ChatComposerInput for trigger menus/tokens, or wire any input (plain textarea, rich editor) to the composition contract via useChatComposerContext(): read value/onChange/onSubmit/canSend and register a focus control on inputControlRef so body-click-to-focus works.",
+      "slotElements": [
+        {
+          "__element": "TextInput",
+          "props": {
+            "label": "Input",
+            "placeholder": "Type here..."
+          }
+        }
+      ]
+    },
+    {
+      "name": "footerActions",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: left-aligned footer actions (model selector, etc).",
+      "slotElements": [
+        {
+          "__element": "Button",
+          "props": {
+            "label": "Action",
+            "variant": "ghost",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sendActions",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: actions to the left of the send button.",
+      "slotElements": [
+        {
+          "__element": "Button",
+          "props": {
+            "label": "Action",
+            "variant": "ghost",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "sendButton",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Slot: custom send button. Replaces the default send/stop button.",
+      "slotElements": [
+        {
+          "__element": "Button",
+          "props": {
+            "label": "Action",
+            "variant": "ghost",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "{ type: 'error' | 'warning'; message?: string }",
+      "required": false,
+      "default": null,
+      "description": "Status message rendered below (or above) the composer."
+    },
+    {
+      "name": "statusPosition",
+      "type": "'top' | 'bottom'",
+      "required": false,
+      "default": "'bottom'",
+      "description": "Where to render the status."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Chat",
+    "docDir": "Chat",
+    "files": [
+      "Chat.doc.mjs",
+      "ChatComposer.doc.mjs",
+      "ChatComposer.tsx",
+      "ChatComposerDrawer.doc.mjs",
+      "ChatComposerDrawer.tsx",
+      "ChatComposerInput.doc.mjs",
+      "ChatComposerInput.tsx",
+      "ChatComposerTokenElement.doc.mjs",
+      "ChatContext.tsx",
+      "ChatDictationButton.doc.mjs",
+      "ChatDictationButton.tsx",
+      "ChatLayout.doc.mjs",
+      "ChatLayout.tsx",
+      "ChatLayoutScrollButton.doc.mjs",
+      "ChatLayoutScrollButton.tsx",
+      "ChatMessage.doc.mjs",
+      "ChatMessage.tsx",
+      "ChatMessageBubble.doc.mjs",
+      "ChatMessageBubble.tsx",
+      "ChatMessageList.doc.mjs",
+      "ChatMessageList.tsx",
+      "ChatMessageMetadata.doc.mjs",
+      "ChatMessageMetadata.tsx",
+      "ChatPastedTextToken.tsx",
+      "ChatSendButton.doc.mjs",
+      "ChatSendButton.tsx",
+      "ChatSystemMessage.doc.mjs",
+      "ChatSystemMessage.tsx",
+      "ChatTokenizedText.doc.mjs",
+      "ChatTokenizedText.tsx",
+      "ChatToolCalls.doc.mjs",
+      "ChatToolCalls.tsx",
+      "chatComposerSelection.ts",
+      "chatMessage.vars.stylex.ts",
+      "index.ts",
+      "keyboardSurface.ts",
+      "pastedTextLabel.ts",
+      "useChatComposerTokens.ts",
+      "useChatDictation.doc.mjs",
+      "useChatDictation.ts",
+      "useChatKeyboard.ts",
+      "useChatNewMessages.ts",
+      "useChatPasteAsToken.doc.mjs",
+      "useChatPasteAsToken.ts",
+      "useChatStreamScroll.ts",
+      "useSpeechRecognition.doc.mjs",
+      "useSpeechRecognition.ts",
+      "useTriggerMenu.tsx"
+    ],
+    "loc": 9706,
+    "exports": [
+      "ChatComposer",
+      "ChatComposerProps",
+      "ChatComposerStatus",
+      "ChatComposerDensity",
+      "ChatSendButton",
+      "ChatSendButtonProps",
+      "ChatComposerDrawer",
+      "ChatComposerDrawerProps",
+      "ChatComposerInput",
+      "ChatComposerTokenElement",
+      "ChatComposerInputProps",
+      "ChatComposerInputHandle",
+      "ChatComposerTokenElementProps",
+      "ChatComposerToken",
+      "ChatComposerTrigger",
+      "ChatComposerTriggerItem",
+      "ChatTokenizedText",
+      "ChatTokenizedTextProps",
+      "ChatMessageList",
+      "ChatMessageListProps",
+      "ChatMessage",
+      "ChatMessageProps",
+      "ChatMessageBubble",
+      "ChatMessageBubbleProps",
+      "ChatMessageBubbleVariant",
+      "ChatMessageMetadata",
+      "ChatMessageMetadataProps",
+      "ChatMessageStatus",
+      "ChatSystemMessage",
+      "ChatSystemMessageProps",
+      "ChatSystemMessageVariant",
+      "useChatStreamScroll",
+      "ChatScrollToBottomOptions",
+      "UseChatStreamScrollOptions",
+      "UseChatStreamScrollReturn",
+      "useChatNewMessages",
+      "UseChatNewMessagesOptions",
+      "UseChatNewMessagesReturn",
+      "useChatPasteAsToken",
+      "UseChatPasteAsTokenOptions",
+      "UseChatPasteAsTokenReturn",
+      "useChatComposerTokens",
+      "UseChatComposerTokensOptions",
+      "UseChatComposerTokensReturn",
+      "TokenPortal",
+      "ChatMessageSender",
+      "ChatDensity",
+      "useChatLayoutContext",
+      "useChatComposerContext",
+      "ChatComposerContextValue",
+      "ChatComposerInputControl",
+      "ChatToolCalls",
+      "ChatToolCallsProps",
+      "ChatToolCallItem",
+      "ChatToolCallStatus",
+      "ChatLayout",
+      "ChatLayoutScrollButton",
+      "ChatLayoutScrollButtonProps",
+      "ChatLayoutProps",
+      "useSpeechRecognition",
+      "UseSpeechRecognitionOptions",
+      "UseSpeechRecognitionReturn",
+      "useChatDictation",
+      "UseChatDictationOptions",
+      "UseChatDictationReturn",
+      "ChatDictationButton",
+      "ChatDictationButtonProps"
+    ]
+  },
+  "publicNames": [
+    "ChatComposer",
+    "ChatComposerDrawer",
+    "ChatComposerInput",
+    "ChatDictationButton",
+    "ChatLayout",
+    "ChatLayoutScrollButton",
+    "ChatMessage",
+    "ChatMessageBubble",
+    "ChatMessageList",
+    "ChatMessageMetadata",
+    "ChatSendButton",
+    "ChatSystemMessage",
+    "ChatTokenizedText",
+    "ChatToolCalls"
+  ],
+  "categoryInherited": true
+}

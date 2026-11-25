@@ -1,0 +1,58 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "MoreMenu",
+  "sources": [
+    "src/MoreMenu/MoreMenu.tsx",
+    "src/MoreMenu/index.ts"
+  ],
+  "source": "src/MoreMenu/MoreMenu.tsx",
+  "importedStyleModules": [],
+  "componentDependencies": [
+    {
+      "component": "DropdownMenu",
+      "module": "src/DropdownMenu/DropdownMenu.tsx",
+      "names": [
+        "DropdownMenu"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "useIcon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    }
+  ],
+  "tokens": [],
+  "markers": {},
+  "scopes": [],
+  "styleKeys": {},
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 0,
+    "styleKeys": 0,
+    "expectedStyleKeys": 0,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 0,
+    "staticDeclarations": 0,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

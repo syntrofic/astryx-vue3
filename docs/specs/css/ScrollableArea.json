@@ -1,0 +1,352 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ScrollableArea",
+  "sources": [
+    "src/ScrollableArea/ScrollableArea.tsx",
+    "src/ScrollableArea/index.ts"
+  ],
+  "source": "src/ScrollableArea/ScrollableArea.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "containerPaddingBlockEndVarStyles",
+        "containerPaddingBlockStartVarStyles",
+        "containerPaddingInlineEndVarStyles",
+        "containerPaddingInlineStartVarStyles",
+        "containerPaddingInlineVarStyles",
+        "paddingBlockEndStyles",
+        "paddingBlockStartStyles",
+        "paddingBlockStyles",
+        "paddingInlineEndStyles",
+        "paddingInlineStartStyles",
+        "paddingInlineStyles",
+        "paddingStyles"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "module": "src/Layout/containerBlockBleed.stylex.ts",
+      "names": [
+        "containerBlockBleedStyles"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-neutral",
+    "--container-padding-block-end",
+    "--container-padding-block-start",
+    "--container-padding-inline-end",
+    "--container-padding-inline-start"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ScrollableArea#styles",
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "variable": "styles",
+      "styles": {
+        "viewport": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "max-block-size",
+            "value": "100%"
+          },
+          {
+            "prop": "scrollbar-color",
+            "value": "var(--color-neutral) transparent"
+          }
+        ],
+        "fullBleed": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--container-padding-inline-start, 0px))"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--container-padding-inline-end, 0px))"
+          },
+          {
+            "prop": "max-inline-size",
+            "value": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))"
+          }
+        ],
+        "content": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "min-inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "min-block-size",
+            "value": "100%"
+          }
+        ],
+        "contentWithInlineOverflow": [
+          {
+            "prop": "inline-size",
+            "value": "max-content"
+          }
+        ]
+      },
+      "selectors": {
+        "fullBleed": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "margin-block-start",
+                "value": "calc(-1 * var(--container-padding-block-start, 0px))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":last-child"
+            ],
+            "suffix": ":last-child",
+            "decls": [
+              {
+                "prop": "margin-block-end",
+                "value": "calc(-1 * var(--container-padding-block-end, 0px))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "viewport": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "scrollbar-color",
+                "value": "auto"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "scrollbar-color",
+                "value": "auto"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@supports (container-type: scroll-state)"
+            ],
+            "decls": [
+              {
+                "prop": "container-type",
+                "value": "scroll-state"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "viewport": {
+          "file": "src/ScrollableArea/ScrollableArea.tsx",
+          "line": 49
+        },
+        "fullBleed": {
+          "file": "src/ScrollableArea/ScrollableArea.tsx",
+          "line": 68
+        },
+        "content": {
+          "file": "src/ScrollableArea/ScrollableArea.tsx",
+          "line": 82
+        },
+        "contentWithInlineOverflow": {
+          "file": "src/ScrollableArea/ScrollableArea.tsx",
+          "line": 87
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ScrollableArea#dynamicStyles",
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "sizing": {
+          "params": [
+            "width",
+            "height",
+            "maxWidth",
+            "minHeight"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "height",
+              "value": "height",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "min-height",
+              "value": "minHeight",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "sizing": {
+          "file": "src/ScrollableArea/ScrollableArea.tsx",
+          "line": 93
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "viewport": {
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-inline-size": "100%",
+        "max-block-size": "100%",
+        "scrollbar-color": [
+          "var(--color-neutral) transparent",
+          "auto"
+        ],
+        "container-type": "scroll-state"
+      }
+    },
+    "fullBleed": {
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(-1 * var(--container-padding-inline-start, 0px))",
+        "margin-inline-end": "calc(-1 * var(--container-padding-inline-end, 0px))",
+        "max-inline-size": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))",
+        "margin-block-start": "calc(-1 * var(--container-padding-block-start, 0px))",
+        "margin-block-end": "calc(-1 * var(--container-padding-block-end, 0px))"
+      }
+    },
+    "content": {
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "min-inline-size": "100%",
+        "min-block-size": "100%"
+      }
+    },
+    "contentWithInlineOverflow": {
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "group": "styles",
+      "declarations": {
+        "inline-size": "max-content"
+      }
+    },
+    "sizing": {
+      "file": "src/ScrollableArea/ScrollableArea.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width",
+        "height",
+        "maxWidth",
+        "minHeight"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "height": {
+          "unresolved": true,
+          "expression": "height"
+        },
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        },
+        "min-height": {
+          "unresolved": true,
+          "expression": "minHeight"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 5,
+    "expectedStyleKeys": 5,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 20,
+    "staticDeclarations": 16,
+    "dynamicDeclarations": 4,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 5,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "OverflowList",
+  "sources": [
+    "src/OverflowList/OverflowList.tsx",
+    "src/OverflowList/index.ts"
+  ],
+  "source": "src/OverflowList/OverflowList.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--spacing-0",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-10",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--spacing-6",
+    "--spacing-8"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "OverflowList#styles",
+      "file": "src/OverflowList/OverflowList.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "containerMultiRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-content",
+            "value": "flex-start"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "white-space",
+            "value": "normal"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "fillParent": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "measureContainer": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "measureIndicator": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 40
+        },
+        "containerMultiRow": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 47
+        },
+        "fillParent": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 55
+        },
+        "measureContainer": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 58
+        },
+        "measureIndicator": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 68
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "OverflowList#inlineSizes",
+      "file": "src/OverflowList/OverflowList.tsx",
+      "variable": "inlineSizes",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "floor": {
+          "params": [
+            "minWidth"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "{{minWidth}}px",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "preferred": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "{{width}}px",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "100%"
+            },
+            {
+              "prop": "flex-shrink",
+              "value": "1000000"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "floor": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 82
+        },
+        "preferred": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 83
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "OverflowList#multiRowHeight",
+      "file": "src/OverflowList/OverflowList.tsx",
+      "variable": "multiRowHeight",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "height": {
+          "params": [
+            "maxRows",
+            "rowHeight",
+            "gap"
+          ],
+          "decls": [
+            {
+              "prop": "max-height",
+              "value": "calc({{rowHeight}}px * {{maxRows}} + {{gap}} * {{maxRows - 1}})",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "height": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 94
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "OverflowList#gapStyles",
+      "file": "src/OverflowList/OverflowList.tsx",
+      "variable": "gapStyles",
+      "styles": {
+        "0": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "1": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "2": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "3": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "4": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "6": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "8": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "10": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-10)"
+          }
+        ],
+        "0.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "1.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "0": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 100
+        },
+        "1": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 102
+        },
+        "2": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 104
+        },
+        "3": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 105
+        },
+        "4": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 106
+        },
+        "5": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 107
+        },
+        "6": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 108
+        },
+        "8": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 109
+        },
+        "10": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 110
+        },
+        "0.5": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 101
+        },
+        "1.5": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 103
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "0": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0)"
+      }
+    },
+    "1": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "2": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "3": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "4": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-4)"
+      }
+    },
+    "5": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-5)"
+      }
+    },
+    "6": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-6)"
+      }
+    },
+    "8": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-8)"
+      }
+    },
+    "10": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-10)"
+      }
+    },
+    "container": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "overflow": "hidden",
+        "white-space": "nowrap",
+        "min-width": "0"
+      }
+    },
+    "containerMultiRow": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-content": "flex-start",
+        "overflow": "hidden",
+        "white-space": "normal",
+        "min-width": "0"
+      }
+    },
+    "fillParent": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "measureContainer": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "visibility": "hidden",
+        "height": "0",
+        "overflow": "hidden",
+        "display": "flex",
+        "align-items": "center",
+        "white-space": "nowrap",
+        "pointer-events": "none"
+      }
+    },
+    "measureIndicator": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex"
+      }
+    },
+    "floor": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "inlineSizes",
+      "dynamic": true,
+      "params": [
+        "minWidth"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "{{minWidth}}px"
+        }
+      }
+    },
+    "preferred": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "inlineSizes",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "{{width}}px"
+        },
+        "max-width": "100%",
+        "flex-shrink": "1000000"
+      }
+    },
+    "height": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "multiRowHeight",
+      "dynamic": true,
+      "params": [
+        "maxRows",
+        "rowHeight",
+        "gap"
+      ],
+      "declarations": {
+        "max-height": {
+          "unresolved": true,
+          "expression": "calc({{rowHeight}}px * {{maxRows}} + {{gap}} * {{maxRows - 1}})"
+        }
+      }
+    },
+    "0.5": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "1.5": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1-5)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 19,
+    "expectedStyleKeys": 19,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 3,
+    "declarations": 37,
+    "staticDeclarations": 34,
+    "dynamicDeclarations": 3,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 11,
+    "coveragePercent": 100
+  }
+}

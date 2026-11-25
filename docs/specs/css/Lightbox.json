@@ -1,0 +1,1779 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Lightbox",
+  "sources": [
+    "src/Lightbox/Lightbox.tsx",
+    "src/Lightbox/index.ts",
+    "src/Lightbox/useLightbox.tsx",
+    "src/Lightbox/useZoomCore.ts",
+    "src/Lightbox/useZoomStage.ts",
+    "src/Lightbox/zoomStage.ts"
+  ],
+  "source": "src/Lightbox/Lightbox.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "focusVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Layer/layerTextReset.stylex.ts",
+      "names": [
+        "layerTextReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerStructureReset.stylex.ts",
+      "names": [
+        "layerStructureReset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layout/overlayPaddingReset.stylex.ts",
+      "names": [
+        "overlayPaddingReset"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/index.ts",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/layerScopedContext.tsx",
+      "names": [
+        "LayerContentBoundary",
+        "LayerDepthProvider",
+        "useLayerDismissal"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/Link.tsx",
+      "names": [
+        "Link"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text",
+        "useTruncation"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--_lightbox-backdrop-filter",
+    "--color-on-dark",
+    "--color-on-light",
+    "--color-overlay",
+    "--focus-outline-width",
+    "--radius-full",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Lightbox#styles",
+      "file": "src/Lightbox/Lightbox.tsx",
+      "variable": "styles",
+      "styles": {
+        "dialog": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100vw"
+          },
+          {
+            "prop": "height",
+            "value": "100dvh",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "100vh"
+            ]
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "max-height",
+            "value": "none"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          }
+        ],
+        "mediaGroup": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-height",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "zoomButtonFocusInset": [
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "imageWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "0"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "imageWrapperDismissTarget": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "trackZoomTarget": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "pageMediaZoomTarget": [
+          {
+            "prop": "touch-action",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "inherit"
+          }
+        ],
+        "track": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "100%"
+          },
+          {
+            "prop": "grid-template-rows",
+            "value": "minmax(0, 1fr) auto"
+          }
+        ],
+        "page": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "grid-column",
+            "value": "1"
+          },
+          {
+            "prop": "grid-row",
+            "value": "1 / span 2"
+          },
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "100%"
+          },
+          {
+            "prop": "grid-template-rows",
+            "value": "subgrid"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "will-change",
+            "value": "transform"
+          }
+        ],
+        "pageMedia": [
+          {
+            "prop": "grid-row",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "captionBand": [
+          {
+            "prop": "grid-row",
+            "value": "2"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "content-box"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "block-size",
+            "value": "calc(var(--spacing-2) + 2lh)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px))"
+          },
+          {
+            "prop": "background-color",
+            "value": "color-mix(in srgb, var(--color-on-light) 90%, transparent)"
+          }
+        ],
+        "captionBandUnderOpen": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "captionBandBare": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "captionInBand": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "captionBody": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "captionClamped": [
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "captionFlow": [
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ],
+        "captionTogglePlace": [
+          {
+            "prop": "float",
+            "value": "right"
+          },
+          {
+            "prop": "display",
+            "value": "none"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          }
+        ],
+        "captionToggle": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          }
+        ],
+        "captionTextToggleOwnLine": [
+          {
+            "prop": "padding-block-end",
+            "value": "1lh"
+          }
+        ],
+        "captionToggleHidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ],
+        "captionOpen": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px))"
+          },
+          {
+            "prop": "background-color",
+            "value": "color-mix(in srgb, var(--color-on-light) 90%, transparent)"
+          }
+        ],
+        "captionTextOpen": [
+          {
+            "prop": "max-block-size",
+            "value": "calc(60dvh - var(--spacing-3) - env(safe-area-inset-bottom, 0px))"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          }
+        ],
+        "imageWrapperZoomable": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "imageWrapperZoomed": [
+          {
+            "prop": "cursor",
+            "value": "grab"
+          }
+        ],
+        "image": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-height",
+            "value": "100%"
+          },
+          {
+            "prop": "object-fit",
+            "value": "contain"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "0 0"
+          }
+        ],
+        "video": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-height",
+            "value": "100%"
+          },
+          {
+            "prop": "object-fit",
+            "value": "contain"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "caption": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "max-width",
+            "value": "600px"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "closeButton": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "navButton": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "translate",
+            "value": "0 -50%"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "navPrev": [
+          {
+            "prop": "inset-inline-start",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "navNext": [
+          {
+            "prop": "inset-inline-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "counter": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          }
+        ],
+        "controlButton": [
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          }
+        ],
+        "chromeLayer": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "2"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "controlBacking": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "background-color",
+            "value": "color-mix(in srgb, var(--color-on-light) 75%, transparent)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "counterBacking": [
+          {
+            "prop": "background-color",
+            "value": "color-mix(in srgb, var(--color-on-light) 75%, transparent)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "controlIcon": [
+          {
+            "prop": "color",
+            "value": "var(--color-on-dark)"
+          }
+        ],
+        "counterOnDark": [
+          {
+            "prop": "color",
+            "value": "var(--color-on-dark)"
+          }
+        ]
+      },
+      "selectors": {
+        "dialog": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay)"
+              },
+              {
+                "prop": "backdrop-filter",
+                "value": "var(--_lightbox-backdrop-filter, blur(2px))"
+              }
+            ]
+          }
+        ],
+        "mediaGroup": [
+          {
+            "path": [
+              ":has([data-zoom-dismissing])"
+            ],
+            "suffix": ":has([data-zoom-dismissing])",
+            "decls": [
+              {
+                "prop": "overflow",
+                "value": "visible"
+              }
+            ]
+          }
+        ],
+        "zoomButtonFocusInset": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "imageWrapper": [
+          {
+            "path": [
+              ":has([data-zoom-dismissing])"
+            ],
+            "suffix": ":has([data-zoom-dismissing])",
+            "decls": [
+              {
+                "prop": "overflow",
+                "value": "visible"
+              }
+            ]
+          }
+        ],
+        "pageMediaZoomTarget": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "pageMedia": [
+          {
+            "path": [
+              ":is([data-zoom-dismissing])"
+            ],
+            "suffix": ":is([data-zoom-dismissing])",
+            "decls": [
+              {
+                "prop": "overflow",
+                "value": "visible"
+              },
+              {
+                "prop": "z-index",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "captionTogglePlace": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "float",
+                "value": "left"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\""
+              }
+            ]
+          }
+        ],
+        "imageWrapperZoomable": [
+          {
+            "path": [
+              ":is([data-lightbox-over-photo])"
+            ],
+            "suffix": ":is([data-lightbox-over-photo])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "zoom-in"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "imageWrapperZoomed": [
+          {
+            "path": [
+              ":is([data-zoom-dragging])"
+            ],
+            "suffix": ":is([data-zoom-dragging])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "grabbing"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {
+        "captionTogglePlaceShown": {
+          "params": [
+            "width",
+            "lines"
+          ],
+          "decls": [
+            {
+              "prop": "display",
+              "value": "-webkit-box"
+            },
+            {
+              "prop": "-webkit-box-orient",
+              "value": "vertical"
+            },
+            {
+              "prop": "-webkit-line-clamp",
+              "value": "lines",
+              "dynamic": true
+            },
+            {
+              "prop": "inline-size",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "shape-outside",
+              "value": "inset(calc(100% - 1lh + 0.5px) 0 0 0)"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "captionTextBesideToggle": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "padding-inline-end",
+              "value": "calc(var(--spacing-3) + {{width}}px + var(--spacing-1))",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "dialog": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 633
+        },
+        "container": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 659
+        },
+        "mediaGroup": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 670
+        },
+        "zoomButtonFocusInset": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 684
+        },
+        "imageWrapper": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 690
+        },
+        "imageWrapperDismissTarget": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 708
+        },
+        "trackZoomTarget": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 716
+        },
+        "pageMediaZoomTarget": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 721
+        },
+        "track": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 732
+        },
+        "page": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 744
+        },
+        "pageMedia": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 757
+        },
+        "captionBand": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 774
+        },
+        "captionBandUnderOpen": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 791
+        },
+        "captionBandBare": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 796
+        },
+        "captionInBand": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 799
+        },
+        "captionBody": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 806
+        },
+        "captionClamped": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 814
+        },
+        "captionFlow": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 820
+        },
+        "captionTogglePlace": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 828
+        },
+        "captionTogglePlaceShown": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 855
+        },
+        "captionToggle": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 866
+        },
+        "captionTextToggleOwnLine": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 874
+        },
+        "captionToggleHidden": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 878
+        },
+        "captionTextBesideToggle": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 883
+        },
+        "captionOpen": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 889
+        },
+        "captionTextOpen": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 901
+        },
+        "imageWrapperZoomable": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 908
+        },
+        "imageWrapperZoomed": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 915
+        },
+        "image": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 923
+        },
+        "video": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 932
+        },
+        "caption": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 940
+        },
+        "closeButton": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 947
+        },
+        "navButton": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 953
+        },
+        "navPrev": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 963
+        },
+        "navNext": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 966
+        },
+        "counter": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 971
+        },
+        "controlButton": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 978
+        },
+        "chromeLayer": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 988
+        },
+        "controlBacking": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 997
+        },
+        "counterBacking": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 1002
+        },
+        "controlIcon": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 1009
+        },
+        "counterOnDark": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 1012
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Lightbox#pageStyles",
+      "file": "src/Lightbox/Lightbox.tsx",
+      "variable": "pageStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "position": {
+          "params": [
+            "index"
+          ],
+          "decls": [
+            {
+              "prop": "inset-inline-start",
+              "value": "calc({{index}} * (100% + 40px))",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "position": {
+          "file": "src/Lightbox/Lightbox.tsx",
+          "line": 1018
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "dialog": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "inset": "0",
+        "width": "100vw",
+        "height": [
+          "100dvh",
+          "100vh"
+        ],
+        "max-width": "none",
+        "max-height": "none",
+        "margin": "0",
+        "padding": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": [
+          "transparent",
+          "var(--color-overlay)"
+        ],
+        "overflow": "hidden",
+        "outline": "none",
+        "backdrop-filter": "var(--_lightbox-backdrop-filter, blur(2px))"
+      }
+    },
+    "container": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "justify-content": "center",
+        "width": "100%",
+        "height": "100%",
+        "position": "relative"
+      }
+    },
+    "mediaGroup": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "align-self": "stretch",
+        "flex-grow": "1",
+        "min-height": "0",
+        "max-width": "100%",
+        "max-height": "100%",
+        "overflow": [
+          "hidden",
+          "visible"
+        ]
+      }
+    },
+    "zoomButtonFocusInset": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": [
+          "0",
+          "calc(-1 * var(--focus-outline-width))"
+        ]
+      }
+    },
+    "imageWrapper": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "align-self": "stretch",
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "flex-basis": "0",
+        "position": "relative",
+        "overflow": [
+          "hidden",
+          "visible"
+        ],
+        "cursor": "default",
+        "user-select": "none",
+        "min-height": "0"
+      }
+    },
+    "imageWrapperDismissTarget": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "trackZoomTarget": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "pageMediaZoomTarget": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "none",
+        "cursor": [
+          "inherit",
+          "default"
+        ]
+      }
+    },
+    "track": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "display": "grid",
+        "grid-template-columns": "100%",
+        "grid-template-rows": "minmax(0, 1fr) auto"
+      }
+    },
+    "page": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "grid-column": "1",
+        "grid-row": "1 / span 2",
+        "display": "grid",
+        "grid-template-columns": "100%",
+        "grid-template-rows": "subgrid",
+        "min-height": "0",
+        "will-change": "transform"
+      }
+    },
+    "pageMedia": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-row": "1",
+        "min-height": "0",
+        "min-width": "0",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "overflow": [
+          "hidden",
+          "visible"
+        ],
+        "z-index": "1"
+      }
+    },
+    "captionBand": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-row": "2",
+        "position": "relative",
+        "display": "flex",
+        "justify-content": "center",
+        "align-items": "flex-start",
+        "min-width": "0",
+        "box-sizing": "content-box",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "block-size": "calc(var(--spacing-2) + 2lh)",
+        "padding-block-end": "calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px))",
+        "background-color": "color-mix(in srgb, var(--color-on-light) 90%, transparent)"
+      }
+    },
+    "captionBandUnderOpen": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent"
+      }
+    },
+    "captionBandBare": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent"
+      }
+    },
+    "captionInBand": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "min-width": "0",
+        "max-width": "100%"
+      }
+    },
+    "captionBody": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "flex-start",
+        "min-width": "0",
+        "max-width": "100%"
+      }
+    },
+    "captionClamped": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "1",
+        "min-width": "0"
+      }
+    },
+    "captionFlow": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block"
+      }
+    },
+    "captionTogglePlace": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "float": [
+          "right",
+          "left"
+        ],
+        "display": "none",
+        "margin-inline-start": "var(--spacing-1)",
+        "overflow": "hidden",
+        "white-space": "pre",
+        "user-select": "none",
+        "visibility": "hidden",
+        "content": "\"\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\\A\\A0\""
+      }
+    },
+    "captionTogglePlaceShown": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width",
+        "lines"
+      ],
+      "declarations": {
+        "display": "-webkit-box",
+        "-webkit-box-orient": "vertical",
+        "-webkit-line-clamp": {
+          "unresolved": true,
+          "expression": "lines"
+        },
+        "inline-size": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "shape-outside": "inset(calc(100% - 1lh + 0.5px) 0 0 0)"
+      }
+    },
+    "captionToggle": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-inline-end": "var(--spacing-3)",
+        "inset-block-end": "0"
+      }
+    },
+    "captionTextToggleOwnLine": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-end": "1lh"
+      }
+    },
+    "captionToggleHidden": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "captionTextBesideToggle": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "padding-inline-end": {
+          "unresolved": true,
+          "expression": "calc(var(--spacing-3) + {{width}}px + var(--spacing-1))"
+        }
+      }
+    },
+    "captionOpen": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-inline": "0",
+        "inset-block-end": "0",
+        "justify-content": "center",
+        "max-width": "none",
+        "padding-block-end": "calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px))",
+        "background-color": "color-mix(in srgb, var(--color-on-light) 90%, transparent)"
+      }
+    },
+    "captionTextOpen": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-block-size": "calc(60dvh - var(--spacing-3) - env(safe-area-inset-bottom, 0px))",
+        "overflow-y": "auto",
+        "touch-action": "pan-y pinch-zoom"
+      }
+    },
+    "imageWrapperZoomable": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "default",
+          "zoom-in"
+        ]
+      }
+    },
+    "imageWrapperZoomed": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "grab",
+          "grabbing",
+          "default"
+        ]
+      }
+    },
+    "image": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "max-height": "100%",
+        "object-fit": "contain",
+        "pointer-events": "none",
+        "transform-origin": "0 0"
+      }
+    },
+    "video": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "max-height": "100%",
+        "object-fit": "contain",
+        "outline": "none"
+      }
+    },
+    "caption": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--spacing-2)",
+        "padding-block-end": "0",
+        "padding-inline": "var(--spacing-3)",
+        "max-width": "600px",
+        "flex-shrink": "0"
+      }
+    },
+    "closeButton": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "var(--spacing-3)",
+        "inset-inline-end": "var(--spacing-3)",
+        "z-index": "1"
+      }
+    },
+    "navButton": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "50%",
+        "translate": "0 -50%",
+        "z-index": "1"
+      }
+    },
+    "navPrev": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "var(--spacing-3)"
+      }
+    },
+    "navNext": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-end": "var(--spacing-3)"
+      }
+    },
+    "counter": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "var(--spacing-3)",
+        "inset-inline-start": "var(--spacing-3)",
+        "z-index": "1",
+        "pointer-events": "auto"
+      }
+    },
+    "controlButton": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "auto"
+      }
+    },
+    "chromeLayer": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "z-index": "2",
+        "pointer-events": "none"
+      }
+    },
+    "controlBacking": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "background-color": "color-mix(in srgb, var(--color-on-light) 75%, transparent)",
+        "border-radius": "var(--radius-full)"
+      }
+    },
+    "counterBacking": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "color-mix(in srgb, var(--color-on-light) 75%, transparent)",
+        "border-radius": "var(--radius-full)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "controlIcon": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-on-dark)"
+      }
+    },
+    "counterOnDark": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-on-dark)"
+      }
+    },
+    "position": {
+      "file": "src/Lightbox/Lightbox.tsx",
+      "group": "pageStyles",
+      "dynamic": true,
+      "params": [
+        "index"
+      ],
+      "declarations": {
+        "inset-inline-start": {
+          "unresolved": true,
+          "expression": "calc({{index}} * (100% + 40px))"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 43,
+    "expectedStyleKeys": 43,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 3,
+    "declarations": 178,
+    "staticDeclarations": 174,
+    "dynamicDeclarations": 4,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 11,
+    "coveragePercent": 100
+  }
+}

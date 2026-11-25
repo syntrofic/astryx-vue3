@@ -1,0 +1,588 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Citation",
+  "sources": [
+    "src/Citation/Citation.tsx",
+    "src/Citation/index.ts"
+  ],
+  "source": "src/Citation/Citation.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--border-width",
+    "--color-accent-muted",
+    "--color-background-surface",
+    "--color-border",
+    "--color-overlay-hover",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-fast-max",
+    "--ease-standard",
+    "--font-weight-semibold",
+    "--radius-element",
+    "--radius-full",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--text-supporting-leading",
+    "--text-supporting-size",
+    "--text-supporting-weight"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Citation#styles",
+      "file": "src/Citation/Citation.tsx",
+      "variable": "styles",
+      "styles": {
+        "label": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "middle"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-supporting-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color, border-color, color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "max-width",
+            "value": "15em"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "labelWithIcon": [
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "labelText": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "labelInteractive": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "labelHover": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "number": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "super"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "min-width",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "numberInteractive": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "numberHover": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          }
+        ],
+        "iconWrap": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "width",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {
+        "labelInteractive": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "labelHover": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "color",
+                "value": "var(--color-text-primary)"
+              }
+            ]
+          }
+        ],
+        "numberInteractive": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "numberHover": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "label": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 81
+        },
+        "labelWithIcon": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 107
+        },
+        "labelText": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 110
+        },
+        "labelInteractive": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 116
+        },
+        "labelHover": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 122
+        },
+        "number": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 138
+        },
+        "numberInteractive": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 157
+        },
+        "numberHover": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 163
+        },
+        "iconWrap": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 174
+        },
+        "icon": {
+          "file": "src/Citation/Citation.tsx",
+          "line": 188
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "label": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "vertical-align": "middle",
+        "height": "var(--spacing-5)",
+        "font-size": "var(--text-supporting-size)",
+        "font-weight": "var(--text-supporting-weight)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "border-radius": "var(--radius-element)",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": "var(--color-border)",
+        "padding-inline": "var(--spacing-2)",
+        "margin-inline-start": "var(--spacing-0-5)",
+        "text-decoration": "none",
+        "transition-property": "background-color, border-color, color",
+        "transition-duration": "var(--duration-fast-max)",
+        "transition-timing-function": "var(--ease-standard)",
+        "max-width": "15em",
+        "overflow": "hidden"
+      }
+    },
+    "labelWithIcon": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": "var(--spacing-0-5)"
+      }
+    },
+    "labelText": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "min-width": "0"
+      }
+    },
+    "labelInteractive": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "labelHover": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": [
+          "var(--color-text-secondary)",
+          "var(--color-text-primary)"
+        ],
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "number": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "vertical-align": "super",
+        "font-size": "var(--text-supporting-size)",
+        "font-weight": "var(--font-weight-semibold)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "background-color": "var(--color-accent-muted)",
+        "border-radius": "var(--radius-full)",
+        "min-width": "var(--spacing-5)",
+        "height": "var(--spacing-5)",
+        "padding-inline": "var(--spacing-1)",
+        "text-decoration": "none",
+        "transition-property": "background-color",
+        "transition-duration": "var(--duration-fast-max)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "numberInteractive": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "numberHover": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-accent-muted)",
+          "var(--color-overlay-hover)"
+        ]
+      }
+    },
+    "iconWrap": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "width": "var(--spacing-4)",
+        "height": "var(--spacing-4)",
+        "border-radius": "var(--radius-full)",
+        "background-color": "var(--color-background-surface)",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": "var(--color-border)",
+        "overflow": "hidden",
+        "flex-shrink": "0"
+      }
+    },
+    "icon": {
+      "file": "src/Citation/Citation.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "var(--spacing-3)",
+        "height": "var(--spacing-3)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 10,
+    "expectedStyleKeys": 10,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 66,
+    "staticDeclarations": 66,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 21,
+    "coveragePercent": 100
+  }
+}

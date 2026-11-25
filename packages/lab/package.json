@@ -1,0 +1,28 @@
+{
+  "name": "@syntrofic/lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Experimental Astryx components for Vue.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["**/*.css", "**/*.vue", "**/*.ts"],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./lab.css": "./dist/lab.css"
+  },
+  "files": ["src", "dist", "README.md"],
+  "scripts": {
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "@syntrofic/core": "workspace:*",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@syntrofic/core": "workspace:*",
+    "vue": "^3.5.0"
+  }
+}

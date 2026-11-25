@@ -1,0 +1,129 @@
+{
+  "name": "CheckboxListItem",
+  "displayName": "Checkbox List Item",
+  "group": "Checkbox",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [],
+  "description": "Individual checkbox item with label, description, and end content slot. Works in collection mode (inside a CheckboxList with a value array) or standalone mode (inside List, or inside a CheckboxList without value, such as a select-all item). On a touch screen (a coarse primary pointer), a toggleable row is one press target: a touch on the label, the description or the box itself shows the pressed state on the row and its checkbox together. Where the primary pointer is fine, the box keeps its own press.",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Primary text label for the item. Rich labels may contain links or buttons, which keep their own behavior without toggling the item. A ReactNode label names the checkbox from its visible text; pass aria-label only when that text is absent, or include all visible label words in the override."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Plain-text accessible name for the checkbox, replacing the one derived from label. Applied to the checkbox control. Use it when a rich label has no visible text; otherwise the value must retain every visible label word."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Identity key. Required when the parent CheckboxList has a value array; the item throws without it there."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary content below the label: a string shows on one line and the row cuts long text with an ellipsis, so for full text pass a node, for example description={<Text type=\"supporting\">…</Text>}. String or ReactNode. The description is the checkbox's accessible description through aria-describedby, so assistive technology can tell it is the explanation for that choice."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content rendered after the label area.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "chevronDown",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Badge",
+          "props": {
+            "label": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "align",
+      "type": "'center' | 'start' | 'first-line'",
+      "required": false,
+      "default": "'center'",
+      "description": "Vertical alignment of the start and end content against the label, passed through to Item unchanged. `first-line` keeps a small mark (a checkbox) level with the first line of a wrapped label. See Item.align."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this individual item is disabled."
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this item is loading. Shows a spinner inside the checkbox and blocks interaction on this item. In collection mode, the toggled item also shows this automatically while the parent changeAction is pending."
+    },
+    {
+      "name": "isChecked",
+      "type": "boolean | 'indeterminate'",
+      "required": false,
+      "default": null,
+      "description": "Direct checked state in standalone mode: inside List, or inside a CheckboxList without value (for example, a select-all item). Ignored when the parent CheckboxList has a value array."
+    },
+    {
+      "name": "onCheck",
+      "type": "(checked: boolean) => void",
+      "required": false,
+      "default": null,
+      "description": "Direct check handler in standalone mode: inside List, or inside a CheckboxList without value. Ignored when the parent CheckboxList has a value array; that list's onChange receives the change."
+    }
+  ],
+  "examples": [
+    {
+      "label": "Rich label with an overriding aria-label",
+      "code": "<CheckboxListItem\n  label={<span>Pro plan <Badge label=\"Recommended\" /></span>}\n  aria-label=\"Pro plan Recommended option\"\n  value=\"pro\"\n/>"
+    }
+  ],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "CheckboxList",
+    "docDir": "CheckboxList",
+    "files": [
+      "CheckboxList.doc.mjs",
+      "CheckboxList.tsx",
+      "CheckboxListContext.tsx",
+      "CheckboxListItem.doc.mjs",
+      "CheckboxListItem.tsx",
+      "index.ts",
+      "requiredGroup.ts"
+    ],
+    "loc": 942,
+    "exports": [
+      "CheckboxList",
+      "CheckboxListProps",
+      "CheckboxListItem",
+      "CheckboxListItemProps"
+    ]
+  },
+  "publicNames": [
+    "CheckboxList",
+    "CheckboxListItem"
+  ],
+  "categoryInherited": true
+}

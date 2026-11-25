@@ -1,0 +1,1286 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ProgressBar",
+  "sources": [
+    "src/ProgressBar/ProgressBar.tsx",
+    "src/ProgressBar/ProgressBarMarkTooltip.tsx",
+    "src/ProgressBar/ProgressBarTouch.ts",
+    "src/ProgressBar/index.ts"
+  ],
+  "source": "src/ProgressBar/ProgressBar.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/Tooltip.tsx",
+      "names": [
+        "Tooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_astryx-motion-tempo",
+    "--_progress-bar-curve",
+    "--_progress-bar-fill",
+    "--_progress-bar-flip",
+    "--_progress-bar-min",
+    "--_progress-bar-move",
+    "--_progress-bar-pulse",
+    "--_progress-bar-pulse-curve",
+    "--_progressbar-mark-height",
+    "--_progressbar-mark-width",
+    "--color-accent",
+    "--color-background-muted",
+    "--color-background-surface",
+    "--color-on-accent",
+    "--color-text-disabled",
+    "--color-text-error",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-text-success",
+    "--color-text-warning",
+    "--duration-medium",
+    "--ease-standard",
+    "--font-weight-medium",
+    "--font-weight-normal",
+    "--radius-full",
+    "--spacing-1",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ProgressBar#styles",
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-width",
+            "value": "48px"
+          }
+        ],
+        "header": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "align-items",
+            "value": "baseline"
+          }
+        ],
+        "label": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "labelDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          }
+        ],
+        "valueLabel": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "valueLabelDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          }
+        ],
+        "visuallyHidden": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          }
+        ],
+        "trackContainer": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "styles.trackDisabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "styles.track": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "8px"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "fill": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(calc(var(--_progress-bar-fill, 0%) - 100%))"
+          },
+          {
+            "prop": "will-change",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "indeterminateFill": [
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "width",
+            "value": "40%"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "animation-name",
+            "value": "indeterminateSlide",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "1.5s"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "ease-in-out"
+          },
+          {
+            "prop": "animation-iteration-count",
+            "value": "infinite"
+          }
+        ],
+        "mark": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "width",
+            "value": "var(--_progressbar-mark-width, 2px)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_progressbar-mark-height, 8px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translate(-50%, -50%)"
+          }
+        ]
+      },
+      "selectors": {
+        "fill": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(100% - var(--_progress-bar-fill, 0%)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(min(calc(100% - var(--_progress-bar-fill, 0%)), calc(100% - var(--_progress-bar-min, 0px))) - var(--_progress-bar-flip, 0) * 0.01px))"
+              }
+            ]
+          }
+        ],
+        "indeterminateFill": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "indeterminateSlideRtl",
+                "keyframes": true
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "indeterminatePulse",
+                "keyframes": true
+              }
+            ]
+          }
+        ],
+        "mark": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translate(50%, -50%)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "fillDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ],
+        "fill": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "width",
+                "value": "var(--_progress-bar-fill, 0%)"
+              },
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              },
+              {
+                "prop": "transform",
+                "value": "none"
+              },
+              {
+                "prop": "will-change",
+                "value": "auto"
+              },
+              {
+                "prop": "transition-property",
+                "value": "width"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)",
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "width",
+                "value": "calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) + var(--_progress-bar-flip, 0) * 0.01px)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) - 100% + var(--_progress-bar-flip, 0) * 0.01px))"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "calc(var(--_progress-bar-move, 0ms) * var(--_astryx-motion-tempo, 1))"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--_progress-bar-curve, linear)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "fillEmpty": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "indeterminateFill": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "width",
+                "value": "100%"
+              },
+              {
+                "prop": "animation-name",
+                "value": "indeterminatePulse",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--_progress-bar-pulse)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--_progress-bar-pulse-curve)"
+              },
+              {
+                "prop": "animation-direction",
+                "value": "alternate"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 196
+        },
+        "header": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 203
+        },
+        "label": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 208
+        },
+        "labelDisabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 214
+        },
+        "valueLabel": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 217
+        },
+        "valueLabelDisabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 223
+        },
+        "visuallyHidden": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 226
+        },
+        "trackContainer": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 241
+        },
+        "styles.trackDisabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 249
+        },
+        "fillDisabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 252
+        },
+        "styles.track": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 262
+        },
+        "fill": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 295
+        },
+        "fillEmpty": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 369
+        },
+        "indeterminateFill": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 375
+        },
+        "mark": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 436
+        }
+      },
+      "keyframes": {
+        "indeterminateSlide": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "frames": {
+            "0%": [
+              {
+                "prop": "transform",
+                "value": "translateX(-100%)"
+              }
+            ],
+            "100%": [
+              {
+                "prop": "transform",
+                "value": "translateX(250%)"
+              }
+            ]
+          }
+        },
+        "indeterminateSlideRtl": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "frames": {
+            "0%": [
+              {
+                "prop": "transform",
+                "value": "translateX(100%)"
+              }
+            ],
+            "100%": [
+              {
+                "prop": "transform",
+                "value": "translateX(-250%)"
+              }
+            ]
+          }
+        },
+        "indeterminatePulse": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "var(--_progress-bar-pulse-floor)"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ProgressBar#variantStyles",
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "variable": "variantStyles",
+      "styles": {
+        "variantStyles.accent": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "variantStyles.success": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-success)"
+          }
+        ],
+        "variantStyles.warning": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-warning)"
+          }
+        ],
+        "variantStyles.error": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-error)"
+          }
+        ],
+        "variantStyles.neutral": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "variantStyles.disabled": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "variantStyles.accent": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 449
+        },
+        "variantStyles.success": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 456
+        },
+        "variantStyles.warning": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 459
+        },
+        "variantStyles.error": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 462
+        },
+        "variantStyles.neutral": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 469
+        },
+        "variantStyles.disabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 472
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ProgressBar#markOnFillStyles",
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "variable": "markOnFillStyles",
+      "styles": {
+        "markOnFillStyles.accent": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-on-accent)"
+          }
+        ],
+        "markOnFillStyles.success": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "markOnFillStyles.warning": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "markOnFillStyles.error": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "markOnFillStyles.neutral": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "markOnFillStyles.disabled": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "markOnFillStyles.accent": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 481
+        },
+        "markOnFillStyles.success": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 484
+        },
+        "markOnFillStyles.warning": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 487
+        },
+        "markOnFillStyles.error": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 490
+        },
+        "markOnFillStyles.neutral": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 493
+        },
+        "markOnFillStyles.disabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 496
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ProgressBar#markOnTrackStyles",
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "variable": "markOnTrackStyles",
+      "styles": {
+        "markOnTrackStyles.track": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "markOnTrackStyles.trackDisabled": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "markOnTrackStyles.track": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 515
+        },
+        "markOnTrackStyles.trackDisabled": {
+          "file": "src/ProgressBar/ProgressBar.tsx",
+          "line": 520
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "container": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-1)",
+        "width": "100%",
+        "min-width": "48px"
+      }
+    },
+    "header": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "justify-content": "space-between",
+        "align-items": "baseline"
+      }
+    },
+    "label": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "font-weight": "var(--font-weight-medium)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "labelDisabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-disabled)"
+      }
+    },
+    "valueLabel": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "valueLabelDisabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-disabled)"
+      }
+    },
+    "visuallyHidden": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "padding": "0",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "clip": "rect(0, 0, 0, 0)",
+        "white-space": "nowrap",
+        "border-width": "0"
+      }
+    },
+    "trackContainer": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "width": "100%"
+      }
+    },
+    "styles.trackDisabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5"
+      }
+    },
+    "fillDisabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-color": "GrayText"
+      }
+    },
+    "styles.track": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "height": "8px",
+        "background-color": "var(--color-background-muted)",
+        "border-radius": "var(--radius-full)",
+        "overflow": "hidden"
+      }
+    },
+    "fill": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": [
+          "100%",
+          "var(--_progress-bar-fill, 0%)",
+          "calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) + var(--_progress-bar-flip, 0) * 0.01px)"
+        ],
+        "height": "100%",
+        "border-radius": "var(--radius-full)",
+        "transform": [
+          "translateX(calc(var(--_progress-bar-fill, 0%) - 100%))",
+          "none",
+          "translateX(calc(100% - var(--_progress-bar-fill, 0%)))",
+          "translateX(calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) - 100% + var(--_progress-bar-flip, 0) * 0.01px))",
+          "translateX(calc(min(calc(100% - var(--_progress-bar-fill, 0%)), calc(100% - var(--_progress-bar-min, 0px))) - var(--_progress-bar-flip, 0) * 0.01px))"
+        ],
+        "will-change": [
+          "transform",
+          "auto"
+        ],
+        "transition-property": [
+          "transform",
+          "width"
+        ],
+        "transition-duration": [
+          "var(--duration-medium)",
+          "calc(var(--_progress-bar-move, 0ms) * var(--_astryx-motion-tempo, 1))",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "var(--_progress-bar-curve, linear)"
+        ],
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "fillEmpty": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0"
+      }
+    },
+    "indeterminateFill": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "100%",
+        "width": [
+          "40%",
+          "100%"
+        ],
+        "border-radius": "var(--radius-full)",
+        "animation-duration": [
+          "1.5s",
+          "var(--_progress-bar-pulse)"
+        ],
+        "animation-timing-function": [
+          "ease-in-out",
+          "var(--_progress-bar-pulse-curve)"
+        ],
+        "animation-iteration-count": "infinite",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px",
+        "animation-direction": "alternate"
+      }
+    },
+    "mark": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "50%",
+        "width": "var(--_progressbar-mark-width, 2px)",
+        "height": "var(--_progressbar-mark-height, 8px)",
+        "transform": [
+          "translate(-50%, -50%)",
+          "translate(50%, -50%)"
+        ]
+      }
+    },
+    "variantStyles.accent": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-accent)"
+      }
+    },
+    "variantStyles.success": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-text-success)"
+      }
+    },
+    "variantStyles.warning": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-text-warning)"
+      }
+    },
+    "variantStyles.error": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-text-error)"
+      }
+    },
+    "variantStyles.neutral": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-text-secondary)"
+      }
+    },
+    "variantStyles.disabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-text-secondary)"
+      }
+    },
+    "markOnFillStyles.accent": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnFillStyles",
+      "declarations": {
+        "background-color": "var(--color-on-accent)"
+      }
+    },
+    "markOnFillStyles.success": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnFillStyles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "markOnFillStyles.warning": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnFillStyles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "markOnFillStyles.error": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnFillStyles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "markOnFillStyles.neutral": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnFillStyles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "markOnFillStyles.disabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnFillStyles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "markOnTrackStyles.track": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnTrackStyles",
+      "declarations": {
+        "background-color": "var(--color-text-primary)"
+      }
+    },
+    "markOnTrackStyles.trackDisabled": {
+      "file": "src/ProgressBar/ProgressBar.tsx",
+      "group": "markOnTrackStyles",
+      "declarations": {
+        "background-color": "var(--color-text-secondary)"
+      }
+    }
+  },
+  "keyAliases": {
+    "styles.trackDisabled": {
+      "scope": "ProgressBar#styles",
+      "key": "trackDisabled"
+    },
+    "styles.track": {
+      "scope": "ProgressBar#styles",
+      "key": "track"
+    },
+    "variantStyles.accent": {
+      "scope": "ProgressBar#variantStyles",
+      "key": "accent"
+    },
+    "variantStyles.success": {
+      "scope": "ProgressBar#variantStyles",
+      "key": "success"
+    },
+    "variantStyles.warning": {
+      "scope": "ProgressBar#variantStyles",
+      "key": "warning"
+    },
+    "variantStyles.error": {
+      "scope": "ProgressBar#variantStyles",
+      "key": "error"
+    },
+    "variantStyles.neutral": {
+      "scope": "ProgressBar#variantStyles",
+      "key": "neutral"
+    },
+    "variantStyles.disabled": {
+      "scope": "ProgressBar#variantStyles",
+      "key": "disabled"
+    },
+    "markOnFillStyles.accent": {
+      "scope": "ProgressBar#markOnFillStyles",
+      "key": "accent"
+    },
+    "markOnFillStyles.success": {
+      "scope": "ProgressBar#markOnFillStyles",
+      "key": "success"
+    },
+    "markOnFillStyles.warning": {
+      "scope": "ProgressBar#markOnFillStyles",
+      "key": "warning"
+    },
+    "markOnFillStyles.error": {
+      "scope": "ProgressBar#markOnFillStyles",
+      "key": "error"
+    },
+    "markOnFillStyles.neutral": {
+      "scope": "ProgressBar#markOnFillStyles",
+      "key": "neutral"
+    },
+    "markOnFillStyles.disabled": {
+      "scope": "ProgressBar#markOnFillStyles",
+      "key": "disabled"
+    },
+    "markOnTrackStyles.track": {
+      "scope": "ProgressBar#markOnTrackStyles",
+      "key": "track"
+    },
+    "markOnTrackStyles.trackDisabled": {
+      "scope": "ProgressBar#markOnTrackStyles",
+      "key": "trackDisabled"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 29,
+    "expectedStyleKeys": 29,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 101,
+    "staticDeclarations": 101,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 3,
+    "tokens": 28,
+    "coveragePercent": 100
+  }
+}

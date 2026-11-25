@@ -1,9 +1,0 @@
-<!doctype html>
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{layout :: html(~{::title}, ~{::content})}">
-<title th:text="|文章标签 · ${site.title}|"></title>
-<section th:fragment="content" class="collection">
-  <header class="page-head"><h1>文章标签</h1></header>
-  <div class="tags"><a th:each="tag : ${tags}" th:href="@{${tag.status.permalink}}" th:text="${tag.spec.displayName}"></a></div>
-  <p class="empty" th:if="${#lists.isEmpty(tags)}">暂无标签。</p>
-</section>
-</html>

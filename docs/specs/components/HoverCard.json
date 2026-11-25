@@ -1,0 +1,133 @@
+{
+  "name": "HoverCard",
+  "displayName": "Hover Card",
+  "group": "HoverCard",
+  "category": "Overlay",
+  "tier": 4,
+  "keywords": [
+    "hovercard",
+    "hover card",
+    "popover",
+    "tooltip",
+    "preview card",
+    "flyout",
+    "overlay",
+    "hover popup"
+  ],
+  "description": "HoverCard shows additional information when the user hovers or focuses a trigger element. Use it for profile cards, link summaries, or inline definitions where the user needs more context without navigating away.",
+  "usage": {
+    "description": "HoverCard shows additional information when the user hovers or focuses a trigger element. Use it for profile cards, link summaries, or inline definitions where the user needs more context without navigating away.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Keep content supplementary; hover cards should enhance understanding without blocking the primary workflow."
+      },
+      {
+        "guidance": true,
+        "description": "Provide a dashed underline on text triggers so users know the element is hoverable."
+      },
+      {
+        "guidance": true,
+        "description": "Use the hook API (useHoverCard) when you need more control over timing or placement."
+      },
+      {
+        "guidance": true,
+        "description": "Leave touchTrigger on auto so a tap opens the card on triggers that do nothing else, and stays out of the way on triggers that perform an action."
+      },
+      {
+        "guidance": false,
+        "description": "Place critical actions or required information inside a hover card; users may miss content that only appears on hover."
+      },
+      {
+        "guidance": false,
+        "description": "Use a hover card when a simple Tooltip or Popover would suffice."
+      },
+      {
+        "guidance": false,
+        "description": "Use a HoverCard for content the user must interact with; it disappears when the cursor leaves."
+      },
+      {
+        "guidance": false,
+        "description": "Put the trigger inside SVG <foreignObject>. In Chromium it cannot be a CSS anchor, so the card opens at the viewport corner. Render the trigger in an HTML layer positioned over the SVG node instead, and keep the SVG for shapes, edges and labels."
+      },
+      {
+        "guidance": true,
+        "description": "Prefer placing HoverCard in a block context rather than directly in a <p>, heading, or link. Those placements are supported when necessary through a corrective portal, but the DOM and tab order may differ."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Trigger",
+        "required": true,
+        "description": "The element that opens the hover card on hover or focus: a button, link, or inline text."
+      },
+      {
+        "name": "Card",
+        "required": true,
+        "description": "The floating overlay with the preview content, anchored to the trigger."
+      },
+      {
+        "name": "Body",
+        "required": true,
+        "description": "The main content area: profile info, link summary, or any rich content."
+      },
+      {
+        "name": "Actions",
+        "required": false,
+        "description": "Optional buttons inside the card for follow-up actions like Follow or Message."
+      }
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-hover-card"
+      }
+    ],
+    "vars": [
+      {
+        "name": "--_hovercard-radius",
+        "description": "Border radius of the hover card",
+        "default": "var(--radius-container)",
+        "private": true
+      }
+    ],
+    "derived": [
+      {
+        "property": "borderRadius",
+        "vars": [
+          "--_hovercard-radius"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "HoverCard",
+    "docDir": "HoverCard",
+    "files": [
+      "HoverCard.doc.mjs",
+      "HoverCard.tsx",
+      "index.ts",
+      "mergeIds.ts",
+      "popupTrigger.ts",
+      "useHoverCard.doc.mjs",
+      "useHoverCard.tsx"
+    ],
+    "loc": 1428,
+    "exports": [
+      "useHoverCard",
+      "HoverCardFocusTrigger",
+      "HoverCardTouchTrigger",
+      "HoverCardOptions",
+      "HoverCardReturn",
+      "HoverCard",
+      "HoverCardProps"
+    ]
+  },
+  "publicNames": [
+    "HoverCard"
+  ]
+}

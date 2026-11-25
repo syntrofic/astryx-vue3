@@ -1,0 +1,871 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Swipe",
+  "sources": [
+    "src/Swipe/SwipeActionsLayer.tsx",
+    "src/Swipe/createSwipe.ts",
+    "src/Swipe/index.ts",
+    "src/Swipe/swipeHost.stylex.ts",
+    "src/Swipe/swipeHost.ts",
+    "src/Swipe/useSwipeAction.ts"
+  ],
+  "source": "src/Swipe/SwipeActionsLayer.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--_item-swipe-confirm",
+    "--_item-swipe-open",
+    "--_item-swipe-pin",
+    "--_item-swipe-sign",
+    "--_item-swipe-slide",
+    "--_item-swipe-travel",
+    "--color-accent",
+    "--color-background-surface",
+    "--color-error",
+    "--color-neutral",
+    "--color-on-accent",
+    "--color-on-error",
+    "--color-text-primary",
+    "--font-family-body",
+    "--font-weight-medium",
+    "--spacing-1",
+    "--spacing-3",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "SwipeActionsLayer#styles",
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "variable": "styles",
+      "styles": {
+        "swipePanel": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "border-radius",
+            "value": "inherit"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "transform",
+            "value": "translate3d(calc(-1 * var(--_item-swipe-travel, 0px)), 0, 0)"
+          }
+        ],
+        "swipeTrack": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "200%"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "border-radius",
+            "value": "inherit"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "transform",
+            "value": "translate3d(var(--_item-swipe-travel, 0px), 0, 0)"
+          }
+        ],
+        "swipeTrackLeading": [
+          {
+            "prop": "inset-inline-end",
+            "value": "100%"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "row-reverse"
+          }
+        ],
+        "swipeTrackTrailing": [
+          {
+            "prop": "inset-inline-start",
+            "value": "100%"
+          }
+        ],
+        "swipeEntry": [
+          {
+            "prop": "transform",
+            "value": "translate3d(calc(var(--_item-swipe-pin, 0px) - var(--_item-swipe-sign, 1) * min(var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px), var(--_item-swipe-open, 0px))), 0, 0)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "72px"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "appearance",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "swipeEntryCovered": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          }
+        ],
+        "swipeEntryDisabled": [
+          {
+            "prop": "filter",
+            "value": "opacity(0.5)"
+          }
+        ],
+        "swipeOuterEntry": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "transform",
+            "value": "translate3d(calc(calc(var(--_item-swipe-pin, 0px) - var(--_item-swipe-sign, 1) * min(var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px), var(--_item-swipe-open, 0px))) + var(--_item-swipe-slide, 0px) * var(--_item-swipe-confirm, 0)), 0, 0)"
+          }
+        ]
+      },
+      "selectors": {
+        "swipeTrack": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "z-index",
+                "value": "-1"
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "swipeTrackCovered": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "swipeEntry": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "swipeOuterEntryLeading": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "100%"
+              },
+              {
+                "prop": "width",
+                "value": "100vw"
+              },
+              {
+                "prop": "background-color",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "swipeOuterEntryTrailing": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "100%"
+              },
+              {
+                "prop": "width",
+                "value": "100vw"
+              },
+              {
+                "prop": "background-color",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "swipePanel": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 59
+        },
+        "swipeTrack": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 78
+        },
+        "swipeTrackCovered": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 97
+        },
+        "swipeTrackLeading": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 103
+        },
+        "swipeTrackTrailing": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 107
+        },
+        "swipeEntry": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 110
+        },
+        "swipeEntryCovered": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 139
+        },
+        "swipeEntryDisabled": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 144
+        },
+        "swipeOuterEntry": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 152
+        },
+        "swipeOuterEntryLeading": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 156
+        },
+        "swipeOuterEntryTrailing": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 167
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SwipeActionsLayer#swipeVariantStyles",
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "variable": "swipeVariantStyles",
+      "styles": {
+        "swipeVariantStyles.neutral": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "swipeVariantStyles.accent": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-accent)"
+          }
+        ],
+        "swipeVariantStyles.destructive": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-error)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-error)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "swipeVariantStyles.destructive": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "swipeVariantStyles.neutral": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 183
+        },
+        "swipeVariantStyles.accent": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 187
+        },
+        "swipeVariantStyles.destructive": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 191
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SwipeActionsLayer#swipeTrackFillStyles",
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "variable": "swipeTrackFillStyles",
+      "styles": {},
+      "selectors": {
+        "swipeTrackFillStyles.neutral": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-neutral)"
+              }
+            ]
+          }
+        ],
+        "swipeTrackFillStyles.accent": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-accent)"
+              }
+            ]
+          }
+        ],
+        "swipeTrackFillStyles.destructive": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-error)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "swipeTrackFillStyles.neutral": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 208
+        },
+        "swipeTrackFillStyles.accent": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 211
+        },
+        "swipeTrackFillStyles.destructive": {
+          "file": "src/Swipe/SwipeActionsLayer.tsx",
+          "line": 214
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "swipeHost#swipeHostStyles",
+      "file": "src/Swipe/swipeHost.stylex.ts",
+      "variable": "swipeHostStyles",
+      "styles": {
+        "root": [
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          },
+          {
+            "prop": "transform",
+            "value": "translate3d(var(--_item-swipe-travel, 0px), 0, 0)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Swipe/swipeHost.stylex.ts",
+          "line": 23
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "swipePanel": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block": "0",
+        "inset-inline": "0",
+        "overflow": "clip",
+        "border-radius": "inherit",
+        "pointer-events": "none",
+        "transform": "translate3d(calc(-1 * var(--_item-swipe-travel, 0px)), 0, 0)"
+      }
+    },
+    "swipeTrack": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block": "0",
+        "width": "200%",
+        "overflow": "clip",
+        "border-radius": "inherit",
+        "display": "flex",
+        "isolation": "isolate",
+        "background-color": "var(--color-background-surface)",
+        "transform": "translate3d(var(--_item-swipe-travel, 0px), 0, 0)",
+        "content": "\"\"",
+        "inset": "0",
+        "z-index": "-1",
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "swipeTrackCovered": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1"
+      }
+    },
+    "swipeTrackLeading": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-end": "100%",
+        "flex-direction": "row-reverse"
+      }
+    },
+    "swipeTrackTrailing": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "100%"
+      }
+    },
+    "swipeEntry": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translate3d(calc(var(--_item-swipe-pin, 0px) - var(--_item-swipe-sign, 1) * min(var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px), var(--_item-swipe-open, 0px))), 0, 0)",
+        "flex-shrink": "0",
+        "pointer-events": "auto",
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "var(--spacing-1)",
+        "min-width": "72px",
+        "height": "100%",
+        "padding-inline": "var(--spacing-3)",
+        "box-sizing": "border-box",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "appearance": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "font-weight": "var(--font-weight-medium)",
+        "line-height": "var(--text-supporting-leading)",
+        "white-space": "nowrap"
+      }
+    },
+    "swipeEntryCovered": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0"
+      }
+    },
+    "swipeEntryDisabled": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "filter": "opacity(0.5)"
+      }
+    },
+    "swipeOuterEntry": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "transform": "translate3d(calc(calc(var(--_item-swipe-pin, 0px) - var(--_item-swipe-sign, 1) * min(var(--_item-swipe-sign, 1) * var(--_item-swipe-travel, 0px), var(--_item-swipe-open, 0px))) + var(--_item-swipe-slide, 0px) * var(--_item-swipe-confirm, 0)), 0, 0)"
+      }
+    },
+    "swipeOuterEntryLeading": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-block": "0",
+        "inset-inline-end": "100%",
+        "width": "100vw",
+        "background-color": "inherit",
+        "pointer-events": "none"
+      }
+    },
+    "swipeOuterEntryTrailing": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-block": "0",
+        "inset-inline-start": "100%",
+        "width": "100vw",
+        "background-color": "inherit",
+        "pointer-events": "none"
+      }
+    },
+    "swipeVariantStyles.neutral": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "swipeVariantStyles",
+      "declarations": {
+        "background-color": "var(--color-neutral)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "swipeVariantStyles.accent": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "swipeVariantStyles",
+      "declarations": {
+        "background-color": "var(--color-accent)",
+        "color": "var(--color-on-accent)"
+      }
+    },
+    "swipeVariantStyles.destructive": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "swipeVariantStyles",
+      "declarations": {
+        "background-color": "var(--color-error)",
+        "color": "var(--color-on-error)",
+        "border-width": [
+          "0",
+          "1px"
+        ],
+        "border-style": [
+          "none",
+          "solid"
+        ],
+        "border-color": "CanvasText"
+      }
+    },
+    "swipeTrackFillStyles.neutral": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "swipeTrackFillStyles",
+      "declarations": {
+        "background-color": "var(--color-neutral)"
+      }
+    },
+    "swipeTrackFillStyles.accent": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "swipeTrackFillStyles",
+      "declarations": {
+        "background-color": "var(--color-accent)"
+      }
+    },
+    "swipeTrackFillStyles.destructive": {
+      "file": "src/Swipe/SwipeActionsLayer.tsx",
+      "group": "swipeTrackFillStyles",
+      "declarations": {
+        "background-color": "var(--color-error)"
+      }
+    },
+    "root": {
+      "file": "src/Swipe/swipeHost.stylex.ts",
+      "group": "swipeHostStyles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom",
+        "transform": "translate3d(var(--_item-swipe-travel, 0px), 0, 0)"
+      }
+    }
+  },
+  "keyAliases": {
+    "swipeVariantStyles.neutral": {
+      "scope": "SwipeActionsLayer#swipeVariantStyles",
+      "key": "neutral"
+    },
+    "swipeVariantStyles.accent": {
+      "scope": "SwipeActionsLayer#swipeVariantStyles",
+      "key": "accent"
+    },
+    "swipeVariantStyles.destructive": {
+      "scope": "SwipeActionsLayer#swipeVariantStyles",
+      "key": "destructive"
+    },
+    "swipeTrackFillStyles.neutral": {
+      "scope": "SwipeActionsLayer#swipeTrackFillStyles",
+      "key": "neutral"
+    },
+    "swipeTrackFillStyles.accent": {
+      "scope": "SwipeActionsLayer#swipeTrackFillStyles",
+      "key": "accent"
+    },
+    "swipeTrackFillStyles.destructive": {
+      "scope": "SwipeActionsLayer#swipeTrackFillStyles",
+      "key": "destructive"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 18,
+    "expectedStyleKeys": 18,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 83,
+    "staticDeclarations": 83,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 19,
+    "coveragePercent": 100
+  }
+}

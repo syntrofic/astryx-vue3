@@ -1,0 +1,26 @@
+.transfer-list { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+.transfer-list__heading { display: flex; flex-direction: column; gap: var(--spacing-1); padding-inline: var(--spacing-3); }
+.transfer-list__controls { display: flex; align-items: flex-end; gap: var(--spacing-2); min-width: 0; padding: var(--spacing-3); }
+.transfer-list__panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+.transfer-list__panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.transfer-list__panel:focus-visible { outline-offset: -2px; }
+.transfer-list__panel--available { border-inline-start: var(--border-width) solid var(--color-border); }
+.transfer-list__panel-header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-3); border-block-end: var(--border-width) solid var(--color-border); }
+.transfer-list__panel-body { min-block-size: var(--transfer-list-panel-min-block-size, 12rem); max-block-size: var(--transfer-list-panel-max-block-size, 20rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.transfer-list__header-action { height: auto; min-block-size: var(--size-element-sm); padding: 0; border-radius: 0; color: var(--color-text-accent); background-image: none; font-size: var(--text-body-size); font-weight: var(--text-body-weight); line-height: var(--text-body-leading); }
+.transfer-list__header-action:hover:where(:not(:disabled,[aria-disabled="true"])) { background-image: none; text-decoration: underline; }
+.transfer-list__group-heading { padding: var(--spacing-1) var(--spacing-3); margin-block-start: var(--spacing-1); }
+.transfer-list__group-heading:first-child { margin-block-start: 0; }
+.transfer-list__item { min-width: 0; padding-inline: var(--spacing-3); }
+.transfer-list__item.transfer-list__item--disabled { pointer-events: auto; }
+.transfer-list__clear-handle { margin-inline-end: 20px; }
+.transfer-list__disabled-remove { opacity: 1; }
+.transfer-list__empty { display: flex; align-items: center; justify-content: center; min-block-size: var(--transfer-list-panel-min-block-size, 12rem); padding: var(--spacing-4); text-align: center; }
+@container (max-width: 40rem) {
+  .transfer-list__panels { grid-template-columns: minmax(0, 1fr); }
+  .transfer-list__panel { overflow: visible; }
+  .transfer-list__panel--available { border-inline-start-width: 0; border-block-start: var(--border-width) solid var(--color-border); }
+  .transfer-list__panel-header { background-color: var(--color-background-body); }
+  .transfer-list__panel-body { min-block-size: 0; max-block-size: none; overflow-y: visible; overscroll-behavior: auto; scrollbar-gutter: auto; }
+  .transfer-list__empty { min-block-size: 0; }
+}

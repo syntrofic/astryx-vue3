@@ -1,0 +1,204 @@
+{
+  "name": "Stepper",
+  "displayName": "Stepper",
+  "group": "Stepper",
+  "category": "Navigation",
+  "tier": 4,
+  "keywords": [
+    "stepper",
+    "steps",
+    "wizard",
+    "workflow",
+    "progress",
+    "multi-step",
+    "form wizard",
+    "onboarding"
+  ],
+  "description": "Steppers display progress through a sequence of logical and numbered steps. Use them for multi-step workflows like forms, onboarding flows, or checkout processes where users need to see their position and the steps ahead. Rendered as an ordered list (not a navigation landmark).",
+  "usage": {
+    "description": "Steppers display progress through a sequence of logical and numbered steps. Use them for multi-step workflows like forms, onboarding flows, or checkout processes where users need to see their position and the steps ahead. Rendered as an ordered list (not a navigation landmark).",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Keep step labels short and descriptive: \"Payment\" not \"Enter your payment information\"."
+      },
+      {
+        "guidance": true,
+        "description": "Use the vertical orientation when steps carry longer descriptions. A horizontal stepper handles narrow containers itself: once the frame gives each step less than horizontalOptions.minimumStepWidth (112px by default) it drops the labels for a segmented track and uses the configured collapsedVariant beneath it."
+      },
+      {
+        "guidance": true,
+        "description": "Set horizontalOptions.collapsedVariant to 'withLabel' when the page already supplies Back/Continue, or to 'hiddenLabel' when surrounding UI owns both the current-step heading and navigation and only a bare progress track is needed."
+      },
+      {
+        "guidance": true,
+        "description": "Provide onStepClick for non-linear workflows where users may need to revisit earlier steps."
+      },
+      {
+        "guidance": true,
+        "description": "Use status only to apply a semantic color (accent/success/warning/error); pass a custom icon for richer indicators."
+      },
+      {
+        "guidance": false,
+        "description": "Use a stepper for fewer than 3 steps; a simple heading or progress bar works better."
+      },
+      {
+        "guidance": false,
+        "description": "Use more than 7 steps; consider grouping related steps or using a different pattern."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Stepper",
+        "required": true,
+        "description": "The ordered list holding the steps. Owns the orientation and the indicator placement the whole flow is laid out on."
+      },
+      {
+        "name": "Frame",
+        "required": true,
+        "description": "The layout frame that groups the ordered steps with the optional compact summary shown at narrow widths."
+      },
+      {
+        "name": "Compact summary",
+        "required": false,
+        "description": "The optional row a horizontal Stepper adds directly beneath the track once it is too narrow to label every step. horizontalOptions.collapsedVariant chooses a label with Previous/Next controls, the label alone, or no row for a bare progress track. The on-track layout keeps its indicators on the rail instead of repeating the active indicator beside the label. Every step keeps its name in the accessible sequence at any width."
+      },
+      {
+        "name": "Step",
+        "required": true,
+        "description": "One step in the flow, and the element carrying its status. Wraps the indicator, label, description, and the track segments belonging to it."
+      },
+      {
+        "name": "Progress bar",
+        "required": true,
+        "description": "A 4px segmented bar per step. Filled for completed and active steps. Advancing one step grows the fill along the track it just covered, so the movement reads as progress rather than a bar changing color. Every other change applies at once: going back, jumping forward by more than one step, mounting mid-flow, and any change at all under prefers-reduced-motion. Where a span is drawn by more than one segment (the on-track layouts split it between two steps, three when a content slot sits between them), the segments run in track order at one constant speed, so the fill reads as a single line growing rather than pieces lighting in turn."
+      },
+      {
+        "name": "Connector",
+        "required": false,
+        "description": "The track drawn between indicators in the on-track layouts. Each connector paints an unfilled line and, over it, the accent fill covering the progress made. How many pieces a connector is drawn from is an implementation detail of the layout, not a themeable part; use --step-connector-gap to hold the track off the indicator."
+      },
+      {
+        "name": "Indicator",
+        "required": false,
+        "description": "A numbered badge, a check, or any custom icon. Controlled via the indicator prop."
+      },
+      {
+        "name": "Label",
+        "required": true,
+        "description": "Text identifying the step."
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "description": "Supporting text below the label with additional context."
+      }
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-stepper",
+        "visualProps": [
+          "orientation",
+          "indicatorPosition"
+        ]
+      },
+      {
+        "className": "astryx-stepper-frame"
+      },
+      {
+        "className": "astryx-stepper-summary"
+      },
+      {
+        "className": "astryx-step",
+        "visualProps": [
+          "progress",
+          "status"
+        ],
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "className": "astryx-step-indicator",
+        "visualProps": [
+          "progress",
+          "status",
+          "disabled"
+        ],
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "className": "astryx-step-label",
+        "visualProps": [
+          "progress",
+          "status",
+          "disabled"
+        ],
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "className": "astryx-step-description",
+        "visualProps": [
+          "progress",
+          "status"
+        ]
+      },
+      {
+        "className": "astryx-step-bar"
+      },
+      {
+        "className": "astryx-step-connector"
+      }
+    ],
+    "vars": [
+      {
+        "name": "--step-connector-gap",
+        "description": "Gap a connector leaves where it meets the indicator, spent on the side facing it. Applies to the on-track layouts, whose connector is drawn as one segment either side of the node; 0 leaves the track running unbroken through it.",
+        "default": "0px"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Stepper",
+    "docDir": "Stepper",
+    "files": [
+      "Step.doc.mjs",
+      "Step.tsx",
+      "StepStatus.ts",
+      "Stepper.doc.mjs",
+      "Stepper.tsx",
+      "StepperContext.ts",
+      "index.ts",
+      "stepper.stylex.ts"
+    ],
+    "loc": 2704,
+    "exports": [
+      "Stepper",
+      "StepperCollapsedVariant",
+      "StepperHorizontalOptions",
+      "StepperProps",
+      "Step",
+      "StepProps",
+      "StepIndicatorPreset",
+      "StepStatus",
+      "useStepperContext",
+      "StepperContextValue",
+      "StepperRegistrationOptions",
+      "StepperOrientation",
+      "StepperIndicatorPosition"
+    ]
+  },
+  "publicNames": [
+    "Step",
+    "Stepper"
+  ]
+}

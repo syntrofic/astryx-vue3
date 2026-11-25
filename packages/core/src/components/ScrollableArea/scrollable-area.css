@@ -1,0 +1,60 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17：
+ *   src/hooks/useScrollableArea.ts（styles.overflow 动态样式；共享实现见
+ *   packages/core/src/composables/useScrollableArea.ts）
+ *   src/utils/focusOutline.stylex.ts（focusOutlineStyles.focusVisible）
+ *   src/Layout/containerBlockBleed.stylex.ts（containerBlockBleedStyles.publish）
+ *
+ * @file scrollable-area.css
+ * @output ScrollableArea 的 hook 独占声明 / 共享 focus ring / 内容盒 block 出血发布
+ * @position 这三组声明都不在 ScrollableArea.tsx 自身的 `stylex.create` 里
+ *   （分别来自 hook、共享 focus 工具、Layout 共享模块）。parity:css 的官方声明集只抽取
+ *   组件目录自身，若放进 .vue 的 <style> 会被判为「多余属性」❌，所以按独立 CSS 文件提供
+ *   （与 Layout/layout.css 同一做法），由 index.ts 引入。
+ *   共享 composables / styles 落地后，应把 overflow 与 focus ring 迁移到共享模块。
+ */
+
+@layer astryx-base {
+  /* ----- useScrollableArea 的 styles.overflow（ADR-4：内联变量 + 类规则）----- */
+  .astryx-scrollable-area {
+    overflow-x: var(--astryx-scroll-overflow-x);
+    overflow-y: var(--astryx-scroll-overflow-y);
+  }
+
+  /* ----- focusOutlineStyles.focusVisible（共享 focus ring 令牌）----- */
+  .astryx-scrollable-area {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+  .astryx-scrollable-area:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* ----- containerBlockBleedStyles.publish（内容盒是 padding 发布者）----- */
+  .astryx-scrollable-area__content {
+    --_container-bleed-block-start: 0px;
+    --_container-bleed-block-end: 0px;
+  }
+  .astryx-scrollable-area__content:has(> [data-container-corner]:first-child) {
+    --_container-bleed-block-start: var(--container-padding-block-start, 0px);
+  }
+  .astryx-scrollable-area__content:has(
+      > [data-container-corner]:first-child
+    ):has(> * [data-container-corner]) {
+    --_container-bleed-block-start: 0px;
+  }
+  .astryx-scrollable-area__content:has(> [data-container-corner]:last-child) {
+    --_container-bleed-block-end: var(--container-padding-block-end, 0px);
+  }
+  .astryx-scrollable-area__content:has(
+      > [data-container-corner]:last-child
+    ):has(> * [data-container-corner]) {
+    --_container-bleed-block-end: 0px;
+  }
+}

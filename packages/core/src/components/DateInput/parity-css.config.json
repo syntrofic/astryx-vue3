@@ -1,0 +1,5 @@
+{
+  "n/aKeys": {
+    "divider": "官方 TouchDateField.tsx 声明了 divider 样式，但任何表面都不渲染该节点（dead style key，官方源码中也无引用）。Vue 版无从映射到 DOM，按 n/a 登记，不添加假节点/假 CSS。"
+  }
+}

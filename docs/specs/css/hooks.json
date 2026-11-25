@@ -1,0 +1,2553 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "hooks",
+  "sources": [
+    "src/hooks/AnnounceRenderedText.tsx",
+    "src/hooks/ModalAnnounceProvider.tsx",
+    "src/hooks/StackItemScrollRegion.tsx",
+    "src/hooks/actionGroupTracker.ts",
+    "src/hooks/anchoredHint.tsx",
+    "src/hooks/computeOverflow.ts",
+    "src/hooks/containerReveal.stylex.ts",
+    "src/hooks/focusableSelector.ts",
+    "src/hooks/index.ts",
+    "src/hooks/isRtlElement.ts",
+    "src/hooks/longPressDetector.ts",
+    "src/hooks/mediaSide.ts",
+    "src/hooks/menuPressGesture.ts",
+    "src/hooks/menuPressMarker.ts",
+    "src/hooks/menuPressOnItems.ts",
+    "src/hooks/menuPressValues.ts",
+    "src/hooks/modalAnnounce.ts",
+    "src/hooks/pressGroupContext.ts",
+    "src/hooks/rootScrollStyles.ts",
+    "src/hooks/scrollEdgeFade.ts",
+    "src/hooks/scrollGeometry.ts",
+    "src/hooks/scrollGeometrySubscriptions.ts",
+    "src/hooks/scrollKeyboardDelegation.ts",
+    "src/hooks/scrollLockTouchGuard.ts",
+    "src/hooks/scrollOwnerRegistry.ts",
+    "src/hooks/scrollbarGutter.ts",
+    "src/hooks/statusButtonPress.ts",
+    "src/hooks/useActionGroupTracking.ts",
+    "src/hooks/useAdaptivePresentation.ts",
+    "src/hooks/useAnimatedLayout.ts",
+    "src/hooks/useAnimator.ts",
+    "src/hooks/useAnnounce.ts",
+    "src/hooks/useAnnounceRenderedText.ts",
+    "src/hooks/useAttachment.ts",
+    "src/hooks/useAutoMediaMode.ts",
+    "src/hooks/useBusyAnnouncement.ts",
+    "src/hooks/useClickableContainer.ts",
+    "src/hooks/useClipboard.ts",
+    "src/hooks/useCommittedRef.ts",
+    "src/hooks/useContainerReveal.ts",
+    "src/hooks/useDevWarning.ts",
+    "src/hooks/useDragToSnapPoints.ts",
+    "src/hooks/useEntryAnimation.ts",
+    "src/hooks/useFocusReturnVisibility.ts",
+    "src/hooks/useFocusTrap.ts",
+    "src/hooks/useGridFocus.ts",
+    "src/hooks/useGroupPressTracking.ts",
+    "src/hooks/useHighlightedOptionScroll.ts",
+    "src/hooks/useHotkeys.ts",
+    "src/hooks/useImageMode.ts",
+    "src/hooks/useIndicatorFocusRing.tsx",
+    "src/hooks/useInputContainer.ts",
+    "src/hooks/useInputStatusIcon.tsx",
+    "src/hooks/useInteractiveRole.ts",
+    "src/hooks/useIsHydrating.ts",
+    "src/hooks/useIsomorphicLayoutEffect.ts",
+    "src/hooks/useKeyboardHighlight.ts",
+    "src/hooks/useKeyboardHint.tsx",
+    "src/hooks/useListFocus.ts",
+    "src/hooks/useLongPress.ts",
+    "src/hooks/useMediaQuery.ts",
+    "src/hooks/useMenuHover.ts",
+    "src/hooks/useMenuPress.ts",
+    "src/hooks/useMergedRefs.ts",
+    "src/hooks/useOverflow.ts",
+    "src/hooks/usePager.ts",
+    "src/hooks/usePanGesture.ts",
+    "src/hooks/usePressFeedback.ts",
+    "src/hooks/useRenamedProp.ts",
+    "src/hooks/useResolvedRequired.ts",
+    "src/hooks/useScrollLock.ts",
+    "src/hooks/useScrollOverflow.ts",
+    "src/hooks/useScrollRegionProps.ts",
+    "src/hooks/useScrollableArea.ts",
+    "src/hooks/useSettledOpen.ts",
+    "src/hooks/useStreamingText.ts",
+    "src/hooks/useToday.ts",
+    "src/hooks/useTreeFocus.ts",
+    "src/hooks/useTypeahead.ts"
+  ],
+  "source": "src/hooks/AnnounceRenderedText.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "shadowVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "InteractiveRoleContext",
+      "module": "src/InteractiveRoleContext/InteractiveRoleContext.ts",
+      "names": [
+        "useInteractiveRoleContext"
+      ],
+      "spec": "InteractiveRoleContext.json"
+    },
+    {
+      "component": "Kbd",
+      "module": "src/Kbd/index.ts",
+      "names": [
+        "Kbd"
+      ],
+      "spec": "Kbd.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/useLayerDismissal.ts",
+      "names": [
+        "useLayer",
+        "useLayerDismissal"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--_conceal-opacity",
+    "--_fade-delay",
+    "--_hover-delay",
+    "--_reveal-delay",
+    "--_reveal-delay-reduced",
+    "--_reveal-opacity",
+    "--_reveal-position",
+    "--_scroll-fade-end-0",
+    "--_scroll-fade-end-1",
+    "--_scroll-fade-inset",
+    "--_scroll-fade-length",
+    "--_scroll-fade-start-0",
+    "--_scroll-fade-start-1",
+    "--color-background-popover",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--duration-fast-max",
+    "--ease-standard",
+    "--radius-element",
+    "--radius-full",
+    "--shadow-low",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-8",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "anchoredHint#styles",
+      "file": "src/hooks/anchoredHint.tsx",
+      "variable": "styles",
+      "styles": {
+        "hint": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity, display, overlay"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "150ms"
+          },
+          {
+            "prop": "transition-behavior",
+            "value": "allow-discrete"
+          }
+        ],
+        "passive": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "keys": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "label": [
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "hint": [
+          {
+            "path": [
+              ":popover-open"
+            ],
+            "suffix": ":popover-open",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "hint": {
+          "file": "src/hooks/anchoredHint.tsx",
+          "line": 34
+        },
+        "passive": {
+          "file": "src/hooks/anchoredHint.tsx",
+          "line": 67
+        },
+        "keys": {
+          "file": "src/hooks/anchoredHint.tsx",
+          "line": 70
+        },
+        "label": {
+          "file": "src/hooks/anchoredHint.tsx",
+          "line": 75
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "containerReveal#styles",
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "--_hover-delay",
+            "value": "0s"
+          },
+          {
+            "prop": "--_reveal-opacity",
+            "value": "0"
+          },
+          {
+            "prop": "--_reveal-position",
+            "value": "absolute"
+          },
+          {
+            "prop": "--_reveal-delay",
+            "value": "0s, var(--duration-fast)"
+          },
+          {
+            "prop": "--_reveal-delay-reduced",
+            "value": "0s, 0s"
+          },
+          {
+            "prop": "--_conceal-opacity",
+            "value": "1"
+          },
+          {
+            "prop": "--_fade-delay",
+            "value": "0s"
+          }
+        ],
+        "stateInactive": [
+          {
+            "prop": "--_reveal-opacity",
+            "value": "0"
+          },
+          {
+            "prop": "--_reveal-position",
+            "value": "absolute"
+          },
+          {
+            "prop": "--_reveal-delay",
+            "value": "0s, var(--duration-fast)"
+          },
+          {
+            "prop": "--_reveal-delay-reduced",
+            "value": "0s, 0s"
+          },
+          {
+            "prop": "--_conceal-opacity",
+            "value": "1"
+          },
+          {
+            "prop": "--_fade-delay",
+            "value": "0s"
+          }
+        ],
+        "stateActive": [
+          {
+            "prop": "--_reveal-opacity",
+            "value": "1"
+          },
+          {
+            "prop": "--_reveal-position",
+            "value": "static"
+          },
+          {
+            "prop": "--_reveal-delay",
+            "value": "0s, 0s"
+          },
+          {
+            "prop": "--_reveal-delay-reduced",
+            "value": "0s, 0s"
+          },
+          {
+            "prop": "--_conceal-opacity",
+            "value": "0"
+          },
+          {
+            "prop": "--_fade-delay",
+            "value": "0s"
+          }
+        ],
+        "reveal": [
+          {
+            "prop": "transition-property",
+            "value": "opacity, position"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast), 0s"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "transition-behavior",
+            "value": "allow-discrete"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "var(--_reveal-delay, 0s, 0s)"
+          },
+          {
+            "prop": "opacity",
+            "value": "var(--_reveal-opacity, 1)"
+          },
+          {
+            "prop": "position",
+            "value": "var(--_reveal-position, static)"
+          }
+        ],
+        "revealLayoutPreserved": [
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "var(--_fade-delay, 0s)"
+          },
+          {
+            "prop": "opacity",
+            "value": "var(--_reveal-opacity, 1)"
+          }
+        ],
+        "conceal": [
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "var(--_fade-delay, 0s)"
+          },
+          {
+            "prop": "opacity",
+            "value": "var(--_conceal-opacity, 1)"
+          }
+        ],
+        "concealLayoutPreserved": [
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "var(--_fade-delay, 0s)"
+          },
+          {
+            "prop": "opacity",
+            "value": "var(--_conceal-opacity, 1)"
+          }
+        ],
+        "contentShown": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "position",
+            "value": "static"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "0s"
+          }
+        ],
+        "contentHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "0s"
+          }
+        ],
+        "contentHiddenLayoutPreserved": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "0s"
+          }
+        ]
+      },
+      "selectors": {
+        "container": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "var(--_hover-delay, 0s), var(--_hover-delay, 0s)"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "var(--_hover-delay, 0s), var(--_hover-delay, 0s)"
+              },
+              {
+                "prop": "--_conceal-opacity",
+                "value": "0"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "var(--_hover-delay, 0s)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "stateInactive": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "0"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "absolute"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, var(--duration-fast)"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_conceal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "stateActive": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_conceal-opacity",
+                "value": "0"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "contentHidden": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "position",
+                "value": "static"
+              }
+            ]
+          }
+        ],
+        "contentHiddenLayoutPreserved": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "container": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "stateInactive": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "stateActive": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "--_reveal-opacity",
+                "value": "1"
+              },
+              {
+                "prop": "--_reveal-position",
+                "value": "static"
+              },
+              {
+                "prop": "--_reveal-delay",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_reveal-delay-reduced",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "--_fade-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "reveal": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s, 0s"
+              },
+              {
+                "prop": "transition-delay",
+                "value": "var(--_reveal-delay-reduced, 0s, 0s)"
+              }
+            ]
+          }
+        ],
+        "revealLayoutPreserved": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "conceal": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "concealLayoutPreserved": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "hoverDelay": {
+          "params": [
+            "delay"
+          ],
+          "decls": [
+            {
+              "prop": "--_hover-delay",
+              "value": "delay",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "container": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 33
+        },
+        "stateInactive": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 101
+        },
+        "stateActive": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 152
+        },
+        "hoverDelay": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 200
+        },
+        "reveal": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 203
+        },
+        "revealLayoutPreserved": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 219
+        },
+        "conceal": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 229
+        },
+        "concealLayoutPreserved": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 239
+        },
+        "contentShown": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 252
+        },
+        "contentHidden": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 260
+        },
+        "contentHiddenLayoutPreserved": {
+          "file": "src/hooks/containerReveal.stylex.ts",
+          "line": 267
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "scrollEdgeFade#native",
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "variable": "native",
+      "styles": {
+        "native.start": [
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "0px"
+          }
+        ],
+        "native.end": [
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          }
+        ],
+        "native.both": [
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          }
+        ]
+      },
+      "selectors": {
+        "native.start": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "native.end": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "native.both": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "native.start": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              },
+              {
+                "prop": "scroll-padding-inline",
+                "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "native.end": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              },
+              {
+                "prop": "scroll-padding-inline",
+                "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "native.both": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              },
+              {
+                "prop": "scroll-padding-inline",
+                "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "native.start": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 85
+        },
+        "native.end": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 86
+        },
+        "native.both": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 87
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "scrollEdgeFade#hidden",
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "variable": "hidden",
+      "styles": {
+        "hidden.start": [
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "0px"
+          }
+        ],
+        "hidden.end": [
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          }
+        ],
+        "hidden.both": [
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          },
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "var(--_scroll-fade-inset, 0px)"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+          }
+        ]
+      },
+      "selectors": {
+        "hidden.start": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "hidden.end": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "hidden.both": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":dir(rtl)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "hidden.start": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "hidden.end": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "hidden.both": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "hidden.start": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 91
+        },
+        "hidden.end": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 92
+        },
+        "hidden.both": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 93
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "scrollEdgeFade#scrollEdgeFadeOff",
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "variable": "scrollEdgeFadeOff",
+      "styles": {
+        "scrollEdgeFadeOff.start": [
+          {
+            "prop": "--_scroll-fade-start-0",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-start-1",
+            "value": "0px"
+          }
+        ],
+        "scrollEdgeFadeOff.end": [
+          {
+            "prop": "--_scroll-fade-end-0",
+            "value": "0px"
+          },
+          {
+            "prop": "--_scroll-fade-end-1",
+            "value": "0px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "scrollEdgeFadeOff.start": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 121
+        },
+        "scrollEdgeFadeOff.end": {
+          "file": "src/hooks/scrollEdgeFade.ts",
+          "line": 125
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useEntryAnimation#styles",
+      "file": "src/hooks/useEntryAnimation.ts",
+      "variable": "styles",
+      "styles": {
+        "slideDown": [
+          {
+            "prop": "animation-name",
+            "value": "slideDown",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          }
+        ],
+        "slideUp": [
+          {
+            "prop": "animation-name",
+            "value": "slideUp",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          }
+        ],
+        "fadeIn": [
+          {
+            "prop": "animation-name",
+            "value": "fadeIn",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          }
+        ],
+        "scaleIn": [
+          {
+            "prop": "animation-name",
+            "value": "scaleIn",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast-max)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "slideDown": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "slideUp": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "fadeIn": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "scaleIn": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "slideDown": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "line": 59
+        },
+        "slideUp": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "line": 68
+        },
+        "fadeIn": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "line": 77
+        },
+        "scaleIn": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "line": 86
+        }
+      },
+      "keyframes": {
+        "slideDown": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translateY(calc(-1 * var(--spacing-2)))"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          }
+        },
+        "slideUp": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translateY(var(--spacing-2))"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          }
+        },
+        "fadeIn": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        },
+        "scaleIn": {
+          "file": "src/hooks/useEntryAnimation.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "scale(0.95)"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useInputStatusIcon#styles",
+      "file": "src/hooks/useInputStatusIcon.tsx",
+      "variable": "styles",
+      "styles": {
+        "iconAnchor": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "statusButton": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ]
+      },
+      "selectors": {
+        "statusButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "2px"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "iconAnchor": {
+          "file": "src/hooks/useInputStatusIcon.tsx",
+          "line": 56
+        },
+        "statusButton": {
+          "file": "src/hooks/useInputStatusIcon.tsx",
+          "line": 62
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useScrollableArea#styles",
+      "file": "src/hooks/useScrollableArea.ts",
+      "variable": "styles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "overflow": {
+          "params": [
+            "overflowX",
+            "overflowY"
+          ],
+          "decls": [
+            {
+              "prop": "overflow-x",
+              "value": "overflowX",
+              "dynamic": true
+            },
+            {
+              "prop": "overflow-y",
+              "value": "overflowY",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "overflow": {
+          "file": "src/hooks/useScrollableArea.ts",
+          "line": 130
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "hint": {
+      "file": "src/hooks/anchoredHint.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "var(--color-background-popover)",
+        "border-radius": "var(--radius-element)",
+        "box-shadow": "var(--shadow-low)",
+        "padding-block-start": "var(--spacing-1)",
+        "padding-block-end": "var(--spacing-1)",
+        "padding-inline-start": "var(--spacing-2)",
+        "padding-inline-end": "var(--spacing-2)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap",
+        "opacity": [
+          "0",
+          "1"
+        ],
+        "transition-property": "opacity, display, overlay",
+        "transition-duration": "150ms",
+        "transition-behavior": "allow-discrete"
+      }
+    },
+    "passive": {
+      "file": "src/hooks/anchoredHint.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none"
+      }
+    },
+    "keys": {
+      "file": "src/hooks/anchoredHint.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "label": {
+      "file": "src/hooks/anchoredHint.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "var(--spacing-1)"
+      }
+    },
+    "container": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "--_hover-delay": "0s",
+        "--_reveal-opacity": [
+          "0",
+          "1"
+        ],
+        "--_reveal-position": [
+          "absolute",
+          "static"
+        ],
+        "--_reveal-delay": [
+          "0s, var(--duration-fast)",
+          "var(--_hover-delay, 0s), var(--_hover-delay, 0s)",
+          "0s, 0s"
+        ],
+        "--_reveal-delay-reduced": [
+          "0s, 0s",
+          "var(--_hover-delay, 0s), var(--_hover-delay, 0s)"
+        ],
+        "--_conceal-opacity": [
+          "1",
+          "0"
+        ],
+        "--_fade-delay": [
+          "0s",
+          "var(--_hover-delay, 0s)"
+        ]
+      }
+    },
+    "stateInactive": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "--_reveal-opacity": [
+          "0",
+          "1"
+        ],
+        "--_reveal-position": [
+          "absolute",
+          "static"
+        ],
+        "--_reveal-delay": [
+          "0s, var(--duration-fast)",
+          "0s, 0s"
+        ],
+        "--_reveal-delay-reduced": "0s, 0s",
+        "--_conceal-opacity": "1",
+        "--_fade-delay": "0s"
+      }
+    },
+    "stateActive": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "--_reveal-opacity": "1",
+        "--_reveal-position": "static",
+        "--_reveal-delay": "0s, 0s",
+        "--_reveal-delay-reduced": "0s, 0s",
+        "--_conceal-opacity": "0",
+        "--_fade-delay": "0s"
+      }
+    },
+    "hoverDelay": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "delay"
+      ],
+      "declarations": {
+        "--_hover-delay": {
+          "unresolved": true,
+          "expression": "delay"
+        }
+      }
+    },
+    "reveal": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "opacity, position",
+        "transition-duration": [
+          "var(--duration-fast), 0s",
+          "0s, 0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "transition-behavior": "allow-discrete",
+        "transition-delay": [
+          "var(--_reveal-delay, 0s, 0s)",
+          "var(--_reveal-delay-reduced, 0s, 0s)"
+        ],
+        "opacity": "var(--_reveal-opacity, 1)",
+        "position": "var(--_reveal-position, static)"
+      }
+    },
+    "revealLayoutPreserved": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "opacity",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "transition-delay": "var(--_fade-delay, 0s)",
+        "opacity": "var(--_reveal-opacity, 1)"
+      }
+    },
+    "conceal": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "opacity",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "transition-delay": "var(--_fade-delay, 0s)",
+        "opacity": "var(--_conceal-opacity, 1)"
+      }
+    },
+    "concealLayoutPreserved": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "opacity",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "transition-delay": "var(--_fade-delay, 0s)",
+        "opacity": "var(--_conceal-opacity, 1)"
+      }
+    },
+    "contentShown": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1",
+        "position": "static",
+        "transition-delay": "0s"
+      }
+    },
+    "contentHidden": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "0",
+          "1"
+        ],
+        "position": [
+          "absolute",
+          "static"
+        ],
+        "transition-delay": "0s"
+      }
+    },
+    "contentHiddenLayoutPreserved": {
+      "file": "src/hooks/containerReveal.stylex.ts",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "0",
+          "1"
+        ],
+        "transition-delay": "0s"
+      }
+    },
+    "native.start": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "native",
+      "declarations": {
+        "--_scroll-fade-start-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-start-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-end-0": "0px",
+        "--_scroll-fade-end-1": "0px",
+        "mask-image": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "none"
+        ],
+        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+      }
+    },
+    "native.end": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "native",
+      "declarations": {
+        "--_scroll-fade-start-0": "0px",
+        "--_scroll-fade-start-1": "0px",
+        "--_scroll-fade-end-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "mask-image": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "none"
+        ],
+        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+      }
+    },
+    "native.both": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "native",
+      "declarations": {
+        "--_scroll-fade-start-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-start-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-end-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "mask-image": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "none"
+        ],
+        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+      }
+    },
+    "hidden.start": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "hidden",
+      "declarations": {
+        "mask-image": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "none"
+        ],
+        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-start-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-start-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-end-0": "0px",
+        "--_scroll-fade-end-1": "0px"
+      }
+    },
+    "hidden.end": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "hidden",
+      "declarations": {
+        "mask-image": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "none"
+        ],
+        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-start-0": "0px",
+        "--_scroll-fade-start-1": "0px",
+        "--_scroll-fade-end-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+      }
+    },
+    "hidden.both": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "hidden",
+      "declarations": {
+        "mask-image": [
+          "linear-gradient(to right, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "linear-gradient(to left, transparent var(--_scroll-fade-start-0), black var(--_scroll-fade-start-1), black calc(100% - var(--_scroll-fade-end-1)), transparent calc(100% - var(--_scroll-fade-end-0)))",
+          "none"
+        ],
+        "scroll-padding-inline": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-start-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-start-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))",
+        "--_scroll-fade-end-0": "var(--_scroll-fade-inset, 0px)",
+        "--_scroll-fade-end-1": "calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)))"
+      }
+    },
+    "scrollEdgeFadeOff.start": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "scrollEdgeFadeOff",
+      "declarations": {
+        "--_scroll-fade-start-0": "0px",
+        "--_scroll-fade-start-1": "0px"
+      }
+    },
+    "scrollEdgeFadeOff.end": {
+      "file": "src/hooks/scrollEdgeFade.ts",
+      "group": "scrollEdgeFadeOff",
+      "declarations": {
+        "--_scroll-fade-end-0": "0px",
+        "--_scroll-fade-end-1": "0px"
+      }
+    },
+    "slideDown": {
+      "file": "src/hooks/useEntryAnimation.ts",
+      "group": "styles",
+      "declarations": {
+        "animation-duration": "var(--duration-fast-max)",
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "animation-name": "none"
+      }
+    },
+    "slideUp": {
+      "file": "src/hooks/useEntryAnimation.ts",
+      "group": "styles",
+      "declarations": {
+        "animation-duration": "var(--duration-fast-max)",
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "animation-name": "none"
+      }
+    },
+    "fadeIn": {
+      "file": "src/hooks/useEntryAnimation.ts",
+      "group": "styles",
+      "declarations": {
+        "animation-duration": "var(--duration-fast-max)",
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "animation-name": "none"
+      }
+    },
+    "scaleIn": {
+      "file": "src/hooks/useEntryAnimation.ts",
+      "group": "styles",
+      "declarations": {
+        "animation-duration": "var(--duration-fast-max)",
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-fill-mode": "backwards",
+        "animation-name": "none"
+      }
+    },
+    "iconAnchor": {
+      "file": "src/hooks/useInputStatusIcon.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center"
+      }
+    },
+    "statusButton": {
+      "file": "src/hooks/useInputStatusIcon.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": "inherit",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "pointer-events": "auto",
+        "border-radius": "var(--radius-full)",
+        "outline-offset": "2px"
+      }
+    },
+    "overflow": {
+      "file": "src/hooks/useScrollableArea.ts",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "overflowX",
+        "overflowY"
+      ],
+      "declarations": {
+        "overflow-x": {
+          "unresolved": true,
+          "expression": "overflowX"
+        },
+        "overflow-y": {
+          "unresolved": true,
+          "expression": "overflowY"
+        }
+      }
+    }
+  },
+  "keyAliases": {
+    "native.start": {
+      "scope": "scrollEdgeFade#native",
+      "key": "start"
+    },
+    "native.end": {
+      "scope": "scrollEdgeFade#native",
+      "key": "end"
+    },
+    "native.both": {
+      "scope": "scrollEdgeFade#native",
+      "key": "both"
+    },
+    "hidden.start": {
+      "scope": "scrollEdgeFade#hidden",
+      "key": "start"
+    },
+    "hidden.end": {
+      "scope": "scrollEdgeFade#hidden",
+      "key": "end"
+    },
+    "hidden.both": {
+      "scope": "scrollEdgeFade#hidden",
+      "key": "both"
+    },
+    "scrollEdgeFadeOff.start": {
+      "scope": "scrollEdgeFade#scrollEdgeFadeOff",
+      "key": "start"
+    },
+    "scrollEdgeFadeOff.end": {
+      "scope": "scrollEdgeFade#scrollEdgeFadeOff",
+      "key": "end"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 8,
+    "styleKeys": 30,
+    "expectedStyleKeys": 30,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 2,
+    "declarations": 239,
+    "staticDeclarations": 236,
+    "dynamicDeclarations": 3,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 4,
+    "tokens": 26,
+    "coveragePercent": 100
+  }
+}

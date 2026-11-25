@@ -1,0 +1,949 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "FileInput",
+  "sources": [
+    "src/FileInput/FileInput.tsx",
+    "src/FileInput/index.ts"
+  ],
+  "source": "src/FileInput/FileInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/index.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--border-width",
+    "--color-accent",
+    "--color-accent-muted",
+    "--color-background-surface",
+    "--color-border-emphasized",
+    "--color-border-error",
+    "--color-border-success",
+    "--color-border-warning",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--font-family-body",
+    "--radius-element",
+    "--size-element-md",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-4",
+    "--spacing-6",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "FileInput#styles",
+      "file": "src/FileInput/FileInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "dropzone": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "dashed"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "border-color, box-shadow, background-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "dropzoneActive": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          }
+        ],
+        "dropzoneDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ],
+        "compact": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "border-color, box-shadow"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "compactDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ],
+        "busy": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "hiddenInput": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          }
+        ],
+        "placeholderText": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "fileNameText": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "fileNameDropzone": [
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "white-space",
+            "value": "normal"
+          }
+        ],
+        "fileNameCompact": [
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "placeholderCompact": [
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "dropzone": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "dropzoneHover": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent)"
+              }
+            ]
+          }
+        ],
+        "dropzoneDisabled": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              }
+            ]
+          }
+        ],
+        "compact": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "compactDisabled": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "dropzone": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "compact": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "placeholderText": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ],
+        "fileNameText": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "dropzone": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 143
+        },
+        "dropzoneHover": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 174
+        },
+        "dropzoneActive": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 182
+        },
+        "dropzoneDisabled": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 186
+        },
+        "compact": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 196
+        },
+        "compactDisabled": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 233
+        },
+        "busy": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 243
+        },
+        "hiddenInput": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 247
+        },
+        "placeholderText": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 258
+        },
+        "fileNameText": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 274
+        },
+        "fileNameDropzone": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 292
+        },
+        "fileNameCompact": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 296
+        },
+        "placeholderCompact": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 299
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "FileInput#statusBorderStyles",
+      "file": "src/FileInput/FileInput.tsx",
+      "variable": "statusBorderStyles",
+      "styles": {
+        "warning": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-warning)"
+          }
+        ],
+        "error": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-error)"
+          }
+        ],
+        "success": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-success)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "warning": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 307
+        },
+        "error": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 310
+        },
+        "success": {
+          "file": "src/FileInput/FileInput.tsx",
+          "line": 313
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "dropzone": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "position": "relative",
+        "z-index": "1",
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-6)",
+        "padding-inline": "var(--spacing-4)",
+        "border-width": "var(--border-width)",
+        "border-style": "dashed",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)"
+        ],
+        "border-radius": "var(--radius-element)",
+        "background-color": "var(--color-background-surface)",
+        "transition-property": "border-color, box-shadow, background-color",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none"
+      }
+    },
+    "dropzoneHover": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": "inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent)"
+      }
+    },
+    "dropzoneActive": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-accent)",
+        "background-color": "var(--color-accent-muted)"
+      }
+    },
+    "dropzoneDisabled": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)"
+        ]
+      }
+    },
+    "compact": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "position": "relative",
+        "z-index": "1",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)"
+        ],
+        "border-radius": "var(--radius-element)",
+        "background-color": "var(--color-background-surface)",
+        "transition-property": "border-color, box-shadow",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "box-shadow": [
+          "none",
+          "inset 0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent)"
+        ],
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "height": "var(--size-element-md)",
+        "outline": "none"
+      }
+    },
+    "compactDisabled": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)"
+        ]
+      }
+    },
+    "busy": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "box-shadow": "none"
+      }
+    },
+    "hiddenInput": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "padding": "0",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "clip": "rect(0, 0, 0, 0)",
+        "white-space": "nowrap",
+        "border-width": "0"
+      }
+    },
+    "placeholderText": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-secondary)",
+        "text-align": "center",
+        "user-select": "none"
+      }
+    },
+    "fileNameText": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-primary)",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "fileNameDropzone": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-align": "center",
+        "white-space": "normal"
+      }
+    },
+    "fileNameCompact": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-align": "start"
+      }
+    },
+    "placeholderCompact": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-align": "start",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "warning": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "statusBorderStyles",
+      "declarations": {
+        "border-color": "var(--color-border-warning)"
+      }
+    },
+    "error": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "statusBorderStyles",
+      "declarations": {
+        "border-color": "var(--color-border-error)"
+      }
+    },
+    "success": {
+      "file": "src/FileInput/FileInput.tsx",
+      "group": "statusBorderStyles",
+      "declarations": {
+        "border-color": "var(--color-border-success)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 16,
+    "expectedStyleKeys": 16,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 95,
+    "staticDeclarations": 95,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 21,
+    "coveragePercent": 100
+  }
+}

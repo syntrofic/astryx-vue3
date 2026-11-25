@@ -1,0 +1,238 @@
+{
+  "name": "ProgressBar",
+  "displayName": "Progress Bar",
+  "group": "ProgressBar",
+  "category": "Feedback & Status",
+  "tier": 2,
+  "keywords": [
+    "progressbar",
+    "progress",
+    "loader",
+    "loading",
+    "linear",
+    "determinate",
+    "indeterminate",
+    "meter",
+    "linearprogress"
+  ],
+  "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting. Under a finger a new value animates as on iOS: linearly, in proportion to how far it moves (a full track takes one second at the theme's default tempo), and the fill keeps a minimum visible length above zero.",
+  "usage": {
+    "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting. Under a finger a new value animates as on iOS: linearly, in proportion to how far it moves (a full track takes one second at the theme's default tempo), and the fill keeps a minimum visible length above zero.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use a determinate bar when the total amount of work is known, and indeterminate when it's not."
+      },
+      {
+        "guidance": true,
+        "description": "Choose a color variant that matches the context: accent for general progress, success for completion, warning or error for alerts."
+      },
+      {
+        "guidance": true,
+        "description": "Always provide a label, even if hidden; screen readers need it to announce what's loading."
+      },
+      {
+        "guidance": false,
+        "description": "Place icons or labels inside the bar; compose them alongside it using layout components."
+      },
+      {
+        "guidance": false,
+        "description": "Use a progress bar for instant actions; it's meant for operations that take noticeable time."
+      },
+      {
+        "guidance": false,
+        "description": "Use multiple progress bars stacked together for the same operation; use one bar with a value label instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Progress bar",
+        "required": true,
+        "description": "Container arranging the label row and progress track."
+      },
+      {
+        "name": "Label",
+        "required": true,
+        "description": "Text naming the operation, optionally hidden visually while remaining accessible."
+      },
+      {
+        "name": "Value text",
+        "required": false,
+        "description": "Formatted determinate value shown beside the label when requested."
+      },
+      {
+        "name": "Track",
+        "required": true,
+        "description": "Remaining-progress rail that carries the progressbar semantics."
+      },
+      {
+        "name": "Fill",
+        "required": true,
+        "description": "Painted segment showing completed progress or indeterminate movement."
+      },
+      {
+        "name": "Mark",
+        "required": false,
+        "description": "Labeled target tick positioned on a determinate track."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "accessible label"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Current value (ignored when indeterminate)."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "100",
+      "description": "Maximum value."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hide the label (remains accessible)."
+    },
+    {
+      "name": "hasValueLabel",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show formatted value text (ignored when indeterminate)."
+    },
+    {
+      "name": "formatValueLabel",
+      "type": "(value: number, max: number) => string",
+      "required": false,
+      "default": null,
+      "description": "Custom value label formatter; defaults to a percentage string."
+    },
+    {
+      "name": "variant",
+      "type": "'accent' | 'success' | 'warning' | 'error' | 'neutral'",
+      "required": false,
+      "default": "'accent'",
+      "description": "Semantic color variant."
+    },
+    {
+      "name": "isIndeterminate",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Animated loading indicator for unknown progress. Under reduced motion it pulses in place instead of sliding."
+    },
+    {
+      "name": "marks",
+      "type": "ReadonlyArray<{value: number; label: string}>",
+      "required": false,
+      "default": null,
+      "description": "Fixed target marks drawn on the track at values in the same 0..max scale as value (e.g. a goal line). They stay visible whether progress is below or past them, and take their color from what they sit on: a mark inside the filled area uses the color that reads on the fill (on-accent on an accent fill, the surface color on the others), a mark still out on the bare track uses the primary text color (the secondary one on a disabled bar, whose track and fill dim). Each mark requires a label: it is the mark's accessible name and the text revealed via a tooltip on hover/focus. Ignored when indeterminate."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually disabled state: grays out the fill and text. Use for canceled or inactive operations."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-progress-bar",
+        "visualProps": [
+          "variant"
+        ]
+      },
+      {
+        "className": "astryx-progress-bar-fill",
+        "visualProps": [
+          "variant"
+        ]
+      },
+      {
+        "className": "astryx-progress-bar-track"
+      },
+      {
+        "className": "astryx-progress-bar-mark",
+        "visualProps": [
+          "variant",
+          "placement"
+        ]
+      }
+    ],
+    "vars": [
+      {
+        "name": "--_progressbar-mark-width",
+        "description": "Target mark tick width",
+        "default": "2px",
+        "private": true
+      },
+      {
+        "name": "--_progressbar-mark-height",
+        "description": "Target mark tick height",
+        "default": "8px",
+        "private": true
+      }
+    ],
+    "derived": [
+      {
+        "property": "width",
+        "vars": [
+          "--_progressbar-mark-width"
+        ],
+        "replaces": true
+      },
+      {
+        "property": "height",
+        "vars": [
+          "--_progressbar-mark-height"
+        ],
+        "replaces": true
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "ProgressBar",
+    "docDir": "ProgressBar",
+    "files": [
+      "ProgressBar.doc.mjs",
+      "ProgressBar.tsx",
+      "ProgressBarMarkTooltip.tsx",
+      "ProgressBarTouch.ts",
+      "index.ts"
+    ],
+    "loc": 989,
+    "exports": [
+      "ProgressBar",
+      "ProgressBarProps",
+      "ProgressBarMark",
+      "ProgressBarVariant"
+    ]
+  },
+  "publicNames": [
+    "ProgressBar"
+  ]
+}

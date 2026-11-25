@@ -1,0 +1,129 @@
+{
+  "name": "SideNavSection",
+  "displayName": "Side Nav Section",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "Section grouping with an optional title, subtitle, and end content.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Section title."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Section subtitle."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Section items.",
+      "slotElements": [
+        {
+          "__element": "SideNavItem",
+          "props": {
+            "label": "Item"
+          }
+        }
+      ]
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Right-side content in the section header.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "chevronDown",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Badge",
+          "props": {
+            "label": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "isHeaderHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hides the section header while keeping it accessible to screen readers."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value: not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "SideNav",
+    "docDir": "SideNav",
+    "files": [
+      "SideNav.doc.mjs",
+      "SideNav.tsx",
+      "SideNavCollapseButton.doc.mjs",
+      "SideNavCollapseButton.tsx",
+      "SideNavCollapseContext.ts",
+      "SideNavFocusTargetsContext.ts",
+      "SideNavHeading.doc.mjs",
+      "SideNavHeading.tsx",
+      "SideNavItem.doc.mjs",
+      "SideNavItem.tsx",
+      "SideNavRenderContext.ts",
+      "SideNavSection.doc.mjs",
+      "SideNavSection.tsx",
+      "index.ts",
+      "railMotion.ts"
+    ],
+    "loc": 3969,
+    "exports": [
+      "SideNav",
+      "SideNavProps",
+      "SideNavHeading",
+      "SideNavHeadingProps",
+      "SideNavItem",
+      "SideNavItemProps",
+      "SideNavSection",
+      "SideNavSectionProps",
+      "SideNavCollapseButton",
+      "SideNavCollapseButtonProps",
+      "useSideNavCollapse",
+      "SideNavCollapseState",
+      "SideNavCollapsibleConfig",
+      "SideNavControlledCollapsible",
+      "SideNavImperativeCollapseHandle",
+      "SideNavRenderContext",
+      "useSideNavRenderMode",
+      "SideNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "SideNav",
+    "SideNavCollapseButton",
+    "SideNavHeading",
+    "SideNavItem",
+    "SideNavSection"
+  ],
+  "categoryInherited": true
+}

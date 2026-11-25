@@ -1,0 +1,137 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/CodeBlock/highlightStyles.ts +
+ *   src/utils/focusOutline.stylex.ts
+ *
+ * @file codeblock-extra.css
+ * @output CodeBlock 内部的键盘焦点环（共享 utils 声明不在 CodeBlock spec 内）+
+ *   语法高亮 token 的 CSS（`:root` 令牌兜底与 `.astryx-token-*` span 颜色）。
+ * @position 官方 highlightStyles.ts 在运行时向 document.head 注入同一批规则
+ *   （`:root` 兜底令牌 + `.astryx-token-*` 类 + `code::highlight()` 规则）；
+ *   Vue 版把其中 SSR/静态场景需要的部分（令牌兜底 + span 类）放进本样式表，
+ *   随组件样式一起分发。**CSS Custom Highlight API 的 `::highlight()` 规则与
+ *   range 模式未移植**（见 README / docs/parity/CodeBlock.md 的 TEMP-PENDING）。
+ *
+ * 令牌兜底与官方一致：放在 astryx-base 层，主题的 astryx-theme 层与无层应用
+ * CSS 在任何加载顺序下都能覆盖它。`.astryx-token-*` 颜色只用
+ * `var(--color-syntax-*)`，因此主题切换 / 语法主题无需改组件。
+ */
+
+@layer astryx-base {
+  /* 官方 ScrollableArea 的 overflow 声明（共享模块，不在 CodeBlock spec 内）；
+     值来自 viewport 的内联 CSS 变量（--x-overflowX/--x-overflowY）。 */
+  .astryx-code-block__viewport {
+    overflow-x: var(--astryx-scroll-overflow-x, auto);
+    overflow-y: var(--astryx-scroll-overflow-y, auto);
+  }
+
+  @media (pointer: coarse) and (forced-colors: none) {
+    .astryx-code-block__viewport[data-scrollable-inline='true'] {
+      --_code-block-fade-start: var(--spacing-8);
+      --_code-block-fade-end: var(--spacing-8);
+      scroll-padding-inline: var(--spacing-8);
+    }
+
+    .astryx-code-block__viewport[data-scroll-inline-start='true'] {
+      --_code-block-fade-start: 0px;
+    }
+
+    .astryx-code-block__viewport[data-scroll-inline-end='true'] {
+      --_code-block-fade-end: 0px;
+    }
+
+    .astryx-code-block__viewport[data-scrollable-inline='true']:not(:focus-visible) {
+      mask-image: linear-gradient(to right, transparent, black var(--_code-block-fade-start), black calc(100% - var(--_code-block-fade-end)), transparent);
+    }
+  }
+
+  .astryx-code-block-copy-button:focus-visible,
+  .astryx-code-block__header--collapsible:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* -------------------------------------------------------------------------
+   * 语法高亮令牌兜底（官方 syntaxTokenDefaults 的逐条镜像；主题未包裹时也有颜色）
+   * ---------------------------------------------------------------------- */
+  :root {
+    --color-syntax-keyword: var(--color-text-accent);
+    --color-syntax-string: var(--color-text-green);
+    --color-syntax-comment: var(--color-text-secondary);
+    --color-syntax-number: var(--color-text-orange);
+    --color-syntax-function: var(--color-text-blue);
+    --color-syntax-type: var(--color-text-purple);
+    --color-syntax-variable: var(--color-text-primary);
+    --color-syntax-operator: var(--color-text-cyan);
+    --color-syntax-constant: var(--color-text-orange);
+    --color-syntax-tag: var(--color-text-red);
+    --color-syntax-attribute: var(--color-text-teal);
+    --color-syntax-property: var(--color-text-cyan);
+    --color-syntax-punctuation: var(--color-text-secondary);
+    --color-syntax-background: var(--color-background-muted);
+    --color-syntax-added: color-mix(in srgb, var(--color-success-muted) 25%, transparent);
+    --color-syntax-removed: color-mix(in srgb, var(--color-error-muted) 25%, transparent);
+    --color-syntax-diff-header: var(--color-background-muted);
+    --color-syntax-added-marker: var(--color-text-green);
+    --color-syntax-removed-marker: var(--color-text-red);
+  }
+
+  /* -------------------------------------------------------------------------
+   * span 模式 token 颜色（官方 highlightStyles.ts 的 `.astryx-token-*` 段；
+   * 类名与官方 DOM 完全一致，供 SSR / 无 Highlight API 环境使用）
+   * ---------------------------------------------------------------------- */
+  .astryx-token-keyword {
+    color: var(--color-syntax-keyword);
+  }
+
+  .astryx-token-string {
+    color: var(--color-syntax-string);
+  }
+
+  .astryx-token-comment {
+    color: var(--color-syntax-comment);
+  }
+
+  .astryx-token-number {
+    color: var(--color-syntax-number);
+  }
+
+  .astryx-token-function {
+    color: var(--color-syntax-function);
+  }
+
+  .astryx-token-type {
+    color: var(--color-syntax-type);
+  }
+
+  .astryx-token-tag {
+    color: var(--color-syntax-tag);
+  }
+
+  .astryx-token-attribute {
+    color: var(--color-syntax-attribute);
+  }
+
+  .astryx-token-property {
+    color: var(--color-syntax-property);
+  }
+
+  .astryx-token-operator {
+    color: var(--color-syntax-operator);
+  }
+
+  .astryx-token-constant {
+    color: var(--color-syntax-constant);
+  }
+
+  .astryx-token-punctuation {
+    color: var(--color-syntax-punctuation);
+  }
+
+  .astryx-token-variable {
+    color: var(--color-syntax-variable);
+  }
+}

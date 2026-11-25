@@ -1,0 +1,32 @@
+{
+  "name": "HStack",
+  "displayName": "HStack",
+  "group": "Layout",
+  "category": null,
+  "tier": 1,
+  "keywords": [],
+  "description": "",
+  "props": [],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "HStack",
+    "docDir": null,
+    "files": [
+      "HStack.tsx",
+      "index.ts"
+    ],
+    "loc": 99,
+    "exports": [
+      "HStack",
+      "HStackProps"
+    ]
+  },
+  "publicNames": [
+    "HStack"
+  ],
+  "needsReview": [
+    "needs-review：缺 doc.mjs（props/示例需从源码推断）"
+  ]
+}

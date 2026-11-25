@@ -1,0 +1,86 @@
+{
+  "name": "SegmentedControlItem",
+  "displayName": "Segmented Control Item",
+  "group": "SegmentedControl",
+  "category": "Action",
+  "tier": 3,
+  "keywords": [],
+  "description": "Individual segment item rendering as a radio button within the segmented control.",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Unique value for this segment, matched against the parent value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Accessible label for this segment. Rendered as visible text unless isLabelHidden is true."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the label is visually hidden. When true, only the icon is displayed and label is used as aria-label."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Icon element displayed before the label.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this individual item is disabled. A disabled selected item keeps the control's Tab stop."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "SegmentedControl",
+    "docDir": "SegmentedControl",
+    "files": [
+      "SegmentedControl.doc.mjs",
+      "SegmentedControl.tsx",
+      "SegmentedControlContext.ts",
+      "SegmentedControlItem.doc.mjs",
+      "SegmentedControlItem.tsx",
+      "index.ts",
+      "useSegmentedSelectionMotion.ts",
+      "useSegmentedTouchTracking.ts"
+    ],
+    "loc": 3031,
+    "exports": [
+      "SegmentedControl",
+      "SegmentedControlProps",
+      "SegmentedControlItem",
+      "SegmentedControlItemProps",
+      "SegmentedControlSize",
+      "SegmentedControlLayout"
+    ]
+  },
+  "publicNames": [
+    "SegmentedControl",
+    "SegmentedControlItem"
+  ],
+  "categoryInherited": true
+}

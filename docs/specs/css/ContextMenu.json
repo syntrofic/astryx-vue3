@@ -1,0 +1,732 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ContextMenu",
+  "sources": [
+    "src/ContextMenu/ContextMenu.tsx",
+    "src/ContextMenu/index.ts"
+  ],
+  "source": "src/ContextMenu/ContextMenu.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+      "names": [
+        "menuBottomSheetStyles"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "module": "src/Layer/layerAnimations.stylex.ts",
+      "names": [
+        "layerAnimations"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "shadowVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "DropdownMenu",
+      "module": "src/DropdownMenu/lazyMenuBottomSheet.ts",
+      "names": [
+        "MenuBottomSheet",
+        "MenuBottomSheetActionList",
+        "MenuBottomSheetWithoutActionList",
+        "useMenuDrillIn",
+        "useMenuOverflow"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/index.ts",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/useLayer.tsx",
+      "names": [
+        "LayerDepthProvider",
+        "useLayerDismissal",
+        "useLayerInternal"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "tokens": [
+    "--_dropdown-menu-radius",
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--color-background-popover",
+    "--color-background-surface",
+    "--duration-fast",
+    "--ease-standard",
+    "--radius-container",
+    "--shadow-low",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ContextMenu#styles",
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "variable": "styles",
+      "styles": {
+        "trigger": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-user-select",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "cursorAnchor": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "menu": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "--_dropdown-menu-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dropdown-menu-radius)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          }
+        ],
+        "touchPinchZoom": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "touchPanYPinchZoom": [
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ],
+        "popover": [
+          {
+            "prop": "min-width",
+            "value": "160px"
+          }
+        ],
+        "sheetMenu": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "--_dropdown-menu-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dropdown-menu-radius)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "sheetMenuInset": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--spacing-1) + var(--spacing-1))"
+          },
+          {
+            "prop": "--container-padding-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "--container-padding-block-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "--container-padding-inline-start",
+            "value": "calc(var(--spacing-1) + var(--spacing-1))"
+          },
+          {
+            "prop": "--container-padding-inline-end",
+            "value": "calc(var(--spacing-1) + var(--spacing-1))"
+          }
+        ],
+        "sheetHeader": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-bottom",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "sheetRootHeading": [
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "sheetViewHeading": [
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "menu": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "popoverCustomWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "{{typeof width === 'number' ? `${width}px` : width}}",
+              "dynamic": true,
+              "runtime": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "trigger": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 128
+        },
+        "cursorAnchor": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 140
+        },
+        "menu": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 146
+        },
+        "touchPinchZoom": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 195
+        },
+        "touchPanYPinchZoom": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 198
+        },
+        "popover": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 202
+        },
+        "popoverCustomWidth": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 205
+        },
+        "sheetMenu": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 208
+        },
+        "sheetMenuInset": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 236
+        },
+        "sheetHeader": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 246
+        },
+        "sheetRootHeading": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 253
+        },
+        "sheetViewHeading": {
+          "file": "src/ContextMenu/ContextMenu.tsx",
+          "line": 256
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": [
+        {
+          "file": "ContextMenu/ContextMenu.tsx",
+          "scope": "ContextMenu#styles",
+          "styleKey": "popoverCustomWidth",
+          "prop": "min-width",
+          "path": [],
+          "reason": "dynamic-runtime-expression",
+          "expr": "typeof width === 'number' ? `${width}px` : width"
+        }
+      ]
+    }
+  ],
+  "styleKeys": {
+    "trigger": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "-webkit-touch-callout": "none",
+        "-webkit-user-select": "none",
+        "user-select": "none"
+      }
+    },
+    "cursorAnchor": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "pointer-events": "none"
+      }
+    },
+    "menu": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "overflow-y": "auto",
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-radius-top-left": "initial",
+        "--_dropdown-menu-radius-top-right": "initial",
+        "--_dropdown-menu-radius-bottom-right": "initial",
+        "--_dropdown-menu-radius-bottom-left": "initial",
+        "--_dropdown-menu-radius-start-start": "initial",
+        "--_dropdown-menu-radius-start-end": "initial",
+        "--_dropdown-menu-radius-end-start": "initial",
+        "--_dropdown-menu-radius-end-end": "initial",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)",
+        "background-color": "var(--color-background-popover)",
+        "box-shadow": "var(--shadow-low)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)",
+        "user-select": "none",
+        "-webkit-touch-callout": "none",
+        "border-width": "1px",
+        "border-style": "solid",
+        "border-color": "CanvasText"
+      }
+    },
+    "touchPinchZoom": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "touchPanYPinchZoom": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "popover": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "160px"
+      }
+    },
+    "popoverCustomWidth": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "{{typeof width === 'number' ? `${width}px` : width}}"
+        }
+      }
+    },
+    "sheetMenu": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "width": "100%",
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-radius-top-left": "initial",
+        "--_dropdown-menu-radius-top-right": "initial",
+        "--_dropdown-menu-radius-bottom-right": "initial",
+        "--_dropdown-menu-radius-bottom-left": "initial",
+        "--_dropdown-menu-radius-start-start": "initial",
+        "--_dropdown-menu-radius-start-end": "initial",
+        "--_dropdown-menu-radius-end-start": "initial",
+        "--_dropdown-menu-radius-end-end": "initial",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)",
+        "background-color": "var(--color-background-surface)",
+        "outline": "none",
+        "user-select": "none"
+      }
+    },
+    "sheetMenuInset": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--spacing-1)",
+        "padding-block-end": "var(--spacing-1)",
+        "padding-inline": "calc(var(--spacing-1) + var(--spacing-1))",
+        "--container-padding-block-start": "var(--spacing-1)",
+        "--container-padding-block-end": "var(--spacing-1)",
+        "--container-padding-inline-start": "calc(var(--spacing-1) + var(--spacing-1))",
+        "--container-padding-inline-end": "calc(var(--spacing-1) + var(--spacing-1))"
+      }
+    },
+    "sheetHeader": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "row",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "margin-bottom": "var(--spacing-2)"
+      }
+    },
+    "sheetRootHeading": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "var(--spacing-3)"
+      }
+    },
+    "sheetViewHeading": {
+      "file": "src/ContextMenu/ContextMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline": "none"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [
+    {
+      "file": "ContextMenu/ContextMenu.tsx",
+      "scope": "ContextMenu#styles",
+      "styleKey": "popoverCustomWidth",
+      "prop": "min-width",
+      "path": [],
+      "reason": "dynamic-runtime-expression",
+      "expr": "typeof width === 'number' ? `${width}px` : width"
+    }
+  ],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 12,
+    "expectedStyleKeys": 12,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 76,
+    "staticDeclarations": 75,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 1,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 1,
+    "keyframes": 0,
+    "tokens": 15,
+    "coveragePercent": 100
+  }
+}

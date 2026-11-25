@@ -1,0 +1,87 @@
+{
+  "name": "CommandPaletteGroup",
+  "displayName": "Command Palette Group",
+  "group": "CommandPalette",
+  "category": "Overlay",
+  "tier": 4,
+  "keywords": [],
+  "description": "Visual grouping with a heading label. Place inside CommandPaletteList.",
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Group heading text."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "CommandPaletteItem children."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be a stylex.create() value."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "CommandPalette",
+    "docDir": "CommandPalette",
+    "files": [
+      "CommandPalette.doc.mjs",
+      "CommandPalette.tsx",
+      "CommandPaletteContext.ts",
+      "CommandPaletteEmpty.doc.mjs",
+      "CommandPaletteEmpty.tsx",
+      "CommandPaletteFooter.doc.mjs",
+      "CommandPaletteFooter.tsx",
+      "CommandPaletteGroup.doc.mjs",
+      "CommandPaletteGroup.tsx",
+      "CommandPaletteInput.doc.mjs",
+      "CommandPaletteInput.tsx",
+      "CommandPaletteItem.doc.mjs",
+      "CommandPaletteItem.tsx",
+      "CommandPaletteList.doc.mjs",
+      "CommandPaletteList.tsx",
+      "busyStartSettle.ts",
+      "index.ts"
+    ],
+    "loc": 1944,
+    "exports": [
+      "CommandPalette",
+      "CommandPaletteProps",
+      "CommandPaletteInput",
+      "CommandPaletteInputProps",
+      "CommandPaletteList",
+      "CommandPaletteListProps",
+      "CommandPaletteItem",
+      "CommandPaletteItemProps",
+      "CommandPaletteGroup",
+      "CommandPaletteGroupProps",
+      "CommandPaletteFooter",
+      "CommandPaletteFooterProps",
+      "CommandPaletteEmpty",
+      "CommandPaletteEmptyProps",
+      "useCommandPaletteContext",
+      "CommandPaletteContextValue"
+    ]
+  },
+  "publicNames": [
+    "CommandPalette",
+    "CommandPaletteEmpty",
+    "CommandPaletteFooter",
+    "CommandPaletteGroup",
+    "CommandPaletteInput",
+    "CommandPaletteItem",
+    "CommandPaletteList"
+  ],
+  "categoryInherited": true
+}

@@ -1,0 +1,6 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  .astryx-rtl-mirror:is([dir="rtl"] *) {
+    transform: scaleX(-1);
+  }
+}

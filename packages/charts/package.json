@@ -1,0 +1,28 @@
+{
+  "name": "@syntrofic/charts",
+  "version": "0.1.9",
+  "private": true,
+  "description": "Config-model Astryx data visualization for Vue.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["**/*.css", "**/*.vue", "**/*.ts"],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./charts.css": "./dist/charts.css"
+  },
+  "files": ["src", "dist", "README.md"],
+  "scripts": {
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "@syntrofic/core": "workspace:*",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@syntrofic/core": "workspace:*",
+    "vue": "^3.5.0"
+  }
+}

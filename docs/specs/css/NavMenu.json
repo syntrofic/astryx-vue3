@@ -1,0 +1,531 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "NavMenu",
+  "sources": [
+    "src/NavMenu/NavHeadingMenu.tsx",
+    "src/NavMenu/NavHeadingMenuItem.tsx",
+    "src/NavMenu/NavMenuContext.tsx",
+    "src/NavMenu/index.ts"
+  ],
+  "source": "src/NavMenu/NavHeadingMenu.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/DropdownMenu/menuTouchAction.stylex.ts",
+      "names": [
+        "menuTouchActionStyles"
+      ],
+      "spec": "DropdownMenu.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "DropdownMenu",
+      "module": "src/DropdownMenu/useMenuOverflow.ts",
+      "names": [
+        "useMenuOverflow"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/index.ts",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--color-overlay-hover",
+    "--color-text-primary",
+    "--font-family-body",
+    "--radius-element",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--text-label-leading",
+    "--text-label-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "NavHeadingMenu#styles",
+      "file": "src/NavMenu/NavHeadingMenu.tsx",
+      "variable": "styles",
+      "styles": {
+        "NavHeadingMenu.styles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "NavHeadingMenu.styles.root": {
+          "file": "src/NavMenu/NavHeadingMenu.tsx",
+          "line": 38
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "NavHeadingMenu#sizeStyles",
+      "file": "src/NavMenu/NavHeadingMenu.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "NavHeadingMenu.sizeStyles.sm": [
+          {
+            "prop": "min-width",
+            "value": "160px"
+          }
+        ],
+        "NavHeadingMenu.sizeStyles.md": [
+          {
+            "prop": "min-width",
+            "value": "200px"
+          }
+        ],
+        "NavHeadingMenu.sizeStyles.lg": [
+          {
+            "prop": "min-width",
+            "value": "240px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "NavHeadingMenu.sizeStyles.sm": {
+          "file": "src/NavMenu/NavHeadingMenu.tsx",
+          "line": 46
+        },
+        "NavHeadingMenu.sizeStyles.md": {
+          "file": "src/NavMenu/NavHeadingMenu.tsx",
+          "line": 49
+        },
+        "NavHeadingMenu.sizeStyles.lg": {
+          "file": "src/NavMenu/NavHeadingMenu.tsx",
+          "line": 52
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "NavHeadingMenuItem#styles",
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "NavHeadingMenuItem.styles.root": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          }
+        ],
+        "content": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ]
+      },
+      "selectors": {
+        "NavHeadingMenuItem.styles.root": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "NavHeadingMenuItem.styles.root": {
+          "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+          "line": 37
+        },
+        "content": {
+          "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+          "line": 68
+        },
+        "disabled": {
+          "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+          "line": 74
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "NavHeadingMenuItem#sizeStyles",
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "NavHeadingMenuItem.sizeStyles.sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "NavHeadingMenuItem.sizeStyles.md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "NavHeadingMenuItem.sizeStyles.lg": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "NavHeadingMenuItem.sizeStyles.sm": {
+          "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+          "line": 81
+        },
+        "NavHeadingMenuItem.sizeStyles.md": {
+          "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+          "line": 85
+        },
+        "NavHeadingMenuItem.sizeStyles.lg": {
+          "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+          "line": 89
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "NavHeadingMenu.styles.root": {
+      "file": "src/NavMenu/NavHeadingMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "NavHeadingMenu.sizeStyles.sm": {
+      "file": "src/NavMenu/NavHeadingMenu.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-width": "160px"
+      }
+    },
+    "NavHeadingMenu.sizeStyles.md": {
+      "file": "src/NavMenu/NavHeadingMenu.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-width": "200px"
+      }
+    },
+    "NavHeadingMenu.sizeStyles.lg": {
+      "file": "src/NavMenu/NavHeadingMenu.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-width": "240px"
+      }
+    },
+    "NavHeadingMenuItem.styles.root": {
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "user-select": "none",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "border-radius": "var(--radius-element)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
+        "border-width": "0",
+        "border-style": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "outline": "none",
+        "text-decoration": "none"
+      }
+    },
+    "content": {
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "disabled": {
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "NavHeadingMenuItem.sizeStyles.sm": {
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "NavHeadingMenuItem.sizeStyles.md": {
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "NavHeadingMenuItem.sizeStyles.lg": {
+      "file": "src/NavMenu/NavHeadingMenuItem.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-3)",
+        "padding-inline": "var(--spacing-3)"
+      }
+    }
+  },
+  "keyAliases": {
+    "NavHeadingMenu.styles.root": {
+      "scope": "NavHeadingMenu#styles",
+      "key": "root"
+    },
+    "NavHeadingMenu.sizeStyles.sm": {
+      "scope": "NavHeadingMenu#sizeStyles",
+      "key": "sm"
+    },
+    "NavHeadingMenu.sizeStyles.md": {
+      "scope": "NavHeadingMenu#sizeStyles",
+      "key": "md"
+    },
+    "NavHeadingMenu.sizeStyles.lg": {
+      "scope": "NavHeadingMenu#sizeStyles",
+      "key": "lg"
+    },
+    "NavHeadingMenuItem.styles.root": {
+      "scope": "NavHeadingMenuItem#styles",
+      "key": "root"
+    },
+    "NavHeadingMenuItem.sizeStyles.sm": {
+      "scope": "NavHeadingMenuItem#sizeStyles",
+      "key": "sm"
+    },
+    "NavHeadingMenuItem.sizeStyles.md": {
+      "scope": "NavHeadingMenuItem#sizeStyles",
+      "key": "md"
+    },
+    "NavHeadingMenuItem.sizeStyles.lg": {
+      "scope": "NavHeadingMenuItem#sizeStyles",
+      "key": "lg"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 10,
+    "expectedStyleKeys": 10,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 39,
+    "staticDeclarations": 39,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 10,
+    "coveragePercent": 100
+  }
+}

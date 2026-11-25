@@ -1,0 +1,78 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  .astryx-nav-item__base {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    min-height: var(--size-element-md);
+    padding-inline: var(--spacing-2);
+    padding-block: 0;
+    border-radius: var(--radius-element);
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-label-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--text-label-leading);
+    text-align: start;
+    box-sizing: border-box;
+  }
+
+  .astryx-nav-item__base:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  .astryx-nav-item--selected,
+  .astryx-nav-item--selected:active,
+  .astryx-nav-item--selected[data-astryx-press='on'],
+  .astryx-nav-item--selected[data-astryx-press='fading'] {
+    background-color: var(--_astryx-nav-item-selection-fill, var(--color-neutral));
+  }
+
+  .astryx-nav-item--selected {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .astryx-nav-item--selected:is([data-astryx-press='on'], [data-astryx-press='fading']) {
+    background-image: none;
+  }
+
+  @media (hover: hover) {
+    .astryx-nav-item--selected:hover:where(:not(:disabled, [aria-disabled='true'])) {
+      background-color: var(--_astryx-nav-item-selection-fill, var(--color-neutral));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .astryx-nav-item--selected {
+      --_astryx-nav-item-selection-fill: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  .astryx-nav-item--disabled {
+    color: var(--color-text-disabled);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .astryx-nav-item--sm {
+    min-height: var(--size-element-sm);
+    padding-inline: var(--spacing-1);
+  }
+
+  .astryx-nav-item--md {
+    min-height: var(--size-element-md);
+    padding-inline: var(--spacing-2);
+  }
+
+  .astryx-nav-item--lg {
+    min-height: var(--size-element-lg);
+    padding-inline: var(--spacing-2);
+  }
+}

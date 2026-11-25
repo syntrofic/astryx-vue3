@@ -1,0 +1,761 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "SelectableCard",
+  "sources": [
+    "src/SelectableCard/SelectableCard.tsx",
+    "src/SelectableCard/index.ts",
+    "src/SelectableCard/selectableCardInput.ts"
+  ],
+  "source": "src/SelectableCard/SelectableCard.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Card",
+      "module": "src/Card/Card.tsx",
+      "names": [
+        "Card"
+      ],
+      "spec": "Card.json"
+    }
+  ],
+  "tokens": [
+    "--_press-overlay",
+    "--_press-paint-image",
+    "--color-accent",
+    "--color-border-blue",
+    "--color-border-cyan",
+    "--color-border-gray",
+    "--color-border-green",
+    "--color-border-orange",
+    "--color-border-pink",
+    "--color-border-purple",
+    "--color-border-red",
+    "--color-border-teal",
+    "--color-border-yellow",
+    "--color-overlay-hover",
+    "--color-overlay-pressed",
+    "--duration-exit",
+    "--duration-fast",
+    "--ease-exit",
+    "--ease-standard",
+    "--selectable-card-ring-color"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "SelectableCard#styles",
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "variable": "styles",
+      "styles": {
+        "interactive": [
+          {
+            "prop": "--selectable-card-ring-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "transition-property",
+            "value": "box-shadow, border-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "overlay": [
+          {
+            "prop": "--_press-overlay",
+            "value": "transparent"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "srOnly": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          }
+        ],
+        "selected": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-accent)"
+          }
+        ],
+        "selectedBlue": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-blue)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-blue)"
+          }
+        ],
+        "selectedCyan": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-cyan)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-cyan)"
+          }
+        ],
+        "selectedGray": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-gray)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-gray)"
+          }
+        ],
+        "selectedGreen": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-green)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-green)"
+          }
+        ],
+        "selectedOrange": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-orange)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-orange)"
+          }
+        ],
+        "selectedPink": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-pink)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-pink)"
+          }
+        ],
+        "selectedPurple": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-purple)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-purple)"
+          }
+        ],
+        "selectedRed": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-red)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-red)"
+          }
+        ],
+        "selectedTeal": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-teal)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-teal)"
+          }
+        ],
+        "selectedYellow": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-yellow)"
+          },
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--color-border-yellow)"
+          }
+        ],
+        "selectedUnknown": [
+          {
+            "prop": "--_card-ring",
+            "value": "inset 0 0 0 2px var(--selectable-card-ring-color)"
+          }
+        ]
+      },
+      "selectors": {
+        "interactive": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "overlay": [
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "transparent"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "transition-property",
+                "value": "background-color"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "var(--duration-fast)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-standard)"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_press-overlay)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-exit)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "interactive": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "opacity"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "var(--ease-exit)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "interactive": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 75
+        },
+        "overlay": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 109
+        },
+        "disabled": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 191
+        },
+        "srOnly": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 195
+        },
+        "selected": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 211
+        },
+        "selectedBlue": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 215
+        },
+        "selectedCyan": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 219
+        },
+        "selectedGray": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 223
+        },
+        "selectedGreen": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 227
+        },
+        "selectedOrange": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 231
+        },
+        "selectedPink": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 235
+        },
+        "selectedPurple": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 239
+        },
+        "selectedRed": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 243
+        },
+        "selectedTeal": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 247
+        },
+        "selectedYellow": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 251
+        },
+        "selectedUnknown": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 260
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "interactive": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "--selectable-card-ring-color": "var(--color-accent)",
+        "position": "relative",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "transition-property": [
+          "box-shadow, border-color",
+          "opacity"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-exit), 200ms)",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "var(--ease-exit)"
+        ]
+      }
+    },
+    "overlay": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_press-overlay": [
+          "transparent",
+          "var(--color-overlay-pressed)",
+          "var(--color-overlay-hover)"
+        ],
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "0",
+        "border-radius": "inherit",
+        "pointer-events": "none",
+        "transition-property": [
+          "background-color",
+          "none",
+          "opacity"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "min(var(--duration-exit), 200ms)",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "var(--ease-standard)",
+          "var(--ease-exit)"
+        ],
+        "background-color": [
+          "var(--_press-overlay)",
+          "transparent"
+        ],
+        "background-image": "var(--_press-paint-image)"
+      }
+    },
+    "disabled": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5"
+      }
+    },
+    "srOnly": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "padding": "0",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "clip": "rect(0, 0, 0, 0)",
+        "white-space": "nowrap",
+        "border-width": "0"
+      }
+    },
+    "selected": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-accent)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-accent)"
+      }
+    },
+    "selectedBlue": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-blue)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-blue)"
+      }
+    },
+    "selectedCyan": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-cyan)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-cyan)"
+      }
+    },
+    "selectedGray": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-gray)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-gray)"
+      }
+    },
+    "selectedGreen": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-green)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-green)"
+      }
+    },
+    "selectedOrange": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-orange)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-orange)"
+      }
+    },
+    "selectedPink": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-pink)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-pink)"
+      }
+    },
+    "selectedPurple": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-purple)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-purple)"
+      }
+    },
+    "selectedRed": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-red)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-red)"
+      }
+    },
+    "selectedTeal": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-teal)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-teal)"
+      }
+    },
+    "selectedYellow": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": "var(--color-border-yellow)",
+        "--_card-ring": "inset 0 0 0 2px var(--color-border-yellow)"
+      }
+    },
+    "selectedUnknown": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_card-ring": "inset 0 0 0 2px var(--selectable-card-ring-color)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 16,
+    "expectedStyleKeys": 16,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 69,
+    "staticDeclarations": 69,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 20,
+    "coveragePercent": 100
+  }
+}

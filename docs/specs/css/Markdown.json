@@ -1,0 +1,2017 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Markdown",
+  "sources": [
+    "src/Markdown/Markdown.fr23.sampling.ts",
+    "src/Markdown/Markdown.tsx",
+    "src/Markdown/ast.ts",
+    "src/Markdown/blockDirection.ts",
+    "src/Markdown/characterReferences.ts",
+    "src/Markdown/headingProjection.ts",
+    "src/Markdown/index.ts",
+    "src/Markdown/parser.ts",
+    "src/Markdown/parser/index.ts",
+    "src/Markdown/plugin-renderer/MarkdownPluginNodeRenderer.tsx",
+    "src/Markdown/plugin-renderer/index.ts",
+    "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+    "src/Markdown/plugins/frontmatter.ts",
+    "src/Markdown/plugins/headingLinks.ts",
+    "src/Markdown/plugins/index.ts",
+    "src/Markdown/plugins/protocol.ts",
+    "src/Markdown/plugins/semanticFence.ts",
+    "src/Markdown/plugins/softBreaks.ts",
+    "src/Markdown/plugins/sourceDecoration.ts",
+    "src/Markdown/plugins/sourceLines.ts",
+    "src/Markdown/plugins/textTransform.ts",
+    "src/Markdown/remark.ts",
+    "src/Markdown/streaming.ts",
+    "src/Markdown/url.ts",
+    "src/Markdown/utils.ts"
+  ],
+  "source": "src/Markdown/Markdown.fr23.sampling.ts",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Blockquote",
+      "module": "src/Blockquote/Blockquote.tsx",
+      "names": [
+        "Blockquote"
+      ],
+      "spec": "Blockquote.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "CheckboxList",
+      "module": "src/CheckboxList/CheckboxList.tsx",
+      "names": [
+        "CheckboxList",
+        "CheckboxListItem"
+      ],
+      "spec": "CheckboxList.json"
+    },
+    {
+      "component": "Citation",
+      "module": "src/Citation/Citation.tsx",
+      "names": [
+        "Citation"
+      ],
+      "spec": "Citation.json"
+    },
+    {
+      "component": "CodeBlock",
+      "module": "src/CodeBlock/index.ts",
+      "names": [
+        "Code",
+        "CodeBlock"
+      ],
+      "spec": "CodeBlock.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "List",
+      "module": "src/List/List.tsx",
+      "names": [
+        "List",
+        "ListEdgeScope",
+        "ListItem",
+        "ListMarkerScope"
+      ],
+      "spec": "List.json"
+    },
+    {
+      "component": "Table",
+      "module": "src/Table/TableRow.tsx",
+      "names": [
+        "TableBody",
+        "TableCell",
+        "TableHeader",
+        "TableHeaderCell",
+        "TableRow"
+      ],
+      "spec": "Table.json"
+    }
+  ],
+  "tokens": [
+    "--border-width",
+    "--color-border",
+    "--color-text-accent",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-medium",
+    "--ease-standard",
+    "--font-family-body",
+    "--font-family-heading",
+    "--font-weight-semibold",
+    "--radius-element",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-6",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-heading-1-leading",
+    "--text-heading-1-size",
+    "--text-heading-1-weight",
+    "--text-heading-2-leading",
+    "--text-heading-2-size",
+    "--text-heading-2-weight",
+    "--text-heading-3-leading",
+    "--text-heading-3-size",
+    "--text-heading-3-weight",
+    "--text-heading-4-leading",
+    "--text-heading-4-size",
+    "--text-heading-4-weight",
+    "--text-heading-5-leading",
+    "--text-heading-5-size",
+    "--text-heading-5-weight",
+    "--text-heading-6-leading",
+    "--text-heading-6-size",
+    "--text-heading-6-weight"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Markdown#dynamicStyles",
+      "file": "src/Markdown/Markdown.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "Markdown.dynamicStyles.proseWidth": {
+          "params": [
+            "maxWidth"
+          ],
+          "decls": [
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "Markdown.dynamicStyles.proseAlign": {
+          "params": [
+            "marginInline"
+          ],
+          "decls": [
+            {
+              "prop": "margin-inline",
+              "value": "marginInline",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "blockWidth": {
+          "params": [
+            "minWidth"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "min({{minWidth}}, 100%)",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "blockAlign": {
+          "params": [
+            "marginInline"
+          ],
+          "decls": [
+            {
+              "prop": "margin-inline",
+              "value": "marginInline",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "cellMinWidth": {
+          "params": [
+            "minWidth"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "minWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "Markdown.dynamicStyles.proseWidth": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 399
+        },
+        "Markdown.dynamicStyles.proseAlign": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 402
+        },
+        "blockWidth": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 405
+        },
+        "blockAlign": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 408
+        },
+        "cellMinWidth": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 411
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Markdown#cellAlignStyles",
+      "file": "src/Markdown/Markdown.tsx",
+      "variable": "cellAlignStyles",
+      "styles": {
+        "start": [
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "center": [
+          {
+            "prop": "text-align",
+            "value": "center"
+          }
+        ],
+        "end": [
+          {
+            "prop": "text-align",
+            "value": "end"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "start": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 417
+        },
+        "center": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 418
+        },
+        "end": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 419
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Markdown#markdownTableCellStyles",
+      "file": "src/Markdown/Markdown.tsx",
+      "variable": "markdownTableCellStyles",
+      "styles": {
+        "cell": [
+          {
+            "prop": "box-sizing",
+            "value": "content-box"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "headerCell": [
+          {
+            "prop": "box-sizing",
+            "value": "content-box"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "white-space",
+            "value": "normal"
+          }
+        ],
+        "code": [
+          {
+            "prop": "word-break",
+            "value": "normal"
+          }
+        ],
+        "ruleOnTableEnd": [
+          {
+            "prop": "border-inline-end-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "tableOuterEdge": [
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          }
+        ]
+      },
+      "selectors": {
+        "ruleOnTableEnd": [
+          {
+            "path": [
+              ":last-child"
+            ],
+            "suffix": ":last-child",
+            "decls": [
+              {
+                "prop": "border-inline-start-width",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "cell": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 433
+        },
+        "headerCell": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 439
+        },
+        "code": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 452
+        },
+        "ruleOnTableEnd": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 457
+        },
+        "tableOuterEdge": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 471
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Markdown#styles",
+      "file": "src/Markdown/Markdown.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          }
+        ],
+        "inlineRoot": [
+          {
+            "prop": "display",
+            "value": "inline"
+          },
+          {
+            "prop": "width",
+            "value": "auto"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          }
+        ],
+        "headingBase": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-heading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "h1": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-1-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-1-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-1-leading)"
+          }
+        ],
+        "h2": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-2-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-2-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-2-leading)"
+          }
+        ],
+        "h3": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-3-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-3-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-3-leading)"
+          }
+        ],
+        "h4": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-4-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-4-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-4-leading)"
+          }
+        ],
+        "h5": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-5-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-5-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-5-leading)"
+          }
+        ],
+        "h6": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-heading-6-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-heading-6-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-heading-6-leading)"
+          }
+        ],
+        "spacingHeadingMajorDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "spacingHeadingMinorDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "spacingParagraphDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "spacingCodeblockDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "spacingBlockquoteDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "spacingListDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "spacingTableDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "spacingHrDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "spacingImageDefault": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "spacingHeadingMajorCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "spacingHeadingMinorCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "spacingParagraphCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "spacingCodeblockCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "spacingBlockquoteCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "spacingListCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "spacingTableCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "spacingHrCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "spacingImageCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "noMarginBlockStart": [
+          {
+            "prop": "margin-block-start",
+            "value": "0"
+          }
+        ],
+        "noMarginBlockEnd": [
+          {
+            "prop": "margin-block-end",
+            "value": "0"
+          }
+        ],
+        "codeBlockWrapper": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "tableWrapper": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "--container-padding-inline-start",
+            "value": "0px"
+          },
+          {
+            "prop": "--container-padding-inline-end",
+            "value": "0px"
+          },
+          {
+            "prop": "--container-padding-block-start",
+            "value": "0px"
+          },
+          {
+            "prop": "--container-padding-block-end",
+            "value": "0px"
+          }
+        ],
+        "hr": [
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-top-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-top-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-top-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "image": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "bold": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          }
+        ],
+        "strikethrough": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "link": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-accent)"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "underline"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 488
+        },
+        "inlineRoot": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 498
+        },
+        "headingBase": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 508
+        },
+        "h1": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 512
+        },
+        "h2": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 517
+        },
+        "h3": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 522
+        },
+        "h4": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 527
+        },
+        "h5": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 532
+        },
+        "h6": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 537
+        },
+        "spacingHeadingMajorDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 543
+        },
+        "spacingHeadingMinorDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 547
+        },
+        "spacingParagraphDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 551
+        },
+        "spacingCodeblockDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 555
+        },
+        "spacingBlockquoteDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 559
+        },
+        "spacingListDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 563
+        },
+        "spacingTableDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 567
+        },
+        "spacingHrDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 571
+        },
+        "spacingImageDefault": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 575
+        },
+        "spacingHeadingMajorCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 580
+        },
+        "spacingHeadingMinorCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 584
+        },
+        "spacingParagraphCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 588
+        },
+        "spacingCodeblockCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 592
+        },
+        "spacingBlockquoteCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 596
+        },
+        "spacingListCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 600
+        },
+        "spacingTableCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 604
+        },
+        "spacingHrCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 608
+        },
+        "spacingImageCompact": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 612
+        },
+        "noMarginBlockStart": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 616
+        },
+        "noMarginBlockEnd": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 619
+        },
+        "codeBlockWrapper": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 623
+        },
+        "tableWrapper": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 626
+        },
+        "hr": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 637
+        },
+        "image": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 644
+        },
+        "bold": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 649
+        },
+        "strikethrough": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 652
+        },
+        "link": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 655
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Markdown#streamingStyles",
+      "file": "src/Markdown/Markdown.tsx",
+      "variable": "streamingStyles",
+      "styles": {
+        "fadeIn": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "fadeIn": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "fadeIn": {
+          "file": "src/Markdown/Markdown.tsx",
+          "line": 680
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "HeadingLinksRenderer#dynamicStyles",
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "HeadingLinksRenderer.dynamicStyles.proseWidth": {
+          "params": [
+            "maxWidth"
+          ],
+          "decls": [
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "HeadingLinksRenderer.dynamicStyles.proseAlign": {
+          "params": [
+            "marginInline"
+          ],
+          "decls": [
+            {
+              "prop": "margin-inline",
+              "value": "marginInline",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "HeadingLinksRenderer.dynamicStyles.proseWidth": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 39
+        },
+        "HeadingLinksRenderer.dynamicStyles.proseAlign": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 40
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "HeadingLinksRenderer#styles",
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "variable": "styles",
+      "styles": {
+        "row": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "last baseline"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "heading": [
+          {
+            "prop": "flex",
+            "value": "0 1 auto"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block",
+            "value": "0"
+          }
+        ],
+        "controlSlot": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-block"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "inline-size",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-weight",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          }
+        ],
+        "baselineProbe": [
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          }
+        ],
+        "copyButton": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "50%"
+          },
+          {
+            "prop": "inline-size",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "block-size",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-weight",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          }
+        ],
+        "glyph": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "inline-size",
+            "value": "1em"
+          },
+          {
+            "prop": "block-size",
+            "value": "1em"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "controlSlot": [
+          {
+            "path": [
+              "@media (any-pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "inline-size",
+                "value": "24px"
+              }
+            ]
+          }
+        ],
+        "copyButton": [
+          {
+            "path": [
+              "@media (any-pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "inline-size",
+                "value": "24px"
+              },
+              {
+                "prop": "block-size",
+                "value": "24px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "row": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 44
+        },
+        "heading": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 52
+        },
+        "controlSlot": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 57
+        },
+        "baselineProbe": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 73
+        },
+        "copyButton": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 76
+        },
+        "glyph": {
+          "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+          "line": 95
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "Markdown.dynamicStyles.proseWidth": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "maxWidth"
+      ],
+      "declarations": {
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        }
+      }
+    },
+    "Markdown.dynamicStyles.proseAlign": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "marginInline"
+      ],
+      "declarations": {
+        "margin-inline": {
+          "unresolved": true,
+          "expression": "marginInline"
+        }
+      }
+    },
+    "blockWidth": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "minWidth"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "min({{minWidth}}, 100%)"
+        }
+      }
+    },
+    "blockAlign": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "marginInline"
+      ],
+      "declarations": {
+        "margin-inline": {
+          "unresolved": true,
+          "expression": "marginInline"
+        }
+      }
+    },
+    "cellMinWidth": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "minWidth"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "minWidth"
+        }
+      }
+    },
+    "start": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "cellAlignStyles",
+      "declarations": {
+        "text-align": "start"
+      }
+    },
+    "center": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "cellAlignStyles",
+      "declarations": {
+        "text-align": "center"
+      }
+    },
+    "end": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "cellAlignStyles",
+      "declarations": {
+        "text-align": "end"
+      }
+    },
+    "cell": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "markdownTableCellStyles",
+      "declarations": {
+        "box-sizing": "content-box",
+        "overflow": "visible",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "headerCell": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "markdownTableCellStyles",
+      "declarations": {
+        "box-sizing": "content-box",
+        "overflow": "visible",
+        "overflow-wrap": "break-word",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)",
+        "text-overflow": "clip",
+        "white-space": "normal"
+      }
+    },
+    "code": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "markdownTableCellStyles",
+      "declarations": {
+        "word-break": "normal"
+      }
+    },
+    "ruleOnTableEnd": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "markdownTableCellStyles",
+      "declarations": {
+        "border-inline-end-width": "0",
+        "border-inline-start-width": [
+          "var(--border-width)",
+          "0"
+        ],
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border)"
+      }
+    },
+    "tableOuterEdge": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "markdownTableCellStyles",
+      "declarations": {
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": "var(--color-border)"
+      }
+    },
+    "root": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "color": "var(--color-text-primary)",
+        "line-height": "var(--text-body-leading)",
+        "font-size": "var(--text-body-size)",
+        "width": "100%",
+        "max-width": "100%",
+        "min-width": "0",
+        "overflow-wrap": "break-word"
+      }
+    },
+    "inlineRoot": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline",
+        "width": "auto",
+        "max-width": "none",
+        "font-family": "inherit",
+        "color": "inherit",
+        "line-height": "inherit",
+        "font-size": "inherit"
+      }
+    },
+    "headingBase": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-heading)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "h1": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-heading-1-size)",
+        "font-weight": "var(--text-heading-1-weight)",
+        "line-height": "var(--text-heading-1-leading)"
+      }
+    },
+    "h2": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-heading-2-size)",
+        "font-weight": "var(--text-heading-2-weight)",
+        "line-height": "var(--text-heading-2-leading)"
+      }
+    },
+    "h3": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-heading-3-size)",
+        "font-weight": "var(--text-heading-3-weight)",
+        "line-height": "var(--text-heading-3-leading)"
+      }
+    },
+    "h4": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-heading-4-size)",
+        "font-weight": "var(--text-heading-4-weight)",
+        "line-height": "var(--text-heading-4-leading)"
+      }
+    },
+    "h5": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-heading-5-size)",
+        "font-weight": "var(--text-heading-5-weight)",
+        "line-height": "var(--text-heading-5-leading)"
+      }
+    },
+    "h6": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-heading-6-size)",
+        "font-weight": "var(--text-heading-6-weight)",
+        "line-height": "var(--text-heading-6-leading)"
+      }
+    },
+    "spacingHeadingMajorDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-6)",
+        "margin-block-end": "var(--spacing-3)"
+      }
+    },
+    "spacingHeadingMinorDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-4)",
+        "margin-block-end": "var(--spacing-2)"
+      }
+    },
+    "spacingParagraphDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-3)",
+        "margin-block-end": "var(--spacing-3)"
+      }
+    },
+    "spacingCodeblockDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-4)",
+        "margin-block-end": "var(--spacing-4)"
+      }
+    },
+    "spacingBlockquoteDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-4)",
+        "margin-block-end": "var(--spacing-4)"
+      }
+    },
+    "spacingListDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-3)",
+        "margin-block-end": "var(--spacing-3)"
+      }
+    },
+    "spacingTableDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-4)",
+        "margin-block-end": "var(--spacing-4)"
+      }
+    },
+    "spacingHrDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-6)",
+        "margin-block-end": "var(--spacing-6)"
+      }
+    },
+    "spacingImageDefault": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-3)",
+        "margin-block-end": "var(--spacing-3)"
+      }
+    },
+    "spacingHeadingMajorCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-4)",
+        "margin-block-end": "var(--spacing-2)"
+      }
+    },
+    "spacingHeadingMinorCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-3)",
+        "margin-block-end": "var(--spacing-1)"
+      }
+    },
+    "spacingParagraphCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-1)",
+        "margin-block-end": "var(--spacing-1)"
+      }
+    },
+    "spacingCodeblockCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-2)",
+        "margin-block-end": "var(--spacing-2)"
+      }
+    },
+    "spacingBlockquoteCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-2)",
+        "margin-block-end": "var(--spacing-2)"
+      }
+    },
+    "spacingListCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-1)",
+        "margin-block-end": "var(--spacing-1)"
+      }
+    },
+    "spacingTableCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-2)",
+        "margin-block-end": "var(--spacing-2)"
+      }
+    },
+    "spacingHrCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-3)",
+        "margin-block-end": "var(--spacing-3)"
+      }
+    },
+    "spacingImageCompact": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "var(--spacing-2)",
+        "margin-block-end": "var(--spacing-2)"
+      }
+    },
+    "noMarginBlockStart": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "0"
+      }
+    },
+    "noMarginBlockEnd": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-end": "0"
+      }
+    },
+    "codeBlockWrapper": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%"
+      }
+    },
+    "tableWrapper": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "--container-padding-inline-start": "0px",
+        "--container-padding-inline-end": "0px",
+        "--container-padding-block-start": "0px",
+        "--container-padding-block-end": "0px"
+      }
+    },
+    "hr": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-width": "0",
+        "border-top-width": "var(--border-width)",
+        "border-top-style": "solid",
+        "border-top-color": "var(--color-border)"
+      }
+    },
+    "image": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "bold": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-weight": "var(--font-weight-semibold)"
+      }
+    },
+    "strikethrough": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "link": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-accent)",
+        "text-decoration": "underline"
+      }
+    },
+    "fadeIn": {
+      "file": "src/Markdown/Markdown.tsx",
+      "group": "streamingStyles",
+      "declarations": {
+        "opacity": [
+          "1",
+          "0"
+        ],
+        "transition-property": "opacity",
+        "transition-duration": [
+          "var(--duration-medium)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "HeadingLinksRenderer.dynamicStyles.proseWidth": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "maxWidth"
+      ],
+      "declarations": {
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        }
+      }
+    },
+    "HeadingLinksRenderer.dynamicStyles.proseAlign": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "marginInline"
+      ],
+      "declarations": {
+        "margin-inline": {
+          "unresolved": true,
+          "expression": "marginInline"
+        }
+      }
+    },
+    "row": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "last baseline",
+        "min-width": "0",
+        "max-width": "100%",
+        "overflow": "visible",
+        "isolation": "isolate"
+      }
+    },
+    "heading": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "0 1 auto",
+        "min-width": "0",
+        "margin-block": "0"
+      }
+    },
+    "controlSlot": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-block",
+        "flex-shrink": "0",
+        "z-index": "1",
+        "inline-size": [
+          "var(--size-element-sm)",
+          "24px"
+        ],
+        "margin-inline-start": "var(--spacing-1-5)",
+        "color": "var(--color-text-secondary)",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-weight": "inherit",
+        "line-height": "inherit"
+      }
+    },
+    "baselineProbe": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "styles",
+      "declarations": {
+        "visibility": "hidden"
+      }
+    },
+    "copyButton": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block-start": "50%",
+        "inline-size": [
+          "var(--size-element-sm)",
+          "24px"
+        ],
+        "block-size": [
+          "var(--size-element-sm)",
+          "24px"
+        ],
+        "padding-block": "0",
+        "padding-inline": "0",
+        "color": "inherit",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-weight": "inherit",
+        "line-height": "inherit"
+      }
+    },
+    "glyph": {
+      "file": "src/Markdown/plugins/HeadingLinksRenderer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "inline-size": "1em",
+        "block-size": "1em"
+      }
+    }
+  },
+  "keyAliases": {
+    "Markdown.dynamicStyles.proseWidth": {
+      "scope": "Markdown#dynamicStyles",
+      "key": "proseWidth"
+    },
+    "Markdown.dynamicStyles.proseAlign": {
+      "scope": "Markdown#dynamicStyles",
+      "key": "proseAlign"
+    },
+    "HeadingLinksRenderer.dynamicStyles.proseWidth": {
+      "scope": "HeadingLinksRenderer#dynamicStyles",
+      "key": "proseWidth"
+    },
+    "HeadingLinksRenderer.dynamicStyles.proseAlign": {
+      "scope": "HeadingLinksRenderer#dynamicStyles",
+      "key": "proseAlign"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 7,
+    "styleKeys": 58,
+    "expectedStyleKeys": 58,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 7,
+    "declarations": 165,
+    "staticDeclarations": 158,
+    "dynamicDeclarations": 7,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 38,
+    "coveragePercent": 100
+  }
+}

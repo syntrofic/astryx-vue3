@@ -1,0 +1,127 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "VisuallyHidden",
+  "sources": [
+    "src/VisuallyHidden/VisuallyHidden.tsx",
+    "src/VisuallyHidden/index.ts"
+  ],
+  "source": "src/VisuallyHidden/VisuallyHidden.tsx",
+  "importedStyleModules": [],
+  "componentDependencies": [],
+  "tokens": [],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "VisuallyHidden#styles",
+      "file": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "variable": "styles",
+      "styles": {
+        "visuallyHidden": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "visuallyHidden": {
+          "file": "src/VisuallyHidden/VisuallyHidden.tsx",
+          "line": 74
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "visuallyHidden": {
+      "file": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "margin": "-1px",
+        "padding": "0",
+        "overflow": "hidden",
+        "clip": "rect(0, 0, 0, 0)",
+        "white-space": "nowrap",
+        "border-style": "none",
+        "inset-block-start": "0",
+        "inset-inline-start": "0",
+        "pointer-events": "none",
+        "user-select": "none"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 1,
+    "expectedStyleKeys": 1,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 13,
+    "staticDeclarations": 13,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

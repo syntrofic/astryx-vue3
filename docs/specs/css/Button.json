@@ -1,0 +1,2339 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Button",
+  "sources": [
+    "src/Button/Button.tsx",
+    "src/Button/buttonHitArea.ts",
+    "src/Button/index.ts"
+  ],
+  "source": "src/Button/Button.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "fontWeightVars",
+        "radiusVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Icon/IconSize.stylex.ts",
+      "names": [
+        "iconBoxSizeStyles"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "module": "src/InputGroup/groupStyles.ts",
+      "names": [
+        "groupStyles"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/privateAttributes/press.stylex.ts",
+      "names": [
+        "controlPressLayerStyles",
+        "rowPressLayerStyles"
+      ],
+      "spec": "privateAttributes.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "ButtonGroup",
+      "module": "src/ButtonGroup/ButtonGroupContext.ts",
+      "names": [
+        "useButtonGroup"
+      ],
+      "spec": "ButtonGroup.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/InputGroupContext.ts",
+      "names": [
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/Spinner.tsx",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/TruncationTooltip.tsx",
+      "names": [
+        "useCutTextOnKeyboardFocus"
+      ],
+      "spec": "Text.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_button-radius",
+    "--border-width",
+    "--button-focus-offset",
+    "--button-icon-only-aspect",
+    "--color-accent",
+    "--color-border",
+    "--color-error",
+    "--color-neutral",
+    "--color-on-accent",
+    "--color-on-error",
+    "--color-text-primary",
+    "--duration-fast",
+    "--duration-medium-min",
+    "--ease-standard",
+    "--focus-outline-offset",
+    "--font-weight-medium",
+    "--radius-element",
+    "--shadow-high",
+    "--shadow-low",
+    "--shadow-med",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-2",
+    "--spacing-3",
+    "--text-label-leading",
+    "--text-label-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Button#styles",
+      "file": "src/Button/Button.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "--button-focus-offset",
+            "value": "var(--focus-outline-offset)"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_button-radius, var(--radius-element))"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-image, background-color, color, opacity, transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "pressable": [
+          {
+            "prop": "transform",
+            "value": "scale(1)"
+          }
+        ],
+        "pressableTracked": [
+          {
+            "prop": "transform",
+            "value": "scale(1)"
+          }
+        ],
+        "inactive": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "background-image",
+            "value": "none"
+          },
+          {
+            "prop": "transform",
+            "value": "none"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "ariaDisabled": [
+          {
+            "prop": "background-image",
+            "value": "none"
+          }
+        ],
+        "iconOnly": [
+          {
+            "prop": "--button-icon-only-aspect",
+            "value": "1 / 1"
+          },
+          {
+            "prop": "aspect-ratio",
+            "value": "var(--button-icon-only-aspect)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          }
+        ],
+        "endContentWrapper": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          }
+        ],
+        "iconWrapper": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "contentWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "auto"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "inherit"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "inherit"
+          },
+          {
+            "prop": "align-items",
+            "value": "inherit"
+          },
+          {
+            "prop": "justify-content",
+            "value": "inherit"
+          },
+          {
+            "prop": "gap",
+            "value": "inherit"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "labelText": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "link": [
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "base": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "var(--button-focus-offset)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])"
+            ],
+            "suffix": "[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "background-image, background-color, color, opacity"
+              }
+            ]
+          }
+        ],
+        "pressable": [
+          {
+            "path": [
+              ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))"
+            ],
+            "suffix": ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:where(:not(:disabled,[aria-disabled=\"true\"],[aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"])))",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          }
+        ],
+        "trackedOverlay": [
+          {
+            "path": [
+              ":active:not([data-astryx-press=\"on\"])"
+            ],
+            "suffix": ":active:not([data-astryx-press=\"on\"])",
+            "decls": [
+              {
+                "prop": "background-size",
+                "value": "0 0"
+              }
+            ]
+          }
+        ],
+        "pressableTracked": [
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not([aria-expanded=\"true\"][aria-haspopup]:not([aria-haspopup=\"false\"]))",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          }
+        ],
+        "inactive": [
+          {
+            "path": [
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "ariaDisabled": [
+          {
+            "path": [
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "base": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Button/Button.tsx",
+          "line": 118
+        },
+        "pressable": {
+          "file": "src/Button/Button.tsx",
+          "line": 166
+        },
+        "trackedOverlay": {
+          "file": "src/Button/Button.tsx",
+          "line": 193
+        },
+        "pressableTracked": {
+          "file": "src/Button/Button.tsx",
+          "line": 197
+        },
+        "inactive": {
+          "file": "src/Button/Button.tsx",
+          "line": 209
+        },
+        "disabled": {
+          "file": "src/Button/Button.tsx",
+          "line": 218
+        },
+        "ariaDisabled": {
+          "file": "src/Button/Button.tsx",
+          "line": 221
+        },
+        "iconOnly": {
+          "file": "src/Button/Button.tsx",
+          "line": 231
+        },
+        "endContentWrapper": {
+          "file": "src/Button/Button.tsx",
+          "line": 241
+        },
+        "iconWrapper": {
+          "file": "src/Button/Button.tsx",
+          "line": 246
+        },
+        "contentWrapper": {
+          "file": "src/Button/Button.tsx",
+          "line": 257
+        },
+        "labelText": {
+          "file": "src/Button/Button.tsx",
+          "line": 271
+        },
+        "link": {
+          "file": "src/Button/Button.tsx",
+          "line": 276
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#dynamicStyles",
+      "file": "src/Button/Button.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "width": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "width": {
+          "file": "src/Button/Button.tsx",
+          "line": 284
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#sizeStyles",
+      "file": "src/Button/Button.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-sm), 1lh)"
+          }
+        ],
+        "sizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-md), 1lh)"
+          }
+        ],
+        "sizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-lg), 1lh)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sizeStyles.sm": {
+          "file": "src/Button/Button.tsx",
+          "line": 291
+        },
+        "sizeStyles.md": {
+          "file": "src/Button/Button.tsx",
+          "line": 292
+        },
+        "sizeStyles.lg": {
+          "file": "src/Button/Button.tsx",
+          "line": 293
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#iconOnlySizeStyles",
+      "file": "src/Button/Button.tsx",
+      "variable": "iconOnlySizeStyles",
+      "styles": {
+        "iconOnlySizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "iconOnlySizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "iconOnlySizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "iconOnlySizeStyles.sm": {
+          "file": "src/Button/Button.tsx",
+          "line": 299
+        },
+        "iconOnlySizeStyles.md": {
+          "file": "src/Button/Button.tsx",
+          "line": 300
+        },
+        "iconOnlySizeStyles.lg": {
+          "file": "src/Button/Button.tsx",
+          "line": 301
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#elevationStyles",
+      "file": "src/Button/Button.tsx",
+      "variable": "elevationStyles",
+      "styles": {
+        "none": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "low": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          }
+        ],
+        "med": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-med)"
+          }
+        ],
+        "high": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-high)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "none": {
+          "file": "src/Button/Button.tsx",
+          "line": 310
+        },
+        "low": {
+          "file": "src/Button/Button.tsx",
+          "line": 311
+        },
+        "med": {
+          "file": "src/Button/Button.tsx",
+          "line": 312
+        },
+        "high": {
+          "file": "src/Button/Button.tsx",
+          "line": 313
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#variants",
+      "file": "src/Button/Button.tsx",
+      "variable": "variants",
+      "styles": {
+        "primary": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-accent)"
+          },
+          {
+            "prop": "--_button-fill",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "--_button-on-fill",
+            "value": "var(--color-on-accent)"
+          }
+        ],
+        "secondary": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "ghost": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "destructive": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-error)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-error)"
+          },
+          {
+            "prop": "--_button-fill",
+            "value": "var(--color-error)"
+          },
+          {
+            "prop": "--_button-on-fill",
+            "value": "var(--color-on-error)"
+          }
+        ]
+      },
+      "selectors": {
+        "destructive": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-color",
+                "value": "var(--color-error)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "destructive": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "primary": {
+          "file": "src/Button/Button.tsx",
+          "line": 325
+        },
+        "secondary": {
+          "file": "src/Button/Button.tsx",
+          "line": 331
+        },
+        "ghost": {
+          "file": "src/Button/Button.tsx",
+          "line": 335
+        },
+        "destructive": {
+          "file": "src/Button/Button.tsx",
+          "line": 339
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#loadingStyles",
+      "file": "src/Button/Button.tsx",
+      "variable": "loadingStyles",
+      "styles": {
+        "hiddenContent": [
+          {
+            "prop": "color",
+            "value": "transparent"
+          }
+        ],
+        "hiddenContentDelayed": [
+          {
+            "prop": "animation-name",
+            "value": "contentHide",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "1ms"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "forwards"
+          },
+          {
+            "prop": "animation-delay",
+            "value": "var(--duration-medium-min)"
+          }
+        ],
+        "spinnerOverlay": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "place-items",
+            "value": "center"
+          }
+        ],
+        "spinnerDelayed": [
+          {
+            "prop": "animation-name",
+            "value": "spinnerReveal",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "animation-fill-mode",
+            "value": "backwards"
+          },
+          {
+            "prop": "animation-delay",
+            "value": "var(--duration-medium-min)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "hiddenContentDelayed": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "spinnerDelayed": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "hiddenContent": {
+          "file": "src/Button/Button.tsx",
+          "line": 519
+        },
+        "hiddenContentDelayed": {
+          "file": "src/Button/Button.tsx",
+          "line": 524
+        },
+        "spinnerOverlay": {
+          "file": "src/Button/Button.tsx",
+          "line": 533
+        },
+        "spinnerDelayed": {
+          "file": "src/Button/Button.tsx",
+          "line": 542
+        }
+      },
+      "keyframes": {
+        "contentHide": {
+          "file": "src/Button/Button.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "color",
+                "value": "inherit"
+              }
+            ],
+            "to": [
+              {
+                "prop": "color",
+                "value": "transparent"
+              }
+            ]
+          }
+        },
+        "spinnerReveal": {
+          "file": "src/Button/Button.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#groupStyles",
+      "file": "src/Button/Button.tsx",
+      "variable": "groupStyles",
+      "styles": {
+        "groupStyles.horizontal": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "groupStyles.vertical": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-block-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "onSolidHorizontal": [
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-on-accent)"
+          }
+        ],
+        "onSolidVertical": [
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-on-accent)"
+          }
+        ]
+      },
+      "selectors": {
+        "groupStyles.horizontal": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-start-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-inline-start-width",
+                "value": "0"
+              },
+              {
+                "prop": "border-inline-start-style",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))"
+            ],
+            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+            "decls": [
+              {
+                "prop": "border-start-end-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-end-radius",
+                "value": "var(--radius-element)"
+              }
+            ]
+          }
+        ],
+        "groupStyles.vertical": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-start-end-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-block-start-width",
+                "value": "0"
+              },
+              {
+                "prop": "border-block-start-style",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))"
+            ],
+            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+            "decls": [
+              {
+                "prop": "border-end-start-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-end-radius",
+                "value": "var(--radius-element)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "groupStyles.horizontal": {
+          "file": "src/Button/Button.tsx",
+          "line": 593
+        },
+        "groupStyles.vertical": {
+          "file": "src/Button/Button.tsx",
+          "line": 620
+        },
+        "onSolidHorizontal": {
+          "file": "src/Button/Button.tsx",
+          "line": 647
+        },
+        "onSolidVertical": {
+          "file": "src/Button/Button.tsx",
+          "line": 650
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#forcedColorsEdge",
+      "file": "src/Button/Button.tsx",
+      "variable": "forcedColorsEdge",
+      "styles": {
+        "standalone": [
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          }
+        ],
+        "groupHorizontal": [
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          }
+        ],
+        "groupVertical": [
+          {
+            "prop": "border-block-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          }
+        ]
+      },
+      "selectors": {
+        "groupHorizontal": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "border-inline-start-width",
+                "value": "0"
+              },
+              {
+                "prop": "border-inline-start-style",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":first-child",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-inline-start-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-inline-start-style",
+                "value": "solid"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-inline-end-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-inline-end-style",
+                "value": "solid"
+              }
+            ]
+          }
+        ],
+        "groupVertical": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "border-block-start-width",
+                "value": "0"
+              },
+              {
+                "prop": "border-block-start-style",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":first-child",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-block-start-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-block-start-style",
+                "value": "solid"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-block-end-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-block-end-style",
+                "value": "solid"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "standalone": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "ButtonText"
+              }
+            ]
+          }
+        ],
+        "groupHorizontal": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-block-start-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-block-start-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-block-end-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-block-end-style",
+                "value": "solid"
+              }
+            ]
+          }
+        ],
+        "groupVertical": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-inline-start-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-inline-start-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-inline-end-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-inline-end-style",
+                "value": "solid"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "standalone": {
+          "file": "src/Button/Button.tsx",
+          "line": 671
+        },
+        "groupHorizontal": {
+          "file": "src/Button/Button.tsx",
+          "line": 677
+        },
+        "groupVertical": {
+          "file": "src/Button/Button.tsx",
+          "line": 700
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Button#forcedColorsEdgeColor",
+      "file": "src/Button/Button.tsx",
+      "variable": "forcedColorsEdgeColor",
+      "styles": {},
+      "selectors": {
+        "forcedColorsEdgeColor.horizontal": [
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-inline-end-color",
+                "value": "ButtonText"
+              }
+            ]
+          }
+        ],
+        "horizontalOnError": [
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-inline-end-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ],
+        "forcedColorsEdgeColor.vertical": [
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-block-end-color",
+                "value": "ButtonText"
+              }
+            ]
+          }
+        ],
+        "verticalOnError": [
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-block-end-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "forcedColorsEdgeColor.horizontal": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-block-start-color",
+                "value": "ButtonText"
+              },
+              {
+                "prop": "border-block-end-color",
+                "value": "ButtonText"
+              }
+            ]
+          }
+        ],
+        "horizontalOnError": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-block-start-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "border-block-end-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ],
+        "forcedColorsEdgeColor.vertical": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-inline-start-color",
+                "value": "ButtonText"
+              },
+              {
+                "prop": "border-inline-end-color",
+                "value": "ButtonText"
+              }
+            ]
+          }
+        ],
+        "verticalOnError": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-inline-start-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "border-inline-end-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "forcedColorsEdgeColor.horizontal": {
+          "file": "src/Button/Button.tsx",
+          "line": 730
+        },
+        "horizontalOnError": {
+          "file": "src/Button/Button.tsx",
+          "line": 738
+        },
+        "forcedColorsEdgeColor.vertical": {
+          "file": "src/Button/Button.tsx",
+          "line": 746
+        },
+        "verticalOnError": {
+          "file": "src/Button/Button.tsx",
+          "line": 754
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "--button-focus-offset": "var(--focus-outline-offset)",
+        "outline-offset": [
+          "0",
+          "var(--button-focus-offset)"
+        ],
+        "position": "relative",
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-3)",
+        "border-width": "0",
+        "border-style": "none",
+        "border-radius": "var(--_button-radius, var(--radius-element))",
+        "font-family": "inherit",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "font-weight": "var(--font-weight-medium)",
+        "white-space": "nowrap",
+        "min-width": "0",
+        "max-width": "100%",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "transition-property": [
+          "background-image, background-color, color, opacity, transform",
+          "background-image, background-color, color, opacity"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "pressable": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "scale(1)",
+          "scale(0.98)"
+        ]
+      }
+    },
+    "trackedOverlay": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-size": "0 0"
+      }
+    },
+    "pressableTracked": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "scale(1)",
+          "scale(0.98)"
+        ]
+      }
+    },
+    "inactive": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "background-image": "none",
+        "transform": "none"
+      }
+    },
+    "disabled": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5"
+      }
+    },
+    "ariaDisabled": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-image": "none"
+      }
+    },
+    "iconOnly": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "--button-icon-only-aspect": "1 / 1",
+        "aspect-ratio": "var(--button-icon-only-aspect)",
+        "padding-inline": "0",
+        "padding-block": "0",
+        "flex-shrink": "0",
+        "max-width": "none"
+      }
+    },
+    "endContentWrapper": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "color": "inherit"
+      }
+    },
+    "iconWrapper": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "contentWrapper": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "flex-basis": "auto",
+        "align-self": "stretch",
+        "flex-direction": "inherit",
+        "flex-wrap": "inherit",
+        "align-items": "inherit",
+        "justify-content": "inherit",
+        "gap": "inherit",
+        "min-width": "0"
+      }
+    },
+    "labelText": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "min-width": "0"
+      }
+    },
+    "link": {
+      "file": "src/Button/Button.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-decoration": "none"
+      }
+    },
+    "width": {
+      "file": "src/Button/Button.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "sizeStyles.sm": {
+      "file": "src/Button/Button.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "max(var(--size-element-sm), 1lh)"
+      }
+    },
+    "sizeStyles.md": {
+      "file": "src/Button/Button.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "max(var(--size-element-md), 1lh)"
+      }
+    },
+    "sizeStyles.lg": {
+      "file": "src/Button/Button.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "max(var(--size-element-lg), 1lh)"
+      }
+    },
+    "iconOnlySizeStyles.sm": {
+      "file": "src/Button/Button.tsx",
+      "group": "iconOnlySizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "iconOnlySizeStyles.md": {
+      "file": "src/Button/Button.tsx",
+      "group": "iconOnlySizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "iconOnlySizeStyles.lg": {
+      "file": "src/Button/Button.tsx",
+      "group": "iconOnlySizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    },
+    "none": {
+      "file": "src/Button/Button.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "none"
+      }
+    },
+    "low": {
+      "file": "src/Button/Button.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "var(--shadow-low)"
+      }
+    },
+    "med": {
+      "file": "src/Button/Button.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "var(--shadow-med)"
+      }
+    },
+    "high": {
+      "file": "src/Button/Button.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "var(--shadow-high)"
+      }
+    },
+    "primary": {
+      "file": "src/Button/Button.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-accent)",
+        "color": "var(--color-on-accent)",
+        "--_button-fill": "var(--color-accent)",
+        "--_button-on-fill": "var(--color-on-accent)"
+      }
+    },
+    "secondary": {
+      "file": "src/Button/Button.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-neutral)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "ghost": {
+      "file": "src/Button/Button.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "transparent",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "destructive": {
+      "file": "src/Button/Button.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-error)",
+        "color": "var(--color-on-error)",
+        "--_button-fill": "var(--color-error)",
+        "--_button-on-fill": "var(--color-on-error)",
+        "border-color": "CanvasText",
+        "outline-color": "var(--color-error)"
+      }
+    },
+    "hiddenContent": {
+      "file": "src/Button/Button.tsx",
+      "group": "loadingStyles",
+      "declarations": {
+        "color": "transparent"
+      }
+    },
+    "hiddenContentDelayed": {
+      "file": "src/Button/Button.tsx",
+      "group": "loadingStyles",
+      "declarations": {
+        "animation-duration": "1ms",
+        "animation-fill-mode": "forwards",
+        "animation-delay": [
+          "var(--duration-medium-min)",
+          "0s"
+        ]
+      }
+    },
+    "spinnerOverlay": {
+      "file": "src/Button/Button.tsx",
+      "group": "loadingStyles",
+      "declarations": {
+        "position": "absolute",
+        "top": "0",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "bottom": "0",
+        "display": "grid",
+        "place-items": "center"
+      }
+    },
+    "spinnerDelayed": {
+      "file": "src/Button/Button.tsx",
+      "group": "loadingStyles",
+      "declarations": {
+        "animation-duration": "var(--duration-fast)",
+        "animation-fill-mode": "backwards",
+        "animation-delay": [
+          "var(--duration-medium-min)",
+          "0s"
+        ]
+      }
+    },
+    "groupStyles.horizontal": {
+      "file": "src/Button/Button.tsx",
+      "group": "groupStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-start-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-inline-start-width": [
+          "var(--border-width)",
+          "0"
+        ],
+        "border-inline-start-style": [
+          "solid",
+          "none"
+        ],
+        "border-inline-start-color": "var(--color-border)"
+      }
+    },
+    "groupStyles.vertical": {
+      "file": "src/Button/Button.tsx",
+      "group": "groupStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-start-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-block-start-width": [
+          "var(--border-width)",
+          "0"
+        ],
+        "border-block-start-style": [
+          "solid",
+          "none"
+        ],
+        "border-block-start-color": "var(--color-border)"
+      }
+    },
+    "onSolidHorizontal": {
+      "file": "src/Button/Button.tsx",
+      "group": "groupStyles",
+      "declarations": {
+        "border-inline-start-color": "var(--color-on-accent)"
+      }
+    },
+    "onSolidVertical": {
+      "file": "src/Button/Button.tsx",
+      "group": "groupStyles",
+      "declarations": {
+        "border-block-start-color": "var(--color-on-accent)"
+      }
+    },
+    "standalone": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdge",
+      "declarations": {
+        "border-width": [
+          "0",
+          "1px"
+        ],
+        "border-style": [
+          "none",
+          "solid"
+        ],
+        "border-color": "ButtonText"
+      }
+    },
+    "groupHorizontal": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdge",
+      "declarations": {
+        "border-inline-start-width": [
+          "var(--border-width)",
+          "0",
+          "1px"
+        ],
+        "border-inline-start-style": [
+          "solid",
+          "none"
+        ],
+        "border-block-start-width": "1px",
+        "border-block-start-style": "solid",
+        "border-block-end-width": "1px",
+        "border-block-end-style": "solid",
+        "border-inline-end-width": "1px",
+        "border-inline-end-style": "solid"
+      }
+    },
+    "groupVertical": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdge",
+      "declarations": {
+        "border-block-start-width": [
+          "var(--border-width)",
+          "0",
+          "1px"
+        ],
+        "border-block-start-style": [
+          "solid",
+          "none"
+        ],
+        "border-inline-start-width": "1px",
+        "border-inline-start-style": "solid",
+        "border-inline-end-width": "1px",
+        "border-inline-end-style": "solid",
+        "border-block-end-width": "1px",
+        "border-block-end-style": "solid"
+      }
+    },
+    "forcedColorsEdgeColor.horizontal": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdgeColor",
+      "declarations": {
+        "border-block-start-color": "ButtonText",
+        "border-block-end-color": "ButtonText",
+        "border-inline-end-color": "ButtonText"
+      }
+    },
+    "horizontalOnError": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdgeColor",
+      "declarations": {
+        "border-block-start-color": "CanvasText",
+        "border-block-end-color": "CanvasText",
+        "border-inline-end-color": "CanvasText"
+      }
+    },
+    "forcedColorsEdgeColor.vertical": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdgeColor",
+      "declarations": {
+        "border-inline-start-color": "ButtonText",
+        "border-inline-end-color": "ButtonText",
+        "border-block-end-color": "ButtonText"
+      }
+    },
+    "verticalOnError": {
+      "file": "src/Button/Button.tsx",
+      "group": "forcedColorsEdgeColor",
+      "declarations": {
+        "border-inline-start-color": "CanvasText",
+        "border-inline-end-color": "CanvasText",
+        "border-block-end-color": "CanvasText"
+      }
+    }
+  },
+  "keyAliases": {
+    "sizeStyles.sm": {
+      "scope": "Button#sizeStyles",
+      "key": "sm"
+    },
+    "sizeStyles.md": {
+      "scope": "Button#sizeStyles",
+      "key": "md"
+    },
+    "sizeStyles.lg": {
+      "scope": "Button#sizeStyles",
+      "key": "lg"
+    },
+    "iconOnlySizeStyles.sm": {
+      "scope": "Button#iconOnlySizeStyles",
+      "key": "sm"
+    },
+    "iconOnlySizeStyles.md": {
+      "scope": "Button#iconOnlySizeStyles",
+      "key": "md"
+    },
+    "iconOnlySizeStyles.lg": {
+      "scope": "Button#iconOnlySizeStyles",
+      "key": "lg"
+    },
+    "groupStyles.horizontal": {
+      "scope": "Button#groupStyles",
+      "key": "horizontal"
+    },
+    "groupStyles.vertical": {
+      "scope": "Button#groupStyles",
+      "key": "vertical"
+    },
+    "forcedColorsEdgeColor.horizontal": {
+      "scope": "Button#forcedColorsEdgeColor",
+      "key": "horizontal"
+    },
+    "forcedColorsEdgeColor.vertical": {
+      "scope": "Button#forcedColorsEdgeColor",
+      "key": "vertical"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 10,
+    "styleKeys": 43,
+    "expectedStyleKeys": 43,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 189,
+    "staticDeclarations": 188,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 2,
+    "tokens": 27,
+    "coveragePercent": 100
+  }
+}

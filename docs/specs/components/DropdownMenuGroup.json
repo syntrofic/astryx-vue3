@@ -1,0 +1,180 @@
+{
+  "name": "DropdownMenuGroup",
+  "displayName": "Dropdown Menu Group",
+  "group": "DropdownMenu",
+  "category": "Action",
+  "tier": 4,
+  "keywords": [],
+  "description": "A group of rows in a compound menu. A visible title names role=\"group\" through aria-labelledby; an omitted title leaves the group unnamed. The heading is not a menuitem, so arrow keys and typeahead skip it. Keep title content non-interactive and place controls in DropdownMenu header or footer. The data-driven equivalent is the `{type: \"section\", title, items}` entry in `items`; both forms share the heading treatment and theme target. Host attributes and DOM handlers (id, data-*, aria-*) reach the group element; its role, and its name while it has a title, stay component-owned.",
+  "usage": {
+    "description": "Use DropdownMenuGroup to give related compound-menu rows one visible and programmatic name. Use an untitled group only when a separate name would not help people understand the rows.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use short, descriptive title content that explains what the grouped rows have in common."
+      },
+      {
+        "guidance": true,
+        "description": "Keep the title non-interactive so every available action remains in the menu arrow-key order."
+      },
+      {
+        "guidance": false,
+        "description": "Place buttons, links, fields, or other controls in title. Put them in DropdownMenu header or footer instead."
+      },
+      {
+        "guidance": false,
+        "description": "Wrap rows that do not form a meaningful set; a group adds structure only when its relationship helps users."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Group",
+        "required": true,
+        "description": "The role=\"group\" wrapper containing the heading and menu rows."
+      },
+      {
+        "name": "Heading",
+        "required": false,
+        "description": "Visible non-interactive title content that names the group and carries the dropdown-menu-section-heading theme target."
+      },
+      {
+        "name": "Rows",
+        "required": false,
+        "description": "Menu items, selectable items, radio groups, or submenus owned by DropdownMenu."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Non-interactive heading content shown above the rows and used as the group's accessible name. Omit for an unnamed group; place controls in DropdownMenu header or footer."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "The grouped rows: DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, or DropdownMenuSubMenu."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles applied to the role=\"group\" wrapper. Must be a stylex.create() value, not an inline style object."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name applied to the role=\"group\" wrapper."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles applied to the role=\"group\" wrapper."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the role=\"group\" wrapper."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-dropdown-menu-section-heading"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "DropdownMenu",
+    "docDir": "DropdownMenu",
+    "files": [
+      "DropdownMenu.doc.mjs",
+      "DropdownMenu.tsx",
+      "DropdownMenuCheckboxItem.doc.mjs",
+      "DropdownMenuCheckboxItem.tsx",
+      "DropdownMenuContext.tsx",
+      "DropdownMenuDivider.doc.mjs",
+      "DropdownMenuDivider.tsx",
+      "DropdownMenuGroup.doc.mjs",
+      "DropdownMenuGroup.tsx",
+      "DropdownMenuItem.doc.mjs",
+      "DropdownMenuItem.tsx",
+      "DropdownMenuRadioGroup.doc.mjs",
+      "DropdownMenuRadioGroup.tsx",
+      "DropdownMenuRadioItem.doc.mjs",
+      "DropdownMenuRadioItem.tsx",
+      "DropdownMenuSubMenu.doc.mjs",
+      "DropdownMenuSubMenu.tsx",
+      "MenuBottomSheet.tsx",
+      "MenuBottomSheetActionList.tsx",
+      "index.ts",
+      "lazyMenuBottomSheet.ts",
+      "menuBottomSheet.stylex.ts",
+      "menuItemHover.ts",
+      "menuItemRoles.ts",
+      "menuRegionStops.ts",
+      "menuRowCorners.stylex.ts",
+      "menuTouchAction.stylex.ts",
+      "menuWidth.ts",
+      "renderDropdownItems.tsx",
+      "useMenuDrillIn.tsx",
+      "useMenuOverflow.ts"
+    ],
+    "loc": 6109,
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuProps",
+      "DropdownMenuPresentation",
+      "DropdownMenuButtonProps",
+      "DropdownMenuTriggerProps",
+      "DropdownMenuItemData",
+      "DropdownMenuDividerData",
+      "DropdownMenuSection",
+      "DropdownMenuOption",
+      "MenuPresentation",
+      "DropdownMenuItem",
+      "DropdownMenuItemProps",
+      "DropdownMenuDivider",
+      "DropdownMenuDividerProps",
+      "DropdownMenuGroup",
+      "DropdownMenuGroupProps",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuCheckboxItemProps",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioGroupProps",
+      "DropdownMenuRadioItem",
+      "DropdownMenuRadioItemProps",
+      "DropdownMenuSubMenu",
+      "DropdownMenuSubMenuProps",
+      "DropdownMenuSubMenuPresentation",
+      "DropdownMenuContext",
+      "useDropdownMenuContext",
+      "DropdownMenuContextValue",
+      "DropdownMenuSize"
+    ]
+  },
+  "publicNames": [
+    "DropdownMenu",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuDivider",
+    "DropdownMenuGroup",
+    "DropdownMenuItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuSubMenu"
+  ],
+  "categoryInherited": true
+}

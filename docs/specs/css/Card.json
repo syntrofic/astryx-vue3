@@ -1,0 +1,712 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Card",
+  "sources": [
+    "src/Card/Card.tsx",
+    "src/Card/index.ts"
+  ],
+  "source": "src/Card/Card.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "radiusVars",
+        "shadowVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layout/containerCorners.stylex.ts",
+      "names": [
+        "containerCornerStyles"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Layout",
+      "module": "src/Layout/LayoutContainerScope.tsx",
+      "names": [
+        "LayoutContainerScope"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "tokens": [
+    "--_card-elevation",
+    "--_card-radius",
+    "--_card-radius-bottom-left",
+    "--_card-radius-bottom-right",
+    "--_card-radius-end-end",
+    "--_card-radius-end-start",
+    "--_card-radius-start-end",
+    "--_card-radius-start-start",
+    "--_card-radius-top-left",
+    "--_card-radius-top-right",
+    "--_card-ring",
+    "--border-width",
+    "--color-background-blue",
+    "--color-background-card",
+    "--color-background-cyan",
+    "--color-background-gray",
+    "--color-background-green",
+    "--color-background-muted",
+    "--color-background-orange",
+    "--color-background-pink",
+    "--color-background-purple",
+    "--color-background-red",
+    "--color-background-teal",
+    "--color-background-yellow",
+    "--color-border",
+    "--container-padding-block-end",
+    "--container-padding-block-start",
+    "--container-padding-inline-end",
+    "--container-padding-inline-start",
+    "--radius-container",
+    "--shadow-high",
+    "--shadow-low",
+    "--shadow-med"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Card#styles",
+      "file": "src/Card/Card.tsx",
+      "variable": "styles",
+      "styles": {
+        "card": [
+          {
+            "prop": "--_card-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_card-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_card-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_card-radius)"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--_card-ring, 0 0 transparent), var(--_card-elevation, 0 0 transparent)"
+          }
+        ],
+        "withBorder": [
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--container-padding-inline-start) - var(--border-width))"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "calc(var(--container-padding-inline-end) - var(--border-width))"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "calc(var(--container-padding-block-start) - var(--border-width))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--container-padding-block-end) - var(--border-width))"
+          }
+        ],
+        "corners": [
+          {
+            "prop": "--_container-host-radius",
+            "value": "var(--_card-radius)"
+          },
+          {
+            "prop": "--_container-host-radius-top-left",
+            "value": "var(--_card-radius-top-left)"
+          },
+          {
+            "prop": "--_container-host-radius-top-right",
+            "value": "var(--_card-radius-top-right)"
+          },
+          {
+            "prop": "--_container-host-radius-bottom-right",
+            "value": "var(--_card-radius-bottom-right)"
+          },
+          {
+            "prop": "--_container-host-radius-bottom-left",
+            "value": "var(--_card-radius-bottom-left)"
+          },
+          {
+            "prop": "--_container-host-radius-start-start",
+            "value": "var(--_card-radius-start-start)"
+          },
+          {
+            "prop": "--_container-host-radius-start-end",
+            "value": "var(--_card-radius-start-end)"
+          },
+          {
+            "prop": "--_container-host-radius-end-start",
+            "value": "var(--_card-radius-end-start)"
+          },
+          {
+            "prop": "--_container-host-radius-end-end",
+            "value": "var(--_card-radius-end-end)"
+          }
+        ],
+        "scrollable": [
+          {
+            "prop": "overflow",
+            "value": "auto"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "card": {
+          "file": "src/Card/Card.tsx",
+          "line": 62
+        },
+        "withBorder": {
+          "file": "src/Card/Card.tsx",
+          "line": 97
+        },
+        "corners": {
+          "file": "src/Card/Card.tsx",
+          "line": 107
+        },
+        "scrollable": {
+          "file": "src/Card/Card.tsx",
+          "line": 119
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Card#variantStyles",
+      "file": "src/Card/Card.tsx",
+      "variable": "variantStyles",
+      "styles": {
+        "default": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-card)"
+          }
+        ],
+        "transparent": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "muted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          }
+        ],
+        "blue": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-blue)"
+          }
+        ],
+        "cyan": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-cyan)"
+          }
+        ],
+        "gray": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-gray)"
+          }
+        ],
+        "green": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-green)"
+          }
+        ],
+        "orange": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-orange)"
+          }
+        ],
+        "pink": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-pink)"
+          }
+        ],
+        "purple": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-purple)"
+          }
+        ],
+        "red": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-red)"
+          }
+        ],
+        "teal": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-teal)"
+          }
+        ],
+        "yellow": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-yellow)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "default": {
+          "file": "src/Card/Card.tsx",
+          "line": 130
+        },
+        "transparent": {
+          "file": "src/Card/Card.tsx",
+          "line": 133
+        },
+        "muted": {
+          "file": "src/Card/Card.tsx",
+          "line": 136
+        },
+        "blue": {
+          "file": "src/Card/Card.tsx",
+          "line": 139
+        },
+        "cyan": {
+          "file": "src/Card/Card.tsx",
+          "line": 142
+        },
+        "gray": {
+          "file": "src/Card/Card.tsx",
+          "line": 145
+        },
+        "green": {
+          "file": "src/Card/Card.tsx",
+          "line": 148
+        },
+        "orange": {
+          "file": "src/Card/Card.tsx",
+          "line": 151
+        },
+        "pink": {
+          "file": "src/Card/Card.tsx",
+          "line": 154
+        },
+        "purple": {
+          "file": "src/Card/Card.tsx",
+          "line": 157
+        },
+        "red": {
+          "file": "src/Card/Card.tsx",
+          "line": 160
+        },
+        "teal": {
+          "file": "src/Card/Card.tsx",
+          "line": 163
+        },
+        "yellow": {
+          "file": "src/Card/Card.tsx",
+          "line": 166
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Card#elevationStyles",
+      "file": "src/Card/Card.tsx",
+      "variable": "elevationStyles",
+      "styles": {
+        "none": [
+          {
+            "prop": "--_card-elevation",
+            "value": "0 0 transparent"
+          }
+        ],
+        "low": [
+          {
+            "prop": "--_card-elevation",
+            "value": "var(--shadow-low)"
+          }
+        ],
+        "med": [
+          {
+            "prop": "--_card-elevation",
+            "value": "var(--shadow-med)"
+          }
+        ],
+        "high": [
+          {
+            "prop": "--_card-elevation",
+            "value": "var(--shadow-high)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "none": {
+          "file": "src/Card/Card.tsx",
+          "line": 178
+        },
+        "low": {
+          "file": "src/Card/Card.tsx",
+          "line": 179
+        },
+        "med": {
+          "file": "src/Card/Card.tsx",
+          "line": 180
+        },
+        "high": {
+          "file": "src/Card/Card.tsx",
+          "line": 181
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Card#dynamicStyles",
+      "file": "src/Card/Card.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "sizing": {
+          "params": [
+            "width",
+            "height",
+            "maxWidth",
+            "minHeight"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "height",
+              "value": "height",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "min-height",
+              "value": "minHeight",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "sizing": {
+          "file": "src/Card/Card.tsx",
+          "line": 186
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "card": {
+      "file": "src/Card/Card.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_card-radius": "var(--radius-container)",
+        "--_card-radius-top-left": "initial",
+        "--_card-radius-top-right": "initial",
+        "--_card-radius-bottom-right": "initial",
+        "--_card-radius-bottom-left": "initial",
+        "--_card-radius-start-start": "initial",
+        "--_card-radius-start-end": "initial",
+        "--_card-radius-end-start": "initial",
+        "--_card-radius-end-end": "initial",
+        "border-radius": "var(--_card-radius)",
+        "min-width": "0",
+        "overflow": "clip",
+        "box-shadow": "var(--_card-ring, 0 0 transparent), var(--_card-elevation, 0 0 transparent)"
+      }
+    },
+    "withBorder": {
+      "file": "src/Card/Card.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": "var(--color-border)",
+        "padding-inline-start": "calc(var(--container-padding-inline-start) - var(--border-width))",
+        "padding-inline-end": "calc(var(--container-padding-inline-end) - var(--border-width))",
+        "padding-block-start": "calc(var(--container-padding-block-start) - var(--border-width))",
+        "padding-block-end": "calc(var(--container-padding-block-end) - var(--border-width))"
+      }
+    },
+    "corners": {
+      "file": "src/Card/Card.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_container-host-radius": "var(--_card-radius)",
+        "--_container-host-radius-top-left": "var(--_card-radius-top-left)",
+        "--_container-host-radius-top-right": "var(--_card-radius-top-right)",
+        "--_container-host-radius-bottom-right": "var(--_card-radius-bottom-right)",
+        "--_container-host-radius-bottom-left": "var(--_card-radius-bottom-left)",
+        "--_container-host-radius-start-start": "var(--_card-radius-start-start)",
+        "--_container-host-radius-start-end": "var(--_card-radius-start-end)",
+        "--_container-host-radius-end-start": "var(--_card-radius-end-start)",
+        "--_container-host-radius-end-end": "var(--_card-radius-end-end)"
+      }
+    },
+    "scrollable": {
+      "file": "src/Card/Card.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "auto"
+      }
+    },
+    "default": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-card)"
+      }
+    },
+    "transparent": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "transparent"
+      }
+    },
+    "muted": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-muted)"
+      }
+    },
+    "blue": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-blue)"
+      }
+    },
+    "cyan": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-cyan)"
+      }
+    },
+    "gray": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-gray)"
+      }
+    },
+    "green": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-green)"
+      }
+    },
+    "orange": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-orange)"
+      }
+    },
+    "pink": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-pink)"
+      }
+    },
+    "purple": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-purple)"
+      }
+    },
+    "red": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-red)"
+      }
+    },
+    "teal": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-teal)"
+      }
+    },
+    "yellow": {
+      "file": "src/Card/Card.tsx",
+      "group": "variantStyles",
+      "declarations": {
+        "background-color": "var(--color-background-yellow)"
+      }
+    },
+    "none": {
+      "file": "src/Card/Card.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "--_card-elevation": "0 0 transparent"
+      }
+    },
+    "low": {
+      "file": "src/Card/Card.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "--_card-elevation": "var(--shadow-low)"
+      }
+    },
+    "med": {
+      "file": "src/Card/Card.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "--_card-elevation": "var(--shadow-med)"
+      }
+    },
+    "high": {
+      "file": "src/Card/Card.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "--_card-elevation": "var(--shadow-high)"
+      }
+    },
+    "sizing": {
+      "file": "src/Card/Card.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width",
+        "height",
+        "maxWidth",
+        "minHeight"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "height": {
+          "unresolved": true,
+          "expression": "height"
+        },
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        },
+        "min-height": {
+          "unresolved": true,
+          "expression": "minHeight"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 22,
+    "expectedStyleKeys": 22,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 51,
+    "staticDeclarations": 47,
+    "dynamicDeclarations": 4,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 33,
+    "coveragePercent": 100
+  }
+}

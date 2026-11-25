@@ -1,0 +1,373 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "FieldStatus",
+  "sources": [
+    "src/FieldStatus/FieldStatus.tsx",
+    "src/FieldStatus/index.ts",
+    "src/FieldStatus/useFieldStatusAnnouncement.ts"
+  ],
+  "source": "src/FieldStatus/FieldStatus.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    }
+  ],
+  "tokens": [
+    "--_field-status-overlap",
+    "--color-error-muted",
+    "--color-on-error-muted",
+    "--color-on-success-muted",
+    "--color-on-warning-muted",
+    "--color-success-muted",
+    "--color-warning-muted",
+    "--font-family-body",
+    "--radius-element",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "FieldStatus#styles",
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
+          }
+        ],
+        "attached": [
+          {
+            "prop": "margin-top",
+            "value": "calc(-1 * var(--_field-status-overlap, var(--spacing-1-5)))"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "calc(var(--_field-status-overlap, var(--spacing-1-5)) + var(--spacing-2))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "detached": [
+          {
+            "prop": "margin-top",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "detachedContent": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "detachedIcon": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "calc(var(--text-supporting-size) * var(--text-supporting-leading))"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "base": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 53
+        },
+        "attached": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 73
+        },
+        "detached": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 84
+        },
+        "detachedContent": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 90
+        },
+        "detachedIcon": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 95
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "FieldStatus#colorStyles",
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "variable": "colorStyles",
+      "styles": {
+        "warning": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-warning-muted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-warning-muted)"
+          }
+        ],
+        "error": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-error-muted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-error-muted)"
+          }
+        ],
+        "success": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-success-muted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-success-muted)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "warning": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 107
+        },
+        "error": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 111
+        },
+        "success": {
+          "file": "src/FieldStatus/FieldStatus.tsx",
+          "line": 115
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "attached": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-top": "calc(-1 * var(--_field-status-overlap, var(--spacing-1-5)))",
+        "padding-block-start": "calc(var(--_field-status-overlap, var(--spacing-1-5)) + var(--spacing-2))",
+        "padding-block-end": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)",
+        "border-end-start-radius": "var(--radius-element)",
+        "border-end-end-radius": "var(--radius-element)",
+        "pointer-events": "none"
+      }
+    },
+    "detached": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-top": "var(--spacing-1)",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)",
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "detachedContent": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "flex-start",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "detachedIcon": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "height": "calc(var(--text-supporting-size) * var(--text-supporting-leading))",
+        "flex-shrink": "0"
+      }
+    },
+    "warning": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "background-color": "var(--color-warning-muted)",
+        "color": "var(--color-on-warning-muted)"
+      }
+    },
+    "error": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "background-color": "var(--color-error-muted)",
+        "color": "var(--color-on-error-muted)"
+      }
+    },
+    "success": {
+      "file": "src/FieldStatus/FieldStatus.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "background-color": "var(--color-success-muted)",
+        "color": "var(--color-on-success-muted)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 8,
+    "expectedStyleKeys": 8,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 33,
+    "staticDeclarations": 33,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 14,
+    "coveragePercent": 100
+  }
+}

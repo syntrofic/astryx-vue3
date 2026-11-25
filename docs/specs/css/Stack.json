@@ -1,0 +1,963 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Stack",
+  "sources": [
+    "src/Stack/Stack.tsx",
+    "src/Stack/StackItem.tsx",
+    "src/Stack/index.ts",
+    "src/Stack/stack.stylex.ts",
+    "src/Stack/stackItem.stylex.ts"
+  ],
+  "source": "src/Stack/Stack.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "paddingBlockEndStyles",
+        "paddingBlockStartStyles",
+        "paddingInlineEndStyles",
+        "paddingInlineStartStyles"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--spacing-0",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-10",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--spacing-6",
+    "--spacing-8"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "stack#alignItemsStyles",
+      "file": "src/Stack/stack.stylex.ts",
+      "variable": "alignItemsStyles",
+      "styles": {
+        "alignItemsStyles.center": [
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "alignItemsStyles.end": [
+          {
+            "prop": "align-items",
+            "value": "flex-end"
+          }
+        ],
+        "alignItemsStyles.start": [
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          }
+        ],
+        "alignItemsStyles.stretch": [
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "alignItemsStyles.center": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 17
+        },
+        "alignItemsStyles.end": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 20
+        },
+        "alignItemsStyles.start": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 23
+        },
+        "alignItemsStyles.stretch": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 26
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stack#justifyContentStyles",
+      "file": "src/Stack/stack.stylex.ts",
+      "variable": "justifyContentStyles",
+      "styles": {
+        "justifyContentStyles.start": [
+          {
+            "prop": "justify-content",
+            "value": "flex-start"
+          }
+        ],
+        "justifyContentStyles.center": [
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "justifyContentStyles.end": [
+          {
+            "prop": "justify-content",
+            "value": "flex-end"
+          }
+        ],
+        "between": [
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          }
+        ],
+        "around": [
+          {
+            "prop": "justify-content",
+            "value": "space-around"
+          }
+        ],
+        "evenly": [
+          {
+            "prop": "justify-content",
+            "value": "space-evenly"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "justifyContentStyles.start": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 39
+        },
+        "justifyContentStyles.center": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 42
+        },
+        "justifyContentStyles.end": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 45
+        },
+        "between": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 48
+        },
+        "around": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 51
+        },
+        "evenly": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 54
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stack#directionStyles",
+      "file": "src/Stack/stack.stylex.ts",
+      "variable": "directionStyles",
+      "styles": {
+        "horizontal": [
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "horizontal": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 67
+        },
+        "vertical": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 70
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stack#wrapStyles",
+      "file": "src/Stack/stack.stylex.ts",
+      "variable": "wrapStyles",
+      "styles": {
+        "nowrap": [
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          }
+        ],
+        "wrap": [
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          }
+        ],
+        "wrap-reverse": [
+          {
+            "prop": "flex-wrap",
+            "value": "wrap-reverse"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "nowrap": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 83
+        },
+        "wrap": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 86
+        },
+        "wrap-reverse": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 89
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stack#baseStyles",
+      "file": "src/Stack/stack.stylex.ts",
+      "variable": "baseStyles",
+      "styles": {
+        "stack": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "stack": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 103
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stack#gapStyles",
+      "file": "src/Stack/stack.stylex.ts",
+      "variable": "gapStyles",
+      "styles": {
+        "0": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-0)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "1": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "2": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "3": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "4": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "5": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "6": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "8": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-8)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "10": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-10)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-10)"
+          }
+        ],
+        "0.5": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "1.5": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "0": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 113
+        },
+        "1": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 121
+        },
+        "2": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 129
+        },
+        "3": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 133
+        },
+        "4": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 137
+        },
+        "5": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 141
+        },
+        "6": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 145
+        },
+        "8": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 149
+        },
+        "10": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 153
+        },
+        "0.5": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 117
+        },
+        "1.5": {
+          "file": "src/Stack/stack.stylex.ts",
+          "line": 125
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Stack#overflowStyles",
+      "file": "src/Stack/Stack.tsx",
+      "variable": "overflowStyles",
+      "styles": {
+        "Stack.overflowStyles.scrollable": [
+          {
+            "prop": "overflow",
+            "value": "auto"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "Stack.overflowStyles.scrollable": {
+          "file": "src/Stack/Stack.tsx",
+          "line": 37
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stackItem#minSizeResetStyles",
+      "file": "src/Stack/stackItem.stylex.ts",
+      "variable": "minSizeResetStyles",
+      "styles": {
+        "reset": [
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "reset": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 22
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stackItem#crossAlignSelfStyles",
+      "file": "src/Stack/stackItem.stylex.ts",
+      "variable": "crossAlignSelfStyles",
+      "styles": {
+        "crossAlignSelfStyles.center": [
+          {
+            "prop": "align-self",
+            "value": "center"
+          }
+        ],
+        "crossAlignSelfStyles.end": [
+          {
+            "prop": "align-self",
+            "value": "flex-end"
+          }
+        ],
+        "crossAlignSelfStyles.start": [
+          {
+            "prop": "align-self",
+            "value": "flex-start"
+          }
+        ],
+        "crossAlignSelfStyles.stretch": [
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "crossAlignSelfStyles.center": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 29
+        },
+        "crossAlignSelfStyles.end": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 32
+        },
+        "crossAlignSelfStyles.start": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 35
+        },
+        "crossAlignSelfStyles.stretch": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 38
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "stackItem#sizeStyles",
+      "file": "src/Stack/stackItem.stylex.ts",
+      "variable": "sizeStyles",
+      "styles": {
+        "fill": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          }
+        ],
+        "static": [
+          {
+            "prop": "flex-grow",
+            "value": "0"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "fill": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 54
+        },
+        "static": {
+          "file": "src/Stack/stackItem.stylex.ts",
+          "line": 61
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "StackItem#overflowStyles",
+      "file": "src/Stack/StackItem.tsx",
+      "variable": "overflowStyles",
+      "styles": {
+        "StackItem.overflowStyles.scrollable": [
+          {
+            "prop": "overflow",
+            "value": "auto"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "StackItem.overflowStyles.scrollable": {
+          "file": "src/Stack/StackItem.tsx",
+          "line": 29
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "0": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-0)",
+        "row-gap": "var(--spacing-0)"
+      }
+    },
+    "1": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-1)",
+        "row-gap": "var(--spacing-1)"
+      }
+    },
+    "2": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-2)",
+        "row-gap": "var(--spacing-2)"
+      }
+    },
+    "3": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-3)",
+        "row-gap": "var(--spacing-3)"
+      }
+    },
+    "4": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-4)",
+        "row-gap": "var(--spacing-4)"
+      }
+    },
+    "5": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-5)",
+        "row-gap": "var(--spacing-5)"
+      }
+    },
+    "6": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-6)",
+        "row-gap": "var(--spacing-6)"
+      }
+    },
+    "8": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-8)",
+        "row-gap": "var(--spacing-8)"
+      }
+    },
+    "10": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-10)",
+        "row-gap": "var(--spacing-10)"
+      }
+    },
+    "Stack.overflowStyles.scrollable": {
+      "file": "src/Stack/Stack.tsx",
+      "group": "overflowStyles",
+      "declarations": {
+        "overflow": "auto"
+      }
+    },
+    "StackItem.overflowStyles.scrollable": {
+      "file": "src/Stack/StackItem.tsx",
+      "group": "overflowStyles",
+      "declarations": {
+        "overflow": "auto"
+      }
+    },
+    "alignItemsStyles.center": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "alignItemsStyles",
+      "declarations": {
+        "align-items": "center"
+      }
+    },
+    "alignItemsStyles.end": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "alignItemsStyles",
+      "declarations": {
+        "align-items": "flex-end"
+      }
+    },
+    "alignItemsStyles.start": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "alignItemsStyles",
+      "declarations": {
+        "align-items": "flex-start"
+      }
+    },
+    "alignItemsStyles.stretch": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "alignItemsStyles",
+      "declarations": {
+        "align-items": "stretch"
+      }
+    },
+    "justifyContentStyles.start": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "justifyContentStyles",
+      "declarations": {
+        "justify-content": "flex-start"
+      }
+    },
+    "justifyContentStyles.center": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "justifyContentStyles",
+      "declarations": {
+        "justify-content": "center"
+      }
+    },
+    "justifyContentStyles.end": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "justifyContentStyles",
+      "declarations": {
+        "justify-content": "flex-end"
+      }
+    },
+    "between": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "justifyContentStyles",
+      "declarations": {
+        "justify-content": "space-between"
+      }
+    },
+    "around": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "justifyContentStyles",
+      "declarations": {
+        "justify-content": "space-around"
+      }
+    },
+    "evenly": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "justifyContentStyles",
+      "declarations": {
+        "justify-content": "space-evenly"
+      }
+    },
+    "horizontal": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "directionStyles",
+      "declarations": {
+        "flex-direction": "row"
+      }
+    },
+    "vertical": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "directionStyles",
+      "declarations": {
+        "flex-direction": "column"
+      }
+    },
+    "nowrap": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "wrapStyles",
+      "declarations": {
+        "flex-wrap": "nowrap"
+      }
+    },
+    "wrap": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "wrapStyles",
+      "declarations": {
+        "flex-wrap": "wrap"
+      }
+    },
+    "wrap-reverse": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "wrapStyles",
+      "declarations": {
+        "flex-wrap": "wrap-reverse"
+      }
+    },
+    "stack": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "baseStyles",
+      "declarations": {
+        "display": "flex"
+      }
+    },
+    "0.5": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-0-5)",
+        "row-gap": "var(--spacing-0-5)"
+      }
+    },
+    "1.5": {
+      "file": "src/Stack/stack.stylex.ts",
+      "group": "gapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-1-5)",
+        "row-gap": "var(--spacing-1-5)"
+      }
+    },
+    "reset": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "minSizeResetStyles",
+      "declarations": {
+        "min-height": "0",
+        "min-width": "0"
+      }
+    },
+    "crossAlignSelfStyles.center": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "crossAlignSelfStyles",
+      "declarations": {
+        "align-self": "center"
+      }
+    },
+    "crossAlignSelfStyles.end": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "crossAlignSelfStyles",
+      "declarations": {
+        "align-self": "flex-end"
+      }
+    },
+    "crossAlignSelfStyles.start": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "crossAlignSelfStyles",
+      "declarations": {
+        "align-self": "flex-start"
+      }
+    },
+    "crossAlignSelfStyles.stretch": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "crossAlignSelfStyles",
+      "declarations": {
+        "align-self": "stretch"
+      }
+    },
+    "fill": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "flex-grow": "1"
+      }
+    },
+    "static": {
+      "file": "src/Stack/stackItem.stylex.ts",
+      "group": "sizeStyles",
+      "declarations": {
+        "flex-grow": "0",
+        "flex-shrink": "0"
+      }
+    }
+  },
+  "keyAliases": {
+    "Stack.overflowStyles.scrollable": {
+      "scope": "Stack#overflowStyles",
+      "key": "scrollable"
+    },
+    "StackItem.overflowStyles.scrollable": {
+      "scope": "StackItem#overflowStyles",
+      "key": "scrollable"
+    },
+    "alignItemsStyles.center": {
+      "scope": "stack#alignItemsStyles",
+      "key": "center"
+    },
+    "alignItemsStyles.end": {
+      "scope": "stack#alignItemsStyles",
+      "key": "end"
+    },
+    "alignItemsStyles.start": {
+      "scope": "stack#alignItemsStyles",
+      "key": "start"
+    },
+    "alignItemsStyles.stretch": {
+      "scope": "stack#alignItemsStyles",
+      "key": "stretch"
+    },
+    "justifyContentStyles.start": {
+      "scope": "stack#justifyContentStyles",
+      "key": "start"
+    },
+    "justifyContentStyles.center": {
+      "scope": "stack#justifyContentStyles",
+      "key": "center"
+    },
+    "justifyContentStyles.end": {
+      "scope": "stack#justifyContentStyles",
+      "key": "end"
+    },
+    "crossAlignSelfStyles.center": {
+      "scope": "stackItem#crossAlignSelfStyles",
+      "key": "center"
+    },
+    "crossAlignSelfStyles.end": {
+      "scope": "stackItem#crossAlignSelfStyles",
+      "key": "end"
+    },
+    "crossAlignSelfStyles.start": {
+      "scope": "stackItem#crossAlignSelfStyles",
+      "key": "start"
+    },
+    "crossAlignSelfStyles.stretch": {
+      "scope": "stackItem#crossAlignSelfStyles",
+      "key": "stretch"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 11,
+    "styleKeys": 36,
+    "expectedStyleKeys": 36,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 49,
+    "staticDeclarations": 49,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 11,
+    "coveragePercent": 100
+  }
+}

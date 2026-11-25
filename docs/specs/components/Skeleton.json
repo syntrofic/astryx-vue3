@@ -1,0 +1,108 @@
+{
+  "name": "Skeleton",
+  "displayName": "Skeleton",
+  "group": "Skeleton",
+  "category": "Feedback & Status",
+  "tier": 2,
+  "keywords": [
+    "skeleton",
+    "placeholder",
+    "loading",
+    "shimmer",
+    "pulse",
+    "loader",
+    "bone",
+    "ghost",
+    "preloader"
+  ],
+  "description": "An animated shimmer placeholder that previews the shape of content while it loads. Use it to build loading screens that match the layout of the real content. For content with unknown dimensions, use Spinner instead.",
+  "usage": {
+    "description": "An animated shimmer placeholder that previews the shape of content while it loads. Use it to build loading screens that match the layout of the real content. For content with unknown dimensions, use Spinner instead.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Match the size and shape of the content being loaded to create a realistic placeholder."
+      },
+      {
+        "guidance": true,
+        "description": "Stagger multiple skeletons with the `index` prop for a natural wave animation."
+      },
+      {
+        "guidance": false,
+        "description": "Use when the content dimensions are unknown; use Spinner instead."
+      },
+      {
+        "guidance": false,
+        "description": "Combine with a Spinner on the same content area; pick one loading pattern."
+      },
+      {
+        "guidance": false,
+        "description": "Show skeletons indefinitely; if loading takes too long, show an error or empty state instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Placeholder",
+        "required": true,
+        "description": "Painted shape that stands in for content while it loads."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "width",
+      "type": "number | string",
+      "required": false,
+      "default": "'100%'",
+      "description": "Width in pixels (number) or CSS value (string)."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "required": false,
+      "default": "'100%'",
+      "description": "Height in pixels (number) or CSS value (string)."
+    },
+    {
+      "name": "radius",
+      "type": "'none' | 0 | 1 | 2 | 3 | 4 | 'rounded'",
+      "required": false,
+      "default": "3",
+      "description": "Border radius using design token scale. Use none for sharp corners, rounded for fully rounded (avatars, pills, circles)."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Index for staggered animation timing. For element at index n, animation starts at DELAY_TIME + (STAGGER_TIME × n)."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-skeleton"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Skeleton",
+    "docDir": "Skeleton",
+    "files": [
+      "Skeleton.doc.mjs",
+      "Skeleton.tsx",
+      "index.ts"
+    ],
+    "loc": 265,
+    "exports": [
+      "Skeleton",
+      "SkeletonProps",
+      "SkeletonRadius"
+    ]
+  },
+  "publicNames": [
+    "Skeleton"
+  ]
+}

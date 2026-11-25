@@ -1,13 +1,19 @@
 node_modules/
-/dist/
-/dist-preview/
-/dist-site/
+dist/
+coverage/
+*.log
+.DS_Store
+# Official Astryx reference install (npm packages, not our source)
+.reference/
+# Generated parity/eslint caches
+.pnpm-store/
+.vite/
+
+# 本地 node 副本（scripts/setup-node.sh 生成，用于加载原生模块）
+.tools/
+
+# Local workspace data
+/secret/
 /playwright-report/
 /test-results/
 /*.tgz
-/.DS_Store
-/secret/
-/apps/native-demo/dist/
-/apps/native-demo/platforms/
-/apps/native-demo/hooks/
-/packages/native/dist/

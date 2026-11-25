@@ -1,0 +1,120 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "NavIcon",
+  "sources": [
+    "src/NavIcon/NavIcon.tsx",
+    "src/NavIcon/index.ts"
+  ],
+  "source": "src/NavIcon/NavIcon.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "sizeVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-accent",
+    "--color-on-accent",
+    "--size-element-md"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "NavIcon#styles",
+      "file": "src/NavIcon/NavIcon.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-accent)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/NavIcon/NavIcon.tsx",
+          "line": 28
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/NavIcon/NavIcon.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "border-radius": "50%",
+        "background-color": "var(--color-accent)",
+        "color": "var(--color-on-accent)",
+        "flex-shrink": "0",
+        "width": "var(--size-element-md)",
+        "height": "var(--size-element-md)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 1,
+    "expectedStyleKeys": 1,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 9,
+    "staticDeclarations": 9,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 3,
+    "coveragePercent": 100
+  }
+}

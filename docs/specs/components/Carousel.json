@@ -1,0 +1,222 @@
+{
+  "name": "Carousel",
+  "displayName": "Carousel",
+  "group": "Carousel",
+  "category": "Container",
+  "tier": 4,
+  "keywords": [
+    "carousel",
+    "slider",
+    "scroll",
+    "gallery",
+    "filmstrip",
+    "swiper",
+    "horizontal",
+    "overflow",
+    "snap"
+  ],
+  "description": "Carousel scrolls a row of items horizontally when they overflow the available width. Use it for card grids, image galleries, product lists, or any set of items that should be browsable without taking up the full page.",
+  "usage": {
+    "description": "Carousel scrolls a row of items horizontally when they overflow the available width. Use it for card grids, image galleries, product lists, or any set of items that should be browsable without taking up the full page.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Enable scroll-snap when each item should land precisely at the start edge, like a gallery or product list."
+      },
+      {
+        "guidance": true,
+        "description": "For iOS paging under a finger and on a trackpad swipe, pass hasSnap={useSnapPaging()} from @astryxdesign/core/SnapPaging. A flick moves one view, or one item with useSnapPaging({pages: 'item'}). A mouse wheel keeps native snapping. Only a carousel given it loads the paging code."
+      },
+      {
+        "guidance": true,
+        "description": "Reach for hasLoop on small, cyclable sets like a photo gallery, where wrapping past the last item back to the first feels natural."
+      },
+      {
+        "guidance": true,
+        "description": "Always provide an aria-label that describes what the carousel contains, like \"Featured products\" or \"Team members\"."
+      },
+      {
+        "guidance": true,
+        "description": "Carousel implements the WAI-ARIA APG carousel pattern (https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) without auto-rotation: the region is labelled and carries aria-roledescription=\"carousel\", each item is a group named \"Slide N of M\", and the scroll container is a tab stop while its content overflows, so keyboard users can pan it with the arrow keys; while everything fits it stays out of the tab order."
+      },
+      {
+        "guidance": true,
+        "description": "Use a consistent gap and item width so the carousel looks intentional, not like content overflowing by accident."
+      },
+      {
+        "guidance": true,
+        "description": "Trust the built-in navigation: trackpad users can swipe horizontally, and mouse users can hold Shift while scrolling the wheel to move through items."
+      },
+      {
+        "guidance": false,
+        "description": "Use a carousel for content every user must see. Not everyone scrolls horizontally, so put critical content above the fold."
+      },
+      {
+        "guidance": false,
+        "description": "Auto-advance items. Let the user scroll at their own pace."
+      },
+      {
+        "guidance": false,
+        "description": "Nest carousels. A carousel inside a carousel is confusing and breaks keyboard navigation."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Scroll container",
+        "required": true,
+        "description": "The horizontal overflow area that holds all items."
+      },
+      {
+        "name": "Items",
+        "required": true,
+        "description": "The children rendered in a row inside the scroll container. With hasSnap, each item snaps to the start edge."
+      },
+      {
+        "name": "Fade edges",
+        "required": false,
+        "description": "Gradient fades on the left and right edges that indicate more content is available. Enabled by default, disable with hasEdgeFade={false}."
+      },
+      {
+        "name": "Navigation buttons",
+        "required": false,
+        "description": "Prev/next buttons that appear when the content can scroll in that direction. Enabled by default, disable with hasButtons={false}."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Carousel items rendered in a horizontal scroll container."
+    },
+    {
+      "name": "gap",
+      "type": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4",
+      "required": false,
+      "default": "1",
+      "description": "Gap between items using the spacing token scale."
+    },
+    {
+      "name": "hasButtons",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show prev/next navigation buttons when content is scrollable."
+    },
+    {
+      "name": "hasEdgeFade",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a gradient edge-fade mask when content overflows, signalling that more items exist off-screen."
+    },
+    {
+      "name": "hasLoop",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Wrap-around scrolling: next at the end scrolls to the start, prev at the start scrolls to the end. Buttons stay visible at both edges. Only engages when content overflows."
+    },
+    {
+      "name": "hasSnap",
+      "type": "boolean | SnapPaging",
+      "required": false,
+      "default": "false",
+      "description": "Snap each child to the start edge. hasSnap uses native CSS scroll snap. hasSnap={useSnapPaging()} adds iOS paging under a finger and on a trackpad swipe, on the same stops: a flick moves one view, or one item with useSnapPaging({pages: 'item'}). Only that value loads the paging code."
+    },
+    {
+      "name": "padding",
+      "type": "0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10",
+      "required": false,
+      "default": null,
+      "description": "Inline padding inside the scroll container, with matching scroll-padding so snap points align to the content edge."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "'Carousel'",
+      "description": "Accessible label for the carousel region."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the root element."
+    },
+    {
+      "name": "handleRef",
+      "type": "React.Ref<CarouselHandle>",
+      "required": false,
+      "default": null,
+      "description": "Imperative handle exposing scrollNext(), scrollPrev(), scrollTo(index), canScrollNext(), and canScrollPrev() for programmatic scroll control."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the root element. Prefer xstyle for styling."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the root element. Prefer xstyle."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector for automated testing frameworks."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-carousel"
+      },
+      {
+        "className": "astryx-carousel-scroller",
+        "visualProps": [
+          "gap",
+          "padding",
+          "snap",
+          "edgeFade"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Carousel",
+    "docDir": "Carousel",
+    "files": [
+      "Carousel.doc.mjs",
+      "Carousel.tsx",
+      "index.ts"
+    ],
+    "loc": 907,
+    "exports": [
+      "Carousel",
+      "CarouselProps",
+      "CarouselHandle"
+    ]
+  },
+  "publicNames": [
+    "Carousel"
+  ]
+}

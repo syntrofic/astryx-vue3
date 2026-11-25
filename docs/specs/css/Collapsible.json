@@ -1,0 +1,704 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Collapsible",
+  "sources": [
+    "src/Collapsible/Collapsible.tsx",
+    "src/Collapsible/CollapsibleGroup.tsx",
+    "src/Collapsible/CollapsibleGroupContext.tsx",
+    "src/Collapsible/index.ts",
+    "src/Collapsible/useCollapsible.ts"
+  ],
+  "source": "src/Collapsible/Collapsible.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    }
+  ],
+  "tokens": [
+    "--border-width",
+    "--color-border",
+    "--color-text-primary",
+    "--duration-fast",
+    "--ease-standard",
+    "--font-family-body",
+    "--font-weight-semibold",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-body-weight",
+    "--text-large-leading",
+    "--text-large-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Collapsible#styles",
+      "file": "src/Collapsible/Collapsible.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "trigger": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-large-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          }
+        ],
+        "triggerLabel": [
+          {
+            "prop": "text-box-edge",
+            "value": "cap alphabetic"
+          },
+          {
+            "prop": "text-box-trim",
+            "value": "trim-both"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          }
+        ],
+        "triggerDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "chevron": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-large-leading)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "chevronOpen": [
+          {
+            "prop": "transform",
+            "value": "rotate(180deg)"
+          }
+        ],
+        "chevronClosed": [
+          {
+            "prop": "transform",
+            "value": "rotate(0deg)"
+          }
+        ],
+        "chevronStart": [
+          {
+            "prop": "margin-inline-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "chevronStartOpen": [
+          {
+            "prop": "transform",
+            "value": "rotate(90deg)"
+          }
+        ],
+        "chevronStartClosed": [
+          {
+            "prop": "transform",
+            "value": "rotate(0deg)"
+          }
+        ],
+        "contentHidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ],
+        "content": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--text-body-weight)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "divided": [
+          {
+            "prop": "border-block-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-border)"
+          }
+        ]
+      },
+      "selectors": {
+        "trigger": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "chevronStartOpen": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scaleX(-1) rotate(90deg)"
+              }
+            ]
+          }
+        ],
+        "chevronStartClosed": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scaleX(-1) rotate(0deg)"
+              }
+            ]
+          }
+        ],
+        "divided": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "border-block-start-width",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 81
+        },
+        "trigger": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 90
+        },
+        "triggerLabel": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 111
+        },
+        "triggerDisabled": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 127
+        },
+        "chevron": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 132
+        },
+        "chevronOpen": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 150
+        },
+        "chevronClosed": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 153
+        },
+        "chevronStart": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 158
+        },
+        "chevronStartOpen": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 166
+        },
+        "chevronStartClosed": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 172
+        },
+        "contentHidden": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 179
+        },
+        "content": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 186
+        },
+        "divided": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 196
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Collapsible#densityStyles",
+      "file": "src/Collapsible/Collapsible.tsx",
+      "variable": "densityStyles",
+      "styles": {
+        "triggerCompact": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "triggerBalanced": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "triggerSpacious": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "contentCompact": [
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "contentBalanced": [
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "contentSpacious": [
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "triggerCompact": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 210
+        },
+        "triggerBalanced": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 211
+        },
+        "triggerSpacious": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 212
+        },
+        "contentCompact": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 213
+        },
+        "contentBalanced": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 214
+        },
+        "contentSpacious": {
+          "file": "src/Collapsible/Collapsible.tsx",
+          "line": 215
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CollapsibleGroup#styles",
+      "file": "src/Collapsible/CollapsibleGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/Collapsible/CollapsibleGroup.tsx",
+          "line": 49
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "trigger": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "width": "100%",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-large-size)",
+        "line-height": "var(--text-large-leading)",
+        "font-weight": "var(--font-weight-semibold)",
+        "color": "var(--color-text-primary)",
+        "text-align": "start",
+        "padding-block": "0"
+      }
+    },
+    "triggerLabel": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-box-edge": "cap alphabetic",
+        "text-box-trim": "trim-both",
+        "flex-grow": "1"
+      }
+    },
+    "triggerDisabled": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5"
+      }
+    },
+    "chevron": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "var(--text-large-size)",
+        "height": "var(--text-large-size)",
+        "font-size": "var(--text-large-size)",
+        "line-height": "var(--text-large-leading)",
+        "transition-property": "transform",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "chevronOpen": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "rotate(180deg)"
+      }
+    },
+    "chevronClosed": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "rotate(0deg)"
+      }
+    },
+    "chevronStart": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "var(--spacing-2)"
+      }
+    },
+    "chevronStartOpen": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "rotate(90deg)",
+          "scaleX(-1) rotate(90deg)"
+        ]
+      }
+    },
+    "chevronStartClosed": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "rotate(0deg)",
+          "scaleX(-1) rotate(0deg)"
+        ]
+      }
+    },
+    "contentHidden": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "content": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--spacing-1)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "font-weight": "var(--text-body-weight)",
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "divided": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-block-start-width": [
+          "var(--border-width)",
+          "0"
+        ],
+        "border-block-start-style": "solid",
+        "border-block-start-color": "var(--color-border)"
+      }
+    },
+    "triggerCompact": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "densityStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)"
+      }
+    },
+    "triggerBalanced": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "densityStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "triggerSpacious": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "densityStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-3)"
+      }
+    },
+    "contentCompact": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "densityStyles",
+      "declarations": {
+        "padding-block-end": "var(--spacing-1)"
+      }
+    },
+    "contentBalanced": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "densityStyles",
+      "declarations": {
+        "padding-block-end": "var(--spacing-2)"
+      }
+    },
+    "contentSpacious": {
+      "file": "src/Collapsible/Collapsible.tsx",
+      "group": "densityStyles",
+      "declarations": {
+        "padding-block-end": "var(--spacing-3)"
+      }
+    },
+    "wrapper": {
+      "file": "src/Collapsible/CollapsibleGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 20,
+    "expectedStyleKeys": 20,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 57,
+    "staticDeclarations": 57,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 15,
+    "coveragePercent": 100
+  }
+}

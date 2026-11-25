@@ -1,0 +1,91 @@
+{
+  "name": "SelectorOption",
+  "displayName": "Selector Option",
+  "group": "Selector",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [],
+  "description": "Helper component for custom item rendering inside an Selector renderOption prop.",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Primary label text for the item."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon displayed before the label; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary description text displayed below the label."
+    },
+    {
+      "name": "layout",
+      "type": "'stacked' | 'inline'",
+      "required": false,
+      "default": "'stacked'",
+      "description": "How the label and description sit together. 'stacked' puts the description on its own line; 'inline' keeps both on one line so the row fits a fixed-height host. Inside a Selector trigger the trigger's padding sizes itself to whichever layout you pick, so both land on the 4px rhythm; an InputGroup pins the row height and forces 'inline'."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Additional content rendered after the label and description."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Selector",
+    "docDir": "Selector",
+    "files": [
+      "Selector.doc.mjs",
+      "Selector.tsx",
+      "SelectorBottomSheet.tsx",
+      "SelectorOption.doc.mjs",
+      "SelectorOption.tsx",
+      "SelectorRowLayoutContext.ts",
+      "hooks.ts",
+      "index.ts",
+      "optionShape.ts",
+      "selectableOptionEntries.ts",
+      "selectorPresentation.stylex.ts",
+      "types.ts",
+      "useCombobox.doc.mjs",
+      "useSelectorPresentation.ts",
+      "utils.ts"
+    ],
+    "loc": 4228,
+    "exports": [
+      "Selector",
+      "SelectorProps",
+      "SelectorPresentation",
+      "SelectorSize",
+      "SelectorStatus",
+      "SelectorStatusType",
+      "SelectorOption",
+      "SelectorOptionType",
+      "SelectorOptionData",
+      "SelectorDivider",
+      "SelectorSection",
+      "useCombobox",
+      "useSelectedItemOffset"
+    ]
+  },
+  "publicNames": [
+    "Selector",
+    "SelectorOption"
+  ],
+  "categoryInherited": true
+}

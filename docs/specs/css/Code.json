@@ -1,0 +1,240 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Code",
+  "sources": [
+    "src/Code/Code.tsx",
+    "src/Code/index.ts"
+  ],
+  "source": "src/Code/Code.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-background-muted",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-code",
+    "--radius-inner",
+    "--spacing-0",
+    "--spacing-1",
+    "--text-code-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Code#styles",
+      "file": "src/Code/Code.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-code)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-code-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-0)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-inner)"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-word"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Code/Code.tsx",
+          "line": 31
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Code#colorStyles",
+      "file": "src/Code/Code.tsx",
+      "variable": "colorStyles",
+      "styles": {
+        "primary": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "secondary": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "colorStyles.inherit": [
+          {
+            "prop": "color",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "primary": {
+          "file": "src/Code/Code.tsx",
+          "line": 46
+        },
+        "secondary": {
+          "file": "src/Code/Code.tsx",
+          "line": 49
+        },
+        "colorStyles.inherit": {
+          "file": "src/Code/Code.tsx",
+          "line": 52
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Code#sizeStyles",
+      "file": "src/Code/Code.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sizeStyles.inherit": [
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sizeStyles.inherit": {
+          "file": "src/Code/Code.tsx",
+          "line": 60
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/Code/Code.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-code)",
+        "font-size": "var(--text-code-size)",
+        "line-height": "inherit",
+        "background-color": "var(--color-background-muted)",
+        "padding-inline": "var(--spacing-1)",
+        "padding-block": "var(--spacing-0)",
+        "border-radius": "var(--radius-inner)",
+        "overflow-wrap": "break-word",
+        "word-break": "break-word"
+      }
+    },
+    "primary": {
+      "file": "src/Code/Code.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "secondary": {
+      "file": "src/Code/Code.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "colorStyles.inherit": {
+      "file": "src/Code/Code.tsx",
+      "group": "colorStyles",
+      "declarations": {
+        "color": "inherit"
+      }
+    },
+    "sizeStyles.inherit": {
+      "file": "src/Code/Code.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "font-size": "inherit",
+        "line-height": "inherit"
+      }
+    }
+  },
+  "keyAliases": {
+    "colorStyles.inherit": {
+      "scope": "Code#colorStyles",
+      "key": "inherit"
+    },
+    "sizeStyles.inherit": {
+      "scope": "Code#sizeStyles",
+      "key": "inherit"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 5,
+    "expectedStyleKeys": 5,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 14,
+    "staticDeclarations": 14,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 8,
+    "coveragePercent": 100
+  }
+}

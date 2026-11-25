@@ -1,0 +1,998 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Carousel",
+  "sources": [
+    "src/Carousel/Carousel.tsx",
+    "src/Carousel/index.ts"
+  ],
+  "source": "src/Carousel/Carousel.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "radiusVars",
+        "shadowVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/index.ts",
+      "names": [
+        "useLayer"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "tokens": [
+    "--color-background-popover",
+    "--duration-fast",
+    "--ease-standard",
+    "--focus-outline-offset",
+    "--focus-outline-width",
+    "--radius-full",
+    "--shadow-med",
+    "--spacing-0",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-10",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--spacing-6",
+    "--spacing-8"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Carousel#styles",
+      "file": "src/Carousel/Carousel.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "overflow-clip-margin",
+            "value": "1px"
+          }
+        ],
+        "scroller": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "overflow-x",
+            "value": "auto"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "hidden"
+          },
+          {
+            "prop": "padding-bottom",
+            "value": "1px"
+          },
+          {
+            "prop": "margin-bottom",
+            "value": "-1px"
+          },
+          {
+            "prop": "overscroll-behavior-x",
+            "value": "contain"
+          },
+          {
+            "prop": "scroll-behavior",
+            "value": "smooth"
+          },
+          {
+            "prop": "scrollbar-width",
+            "value": "none"
+          },
+          {
+            "prop": "mask-image",
+            "value": "none"
+          }
+        ],
+        "fadeStart": [
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))"
+          }
+        ],
+        "fadeEnd": [
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to left, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))"
+          }
+        ],
+        "fadeBoth": [
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1), black calc(100% - var(--spacing-1)), rgba(0,0,0,0.3) calc(100% - 2px), transparent 100%)"
+          }
+        ],
+        "snap": [
+          {
+            "prop": "scroll-snap-type",
+            "value": "x mandatory"
+          }
+        ],
+        "item": [
+          {
+            "prop": "scroll-snap-align",
+            "value": "start"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "buttonOverlay": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "buttonPill": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-med)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "buttonPillStart": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(var(--focus-outline-offset) + var(--focus-outline-width))"
+          }
+        ],
+        "buttonPillEnd": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(var(--focus-outline-offset) + var(--focus-outline-width))"
+          }
+        ],
+        "buttonHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "buttonRadiusOverride": [
+          {
+            "prop": "--_button-radius",
+            "value": "var(--radius-full)"
+          }
+        ]
+      },
+      "selectors": {
+        "fadeStart": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to left, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))"
+              }
+            ]
+          }
+        ],
+        "fadeEnd": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "mask-image",
+                "value": "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "scroller": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "scroll-behavior",
+                "value": "auto"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 183
+        },
+        "scroller": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 192
+        },
+        "fadeStart": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 209
+        },
+        "fadeEnd": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 215
+        },
+        "fadeBoth": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 221
+        },
+        "snap": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 224
+        },
+        "item": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 227
+        },
+        "buttonOverlay": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 233
+        },
+        "buttonPill": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 239
+        },
+        "buttonPillStart": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 254
+        },
+        "buttonPillEnd": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 257
+        },
+        "buttonHidden": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 260
+        },
+        "buttonRadiusOverride": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 265
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Carousel#gapStyles",
+      "file": "src/Carousel/Carousel.tsx",
+      "variable": "gapStyles",
+      "styles": {
+        "gapStyles.0": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "gapStyles.0.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "gapStyles.1": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "gapStyles.1.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "gapStyles.2": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "gapStyles.3": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "gapStyles.4": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "gapStyles.0": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 271
+        },
+        "gapStyles.0.5": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 272
+        },
+        "gapStyles.1": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 273
+        },
+        "gapStyles.1.5": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 274
+        },
+        "gapStyles.2": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 275
+        },
+        "gapStyles.3": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 276
+        },
+        "gapStyles.4": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 277
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Carousel#paddingStyles",
+      "file": "src/Carousel/Carousel.tsx",
+      "variable": "paddingStyles",
+      "styles": {
+        "5": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "6": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "8": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-8)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "10": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-10)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-10)"
+          }
+        ],
+        "paddingStyles.0": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-0)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "paddingStyles.0.5": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "paddingStyles.1": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "paddingStyles.1.5": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "paddingStyles.2": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "paddingStyles.3": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "paddingStyles.4": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "5": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 309
+        },
+        "6": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 313
+        },
+        "8": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 317
+        },
+        "10": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 321
+        },
+        "paddingStyles.0": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 281
+        },
+        "paddingStyles.0.5": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 285
+        },
+        "paddingStyles.1": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 289
+        },
+        "paddingStyles.1.5": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 293
+        },
+        "paddingStyles.2": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 297
+        },
+        "paddingStyles.3": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 301
+        },
+        "paddingStyles.4": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 305
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "5": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-5)",
+        "scroll-padding-inline": "var(--spacing-5)"
+      }
+    },
+    "6": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-6)",
+        "scroll-padding-inline": "var(--spacing-6)"
+      }
+    },
+    "8": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-8)",
+        "scroll-padding-inline": "var(--spacing-8)"
+      }
+    },
+    "10": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-10)",
+        "scroll-padding-inline": "var(--spacing-10)"
+      }
+    },
+    "root": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "min-width": "0",
+        "max-width": "100%",
+        "overflow": "clip",
+        "overflow-clip-margin": "1px"
+      }
+    },
+    "scroller": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "overflow-x": "auto",
+        "overflow-y": "hidden",
+        "padding-bottom": "1px",
+        "margin-bottom": "-1px",
+        "overscroll-behavior-x": "contain",
+        "scroll-behavior": [
+          "smooth",
+          "auto"
+        ],
+        "scrollbar-width": "none",
+        "mask-image": "none"
+      }
+    },
+    "fadeStart": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "mask-image": [
+          "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))",
+          "linear-gradient(to left, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))"
+        ]
+      }
+    },
+    "fadeEnd": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "mask-image": [
+          "linear-gradient(to left, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))",
+          "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1))"
+        ]
+      }
+    },
+    "fadeBoth": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "mask-image": "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 2px, black var(--spacing-1), black calc(100% - var(--spacing-1)), rgba(0,0,0,0.3) calc(100% - 2px), transparent 100%)"
+      }
+    },
+    "snap": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "scroll-snap-type": "x mandatory"
+      }
+    },
+    "item": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "scroll-snap-align": "start",
+        "display": "flex",
+        "flex-shrink": "0"
+      }
+    },
+    "buttonOverlay": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "justify-content": "space-between",
+        "align-items": "center",
+        "pointer-events": "none"
+      }
+    },
+    "buttonPill": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "background-color": "var(--color-background-popover)",
+        "border-radius": "var(--radius-full)",
+        "box-shadow": "var(--shadow-med)",
+        "pointer-events": "auto",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "buttonPillStart": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(var(--focus-outline-offset) + var(--focus-outline-width))"
+      }
+    },
+    "buttonPillEnd": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "calc(var(--focus-outline-offset) + var(--focus-outline-width))"
+      }
+    },
+    "buttonHidden": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "buttonRadiusOverride": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_button-radius": "var(--radius-full)"
+      }
+    },
+    "gapStyles.0": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0)"
+      }
+    },
+    "gapStyles.0.5": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "gapStyles.1": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "gapStyles.1.5": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1-5)"
+      }
+    },
+    "gapStyles.2": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "gapStyles.3": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "gapStyles.4": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-4)"
+      }
+    },
+    "paddingStyles.0": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-0)",
+        "scroll-padding-inline": "var(--spacing-0)"
+      }
+    },
+    "paddingStyles.0.5": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-0-5)",
+        "scroll-padding-inline": "var(--spacing-0-5)"
+      }
+    },
+    "paddingStyles.1": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-1)",
+        "scroll-padding-inline": "var(--spacing-1)"
+      }
+    },
+    "paddingStyles.1.5": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-1-5)",
+        "scroll-padding-inline": "var(--spacing-1-5)"
+      }
+    },
+    "paddingStyles.2": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-2)",
+        "scroll-padding-inline": "var(--spacing-2)"
+      }
+    },
+    "paddingStyles.3": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-3)",
+        "scroll-padding-inline": "var(--spacing-3)"
+      }
+    },
+    "paddingStyles.4": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "paddingStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-4)",
+        "scroll-padding-inline": "var(--spacing-4)"
+      }
+    }
+  },
+  "keyAliases": {
+    "gapStyles.0": {
+      "scope": "Carousel#gapStyles",
+      "key": "0"
+    },
+    "gapStyles.0.5": {
+      "scope": "Carousel#gapStyles",
+      "key": "0.5"
+    },
+    "gapStyles.1": {
+      "scope": "Carousel#gapStyles",
+      "key": "1"
+    },
+    "gapStyles.1.5": {
+      "scope": "Carousel#gapStyles",
+      "key": "1.5"
+    },
+    "gapStyles.2": {
+      "scope": "Carousel#gapStyles",
+      "key": "2"
+    },
+    "gapStyles.3": {
+      "scope": "Carousel#gapStyles",
+      "key": "3"
+    },
+    "gapStyles.4": {
+      "scope": "Carousel#gapStyles",
+      "key": "4"
+    },
+    "paddingStyles.0": {
+      "scope": "Carousel#paddingStyles",
+      "key": "0"
+    },
+    "paddingStyles.0.5": {
+      "scope": "Carousel#paddingStyles",
+      "key": "0.5"
+    },
+    "paddingStyles.1": {
+      "scope": "Carousel#paddingStyles",
+      "key": "1"
+    },
+    "paddingStyles.1.5": {
+      "scope": "Carousel#paddingStyles",
+      "key": "1.5"
+    },
+    "paddingStyles.2": {
+      "scope": "Carousel#paddingStyles",
+      "key": "2"
+    },
+    "paddingStyles.3": {
+      "scope": "Carousel#paddingStyles",
+      "key": "3"
+    },
+    "paddingStyles.4": {
+      "scope": "Carousel#paddingStyles",
+      "key": "4"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 31,
+    "expectedStyleKeys": 31,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 76,
+    "staticDeclarations": 76,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 18,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "name": "ListItem",
+  "displayName": "List Item",
+  "group": "List",
+  "category": "Table & List",
+  "tier": 4,
+  "keywords": [],
+  "description": "List item with label, description, start/end content slots, and interactive patterns.",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Primary content. A plain string gets single-line truncation automatically; a ReactNode renders as given, so child components control their own text behavior."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary content below the label: a plain string shows on one line and the row cuts long text with an ellipsis, so for full text pass a node, for example description={<Text type=\"supporting\">…</Text>}. A node controls its own wrapping and line clamp."
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content rendered before the label area (e.g. icon, avatar).",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content rendered after the label area (e.g. badge, chevron).",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "chevronDown",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Badge",
+          "props": {
+            "label": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "onClick",
+      "type": "(e: MouseEvent) => void",
+      "required": false,
+      "default": null,
+      "description": "Click handler; enables the invisible button pattern."
+    },
+    {
+      "name": "interactiveRef",
+      "type": "RefObject<HTMLElement | null>",
+      "required": false,
+      "default": null,
+      "description": "Ref to a nested control (e.g. a checkbox in startContent) that owns the item's keyboard access and action. The row becomes an enlarged click/tap target that delegates surface clicks to it (useClickableContainer) and renders no invisible button/anchor, so the row adds no second tab stop (WCAG 4.1.2). Mutually exclusive with onClick/href; those are ignored when set. While the row is selected it writes aria-current on the control unless the control has its own; do not set the row's value on the control yourself."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link URL; enables the invisible anchor pattern. The destination follows the shared navigation rule described on the Link `href` prop."
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link target attribute, only applicable when href is provided. target=\"_blank\" automatically adds noopener noreferrer."
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link relationship tokens. noopener noreferrer are merged automatically for target=\"_blank\"."
+    },
+    {
+      "name": "align",
+      "type": "'center' | 'start' | 'first-line'",
+      "required": false,
+      "default": "'center'",
+      "description": "Vertical alignment of the start and end content against the label, passed through to Item unchanged. `first-line` keeps a small mark (a status dot, an icon) level with the first line of a wrapped label. See Item.align."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disabled state; interactive rows stay keyboard-reachable, expose aria-disabled, and cannot activate."
+    },
+    {
+      "name": "isSelected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Selected state; marks the item as the current one with aria-current=\"true\" (a list item cannot carry aria-selected). On a row with onClick or href, the marker sits on the row's button or link, which takes focus; on a row with interactiveRef, on the control it delegates to."
+    },
+    {
+      "name": "itemKey",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "The row's item key, a string or a number from the data (the shape Table's idKey returns). It is the row's identity for the list's animated layout (List animatedLayout): with a handle, the list matches rows by it to animate inserts, removals and moves, and a row without one changes at once. In a reorderable List (List reorderable), it is the key the reorderable object's onReorder reports and isReorderable is asked about, and a row without one has no reorder handle and keeps its place. Separate from React's key."
+    },
+    {
+      "name": "swipe",
+      "type": "Swipe",
+      "required": false,
+      "default": null,
+      "description": "Swipe actions for touch, made by createSwipe({leading?, trailing?, swipeBehavior?}) and passed to Item with this row's itemKey added: the verbs a sideways drag uncovers on each side, each `{id, label, icon?, onActivate({id, itemKey}), isDisabled?, variant?: ItemSwipeActionVariant, hasRemoval?}`, where `itemKey` is this row's. One definition at module scope serves every row. See Item.swipe; List clips its rows in the inline axis for them. A verb reachable only by swipe is unreachable by keyboard and by mouse, so give each entry a second home in the row."
+    },
+    {
+      "name": "swipeActions",
+      "type": "{leading?: ItemSwipeAction[]; trailing?: ItemSwipeAction[]}",
+      "required": false,
+      "default": null,
+      "description": "Deprecated (DEP-0017): pass swipe={createSwipe({leading, trailing})} instead. Each entry is `{id?, label, icon?, onActivate, isDisabled?, variant?: 'neutral' | 'accent' | 'destructive', hasRemoval?}`. Passed through to Item unchanged; astryx upgrade rewrites static uses."
+    },
+    {
+      "name": "swipeBehavior",
+      "type": "'reveal' | 'commit'",
+      "required": false,
+      "default": "'reveal'",
+      "description": "Deprecated (DEP-0017): pass swipeBehavior in createSwipe's options instead. Passed through to Item unchanged; astryx upgrade rewrites static uses."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "List",
+    "docDir": "List",
+    "files": [
+      "List.doc.mjs",
+      "List.tsx",
+      "ListContext.tsx",
+      "ListItem.doc.mjs",
+      "ListItem.tsx",
+      "ListReorderHandle.tsx",
+      "ListReorderScope.tsx",
+      "ListReorderTouch.ts",
+      "index.ts",
+      "listLayoutUpdates.ts",
+      "listReorderContext.ts",
+      "listReorderEngine.tsx",
+      "reorderModel.ts"
+    ],
+    "loc": 5726,
+    "exports": [
+      "List",
+      "ListProps",
+      "ListStyle",
+      "ListDensity",
+      "ListEdge",
+      "ListItem",
+      "ListItemProps"
+    ]
+  },
+  "publicNames": [
+    "List",
+    "ListItem"
+  ],
+  "categoryInherited": true
+}

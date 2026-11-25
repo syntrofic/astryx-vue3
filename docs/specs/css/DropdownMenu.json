@@ -1,0 +1,3328 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "DropdownMenu",
+  "sources": [
+    "src/DropdownMenu/DropdownMenu.tsx",
+    "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+    "src/DropdownMenu/DropdownMenuContext.tsx",
+    "src/DropdownMenu/DropdownMenuDivider.tsx",
+    "src/DropdownMenu/DropdownMenuGroup.tsx",
+    "src/DropdownMenu/DropdownMenuItem.tsx",
+    "src/DropdownMenu/DropdownMenuRadioGroup.tsx",
+    "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+    "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+    "src/DropdownMenu/MenuBottomSheet.tsx",
+    "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+    "src/DropdownMenu/index.ts",
+    "src/DropdownMenu/lazyMenuBottomSheet.ts",
+    "src/DropdownMenu/menuBottomSheet.stylex.ts",
+    "src/DropdownMenu/menuItemHover.ts",
+    "src/DropdownMenu/menuItemRoles.ts",
+    "src/DropdownMenu/menuRegionStops.ts",
+    "src/DropdownMenu/menuRowCorners.stylex.ts",
+    "src/DropdownMenu/menuTouchAction.stylex.ts",
+    "src/DropdownMenu/menuWidth.ts",
+    "src/DropdownMenu/renderDropdownItems.tsx",
+    "src/DropdownMenu/useMenuDrillIn.tsx",
+    "src/DropdownMenu/useMenuOverflow.ts"
+  ],
+  "source": "src/DropdownMenu/DropdownMenu.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerAnimations.stylex.ts",
+      "names": [
+        "layerAnimations"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "radiusVars",
+        "shadowVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/rtlStyles.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "BottomSheet",
+      "module": "src/BottomSheet/BottomSheet.tsx",
+      "names": [
+        "BottomSheet"
+      ],
+      "spec": "BottomSheet.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Divider",
+      "module": "src/Divider/index.ts",
+      "names": [
+        "Divider"
+      ],
+      "spec": "Divider.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/index.ts",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/index.ts",
+      "names": [
+        "useIndicator"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "component": "Item",
+      "module": "src/Item/index.ts",
+      "names": [
+        "Item"
+      ],
+      "spec": "Item.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/useLayer.tsx",
+      "names": [
+        "useLayer"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "List",
+      "module": "src/List/List.tsx",
+      "names": [
+        "List",
+        "ListItem"
+      ],
+      "spec": "List.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/usePopover.tsx",
+      "names": [
+        "usePopoverInternal"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    }
+  ],
+  "tokens": [
+    "--_dropdown-menu-padding",
+    "--_dropdown-menu-radius",
+    "--_dropdown-menu-radius-bottom-left",
+    "--_dropdown-menu-radius-bottom-right",
+    "--_dropdown-menu-radius-end-end",
+    "--_dropdown-menu-radius-end-start",
+    "--_dropdown-menu-radius-start-end",
+    "--_dropdown-menu-radius-start-start",
+    "--_dropdown-menu-radius-top-left",
+    "--_dropdown-menu-radius-top-right",
+    "--_layer-keyboard-max-block-size",
+    "--_menu-row-active-paint",
+    "--_menu-row-focus-paint",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
+    "--color-background-popover",
+    "--color-overlay-hover",
+    "--color-overlay-pressed",
+    "--color-text-error",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--focus-outline-width",
+    "--font-family-body",
+    "--radius-container",
+    "--shadow-low",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "DropdownMenu#styles",
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "variable": "styles",
+      "styles": {
+        "triggerOpen": [
+          {
+            "prop": "background-image",
+            "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+          }
+        ],
+        "triggerPressable": [
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "dropdown": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "max-inline-size",
+            "value": "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+            ]
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "--_dropdown-menu-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dropdown-menu-radius)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "DropdownMenu.styles.scrollable": [
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overflow-x",
+            "value": "hidden"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ],
+        "regionsFrame": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "menuInFrame": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-block-size",
+            "value": "0"
+          }
+        ],
+        "surfaceHost": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "DropdownMenu.styles.region": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "DropdownMenu.styles.popoverViewport": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-block-size",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "popoverMatchTrigger": [
+          {
+            "prop": "min-width",
+            "value": "min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+              "anchor-size(width)"
+            ]
+          }
+        ]
+      },
+      "selectors": {
+        "dropdown": [
+          {
+            "path": [
+              ":has(~ [data-astryx-submenu-host] > [data-astryx-submenu-regions=\"view\"]:not([hidden]))"
+            ],
+            "suffix": ":has(~ [data-astryx-submenu-host] > [data-astryx-submenu-regions=\"view\"]:not([hidden]))",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "stepsAsideForView": [
+          {
+            "path": [
+              ":has(~ [data-astryx-submenu-host] > [data-astryx-submenu-regions=\"view\"]:not([hidden]))"
+            ],
+            "suffix": ":has(~ [data-astryx-submenu-host] > [data-astryx-submenu-regions=\"view\"]:not([hidden]))",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {
+        "DropdownMenu.styles.popoverCustomWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "DropdownMenu.styles.popoverCustomIntrinsicWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "inline-size",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "triggerOpen": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 149
+        },
+        "triggerPressable": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 155
+        },
+        "dropdown": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 159
+        },
+        "DropdownMenu.styles.scrollable": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 204
+        },
+        "regionsFrame": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 212
+        },
+        "menuInFrame": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 221
+        },
+        "surfaceHost": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 229
+        },
+        "stepsAsideForView": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 236
+        },
+        "DropdownMenu.styles.region": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 242
+        },
+        "DropdownMenu.styles.popoverViewport": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 248
+        },
+        "popoverMatchTrigger": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 257
+        },
+        "DropdownMenu.styles.popoverCustomWidth": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 264
+        },
+        "DropdownMenu.styles.popoverCustomIntrinsicWidth": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 267
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenu#dynamicStyles",
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "menuMaxHeight": {
+          "params": [
+            "maxHeight"
+          ],
+          "decls": [
+            {
+              "prop": "max-height",
+              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "popoverViewportMaxBlockSize": {
+          "params": [
+            "maxHeight"
+          ],
+          "decls": [
+            {
+              "prop": "max-block-size",
+              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "menuMaxHeight": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 275
+        },
+        "popoverViewportMaxBlockSize": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 278
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenu#bottomSheetStyles",
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "variable": "bottomSheetStyles",
+      "styles": {
+        "bottomSheetStyles.content": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "header": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-bottom",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "rootHeading": [
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "viewHeading": [
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "bottomSheetStyles.region": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "bottomSheetStyles.content": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 284
+        },
+        "header": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 287
+        },
+        "rootHeading": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 294
+        },
+        "viewHeading": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 299
+        },
+        "bottomSheetStyles.region": {
+          "file": "src/DropdownMenu/DropdownMenu.tsx",
+          "line": 304
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuCheckboxItem#styles",
+      "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "DropdownMenuCheckboxItem.styles.root": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
+          }
+        ],
+        "DropdownMenuCheckboxItem.styles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "DropdownMenuCheckboxItem.styles.marker": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "order",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "DropdownMenuCheckboxItem.styles.root": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "DropdownMenuCheckboxItem.styles.marker": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "order",
+                "value": "1"
+              },
+              {
+                "prop": "margin-inline-start",
+                "value": "auto"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "DropdownMenuCheckboxItem.styles.root": {
+          "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+          "line": 50
+        },
+        "DropdownMenuCheckboxItem.styles.disabled": {
+          "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+          "line": 68
+        },
+        "DropdownMenuCheckboxItem.styles.marker": {
+          "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+          "line": 80
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuDivider#styles",
+      "file": "src/DropdownMenu/DropdownMenuDivider.tsx",
+      "variable": "styles",
+      "styles": {
+        "DropdownMenuDivider.styles.divider": [
+          {
+            "prop": "margin-block",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "DropdownMenuDivider.styles.divider": {
+          "file": "src/DropdownMenu/DropdownMenuDivider.tsx",
+          "line": 33
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuGroup#styles",
+      "file": "src/DropdownMenu/DropdownMenuGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "heading": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "heading": {
+          "file": "src/DropdownMenu/DropdownMenuGroup.tsx",
+          "line": 41
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuItem#menuItemStyles",
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "variable": "menuItemStyles",
+      "styles": {
+        "menuItemStyles.root": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
+          }
+        ],
+        "menuItemStyles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "destructive": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-error)"
+          },
+          {
+            "prop": "--_item-label-color",
+            "value": "var(--color-text-error)"
+          },
+          {
+            "prop": "--_item-description-color",
+            "value": "var(--color-text-error)"
+          }
+        ]
+      },
+      "selectors": {
+        "menuItemStyles.root": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (hover: hover)",
+              ":active:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":active:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--_menu-row-active-paint, var(--color-overlay-pressed))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "menuItemStyles.root": {
+          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+          "line": 60
+        },
+        "menuItemStyles.disabled": {
+          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+          "line": 95
+        },
+        "destructive": {
+          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+          "line": 99
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuItem#itemSizeStyles",
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "variable": "itemSizeStyles",
+      "styles": {
+        "itemSizeStyles.sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "itemSizeStyles.md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "itemSizeStyles.sm": {
+          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+          "line": 111
+        },
+        "itemSizeStyles.md": {
+          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+          "line": 115
+        },
+        "itemSizeStyles.lg": {
+          "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+          "line": 118
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuRadioGroup#styles",
+      "file": "src/DropdownMenu/DropdownMenuRadioGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/DropdownMenu/DropdownMenuRadioGroup.tsx",
+          "line": 31
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuRadioItem#styles",
+      "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "DropdownMenuRadioItem.styles.root": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
+          }
+        ],
+        "DropdownMenuRadioItem.styles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "DropdownMenuRadioItem.styles.marker": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "order",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "DropdownMenuRadioItem.styles.root": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "DropdownMenuRadioItem.styles.marker": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "order",
+                "value": "1"
+              },
+              {
+                "prop": "margin-inline-start",
+                "value": "auto"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "DropdownMenuRadioItem.styles.root": {
+          "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+          "line": 47
+        },
+        "DropdownMenuRadioItem.styles.disabled": {
+          "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+          "line": 65
+        },
+        "DropdownMenuRadioItem.styles.marker": {
+          "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+          "line": 76
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuSubMenu#triggerStyles",
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "variable": "triggerStyles",
+      "styles": {
+        "triggerStyles.root": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
+          }
+        ],
+        "open": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "triggerStyles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "caret": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ]
+      },
+      "selectors": {
+        "triggerStyles.root": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "triggerStyles.root": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 142
+        },
+        "open": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 171
+        },
+        "triggerStyles.disabled": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 174
+        },
+        "caret": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 178
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuSubMenu#triggerSizeStyles",
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "variable": "triggerSizeStyles",
+      "styles": {
+        "triggerSizeStyles.sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "triggerSizeStyles.md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "triggerSizeStyles.sm": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 185
+        },
+        "triggerSizeStyles.md": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 189
+        },
+        "triggerSizeStyles.lg": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 192
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuSubMenu#flyoutStyles",
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "variable": "flyoutStyles",
+      "styles": {
+        "flyoutStyles.menu": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "max-inline-size",
+            "value": "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+            ]
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "--_dropdown-menu-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dropdown-menu-radius)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "flyoutStyles.scrollable": [
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overflow-x",
+            "value": "hidden"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ],
+        "touchPinchZoom": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "touchPanYPinchZoom": [
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ],
+        "flyoutStyles.popoverViewport": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-block-size",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "popover": [
+          {
+            "prop": "min-width",
+            "value": "min(160px, calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(160px, calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+              "160px"
+            ]
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "flyoutStyles.menu": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "flyoutStyles.popoverCustomWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "flyoutStyles.popoverCustomIntrinsicWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "inline-size",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "flyoutStyles.menu": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 196
+        },
+        "flyoutStyles.scrollable": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 247
+        },
+        "touchPinchZoom": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 253
+        },
+        "touchPanYPinchZoom": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 256
+        },
+        "flyoutStyles.popoverViewport": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 260
+        },
+        "popover": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 270
+        },
+        "flyoutStyles.popoverCustomWidth": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 277
+        },
+        "flyoutStyles.popoverCustomIntrinsicWidth": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 280
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuSubMenu#drillInStyles",
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "variable": "drillInStyles",
+      "styles": {
+        "drillInStyles.list": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "drillInStyles.hidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "drillInStyles.list": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 288
+        },
+        "drillInStyles.hidden": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 296
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuSubMenu#dynamicRegionStyles",
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "variable": "dynamicRegionStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "viewMaxHeight": {
+          "params": [
+            "maxHeight"
+          ],
+          "decls": [
+            {
+              "prop": "max-height",
+              "value": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "viewMaxHeight": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 309
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DropdownMenuSubMenu#regionStyles",
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "variable": "regionStyles",
+      "styles": {
+        "frame": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "--_dropdown-menu-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dropdown-menu-radius)"
+          }
+        ],
+        "flyoutSurface": [
+          {
+            "prop": "max-inline-size",
+            "value": "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+            ]
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "regionStyles.menu": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-block-size",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "regionStyles.region": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "regionStyles.hidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "frame": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 315
+        },
+        "flyoutSurface": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 339
+        },
+        "regionStyles.menu": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 353
+        },
+        "regionStyles.region": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 366
+        },
+        "regionStyles.hidden": {
+          "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+          "line": 370
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "menuBottomSheet#menuBottomSheetStyles",
+      "file": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+      "variable": "menuBottomSheetStyles",
+      "styles": {
+        "menuBottomSheetStyles.content": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "--container-padding-inline-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "--container-padding-inline-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "--container-padding-block-start",
+            "value": "0px"
+          },
+          {
+            "prop": "--container-padding-block-end",
+            "value": "0px"
+          }
+        ],
+        "headingAlone": [
+          {
+            "prop": "margin-bottom",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "menuBottomSheetStyles.content": {
+          "file": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+          "line": 19
+        },
+        "headingAlone": {
+          "file": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+          "line": 31
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "MenuBottomSheetActionList#styles",
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "variable": "styles",
+      "styles": {
+        "MenuBottomSheetActionList.styles.list": [
+          {
+            "prop": "-webkit-touch-callout",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "destructiveAction": [
+          {
+            "prop": "--_item-label-color",
+            "value": "var(--color-text-error)"
+          },
+          {
+            "prop": "--_item-description-color",
+            "value": "var(--color-text-error)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-error)"
+          }
+        ],
+        "structuralItem": [
+          {
+            "prop": "list-style-type",
+            "value": "none"
+          }
+        ],
+        "MenuBottomSheetActionList.styles.divider": [
+          {
+            "prop": "margin-block",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "section": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "MenuBottomSheetActionList.styles.sectionHeading": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "MenuBottomSheetActionList.styles.list": {
+          "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+          "line": 34
+        },
+        "destructiveAction": {
+          "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+          "line": 38
+        },
+        "structuralItem": {
+          "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+          "line": 43
+        },
+        "MenuBottomSheetActionList.styles.divider": {
+          "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+          "line": 46
+        },
+        "section": {
+          "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+          "line": 49
+        },
+        "MenuBottomSheetActionList.styles.sectionHeading": {
+          "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+          "line": 54
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "menuRowCorners#menuRowCornerStyles",
+      "file": "src/DropdownMenu/menuRowCorners.stylex.ts",
+      "variable": "menuRowCornerStyles",
+      "styles": {
+        "menuRowCornerStyles.root": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+          }
+        ]
+      },
+      "selectors": {
+        "menuRowCornerStyles.root": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+              },
+              {
+                "prop": "border-start-end-radius",
+                "value": "max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+              },
+              {
+                "prop": "border-end-start-radius",
+                "value": "max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+              },
+              {
+                "prop": "border-end-end-radius",
+                "value": "max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "menuRowCornerStyles.root": {
+          "file": "src/DropdownMenu/menuRowCorners.stylex.ts",
+          "line": 22
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "menuTouchAction#menuTouchActionStyles",
+      "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
+      "variable": "menuTouchActionStyles",
+      "styles": {
+        "fits": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "scrolls": [
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "fits": {
+          "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
+          "line": 21
+        },
+        "scrolls": {
+          "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
+          "line": 24
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "renderDropdownItems#styles",
+      "file": "src/DropdownMenu/renderDropdownItems.tsx",
+      "variable": "styles",
+      "styles": {
+        "renderDropdownItems.styles.sectionHeading": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "renderDropdownItems.styles.sectionHeading": {
+          "file": "src/DropdownMenu/renderDropdownItems.tsx",
+          "line": 28
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useMenuDrillIn#styles",
+      "file": "src/DropdownMenu/useMenuDrillIn.tsx",
+      "variable": "styles",
+      "styles": {
+        "tree": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "treeHidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "tree": {
+          "file": "src/DropdownMenu/useMenuDrillIn.tsx",
+          "line": 47
+        },
+        "treeHidden": {
+          "file": "src/DropdownMenu/useMenuDrillIn.tsx",
+          "line": 50
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "triggerOpen": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-image": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+      }
+    },
+    "triggerPressable": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "-webkit-touch-callout": "none",
+        "user-select": "none"
+      }
+    },
+    "dropdown": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": [
+          "flex",
+          "none"
+        ],
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "outline": "none",
+        "-webkit-touch-callout": "none",
+        "user-select": "none",
+        "max-inline-size": [
+          "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+        ],
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-radius-top-left": "initial",
+        "--_dropdown-menu-radius-top-right": "initial",
+        "--_dropdown-menu-radius-bottom-right": "initial",
+        "--_dropdown-menu-radius-bottom-left": "initial",
+        "--_dropdown-menu-radius-start-start": "initial",
+        "--_dropdown-menu-radius-start-end": "initial",
+        "--_dropdown-menu-radius-end-start": "initial",
+        "--_dropdown-menu-radius-end-end": "initial",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "DropdownMenu.styles.scrollable": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow-y": "auto",
+        "overflow-x": "hidden",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "regionsFrame": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "menuInFrame": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "min-block-size": "0"
+      }
+    },
+    "surfaceHost": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "stepsAsideForView": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "DropdownMenu.styles.region": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "padding": "var(--spacing-1)"
+      }
+    },
+    "DropdownMenu.styles.popoverViewport": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-block-size": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "popoverMatchTrigger": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": [
+          "min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+          "anchor-size(width)"
+        ]
+      }
+    },
+    "DropdownMenu.styles.popoverCustomWidth": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "DropdownMenu.styles.popoverCustomIntrinsicWidth": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "inline-size": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "menuMaxHeight": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "maxHeight"
+      ],
+      "declarations": {
+        "max-height": {
+          "unresolved": true,
+          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
+        }
+      }
+    },
+    "popoverViewportMaxBlockSize": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "maxHeight"
+      ],
+      "declarations": {
+        "max-block-size": {
+          "unresolved": true,
+          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
+        }
+      }
+    },
+    "bottomSheetStyles.content": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "bottomSheetStyles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "header": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "bottomSheetStyles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "row",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "margin-bottom": "var(--spacing-2)"
+      }
+    },
+    "rootHeading": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "bottomSheetStyles",
+      "declarations": {
+        "margin-inline-start": "var(--spacing-3)"
+      }
+    },
+    "viewHeading": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "bottomSheetStyles",
+      "declarations": {
+        "outline": "none"
+      }
+    },
+    "bottomSheetStyles.region": {
+      "file": "src/DropdownMenu/DropdownMenu.tsx",
+      "group": "bottomSheetStyles",
+      "declarations": {
+        "padding-inline": "var(--spacing-3)",
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "DropdownMenuCheckboxItem.styles.root": {
+      "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "color": "var(--color-text-primary)",
+        "background-color": [
+          "transparent",
+          "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+        ],
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "DropdownMenuCheckboxItem.styles.disabled": {
+      "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "DropdownMenuCheckboxItem.styles.marker": {
+      "file": "src/DropdownMenu/DropdownMenuCheckboxItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none",
+        "order": [
+          "0",
+          "1"
+        ],
+        "margin-inline-start": [
+          "0",
+          "auto"
+        ]
+      }
+    },
+    "DropdownMenuDivider.styles.divider": {
+      "file": "src/DropdownMenu/DropdownMenuDivider.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "var(--spacing-1)"
+      }
+    },
+    "heading": {
+      "file": "src/DropdownMenu/DropdownMenuGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "user-select": "none"
+      }
+    },
+    "menuItemStyles.root": {
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "group": "menuItemStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "width": "100%",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": [
+          "transparent",
+          "var(--_menu-row-focus-paint, var(--color-overlay-hover))",
+          "var(--_menu-row-active-paint, var(--color-overlay-pressed))"
+        ],
+        "border-width": "0",
+        "border-style": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "menuItemStyles.disabled": {
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "group": "menuItemStyles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "destructive": {
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "group": "menuItemStyles",
+      "declarations": {
+        "color": "var(--color-text-error)",
+        "--_item-label-color": "var(--color-text-error)",
+        "--_item-description-color": "var(--color-text-error)"
+      }
+    },
+    "itemSizeStyles.sm": {
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "itemSizeStyles.md": {
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1-5)"
+      }
+    },
+    "itemSizeStyles.lg": {
+      "file": "src/DropdownMenu/DropdownMenuItem.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {}
+    },
+    "group": {
+      "file": "src/DropdownMenu/DropdownMenuRadioGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "DropdownMenuRadioItem.styles.root": {
+      "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "color": "var(--color-text-primary)",
+        "background-color": [
+          "transparent",
+          "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+        ],
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "DropdownMenuRadioItem.styles.disabled": {
+      "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "DropdownMenuRadioItem.styles.marker": {
+      "file": "src/DropdownMenu/DropdownMenuRadioItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none",
+        "order": [
+          "0",
+          "1"
+        ],
+        "margin-inline-start": [
+          "0",
+          "auto"
+        ]
+      }
+    },
+    "triggerStyles.root": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "width": "100%",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-2)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": [
+          "transparent",
+          "var(--_menu-row-focus-paint, var(--color-overlay-hover))"
+        ],
+        "border-width": "0",
+        "border-style": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "open": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerStyles",
+      "declarations": {
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "triggerStyles.disabled": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerStyles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "caret": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center"
+      }
+    },
+    "triggerSizeStyles.sm": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "triggerSizeStyles.md": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1-5)"
+      }
+    },
+    "triggerSizeStyles.lg": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "triggerSizeStyles",
+      "declarations": {}
+    },
+    "flyoutStyles.menu": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "max-inline-size": [
+          "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+        ],
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-radius-top-left": "initial",
+        "--_dropdown-menu-radius-top-right": "initial",
+        "--_dropdown-menu-radius-bottom-right": "initial",
+        "--_dropdown-menu-radius-bottom-left": "initial",
+        "--_dropdown-menu-radius-start-start": "initial",
+        "--_dropdown-menu-radius-start-end": "initial",
+        "--_dropdown-menu-radius-end-start": "initial",
+        "--_dropdown-menu-radius-end-end": "initial",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)",
+        "background-color": "var(--color-background-popover)",
+        "box-shadow": "var(--shadow-low)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)",
+        "-webkit-touch-callout": "none",
+        "user-select": "none",
+        "border-width": "1px",
+        "border-style": "solid",
+        "border-color": "CanvasText"
+      }
+    },
+    "flyoutStyles.scrollable": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "declarations": {
+        "overflow-y": "auto",
+        "overflow-x": "hidden",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "touchPinchZoom": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "touchPanYPinchZoom": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "flyoutStyles.popoverViewport": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-block-size": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "popover": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "declarations": {
+        "min-width": [
+          "min(160px, calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "min(160px, calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+          "160px"
+        ]
+      }
+    },
+    "flyoutStyles.popoverCustomWidth": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "flyoutStyles.popoverCustomIntrinsicWidth": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "flyoutStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "inline-size": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "drillInStyles.list": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "drillInStyles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "outline": "none",
+        "-webkit-touch-callout": "none",
+        "user-select": "none"
+      }
+    },
+    "drillInStyles.hidden": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "drillInStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "viewMaxHeight": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "dynamicRegionStyles",
+      "dynamic": true,
+      "params": [
+        "maxHeight"
+      ],
+      "declarations": {
+        "max-height": {
+          "unresolved": true,
+          "expression": "min({{maxHeight}}, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))"
+        }
+      }
+    },
+    "frame": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "regionStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-radius-top-left": "initial",
+        "--_dropdown-menu-radius-top-right": "initial",
+        "--_dropdown-menu-radius-bottom-right": "initial",
+        "--_dropdown-menu-radius-bottom-left": "initial",
+        "--_dropdown-menu-radius-start-start": "initial",
+        "--_dropdown-menu-radius-start-end": "initial",
+        "--_dropdown-menu-radius-end-start": "initial",
+        "--_dropdown-menu-radius-end-end": "initial",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)"
+      }
+    },
+    "flyoutSurface": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "regionStyles",
+      "declarations": {
+        "max-inline-size": [
+          "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+        ],
+        "background-color": "var(--color-background-popover)",
+        "box-shadow": "var(--shadow-low)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "regionStyles.menu": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "regionStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "min-block-size": "0",
+        "padding": "var(--spacing-1)",
+        "outline": "none",
+        "-webkit-touch-callout": "none",
+        "user-select": "none"
+      }
+    },
+    "regionStyles.region": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "regionStyles",
+      "declarations": {
+        "flex-shrink": "0",
+        "padding": "var(--spacing-1)"
+      }
+    },
+    "regionStyles.hidden": {
+      "file": "src/DropdownMenu/DropdownMenuSubMenu.tsx",
+      "group": "regionStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "MenuBottomSheetActionList.styles.list": {
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "group": "styles",
+      "declarations": {
+        "-webkit-touch-callout": "none",
+        "user-select": "none"
+      }
+    },
+    "destructiveAction": {
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_item-label-color": "var(--color-text-error)",
+        "--_item-description-color": "var(--color-text-error)",
+        "color": "var(--color-text-error)"
+      }
+    },
+    "structuralItem": {
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "group": "styles",
+      "declarations": {
+        "list-style-type": "none"
+      }
+    },
+    "MenuBottomSheetActionList.styles.divider": {
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "var(--spacing-1)"
+      }
+    },
+    "section": {
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "MenuBottomSheetActionList.styles.sectionHeading": {
+      "file": "src/DropdownMenu/MenuBottomSheetActionList.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-3)"
+      }
+    },
+    "menuBottomSheetStyles.content": {
+      "file": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+      "group": "menuBottomSheetStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "padding-block-start": "0",
+        "padding-block-end": "0",
+        "padding-inline": "var(--spacing-1)",
+        "--container-padding-inline-start": "var(--spacing-1)",
+        "--container-padding-inline-end": "var(--spacing-1)",
+        "--container-padding-block-start": "0px",
+        "--container-padding-block-end": "0px"
+      }
+    },
+    "headingAlone": {
+      "file": "src/DropdownMenu/menuBottomSheet.stylex.ts",
+      "group": "menuBottomSheetStyles",
+      "declarations": {
+        "margin-bottom": "var(--spacing-2)"
+      }
+    },
+    "menuRowCornerStyles.root": {
+      "file": "src/DropdownMenu/menuRowCorners.stylex.ts",
+      "group": "menuRowCornerStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))",
+          "max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+        ],
+        "border-start-end-radius": [
+          "max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))",
+          "max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+        ],
+        "border-end-start-radius": [
+          "max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))",
+          "max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+        ],
+        "border-end-end-radius": [
+          "max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))",
+          "max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))))"
+        ]
+      }
+    },
+    "fits": {
+      "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
+      "group": "menuTouchActionStyles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "scrolls": {
+      "file": "src/DropdownMenu/menuTouchAction.stylex.ts",
+      "group": "menuTouchActionStyles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "renderDropdownItems.styles.sectionHeading": {
+      "file": "src/DropdownMenu/renderDropdownItems.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "user-select": "none"
+      }
+    },
+    "tree": {
+      "file": "src/DropdownMenu/useMenuDrillIn.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "treeHidden": {
+      "file": "src/DropdownMenu/useMenuDrillIn.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    }
+  },
+  "keyAliases": {
+    "DropdownMenu.styles.scrollable": {
+      "scope": "DropdownMenu#styles",
+      "key": "scrollable"
+    },
+    "DropdownMenu.styles.region": {
+      "scope": "DropdownMenu#styles",
+      "key": "region"
+    },
+    "DropdownMenu.styles.popoverViewport": {
+      "scope": "DropdownMenu#styles",
+      "key": "popoverViewport"
+    },
+    "DropdownMenu.styles.popoverCustomWidth": {
+      "scope": "DropdownMenu#styles",
+      "key": "popoverCustomWidth"
+    },
+    "DropdownMenu.styles.popoverCustomIntrinsicWidth": {
+      "scope": "DropdownMenu#styles",
+      "key": "popoverCustomIntrinsicWidth"
+    },
+    "bottomSheetStyles.content": {
+      "scope": "DropdownMenu#bottomSheetStyles",
+      "key": "content"
+    },
+    "bottomSheetStyles.region": {
+      "scope": "DropdownMenu#bottomSheetStyles",
+      "key": "region"
+    },
+    "DropdownMenuCheckboxItem.styles.root": {
+      "scope": "DropdownMenuCheckboxItem#styles",
+      "key": "root"
+    },
+    "DropdownMenuCheckboxItem.styles.disabled": {
+      "scope": "DropdownMenuCheckboxItem#styles",
+      "key": "disabled"
+    },
+    "DropdownMenuCheckboxItem.styles.marker": {
+      "scope": "DropdownMenuCheckboxItem#styles",
+      "key": "marker"
+    },
+    "DropdownMenuDivider.styles.divider": {
+      "scope": "DropdownMenuDivider#styles",
+      "key": "divider"
+    },
+    "menuItemStyles.root": {
+      "scope": "DropdownMenuItem#menuItemStyles",
+      "key": "root"
+    },
+    "menuItemStyles.disabled": {
+      "scope": "DropdownMenuItem#menuItemStyles",
+      "key": "disabled"
+    },
+    "itemSizeStyles.sm": {
+      "scope": "DropdownMenuItem#itemSizeStyles",
+      "key": "sm"
+    },
+    "itemSizeStyles.md": {
+      "scope": "DropdownMenuItem#itemSizeStyles",
+      "key": "md"
+    },
+    "itemSizeStyles.lg": {
+      "scope": "DropdownMenuItem#itemSizeStyles",
+      "key": "lg"
+    },
+    "DropdownMenuRadioItem.styles.root": {
+      "scope": "DropdownMenuRadioItem#styles",
+      "key": "root"
+    },
+    "DropdownMenuRadioItem.styles.disabled": {
+      "scope": "DropdownMenuRadioItem#styles",
+      "key": "disabled"
+    },
+    "DropdownMenuRadioItem.styles.marker": {
+      "scope": "DropdownMenuRadioItem#styles",
+      "key": "marker"
+    },
+    "triggerStyles.root": {
+      "scope": "DropdownMenuSubMenu#triggerStyles",
+      "key": "root"
+    },
+    "triggerStyles.disabled": {
+      "scope": "DropdownMenuSubMenu#triggerStyles",
+      "key": "disabled"
+    },
+    "triggerSizeStyles.sm": {
+      "scope": "DropdownMenuSubMenu#triggerSizeStyles",
+      "key": "sm"
+    },
+    "triggerSizeStyles.md": {
+      "scope": "DropdownMenuSubMenu#triggerSizeStyles",
+      "key": "md"
+    },
+    "triggerSizeStyles.lg": {
+      "scope": "DropdownMenuSubMenu#triggerSizeStyles",
+      "key": "lg"
+    },
+    "flyoutStyles.menu": {
+      "scope": "DropdownMenuSubMenu#flyoutStyles",
+      "key": "menu"
+    },
+    "flyoutStyles.scrollable": {
+      "scope": "DropdownMenuSubMenu#flyoutStyles",
+      "key": "scrollable"
+    },
+    "flyoutStyles.popoverViewport": {
+      "scope": "DropdownMenuSubMenu#flyoutStyles",
+      "key": "popoverViewport"
+    },
+    "flyoutStyles.popoverCustomWidth": {
+      "scope": "DropdownMenuSubMenu#flyoutStyles",
+      "key": "popoverCustomWidth"
+    },
+    "flyoutStyles.popoverCustomIntrinsicWidth": {
+      "scope": "DropdownMenuSubMenu#flyoutStyles",
+      "key": "popoverCustomIntrinsicWidth"
+    },
+    "drillInStyles.list": {
+      "scope": "DropdownMenuSubMenu#drillInStyles",
+      "key": "list"
+    },
+    "drillInStyles.hidden": {
+      "scope": "DropdownMenuSubMenu#drillInStyles",
+      "key": "hidden"
+    },
+    "regionStyles.menu": {
+      "scope": "DropdownMenuSubMenu#regionStyles",
+      "key": "menu"
+    },
+    "regionStyles.region": {
+      "scope": "DropdownMenuSubMenu#regionStyles",
+      "key": "region"
+    },
+    "regionStyles.hidden": {
+      "scope": "DropdownMenuSubMenu#regionStyles",
+      "key": "hidden"
+    },
+    "MenuBottomSheetActionList.styles.list": {
+      "scope": "MenuBottomSheetActionList#styles",
+      "key": "list"
+    },
+    "MenuBottomSheetActionList.styles.divider": {
+      "scope": "MenuBottomSheetActionList#styles",
+      "key": "divider"
+    },
+    "MenuBottomSheetActionList.styles.sectionHeading": {
+      "scope": "MenuBottomSheetActionList#styles",
+      "key": "sectionHeading"
+    },
+    "menuBottomSheetStyles.content": {
+      "scope": "menuBottomSheet#menuBottomSheetStyles",
+      "key": "content"
+    },
+    "menuRowCornerStyles.root": {
+      "scope": "menuRowCorners#menuRowCornerStyles",
+      "key": "root"
+    },
+    "renderDropdownItems.styles.sectionHeading": {
+      "scope": "renderDropdownItems#styles",
+      "key": "sectionHeading"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 22,
+    "styleKeys": 72,
+    "expectedStyleKeys": 72,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 7,
+    "declarations": 272,
+    "staticDeclarations": 265,
+    "dynamicDeclarations": 7,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 39,
+    "coveragePercent": 100
+  }
+}

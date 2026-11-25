@@ -1,58 +1,102 @@
-# Syntrofic UI
+# Syntrofic UI — Astryx 的 Vue 3 迁移版
 
-English · [简体中文](README.zh-CN.md)
+Meta 开源设计系统 [Astryx](https://astryx.atmeta.com/)（React 19 + StyleX，174 个公开组件）的 **Vue 3 迁移实现**。
+目标：在 **API、DOM 结构、`data-*` 契约、视觉（设计令牌/主题）** 上与官方一致，同时符合 Vue 惯用写法。
 
-Syntrofic UI is an MIT-licensed community port of the Astryx design system to Vue 3 and NativeScript-Vue.
+**2026-11-26 接手状态。** 当前工作树的五包公开 API 调用签名已核对 **580 / 1,221（47.5%）**，剩余 **641** 个导出位。组件运行时、视觉及其他验收另有清单。继续开发前先读[状态交接](docs/12-status-handover.md#接手入口)，其中有固定版来源、逐包差异、只读复跑命令和接手顺序。最新源码阶段已停止，测试留到源码补齐后执行。
 
-Thanks to the Astryx team at Meta and its open-source contributors. See the [acknowledgements](ACKNOWLEDGEMENTS.md) for the upstream revision and license.
-
-[Website](https://ui.syntrofic.com/en/) · [Vue components](https://ui.syntrofic.com/en/docs/vue/components/) · [Native components](https://ui.syntrofic.com/en/docs/native/components/) · [Templates](https://ui.syntrofic.com/en/templates/) · [Standard design](https://ui.syntrofic.com/en/docs/standard-design/)
-
-Use the [design rules](site/guides/en/design-rules.md) to reproduce the library’s visual and interaction defaults. Run `pnpm exec syntrofic init --features agents` to add the rules to a project's agent instructions.
-
-## Vue
-
-```sh
-pnpm add @syntrofic/ui
-```
-
-```vue
-<script setup lang="ts">
-import { SButton } from '@syntrofic/ui'
-import '@syntrofic/ui/style.css'
-</script>
-
-<template>
-  <SButton>Save changes</SButton>
-</template>
-```
-
-## NativeScript-Vue
-
-```sh
-pnpm add @syntrofic/ui-native
-```
-
-Use `SNativeProvider` at the root of your application to configure the theme, direction, typography, and reduced motion. [Native quick start](https://ui.syntrofic.com/en/docs/native/quick-start/)
-
-## Develop locally
-
-```sh
+```bash
+# Node.js 22+ 与 pnpm 11
 pnpm install --frozen-lockfile
-pnpm dev:site
+pnpm setup:reference # 重建 .reference/（官方 @astryxdesign/core@0.7.17 参考包，已 gitignore）
+pnpm gen:tokens      # 从官方 astryx.css 抽取基础令牌 + @property
+pnpm gen:specs       # 生成 174 份组件规格 + docs/04 一致性矩阵
+pnpm vendor:theme    # 主题 CSS 逐字节 vendor（--check 只校验 sha256，不写入）
+pnpm gen:index       # 生成 packages/core/src/index.ts（--check 只校验）
+pnpm gen:docs        # 由组件 README + parity 文档生成 docs/components/
+pnpm dev             # playground（Vite + Vue，含 5 个官方页面模板）
+pnpm test            # 组件单测（vitest + jsdom）
+pnpm typecheck       # vue-tsc strict
+pnpm parity:css      # L3：CSS 声明级一致性（官方 StyleX 源码 vs 我们的 SFC）
+pnpm parity:dom      # L2：SSR DOM 级一致性（官方 React vs Vue，同一 fixtures）
+pnpm parity          # L2 + L3 全量（scripts/parity/run-all.mjs）
+pnpm audit:contract  # 组件 6 件套 / 稳定类名 / parity 文档审计（写 docs/AUDIT.md）
+pnpm check           # typecheck + test + parity:css + parity:dom
 ```
 
-Run `pnpm dev` for the component workbench. Run `pnpm build` to build the library and `pnpm build:site` to generate the website in `dist-site/`.
+> **历史验收快照（2026-11-25，Wave 14）**：官方 **174/174 公开组件名**已实现（**103/103** 含公开导出的官方目录
+> 全覆盖；`packages/core/src/components/` 下 **106 个组件目录** = 103 个公开名目录 + `InternationalizationProvider`
+> + 内部子系统 `Swipe`/`Resizable`）。五道自动门禁全绿：typecheck 0 error · vitest **224 文件 / 3221 用例** ·
+> L2 **2422 / 2422 fixtures，0 ❌** · L3 **104 / 104 组件零 ❌** · L5 首帧 **2371 ✅ / 0 ❌ / 51 ➖（173/176 组件）**；
+> 契约审计 **0 阻塞项**。一页纸交付快照见 [docs/11-final-report.md](docs/11-final-report.md)。当时的缺口编号和验收记录见
+> [docs/09-known-gaps.md](docs/09-known-gaps.md) 和 [docs/10-todo.md](docs/10-todo.md)。
+>
+> ✅ **入口/构建已修复**（原 docs/09 G21/G22）：`packages/core/src/index.ts` 的组件已恢复**值导出**
+> （`node scripts/gen-index.mjs --check` 通过，106 个组件一致），`pnpm build` 产出 `dist/index.js`（2.05 MB）+
+> `dist/core.css`（621 KB）；根入口 `import {Button} from '@syntrofic/core'` 与子路径 `@syntrofic/core/<Name>` 均可用。
 
-```sh
-pnpm typecheck
-pnpm check:catalog
-pnpm exec playwright install chromium firefox webkit
-pnpm test
+若 macOS 的 Node 因代码签名无法加载 Rolldown，可运行 `DSH_NODE=/path/to/node bash scripts/setup-node.sh`，再将 `$PWD/.tools/node/bin` 加入 `PATH`。
+
+## 移植方法
+
+官方 npm 包 `@astryxdesign/core` **附带完整 TypeScript 源码**（124 个目录、33 万行）、272 份机器可读 `doc.mjs`、
+以及预构建 CSS；主题是纯 CSS 自定义属性（`theme.css`），组件对外暴露**稳定类名 + `data-*` 反射**。
+因此本项目的移植方式是「**源码逐行翻译 + CSS 契约照搬 + 自动化一致性校验**」，而不是凭截图复刻。
+
+| 层 | 做法 |
+| --- | --- |
+| 令牌/主题 | 官方 `theme-*/theme.css`、`reset.css` **逐字节 vendor**；基础令牌从官方 `astryx.css` 的 `:root`/`@property` 抽取 |
+| 组件样式 | 官方 `stylex.create` 的声明逐条翻译为 `@layer astryx-base` 下的普通 CSS，选择器用稳定类名 + `data-*` |
+| 组件逻辑 | React 组件逐行翻译为 Vue SFC（`<script setup lang="ts">`），hooks → composables |
+| 一致性 | L2 SSR DOM 比对 + L3 声明级比对 + 契约审计，全部脚本化（见 `docs/06-verification.md`） |
+
+## 目录
+
+```
+packages/core/           @syntrofic/core：组件、主题引擎、i18n、composables、utils、styles
+packages/theme-*/        7 套官方主题（neutral / butter / chocolate / gothic / matcha / stone / y2k，逐字节 vendor）
+apps/playground/         Vite + Vue 演示应用（含 5 个官方页面模板，见 docs/templates.md）
+scripts/                 规格抽取、令牌抽取、代码/文档生成、parity 校验、契约审计
+docs/                    架构 ADR、移植契约、令牌地图、一致性矩阵、校验方法、进度日志、缺口清单、parity 报告
+.reference/              官方包参考安装（gitignored，由 scripts/setup-reference.mjs 重建）
 ```
 
-Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to run tests with a local Chromium executable. [Contributing](CONTRIBUTING.md)
+## 文档
 
-## License
+- [总览与目标](docs/00-overview.md)
+- [架构决策 ADR](docs/01-architecture.md)
+- [移植契约（施工规范）](docs/02-porting-conventions.md)
+- [令牌地图](docs/03-token-map.md)
+- [组件一致性矩阵（生成物）](docs/04-component-parity-matrix.md)
+- [进度日志](docs/05-progress-log.md)
+- [一致性校验](docs/06-verification.md)
+- [子代理施工简报](docs/08-subagent-brief.md)
+- [已知缺口与收口顺序](docs/09-known-gaps.md)
+- [待办清单](docs/10-todo.md)
+- [最终交付报告](docs/11-final-report.md)
+- [官方页面模板移植](docs/templates.md)
+- [契约审计报告](docs/AUDIT.md)
+- 单组件：`packages/core/src/components/<Name>/README.md` + `docs/parity/<Name>.md` +
+  [生成版组件文档](docs/components/INDEX.md) / [组件规格](docs/specs/INDEX.md)
 
-Syntrofic UI is available under the [MIT License](LICENSE). Third-party notices are in [LICENSES](LICENSES/).
+## 当前状态（五道自动门禁全绿 + 契约审计 0 阻塞，2026-11-25 实测）
+
+| 门禁 | 命令 | 结果 |
+| --- | --- | --- |
+| 类型 | `node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json` | **0 error** |
+| 单测 | `node_modules/.bin/vitest run` | **224 文件 / 3221 用例全绿** |
+| L2 DOM 一致性 | `node scripts/parity/parity-dom.mjs` | **2422 / 2422 fixtures，0 ❌**（173/176 组件；Chat/Indicator/Layer 官方无对应导出 → n/a） |
+| L3 CSS 声明一致性 | `node scripts/parity/parity-css.mjs` | **104 / 104 组件零 ❌**（1 共享样式覆盖不足 ⚠️ / 11 声明面占位 ⚠️ / 14 个 n/a 登记） |
+| L5 首帧视觉一致性 | `node scripts/parity/parity-visual.mjs` | **2371 ✅ / 0 ❌ / 51 ➖，173/176 组件**（3 个 n/a） |
+| L5 交互态视觉（默认 10 组件） | `node scripts/parity/parity-visual-states.mjs` | **✅ 623 / ❌ 0 / ➖ 352，10/10 组件通过**（截图状态，非全组件、非视频级） |
+| 契约审计 | `node scripts/audit-contract.mjs` | **106 目录、0 阻塞项 / 18 条提醒** |
+| 构建/入口 | `node $PNPM --filter @syntrofic/core build` + `node scripts/gen-index.mjs --check` | **dist/index.js 2.05 MB + dist/core.css 621 KB；106 组件一致** |
+
+覆盖：**103/103 官方源码目录 · 174/174 公开组件名**（`components/` 下 106 目录）。
+**验收边界（用户确认）**：数学一致 —— 官方公式/常量/算法/纯函数逐值一致 + 五道自动门禁全绿；真机手感与平台特性差异不在范围内（见 `docs/09` 范围决策）。
+**明确的能力边界**：L5 只证明「SSR 首帧 + 10 个代表组件的截图交互态」；**真实浏览器交互态的视频级一致无法自动证明**，动画过程帧/长按滑动连续轨迹与真机手感均属范围外（见 `docs/00` §7、`docs/06` §3.3）。
+剩余边缘能力（手势 arena 余量、软键盘接线、SizeContext、Layer 作用域等）见 [`docs/09-known-gaps.md`](docs/09-known-gaps.md) 与 [`docs/10-todo.md`](docs/10-todo.md)。
+
+## 许可
+
+移植代码采用 [MIT 许可证](LICENSE)，保留 [Astryx 许可](LICENSES/Astryx-MIT.txt)及[第三方署名](ACKNOWLEDGEMENTS.md)。各主题的 CSS 和字体来源见主题包 README 与 `VENDORED.json`。

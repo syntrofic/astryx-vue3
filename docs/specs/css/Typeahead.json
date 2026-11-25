@@ -1,0 +1,1360 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Typeahead",
+  "sources": [
+    "src/Typeahead/BaseTypeahead.tsx",
+    "src/Typeahead/BaseTypeaheadFocusContext.ts",
+    "src/Typeahead/Typeahead.tsx",
+    "src/Typeahead/TypeaheadItem.tsx",
+    "src/Typeahead/busyIndicatorLane.tsx",
+    "src/Typeahead/committedChoicesKey.tsx",
+    "src/Typeahead/createStaticSource.ts",
+    "src/Typeahead/index.ts",
+    "src/Typeahead/trailingKeyDown.tsx",
+    "src/Typeahead/types.ts",
+    "src/Typeahead/utils.ts"
+  ],
+  "source": "src/Typeahead/BaseTypeahead.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/InputGroup/groupStyles.ts",
+      "names": [
+        "groupStyles"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/index.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/InputGroupContext.ts",
+      "names": [
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/outsidePress.ts",
+      "names": [
+        "useOutsidePress"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/usePopover.tsx",
+      "names": [
+        "usePopoverInternal"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Token",
+      "module": "src/Token/index.ts",
+      "names": [
+        "Token"
+      ],
+      "spec": "Token.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
+    "--border-width",
+    "--color-overlay-hover",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--font-weight-medium",
+    "--font-weight-normal",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "BaseTypeahead#styles",
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "variable": "styles",
+      "styles": {
+        "input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "60px"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "dropdown": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "popover": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "min-width",
+            "value": "min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+              "anchor-size(width)"
+            ]
+          }
+        ],
+        "groupHeading": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "item": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "itemHighlighted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "itemSelected": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ],
+        "itemContent": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "defaultItem": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "emptyState": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "loadingStatus": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ],
+        "itemHighlighted": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-color",
+                "value": "Highlight"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-width",
+                "value": "var(--border-width)"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {
+        "dropdownHeld": {
+          "params": [
+            "height"
+          ],
+          "decls": [
+            {
+              "prop": "max-height",
+              "value": "{{height}}px",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "popoverCustomWidth": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "input": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 364
+        },
+        "inputDisabled": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 389
+        },
+        "dropdown": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 392
+        },
+        "dropdownHeld": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 406
+        },
+        "popover": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 412
+        },
+        "popoverCustomWidth": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 420
+        },
+        "groupHeading": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 423
+        },
+        "item": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 432
+        },
+        "itemHighlighted": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 449
+        },
+        "itemSelected": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 464
+        },
+        "itemContent": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 467
+        },
+        "defaultItem": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 473
+        },
+        "emptyState": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 477
+        },
+        "loadingStatus": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 488
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "BaseTypeahead#itemSizeStyles",
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "variable": "itemSizeStyles",
+      "styles": {
+        "itemSizeStyles.sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "itemSizeStyles.md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "itemSizeStyles.lg": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "itemSizeStyles.sm": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 503
+        },
+        "itemSizeStyles.md": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 507
+        },
+        "itemSizeStyles.lg": {
+          "file": "src/Typeahead/BaseTypeahead.tsx",
+          "line": 510
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Typeahead#styles",
+      "file": "src/Typeahead/Typeahead.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc(var(--spacing-1) - 1px)"
+          },
+          {
+            "prop": "cursor",
+            "value": "text"
+          }
+        ],
+        "endLane": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "auto"
+          }
+        ],
+        "contentLane": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "inputHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "tokenOverlay": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "calc(-1 * (var(--spacing-1) - 1px))"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "fit-content"
+          },
+          {
+            "prop": "margin-block",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "auto"
+          }
+        ]
+      },
+      "selectors": {
+        "wrapper": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 247
+        },
+        "endLane": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 274
+        },
+        "contentLane": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 296
+        },
+        "inputHidden": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 312
+        },
+        "tokenOverlay": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 331
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Typeahead#wrapperSizeStyles",
+      "file": "src/Typeahead/Typeahead.tsx",
+      "variable": "wrapperSizeStyles",
+      "styles": {
+        "wrapperSizeStyles.sm": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "wrapperSizeStyles.md": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "wrapperSizeStyles.lg": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrapperSizeStyles.sm": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 344
+        },
+        "wrapperSizeStyles.md": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 345
+        },
+        "wrapperSizeStyles.lg": {
+          "file": "src/Typeahead/Typeahead.tsx",
+          "line": 346
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TypeaheadItem#styles",
+      "file": "src/Typeahead/TypeaheadItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "content": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "label": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "description": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/Typeahead/TypeaheadItem.tsx",
+          "line": 73
+        },
+        "content": {
+          "file": "src/Typeahead/TypeaheadItem.tsx",
+          "line": 79
+        },
+        "label": {
+          "file": "src/Typeahead/TypeaheadItem.tsx",
+          "line": 85
+        },
+        "description": {
+          "file": "src/Typeahead/TypeaheadItem.tsx",
+          "line": 94
+        },
+        "disabled": {
+          "file": "src/Typeahead/TypeaheadItem.tsx",
+          "line": 102
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "input": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "60px",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "background-color": "transparent",
+        "outline": "none"
+      }
+    },
+    "inputDisabled": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "dropdown": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "overflow-y": "auto",
+        "padding": "var(--spacing-1)"
+      }
+    },
+    "dropdownHeld": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "height"
+      ],
+      "declarations": {
+        "max-height": {
+          "unresolved": true,
+          "expression": "{{height}}px"
+        }
+      }
+    },
+    "popover": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "min-width": [
+          "min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+          "anchor-size(width)"
+        ]
+      }
+    },
+    "popoverCustomWidth": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "groupHeading": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-2)",
+        "padding-block-start": "var(--spacing-2)",
+        "padding-block-end": "var(--spacing-1)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "user-select": "none"
+      }
+    },
+    "item": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "width": "100%",
+        "padding": "var(--spacing-2)",
+        "border-radius": "var(--radius-element)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none",
+        "background-color": "transparent",
+        "border-width": "0",
+        "border-style": "none",
+        "text-align": "start"
+      }
+    },
+    "itemHighlighted": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay-hover)",
+        "outline-color": "Highlight",
+        "outline-style": "solid",
+        "outline-width": "var(--border-width)"
+      }
+    },
+    "itemSelected": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-weight": "var(--font-weight-medium)"
+      }
+    },
+    "itemContent": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex": "1",
+        "min-width": "0",
+        "overflow": "hidden"
+      }
+    },
+    "defaultItem": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "0",
+        "width": "100%"
+      }
+    },
+    "emptyState": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-3)",
+        "text-align": "center",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "loadingStatus": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "padding": "var(--spacing-1)"
+      }
+    },
+    "itemSizeStyles.sm": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "itemSizeStyles.md": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1-5)"
+      }
+    },
+    "itemSizeStyles.lg": {
+      "file": "src/Typeahead/BaseTypeahead.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "wrapper": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "gap": "var(--spacing-1)",
+        "padding-block": "calc(var(--spacing-1) - 1px)",
+        "cursor": [
+          "text",
+          "default"
+        ]
+      }
+    },
+    "endLane": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "margin-inline-start": "auto"
+      }
+    },
+    "contentLane": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "align-self": "stretch",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "inputHidden": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "tokenOverlay": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block-start": "0",
+        "inset-inline-start": "calc(-1 * (var(--spacing-1) - 1px))",
+        "inset-inline-end": "0",
+        "width": "fit-content",
+        "margin-block": "0",
+        "margin-inline-start": "0",
+        "margin-inline-end": "auto"
+      }
+    },
+    "wrapperSizeStyles.sm": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)"
+      }
+    },
+    "wrapperSizeStyles.md": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-md)"
+      }
+    },
+    "wrapperSizeStyles.lg": {
+      "file": "src/Typeahead/Typeahead.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)"
+      }
+    },
+    "container": {
+      "file": "src/Typeahead/TypeaheadItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "min-height": "0"
+      }
+    },
+    "content": {
+      "file": "src/Typeahead/TypeaheadItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "label": {
+      "file": "src/Typeahead/TypeaheadItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "color": "var(--color-text-primary)",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap"
+      }
+    },
+    "description": {
+      "file": "src/Typeahead/TypeaheadItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap"
+      }
+    },
+    "disabled": {
+      "file": "src/Typeahead/TypeaheadItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5"
+      }
+    }
+  },
+  "keyAliases": {
+    "itemSizeStyles.sm": {
+      "scope": "BaseTypeahead#itemSizeStyles",
+      "key": "sm"
+    },
+    "itemSizeStyles.md": {
+      "scope": "BaseTypeahead#itemSizeStyles",
+      "key": "md"
+    },
+    "itemSizeStyles.lg": {
+      "scope": "BaseTypeahead#itemSizeStyles",
+      "key": "lg"
+    },
+    "wrapperSizeStyles.sm": {
+      "scope": "Typeahead#wrapperSizeStyles",
+      "key": "sm"
+    },
+    "wrapperSizeStyles.md": {
+      "scope": "Typeahead#wrapperSizeStyles",
+      "key": "md"
+    },
+    "wrapperSizeStyles.lg": {
+      "scope": "Typeahead#wrapperSizeStyles",
+      "key": "lg"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 5,
+    "styleKeys": 30,
+    "expectedStyleKeys": 30,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 2,
+    "declarations": 118,
+    "staticDeclarations": 116,
+    "dynamicDeclarations": 2,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 27,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,2196 @@
+{
+  "generatedBy": "scripts/vendor-theme.mjs",
+  "generatedByComment": "由 scripts/vendor-theme.mjs 生成，请勿手工编辑；重建：node scripts/vendor-theme.mjs",
+  "officialVersion": "0.7.17",
+  "core": {
+    "package": "@astryxdesign/core",
+    "version": "0.7.17",
+    "license": "MIT",
+    "resetCss": {
+      "path": "packages/core/src/styles/reset.css",
+      "sha256": "67b522022e4d8cb144f8541b65f900db22712ff63fedf9b127861bcf1bbae232",
+      "bytes": 11928
+    },
+    "note": "官方 @astryxdesign/core@0.7.17 不提供 fonts.css；字体由各主题包的 fonts.css 提供。"
+  },
+  "themes": [
+    {
+      "slug": "neutral",
+      "displayName": "Neutral",
+      "description": "Restrained warm grays. Minimal and quiet, so the content stays the focus.",
+      "package": "@astryxdesign/theme-neutral",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "light",
+        "dark"
+      ],
+      "path": "packages/theme-neutral",
+      "themeCss": {
+        "path": "packages/theme-neutral/src/theme.css",
+        "sha256": "7b87f44cf2e3000e1aa5e94cff5ccfcee9c665e886657082508854c373dc1bf5",
+        "bytes": 30284,
+        "variableDefinitions": 284,
+        "uniqueVariables": 199,
+        "layerBlocks": 4
+      },
+      "fontsCss": {
+        "path": "packages/theme-neutral/src/fonts.css",
+        "sha256": "7ead9bed303764dcc3e27509bcd7c0740d226d6c8a34277e213ecdd58a1838c9",
+        "bytes": 3751
+      },
+      "fonts": {
+        "count": 9,
+        "bytes": 74990
+      }
+    },
+    {
+      "slug": "butter",
+      "displayName": "Butter",
+      "description": "Warm, creamy yellows with a friendly blue accent. Playful enough for consumer surfaces, soft enough to stay readable.",
+      "package": "@astryxdesign/theme-butter",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "light",
+        "dark"
+      ],
+      "path": "packages/theme-butter",
+      "themeCss": {
+        "path": "packages/theme-butter/src/theme.css",
+        "sha256": "ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df",
+        "bytes": 73388,
+        "variableDefinitions": 523,
+        "uniqueVariables": 205,
+        "layerBlocks": 4
+      },
+      "fontsCss": {
+        "path": "packages/theme-butter/src/fonts.css",
+        "sha256": "b83164d4ff484bc25e5096d456fcd97d900f9c880070732992d7e109f96b488e",
+        "bytes": 12745
+      },
+      "fonts": {
+        "count": 37,
+        "bytes": 305145
+      }
+    },
+    {
+      "slug": "chocolate",
+      "displayName": "Chocolate",
+      "description": "Warm chocolate theme for Astryx - rich brown palette with Fraunces headings, Albert Sans body, and Lucide icons",
+      "package": "@astryxdesign/theme-chocolate",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "light",
+        "dark"
+      ],
+      "path": "packages/theme-chocolate",
+      "themeCss": {
+        "path": "packages/theme-chocolate/src/theme.css",
+        "sha256": "30d22b67f8fd626f8da09c17bb138289eb234ddd1146c8e8f62d4decbdfb07cb",
+        "bytes": 27546,
+        "variableDefinitions": 280,
+        "uniqueVariables": 199,
+        "layerBlocks": 4
+      },
+      "fontsCss": {
+        "path": "packages/theme-chocolate/src/fonts.css",
+        "sha256": "1d1ce45766b9067aeaf392a2f96ac805be4169161175f073eb44ea2180fd6b42",
+        "bytes": 13218
+      },
+      "fonts": {
+        "count": 38,
+        "bytes": 407055
+      }
+    },
+    {
+      "slug": "gothic",
+      "displayName": "Gothic",
+      "description": "Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered.",
+      "package": "@astryxdesign/theme-gothic",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "dark"
+      ],
+      "path": "packages/theme-gothic",
+      "themeCss": {
+        "path": "packages/theme-gothic/src/theme.css",
+        "sha256": "2bc5e88e1e5ba7cd1788c75fe7dbfbe63fe6ec053f83fe1ccce893d4fdb64200",
+        "bytes": 30320,
+        "variableDefinitions": 386,
+        "uniqueVariables": 200,
+        "layerBlocks": 3
+      },
+      "fontsCss": {
+        "path": "packages/theme-gothic/src/fonts.css",
+        "sha256": "20e31dad5f522ac3b1e49e18c02e59b9438f84646b7aed46c7df8233b5a9ee2b",
+        "bytes": 16676
+      },
+      "fonts": {
+        "count": 43,
+        "bytes": 395820
+      }
+    },
+    {
+      "slug": "matcha",
+      "displayName": "Matcha",
+      "description": "Earthy greens with a calm, organic feel. Naturalistic and grounded, great for wellness or content-first apps.",
+      "package": "@astryxdesign/theme-matcha",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "light",
+        "dark"
+      ],
+      "path": "packages/theme-matcha",
+      "themeCss": {
+        "path": "packages/theme-matcha/src/theme.css",
+        "sha256": "d903d20244c2eb08c1f3ba3623bdaa2220ef83e3086dca9a18fc4191233bd66e",
+        "bytes": 23528,
+        "variableDefinitions": 238,
+        "uniqueVariables": 214,
+        "layerBlocks": 3
+      },
+      "fontsCss": {
+        "path": "packages/theme-matcha/src/fonts.css",
+        "sha256": "df65cd00b4c768ee95bc02d75a3b4680ae6b5c318ea0af770ea4f633f4987409",
+        "bytes": 12384
+      },
+      "fonts": {
+        "count": 36,
+        "bytes": 319196
+      }
+    },
+    {
+      "slug": "stone",
+      "displayName": "Stone",
+      "description": "Warm stone and slate, earthy and understated, with just enough character to feel handcrafted.",
+      "package": "@astryxdesign/theme-stone",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "light",
+        "dark"
+      ],
+      "path": "packages/theme-stone",
+      "themeCss": {
+        "path": "packages/theme-stone/src/theme.css",
+        "sha256": "3cc115a6e94407cfc3a05d0de4dc3fdee6259591e0a01c19815f472c7ef39e47",
+        "bytes": 36161,
+        "variableDefinitions": 342,
+        "uniqueVariables": 199,
+        "layerBlocks": 4
+      },
+      "fontsCss": {
+        "path": "packages/theme-stone/src/fonts.css",
+        "sha256": "1aa5ae84b36b9f5c2d28469aba027084e8288385ea6c04f527137bcc4ae5c879",
+        "bytes": 18871
+      },
+      "fonts": {
+        "count": 55,
+        "bytes": 590067
+      }
+    },
+    {
+      "slug": "y2k",
+      "displayName": "Y2K",
+      "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
+      "package": "@astryxdesign/theme-y2k",
+      "version": "0.7.17",
+      "license": "MIT",
+      "colorModes": [
+        "light",
+        "dark"
+      ],
+      "path": "packages/theme-y2k",
+      "themeCss": {
+        "path": "packages/theme-y2k/src/theme.css",
+        "sha256": "3b3f89f622cf7eb0d7f5844e9ac1f2c04e57db6bc3c02208a9d0124fc2932b37",
+        "bytes": 63180,
+        "variableDefinitions": 410,
+        "uniqueVariables": 212,
+        "layerBlocks": 3
+      },
+      "fontsCss": {
+        "path": "packages/theme-y2k/src/fonts.css",
+        "sha256": "a7ecf1bbb569e7d11fe479c0e50295a16894d354c3575de6f89b5342f1f3b4de",
+        "bytes": 16827
+      },
+      "fonts": {
+        "count": 48,
+        "bytes": 567571
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "packages/core/src/styles/reset.css",
+      "source": "@astryxdesign/core/src/reset.css",
+      "kind": "reset",
+      "sha256": "67b522022e4d8cb144f8541b65f900db22712ff63fedf9b127861bcf1bbae232",
+      "bytes": 11928
+    },
+    {
+      "path": "packages/theme-neutral/src/theme.css",
+      "source": "@astryxdesign/theme-neutral/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "7b87f44cf2e3000e1aa5e94cff5ccfcee9c665e886657082508854c373dc1bf5",
+      "bytes": 30284
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts.css",
+      "source": "@astryxdesign/theme-neutral/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "7ead9bed303764dcc3e27509bcd7c0740d226d6c8a34277e213ecdd58a1838c9",
+      "bytes": 3751
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab",
+      "bytes": 11384
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "953a6a4294b1205a1b4d4b9e5529478e8c9e1c5a67a9aa24a551414cd85b6f51",
+      "bytes": 11432
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b",
+      "bytes": 11544
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e",
+      "bytes": 11376
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "3f58126100ed4da09c54adcfb8fa9f642be69101d1e18dc4c0a5489ee9b904c5",
+      "bytes": 6188
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "65f0ca6dc939a76e0d63fd7b1fae1039d0a8963d2ce68a00ec20122a452e3b08",
+      "bytes": 6156
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "066f04a662a3b3f740f2e711548003e12c2475375e58a59477aa440c8fd03a17",
+      "bytes": 6240
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "b3252ef48dfbfc51b2e7eecb4de8414dec694c4c83a16ef7afd319796235ef72",
+      "bytes": 6172
+    },
+    {
+      "path": "packages/theme-neutral/src/fonts/figtree.LICENSE.txt",
+      "source": "@astryxdesign/theme-neutral/fonts/figtree.LICENSE.txt",
+      "kind": "font",
+      "sha256": "ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d",
+      "bytes": 4498
+    },
+    {
+      "path": "packages/theme-butter/src/theme.css",
+      "source": "@astryxdesign/theme-butter/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df",
+      "bytes": 73388
+    },
+    {
+      "path": "packages/theme-butter/src/fonts.css",
+      "source": "@astryxdesign/theme-butter/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "b83164d4ff484bc25e5096d456fcd97d900f9c880070732992d7e109f96b488e",
+      "bytes": 12745
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "522f5827308102a9c0ea7860b5a11306043610ecf03d150ba32056a06e8c56e2",
+      "bytes": 5328
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "26c9ed511def1f0fd3d1b5fe6d5c0c594d9ef8dd2435d2ff240ea265a416b6e4",
+      "bytes": 5356
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "b450f960a0d29846370fc050b6183727d2075a2bcb1c5595c99374bf083b5a83",
+      "bytes": 5384
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "6251ef44d6390a4f0622432eb852864af90dd1b8310d153c3c6d235e0c412570",
+      "bytes": 5336
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "5f4292eb92ca542e9f60048ca72832d0183b1a06e5d7bcfeed16f9be9ebb4018",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d6c74dfddab488c40652ff116952624a88f8fa1de196732fd58b8e042a8967d2",
+      "bytes": 1172
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1cdd5a996070b3e5decbb63fd1abb41b97d4288ad8a5100f3945b5f15755ada5",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "cdd84c976f72d46f7848f0eed7f949f798fb5dd0c9ea15e8d5a4606e6cfb43ab",
+      "bytes": 1152
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "kind": "font",
+      "sha256": "365b7a8eaff022b13ed0561fde3890a04a30507d773ecd5adb3aca8e766a285c",
+      "bytes": 4228
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "kind": "font",
+      "sha256": "5b6dee4610cdaab7c4218c1692aa9a536414010eef4e5b3cfb25f45007811bcc",
+      "bytes": 4284
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "kind": "font",
+      "sha256": "de02415369898d9aa2d9f30379b6c201fc1c0a7017589d973747d993a68f709b",
+      "bytes": 4308
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccc154baa0425b7761e171d4270aa6e100d0c5c88c1fef65c4d2345a4ab62a80",
+      "bytes": 4300
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "bytes": 21908
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+      "bytes": 7336
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+      "bytes": 7528
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20",
+      "bytes": 7512
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d",
+      "bytes": 7472
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8",
+      "bytes": 3924
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "bb7b98e92899b511e8f3e99c924142f4421896b2cbc9406c3727c25427662cc9",
+      "bytes": 4040
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3591494d22e7993ea776a7f3a6442f9fefe4cc84f88c025245dcbe1f0ef743d3",
+      "bytes": 3996
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b",
+      "bytes": 3992
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/jetbrains-mono.LICENSE.txt",
+      "source": "@astryxdesign/theme-butter/fonts/jetbrains-mono.LICENSE.txt",
+      "kind": "font",
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "bytes": 4524
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "71f028fd2349990b3f8aa643abe767e82e0f596be407ae66f0004ff164121bdb",
+      "bytes": 14032
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "fc9bff941def6d924a71632bd8a93190528872eae6414844f3c367ff948d92fd",
+      "bytes": 13528
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "8cfe15c2c6de6ef8efff3eedbd52a383ac9ef23d6c23f6cd9f9b838f5f37dc36",
+      "bytes": 14140
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "5d5e3734089a74707292ce8a3e186def34cd63e33879f9ac3689a8d8da9d0706",
+      "bytes": 14060
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "e279fd5005b5936e4f4d20fd21e1fdd6a35d724ff576623d31e7c425c356b7ac",
+      "bytes": 6380
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "89894a600bea0ec4724988d191ea32a0353bb1c9c130cbdf346654d356b1ba84",
+      "bytes": 6244
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "a049363d2c3565ef5ea79725c71d23030c91f679cc7a0cf45e9726375bd58e7c",
+      "bytes": 6528
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/outfit-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "545d41d83230a139623b3ec2889b338bb3c5a19a8aefe9c23b203dbe72b2bbe4",
+      "bytes": 6484
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/outfit.LICENSE.txt",
+      "source": "@astryxdesign/theme-butter/fonts/outfit.LICENSE.txt",
+      "kind": "font",
+      "sha256": "0e5fcef5d93bfcae273c11c00f0bb453d3b5491860e1ac8b658767b7577c938f",
+      "bytes": 4387
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/sarina-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/sarina-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "a07b214a6adb30f87ff8a7d88a34c6491877e8fa5ce0bfae2ae69ba8d6551182",
+      "bytes": 20052
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/sarina-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-butter/fonts/sarina-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "15e0db48ae68d7e1b1f7a74cdb336dc589b06ff5ffb82040ae74e1a4ca93130d",
+      "bytes": 14640
+    },
+    {
+      "path": "packages/theme-butter/src/fonts/sarina.LICENSE.txt",
+      "source": "@astryxdesign/theme-butter/fonts/sarina.LICENSE.txt",
+      "kind": "font",
+      "sha256": "376888371648399be316b93e253b3533502e04a50989c9df804986a414e550a1",
+      "bytes": 4410
+    },
+    {
+      "path": "packages/theme-chocolate/src/theme.css",
+      "source": "@astryxdesign/theme-chocolate/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "30d22b67f8fd626f8da09c17bb138289eb234ddd1146c8e8f62d4decbdfb07cb",
+      "bytes": 27546
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts.css",
+      "source": "@astryxdesign/theme-chocolate/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "1d1ce45766b9067aeaf392a2f96ac805be4169161175f073eb44ea2180fd6b42",
+      "bytes": 13218
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "59e53b4a6c96f13f12fa4db8fd163c4f7c5d304d8dc3f9eac6db7b67f429867f",
+      "bytes": 10048
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "88893bcdbef7b29342b539ac9a09f5de8cb15a442c2b8a2baaf97a70fb84fab8",
+      "bytes": 10348
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "2c9edbc223d62688e269538db54ba443041b16bebb0d8741b2eea25e9d35a4c4",
+      "bytes": 10352
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "504be3ae4e3c1ae0c607c0fcf7a7e02a5f9484418d0300488cf480dd208e2d83",
+      "bytes": 10292
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "f1e24d19cf1d4be935f195e8b52612acabf287fa9b8c8327aa83541365e1d42d",
+      "bytes": 7352
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "eb98afe51c5729e4e7b181ee83ccb2dd376595880c885d27e440d4d778b7e99f",
+      "bytes": 7652
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3283075e27976933ccb96610f9174616046387ae7ec8fd8e95007f6f49c6584b",
+      "bytes": 7660
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "780adfd991d2c7a38c1088aa441547af87f8fd53a4a8ebf40629e0275795a9b0",
+      "bytes": 7692
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/albert-sans.LICENSE.txt",
+      "source": "@astryxdesign/theme-chocolate/fonts/albert-sans.LICENSE.txt",
+      "kind": "font",
+      "sha256": "0f39abdc3bf858f48853e1e63f1124c9660c8cd8b77d2c9a641b30bcd53f8c64",
+      "bytes": 4503
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/fraunces-latin-ext-opsz-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/fraunces-latin-ext-opsz-normal.woff2",
+      "kind": "font",
+      "sha256": "a2930b27d13a228bd9ab6a49269b5f800237892ad560cb9dd7fab01b1620f88e",
+      "bytes": 59388
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/fraunces-latin-opsz-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/fraunces-latin-opsz-normal.woff2",
+      "kind": "font",
+      "sha256": "7234ed860a9cc83045413c4faee63c960a8f2d1917adcf728119307d56e0d783",
+      "bytes": 67304
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/fraunces-vietnamese-opsz-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/fraunces-vietnamese-opsz-normal.woff2",
+      "kind": "font",
+      "sha256": "f18853f63a870ebef013e30e789d8d544f102e4acd94988e57c223d9c796ddf4",
+      "bytes": 19700
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/fraunces.LICENSE.txt",
+      "source": "@astryxdesign/theme-chocolate/fonts/fraunces.LICENSE.txt",
+      "kind": "font",
+      "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e",
+      "bytes": 4504
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "522f5827308102a9c0ea7860b5a11306043610ecf03d150ba32056a06e8c56e2",
+      "bytes": 5328
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "26c9ed511def1f0fd3d1b5fe6d5c0c594d9ef8dd2435d2ff240ea265a416b6e4",
+      "bytes": 5356
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "b450f960a0d29846370fc050b6183727d2075a2bcb1c5595c99374bf083b5a83",
+      "bytes": 5384
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "6251ef44d6390a4f0622432eb852864af90dd1b8310d153c3c6d235e0c412570",
+      "bytes": 5336
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "5f4292eb92ca542e9f60048ca72832d0183b1a06e5d7bcfeed16f9be9ebb4018",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d6c74dfddab488c40652ff116952624a88f8fa1de196732fd58b8e042a8967d2",
+      "bytes": 1172
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1cdd5a996070b3e5decbb63fd1abb41b97d4288ad8a5100f3945b5f15755ada5",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "cdd84c976f72d46f7848f0eed7f949f798fb5dd0c9ea15e8d5a4606e6cfb43ab",
+      "bytes": 1152
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "kind": "font",
+      "sha256": "365b7a8eaff022b13ed0561fde3890a04a30507d773ecd5adb3aca8e766a285c",
+      "bytes": 4228
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "kind": "font",
+      "sha256": "5b6dee4610cdaab7c4218c1692aa9a536414010eef4e5b3cfb25f45007811bcc",
+      "bytes": 4284
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "kind": "font",
+      "sha256": "de02415369898d9aa2d9f30379b6c201fc1c0a7017589d973747d993a68f709b",
+      "bytes": 4308
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccc154baa0425b7761e171d4270aa6e100d0c5c88c1fef65c4d2345a4ab62a80",
+      "bytes": 4300
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "bytes": 21908
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+      "bytes": 7336
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+      "bytes": 7528
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20",
+      "bytes": 7512
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d",
+      "bytes": 7472
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8",
+      "bytes": 3924
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "bb7b98e92899b511e8f3e99c924142f4421896b2cbc9406c3727c25427662cc9",
+      "bytes": 4040
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3591494d22e7993ea776a7f3a6442f9fefe4cc84f88c025245dcbe1f0ef743d3",
+      "bytes": 3996
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b",
+      "bytes": 3992
+    },
+    {
+      "path": "packages/theme-chocolate/src/fonts/jetbrains-mono.LICENSE.txt",
+      "source": "@astryxdesign/theme-chocolate/fonts/jetbrains-mono.LICENSE.txt",
+      "kind": "font",
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "bytes": 4524
+    },
+    {
+      "path": "packages/theme-gothic/src/theme.css",
+      "source": "@astryxdesign/theme-gothic/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "2bc5e88e1e5ba7cd1788c75fe7dbfbe63fe6ec053f83fe1ccce893d4fdb64200",
+      "bytes": 30320
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts.css",
+      "source": "@astryxdesign/theme-gothic/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "20e31dad5f522ac3b1e49e18c02e59b9438f84646b7aed46c7df8233b5a9ee2b",
+      "bytes": 16676
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-arabic-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-arabic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "0f4a776383ad42a17850388d565dcf0fbaf54c827a164287675c119fe2f2a4b5",
+      "bytes": 15456
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-arabic-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-arabic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d4174be42d34c38791423b8ff2829cf5b9b5d89516bc4c956421e2106f0234e8",
+      "bytes": 16108
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-arabic-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-arabic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3761e8918f373f4a746a176062ae512709eda7d2da079df33f7e6b3bda22fc89",
+      "bytes": 16100
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-arabic-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-arabic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "18bb0e10f39e449d7700087a94fb35afb6441d4a2d99f95d31da5480ed001eba",
+      "bytes": 16036
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "0de5b02cbc0f302538e1f7cebd1bd8bc897c203b2177a06e8d30d09a9cd9671d",
+      "bytes": 11476
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "c56338b15adf279c2408e762173c70e8b85f1e59f860c6262ba256aed856f5ea",
+      "bytes": 11824
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "7ee668dcdfb50cec39a810e3e2071681c97ffa4278f534e82e94db7b4a88c874",
+      "bytes": 11888
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "0a06c84e25ef8d9105698e96318214f711d78780a390561ab45cc9facdffbb4c",
+      "bytes": 11824
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "48d30757a3a55525b5b44bd60e470cf39b5e057a539d3c3e1fa4929a138893ba",
+      "bytes": 6592
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "fa57f5a8b1ee19720245163cfadb417d3cb6067550f802652a3fe4b1b638554b",
+      "bytes": 6736
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "0acc0c07088981cda3a61a71b324cd69522b0f4dde9f1384e0475246e74ec4d8",
+      "bytes": 6792
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "2a17bc0f620104f54da4a426292b94e68d8ad852de53805009405ef5a1bb30c9",
+      "bytes": 6796
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/fustat.LICENSE.txt",
+      "source": "@astryxdesign/theme-gothic/fonts/fustat.LICENSE.txt",
+      "kind": "font",
+      "sha256": "e88ff9496273a28b2bb998e6209b77efade99d908d9964e5675478ecfb7ccda7",
+      "bytes": 4390
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "522f5827308102a9c0ea7860b5a11306043610ecf03d150ba32056a06e8c56e2",
+      "bytes": 5328
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "26c9ed511def1f0fd3d1b5fe6d5c0c594d9ef8dd2435d2ff240ea265a416b6e4",
+      "bytes": 5356
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "b450f960a0d29846370fc050b6183727d2075a2bcb1c5595c99374bf083b5a83",
+      "bytes": 5384
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "6251ef44d6390a4f0622432eb852864af90dd1b8310d153c3c6d235e0c412570",
+      "bytes": 5336
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "5f4292eb92ca542e9f60048ca72832d0183b1a06e5d7bcfeed16f9be9ebb4018",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d6c74dfddab488c40652ff116952624a88f8fa1de196732fd58b8e042a8967d2",
+      "bytes": 1172
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1cdd5a996070b3e5decbb63fd1abb41b97d4288ad8a5100f3945b5f15755ada5",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "cdd84c976f72d46f7848f0eed7f949f798fb5dd0c9ea15e8d5a4606e6cfb43ab",
+      "bytes": 1152
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "kind": "font",
+      "sha256": "365b7a8eaff022b13ed0561fde3890a04a30507d773ecd5adb3aca8e766a285c",
+      "bytes": 4228
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "kind": "font",
+      "sha256": "5b6dee4610cdaab7c4218c1692aa9a536414010eef4e5b3cfb25f45007811bcc",
+      "bytes": 4284
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "kind": "font",
+      "sha256": "de02415369898d9aa2d9f30379b6c201fc1c0a7017589d973747d993a68f709b",
+      "bytes": 4308
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccc154baa0425b7761e171d4270aa6e100d0c5c88c1fef65c4d2345a4ab62a80",
+      "bytes": 4300
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "bytes": 21908
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+      "bytes": 7336
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+      "bytes": 7528
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20",
+      "bytes": 7512
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d",
+      "bytes": 7472
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8",
+      "bytes": 3924
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "bb7b98e92899b511e8f3e99c924142f4421896b2cbc9406c3727c25427662cc9",
+      "bytes": 4040
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3591494d22e7993ea776a7f3a6442f9fefe4cc84f88c025245dcbe1f0ef743d3",
+      "bytes": 3996
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b",
+      "bytes": 3992
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/jetbrains-mono.LICENSE.txt",
+      "source": "@astryxdesign/theme-gothic/fonts/jetbrains-mono.LICENSE.txt",
+      "kind": "font",
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "bytes": 4524
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/manufacturing-consent-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/manufacturing-consent-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "4dad22691c490f6983ae1c4ee733fbe26c6b9493922efcf6deec694024490199",
+      "bytes": 23296
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/manufacturing-consent-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/manufacturing-consent-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "559a0450d2541655d0c3362f433125357f24bf08fb62777254f4d94e9e96030f",
+      "bytes": 14776
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/manufacturing-consent.LICENSE.txt",
+      "source": "@astryxdesign/theme-gothic/fonts/manufacturing-consent.LICENSE.txt",
+      "kind": "font",
+      "sha256": "2e5b0b68b34594b89aecfe3254aa361b5ea47ab04aabd53f080a41590e4cba9c",
+      "bytes": 4419
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/unifrakturmaguntia-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-gothic/fonts/unifrakturmaguntia-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "a467466874b50cd9ffbe10e5caccd9b261f2bc2252bcfa7d160c744ed9da6f15",
+      "bytes": 26512
+    },
+    {
+      "path": "packages/theme-gothic/src/fonts/unifrakturmaguntia.LICENSE.txt",
+      "source": "@astryxdesign/theme-gothic/fonts/unifrakturmaguntia.LICENSE.txt",
+      "kind": "font",
+      "sha256": "e8605adc7f5c2ff7feada3b0920156ced20a96f7e65e6f65bcc077f2af106ea5",
+      "bytes": 4539
+    },
+    {
+      "path": "packages/theme-matcha/src/theme.css",
+      "source": "@astryxdesign/theme-matcha/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "d903d20244c2eb08c1f3ba3623bdaa2220ef83e3086dca9a18fc4191233bd66e",
+      "bytes": 23528
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts.css",
+      "source": "@astryxdesign/theme-matcha/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "df65cd00b4c768ee95bc02d75a3b4680ae6b5c318ea0af770ea4f633f4987409",
+      "bytes": 12384
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006",
+      "bytes": 14200
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "19bf1984956517c35c2bd35b6cdedac12a21d6fcd3596c614ecdfb88b648909d",
+      "bytes": 14304
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "6bb2b2645ba5eeaecf56322c543fa3a75b87b927977b9c03b1dabc4205089120",
+      "bytes": 14144
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "35c5efa0e5daa52ee5c6500f5be354bf751fb65c4e49e1d6806c6eb5883e8fe9",
+      "bytes": 14348
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "962730c6ff7595f9499b0d963a3bccb2139d793f0fb31fbd87aed1881c020e0a",
+      "bytes": 7364
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "e0a1d21584ba00798a3dbe90ef5f8a162741d454f52ab66630f9dc41da372b3d",
+      "bytes": 7432
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "6406eb05e2eb50779cb95ee8745c98ad23cce7e67d752822782453da7f6b4491",
+      "bytes": 7420
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "f6640907b94df0d227f26e2fcb6db2497d6c44c4b68f731ea1e06f5b45e2e91b",
+      "bytes": 7452
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/dm-sans.LICENSE.txt",
+      "source": "@astryxdesign/theme-matcha/fonts/dm-sans.LICENSE.txt",
+      "kind": "font",
+      "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+      "bytes": 4502
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "522f5827308102a9c0ea7860b5a11306043610ecf03d150ba32056a06e8c56e2",
+      "bytes": 5328
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "26c9ed511def1f0fd3d1b5fe6d5c0c594d9ef8dd2435d2ff240ea265a416b6e4",
+      "bytes": 5356
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "b450f960a0d29846370fc050b6183727d2075a2bcb1c5595c99374bf083b5a83",
+      "bytes": 5384
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "6251ef44d6390a4f0622432eb852864af90dd1b8310d153c3c6d235e0c412570",
+      "bytes": 5336
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "5f4292eb92ca542e9f60048ca72832d0183b1a06e5d7bcfeed16f9be9ebb4018",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d6c74dfddab488c40652ff116952624a88f8fa1de196732fd58b8e042a8967d2",
+      "bytes": 1172
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1cdd5a996070b3e5decbb63fd1abb41b97d4288ad8a5100f3945b5f15755ada5",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "cdd84c976f72d46f7848f0eed7f949f798fb5dd0c9ea15e8d5a4606e6cfb43ab",
+      "bytes": 1152
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "kind": "font",
+      "sha256": "365b7a8eaff022b13ed0561fde3890a04a30507d773ecd5adb3aca8e766a285c",
+      "bytes": 4228
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "kind": "font",
+      "sha256": "5b6dee4610cdaab7c4218c1692aa9a536414010eef4e5b3cfb25f45007811bcc",
+      "bytes": 4284
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "kind": "font",
+      "sha256": "de02415369898d9aa2d9f30379b6c201fc1c0a7017589d973747d993a68f709b",
+      "bytes": 4308
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccc154baa0425b7761e171d4270aa6e100d0c5c88c1fef65c4d2345a4ab62a80",
+      "bytes": 4300
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "bytes": 21908
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+      "bytes": 7336
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+      "bytes": 7528
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20",
+      "bytes": 7512
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d",
+      "bytes": 7472
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8",
+      "bytes": 3924
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "bb7b98e92899b511e8f3e99c924142f4421896b2cbc9406c3727c25427662cc9",
+      "bytes": 4040
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3591494d22e7993ea776a7f3a6442f9fefe4cc84f88c025245dcbe1f0ef743d3",
+      "bytes": 3996
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b",
+      "bytes": 3992
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/jetbrains-mono.LICENSE.txt",
+      "source": "@astryxdesign/theme-matcha/fonts/jetbrains-mono.LICENSE.txt",
+      "kind": "font",
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "bytes": 4524
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/playwrite-us-trad-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-matcha/fonts/playwrite-us-trad-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "f7b3e5abfd828f1bdec4bb6bcf4e1420ea8c407ffcd2363d9f8984210359a949",
+      "bytes": 43456
+    },
+    {
+      "path": "packages/theme-matcha/src/fonts/playwrite-us-trad.LICENSE.txt",
+      "source": "@astryxdesign/theme-matcha/fonts/playwrite-us-trad.LICENSE.txt",
+      "kind": "font",
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+      "bytes": 4314
+    },
+    {
+      "path": "packages/theme-stone/src/theme.css",
+      "source": "@astryxdesign/theme-stone/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "3cc115a6e94407cfc3a05d0de4dc3fdee6259591e0a01c19815f472c7ef39e47",
+      "bytes": 36161
+    },
+    {
+      "path": "packages/theme-stone/src/fonts.css",
+      "source": "@astryxdesign/theme-stone/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "1aa5ae84b36b9f5c2d28469aba027084e8288385ea6c04f527137bcc4ae5c879",
+      "bytes": 18871
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "8f98dd642986f1fa39c45b89665a57372897c235b36028e0e4a136e43dc5f8ab",
+      "bytes": 11384
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "953a6a4294b1205a1b4d4b9e5529478e8c9e1c5a67a9aa24a551414cd85b6f51",
+      "bytes": 11432
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b",
+      "bytes": 11544
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "7ec4f08d09f91d349917dd6592f6aaae66d8fe1bbd58fa24707961e79236616e",
+      "bytes": 11376
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "3f58126100ed4da09c54adcfb8fa9f642be69101d1e18dc4c0a5489ee9b904c5",
+      "bytes": 6188
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "65f0ca6dc939a76e0d63fd7b1fae1039d0a8963d2ce68a00ec20122a452e3b08",
+      "bytes": 6156
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "066f04a662a3b3f740f2e711548003e12c2475375e58a59477aa440c8fd03a17",
+      "bytes": 6240
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/figtree-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "b3252ef48dfbfc51b2e7eecb4de8414dec694c4c83a16ef7afd319796235ef72",
+      "bytes": 6172
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/figtree.LICENSE.txt",
+      "source": "@astryxdesign/theme-stone/fonts/figtree.LICENSE.txt",
+      "kind": "font",
+      "sha256": "ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d",
+      "bytes": 4498
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "522f5827308102a9c0ea7860b5a11306043610ecf03d150ba32056a06e8c56e2",
+      "bytes": 5328
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "26c9ed511def1f0fd3d1b5fe6d5c0c594d9ef8dd2435d2ff240ea265a416b6e4",
+      "bytes": 5356
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "b450f960a0d29846370fc050b6183727d2075a2bcb1c5595c99374bf083b5a83",
+      "bytes": 5384
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "6251ef44d6390a4f0622432eb852864af90dd1b8310d153c3c6d235e0c412570",
+      "bytes": 5336
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "5f4292eb92ca542e9f60048ca72832d0183b1a06e5d7bcfeed16f9be9ebb4018",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d6c74dfddab488c40652ff116952624a88f8fa1de196732fd58b8e042a8967d2",
+      "bytes": 1172
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1cdd5a996070b3e5decbb63fd1abb41b97d4288ad8a5100f3945b5f15755ada5",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "cdd84c976f72d46f7848f0eed7f949f798fb5dd0c9ea15e8d5a4606e6cfb43ab",
+      "bytes": 1152
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "kind": "font",
+      "sha256": "365b7a8eaff022b13ed0561fde3890a04a30507d773ecd5adb3aca8e766a285c",
+      "bytes": 4228
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "kind": "font",
+      "sha256": "5b6dee4610cdaab7c4218c1692aa9a536414010eef4e5b3cfb25f45007811bcc",
+      "bytes": 4284
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "kind": "font",
+      "sha256": "de02415369898d9aa2d9f30379b6c201fc1c0a7017589d973747d993a68f709b",
+      "bytes": 4308
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccc154baa0425b7761e171d4270aa6e100d0c5c88c1fef65c4d2345a4ab62a80",
+      "bytes": 4300
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "bytes": 21908
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+      "bytes": 7336
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+      "bytes": 7528
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20",
+      "bytes": 7512
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d",
+      "bytes": 7472
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8",
+      "bytes": 3924
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "bb7b98e92899b511e8f3e99c924142f4421896b2cbc9406c3727c25427662cc9",
+      "bytes": 4040
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3591494d22e7993ea776a7f3a6442f9fefe4cc84f88c025245dcbe1f0ef743d3",
+      "bytes": 3996
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b",
+      "bytes": 3992
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/jetbrains-mono.LICENSE.txt",
+      "source": "@astryxdesign/theme-stone/fonts/jetbrains-mono.LICENSE.txt",
+      "kind": "font",
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "bytes": 4524
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "b2e276e2401a1539faea5639b69df0bfed888c2b26178d990c7af37a420a678b",
+      "bytes": 10980
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "7d2f0315ec3282dd809e7d3cefccaf501113a2076a18fa0293cf70b931a463ad",
+      "bytes": 11128
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "12fe2b174f70b732553c46dae097be6a70b3f4a3d3cf305dbbbf236ac3b182b7",
+      "bytes": 11120
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c6880741986ff5648d6b6c08ebbacfe7ba77861a002bff2643b8af4221f40d34",
+      "bytes": 11160
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "d2b0f62ec1a296267618c01aae126ee87540b548f647776cd12dd9ef2a533265",
+      "bytes": 11940
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "630211df38da5158405937d8f947e8f22b4c676185a673631667da59115c4692",
+      "bytes": 11956
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "5cdc3c54c076ef8ce55a8e21e306c9a57720c48b5f77853e28a6abd62aa23c15",
+      "bytes": 12060
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "b930b83240c1c3e2aa3c81e24b828c8e68bba79f7d23483f6346cdb5fce5173f",
+      "bytes": 12060
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "e66bcd2761ab6924b25ce70dafe10e57a39193c4fea1516730bd9cb5240af6c8",
+      "bytes": 18780
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "2b53300fb9471520df2f4905847fb7a209879b2029ae893c05c6ee346b1320cd",
+      "bytes": 18748
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "d857325c360f7128b347ca924c1974967aaa886ba47dad22e4042d6c38b26a83",
+      "bytes": 18688
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "f9d9e65b15372cebcafc3acd1e664a564c5c4b23278de4d5760de9a13c530371",
+      "bytes": 18824
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "30f166cea0894715f7b1342798306dd4206bc1d0331440d543f6e7f7fff04539",
+      "bytes": 32272
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "e28f60d292d6574d2cb5c0b63fd3e893ae6d9a17d698afc9d037643dcfde4228",
+      "bytes": 32292
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1d8a4af6a50cc4f7561e8484d5bff39acda90016b8e8cbb5cee69c253bb02750",
+      "bytes": 33192
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "a59fcc944a712e213a2f3bd994367129217c75f24a9155a5a3c1a0f5fd2cc9a7",
+      "bytes": 33532
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "575aa330708efd0385558f2649d4deedcfdab42059eeffbd5e53dcacddf614b0",
+      "bytes": 7896
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "47a7333ad07599329dabfdfe109196e3b3ccd778fb223ec7b9e9facff4855da7",
+      "bytes": 7872
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "c4875c3754e594f283a2dbec1086da519d784f559cb7062b6d4d9721b667acd8",
+      "bytes": 7904
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "da6ed50e8a351c07e86d912207c8dd7a336c644ff6dbf2a40555a08f2406519e",
+      "bytes": 7904
+    },
+    {
+      "path": "packages/theme-stone/src/fonts/montserrat.LICENSE.txt",
+      "source": "@astryxdesign/theme-stone/fonts/montserrat.LICENSE.txt",
+      "kind": "font",
+      "sha256": "f429f739351287574c0c3175a9222bb3e49c7cad3f568a04f2c08d74c107724e",
+      "bytes": 4509
+    },
+    {
+      "path": "packages/theme-y2k/src/theme.css",
+      "source": "@astryxdesign/theme-y2k/dist/theme.css",
+      "kind": "theme.css",
+      "sha256": "3b3f89f622cf7eb0d7f5844e9ac1f2c04e57db6bc3c02208a9d0124fc2932b37",
+      "bytes": 63180
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts.css",
+      "source": "@astryxdesign/theme-y2k/fonts.css",
+      "kind": "fonts.css",
+      "sha256": "a7ecf1bbb569e7d11fe479c0e50295a16894d354c3575de6f89b5342f1f3b4de",
+      "bytes": 16827
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "538c7067580f457dd3dd98ebaabeb19405c12bdd01674d3db8fd9948ee73c862",
+      "bytes": 25184
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "e2ca4f57a77f4db70d61c4d16e748545ce2000e0252be1f67fa1c964040f9b9b",
+      "bytes": 26012
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "60b9b9640fc716abd752df41f38ad81052f4905e42be2ff3c1f78e851863aee0",
+      "bytes": 25540
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "9a0af7542e58cbc60a7556c502238e1bb7577937d63aa09e2a50c963aef2231a",
+      "bytes": 20212
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "966f88e13093064bb45470bfb9088a207a396147fcc2f7bcf4defb007ac15627",
+      "bytes": 21260
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "7c2a04722ae73dce91224185b4c06cea1c442f093d70ee58d1a6311f78df60cb",
+      "bytes": 20832
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "a15974b0cdb5de5767067d3679d2f07404e7f316d83cc95f99518263e0ec4cb4",
+      "bytes": 8784
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "7b5fcbc3b2d586ade714f135d75d999fb16bafabee1b6c416065c226f9aeeb13",
+      "bytes": 8628
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "100153f6fa739541e4a0b8a45cfc20f9e89761904fb0f49a72bd576dc3b90251",
+      "bytes": 8896
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/crimson-text.LICENSE.txt",
+      "source": "@astryxdesign/theme-y2k/fonts/crimson-text.LICENSE.txt",
+      "kind": "font",
+      "sha256": "b00e2c48903dfe35fed22f2049285c36c22cf5e6e8727f17968af3dbb5c4f966",
+      "bytes": 4968
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "sha256": "522f5827308102a9c0ea7860b5a11306043610ecf03d150ba32056a06e8c56e2",
+      "bytes": 5328
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-500-normal.woff2",
+      "kind": "font",
+      "sha256": "26c9ed511def1f0fd3d1b5fe6d5c0c594d9ef8dd2435d2ff240ea265a416b6e4",
+      "bytes": 5356
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "sha256": "b450f960a0d29846370fc050b6183727d2075a2bcb1c5595c99374bf083b5a83",
+      "bytes": 5384
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "sha256": "6251ef44d6390a4f0622432eb852864af90dd1b8310d153c3c6d235e0c412570",
+      "bytes": 5336
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "5f4292eb92ca542e9f60048ca72832d0183b1a06e5d7bcfeed16f9be9ebb4018",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "d6c74dfddab488c40652ff116952624a88f8fa1de196732fd58b8e042a8967d2",
+      "bytes": 1172
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "1cdd5a996070b3e5decbb63fd1abb41b97d4288ad8a5100f3945b5f15755ada5",
+      "bytes": 1160
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "cdd84c976f72d46f7848f0eed7f949f798fb5dd0c9ea15e8d5a4606e6cfb43ab",
+      "bytes": 1152
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-greek-400-normal.woff2",
+      "kind": "font",
+      "sha256": "365b7a8eaff022b13ed0561fde3890a04a30507d773ecd5adb3aca8e766a285c",
+      "bytes": 4228
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-greek-500-normal.woff2",
+      "kind": "font",
+      "sha256": "5b6dee4610cdaab7c4218c1692aa9a536414010eef4e5b3cfb25f45007811bcc",
+      "bytes": 4284
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-greek-600-normal.woff2",
+      "kind": "font",
+      "sha256": "de02415369898d9aa2d9f30379b6c201fc1c0a7017589d973747d993a68f709b",
+      "bytes": 4308
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-greek-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccc154baa0425b7761e171d4270aa6e100d0c5c88c1fef65c4d2345a4ab62a80",
+      "bytes": 4300
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "bytes": 21908
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+      "bytes": 7336
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+      "bytes": 7528
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20",
+      "bytes": 7512
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "45a606d88f72bc0afae4d1a6988e3dba3a5e77ee51aa3b550e37c31c728f4d2d",
+      "bytes": 7472
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "sha256": "efc9e0df126ca6dd1c37a022bfe1d664d23b3fcaa32979d2028ecb4c074306c8",
+      "bytes": 3924
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-vietnamese-500-normal.woff2",
+      "kind": "font",
+      "sha256": "bb7b98e92899b511e8f3e99c924142f4421896b2cbc9406c3727c25427662cc9",
+      "bytes": 4040
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "sha256": "3591494d22e7993ea776a7f3a6442f9fefe4cc84f88c025245dcbe1f0ef743d3",
+      "bytes": 3996
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "sha256": "c95f3997692ba039a5d812313f82b832b3286d5f9de35a1695a2cc695548c44b",
+      "bytes": 3992
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/jetbrains-mono.LICENSE.txt",
+      "source": "@astryxdesign/theme-y2k/fonts/jetbrains-mono.LICENSE.txt",
+      "kind": "font",
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+      "bytes": 4524
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-devanagari-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-devanagari-400-normal.woff2",
+      "kind": "font",
+      "sha256": "6b986471df6084ba6f89749100b2731200a722d3de0e00f48e1967f21eb2adc0",
+      "bytes": 39660
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-devanagari-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-devanagari-500-normal.woff2",
+      "kind": "font",
+      "sha256": "f018c9ad67dc6c2ca9743ba407d879a251e778bfb3f1cced9dd59a9214ea0350",
+      "bytes": 39084
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-devanagari-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-devanagari-600-normal.woff2",
+      "kind": "font",
+      "sha256": "58dba357cb1e89bf36e83f19227293f35d5d7de91215d0fcf394e705634837b5",
+      "bytes": 39292
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-devanagari-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-devanagari-700-normal.woff2",
+      "kind": "font",
+      "sha256": "de10eb6f1f452594080f69e1e4925fc68f2d594b4837c70b6c8e6ac0e8384916",
+      "bytes": 39252
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-400-normal.woff2",
+      "kind": "font",
+      "sha256": "7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f",
+      "bytes": 7884
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-500-normal.woff2",
+      "kind": "font",
+      "sha256": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446",
+      "bytes": 7748
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-600-normal.woff2",
+      "kind": "font",
+      "sha256": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149",
+      "bytes": 8000
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-700-normal.woff2",
+      "kind": "font",
+      "sha256": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526",
+      "bytes": 7816
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-ext-400-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "sha256": "0b1fcab42c18b69bcfe9ce4799fcbff5af1621c53ffcfdc4723c6f5ec4ee3ffb",
+      "bytes": 5644
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-ext-500-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-ext-500-normal.woff2",
+      "kind": "font",
+      "sha256": "af5fda16a19169e029a132374616728e1bf326d90bef5a552395c5053e21cd0f",
+      "bytes": 5484
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-ext-600-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "sha256": "bb1f2d582e7fba586ab70c91ef062d3becaf78b887654953863521b73665d171",
+      "bytes": 5524
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins-latin-ext-700-normal.woff2",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "sha256": "ccfd87f69ef00d811da3d06488cec4e79ec99d289cfbcbe4be42031cecae775a",
+      "bytes": 5432
+    },
+    {
+      "path": "packages/theme-y2k/src/fonts/poppins.LICENSE.txt",
+      "source": "@astryxdesign/theme-y2k/fonts/poppins.LICENSE.txt",
+      "kind": "font",
+      "sha256": "5c4a92c8f8ce0ab211f4c72889d82383c9644546115d9ba39a4f2d5b8f37014b",
+      "bytes": 6175
+    }
+  ]
+}

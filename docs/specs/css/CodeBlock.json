@@ -1,0 +1,1806 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "CodeBlock",
+  "sources": [
+    "src/CodeBlock/CodeBlock.tsx",
+    "src/CodeBlock/grammar.ts",
+    "src/CodeBlock/highlightRanges.ts",
+    "src/CodeBlock/highlightStyles.ts",
+    "src/CodeBlock/index.ts",
+    "src/CodeBlock/languages/dockerfile.ts",
+    "src/CodeBlock/languages/graphql.ts",
+    "src/CodeBlock/languages/java.ts",
+    "src/CodeBlock/languages/lua.ts",
+    "src/CodeBlock/languages/objective-c.ts",
+    "src/CodeBlock/languages/powershell.ts",
+    "src/CodeBlock/languages/ruby.ts",
+    "src/CodeBlock/languages/thrift.ts",
+    "src/CodeBlock/languages/toml.ts",
+    "src/CodeBlock/tokenizer.ts"
+  ],
+  "source": "src/CodeBlock/CodeBlock.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "ComponentIcon",
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/index.ts",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    }
+  ],
+  "tokens": [
+    "--_codeblock-direction",
+    "--_codeblock-gutter-width",
+    "--border-width",
+    "--color-accent-muted",
+    "--color-border",
+    "--color-syntax-added",
+    "--color-syntax-added-marker",
+    "--color-syntax-background",
+    "--color-syntax-comment",
+    "--color-syntax-diff-header",
+    "--color-syntax-punctuation",
+    "--color-syntax-removed",
+    "--color-syntax-removed-marker",
+    "--color-syntax-variable",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--duration-medium",
+    "--ease-standard",
+    "--focus-outline-width",
+    "--font-family-code",
+    "--font-weight-medium",
+    "--radius-element",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--text-code-leading",
+    "--text-code-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "CodeBlock#containerStyles",
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "variable": "containerStyles",
+      "styles": {
+        "card": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "section": [
+          {
+            "prop": "border-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "border-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "--color-syntax-background",
+            "value": "transparent"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "card": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 83
+        },
+        "section": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 89
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "CodeBlock#dynamicStyles",
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "width": {
+          "params": [
+            "value"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "value",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "min-width",
+              "value": "{{value === 'fit-content' ? 'min(100%, 400px)' : null}}",
+              "dynamic": true,
+              "runtime": true
+            },
+            {
+              "prop": "max-width",
+              "value": "{{value === 'fit-content' ? '100%' : null}}",
+              "dynamic": true,
+              "runtime": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "gutterWidth": {
+          "params": [
+            "digits"
+          ],
+          "decls": [
+            {
+              "prop": "--_codeblock-gutter-width",
+              "value": "{{digits}}ch",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "width": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 104
+        },
+        "gutterWidth": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 113
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": [
+        {
+          "file": "CodeBlock/CodeBlock.tsx",
+          "scope": "CodeBlock#dynamicStyles",
+          "styleKey": "width",
+          "prop": "min-width",
+          "path": [],
+          "reason": "dynamic-runtime-expression",
+          "expr": "value === 'fit-content' ? 'min(100%, 400px)' : null"
+        },
+        {
+          "file": "CodeBlock/CodeBlock.tsx",
+          "scope": "CodeBlock#dynamicStyles",
+          "styleKey": "width",
+          "prop": "max-width",
+          "path": [],
+          "reason": "dynamic-runtime-expression",
+          "expr": "value === 'fit-content' ? '100%' : null"
+        }
+      ]
+    },
+    {
+      "id": "CodeBlock#styles",
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "--_codeblock-direction",
+            "value": "ltr"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-syntax-background)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "viewport": [
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "rootCorner": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr) auto"
+          },
+          {
+            "prop": "grid-template-rows",
+            "value": "minmax(0, 1fr)"
+          }
+        ],
+        "headerRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-syntax-background)"
+          },
+          {
+            "prop": "position",
+            "value": "sticky"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "header": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "font",
+            "value": "inherit"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "headerWithDivider": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-bottom-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-bottom-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-bottom-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "headerCompact": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "headerTitle": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre-wrap"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-code)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-comment)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "codeWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "min-width",
+            "value": "fit-content"
+          }
+        ],
+        "codeWrapperCompact": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc(-1 * var(--spacing-2))"
+          }
+        ],
+        "collapseGrid": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-rows",
+            "value": "1fr"
+          },
+          {
+            "prop": "transition-property",
+            "value": "grid-template-rows"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "collapseGridCollapsed": [
+          {
+            "prop": "grid-template-rows",
+            "value": "0fr"
+          }
+        ],
+        "collapseInner": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "collapseChevron": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "14px"
+          },
+          {
+            "prop": "height",
+            "value": "14px"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-comment)"
+          },
+          {
+            "prop": "animation-name",
+            "value": "chevronReveal",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "collapseChevronIcon": [
+          {
+            "prop": "transition-property",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "collapseChevronExpanded": [
+          {
+            "prop": "transform",
+            "value": "rotate(90deg)"
+          }
+        ],
+        "headerCollapsible": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "code": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "max-content"
+          },
+          {
+            "prop": "direction",
+            "value": "var(--_codeblock-direction)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-code)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-variable)"
+          },
+          {
+            "prop": "tab-size",
+            "value": "2"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre"
+          },
+          {
+            "prop": "word-break",
+            "value": "normal"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "normal"
+          }
+        ],
+        "codeWrapped": [
+          {
+            "prop": "min-width",
+            "value": "auto"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre-wrap"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-all"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          }
+        ],
+        "codeNumbered": [
+          {
+            "prop": "position",
+            "value": "relative"
+          }
+        ],
+        "line": [
+          {
+            "prop": "line-height",
+            "value": "var(--text-code-leading)"
+          }
+        ],
+        "lineNumbered": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "var(--_codeblock-gutter-width) 1fr"
+          },
+          {
+            "prop": "column-gap",
+            "value": "calc(var(--spacing-3) + var(--border-width) + var(--spacing-4))"
+          }
+        ],
+        "lineContent": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "lineChunk": [
+          {
+            "prop": "content-visibility",
+            "value": "auto"
+          }
+        ],
+        "lineHighlighted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-4))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "lineAdded": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-syntax-added)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-4))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "lineRemoved": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-syntax-removed)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-4))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "lineDiffHeader": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-syntax-diff-header)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-punctuation)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-4))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "lineDiff": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "1ch 1fr"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "lineDiffNumbered": [
+          {
+            "prop": "grid-template-columns",
+            "value": "var(--_codeblock-gutter-width) auto 1fr"
+          },
+          {
+            "prop": "column-gap",
+            "value": "0"
+          }
+        ],
+        "diffMarker": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre"
+          }
+        ],
+        "diffMarkerNumbered": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(var(--spacing-3) + var(--border-width) + var(--spacing-4))"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "diffMarkerAdded": [
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-added-marker)"
+          }
+        ],
+        "diffMarkerRemoved": [
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-removed-marker)"
+          }
+        ],
+        "sizeSm": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "sizeMd": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-code-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-code-leading)"
+          }
+        ],
+        "copyButton": [
+          {
+            "prop": "color",
+            "value": "var(--color-syntax-comment)"
+          }
+        ],
+        "cornerCluster": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "align-self",
+            "value": "start"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "headerControls": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "cornerClusterMd": [
+          {
+            "prop": "block-size",
+            "value": "calc(2 * var(--spacing-3) + var(--text-code-size) * var(--text-code-leading))"
+          }
+        ],
+        "cornerClusterSm": [
+          {
+            "prop": "block-size",
+            "value": "calc(2 * var(--spacing-3) + var(--text-supporting-size) * var(--text-code-leading))"
+          }
+        ]
+      },
+      "selectors": {
+        "root": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "--_codeblock-direction",
+                "value": "rtl"
+              }
+            ]
+          }
+        ],
+        "viewportFocusRingInset": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "headerCollapsible": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "codeNumbered": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "calc(var(--spacing-4) + var(--_codeblock-gutter-width) + var(--spacing-3))"
+              },
+              {
+                "prop": "width",
+                "value": "0"
+              },
+              {
+                "prop": "border-inline-start-width",
+                "value": "var(--border-width)"
+              },
+              {
+                "prop": "border-inline-start-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-inline-start-color",
+                "value": "var(--color-border)"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "lineNumbered": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "attr(data-line)"
+              },
+              {
+                "prop": "grid-column",
+                "value": "1"
+              },
+              {
+                "prop": "align-self",
+                "value": "start"
+              },
+              {
+                "prop": "text-align",
+                "value": "end"
+              },
+              {
+                "prop": "color",
+                "value": "var(--color-syntax-punctuation)"
+              },
+              {
+                "prop": "user-select",
+                "value": "none"
+              },
+              {
+                "prop": "font-family",
+                "value": "var(--font-family-code)"
+              }
+            ]
+          }
+        ],
+        "lineAdded": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-syntax-added-marker)"
+              }
+            ]
+          }
+        ],
+        "lineRemoved": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-syntax-removed-marker)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "collapseChevron": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 136
+        },
+        "viewport": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 153
+        },
+        "viewportFocusRingInset": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 158
+        },
+        "rootCorner": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 168
+        },
+        "headerRow": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 173
+        },
+        "header": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 183
+        },
+        "headerWithDivider": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 197
+        },
+        "headerCompact": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 203
+        },
+        "headerTitle": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 206
+        },
+        "codeWrapper": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 223
+        },
+        "codeWrapperCompact": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 227
+        },
+        "collapseGrid": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 230
+        },
+        "collapseGridCollapsed": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 237
+        },
+        "collapseInner": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 240
+        },
+        "collapseChevron": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 244
+        },
+        "collapseChevronIcon": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 263
+        },
+        "collapseChevronExpanded": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 268
+        },
+        "headerCollapsible": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 274
+        },
+        "code": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 284
+        },
+        "codeWrapped": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 304
+        },
+        "codeNumbered": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 316
+        },
+        "line": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 330
+        },
+        "lineNumbered": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 338
+        },
+        "lineContent": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 358
+        },
+        "lineChunk": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 364
+        },
+        "lineHighlighted": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 367
+        },
+        "lineAdded": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 382
+        },
+        "lineRemoved": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 388
+        },
+        "lineDiffHeader": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 396
+        },
+        "lineDiff": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 409
+        },
+        "lineDiffNumbered": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 417
+        },
+        "diffMarker": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 424
+        },
+        "diffMarkerNumbered": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 429
+        },
+        "diffMarkerAdded": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 435
+        },
+        "diffMarkerRemoved": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 438
+        },
+        "sizeSm": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 441
+        },
+        "sizeMd": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 445
+        },
+        "copyButton": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 449
+        },
+        "cornerCluster": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 458
+        },
+        "headerControls": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 466
+        },
+        "cornerClusterMd": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 477
+        },
+        "cornerClusterSm": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "line": 480
+        }
+      },
+      "keyframes": {
+        "chevronReveal": {
+          "file": "src/CodeBlock/CodeBlock.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "width",
+                "value": "0"
+              },
+              {
+                "prop": "margin-inline-end",
+                "value": "0"
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ],
+            "to": [
+              {
+                "prop": "width",
+                "value": "14px"
+              },
+              {
+                "prop": "margin-inline-end",
+                "value": "var(--spacing-1)"
+              },
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "card": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "containerStyles",
+      "declarations": {
+        "border-radius": "var(--radius-element)",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": "var(--color-border)"
+      }
+    },
+    "section": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "containerStyles",
+      "declarations": {
+        "border-radius": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "border-color": "transparent",
+        "--color-syntax-background": "transparent"
+      }
+    },
+    "width": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "value"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "value"
+        },
+        "min-width": {
+          "unresolved": true,
+          "expression": "{{value === 'fit-content' ? 'min(100%, 400px)' : null}}"
+        },
+        "max-width": {
+          "unresolved": true,
+          "expression": "{{value === 'fit-content' ? '100%' : null}}"
+        }
+      }
+    },
+    "gutterWidth": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "digits"
+      ],
+      "declarations": {
+        "--_codeblock-gutter-width": {
+          "unresolved": true,
+          "expression": "{{digits}}ch"
+        }
+      }
+    },
+    "root": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_codeblock-direction": [
+          "ltr",
+          "rtl"
+        ],
+        "position": "relative",
+        "isolation": "isolate",
+        "display": "flex",
+        "flex-direction": "column",
+        "margin": "0",
+        "background-color": "var(--color-syntax-background)",
+        "overflow": "hidden"
+      }
+    },
+    "viewport": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "0"
+      }
+    },
+    "viewportFocusRingInset": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "rootCorner": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "minmax(0, 1fr) auto",
+        "grid-template-rows": "minmax(0, 1fr)"
+      }
+    },
+    "headerRow": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "padding-inline": "var(--spacing-4)",
+        "background-color": "var(--color-syntax-background)",
+        "position": "sticky",
+        "top": "0",
+        "z-index": "1"
+      }
+    },
+    "header": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex": "1",
+        "min-width": "0",
+        "padding": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": "inherit",
+        "font": "inherit",
+        "text-align": "start"
+      }
+    },
+    "headerWithDivider": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)",
+        "border-bottom-width": "var(--border-width)",
+        "border-bottom-style": "solid",
+        "border-bottom-color": "var(--color-border)"
+      }
+    },
+    "headerCompact": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "headerTitle": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "min-width": "0",
+        "white-space": "pre-wrap",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere",
+        "font-size": "var(--text-supporting-size)",
+        "font-family": "var(--font-family-code)",
+        "font-weight": "var(--font-weight-medium)",
+        "color": "var(--color-syntax-comment)",
+        "margin": "0",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "codeWrapper": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "min-width": "fit-content"
+      }
+    },
+    "codeWrapperCompact": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "calc(-1 * var(--spacing-2))"
+      }
+    },
+    "collapseGrid": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-rows": "1fr",
+        "transition-property": "grid-template-rows",
+        "transition-duration": "var(--duration-medium)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "collapseGridCollapsed": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-rows": "0fr"
+      }
+    },
+    "collapseInner": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "min-height": "0"
+      }
+    },
+    "collapseChevron": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "14px",
+        "height": "14px",
+        "margin-inline-end": "var(--spacing-1)",
+        "overflow": "hidden",
+        "color": "var(--color-syntax-comment)",
+        "animation-duration": "var(--duration-medium)",
+        "animation-timing-function": "var(--ease-standard)",
+        "animation-name": "none"
+      }
+    },
+    "collapseChevronIcon": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "transform",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "collapseChevronExpanded": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "rotate(90deg)"
+      }
+    },
+    "headerCollapsible": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "user-select": "none"
+      }
+    },
+    "code": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "max-content",
+        "direction": "var(--_codeblock-direction)",
+        "padding-block": "var(--spacing-3)",
+        "padding-inline": "var(--spacing-4)",
+        "margin": "0",
+        "font-family": "var(--font-family-code)",
+        "color": "var(--color-syntax-variable)",
+        "tab-size": "2",
+        "white-space": "pre",
+        "word-break": "normal",
+        "overflow-wrap": "normal"
+      }
+    },
+    "codeWrapped": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "auto",
+        "white-space": "pre-wrap",
+        "word-break": "break-all",
+        "overflow-wrap": "break-word"
+      }
+    },
+    "codeNumbered": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": [
+          "relative",
+          "absolute"
+        ],
+        "content": "\"\"",
+        "inset-block": "0",
+        "inset-inline-start": "calc(var(--spacing-4) + var(--_codeblock-gutter-width) + var(--spacing-3))",
+        "width": "0",
+        "border-inline-start-width": "var(--border-width)",
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border)",
+        "pointer-events": "none"
+      }
+    },
+    "line": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "line-height": "var(--text-code-leading)"
+      }
+    },
+    "lineNumbered": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "var(--_codeblock-gutter-width) 1fr",
+        "column-gap": "calc(var(--spacing-3) + var(--border-width) + var(--spacing-4))",
+        "content": "attr(data-line)",
+        "grid-column": "1",
+        "align-self": "start",
+        "text-align": "end",
+        "color": "var(--color-syntax-punctuation)",
+        "user-select": "none",
+        "font-family": "var(--font-family-code)"
+      }
+    },
+    "lineContent": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "min-width": "0"
+      }
+    },
+    "lineChunk": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "content-visibility": "auto"
+      }
+    },
+    "lineHighlighted": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-accent-muted)",
+        "margin-inline": "calc(-1 * var(--spacing-4))",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "lineAdded": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-syntax-added)",
+        "margin-inline": "calc(-1 * var(--spacing-4))",
+        "padding-inline": "var(--spacing-4)",
+        "color": "var(--color-syntax-added-marker)"
+      }
+    },
+    "lineRemoved": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-syntax-removed)",
+        "margin-inline": "calc(-1 * var(--spacing-4))",
+        "padding-inline": "var(--spacing-4)",
+        "color": "var(--color-syntax-removed-marker)"
+      }
+    },
+    "lineDiffHeader": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-syntax-diff-header)",
+        "color": "var(--color-syntax-punctuation)",
+        "margin-inline": "calc(-1 * var(--spacing-4))",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "lineDiff": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "1ch 1fr",
+        "column-gap": "var(--spacing-2)"
+      }
+    },
+    "lineDiffNumbered": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-columns": "var(--_codeblock-gutter-width) auto 1fr",
+        "column-gap": "0"
+      }
+    },
+    "diffMarker": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)",
+        "user-select": "none",
+        "white-space": "pre"
+      }
+    },
+    "diffMarkerNumbered": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(var(--spacing-3) + var(--border-width) + var(--spacing-4))",
+        "margin-inline-end": "var(--spacing-2)"
+      }
+    },
+    "diffMarkerAdded": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-syntax-added-marker)"
+      }
+    },
+    "diffMarkerRemoved": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-syntax-removed-marker)"
+      }
+    },
+    "sizeSm": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "sizeMd": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-code-size)",
+        "line-height": "var(--text-code-leading)"
+      }
+    },
+    "copyButton": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-syntax-comment)"
+      }
+    },
+    "cornerCluster": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "align-self": "start",
+        "margin-inline": "var(--spacing-2)"
+      }
+    },
+    "headerControls": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "flex-shrink": "0"
+      }
+    },
+    "cornerClusterMd": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "block-size": "calc(2 * var(--spacing-3) + var(--text-code-size) * var(--text-code-leading))"
+      }
+    },
+    "cornerClusterSm": {
+      "file": "src/CodeBlock/CodeBlock.tsx",
+      "group": "styles",
+      "declarations": {
+        "block-size": "calc(2 * var(--spacing-3) + var(--text-supporting-size) * var(--text-code-leading))"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [
+    {
+      "file": "CodeBlock/CodeBlock.tsx",
+      "scope": "CodeBlock#dynamicStyles",
+      "styleKey": "width",
+      "prop": "min-width",
+      "path": [],
+      "reason": "dynamic-runtime-expression",
+      "expr": "value === 'fit-content' ? 'min(100%, 400px)' : null"
+    },
+    {
+      "file": "CodeBlock/CodeBlock.tsx",
+      "scope": "CodeBlock#dynamicStyles",
+      "styleKey": "width",
+      "prop": "max-width",
+      "path": [],
+      "reason": "dynamic-runtime-expression",
+      "expr": "value === 'fit-content' ? '100%' : null"
+    }
+  ],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 46,
+    "expectedStyleKeys": 46,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 2,
+    "declarations": 178,
+    "staticDeclarations": 174,
+    "dynamicDeclarations": 2,
+    "runtimeExpressionDeclarations": 2,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 2,
+    "keyframes": 1,
+    "tokens": 30,
+    "coveragePercent": 100
+  }
+}

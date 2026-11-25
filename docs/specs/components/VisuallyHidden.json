@@ -1,0 +1,75 @@
+{
+  "name": "VisuallyHidden",
+  "displayName": "VisuallyHidden",
+  "group": "VisuallyHidden",
+  "category": "Utility",
+  "tier": 1,
+  "keywords": [
+    "visually hidden",
+    "sr-only",
+    "screen reader",
+    "accessibility",
+    "a11y",
+    "aria-live",
+    "hidden label",
+    "assistive technology"
+  ],
+  "description": "Renders content in the accessibility tree while hiding it visually. Use for accessible names on icon-only controls, aria-live announcement regions, and supplementary screen-reader context. Deliberately has no styling props; the whole point is to stay invisible. `xstyle` is still accepted and ignored, only so code written against 0.7.2 keeps compiling; a planned minor removes it.",
+  "usage": {
+    "description": "Renders content in the accessibility tree while hiding it visually. Use for accessible names on icon-only controls, aria-live announcement regions, and supplementary screen-reader context. Deliberately has no styling props; the whole point is to stay invisible. `xstyle` is still accepted and ignored, only so code written against 0.7.2 keeps compiling; a planned minor removes it.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use to give icon-only buttons and controls an accessible name that screen readers announce."
+      },
+      {
+        "guidance": true,
+        "description": "Render as a block element (as=\"div\") with aria-live to announce dynamic updates like drag-and-drop or result counts."
+      },
+      {
+        "guidance": false,
+        "description": "Use it to hide content from everyone; it stays in the accessibility tree; use conditional rendering or `hidden` to remove content entirely."
+      },
+      {
+        "guidance": false,
+        "description": "Put interactive controls inside it; the content is not visible and cannot receive pointer input."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content exposed to assistive technology while hidden from sight."
+    },
+    {
+      "name": "as",
+      "type": "ElementType",
+      "required": false,
+      "default": "'span'",
+      "description": "HTML tag to render as. Use a block element for live regions."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "VisuallyHidden",
+    "docDir": "VisuallyHidden",
+    "files": [
+      "VisuallyHidden.doc.mjs",
+      "VisuallyHidden.tsx",
+      "index.ts"
+    ],
+    "loc": 155,
+    "exports": [
+      "VisuallyHidden",
+      "VisuallyHiddenProps"
+    ]
+  },
+  "publicNames": [
+    "VisuallyHidden"
+  ]
+}

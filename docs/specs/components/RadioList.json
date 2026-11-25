@@ -1,0 +1,312 @@
+{
+  "name": "RadioList",
+  "displayName": "Radio List",
+  "group": "Radio",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [
+    "radiolist",
+    "radio",
+    "radiogroup",
+    "radiobutton",
+    "optionlist",
+    "singlechoice",
+    "choicelist"
+  ],
+  "description": "Radio group container with field integration for label, description, and status.",
+  "usage": {
+    "description": "A group of options where only one can be selected at a time. All options are visible at once, making it easy to compare choices. Use it when users need to pick one option from a small set.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Keep the number of options small: typically 2 to 7 choices."
+      },
+      {
+        "guidance": true,
+        "description": "Use clear, concise labels that differentiate each option at a glance."
+      },
+      {
+        "guidance": true,
+        "description": "Pre-select a default option when there's a sensible default; don't leave the group empty unless the choice is optional."
+      },
+      {
+        "guidance": false,
+        "description": "Use when multiple selections are needed; use CheckboxList instead."
+      },
+      {
+        "guidance": false,
+        "description": "Use for long lists; use Selector for better discoverability."
+      },
+      {
+        "guidance": false,
+        "description": "Use horizontal layout with more than 4 options; it wraps awkwardly."
+      },
+      {
+        "guidance": false,
+        "description": "Wrap a disabled RadioList in Tooltip to explain why it is disabled; disabled controls swallow the hover events the wrapper needs. Use the disabledMessage prop instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Header",
+        "required": false,
+        "description": "Optional heading above the radio list."
+      },
+      {
+        "name": "Children",
+        "required": true,
+        "description": "The radio list items rendered as selectable options."
+      },
+      {
+        "name": "Label/Value",
+        "required": true,
+        "description": "The text label and associated value for each radio item."
+      }
+    ],
+    "accessibility": [
+      {
+        "name": "Radio circle",
+        "category": "Color contrast",
+        "criterion": "1.4.11 Non-text Contrast",
+        "requirement": "3:1",
+        "states": [
+          "Rest",
+          "Hover",
+          "Pointer down",
+          "Selected"
+        ],
+        "description": "The circle edge (unselected) and fill (selected) must have at least 3:1 contrast with the surface behind them. For Hover and Pointer down, measure the final colors after the tint and the pressed overlay are applied."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Label text for the radio group (always rendered for accessibility)."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "The currently selected value."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "default": null,
+      "description": "Callback fired when the selected value changes."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "RadioListItem elements.",
+      "slotElements": [
+        {
+          "__element": "RadioListItem",
+          "props": {
+            "label": "Option",
+            "value": "option"
+          }
+        }
+      ]
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether to visually hide the label."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Description text displayed below the label."
+    },
+    {
+      "name": "orientation",
+      "type": "'vertical' | 'horizontal'",
+      "required": false,
+      "default": "'vertical'",
+      "description": "Layout direction of the radio items."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether all radio items are disabled."
+    },
+    {
+      "name": "htmlName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The HTML name attribute shared by the radio inputs, useful for form submissions. When omitted, a unique internal name still groups the radios."
+    },
+    {
+      "name": "disabledMessage",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Explains why the group is disabled. Applies to the whole-group disabled state (isDisabled), not per item. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the radios focusable via aria-disabled (selection stays blocked). Use this instead of wrapping a disabled RadioList in Tooltip. Disabled controls swallow the hover events an external Tooltip needs."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the radio group is required."
+    },
+    {
+      "name": "isOptional",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the field is optional (mutually exclusive with isRequired)."
+    },
+    {
+      "name": "status",
+      "type": "{type: 'warning' | 'error' | 'success', message?: string}",
+      "required": false,
+      "default": null,
+      "description": "Status indicator ({ type, message })."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "required": false,
+      "default": "'md'",
+      "description": "Size of the radio controls."
+    },
+    {
+      "name": "labelTooltip",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Tooltip text for an info icon next to the label."
+    },
+    {
+      "name": "width",
+      "type": "SizeValue",
+      "required": false,
+      "default": null,
+      "description": "Width of the field (number = pixels, string used as-is, e.g. \"100%\"). Sizes the whole field (label, control, and status) so they stay aligned."
+    },
+    {
+      "name": "containerXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the field container (label, control, and status together). No effect inside InputGroup (style the InputGroup instead) or in a `horizontal-labels` FormLayout. Root `xstyle`, `className`, and `style` are not accepted."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "controlXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the visual control box: the element that paints the border and background and holds icons and end controls. Never the native input."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the visual control box."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the visual control box."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-radio-list",
+        "visualProps": [
+          "orientation",
+          "size"
+        ]
+      },
+      {
+        "className": "astryx-radio-list-item",
+        "visualProps": [
+          "size"
+        ],
+        "states": [
+          "selected",
+          "disabled"
+        ]
+      },
+      {
+        "className": "astryx-radio-indicator",
+        "visualProps": [
+          "size"
+        ],
+        "states": [
+          "checked",
+          "disabled"
+        ]
+      },
+      {
+        "className": "astryx-radio-indicator-dot",
+        "visualProps": [
+          "size"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 1,
+  "source": {
+    "dir": "RadioList",
+    "docDir": "RadioList",
+    "files": [
+      "RadioList.doc.mjs",
+      "RadioList.tsx",
+      "RadioListItem.doc.mjs",
+      "RadioListItem.tsx",
+      "RadioListReasonContext.ts",
+      "index.ts"
+    ],
+    "loc": 1003,
+    "exports": [
+      "RadioList",
+      "RadioListContext",
+      "RadioListProps",
+      "RadioListSize",
+      "RadioListContextValue",
+      "RadioListItem",
+      "RadioListItemProps"
+    ]
+  },
+  "publicNames": [
+    "RadioList",
+    "RadioListItem"
+  ]
+}

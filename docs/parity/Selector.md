@@ -1,0 +1,149 @@
+# Selector / SelectorOption 一致性报告
+
+- 官方来源：`.reference/node_modules/@astryxdesign/core/src/Selector/`
+  （`Selector.tsx` 2558 行、`SelectorOption.tsx` 146、`hooks.ts` 874、
+  `useSelectorPresentation.ts` 287、`selectorPresentation.stylex.ts`、
+  `SelectorBottomSheet.tsx` 97）+ `Selector.doc.mjs` / `SelectorOption.doc.mjs`
+- Vue 实现：`packages/core/src/components/Selector/`
+- 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（键盘与 aria 主体）**
+- 覆盖：fixtures 42 条（Selector 35 + SelectorOption 7）
+  - variant：input / secondary / ghost（3/3）；size：sm / md / lg（3/3）
+  - status：warning / error / success × {无 message, attached, detached}；variant=secondary 默认 detached
+  - disabled / readOnly / required / optional / labelHidden / description / width(number|string)
+  - hasSearch（有值 / 无值）、isLoading、htmlName（可提交 / 禁用不提交）、
+    isDefaultOpen（SSR 关闭）、data-testid、options 含 section/divider、对象选项、
+    值不在选项内、禁用项选中
+  - SelectorOption：label / description / layout(stacked|inline) / endContent / icon，
+    行结构由 `Item` 提供（`astryx-item` + data-density/data-align + start/content/end 槽）
+- 自动化结果：
+  - `parity:dom -- Selector SelectorOption`：**fixtures ✅ 42 / ❌ 0 · 组件 2/2**
+  - `parity:css -- Selector`：**keys 46 · ✅ 46 · ⚠️ 0 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
+  - `vitest run packages/core/src/components/Selector`：**29/29 ✅**
+- 键盘 / aria 对照结论（与官方逐条）：
+  - trigger 键位：`ArrowUp/Down`（打开落点 / 启用项间移动，不循环、边界夹紧）、
+    `Home/End/PageUp/PageDown`、`Enter/Space` 选中、`Escape` 关闭、
+    `Tab` 关闭、`Delete/Backspace` 关闭态清除；`hasSearch` 时搜索框接管方向键。
+  - typeahead（关闭态）：`foldForTypeahead`（NFD 去组合符 + 6 个带杠字母 + 土耳其
+    ı/İ）、750ms buffer、同字母循环、单字符从当前项之后开始；匹配即提交并播报。
+  - aria：trigger `role=combobox` + `aria-haspopup=listbox` + `aria-expanded` +
+    `aria-controls=listboxId` + `aria-activedescendant`（仅无搜索且已挂载）；
+    `hasSearch` 时 trigger 无 role，搜索框 `role=combobox` + `aria-autocomplete=list`；
+    readOnly 去掉 popup 属性并加 `aria-readonly`；disabled 保留 `tabindex=0` +
+    `aria-disabled`；`aria-required` 依 resolveSearchTriggerRequired 规则
+    （搜索态的必填在名字/label marker 或隐藏描述里，不放在 trigger）。
+  - id：Vue `useId()` 经 `useSelectorIds` 映射 React 形状（`_R_0_`/`_R_0H1_`…），
+    使关闭态悬空 `aria-controls` 与官方逐字符一致（L2 只归一化存在的 id）。
+- 已登记偏差：
+  1. **浮层与选中项覆盖**：默认无搜索时测量选中项、列表和锚点。定位前隐藏列表，重排和滚动后重新计算。负 block-start 边距受视口和软键盘约束，入场方向按完成定位的几何写入。显式 placement 或搜索保留标准间距。
+  2. **呈现**：Popover、BottomSheet 与 adaptive 已接线。BottomSheet 管理焦点归还和退出期间的挂载。
+  3. **状态与搜索**：状态按钮和禁用原因连接 Tooltip。搜索复用 PanelSearchInput，支持清除、IME 合成守卫、PageUp/PageDown、键盘访问清除按钮、关闭后重置和无结果播报。
+  4. **受控值与加载**：保留 `changeAction` 的 pending 乐观值与加载态。键盘 Delete/Backspace 只在启用 `hasClear` 时清除值。
+  5. **选中标记**：每行向主题的 check 指示器传递 checked/unchecked，允许主题为未选择项绘制标记。
+  6. **菜单按压与溢出**：使用共享菜单 press 和实际溢出测量。键盘高亮才主动滚动，指针高亮保留当前位置。
+  7. **i18n 已接线（2026-11-25，W10-A02）**：`Selector.vue` / `SelectorControl.vue` 用
+   `useComponentTranslator` + `registerEnglishFallback(generated-english/Selector)`
+   （placeholder / searchPlaceholder / empty / emptySearchResults / clearLabel /
+   resultCount / readOnly / required / statusButton.*）；本地英文表删除，
+   缺省文案改为 `undefined` + resolved computed。
+  8. **PanelSearchInput**：搜索行为最小实现（输入 + combobox 语义 + 方向键/Enter/Escape），
+     无内建清除按钮与搜索行 xstyle 组合。
+## Item 复用（技术债清理：SelectorOption 不再内联行布局）
+
+官方 `SelectorOption = <Item startContent={icon} label description layout endContent
+xstyle={[embeddedStyles.root, xstyle]} />`。Vue 版原先在 `SelectorOption.vue` 内联复刻
+Item 的行结构（自建 `__start` / `__content` / `__label` / `__end` 与行样式，文件内
+已注明代码复用债（G15））。Item 落地后已改为**直接组合 `../Item`**：
+
+- 删除：内联的行布局声明（display/flex/gap/字体/行高/颜色/size 宽度、stacked 与
+  inline 的 label/description 截断规则）与手写 `data-density="balanced"` /
+  `data-align="center"`；这些现在由 Item 的 `themeProps('item')` 默认值与行样式提供。
+- 保留（官方 SelectorOption 自有）：`embeddedStyles.root` 的 4 条声明
+  （padding-block / padding-inline / border-radius / min-width）仍写在 SFC 的
+  `.astryx-selector-option` 上（对应 L3 spec `root` key）；`themeProps('selector-option')`
+  稳定类与 `layout`（RowLayout context 强制 inline）语义不变。
+- 槽映射：`icon` → Item `startContent`、默认插槽 → `label`、`description` /
+  `end-content` 同名映射；`xstyle` 透传给 Item（内联合并，ADR-5）。
+- parity:dom `SelectorOption` 7 fixtures 与官方逐节点一致（含 inline/stacked、
+  icon、endContent、description 的 id 连线）。
+
+`useCombobox` 支持官方字段模式的 `getFieldProps`、`getListboxProps` 和
+`getOptionProps`，由调用方布局和播报。方向键循环跳过禁用项，空结果下保持
+原生字段焦点，Escape 先关闭结果。列表绑定含 Vue 模板 ref，键盘高亮在
+列表所在文档滚动，悬停高亮不会触发滚动。Vue 返回原生事件绑定名，
+`highlightedIndex` 保持响应式 ref，getter 形式的既有调用可以继续使用。
+
+## 未覆盖 / 后续
+- `renderValue` 在 InputGroup 内的 clamp / RowLayout `inline` 强制（context 已提供，
+  fixtures 未覆盖 InputGroup 组合，InputGroup 由并行代理移植）；
+- `action` 选项的开发期告警（官方 devWarn）；
+- `SelectorOption` 的 `xstyle` 走 Item 内联样式合并（ADR-5），xstyle 不可 JSON
+  序列化故不进 L2 fixtures，行为由 Item 单测覆盖。
+
+
+## 历史 L5 交互态修复记录（w13-motion-d，2026-11-25）
+
+`node scripts/parity/parity-visual-states.mjs Selector`：**11 ❌ → 0 ❌**
+（35 fixtures × 5 状态，hover/focus-visible/active 全 ✅；记录 105 ✅ / 0 ❌ / 36 ➖）。
+
+### 1) variant-secondary / variant-secondary-sm / variant-ghost：focus-visible（3 条）
+
+- **根因**：官方 `focusWithinOwner` 的环用 `outline-offset: var(--focus-outline-offset)`
+  （正值，环画在控件盒**外侧**）；Vue 写成了 `calc(-1 * var(--focus-outline-width))`
+  （内缩环），像素上整圈 2px 环错位 → 10–11% 差异。
+- **修法**：`SelectorControl.vue` 的 ghost/secondary `:focus-within` 环改用
+  `outline-offset: var(--focus-outline-offset)`。
+
+### 2) 同一批 fixture：active（3 条，48–58%）
+
+- **根因**：官方 `interactionOverlayStyles.backgroundImage` 的 `:active` 臂画
+  `--color-overlay-pressed`（鼠标按住），Vue 只有 hover 臂与 `[data-astryx-press='on']`
+  触摸臂；鼠标按住时显示的是 hover 底色 → 整块背景色差。官方 hover 臂还包在
+  `@media (hover: hover)` 里、pressed 顺序在 hover 之后。
+- **修法**：按官方的顺序/介质补齐「hover（`@media (hover: hover)`）< `:active` pressed <
+  `[data-astryx-press]`」三条规则，粗指针下 `:active` 的 background-image 设 `none`
+  （与官方 `@media (pointer: coarse)` 一致）。
+
+### 3) status-secondary-detached-default（focus-visible + active，2 条）
+
+- 与 1)/2) 同一组 variant=secondary 规则（该 fixture 只是带 detached status），随修法转绿。
+
+### 4) is-default-open（hover + focus-visible + active，3 条，最大 50.68%）
+
+打开态的三层叠加缺陷（此前首帧 L5 不覆盖打开态，故未暴露）：
+
+- **选中项覆盖 trigger 未实现**：官方把浮层上移，使选中项中心对准 trigger 中心
+  （macOS 风格）。Vue 浮层固定在 trigger 下方 → 打开态截到的是「trigger 正常态」。
+  修法见已登记偏差 #1。
+- **浮层表面缺失**：官方 `usePopover` 的 surface（`--color-background-popover` /
+  `--radius-container` / `--shadow-low`）自动套在浮层上；Vue 复用裸 `Layer`，列表行
+  背景透明 → trigger 文字透出（双影）。修法：`Selector.popoverStyles.ts` 运行时注入
+  surface（不在 SFC `<style>` 里，避免 parity:css 记多余属性）。
+- **Teleport 后尺寸类失效**：选项行尺寸原写成祖先限定
+  `.astryx-selector[data-size='md'] .astryx-selector__option`，但浮层经 Layer
+  **Teleport 到层宿主**，不在 `.astryx-selector` 子树内 → 规则永不命中，行高落到
+  36px（官方 32px），选中项中心测量随之偏 2px。修法：改为官方同形的行内尺寸类
+  `.astryx-selector__option--size-{sm,md,lg}`。
+
+### 验收
+
+```bash
+node scripts/parity/parity-visual-states.mjs Selector   # ✅ 105 / ❌ 0 / ➖ 36 · 组件 1/1
+```
+
+（本轮修复均在 `components/Selector/` 内：`SelectorControl.vue` 的 CSS/测量接线 +
+新增 `Selector.popoverStyles.ts`；未改共享文件、未放宽截图阈值。）
+
+## L5 视觉回归修复记录（w10-l5-size，2026-11-25）
+
+**SelectorOption（7/7 → 全部「尺寸不符」800×20 vs 800×36，padding-block 0 vs 8px）**
+
+- **根因**：官方 `embeddedStyles.root` 通过 Item 的 `xstyle` 最后应用（padding-block/inline 归零、
+  border-radius 0、min-width 0）；Vue 侧 `.astryx-selector-option`(0,1,0) 被 Item 的
+  `.astryx-item[data-density='balanced']`(0,2,0) 反压。
+- **修法**：`SelectorOption.vue` 选择器提为 `.astryx-item.astryx-selector-option[data-density]`(0,3,0)。
+- **修复后**：7/7 ✅、最大差异率 0.000%。
+
+## P4 接线（2026-11-25，w14-wiring）
+
+- 删除 `Selector.i18n.ts`；Selector 家族 29 例（含 MultiSelector 20 例）通过。
+- `MultiSelector` 目录内的内联 `t` 文案对象不在本批 .i18n.ts shim 范围内（未改）。

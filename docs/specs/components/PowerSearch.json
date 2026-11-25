@@ -1,0 +1,399 @@
+{
+  "name": "PowerSearch",
+  "displayName": "Power Search",
+  "group": "PowerSearch",
+  "category": "Form Controls",
+  "tier": 4,
+  "keywords": [
+    "powersearch",
+    "search",
+    "searchbar",
+    "filter",
+    "filterbar",
+    "faceted",
+    "querybuilder",
+    "structured",
+    "omnibar"
+  ],
+  "description": "PowerSearch is a structured filter bar where each token represents a field, operator, and value. Use it for complex multi-dimensional filtering when users need to combine multiple search criteria. For simple single-field search, use a text input instead. Host `data-*` attributes, `data-testid` included, reach the primary control: the combobox input in the popover presentation and the trigger button in the sheet presentation. The `components.Token` and `components.Editor` defaults, `PowerSearchToken` and `PowerSearchFilterEditor`, pass them to the token and the editor root.",
+  "usage": {
+    "description": "PowerSearch is a structured filter bar where each token represents a field, operator, and value. Use it for complex multi-dimensional filtering when users need to combine multiple search criteria. For simple single-field search, use a text input instead. Host `data-*` attributes, `data-testid` included, reach the primary control: the combobox input in the popover presentation and the trigger button in the sheet presentation. The `components.Token` and `components.Editor` defaults, `PowerSearchToken` and `PowerSearchFilterEditor`, pass them to the token and the editor root.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Define clear, descriptive field names and aliases so users can quickly find the filter they need."
+      },
+      {
+        "guidance": true,
+        "description": "Provide a result count to give users feedback on how their filters affect the data set."
+      },
+      {
+        "guidance": false,
+        "description": "Use PowerSearch for simple keyword searches; a standard text input is more appropriate for single-field lookups."
+      },
+      {
+        "guidance": false,
+        "description": "Wrap a disabled PowerSearch in Tooltip to explain why it is disabled; disabled controls swallow the hover events the wrapper needs. Use the disabledMessage prop instead."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "config",
+      "type": "PowerSearchConfig",
+      "required": true,
+      "default": null,
+      "description": "Configuration defining available fields, operators, and their value types."
+    },
+    {
+      "name": "filters",
+      "type": "ReadonlyArray<PowerSearchFilter>",
+      "required": true,
+      "default": null,
+      "description": "Currently active filters."
+    },
+    {
+      "name": "onChange",
+      "type": "(filters: ReadonlyArray<PowerSearchFilter>, changeType: 'add' | 'edit' | 'remove', index: number) => void",
+      "required": true,
+      "default": null,
+      "description": "Called when filters change. changeType is 'add', 'edit', or 'remove'. index is the affected filter's position."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "'Search'",
+      "description": "Accessible label for the search input."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Visually hides the label while keeping it accessible."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "'Search...'",
+      "description": "Placeholder text shown when no filters are selected."
+    },
+    {
+      "name": "hasAutoFocus",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Auto-focus the input on mount."
+    },
+    {
+      "name": "hasClear",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show a clear-all button that removes every editable filter. Read-only filters stay."
+    },
+    {
+      "name": "isReadOnly",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Prevent adding, editing, or removing filters."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the entire component."
+    },
+    {
+      "name": "disabledMessage",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Explains why the search is disabled. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the input focusable via aria-disabled (input stays blocked). Use this instead of wrapping a disabled PowerSearch in Tooltip. Disabled controls swallow the hover events an external Tooltip needs."
+    },
+    {
+      "name": "status",
+      "type": "{type: 'warning' | 'error' | 'success', message?: string}",
+      "required": false,
+      "default": null,
+      "description": "Validation status object with type and optional message."
+    },
+    {
+      "name": "startIcon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon to display at the start of the input, before any filter tokens; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element. Forwarded to the internal Tokenizer.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "search",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "statusVariant",
+      "type": "'attached' | 'detached' | 'tooltip'",
+      "required": false,
+      "default": "'attached'",
+      "description": "How the status message is placed relative to the input. attached overlaps directly below the input (bordered treatment); detached floats below as a separate element with spacing; tooltip reveals the message in an info-tip button."
+    },
+    {
+      "name": "maxTokenLength",
+      "type": "number",
+      "required": false,
+      "default": "40",
+      "description": "Max character length for filter value display in tokens."
+    },
+    {
+      "name": "maxOperatorMenuItems",
+      "type": "number",
+      "required": false,
+      "default": "10",
+      "description": "Maximum suggestions shown in string and entity value typeaheads. Does not affect the main field search menu or enum value menus."
+    },
+    {
+      "name": "maxSearchResults",
+      "type": "number",
+      "required": false,
+      "default": "10",
+      "description": "Max ranked results for a non-empty query. Does not affect a field value editor. Browsing with an empty query shows up to 1,000 fields."
+    },
+    {
+      "name": "menuWidth",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Width in pixels for the main field/search menu. Does not affect field value editors."
+    },
+    {
+      "name": "popoverSaveButtonLabel",
+      "type": "string",
+      "required": false,
+      "default": "'Apply'",
+      "description": "Label for the save button in the edit popover."
+    },
+    {
+      "name": "timezoneID",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "IANA zone a date-only date_absolute value, and each absolute part of a date_range, is read and written in: the day shows, edits and stores (as that midnight) in it; unset, a day is its UTC day. A date_absolute with isDateOnly: false shows and edits its date and time in it; unset, in the viewer's zone. E.g. \"America/New_York\". Date values are written in the InternationalizationProvider calendar, such as calendar=\"persian\"; filter values stay Unix seconds."
+    },
+    {
+      "name": "handleRef",
+      "type": "Ref<PowerSearchHandle>",
+      "required": false,
+      "default": null,
+      "description": "Imperative handle with focusTypeahead() and blurTypeahead() methods."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content to display at the end of the input row. Useful for action buttons or other controls.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "chevronDown",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Badge",
+          "props": {
+            "label": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "resultCount",
+      "type": "number | string",
+      "required": false,
+      "default": null,
+      "description": "Number of results matching the current filters. When a number, formatted as \"N results\". When a string, displayed as-is. Changes are announced to screen readers via a polite live region."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'md'",
+      "description": "Size of the search input and tokens."
+    },
+    {
+      "name": "menuWidth",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Maximum width for the operator/value dropdown menu in pixels."
+    },
+    {
+      "name": "maxOperatorMenuItems",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Maximum number of items displayed in the operator dropdown."
+    },
+    {
+      "name": "tokenOverflowBehavior",
+      "type": "'none' | 'unfocusedInline' | 'unfocusedLayer'",
+      "required": false,
+      "default": "'none'",
+      "description": "Controls how tokens overflow when the container is too narrow. Forwarded to Tokenizer."
+    },
+    {
+      "name": "onFocus",
+      "type": "(e: React.FocusEvent) => void",
+      "required": false,
+      "default": null,
+      "description": "Fires when focus enters the search input."
+    },
+    {
+      "name": "onBlur",
+      "type": "(e: React.FocusEvent) => void",
+      "required": false,
+      "default": null,
+      "description": "Fires when focus leaves the search input."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be a stylex.create() value."
+    },
+    {
+      "name": "presentation",
+      "type": "'popover' | 'bottom-sheet' | 'adaptive'",
+      "required": false,
+      "default": "'adaptive'",
+      "description": "How the field presents filter editing. adaptive (the default) uses the bottom sheet on compact touch screens and the popover otherwise, resolved the same way Selector resolves it; the server render and the hydrating render are the popover. popover is the tokenizer field with its typeahead and the editor popover on every device. bottom-sheet makes the whole field, on every device, one trigger showing display-only filter tokens: it opens a Filters sheet listing the filters as rows that edit or remove a filter, with Add filter, Done, and Clear all (which asks first and keeps read-only filters); an Add filter sheet with the fields (or the content search with inline suggestions) opens above it, and a value step that stages operator → value and confirms from its footer opens above that. Dismissing a step reveals the one beneath. The flow edits a draft: adding, editing and removing filters and Clear all change the draft, and onChange is called when Done applies it, once per edit in order; dismissing the flow with a changed draft asks before discarding it. List values edit through the Tokenizer's own sheet. In the sheet presentation menuWidth and tokenOverflowBehavior have no surface to act on and warn in development. Pass presentation=\"popover\" to keep the tokenizer field and the editor popover on every device."
+    }
+  ],
+  "examples": [
+    {
+      "label": "Keep the popover on every device",
+      "code": "const [filters, setFilters] = useState([]);\n<PowerSearch\n  config={config}\n  filters={filters}\n  onChange={next => setFilters(next)}\n  presentation=\"popover\"\n/>"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-power-search"
+      }
+    ],
+    "vars": [
+      {
+        "name": "--_power-search-sheet-hit-inset",
+        "description": "Outset of the invisible hit area of the touch sheet's icon-sized actions (the Filters header's Add filter and each row's remove button), applied to a ::after overlay. 0 on a fine pointer; negative on a coarse one, which grows the action to a 44px touch target without changing what is drawn.",
+        "default": "0px",
+        "private": true
+      },
+      {
+        "name": "--_power-search-sheet-hit-content",
+        "description": "Whether the touch sheet's invisible hit overlay exists. `none` on a fine pointer, so no ::after is generated and hover still reaches the action; `\"\"` on a coarse one, where the overlay provides the 44px touch target.",
+        "default": "none",
+        "private": true
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "PowerSearch",
+    "docDir": "PowerSearch",
+    "files": [
+      "PowerSearch.doc.mjs",
+      "PowerSearch.tsx",
+      "PowerSearchBottomSheet.tsx",
+      "PowerSearchEditPopover.tsx",
+      "PowerSearchFilterEditor.tsx",
+      "PowerSearchToken.tsx",
+      "PowerSearchValueEditor.tsx",
+      "formatFilterValue.ts",
+      "formatTokenValue.ts",
+      "index.ts",
+      "powerSearchDateZone.ts",
+      "powerSearchSheetUtils.ts",
+      "resolveDateTimeRangePart.ts",
+      "resolveOperatorLabel.ts",
+      "types.ts",
+      "useInternalConfig.ts",
+      "usePowerSearchConfig.doc.mjs",
+      "usePowerSearchConfig.ts",
+      "usePowerSearchSource.ts",
+      "utils.ts"
+    ],
+    "loc": 9207,
+    "exports": [
+      "PowerSearch",
+      "PowerSearchPresentation",
+      "PowerSearchProps",
+      "PowerSearchSize",
+      "PowerSearchToken",
+      "PowerSearchFilterEditor",
+      "resolveOperatorLabel",
+      "createPowerSearchConfig",
+      "usePowerSearchConfig",
+      "FieldDefinition",
+      "InferData",
+      "PowerSearchField",
+      "PowerSearchOperator",
+      "PowerSearchOperatorBase",
+      "PowerSearchOperatorWithLabel",
+      "PowerSearchOperatorWithI18nKey",
+      "EmptyOperatorValue",
+      "StringOperatorValue",
+      "StringListOperatorValue",
+      "IntegerOperatorValue",
+      "FloatOperatorValue",
+      "TimeOperatorValue",
+      "DateAbsoluteOperatorValue",
+      "DateRelativeOperatorValue",
+      "DateRangeOperatorValue",
+      "EnumOperatorValue",
+      "EnumListOperatorValue",
+      "EntityListOperatorValue",
+      "CustomOperatorValue",
+      "NestedOperatorValue",
+      "FilterValueEmpty",
+      "FilterValueString",
+      "FilterValueStringList",
+      "FilterValueInteger",
+      "FilterValueFloat",
+      "FilterValueTime",
+      "FilterValueDateAbsolute",
+      "FilterValueDateRelative",
+      "FilterValueDateRange",
+      "FilterValueEnum",
+      "FilterValueEnumList",
+      "FilterValueEntityList",
+      "FilterValueCustom",
+      "FilterValueNested",
+      "PartialFilter",
+      "PowerSearchEntity",
+      "DateTimeRange",
+      "DateTimeRangePart",
+      "DateRangeFilterPreset",
+      "RelativeDateFilterPreset",
+      "OperatorTokenizationConfig",
+      "PowerSearchChangeType",
+      "PowerSearchHandle",
+      "PowerSearchEditorProps",
+      "PowerSearchComponentOverride",
+      "PowerSearchComponents"
+    ]
+  },
+  "publicNames": [
+    "PowerSearch"
+  ]
+}
