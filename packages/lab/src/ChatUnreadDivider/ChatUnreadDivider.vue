@@ -1,21 +1,33 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts">
 import {getTestId} from '../internal/testId';
-import {ref} from 'vue';
-import {themeProps, toStyle} from '@syntrofic/core/utils';
+import {ref, useAttrs, type StyleValue} from 'vue';
+import {cx, themeProps, toStyle, type ClassInput} from '@syntrofic/core/utils';
 
 import type {ChatUnreadDividerProps} from './ChatUnreadDivider.types';
 
 defineOptions({inheritAttrs: false});
-withDefaults(defineProps<ChatUnreadDividerProps>(), {label: 'New'});
+const props = withDefaults(defineProps<ChatUnreadDividerProps>(), {label: 'New'});
 const root = ref<HTMLDivElement | null>(null);
-const binding = themeProps('chat-unread-divider');
+const attrs = useAttrs();
+function rootAttrs() {
+  const {class: callerClass, ...rest} = attrs;
+  const theme = themeProps('chat-unread-divider');
+  return {
+    ...rest,
+    ...theme,
+    class: cx(theme.class, callerClass as ClassInput, props.className),
+    style: [toStyle(props.xstyle), props.style] as StyleValue,
+    role: 'separator',
+    'aria-label': `${props.label} messages below`,
+    'data-testid': getTestId(props),
+  };
+}
 defineExpose({el: root});
 </script>
 
 <template>
-  <div ref="root" v-bind="binding" :class="[className, $attrs.class]" :style="[toStyle(xstyle), style]"
-    role="separator" :aria-label="label + ' messages below'" :data-testid="getTestId($props)">
+  <div ref="root" v-bind="rootAttrs()">
     <span class="astryx-chat-unread-divider__line" />
     <span class="astryx-chat-unread-divider__label">{{ label }}</span>
   </div>
