@@ -388,6 +388,7 @@ const libraryReferences = new Map([
     'AnyLexicalExtension', 'EditorState', 'EditorThemeClasses', 'Klass', 'LexicalEditor', 'LexicalNode',
     'SerializedEditorState',
   ])],
+  ['@lexical/link', new Set(['LinkMatcher'])],
   ['@lexical/markdown', new Set(['Transformer'])],
   ['@lexical/react/LexicalAutoLinkPlugin', new Set(['LinkMatcher'])],
   ['react', new Set([
@@ -2310,6 +2311,8 @@ function vueTypeEquivalent(expected, actual) {
     }
     if (expected.symbol.endsWith('Event')) return isNativeEvent(actual, expected.symbol);
   }
+  if (expected.library === '@lexical/react/LexicalAutoLinkPlugin' && expected.symbol === 'LinkMatcher' &&
+      actual.library === '@lexical/link' && actual.symbol === 'LinkMatcher') return true;
   if (expected.library === '@stylexjs/stylex' && expected.symbol === 'StyleXStyles') return isVueStyleType(actual);
   if (isReactHtmlAttributesCarrier(expected) && isVueAttributesCarrier(actual)) return true;
   if (expected.array === 'any' && actual.array && isVueStyleType(actual.array)) return true;
