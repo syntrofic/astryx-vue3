@@ -1848,13 +1848,46 @@ function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRe
       if (emitted) observedVueBindings[name] = {emit: emitted};
     }
   }
+  // Branch shapes are a union-structure check, not a second place to reject
+  // documented renderer adaptations. Slots, expose refs, emitted callbacks,
+  // v-model/uncontrolled additions, attrs, and renderer style props are checked
+  // by the prop/binding comparisons above. Here they are normalized away so
+  // they do not obscure real discriminated-union differences.
+  const branchNoise = name =>
+    vueBasePropExtras.has(name) || domPropExtras.has(name) || name === 'ref' ||
+    name === 'defaultValue' || name === 'modelValue' || name.startsWith('onUpdate:');
+  const canonicalBranches = (branches, side) => [...new Set(branches.map(shape => JSON.stringify(
+    JSON.parse(shape)
+      .map(([name]) => name)
+      .filter(name => !branchNoise(name) &&
+        !(side === 'upstream' && observedVueBindings[name]?.emit))
+      .sort(),
+  )))].sort();
+  const upstreamBranches = canonicalBranches(upstream.branches, 'upstream');
+  const localBranches = canonicalBranches(local.branches, 'local');
+  // React refs cannot be passed as Vue props in the same shape. The porting
+  // contract documents named ref projections (for example `containerRef` and
+  // `dialogRef`) and element aliases for object refs (for example
+  // `interactiveEl` beside the official `interactiveRef`). Treat those as
+  // renderer adaptations only when the corresponding official prop exists.
+  const observedVueExtraBindings = {};
+  for (const name of extra) {
+    if ((name === 'containerRef' || name === 'dialogRef') && expected.has('ref')) {
+      observedVueExtraBindings[name] = {refProjection: 'ref'};
+    }
+    const alias = name.endsWith('El') ? `${name.slice(0, -2)}Ref` : name === 'anchor' ? 'anchorRef' : undefined;
+    if (alias && expected.has(alias) && actual.has(alias)) {
+      observedVueExtraBindings[name] = {elementAlias: alias};
+    }
+  }
+
   const branchDifference = (upstream.branches.length > 1 || local.branches.length > 1) &&
-    JSON.stringify(upstream.branches) !== JSON.stringify(local.branches);
+    JSON.stringify(upstreamBranches) !== JSON.stringify(localBranches);
   const branches = branchDifference ? {
     upstream: upstream.branches.map(branch => JSON.parse(branch)),
     local: local.branches.map(branch => JSON.parse(branch)),
   } : undefined;
-  return {missing, extra, optionality, observedVueBindings, ...(branches && {branches})};
+  return {missing, extra, optionality, observedVueBindings, observedVueExtraBindings, ...(branches && {branches})};
 }
 
 function compareComponentPropTypes(upstream, local) {
@@ -2209,6 +2242,22 @@ function expandedProperties(type, depth = 0) {
   return [...fields.values()];
 }
 
+function isReactHtmlAttributesCarrier(type) {
+  if (type?.library === 'react' && type.symbol === 'HTMLAttributes') return true;
+  if (!type?.intersection) return false;
+  return type.intersection.map(member => JSON.parse(member)).every(member =>
+    isReactHtmlAttributesCarrier(member) ||
+    member.properties?.every(field => field.name === '"ref"' && field.optional));
+}
+
+function isVueAttributesCarrier(type) {
+  if (type?.reference === 'Record' && type.arguments?.[0] === 'string') return true;
+  if (type?.properties?.every(field =>
+      ['"class"', '"style"', '"ref"'].includes(field.name))) return true;
+  if (!type?.intersection) return false;
+  return type.intersection.map(member => JSON.parse(member)).every(isVueAttributesCarrier);
+}
+
 function vueTypeEquivalent(expected, actual) {
   if (expected === undefined || actual === undefined) return false;
   const same = (left, right) => JSON.stringify(componentTypeShape(left)) === JSON.stringify(componentTypeShape(right));
@@ -2234,6 +2283,11 @@ function vueTypeEquivalent(expected, actual) {
     if (['ReactNode', 'ReactElement', 'JSX.Element'].includes(expected.symbol)) {
       return isVueRenderable(actual, expected.symbol);
     }
+    if (expected.symbol === 'ComponentType' && actual.library === 'vue' && actual.symbol === 'Component') {
+      if (!expected.arguments.length || !actual.arguments.length) return true;
+      return expected.arguments.length === actual.arguments.length &&
+        expected.arguments.every((argument, index) => vueTypeEquivalent(argument, actual.arguments[index]));
+    }
     if (expected.symbol === 'ElementType' || expected.symbol === 'ComponentType') return isVueElementType(actual);
     if (expected.symbol === 'Ref' || expected.symbol === 'RefObject') {
       if (actual.union) {
@@ -2251,6 +2305,8 @@ function vueTypeEquivalent(expected, actual) {
     if (expected.symbol.endsWith('Event')) return isNativeEvent(actual, expected.symbol);
   }
   if (expected.library === '@stylexjs/stylex' && expected.symbol === 'StyleXStyles') return isVueStyleType(actual);
+  if (isReactHtmlAttributesCarrier(expected) && isVueAttributesCarrier(actual)) return true;
+  if (expected.array === 'any' && actual.array && isVueStyleType(actual.array)) return true;
   if (expected.callback && actual.callback) {
     return expected.callback.parameters.length === actual.callback.parameters.length &&
       expected.callback.parameters.every((parameter, index) => {
@@ -2402,7 +2458,8 @@ function compareVueSfcSignature(evidence, expected, record, comparison) {
   const props = componentPropComparison(upstreamProps, localProps, bindings);
   const unmappedMissing = props.missing.filter(name => props.observedVueBindings[name] === undefined &&
     !(name === 'data-testid' && forwardsAttributes));
-  const unmappedExtra = props.extra.filter(name => !isVueBasePropExtra(name, inheritedAttributes));
+  const unmappedExtra = props.extra.filter(name => !isVueBasePropExtra(name, inheritedAttributes) &&
+    props.observedVueExtraBindings[name] === undefined);
   const optionality = props.optionality.filter(name =>
     !(upstreamProps.props.get(name) === false && localProps.props.get(name) === true));
   if (unmappedMissing.length || unmappedExtra.length || optionality.length || props.branches) {
@@ -2421,6 +2478,7 @@ function compareVueSfcSignature(evidence, expected, record, comparison) {
     props: Object.fromEntries(localProps.types),
     ...(bindings.defaultSlot && {slot: 'default'}),
     ...(Object.keys(props.observedVueBindings).length && {bindings: props.observedVueBindings}),
+    ...(Object.keys(props.observedVueExtraBindings).length && {extraBindings: props.observedVueExtraBindings}),
     ...(props.optionality.length && {relaxedOptionality: props.optionality}),
   };
 }
