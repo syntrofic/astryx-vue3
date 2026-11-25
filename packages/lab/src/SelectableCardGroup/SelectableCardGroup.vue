@@ -7,7 +7,7 @@ import {selectableCardGroupKey} from './groupContext';
 import type {SelectableCardGroupProps} from './types';
 
 defineOptions({inheritAttrs: false});
-const props = defineProps<SelectableCardGroupProps>();
+const props = withDefaults(defineProps<SelectableCardGroupProps>(), {children: undefined});
 const attrs = useAttrs();
 const labelID = useId();
 const inputID = useId();

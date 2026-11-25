@@ -4,13 +4,14 @@ import {computed, defineComponent, h, shallowRef} from 'vue';
 import {Avatar} from '@syntrofic/core/Avatar';
 import {ChatTokenizedText, type ChatComposerToken} from '@syntrofic/core/Chat';
 import {Lightbox, type LightboxMedia} from '@syntrofic/core/Lightbox';
-import {Markdown, type MarkdownInlinePlugin, type MarkdownProps} from '@syntrofic/core/Markdown';
+import {Markdown, type MarkdownInlinePlugin} from '@syntrofic/core/Markdown';
+import type {MarkdownPluginEntry} from '@syntrofic/core/Markdown/plugins';
 import type {CommentAgentCommand} from './types';
 
 const props = defineProps<{
   body: string;
   agents?: readonly CommentAgentCommand[];
-  plugins?: MarkdownProps['plugins'];
+  plugins?: readonly MarkdownPluginEntry[];
   inlinePlugins?: readonly MarkdownInlinePlugin[];
 }>();
 const media = shallowRef<LightboxMedia | null>(null);

@@ -28,7 +28,7 @@ defineExpose({el: computed(() => panel.value?.el ?? null)});
     :data-testid="getTestId($props)" @open-change="updateOpen">
     <slot><TriggerContent /></slot>
     <template #content>
-      <EmojiPickerPanel ref="panel" :label="label" :search-label="searchLabel"
+      <EmojiPickerPanel ref="panel" v-bind="$attrs" :label="label" :search-label="searchLabel"
         :chat-options="emojis ?? DEFAULT_CHAT_EMOJIS" :on-select="select" :xstyle="xstyle"
         :class="[className, $attrs.class]" :style="style" />
     </template>

@@ -1,100 +1,102 @@
-<script lang="ts">
+<script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Adapted from Astryx Lab v0.7.17 (MIT).
-import {Text, defineComponent, h, mergeProps, ref, useId, type PropType} from 'vue';
-import {themeProps, toStyle} from '@syntrofic/core/utils';
+import {computed, ref, useAttrs, useId, useSlots, type StyleValue} from 'vue';
+import {cx, themeProps, toStyle, type ClassInput} from '@syntrofic/core/utils';
 import type {ChatReasoningProps} from './ChatReasoning.types';
 
 const part = (name: string) => `astryx-chat-reasoning__${name}`;
 
-function thinkingIcon() {
-  return h('svg', {width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none'}, [
-    h('circle', {cx: 7, cy: 7, r: 5.5, stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-dasharray': '3 2'}),
-    h('circle', {cx: 5.5, cy: 7, r: 0.75, fill: 'currentColor'}),
-    h('circle', {cx: 8.5, cy: 7, r: 0.75, fill: 'currentColor'}),
-  ]);
+defineOptions({inheritAttrs: false});
+const props = withDefaults(defineProps<ChatReasoningProps>(), {label: 'Thinking'});
+const emit = defineEmits<{
+  expandedChange: [isExpanded: boolean];
+  'update:isExpanded': [isExpanded: boolean];
+}>();
+const attrs = useAttrs();
+const slots = useSlots();
+const el = ref<HTMLDivElement | null>(null);
+const internalExpanded = ref(props.defaultIsExpanded ?? false);
+const contentId = useId();
+defineExpose({el});
+
+const expanded = computed(() => props.isExpanded ?? internalExpanded.value);
+
+function toggle() {
+  const next = !expanded.value;
+  if (props.isExpanded === undefined) internalExpanded.value = next;
+  emit('update:isExpanded', next);
+  emit('expandedChange', next);
 }
 
-function chevronIcon() {
-  return h('svg', {width: 12, height: 12, viewBox: '0 0 12 12', fill: 'none'}, [
-    h('path', {d: 'M3 4.5L6 7.5L9 4.5', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}),
-  ]);
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggle();
+  }
 }
 
-export default defineComponent({
-  name: 'ChatReasoning',
-  inheritAttrs: false,
-  props: {
-    children: null as unknown as PropType<ChatReasoningProps['children']>,
-    label: {type: String, default: 'Thinking'},
-    duration: String,
-    isStreaming: Boolean,
-    isExpanded: {type: Boolean, default: undefined},
-    defaultIsExpanded: Boolean,
-    onExpandedChange: Function as PropType<ChatReasoningProps['onExpandedChange']>,
-    xstyle: null as unknown as PropType<ChatReasoningProps['xstyle']>,
-    className: String,
-    style: Object as PropType<ChatReasoningProps['style']>,
-  },
-  emits: {
-    expandedChange: (_isExpanded: boolean) => true,
-    'update:isExpanded': (_isExpanded: boolean) => true,
-  },
-  setup(props, {attrs, emit, expose, slots}) {
-    const el = ref<HTMLDivElement | null>(null);
-    const internalExpanded = ref(props.defaultIsExpanded);
-    const contentId = useId();
-    expose({el});
-
-    function toggle() {
-      const next = !(props.isExpanded ?? internalExpanded.value);
-      if (props.isExpanded === undefined) internalExpanded.value = next;
-      emit('update:isExpanded', next);
-      emit('expandedChange', next);
-    }
-
-    function onKeydown(event: KeyboardEvent) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggle();
-      }
-    }
-
-    return () => {
-      const expanded = props.isExpanded ?? internalExpanded.value;
-      const slot = slots.default?.();
-      const node = slot?.[0];
-      const preview = slot == null
-        ? (typeof props.children === 'string' ? props.children : null)
-        : (slot.length === 1 && node?.type === Text && typeof node.children === 'string' ? node.children : null);
-      const showPreview = !expanded && preview && !props.isStreaming;
-      const showDuration = props.duration != null && !props.isStreaming;
-      return h('div', mergeProps(themeProps('chat-reasoning', {
-        expanded: expanded ? 'expanded' : null,
-        streaming: props.isStreaming ? 'streaming' : null,
-      }), {ref: el, class: props.className, style: [toStyle(props.xstyle), props.style]}, attrs), [
-        h('div', {class: part('header'), role: 'button', tabindex: 0, 'aria-expanded': expanded, 'aria-controls': contentId,
-          onClick: toggle, onKeydown}, [
-          h('span', {class: part('icon')}, [thinkingIcon()]),
-          h('div', {class: part('label-row')}, [
-            h('span', {class: part('label')}, props.label),
-            showDuration ? h('span', {class: part('separator')}, '·') : null,
-            showDuration ? h('span', {class: part('duration')}, props.duration) : null,
-            showPreview ? h('span', {class: part('separator')}, '—') : null,
-            showPreview ? h('span', {class: part('preview')}, preview) : null,
-          ]),
-          h('span', {class: part('chevron')}, [chevronIcon()]),
-        ]),
-        h('div', {id: contentId, class: part('content'), inert: !expanded}, [
-          h('div', {class: part('content-inner')}, [
-            h('div', {class: part('content-padding')}, slot ?? [props.children]),
-          ]),
-        ]),
-      ]);
-    };
-  },
+// The official preview reads `typeof children === 'string'`; Vue slots are
+// functions, so the adaptation unwraps a single plain-text slot vnode.
+const preview = computed(() => {
+  const slot = slots.default?.();
+  if (slot == null) return typeof props.children === 'string' ? props.children : null;
+  const node = slot.length === 1 ? slot[0] : undefined;
+  return node && typeof node.children === 'string' ? node.children : null;
 });
+const showPreview = computed(() => !expanded.value && preview.value != null && preview.value !== '' && !props.isStreaming);
+const showDuration = computed(() => props.duration != null && !props.isStreaming);
+
+function rootAttrs() {
+  const {class: callerClass, ...rest} = attrs;
+  const theme = themeProps('chat-reasoning', {
+    expanded: expanded.value ? 'expanded' : null,
+    streaming: props.isStreaming ? 'streaming' : null,
+  });
+  return {
+    ...rest,
+    ...theme,
+    class: cx(theme.class, callerClass as ClassInput, props.className),
+    style: [toStyle(props.xstyle), props.style] as StyleValue,
+  };
+}
 </script>
+
+<template>
+  <div ref="el" v-bind="rootAttrs()">
+    <div :class="part('header')" role="button" tabindex="0" :aria-expanded="expanded" :aria-controls="contentId"
+      @click="toggle" @keydown="onKeydown">
+      <span :class="part('icon')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" />
+          <circle cx="5.5" cy="7" r="0.75" fill="currentColor" />
+          <circle cx="8.5" cy="7" r="0.75" fill="currentColor" />
+        </svg>
+      </span>
+      <div :class="part('label-row')">
+        <span :class="part('label')">{{ label }}</span>
+        <template v-if="showDuration">
+          <span :class="part('separator')">·</span>
+          <span :class="part('duration')">{{ duration }}</span>
+        </template>
+        <template v-if="showPreview">
+          <span :class="part('separator')">—</span>
+          <span :class="part('preview')">{{ preview }}</span>
+        </template>
+      </div>
+      <span :class="part('chevron')">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+    </div>
+    <div :id="contentId" :class="part('content')" :inert="!expanded">
+      <div :class="part('content-inner')">
+        <div :class="part('content-padding')"><slot>{{ children }}</slot></div>
+      </div>
+    </div>
+  </div>
+</template>
 
 <style>
 @layer astryx-base {

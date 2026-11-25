@@ -1,16 +1,27 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts">
 import {getTestId} from '../internal/testId';
-import {computed, ref, watch} from 'vue';
+import {computed, ref, useAttrs, watch, type StyleValue} from 'vue';
 import {useAnnounce} from '@syntrofic/core/hooks';
 import {useLocale, useTranslator} from '@syntrofic/core/i18n';
-import {themeProps, toStyle} from '@syntrofic/core/utils';
+import {cx, themeProps, toStyle, type ClassInput} from '@syntrofic/core/utils';
 import type {ChatTypingIndicatorProps} from './ChatTypingIndicator.types';
 
 defineOptions({inheritAttrs: false});
 const props = defineProps<ChatTypingIndicatorProps>();
 const root = ref<HTMLDivElement | null>(null);
-const binding = themeProps('chat-typing-indicator');
+const attrs = useAttrs();
+function rootAttrs() {
+  const {class: callerClass, ...rest} = attrs;
+  const theme = themeProps('chat-typing-indicator');
+  return {
+    ...rest,
+    ...theme,
+    class: cx(theme.class, callerClass as ClassInput, props.className),
+    style: [toStyle(props.xstyle), props.style] as StyleValue,
+    'data-testid': getTestId(props),
+  };
+}
 const t = useTranslator();
 const locale = useLocale();
 const list = computed(() => new Intl.ListFormat(locale.value, {style: 'long', type: 'conjunction'}));
@@ -38,8 +49,7 @@ defineExpose({el: root});
 </script>
 
 <template>
-  <div ref="root" v-bind="binding" :class="[className, $attrs.class]" :style="[toStyle(xstyle), style]"
-    :data-testid="getTestId($props)">
+  <div ref="root" v-bind="rootAttrs()">
     <span class="astryx-chat-typing-indicator__dots" aria-hidden="true">
       <span v-for="index in 3" :key="index" class="astryx-chat-typing-indicator__dot" />
     </span>

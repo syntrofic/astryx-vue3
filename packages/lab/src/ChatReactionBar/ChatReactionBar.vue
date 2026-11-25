@@ -1,16 +1,29 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts">
 import {getTestId} from '../internal/testId';
-import {defineComponent, h, ref, type PropType} from 'vue';
+import {defineComponent, h, ref, useAttrs, type PropType, type StyleValue} from 'vue';
 import {Tooltip} from '@syntrofic/core/Tooltip';
-import {themeProps, toStyle} from '@syntrofic/core/utils';
+import {cx, themeProps, toStyle, type ClassInput} from '@syntrofic/core/utils';
 import {ChatEmojiPicker} from '../ChatEmojiPicker';
 import type {ChatReaction, ChatReactionBarProps} from './ChatReactionBar.types';
 
 defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<ChatReactionBarProps>(), {addLabel: 'Add reaction', label: 'Reactions'});
 const root = ref<HTMLDivElement | null>(null);
-const binding = themeProps('chat-reaction-bar');
+const attrs = useAttrs();
+function rootAttrs() {
+  const {class: callerClass, ...rest} = attrs;
+  const theme = themeProps('chat-reaction-bar');
+  return {
+    ...rest,
+    ...theme,
+    class: cx(theme.class, callerClass as ClassInput, props.className),
+    style: [toStyle(props.xstyle), props.style] as StyleValue,
+    role: 'group',
+    'aria-label': props.label,
+    'data-testid': getTestId(props),
+  };
+}
 
 const ReactionPill = defineComponent({
   props: {reaction: {type: Object as PropType<ChatReaction>, required: true}},
@@ -34,8 +47,7 @@ defineExpose({el: root});
 </script>
 
 <template>
-  <div ref="root" v-bind="binding" :class="[className, $attrs.class]" :style="[toStyle(xstyle), style]"
-    role="group" :aria-label="label" :data-testid="getTestId($props)">
+  <div ref="root" v-bind="rootAttrs()">
     <template v-for="reaction in reactions" :key="reaction.emoji">
       <Tooltip v-if="reaction.label != null" :content="reaction.label">
         <ReactionPill :reaction="reaction" />

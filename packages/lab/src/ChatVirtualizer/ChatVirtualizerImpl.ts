@@ -1419,7 +1419,7 @@ export default defineComponent(function ChatVirtualizer<T>(
       if (getItemType) typeByKey.current.set(key, getItemType(item, i));
       const info = {item, index: i};
       const row = slots.item ? slots.item(info) : slots.default ? slots.default(info) : props.renderItem?.(info);
-      return h('div', {key, ref: rowRef(key), 'data-pkey': key}, [row]);
+      return h('div', {key, ref: rowRef(key) as never, 'data-pkey': key}, [row]);
     };
     const spacer = (key: string, node: ReturnType<typeof cell<HTMLDivElement | null>>) =>
       h('div', {key, ref: (el: unknown) => { node.current = el as HTMLDivElement | null; }, 'aria-hidden': true});

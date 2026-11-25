@@ -19,8 +19,7 @@ import type {
   ChatMessageStatus,
 } from '@syntrofic/core/Chat';
 import type {MarkdownInlinePlugin} from '@syntrofic/core/Markdown';
-import type {MarkdownProps} from '@syntrofic/core/Markdown';
-type MarkdownPluginEntry = NonNullable<MarkdownProps['plugins']>[number];
+import type {MarkdownPluginEntry} from '@syntrofic/core/Markdown/plugins';
 
 /**
  * `interactive` enables every permitted action; `non-editable` keeps create,
