@@ -12,7 +12,7 @@ withDefaults(defineProps<AudioPlayerProps>(), {artworkAspectRatio: 1, skipBackSe
 const root = useTemplateRef<InstanceType<typeof MediaPlayer>>('root');
 const attrs = useAttrs();
 function playerAttrs() {
-  const {class: _class, ...rest} = attrs;
+  const {class: _class, style: _style, ...rest} = attrs;
   return rest;
 }
 defineExpose({el: computed(() => root.value?.el ?? null)});

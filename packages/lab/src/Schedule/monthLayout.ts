@@ -88,7 +88,7 @@ export function layoutMonthEvents(
         day => !plainDateIsBefore(day, eventStart),
       );
       let endIndex = days.length - 1;
-      while (endIndex > 0 && plainDateIsAfter(days[endIndex], eventEnd)) {
+      while (endIndex > 0 && plainDateIsAfter(days[endIndex]!, eventEnd)) {
         endIndex -= 1;
       }
       if (startIndex < 0 || endIndex < startIndex) {
@@ -140,7 +140,7 @@ export function layoutMonthEvents(
         isBusy[dayIndex] = true;
       }
       if (placement.level >= lastPaintedLevel) {
-        countedOnDay[dayIndex] += 1;
+        countedOnDay[dayIndex] = (countedOnDay[dayIndex] ?? 0) + 1;
       }
     });
   }
@@ -182,7 +182,7 @@ export function layoutMonthEvents(
         dayIndex,
         week: Math.floor(dayIndex / DAYS_PER_WEEK),
         column: dayIndex % DAYS_PER_WEEK,
-        count: countedOnDay[dayIndex],
+        count: countedOnDay[dayIndex] ?? 0,
       });
     }
   });

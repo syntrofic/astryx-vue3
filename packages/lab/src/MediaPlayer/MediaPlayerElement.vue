@@ -1,16 +1,30 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {mergeProps, onBeforeUnmount, shallowRef, useAttrs} from 'vue';
-import {themeProps} from '@syntrofic/core/utils';
+import {computed, mergeProps, onBeforeUnmount, shallowRef, useAttrs, type CSSProperties} from 'vue';
+import {themeProps, type XStyle} from '@syntrofic/core/utils';
 import {useMediaPlayerContext} from './MediaPlayerContext';
-import type {MediaPlayerAudioElementProps, MediaPlayerVideoElementProps} from './types';
+
+/**
+ * Vue passes native media attributes through attrs. Only the component's own
+ * discriminator and style contract are props here; the exported
+ * MediaPlayerElementProps types retain the official camel-cased media API.
+ */
+interface MediaPlayerElementInputProps {
+  kind: 'audio' | 'video';
+  xstyle?: XStyle;
+  className?: string;
+  style?: CSSProperties;
+}
 
 defineOptions({inheritAttrs: false});
-const props = withDefaults(defineProps<Omit<MediaPlayerAudioElementProps, 'kind'> &
-  Partial<Omit<MediaPlayerVideoElementProps, 'kind'>> & {kind: 'audio' | 'video'}>(), {playsInline: true});
+const props = defineProps<MediaPlayerElementInputProps>();
 const attrs = useAttrs();
 const {element} = useMediaPlayerContext('MediaPlayerElement');
 const el = shallowRef<HTMLMediaElement | null>(null);
+const playsInline = computed(() => {
+  const value = attrs.playsInline ?? attrs.playsinline;
+  return value == null || value === '' ? true : value !== false;
+});
 function attach(value: unknown) {
   const previous = el.value;
   el.value = value as HTMLMediaElement | null;
@@ -27,15 +41,13 @@ defineExpose({el});
 </script>
 
 <template>
-  <component :is="kind" :ref="attach" v-bind="nativeAttrs()"
-    :src="src" :preload="preload" :crossorigin="crossOrigin" :autoplay="autoPlay" :muted="muted" :loop="loop"
-    :controls="false" :poster="kind === 'video' ? props.poster : undefined"
-    :playsinline="kind === 'video' && playsInline"
-    :width="kind === 'video' ? width : undefined" :height="kind === 'video' ? height : undefined"
-    :disablepictureinpicture="kind === 'video' && disablePictureInPicture ? '' : undefined"
-    :disableremoteplayback="kind === 'video' && disableRemotePlayback ? '' : undefined">
+  <video v-if="kind === 'video'" :ref="attach" v-bind="nativeAttrs()"
+    :controls="false" :playsinline="playsInline">
     <slot />
-  </component>
+  </video>
+  <audio v-else :ref="attach" v-bind="nativeAttrs()" :controls="false">
+    <slot />
+  </audio>
 </template>
 
 <style>

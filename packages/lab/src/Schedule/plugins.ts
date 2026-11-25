@@ -25,7 +25,7 @@ const PaginationControls = defineComponent({
     const ctx = useScheduleContext();
     function arrow(icon: 'chevronLeft' | 'chevronRight', label: string, onClick: () => void) {
       return h(IconButton, {icon, label, onClick, size: 'sm'}, {icon: () =>
-        h(Icon, {icon, size: 'sm', color: 'inherit', xstyle: rtlStyles.mirror}),
+        h(Icon, {icon, size: 'sm', color: 'inherit', class: rtlStyles.mirror}),
       });
     }
     return () => h(ButtonGroup, {label: 'Schedule pagination', size: 'sm'}, {default: () => [

@@ -2,6 +2,7 @@
 import {computed, defineComponent, h, nextTick, onMounted, onScopeDispose, onUpdated, shallowRef, type VNodeChild} from 'vue';
 import {Heading, Spinner, plainDateFormat, plainDateFromInstant, plainDateIsBefore, plainDateIsEqual, plainDateToInstant, usePopover, type CalendarSystem, type PlainDate} from '@syntrofic/core';
 import {useScrollableArea} from '@syntrofic/core/ScrollableArea';
+import {HStack} from '@syntrofic/core/Layout';
 import {layerAnimations} from '@syntrofic/core/Layer';
 import {getLocaleDirection} from '@syntrofic/core/i18n';
 import {focusOutlineStyles} from '@syntrofic/core/utils';
@@ -43,11 +44,13 @@ export function frame(ctx: ReturnType<typeof useScheduleContext>, title: Schedul
   for (const plugin of ctx.plugins) {
     header = plugin.renderHeader?.(header.startContent, header.centerContent, header.endContent) ?? header;
   }
-  return h('section', {class: 'astryx-schedule__frame', 'aria-label': titleLabel, 'aria-busy': ctx.isLoading || undefined}, [
-    h('header', {class: 'astryx-schedule__header'}, [
-      h('div', [header.startContent]), h('div', [header.centerContent]), h('div', [header.endContent]),
+  return h('section', {class: 'astryx-schedule__frame', 'aria-label': titleLabel}, [
+    h('div', {class: 'astryx-schedule__header'}, [
+      h(HStack, {gap: 8, align: 'center', class: 'astryx-schedule__header-controls'}, () => header.startContent),
+      h(HStack, {gap: 8, align: 'center', class: 'astryx-schedule__header-title'}, () => header.centerContent),
+      h(HStack, {gap: 8, align: 'center', justify: 'end', class: 'astryx-schedule__header-status'}, () => header.endContent),
     ]),
-    h('div', {class: 'astryx-schedule__content'}, [content]),
+    content,
   ]);
 }
 export function dateLabel(day: PlainDate, locale: string, calendar: CalendarSystem, options: Intl.DateTimeFormatOptions) {

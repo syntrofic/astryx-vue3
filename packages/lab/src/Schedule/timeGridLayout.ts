@@ -84,13 +84,13 @@ export function layoutTimedEvents<Event extends {id: string}>(
     for (const interval of cluster) {
       let column = columns.findIndex(occupants => {
         const last = occupants[occupants.length - 1];
-        return last.visibleEnd <= interval.visibleStart;
+        return last != null && last.visibleEnd <= interval.visibleStart;
       });
       if (column < 0) {
         column = columns.length;
         columns.push([]);
       }
-      columns[column].push(interval);
+      columns[column]?.push(interval);
       columnOf.set(interval, column);
     }
 
@@ -98,7 +98,7 @@ export function layoutTimedEvents<Event extends {id: string}>(
       const columnStart = columnOf.get(interval) ?? 0;
       let columnSpan = 1;
       for (let next = columnStart + 1; next < columns.length; next += 1) {
-        if (columns[next].some(occupant => overlaps(occupant, interval))) {
+        if ((columns[next] ?? []).some(occupant => overlaps(occupant, interval))) {
           break;
         }
         columnSpan += 1;

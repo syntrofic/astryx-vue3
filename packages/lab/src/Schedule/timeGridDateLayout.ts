@@ -25,7 +25,7 @@ export function getMinutesSinceStartOfDay(
       .filter(part => part.type !== 'literal')
       .map(part => [part.type, Number(part.value)]),
   );
-  return lookup.hour * 60 + lookup.minute;
+  return (lookup.hour ?? 0) * 60 + (lookup.minute ?? 0);
 }
 
 export function getAllDayEventSegments(
@@ -47,7 +47,7 @@ export function getAllDayEventSegments(
       let endIndex = startIndex;
       while (
         endIndex + 1 < days.length &&
-        eventOccursOnDate(event, days[endIndex + 1], timezoneID)
+        eventOccursOnDate(event, days[endIndex + 1]!, timezoneID)
       ) {
         endIndex += 1;
       }
