@@ -932,7 +932,7 @@ function renderTable(
 ): VNode {
   const colMinWidths = computeTableColumnMinWidths(node);
   const [header, ...rows] = node.children;
-  const headerRow: MarkdownAstTableRow = header ?? {
+  const headerRow: MarkdownAstTableRow<RuntimeExtensionNode> = header ?? {
     type: 'tableRow',
     children: [],
   };
@@ -961,7 +961,9 @@ function renderTable(
 
   // 与表格方向相反的单元格（官方 readsAgainstTable）：列分隔线画在表格的
   // inline-end 侧，显式对齐也在表格方向下解析。
-  const readsAgainstTable = (cell: MarkdownAstTableCell): boolean => {
+  const readsAgainstTable = (
+    cell: MarkdownAstTableCell<RuntimeExtensionNode>,
+  ): boolean => {
     const cellDirection = blockDirection(cell, ctx.direction);
     return (
       cellDirection != null &&

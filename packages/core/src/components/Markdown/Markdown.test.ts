@@ -85,7 +85,8 @@ describe('Markdown — inline display', () => {
     const html = await render({display: 'inline'}, '**bold** and `code`');
     expect(html).toMatch(/^<span[^>]*class="astryx-markdown/);
     expect(html).not.toContain('role="document"');
-    expect(html).toContain('<strong>bold</strong>');
+    // <strong> 携带官方 styles.bold（font-weight-semibold）对应的内部 part 类。
+    expect(html).toMatch(/<strong[^>]*>bold<\/strong>/);
     expect(html).toContain('astryx-code');
   });
 });
@@ -93,9 +94,11 @@ describe('Markdown — inline display', () => {
 describe('Markdown — enabled inline syntax', () => {
   it('renders strong / emphasis / delete / inline code', async () => {
     const html = await render({}, 'a **b** *c* ~~d~~ `e`');
-    expect(html).toContain('<strong>b</strong>');
+    // 官方 styles.bold / styles.strikethrough（hashed StyleX 类）在 Vue 版是
+    // 内部 part 类 astry x-markdown__strong / __strikethrough；<em> 官方无类。
+    expect(html).toMatch(/<strong class="astryx-markdown__strong">b<\/strong>/);
     expect(html).toContain('<em>c</em>');
-    expect(html).toContain('<del>d</del>');
+    expect(html).toMatch(/<del class="astryx-markdown__strikethrough">d<\/del>/);
     expect(html).toContain('>e</code>');
   });
 
@@ -262,7 +265,7 @@ describe('Markdown — citations', () => {
 describe('Markdown — API mapping and fallbacks', () => {
   it('accepts the source through the children prop as well as the default slot', async () => {
     const html = await render({children: '**bold**'}, undefined);
-    expect(html).toContain('<strong>bold</strong>');
+    expect(html).toMatch(/<strong[^>]*>bold<\/strong>/);
   });
 
   it('supports custom renderer components (heading / link)', async () => {

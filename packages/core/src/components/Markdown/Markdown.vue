@@ -9,7 +9,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="const Plugins extends ReadonlyArray<MarkdownPluginEntry> = readonly []">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Markdown/Markdown.tsx（2666 行）。
 
@@ -47,6 +47,7 @@ import {
   type VNode,
 } from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
+import {devPropError} from '../../composables/devWarning';
 import {useStreamingText} from '../../composables/useStreamingText';
 import {useTheme} from '../../theme';
 import {useLinkComponent} from '../Link';
@@ -89,7 +90,7 @@ registerEnglishFallback(markdownEnglish);
 
 defineOptions({name: 'AstryxMarkdown', inheritAttrs: false});
 
-const props = withDefaults(defineProps<MarkdownProps>(), {
+const props = withDefaults(defineProps<MarkdownProps<Plugins>>(), {
   children: undefined,
   display: 'block',
   density: 'default',
@@ -162,6 +163,19 @@ function flattenSlotText(node: unknown): string {
 }
 
 const source = computed<string>(() => {
+  // 官方 Markdown.tsx（非生产构建）：`children` 必填，缺失即 throw devPropError。
+  // Vue 版默认插槽可替代 children prop（文档化的 Vue 适配），两者皆空才报错。
+  if (
+    import.meta.env.DEV &&
+    props.children == null &&
+    slots.default == null
+  ) {
+    throw devPropError(
+      'Markdown',
+      'children',
+      "is required: the Markdown source as a string, for example <Markdown>{'# Title'}</Markdown>.",
+    );
+  }
   if (props.children != null) return String(props.children);
   const slot = slots.default;
   if (slot == null) return '';

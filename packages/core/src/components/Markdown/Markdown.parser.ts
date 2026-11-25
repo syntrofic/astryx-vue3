@@ -926,7 +926,7 @@ function listItemScopeOf(line: string): ListItemScope | null {
   const markerEnd = marker[0].length;
   const spacesAfter = getIndent(line.slice(markerEnd));
   return {
-    base: marker[1].length,
+    base: marker[1]!.length,
     content: spacesAfter >= 4 ? markerEnd : markerEnd + spacesAfter,
     ordered: marker[2] !== '-' && marker[2] !== '*' && marker[2] !== '+',
   };
@@ -1978,9 +1978,9 @@ function resolveEmphasis(
       wrapper =
         children.length === 1 &&
         only === lastStrong?.node &&
-        lastStrong.opener === opener &&
-        lastStrong.closer === closer &&
-        only.type === 'strong'
+        lastStrong!.opener === opener &&
+        lastStrong!.closer === closer &&
+        only!.type === 'strong'
           ? {
               type: 'strong',
               children: [{type: 'emphasis', children: only.children}],
@@ -2457,8 +2457,8 @@ function parseInlineImpl(
         i += 1 + lineEnding;
         continue;
       }
-      if (isAsciiPunctuation(text[i + 1])) {
-        nodes.push({type: 'text', value: text[i + 1]});
+      if (isAsciiPunctuation(text[i + 1]!)) {
+        nodes.push({type: 'text', value: text[i + 1]!});
         i += 2;
         continue;
       }
