@@ -361,10 +361,12 @@ describe('GestureHost', () => {
     element.dispatchEvent(pointer('pointermove', element, {x: 40, y: 10, time: 20}));
     expect(pan.state).toBe('began');
     detach();
-    // The gesture is cancelled (the finger is still down, so the recognizer
-    // keeps its contact until it lifts).
+    // The gesture is cancelled. With nothing attached the host's listeners
+    // go and the contact is cancelled with them (`spec:AST-094` FR24), so the
+    // recognizer's terminal state resets to `possible` as UIKit's does once
+    // its touches end.
     expect(transitions).toContain('cancelled');
-    expect(pan.state).toBe('cancelled');
+    expect(pan.state).toBe('possible');
   });
 
   it('takes a trackpad wheel as a pan contact and prevents the page scroll', () => {

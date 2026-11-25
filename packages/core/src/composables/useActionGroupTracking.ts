@@ -85,7 +85,8 @@ export function resolveNearestAction(
     y,
     neighbours.length === 0 ? targets : [...targets, ...neighbours],
   );
-  return index >= 0 && index < targets.length ? targets[index].element : null;
+  const hit = index >= 0 && index < targets.length ? targets[index] : undefined;
+  return hit?.element ?? null;
 }
 
 /**
@@ -137,7 +138,7 @@ class ActionGroupPress extends LongPressGestureRecognizer {
 export function useActionGroupTracking(
   root: MaybeRefOrGetter<HTMLElement | null>,
   source: MaybeRefOrGetter<ActionGroupTrackingOptions>,
-): LongPressGestureRecognizer {
+): ActionGroupPress {
   const enabled = () => toValue(source).isEnabled !== false;
   let pointer: PointerKind = 'touch';
   let landed: Node | null = null;
@@ -214,7 +215,12 @@ export function useActionGroupTracking(
           const active = document?.activeElement;
           const view = document?.defaultView as (Window & {CSS?: Partial<Pick<typeof CSS, 'supports'>>}) | null | undefined;
           const webkit = view?.CSS?.supports?.('(-webkit-touch-callout: none)') === true;
-          const clickFocuses = pointer === 'touch' ? !webkit : tracker.beganOn === active;
+          // 官方：鼠标/笔需要 `beganOn != null && focusedBefore === beganOn`——
+          // 按压开始处的控件在 pointerdown 时已获得浏览器的焦点答案。
+          const clickFocuses =
+            pointer === 'touch'
+              ? !webkit
+              : tracker.beganOn != null && tracker.beganOn === active;
           const lift = tracker.highlighted;
           if (clickFocuses && lift?.isConnected && !lift.matches(DISABLED_SELECTOR) && lift !== active) {
             lift.focus({preventScroll: true, focusVisible: false} as FocusOptions);
@@ -230,6 +236,10 @@ export function useActionGroupTracking(
           break;
       }
     },
-    {isEnabled: enabled, manageStyle: toValue(source).manageStyle ?? true},
+    {
+      isEnabled: enabled,
+      manageStyle: toValue(source).manageStyle ?? true,
+      actionGroup: true,
+    },
   );
 }

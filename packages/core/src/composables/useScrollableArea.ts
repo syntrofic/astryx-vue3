@@ -53,6 +53,7 @@ import {
   registerScrollOwner,
   unregisterScrollOwner,
 } from './scrollOwnerRegistry';
+import {observeResize} from '../utils/sharedResizeObserver';
 
 /** 允许原生滚动的逻辑轴或轴组。 */
 export type ScrollAxis = 'inline' | 'block' | 'both';
@@ -300,11 +301,14 @@ export function useScrollableArea(
   );
 
   let teardown: (() => void) | null = null;
+  // 当前接线周期的同步测量入口：官方 `measureRef`，供「同一提交内重测」使用。
+  let measureNowRef: (() => void) | null = null;
 
   /** 一次全量测量（computed style + 盒几何）：`useScrollableArea` 的状态来源。 */
   function setup(): void {
     teardown?.();
     teardown = null;
+    measureNowRef = null;
 
     if (typeof window === 'undefined') {
       return;
@@ -516,15 +520,13 @@ export function useScrollableArea(
     };
 
     registerScrollOwner(viewport, measured.value);
-    // 首测早于监听器与 ResizeObserver 注册（官方 observeResize 注册即同步回调一次）。
+    measureNowRef = measureNow;
+    // 首测早于监听器与 ResizeObserver 注册（官方 observeResize 注册即同步回调一次：
+    // 首帧再以 layout invalidation 重测一次，与官方逐帧等价）。
     measureNow();
 
-    const resizeObserver =
-      typeof ResizeObserver === 'undefined'
-        ? null
-        : new ResizeObserver(() => scheduleLayoutMeasure());
-    resizeObserver?.observe(viewport);
-    resizeObserver?.observe(content);
+    const stopObservingViewport = observeResize(viewport, scheduleLayoutMeasure);
+    const stopObservingContent = observeResize(content, scheduleLayoutMeasure);
 
     viewport.addEventListener('scroll', onScroll, {passive: true});
     window.addEventListener('resize', scheduleMeasure);
@@ -576,8 +578,10 @@ export function useScrollableArea(
       isActive = false;
       cancelFrame?.();
       cancelFrame = null;
+      measureNowRef = null;
       unregisterScrollOwner(viewport);
-      resizeObserver?.disconnect();
+      stopObservingViewport();
+      stopObservingContent();
       mutationObserver?.disconnect();
       viewport.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', scheduleMeasure);
@@ -598,7 +602,26 @@ export function useScrollableArea(
   onBeforeUnmount(() => {
     teardown?.();
     teardown = null;
+    measureNowRef = null;
   });
+
+  // 官方同一提交内的重测：首测早于溢出轴可滚（此前是 `clip`）。当某轴新获溢出
+  // 或轴映射变化时，在同一提交再测一次，使 viewport 从可滚动的第一帧起就是
+  // tab stop（AST-025）。只在「获得」时做：只靠滚动条占位才放得下的内容会在
+  // 一次提交内来回翻转；「失去」等下一帧。
+  watch(
+    [overflow, mapping],
+    ([nextOverflow, nextMapping], [previousOverflow, previousMapping]) => {
+      const hasGainedOverflow =
+        (nextOverflow.inline && !previousOverflow.inline) ||
+        (nextOverflow.block && !previousOverflow.block);
+      const hasRemapped = !mappingsEqual(nextMapping, previousMapping);
+      if (hasGainedOverflow || hasRemapped) {
+        measureNowRef?.();
+      }
+    },
+    {flush: 'post'},
+  );
 
   /** 官方 `state`：只暴露请求过的轴，未请求的轴恒为上/下端（不可滚动）。 */
   const state = computed<ScrollableAreaState>(() => {

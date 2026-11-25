@@ -24,9 +24,9 @@
  * docs/parity/composables.md）：
  * - `utils/boxHold.ts` 的 press box 联动（check/radio 行、`pressBox.stylex`）未
  *   已接入。拥有控件盒的表面使用统一按压控制器和触摸长按交接。
- * - `privateAttributes/pressHeld`（swipe 行保持）、`pressGroupItem`
- *   （tracker 分组）、`menuPressMarker`（菜单高亮独占）未移植；对应判断在
- *   本文件中省略。
+ * - `privateAttributes/pressHeld`（swipe 行保持）未移植；对应判断在本文件
+ *   中省略。`pressGroupItem` 与 `menuPressMarker` 已接入（菜单根内的表面
+ *   不由控制器补画鼠标/空格按压，分组 tracker 的按压归分组）。
  * - `utils/inputAge.ts`（输入时钟）与 `utils/scrollView.ts` 的精确滚动容器判定
  *   以本地等价实现替代（见 isInsideScrollView）。
  * - 官方用 `sharedRealm` 让多份 Core 副本共享控制器；Vue 版为模块级单例。
@@ -34,6 +34,7 @@
  */
 
 import {isTrackedByGroup} from '../utils/pressGroupItem';
+import {MENU_PRESS_MARKER} from './menuPressMarker';
 import {subscribeInput} from '../utils/inputStream';
 import {ownsPressBox} from '../utils/pressBox';
 import {isDisabledControl} from '../utils/pressDisabled';
@@ -402,7 +403,9 @@ function buttonSurfaceAt(
   pointerId: number | null,
 ): HTMLElement | null {
   const element = surfaceAt(target);
-  if (element == null) {
+  // 菜单高亮独占自己的按压模型（useMenuPress）：菜单内的表面不由控制器
+  // 补画鼠标/空格按压。
+  if (element == null || element.closest(`[${MENU_PRESS_MARKER}]`) != null) {
     return null;
   }
   // 键的按压只绘制「本身就是表面的聚焦元素」，如同 `:active`。
