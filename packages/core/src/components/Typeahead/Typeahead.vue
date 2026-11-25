@@ -90,7 +90,6 @@
           :aria-invalid="status?.type === 'error' ? 'true' : callerAriaInvalid()"
           :aria-required="isEffectivelyRequired ? 'true' : callerAriaRequired()"
           :menu="resolvedMenu"
-          :menu-width="menuWidth"
           :anchor-ref="wrapperAnchorRef"
           :handle-ref="handleRef"
           @change="handleChange"
