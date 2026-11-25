@@ -206,7 +206,7 @@ export function createLongPressDetector(
         cancel();
         return;
       }
-      const touch = event.touches[0];
+      const touch = event.touches[0]!;
       const touchClock = clockOf(event);
       const at = timeOn(touchClock, event.timeStamp);
       begin(
@@ -227,7 +227,7 @@ export function createLongPressDetector(
         cancel();
         return;
       }
-      const touch = event.touches[0];
+      const touch = event.touches[0]!;
       moveTo({x: touch.clientX, y: touch.clientY});
     },
     touchEnd(event) {

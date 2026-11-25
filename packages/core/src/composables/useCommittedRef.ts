@@ -52,7 +52,7 @@ export function useCommittedRef<T>(
   const current = computed(() => committed.value.value);
   return Object.defineProperty(current, 'current', {
     get: () => current.value,
-  }) as Readonly<Ref<T>> & CommittedRef<T>;
+  }) as unknown as Readonly<Ref<T>> & CommittedRef<T>;
 }
 
 /**

@@ -630,7 +630,7 @@ export function createPager(
     if (isChildPages() && childOffsets != null) {
       return childOffsets[
         Math.max(0, Math.min(childOffsets.length - 1, index))
-      ];
+      ]!;
     }
     return index * stride();
   }
@@ -730,7 +730,7 @@ export function createPager(
     const offsets: number[] = [];
     for (const start of starts) {
       const offset = Math.min(Math.max(start, 0), end);
-      if (offsets.length === 0 || offset > offsets[offsets.length - 1] + 0.5) {
+      if (offsets.length === 0 || offset > offsets[offsets.length - 1]! + 0.5) {
         offsets.push(offset);
       }
     }
