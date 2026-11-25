@@ -85,29 +85,33 @@ function build(): {
 describe('reportLayoutChange / animate（FLIP 滑动）', () => {
   it('内容变高时，之后的内容从旧位置滑到新位置', async () => {
     const {content, sibling, handle} = build();
+    let time = performance.now();
+    let frameCallback: ((frame?: number) => void) | undefined;
+    const animator = animatorFor(sibling, {
+      now: () => time,
+      requestFrame: callback => {
+        frameCallback = callback;
+      },
+    });
     const change = reportLayoutChange(handle, () => content);
     change.measureBefore();
     // 内容 100 → 200：兄弟元素下移 100。
     layout.set(content, {top: 0, height: 200});
     layout.set(sibling, {top: 200, height: 40});
     expect(change.animate()).toBe(true);
-    // 起始 translate 把兄弟画回旧位置（向下移动 → 负 y，从约 -100 开始）。
-    await vi.waitFor(
-      () => {
-        const value = animatorFor(sibling).get('y');
-        expect(value).toBeLessThan(-80);
-        expect(value).toBeGreaterThan(-101);
-      },
-      {timeout: 1000},
-    );
+    await Promise.resolve();
+    // 起始 translate 把兄弟画回旧位置（向下移动 → 负 y，从 -100 开始）。
+    expect(animator.get('y')).toBeLessThan(-99);
+    expect(animator.get('y')).toBeGreaterThan(-101);
     // 落定后回到布局位置（恒等值被移除）。
-    await vi.waitFor(
-      () => {
-        expect(Math.abs(animatorFor(sibling).get('y'))).toBeLessThan(0.5);
-        expect(sibling.style.translate).toBe('');
-      },
-      {timeout: 2000, interval: 40},
-    );
+    time += 500;
+    while (frameCallback) {
+      const callback = frameCallback;
+      frameCallback = undefined;
+      callback(time);
+    }
+    expect(Math.abs(animator.get('y'))).toBeLessThan(0.5);
+    expect(sibling.style.translate).toBe('');
   });
 
   it('位移小于 0.5px 不播', () => {

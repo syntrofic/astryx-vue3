@@ -27,6 +27,7 @@
  */
 
 import {animatorFor, motionNow, type MotionHandle} from './animator';
+import {LATE_START_MS} from './frameBlock';
 import {batchPresented} from './presentation';
 import {parseCssEasing, parseMotionRoleValue} from './roles';
 import {cubicBezier} from './bezier';
@@ -35,7 +36,7 @@ import {reducedMotionCrossFade} from './uikit/timing';
 import {themeReducesMotion} from './themeReducesMotion';
 import {inertCopy, placeOver, visiblePartCopy, wrapText} from './transientCopy';
 import {paintedBackground} from './inertClone';
-import {sharedKey} from '../utils/sharedRealm';
+import {sharedKey, sharedWeakMap} from '../utils/sharedRealm';
 
 /** 小于这么多像素的位移不值得播。 */
 const MIN_SHIFT_PX = 0.5;
@@ -368,7 +369,9 @@ function flushLayoutBatch(area: Element, batch: Batch): void {
     if (intersects(before, visible) || intersects(after, visible)) visibleElements.add(element);
   }
   notify([...moves.keys()]);
-  const start = layoutStartFor(area.ownerDocument);
+  const start = area.ownerDocument.timeline?.currentTime == null
+    ? clockOf(area.ownerDocument)
+    : layoutStartFor(area.ownerDocument);
   batchPresented(() => {
     for (const [element, move] of moves) {
       if (!element.isConnected || !visibleElements.has(element)) continue;
@@ -409,6 +412,7 @@ export function reportLayoutChange(
       if (area == null) {
         return;
       }
+      beginChange(element.ownerDocument);
       const batch = batchFor(area);
       if (batch.changed.has(element)) {
         return;
@@ -496,8 +500,7 @@ function playGlide(
   };
   for (const property of ['x', 'y'] as const) {
     if (Math.abs(shift[property]) < MIN_SHIFT_PX && Math.abs(shownBefore[property]) < MIN_SHIFT_PX) continue;
-    const base = animator.get(property, start) - shownBefore[property];
-    const at = (t: number) => base + offsetAt(start + t * 1000)[property];
+    const at = (t: number) => offsetAt(start + t * 1000)[property];
     tracks[property] = {
       duration,
       at,
@@ -667,17 +670,54 @@ function isRtl(element: Element): boolean {
   return view?.getComputedStyle(element).direction === 'rtl';
 }
 
-const layoutStarts = new WeakMap<Document, number>();
+interface ChangeStart {
+  readonly frame: number;
+  readonly at: number;
+  last: number;
+}
+
+const changeStarts = sharedWeakMap<Document, ChangeStart>(
+  'motion/animated-layout/change-starts',
+  1,
+);
+
+function clockOf(doc: Document): number {
+  return (doc.defaultView?.performance ?? performance).now();
+}
+
+function startFor(doc: Document, frame: number): ChangeStart {
+  const now = clockOf(doc);
+  const held = changeStarts.get(doc);
+  if (held != null && held.frame === frame) {
+    held.last = now;
+    return held;
+  }
+  const start: ChangeStart = {
+    frame,
+    at: now - frame <= LATE_START_MS ? frame : now,
+    last: now,
+  };
+  changeStarts.set(doc, start);
+  const view = doc.defaultView;
+  (view?.setTimeout ?? setTimeout)(() => {
+    if (changeStarts.get(doc) === start) {
+      changeStarts.delete(doc);
+    }
+  }, 0);
+  return start;
+}
+
+function beginChange(doc: Document): void {
+  const held = changeStarts.get(doc);
+  if (held != null && clockOf(doc) - held.last > LATE_START_MS) {
+    changeStarts.delete(doc);
+  }
+}
 
 /** The document-timeline origin shared by changes applied in this task. */
 export function layoutStartFor(document: Document): number {
-  const existing = layoutStarts.get(document);
-  if (existing != null) return existing;
-  const current = document.timeline?.currentTime;
-  const start = typeof current === 'number' ? current : document.defaultView?.performance.now() ?? motionNow();
-  layoutStarts.set(document, start);
-  queueMicrotask(() => queueMicrotask(() => layoutStarts.delete(document)));
-  return start;
+  const now = document.timeline?.currentTime;
+  return now == null ? 0 : startFor(document, Number(now)).at;
 }
 
 /** `element` 之后第一个参与布局的盒子（下一个兄弟，或祖先的后续兄弟）。 */
