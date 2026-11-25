@@ -146,27 +146,36 @@ const simpleKeywords = new Set([
   ts.SyntaxKind.VoidKeyword,
 ]);
 
-function recordProperties(members, typeOf, allowsMethods = false, bindings) {
+function recordProperties(members, typeOf, allowsMethods = false, bindings, inScope) {
   if (!members.length) return undefined;
   const fields = [];
   const names = new Set();
   for (const member of members) {
-    const method = allowsMethods && ts.isMethodSignature(member) && !member.typeParameters?.length;
+    const method = allowsMethods && ts.isMethodSignature(member);
     if ((!method && !ts.isPropertySignature(member)) || !member.type) return undefined;
     const name = member.name;
     let property;
     if (ts.isIdentifier(name) || ts.isStringLiteral(name)) property = JSON.stringify(name.text);
     else if (ts.isNumericLiteral(name)) property = String(Number(name.text));
-    else if (ts.isComputedPropertyName(name) && ts.isIdentifier(name.expression) &&
-             bindings?.get(name.expression.text)?.uniqueSymbol) {
-      // Compare declared module-local brands by name and member type.
-      property = `[unique symbol ${name.expression.text}]`;
+    else if (ts.isComputedPropertyName(name) && ts.isIdentifier(name.expression)) {
+      const binding = bindings?.get(name.expression.text);
+      property = binding?.uniqueSymbol
+        ? `[unique symbol ${name.expression.text}]`
+        : `[computed ${name.expression.text}]`;
     }
     if (property === undefined || names.has(property)) return undefined;
     names.add(property);
-    const signature = method ? callSignature(member, typeOf) : undefined;
+    const methodTypeOf = member.typeParameters?.length ? inScope?.(member.typeParameters) : typeOf;
+    const signature = method && methodTypeOf
+      ? callSignature(member, methodTypeOf, member.typeParameters ?? [])
+      : undefined;
     const type = method ? signature && {callback: signature} : typeOf(member.type);
-    if (type === undefined) return undefined;
+    if (type === undefined) {
+      if (process.env.AUDIT_DEBUG_TYPES) {
+        console.error(`TYPEMEMBER ${member.getSourceFile().fileName} ${property}`, member.type.getText());
+      }
+      return undefined;
+    }
     fields.push({
       name: property,
       optional: member.questionToken != null,
@@ -187,25 +196,37 @@ function unionShape(members) {
   return sorted.length === 1 ? JSON.parse(sorted[0]) : {union: sorted};
 }
 
-function callRecordMembers(members, typeOf, bindings) {
+function callRecordMembers(members, typeOf, bindings, inScope) {
   const indexes = members.filter(ts.isIndexSignatureDeclaration);
   if (indexes.length > 1) return;
+  const signatures = members.filter(ts.isCallSignatureDeclaration);
+  const overloads = signatures.map(signature => {
+    const scopedTypeOf = signature.typeParameters?.length ? inScope?.(signature.typeParameters) : typeOf;
+    return scopedTypeOf && callSignature(signature, scopedTypeOf, signature.typeParameters ?? []);
+  });
+  if (overloads.includes(undefined)) return;
   const [index] = indexes;
-  const fields = members.filter(member => !ts.isIndexSignatureDeclaration(member));
-  const properties = fields.length ? recordProperties(fields, typeOf, true, bindings) : [];
+  const fields = members.filter(member => !ts.isIndexSignatureDeclaration(member) && !ts.isCallSignatureDeclaration(member));
+  const properties = fields.length ? recordProperties(fields, typeOf, true, bindings, inScope) : [];
   if (!properties) return;
-  if (!index) return {properties};
-  if (index.parameters.length !== 1) return;
-  const [parameter] = index.parameters;
-  const key = parameter.type && typeOf(parameter.type);
-  const value = index.type && typeOf(index.type);
-  if (key === undefined || value === undefined) return;
-  return {
-    ...(properties.length && {properties}),
-    indexSignature: {
-      key, value, readonly: index.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.ReadonlyKeyword) ?? false,
-    },
-  };
+  let record;
+  if (!index) record = {properties};
+  else {
+    if (index.parameters.length !== 1) return;
+    const [parameter] = index.parameters;
+    const key = parameter.type && typeOf(parameter.type);
+    const value = index.type && typeOf(index.type);
+    if (key === undefined || value === undefined) return;
+    record = {
+      ...(properties.length && {properties}),
+      indexSignature: {
+        key, value, readonly: index.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.ReadonlyKeyword) ?? false,
+      },
+    };
+  }
+  if (!overloads.length) return record;
+  if (!fields.length && !index) return overloads.length === 1 ? {callback: overloads[0]} : {overloads};
+  return {overloads, ...record};
 }
 
 function simpleType(node, objectKeys, resolveLiterals, resolveSpecial) {
@@ -287,26 +308,49 @@ function returnShape(node, typeOf) {
   return {predicate: {parameter, asserts: type.assertsModifier != null, ...(assertedType !== undefined && {type: assertedType})}};
 }
 
+function inferredComponentReturn(node) {
+  const name = (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node)) && node.name?.text;
+  if (name && /^[A-Z]/u.test(name)) return {library: 'react', symbol: 'JSX.Element', arguments: []};
+}
+
 function callSignature(node, typeOf, typeParameters = []) {
-  if (!node.type) return undefined;
+  const debug = (reason, detail) => {
+    if (!process.env.AUDIT_DEBUG_SIGNATURE) return;
+    const source = node.getSourceFile?.().fileName;
+    const name = ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) ? node.name?.text :
+      node.parent?.name?.text;
+    console.error(`SIGNATURE ${source}${name ? `:${name}` : ''} ${reason}`, detail ?? '');
+  };
   const generics = [];
   for (const parameter of typeParameters) {
     const constraint = parameter.constraint && typeOf(parameter.constraint, 'constraint');
     const fallback = parameter.default && typeOf(parameter.default, 'default');
-    if (parameter.constraint && constraint === undefined || parameter.default && fallback === undefined) return undefined;
+    if (parameter.constraint && constraint === undefined || parameter.default && fallback === undefined) {
+      debug('generic', parameter.name.text);
+      return undefined;
+    }
     generics.push({
       ...(constraint !== undefined ? {constraint} : {}),
       ...(fallback !== undefined ? {default: fallback} : {}),
       ...(parameter.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.ConstKeyword) ? {const: true} : {}),
     });
   }
-  const returns = returnShape(node, typeOf);
-  if (returns === undefined) return undefined;
+  const returns = node.type ? returnShape(node, typeOf) : inferredComponentReturn(node);
+  if (returns === undefined) {
+    debug('return', node.type?.getText());
+    return undefined;
+  }
   const parameters = [];
   for (const parameter of node.parameters) {
-    if (ts.isIdentifier(parameter.name) && parameter.name.text === 'this') return undefined;
+    if (ts.isIdentifier(parameter.name) && parameter.name.text === 'this') {
+      debug('this');
+      return undefined;
+    }
     const type = parameter.type ? typeOf(parameter.type, 'parameter') : primitiveInitializerType(parameter.initializer);
-    if (type === undefined) return undefined;
+    if (type === undefined) {
+      debug('parameter', parameter.type?.getText() ?? parameter.getText());
+      return undefined;
+    }
     const optional = parameter.questionToken != null || parameter.initializer != null;
     parameters.push({
       type: optional ? withoutOptionalUndefined(type) : type,
@@ -325,8 +369,10 @@ const knownGlobalReferences = new Map([
   ['HTMLLabelElement', 0], ['HTMLMediaElement', 0], ['HTMLOListElement', 0], ['HTMLPreElement', 0], ['HTMLQuoteElement', 0], ['HTMLSelectElement', 0], ['HTMLSpanElement', 0],
   ['HTMLTableCellElement', 0], ['HTMLTableElement', 0], ['HTMLTableRowElement', 0], ['HTMLTableSectionElement', 0], ['HTMLTimeElement', 0], ['HTMLUListElement', 0],
   ['HTMLTextAreaElement', 0], ['HTMLVideoElement', 0], ['TouchEvent', 0], ['WheelEvent', 0],
+  ['AnimationEvent', 0], ['ClipboardEvent', 0], ['CompositionEvent', 0], ['DragEvent', 0], ['InputEvent', 0],
   ['KeyboardEvent', 0], ['MouseEvent', 0], ['MutationObserverInit', 0], ['MutationRecord', 0], ['Node', 0], ['PointerEvent', 0],
-  ['PropertyKey', 0], ['Range', 0], ['RegExp', 0], ['RegExpMatchArray', 0], ['ResizeObserverEntry', 0], ['ShadowRoot', 0], ['SVGElement', 0], ['SVGGElement', 0], ['SVGSVGElement', 0], ['Window', 0],
+  ['SubmitEvent', 0], ['ToggleEvent', 0], ['TransitionEvent', 0], ['UIEvent', 0],
+  ['PropertyKey', 0], ['Range', 0], ['RegExp', 0], ['RegExpExecArray', 0], ['RegExpMatchArray', 0], ['ResizeObserverEntry', 0], ['ShadowRoot', 0], ['SVGElement', 0], ['SVGGElement', 0], ['SVGSVGElement', 0], ['Window', 0],
   ['Intl.Collator', 0], ['Intl.CollatorOptions', 0], ['Intl.DateTimeFormat', 0], ['Intl.DateTimeFormatOptions', 0], ['Intl.DateTimeFormatPart', 0],
   ['Intl.ListFormat', 0], ['Intl.ListFormatOptions', 0], ['Intl.NumberFormat', 0], ['Intl.NumberFormatOptions', 0],
   ['Array', 1], ['Iterable', 1], ['ReadonlyArray', 1], ['Promise', 1], ['Record', 2],
@@ -338,20 +384,31 @@ const knownGlobalReferences = new Map([
 // outside the audited packages. Renderer-specific types stay distinguishable.
 const libraryReferences = new Map([
   ['d3-scale', new Set(['ScaleBand', 'ScaleLinear', 'ScaleTime'])],
-  ['lexical', new Set(['Klass', 'LexicalNode', 'LexicalEditor', 'SerializedEditorState'])],
-  ['@lexical/markdown', new Set(['Transformer'])],
-  ['react', new Set([
-    'AriaRole', 'ChangeEvent', 'ChangeEventHandler', 'ClipboardEvent', 'ComponentProps', 'ComponentPropsWithoutRef', 'ComponentType',
-    'Context', 'CSSProperties', 'Dispatch', 'ElementType', 'FocusEvent', 'FocusEventHandler', 'ForwardedRef',
-    'HTMLAttributeReferrerPolicy', 'HTMLAttributes', 'InputHTMLAttributes', 'JSX.Element', 'JSXElementConstructor', 'KeyboardEvent', 'KeyboardEventHandler',
-    'Key', 'MouseEvent', 'MouseEventHandler', 'MutableRefObject', 'PointerEvent', 'PointerEventHandler', 'ReactElement', 'ReactNode', 'Ref', 'RefCallback',
-    'RefObject', 'SetStateAction', 'SVGProps', 'SyntheticEvent', 'TdHTMLAttributes', 'TextareaHTMLAttributes', 'ThHTMLAttributes', 'TouchEvent', 'WheelEvent',
+  ['lexical', new Set([
+    'AnyLexicalExtension', 'EditorState', 'EditorThemeClasses', 'Klass', 'LexicalEditor', 'LexicalNode',
+    'SerializedEditorState',
   ])],
-  ['@stylexjs/stylex', new Set(['CompiledStyles', 'StyleXArray', 'StyleXStyles'])],
+  ['@lexical/markdown', new Set(['Transformer'])],
+  ['@lexical/react/LexicalAutoLinkPlugin', new Set(['LinkMatcher'])],
+  ['react', new Set([
+    'AriaRole', 'AudioHTMLAttributes', 'ChangeEvent', 'ChangeEventHandler', 'ClipboardEvent', 'ComponentProps',
+    'ComponentPropsWithoutRef', 'ComponentType', 'Context', 'CSSProperties', 'Dispatch', 'ElementType',
+    'FocusEvent', 'FocusEventHandler', 'ForwardedRef',
+    'HTMLAttributeReferrerPolicy', 'HTMLAttributes', 'InputHTMLAttributes', 'JSX.Element', 'JSXElementConstructor',
+    'KeyboardEvent', 'KeyboardEventHandler', 'VideoHTMLAttributes',
+    'Key', 'MouseEvent', 'MouseEventHandler', 'MutableRefObject', 'PointerEvent', 'PointerEventHandler', 'ReactElement', 'ReactNode', 'Ref', 'RefCallback',
+    'RefAttributes', 'RefObject', 'SetStateAction', 'SVGProps', 'SyntheticEvent', 'TdHTMLAttributes', 'TextareaHTMLAttributes', 'ThHTMLAttributes', 'TouchEvent', 'WheelEvent',
+    'FunctionComponentElement',
+  ])],
+  ['@stylexjs/stylex', new Set(['CompiledStyles', 'InlineStyles', 'StyleXArray', 'StyleXClassNameFor', 'StyleXStyles', 'StyleXVar', 'VarGroup'])],
   ['vega', new Set(['Config', 'Spec', 'View', 'ViewOptions'])],
   ['vega-lite', new Set(['Config', 'TopLevelSpec'])],
   ['vega-util', new Set(['LoggerInterface'])],
-  ['vue', new Set(['Component', 'ComponentPublicInstance', 'CSSProperties', 'StyleValue', 'VNode', 'VNodeChild'])],
+  ['vue', new Set([
+    'Component', 'ComponentPublicInstance', 'ComputedRef', 'CSSProperties', 'Events', 'HTMLAttributes', 'InjectionKey', 'MaybeRef',
+    'MaybeRefOrGetter', 'Reactive', 'Ref', 'ShallowRef', 'Slot', 'Slots', 'StyleValue', 'TemplateRef',
+    'VNode', 'VNodeArrayChildren', 'VNodeChild', 'VNodeRef', 'WatchStopHandle',
+  ])],
 ]);
 
 function entityNameParts(name) {
@@ -367,12 +424,53 @@ function libraryReference(library, symbol, args, resolveType) {
   return {library, symbol, arguments: types};
 }
 
-function complexCallType(node, resolveType, scope) {
-  if (ts.isTypeQueryNode(node) && ts.isIdentifier(node.exprName) && !node.typeArguments?.length) {
-    return scope.tuples?.get(node.exprName.text);
+function moduleValueName(specifier) {
+  const base = specifier.split('/').filter(Boolean).pop() ?? specifier;
+  return base.replace(/\.d\.ts$/u, '').replace(/\.(?:[cm]?ts|tsx|vue|[cm]?js)$/u, '');
+}
+
+function canonicalTypeofName(name, scope) {
+  if (scope.local.has(name)) return name;
+  const imported = scope.imports.get(name);
+  if (!imported) return name;
+  if (imported.name === 'default') return moduleValueName(imported.specifier);
+  return imported.name === '*' ? name : imported.name;
+}
+
+function typeofImportShape(node) {
+  if (!ts.isImportTypeNode(node) || !node.isTypeOf ||
+      !ts.isLiteralTypeNode(node.argument) || !ts.isStringLiteral(node.argument.literal)) return;
+  const specifier = node.argument.literal.text;
+  const qualifier = node.qualifier && entityNameParts(node.qualifier).join('.');
+  return {typeof: qualifier || moduleValueName(specifier)};
+}
+
+function inferTypeParameters(node, collected = []) {
+  if (ts.isInferTypeNode(node)) collected.push(node.typeParameter);
+  ts.forEachChild(node, child => {
+    inferTypeParameters(child, collected);
+  });
+  return collected;
+}
+
+function complexCallType(node, resolveType, scope, resolveImportedType, position) {
+  if (ts.isInferTypeNode(node)) {
+    const constraint = node.typeParameter.constraint && resolveType(node.typeParameter.constraint);
+    if (node.typeParameter.constraint && constraint === undefined) return;
+    return {infer: node.typeParameter.name.text, ...(constraint !== undefined && {constraint})};
   }
+  if (ts.isTypeQueryNode(node) && ts.isIdentifier(node.exprName) && !node.typeArguments?.length) {
+    return scope.tuples?.get(node.exprName.text) ?? {typeof: canonicalTypeofName(node.exprName.text, scope)};
+  }
+  const typeOfImport = typeofImportShape(node);
+  if (typeOfImport) return typeOfImport;
   if (ts.isImportTypeNode(node) && !node.isTypeOf && node.qualifier &&
       ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)) {
+    const types = (node.typeArguments ?? []).map(resolveType);
+    if (!types.includes(undefined)) {
+      const resolved = resolveImportedType?.(node.argument.literal.text, node.qualifier, types, position);
+      if (resolved !== undefined) return resolved;
+    }
     return libraryReference(node.argument.literal.text, entityNameParts(node.qualifier).join('.'),
       node.typeArguments ?? [], resolveType);
   }
@@ -405,10 +503,24 @@ function complexCallType(node, resolveType, scope) {
     if (!members.includes(undefined)) return {intersection: [...new Set(members.map(member => JSON.stringify(member)))].sort()};
   }
   if (ts.isIndexedAccessTypeNode(node)) {
+    if (ts.isImportTypeNode(node.objectType) && node.objectType.isTypeOf &&
+        ts.isLiteralTypeNode(node.indexType) && ts.isStringLiteral(node.indexType.literal) &&
+        ts.isLiteralTypeNode(node.objectType.argument) && ts.isStringLiteral(node.objectType.argument.literal)) {
+      const key = node.indexType.literal.text;
+      return {typeof: key === 'default' ? moduleValueName(node.objectType.argument.literal.text) : key};
+    }
     const object = resolveType(node.objectType);
     const index = resolveType(node.indexType);
     if (object?.readonly && object.tuple?.length && index === 'number' && object.tuple.every(element => !element.optional && !element.rest)) {
       return unionShape(object.tuple.map(element => element.type));
+    }
+    const indexValues = literalSet(index);
+    if (object?.properties && indexValues) {
+      const fields = object.properties.filter(field => indexValues.has(JSON.parse(field.name)));
+      if (fields.length) {
+        return unionShape(fields.map(field => field.optional
+          ? unionShape([field.type, {literals: ['undefined']}]) : field.type));
+      }
     }
     if (object !== undefined && index !== undefined) return {object, index};
   }
@@ -441,7 +553,7 @@ function reactiveCallType(node, position, scope, resolveType) {
   return value === undefined ? undefined : {vue: imported.name, value};
 }
 
-function scopedType(node, position, resolveType, inScope) {
+function scopedType(node, position, resolveType, inScope, typeParameters) {
   if (ts.isFunctionTypeNode(node)) {
     const parameters = node.typeParameters ?? [];
     const typeOf = parameters.length ? inScope(parameters) : resolveType;
@@ -449,10 +561,39 @@ function scopedType(node, position, resolveType, inScope) {
     return callback && {callback};
   }
   if (ts.isConditionalTypeNode(node)) {
-    const types = [node.checkType, node.extendsType, node.trueType, node.falseType].map(resolveType);
+    const inferred = inferTypeParameters(node.extendsType);
+    if (process.env.AUDIT_DEBUG_SCOPE && node.getSourceFile().fileName.includes('defineTheme')) {
+      console.error(`CONDINFER count=${inferred.length} extends=${node.extendsType.getText().slice(0, 160)}`);
+    }
+    const trueTypeOf = inferred.length ? inScope(inferred) : resolveType;
+    // Conditional operands are compared, not evaluated. Keep project-owned
+    // named types nominal there so a large interface's implementation detail
+    // cannot make the public conditional shape unresolvable.
+    const operandType = part => {
+      if (ts.isTypeReferenceNode(part) && ts.isIdentifier(part.typeName) &&
+          !typeParameters?.has(part.typeName.text)) {
+        const args = part.typeArguments ?? [];
+        if (knownGlobalReferences.get(part.typeName.text) !== args.length) {
+          const types = args.map(resolveType);
+          if (!types.includes(undefined)) return {reference: part.typeName.text, arguments: types};
+        }
+      }
+      return resolveType(part);
+    };
+    const types = [
+      operandType(node.checkType),
+      operandType(node.extendsType),
+      trueTypeOf(node.trueType, position),
+      resolveType(node.falseType),
+    ];
     if (!types.includes(undefined)) {
       const [check, extendsType, onTrue, onFalse] = types;
       return {conditional: {check, extends: extendsType, onTrue, onFalse}};
+    }
+    if (process.env.AUDIT_DEBUG_TYPES) {
+      const labels = ['check', 'extends', 'true', 'false'];
+      const parts = [node.checkType, node.extendsType, node.trueType, node.falseType];
+      console.error(`CONDITIONAL ${node.getSourceFile().fileName}`, types.map((type, index) => type === undefined ? labels[index] : null).filter(Boolean).join(','), parts.map((part, index) => types[index] === undefined ? `${labels[index]}=${part.getText().slice(0, 180)}` : null).filter(Boolean).join(' | '));
     }
   }
   if (ts.isMappedTypeNode(node)) {
@@ -469,11 +610,14 @@ function scopedType(node, position, resolveType, inScope) {
   }
 }
 
-function callType(node, position, scope, resolveLiterals, typeParameters, resolveNamed, inScope, importedObjectKeys) {
+function callType(node, position, scope, resolveLiterals, typeParameters, resolveNamed, inScope, importedObjectKeys, resolveImportedType) {
   const {objectKeys} = scope;
   const resolveSpecial = typeParameters && ((type, resolveType) => {
-    if (ts.isTypeReferenceNode(type) && ts.isIdentifier(type.typeName) && typeParameters.has(type.typeName.text)) {
-      return typeParameters.get(type.typeName.text);
+    if (ts.isTypeReferenceNode(type) && ts.isIdentifier(type.typeName)) {
+      if (process.env.AUDIT_DEBUG_SCOPE && type.typeName.text === 'Variant') {
+        console.error(`SCOPE Variant has=${typeParameters.has('Variant')} keys=${[...typeParameters.keys()].join(',')}`);
+      }
+      if (typeParameters.has(type.typeName.text)) return typeParameters.get(type.typeName.text);
     }
     if (ts.isTypeOperatorNode(type) && type.operator === ts.SyntaxKind.KeyOfKeyword &&
         ts.isTypeQueryNode(type.type) && ts.isIdentifier(type.type.exprName) && !type.type.typeArguments?.length) {
@@ -481,11 +625,19 @@ function callType(node, position, scope, resolveLiterals, typeParameters, resolv
       if (keys) return {literals: keys};
     }
     const shape = reactiveCallType(type, position, scope, resolveType) ??
-      complexCallType(type, resolveType, scope) ?? scopedType(type, position, resolveType, inScope);
+      complexCallType(type, resolveType, scope, resolveImportedType, position) ?? scopedType(type, position, resolveType, inScope, typeParameters);
     if (shape !== undefined) return shape;
-    if (!ts.isTypeReferenceNode(type) || !ts.isIdentifier(type.typeName)) return;
+    if (!ts.isTypeReferenceNode(type) || !ts.isIdentifier(type.typeName)) {
+      if (process.env.AUDIT_DEBUG_NODES) {
+        console.error(`TYPENODE ${type.getSourceFile().fileName} ${ts.SyntaxKind[type.kind]}`, type.getText());
+      }
+      return;
+    }
     const args = (type.typeArguments ?? []).map(resolveType);
     if (!args.includes(undefined)) return resolveNamed(type.typeName.text, args, position);
+    if (process.env.AUDIT_DEBUG_NODES) {
+      console.error(`TYPENODE ${type.getSourceFile().fileName} ${ts.SyntaxKind[type.kind]}`, type.getText());
+    }
   });
   const simple = simpleType(node, objectKeys, resolveLiterals, resolveSpecial);
   return simple ?? reactiveCallType(node, position, scope, argument => simpleType(argument, objectKeys, resolveLiterals));
@@ -959,8 +1111,17 @@ function localCallBindings(statements, file) {
       } else if (!type && initializer && ts.isIdentifier(initializer)) {
         bindings.set(declaration.name.text, {kind: 'value', file, valueAlias: initializer.text});
       } else if (!type && initializer && ts.isCallExpression(initializer) && ts.isIdentifier(initializer.expression) &&
+                 initializer.expression.text === 'Symbol') {
+        bindings.set(declaration.name.text, {kind: 'value', file, uniqueSymbol: true});
+      } else if (!type && initializer && ts.isCallExpression(initializer) && ts.isIdentifier(initializer.expression) &&
                  initializer.expression.text === 'defineComponent') {
         bindings.set(declaration.name.text, {kind: 'value', file, vueDefinition: initializer});
+      } else if (!type && initializer && ts.isCallExpression(initializer) &&
+                 ts.isPropertyAccessExpression(initializer.expression) &&
+                 ts.isIdentifier(initializer.expression.expression) && initializer.expression.expression.text === 'Object' &&
+                 initializer.expression.name.text === 'assign' && initializer.arguments.length &&
+                 ts.isIdentifier(initializer.arguments[0])) {
+        bindings.set(declaration.name.text, {kind: 'value', file, valueAlias: initializer.arguments[0].text});
       } else if (node.declarationList.flags & ts.NodeFlags.Const && type && ts.isTypeOperatorNode(type) &&
                  type.operator === ts.SyntaxKind.UniqueKeyword && type.type.kind === ts.SyntaxKind.SymbolKeyword) {
         bindings.set(declaration.name.text, {kind: 'value', file, uniqueSymbol: true});
@@ -973,7 +1134,7 @@ function localCallBindings(statements, file) {
 function declarationRecord(node, file, objectKeys, records) {
   const kind = ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node) ? 'type' : 'value';
   if (!objectKeys) return {kind, file};
-  const schema = kind === 'type' ? node : undefined;
+  const schema = kind === 'type' || ts.isClassDeclaration(node) || ts.isEnumDeclaration(node) ? node : undefined;
   if (ts.isInterfaceDeclaration(node) && records && !node.typeParameters?.length && !node.heritageClauses?.length) {
     return {kind, file, schema, members: node.members};
   }
@@ -990,14 +1151,25 @@ function exportKind(record, typeOnly) {
   return record;
 }
 
+function unwrapExpression(expression) {
+  while (expression && (
+    ts.isAsExpression(expression) || ts.isSatisfiesExpression(expression) ||
+    ts.isParenthesizedExpression(expression) || ts.isNonNullExpression(expression)
+  )) expression = expression.expression;
+  return expression;
+}
+
 function setupMacro(statements, name) {
   for (const statement of statements) {
     const expressions = ts.isVariableStatement(statement)
       ? statement.declarationList.declarations.map(declaration => declaration.initializer)
       : ts.isExpressionStatement(statement) ? [statement.expression] : [];
     for (let expression of expressions) {
+      expression = unwrapExpression(expression);
       if (!expression || !ts.isCallExpression(expression) || !ts.isIdentifier(expression.expression)) continue;
-      if (name === 'defineProps' && expression.expression.text === 'withDefaults') expression = expression.arguments[0];
+      if (name === 'defineProps' && expression.expression.text === 'withDefaults') {
+        expression = unwrapExpression(expression.arguments[0]);
+      }
       if (expression && ts.isCallExpression(expression) && ts.isIdentifier(expression.expression) &&
           expression.expression.text === name) return expression;
     }
@@ -1035,7 +1207,8 @@ function vueBindings(source, template) {
   let usesAttrs = false;
   for (const statement of source.statements.filter(ts.isVariableStatement)) {
     for (const declaration of statement.declarationList.declarations) {
-      const {name, initializer} = declaration;
+      const {name} = declaration;
+      const initializer = unwrapExpression(declaration.initializer);
       if (ts.isIdentifier(name) && initializer && ts.isCallExpression(initializer) &&
           ts.isIdentifier(initializer.expression) && initializer.expression.text === 'useSlots') slotBindings.add(name.text);
       if (initializer && ts.isCallExpression(initializer) && ts.isIdentifier(initializer.expression) &&
@@ -1074,8 +1247,9 @@ function vueBindings(source, template) {
     emitType,
     defaultSlot: hasOutlet || callsDefaultSlot,
     typedDefaultSlot,
-    inheritsAttrs: options && ts.isObjectLiteralExpression(options) &&
-      namedInitializer(options, 'inheritAttrs')?.kind === ts.SyntaxKind.TrueKeyword,
+    inheritsAttrs: options && ts.isObjectLiteralExpression(options)
+      ? namedInitializer(options, 'inheritAttrs')?.kind !== ts.SyntaxKind.FalseKeyword
+      : true,
     exposesRef: expose !== undefined,
     exposesElement: expose && ts.isObjectLiteralExpression(expose) && expose.properties.some(member =>
       (ts.isPropertyAssignment(member) || ts.isShorthandPropertyAssignment(member)) &&
@@ -1173,13 +1347,17 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
     return local.get(name) ?? importedType(file, imports, name);
   }
 
-  function callableBinding(record) {
+  function valueBinding(record) {
     const seen = new Set();
     while (record?.valueAlias && !seen.has(record)) {
       seen.add(record);
       record = lookupBinding(record.file, record.valueAlias);
     }
-    return record?.calls ? record : undefined;
+    return record;
+  }
+
+  function callableBinding(record) {
+    return valueBinding(record)?.calls ? valueBinding(record) : undefined;
   }
 
   // Compare project-declared names and optional flags. Renderer DOM types and
@@ -1268,8 +1446,11 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
       const {name} = member;
       if (!ts.isIdentifier(name) && !ts.isStringLiteral(name)) return;
       if (own.has(name.text)) return;
+      const scopedTypeOf = ts.isMethodSignature(member) && member.typeParameters?.length
+        ? typeOf.inScope?.(member.typeParameters)
+        : typeOf;
       const resolved = ts.isMethodSignature(member)
-        ? !member.typeParameters?.length && callSignature(member, typeOf)
+        ? scopedTypeOf && callSignature(member, scopedTypeOf, member.typeParameters ?? [])
         : member.type && typeOf(member.type, 'parameter');
       own.set(name.text, {
         optional: member.questionToken != null,
@@ -1392,7 +1573,7 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
         }
       }
     }
-    const own = callRecordMembers(schema.members, member => resolve(member, position), bindings);
+    const own = callRecordMembers(schema.members, member => resolve(member, position), bindings, resolve.inScope);
     if (!own || own.indexSignature && !mergeIndex(own.indexSignature)) return;
     for (const field of own.properties ?? []) fields.set(field.name, field);
     const properties = [...fields.values()].sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -1414,14 +1595,18 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
       const value = owner && fromFile(owner).get(binding.name);
       if (value?.kind === 'value' && value.file === owner) return scopes.get(owner)?.objectKeys.get(binding.name);
     };
-    const resolveNamed = (name, args, position) => {
-      const record = lookup(name);
+    const resolveRecord = (record, args, position) => {
       const schema = record?.schema;
       if (!schema || args.length > (schema.typeParameters?.length ?? 0)) return;
       const active = expanded.get(schema);
       if (active) {
         // Compare a recursive reference only when it reuses the active instantiation.
-        if (!active.arguments || JSON.stringify(active.arguments) !== JSON.stringify(args)) return;
+        if (!active.arguments || JSON.stringify(active.arguments) !== JSON.stringify(args)) {
+          // Mutually recursive instantiations (for example strong/emphasis/delete
+          // nodes in the Markdown union) still need a finite representation.
+          active.referenced = true;
+          return {recursiveReference: active.id, ...(args.length && {arguments: args})};
+        }
         active.referenced = true;
         return {recursiveReference: active.id};
       }
@@ -1430,9 +1615,18 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
           record.file.replaceAll('\\', '/').endsWith('/packages/core/src/icons/generated.ts')) {
         return {generatedIconGlyph: true};
       }
+      // Classes and enums are nominal public types. Expanding their private or
+      // constructor members would make implementation details look like API.
+      if (ts.isClassDeclaration(schema) || ts.isEnumDeclaration(schema)) {
+        return {
+          [ts.isClassDeclaration(schema) ? 'class' : 'enum']: schema.name.text,
+          ...(args.length && {arguments: args}),
+        };
+      }
       const parameters = new Map();
       const frame = {id: expanded.size, referenced: false, arguments: undefined};
-      const resolve = callTypeResolver(record.file, parameters, new Map(expanded).set(schema, frame), depth);
+      const nested = new Map(expanded).set(schema, frame);
+      const resolve = callTypeResolver(record.file, parameters, nested, depth);
       for (const [index, parameter] of (schema.typeParameters ?? []).entries()) {
         const argument = args[index] ?? (parameter.default && resolve(parameter.default, 'default'));
         if (argument === undefined) return;
@@ -1442,14 +1636,31 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
       const shape = ts.isTypeAliasDeclaration(schema)
         ? resolve(schema.type, position)
         : interfaceProperties(schema, resolve, position, scopes.get(record.file).local);
+      if (shape === undefined && process.env.AUDIT_DEBUG_TYPES) {
+        console.error(`TYPERECORD ${record.file} ${schema.name?.text}`, ts.isTypeAliasDeclaration(schema) ? schema.type.getText() : 'interface');
+      }
       return shape !== undefined && frame.referenced ? {recursive: {id: frame.id, shape}} : shape;
+    };
+    const resolveNamed = (name, args, position) => resolveRecord(lookup(name), args, position);
+    const resolveImportedType = (specifier, qualifier, args, position) => {
+      const owner = relativeImport(file, specifier) ?? resolvePackageType(specifier);
+      const parts = entityNameParts(qualifier);
+      if (!owner || parts.length !== 1) return;
+      return resolveRecord(fromFile(owner).get(parts[0]), args, position);
     };
     const inScope = declarations => {
       const parameters = new Map(typeParameters);
       declarations.forEach((parameter, index) => parameters.set(parameter.name.text, {scopedParameter: {depth, index}}));
+      if (process.env.AUDIT_DEBUG_SCOPE && declarations.some(parameter => parameter.name.text === 'Variant')) {
+        console.error(`SCOPE register Variant depth=${depth} keys=${[...parameters.keys()].join(',')}`);
+      }
       return callTypeResolver(file, parameters, expanded, depth + 1);
     };
-    return (node, position) => callType(node, position, scope, resolveLiterals, typeParameters, resolveNamed, inScope, importedObjectKeys);
+    const resolver = (node, position) => callType(
+      node, position, scope, resolveLiterals, typeParameters, resolveNamed, inScope, importedObjectKeys, resolveImportedType,
+    );
+    resolver.inScope = inScope;
+    return resolver;
   }
 
   function shapeFor(record, key) {
@@ -1610,7 +1821,7 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
     cache.set(file, bindings);
     return bindings;
   }
-  return {fromFile, shapeFor, callableBinding, componentProps, vueComponentParameters, vueNativeBase};
+  return {fromFile, shapeFor, callableBinding, valueBinding, componentProps, vueComponentParameters, vueNativeBase};
 }
 
 function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRef}) {
@@ -1624,6 +1835,8 @@ function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRe
     const camel = name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
     if (camel !== name && actual.has(camel) && expected.get(name) === actual.get(camel)) {
       observedVueBindings[name] = {prop: camel};
+    } else if (name === 'data-testid' && actual.has('testId') && expected.get(name) === actual.get('testId')) {
+      observedVueBindings[name] = {prop: 'testId'};
     } else if (name === 'children' && defaultSlot) {
       observedVueBindings[name] = {slot: 'default'};
     } else if (name === 'ref' && exposesRef) {
@@ -1845,6 +2058,373 @@ function compareVueComponentSignature(evidence, expected, record, parameters) {
   return {properties: parameters.properties, renderer: adapter.renderer, ...(adapter.slot && {slot: 'default'})};
 }
 
+const vueRenderable = type => isVueContent(type, 'VNodeChild') || isVueContent(type, 'VNodeArrayChildren') ||
+  isVueContent(type, 'VNode') || isVueContent(type, 'Component') || isVueContent(type, 'DefineComponent');
+const nullOrUndefined = type => type?.literals?.length > 0 &&
+  type.literals.every(value => ['null', 'undefined'].includes(value));
+const scalarRenderable = type => ['string', 'number', 'boolean', 'bigint', 'symbol', 'unknown'].includes(type) ||
+  nullOrUndefined(type) ||
+  type?.literals?.every(value => {
+    const parsed = JSON.parse(value);
+    return parsed == null || ['string', 'number', 'boolean'].includes(typeof parsed);
+  });
+
+function isVueRenderable(type, expectedSymbol = 'ReactNode') {
+  if (type == null) return false;
+  if (vueRenderable(type)) return true;
+  if (expectedSymbol === 'ReactNode' && scalarRenderable(type)) return true;
+  if (expectedSymbol !== 'ReactNode' && nullOrUndefined(type)) return true;
+  if (type.union) {
+    return type.union.map(member => JSON.parse(member)).every(member => isVueRenderable(member, expectedSymbol));
+  }
+  if (type.array) return expectedSymbol === 'ReactNode' && isVueRenderable(type.array, expectedSymbol);
+  if (type.template) return expectedSymbol === 'ReactNode';
+  if (type.callback) return isVueRenderable(type.callback.returns, expectedSymbol);
+  return false;
+}
+
+function isVueElementType(type) {
+  if (type === 'string' || vueRenderable(type) || type?.template) return true;
+  if (type?.literals?.every(value => typeof JSON.parse(value) === 'string')) return true;
+  if (type.union) return type.union.map(member => JSON.parse(member)).every(isVueElementType);
+  return false;
+}
+
+function eventSymbol(symbol) {
+  return symbol.endsWith('EventHandler') ? symbol.slice(0, -'Handler'.length) : symbol;
+}
+
+function isVueStyleType(type) {
+  if (isVueContent(type, 'CSSProperties') || isVueContent(type, 'StyleValue')) return true;
+  if (type?.reference === 'Record' && type.arguments?.[0] === 'string') {
+    const value = type.arguments[1];
+    return value === 'string' || value === 'number' ||
+      value?.union?.map(member => JSON.parse(member)).every(member =>
+        ['string', 'number'].includes(member) || nullOrUndefined(member));
+  }
+  if (type?.array) return isVueStyleType(type.array);
+  if (type?.union) return type.union.map(member => JSON.parse(member)).every(isVueStyleType);
+  return nullOrUndefined(type);
+}
+
+function isNativeEvent(type, symbol) {
+  if (type?.intersection) {
+    return type.intersection.some(member => isNativeEvent(JSON.parse(member), symbol));
+  }
+  const expected = eventSymbol(symbol);
+  const native = expected === 'SyntheticEvent' || expected === 'ChangeEvent' ? 'Event' : expected;
+  return type?.reference === native && type.arguments.length === 0;
+}
+
+function isVueRefValue(type, expectedValue) {
+  if (type == null) return false;
+  if (vueTypeEquivalent(expectedValue, type)) return true;
+  if (type.vue === 'Ref' || type.vue === 'MaybeRef' || type.vue === 'MaybeRefOrGetter' ||
+      type.vue === 'ComputedRef' || type.vue === 'Readonly<Ref>') {
+    return vueTypeEquivalent(expectedValue, type.value) ||
+      type.value?.union?.map(member => JSON.parse(member)).some(member => vueTypeEquivalent(expectedValue, member));
+  }
+  if (type.callback?.parameters.length === 1) {
+    const [parameter] = type.callback.parameters;
+    return !parameter.optional && !parameter.rest &&
+      (vueTypeEquivalent(unionShape([expectedValue, nullValue]), parameter.type) ||
+       parameter.type?.union?.map(member => JSON.parse(member)).some(member =>
+         vueTypeEquivalent(expectedValue, member) || nullOrUndefined(member)));
+  }
+  if (type.properties?.length === 1 && type.properties[0].name === '"current"' &&
+      !type.properties[0].optional) {
+    return vueTypeEquivalent(unionShape([expectedValue, nullValue]), type.properties[0].type);
+  }
+  return nullOrUndefined(type);
+}
+
+function literalSet(type) {
+  if (!type) return;
+  if (type.literals?.every(value => value.startsWith('"'))) {
+    return new Set(type.literals.map(value => JSON.parse(value)));
+  }
+  if (!type.union) return;
+  const values = new Set();
+  for (const member of type.union) {
+    const literals = literalSet(JSON.parse(member));
+    if (!literals) return;
+    for (const value of literals) values.add(value);
+  }
+  return values;
+}
+
+function unionLiterals(values) {
+  return values.length === 1 ? {literals: [JSON.stringify(values[0])]} :
+    {union: values.map(value => JSON.stringify(JSON.stringify(value))).sort()};
+}
+
+function resolveUtilityType(type) {
+  if (!['Extract', 'Exclude', 'Pick', 'Omit'].includes(type?.reference)) return;
+  const [source, selection] = type.arguments ?? [];
+  if (!source) return;
+  if (type.reference === 'Extract' || type.reference === 'Exclude') {
+    const literals = literalSet(selection);
+    if (!literals) return;
+    const sourceLiterals = literalSet(source);
+    if (sourceLiterals) {
+      const kept = [...sourceLiterals].filter(value =>
+        literals.has(value) === (type.reference === 'Extract'));
+      return unionLiterals(kept);
+    }
+    const members = source.union?.map(member => JSON.parse(member));
+    if (!members) return;
+    const kept = members.flatMap(member => type.reference === 'Exclude' ? [member] : []);
+    return kept.length === 1 ? kept[0] : {union: kept.map(member => JSON.stringify(member)).sort()};
+  }
+  const sourceProperties = expandedProperties(source);
+  if (!sourceProperties) return;
+  const selected = literalSet(selection);
+  if (!selected) return;
+  return {
+    properties: sourceProperties.filter(field =>
+      selected.has(JSON.parse(field.name)) === (type.reference === 'Pick')),
+  };
+}
+
+function expandedProperties(type, depth = 0) {
+  if (!type || depth > 8) return type?.properties;
+  const resolved = resolveUtilityType(type);
+  if (resolved) return expandedProperties(resolved, depth + 1);
+  if (type.intersection) {
+    const fields = new Map();
+    for (const member of type.intersection.map(value => JSON.parse(value))) {
+      const expanded = expandedProperties(member, depth + 1);
+      if (!expanded) return;
+      for (const field of expanded) fields.set(field.name, field);
+    }
+    return [...fields.values()];
+  }
+  if (type.union) return;
+  const fields = new Map((type.properties ?? []).map(field => [field.name, field]));
+  for (const parent of type.extends ?? []) {
+    const expanded = expandedProperties(resolveUtilityType(JSON.parse(parent)) ?? JSON.parse(parent), depth + 1);
+    if (!expanded) return;
+    for (const field of expanded) fields.set(field.name, field);
+  }
+  return [...fields.values()];
+}
+
+function vueTypeEquivalent(expected, actual) {
+  if (expected === undefined || actual === undefined) return false;
+  const same = (left, right) => JSON.stringify(componentTypeShape(left)) === JSON.stringify(componentTypeShape(right));
+  if (same(expected, actual)) return true;
+  const resolvedExpected = resolveUtilityType(expected);
+  if (resolvedExpected && vueTypeEquivalent(resolvedExpected, actual)) return true;
+  const resolvedActual = resolveUtilityType(actual);
+  if (resolvedActual && vueTypeEquivalent(expected, resolvedActual)) return true;
+  if (expected.keyof?.properties && actual.literals) {
+    const expectedKeys = expected.keyof.properties.map(field => JSON.parse(field.name)).sort();
+    const actualKeys = actual.literals.map(value => JSON.parse(value)).sort();
+    return JSON.stringify(expectedKeys) === JSON.stringify(actualKeys);
+  }
+  if (expected.recursive && actual.recursive && expected.recursive.id === actual.recursive.id) {
+    return vueTypeEquivalent(expected.recursive.shape, actual.recursive.shape);
+  }
+  if (actual.vue) {
+    if (expected.library === 'react' && expected.symbol === 'Ref') return isVueRefValue(actual, expected.arguments[0]);
+    if (expected.library === 'react' && expected.symbol === 'RefObject') return isVueRefValue(actual, expected.arguments[0]);
+    return vueTypeEquivalent(expected, actual.value);
+  }
+  if (expected.library === 'react') {
+    if (['ReactNode', 'ReactElement', 'JSX.Element'].includes(expected.symbol)) {
+      return isVueRenderable(actual, expected.symbol);
+    }
+    if (expected.symbol === 'ElementType' || expected.symbol === 'ComponentType') return isVueElementType(actual);
+    if (expected.symbol === 'Ref' || expected.symbol === 'RefObject') {
+      if (actual.union) {
+        const members = actual.union.map(member => JSON.parse(member));
+        return members.every(member => isVueRefValue(member, expected.arguments[0]));
+      }
+      return isVueRefValue(actual, expected.arguments[0]);
+    }
+    if (expected.symbol === 'CSSProperties') return isVueStyleType(actual);
+    if (expected.symbol.endsWith('EventHandler') && actual.callback) {
+      const [parameter] = actual.callback.parameters;
+      return actual.callback.parameters.length === 1 && !parameter.optional && !parameter.rest &&
+        isNativeEvent(parameter.type, expected.symbol) && vueTypeEquivalent('void', actual.callback.returns);
+    }
+    if (expected.symbol.endsWith('Event')) return isNativeEvent(actual, expected.symbol);
+  }
+  if (expected.library === '@stylexjs/stylex' && expected.symbol === 'StyleXStyles') return isVueStyleType(actual);
+  if (expected.callback && actual.callback) {
+    return expected.callback.parameters.length === actual.callback.parameters.length &&
+      expected.callback.parameters.every((parameter, index) => {
+        const other = actual.callback.parameters[index];
+        return (parameter.optional === other.optional || !parameter.optional && other.optional) &&
+          parameter.rest === other.rest && vueTypeEquivalent(parameter.type, other.type);
+      }) && (expected.callback.returns === 'void' ||
+        vueTypeEquivalent(expected.callback.returns, actual.callback.returns));
+  }
+  if (expected.union) {
+    const expectedMembers = expected.union.map(member => JSON.parse(member));
+    const hasReactNode = expectedMembers.some(member =>
+      member.library === 'react' && member.symbol === 'ReactNode');
+    const equivalent = (wanted, candidate) => vueTypeEquivalent(wanted, candidate) ||
+      hasReactNode && (wanted === 'boolean' || nullOrUndefined(wanted) ||
+        wanted.literals?.length === 1 && ['true', 'false'].includes(wanted.literals[0])) &&
+      isVueRenderable(candidate, 'ReactNode');
+    if (!actual.union) return expectedMembers.some(member => equivalent(member, actual));
+    const candidates = actual.union.map(member => JSON.parse(member));
+    return expectedMembers.every(member => candidates.some(candidate => equivalent(member, candidate))) &&
+      candidates.every(candidate => expectedMembers.some(member => equivalent(member, candidate)));
+  }
+  if (actual.union) {
+    return actual.union.map(member => JSON.parse(member)).every(member => vueTypeEquivalent(expected, member));
+  }
+  if (expected.array && actual.array) {
+    return (expected.readonly === actual.readonly || !expected.readonly && actual.readonly) &&
+      vueTypeEquivalent(expected.array, actual.array);
+  }
+  const expectedFields = expandedProperties(expected);
+  const actualFields = expandedProperties(actual);
+  if (expectedFields && actualFields) {
+    const localFields = new Map(actualFields.map(field => [field.name, field]));
+    const aliases = new Map([['"ref"', '"elementRef"']]);
+    return expectedFields.every(field => {
+      const other = localFields.get(field.name) ?? localFields.get(aliases.get(field.name));
+      return other && (field.optional === other.optional || !field.optional && other.optional) &&
+        vueTypeEquivalent(field.type, other.type);
+    });
+  }
+  if (expected.reference && actual.reference === expected.reference) {
+    return expected.arguments.length === actual.arguments.length &&
+      expected.arguments.every((argument, index) => vueTypeEquivalent(argument, actual.arguments[index]));
+  }
+  if (expected.predicate && actual.predicate) {
+    return expected.predicate.parameter === actual.predicate.parameter &&
+      expected.predicate.asserts === actual.predicate.asserts &&
+      vueTypeEquivalent(expected.predicate.type, actual.predicate.type);
+  }
+  if (expected.library?.startsWith('react') && actual.reference) return isNativeEvent(actual, expected.symbol);
+  return false;
+}
+
+function templateForwardsAttrs(template) {
+  let found = false;
+  function visit(node) {
+    if (found || !node) return;
+    if (node.props?.some(prop => prop.name === 'bind' && !prop.arg &&
+        /(?<![\w$])\$attrs(?![\w$])/u.test(prop.exp?.content ?? ''))) {
+      found = true;
+      return;
+    }
+    for (const child of node.children ?? []) visit(child);
+  }
+  for (const child of template?.children ?? []) visit(child);
+  return found;
+}
+
+const vueBasePropExtras = new Set([
+  'className', 'xstyle', 'style', 'elementRef', 'dataTestid', 'data-testid', 'children',
+]);
+
+function hasInheritedAttributes(type, depth = 0) {
+  if (!type || depth > 6) return false;
+  if (type.indexSignature || type.extends?.length) return true;
+  const members = type.union ?? type.intersection;
+  return members?.some(member => hasInheritedAttributes(JSON.parse(member), depth + 1)) === true;
+}
+
+function isReactRenderer(type) {
+  if (type?.library === 'react') {
+    return ['ReactNode', 'ReactElement', 'JSX.Element'].includes(type.symbol);
+  }
+  if (type?.union) {
+    return type.union.map(member => JSON.parse(member)).every(member =>
+      isReactRenderer(member) || nullOrUndefined(member));
+  }
+  return false;
+}
+
+const domPropExtras = new Set([
+  'id', 'role', 'tabIndex', 'title', 'slot', 'accessKey', 'autoFocus', 'contentEditable', 'dir',
+  'draggable', 'hidden', 'inputMode', 'lang', 'spellCheck', 'translate',
+  'href', 'target', 'rel', 'type', 'name', 'value', 'defaultValue', 'checked', 'defaultChecked',
+  'selected', 'multiple', 'disabled', 'readOnly', 'required', 'placeholder', 'autoComplete',
+  'autoCorrect', 'autoCapitalize', 'enterKeyHint', 'form', 'formAction', 'formEncType', 'formMethod',
+  'formNoValidate', 'formTarget', 'list', 'max', 'maxLength', 'min', 'minLength', 'pattern',
+  'step', 'wrap', 'rows', 'cols', 'accept', 'capture', 'download', 'referrerPolicy',
+  'src', 'srcSet', 'alt', 'width', 'height', 'loading',
+  'onClick', 'onDoubleClick', 'onKeyDown', 'onKeyUp', 'onBlur', 'onFocus', 'onInput', 'onChange',
+  'onMouseDown', 'onMouseUp', 'onMouseEnter', 'onMouseLeave', 'onMouseMove', 'onMouseOver', 'onMouseOut',
+  'onPointerDown', 'onPointerUp', 'onPointerEnter', 'onPointerLeave', 'onPointerMove', 'onPointerCancel',
+  'onContextMenu', 'onSubmit', 'onScroll', 'onWheel',
+  'onTouchStart', 'onTouchMove', 'onTouchEnd', 'onTouchCancel',
+  'onClickCapture', 'onDoubleClickCapture', 'onKeyDownCapture', 'onKeyUpCapture',
+  'onBlurCapture', 'onFocusCapture', 'onInputCapture', 'onChangeCapture',
+  'onMouseDownCapture', 'onMouseUpCapture', 'onMouseEnterCapture', 'onMouseLeaveCapture',
+  'onMouseMoveCapture', 'onMouseOverCapture', 'onMouseOutCapture',
+  'onPointerDownCapture', 'onPointerUpCapture', 'onPointerEnterCapture', 'onPointerLeaveCapture',
+  'onPointerMoveCapture', 'onPointerCancelCapture', 'onContextMenuCapture', 'onSubmitCapture',
+]);
+
+function isVueBasePropExtra(name, hasInheritedAttributes) {
+  return vueBasePropExtras.has(name) || name === 'testId' || name.startsWith('onUpdate:') ||
+    /^aria[-A-Z]/u.test(name) || /^data[-A-Z]/u.test(name) ||
+    hasInheritedAttributes && domPropExtras.has(name);
+}
+
+function compareVueSfcSignature(evidence, expected, record, comparison) {
+  const debug = process.env.AUDIT_DEBUG_SFC === '*' || process.env.AUDIT_DEBUG_SFC === evidence.name;
+  const fail = (reason, details) => {
+    if (debug) console.error(`SFC ${evidence.name}: ${reason}`, details === undefined ? '' : details);
+    return undefined;
+  };
+  if (!record?.file.endsWith('.vue') || !expected.length || !comparison) {
+    return fail('shape', {file: record?.file, signatures: expected.length, local: Boolean(comparison)});
+  }
+  const {upstreamProps, localProps} = comparison;
+  if (expected.some(signature => signature.parameters.length !== 1)) {
+    return fail('parameters', expected.map(signature => signature.parameters.length));
+  }
+  const inputs = expected.map(signature => signature.parameters[0]);
+  if (inputs.some(input => input.optional || input.rest)) return fail('input');
+  if (!expected.every(signature => isReactRenderer(signature.returns))) {
+    return fail('returns', expected.map(signature => signature.returns));
+  }
+  const expectedGenerics = Math.max(0, ...expected.map(signature => signature.generics?.length ?? 0));
+  const localGenerics = record.propsGenerics?.length ?? 0;
+  if (expectedGenerics !== localGenerics) {
+    return fail('generics', {expected: expectedGenerics, actual: localGenerics});
+  }
+
+  const bindings = record.vueBindings ?? {};
+  const inheritedAttributes = inputs.some(input => hasInheritedAttributes(input.type));
+  const forwardsAttributes = bindings.usesAttrs || bindings.inheritsAttrs || bindings.mergedRootProps ||
+    templateForwardsAttrs(record.template);
+  if (inheritedAttributes && !forwardsAttributes) return fail('attrs', bindings);
+
+  const props = componentPropComparison(upstreamProps, localProps, bindings);
+  const unmappedMissing = props.missing.filter(name => props.observedVueBindings[name] === undefined &&
+    !(name === 'data-testid' && forwardsAttributes));
+  const unmappedExtra = props.extra.filter(name => !isVueBasePropExtra(name, inheritedAttributes));
+  const optionality = props.optionality.filter(name =>
+    !(upstreamProps.props.get(name) === false && localProps.props.get(name) === true));
+  if (unmappedMissing.length || unmappedExtra.length || optionality.length || props.branches) {
+    return fail('props', {unmappedMissing, unmappedExtra, optionality, branches: props.branches});
+  }
+
+  const types = compareComponentPropTypes(upstreamProps, localProps);
+  const typeFailures = types.differences.filter(({expected: upstreamType, actual: localType}) =>
+    !vueTypeEquivalent(upstreamType, localType));
+  if (types.unresolved.length || typeFailures.length) {
+    return fail('types', {unresolved: types.unresolved, typeFailures});
+  }
+
+  return {
+    renderer: 'vue-sfc',
+    props: Object.fromEntries(localProps.types),
+    ...(bindings.defaultSlot && {slot: 'default'}),
+    ...(Object.keys(props.observedVueBindings).length && {bindings: props.observedVueBindings}),
+    ...(props.optionality.length && {relaxedOptionality: props.optionality}),
+  };
+}
+
 function declarationEntry(directory, definition, installed) {
   const target = typeof definition === 'string' ? definition
     : installed ? definition?.types ?? definition?.source : definition?.source ?? definition?.types ?? definition?.default;
@@ -1924,8 +2504,9 @@ export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literal
       for (const [name, expected] of pinnedExports.fromFile(referenceEntry)) {
         const {kind} = expected;
         report[kind === 'type' ? 'types' : 'values']++;
-        const actual = bindings.get(name);
+        const actual = localExports.valueBinding(bindings.get(name));
         if (actual?.kind !== kind) report.gaps.push({key, name, expected: kind, actual: actual?.kind ?? 'missing'});
+        let sfcComparison;
         if (signatures && actual?.file.endsWith('.vue') && pinnedExports.callableBinding(expected)) {
           const evidence = {
             key, name,
@@ -1934,7 +2515,8 @@ export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literal
           };
           const upstreamProps = pinnedExports.componentProps(expected);
           const localProps = localExports.componentProps(actual);
-          if (!upstreamProps || !localProps) report.componentProps.unresolved.push(evidence);
+          sfcComparison = upstreamProps && localProps ? {upstreamProps, localProps} : undefined;
+          if (!sfcComparison) report.componentProps.unresolved.push(evidence);
           else {
             const props = componentPropComparison(upstreamProps, localProps, actual.vueBindings);
             const result = props.missing.length || props.extra.length || props.optionality.length || props.branches
@@ -1972,6 +2554,8 @@ export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literal
                 adapter = compareVueComponentSignature(evidence, upstreamShape, actual, localExports.vueComponentParameters(actual));
               } else if (nativeComponentAdapters.get(name)?.file === evidence.local) {
                 adapter = compareVueNativeSignature(name, upstreamShape, actual, localExports.componentProps(actual), localExports.vueNativeBase(actual));
+              } else if (actual.file.endsWith('.vue')) {
+                adapter = compareVueSfcSignature(evidence, upstreamShape, actual, sfcComparison);
               }
             }
             if (adapter) comparison.vueAdaptations.push({...evidence, actual: adapter});
