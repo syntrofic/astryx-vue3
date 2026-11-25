@@ -1,0 +1,331 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * 移植自 @astryxdesign/core@0.7.17 src/Field/inputStyles.stylex.ts（274 行）
+ * + src/Field/inputDisabledFocus.ts（104 行）
+ * + src/Field/InputClearButton.tsx 的 styles.button（192 行）
+ */
+
+/**
+ * @file inputStyles.css
+ * @input none（纯样式表，字段族输入控件的视觉基础）
+ * @output 共享 input 盒子样式：边框/背景/焦点环/悬停阴影/禁用/尺寸/状态变体/
+ *   禁用态焦点环/清除按钮尺寸。
+ * @position 官方 `inputWrapperStyles` / `inputRowSizeStyles` / `inputStatus*Styles` /
+ *   `inputDisabledFocusStyles` 的 Vue 等价物，由 TextInput / TextArea / NumberInput /
+ *   TimeInput / Selector / Typeahead / Tokenizer 等下游控件复用。
+ *
+ * 为什么是「全局 CSS + 内部类」：
+ * 官方用 StyleX 原子类，多个组件可复用同一原子；Vue SFC 样式无法跨组件共享声明。
+ * 因此把共享声明收在这张表里，下游组件 SFC 用
+ * `<style>@import '../Field/inputStyles.css';</style>` 引入（Vite 会内联进构建产物），
+ * 并在控件 wrapper 上加 `inputWrapperStyles.*` 返回的内部类。内部类名都符合
+ * `astryx-<kebab>__part` / `--modifier`，parity:dom 会忽略，不污染稳定契约面。
+ *
+ * 同步：`Field.vue` 的 `<style>` 内联了同一份声明（parity:css 的 L3 只读取组件目录
+ * 下 `.vue` 的 `<style>` 文本；`Field.spec` 把本目录所有共享样式归到 Field 名下）。
+ * `Field.test.ts` 有同步守卫用例。
+ */
+
+@layer astryx-base {
+  /* ==========================================================================
+   * 官方 inputWrapperStyles.base
+   * ========================================================================== */
+  .astryx-field-input__box {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding-block: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+    border-width: var(--border-width);
+    border-style: solid;
+    border-color: var(--color-border-emphasized);
+    --_field-radius: var(--radius-element);
+    border-radius: var(--_field-radius);
+    background-color: var(--color-background-surface);
+    transition-property: border-color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+    box-shadow: none;
+    outline: none;
+  }
+
+  .astryx-field-input__box:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__box:focus-within {
+      border-color: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-field-input__box {
+      transition-duration: 0;
+    }
+  }
+
+  @media (hover: hover) {
+    .astryx-field-input__box:hover:not(:focus-within):where(
+        :not(:disabled, [aria-disabled='true'])
+      ) {
+      box-shadow: inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent);
+    }
+  }
+
+  /* 官方 inputWrapperStyles.disabled */
+  .astryx-field-input__box--disabled {
+    cursor: default;
+    opacity: 0.5;
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+  }
+
+  /* 官方 inputWrapperStyles.textField：粗指针下立即显示焦点外观（不做淡入）。 */
+  .astryx-field-input__box--text-field {
+    transition-duration: var(--duration-fast);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-field-input__box--text-field {
+      transition-duration: 0;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .astryx-field-input__box--text-field {
+      transition-duration: 0;
+    }
+  }
+
+  /* ==========================================================================
+   * 官方 inputRowSizeStyles：单行输入的高度 = max(尺寸令牌, 有边框的正文行高)
+   * ========================================================================== */
+  .astryx-field-input__box--size-sm {
+    height: max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)));
+  }
+
+  .astryx-field-input__box--size-md {
+    height: max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)));
+  }
+
+  .astryx-field-input__box--size-lg {
+    height: max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)));
+  }
+
+  @media (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      .astryx-field-input__box--size-sm {
+        height: max(var(--size-element-sm), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)));
+      }
+
+      .astryx-field-input__box--size-md {
+        height: max(var(--size-element-md), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)));
+      }
+
+      .astryx-field-input__box--size-lg {
+        height: max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)));
+      }
+    }
+  }
+
+  /* ==========================================================================
+   * 官方 inputStatusBorderStyles：状态边框色（focus-within 保持状态色）
+   * ========================================================================== */
+  .astryx-field-input__box--status-warning {
+    border-color: var(--color-border-warning);
+  }
+
+  .astryx-field-input__box--status-error {
+    border-color: var(--color-border-error);
+  }
+
+  .astryx-field-input__box--status-success {
+    border-color: var(--color-border-success);
+  }
+
+  .astryx-field-input__box--status-warning:focus-within {
+    border-color: var(--color-border-warning);
+  }
+
+  .astryx-field-input__box--status-error:focus-within {
+    border-color: var(--color-border-error);
+  }
+
+  .astryx-field-input__box--status-success:focus-within {
+    border-color: var(--color-border-success);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__box--status-warning:focus-within,
+    .astryx-field-input__box--status-error:focus-within,
+    .astryx-field-input__box--status-success:focus-within {
+      border-color: Highlight;
+    }
+  }
+
+  /* ==========================================================================
+   * 官方 inputStatusHoverShadowStyles：状态悬停阴影（保留 base 焦点环）
+   * ========================================================================== */
+  @media (hover: hover) {
+    .astryx-field-input__box--status-hover-warning:hover:not(
+        :focus-within
+      ):where(:not(:disabled, [aria-disabled='true'])) {
+      box-shadow: var(--shadow-inset-warning);
+    }
+
+    .astryx-field-input__box--status-hover-error:hover:not(
+        :focus-within
+      ):where(:not(:disabled, [aria-disabled='true'])) {
+      box-shadow: var(--shadow-inset-error);
+    }
+
+    .astryx-field-input__box--status-hover-success:hover:not(
+        :focus-within
+      ):where(:not(:disabled, [aria-disabled='true'])) {
+      box-shadow: var(--shadow-inset-success);
+    }
+  }
+
+  .astryx-field-input__box--status-hover-warning:focus-within,
+  .astryx-field-input__box--status-hover-error:focus-within,
+  .astryx-field-input__box--status-hover-success:focus-within {
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  /* ==========================================================================
+   * 官方 inputStatusFocusWithinStyles / inputStatusFocusStyles
+   * ========================================================================== */
+  .astryx-field-input__box--status-focus-within-warning:focus-within {
+    border-color: var(--color-border-warning);
+  }
+
+  .astryx-field-input__box--status-focus-within-error:focus-within {
+    border-color: var(--color-border-error);
+  }
+
+  .astryx-field-input__box--status-focus-within-success:focus-within {
+    border-color: var(--color-border-success);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__box--status-focus-within-warning:focus-within,
+    .astryx-field-input__box--status-focus-within-error:focus-within,
+    .astryx-field-input__box--status-focus-within-success:focus-within {
+      border-color: Highlight;
+    }
+  }
+
+  .astryx-field-input__box--status-focus-warning:focus {
+    border-color: var(--color-border-warning);
+  }
+
+  .astryx-field-input__box--status-focus-error:focus {
+    border-color: var(--color-border-error);
+  }
+
+  .astryx-field-input__box--status-focus-success:focus {
+    border-color: var(--color-border-success);
+  }
+
+  /* ==========================================================================
+   * 官方 inputDisabledFocusStyles：禁用态的焦点环恢复（spec:AST-085 FR6）
+   * ========================================================================== */
+  .astryx-field-input__ring {
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+  }
+
+  .astryx-field-input__ring:has(> [aria-disabled='true']:focus-visible) {
+    border-color: var(--color-accent);
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__ring:has(
+        > [aria-disabled='true']:focus-visible
+      ) {
+      border-color: Highlight;
+    }
+  }
+
+  .astryx-field-input__ring--nested {
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+  }
+
+  .astryx-field-input__ring--nested:has(
+      input[aria-disabled='true']:focus-visible
+    ) {
+    border-color: var(--color-accent);
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__ring--nested:has(
+        input[aria-disabled='true']:focus-visible
+      ) {
+      border-color: Highlight;
+    }
+  }
+
+  .astryx-field-input__ring--self {
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+  }
+
+  .astryx-field-input__ring--self:focus-visible {
+    border-color: var(--color-accent);
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__ring--self:focus-visible {
+      border-color: Highlight;
+    }
+  }
+
+  .astryx-field-input__ring--within {
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+  }
+
+  .astryx-field-input__ring--within:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__ring--within:focus-within {
+      border-color: Highlight;
+    }
+  }
+
+  .astryx-field-input__ring--input-focus {
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+  }
+
+  .astryx-field-input__ring--input-focus:has(input:focus) {
+    border-color: var(--color-accent);
+    box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
+  }
+
+  @media (forced-colors: active) {
+    .astryx-field-input__ring--input-focus:has(input:focus) {
+      border-color: Highlight;
+    }
+  }
+
+  /* ==========================================================================
+   * 官方 InputClearButton 的 styles.button + 主题 target 稳定类
+   * ========================================================================== */
+  .astryx-input-clear-button {
+    height: 20px;
+    flex-shrink: 0;
+  }
+}

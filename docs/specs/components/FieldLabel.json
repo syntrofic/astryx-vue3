@@ -1,0 +1,185 @@
+{
+  "name": "FieldLabel",
+  "displayName": "Field Label",
+  "group": "Field",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [],
+  "description": "Standalone label group for one control or a caller-labelled group, with optional supporting text, optionality indicators, icon, and tooltip.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Label text, always rendered for accessibility."
+    },
+    {
+      "name": "inputID",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "ID of the input this label is for."
+    },
+    {
+      "name": "labelID",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "ID applied to the label element itself. Use it with `aria-labelledby` when `isGroupLabel` is true."
+    },
+    {
+      "name": "isGroupLabel",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Render a span that can name a group instead of a native label for one control."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hide the label and description while keeping both available to assistive technology."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Use disabled label presentation for the associated control."
+    },
+    {
+      "name": "isOptional",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show the localized optional indicator unless it matches FormLayout's default optionality."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show the localized required indicator unless it matches FormLayout's default optionality."
+    },
+    {
+      "name": "labelIcon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon before the label text; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "labelTooltip",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Help text for an info button after the label, named \"About {label}\". Hover and keyboard focus preview it; a tap, click, Enter, or Space opens it and never focuses or toggles the control."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Supporting content displayed below the label and kept separate from the control's accessible name."
+    },
+    {
+      "name": "descriptionID",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "ID applied to the supporting description for caller-owned `aria-describedby` wiring."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLLabelElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the label element. Group mode currently renders a span."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles applied to the label element after its base and state styles."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name appended to the label element."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles applied to the label element after StyleX inline styles."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Field",
+    "docDir": "Field",
+    "files": [
+      "Field.doc.mjs",
+      "Field.tsx",
+      "FieldLabel.doc.mjs",
+      "FieldLabel.tsx",
+      "InputClearButton.tsx",
+      "PanelSearchInput.tsx",
+      "fieldInputFamily.render-testing.tsx",
+      "fieldInputFamily.testing.ts",
+      "fieldParts.ts",
+      "fieldStatusPlacement.ts",
+      "index.ts",
+      "inputDisabledFocus.ts",
+      "inputStyles.stylex.ts",
+      "textEntryTraits.ts",
+      "types.ts",
+      "useEntryErrorBehavior.ts",
+      "useEntryErrorReport.ts",
+      "useValueReplacesEntry.ts"
+    ],
+    "loc": 2547,
+    "exports": [
+      "Field",
+      "FieldProps",
+      "FieldStatusInput",
+      "FieldStatusType",
+      "FieldLabel",
+      "FieldLabelProps",
+      "FieldStatus",
+      "FieldStatusProps",
+      "FieldStatusVariant",
+      "FieldStatusVariantMap",
+      "FieldStatusPlacement",
+      "InputStatus",
+      "InputStatusType",
+      "InputSize",
+      "FieldInputBaseProps",
+      "FieldContainerStyleProps",
+      "FieldControlStyleProps",
+      "FieldPartStyleProps",
+      "AutoCapitalize",
+      "EnterKeyHint",
+      "InputMode",
+      "inputWrapperStyles",
+      "inputStatusBorderStyles",
+      "inputStatusHoverShadowStyles",
+      "inputStatusFocusWithinStyles",
+      "inputStatusFocusStyles",
+      "InputClearButton"
+    ]
+  },
+  "publicNames": [
+    "Field",
+    "FieldLabel"
+  ],
+  "categoryInherited": true
+}

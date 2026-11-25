@@ -1,0 +1,40 @@
+<!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
+
+<script setup lang="ts">
+import {HStack, Outline, Text, VStack, type OutlineItem} from '@syntrofic/core';
+
+const items: OutlineItem[] = [
+  {id: 'density-getting-started', label: 'Getting started', level: 2},
+  {id: 'density-configuration', label: 'Configuration', level: 2},
+  {id: 'density-api', label: 'API reference', level: 3},
+  {id: 'density-examples', label: 'Examples', level: 3},
+  {id: 'density-faq', label: 'FAQ', level: 2},
+];
+</script>
+
+<template>
+  <HStack :gap="10" v-align="start">
+    <VStack :gap="3" style="width: 200px">
+      <Text type="supporting" color="secondary" weight="medium">
+        Default
+      </Text>
+      <Outline
+        label="Table of contents, default density"
+        :items="items"
+        density="default"
+        active-id="density-configuration"
+      />
+    </VStack>
+    <VStack :gap="3" style="width: 200px">
+      <Text type="supporting" color="secondary" weight="medium">
+        Compact
+      </Text>
+      <Outline
+        label="Table of contents, compact density"
+        :items="items"
+        density="compact"
+        active-id="density-configuration"
+      />
+    </VStack>
+  </HStack>
+</template>

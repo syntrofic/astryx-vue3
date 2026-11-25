@@ -1,0 +1,3623 @@
+{
+  "commit": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "entries": {
+    "ChartArea": {
+      "source": "packages/lab/src/Chart/ChartArea.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartBar": {
+      "source": "packages/lab/src/Chart/ChartBar.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartCandlestick": {
+      "source": "packages/lab/src/Chart/ChartCandlestick.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartDot": {
+      "source": "packages/lab/src/Chart/ChartDot.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartDotGL": {
+      "source": "packages/lab/src/Chart/ChartDotGL.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartDotGLInteractive": {
+      "source": "packages/lab/src/Chart/ChartDotGLInteractive.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartHeatmapGL": {
+      "source": "packages/lab/src/Chart/ChartHeatmapGL.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartLine": {
+      "source": "packages/lab/src/Chart/ChartLine.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChartStreamGL": {
+      "source": "packages/lab/src/Chart/ChartStreamGL.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ChatEmojiPicker": {
+      "source": "packages/lab/src/Chat/ChatEmojiPicker.doc.mjs",
+      "props": [
+        {
+          "name": "onSelect",
+          "type": "(emoji: string) => void",
+          "description": "Called with the picked emoji character. The popover closes itself after selection.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "emojis",
+          "type": "readonly {emoji: string; name: string}[]",
+          "description": "Emoji options rendered in the grid, 8 per row. name drives filtering and accessible labels.",
+          "default": "DEFAULT_CHAT_EMOJIS",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label for the popover dialog.",
+          "default": "'Pick an emoji'",
+          "required": false
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "description": "Placeholder and hidden label for the filter input.",
+          "default": "'Search emoji'",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Trigger element. Must contain a button; the popover wires up click handlers and ARIA automatically.",
+          "required": true,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "ChatReactionBar": {
+      "source": "packages/lab/src/Chat/ChatReactionBar.doc.mjs",
+      "props": [
+        {
+          "name": "reactions",
+          "type": "{emoji: string; count: number; isSelected?: boolean; label?: string}[]",
+          "description": "Reactions to render, in display order. isSelected marks the current user's own reactions (accent tint + aria-pressed). label is a human-readable description like \"Ana and Dana reacted with 🎉\", used as the pill tooltip and accessible label.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onToggle",
+          "type": "(emoji: string) => void",
+          "description": "Called with the pill's emoji when the user toggles a reaction on or off.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onAdd",
+          "type": "(emoji: string) => void",
+          "description": "Called with the picked emoji when the user adds a reaction from the emoji picker. The trailing add-reaction button renders only when provided.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "emojis",
+          "type": "readonly ChatEmojiOption[]",
+          "description": "Emoji options for the add-reaction picker. Defaults to DEFAULT_CHAT_EMOJIS.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "addLabel",
+          "type": "string",
+          "description": "Accessible label for the add-reaction button and picker dialog.",
+          "default": "'Add reaction'",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label for the reaction group.",
+          "default": "'Reactions'",
+          "required": false
+        }
+      ],
+      "examples": []
+    },
+    "ChatReasoning": {
+      "source": "packages/lab/src/ChatReasoning/ChatReasoning.doc.mjs",
+      "usage": {
+        "description": "Compact collapsible container for displaying model reasoning or chain-of-thought details. Shows a single-line summary when collapsed and expands to reveal full reasoning text."
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Reasoning content string or custom ReactNode.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Header label displayed in the trigger line.",
+          "default": "'Thinking'",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "description": "Duration string shown next to the label (e.g. \"12s\").",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isStreaming",
+          "type": "boolean",
+          "description": "Whether reasoning content is actively streaming. Displays animated shimmer effect.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isExpanded",
+          "type": "boolean",
+          "description": "Controlled expanded state.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultIsExpanded",
+          "type": "boolean",
+          "description": "Default expanded state for uncontrolled usage.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(isExpanded: boolean) => void",
+          "description": "Callback fired when the expanded state changes.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "ChatTypingIndicator": {
+      "source": "packages/lab/src/Chat/ChatTypingIndicator.doc.mjs",
+      "props": [
+        {
+          "name": "names",
+          "type": "string[]",
+          "description": "Names of people currently typing. One name renders \"is typing\", two render both names, more collapse to \"and N others\". The sentence comes from the i18n catalog and the names are joined with Intl.ListFormat, so the wording and conjunction follow the active locale. When omitted or empty, only the animated dots render.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "ChatUnreadDivider": {
+      "source": "packages/lab/src/Chat/ChatUnreadDivider.doc.mjs",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Divider label shown at the end of the rule and used in the accessible name (\"New messages below\").",
+          "default": "'New'",
+          "required": false
+        }
+      ],
+      "examples": []
+    },
+    "ChatVirtualizer": {
+      "source": "packages/lab/src/Chat/ChatVirtualizer.doc.mjs",
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly T[]",
+          "description": "Rows to render, oldest first. Changes are detected by REFERENCE, so replace the array instead of mutating it — a mutation leaves the geometry stale.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "getRowKey",
+          "type": "(item: T, index: number) => string",
+          "description": "Stable identity per row, coerced with String(). The size cache and the running size averages are keyed by it, so deriving a key from the index discards every measurement whenever the list shifts.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "renderItem",
+          "type": "(info: {item: T; index: number}) => ReactNode",
+          "description": "Renders one row. Row spacing must live inside what this returns (padding) — container gap and margins are invisible to measurement, so the geometry would drift by one gap per row.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "estimatedItemSize",
+          "type": "number | ((item: T, index: number) => number)",
+          "description": "Height assumed for rows that have not been measured yet; a function is authoritative and is never overridden by the running averages. Bias it LOW — an estimate that is too small lets content grow below you and leaves your position valid, while one that is too large shrinks the scroll range and the browser clamps your position into it.",
+          "default": "120",
+          "required": false
+        },
+        {
+          "name": "handleRef",
+          "type": "Ref<ChatVirtualizerHandle>",
+          "description": "Imperative handle exposing scrollToDistanceFromBottomPx and anchorToKey. Both DECLARE a reference frame rather than performing one scroll: the list keeps restoring the declared position as rows measure in, so a landing is not lost to content that arrives after it.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "getItemType",
+          "type": "(item: T, index: number) => string",
+          "description": "Classifies a row so measured sizes feed a running average per type. A transcript mixing one-line tool stubs with long markdown then converges to an honest price per shape instead of one blended number.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "scrollElement",
+          "type": "HTMLElement | null",
+          "description": "Attach mode: the scroll container the caller already owns, into which spacers and rows render as one content block instead of the list creating its own scroller. Pass the ELEMENT, not a ref: a parent's ref attaches after its children's layout effects, so a ref still reads null on the commit that first needs the scroller, and a ref mutation is invisible to React — nothing re-renders and no effect re-runs when it lands, while an element in state makes its arrival a render and a real dependency (scroll listeners, observation, and the gesture state machine are rebuilt when the container changes). Read it in a passive effect and hold it in state. Pass null (not undefined) while it is still pending: undefined means own-container mode, and one commit of that inside an unbounded parent mounts every row.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "endThreshold",
+          "type": "number",
+          "description": "How close to the bottom, in px, a user scroll must land to re-engage following the newest message; disengaging is any upward movement past it. Too tight and a user who stops visually at the bottom (trackpad inertia, fractional row heights, page zoom) silently stops following while output grows below them.",
+          "default": "24",
+          "required": false
+        },
+        {
+          "name": "overscanTop",
+          "type": "number",
+          "description": "Extra px of rows kept mounted above the viewport, absorbing upward scrolls before a new window has to be computed.",
+          "default": "1600",
+          "required": false
+        },
+        {
+          "name": "overscanBottom",
+          "type": "number",
+          "description": "Extra px of rows kept mounted below the viewport.",
+          "default": "600",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the scroll container the list creates, which keyboard users can focus and scroll. Own-container mode only; in attach mode the caller names its own scroller.",
+          "default": "'Messages' (translated)",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "description": "Applied to the scroll container the list creates. Own-container mode only.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Applied to the scroll container the list creates. Own-container mode only.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "CircleCheckIndicator": {
+      "source": "packages/lab/src/CircleCheckIndicator/CircleCheckIndicator.doc.mjs",
+      "usage": {
+        "description": "Use it where iOS shows a selection circle: the rows of a list in edit mode, and multiple-choice sets whose product follows iOS. Map it to `checkbox` in a theme to change every checkbox at once, or render it in a row you lay out yourself.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Map it with defineTheme({indicators: {checkbox: CircleCheckIndicator}}) so CheckboxInput and CheckboxList keep their semantics and focus ring."
+          },
+          {
+            "guidance": true,
+            "description": "Map it only in a theme meant for iOS. It draws the circle on every platform, and Android marks multiple choice with a square box."
+          },
+          {
+            "guidance": true,
+            "description": "Keep a visible label beside it; the circle is decorative and announces nothing."
+          },
+          {
+            "guidance": false,
+            "description": "Use it for a single choice; a radio, or a checkmark on the chosen row, says \"one of these\"."
+          },
+          {
+            "guidance": false,
+            "description": "Give it a role, a label or a tab stop; the owning control has those."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "state",
+          "type": "'unchecked' | 'checked' | 'indeterminate'",
+          "description": "Which state to draw. The unchecked circle is an empty ring, not nothing.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "description": "Control size. The circle draws at UIKit’s diameters, 18px (sm) or 21.8px (md), centred in the host’s 20px or 24px slot.",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "description": "Draws the disabled look. Purely visual; the owning control keeps the disabled semantics.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Content drawn inside the circle instead of the mark, e.g. the loading Spinner CheckboxInput passes while a change is pending.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-circle-check-indicator",
+            "visualProps": [
+              "size",
+              "checked",
+              "disabled"
+            ]
+          },
+          {
+            "className": "astryx-circle-check-indicator-check",
+            "visualProps": [
+              "size"
+            ]
+          },
+          {
+            "className": "astryx-circle-check-indicator-dash",
+            "visualProps": [
+              "size"
+            ]
+          }
+        ]
+      },
+      "examples": []
+    },
+    "CircularProgress": {
+      "source": "packages/lab/src/CircularProgress/CircularProgress.doc.mjs",
+      "usage": {
+        "description": "A circular progress indicator that shows completion as a ring or arc. Use it for upload progress, score displays, dashboard gauges, or compact progress where horizontal space is limited. Complements ProgressBar for radial layouts.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Pass a value for determinate progress; set isIndeterminate when the duration is unknown."
+          },
+          {
+            "guidance": true,
+            "description": "Show the value with hasValueLabel, or pass children for custom center content: an icon or short label."
+          },
+          {
+            "guidance": true,
+            "description": "Always provide a label, even though it is visually hidden by default; screen readers need it."
+          },
+          {
+            "guidance": false,
+            "description": "Use circular progress for long text labels; use ProgressBar instead, which has more room for label and value display."
+          },
+          {
+            "guidance": false,
+            "description": "Use an indeterminate CircularProgress for small inline loading states; Spinner is the inline indicator."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value. Ignored when isIndeterminate is true.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Maximum value.",
+          "default": "100",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label for screen readers.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "isLabelHidden",
+          "type": "boolean",
+          "description": "Visually hide the label (remains accessible). Defaults to true since circular progress typically shows center content instead.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "hasValueLabel",
+          "type": "boolean",
+          "description": "Show the formatted value (e.g. \"75%\") in the center of the ring. Ignored when isIndeterminate is true or when children provide custom center content.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "formatValueLabel",
+          "type": "(value: number, max: number) => string",
+          "description": "Custom value label formatter; defaults to a percentage string.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Content displayed in the center of the ring: percentage, icon, or custom content. Takes precedence over hasValueLabel.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": "Diameter of the progress ring (32px, 48px, 64px).",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "'accent' | 'success' | 'warning' | 'error' | 'neutral'",
+          "description": "Semantic color variant for the progress fill.",
+          "default": "'accent'",
+          "required": false
+        },
+        {
+          "name": "isIndeterminate",
+          "type": "boolean",
+          "description": "Animated spinning indicator for unknown progress. Respects prefers-reduced-motion by slowing the animation.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "description": "Visually disabled: grays out the ring and text. Use for canceled or inactive operations.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization (margins, positioning). Must be a stylex.create() value.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-circular-progress",
+            "visualProps": [
+              "variant",
+              "size"
+            ]
+          },
+          {
+            "className": "astryx-circular-progress-track"
+          },
+          {
+            "className": "astryx-circular-progress-fill",
+            "visualProps": [
+              "variant"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Determinate with value label",
+          "code": "<CircularProgress value={75} label=\"Upload progress\" hasValueLabel />"
+        },
+        {
+          "label": "Indeterminate",
+          "code": "<CircularProgress isIndeterminate label=\"Loading...\" />"
+        },
+        {
+          "label": "Custom value format",
+          "code": "<CircularProgress value={3.2} max={5} label=\"Disk usage\" hasValueLabel formatValueLabel={(v, m) => `${v} GB / ${m} GB`} />"
+        },
+        {
+          "label": "Disabled",
+          "code": "<CircularProgress value={30} label=\"Canceled\" isDisabled hasValueLabel />"
+        }
+      ]
+    },
+    "CodeEditor": {
+      "source": "packages/lab/src/CodeEditor/CodeEditor.doc.mjs",
+      "usage": {
+        "description": "Editable code component with real-time syntax highlighting using the CSS Custom Highlight API. Supports line numbers, read-only state, placeholder text, and custom tokenizers."
+      },
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled string value for the editor.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Callback fired when the code content changes.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label for the editable region (aria-label).",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": "Programming language for syntax highlighting.",
+          "default": "'plaintext'",
+          "required": false
+        },
+        {
+          "name": "hasLineNumbers",
+          "type": "boolean",
+          "description": "Display line number gutter on the left.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isReadOnly",
+          "type": "boolean",
+          "description": "Renders the editor in a read-only state.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text displayed when value is empty.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "description": "Maximum container height before internal scrolling.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "description": "Font size variant for the code text.",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "tokenizer",
+          "type": "(code: string, language: string) => TokenLine[]",
+          "description": "Custom tokenizer function override for language parsing.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "CommentComposer": {
+      "source": "packages/lab/src/Comments/CommentComposer.doc.mjs",
+      "usage": {
+        "description": "A comment composer writes a new comment. Use it where comments start outside a Comments panel, such as a new margin comment on a text selection. Comments and CommentThread use it for new comments, replies, and edits.",
+        "anatomy": [
+          {
+            "name": "Quoted passage",
+            "required": false,
+            "description": "The passage a new inline comment attaches to, in a muted card above the input."
+          },
+          {
+            "name": "Input",
+            "required": true,
+            "description": "Grows with its text to five lines. Enter posts; Shift+Enter adds a line."
+          },
+          {
+            "name": "Footer",
+            "required": true,
+            "description": "Attach images (with `onUploadImages`), Add emoji, your `controls`, then Post at the end."
+          }
+        ],
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Clear the draft once the comment posts, and keep it when posting fails: show `error` with `onRetry`."
+          },
+          {
+            "guidance": true,
+            "description": "Name the input for its context with `label` when the placeholder alone would be vague, such as \"Reply to Maya Chen\"."
+          },
+          {
+            "guidance": false,
+            "description": "Disable the composer while posting. Pass `isSubmitting`: the input keeps focus, and Post stays focusable but refuses a second press."
+          },
+          {
+            "guidance": false,
+            "description": "Put long instructions in the placeholder. It disappears as the viewer types; keep guidance in surrounding text."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "The draft, controlled.",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "description": "Called with the new draft as the viewer types, picks an emoji, or uploads an image.",
+          "default": null
+        },
+        {
+          "name": "onSubmit",
+          "type": "(value: string) => void",
+          "required": true,
+          "description": "Posts the draft from Enter or Post. Empty drafts never post.",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder, and the input’s accessible name unless `label` is set. Defaults to the localized \"Write a comment…\".",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the input.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isSubmitting",
+          "type": "boolean",
+          "default": "false",
+          "description": "Holds the attach and emoji buttons while a post is in flight, and makes Post refuse a second press. The composer reports busy.",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Shows an error Banner above the composer.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "description": "Adds Retry to the `error` Banner.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "anchor",
+          "type": "CommentAnchor",
+          "description": "The passage a new inline comment attaches to, quoted above the input.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onAnchorDismiss",
+          "type": "() => void",
+          "description": "Adds Remove quoted text to the quoted passage; clear `anchor` when it is called.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "highlightColor",
+          "type": "'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow'",
+          "default": "'yellow'",
+          "description": "The palette color your app highlights passages in; the quote draws its rule in it.",
+          "required": false
+        },
+        {
+          "name": "onUploadImages",
+          "type": "(files: readonly File[]) => CommentUploadedImage[] | Promise<CommentUploadedImage[]>",
+          "description": "Uploads attached, pasted, or dropped images and appends them to the draft as Markdown. Adds the attach button.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "triggers",
+          "type": "readonly ChatComposerTrigger[]",
+          "description": "Typeahead triggers, such as an `@` people search.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "agentCommands",
+          "type": "readonly CommentAgentCommand[]",
+          "description": "Agents the comment can address: typing `/` lists them.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hasEmojiPicker",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether the Add emoji button shows.",
+          "required": false
+        },
+        {
+          "name": "controls",
+          "type": "ReactNode",
+          "description": "Product-owned controls after the attach and emoji buttons.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": [
+        {
+          "label": "New comment",
+          "code": "import {useState} from 'react';\nimport {CommentComposer} from '@astryxdesign/lab';\n\nexport default function Example() {\n  const [draft, setDraft] = useState('');\n  return (\n    <CommentComposer\n      value={draft}\n      onChange={setDraft}\n      onSubmit={body => {\n        post(body);\n        setDraft('');\n      }}\n    />\n  );\n}"
+        }
+      ]
+    },
+    "CommentPin": {
+      "source": "packages/lab/src/CommentPin/CommentPin.doc.mjs",
+      "usage": {
+        "anatomy": [
+          {
+            "name": "Marker surface",
+            "required": true,
+            "description": "The compact speech-bubble button surface, with a fixed 2px logical bottom-start corner, 28, 32, or 36px tall by size and padded equally on every side. It owns selected, resolved, disabled, hover, press, focus-visible, and grouped presentation, but no coordinates."
+          },
+          {
+            "name": "Representative avatars",
+            "required": true,
+            "description": "One Avatar for a single thread. A group shows its distinct participants as an AvatarGroup capped at three circles: up to three Avatars, or two Avatars plus the overflow indicator when more than three people participate. Avatars are decorative inside the marker; the button label owns accessibility."
+          },
+          {
+            "name": "Overflow indicator",
+            "required": false,
+            "description": "An ellipsis AvatarGroupOverflow circle that takes the third position when a group has more than three distinct participants. It shows no number, so the group count stays the pin’s only number. Decorative and non-interactive inside the pin."
+          },
+          {
+            "name": "Group count",
+            "required": false,
+            "description": "Exact total number of represented threads. Appears when threadCount is greater than one, before the unread dot when there is one; it is a quantity, not ordinal identity. Extra end padding keeps it clear of the pin’s edge."
+          },
+          {
+            "name": "Unread dot",
+            "required": false,
+            "description": "An accent StatusDot at the end of the pin that marks unread activity whenever unreadCount is above zero: after the group count, or after the participant on a single-thread pin. It adds no second number; decorative inside the pin."
+          }
+        ],
+        "description": "Use CommentPin as the interactive anchor for comments attached to images, documents, canvases, table regions, or content margins. Pass the distinct participants (lead first), the total number of threads the host grouped at that anchor, and how many of them are unread. The component intentionally has no coordinates, anchor IDs, thread IDs, clustering algorithm, popover, or Comments dependency: those stay with the product so the same marker can sit over transformed media or in normal document layout. Participant Avatars and the overflow circle suppress their own tooltips and interaction; the pin is the only button and its label is the complete action name.",
+        "accessibility": [
+          {
+            "name": "Native button activation",
+            "category": "Keyboard",
+            "criterion": "2.1.1 Keyboard",
+            "description": "CommentPin is one native button. Tab reaches an enabled pin; Enter and Space activate it. A disabled pin stays in the tab order and is announced as disabled through aria-disabled, and every activation path is blocked.",
+            "states": []
+          },
+          {
+            "name": "Selected state and name",
+            "category": "Semantics",
+            "criterion": "4.1.2 Name, Role, Value",
+            "description": "The required label is the button name and tooltip. aria-pressed communicates controlled selection; participant Avatars, the overflow circle, the visible thread total, and the unread dot remain decorative, so repeat grouped and unread context in label.",
+            "states": []
+          },
+          {
+            "name": "Selection and focus",
+            "category": "Color contrast",
+            "criterion": "1.4.11 Non-text Contrast",
+            "description": "The solid 2px accent outline hugs the pin while the shared focus-visible outline sits farther outside it, so selection and keyboard focus remain distinguishable; forced colors uses the platform Highlight treatment. Verify both selected and selected-plus-focused states against the host surface.",
+            "states": []
+          }
+        ],
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Pass the lead commenter first. For a group, pass every distinct participant ordered by how well they help users recognize the cluster; the pin shows up to three circles and summarizes the rest with an ellipsis."
+          },
+          {
+            "guidance": true,
+            "description": "Write a complete label that names the action and relevant context, such as “Open 4 grouped annotations from Ada and Lin”."
+          },
+          {
+            "guidance": true,
+            "description": "Keep coordinates, zoom/rotation transforms, collision handling, group membership, and thread selection in the host; position the pin with layout composition or xstyle."
+          },
+          {
+            "guidance": true,
+            "description": "Map an absolute anchor coordinate to the pin’s logical bottom-start corner, not its center. Place the pin’s inline-start edge at the anchor and translate it upward by its full height."
+          },
+          {
+            "guidance": true,
+            "description": "When one pin is selected, pass isDimmed to the other pins instead of disabling them. They stay available to switch selection while the active pin holds visual focus. When nothing is selected, no pin dims."
+          },
+          {
+            "guidance": true,
+            "description": "Treat selection as an aria-pressed toggle: when the selected pin is activated again, clear the host selection."
+          },
+          {
+            "guidance": true,
+            "description": "Treat threadCount as quantity only. The Avatar identities stay primary even when the total is large."
+          },
+          {
+            "guidance": true,
+            "description": "Pass unreadCount whenever represented threads have unread activity. Its accent dot keeps unread work visible beside the total; repeat the unread count in label."
+          },
+          {
+            "guidance": false,
+            "description": "Use an ordinal number as the marker identity. Numbering becomes unstable and hard to scan as annotations are inserted, removed, filtered, or grouped."
+          },
+          {
+            "guidance": false,
+            "description": "Put interactive Avatar links or buttons inside the marker. The marker root owns the one action and accessible name."
+          },
+          {
+            "guidance": false,
+            "description": "Slice participants yourself to control the overflow. Pass every distinct participant so the ellipsis appears exactly when more than three people participate, and name the hidden people in label."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Required accessible action name and hover/focus tooltip. Include grouped, unread, or resolved context when it changes the action meaning, for example “Open 4 grouped annotations from Ada and Lin, 2 unread”.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "participants",
+          "type": "readonly [CommentPinParticipant, ...CommentPinParticipant[]]",
+          "description": "Non-empty ordered participants, lead first. A single pin renders the first. A grouped pin renders distinct IDs as an AvatarGroup of at most three circles: every participant when three or fewer are distinct, otherwise the first two plus an ellipsis overflow circle. Pass every distinct participant so the overflow appears exactly when more than three people participate. Each record has id, name, and optional avatarSrc.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": "Pin height on the element-size scale: sm 28px, md 32px, lg 36px, with 22px, 24px, and 28px participant circles. Padding is equal on every side, so the avatars and overflow sit the same distance from each edge; the trailing count or unread dot adds a little end padding so it never crowds the edge.",
+          "default": "'sm'",
+          "required": false
+        },
+        {
+          "name": "threadCount",
+          "type": "number",
+          "description": "Total represented threads. A finite positive integer above one switches to grouped presentation and displays the exact count. The host still owns the clustering policy.",
+          "default": "1",
+          "required": false
+        },
+        {
+          "name": "unreadCount",
+          "type": "number",
+          "description": "Represented threads with unread activity. When above zero, an accent status dot appears at the end of the pin, after the thread total or the single participant; the number itself is not shown. Invalid values are ignored and values above threadCount are capped. Repeat the unread context in label.",
+          "default": "0",
+          "required": false
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "description": "Whether the pin is the active annotation target. Draws a solid 2px accent outline outside the pin, keeping its elevation, plus aria-pressed; the shared offset focus outline remains farther outside for keyboard focus. Follow aria-pressed toggle semantics: activating the selected pin again should clear the host selection.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isDimmed",
+          "type": "boolean",
+          "description": "Whether another pin is selected. Lowers this pin’s opacity without disabling it, so it remains available to switch selection. Leave it false on every pin when nothing is selected. Selected presentation wins if both are true.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isResolved",
+          "type": "boolean",
+          "description": "Whether every represented thread is resolved. A resolved pin renders nothing unless it is selected: resolved discussion leaves the content, while a thread the reader opened (or resolved from its popover) keeps its anchor, with the selected treatment, until the host clears the selection.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "description": "Disables activation: the pin exposes aria-disabled, keeps its tab stop, and blocks every activation path. Useful for a pending anchor before its thread exists.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "description": "Product-owned activation handler. Open or select the represented thread/group here; CommentPin owns no comments or popover state.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX layout customization for the button root. Hosts may position it over content or in a margin; absolute anchors map to the logical bottom-start corner by placing the inline-start edge at the anchor and translating the pin upward by its full height.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-comment-pin",
+            "visualProps": [
+              "size",
+              "grouped",
+              "unread",
+              "selected",
+              "dimmed",
+              "resolved",
+              "disabled"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Single thread",
+          "code": "<CommentPin\n  label=\"Open annotation from Ada\"\n  participants={[{id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.jpg'}]}\n  onClick={() => openThread('thread-1')}\n/>"
+        },
+        {
+          "label": "Grouped threads",
+          "code": "<CommentPin\n  label=\"Open 4 grouped annotations from Ada and Lin\"\n  participants={[\n    {id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.jpg'},\n    {id: 'lin', name: 'Lin Chen', avatarSrc: '/lin.jpg'},\n  ]}\n  threadCount={4}\n  isSelected={selectedCluster === 'cluster-1'}\n  onClick={() => setSelectedCluster('cluster-1')}\n/>"
+        },
+        {
+          "label": "Unread threads with participant overflow",
+          "code": "// Five distinct people: two Avatars plus an ellipsis circle.\n// Two unread threads: an accent dot after the total.\n<CommentPin\n  label=\"Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread\"\n  participants={[ada, lin, mira, noah, sam]}\n  threadCount={6}\n  unreadCount={2}\n  onClick={() => setSelectedCluster('cluster-2')}\n/>"
+        },
+        {
+          "label": "Sizes",
+          "code": "<HStack gap={3}>\n  <CommentPin size=\"sm\" label=\"Open annotation from Ada\" participants={[ada]} />\n  <CommentPin size=\"md\" label=\"Open annotation from Ada\" participants={[ada]} />\n  <CommentPin size=\"lg\" label=\"Open annotation from Ada\" participants={[ada]} />\n</HStack>"
+        },
+        {
+          "label": "Host-owned placement",
+          "code": "const positions = stylex.create({\n  marker: {\n    position: 'absolute',\n    insetInlineStart: '42%',\n    insetBlockStart: '28%',\n    transform: 'translateY(-100%)',\n  },\n});\n\n<div className=\"annotated-content\">\n  <img src=\"/diagram.png\" alt=\"System diagram\" />\n  <CommentPin\n    label=\"Open annotation from Mira\"\n    participants={[{id: 'mira', name: 'Mira Patel'}]}\n    xstyle={positions.marker}\n    onClick={openAnnotation}\n  />\n</div>"
+        }
+      ]
+    },
+    "CommentThread": {
+      "source": "packages/lab/src/Comments/CommentThread.doc.mjs",
+      "usage": {
+        "description": "A comment thread shows one conversation: its first comment and the replies under it. Use it where a surface shows a single thread, such as a margin card beside a document or a popover opened from a highlight. To show many threads with a composer for new ones, use Comments.",
+        "anatomy": [
+          {
+            "name": "Surface",
+            "required": true,
+            "description": "An outlined Card on a page, or a Section without outer rules inside a card or popover. A press anywhere on it opens the thread; a visually hidden toggle carries its name and focus."
+          },
+          {
+            "name": "Quoted passage",
+            "required": false,
+            "description": "The passage an inline comment discusses, as an italic blockquote ruled in the highlight color, with an Outdated badge once the passage is edited away."
+          },
+          {
+            "name": "First comment",
+            "required": true,
+            "description": "Avatar, header (name, time, Edited, Resolved, and the actions shown on hover or focus), Markdown body clamped to three lines until the thread opens, and reactions."
+          },
+          {
+            "name": "Replies",
+            "required": false,
+            "description": "One level of replies behind View replies, joined to the first comment by an avatar rail while the thread is open. A host-marked unread reply reveals without selecting the thread, moving focus, or opening the reply composer."
+          },
+          {
+            "name": "Live state",
+            "required": false,
+            "description": "Controlled typing state follows the conversation while the thread is open, with its pulsing dots in the avatar column and its label on the comment-text line. Controlled `seenBy` metadata remains available to comment render callbacks but has no default presentation."
+          },
+          {
+            "name": "Reply composer",
+            "required": false,
+            "description": "A CommentComposer that opens with the thread, beside the viewer’s avatar."
+          }
+        ],
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Inside a card or popover, set `container=\"card\"` and give the card no padding: the thread supplies its own insets and draws no outer rules."
+          },
+          {
+            "guidance": true,
+            "description": "Control `isSelected` when the thread opens from elsewhere, such as its highlight in a document. Controlled selection reveals the body and replies without moving focus or opening the reply composer."
+          },
+          {
+            "guidance": true,
+            "description": "In a Popover over a document, pass `onDismiss` and pair it with `hasLightDismiss={false}` and `hasEscapeDismiss={false}` on the host Popover. A press outside the thread or Escape then closes it, except that the first one over an unsaved reply or edit shakes the thread and keeps the draft."
+          },
+          {
+            "guidance": true,
+            "description": "Map your collaboration state to `typingUsers` and `seenBy`, then publish local reply and edit activity with `onComposerDraftChange`. `seenBy` stays hidden unless a comment render callback presents it. The thread never opens a connection or expires participants."
+          },
+          {
+            "guidance": false,
+            "description": "Stack several CommentThreads with a composer to build a discussion. Use Comments, which keeps one thread open at a time and orders threads with activity."
+          },
+          {
+            "guidance": false,
+            "description": "Wrap the thread in your own button or link to open it. The thread is already one toggle; a second control nests interactive elements."
+          },
+          {
+            "guidance": false,
+            "description": "Leave the host Popover’s light dismiss on while passing `onDismiss`. The browser closes the Popover before the thread can keep a draft."
+          }
+        ],
+        "accessibility": [
+          {
+            "name": "Escape",
+            "category": "Keyboard",
+            "criterion": "2.1.1 Keyboard",
+            "description": "With `onDismiss`, Escape dismisses the thread only when no layer inside it is open. An open emoji picker, menu, or dialog closes first, one Escape at a time.",
+            "states": []
+          },
+          {
+            "name": "Unsaved draft warning",
+            "category": "Semantics",
+            "criterion": "4.1.3 Status Messages",
+            "description": "When a dismissal would discard an unsaved reply or edit, the thread stays open, focus returns to the draft, and a polite live region says the draft is unsaved and that dismissing again discards it. The shake is never the only signal.",
+            "states": []
+          },
+          {
+            "name": "Reduced motion",
+            "criterion": "2.3.3 Animation from Interactions",
+            "description": "Under `prefers-reduced-motion: reduce` the thread does not shake. Focus and the announcement still mark the kept draft.",
+            "states": []
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "comment",
+          "type": "CommentThreadData",
+          "required": true,
+          "description": "The thread: its first comment, carrying its replies, reactions, optional anchor, transient `typingUsers`, and per-comment `seenBy` metadata. `seenBy` is not rendered by default but remains available to comment render callbacks.",
+          "default": null
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "description": "Whether the thread is open, controlled: body unclamped and replies shown. Omit it to let the thread own selection. Host-controlled selection never moves focus or opens the reply composer; a viewer Reply action does.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(isSelected: boolean) => void",
+          "description": "Called when the viewer opens or closes the thread.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "description": "Hands the thread its anchored host’s light dismissal. A press outside the thread, or an Escape no layer inside it handled, calls it. While a reply or edit holds unsaved text, the first request instead shakes the thread, returns focus to the draft, and announces; the next consecutive request dismisses, and typing or pressing inside the thread re-arms the warning. Pair it with `hasLightDismiss={false}` and `hasEscapeDismiss={false}` on the host Popover. Omit it and the thread never dismisses anything.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "currentUser",
+          "type": "CommentUser",
+          "description": "The viewer, for own-comment actions and the reply avatar.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "mode",
+          "type": "'interactive' | 'non-editable' | 'read-only'",
+          "default": "'interactive'",
+          "description": "Which actions show, as on Comments.",
+          "required": false
+        },
+        {
+          "name": "container",
+          "type": "'section' | 'card'",
+          "default": "'section'",
+          "description": "The parent surface: an outlined Card on a page, or a Section without outer rules inside a card or popover.",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(content: string, parentCommentId?: string) => void | Promise<void>",
+          "description": "Posts a reply, always with the thread’s first comment as the parent. A rejected Promise restores the draft and shows an error with Retry.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onComposerDraftChange",
+          "type": "(value: string, context: CommentComposerContext) => void",
+          "description": "Reports internally owned reply and edit drafts, including seeds and an empty value after submit, cancel, or a target switch. Route updates by `context` and own transport timing in your app.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onSaveEdit",
+          "type": "(commentId: string, content: string) => void | Promise<void>",
+          "description": "Adds Edit to the viewer’s own comments and saves the new Markdown.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onDelete",
+          "type": "(commentId: string) => void | Promise<void>",
+          "description": "Adds Delete to the viewer’s own comments, confirmed in a dialog first.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onReact",
+          "type": "(commentId: string, reactionKey: string, option?: CommentReactionOption) => void | Promise<void>",
+          "description": "Toggles the viewer’s reaction by its stable key.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onRetryComment",
+          "type": "(commentId: string) => void | Promise<void>",
+          "description": "Adds Retry to a comment whose `status` is `error`.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onResolveThread",
+          "type": "(commentId: string) => void | Promise<void>",
+          "description": "Adds Mark as resolved to an open thread.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onReopenThread",
+          "type": "(commentId: string) => void | Promise<void>",
+          "description": "Adds Reopen to a resolved thread.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "loadVersions",
+          "type": "(commentId: string) => Promise<readonly CommentVersion[]>",
+          "description": "Loads a comment’s edit history, newest first.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onUploadImages",
+          "type": "(files: readonly File[], context: CommentComposerContext) => CommentUploadedImage[] | Promise<CommentUploadedImage[]>",
+          "description": "Uploads images attached, pasted, or dropped in the reply composer and appends them as Markdown images.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isSubmitting",
+          "type": "boolean",
+          "default": "false",
+          "description": "Host-controlled pending state for the reply composer.",
+          "required": false
+        },
+        {
+          "name": "composerPlaceholder",
+          "type": "string",
+          "description": "Placeholder of the reply composer. Defaults to the localized \"Reply to <name>…\".",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "highlightColor",
+          "type": "'blue' | 'cyan' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'teal' | 'yellow'",
+          "default": "'yellow'",
+          "description": "The palette color your app highlights the thread’s passage in.",
+          "required": false
+        },
+        {
+          "name": "reactionOptions",
+          "type": "readonly CommentReactionOption[]",
+          "default": "DEFAULT_COMMENT_REACTIONS",
+          "description": "The reactions Add reaction offers.",
+          "required": false
+        },
+        {
+          "name": "agentCommands",
+          "type": "readonly CommentAgentCommand[]",
+          "description": "Agents a reply can address with a `/` command.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "composerTriggers",
+          "type": "readonly ChatComposerTrigger[]",
+          "description": "Typeahead triggers for the reply composer, such as an `@` people search.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "markdownPlugins",
+          "type": "readonly MarkdownPluginEntry[]",
+          "description": "Block Markdown plugins for comment bodies.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "markdownInlinePlugins",
+          "type": "readonly MarkdownInlinePlugin[]",
+          "description": "Inline Markdown plugins for comment bodies, such as mentions.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "getReplyMention",
+          "type": "(author: CommentUser) => string | undefined",
+          "description": "Seeds a reply to a reply with a mention of its author.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hasEmojiPicker",
+          "type": "boolean",
+          "default": "true",
+          "description": "Whether the reply composer offers the emoji picker.",
+          "required": false
+        },
+        {
+          "name": "renderAnchor",
+          "type": "(comment: CommentThreadData, defaultAnchor: ReactNode) => ReactNode",
+          "description": "Replaces the thread’s quoted passage.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "renderBody",
+          "type": "(comment: CommentData) => ReactNode",
+          "description": "Replaces a comment’s Markdown body.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "renderVersionBody",
+          "type": "(version: CommentVersion) => ReactNode",
+          "description": "Replaces the body of a version in the edit history.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "renderAdditionalActions",
+          "type": "(comment: CommentData) => ReactNode",
+          "description": "Adds product actions to a comment’s header.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "renderComposer",
+          "type": "(props: CommentComposerRenderProps) => ReactNode",
+          "description": "Replaces the reply composer’s input while the thread keeps its draft and state.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": [
+        {
+          "label": "Margin comment",
+          "code": "import {Card} from '@astryxdesign/core/Card';\nimport {CommentThread} from '@astryxdesign/lab';\n\n<Card padding={0} width={320}>\n  <CommentThread\n    comment={{\n      id: 'margin',\n      author: {id: 'maya', name: 'Maya Chen'},\n      body: 'Should this say three days? The dry run adds one.',\n      createdAt: '2026-09-30T19:00:00Z',\n      anchor: {quote: 'The final cohort completes rollout in two days.'},\n    }}\n    currentUser={{id: 'avery', name: 'Avery Kim'}}\n    container=\"card\"\n    onSubmit={(body, parentId) => postReply(parentId, body)}\n  />\n</Card>"
+        },
+        {
+          "label": "In a popover that keeps unsaved drafts",
+          "code": "import {useState} from 'react';\nimport {Button} from '@astryxdesign/core/Button';\nimport {Popover} from '@astryxdesign/core/Popover';\nimport {CommentThread} from '@astryxdesign/lab';\n\nfunction CommentPopover({thread, viewer}) {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <Popover\n      isOpen={isOpen}\n      onOpenChange={setIsOpen}\n      hasLightDismiss={false}\n      hasEscapeDismiss={false}\n      label=\"Comment\"\n      padding={0}\n      width={340}\n      content={\n        <CommentThread\n          comment={thread}\n          currentUser={viewer}\n          container=\"card\"\n          isSelected\n          onSubmit={(body, parentId) => postReply(parentId, body)}\n          onDismiss={() => setIsOpen(false)}\n        />\n      }>\n      <Button label=\"1 comment\" variant=\"secondary\" />\n    </Popover>\n  );\n}"
+        }
+      ]
+    },
+    "Comments": {
+      "source": "packages/lab/src/Comments/Comments.doc.mjs",
+      "usage": {
+        "description": "The Comments panel shows the conversation about a document, task, or record: its comment threads and activity, with a composer for new comments. Use it as a side panel or section that fills a sized container, or embedded at its content height inside a card or popover. Render a single thread with CommentThread and a standalone composer with CommentComposer.",
+        "anatomy": [
+          {
+            "name": "Thread",
+            "required": true,
+            "description": "An outlined Card on a section parent, or an edge-to-edge Section with 1px dividers on a card parent. Selecting it opens the thread: the body unclamps, replies show, and the reply composer opens, taking focus on a pointer press."
+          },
+          {
+            "name": "Avatar",
+            "required": true,
+            "description": "A 28×28 picture or initials: a circle for people, a rounded square for agents. In an open thread a 2px rail joins the avatars in segments."
+          },
+          {
+            "name": "Header",
+            "required": true,
+            "description": "One avatar tall: name, relative time, Edited (opens the edit history), and Resolved. Mark as resolved or Reopen, Add reaction, Reply, Copy link, and the more menu (Edit, Delete) appear while the pointer or focus is on the thread, collapsing into the more menu when room runs out."
+          },
+          {
+            "name": "Quoted passage",
+            "required": false,
+            "description": "An inline comment quotes its passage as an italic blockquote whose rule takes the highlight color. A passage edited away keeps a neutral rule and an Outdated badge."
+          },
+          {
+            "name": "Body",
+            "required": true,
+            "description": "Markdown, clamped to three lines until the thread opens. Images open in a Lightbox. A comment still being written shows its progress instead."
+          },
+          {
+            "name": "Reactions",
+            "required": false,
+            "description": "A toggle for each reaction, pressed where the viewer reacted; its tooltip names who reacted."
+          },
+          {
+            "name": "Replies",
+            "required": false,
+            "description": "One level, behind View replies. A host-marked unread reply reveals without selecting the thread, moving focus, or opening the reply composer. Replying to a reply posts to the thread."
+          },
+          {
+            "name": "Live state",
+            "required": false,
+            "description": "Controlled typing state appears at the end of an open thread, with its pulsing dots in the avatar column and its label on the comment-text line. Controlled `seenBy` metadata is available to comment render callbacks but has no default presentation."
+          },
+          {
+            "name": "Activity event",
+            "required": false,
+            "description": "A timeline row for a status change or other event, interleaved with threads by time."
+          },
+          {
+            "name": "Composer",
+            "required": false,
+            "description": "A two-row CommentComposer docked at the bottom (or top): the input above attach and emoji buttons and Post."
+          }
+        ],
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Keep the data controlled: update `comments` after each callback. Return a Promise so the panel shows the pending state and, when it rejects, an error with Retry."
+          },
+          {
+            "guidance": true,
+            "description": "Match the surface: give a pane a definite height, use `layout=\"embedded\"` inside a card or popover, and set `container=\"card\"` on a card parent so cards never nest."
+          },
+          {
+            "guidance": true,
+            "description": "For inline comments, keep anchoring in your app: pass each thread its `anchor`, mark it `orphaned` when it no longer resolves, and sync `selectedThreadId` with the passage you highlight."
+          },
+          {
+            "guidance": true,
+            "description": "Keep live state controlled and transport-neutral: map your collaboration layer to `typingUsers` and `seenBy`, and use `onComposerDraftChange` to publish local activity. `seenBy` stays hidden unless a comment render callback presents it. Debounce and expire transient activity in your app."
+          },
+          {
+            "guidance": false,
+            "description": "Put data fetching, authorization, or telemetry in render slots. Keep them in your app and pass the results as data."
+          },
+          {
+            "guidance": false,
+            "description": "Assume `selectedThreadId` moves focus or opens a composer. It reveals and scrolls the controlled thread without interrupting the viewer; only their Reply action opens the reply composer."
+          }
+        ],
+        "accessibility": [
+          {
+            "name": "Comment list",
+            "category": "Semantics",
+            "description": "The threads sit in a log named after the region, such as \"Threads in Launch plan\", so screen readers hear new comments politely. Each comment is an article named by its author, and the region reports busy while comments load.",
+            "states": []
+          },
+          {
+            "name": "Live updates",
+            "category": "Content",
+            "criterion": "4.1.3 Status Messages",
+            "description": "Typing is a polite status message with reduced-motion-safe dots. `seenBy` metadata has no default presentation and introduces no additional live region.",
+            "states": []
+          },
+          {
+            "name": "Thread toggle",
+            "category": "Keyboard",
+            "criterion": "2.1.1 Keyboard",
+            "description": "Each thread has one toggle button (the WAI-ARIA Button pattern, with aria-pressed) named \"Thread by\" and its author. Enter or Space opens or closes it and keeps focus on it; a pointer press on the thread opens it with focus in the reply composer. The whole surface takes the system focus ring while the toggle has focus.",
+            "states": []
+          },
+          {
+            "name": "Replies and actions",
+            "category": "Keyboard",
+            "description": "View replies is a disclosure button with aria-expanded and aria-controls (the WAI-ARIA Disclosure pattern). The more menu follows the Menu Button pattern; when an edit is saved or cancelled, or the delete dialog closes, focus returns to it.",
+            "states": []
+          },
+          {
+            "name": "Focus after changes",
+            "category": "Keyboard",
+            "criterion": "2.4.3 Focus Order",
+            "description": "Focus never drops to the page. After a delete it moves to the next thread, or to the thread when a reply was deleted. Load earlier comments keeps focus on itself, or on the Retry that replaces it when loading fails. A thread selected when the panel mounts opens without taking focus.",
+            "states": []
+          },
+          {
+            "name": "Busy actions",
+            "category": "Keyboard",
+            "description": "Post and reactions stay focusable while a request is in flight and refuse a second press, so focus never drops to the page mid-request.",
+            "states": []
+          },
+          {
+            "name": "Errors",
+            "category": "Content",
+            "criterion": "4.1.3 Status Messages",
+            "description": "Failures show in error Banners next to the thing that failed, each with Retry when the action can be repeated. A Banner carries no live role of its own: its failure is announced once, assertively, through the shared announcement channel, unless it sits inside the chat log, which delivers it. The progress label of a comment still being written follows the same rule, politely. The edit-history dialog announces its failure through an alert region inside the dialog. A failed delete is announced once, assertively, as the confirmation dialog changes its text.",
+            "states": []
+          }
+        ]
+      },
+      "props": [],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-comments",
+            "visualProps": [
+              "layout",
+              "density",
+              "container"
+            ]
+          },
+          {
+            "className": "astryx-comment-thread",
+            "visualProps": [
+              "container"
+            ]
+          },
+          {
+            "className": "astryx-comment-composer"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Comments panel",
+          "code": "import {useState} from 'react';\nimport {VStack} from '@astryxdesign/core/Layout';\nimport {Comments} from '@astryxdesign/lab';\n\nconst viewer = {id: 'avery', name: 'Avery Kim'};\n\nexport default function Example() {\n  const [comments, setComments] = useState([\n    {\n      id: 'root',\n      author: {id: 'maya', name: 'Maya Chen'},\n      body: 'Can you review the rollout plan before Friday?',\n      createdAt: '2026-09-30T19:00:00Z',\n    },\n  ]);\n  const post = (body, parentId) => {\n    const comment = {\n      id: 'comment-' + Date.now(),\n      author: viewer,\n      body,\n      createdAt: new Date().toISOString(),\n    };\n    setComments(current =>\n      parentId == null\n        ? [...current, comment]\n        : current.map(root =>\n            root.id === parentId\n              ? {...root, replies: [...(root.replies ?? []), comment]}\n              : root,\n          ),\n    );\n  };\n  return (\n    <VStack width={560} height={420}>\n      <Comments\n        comments={comments}\n        currentUser={viewer}\n        density=\"compact\"\n        onSubmit={post}\n      />\n    </VStack>\n  );\n}"
+        },
+        {
+          "label": "Inside a card",
+          "code": "import {Card} from '@astryxdesign/core/Card';\nimport {Comments} from '@astryxdesign/lab';\n\n<Card padding={0} width={360} height={440}>\n  <Comments\n    comments={comments}\n    currentUser={viewer}\n    container=\"card\"\n    density=\"compact\"\n    onSubmit={post}\n  />\n</Card>"
+        },
+        {
+          "label": "Inline comments",
+          "code": "import {Comments} from '@astryxdesign/lab';\n\n<Comments\n  comments={[\n    {\n      id: 'inline',\n      author: {id: 'maya', name: 'Maya Chen'},\n      body: 'Should this say three days?',\n      createdAt: '2026-09-30T19:00:00Z',\n      anchor: {quote: 'The final cohort completes rollout in two days.'},\n    },\n  ]}\n  currentUser={viewer}\n  selectedThreadId={selectedThreadId}\n  onSelectedThreadChange={setSelectedThreadId}\n  composerAnchor={selection}\n  onComposerAnchorDismiss={() => setSelection(undefined)}\n  onSubmit={post}\n/>"
+        },
+        {
+          "label": "Live collaboration state",
+          "code": "import {Comments} from '@astryxdesign/lab';\n\n<Comments\n  comments={comments.map(thread => ({\n    ...thread,\n    typingUsers: typingUsersByThread[thread.id] ?? [],\n    seenBy: seenByComment[thread.id] ?? [],\n    replies: thread.replies?.map(reply => ({\n      ...reply,\n      seenBy: seenByComment[reply.id] ?? [],\n    })),\n  }))}\n  currentUser={viewer}\n  onSubmit={post}\n  onComposerDraftChange={(value, context) =>\n    publishTyping({context, isTyping: value.trim() !== ''})\n  }\n/>"
+        },
+        {
+          "label": "Resolved threads",
+          "code": "import {Comments} from '@astryxdesign/lab';\n\n<Comments\n  comments={showResolved ? comments : comments.filter(c => !c.isResolved)}\n  currentUser={viewer}\n  onSubmit={post}\n  onResolveThread={id => setResolved(id, true)}\n  onReopenThread={id => setResolved(id, false)}\n/>"
+        }
+      ]
+    },
+    "DialogHeroHeader": {
+      "source": "packages/lab/src/DialogHeroHeader/DialogHeroHeader.doc.mjs",
+      "usage": {
+        "description": "Drop into Layout's header slot inside a Dialog, exactly like DialogHeader. Use when the dialog opens onto a featured, marketing, or onboarding moment where the compact DialogHeader is too understated. The media bleeds to the dialog's edges automatically and the close button floats over its top-trailing corner. The visible title is the default initial focus target; inline previews do not move focus. Install @astryxdesign/lab@canary with @astryxdesign/core@canary and import both packages’ CSS. Lab APIs can change between canary versions.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Set mediaMode to match the media's luminance so the overlaid close button stays legible: dark imagery needs mediaMode=\"dark\"."
+          },
+          {
+            "guidance": true,
+            "description": "Size the media content to fill the slot (width 100% for images); the slot itself only positions and bleeds."
+          },
+          {
+            "guidance": true,
+            "description": "Keep actions (CTAs) in LayoutFooter; the hero header takes no actions slot."
+          },
+          {
+            "guidance": true,
+            "description": "Use isTitleHidden when the media already communicates the message visually; the title still names the dialog for screen readers."
+          },
+          {
+            "guidance": false,
+            "description": "Use for routine confirmations or forms; use the compact DialogHeader instead."
+          },
+          {
+            "guidance": false,
+            "description": "Pass decorative media without an empty alt: use alt=\"\" on purely decorative images so screen readers skip them."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "title",
+          "type": "string | ReactElement",
+          "description": "Dialog title. A string is wrapped in a level 2 Heading (matching DialogHeader); pass a pre-styled Heading element to customize the treatment. Provides the accessible label for the parent Dialog via aria-labelledby unless the Dialog has an explicit label. The visible title is the default initial focus target; another eligible descendant autofocus request takes priority. A custom Heading receives the label and focus on its own element; if it sets its own id, name the Dialog with aria-labelledby.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "description": "Full-bleed visual rendered above the title (image, illustration, or icon). Stretches to the dialog's padded edges; the close button overlays its top-trailing corner. Size the media itself (e.g. width 100%) to fill the slot.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "mediaMode",
+          "type": "'light' | 'dark'",
+          "description": "Luminance of the media surface. Composes MediaTheme under the hood so content overlaid on the media (the close button) picks up contrast-safe inverted tokens: 'dark' media gets light overlay content, 'light' media gets dark. Omit to keep ambient theme tokens.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isTitleHidden",
+          "type": "boolean",
+          "description": "Visually hides the title row while keeping it available to screen readers, so the dialog stays named by the title.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "startContent",
+          "type": "ReactNode",
+          "description": "Content placed before the title (e.g. an icon), inline with the heading.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxLines",
+          "type": "number",
+          "description": "Max lines before the title truncates with an ellipsis. Only applies when title is a string (auto-wrapped in a Heading).",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(isOpen: boolean) => unknown",
+          "description": "Close button callback, called with false when the close button is clicked. If not provided, no close button is rendered. Same contract as DialogHeader.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hasDivider",
+          "type": "boolean",
+          "description": "Adds a themed border at the bottom edge. Defaults to the parent Layout's defaultHasDividers context value.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": [
+        {
+          "label": "Onboarding dialog",
+          "code": "import {DialogHeroHeader} from '@astryxdesign/lab';\nimport '@astryxdesign/core/astryx.css';\nimport '@astryxdesign/lab/lab.css';\n\nconst [isOpen, setIsOpen] = useState(true);\n<Dialog isOpen={isOpen} onOpenChange={setIsOpen}>\n  <Layout\n    header={\n      <DialogHeroHeader\n        title=\"Welcome aboard\"\n        media={<img src={heroImage} alt=\"\" width=\"100%\" />}\n        mediaMode=\"dark\"\n        onOpenChange={setIsOpen}\n      />\n    }\n    content={<LayoutContent>Get started in three steps.</LayoutContent>}\n    footer={\n      <LayoutFooter hasDivider>\n        <Button label=\"Get started\" variant=\"primary\" />\n      </LayoutFooter>\n    }\n  />\n</Dialog>"
+        },
+        {
+          "label": "Hidden title (media carries the message)",
+          "code": "<DialogHeroHeader\n  title=\"Product tour\"\n  media={<AnnouncementIllustration />}\n  isTitleHidden\n  onOpenChange={setIsOpen}\n/>"
+        }
+      ]
+    },
+    "DiffViewer": {
+      "source": "packages/lab/src/DiffViewer/DiffViewer.doc.mjs",
+      "usage": {
+        "description": "Read-only, syntax-highlighted diff of one file for code review surfaces. Renders a file header (path, Added/Deleted/Renamed token, +/− line counts, a headerEnd slot, and an optional disclosure) over the file's hunks in unified or split (side-by-side) view. Rows use the same syntax-theme diff slots as CodeBlock with isDiff, so one syntax theme styles both. renderLineAnnotation adds a full-width row under any line (for review comments) and onLineNumberClick turns line numbers into buttons. Build the file model with parseUnifiedDiff(patch), which returns one file per file in a git or diff -u patch, or with createDiffFile({oldValue, newValue}) when you hold two versions of a text. Display options cover how a change is marked (classic +/− glyphs, bars, or none), whether changed rows are tinted, and word- or character-level highlighting of what changed inside each removed/added line pair. Each changed line carries a visually hidden \"Added\"/\"Removed\" label, so the change reads without colour in every mode. Unwrapped, line numbers and change indicators stay pinned while the code scrolls; in split view each side is its own scroller, so the split stays fixed at half and half, the sides scroll sideways in lockstep, and a row is as tall as its taller side. While code overflows sideways, sideways overscroll is off, so trackpads neither bounce past a line nor swipe the browser back. In right-to-left pages the hunk area stays left-to-right, like a code editor: annotation content reads in the page direction, and annotation rows scroll with the code. When a change is too large to compare line by line, createDiffFile marks its hunk with isReplacedBlock: it lists every old line as removed and every new line as added. DiffViewer folds those lines behind a \"Large change: N lines\" row, where N counts the block's removed plus added lines, with a Show full diff button. A file with more than 2,000 other changed lines starts folded the same way, because every row costs render time. Its line diff is still there when the reader opens it. A fold opens by itself when a line it would hide has an annotation, so no review comment is hidden. Rows are plain DOM with no virtualization: collapse or window very large files.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Render one DiffViewer per file and lay out the list yourself; parseUnifiedDiff(patch).map(file => <DiffViewer key={file.newPath ?? file.oldPath} file={file} />) is the multi-file case."
+          },
+          {
+            "guidance": true,
+            "description": "Anchor review comments with the DiffViewerLineRef side + lineNumber pair: it is the same in unified and split view."
+          },
+          {
+            "guidance": true,
+            "description": "Put file-level actions such as a \"Viewed\" checkbox in headerEnd, and drive isCollapsed from the same state if viewed files should fold away."
+          },
+          {
+            "guidance": false,
+            "description": "Use DiffViewer for a short diff inside prose or a chat message; a CodeBlock with isDiff (or a ```diff fence in Markdown) is the lighter fit there."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "file",
+          "type": "DiffViewerFile",
+          "description": "The file to render: paths, status, binary flag, and hunks of numbered lines. Build it with parseUnifiedDiff or createDiffFile.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "viewMode",
+          "type": "'unified' | 'split'",
+          "description": "'unified' shows one column with removed lines above their replacements; 'split' shows the old file on the left and the new file on the right, pairing each removed line with the added line that replaced it.",
+          "default": "'unified'",
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "string | CodeLanguage",
+          "description": "Syntax-highlighting language: a built-in identifier, or a CodeBlock language value imported on its own (e.g. graphql from @astryxdesign/core/CodeBlock/languages/graphql) or made with createCodeLanguage. Defaults to one inferred from the file name or extension among the built-ins and codeLanguages; an unmatched file renders as plain text.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "codeLanguages",
+          "type": "ReadonlyArray<CodeLanguage>",
+          "description": "Language values the file name or extension may infer, such as [graphql, dockerfile]; a later entry wins. Pass the same list to every DiffViewer on a review page.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hasLineNumbers",
+          "type": "boolean",
+          "description": "Show the old and new line-number gutters.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "isWrapped",
+          "type": "boolean",
+          "description": "Wrap long lines instead of scrolling them horizontally. Unwrapped, line numbers and change indicators stay pinned while the code scrolls; in split view each side is its own scroller, the split stays fixed at half and half, and the two sides scroll sideways in lockstep. While code overflows sideways, sideways overscroll (elastic bounce, swipe navigation) is off.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "changeIndicator",
+          "type": "'classic' | 'bars' | 'none'",
+          "description": "How changed lines are marked beside their code: 'classic' +/− glyphs, 'bars' (a solid bar for added lines, a dashed bar for removed lines), or 'none'. Screen readers hear \"Added\"/\"Removed\" in every mode.",
+          "default": "'classic'",
+          "required": false
+        },
+        {
+          "name": "inlineHighlight",
+          "type": "'word' | 'char' | 'none'",
+          "description": "Highlight the changed words (or characters) inside each removed line and the added line that replaced it, paired as in split view. Lines that share nothing but whitespace get no inline highlight.",
+          "default": "'word'",
+          "required": false
+        },
+        {
+          "name": "hasChangeBackground",
+          "type": "boolean",
+          "description": "Tint the rows of added and removed lines. Without it only the change indicator, the line numbers, and the inline highlight mark a change.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "isCollapsible",
+          "type": "boolean",
+          "description": "Make the file header a disclosure that hides and shows the hunks. Applies when the file has a path to name the control.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "isCollapsed",
+          "type": "boolean",
+          "description": "Controlled collapsed state. Pair with onCollapsedChange.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "defaultIsCollapsed",
+          "type": "boolean",
+          "description": "Initial collapsed state when uncontrolled.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "onCollapsedChange",
+          "type": "(isCollapsed: boolean) => void",
+          "description": "Called with the next collapsed state when the header is toggled.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "headerEnd",
+          "type": "ReactNode",
+          "description": "Content at the end of the file header, such as a \"Viewed\" checkbox or a file actions menu.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "renderLineAnnotation",
+          "type": "(ref: DiffViewerLineRef) => ReactNode",
+          "description": "Render content in a full-width row under a line, such as review comments; return null for lines with nothing to show. In split view the row sits under the line's own side.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onLineNumberClick",
+          "type": "(ref: DiffViewerLineRef, event: MouseEvent<HTMLButtonElement>) => void",
+          "description": "Makes each line's number a button, for example to start a comment on that line. The button is the number the line is anchored to: the original number of a removed line, and the changed-file number of an added or unchanged line (an unchanged line's original number stays plain text). Each line number is its own Tab stop.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "description": "Maximum height of the hunk area before it scrolls.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "syntaxTheme",
+          "type": "SyntaxThemeDefinition",
+          "description": "Per-instance syntax theme, as on CodeBlock. Without it the nearest SyntaxTheme or the theme syntax colors apply.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "description": "Ref forwarded to the root element.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-diff-viewer",
+            "visualProps": [
+              "viewMode"
+            ]
+          },
+          {
+            "className": "astryx-diff-viewer-header"
+          },
+          {
+            "className": "astryx-diff-viewer-path"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Unified diff from a patch",
+          "code": "const [file] = parseUnifiedDiff(patch);\n\n<DiffViewer file={file} />"
+        },
+        {
+          "label": "Split view",
+          "code": "<DiffViewer file={file} viewMode=\"split\" />"
+        },
+        {
+          "label": "Diff two versions of a text",
+          "code": "const file = createDiffFile({oldValue: before, newValue: after, path: 'src/app.ts'});\n\n<DiffViewer file={file} />"
+        },
+        {
+          "label": "Bars, character highlighting, no row tint",
+          "code": "<DiffViewer\n  file={file}\n  viewMode=\"split\"\n  changeIndicator=\"bars\"\n  inlineHighlight=\"char\"\n  hasChangeBackground={false}\n/>"
+        },
+        {
+          "label": "Review comments",
+          "code": "<DiffViewer\n  file={file}\n  onLineNumberClick={(ref) => startComment(ref.side, ref.lineNumber)}\n  renderLineAnnotation={(ref) => {\n    const thread = threads.get(`${ref.side}:${ref.lineNumber}`);\n    return thread ? <CommentThread thread={thread} /> : null;\n  }}\n/>"
+        }
+      ]
+    },
+    "EmojiPicker": {
+      "source": "packages/lab/src/EmojiPicker/EmojiPicker.doc.mjs",
+      "usage": {
+        "description": "An emoji picker inserts an emoji into what the viewer is writing, such as a comment or a message. Put it in a Popover opened from an emoji button, or inline where emoji are the content. For a reaction from a short fixed set, offer the set directly.",
+        "anatomy": [
+          {
+            "name": "Search",
+            "required": true,
+            "description": "Matches every word of the search against the start of an emoji’s name or keywords. Enter picks the first match; Down moves into the emoji."
+          },
+          {
+            "name": "Groups",
+            "required": true,
+            "description": "Frequently used first, then every emoji by CLDR group under a heading that stays at the top while its emoji scroll."
+          },
+          {
+            "name": "Emoji",
+            "required": true,
+            "description": "Eight to a row, each group a grid, with one tab stop across them all. Arrow keys move through the rows and across groups, Home and End move within a row, Ctrl+Home and Ctrl+End jump to the first and last emoji, and Enter picks."
+          },
+          {
+            "name": "Preview",
+            "required": true,
+            "description": "Names the emoji under the pointer or focus."
+          }
+        ],
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Pass the viewer’s recent emoji as `frequentEmojis`, so the ones they use most are first."
+          },
+          {
+            "guidance": true,
+            "description": "Open it from a button in a Popover and leave the Popover’s autofocus on, so typing searches right away. Inline or in a Dialog, set `hasAutoFocus` instead."
+          },
+          {
+            "guidance": false,
+            "description": "Use it for reactions with a small fixed vocabulary; offer those options directly instead."
+          },
+          {
+            "guidance": false,
+            "description": "Squeeze it below about 280 pixels wide. The rows keep eight emoji, so narrow pickers shrink every target."
+          }
+        ],
+        "accessibility": [
+          {
+            "name": "Emoji grids",
+            "category": "Keyboard",
+            "criterion": "2.1.1 Keyboard",
+            "description": "Each group is a WAI-ARIA grid named by its heading, with rows of eight cells. One roving tab stop crosses every group: Tab from the search field lands on it, and the next Tab leaves the picker. Arrow keys follow the layout and mirror in right-to-left text.",
+            "states": []
+          },
+          {
+            "name": "Search field",
+            "category": "Keyboard",
+            "description": "Down moves into the first emoji, and Up from the first row comes back. Enter picks the first match. While an input method is composing, Enter and the arrows stay with it.",
+            "states": []
+          },
+          {
+            "name": "Emoji names",
+            "category": "Content",
+            "description": "Each emoji button is named by its CLDR name, such as \"Party popper\"; the glyph itself is hidden from assistive technology. The bundled names are English: pass `categories` and `frequentEmojis` with localized names for other languages.",
+            "states": []
+          },
+          {
+            "name": "Focus ring",
+            "category": "Color contrast",
+            "criterion": "1.4.11 Non-text Contrast",
+            "requirement": "3:1",
+            "description": "The focused emoji draws the system focus ring inset, so it never overlaps a neighbor; the ring must keep 3:1 against the popover surface.",
+            "states": []
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "onSelect",
+          "type": "(emoji: string, option: EmojiOption) => void",
+          "required": true,
+          "description": "Called with the picked emoji and its option.",
+          "default": null
+        },
+        {
+          "name": "frequentEmojis",
+          "type": "readonly EmojiOption[]",
+          "default": "DEFAULT_FREQUENT_EMOJIS",
+          "description": "Emoji listed first, under Frequently used. An empty array leaves the row out.",
+          "required": false
+        },
+        {
+          "name": "categories",
+          "type": "readonly EmojiCategory[]",
+          "description": "The emoji to offer, by group. Omit it to load the bundled set (every emoji through Emoji 15, with English CLDR names) the first time a picker mounts; pass your own for a localized or custom set.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "SizeValue",
+          "default": "'calc(var(--spacing-8) * 10)'",
+          "description": "Height of the scrolling emoji list.",
+          "required": false
+        },
+        {
+          "name": "hasAutoFocus",
+          "type": "boolean",
+          "default": "false",
+          "description": "Focuses the search field when the picker mounts, inline or in a Dialog. Inside a Popover, rely on the Popover’s own autofocus instead.",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the emoji list. Defaults to the localized \"Emoji\".",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "description": "Placeholder and hidden label of the search field. Defaults to the localized \"Search emoji\".",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-emoji-picker"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Inline picker",
+          "code": "import {Card} from '@astryxdesign/core/Card';\nimport {EmojiPicker} from '@astryxdesign/lab';\n\n<Card padding={0} width={352}>\n  <EmojiPicker onSelect={(emoji, option) => insert(emoji)} />\n</Card>"
+        },
+        {
+          "label": "In a popover",
+          "code": "import {useState} from 'react';\nimport {IconButton} from '@astryxdesign/core/IconButton';\nimport {Popover} from '@astryxdesign/core/Popover';\nimport {EmojiPicker} from '@astryxdesign/lab';\n\nexport default function Example() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <Popover\n      isOpen={isOpen}\n      onOpenChange={setIsOpen}\n      label=\"Add emoji\"\n      padding={0}\n      width={352}\n      content={\n        <EmojiPicker\n          onSelect={emoji => {\n            insert(emoji);\n            setIsOpen(false);\n          }}\n        />\n      }>\n      <IconButton label=\"Add emoji\" icon={<span aria-hidden>🙂</span>} />\n    </Popover>\n  );\n}"
+        }
+      ]
+    },
+    "LineClamp": {
+      "source": "packages/lab/src/LineClamp/LineClamp.doc.mjs",
+      "usage": {
+        "description": "Clamps arbitrary content to a fixed number of lines with an ellipsis. Text's maxLines clamps a Text element; LineClamp clamps whatever it wraps and adds no typography of its own, so it suits mixed inline content and nested elements without changing their font, color or wrapping. Truncation detection reuses useTruncation (the same hook Text uses), so overflow is measured correctly even while -webkit-line-clamp clips scrollHeight.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Use LineClamp when clamping a block of mixed or composed content (not a single Text node)."
+          },
+          {
+            "guidance": true,
+            "description": "Use Text's own maxLines prop when clamping a single Text node — no need to wrap it in LineClamp."
+          },
+          {
+            "guidance": true,
+            "description": "Disable the tooltip (hasTruncateTooltip={false}) when the clamped content is already reachable elsewhere on the page, to avoid a redundant announcement."
+          },
+          {
+            "guidance": true,
+            "description": "LineClamp makes a focusable descendant inert only when both hold: (1) it is in the clamp's own flow. A positioned element is in that flow when its containing block is an element inside the clamp that is itself in the flow, as a control's own positioned wrapper is; the line test then applies to that containing block's box. A fixed element, an absolute element whose containing block is the clamp itself or lies outside it, a top-layer element (a popover or dialog), and anything rendered elsewhere through a portal each start a subtree that is never made inert, at any depth. (2) its box lies wholly beyond the clamp's last visible line. A control any part of which is visible stays reachable. A focusable with no box when LineClamp checks is treated as beyond the last line until it gains a box; LineClamp re-checks then. LineClamp re-checks when its size, its content or its fonts change. Gap: an absolutely placed control that the clamp itself clips stays a tab stop; the author owns positioned content inside a clamp. Inert takes such a control out of the Tab order and the accessibility tree. LineClamp never rewrites your own tabIndex or aria-hidden, and the element that holds focus is never made inert."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "Content to clamp: mixed inline content, nested elements, anything you would rather not wrap in a single Text.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "maxLines",
+          "type": "number",
+          "description": "Maximum number of lines to show before clamping with an ellipsis.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "hasTruncateTooltip",
+          "type": "boolean",
+          "description": "Show a tooltip with the full text content on hover or keyboard focus when clamped. A clamped root is focusable (tabindex 0) so keyboard users can reach the tooltip; a tabIndex you pass wins. The tooltip props follow Text's: when Text's hasTruncateTooltip is renamed in a minor, LineClamp follows.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "truncateTooltipPlacement",
+          "type": "'above' | 'below' | 'start' | 'end'",
+          "description": "Where the truncation tooltip opens.",
+          "default": "'above'",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "'div' | 'span' | 'p'",
+          "description": "HTML element to render.",
+          "default": "'div'",
+          "required": false
+        }
+      ],
+      "examples": []
+    },
+    "ListInput": {
+      "source": "packages/lab/src/ListInput/ListInput.doc.mjs",
+      "usage": {
+        "description": "ListInput edits a compact, ordered collection of records with consistent fields, built-in add and remove actions, and optional reordering. Standard Astryx controls rendered in its columns inherit the medium control size so inputs align with the Add, remove, reorder, and validation affordances; an explicit field size still takes precedence. Pointer activation measures Add before pointer-down blur or validation can change layout, then keeps it at that viewport position by adjusting available vertical scroll containers from nearest to outermost. The correction is interaction-scoped and rechecked for one animation frame without persistent scroll or resize observation. Added rows enter with tokenized translate motion; after removal, surviving rows animate into their new positions when their geometry stays stable. Motion never delays onChange, focus handoff, or the announcement, while reduced-motion preferences and unsupported browsers use an instant change. Use it for lists with fewer than seven records and up to three simple fields per record, such as guests, travelers, or tag options. Use a Table for larger collections and a card or step-based form when records need many, complex, or inconsistent fields.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Use stable record keys and consistent columns so focus, validation, and reorder announcements remain attached to the correct record."
+          },
+          {
+            "guidance": true,
+            "description": "Keep validation timing application-owned. Track touched fields by stable item and column keys when errors should appear after blur, while allowing submit or server errors to display immediately."
+          },
+          {
+            "guidance": true,
+            "description": "Place validation at the narrowest useful level: field status for one value, item status for a record-wide problem, and list status for collection-wide requirements."
+          },
+          {
+            "guidance": true,
+            "description": "Forward both status and statusVariant from every column renderer to the rendered Astryx input so field messages use the control's native accessible tooltip pattern."
+          },
+          {
+            "guidance": true,
+            "description": "Let records reorder through the handle: a drag reports one move on release, each key move in reorder mode reports one at once, and focus stays on the handle."
+          },
+          {
+            "guidance": true,
+            "description": "Keep collection motion informational and non-blocking. Added live rows translate into place; removed rows disappear immediately while stable-size survivors close the gap. onChange, focus, and announcements run without waiting, and reduced-motion preferences remain instant."
+          },
+          {
+            "guidance": true,
+            "description": "Keep repeated pointer adding spatially stable by measuring Add before pointer-down blur or validation changes layout, then preserving that viewport position from the nearest vertical scroll container outward. Slight field clipping should not move Add away from the pointer; a meaningfully hidden focused field still takes priority. Keyboard activation follows the normal focus flow."
+          },
+          {
+            "guidance": false,
+            "description": "Use for seven or more records or more than three simple fields per record; use a Table or a dedicated editing flow instead."
+          },
+          {
+            "guidance": false,
+            "description": "Prevent removal solely to enforce a minimum count; allow the action and explain the resulting requirement with list-level validation."
+          }
+        ],
+        "anatomy": [
+          {
+            "name": "Label and description",
+            "required": true,
+            "description": "Names the complete collection and optionally explains what records to add."
+          },
+          {
+            "name": "First-record field labels",
+            "required": true,
+            "description": "ListInput renders primary-tone column labels without separate table chrome and keeps each rendered control's own label visually hidden but semantically associated. At wider widths, repeated labels are visually hidden; when fields stack at 640px or narrower, every record shows its field labels."
+          },
+          {
+            "name": "Record fields",
+            "required": true,
+            "description": "Consumer-rendered inputs that receive scoped record state, complete validation status, the native tooltip status variant, and update behavior. When stacked responsively, label-to-input spacing is smallest, field spacing is larger, and record groups use 32px separation so each object remains visually distinct."
+          },
+          {
+            "name": "Remove action",
+            "required": true,
+            "description": "Removes its record immediately, moves focus to a predictable neighboring control, and animates surviving rows into their new positions when supported. It is revealed while the record is hovered or contains keyboard focus and stays visible on touch screens; at rest it is transparent but keeps its column and its place in the tab order, so the fields never shift. In the stacked layout, it aligns beside the first field at the top of the record."
+          },
+          {
+            "name": "Reorder handle",
+            "required": false,
+            "description": "Core List's reorder handle, three lines at the end of the record after Remove, in Remove's cell, with an accessible label naming the record and its position and no hover tooltip. Where the primary pointer is coarse, its target grows to at least 44 by 44 px. It is revealed while the record is hovered or contains keyboard focus and stays visible on touch screens; at rest it is transparent but stays in the tab order. In the stacked layout it sits at the top of the record beside Remove. A finger holds it a moment, then drags; a mouse drags at once; activating it (Space or Enter) turns on reorder mode, where Arrow Up and Arrow Down move the record a place and Escape ends the mode."
+          },
+          {
+            "name": "Reorder-mode hint",
+            "required": false,
+            "description": "While a record is in reorder mode, core List's hint anchored to its handle shows the moves and Done as buttons, so taps alone can reorder. Each does what its key does and leaves the focus on the handle."
+          },
+          {
+            "name": "Empty state",
+            "required": false,
+            "description": "When no records exist, a centered compact EmptyState names the empty collection and directs users to the Add action."
+          },
+          {
+            "name": "Add action",
+            "required": true,
+            "description": "Fills the record-fields width, uses the inherited medium control size shared by ListInput fields and actions, and immediately appends a new record created by createItem unless maxItems has been reached. On pointer activation, available vertical scroll containers offset the inserted height from nearest to outermost so the action remains under the pointer; keyboard activation keeps the normal focus behavior, and newly focused field visibility always wins. The live row uses tokenized translate entrance motion when supported, and focus moves to its first field without waiting for the animation."
+          },
+          {
+            "name": "Validation messages",
+            "required": false,
+            "description": "Explain field-, item-, or list-level errors, warnings, and success states. Field messages use each input's native tooltip status affordance and do not change row height. Item messages align to the record fields without extending under the remove control."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label that names the collection. It also provides the accessible name for the complete input.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "T[]",
+          "description": "Current ordered records. ListInput is controlled and never mutates this array or its records.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(next: T[], change: ListInputChange<T>) => void",
+          "description": "Called with the next array after an add, update, or remove action. The change argument identifies the action and affected record. Moves go to the reorderable object instead.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "getItemKey",
+          "type": "(item: T) => React.Key",
+          "description": "Returns a stable, unique key for each record. Stable identity preserves focus and announcements when records move.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "createItem",
+          "type": "() => T",
+          "description": "Creates the initial record inserted by the built-in add action. Return a new record with its stable key already assigned.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "columns",
+          "type": "ListInputColumn<T>[]",
+          "description": "Consistent simple fields shown for every record. Use each column width with proportional() or pixel() from @astryxdesign/core/Table to tune the width spread. ListInput owns the visible primary-tone column labels while renderer labels remain semantically available to assistive technology. At 640px or narrower, fields stack, every record shows its field labels, record groups use 32px vertical separation, and row actions align beside the first field. Renderers receive isLabelHidden, complete scoped validation status, statusVariant, and updateItem.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "itemName",
+          "type": "string",
+          "description": "Singular noun used in built-in action labels and live announcements, such as \"guest\" in \"Add guest\".",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Supporting text displayed between the collection label and its records.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "InputStatus",
+          "description": "List-level validation status displayed for the complete collection. An error marks the collection invalid and associates its message with the input.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "getItemStatus",
+          "type": "(item: T, index: number) => InputStatus | undefined",
+          "description": "Returns validation status for a complete record, such as an invalid combination of otherwise valid fields.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "getFieldStatus",
+          "type": "(item: T, columnKey: string, index: number) => InputStatus | undefined",
+          "description": "Returns validation status for one field. The renderer receives the complete status plus statusVariant=\"tooltip\" and should forward both to its Astryx input so the native status affordance owns styling, description, keyboard access, and tooltip behavior without changing row height.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "reorderable",
+          "type": "Reorderable",
+          "description": "Makes the records reorderable: pass the object createReorderable makes, keyed by getItemKey. Each record ends with core List's reorder handle, after Remove, as UIKit's reorder control ends an editing row. The handle appears while the record is hovered or holds keyboard focus and stays visible on touch screens. On a touch screen, hold the handle for a moment, then drag: the record stays in its place, dimmed, while a copy of it follows the finger and an accent line marks where it would land; the other records stay still, the list autoscrolls near its edges, and on release the records rearrange. A flick on the handle scrolls and a pinch zooms the page. A mouse drags at once the same way, and the records take their places without motion. Activating the handle (a tap, a click, Space or Enter) turns on reorder mode for its record: the line marks the record's place, each Arrow Up or Arrow Down moves it a place, a hint shows the moves and Done as buttons, and Escape or Done ends the mode, keeping the moves. The object's isReorderable(key) says which records move: one it rejects has no handle. Each move goes to the object's onReorder({key, to}), to being the record's index in value after the move. In a disabled or loading list the handles stay focusable but move nothing. Without it, the records keep their order.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "description": "Disables the collection and all built-in actions. The disabled state is also passed to each column renderer.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "description": "Marks the collection busy and prevents changes while work is pending. The loading state is also passed to each column renderer.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "maxItems",
+          "type": "number",
+          "description": "Maximum number of records that can be added. Once the value reaches this limit, the built-in add action is unavailable.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isLabelHidden",
+          "type": "boolean",
+          "description": "Visually hides the collection label while keeping it available to assistive technology.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isOptional",
+          "type": "boolean",
+          "description": "Displays an optional indicator beside the collection label. Mutually exclusive with isRequired.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "description": "Displays a required indicator beside the collection label and exposes the requirement to assistive technology. Mutually exclusive with isOptional.",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-list-input",
+            "visualProps": [
+              "state",
+              "reorderable"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Tag options",
+          "code": "import {createReorderable} from '@astryxdesign/core';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {proportional} from '@astryxdesign/core/Table';\nimport {TextInput} from '@astryxdesign/core/TextInput';\n\ntype TagOption = {id: string; color: string; label: string};\n\nconst columns = [\n  {\n    key: 'color',\n    header: 'Color',\n    width: proportional(1, {minWidth: 120}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={colorOptions}\n        value={item.color}\n        onChange={color => updateItem({...item, color}, 'color')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'label',\n    header: 'Label',\n    width: proportional(2, {minWidth: 200}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.label}\n        onChange={nextLabel => updateItem({...item, label: nextLabel}, 'label')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n] satisfies ListInputColumn<TagOption>[];\n\n// Each move lands where ListInput reports it: the record's key and index.\nconst reorderable = useMemo(\n  () =>\n    createReorderable({\n      onReorder: ({key, to}) =>\n        setTags(tags => {\n          const rest = tags.filter(tag => tag.id !== key);\n          return [...rest.slice(0, to), ...tags.filter(tag => tag.id === key), ...rest.slice(to)];\n        }),\n    }),\n  [],\n);\n\n<ListInput\n  label=\"Tag options\"\n  itemName=\"tag\"\n  value={tags}\n  onChange={setTags}\n  getItemKey={tag => tag.id}\n  createItem={() => ({id: crypto.randomUUID(), color: 'blue', label: ''})}\n  columns={columns}\n  reorderable={reorderable}\n  status={\n    tags.length < 5\n      ? {type: 'error', message: 'Add at least five tag options.'}\n      : undefined\n  }\n  getItemStatus={tag =>\n    tag.color === 'green' && tag.label === 'Blocked'\n      ? {type: 'error', message: '\"Blocked\" cannot use green.'}\n      : undefined\n  }\n/>"
+        },
+        {
+          "label": "Controlled guest list",
+          "code": "import {createReorderable} from '@astryxdesign/core';\nimport {proportional} from '@astryxdesign/core/Table';\n\ntype Guest = {id: string; name: string; email: string};\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    width: proportional(1),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, isLoading, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.name}\n        onChange={name => updateItem({...item, name}, 'name')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        isLoading={isLoading}\n      />\n    ),\n  },\n  {\n    key: 'email',\n    header: 'Email',\n    width: proportional(2),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, isLoading, updateItem}) => (\n      <TextInput\n        type=\"email\"\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.email}\n        onChange={email => updateItem({...item, email}, 'email')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        isLoading={isLoading}\n      />\n    ),\n  },\n] satisfies ListInputColumn<Guest>[];\n\n// Each move lands where ListInput reports it: the record's key and index.\nconst reorderable = useMemo(\n  () =>\n    createReorderable({\n      onReorder: ({key, to}) =>\n        setGuests(guests => {\n          const rest = guests.filter(guest => guest.id !== key);\n          return [...rest.slice(0, to), ...guests.filter(guest => guest.id === key), ...rest.slice(to)];\n        }),\n    }),\n  [],\n);\n\n<ListInput\n  label=\"Guests\"\n  itemName=\"guest\"\n  value={guests}\n  onChange={setGuests}\n  getItemKey={guest => guest.id}\n  createItem={() => ({id: crypto.randomUUID(), name: '', email: ''})}\n  columns={columns}\n  reorderable={reorderable}\n  maxItems={6}\n  getFieldStatus={(guest, key) =>\n    key === 'email' && guest.email === ''\n      ? {type: 'error', message: 'Enter an email address'}\n      : undefined\n  }\n  status={\n    guests.length === 0\n      ? {type: 'error', message: 'Add at least one guest'}\n      : undefined\n  }\n/>"
+        },
+        {
+          "label": "Mailing list",
+          "code": "import {TextInput} from '@astryxdesign/core/TextInput';\n\ntype Subscriber = {id: string; email: string};\n\n<ListInput\n  label=\"Mailing list\"\n  itemName=\"subscriber\"\n  value={subscribers}\n  onChange={setSubscribers}\n  getItemKey={subscriber => subscriber.id}\n  createItem={() => ({id: crypto.randomUUID(), email: ''})}\n  columns={[\n    {\n      key: 'email',\n      header: 'Email address',\n      renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n        <TextInput\n          type=\"email\"\n          label={label}\n          isLabelHidden={isLabelHidden}\n          value={item.email}\n          onChange={email => updateItem({...item, email}, 'email')}\n          status={status}\n          statusVariant={statusVariant}\n          isDisabled={isDisabled}\n        />\n      ),\n    },\n  ] satisfies ListInputColumn<Subscriber>[]}\n  isRequired\n  maxItems={6}\n  getItemStatus={subscriber =>\n    isDuplicateAddress(subscriber)\n      ? {type: 'error', message: 'This address is already in the list.'}\n      : undefined\n  }\n/>"
+        },
+        {
+          "label": "Budget allocation",
+          "code": "import {NumberInput} from '@astryxdesign/core/NumberInput';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {pixel, proportional} from '@astryxdesign/core/Table';\n\ntype Allocation = {id: string; team: string; percent: number | null};\n\nconst columns = [\n  {\n    key: 'team',\n    header: 'Team',\n    width: proportional(2, {minWidth: 180}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={teamOptions}\n        value={item.team}\n        placeholder=\"Choose a team\"\n        onChange={team => updateItem({...item, team}, 'team')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'percent',\n    header: 'Allocation',\n    width: pixel(132),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <NumberInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.percent}\n        onChange={percent => updateItem({...item, percent}, 'percent')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        min={0}\n        max={100}\n        units=\"%\"\n        isIntegerOnly\n      />\n    ),\n  },\n] satisfies ListInputColumn<Allocation>[];\n\n<ListInput\n  label=\"Quarterly budget allocation\"\n  itemName=\"allocation\"\n  value={allocations}\n  onChange={setAllocations}\n  getItemKey={allocation => allocation.id}\n  createItem={() => ({id: crypto.randomUUID(), team: '', percent: null})}\n  columns={columns}\n  maxItems={4}\n  status={\n    total === 100\n      ? undefined\n      : {type: 'error', message: 'Allocations must total 100%.'}\n  }\n/>"
+        },
+        {
+          "label": "Family member declaration",
+          "code": "import {DateInput} from '@astryxdesign/core/DateInput';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {pixel, proportional} from '@astryxdesign/core/Table';\nimport {TextInput} from '@astryxdesign/core/TextInput';\n\nconst columns = [\n  {\n    key: 'fullName',\n    header: 'Full legal name',\n    width: proportional(2, {minWidth: 200}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.fullName}\n        onChange={fullName => updateItem({...item, fullName}, 'fullName')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'relationship',\n    header: 'Relationship',\n    width: proportional(1.25, {minWidth: 160}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={relationshipOptions}\n        value={item.relationship}\n        onChange={relationship => updateItem({...item, relationship}, 'relationship')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'dateOfBirth',\n    header: 'Date of birth',\n    width: pixel(176),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <DateInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.dateOfBirth}\n        onChange={dateOfBirth => updateItem({...item, dateOfBirth}, 'dateOfBirth')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n] satisfies ListInputColumn<FamilyMember>[];\n\n<ListInput\n  label=\"Family member declaration\"\n  itemName=\"family member\"\n  value={members}\n  onChange={setMembers}\n  getItemKey={member => member.id}\n  createItem={() => ({\n    id: crypto.randomUUID(),\n    fullName: '',\n    relationship: '',\n    dateOfBirth: undefined,\n  })}\n  columns={columns}\n  isRequired\n/>"
+        }
+      ]
+    },
+    "LogStream": {
+      "source": "packages/lab/src/LogStream/LogStream.doc.mjs",
+      "usage": {
+        "description": "Experimental streaming log viewer: mono grid rows (timestamp | level | source | message) with token-derived level accents, expandable per-row detail panels, follow-scroll live tailing with a \"Jump to latest\" affordance, and an always-dark terminal variant. In the default variant, warning and error labels use their plain-surface status foreground roles. Appended rows fade in via @starting-style. Live announcements follow the pinning state: the role=\"log\" region is aria-live=\"polite\" only while following the tail, and aria-live=\"off\" while unfollowed, so a busy stream never floods assistive tech."
+      },
+      "props": [
+        {
+          "name": "entries",
+          "type": "LogEntry[]",
+          "description": "Array of log entry objects to render.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'terminal'",
+          "description": "Visual variant style: 'default' uses theme surface background, 'terminal' uses fixed dark background.",
+          "default": "'default'",
+          "required": false
+        },
+        {
+          "name": "isFollowing",
+          "type": "boolean",
+          "description": "Controlled follow-pinning state to auto-scroll to the newest entry.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "onFollowChange",
+          "type": "(following: boolean) => void",
+          "description": "Callback fired when follow-pinning state changes.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "description": "Maximum container height before vertical scrolling.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hasTimestamps",
+          "type": "boolean",
+          "description": "Show or hide the timestamp column.",
+          "default": "true",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label for the log region.",
+          "default": "'Log stream'",
+          "required": false
+        },
+        {
+          "name": "renderEntry",
+          "type": "(entry: LogEntry) => ReactNode",
+          "description": "Custom render function for replacing individual row layout.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "MediaPlayer": {
+      "source": "packages/lab/src/MediaPlayer/MediaPlayer.doc.mjs",
+      "usage": {
+        "description": "Use VideoPlayer for a video with controls, and AudioPlayer for an episode, recording, or track. For a different layout, put a MediaPlayerElement and the control parts you need inside a MediaPlayer; every part reads the player around it. Keyboard shortcuts work while focus is inside the player: Space or K plays and pauses, M mutes, F toggles fullscreen, C toggles captions, the arrow keys skip 5 seconds and change the volume, J and L skip 10 seconds, 0 to 9 jump to that tenth of the media, and < and > change the speed. Shortcut changes are announced to screen readers. The timeline and volume follow the WAI-ARIA Slider pattern and its Media Seek Slider example; the buttons follow the Button pattern, Captions is a toggle button, and the speed control’s menu variant follows the Menu Button pattern. Streaming formats the browser cannot play, such as DASH, need a streaming library; that library is not part of Lab.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Give every player a label that names the media, and give a video caption tracks when it has speech."
+          },
+          {
+            "guidance": true,
+            "description": "Use a poster so the video has a stable first frame and size before it loads."
+          },
+          {
+            "guidance": true,
+            "description": "Keep autoplay for muted, short, or ambient video, and keep a visible pause control for anything that moves longer than five seconds."
+          },
+          {
+            "guidance": true,
+            "description": "Put the control parts in their own MediaPlayer for a custom layout, and keep one play control in the tab order; a second, pointer-only play control takes `tabIndex={-1}` and `aria-hidden`."
+          },
+          {
+            "guidance": false,
+            "description": "Turn on the browser’s own `controls` on the media part, or put two players’ parts in one MediaPlayer."
+          },
+          {
+            "guidance": false,
+            "description": "Rebuild queues, shuffle, or playlists inside the player; compose them in the product around an AudioPlayer."
+          }
+        ],
+        "anatomy": [
+          {
+            "name": "Player root",
+            "required": true,
+            "description": "A focusable group named by `label`. It scopes keyboard shortcuts, goes fullscreen with its controls, and decides when the controls show."
+          },
+          {
+            "name": "Media element",
+            "required": true,
+            "description": "The native video or audio element with the browser’s controls off. It holds the source, poster, and caption tracks."
+          },
+          {
+            "name": "Control bar",
+            "required": false,
+            "description": "In VideoPlayer, a frosted bar 8px from the edges of the video that holds play, the timeline, time, volume, captions, and fullscreen. In a player 480px wide or narrower, volume leaves the bar. In a player 360px wide or narrower, the time leaves it too, and the bar sits 4px from the edges with small buttons, so it covers less of the picture; tooltips and popovers that open from it keep their normal size. It shows on hover, pointer movement, and keyboard focus, and hides after two idle seconds while the video plays. On touch, a tap shows it and the next tap hides it. The volume slider opens beside Mute while Mute is hovered or focused, and always on touch."
+          },
+          {
+            "name": "Timeline",
+            "required": false,
+            "description": "A slider for the playback position. It runs left to right in every direction, because it shows the direction of the media. On the VideoPlayer bar, the part of the track that is neither played nor loaded is a tint of the bar’s accent color, so it shows on the frosted bar with any theme; elsewhere it takes the theme’s track color."
+          },
+          {
+            "name": "Status layer",
+            "required": false,
+            "description": "In VideoPlayer, the large play button before playback, with the control bar hidden, and a replay button after the end, with the control bar shown; a spinner while playback waits for data; and an error message with Try again."
+          }
+        ]
+      },
+      "props": [],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-media-player",
+            "visualProps": [
+              "controls"
+            ]
+          },
+          {
+            "className": "astryx-media-player-element",
+            "visualProps": [
+              "kind"
+            ]
+          },
+          {
+            "className": "astryx-media-play-button"
+          },
+          {
+            "className": "astryx-media-seek-button"
+          },
+          {
+            "className": "astryx-media-volume"
+          },
+          {
+            "className": "astryx-media-volume-button"
+          },
+          {
+            "className": "astryx-media-volume-slider"
+          },
+          {
+            "className": "astryx-media-time-slider"
+          },
+          {
+            "className": "astryx-media-time",
+            "visualProps": [
+              "display"
+            ]
+          },
+          {
+            "className": "astryx-media-captions-button"
+          },
+          {
+            "className": "astryx-media-fullscreen-button"
+          },
+          {
+            "className": "astryx-media-playback-rate",
+            "visualProps": [
+              "variant"
+            ]
+          },
+          {
+            "className": "astryx-media-playback-rate-button"
+          },
+          {
+            "className": "astryx-media-playback-rate-slider"
+          },
+          {
+            "className": "astryx-media-track-button"
+          },
+          {
+            "className": "astryx-media-artwork"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Video player",
+          "code": "<VideoPlayer\n  src=\"/media/flower.webm\"\n  label=\"Bee on a flower\"\n/>"
+        },
+        {
+          "label": "Muted autoplay loop",
+          "code": "<VideoPlayer\n  src=\"/media/flower.webm\"\n  label=\"Bee on a flower\"\n  hasAutoPlay\n  isLooping\n/>"
+        },
+        {
+          "label": "Video with captions",
+          "code": "<VideoPlayer\n  src=\"/media/product-tour.mp4\"\n  poster=\"/media/product-tour.jpg\"\n  label=\"Product tour\"\n  captions={[\n    {src: '/media/product-tour.en.vtt', label: 'English', language: 'en', isDefault: true},\n  ]}\n/>"
+        },
+        {
+          "label": "Podcast episode",
+          "code": "<AudioPlayer\n  src=\"/media/episode-12.mp3\"\n  title=\"Designing for every screen\"\n  subtitle=\"The Interface Show · Episode 12\"\n  artworkSrc=\"/media/show-cover.jpg\"\n/>"
+        },
+        {
+          "label": "Voice memo",
+          "code": "<AudioPlayer\n  src=\"/media/memo.mp3\"\n  title=\"Voice memo\"\n  skipBackSeconds={5}\n  skipForwardSeconds={10}\n/>"
+        },
+        {
+          "label": "Inline voice note",
+          "code": "<MediaPlayer label=\"Voice note\">\n  <MediaPlayerElement kind=\"audio\" src=\"/media/note.mp3\" />\n  <HStack gap={1} vAlign=\"center\">\n    <MediaPlayButton size=\"sm\" />\n    <MediaTime display=\"remaining\" />\n  </HStack>\n</MediaPlayer>"
+        },
+        {
+          "label": "Custom layout",
+          "code": "function CompactPlayer({src}: {src: string}) {\n  return (\n    <MediaPlayer label=\"Voice memo\">\n      <MediaPlayerElement kind=\"audio\" src={src} />\n      <HStack gap={2} vAlign=\"center\">\n        <MediaPlayButton />\n        <MediaTimeSlider />\n        <MediaTime display=\"remaining\" />\n        <ElapsedPercent />\n        <MediaPlaybackRate variant=\"menu\" />\n        <MediaVolume />\n      </HStack>\n    </MediaPlayer>\n  );\n}\n\nfunction ElapsedPercent() {\n  const {state} = useMediaPlayer();\n  const percent = state.duration > 0 ? state.currentTime / state.duration : 0;\n  return <Text type=\"supporting\">{Math.round(percent * 100)}%</Text>;\n}"
+        }
+      ]
+    },
+    "NavigationStack": {
+      "source": "packages/lab/src/NavigationStack/NavigationStack.doc.mjs",
+      "usage": {
+        "description": "Use NavigationStack for hierarchical drill-down on phones: lists of settings, folders, a list and its detail. Call push from a row with useNavigationStack inside a screen.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Keep the path in the app's state (or the URL) and give entries stable keys, so screens keep their state as the stack changes."
+          },
+          {
+            "guidance": true,
+            "description": "Push from the control the person activated (a row's onClick): focus returns to it when the screen is popped."
+          },
+          {
+            "guidance": false,
+            "description": "Don't use it for top-level sections that people switch between; those are tabs or a sidebar, which keep each section's own stack."
+          }
+        ]
+      },
+      "props": [],
+      "examples": []
+    },
+    "PageControl": {
+      "source": "packages/lab/src/PageControl/PageControl.doc.mjs",
+      "usage": {
+        "description": "Use PageControl below a paging view, such as a Carousel with `hasSnap` or onboarding screens, to show how many pages there are and which one is showing. Keep its page in step with the view in both directions.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Pair it with a view that pages by swipe: the control is a secondary way to move and the main way to see where you are."
+          },
+          {
+            "guidance": true,
+            "description": "Keep pages few enough to count at a glance; past ten the row stays a fixed width, shows a window of them and scrolls as the page changes."
+          },
+          {
+            "guidance": false,
+            "description": "Don't use it for long lists of results (use Pagination) or for choosing between views (use SegmentedControl or TabList)."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "totalPages",
+          "type": "number",
+          "description": "Number of pages.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "description": "Current page number (1-based). Page 1 is the first page.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(page: number) => void",
+          "description": "Called with the page, 1-based, that a tap, a click, a scrub, an arrow key, Home, End or an assistive technology asks for; a scrub calls it each time the page under the pointer changes, so a quick sweep can skip a page. Update the paging view and page together.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the control for assistive technology. Defaults to \"Page indicators\", localized.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hidesForSinglePage",
+          "type": "boolean",
+          "description": "Render nothing when there is only one page.",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "examples": []
+    },
+    "RadialChart": {
+      "source": "packages/lab/src/Radial/RadialChart.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "SVGIcon": {
+      "source": "packages/lab/src/SVGIcon/SVGIcon.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "SankeyChart": {
+      "source": "packages/lab/src/Sankey/SankeyChart.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "Schedule": {
+      "source": "packages/lab/src/Schedule/Schedule.doc.mjs",
+      "usage": {
+        "description": "Schedule is a calendar surface that renders events as a month grid, a day or week time grid, or a list grouped by day: the layout comes from a view object you pass in. It handles timezone-aware date math, paging between ranges, and async event loading, and exposes header slots that plugins fill with navigation controls. Use it to display an existing schedule; build the week, day, or month view with renderPopover to let people open an event's details in a popover the view manages. It has no event selection, creation, or editing affordances.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Hold the rendered date in state and wire onChangeDate to it. Schedule never advances the date itself, so without that handler the built-in previous/Today/next controls render but nothing moves."
+          },
+          {
+            "guidance": true,
+            "description": "Match the view to the density of the data: a month grid for at-a-glance load, a day or week time grid when start and end times matter, a list when the schedule is sparse."
+          },
+          {
+            "guidance": true,
+            "description": "Wrap Schedule in InternationalizationProvider to choose the language, numbering, and field order used by its date and time labels; the provider calendar, such as calendar=\"persian\", writes those labels in another calendar. Schedule date values, its grids, and its date navigation stay Gregorian in every calendar and locale."
+          },
+          {
+            "guidance": true,
+            "description": "Give each event a category string that matches a categories entry so its color is meaningful and screen readers announce the category name. An unmatched name still renders, but always in blue."
+          },
+          {
+            "guidance": false,
+            "description": "Reach for Schedule when the user has to pick a date. It has no selection model; use DateInput, DateRangeInput, or Calendar instead."
+          },
+          {
+            "guidance": false,
+            "description": "Rely on event color alone to carry meaning. Only ten colors exist, so they repeat on larger category sets; the accessible label already announces title, category, and time."
+          },
+          {
+            "guidance": true,
+            "description": "When your page already pages the range with its own controls, keep date in your state and pass plugins={[]}: Schedule then renders the range title with no controls of its own, and your controls call the same setter as onChangeDate."
+          },
+          {
+            "guidance": false,
+            "description": "Pass a custom plugins array without useSchedulePaginationPlugin when you still want Schedule's previous, Today, and next controls; a custom array replaces the default set rather than extending it."
+          }
+        ],
+        "anatomy": [
+          {
+            "name": "Header start slot",
+            "required": false,
+            "description": "Leading header region filled by plugins. The default plugin set renders a previous / Today / next button group here."
+          },
+          {
+            "name": "Header title",
+            "required": true,
+            "description": "A level-2 heading naming the range on screen, e.g. \"May 2026\". The same text is the accessible name of the schedule region."
+          },
+          {
+            "name": "Loading spinner",
+            "required": false,
+            "description": "Sits beside the title while an async events loader is still pending, labelled \"Loading events\"."
+          },
+          {
+            "name": "Header end slot",
+            "required": false,
+            "description": "Trailing header region, empty by default. The view selector plugin renders its menu here."
+          },
+          {
+            "name": "View body",
+            "required": true,
+            "description": "Whatever the view renders: a month grid, a day/week time grid with an hour gutter and an all-day row, or a list grouped under day headings. Grid views expose ARIA grid, columnheader, and gridcell roles and are marked aria-readonly. The day/week time grid scrolls inside one keyboard-reachable region named after the range; its day header, all-day row, and hour gutter stay pinned while the columns scroll. The all-day row also holds timed events that last 24 hours or more, as one span across their days."
+          },
+          {
+            "name": "Event",
+            "required": false,
+            "description": "One pill (grid views) or row with a color dot (list view) per event, tinted by its category and dimmed once it is in the past. In the day and week grids, events that happen at the same time share the column side by side, and when the view is built with renderPopover each event with content is a button that opens the view's popover. In the month grid a week row shows at most three levels of chips; a busy day shows two and a \"+N more\" button that opens a popover listing every event of that day. A month chip leads with the title; the start time of a timed event follows it only when both fit. When the month view is built with renderPopover, each chip with content is a button that opens the same popover as its day's \"+N more\", and each later day a chip covers names its event for screen readers."
+          },
+          {
+            "name": "Current time line",
+            "required": false,
+            "description": "A line across the day or week time grid at the current time, on the current day only. It ticks once a minute and is absent during server rendering. When the rendered range includes today, the grid opens scrolled to one hour before this line (clamped to the grid) once per range, and then leaves the scroll position alone until the person pages to another range or switches views."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "view",
+          "type": "ScheduleView<Options>",
+          "description": "The view object that owns the layout and the date range each page covers. Build one with createScheduleMonthlyView, createScheduleWeeklyView, createScheduleDayView, or createScheduleListView; each factory takes its own options (weekStartsOn, minHour/maxHour/hourHeight, days). The week, day, and month factories also take renderPopover(event): return the content for an event and the view renders that event as a button that opens a popover it manages — one popover for the view, named by the event title, with the system's standard surface, padding, Escape and light dismiss, and focus return; return null to leave an event read-only. In the month view that popover also shows a busy day's list, and a row in the list opens its event in place. The list view has no interaction option.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "events",
+          "type": "ReadonlyArray<CalendarEvent> | ((start: Instant, end: Instant) => Promise<ReadonlyArray<CalendarEvent>>)",
+          "description": "Either a static array, filtered to the events overlapping the rendered range and sorted by start, or a loader called with that range's start and end epoch milliseconds. A loader suspends while pending; the header shows a spinner and the view renders empty. Results are cached per loader identity and range, so keep the loader reference stable (useCallback) or every re-render refetches. When your page already holds the events, pass them as an array; Schedule picks out each range's events without a loader.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "categories",
+          "type": "ReadonlyArray<{label: string, color: 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'cyan' | 'blue' | 'purple' | 'pink' | 'gray'}>",
+          "description": "Category definitions matched to each event by label === event.category. The match supplies the event's color and the category name in its accessible label. An event whose category names no entry keeps that name but falls back to blue; an event with no category is announced as \"Event\" in blue. A category can stand for any grouping you color by — an event kind, a calendar, or a team; to color events by calendar, give each calendar its own entry.",
+          "default": "[]",
+          "required": false
+        },
+        {
+          "name": "date",
+          "type": "Instant",
+          "description": "Unix epoch milliseconds anywhere inside the range to render; the view expands it to a full month, week, day, or list window. Fully controlled; Schedule never changes it, so pair it with onChangeDate.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "focusDate",
+          "type": "Instant",
+          "description": "Unix epoch milliseconds marking the day treated as \"today\": in the month, week, and day views that cell gets aria-current=\"date\" and the highlighted styling. The list view ignores it. When omitted it is captured once at mount and never advances afterwards.",
+          "default": "Date.now() at mount",
+          "required": false
+        },
+        {
+          "name": "onChangeDate",
+          "type": "(date: Instant) => void",
+          "description": "Called with the epoch milliseconds to render next when a pagination plugin pages backward or forward, or when Today is pressed. Paging preserves the time of day; Today passes the current time.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "timezoneID",
+          "type": "string",
+          "description": "IANA timezone ID (e.g. \"America/Los_Angeles\") used for every date calculation and every formatted label, so the same events regroup across days when it changes.",
+          "default": "Intl.DateTimeFormat().resolvedOptions().timeZone",
+          "required": false
+        },
+        {
+          "name": "plugins",
+          "type": "ReadonlyArray<SchedulePlugin>",
+          "description": "Header plugins, applied in order; each may wrap or replace the start, center, and end header content. Supplying an array replaces the default pagination controls; compose useSchedulePaginationPlugin and useScheduleViewSelectorPlugin to keep both.",
+          "default": "defaultSchedulePlugins",
+          "required": false
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "description": "Heading level for sub-headings inside the schedule (the weekday and day column headers in the grid views, and the day headings in the list view), so the schedule nests correctly under the surrounding page outline. The header range title is always a level-2 heading.",
+          "default": "3",
+          "required": false
+        }
+      ],
+      "examples": []
+    },
+    "SelectableCardGroup": {
+      "source": "packages/lab/src/SelectableCardGroup/SelectableCardGroup.doc.mjs",
+      "usage": {
+        "description": "Use it for a choice among a few rich options shown as cards: a plan, an appearance, a layout. One choice gives users the radio-group keyboard and the position they expect; use `multiple` when several cards can be on.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Give every card a `label` that names its option; it is the radio or checkbox name screen readers speak."
+          },
+          {
+            "guidance": true,
+            "description": "Start a single choice with a value when the product has a sensible default, so the tab stop lands on it."
+          },
+          {
+            "guidance": false,
+            "description": "Put buttons or links inside the cards; the whole card is the radio or checkbox target."
+          },
+          {
+            "guidance": false,
+            "description": "Use it for navigation or actions; use ClickableCard for those."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The group's visible label and accessible name.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "selectionMode",
+          "type": "'single' | 'multiple'",
+          "description": "`single`: a radio group with one value. `multiple`: a group of checkboxes with any number of values.",
+          "default": "'single'",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | null | ReadonlyArray<string>",
+          "description": "The chosen value (`single`, `null` while none is chosen) or values (`multiple`).",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void | (value: string[]) => void",
+          "description": "Called with the chosen value (`single`) or the new list of values (`multiple`).",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "isLabelHidden",
+          "type": "boolean",
+          "description": "Hides the label visually; it still names the group.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Helper text under the label, linked to the group.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "htmlName",
+          "type": "string",
+          "description": "The name the group's value is submitted under. The radios group by a generated name. Defaults to a generated one.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "description": "Disables every card; they stay focusable and announce disabled.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "description": "`horizontal` wraps the cards in rows; `vertical` stacks them.",
+          "default": "'horizontal'",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "SelectableCardGroupItem cards. Each takes a `value` and the SelectableCard props other than isSelected and onChange.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "containerXstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for the Field box around the label, description and cards (margins, positioning, sizing). The group composes Field, so it takes no root xstyle, className or style.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "containerClassName",
+          "type": "string",
+          "description": "Class name for the Field box. Same targeting as containerXstyle.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "containerStyle",
+          "type": "CSSProperties",
+          "description": "Inline styles for the Field box. Same targeting as containerXstyle.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-selectable-card-group",
+            "visualProps": [
+              "orientation",
+              "selectionMode"
+            ]
+          }
+        ]
+      },
+      "examples": []
+    },
+    "Stat": {
+      "source": "packages/lab/src/Stat/Stat.doc.mjs",
+      "usage": {
+        "description": "A KPI/metric display for dashboards and summary rows: metric name, large tabular-nums value, an optional sentiment-aware delta, a supporting description, and a media slot for a sparkline or mini chart. Compose several in a Grid for a KPI row.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Pass pre-formatted strings for value and delta (\"1.2M\", \"+12.4%\"); Stat does not format numbers."
+          },
+          {
+            "guidance": true,
+            "description": "Set `sentiment` explicitly for inverted metrics where down is good, like error rate or latency."
+          },
+          {
+            "guidance": true,
+            "description": "Wrap Stat in a Card and lay out KPI rows with Grid columns={{minWidth: 240, max: 4}}."
+          },
+          {
+            "guidance": false,
+            "description": "Put a full-size chart in the media slot; it is meant for compact sparklines or trend glyphs."
+          },
+          {
+            "guidance": false,
+            "description": "Rely on delta color alone to convey meaning; the direction glyph and screen-reader text carry it too."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Metric name shown above the value, e.g. \"Total requests\".",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "description": "Headline metric rendered large with tabular numerals. Pass a pre-formatted string like \"1.2M\".",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "delta",
+          "type": "{value: string, direction: 'up' | 'down' | 'flat', sentiment?: 'positive' | 'negative' | 'neutral'}",
+          "description": "Change indicator next to the value: an up/down/flat glyph plus colored text. sentiment overrides the direction color mapping (up=positive, down=negative, flat=neutral) for inverted metrics like error rate.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Muted supporting line under the value, e.g. \"vs. previous 30 days\".",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "description": "Trend slot rendered below the text content, e.g. a sparkline or mini chart. Stat does not render a chart itself.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": "Size variant controlling the value's font size.",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "xstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-stat",
+            "visualProps": [
+              "size"
+            ]
+          }
+        ]
+      },
+      "examples": []
+    },
+    "TabBar": {
+      "source": "packages/lab/src/TabBar/TabBar.doc.mjs",
+      "usage": {
+        "description": "Use TabBar to switch between an app's three to five top-level sections on a phone, each keeping its own state and navigation stack. Keep each section's navigation stack in the app and return it to its root in onReselect.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Keep every tab visible and the set stable; give each a short label and an outline icon with a filled selectedIcon."
+          },
+          {
+            "guidance": true,
+            "description": "Keep to five tabs where you can; with more, put the sections people use most first, since the rest move into More."
+          },
+          {
+            "guidance": true,
+            "description": "Use a badge for something that needs attention in that section, such as unread items, and say what it counts in badgeLabel."
+          },
+          {
+            "guidance": true,
+            "description": "Give each tab a panelId naming its section's panel, so assistive technology can associate the two. Put the section's content in a ScrollableArea inside that panel, so choosing the tab again scrolls it to the top."
+          },
+          {
+            "guidance": true,
+            "description": "Disable a tab only while its section cannot open, and keep it in place, so the other tabs do not move."
+          },
+          {
+            "guidance": false,
+            "description": "Don't use it for actions, for filters within one screen (use SegmentedControl) or for tabs inside a page (use TabList)."
+          }
+        ]
+      },
+      "props": [],
+      "examples": []
+    },
+    "TabBarMoreList": {
+      "source": "packages/lab/src/TabBarMoreList/TabBarMoreList.doc.mjs",
+      "usage": {
+        "description": "Render TabBarMoreList as the More tab's screen while TabBar's value is its moreValue, with the same TabBarItem children. Show a section chosen there inside More's own navigation stack.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Give it the same tabs, in the same order, as the TabBar it belongs to."
+          },
+          {
+            "guidance": false,
+            "description": "Don't use it as a general menu or list; use List for those."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": "The same TabBarItem elements given to TabBar.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Called with a row's value when it is chosen: show that section inside More, which stays selected in the bar.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "The selected tab's value: its row reads as selected.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "examples": []
+    },
+    "ThreeDBar": {
+      "source": "packages/lab/src/ThreeD/ThreeDBar.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ThreeDChart": {
+      "source": "packages/lab/src/ThreeD/ThreeDChart.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ThreeDScatter": {
+      "source": "packages/lab/src/ThreeD/ThreeDScatter.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ThreeDScatterGL": {
+      "source": "packages/lab/src/ThreeD/ThreeDScatterGL.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "ThreeDSurface": {
+      "source": "packages/lab/src/ThreeD/ThreeDSurface.doc.mjs",
+      "usage": {
+        "description": ""
+      },
+      "props": [],
+      "examples": []
+    },
+    "Tour": {
+      "source": "packages/lab/src/Tour/Tour.doc.mjs",
+      "usage": {
+        "description": "Use a Tour to introduce a feature or onboard a user through a few key parts of the UI. Compose it from TourStep children, each pointing at an element via targetRef; the Tour advances through them with Next/Back and ends on Done. It is controlled: keep isActive in your own state and persist \"has seen this tour\" yourself (the component only reports dismissal via onDismiss). Built on the existing layer anchoring and overlay tokens rather than a bespoke positioning engine.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Keep tours short: a few high-value steps. Long tours get skipped."
+          },
+          {
+            "guidance": true,
+            "description": "Persist completion yourself (from onDismiss) so a user does not see the same tour on every visit."
+          },
+          {
+            "guidance": true,
+            "description": "Point each step at a stable, visible element; ensure the target is on-screen before its step becomes active."
+          },
+          {
+            "guidance": false,
+            "description": "Gate essential, must-see information behind a tour step; users can dismiss it; put critical info inline."
+          },
+          {
+            "guidance": false,
+            "description": "Use a tour as a substitute for clear UI; fix confusing interfaces rather than narrating them."
+          }
+        ]
+      },
+      "props": [],
+      "examples": []
+    },
+    "TransferListSelector": {
+      "source": "packages/lab/src/TransferList/TransferList.doc.mjs",
+      "usage": {
+        "description": "Use TransferListSelector by default for medium-to-large, inspectable sets where membership and selected order need explicit control. Immediate behavior commits each edit and renders no footer. Choose staged behavior when users must review a set of changes before Apply. Use TransferList directly only in a deliberately custom ComplexSelector surface, such as table column settings with saved views and a custom footer.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Start with immediate behavior. Add, remove, and bulk changes call onChange as they occur and moves call the reorderable object's onReorder, and closing or dismissing the popover keeps those committed changes."
+          },
+          {
+            "guidance": true,
+            "description": "Set commitBehavior=\"staged\" when the complete selection should be reviewed or persisted as one transaction. Apply commits a changed draft; Cancel, Escape, and light dismiss discard it."
+          },
+          {
+            "guidance": true,
+            "description": "Use TransferList directly inside ComplexSelector only when the surface needs custom structure such as saved views, presets, headers, or footer actions. Keep applied and draft state separate and reset the draft whenever the surface opens."
+          },
+          {
+            "guidance": true,
+            "description": "Use isTransferDisabled and the reorderable object's isReorderable independently: isTransferDisabled pins an option to its panel, and isReorderable keeps an option in its place. Provide disabledMessage when a transfer is unavailable so the constraint is discoverable; a row that keeps its place shows no reorder handle, so say why in its content when it matters."
+          },
+          {
+            "guidance": true,
+            "description": "With no `reorderable`, TransferList no longer reorders; pass `reorderable={createReorderable(…)}`. Migrating from isReorderable: pass reorderable={createReorderable({onReorder, isReorderable})} instead. The isReorderable prop and each option's isReorderDisabled are gone; return false from the object's isReorderable(value) for an option that stays put."
+          },
+          {
+            "guidance": true,
+            "description": "Keep rows concise and single-line. Use option description as searchable metadata, or renderOption when richer visible content is necessary."
+          },
+          {
+            "guidance": true,
+            "description": "Commit add, remove, and bulk changes immediately. A drag leaves the rows still: the row dims in place, a copy of it follows the finger or pointer, and an insertion line marks where it would land; the reorderable object's onReorder runs once on release."
+          },
+          {
+            "guidance": false,
+            "description": "Use commitBehavior as a presentation or container choice. Both values render the same selector popover; use explicit composition for a different shell."
+          },
+          {
+            "guidance": false,
+            "description": "Use a transfer list for a handful of simple choices; CheckboxInput or MultiSelector is more compact."
+          }
+        ],
+        "anatomy": [
+          {
+            "name": "Field label and description",
+            "required": true,
+            "description": "Names and explains the selector outside the popover so placement does not change with supporting text."
+          },
+          {
+            "name": "Selector trigger",
+            "required": true,
+            "description": "Summarizes the committed value and opens the transfer-list popover."
+          },
+          {
+            "name": "Search",
+            "required": false,
+            "description": "Filters the selected and available lists without changing their values and uses a uniform 12px inset."
+          },
+          {
+            "name": "Selected and available sections",
+            "required": true,
+            "description": "Places two unframed semantic lists beside one divider. Narrow containers stack the sections, use the body background behind each column header, expand both sections to their rows, and delegate overflow to one scrollable containing surface."
+          },
+          {
+            "name": "Row actions",
+            "required": true,
+            "description": "Uses a direction-neutral X to remove and plus to add. Selected rows end with a reorder handle when reordering is enabled; a row that keeps its place has none, and transfer constraints disable the remove action."
+          },
+          {
+            "name": "Reorder hint",
+            "required": false,
+            "description": "While a selected row is in reorder mode: the hint below its handle, whose Move up, Move down and Done are buttons."
+          },
+          {
+            "name": "Bulk actions",
+            "required": false,
+            "description": "Optional Clear and Add all text actions that honor transfer-disabled options."
+          },
+          {
+            "name": "Apply and Cancel footer",
+            "required": false,
+            "description": "Rendered only for staged behavior. Apply commits a changed draft; Cancel closes without changing the committed value."
+          },
+          {
+            "name": "Live announcements",
+            "required": true,
+            "description": "Reports add, remove, bulk, and reorder results without relying on visual position alone."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible field label shown outside the popover unless isLabelHidden is true.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "options",
+          "type": "readonly TransferListOption<T>[]",
+          "description": "Complete option pool. Each option has value and label, with optional searchable description metadata, group, an isTransferDisabled constraint, and disabledMessage. Which options keep their place is the reorderable object's isReorderable.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "readonly T[]",
+          "description": "Committed selected values in display order. In staged behavior this is the applied value copied into a local draft when the selector opens.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(nextValue: readonly T[]) => void",
+          "description": "Called after every permitted list edit in immediate behavior, or once when Apply commits a changed draft in staged behavior.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "commitBehavior",
+          "type": "TransferListSelectorCommitBehavior",
+          "description": "Controls when changes commit. Immediate updates on each list edit without a footer; staged waits for Apply and supports Cancel or dismiss.",
+          "default": "'immediate'",
+          "required": false
+        },
+        {
+          "name": "triggerLabel",
+          "type": "ReactNode",
+          "description": "Content shown in the closed selector trigger.",
+          "default": "`${value.length} selected`",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Supporting field guidance shown with the external label.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isLabelHidden",
+          "type": "boolean",
+          "description": "Visually hides the field label while preserving its accessible name.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "selectedLabel",
+          "type": "string",
+          "description": "Heading and accessible name for the selected list.",
+          "default": "'Selected'",
+          "required": false
+        },
+        {
+          "name": "availableLabel",
+          "type": "string",
+          "description": "Heading and accessible name for the available list.",
+          "default": "'Available'",
+          "required": false
+        },
+        {
+          "name": "hasSearch",
+          "type": "boolean",
+          "description": "Shows a shared search field that filters both lists by label and description.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "searchLabel",
+          "type": "string",
+          "description": "Accessible label for the shared search field.",
+          "default": "'Search ' followed by label",
+          "required": false
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "description": "Placeholder shown in the shared search field.",
+          "default": "'Search...'",
+          "required": false
+        },
+        {
+          "name": "reorderable",
+          "type": "Reorderable<T>",
+          "description": "Makes the selected options reorderable: pass the object createReorderable makes. Each selected row ends with a reorder handle: on a touch screen hold the handle for a moment, then drag; a mouse drags at once; a tap, a click, Space or Enter on a handle turns on reorder mode for its row, in which each arrow key (or each move in the hint below the handle) moves it a place, and Escape, Done or another activation ends the mode, keeping the moves. The object's isReorderable(value) says which values move: one it rejects has no handle, and at either end of the selected list it also keeps the others from moving past it. In immediate behavior each move goes to the object's onReorder({key, to}); in staged behavior the selector moves its draft instead, so Cancel drops the move with the draft and Apply commits it through onChange. Reordering pauses while a search filters the panel. Without it, the selected options keep their order.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hasSelectAll",
+          "type": "boolean",
+          "description": "Shows Add all and adds every transfer-enabled available option to the current selection.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "hasClear",
+          "type": "boolean",
+          "description": "Shows Clear and removes every transfer-enabled selected option from the current selection.",
+          "default": "false",
+          "required": false
+        },
+        {
+          "name": "renderOption",
+          "type": "(option: TransferListOption<T>) => ReactNode",
+          "description": "Customizes row content while retaining built-in labels, actions, constraints, and reorder interaction.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "selectedEmptyText",
+          "type": "string",
+          "description": "Message shown when the selected list is empty.",
+          "default": "'No selected options'",
+          "required": false
+        },
+        {
+          "name": "availableEmptyText",
+          "type": "string",
+          "description": "Message shown when every option has been selected.",
+          "default": "'No available options'",
+          "required": false
+        },
+        {
+          "name": "noResultsText",
+          "type": "string",
+          "description": "Message shown when search has no matches in a list.",
+          "default": "'No results'",
+          "required": false
+        },
+        {
+          "name": "applyLabel",
+          "type": "string",
+          "description": "Label for the staged Apply action. Only valid with commitBehavior=\"staged\".",
+          "default": "'Apply'",
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "description": "Label for the staged Cancel action. Only valid with commitBehavior=\"staged\".",
+          "default": "'Cancel'",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": "Trigger and field size.",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "SizeValue",
+          "description": "Width of the field and its popup; both track this one value.",
+          "default": "'min(41rem, calc(100vw - 32px))'",
+          "required": false
+        },
+        {
+          "name": "placement",
+          "type": "'above' | 'below' | 'start' | 'end'",
+          "description": "Popover placement relative to the trigger.",
+          "default": "'below'",
+          "required": false
+        },
+        {
+          "name": "isOptional",
+          "type": "boolean",
+          "description": "Marks the field optional.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "description": "Marks the field required.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "description": "Disables the selector trigger and transfer interaction.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "description": "Shows loading state on the trigger and disables transfer interaction while busy.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "{type: 'warning' | 'error' | 'success', message?: string}",
+          "description": "Validation status for the field.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "statusVariant",
+          "type": "'attached' | 'detached' | 'tooltip'",
+          "description": "Placement treatment for the status message.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "labelTooltip",
+          "type": "string",
+          "description": "Tooltip text displayed next to the field label.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "changeAction",
+          "type": "(value: readonly T[]) => void | Promise<void>",
+          "description": "Optional async action run after each immediate commit or a changed staged Apply; drives optimistic and busy state.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "controlXstyle",
+          "type": "StyleXStyles",
+          "description": "StyleX styles for the external selector's bordered control box.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "controlClassName",
+          "type": "string",
+          "description": "Class name applied to the external selector's control box.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "controlStyle",
+          "type": "CSSProperties",
+          "description": "Inline styles applied to the external selector's control box.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "data-testid",
+          "type": "string",
+          "description": "Test ID for the selector trigger button.",
+          "required": false,
+          "default": null
+        }
+      ],
+      "theming": {
+        "targets": [
+          {
+            "className": "astryx-transfer-list",
+            "visualProps": []
+          },
+          {
+            "className": "astryx-transfer-list-collection",
+            "visualProps": []
+          },
+          {
+            "className": "astryx-transfer-list-panel",
+            "visualProps": [
+              "side"
+            ]
+          },
+          {
+            "className": "astryx-transfer-list-item",
+            "visualProps": [
+              "side",
+              "state",
+              "reorder"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "label": "Default immediate selector",
+          "code": "const [fields, setFields] = useState(['name', 'status']);\n\n<TransferListSelector\n  label=\"Visible fields\"\n  description=\"Choose which fields appear. Changes take effect immediately.\"\n  triggerLabel={fields.length + ' visible fields'}\n  options={[\n    {value: 'name', label: 'Name'},\n    {value: 'status', label: 'Status'},\n    {value: 'owner', label: 'Owner'},\n  ]}\n  value={fields}\n  onChange={setFields}\n  selectedLabel=\"Visible fields\"\n  availableLabel=\"Available fields\"\n  hasSelectAll\n  hasClear\n/>"
+        },
+        {
+          "label": "Staged commit",
+          "code": "const [fields, setFields] = useState(['name', 'status']);\n\n<TransferListSelector\n  label=\"Visible fields\"\n  description=\"Review the complete selection before applying it.\"\n  options={fieldOptions}\n  value={fields}\n  onChange={setFields}\n  commitBehavior=\"staged\"\n  selectedLabel=\"Visible fields\"\n  availableLabel=\"Available fields\"\n  hasSelectAll\n  hasClear\n/>"
+        },
+        {
+          "label": "Independent transfer and reorder constraints",
+          "code": "const reorderable = useMemo(\n  () =>\n    createReorderable<string>({\n      onReorder: ({key, to}) => setFields(fields => moveTo(fields, key, to)),\n      // Status keeps its place, but can be removed.\n      isReorderable: value => value !== 'status',\n    }),\n  [],\n);\n\n<TransferListSelector\n  label=\"Visible fields\"\n  options={[\n    {\n      value: 'name',\n      label: 'Name',\n      isTransferDisabled: true,\n      disabledMessage: 'Name must remain visible.',\n    },\n    {value: 'status', label: 'Status'},\n    {value: 'owner', label: 'Owner'},\n  ]}\n  reorderable={reorderable}\n  value={fields}\n  onChange={setFields}\n/>"
+        },
+        {
+          "label": "Migrating from isReorderable to reorderable",
+          "code": "// BEFORE: isReorderable turned reordering on, and an option opted out.\n<TransferList\n  options={[{value: 'name', label: 'Name', isReorderDisabled: true}, ...rest]}\n  isReorderable\n  value={fields}\n  onChange={setFields}\n/>;\n\n// AFTER: reordering is opt-in through the object createReorderable makes.\nconst reorderable = useMemo(\n  () =>\n    createReorderable<string>({\n      onReorder: ({key, to}) => setFields(fields => moveTo(fields, key, to)),\n      isReorderable: value => value !== 'name',\n    }),\n  [],\n);\n\n<TransferList\n  options={[{value: 'name', label: 'Name'}, ...rest]}\n  reorderable={reorderable}\n  value={fields}\n  onChange={setFields}\n/>;"
+        },
+        {
+          "label": "Saved views in a custom ComplexSelector",
+          "code": "const savedViews = {\n  standard: ['name', 'status', 'owner'],\n  ownership: ['name', 'owner', 'team'],\n};\nconst [applied, setApplied] = useState(savedViews.standard);\nconst [draft, setDraft] = useState(applied);\nconst activeSavedView =\n  Object.entries(savedViews).find(\n    ([, columns]) =>\n      columns.length === draft.length &&\n      columns.every((column, index) => column === draft[index]),\n  )?.[0] ?? 'custom';\n\nfunction ResetDraftOnOpen({isOpen, value, onReset}) {\n  const wasOpenRef = useRef(false);\n\n  useEffect(() => {\n    if (isOpen && !wasOpenRef.current) {\n      onReset([...value]);\n    }\n    wasOpenRef.current = isOpen;\n  }, [isOpen, onReset, value]);\n\n  return null;\n}\n\n<ComplexSelector\n  label=\"View options\"\n  isLabelHidden\n  triggerLabel=\"View options\"\n  value={applied}\n  onChange={setApplied}>\n  {(_appliedValue, commit, close, state) => (\n    <>\n      <ResetDraftOnOpen\n        isOpen={state.isOpen}\n        value={applied}\n        onReset={setDraft}\n      />\n      <Selector\n        label=\"Saved view\"\n        options={savedViewOptions}\n        value={activeSavedView}\n        onChange={nextSavedView => {\n          setDraft(savedViews[nextSavedView]);\n        }}\n      />\n      <TransferList\n        label=\"Visible fields\"\n        isLabelHidden\n        options={fieldOptions}\n        value={draft}\n        onChange={setDraft}\n        selectedLabel=\"Visible fields\"\n        availableLabel=\"Available fields\"\n        hasSelectAll\n        hasClear\n      />\n      <Button label=\"Cancel\" variant=\"ghost\" onClick={close} />\n      <Button\n        label=\"Apply\"\n        variant=\"primary\"\n        onClick={() => {\n          commit(draft);\n          close();\n        }}\n      />\n    </>\n  )}\n</ComplexSelector>"
+        }
+      ]
+    },
+    "WeightedSVGIcon": {
+      "source": "packages/lab/src/SVGIcon/WeightedSVGIcon.doc.mjs",
+      "usage": {
+        "description": "An SVG icon that holds one drawing per weight (300-700) and shows the one matching the surrounding font-weight, so an icon in bold text draws its bold version with no prop. Weight switching happens in CSS; the drawings themselves are static. Render WeightedIconSprite once and pass `sprite` to draw each icon as a lightweight reference.",
+        "bestPractices": [
+          {
+            "guidance": true,
+            "description": "Let the icon follow the text around it; use `weight` only when the icon must differ from that text."
+          },
+          {
+            "guidance": true,
+            "description": "Use sprite mode when the same icon repeats many times on a page, such as in list rows."
+          },
+          {
+            "guidance": true,
+            "description": "Build each icon with the exported buildWeightedIcon from one drawing per weight, and keep only the weights the type scale can reach (its `weights` option)."
+          },
+          {
+            "guidance": false,
+            "description": "Expect smooth in-between weights: a weight between two drawings, such as 450, shows one of its two neighbours (400 or 500), depending on how the browser rounds the measurement."
+          }
+        ]
+      },
+      "props": [
+        {
+          "name": "icon",
+          "type": "WeightedIconDef",
+          "description": "The icon: one drawing per weight range.",
+          "required": true,
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "'xsm' | 'sm' | 'md' | 'lg'",
+          "description": "Icon size.",
+          "default": "'md'",
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "SVGIconColor",
+          "description": "Semantic color.",
+          "default": "'primary'",
+          "required": false
+        },
+        {
+          "name": "weight",
+          "type": "300 | 400 | 500 | 600 | 700",
+          "description": "Pin the drawing to one weight instead of following the surrounding font-weight.",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "sprite",
+          "type": "boolean",
+          "description": "Reference the symbol from a WeightedIconSprite on the page instead of drawing inline.",
+          "default": "false",
+          "required": false
+        }
+      ],
+      "examples": []
+    }
+  }
+}

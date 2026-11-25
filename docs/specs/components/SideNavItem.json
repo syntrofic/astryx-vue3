@@ -1,0 +1,188 @@
+{
+  "name": "SideNavItem",
+  "displayName": "Side Nav Item",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "Navigation item with icon, selected state, optional end content, and nesting support via children.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Item label."
+    },
+    {
+      "name": "as",
+      "type": "LinkComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom link component."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon displayed in the outline (unselected) variant; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "selectedIcon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon displayed when the item is selected (filled variant); pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "isSelected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks this item as the current page."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disabled state."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Navigation URL."
+    },
+    {
+      "name": "onClick",
+      "type": "(e: MouseEvent) => void",
+      "required": false,
+      "default": null,
+      "description": "Click handler."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Passive right-side content only (badges, counts). Interactive controls go in actions.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "chevronDown",
+            "size": "sm"
+          }
+        },
+        {
+          "__element": "Badge",
+          "props": {
+            "label": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Row-level secondary controls (icon buttons, menus) rendered as siblings of the primary element at the trailing edge of the row: after the expand/collapse toggle, before any nested children in DOM and focus order. Each control owns its accessible name and behavior. Controls inherit the row control size through SizeContext, so an unsized icon button matches the built-in expand/collapse toggle; an explicit size still wins. Hidden while the SideNav rail is collapsed. Use endContent for passive content (badges, counts); use actions for anything interactive.",
+      "slotElements": [
+        {
+          "__element": "Button",
+          "props": {
+            "label": "Rename",
+            "variant": "ghost",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Sub-items for nesting. Nested items span the full width of the nav list, like top-level items; their content is indented one step per nesting level.",
+      "slotElements": [
+        {
+          "__element": "SideNavItem",
+          "props": {
+            "label": "Sub Item"
+          }
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean | { defaultIsCollapsed?: boolean, isCollapsed?: boolean, onCollapsedChange?: (isCollapsed: boolean) => void }",
+      "required": false,
+      "default": "false",
+      "description": "Enables collapse behavior for items with children. Pass true for uncontrolled (starts expanded), or an object for controlled mode."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'md'",
+      "description": "Size variant for the nav item row."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "SideNav",
+    "docDir": "SideNav",
+    "files": [
+      "SideNav.doc.mjs",
+      "SideNav.tsx",
+      "SideNavCollapseButton.doc.mjs",
+      "SideNavCollapseButton.tsx",
+      "SideNavCollapseContext.ts",
+      "SideNavFocusTargetsContext.ts",
+      "SideNavHeading.doc.mjs",
+      "SideNavHeading.tsx",
+      "SideNavItem.doc.mjs",
+      "SideNavItem.tsx",
+      "SideNavRenderContext.ts",
+      "SideNavSection.doc.mjs",
+      "SideNavSection.tsx",
+      "index.ts",
+      "railMotion.ts"
+    ],
+    "loc": 3969,
+    "exports": [
+      "SideNav",
+      "SideNavProps",
+      "SideNavHeading",
+      "SideNavHeadingProps",
+      "SideNavItem",
+      "SideNavItemProps",
+      "SideNavSection",
+      "SideNavSectionProps",
+      "SideNavCollapseButton",
+      "SideNavCollapseButtonProps",
+      "useSideNavCollapse",
+      "SideNavCollapseState",
+      "SideNavCollapsibleConfig",
+      "SideNavControlledCollapsible",
+      "SideNavImperativeCollapseHandle",
+      "SideNavRenderContext",
+      "useSideNavRenderMode",
+      "SideNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "SideNav",
+    "SideNavCollapseButton",
+    "SideNavHeading",
+    "SideNavItem",
+    "SideNavSection"
+  ],
+  "categoryInherited": true
+}

@@ -1,0 +1,73 @@
+{
+  "name": "AvatarStatusDot",
+  "displayName": "Avatar Status Dot",
+  "group": "Avatar",
+  "category": "Content",
+  "tier": 2,
+  "keywords": [],
+  "description": "Size-aware status indicator dot that reads avatar size from context and scales proportionally. Each variant pairs a colour with a distinct built-in shape (filled, ring, minus) so status is never conveyed by colour alone (WCAG 1.4.1).",
+  "props": [
+    {
+      "name": "variant",
+      "type": "'success' | 'neutral' | 'error'",
+      "required": false,
+      "default": "'success'",
+      "description": "Semantic variant pairing colour with a distinct shape: success = filled green dot, neutral = grey ring, error = red dot with a minus bar."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accessible label describing the status. Inside an Avatar it is composed into the avatar's accessible name (e.g. \"Jane Doe, Online\"); the Avatar root is role=\"img\", which prunes child semantics, so the composed name is how the status reaches assistive tech. Standalone dots expose role=\"img\" with this label directly."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Icon centered inside the dot (hidden at tiny sizes). A rendered icon replaces the built-in shape glyph, so use a different icon per status.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Avatar",
+    "docDir": "Avatar",
+    "files": [
+      "Avatar.doc.mjs",
+      "Avatar.tsx",
+      "AvatarSizeContext.ts",
+      "AvatarStatusDot.doc.mjs",
+      "AvatarStatusDot.tsx",
+      "AvatarStatusLabelContext.ts",
+      "index.ts"
+    ],
+    "loc": 1470,
+    "exports": [
+      "Avatar",
+      "resolveSize",
+      "AvatarProps",
+      "AvatarSize",
+      "AvatarShape",
+      "AvatarStatusDot",
+      "AvatarStatusDotProps",
+      "AvatarStatusDotVariant"
+    ]
+  },
+  "publicNames": [
+    "Avatar",
+    "AvatarStatusDot"
+  ],
+  "categoryInherited": true
+}

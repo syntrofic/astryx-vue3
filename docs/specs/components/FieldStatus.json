@@ -1,0 +1,115 @@
+{
+  "name": "FieldStatus",
+  "displayName": "Field Status",
+  "group": "Field",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [],
+  "description": "Status message component for form field validation feedback. Messages are announced to screen readers through persistent live regions (assertive for errors, polite otherwise), so conditional mounting is safe.",
+  "usage": {
+    "description": "FieldStatus renders validation feedback for fields and field-like controls. Use it directly for custom controls that need the same error, warning, or success presentation as Field.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use attached status below bordered inputs when the message belongs to that input."
+      },
+      {
+        "guidance": true,
+        "description": "Use detached status for controls like checkboxes, switches, and custom controls where overlap would be visually awkward."
+      },
+      {
+        "guidance": false,
+        "description": "Use FieldStatus for general alerts or page-level notices; use Banner or Toast instead."
+      },
+      {
+        "guidance": true,
+        "description": "A field's status is announced when it first appears and when its message or type changes, not again when a repeated submit fails with the same errors. On such a repeated submit, with the errors unchanged, announce it once from the form with useAnnounce, for example announce(`${errors.length} errors. ${errors[0]}`, 'assertive'), and move focus to the first invalid field. On a first failed submit the fields announce their own errors, so the form adds no announcement."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Message box",
+        "required": true,
+        "description": "Painted container for the validation feedback."
+      },
+      {
+        "name": "Detached icon",
+        "required": false,
+        "description": "Leading status glyph shown only by the detached variant."
+      },
+      {
+        "name": "Message text",
+        "required": true,
+        "description": "Text describing the validation status."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "type",
+      "type": "'error' | 'warning' | 'success'",
+      "required": true,
+      "default": null,
+      "description": "Status type."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Status message text."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "ID for aria-describedby association."
+    },
+    {
+      "name": "variant",
+      "type": "'attached' | 'detached'",
+      "required": false,
+      "default": "'attached'",
+      "description": "Visual variant: attached overlaps the input, detached floats below."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-field-status",
+        "visualProps": [
+          "type",
+          "variant"
+        ]
+      },
+      {
+        "className": "astryx-field-status-icon",
+        "visualProps": [
+          "type"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "FieldStatus",
+    "docDir": "FieldStatus",
+    "files": [
+      "FieldStatus.doc.mjs",
+      "FieldStatus.tsx",
+      "index.ts",
+      "useFieldStatusAnnouncement.ts"
+    ],
+    "loc": 345,
+    "exports": [
+      "FieldStatus",
+      "FieldStatusProps",
+      "FieldStatusVariant"
+    ]
+  },
+  "publicNames": [
+    "FieldStatus"
+  ]
+}

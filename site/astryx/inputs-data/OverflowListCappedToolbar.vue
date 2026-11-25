@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { SOverflowList } from '../../../src'; const items=[{id:'new',label:'New'},{id:'open',label:'Open'},{id:'save',label:'Save'},{id:'export',label:'Export'},{id:'share',label:'Share'}]</script><template><SOverflowList :items="items" label="Document actions" :max-visible-items="3" presentation="menu"/></template>

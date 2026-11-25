@@ -1,0 +1,34 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "SnapPaging",
+  "sources": [
+    "src/SnapPaging/SnapPaging.ts",
+    "src/SnapPaging/index.ts",
+    "src/SnapPaging/snapPagingValue.ts"
+  ],
+  "source": "src/SnapPaging/SnapPaging.ts",
+  "importedStyleModules": [],
+  "componentDependencies": [],
+  "tokens": [],
+  "markers": {},
+  "scopes": [],
+  "styleKeys": {},
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 0,
+    "styleKeys": 0,
+    "expectedStyleKeys": 0,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 0,
+    "staticDeclarations": 0,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

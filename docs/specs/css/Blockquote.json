@@ -1,0 +1,167 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Blockquote",
+  "sources": [
+    "src/Blockquote/Blockquote.tsx",
+    "src/Blockquote/index.ts"
+  ],
+  "source": "src/Blockquote/Blockquote.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-border-emphasized",
+    "--color-text-secondary",
+    "--spacing-0-5",
+    "--spacing-2",
+    "--spacing-4",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Blockquote#styles",
+      "file": "src/Blockquote/Blockquote.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "0"
+          }
+        ],
+        "cite": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-style",
+            "value": "normal"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Blockquote/Blockquote.tsx",
+          "line": 36
+        },
+        "cite": {
+          "file": "src/Blockquote/Blockquote.tsx",
+          "line": 48
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/Blockquote/Blockquote.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-inline-start-width": "var(--spacing-0-5)",
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border-emphasized)",
+        "padding-inline-start": "var(--spacing-4)",
+        "color": "var(--color-text-secondary)",
+        "overflow-wrap": "break-word",
+        "margin-inline-start": "0",
+        "margin-inline-end": "0",
+        "margin-block-start": "0",
+        "margin-block-end": "0"
+      }
+    },
+    "cite": {
+      "file": "src/Blockquote/Blockquote.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "margin-block-start": "var(--spacing-2)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-style": "normal"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 2,
+    "expectedStyleKeys": 2,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 15,
+    "staticDeclarations": 15,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 7,
+    "coveragePercent": 100
+  }
+}

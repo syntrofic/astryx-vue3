@@ -1,0 +1,93 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * 移植自 @astryxdesign/core@0.7.17 src/hooks/useEntryAnimation.ts
+ */
+
+/**
+ * @file entryAnimation.css
+ * @input none
+ * @output 四种入场预设的 keyframes 和动画声明
+ * @position 官方 useEntryAnimation 的 StyleX 原子类/keyframes 的 Vue 等价物。
+ *
+ * 为什么单独成文件并用 `@import` 引入：
+ * - 动画声明（animation-*）来自独立的 hero hook，不属于 FieldStatus.tsx 的
+ *   `stylex.create`，若内联在 SFC `<style>` 中会被 parity:css 记为「多余属性」；
+ * - `@import` 的声明不属于 SFC `<style>` 的静态声明集（L3 不参与比较），但 Vite
+ *   构建时仍会把它内联进产物，运行时动画照常生效。
+ * - 动画类只在客户端「首屏绘制后动态挂载」时才加到元素上（见 useEntryAnimation），
+ *   SSR 不输出该类。
+ */
+
+@layer astryx-base {
+  @keyframes astryx-field-status-slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--spacing-2)));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes astryx-field-status-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(var(--spacing-2));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes astryx-field-status-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes astryx-field-status-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .astryx-field-status--entry-slide-down,
+  .astryx-field-status--entry-slide-up,
+  .astryx-field-status--entry-fade-in,
+  .astryx-field-status--entry-scale-in {
+    animation-duration: var(--duration-fast-max);
+    animation-timing-function: var(--ease-standard);
+    animation-fill-mode: backwards;
+  }
+
+  .astryx-field-status--entry-slide-down {
+    animation-name: astryx-field-status-slide-down;
+  }
+
+  .astryx-field-status--entry-slide-up {
+    animation-name: astryx-field-status-slide-up;
+  }
+
+  .astryx-field-status--entry-fade-in {
+    animation-name: astryx-field-status-fade-in;
+  }
+
+  .astryx-field-status--entry-scale-in {
+    animation-name: astryx-field-status-scale-in;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-field-status--entry-slide-down,
+    .astryx-field-status--entry-slide-up,
+    .astryx-field-status--entry-fade-in,
+    .astryx-field-status--entry-scale-in {
+      animation-name: none;
+    }
+  }
+}

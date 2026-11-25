@@ -1,0 +1,458 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "StatusDot",
+  "sources": [
+    "src/StatusDot/StatusDot.tsx",
+    "src/StatusDot/index.ts"
+  ],
+  "source": "src/StatusDot/StatusDot.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/Tooltip.tsx",
+      "names": [
+        "Tooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--color-accent",
+    "--color-background-surface",
+    "--color-icon-error",
+    "--color-icon-secondary",
+    "--color-icon-success",
+    "--color-icon-warning",
+    "--color-on-accent"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "StatusDot#styles",
+      "file": "src/StatusDot/StatusDot.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "8px"
+          },
+          {
+            "prop": "height",
+            "value": "8px"
+          }
+        ],
+        "pulsing": [
+          {
+            "prop": "animation-name",
+            "value": "pulseKeyframes",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "2s"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "ease-in-out"
+          },
+          {
+            "prop": "animation-iteration-count",
+            "value": "infinite"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "line-height",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "8px"
+          },
+          {
+            "prop": "height",
+            "value": "8px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "reducedMotion": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 45
+        },
+        "pulsing": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 54
+        },
+        "reducedMotion": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 60
+        },
+        "icon": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 67
+        }
+      },
+      "keyframes": {
+        "pulseKeyframes": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "frames": {
+            "0%": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ],
+            "50%": [
+              {
+                "prop": "opacity",
+                "value": "0.5"
+              }
+            ],
+            "100%": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "StatusDot#variants",
+      "file": "src/StatusDot/StatusDot.tsx",
+      "variable": "variants",
+      "styles": {
+        "success": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-icon-success)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "warning": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-icon-warning)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "error": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-icon-error)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "accent": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-accent)"
+          }
+        ],
+        "neutral": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-icon-secondary)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-background-surface)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "success": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "warning": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "error": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "success": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 89
+        },
+        "warning": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 102
+        },
+        "error": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 115
+        },
+        "accent": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 128
+        },
+        "neutral": {
+          "file": "src/StatusDot/StatusDot.tsx",
+          "line": 132
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "border-radius": "50%",
+        "flex-shrink": "0",
+        "width": "8px",
+        "height": "8px"
+      }
+    },
+    "pulsing": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-duration": "2s",
+        "animation-timing-function": "ease-in-out",
+        "animation-iteration-count": "infinite"
+      }
+    },
+    "reducedMotion": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-name": "none"
+      }
+    },
+    "icon": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "line-height": "0",
+        "width": "8px",
+        "height": "8px"
+      }
+    },
+    "success": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-icon-success)",
+        "color": "var(--color-background-surface)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "warning": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-icon-warning)",
+        "color": "var(--color-background-surface)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "error": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-icon-error)",
+        "color": "var(--color-background-surface)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "accent": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-accent)",
+        "color": "var(--color-on-accent)"
+      }
+    },
+    "neutral": {
+      "file": "src/StatusDot/StatusDot.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-icon-secondary)",
+        "color": "var(--color-background-surface)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 9,
+    "expectedStyleKeys": 9,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 40,
+    "staticDeclarations": 40,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 1,
+    "tokens": 7,
+    "coveragePercent": 100
+  }
+}

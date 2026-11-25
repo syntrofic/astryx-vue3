@@ -1,0 +1,652 @@
+<script setup lang="ts">
+/**
+ * 官网首页 —— 官方 astryx.atmeta.com 首页的 1:1 结构与文案复刻。
+ *
+ * 分区（与官方 DOM 顺序一致）：
+ * 1. Hero：字标 + 标题 + 双 CTA + Beta 说明 + 轮播点 + 浮动商品/助手卡片
+ * 2. 白色主区：Start anywhere 三列特性卡（Themes / Components / Agent / Templates）
+ * 3. Astryx powers over 13,000 apps（三个价值主张）
+ * 4. Stay in the know（博客）
+ * 5. Discover the full design system（CTA 拼贴）
+ *
+ * 文案、图标语义、卡片结构与官方站点一致；按钮/标题/正文用已移植组件，
+ * 站点级布局与装饰用本站样式类（website.css）。
+ */
+import {computed, onBeforeUnmount, onMounted, ref, watchEffect} from 'vue';
+import {Pagination} from '@syntrofic/core/Pagination';
+import {Theme, useTheme} from '@syntrofic/core/theme';
+import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
+import {Button} from '@syntrofic/core/Button';
+import {Heading} from '@syntrofic/core/Text';
+import {Text} from '@syntrofic/core/Text';
+import {HOME_THEMES, HOME_THEME_INTERVAL} from '../data/homeThemes';
+import '../data/themes';
+import './homeHeroCards.css';
+import {navigate} from '../router';
+import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/brandMarks';
+
+const POSTS = [
+  {
+    title: 'Astryx is now available in v0',
+    slug: 'astryx-is-now-available-in-v0',
+    cover: '/website/blog/v0-cover.png',
+    author: 'Astryx team',
+    avatar: '/website/blog/astryx-team.png',
+    date: 'Nov 14, 2026',
+    read: '1 min read',
+    hero: true,
+  },
+  {
+    title: 'Astryx Meetup SF: Are Design Systems Still Valuable?',
+    slug: 'astryx-meetup-are-design-systems-still-valuable',
+    cover: '/website/blog/meetup-cover.jpg',
+    author: 'Catherine',
+    avatar: '/website/blog/author-catherine.png',
+    date: 'Nov 13, 2026',
+    read: '2 min read',
+    hero: false,
+  },
+  {
+    title: 'Building for people and agents at Meta San Francisco',
+    slug: 'building-for-people-and-agents',
+    cover: '/website/blog/people-agents-cover.png',
+    author: 'Liya, Catherine',
+    avatar: '/website/blog/author-liya.png',
+    date: 'Nov 3, 2026',
+    read: '1 min read',
+    hero: false,
+  },
+];
+
+// 官方 Templates 卡拼贴：7 张 214×154 卡片的绝对定位（相对卡内媒体区，已扣除 padding）
+const COLLAGE_SLOTS = [
+  {left: -66, top: 0},
+  {left: 168, top: 0},
+  {left: -178, top: 175},
+  {left: 52, top: 175},
+  {left: 283, top: 175},
+  {left: -66, top: 347},
+  {left: 168, top: 347},
+];
+
+const THEME_PRODUCTS = [
+  {name: 'Butter Croissant', image: '/website/themes/butter-watch.webp', price: '$8'},
+  {name: 'Pancakes', image: '/website/themes/butter-headphones.webp', price: '$12'},
+  {name: 'Belgian Waffle', image: '/website/themes/butter-backpack.webp', price: '$10'},
+];
+
+const go = (path: string) => navigate(path);
+const siteTheme = useTheme();
+const current = ref(0);
+const slide = computed(() => HOME_THEMES[current.value] ?? HOME_THEMES[0]!);
+const heroMode = computed(() => slide.value.dark ? 'dark' : siteTheme.mode);
+const aurora = computed(() => {
+  const prefix = slide.value.dark ? 'border' : 'background';
+  const color = (value: string) => `var(--color-${prefix}-${value})`;
+  const [left, center, right] = slide.value.accent;
+  return {'--hero-slide-left': color(left), '--hero-slide-center': color(center), '--hero-slide-right': color(right)};
+});
+const mounted = ref(false);
+const cardsShown = ref(false);
+const narrow = ref(false);
+const reduced = ref(false);
+const hidden = ref(false);
+const hovered = ref(false);
+const focused = ref(false);
+const touching = ref(false);
+let touchStart: {x: number; y: number} | undefined;
+let releaseEnvironment: (() => void) | undefined;
+let releaseHeroAssets: (() => void) | undefined;
+let cardsFrame: number | undefined;
+
+function prewarmHeroPhotos(): () => void {
+  const warm = () => {
+    const sources = new Set(HOME_THEMES.flatMap((theme, index) =>
+      index === 0 ? [] : [theme.main.image, theme.feature.image, theme.mini.image],
+    ));
+    for (const src of sources) {
+      if (!src) continue;
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = src;
+    }
+  };
+  if (typeof window.requestIdleCallback === 'function' && typeof window.cancelIdleCallback === 'function') {
+    const idle = window.requestIdleCallback(warm);
+    return () => window.cancelIdleCallback(idle);
+  }
+  const timer = window.setTimeout(warm, 200);
+  return () => window.clearTimeout(timer);
+}
+
+function goTo(index: number) {
+  current.value = (index + HOME_THEMES.length) % HOME_THEMES.length;
+}
+function updateFocus(event: FocusEvent) {
+  const next = event.relatedTarget;
+  focused.value = next instanceof Node && (event.currentTarget as HTMLElement).contains(next);
+}
+function startSwipe(event: TouchEvent) {
+  const point = event.touches.length === 1 ? event.touches[0] : undefined;
+  touchStart = point ? {x: point.clientX, y: point.clientY} : undefined;
+  touching.value = touchStart !== undefined;
+}
+function cancelSwipe() {
+  touchStart = undefined;
+  touching.value = false;
+}
+function finishSwipe(event: TouchEvent) {
+  const start = touchStart;
+  const point = event.changedTouches[0];
+  cancelSwipe();
+  if (!start || !point) return;
+  const dx = point.clientX - start.x;
+  const dy = point.clientY - start.y;
+  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) goTo(current.value + (dx < 0 ? 1 : -1));
+}
+
+onMounted(() => {
+  const widthQuery = window.matchMedia('(max-width: 1023px)');
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPreferences() {
+    narrow.value = widthQuery.matches;
+    reduced.value = motionQuery.matches;
+    hidden.value = document.hidden;
+  }
+  syncPreferences();
+  widthQuery.addEventListener('change', syncPreferences);
+  motionQuery.addEventListener('change', syncPreferences);
+  document.addEventListener('visibilitychange', syncPreferences);
+  releaseEnvironment = () => {
+    widthQuery.removeEventListener('change', syncPreferences);
+    motionQuery.removeEventListener('change', syncPreferences);
+    document.removeEventListener('visibilitychange', syncPreferences);
+  };
+  mounted.value = true;
+  releaseHeroAssets = prewarmHeroPhotos();
+  if (narrow.value || reduced.value) {
+    cardsShown.value = true;
+  } else {
+    cardsFrame = window.requestAnimationFrame(() => {
+      cardsFrame = window.requestAnimationFrame(() => {
+        cardsFrame = undefined;
+        cardsShown.value = true;
+      });
+    });
+  }
+});
+onBeforeUnmount(() => {
+  releaseEnvironment?.();
+  releaseHeroAssets?.();
+  if (cardsFrame !== undefined) window.cancelAnimationFrame(cardsFrame);
+});
+watchEffect(onCleanup => {
+  if (!mounted.value || narrow.value || reduced.value || hidden.value || hovered.value || focused.value || touching.value) return;
+  const timer = window.setInterval(() => goTo(current.value + 1), HOME_THEME_INTERVAL);
+  onCleanup(() => window.clearInterval(timer));
+});
+</script>
+
+<template>
+  <div class="s-home">
+    <!-- ============================================================= HERO -->
+    <Theme :theme="slide.theme" :mode="heroMode">
+    <section class="s-hero" aria-label="Astryx introduction" :data-hero-theme="slide.label" :style="aurora"
+      @mouseenter="hovered = true" @mouseleave="hovered = false" @focusin="focused = true" @focusout="updateFocus"
+      @touchstart.passive="startSwipe" @touchend.passive="finishSwipe" @touchcancel.passive="cancelSwipe">
+      <div class="s-hero__backdrop" aria-hidden="true" />
+
+      <div class="s-hero__content site-container">
+        <a
+          class="s-hero__wordmark"
+          href="#/"
+          aria-label="Astryx"
+          @click.prevent="go('/')"
+          v-html="BRAND_WORDMARK" />
+
+        <h1 class="s-hero__title">
+          An open source design system that's<br />
+          <strong>fully customizable and agent ready</strong>
+        </h1>
+
+        <div class="s-hero__actions">
+          <Button
+            label="Get started"
+            variant="primary"
+            size="lg"
+            :xstyle="{
+              height: '36px',
+              width: '204px',
+              borderRadius: '9999px',
+              paddingInline: '28px',
+            }"
+            @click="go('/docs/getting-started')" />
+          <Button
+            label="Browse components"
+            variant="secondary"
+            size="lg"
+            :xstyle="{
+              height: '36px',
+              width: '204px',
+              borderRadius: '9999px',
+              paddingInline: '28px',
+            }"
+            @click="go('/components')" />
+        </div>
+
+        <p class="s-hero__meta">
+          Currently in Beta · Built on
+          <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React 19+</a>
+          and
+          <a href="https://stylexjs.com" target="_blank" rel="noopener noreferrer">StyleX</a>
+        </p>
+
+      </div>
+
+      <div class="s-hero__compact-preview" :aria-label="`${slide.label} product preview`">
+        <div>
+          <img v-if="slide.main.image" :src="slide.main.image" alt="" />
+          <span>{{ slide.main.name }}</span>
+        </div>
+        <div>
+          <img v-if="slide.feature.image" :src="slide.feature.image" alt="" />
+          <span>{{ slide.feature.name }}</span>
+        </div>
+        <div>
+          <img v-if="slide.mini.image" :src="slide.mini.image" alt="" />
+          <span>{{ slide.mini.name }}</span>
+        </div>
+      </div>
+
+      <div class="s-hero__dots">
+        <Pagination variant="dots" label="Preview Astryx themes"
+          :page="current + 1" :total-pages="HOME_THEMES.length" :on-change="page => goTo(page - 1)" />
+        <VisuallyHidden aria-live="polite">{{ slide.label }} theme</VisuallyHidden>
+      </div>
+
+      <!-- The decorative desktop cards stay mounted across theme swaps. -->
+      <div class="s-hero__floating-cards" aria-hidden="true" inert
+        :data-entering="!cardsShown ? 'waiting' : undefined">
+        <span class="s-hero-badge">Limited time</span>
+
+        <div class="s-hero-card s-hero-card--product-left">
+          <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
+          <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
+          <img
+            v-if="slide.main.image" class="s-hero-card__image"
+            :src="slide.main.image"
+            :alt="slide.main.name"
+            loading="eager" />
+          <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
+        </div>
+
+        <div class="s-hero-chat">
+          <div class="s-hero-chat__row">
+            <span>How can I help?</span>
+            <span class="s-hero-chat__typing" aria-hidden="true"><i /><i /><i /></span>
+          </div>
+          <div class="s-hero-chat__progress" aria-hidden="true"><span /></div>
+        </div>
+
+        <div class="s-hero-shipping">
+          <span class="s-hero-shipping__dot" aria-hidden="true">i</span>
+          <span>Free shipping</span>
+        </div>
+
+        <div class="s-hero-card s-hero-card--right">
+          <img
+            v-if="slide.feature.image" class="s-hero-card__image"
+            :src="slide.feature.image"
+            :alt="slide.feature.name"
+            loading="eager" />
+          <div v-else class="s-hero-card__image s-hero-card__name-art">{{ slide.feature.name }}</div>
+          <div class="s-hero-points">
+            <div class="s-hero-points__head">
+              <span>Points</span>
+              <span>{{ slide.points }}/{{ slide.total }}</span>
+            </div>
+            <div class="s-hero-points__bar" aria-hidden="true"><span :style="{width: slide.points / slide.total * 100 + '%'}" /></div>
+            <div class="s-hero-points__person">
+              <img src="/website/hero/avatar-ami-pena.webp" alt="" loading="lazy" />
+              <span>{{ slide.member }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-hero-mini-card">
+          <div class="s-hero-mini-card__top">
+            <img v-if="slide.mini.image" :src="slide.mini.image" alt="" loading="eager" />
+            <div>
+              <h3>{{ slide.mini.name }}</h3>
+              <p>{{ slide.mini.description }}</p>
+            </div>
+          </div>
+          <button class="s-hero-mini-card__cta" type="button">Add to cart</button>
+        </div>
+      </div>
+    </section>
+    </Theme>
+
+    <!-- ==================================================== WHITE SURFACE -->
+    <div class="s-surface">
+      <div class="site-container">
+        <!-- Start anywhere / feature cards -->
+        <section class="s-section" aria-labelledby="start-anywhere">
+          <div class="s-feature-grid">
+            <div class="s-feature-col">
+              <div class="s-feature-intro">
+                <h2 id="start-anywhere" class="s-display">
+                  Start anywhere.<br />
+                  Change anything.<br />
+                  Ship faster.
+                </h2>
+                <p class="s-lede">
+                  A design system that adapts to your workflow, not the other way
+                  around. Built for speed, clarity, and creative freedom.
+                </p>
+              </div>
+
+              <div class="s-feature-card s-feature-card--themes">
+                <h3 class="s-feature-card__title">Themes that fit your brand</h3>
+                <p class="s-feature-card__desc">
+                  Fully customizable themes ready for use. Make it yours without
+                  starting from scratch.
+                </p>
+                <a class="s-text-link s-feature-card__link" href="#/themes" @click.prevent="go('/themes')">
+                  Explore <span aria-hidden="true">→</span>
+                </a>
+                <div class="s-feature-card__media">
+                  <div class="s-theme-mini">
+                    <div class="s-theme-mini__top">
+                      <span>Studio</span>
+                      <span class="s-theme-mini__nav">
+                        <span>Shop</span><span>New In</span><span>Stories</span>
+                      </span>
+                    </div>
+                    <div class="s-theme-mini__title">Little joys,<br />everywhere you go</div>
+                    <div class="s-theme-mini__sub">
+                      We believe the smallest details are the ones that matter most.
+                    </div>
+                    <div class="s-theme-mini__products">
+                      <div
+                        v-for="product in THEME_PRODUCTS"
+                        :key="product.name"
+                        class="s-theme-mini__product">
+                        <img :src="product.image" :alt="product.name" loading="lazy" />
+                        <div>{{ product.name }}</div>
+                        <div>{{ product.price }}</div>
+                      </div>
+                    </div>
+                    <div class="s-theme-mini__dots" aria-hidden="true"><i /><i /><i /></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s-feature-col">
+              <div class="s-feature-card">
+                <h3 class="s-feature-card__title">Over 190 components</h3>
+                <p class="s-feature-card__desc">
+                  Accessible and themeable React components with built-in spacing,
+                  dark mode, and flexible styling.
+                </p>
+                <a class="s-text-link s-feature-card__link" href="#/components" @click.prevent="go('/components')">
+                  Explore <span aria-hidden="true">→</span>
+                </a>
+                <div class="s-feature-card__media">
+                  <div class="s-demo-badges">
+                    <span class="s-demo-badge s-demo-badge--orange">Badge</span>
+                    <span class="s-demo-badge">Badge</span>
+                  </div>
+                  <div class="s-demo-row">
+                    <span class="s-demo-row__label">Sample option</span>
+                    <span class="s-demo-checks">
+                      <span class="s-demo-check s-demo-check--on" aria-hidden="true" />
+                      <span class="s-demo-switch" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div class="s-demo-row">
+                    <span class="s-demo-row__label">Sample checkbox</span>
+                    <span class="s-demo-row__label">Sample switch</span>
+                  </div>
+                  <div class="s-demo-buttons">
+                    <button class="s-demo-button s-demo-button--secondary" type="button">
+                      Secondary
+                    </button>
+                    <button class="s-demo-button s-demo-button--primary" type="button">
+                      Primary
+                    </button>
+                  </div>
+                  <div class="s-demo-search">
+                    <span aria-hidden="true">⌕</span>
+                    <span>Search components</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s-feature-card s-feature-card--agent">
+                <h3 class="s-feature-card__title">A design system that your agent can use</h3>
+                <p class="s-feature-card__desc">
+                  Scaffold projects, browse templates, generate themes, and get
+                  agent-ready docs from the command line or MCP.
+                </p>
+                <a
+                  class="s-text-link s-feature-card__link"
+                  href="#/docs/getting-started"
+                  @click.prevent="go('/docs/getting-started')">
+                  Explore <span aria-hidden="true">→</span>
+                </a>
+                <div class="s-feature-card__media">
+                  <div class="s-agent-chat">
+                    <span class="s-demo-row__label">How can i help you today?</span>
+                    <span class="s-agent-chat__bubble">Can you create me a table page</span>
+                    <div class="s-agent-chat__input">
+                      <span>Ask Astryx…</span>
+                      <span class="s-agent-chat__send" aria-hidden="true">↑</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s-feature-col s-feature-col--3">
+              <div class="s-feature-card s-feature-card--templates">
+                <h3 class="s-feature-card__title">Ready to ship templates</h3>
+                <p class="s-feature-card__desc">
+                  Production-ready templates for common pages, just plug in your
+                  content.
+                </p>
+                <a class="s-text-link s-feature-card__link" href="#/templates" @click.prevent="go('/templates')">
+                  Explore <span aria-hidden="true">→</span>
+                </a>
+                <div class="s-feature-card__media">
+                  <div class="s-template-collage" aria-hidden="true">
+                    <div
+                      v-for="(slot, index) in COLLAGE_SLOTS"
+                      :key="index"
+                      class="s-template-collage__card"
+                      :style="{
+                        '--collage-left': `${slot.left}px`,
+                        '--collage-top': `${slot.top}px`,
+                      }">
+                      <div class="s-template-collage__bar s-template-collage__bar--wide" />
+                      <div class="s-template-collage__bar" style="width: 40%" />
+                      <div class="s-template-collage__blocks">
+                        <i /><i /><i /><i /><i /><i />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Astryx powers -->
+        <section class="s-section" aria-labelledby="powers">
+          <div class="s-powers">
+            <div>
+              <h2 id="powers" class="s-display">
+                Astryx powers over<br />
+                13,000 apps
+              </h2>
+              <p class="s-lede">
+                Astryx has grown inside Meta over the last eight years, shaped by
+                the engineers, designers, and product teams who depend on it every
+                day.
+              </p>
+            </div>
+
+            <div class="s-power">
+              <span class="s-power__icon" aria-hidden="true" v-html="DECOR_DESIGN" />
+              <h3 class="s-power__title">Design for speed</h3>
+              <p class="s-power__desc">
+                Foundations you can trust, speed you can feel. The system is built
+                so teams stop reinventing the basics and start shipping the ideas
+                that matter.
+              </p>
+              <a
+                class="s-text-link s-power__link"
+                href="#/docs/getting-started"
+                @click.prevent="go('/docs/getting-started')">
+                Get started in minutes <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="s-power">
+              <span class="s-power__icon" aria-hidden="true" v-html="DECOR_BUILT" />
+              <h3 class="s-power__title">Built by the people who use it</h3>
+              <p class="s-power__desc">
+                The system gets sharper when we put it to work in the real world.
+                Using it in context strengthens the whole system for everyone.
+              </p>
+              <a
+                class="s-text-link s-power__link"
+                href="https://github.com/meta/astryx"
+                target="_blank"
+                rel="noopener noreferrer">
+                Learn how to contribute <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="s-power">
+              <span class="s-power__icon" aria-hidden="true" v-html="DECOR_NEXT" />
+              <h3 class="s-power__title">Ready for what's next</h3>
+              <p class="s-power__desc">
+                The quality bar is accelerating. Astryx pairs opinionated
+                foundations with flexible patterns so your system keeps pace, no
+                matter how the craft evolves.
+              </p>
+              <a
+                class="s-text-link s-power__link"
+                href="https://astryx.atmeta.com/changelog"
+                target="_blank"
+                rel="noopener noreferrer">
+                See what's new <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stay in the know -->
+        <section class="s-section" aria-labelledby="stay-in-the-know">
+          <div class="s-section__heading-row">
+            <h2 id="stay-in-the-know" class="s-display">Stay in the know</h2>
+            <a
+              class="s-text-link"
+              href="#/blog">
+              View all posts <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="s-blog">
+            <article
+              class="s-post-card s-post-card--hero"
+              v-for="post in POSTS.filter(item => item.hero)"
+              :key="post.title">
+              <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
+                <img :src="post.cover" :alt="post.title" loading="lazy" />
+              </a>
+              <h3 class="s-post-card__title">{{ post.title }}</h3>
+              <div class="s-post-card__meta">
+                <span class="s-post-card__author">
+                  <img :src="post.avatar" alt="" loading="lazy" />
+                  {{ post.author }}
+                </span>
+                <span>·</span>
+                <span>{{ post.date }}</span>
+                <span>·</span>
+                <span>{{ post.read }}</span>
+              </div>
+            </article>
+
+            <div class="s-blog__side">
+              <article
+                class="s-post-card"
+                v-for="post in POSTS.filter(item => !item.hero)"
+                :key="post.title">
+                <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
+                  <img :src="post.cover" :alt="post.title" loading="lazy" />
+                </a>
+                <h3 class="s-post-card__title">{{ post.title }}</h3>
+                <div class="s-post-card__meta">
+                  <span class="s-post-card__author">
+                    <img :src="post.avatar" alt="" loading="lazy" />
+                    {{ post.author }}
+                  </span>
+                  <span>·</span>
+                  <span>{{ post.date }}</span>
+                  <span>·</span>
+                  <span>{{ post.read }}</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Discover CTA -->
+        <section class="s-section">
+          <div class="s-discover">
+            <div class="s-discover__collage" aria-hidden="true">
+              <img src="/website/discover/card-1.webp" alt="" loading="lazy" />
+              <img src="/website/discover/card-2.webp" alt="" loading="lazy" />
+              <img src="/website/discover/card-3.webp" alt="" loading="lazy" />
+              <img src="/website/discover/card-4.webp" alt="" loading="lazy" />
+            </div>
+            <div class="s-discover__content">
+              <h2 class="s-discover__title">Discover the full<br />design system</h2>
+              <p class="s-discover__desc">
+                Browse 190+ components, explore production-ready templates, and
+                tune themes to match your brand; pick a starting point and go.
+              </p>
+              <div class="s-discover__actions">
+                <Button
+                  label="Get started"
+                  variant="primary"
+                  size="lg"
+                  :xstyle="{
+                    height: '36px',
+                    width: '174px',
+                    borderRadius: '9999px',
+                    paddingInline: '16px',
+                  }"
+                  @click="go('/docs/getting-started')" />
+                <Button
+                  label="Browse components"
+                  variant="secondary"
+                  size="lg"
+                  :xstyle="{
+                    height: '36px',
+                    width: '174px',
+                    borderRadius: '9999px',
+                    paddingInline: '16px',
+                  }"
+                  @click="go('/components')" />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</template>

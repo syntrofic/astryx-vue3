@@ -1,0 +1,57 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/utils/interactionOverlay.stylex.ts
+ *   （interactionOverlayStyles.pressedAlpha + pressVars + pressRelease keyframes）
+ *
+ * @file pressOverlay.css
+ * @output 触摸按压的强度变量（--astryx-press-alpha）、按压绘制（--_press-paint /
+ *   --_press-paint-image）与释放动画
+ * @position 官方 SelectableCard.tsx 通过 `interactionOverlayStyles.pressedAlpha`
+ *   从共享 utils 模块取得这些声明，不在组件自身 stylex.create 里。
+ *   `animation-name` 不在 docs/specs/css/utils.json 的声明集（提取器无法解析
+ *   keyframes 引用），若写进 .vue 会被 parity:css 判为「多余属性」❌，因此与
+ *   container.css 同样放独立 CSS 文件，由 index.ts 引入。
+ *   共享 `composables/pressFeedback` + `utils/interactionOverlay` 就位后应迁移过去。
+ *
+ * 强度变量由 tokens.css 的 `@property --astryx-press-alpha` 注册（初始 0、可插值、
+ * 继承）；控制器在按住时写 `data-astryx-press="on"`、释放时写 `"fading"`。
+ */
+
+@layer astryx-base {
+  /* pressPaint：按压令牌在强度上的颜色，作为 background-image 继承/重绘。 */
+  .astryx-selectable-card {
+    --_press-paint: color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent);
+    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
+  }
+
+  /* pressStrength：按住与释放期间强度为 1（释放由 keyframes 动画 1 → 0）。 */
+  .astryx-selectable-card[data-astryx-press='on'],
+  .astryx-selectable-card[data-astryx-press='fading'] {
+    --astryx-press-alpha: 1;
+  }
+
+  /* 释放动画：播放主题的 exit 时长与曲线，只在 fading 阶段。 */
+  .astryx-selectable-card[data-astryx-press='fading'] {
+    animation-name: astryx-selectable-card-press-release;
+    animation-duration: var(--duration-exit);
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-selectable-card[data-astryx-press='fading'] {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
+  @keyframes astryx-selectable-card-press-release {
+    from {
+      --astryx-press-alpha: 1;
+    }
+
+    to {
+      --astryx-press-alpha: 0;
+    }
+  }
+}

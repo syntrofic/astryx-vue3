@@ -1,0 +1,146 @@
+{
+  "name": "Popover",
+  "displayName": "Popover",
+  "group": "Popover",
+  "category": "Overlay",
+  "tier": 2,
+  "keywords": [
+    "popover",
+    "popup",
+    "dropdown",
+    "tooltip",
+    "overlay",
+    "flyout",
+    "callout",
+    "popper",
+    "anchor",
+    "floating",
+    "bubble"
+  ],
+  "description": "A click-triggered overlay anchored to a button or trigger element. Use it for secondary actions, inline confirmations, or supplementary information that does not warrant a full dialog. For hover previews use HoverCard, for brief helper text use Tooltip. Under a finger (a coarse primary pointer), it is presented like a native popover: it grows out of its trigger and shrinks back into it on the theme’s motion tokens; with reduced motion it cross-fades, opacity only, in 200 ms or less.",
+  "usage": {
+    "description": "A click-triggered overlay anchored to a button or trigger element. Use it for secondary actions, inline confirmations, or supplementary information that does not warrant a full dialog. For hover previews use HoverCard, for brief helper text use Tooltip. Under a finger (a coarse primary pointer), it is presented like a native popover: it grows out of its trigger and shrinks back into it on the theme’s motion tokens; with reduced motion it cross-fades, opacity only, in 200 ms or less.",
+    "bestPractices": [
+      {
+        "guidance": false,
+        "description": "Don't add your own focus return or try to turn it off. When the anchored popover closes with focus inside it, focus goes back to the opener, or to the nearest control that stands in for it, never to the page; as a BottomSheet it uses the sheet's own return. To send focus somewhere specific, focus that element in onOpenChange."
+      },
+      {
+        "guidance": true,
+        "description": "Keep popover content focused on a single task or piece of information."
+      },
+      {
+        "guidance": true,
+        "description": "Provide a clear way to close: either by clicking outside or with an explicit close button."
+      },
+      {
+        "guidance": true,
+        "description": "Theme the painted surface through the canonical popover target."
+      },
+      {
+        "guidance": false,
+        "description": "Nest popovers inside other popovers; it creates confusing focus and navigation."
+      },
+      {
+        "guidance": false,
+        "description": "Assume input complexity alone determines the presentation; evaluate the task's focus, space, and interaction requirements."
+      },
+      {
+        "guidance": false,
+        "description": "Assume scrolling alone means Popover is the wrong component; a bounded Popover may scroll while a focused anchored interaction remains appropriate."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Trigger element",
+        "required": true,
+        "description": "Caller-supplied or externally referenced control that anchors and toggles the popover."
+      },
+      {
+        "name": "Popover surface",
+        "required": true,
+        "description": "Painted surface owned and themed by Popover through the canonical popover target."
+      },
+      {
+        "name": "Touch sheet",
+        "required": false,
+        "description": "BottomSheet surface that holds the same content in place of the popover surface for presentation=\"bottom-sheet\", or \"adaptive\" on a compact touch screen; themed through the bottom-sheet target."
+      },
+      {
+        "name": "Popover content",
+        "required": true,
+        "description": "Caller-supplied content rendered inside the surface."
+      },
+      {
+        "name": "Fallback close control",
+        "required": false,
+        "description": "Keyboard-reachable close affordance appended by usePopover when enabled."
+      }
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "label": "Flush surface for a list of rows",
+      "code": "<Popover\n  label=\"Recent files\"\n  padding={0}\n  content={\n    <List>\n      <ListItem label=\"Quarterly report.pdf\" />\n      <ListItem label=\"Roadmap.key\" />\n    </List>\n  }>\n  <Button label=\"Recent\" variant=\"secondary\" />\n</Popover>"
+    },
+    {
+      "label": "Roomier surface for a form",
+      "code": "<Popover\n  label=\"Save search\"\n  padding={4}\n  content={<SaveSearchForm />}>\n  <Button label=\"Save search\" variant=\"secondary\" />\n</Popover>"
+    }
+  ],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-popover"
+      }
+    ],
+    "vars": [
+      {
+        "name": "--_popover-radius",
+        "description": "Border radius of the popover surface",
+        "default": "var(--radius-container)",
+        "private": true
+      }
+    ],
+    "derived": [
+      {
+        "property": "borderRadius",
+        "vars": [
+          "--_popover-radius"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Popover",
+    "docDir": "Popover",
+    "files": [
+      "Popover.doc.mjs",
+      "Popover.tsx",
+      "PopoverTouch.ts",
+      "index.ts",
+      "lazyPopoverBottomSheet.ts",
+      "popoverAnchor.ts",
+      "popoverSurfaceFrame.ts",
+      "popoverSurfaceMotion.ts",
+      "usePopover.doc.mjs",
+      "usePopover.tsx",
+      "usePopoverSurfaceMotion.ts"
+    ],
+    "loc": 2908,
+    "exports": [
+      "usePopover",
+      "UsePopoverOptions",
+      "UsePopoverReturn",
+      "Popover",
+      "PopoverPresentation",
+      "PopoverProps",
+      "PopoverTriggerRenderProps"
+    ]
+  },
+  "publicNames": [
+    "Popover"
+  ]
+}

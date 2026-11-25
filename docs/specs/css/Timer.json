@@ -1,0 +1,111 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Timer",
+  "sources": [
+    "src/Timer/Timer.tsx",
+    "src/Timer/index.ts"
+  ],
+  "source": "src/Timer/Timer.tsx",
+  "importedStyleModules": [],
+  "componentDependencies": [
+    {
+      "component": "Text",
+      "module": "src/Text/index.ts",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Timer#styles",
+      "file": "src/Timer/Timer.tsx",
+      "variable": "styles",
+      "styles": {
+        "time": [
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "display",
+            "value": "inline"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-style",
+            "value": "normal"
+          },
+          {
+            "prop": "font-variant-numeric",
+            "value": "tabular-nums"
+          },
+          {
+            "prop": "font-weight",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "time": {
+          "file": "src/Timer/Timer.tsx",
+          "line": 38
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "time": {
+      "file": "src/Timer/Timer.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "inherit",
+        "display": "inline",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "font-style": "normal",
+        "font-variant-numeric": "tabular-nums",
+        "font-weight": "inherit",
+        "line-height": "inherit"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 1,
+    "expectedStyleKeys": 1,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 8,
+    "staticDeclarations": 8,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

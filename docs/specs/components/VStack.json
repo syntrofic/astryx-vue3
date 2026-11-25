@@ -1,0 +1,32 @@
+{
+  "name": "VStack",
+  "displayName": "VStack",
+  "group": "Layout",
+  "category": null,
+  "tier": 1,
+  "keywords": [],
+  "description": "",
+  "props": [],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "VStack",
+    "docDir": null,
+    "files": [
+      "VStack.tsx",
+      "index.ts"
+    ],
+    "loc": 98,
+    "exports": [
+      "VStack",
+      "VStackProps"
+    ]
+  },
+  "publicNames": [
+    "VStack"
+  ],
+  "needsReview": [
+    "needs-review：缺 doc.mjs（props/示例需从源码推断）"
+  ]
+}

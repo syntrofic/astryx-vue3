@@ -1,0 +1,206 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+/**
+ * @file TimeInput.test.ts
+ * @output SSR 冒烟 + 12h/24h 显示 + 方向键步进 + 提交/拒绝 + clear
+ * @position 契约 §7。
+ */
+
+import {describe, expect, it} from 'vitest';
+import {createSSRApp, h} from 'vue';
+import {renderToString} from '@vue/server-renderer';
+import {mount, flushPromises} from '@vue/test-utils';
+
+import TimeInput from './TimeInput.vue';
+import type {ISOTimeString} from './TimeInput.timeParser';
+
+async function renderSsr(props: Record<string, unknown>): Promise<string> {
+  const app = createSSRApp({render: () => h(TimeInput, props as never)});
+  return renderToString(app);
+}
+
+describe('TimeInput — SSR', () => {
+  it('渲染 Field 外壳 + .astryx-time-input + 时钟图标 + text input', async () => {
+    const html = await renderSsr({label: 'Start', value: '14:30'});
+    expect(html).toContain('class="astryx-field');
+    expect(html).toContain('class="astryx-time-input');
+    expect(html).toContain('data-size="md"');
+    expect(html).toMatch(/<input[^>]*type="text"/);
+    // en 默认 12h
+    expect(html).toMatch(/value="2:30 PM"/);
+    expect(html).toContain('aria-hidden="true"');
+  });
+
+  it('hourFormat="24h" → 24 小时显示', async () => {
+    const html = await renderSsr({label: 'Start', value: '14:30', hourFormat: '24h'});
+    expect(html).toMatch(/value="14:30"/);
+  });
+
+  it('hasSeconds 时显示秒', async () => {
+    const html = await renderSsr({label: 'Start', value: '14:30:15', hasSeconds: true});
+    expect(html).toMatch(/2:30:15 PM/);
+  });
+
+  it('无值时 placeholder 默认 "Select a time"', async () => {
+    const html = await renderSsr({label: 'Start', value: undefined});
+    expect(html).toContain('placeholder="Select a time"');
+  });
+
+  it('自定义 placeholder / min / max 透传', async () => {
+    const html = await renderSsr({
+      label: 'Start',
+      value: undefined,
+      placeholder: 'Pick',
+      min: '09:00',
+      max: '17:00',
+    });
+    expect(html).toContain('placeholder="Pick"');
+  });
+
+  it('disabled / required / readonly 语义', async () => {
+    const disabled = await renderSsr({label: 'S', value: '09:00', isDisabled: true});
+    expect(disabled).toContain('aria-disabled="true"');
+    expect(disabled).toContain('data-disabled="disabled"');
+    expect(disabled).toMatch(/readonly/);
+    const required = await renderSsr({label: 'S', value: '09:00', isRequired: true});
+    expect(required).toContain('aria-required="true"');
+  });
+
+  it('status / loading / clear', async () => {
+    const status = await renderSsr({label: 'S', value: '09:00', status: {type: 'error', message: 'm'}});
+    expect(status).toContain('data-status="error"');
+    expect(status).toContain('aria-invalid="true"');
+    const loading = await renderSsr({label: 'S', value: '09:00', isLoading: true});
+    expect(loading).toContain('aria-busy="true"');
+    const clear = await renderSsr({label: 'S', value: '09:00', hasClear: true});
+    expect(clear).toContain('astryx-input-clear-button');
+    expect(clear).toContain('aria-label="Clear S"');
+  });
+
+  it('未知 presentation 仍渲染 typed text surface（TEMP-PENDING 轮盘）', async () => {
+    const html = await renderSsr({
+      label: 'S',
+      value: '09:00',
+      presentation: 'bottom-sheet',
+    });
+    expect(html).toMatch(/<input[^>]*type="text"/);
+  });
+});
+
+describe('TimeInput — 交互', () => {
+  it('ArrowUp/ArrowDown 按 increment 分钟步进', async () => {
+    const wrapper = mount(TimeInput, {
+      props: {label: 'S', value: '14:30' as ISOTimeString, increment: 15, hourFormat: '24h'},
+    });
+    await wrapper.find('input').trigger('keydown', {key: 'ArrowUp'});
+    expect(wrapper.emitted('update:value')?.[0]).toEqual(['14:45']);
+    await wrapper.find('input').trigger('keydown', {key: 'ArrowDown'});
+    expect(wrapper.emitted('update:value')?.[1]).toEqual(['14:15']);
+    wrapper.unmount();
+  });
+
+  it('步进受 min/max 约束', async () => {
+    const wrapper = mount(TimeInput, {
+      props: {
+        label: 'S',
+        value: '17:00' as ISOTimeString,
+        min: '09:00' as ISOTimeString,
+        max: '17:00' as ISOTimeString,
+        hourFormat: '24h',
+      },
+    });
+    await wrapper.find('input').trigger('keydown', {key: 'ArrowUp'});
+    expect(wrapper.emitted('update:value')).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it('输入草稿在 Enter 时提交（iso 字符串）', async () => {
+    const wrapper = mount(TimeInput, {props: {label: 'S', hourFormat: '24h'}});
+    const input = wrapper.find('input');
+    await input.setValue('09:45');
+    expect(wrapper.emitted('update:value')?.[0]).toEqual(['09:45']);
+    wrapper.unmount();
+  });
+
+  it('不可读文本在 blur 后保留并显示拒绝', async () => {
+    const wrapper = mount(TimeInput, {props: {label: 'S', hourFormat: '24h'}});
+    const input = wrapper.find('input');
+    await input.setValue('99:99');
+    await input.trigger('blur');
+    expect(input.attributes('aria-invalid')).toBe('true');
+    expect(wrapper.text()).toContain('Invalid time');
+    wrapper.unmount();
+  });
+
+  it('clear 按钮 → update:value undefined', async () => {
+    const wrapper = mount(TimeInput, {
+      props: {label: 'S', value: '09:00' as ISOTimeString, hasClear: true, hourFormat: '24h'},
+    });
+    const button = wrapper.find('button');
+    await button.trigger('click');
+    expect(wrapper.emitted('update:value')?.[0]).toEqual([undefined]);
+    wrapper.unmount();
+  });
+
+  it('hr 24h 的 12h 显示/清除按钮存在', async () => {
+    const html = await renderSsr({label: 'S', value: '09:00', hasClear: true});
+    expect(html).toContain('astryx-input-clear-button');
+    expect(html).toContain('aria-label="Clear S"');
+  });
+
+  it('受控：以 prop 为准，仍发 update:value', async () => {
+    const wrapper = mount(TimeInput, {
+      props: {label: 'S', value: '09:00' as ISOTimeString, hourFormat: '24h'},
+    });
+    const input = wrapper.find('input');
+    await input.setValue('10:00');
+    expect(wrapper.emitted('update:value')?.[0]).toEqual(['10:00']);
+    expect((input.element as HTMLInputElement).value).toBe('09:00');
+    wrapper.unmount();
+  });
+});
+
+describe('TimeInput — 状态浮层', () => {
+  it('statusVariant="tooltip"：可聚焦状态按钮 + 可见 tooltip', async () => {
+    const wrapper = mount(TimeInput, {
+      attachTo: document.body,
+      props: {
+        label: 'Field',
+        value: undefined,
+        status: {type: 'error', message: 'Bad input'},
+        statusVariant: 'tooltip',
+      },
+    });
+    await flushPromises();
+    const button = wrapper.find('button[aria-label="Error details"]');
+    expect(button.exists()).toBe(true);
+    expect(button.attributes('aria-label')).toBe('Error details');
+    (button.element as HTMLElement).focus();
+    await flushPromises();
+    const tooltip = document.querySelector('[role="tooltip"]');
+    expect(tooltip).toBeTruthy();
+    expect(tooltip!.textContent).toContain('Bad input');
+    wrapper.unmount();
+  });
+
+  it('disabled + disabledMessage：悬停打开可见 tooltip', async () => {
+    const wrapper = mount(TimeInput, {
+      attachTo: document.body,
+      props: {
+        label: 'Field',
+        value: undefined,
+        isDisabled: true,
+        disabledMessage: 'Locked by admin',
+      },
+    });
+    await flushPromises();
+    const box = wrapper.find('.astryx-time-input');
+    (box.element as HTMLElement).dispatchEvent(
+      new MouseEvent('mouseenter', {bubbles: true}),
+    );
+  await new Promise(resolve => setTimeout(resolve, 260));
+    const tooltip = document.querySelector('[role="tooltip"]');
+    expect(tooltip).toBeTruthy();
+    expect(tooltip!.textContent).toContain('Locked by admin');
+    wrapper.unmount();
+  });
+});

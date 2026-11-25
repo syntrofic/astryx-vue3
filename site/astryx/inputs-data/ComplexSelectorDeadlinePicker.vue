@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { SComplexSelector } from '../../../src'; const value=ref('Today'); const options=['Today','Tomorrow','This week']</script><template><SComplexSelector v-model="value" label="Deadline" trigger-label="Choose deadline"><template #default="{commit,close}"><button v-for="option in options" :key="option" @click="commit(option);close()">{{option}}</button></template></SComplexSelector></template>

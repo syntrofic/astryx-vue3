@@ -1,0 +1,21 @@
+@layer astryx-base {
+  @media (pointer: coarse) {
+    .astryx-touch-hit-area-above::after,
+    .astryx-touch-hit-area-below::before {
+      content: "";
+      position: absolute;
+      inset:
+        calc(-1 * (var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)))
+        calc(-1 * (var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)))
+        calc(-1 * (var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)))
+        calc(-1 * (var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)));
+      clip-path: polygon(evenodd,
+        0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px),
+        calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px),
+        calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)),
+        var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)),
+        var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
+    }
+  }
+}

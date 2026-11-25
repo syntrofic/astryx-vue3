@@ -1,0 +1,2512 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Field",
+  "sources": [
+    "src/Field/Field.tsx",
+    "src/Field/FieldLabel.tsx",
+    "src/Field/InputClearButton.tsx",
+    "src/Field/PanelSearchInput.tsx",
+    "src/Field/fieldInputFamily.render-testing.tsx",
+    "src/Field/fieldInputFamily.testing.ts",
+    "src/Field/fieldParts.ts",
+    "src/Field/fieldStatusPlacement.ts",
+    "src/Field/index.ts",
+    "src/Field/inputDisabledFocus.ts",
+    "src/Field/inputStyles.stylex.ts",
+    "src/Field/textEntryTraits.ts",
+    "src/Field/types.ts",
+    "src/Field/useEntryErrorBehavior.ts",
+    "src/Field/useEntryErrorReport.ts",
+    "src/Field/useValueReplacesEntry.ts"
+  ],
+  "source": "src/Field/Field.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "radiusVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "FieldStatus",
+      "module": "src/FieldStatus/FieldStatus.tsx",
+      "names": [
+        "FieldStatus",
+        "useFieldStatusAnnouncement"
+      ],
+      "spec": "FieldStatus.json"
+    },
+    {
+      "component": "FormLayout",
+      "module": "src/FormLayout/index.ts",
+      "names": [
+        "FormLayout"
+      ],
+      "spec": "FormLayout.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "InfoTip",
+      "module": "src/InfoTip/InfoTip.tsx",
+      "names": [
+        "InfoTip"
+      ],
+      "spec": "InfoTip.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/index.ts",
+      "names": [
+        "InputGroup",
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_field-radius",
+    "--border-width",
+    "--color-accent",
+    "--color-accent-muted",
+    "--color-background-surface",
+    "--color-border-emphasized",
+    "--color-border-error",
+    "--color-border-success",
+    "--color-border-warning",
+    "--color-text-disabled",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--font-family-body",
+    "--font-weight-normal",
+    "--font-weight-semibold",
+    "--radius-element",
+    "--shadow-inset-error",
+    "--shadow-inset-success",
+    "--shadow-inset-warning",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Field#styles",
+      "file": "src/Field/Field.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "containerGap": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "horizontalLabels": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "horizontalLabelAlign": [
+          {
+            "prop": "padding-top",
+            "value": "calc(var(--border-width) + var(--spacing-1))"
+          }
+        ],
+        "inputStatusWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "--_field-status-overlap",
+            "value": "calc(var(--size-element-md) / 2)"
+          }
+        ],
+        "attachedStatusLayer": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "-1"
+          }
+        ]
+      },
+      "selectors": {
+        "inputStatusWrapper": [
+          {
+            "path": [
+              ":has(> [data-size=\"sm\"])"
+            ],
+            "suffix": ":has(> [data-size=\"sm\"])",
+            "decls": [
+              {
+                "prop": "--_field-status-overlap",
+                "value": "calc(var(--size-element-sm) / 2)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":has(> [data-size=\"lg\"])"
+            ],
+            "suffix": ":has(> [data-size=\"lg\"])",
+            "decls": [
+              {
+                "prop": "--_field-status-overlap",
+                "value": "calc(var(--size-element-lg) / 2)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/Field/Field.tsx",
+          "line": 37
+        },
+        "containerGap": {
+          "file": "src/Field/Field.tsx",
+          "line": 52
+        },
+        "horizontalLabels": {
+          "file": "src/Field/Field.tsx",
+          "line": 55
+        },
+        "horizontalLabelAlign": {
+          "file": "src/Field/Field.tsx",
+          "line": 58
+        },
+        "inputStatusWrapper": {
+          "file": "src/Field/Field.tsx",
+          "line": 64
+        },
+        "attachedStatusLayer": {
+          "file": "src/Field/Field.tsx",
+          "line": 77
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Field#dynamicStyles",
+      "file": "src/Field/Field.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "width": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "width": {
+          "file": "src/Field/Field.tsx",
+          "line": 88
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "FieldLabel#styles",
+      "file": "src/Field/FieldLabel.tsx",
+      "variable": "styles",
+      "styles": {
+        "labelGroup": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "labelGroupHidden": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "label": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "labelDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "labelRow": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "top"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "labelRowHidden": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "infoTipHidden": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "align-self",
+            "value": "flex-start"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "srOnly": [
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          }
+        ],
+        "optionalRequired": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "description": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "descriptionClickable": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ]
+      },
+      "selectors": {
+        "label": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "infoTipHidden": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "position",
+                "value": "relative"
+              },
+              {
+                "prop": "clip",
+                "value": "auto"
+              },
+              {
+                "prop": "overflow",
+                "value": "visible"
+              }
+            ]
+          }
+        ],
+        "descriptionClickable": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "labelGroup": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 51
+        },
+        "labelGroupHidden": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 59
+        },
+        "label": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 62
+        },
+        "labelDisabled": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 83
+        },
+        "labelRow": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 89
+        },
+        "labelRowHidden": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 98
+        },
+        "infoTipHidden": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 105
+        },
+        "srOnly": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 112
+        },
+        "optionalRequired": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 127
+        },
+        "description": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 133
+        },
+        "descriptionClickable": {
+          "file": "src/Field/FieldLabel.tsx",
+          "line": 142
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "InputClearButton#styles",
+      "file": "src/Field/InputClearButton.tsx",
+      "variable": "styles",
+      "styles": {
+        "button": [
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "button": {
+          "file": "src/Field/InputClearButton.tsx",
+          "line": 87
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputDisabledFocus#inputDisabledFocusStyles",
+      "file": "src/Field/inputDisabledFocus.ts",
+      "variable": "inputDisabledFocusStyles",
+      "styles": {
+        "ring": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "nestedRing": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "selfRing": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "withinRing": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "inputFocusRing": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "ring": [
+          {
+            "path": [
+              ":has(> [aria-disabled=\"true\"]:focus-visible)"
+            ],
+            "suffix": ":has(> [aria-disabled=\"true\"]:focus-visible)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":has(> [aria-disabled=\"true\"]:focus-visible)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "nestedRing": [
+          {
+            "path": [
+              ":has(input[aria-disabled=\"true\"]:focus-visible)"
+            ],
+            "suffix": ":has(input[aria-disabled=\"true\"]:focus-visible)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":has(input[aria-disabled=\"true\"]:focus-visible)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "selfRing": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-visible",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "withinRing": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "inputFocusRing": [
+          {
+            "path": [
+              ":has(input:focus)"
+            ],
+            "suffix": ":has(input:focus)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":has(input:focus)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ring": {
+          "file": "src/Field/inputDisabledFocus.ts",
+          "line": 18
+        },
+        "nestedRing": {
+          "file": "src/Field/inputDisabledFocus.ts",
+          "line": 36
+        },
+        "selfRing": {
+          "file": "src/Field/inputDisabledFocus.ts",
+          "line": 54
+        },
+        "withinRing": {
+          "file": "src/Field/inputDisabledFocus.ts",
+          "line": 72
+        },
+        "inputFocusRing": {
+          "file": "src/Field/inputDisabledFocus.ts",
+          "line": 89
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputWrapperStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputWrapperStyles",
+      "styles": {
+        "base": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "--_field-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_field-radius)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "border-color, box-shadow"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "textField": [
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          }
+        ]
+      },
+      "selectors": {
+        "base": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "base": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "textField": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 36
+        },
+        "disabled": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 77
+        },
+        "textField": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 86
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputRowSizeStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputRowSizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
+          }
+        ],
+        "md": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "sm": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-sm), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          }
+        ],
+        "md": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-md), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          }
+        ],
+        "lg": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 105
+        },
+        "md": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 113
+        },
+        "lg": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 121
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputStatusBorderStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputStatusBorderStyles",
+      "styles": {
+        "inputStatusBorderStyles.warning": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-warning)"
+          }
+        ],
+        "inputStatusBorderStyles.error": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-error)"
+          }
+        ],
+        "inputStatusBorderStyles.success": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-success)"
+          }
+        ]
+      },
+      "selectors": {
+        "inputStatusBorderStyles.warning": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-warning)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "inputStatusBorderStyles.error": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-error)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "inputStatusBorderStyles.success": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-success)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inputStatusBorderStyles.warning": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 138
+        },
+        "inputStatusBorderStyles.error": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 147
+        },
+        "inputStatusBorderStyles.success": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 156
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputStatusHoverShadowStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputStatusHoverShadowStyles",
+      "styles": {
+        "inputStatusHoverShadowStyles.warning": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "inputStatusHoverShadowStyles.error": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "inputStatusHoverShadowStyles.success": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "inputStatusHoverShadowStyles.warning": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-inset-warning)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          }
+        ],
+        "inputStatusHoverShadowStyles.error": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-inset-error)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          }
+        ],
+        "inputStatusHoverShadowStyles.success": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-inset-success)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inputStatusHoverShadowStyles.warning": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 173
+        },
+        "inputStatusHoverShadowStyles.error": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 186
+        },
+        "inputStatusHoverShadowStyles.success": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 199
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputStatusFocusWithinStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputStatusFocusWithinStyles",
+      "styles": {
+        "inputStatusFocusWithinStyles.warning": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-warning)"
+          }
+        ],
+        "inputStatusFocusWithinStyles.error": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-error)"
+          }
+        ],
+        "inputStatusFocusWithinStyles.success": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-success)"
+          }
+        ]
+      },
+      "selectors": {
+        "inputStatusFocusWithinStyles.warning": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-warning)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "inputStatusFocusWithinStyles.error": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-error)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "inputStatusFocusWithinStyles.success": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-success)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inputStatusFocusWithinStyles.warning": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 221
+        },
+        "inputStatusFocusWithinStyles.error": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 230
+        },
+        "inputStatusFocusWithinStyles.success": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 239
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputStatusFocusStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputStatusFocusStyles",
+      "styles": {
+        "inputStatusFocusStyles.warning": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-warning)"
+          }
+        ],
+        "inputStatusFocusStyles.error": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-error)"
+          }
+        ],
+        "inputStatusFocusStyles.success": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-success)"
+          }
+        ]
+      },
+      "selectors": {
+        "inputStatusFocusStyles.warning": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-warning)"
+              }
+            ]
+          }
+        ],
+        "inputStatusFocusStyles.error": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-error)"
+              }
+            ]
+          }
+        ],
+        "inputStatusFocusStyles.success": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-border-success)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inputStatusFocusStyles.warning": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 256
+        },
+        "inputStatusFocusStyles.error": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 262
+        },
+        "inputStatusFocusStyles.success": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 268
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PanelSearchInput#styles",
+      "file": "src/Field/PanelSearchInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "field": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "box-shadow"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "fieldKeyboardFocus": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "input": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "fieldKeyboardFocus": [
+          {
+            "path": [
+              ":has(input:focus-visible)"
+            ],
+            "suffix": ":has(input:focus-visible)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0 0 0 2px var(--color-accent)"
+              }
+            ]
+          }
+        ],
+        "input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "field": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-label-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/Field/PanelSearchInput.tsx",
+          "line": 66
+        },
+        "field": {
+          "file": "src/Field/PanelSearchInput.tsx",
+          "line": 73
+        },
+        "fieldKeyboardFocus": {
+          "file": "src/Field/PanelSearchInput.tsx",
+          "line": 99
+        },
+        "icon": {
+          "file": "src/Field/PanelSearchInput.tsx",
+          "line": 106
+        },
+        "input": {
+          "file": "src/Field/PanelSearchInput.tsx",
+          "line": 111
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "container": {
+      "file": "src/Field/Field.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "isolation": "isolate",
+        "min-width": "0"
+      }
+    },
+    "containerGap": {
+      "file": "src/Field/Field.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "horizontalLabels": {
+      "file": "src/Field/Field.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "horizontalLabelAlign": {
+      "file": "src/Field/Field.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-top": "calc(var(--border-width) + var(--spacing-1))"
+      }
+    },
+    "inputStatusWrapper": {
+      "file": "src/Field/Field.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "isolation": "isolate",
+        "--_field-status-overlap": [
+          "calc(var(--size-element-md) / 2)",
+          "calc(var(--size-element-sm) / 2)",
+          "calc(var(--size-element-lg) / 2)"
+        ]
+      }
+    },
+    "attachedStatusLayer": {
+      "file": "src/Field/Field.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "-1"
+      }
+    },
+    "width": {
+      "file": "src/Field/Field.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    },
+    "labelGroup": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "labelGroupHidden": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "label": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "font-weight": "var(--font-weight-semibold)",
+        "color": "var(--color-text-primary)",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "labelDisabled": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-disabled)",
+        "cursor": "default"
+      }
+    },
+    "labelRow": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "vertical-align": "top",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "labelRowHidden": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "infoTipHidden": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": [
+          "absolute",
+          "relative"
+        ],
+        "align-self": "flex-start",
+        "clip": [
+          "rect(0, 0, 0, 0)",
+          "auto"
+        ],
+        "overflow": [
+          "hidden",
+          "visible"
+        ],
+        "white-space": "nowrap"
+      }
+    },
+    "srOnly": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-style": "none",
+        "clip": "rect(0, 0, 0, 0)",
+        "height": "1px",
+        "inset-inline-start": "0",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "padding": "0",
+        "pointer-events": "none",
+        "position": "absolute",
+        "top": "0",
+        "user-select": "none",
+        "white-space": "nowrap",
+        "width": "1px"
+      }
+    },
+    "optionalRequired": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-weight": "var(--font-weight-normal)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "description": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "descriptionClickable": {
+      "file": "src/Field/FieldLabel.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "button": {
+      "file": "src/Field/InputClearButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "20px",
+        "flex-shrink": "0"
+      }
+    },
+    "wrapper": {
+      "file": "src/Field/PanelSearchInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "field": {
+      "file": "src/Field/PanelSearchInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "padding-block": "var(--spacing-1-5)",
+        "padding-inline": "var(--spacing-2)",
+        "border-radius": "var(--radius-element)",
+        "transition-property": "box-shadow",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "fieldKeyboardFocus": {
+      "file": "src/Field/PanelSearchInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "inset 0 0 0 2px var(--color-accent)"
+        ]
+      }
+    },
+    "icon": {
+      "file": "src/Field/PanelSearchInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "input": {
+      "file": "src/Field/PanelSearchInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "min-width": "0",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-label-size)",
+          "max(1rem, var(--text-label-size))"
+        ],
+        "line-height": "var(--text-label-leading)",
+        "outline": "none"
+      }
+    },
+    "ring": {
+      "file": "src/Field/inputDisabledFocus.ts",
+      "group": "inputDisabledFocusStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)",
+          "Highlight"
+        ],
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "nestedRing": {
+      "file": "src/Field/inputDisabledFocus.ts",
+      "group": "inputDisabledFocusStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)",
+          "Highlight"
+        ],
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "selfRing": {
+      "file": "src/Field/inputDisabledFocus.ts",
+      "group": "inputDisabledFocusStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)",
+          "Highlight"
+        ],
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "withinRing": {
+      "file": "src/Field/inputDisabledFocus.ts",
+      "group": "inputDisabledFocusStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)",
+          "Highlight"
+        ],
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "inputFocusRing": {
+      "file": "src/Field/inputDisabledFocus.ts",
+      "group": "inputDisabledFocusStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)",
+          "Highlight"
+        ],
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "base": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputWrapperStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "position": "relative",
+        "z-index": "1",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)",
+          "Highlight"
+        ],
+        "--_field-radius": "var(--radius-element)",
+        "border-radius": "var(--_field-radius)",
+        "background-color": "var(--color-background-surface)",
+        "transition-property": "border-color, box-shadow",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)",
+          "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent)"
+        ],
+        "outline": "none"
+      }
+    },
+    "disabled": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputWrapperStyles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5",
+        "border-color": "var(--color-border-emphasized)",
+        "box-shadow": "none"
+      }
+    },
+    "textField": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputWrapperStyles",
+      "declarations": {
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ]
+      }
+    },
+    "sm": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputRowSizeStyles",
+      "declarations": {
+        "height": [
+          "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
+          "max(var(--size-element-sm), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+        ]
+      }
+    },
+    "md": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputRowSizeStyles",
+      "declarations": {
+        "height": [
+          "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
+          "max(var(--size-element-md), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+        ]
+      }
+    },
+    "lg": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputRowSizeStyles",
+      "declarations": {
+        "height": [
+          "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
+          "max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+        ]
+      }
+    },
+    "inputStatusBorderStyles.warning": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusBorderStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-warning)",
+          "Highlight"
+        ]
+      }
+    },
+    "inputStatusBorderStyles.error": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusBorderStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-error)",
+          "Highlight"
+        ]
+      }
+    },
+    "inputStatusBorderStyles.success": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusBorderStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-success)",
+          "Highlight"
+        ]
+      }
+    },
+    "inputStatusHoverShadowStyles.warning": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusHoverShadowStyles",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "var(--shadow-inset-warning)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "inputStatusHoverShadowStyles.error": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusHoverShadowStyles",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "var(--shadow-inset-error)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "inputStatusHoverShadowStyles.success": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusHoverShadowStyles",
+      "declarations": {
+        "box-shadow": [
+          "none",
+          "var(--shadow-inset-success)",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)"
+        ]
+      }
+    },
+    "inputStatusFocusWithinStyles.warning": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusFocusWithinStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-warning)",
+          "Highlight"
+        ]
+      }
+    },
+    "inputStatusFocusWithinStyles.error": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusFocusWithinStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-error)",
+          "Highlight"
+        ]
+      }
+    },
+    "inputStatusFocusWithinStyles.success": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusFocusWithinStyles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-success)",
+          "Highlight"
+        ]
+      }
+    },
+    "inputStatusFocusStyles.warning": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusFocusStyles",
+      "declarations": {
+        "border-color": "var(--color-border-warning)"
+      }
+    },
+    "inputStatusFocusStyles.error": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusFocusStyles",
+      "declarations": {
+        "border-color": "var(--color-border-error)"
+      }
+    },
+    "inputStatusFocusStyles.success": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputStatusFocusStyles",
+      "declarations": {
+        "border-color": "var(--color-border-success)"
+      }
+    }
+  },
+  "keyAliases": {
+    "inputStatusBorderStyles.warning": {
+      "scope": "inputStyles#inputStatusBorderStyles",
+      "key": "warning"
+    },
+    "inputStatusBorderStyles.error": {
+      "scope": "inputStyles#inputStatusBorderStyles",
+      "key": "error"
+    },
+    "inputStatusBorderStyles.success": {
+      "scope": "inputStyles#inputStatusBorderStyles",
+      "key": "success"
+    },
+    "inputStatusHoverShadowStyles.warning": {
+      "scope": "inputStyles#inputStatusHoverShadowStyles",
+      "key": "warning"
+    },
+    "inputStatusHoverShadowStyles.error": {
+      "scope": "inputStyles#inputStatusHoverShadowStyles",
+      "key": "error"
+    },
+    "inputStatusHoverShadowStyles.success": {
+      "scope": "inputStyles#inputStatusHoverShadowStyles",
+      "key": "success"
+    },
+    "inputStatusFocusWithinStyles.warning": {
+      "scope": "inputStyles#inputStatusFocusWithinStyles",
+      "key": "warning"
+    },
+    "inputStatusFocusWithinStyles.error": {
+      "scope": "inputStyles#inputStatusFocusWithinStyles",
+      "key": "error"
+    },
+    "inputStatusFocusWithinStyles.success": {
+      "scope": "inputStyles#inputStatusFocusWithinStyles",
+      "key": "success"
+    },
+    "inputStatusFocusStyles.warning": {
+      "scope": "inputStyles#inputStatusFocusStyles",
+      "key": "warning"
+    },
+    "inputStatusFocusStyles.error": {
+      "scope": "inputStyles#inputStatusFocusStyles",
+      "key": "error"
+    },
+    "inputStatusFocusStyles.success": {
+      "scope": "inputStyles#inputStatusFocusStyles",
+      "key": "success"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 12,
+    "styleKeys": 47,
+    "expectedStyleKeys": 47,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 199,
+    "staticDeclarations": 198,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 33,
+    "coveragePercent": 100
+  }
+}

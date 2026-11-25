@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { SToolbar } from '../../../src'; const items=[{id:'undo',label:'Undo'},{id:'redo',label:'Redo'},{id:'separator',separator:true},{id:'copy',label:'Copy'}]</script><template><div style="display:grid;gap:1rem"><SToolbar label="Small toolbar" size="sm" :items="items"/><SToolbar label="Medium toolbar" size="md" :items="items"/><SToolbar label="Large toolbar" size="lg" :items="items"/></div></template>

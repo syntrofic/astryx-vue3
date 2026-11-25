@@ -1,0 +1,221 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "InfoTip",
+  "sources": [
+    "src/InfoTip/InfoTip.tsx",
+    "src/InfoTip/index.ts"
+  ],
+  "source": "src/InfoTip/InfoTip.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--color-icon-primary",
+    "--color-icon-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--radius-full",
+    "--spacing-0-5"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "InfoTip#styles",
+      "file": "src/InfoTip/InfoTip.tsx",
+      "variable": "styles",
+      "styles": {
+        "trigger": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "middle"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-icon-secondary)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ]
+      },
+      "selectors": {
+        "trigger": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-icon-primary)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "trigger": {
+          "file": "src/InfoTip/InfoTip.tsx",
+          "line": 86
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "trigger": {
+      "file": "src/InfoTip/InfoTip.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "vertical-align": "middle",
+        "padding": "var(--spacing-0-5)",
+        "margin": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "border-radius": "var(--radius-full)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "color": [
+          "var(--color-icon-secondary)",
+          "var(--color-icon-primary)"
+        ],
+        "transition-property": "color",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 1,
+    "expectedStyleKeys": 1,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 17,
+    "staticDeclarations": 17,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 6,
+    "coveragePercent": 100
+  }
+}

@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { SOverflowList } from '../../../src'; const items=[{id:'reply',label:'Reply'},{id:'forward',label:'Forward'},{id:'archive',label:'Archive'},{id:'delete',label:'Delete'}]</script><template><SOverflowList :items="items" label="Message actions" :max-visible-items="2" presentation="menu"/></template>

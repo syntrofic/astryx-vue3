@@ -1,0 +1,6 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "InternationalizationProvider",
+  "note": "非视觉组件（Provider）：官方样式源码位于 src/i18n/，组件本身无 stylex.create，故 styleKeys 为空 —— L3 判为 n/a，不是实现缺失。",
+  "styleKeys": {}
+}

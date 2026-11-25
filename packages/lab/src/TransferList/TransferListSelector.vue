@@ -1,0 +1,130 @@
+<script setup lang="ts" generic="T extends string = string">
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// Adapted from Astryx Lab TransferListSelector v0.7.17 (MIT).
+import {getTestId} from '../internal/testId';
+import {computed, shallowRef, toRaw, watch, type VNodeChild} from 'vue';
+import {Button, ComplexSelector, HStack, useTranslator} from '@syntrofic/core';
+import {adaptReorderable, reorderableOptions} from '@syntrofic/core/internal/reorder';
+import TransferList from './TransferList.vue';
+import type {TransferListOption, TransferListSelectorProps} from './types';
+
+const props = withDefaults(defineProps<TransferListSelectorProps<T>>(), {commitBehavior: 'immediate'});
+const emit = defineEmits<{
+  change: [value: readonly T[]];
+  'update:value': [value: readonly T[]];
+}>();
+defineSlots<{option?(args: {option: TransferListOption<T>; side: 'selected' | 'available'}): VNodeChild}>();
+const t = useTranslator();
+const draft = shallowRef<readonly T[]>([...props.value]);
+let previousBehavior = props.commitBehavior;
+let applied = [...props.value];
+
+function equal(first: readonly T[], second: readonly T[]) {
+  return first.length === second.length && first.every((value, index) => value === second[index]);
+}
+function reset() {
+  draft.value = [...props.value];
+}
+watch([() => [...props.value], () => props.commitBehavior], ([next, behavior]) => {
+  if (previousBehavior !== behavior || !equal(applied, next)) {
+    applied = next;
+    previousBehavior = behavior;
+    reset();
+  }
+}, {flush: 'sync'});
+
+const staged = computed(() => props.commitBehavior === 'staged');
+const resolvedWidth = computed(() => typeof props.width === 'number' ? props.width + 'px' : props.width ?? 'min(41rem, calc(100vw - 32px))');
+const contentStyle = computed(() => ({
+  width: resolvedWidth.value, maxWidth: resolvedWidth.value, maxHeight: 'calc(100vh - 32px)',
+  padding: 0, overflow: 'hidden' as const, borderRadius: 'inherit',
+}));
+const busy = shallowRef(false);
+const reorderable = computed(() => {
+  if (!props.reorderable) return undefined;
+  const original = toRaw(props.reorderable);
+  const owner = reorderableOptions(original);
+  return adaptReorderable(original, {
+    isReorderable: owner.isReorderable,
+    onReorder(move) {
+      if (busy.value || props.isDisabled) return;
+      if (!staged.value) {
+        owner.onReorder(move);
+        return;
+      }
+      const next = draft.value.filter(item => item !== move.key);
+      next.splice(move.to, 0, move.key);
+      draft.value = next;
+    },
+  });
+});
+
+function change(value: readonly T[]) {
+  emit('update:value', value);
+  emit('change', value);
+}
+async function act(value: readonly T[]) {
+  if (!props.changeAction) return;
+  busy.value = true;
+  try {
+    await props.changeAction(value);
+  } finally {
+    busy.value = false;
+  }
+}
+function setOpen(open: boolean) {
+  if (!open && staged.value) reset();
+}
+function edit(value: readonly T[], commit: (value: readonly T[]) => void, isBusy: boolean) {
+  if (isBusy || props.isDisabled) return;
+  if (staged.value) draft.value = value;
+  else commit([...value]);
+}
+function cancel(close: () => void) {
+  reset();
+  close();
+}
+function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy: boolean) {
+  if (isBusy || props.isDisabled) return;
+  if (!equal(draft.value, props.value)) commit([...draft.value]);
+  close();
+}
+</script>
+
+<template>
+  <!-- @vue-generic {readonly T[]} -->
+  <ComplexSelector :label="label" :description="description" :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired"
+    :status="status" :status-variant="statusVariant" :label-tooltip="labelTooltip" :size="size" :width="resolvedWidth"
+    :placement="placement" :control-xstyle="controlXstyle" :control-class-name="controlClassName" :control-style="controlStyle"
+    :data-testid="getTestId(props)" :value="value" :is-disabled="isDisabled" :is-loading="isLoading" :content-xstyle="contentStyle"
+    :trigger-label="triggerLabel ?? t('@astryx.transferListSelector.triggerLabel', {count: value.length})"
+    :change-action="changeAction ? act : undefined" @change="change" @open-change="setOpen">
+    <template #default="{value: appliedValue, onChange, close, state}">
+      <div class="transfer-selector" :aria-busy="state.isBusy || undefined">
+        <fieldset class="transfer-selector__fieldset" :data-busy="state.isBusy" :aria-disabled="isDisabled || undefined">
+          <!-- @vue-generic {T} -->
+          <TransferList :label="label" is-label-hidden :options="options" :value="staged ? draft : appliedValue" :is-disabled="isDisabled"
+            :selected-label="selectedLabel" :available-label="availableLabel" :has-search="hasSearch" :search-label="searchLabel"
+            :search-placeholder="searchPlaceholder" :reorderable="reorderable" :has-select-all="hasSelectAll" :has-clear="hasClear"
+            :render-option="renderOption" :selected-empty-text="selectedEmptyText" :available-empty-text="availableEmptyText"
+            :no-results-text="noResultsText" @change="next => edit(next, onChange, state.isBusy)">
+            <template v-if="$slots.option" #option="slotProps"><slot name="option" v-bind="slotProps" /></template>
+          </TransferList>
+        </fieldset>
+        <HStack v-if="staged" :gap="2" h-align="end" :padding="3" class="transfer-selector__footer">
+          <Button :label="cancelLabel ?? t('@astryx.transferListSelector.cancel')" variant="ghost" size="sm" :on-click="() => cancel(close)" />
+          <Button :label="applyLabel ?? t('@astryx.transferListSelector.apply')" variant="primary" size="sm"
+            :is-disabled="isDisabled || state.isBusy" :is-loading="state.isBusy" :on-click="() => apply(onChange, close, state.isBusy)" />
+        </HStack>
+      </div>
+    </template>
+  </ComplexSelector>
+</template>
+
+<style scoped>
+.transfer-selector { display: flex; flex-direction: column; min-width: 0; min-height: 0; max-height: inherit; }
+.transfer-selector__fieldset { flex: 1 1 auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; }
+.transfer-selector__fieldset[data-busy="true"] { cursor: progress; }
+.transfer-selector__fieldset[data-busy="true"] :is(:disabled, [aria-disabled="true"]) { cursor: default; }
+.transfer-selector__footer { flex-shrink: 0; border-block-start: var(--border-width) solid var(--color-border); background: var(--color-background-surface); }
+</style>

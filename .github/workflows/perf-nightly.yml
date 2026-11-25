@@ -1,0 +1,262 @@
+# Adapted from Astryx Sandbox v0.7.17 (MIT), © Meta Platforms, Inc. and affiliates.
+name: Nightly performance
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'apps/playground/**'
+      - 'packages/**'
+      - 'scripts/perf/**'
+      - '.github/scripts/perf-*.mjs'
+      - '.github/workflows/perf-nightly.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+
+permissions: {}
+
+concurrency:
+  group: perf-${{ github.event.pull_request.number || (github.ref_name == github.event.repository.default_branch && 'default') || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '24.22.1'
+  PERF_PRIMARY_REPOSITORY: ${{ vars.SYNTROFIC_PERF_PRIMARY_REPOSITORY || 'syntrofic/secret' }}
+  PERF_DEFAULT_BRANCH: ${{ github.event.repository.default_branch || 'main' }}
+
+jobs:
+  gate:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.base.ref == github.event.repository.default_branch &&
+       !github.event.pull_request.draft &&
+       contains(github.event.pull_request.labels.*.name, 'ci:run-perf') &&
+       (github.event.pull_request.head.repo.full_name == github.repository ||
+        contains(github.event.pull_request.labels.*.name, 'ci:run')))
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Decide whether to measure
+        id: gate
+        uses: actions/github-script@v9
+        with:
+          retries: 3
+          script: |
+            const {owner, repo} = context.repo;
+            if (context.eventName !== 'pull_request') {
+              const primary = `${owner}/${repo}` === process.env.PERF_PRIMARY_REPOSITORY;
+              core.setOutput('run', context.eventName === 'workflow_dispatch' || primary);
+              return;
+            }
+            const number = context.payload.pull_request.number;
+            let allowed = false;
+            try {
+              const data = await github.graphql(`
+                query($owner: String!, $repo: String!, $number: Int!) {
+                  repository(owner: $owner, name: $repo) {
+                    pullRequest(number: $number) {
+                      timelineItems(last: 100, itemTypes: [LABELED_EVENT]) {
+                        nodes { ... on LabeledEvent { actor { login } label { name } } }
+                      }
+                    }
+                  }
+                }
+              `, {owner, repo, number});
+              const events = data.repository.pullRequest.timelineItems.nodes;
+              const username = events.findLast(event => event?.label?.name === 'ci:run-perf')?.actor?.login;
+              if (username) {
+                const {data: {permission}} = await github.rest.repos.getCollaboratorPermissionLevel({
+                  owner, repo, username,
+                });
+                allowed = permission === 'admin' || permission === 'write';
+              }
+            } catch (error) {
+              core.warning(`Could not verify the performance label: ${error.message}`);
+            }
+            core.setOutput('run', allowed);
+
+  build-scenes:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @syntrofic/playground build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: perf-playground
+          path: apps/playground/dist
+          retention-days: 1
+          if-no-files-found: error
+
+  measure:
+    needs: build-scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: perf-playground
+          path: apps/playground/dist
+      - name: Measure the six scenes sequentially
+        env:
+          PERF_RESULTS_DIR: perf-results
+        run: pnpm perf:scenes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: perf-results
+          path: perf-results
+          retention-days: 30
+          if-no-files-found: error
+
+  report:
+    needs: measure
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      has-regression: ${{ steps.report.outputs.has-regression }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - name: Find the last recorded history
+        id: previous
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const {data} = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: 'perf-nightly.yml',
+              branch: process.env.PERF_DEFAULT_BRANCH, status: 'success', per_page: 20,
+            });
+            for (const run of data.workflow_runs) {
+              if (run.id === context.runId || !['schedule', 'workflow_dispatch'].includes(run.event)) continue;
+              const {data: artifacts} = await github.rest.actions.listWorkflowRunArtifacts({
+                owner, repo, run_id: run.id, name: 'perf-history',
+              });
+              if (artifacts.artifacts.some(artifact => !artifact.expired)) {
+                core.setOutput('run-id', String(run.id));
+                return;
+              }
+            }
+            core.notice('No earlier performance history was found.');
+      - uses: actions/download-artifact@v8
+        if: steps.previous.outputs.run-id != ''
+        with:
+          name: perf-history
+          path: previous-history
+          run-id: ${{ steps.previous.outputs.run-id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: perf-results
+          path: perf-results
+      - name: Compare with the seven-day median
+        id: report
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const workspace = process.env.GITHUB_WORKSPACE;
+            const {runReport} = await import(`${workspace}/.github/scripts/perf-trend.mjs`);
+            const repository = `${context.repo.owner}/${context.repo.repo}`;
+            const {report, summary} = runReport({
+              resultsDir: `${workspace}/perf-results`,
+              historyFile: `${workspace}/previous-history/perf-history.json`,
+              outDir: `${workspace}/perf-report`,
+              run: {
+                sha: context.sha, runId: context.runId,
+                runUrl: `${context.serverUrl}/${repository}/actions/runs/${context.runId}`,
+                event: context.eventName, ref: context.ref, repository,
+                date: new Date().toISOString(),
+              },
+            });
+            await core.summary.addRaw(summary).write();
+            core.setOutput('recorded', report.recorded);
+            core.setOutput('has-regression', report.recorded && report.regressions.length > 0);
+      - uses: actions/upload-artifact@v7
+        with:
+          name: perf-report
+          path: |
+            perf-report/report.json
+            perf-report/summary.md
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: steps.report.outputs.recorded == 'true'
+        with:
+          name: perf-history
+          path: perf-report/perf-history.json
+          retention-days: 90
+          if-no-files-found: error
+
+  regression-issue:
+    needs: report
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref_name == github.event.repository.default_branch &&
+      needs.report.outputs.has-regression == 'true' &&
+      vars.SYNTROFIC_PERF_POST_ISSUES == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: perf-report
+          path: perf-report
+      - name: Update the regression issue
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const {readFileSync} = require('node:fs');
+            const workspace = process.env.GITHUB_WORKSPACE;
+            const {upsertRegressionIssue} = await import(`${workspace}/.github/scripts/perf-regression-issue.mjs`);
+            const report = JSON.parse(readFileSync(`${workspace}/perf-report/report.json`, 'utf8'));
+            const result = await upsertRegressionIssue({github, context, report});
+            core.info(`Regression issue: ${result}.`);

@@ -1,0 +1,106 @@
+name: Vue release merge-back
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  merge-back:
+    name: Verify the tagged release projection
+    if: >-
+      !github.event.pull_request.draft &&
+      github.base_ref == github.event.repository.default_branch &&
+      startsWith(github.head_ref, 'chore/merge-v') &&
+      endsWith(github.head_ref, format('-to-{0}', github.event.repository.default_branch))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Verify the candidate using the default-branch policy
+        shell: bash
+        env:
+          MERGE_BRANCH: ${{ github.head_ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          MERGE_BACK_BASE: ${{ github.event.pull_request.base.sha }}
+          PULL_REQUEST_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          tag=${MERGE_BRANCH#chore/merge-}
+          tag=${tag%"-to-$DEFAULT_BRANCH"}
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || \
+            "$(git rev-parse HEAD)" != "$GITHUB_SHA" || \
+            "$(git rev-parse HEAD^1)" != "$MERGE_BACK_BASE" || \
+            "$(git rev-parse HEAD^2)" != "$PULL_REQUEST_HEAD" ]]; then
+            echo '::error::The merge-back branch, merge commit and pull request inputs do not match.'
+            exit 1
+          fi
+
+          git checkout --detach "$MERGE_BACK_BASE"
+          node scripts/release/active-release.mjs validate-merge-back-inputs \
+            --default-branch "$DEFAULT_BRANCH" --release-tag "$tag" \
+            --base "$MERGE_BACK_BASE" --expected-head "$GITHUB_SHA" --projection \
+            | tee "$RUNNER_TEMP/vue-release-merge-back.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vue-release-merge-back
+          path: ${{ runner.temp }}/vue-release-merge-back.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - name: Identify the tagged public packages
+        id: packages
+        shell: bash
+        run: |
+          receipt="$RUNNER_TEMP/vue-release-merge-back.json"
+          release=$(node -e "process.stdout.write(JSON.parse(require('node:fs').readFileSync(process.argv[1])).head)" "$receipt")
+          version=$(node -e "process.stdout.write(JSON.parse(require('node:fs').readFileSync(process.argv[1])).version)" "$receipt")
+          tag_root="$RUNNER_TEMP/vue-release-tag"
+          git worktree add --detach "$tag_root" "$release"
+          plan="$RUNNER_TEMP/vue-published-package-plan.json"
+          node scripts/release/verify-published-packages.mjs --root "$tag_root" --version "$version" \
+            --expected-head "$release" --list > "$plan"
+          echo "head=$release" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          node -e "console.log('public=' + (JSON.parse(require('node:fs').readFileSync(process.argv[1])).packages.length > 0))" "$plan" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        if: steps.packages.outputs.public == 'true'
+      - name: Rebuild the immutable release checkout
+        if: steps.packages.outputs.public == 'true'
+        shell: bash
+        env:
+          REGISTRY_KEY_ID: ${{ vars.NPM_REGISTRY_SIGNING_KEY_ID }}
+        run: |
+          if [[ -z "$REGISTRY_KEY_ID" ]]; then
+            echo '::error::Configure the independently verified NPM_REGISTRY_SIGNING_KEY_ID first.'
+            exit 1
+          fi
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir "$RUNNER_TEMP/vue-release-tag" install --frozen-lockfile
+          pnpm --dir "$RUNNER_TEMP/vue-release-tag" run build
+      - name: Compare the tagged package tree to signed npm bytes
+        shell: bash
+        env:
+          RELEASE_HEAD: ${{ steps.packages.outputs.head }}
+          RELEASE_VERSION: ${{ steps.packages.outputs.version }}
+          REGISTRY_KEY_ID: ${{ vars.NPM_REGISTRY_SIGNING_KEY_ID }}
+        run: |
+          node scripts/release/verify-published-packages.mjs --root "$RUNNER_TEMP/vue-release-tag" \
+            --version "$RELEASE_VERSION" --expected-head "$RELEASE_HEAD" --key-id "$REGISTRY_KEY_ID" \
+            | tee "$RUNNER_TEMP/vue-published-package-parity.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vue-published-package-parity
+          path: ${{ runner.temp }}/vue-published-package-parity.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true

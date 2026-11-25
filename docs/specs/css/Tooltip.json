@@ -1,0 +1,257 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Tooltip",
+  "sources": [
+    "src/Tooltip/Tooltip.tsx",
+    "src/Tooltip/index.ts",
+    "src/Tooltip/tooltipPresentInterest.ts",
+    "src/Tooltip/useTooltip.tsx"
+  ],
+  "source": "src/Tooltip/Tooltip.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layer/layerAnimations.stylex.ts",
+      "names": [
+        "layerAnimations"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Layer",
+      "module": "src/Layer/useLayer.tsx",
+      "names": [
+        "useLayerDismissal",
+        "useLayerInternal",
+        "useTouchTriggerInternal"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "tokens": [
+    "--color-background-inverted",
+    "--color-background-surface",
+    "--color-border-emphasized",
+    "--font-family-body",
+    "--radius-container",
+    "--spacing-1",
+    "--spacing-2",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Tooltip#styles",
+      "file": "src/Tooltip/Tooltip.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapperContents": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "wrapperInline": [
+          {
+            "prop": "display",
+            "value": "inline"
+          }
+        ],
+        "hoverIndication": [
+          {
+            "prop": "text-decoration-line",
+            "value": "underline"
+          },
+          {
+            "prop": "text-decoration-style",
+            "value": "dashed"
+          },
+          {
+            "prop": "text-decoration-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "text-underline-offset",
+            "value": "2px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrapperContents": {
+          "file": "src/Tooltip/Tooltip.tsx",
+          "line": 38
+        },
+        "wrapperInline": {
+          "file": "src/Tooltip/Tooltip.tsx",
+          "line": 41
+        },
+        "hoverIndication": {
+          "file": "src/Tooltip/Tooltip.tsx",
+          "line": 44
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useTooltip#styles",
+      "file": "src/Tooltip/useTooltip.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-inverted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          }
+        ],
+        "content": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "max-width",
+            "value": "300px"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-word"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/Tooltip/useTooltip.tsx",
+          "line": 82
+        },
+        "content": {
+          "file": "src/Tooltip/useTooltip.tsx",
+          "line": 93
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "wrapperContents": {
+      "file": "src/Tooltip/Tooltip.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "wrapperInline": {
+      "file": "src/Tooltip/Tooltip.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline"
+      }
+    },
+    "hoverIndication": {
+      "file": "src/Tooltip/Tooltip.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-decoration-line": "underline",
+        "text-decoration-style": "dashed",
+        "text-decoration-color": "var(--color-border-emphasized)",
+        "text-underline-offset": "2px"
+      }
+    },
+    "container": {
+      "file": "src/Tooltip/useTooltip.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-inverted)",
+        "color": "var(--color-background-surface)",
+        "border-radius": "var(--radius-container)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)"
+      }
+    },
+    "content": {
+      "file": "src/Tooltip/useTooltip.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--spacing-1)",
+        "padding-block-end": "var(--spacing-1)",
+        "padding-inline-start": "var(--spacing-2)",
+        "padding-inline-end": "var(--spacing-2)",
+        "max-width": "300px",
+        "word-break": "break-word"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 5,
+    "expectedStyleKeys": 5,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 18,
+    "staticDeclarations": 18,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 9,
+    "coveragePercent": 100
+  }
+}

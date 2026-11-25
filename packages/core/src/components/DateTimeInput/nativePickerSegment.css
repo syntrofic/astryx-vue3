@@ -1,0 +1,145 @@
+@layer astryx-base {
+  /* 官方 nativePickerSegmentStyles.iconButton */
+  .astryx-date-time-input__native-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    cursor: pointer;
+    border-radius: var(--radius-element);
+  }
+
+  .astryx-date-time-input__native-icon-button:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  .astryx-date-time-input__native-icon-button:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* 官方 nativePickerSegmentStyles.iconButtonDisabled */
+  .astryx-date-time-input__native-icon-button--disabled {
+    cursor: default;
+  }
+
+  /* 官方 nativePickerSegmentStyles.slot */
+  .astryx-date-time-input__native-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* 官方 nativePickerSegmentStyles.input */
+  .astryx-date-time-input__native-input {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    border-width: 0;
+    border-style: none;
+    padding: 0;
+    font-family: var(--font-family-body);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+    color: var(--color-text-primary);
+    background-color: transparent;
+    outline: none;
+    height: calc(var(--text-body-size) * var(--text-body-leading));
+    height: 1lh;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  @media (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      .astryx-date-time-input__native-input {
+        font-size: max(1rem, var(--text-body-size));
+        height: calc(max(1rem, var(--text-body-size)) * var(--text-body-leading));
+        height: 1lh;
+      }
+    }
+  }
+
+  .astryx-date-time-input__native-input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  .astryx-date-time-input__native-input::-webkit-date-and-time-value {
+    text-align: start;
+    margin-block: 0;
+    margin-inline: 0;
+    padding-block: 0;
+    padding-inline: 0;
+    line-height: inherit;
+    min-height: 0;
+  }
+
+  .astryx-date-time-input__native-input::-webkit-datetime-edit {
+    padding-block: 0;
+    padding-inline: 0;
+    line-height: inherit;
+  }
+
+  /* 官方 nativePickerSegmentStyles.inputTextHidden */
+  .astryx-date-time-input__native-input--text-hidden {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 官方 nativePickerSegmentStyles.inputDisabled */
+  .astryx-date-time-input__native-input--disabled {
+    cursor: default;
+  }
+
+  /* 官方 nativePickerSegmentStyles.inputInvalid */
+  .astryx-date-time-input__native-input--invalid {
+    color: var(--color-text-secondary);
+  }
+
+  /* 官方 nativePickerSegmentStyles.overlay */
+  .astryx-date-time-input__native-overlay {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inset-block: 0;
+    display: block;
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+    pointer-events: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  @media (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      .astryx-date-time-input__native-overlay {
+        font-size: max(1rem, var(--text-body-size));
+      }
+    }
+  }
+
+  .astryx-date-time-input__native-overlay--value {
+    color: var(--color-text-primary);
+  }
+
+  .astryx-date-time-input__native-overlay--placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  .astryx-date-time-input__native-overlay--disabled {
+    cursor: default;
+  }
+
+  .astryx-date-time-input__native-overlay--invalid {
+    color: var(--color-text-secondary);
+  }
+}

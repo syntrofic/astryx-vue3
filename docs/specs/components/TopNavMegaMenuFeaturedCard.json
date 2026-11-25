@@ -1,0 +1,118 @@
+{
+  "name": "TopNavMegaMenuFeaturedCard",
+  "displayName": "Top Nav Mega Menu Featured Card",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "Standard featured card for the TopNavMegaMenu featured slot. Provides a consistent card with optional image, title, description, and CTA link.",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Card title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Description text below the title."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Optional image URL displayed above the body."
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Alt text for the image. When omitted, the image is explicitly decorative (alt=\"\", role=\"presentation\", aria-hidden), usually correct since the card already has a visible title. Provide it only when the image conveys information beyond the title and description."
+    },
+    {
+      "name": "linkLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CTA link text."
+    },
+    {
+      "name": "linkHref",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CTA link URL."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Custom content rendered below the standard body."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "TopNav",
+    "docDir": "TopNav",
+    "files": [
+      "TopNav.doc.mjs",
+      "TopNav.tsx",
+      "TopNavContext.ts",
+      "TopNavHeading.doc.mjs",
+      "TopNavHeading.tsx",
+      "TopNavItem.doc.mjs",
+      "TopNavItem.tsx",
+      "TopNavMegaMenu.doc.mjs",
+      "TopNavMegaMenu.tsx",
+      "TopNavMegaMenuFeaturedCard.doc.mjs",
+      "TopNavMegaMenuFeaturedCard.tsx",
+      "TopNavMegaMenuItem.doc.mjs",
+      "TopNavMegaMenuItem.tsx",
+      "TopNavMenu.doc.mjs",
+      "TopNavMenu.tsx",
+      "TopNavMobileContentContext.ts",
+      "TopNavRenderContext.ts",
+      "index.ts"
+    ],
+    "loc": 3651,
+    "exports": [
+      "TopNav",
+      "TopNavProps",
+      "TopNavHeading",
+      "TopNavHeadingProps",
+      "TopNavItem",
+      "TopNavItemProps",
+      "TopNavMenu",
+      "TopNavMenuProps",
+      "TopNavMenuItemData",
+      "TopNavMegaMenu",
+      "TopNavMegaMenuProps",
+      "TopNavMegaMenuItem",
+      "TopNavMegaMenuItemProps",
+      "TopNavMegaMenuFeaturedCard",
+      "TopNavMegaMenuFeaturedCardProps",
+      "TopNavRenderContext",
+      "useTopNavRenderMode",
+      "TopNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "TopNav",
+    "TopNavHeading",
+    "TopNavItem",
+    "TopNavMegaMenu",
+    "TopNavMegaMenuFeaturedCard",
+    "TopNavMegaMenuItem",
+    "TopNavMenu"
+  ],
+  "categoryInherited": true
+}

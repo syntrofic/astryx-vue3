@@ -1,0 +1,2215 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Switch",
+  "sources": [
+    "src/Switch/Switch.tsx",
+    "src/Switch/index.ts",
+    "src/Switch/switch.markers.stylex.ts",
+    "src/Switch/switchFill.ts",
+    "src/Switch/switchTouch.ts",
+    "src/Switch/useSwitchTouch.ts"
+  ],
+  "source": "src/Switch/Switch.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "radiusVars",
+        "shadowVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionFadeConsts"
+      ],
+      "spec": "motion.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles",
+        "pressVars"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/FieldLabel.tsx",
+      "names": [
+        "FieldLabel"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "FieldStatus",
+      "module": "src/FieldStatus/FieldStatus.tsx",
+      "names": [
+        "FieldStatus"
+      ],
+      "spec": "FieldStatus.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--_switch-fade-fill",
+    "--_switch-field-gap",
+    "--_switch-thumb-height",
+    "--_switch-thumb-width",
+    "--astryx-hit-inset-bottom",
+    "--astryx-hit-inset-left",
+    "--astryx-hit-inset-right",
+    "--astryx-hit-inset-top",
+    "--astryx-motion-will-change-after",
+    "--color-accent",
+    "--color-background-gray",
+    "--color-background-surface",
+    "--color-overlay-pressed",
+    "--color-text-secondary",
+    "--color-tint-hover",
+    "--duration-exit",
+    "--duration-fast",
+    "--ease-exit",
+    "--ease-standard",
+    "--focus-outline-color",
+    "--focus-outline-offset",
+    "--focus-outline-style",
+    "--focus-outline-width",
+    "--font-family-body",
+    "--radius-full",
+    "--shadow-low",
+    "--spacing-2",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {
+    "switchFocusInput": {
+      "name": "switchFocusInput",
+      "module": "src/Switch/switch.markers.stylex.ts"
+    },
+    "switchScope": {
+      "name": "switchScope",
+      "module": "src/Switch/switch.markers.stylex.ts"
+    }
+  },
+  "scopes": [
+    {
+      "id": "Switch#trackSizeStyles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "trackSizeStyles",
+      "styles": {
+        "trackSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "32px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "padding",
+            "value": "2px"
+          }
+        ],
+        "trackSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "40px"
+          },
+          {
+            "prop": "height",
+            "value": "24px"
+          },
+          {
+            "prop": "padding",
+            "value": "4px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "trackSizeStyles.sm": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "trackSizeStyles.md": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "trackSizeStyles.sm": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 128
+        },
+        "trackSizeStyles.md": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 133
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "Switch#thumbOffSizeStyles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "thumbOffSizeStyles",
+      "styles": {
+        "thumbOffSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "var(--_switch-thumb-width, 14px)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_switch-thumb-height, 14px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(calc(50cqb - 50%))"
+          }
+        ],
+        "thumbOffSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "var(--_switch-thumb-width, 16px)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_switch-thumb-height, 16px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(calc(50cqb - 50%))"
+          }
+        ]
+      },
+      "selectors": {
+        "thumbOffSizeStyles.sm": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(-1 * calc(50cqb - 50%)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "thumbOffSizeStyles.md": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(-1 * calc(50cqb - 50%)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "thumbOffSizeStyles.sm": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "calc(50cqb - var(--_switch-thumb-width, 14px) / 2)"
+              },
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "thumbOffSizeStyles.md": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "calc(50cqb - var(--_switch-thumb-width, 16px) / 2)"
+              },
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "thumbOffSizeStyles.sm": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 160
+        },
+        "thumbOffSizeStyles.md": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 173
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "Switch#thumbOnSizeStyles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "thumbOnSizeStyles",
+      "styles": {
+        "thumbOnSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "var(--_switch-thumb-width, 16px)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_switch-thumb-height, 16px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(calc(100cqi - 50cqb - 50%))"
+          }
+        ],
+        "thumbOnSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "var(--_switch-thumb-width, 20px)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_switch-thumb-height, 20px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateX(calc(100cqi - 50cqb - 50%))"
+          }
+        ]
+      },
+      "selectors": {
+        "thumbOnSizeStyles.sm": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(-1 * calc(100cqi - 50cqb - 50%)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "thumbOnSizeStyles.md": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(calc(-1 * calc(100cqi - 50cqb - 50%)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "thumbOnSizeStyles.sm": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "auto"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "calc(50cqb - var(--_switch-thumb-width, 16px) / 2)"
+              },
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "thumbOnSizeStyles.md": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "auto"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "calc(50cqb - var(--_switch-thumb-width, 20px) / 2)"
+              },
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "thumbOnSizeStyles.sm": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 189
+        },
+        "thumbOnSizeStyles.md": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 208
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "Switch#pressOwnerStyles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "pressOwnerStyles",
+      "styles": {},
+      "selectors": {
+        "pressedAlphaLayered": [
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "pressStrengthRelease",
+                "keyframes": true
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "pressedAlphaLayered": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 257
+        }
+      },
+      "keyframes": {
+        "pressStrengthRelease": {
+          "file": "src/Switch/Switch.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ],
+            "to": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "0"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "Switch#labelWrapperSizeStyles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "labelWrapperSizeStyles",
+      "styles": {
+        "labelWrapperSizeStyles.sm": [
+          {
+            "prop": "min-height",
+            "value": "20px"
+          }
+        ],
+        "labelWrapperSizeStyles.md": [
+          {
+            "prop": "min-height",
+            "value": "24px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "labelWrapperSizeStyles.sm": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 271
+        },
+        "labelWrapperSizeStyles.md": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 274
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "Switch#styles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--_switch-field-gap, var(--spacing-2))"
+          }
+        ],
+        "containerLabelHidden": [
+          {
+            "prop": "gap",
+            "value": "0"
+          }
+        ],
+        "containerSpread": [
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "statusGap": [
+          {
+            "prop": "margin-top",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "switchWrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "switchWrapperInteractive": [
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          }
+        ],
+        "input": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "inputCoarse": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "transform",
+            "value": "translate(-50%, -50%)"
+          }
+        ],
+        "inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "inputBusy": [
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "track": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "container-type",
+            "value": "size"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          }
+        ],
+        "trackFocus": [
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "trackOff": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-gray)"
+          }
+        ],
+        "trackOn": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "trackDisabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "trackDisabledOff": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-gray)"
+          }
+        ],
+        "thumb": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform, width, height"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "thumbOff": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "thumbOn": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "labelWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "description": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {
+        "input": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "track": [
+          {
+            "path": [
+              ":where-ancestor(:active, switchScope)",
+              "@media (forced-colors: none)"
+            ],
+            "suffix": "@media (forced-colors: none)",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:active, switchScope)",
+              "@media (forced-colors: none)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":where-ancestor([data-astryx-press=\"on\"], switchScope)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":where-ancestor([data-astryx-press=\"fading\"], switchScope)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressLayerRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "z-index",
+                "value": "1"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              "@media (forced-colors: none)"
+            ],
+            "suffix": "@media (forced-colors: none)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":where-ancestor([data-astryx-press=\"fading\"], switchScope)",
+              "@media (pointer: coarse)",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "display",
+                "value": "none"
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "z-index",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_switch-fade-fill, transparent)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "block"
+              },
+              {
+                "prop": "will-change",
+                "value": "var(--astryx-motion-will-change-after, auto)"
+              }
+            ]
+          }
+        ],
+        "trackFocus": [
+          {
+            "path": [
+              ":where-sibling-before(:focus-visible, switchFocusInput)"
+            ],
+            "suffix": ":where-sibling-before(:focus-visible, switchFocusInput)",
+            "decls": [
+              {
+                "prop": "outline",
+                "value": "var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "trackOff": [
+          {
+            "path": [
+              ":where-ancestor(:hover, switchScope)",
+              "@media (hover: hover) and (forced-colors: none)"
+            ],
+            "suffix": "@media (hover: hover) and (forced-colors: none)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-background-gray), var(--color-tint-hover) 5%)"
+              }
+            ]
+          }
+        ],
+        "trackOn": [
+          {
+            "path": [
+              ":where-ancestor(:hover, switchScope)",
+              "@media (hover: hover) and (forced-colors: none)"
+            ],
+            "suffix": "@media (hover: hover) and (forced-colors: none)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+              }
+            ]
+          }
+        ],
+        "thumb": [
+          {
+            "path": [
+              "::before",
+              ":where-ancestor([data-astryx-press=\"on\"], switchScope)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":where-ancestor([data-astryx-press=\"fading\"], switchScope)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressLayerRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              "@media (forced-colors: none)"
+            ],
+            "suffix": "@media (forced-colors: none)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":where-ancestor([data-astryx-press=\"fading\"], switchScope)",
+              "@media (pointer: coarse)",
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce) and (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "display",
+                "value": "none"
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-low)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "block"
+              },
+              {
+                "prop": "will-change",
+                "value": "var(--astryx-motion-will-change-after, auto)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:active, switchScope)",
+              "@media (forced-colors: none)"
+            ],
+            "suffix": "@media (forced-colors: none)",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:active, switchScope)",
+              "@media (forced-colors: none)",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "inputCoarse": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "width",
+                "value": "calc(100% + var(--astryx-hit-inset-left, 0px) + var(--astryx-hit-inset-right, 0px))"
+              },
+              {
+                "prop": "height",
+                "value": "calc(100% + var(--astryx-hit-inset-top, 0px) + var(--astryx-hit-inset-bottom, 0px))"
+              },
+              {
+                "prop": "transform",
+                "value": "translate(calc(-50% + (var(--astryx-hit-inset-right, 0px) - var(--astryx-hit-inset-left, 0px)) / 2), calc(-50% + (var(--astryx-hit-inset-bottom, 0px) - var(--astryx-hit-inset-top, 0px)) / 2))"
+              }
+            ]
+          }
+        ],
+        "track": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "position",
+                "value": "relative"
+              },
+              {
+                "prop": "isolation",
+                "value": "isolate"
+              },
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "1px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ],
+        "trackOff": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Canvas"
+              }
+            ]
+          }
+        ],
+        "trackOn": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "trackDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ],
+        "thumb": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "0"
+              },
+              {
+                "prop": "margin-block",
+                "value": "auto"
+              },
+              {
+                "prop": "z-index",
+                "value": "2"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "transition-property",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "thumbOff": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "CanvasText"
+              }
+            ]
+          }
+        ],
+        "thumbOn": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "HighlightText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 280
+        },
+        "containerLabelHidden": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 292
+        },
+        "containerSpread": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 295
+        },
+        "statusGap": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 299
+        },
+        "switchWrapper": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 305
+        },
+        "switchWrapperInteractive": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 316
+        },
+        "input": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 319
+        },
+        "inputCoarse": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 337
+        },
+        "inputDisabled": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 351
+        },
+        "inputBusy": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 354
+        },
+        "track": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 357
+        },
+        "trackFocus": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 513
+        },
+        "trackOff": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 526
+        },
+        "trackOn": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 543
+        },
+        "trackDisabled": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 554
+        },
+        "trackDisabledOff": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 563
+        },
+        "thumb": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 566
+        },
+        "thumbOff": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 698
+        },
+        "thumbOn": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 704
+        },
+        "labelWrapper": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 710
+        },
+        "description": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 715
+        }
+      },
+      "keyframes": {
+        "pressLayerRelease": {
+          "file": "src/Switch/Switch.tsx",
+          "frames": {
+            "from": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ],
+            "to": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "Switch#dynamicWidthStyles",
+      "file": "src/Switch/Switch.tsx",
+      "variable": "dynamicWidthStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "width": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "width": {
+          "file": "src/Switch/Switch.tsx",
+          "line": 858
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "switchFocusInput": {
+          "name": "switchFocusInput",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        },
+        "switchScope": {
+          "name": "switchScope",
+          "module": "src/Switch/switch.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "trackSizeStyles.sm": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "trackSizeStyles",
+      "declarations": {
+        "width": "32px",
+        "height": "20px",
+        "padding": [
+          "2px",
+          "0"
+        ]
+      }
+    },
+    "trackSizeStyles.md": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "trackSizeStyles",
+      "declarations": {
+        "width": "40px",
+        "height": "24px",
+        "padding": [
+          "4px",
+          "0"
+        ]
+      }
+    },
+    "thumbOffSizeStyles.sm": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "thumbOffSizeStyles",
+      "declarations": {
+        "width": "var(--_switch-thumb-width, 14px)",
+        "height": "var(--_switch-thumb-height, 14px)",
+        "transform": [
+          "translateX(calc(50cqb - 50%))",
+          "none",
+          "translateX(calc(-1 * calc(50cqb - 50%)))"
+        ],
+        "inset-inline-start": "calc(50cqb - var(--_switch-thumb-width, 14px) / 2)"
+      }
+    },
+    "thumbOffSizeStyles.md": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "thumbOffSizeStyles",
+      "declarations": {
+        "width": "var(--_switch-thumb-width, 16px)",
+        "height": "var(--_switch-thumb-height, 16px)",
+        "transform": [
+          "translateX(calc(50cqb - 50%))",
+          "none",
+          "translateX(calc(-1 * calc(50cqb - 50%)))"
+        ],
+        "inset-inline-start": "calc(50cqb - var(--_switch-thumb-width, 16px) / 2)"
+      }
+    },
+    "thumbOnSizeStyles.sm": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "thumbOnSizeStyles",
+      "declarations": {
+        "width": "var(--_switch-thumb-width, 16px)",
+        "height": "var(--_switch-thumb-height, 16px)",
+        "transform": [
+          "translateX(calc(100cqi - 50cqb - 50%))",
+          "none",
+          "translateX(calc(-1 * calc(100cqi - 50cqb - 50%)))"
+        ],
+        "inset-inline-start": "auto",
+        "inset-inline-end": "calc(50cqb - var(--_switch-thumb-width, 16px) / 2)"
+      }
+    },
+    "thumbOnSizeStyles.md": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "thumbOnSizeStyles",
+      "declarations": {
+        "width": "var(--_switch-thumb-width, 20px)",
+        "height": "var(--_switch-thumb-height, 20px)",
+        "transform": [
+          "translateX(calc(100cqi - 50cqb - 50%))",
+          "none",
+          "translateX(calc(-1 * calc(100cqi - 50cqb - 50%)))"
+        ],
+        "inset-inline-start": "auto",
+        "inset-inline-end": "calc(50cqb - var(--_switch-thumb-width, 20px) / 2)"
+      }
+    },
+    "pressedAlphaLayered": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "pressOwnerStyles",
+      "declarations": {
+        "animation-name": "none"
+      }
+    },
+    "labelWrapperSizeStyles.sm": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "labelWrapperSizeStyles",
+      "declarations": {
+        "min-height": "20px"
+      }
+    },
+    "labelWrapperSizeStyles.md": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "labelWrapperSizeStyles",
+      "declarations": {
+        "min-height": "24px"
+      }
+    },
+    "container": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--_switch-field-gap, var(--spacing-2))"
+      }
+    },
+    "containerLabelHidden": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "0"
+      }
+    },
+    "containerSpread": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "justify-content": "space-between",
+        "width": "100%"
+      }
+    },
+    "statusGap": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-top": "var(--spacing-2)"
+      }
+    },
+    "switchWrapper": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "flex-shrink": "0",
+        "isolation": "isolate"
+      }
+    },
+    "switchWrapperInteractive": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom"
+      }
+    },
+    "input": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "50%",
+        "margin": "0",
+        "padding": "0",
+        "opacity": "0",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "z-index": "1"
+      }
+    },
+    "inputCoarse": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": [
+          "100%",
+          "calc(100% + var(--astryx-hit-inset-left, 0px) + var(--astryx-hit-inset-right, 0px))"
+        ],
+        "height": [
+          "100%",
+          "calc(100% + var(--astryx-hit-inset-top, 0px) + var(--astryx-hit-inset-bottom, 0px))"
+        ],
+        "transform": [
+          "translate(-50%, -50%)",
+          "translate(calc(-50% + (var(--astryx-hit-inset-right, 0px) - var(--astryx-hit-inset-left, 0px)) / 2), calc(-50% + (var(--astryx-hit-inset-bottom, 0px) - var(--astryx-hit-inset-top, 0px)) / 2))"
+        ]
+      }
+    },
+    "inputDisabled": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "inputBusy": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "none"
+      }
+    },
+    "track": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none",
+          "block"
+        ],
+        "align-items": "center",
+        "container-type": "size",
+        "border-radius": [
+          "var(--radius-full)",
+          "inherit"
+        ],
+        "transition-property": "background-color",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "box-sizing": "border-box",
+        "border-width": [
+          "0",
+          "1px"
+        ],
+        "border-style": [
+          "none",
+          "solid"
+        ],
+        "position": [
+          "relative",
+          "absolute"
+        ],
+        "isolation": "isolate",
+        "border-color": "CanvasText",
+        "background-image": [
+          "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))",
+          "none"
+        ],
+        "content": "\"\"",
+        "opacity": [
+          "1",
+          "0"
+        ],
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both",
+        "inset": "0",
+        "z-index": [
+          "1",
+          "0"
+        ],
+        "pointer-events": "none",
+        "background-color": [
+          "var(--color-overlay-pressed)",
+          "var(--_switch-fade-fill, transparent)"
+        ],
+        "will-change": "var(--astryx-motion-will-change-after, auto)"
+      }
+    },
+    "trackFocus": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline": [
+          "none",
+          "var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color)"
+        ],
+        "outline-offset": "var(--focus-outline-offset)"
+      }
+    },
+    "trackOff": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-background-gray)",
+          "Canvas",
+          "color-mix(in srgb, var(--color-background-gray), var(--color-tint-hover) 5%)"
+        ]
+      }
+    },
+    "trackOn": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-accent)",
+          "Highlight",
+          "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+        ]
+      }
+    },
+    "trackDisabled": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "border-color": "GrayText"
+      }
+    },
+    "trackDisabledOff": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-gray)"
+      }
+    },
+    "thumb": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none",
+          "block"
+        ],
+        "align-items": "center",
+        "justify-content": "center",
+        "border-radius": [
+          "50%",
+          "inherit"
+        ],
+        "transition-property": [
+          "transform, width, height",
+          "none"
+        ],
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "position": "absolute",
+        "inset-block": "0",
+        "margin-block": "auto",
+        "z-index": "2",
+        "pointer-events": "none",
+        "content": "\"\"",
+        "opacity": [
+          "1",
+          "0"
+        ],
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both",
+        "inset": "0",
+        "background-color": "var(--color-overlay-pressed)",
+        "box-shadow": "var(--shadow-low)",
+        "will-change": "var(--astryx-motion-will-change-after, auto)",
+        "background-image": [
+          "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))",
+          "none"
+        ]
+      }
+    },
+    "thumbOff": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-background-surface)",
+          "CanvasText"
+        ]
+      }
+    },
+    "thumbOn": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-background-surface)",
+          "HighlightText"
+        ]
+      }
+    },
+    "labelWrapper": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "justify-content": "center"
+      }
+    },
+    "description": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "width": {
+      "file": "src/Switch/Switch.tsx",
+      "group": "dynamicWidthStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    }
+  },
+  "keyAliases": {
+    "trackSizeStyles.sm": {
+      "scope": "Switch#trackSizeStyles",
+      "key": "sm"
+    },
+    "trackSizeStyles.md": {
+      "scope": "Switch#trackSizeStyles",
+      "key": "md"
+    },
+    "thumbOffSizeStyles.sm": {
+      "scope": "Switch#thumbOffSizeStyles",
+      "key": "sm"
+    },
+    "thumbOffSizeStyles.md": {
+      "scope": "Switch#thumbOffSizeStyles",
+      "key": "md"
+    },
+    "thumbOnSizeStyles.sm": {
+      "scope": "Switch#thumbOnSizeStyles",
+      "key": "sm"
+    },
+    "thumbOnSizeStyles.md": {
+      "scope": "Switch#thumbOnSizeStyles",
+      "key": "md"
+    },
+    "labelWrapperSizeStyles.sm": {
+      "scope": "Switch#labelWrapperSizeStyles",
+      "key": "sm"
+    },
+    "labelWrapperSizeStyles.md": {
+      "scope": "Switch#labelWrapperSizeStyles",
+      "key": "md"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 7,
+    "styleKeys": 31,
+    "expectedStyleKeys": 31,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 183,
+    "staticDeclarations": 182,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 2,
+    "tokens": 29,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "RadioList",
+  "sources": [
+    "src/RadioList/RadioList.tsx",
+    "src/RadioList/RadioListItem.tsx",
+    "src/RadioList/RadioListReasonContext.ts",
+    "src/RadioList/index.ts"
+  ],
+  "source": "src/RadioList/RadioList.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/rtlStyles.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Indicator/indicator.markers.stylex.ts",
+      "names": [
+        "indicatorScope"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
+    {
+      "module": "src/privateAttributes/press.stylex.ts",
+      "names": [
+        "indicatorPressPaintStyles",
+        "rowPressLayerStyles",
+        "rowPressPaintStyles"
+      ],
+      "spec": "privateAttributes.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/Field.tsx",
+      "names": [
+        "Field",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/useIndicator.ts",
+      "names": [
+        "useIndicator"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "component": "Item",
+      "module": "src/Item/Item.tsx",
+      "names": [
+        "Item"
+      ],
+      "spec": "Item.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--_radio-row-press",
+    "--spacing-2",
+    "--spacing-5"
+  ],
+  "markers": {
+    "indicatorScope": {
+      "name": "indicatorScope",
+      "module": "src/Indicator/indicator.markers.stylex.ts"
+    }
+  },
+  "scopes": [
+    {
+      "id": "RadioList#styles",
+      "file": "src/RadioList/RadioList.tsx",
+      "variable": "styles",
+      "styles": {
+        "radiogroup": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "horizontal": [
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "radiogroup": {
+          "file": "src/RadioList/RadioList.tsx",
+          "line": 76
+        },
+        "vertical": {
+          "file": "src/RadioList/RadioList.tsx",
+          "line": 79
+        },
+        "horizontal": {
+          "file": "src/RadioList/RadioList.tsx",
+          "line": 83
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "RadioListItem#styles",
+      "file": "src/RadioList/RadioListItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "radioWrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "input": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "indicatorSlot": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ]
+      },
+      "selectors": {
+        "indicatorPressOverlay": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "50%"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_radio-row-press, transparent)"
+              }
+            ]
+          }
+        ],
+        "input": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "inputCoarse": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "min-inline-size",
+                "value": "24px"
+              },
+              {
+                "prop": "min-block-size",
+                "value": "24px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "radioWrapper": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 62
+        },
+        "indicatorPressOverlay": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 83
+        },
+        "input": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 94
+        },
+        "inputCoarse": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 106
+        },
+        "inputDisabled": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 112
+        },
+        "indicatorSlot": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 116
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "RadioListItem#wrapperSizeStyles",
+      "file": "src/RadioList/RadioListItem.tsx",
+      "variable": "wrapperSizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          }
+        ],
+        "md": [
+          {
+            "prop": "width",
+            "value": "24px"
+          },
+          {
+            "prop": "height",
+            "value": "24px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 122
+        },
+        "md": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 126
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "RadioListItem#rowStyles",
+      "file": "src/RadioList/RadioListItem.tsx",
+      "variable": "rowStyles",
+      "styles": {
+        "root": [
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/RadioList/RadioListItem.tsx",
+          "line": 141
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "radiogroup": {
+      "file": "src/RadioList/RadioList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex"
+      }
+    },
+    "vertical": {
+      "file": "src/RadioList/RadioList.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "column",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "horizontal": {
+      "file": "src/RadioList/RadioList.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "row",
+        "gap": "var(--spacing-5)"
+      }
+    },
+    "radioWrapper": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "isolation": "isolate"
+      }
+    },
+    "indicatorPressOverlay": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "0",
+        "border-radius": "50%",
+        "pointer-events": "none",
+        "background-color": "var(--_radio-row-press, transparent)"
+      }
+    },
+    "input": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "50%",
+        "margin": "0",
+        "padding": "0",
+        "opacity": "0",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "z-index": "1"
+      }
+    },
+    "inputCoarse": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-inline-size": "24px",
+        "min-block-size": "24px"
+      }
+    },
+    "inputDisabled": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "indicatorSlot": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "sm": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "width": "20px",
+        "height": "20px"
+      }
+    },
+    "md": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "width": "24px",
+        "height": "24px"
+      }
+    },
+    "root": {
+      "file": "src/RadioList/RadioListItem.tsx",
+      "group": "rowStyles",
+      "declarations": {
+        "padding-block": "0",
+        "padding-inline": "0",
+        "border-radius": "0",
+        "min-width": "0",
+        "background-color": "transparent"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 12,
+    "expectedStyleKeys": 12,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 38,
+    "staticDeclarations": 38,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 3,
+    "coveragePercent": 100
+  }
+}

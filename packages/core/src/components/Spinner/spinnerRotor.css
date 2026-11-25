@@ -1,0 +1,27 @@
+@layer astryx-base {
+  /* 官方 spinnerRotorStyles.turn：compositor 上旋转，100 圈一次迭代。 */
+  .astryx-spinner__rotor {
+    will-change: transform;
+    animation-duration: calc(var(--_astryx-pre-tempo-duration-slow-min, var(--duration-slow-min)) * 100);
+    animation-iteration-count: infinite;
+    animation-name: spinner-rotation;
+    animation-timing-function: linear;
+  }
+
+  /* 官方 reduced motion：减速但不停（停住的环读作坏了）。 */
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-spinner__rotor {
+      animation-duration: calc(3s * 100);
+    }
+  }
+
+  /* 官方 rotation keyframes：0% → 360deg × 100（去 hash 同名）。 */
+  @keyframes spinner-rotation {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(36000deg);
+    }
+  }
+}

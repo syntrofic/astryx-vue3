@@ -1,0 +1,1411 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "utils",
+  "sources": [
+    "src/utils/accessibleName.ts",
+    "src/utils/boxHold.ts",
+    "src/utils/browserClickWait.ts",
+    "src/utils/calendarDateParser.ts",
+    "src/utils/calendarSystem.ts",
+    "src/utils/chainEventHandlers.ts",
+    "src/utils/characters.ts",
+    "src/utils/clickGuard.ts",
+    "src/utils/coarsePointer.ts",
+    "src/utils/color.ts",
+    "src/utils/composeEventHandlers.ts",
+    "src/utils/dateParser.ts",
+    "src/utils/dateTypes.ts",
+    "src/utils/devWarning.ts",
+    "src/utils/disabledInteraction.ts",
+    "src/utils/edgeAutoscroll.ts",
+    "src/utils/enabledEdgeIndex.ts",
+    "src/utils/flatTree.ts",
+    "src/utils/focusOutline.stylex.ts",
+    "src/utils/focusReturn.ts",
+    "src/utils/getKey.ts",
+    "src/utils/getNodeText.ts",
+    "src/utils/groupItems.ts",
+    "src/utils/hitArea.ts",
+    "src/utils/ime.ts",
+    "src/utils/index.ts",
+    "src/utils/inputAge.ts",
+    "src/utils/inputAria.ts",
+    "src/utils/inputPresentation.ts",
+    "src/utils/inputStream.ts",
+    "src/utils/interactionModality.ts",
+    "src/utils/interactionOverlay.stylex.ts",
+    "src/utils/isApplePlatform.ts",
+    "src/utils/isFocusDetached.ts",
+    "src/utils/isRenderable.ts",
+    "src/utils/layoutViewport.ts",
+    "src/utils/mergeProps.ts",
+    "src/utils/mergeRefs.ts",
+    "src/utils/moduleLoader.ts",
+    "src/utils/nodeType.ts",
+    "src/utils/pageScroller.ts",
+    "src/utils/parseStyleKey.ts",
+    "src/utils/plainDate.ts",
+    "src/utils/presentation.ts",
+    "src/utils/pressClaim.ts",
+    "src/utils/pressDisabled.ts",
+    "src/utils/pressFeedback.ts",
+    "src/utils/pressGesture.ts",
+    "src/utils/primaryClick.ts",
+    "src/utils/rowMotion.ts",
+    "src/utils/rtlStyles.ts",
+    "src/utils/safeUrl.ts",
+    "src/utils/scrollView.ts",
+    "src/utils/scrollingAncestor.ts",
+    "src/utils/selectionLock.ts",
+    "src/utils/setInputValue.ts",
+    "src/utils/sharedContext.ts",
+    "src/utils/sharedForReact.ts",
+    "src/utils/sharedMutationObserver.ts",
+    "src/utils/sharedRealm.ts",
+    "src/utils/sharedResizeObserver.ts",
+    "src/utils/standaloneMonthCapitals.generated.ts",
+    "src/utils/textDirection.ts",
+    "src/utils/themeProps.ts",
+    "src/utils/timeFormat.ts",
+    "src/utils/timeParser.ts",
+    "src/utils/touchEndMark.ts",
+    "src/utils/touchHitArea.ts",
+    "src/utils/touchPresentation.stylex.ts",
+    "src/utils/touchPresentation.ts",
+    "src/utils/touchQueries.ts",
+    "src/utils/triggerFocus.ts",
+    "src/utils/typeaheadMatch.ts",
+    "src/utils/types.ts",
+    "src/utils/unicodeDigits.ts",
+    "src/utils/useFocusAcrossSwap.ts",
+    "src/utils/useFocusLeavingChange.ts",
+    "src/utils/windowExtent.ts"
+  ],
+  "source": "src/utils/accessibleName.ts",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionFadeConsts"
+      ],
+      "spec": "motion.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--_focus-outline",
+    "--_focus-outline-offset",
+    "--_press-paint",
+    "--_press-paint-image",
+    "--astryx-press-alpha",
+    "--color-neutral",
+    "--color-overlay-hover",
+    "--color-overlay-pressed",
+    "--duration-exit",
+    "--ease-exit",
+    "--focus-outline-color",
+    "--focus-outline-offset",
+    "--focus-outline-style",
+    "--focus-outline-width"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "focusOutline#focusOutlineStyles",
+      "file": "src/utils/focusOutline.stylex.ts",
+      "variable": "focusOutlineStyles",
+      "styles": {
+        "focusVisible": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "focusWithin": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "focusWithinFirstChild": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "focusWithinCombobox": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "suppressed": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "publishFocusVisibleVars": [
+          {
+            "prop": "--_focus-outline",
+            "value": "none"
+          },
+          {
+            "prop": "--_focus-outline-offset",
+            "value": "0"
+          }
+        ],
+        "focusWithinOrPublished": [
+          {
+            "prop": "outline",
+            "value": "var(--_focus-outline, none)"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "var(--_focus-outline-offset, 0)"
+          }
+        ]
+      },
+      "selectors": {
+        "focusVisible": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "focusWithin": [
+          {
+            "path": [
+              ":has(:focus-visible)"
+            ],
+            "suffix": ":has(:focus-visible)",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "focusWithinFirstChild": [
+          {
+            "path": [
+              ":has(> :first-child:focus-visible)"
+            ],
+            "suffix": ":has(> :first-child:focus-visible)",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "focusWithinCombobox": [
+          {
+            "path": [
+              ":has(> [role=\"combobox\"]:focus-visible)"
+            ],
+            "suffix": ":has(> [role=\"combobox\"]:focus-visible)",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "publishFocusVisibleVars": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "--_focus-outline",
+                "value": "var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color)"
+              },
+              {
+                "prop": "--_focus-outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "focusWithinOrPublished": [
+          {
+            "path": [
+              ":has(:focus-visible)"
+            ],
+            "suffix": ":has(:focus-visible)",
+            "decls": [
+              {
+                "prop": "outline",
+                "value": "var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "focusVisible": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 95
+        },
+        "focusWithin": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 110
+        },
+        "focusWithinFirstChild": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 139
+        },
+        "focusWithinCombobox": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 163
+        },
+        "suppressed": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 193
+        },
+        "publishFocusVisibleVars": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 198
+        },
+        "focusWithinOrPublished": {
+          "file": "src/utils/focusOutline.stylex.ts",
+          "line": 208
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "interactionOverlay#interactionOverlayStyles",
+      "file": "src/utils/interactionOverlay.stylex.ts",
+      "variable": "interactionOverlayStyles",
+      "styles": {
+        "backgroundColor": [
+          {
+            "prop": "--_press-paint",
+            "value": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)"
+          },
+          {
+            "prop": "--_press-paint-image",
+            "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "backgroundImage": [
+          {
+            "prop": "--_press-paint",
+            "value": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)"
+          },
+          {
+            "prop": "--_press-paint-image",
+            "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          }
+        ],
+        "backgroundImageOnNeutral": [
+          {
+            "prop": "--_press-paint",
+            "value": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)"
+          },
+          {
+            "prop": "--_press-paint-image",
+            "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          },
+          {
+            "prop": "background-image",
+            "value": "linear-gradient(var(--color-neutral), var(--color-neutral))"
+          }
+        ],
+        "pressedBackgroundColor": [
+          {
+            "prop": "--_press-paint",
+            "value": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)"
+          },
+          {
+            "prop": "--_press-paint-image",
+            "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          }
+        ],
+        "pressedAlpha": [
+          {
+            "prop": "--_press-paint",
+            "value": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)"
+          },
+          {
+            "prop": "--_press-paint-image",
+            "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          }
+        ]
+      },
+      "selectors": {
+        "backgroundColor": [
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover"
+            ],
+            "suffix": ":hover",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          }
+        ],
+        "backgroundImage": [
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover"
+            ],
+            "suffix": ":hover",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          }
+        ],
+        "backgroundImageOnNeutral": [
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover"
+            ],
+            "suffix": ":hover",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover)), linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image), linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image), linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          }
+        ],
+        "pressedBackgroundColor": [
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-pressed)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              ":active",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_press-paint-image)"
+              }
+            ]
+          }
+        ],
+        "pressedAlpha": [
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              },
+              {
+                "prop": "animation-name",
+                "value": "pressRelease",
+                "keyframes": true
+              },
+              {
+                "prop": "animation-duration",
+                "value": "var(--duration-exit)"
+              },
+              {
+                "prop": "animation-timing-function",
+                "value": "var(--ease-exit)"
+              },
+              {
+                "prop": "animation-fill-mode",
+                "value": "both"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "min(var(--duration-exit), 200ms)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "backgroundColor": {
+          "file": "src/utils/interactionOverlay.stylex.ts",
+          "line": 210
+        },
+        "backgroundImage": {
+          "file": "src/utils/interactionOverlay.stylex.ts",
+          "line": 244
+        },
+        "backgroundImageOnNeutral": {
+          "file": "src/utils/interactionOverlay.stylex.ts",
+          "line": 266
+        },
+        "pressedBackgroundColor": {
+          "file": "src/utils/interactionOverlay.stylex.ts",
+          "line": 294
+        },
+        "pressedAlpha": {
+          "file": "src/utils/interactionOverlay.stylex.ts",
+          "line": 330
+        }
+      },
+      "keyframes": {
+        "pressRelease": {
+          "file": "src/utils/interactionOverlay.stylex.ts",
+          "frames": {
+            "from": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "1"
+              }
+            ],
+            "to": [
+              {
+                "prop": "--astryx-press-alpha",
+                "value": "0"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "rtlStyles#rtlStyles",
+      "file": "src/utils/rtlStyles.ts",
+      "variable": "rtlStyles",
+      "styles": {},
+      "selectors": {
+        "mirror": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scaleX(-1)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {
+        "centerInline": {
+          "params": [
+            "blockOffset"
+          ],
+          "decls": [
+            {
+              "prop": "left",
+              "value": "50%"
+            },
+            {
+              "prop": "transform",
+              "value": "translate(-50%, {{blockOffset}})",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "mirror": {
+          "file": "src/utils/rtlStyles.ts",
+          "line": 30
+        },
+        "centerInline": {
+          "file": "src/utils/rtlStyles.ts",
+          "line": 33
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "focusVisible": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "outline-width": [
+          "0",
+          "var(--focus-outline-width)"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)"
+        ],
+        "outline-offset": [
+          "0",
+          "var(--focus-outline-offset)"
+        ],
+        "outline-color": "var(--focus-outline-color)"
+      }
+    },
+    "focusWithin": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "outline-width": [
+          "0",
+          "var(--focus-outline-width)"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)"
+        ],
+        "outline-offset": [
+          "0",
+          "var(--focus-outline-offset)"
+        ],
+        "outline-color": "var(--focus-outline-color)"
+      }
+    },
+    "focusWithinFirstChild": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "outline-width": [
+          "0",
+          "var(--focus-outline-width)"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)"
+        ],
+        "outline-offset": [
+          "0",
+          "var(--focus-outline-offset)"
+        ],
+        "outline-color": "var(--focus-outline-color)"
+      }
+    },
+    "focusWithinCombobox": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "outline-width": [
+          "0",
+          "var(--focus-outline-width)"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)"
+        ],
+        "outline-offset": [
+          "0",
+          "var(--focus-outline-offset)"
+        ],
+        "outline-color": "var(--focus-outline-color)"
+      }
+    },
+    "suppressed": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "outline-width": "0",
+        "outline-style": "none",
+        "outline-offset": "0"
+      }
+    },
+    "publishFocusVisibleVars": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "--_focus-outline": [
+          "none",
+          "var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color)"
+        ],
+        "--_focus-outline-offset": [
+          "0",
+          "var(--focus-outline-offset)"
+        ]
+      }
+    },
+    "focusWithinOrPublished": {
+      "file": "src/utils/focusOutline.stylex.ts",
+      "group": "focusOutlineStyles",
+      "declarations": {
+        "outline": [
+          "var(--_focus-outline, none)",
+          "var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color)"
+        ],
+        "outline-offset": [
+          "var(--_focus-outline-offset, 0)",
+          "var(--focus-outline-offset)"
+        ]
+      }
+    },
+    "backgroundColor": {
+      "file": "src/utils/interactionOverlay.stylex.ts",
+      "group": "interactionOverlayStyles",
+      "declarations": {
+        "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
+        "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "background-color": [
+          "transparent",
+          "var(--color-overlay-pressed)",
+          "var(--color-overlay-hover)"
+        ],
+        "--astryx-press-alpha": "1",
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both",
+        "background-image": "var(--_press-paint-image)"
+      }
+    },
+    "backgroundImage": {
+      "file": "src/utils/interactionOverlay.stylex.ts",
+      "group": "interactionOverlayStyles",
+      "declarations": {
+        "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
+        "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--astryx-press-alpha": "1",
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both",
+        "background-image": [
+          "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))",
+          "none",
+          "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))",
+          "var(--_press-paint-image)"
+        ]
+      }
+    },
+    "backgroundImageOnNeutral": {
+      "file": "src/utils/interactionOverlay.stylex.ts",
+      "group": "interactionOverlayStyles",
+      "declarations": {
+        "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
+        "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "background-image": [
+          "linear-gradient(var(--color-neutral), var(--color-neutral))",
+          "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral))",
+          "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover)), linear-gradient(var(--color-neutral), var(--color-neutral))",
+          "var(--_press-paint-image), linear-gradient(var(--color-neutral), var(--color-neutral))"
+        ],
+        "--astryx-press-alpha": "1",
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both"
+      }
+    },
+    "pressedBackgroundColor": {
+      "file": "src/utils/interactionOverlay.stylex.ts",
+      "group": "interactionOverlayStyles",
+      "declarations": {
+        "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
+        "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--astryx-press-alpha": "1",
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both",
+        "background-color": [
+          "var(--color-overlay-pressed)",
+          "transparent"
+        ],
+        "background-image": "var(--_press-paint-image)"
+      }
+    },
+    "pressedAlpha": {
+      "file": "src/utils/interactionOverlay.stylex.ts",
+      "group": "interactionOverlayStyles",
+      "declarations": {
+        "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
+        "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--astryx-press-alpha": "1",
+        "animation-duration": [
+          "var(--duration-exit)",
+          "min(var(--duration-exit), 200ms)"
+        ],
+        "animation-timing-function": "var(--ease-exit)",
+        "animation-fill-mode": "both"
+      }
+    },
+    "mirror": {
+      "file": "src/utils/rtlStyles.ts",
+      "group": "rtlStyles",
+      "declarations": {
+        "transform": "scaleX(-1)"
+      }
+    },
+    "centerInline": {
+      "file": "src/utils/rtlStyles.ts",
+      "group": "rtlStyles",
+      "dynamic": true,
+      "params": [
+        "blockOffset"
+      ],
+      "declarations": {
+        "left": "50%",
+        "transform": {
+          "unresolved": true,
+          "expression": "translate(-50%, {{blockOffset}})"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 14,
+    "expectedStyleKeys": 14,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 115,
+    "staticDeclarations": 114,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 1,
+    "tokens": 14,
+    "coveragePercent": 100
+  }
+}

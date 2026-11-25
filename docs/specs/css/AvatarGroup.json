@@ -1,0 +1,495 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "AvatarGroup",
+  "sources": [
+    "src/AvatarGroup/AvatarGroup.tsx",
+    "src/AvatarGroup/AvatarGroupContext.ts",
+    "src/AvatarGroup/AvatarGroupOverflow.tsx",
+    "src/AvatarGroup/index.ts"
+  ],
+  "source": "src/AvatarGroup/AvatarGroup.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Avatar/Avatar.tsx",
+      "names": [
+        "shapeStyles"
+      ],
+      "spec": "Avatar.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_avatar-group-overlap",
+    "--_avatar-radius",
+    "--color-background-surface",
+    "--color-neutral",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--font-weight-medium",
+    "--spacing-2",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "AvatarGroup#styles",
+      "file": "src/AvatarGroup/AvatarGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(-1 * var(--_avatar-group-overlap))"
+          }
+        ]
+      },
+      "selectors": {
+        "root": [
+          {
+            "path": [
+              ":empty"
+            ],
+            "suffix": ":empty",
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/AvatarGroup/AvatarGroup.tsx",
+          "line": 79
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "AvatarGroup#dynamicStyles",
+      "file": "src/AvatarGroup/AvatarGroup.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "AvatarGroup.dynamicStyles.overlap": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "--_avatar-group-overlap",
+              "value": "{{offset}}px",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "AvatarGroup.dynamicStyles.overlap": {
+          "file": "src/AvatarGroup/AvatarGroup.tsx",
+          "line": 94
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "AvatarGroupOverflow#styles",
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_avatar-radius)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "border-width",
+            "value": "2px"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "background-image",
+            "value": "linear-gradient(var(--color-neutral), var(--color-neutral))"
+          }
+        ],
+        "button": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          }
+        ],
+        "AvatarGroupOverflow.styles.overlap": [
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--_avatar-group-overlap)"
+          }
+        ]
+      },
+      "selectors": {
+        "button": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+          "line": 69
+        },
+        "button": {
+          "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+          "line": 100
+        },
+        "AvatarGroupOverflow.styles.overlap": {
+          "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+          "line": 110
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "AvatarGroupOverflow#dynamicStyles",
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "size": {
+          "params": [
+            "s"
+          ],
+          "decls": [
+            {
+              "prop": "min-width",
+              "value": "s + 4",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "height",
+              "value": "s + 4",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "fontSize": {
+          "params": [
+            "s"
+          ],
+          "decls": [
+            {
+              "prop": "font-size",
+              "value": "max(var(--text-supporting-size), {{s * 0.35}}px)",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "line-height",
+              "value": "var(--text-supporting-leading)"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "AvatarGroupOverflow.dynamicStyles.overlap": {
+          "params": [
+            "offset"
+          ],
+          "decls": [
+            {
+              "prop": "--_avatar-group-overlap",
+              "value": "{{offset}}px",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "size": {
+          "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+          "line": 119
+        },
+        "fontSize": {
+          "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+          "line": 130
+        },
+        "AvatarGroupOverflow.dynamicStyles.overlap": {
+          "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+          "line": 140
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/AvatarGroup/AvatarGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "padding-inline-start": [
+          "calc(-1 * var(--_avatar-group-overlap))",
+          "0"
+        ]
+      }
+    },
+    "AvatarGroup.dynamicStyles.overlap": {
+      "file": "src/AvatarGroup/AvatarGroup.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "--_avatar-group-overlap": {
+          "unresolved": true,
+          "expression": "{{offset}}px"
+        }
+      }
+    },
+    "base": {
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "border-radius": "var(--_avatar-radius)",
+        "background-color": "var(--color-background-surface)",
+        "color": "var(--color-text-secondary)",
+        "font-family": "var(--font-family-body)",
+        "font-weight": "var(--font-weight-medium)",
+        "user-select": "none",
+        "border-width": "2px",
+        "border-style": "solid",
+        "border-color": "var(--color-background-surface)",
+        "box-sizing": "border-box",
+        "padding-inline": "var(--spacing-2)",
+        "background-image": "linear-gradient(var(--color-neutral), var(--color-neutral))"
+      }
+    },
+    "button": {
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "padding-block": "0"
+      }
+    },
+    "AvatarGroupOverflow.styles.overlap": {
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "var(--_avatar-group-overlap)"
+      }
+    },
+    "size": {
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "s"
+      ],
+      "declarations": {
+        "min-width": {
+          "unresolved": true,
+          "expression": "s + 4"
+        },
+        "height": {
+          "unresolved": true,
+          "expression": "s + 4"
+        }
+      }
+    },
+    "fontSize": {
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "s"
+      ],
+      "declarations": {
+        "font-size": {
+          "unresolved": true,
+          "expression": "max(var(--text-supporting-size), {{s * 0.35}}px)"
+        },
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "AvatarGroupOverflow.dynamicStyles.overlap": {
+      "file": "src/AvatarGroup/AvatarGroupOverflow.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "offset"
+      ],
+      "declarations": {
+        "--_avatar-group-overlap": {
+          "unresolved": true,
+          "expression": "{{offset}}px"
+        }
+      }
+    }
+  },
+  "keyAliases": {
+    "AvatarGroup.dynamicStyles.overlap": {
+      "scope": "AvatarGroup#dynamicStyles",
+      "key": "overlap"
+    },
+    "AvatarGroupOverflow.styles.overlap": {
+      "scope": "AvatarGroupOverflow#styles",
+      "key": "overlap"
+    },
+    "AvatarGroupOverflow.dynamicStyles.overlap": {
+      "scope": "AvatarGroupOverflow#dynamicStyles",
+      "key": "overlap"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 8,
+    "expectedStyleKeys": 8,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 4,
+    "declarations": 30,
+    "staticDeclarations": 25,
+    "dynamicDeclarations": 5,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 10,
+    "coveragePercent": 100
+  }
+}

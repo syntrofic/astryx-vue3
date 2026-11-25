@@ -1,0 +1,88 @@
+{
+  "name": "GridSpan",
+  "displayName": "Grid Span",
+  "group": "Layout",
+  "category": "Layout",
+  "tier": 1,
+  "keywords": [],
+  "description": "Grid item that spans multiple columns or rows.",
+  "props": [
+    {
+      "name": "columns",
+      "type": "number | 'full'",
+      "required": false,
+      "default": null,
+      "description": "Columns to span; use `'full'` to span all explicit columns."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Rows to span."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles applied to the span wrapper. Must be a stylex.create() value: not an inline style object like style={{}}."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name applied to the span wrapper."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles applied to the span wrapper. When `columns` or `rows` is set, its `grid-column` or `grid-row` replaces the same property in `style`."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the span wrapper."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Grid",
+    "docDir": "Grid",
+    "files": [
+      "Grid.doc.mjs",
+      "Grid.tsx",
+      "GridSpan.doc.mjs",
+      "GridSpan.tsx",
+      "index.ts"
+    ],
+    "loc": 610,
+    "exports": [
+      "Grid",
+      "GridProps",
+      "GridColumns",
+      "GridAlignment",
+      "GridSpan",
+      "GridSpanProps"
+    ]
+  },
+  "publicNames": [
+    "Grid",
+    "GridSpan"
+  ],
+  "categoryInherited": true
+}

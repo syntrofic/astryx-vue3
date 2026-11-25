@@ -1,0 +1,20 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+.base-typeahead-story-stage { display: flex; flex-direction: column; gap: var(--spacing-5); max-width: 32rem; }
+.base-typeahead-story-group { display: flex; flex-direction: column; gap: var(--spacing-1); }
+.base-typeahead-story-label { color: var(--color-text-primary); font: var(--font-weight-medium) var(--text-label-size)/var(--text-label-leading) var(--font-family-body); }
+.base-typeahead-story-field {
+  display: flex;
+  align-items: center;
+  width: 20rem;
+  min-height: var(--size-element-md);
+  background: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border-emphasized);
+  border-radius: var(--radius-element);
+  padding-inline: var(--spacing-2);
+}
+.base-typeahead-story-field:has(> input:focus-visible) {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+.base-typeahead-story-field--narrow { width: 16rem; max-width: 100%; }
+.base-typeahead-story-menu-field { width: auto; min-height: auto; padding-block: var(--spacing-1-5); border-color: var(--color-border); }

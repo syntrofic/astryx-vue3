@@ -1,0 +1,105 @@
+{
+  "name": "MetadataListItem",
+  "displayName": "Metadata List Item",
+  "group": "MetadataList",
+  "category": "Table & List",
+  "tier": 4,
+  "keywords": [],
+  "description": "A single labeled metadata value within a MetadataList.",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Content value for this metadata item."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Label text for this metadata item."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Icon rendered before the label text.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the item element: the label `dt` side by side, or the wrapper that holds the label and value when stacked. Must be a stylex.create() value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the item element (the label `dt` side by side, or the stacked wrapper). Prefer xstyle for styling; className is provided for integration with non-StyleX systems."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the item element (the label `dt` side by side, or the stacked wrapper). Prefer xstyle for styling; inline styles bypass StyleX optimization."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLDivElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the item element: the label `dt` side by side, or the stacked wrapper."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector. Side by side, the label gets `<id>-label` and the value gets `<id>-value`; stacked, the wrapper gets `<id>`."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "MetadataList",
+    "docDir": "MetadataList",
+    "files": [
+      "MetadataList.doc.mjs",
+      "MetadataList.tsx",
+      "MetadataListContext.tsx",
+      "MetadataListItem.doc.mjs",
+      "MetadataListItem.tsx",
+      "index.ts"
+    ],
+    "loc": 614,
+    "exports": [
+      "MetadataList",
+      "MetadataListProps",
+      "MetadataListColumns",
+      "MetadataListItem",
+      "MetadataListItemProps",
+      "MetadataListLabelConfig"
+    ]
+  },
+  "publicNames": [
+    "MetadataList",
+    "MetadataListItem"
+  ],
+  "categoryInherited": true
+}

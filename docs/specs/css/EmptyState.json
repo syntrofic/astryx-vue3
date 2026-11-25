@@ -1,0 +1,372 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "EmptyState",
+  "sources": [
+    "src/EmptyState/EmptyState.tsx",
+    "src/EmptyState/index.ts"
+  ],
+  "source": "src/EmptyState/EmptyState.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-weight-normal",
+    "--font-weight-semibold",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-4",
+    "--spacing-6",
+    "--spacing-8",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-large-leading",
+    "--text-large-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "EmptyState#styles",
+      "file": "src/EmptyState/EmptyState.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-8)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "containerCompact": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "title": [
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-large-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-large-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "titleCompact": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          }
+        ],
+        "description": [
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "descriptionCompact": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "textGroup": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "max-width",
+            "value": "360px"
+          }
+        ],
+        "actions": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-top",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "actionsCompact": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 32
+        },
+        "containerCompact": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 42
+        },
+        "title": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 47
+        },
+        "titleCompact": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 55
+        },
+        "description": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 59
+        },
+        "descriptionCompact": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 67
+        },
+        "textGroup": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 71
+        },
+        "actions": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 77
+        },
+        "actionsCompact": {
+          "file": "src/EmptyState/EmptyState.tsx",
+          "line": 84
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "container": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "justify-content": "center",
+        "text-align": "center",
+        "gap": "var(--spacing-4)",
+        "padding-block": "var(--spacing-8)",
+        "padding-inline": "var(--spacing-6)"
+      }
+    },
+    "containerCompact": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-4)",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "title": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin": "0",
+        "font-family": "inherit",
+        "font-size": "var(--text-large-size)",
+        "font-weight": "var(--font-weight-semibold)",
+        "line-height": "var(--text-large-leading)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "titleCompact": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)"
+      }
+    },
+    "description": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin": "0",
+        "font-family": "inherit",
+        "font-size": "var(--text-body-size)",
+        "font-weight": "var(--font-weight-normal)",
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "descriptionCompact": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "textGroup": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "max-width": "360px"
+      }
+    },
+    "actions": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "row",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "margin-top": "var(--spacing-1)"
+      }
+    },
+    "actionsCompact": {
+      "file": "src/EmptyState/EmptyState.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "column"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 9,
+    "expectedStyleKeys": 9,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 37,
+    "staticDeclarations": 37,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 17,
+    "coveragePercent": 100
+  }
+}

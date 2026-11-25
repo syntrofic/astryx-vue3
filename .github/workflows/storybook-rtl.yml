@@ -1,0 +1,159 @@
+name: Vue Storybook RTL
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths:
+      - 'apps/playground/**'
+      - 'packages/**'
+      - 'scripts/parity/rtl/**'
+      - 'scripts/snapshot-vue-story-api.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.base.json'
+      - '.github/workflows/storybook-rtl.yml'
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      full_scope:
+        type: boolean
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vue-storybook-rtl-${{ inputs.full_scope && github.run_id || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24.22.1'
+  RTL_FULL_SCOPE: ${{ inputs.full_scope || github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  build:
+    if: >-
+      inputs.full_scope ||
+      github.event_name == 'workflow_dispatch' ||
+      (!github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ci:run-rtl') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:run-rtl'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.shards.outputs.matrix }}
+      packages: ${{ steps.shards.outputs.packages }}
+      should_scan: ${{ steps.shards.outputs.should_scan }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - name: Publish Vue Storybook assets
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm --filter @syntrofic/playground build
+      - name: Plan package shards
+        id: shards
+        env:
+          RTL_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+        run: |
+          if [[ "$RTL_FULL_SCOPE" == true ]]; then RTL_BASE_SHA=''; fi
+          node scripts/parity/rtl/rtl-ci-scope.mjs "$RTL_BASE_SHA" apps/playground/dist >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: steps.shards.outputs.should_scan == 'true'
+        with:
+          name: vue-rtl-storybook
+          path: apps/playground/dist/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  scan:
+    name: RTL ${{ matrix.packageName }} ${{ matrix.part }}/${{ matrix.parts }}
+    needs: build
+    if: needs.build.outputs.should_scan == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - name: Install Chromium
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: vue-rtl-storybook
+          path: apps/playground/dist
+      - name: Scan package shard
+        env:
+          PACKAGE_NAME: ${{ matrix.packageName }}
+          COMPONENT_FILTER: ${{ matrix.filter }}
+          PART: ${{ matrix.part }}
+          PARTS: ${{ matrix.parts }}
+        run: |
+          pnpm rtl:audit --packages "$PACKAGE_NAME" --filter "$COMPONENT_FILTER" --concurrency 8 \
+            --shard "$PART/$PARTS" --shard-output "$RUNNER_TEMP/rtl-shard-$PART.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vue-rtl-shard-${{ matrix.packageName }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/rtl-shard-${{ matrix.part }}.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  report:
+    name: Vue RTL report
+    needs: [build, scan]
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        if: needs.build.outputs.should_scan == 'true' && needs.scan.result == 'success'
+        with:
+          name: vue-rtl-storybook
+          path: apps/playground/dist
+      - uses: actions/download-artifact@v8
+        if: needs.build.outputs.should_scan == 'true' && needs.scan.result == 'success'
+        with:
+          pattern: vue-rtl-shard-*
+          path: ${{ runner.temp }}/vue-rtl-shards
+      - name: Merge complete package shards
+        env:
+          RTL_PACKAGES: ${{ needs.build.outputs.packages }}
+          RTL_SCAN_RESULT: ${{ needs.scan.result }}
+        run: node scripts/parity/rtl/rtl-ci-report.mjs "$RUNNER_TEMP/vue-rtl-shards" "$RUNNER_TEMP/vue-rtl-reports"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vue-rtl-reports
+          path: ${{ runner.temp }}/vue-rtl-reports/*.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true

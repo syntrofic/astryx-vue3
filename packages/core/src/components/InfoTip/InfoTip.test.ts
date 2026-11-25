@@ -1,0 +1,77 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// InfoTip 测试：SSR 冒烟 + 变体 + 点击钉住/关闭。
+
+import {afterEach, describe, expect, it} from 'vitest';
+import {createSSRApp, h, nextTick, type Component} from 'vue';
+import {renderToString} from '@vue/server-renderer';
+import {mount} from '@vue/test-utils';
+import InfoTip from './InfoTip.vue';
+
+async function renderSSR(props: Record<string, unknown> = {}): Promise<string> {
+  const app = createSSRApp({
+    render: () => h(InfoTip as Component, props),
+  });
+  return renderToString(app);
+}
+
+function layerEl(): HTMLElement | null {
+  return document.body.querySelector<HTMLElement>('.astryx-tooltip');
+}
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+describe('InfoTip (SSR)', () => {
+  it('renders a named button with the tooltip description wiring', async () => {
+    const html = await renderSSR({content: 'Editors can change this field.'});
+    expect(html).toContain('<button');
+    expect(html).toContain('type="button"');
+    expect(html).toContain('aria-label="More information"');
+    expect(html).toMatch(/aria-describedby="_R_\d+_"/);
+    expect(html).toContain('aria-expanded="false"');
+    // 未显示时不输出 aria-controls，也没有 tooltip 层内容（只有 marker）。
+    expect(html).not.toContain('aria-controls');
+    expect(html).not.toContain('role="tooltip"');
+    expect(html).toContain('<template');
+    // 信息图标
+    expect(html).toContain('astryx-icon');
+  });
+
+  it('uses the provided label and size', async () => {
+    const html = await renderSSR({content: 'Help', label: 'About this metric', size: 'md'});
+    expect(html).toContain('aria-label="About this metric"');
+    expect(html).toContain('data-size="md"');
+  });
+
+  it('defaults to the sm icon size', async () => {
+    const html = await renderSSR({content: 'Help'});
+    expect(html).toContain('data-size="sm"');
+  });
+});
+
+describe('InfoTip (client)', () => {
+  it('pins the tooltip on click and closes it on the second click', async () => {
+    const wrapper = mount(InfoTip as Component, {
+      attachTo: document.body,
+      props: {content: 'Explain the metric'},
+    });
+    await nextTick();
+    const button = document.body.querySelector('button');
+    expect(button).not.toBeNull();
+
+    button?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).not.toBeNull();
+    expect(button?.getAttribute('aria-expanded')).toBe('true');
+    expect(button?.getAttribute('aria-controls')).toMatch(/^_R_/);
+
+    button?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).toBeNull();
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    wrapper.unmount();
+  });
+});

@@ -1,0 +1,129 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "CheckboxList",
+  "sources": [
+    "src/CheckboxList/CheckboxList.tsx",
+    "src/CheckboxList/CheckboxListContext.tsx",
+    "src/CheckboxList/CheckboxListItem.tsx",
+    "src/CheckboxList/index.ts",
+    "src/CheckboxList/requiredGroup.ts"
+  ],
+  "source": "src/CheckboxList/CheckboxList.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/privateAttributes/press.stylex.ts",
+      "names": [
+        "rowPressPaintStyles"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "CheckboxInput",
+      "module": "src/CheckboxInput/CheckboxInput.tsx",
+      "names": [
+        "CheckboxInput"
+      ],
+      "spec": "CheckboxInput.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/fieldParts.ts",
+      "names": [
+        "Field",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "List",
+      "module": "src/List/List.tsx",
+      "names": [
+        "List",
+        "ListItem"
+      ],
+      "spec": "List.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--color-accent-muted"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "CheckboxListItem#styles",
+      "file": "src/CheckboxList/CheckboxListItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "selected": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "selected": {
+          "file": "src/CheckboxList/CheckboxListItem.tsx",
+          "line": 53
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "selected": {
+      "file": "src/CheckboxList/CheckboxListItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-accent-muted)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 1,
+    "expectedStyleKeys": 1,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 1,
+    "staticDeclarations": 1,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 1,
+    "coveragePercent": 100
+  }
+}

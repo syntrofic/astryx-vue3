@@ -1,0 +1,17 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * @file table-selection-toolbar.css
+ * @output 无自有样式（保留文件以满足既有 import 链）
+ * @position TableSelectionToolbar 现在直接复用 `../Toolbar` 组件，官方同样如此
+ *   （官方实现就是 `<Toolbar endContent=…>`）；布局 / 边缘补偿 / 键盘导航的声明
+ *   只存在于 `components/Toolbar/Toolbar.vue` 一处，避免同名 `.astryx-toolbar`
+ *   规则在构建产物里互相覆盖（历史 bug：本文件的 [data-size] min-height 反压
+ *   Toolbar 自己的 `min-height: var(--size-element-sm)`，Toolbar L5 高度 44→56）。
+ *
+ * 保留本文件是因为 `Table/index.ts` 仍 import 它；若后续确认无引用可整体删除。
+ */
+
+@layer astryx-base {
+  /* 空：样式单一来源见 components/Toolbar/Toolbar.vue */
+}

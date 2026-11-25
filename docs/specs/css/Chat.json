@@ -1,0 +1,6974 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Chat",
+  "sources": [
+    "src/Chat/ChatComposer.tsx",
+    "src/Chat/ChatComposerDrawer.tsx",
+    "src/Chat/ChatComposerInput.tsx",
+    "src/Chat/ChatContext.tsx",
+    "src/Chat/ChatDictationButton.tsx",
+    "src/Chat/ChatLayout.tsx",
+    "src/Chat/ChatLayoutScrollButton.tsx",
+    "src/Chat/ChatMessage.tsx",
+    "src/Chat/ChatMessageBubble.tsx",
+    "src/Chat/ChatMessageList.tsx",
+    "src/Chat/ChatMessageMetadata.tsx",
+    "src/Chat/ChatPastedTextToken.tsx",
+    "src/Chat/ChatSendButton.tsx",
+    "src/Chat/ChatSystemMessage.tsx",
+    "src/Chat/ChatTokenizedText.tsx",
+    "src/Chat/ChatToolCalls.tsx",
+    "src/Chat/chatComposerSelection.ts",
+    "src/Chat/chatMessage.vars.stylex.ts",
+    "src/Chat/index.ts",
+    "src/Chat/keyboardSurface.ts",
+    "src/Chat/pastedTextLabel.ts",
+    "src/Chat/useChatComposerTokens.ts",
+    "src/Chat/useChatDictation.ts",
+    "src/Chat/useChatKeyboard.ts",
+    "src/Chat/useChatNewMessages.ts",
+    "src/Chat/useChatPasteAsToken.ts",
+    "src/Chat/useChatStreamScroll.ts",
+    "src/Chat/useSpeechRecognition.ts",
+    "src/Chat/useTriggerMenu.tsx"
+  ],
+  "source": "src/Chat/ChatComposer.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "fontWeightVars",
+        "radiusVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Badge",
+      "module": "src/Badge/index.ts",
+      "names": [
+        "Badge"
+      ],
+      "spec": "Badge.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Divider",
+      "module": "src/Divider/index.ts",
+      "names": [
+        "Divider"
+      ],
+      "spec": "Divider.json"
+    },
+    {
+      "component": "HoverCard",
+      "module": "src/HoverCard/index.ts",
+      "names": [
+        "HoverCard"
+      ],
+      "spec": "HoverCard.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon",
+        "useIcon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/useTouchTrigger.ts",
+      "names": [
+        "useOutsidePress",
+        "useTapStop"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/usePopover.tsx",
+      "names": [
+        "usePopover"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_button-radius",
+    "--_chat-avatar-offset",
+    "--_chat-composer-padding",
+    "--_chat-composer-radius",
+    "--border-width",
+    "--color-accent",
+    "--color-accent-muted",
+    "--color-background-muted",
+    "--color-background-popover",
+    "--color-background-surface",
+    "--color-border-emphasized",
+    "--color-error-muted",
+    "--color-icon-error",
+    "--color-icon-primary",
+    "--color-icon-secondary",
+    "--color-icon-success",
+    "--color-neutral",
+    "--color-on-error-muted",
+    "--color-on-warning-muted",
+    "--color-overlay-hover",
+    "--color-text-disabled",
+    "--color-text-error",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-text-success",
+    "--color-warning-muted",
+    "--duration-fast",
+    "--duration-fast-max",
+    "--duration-medium",
+    "--ease-standard",
+    "--focus-outline-width",
+    "--font-family-body",
+    "--font-family-code",
+    "--font-weight-medium",
+    "--font-weight-normal",
+    "--font-weight-semibold",
+    "--radius-chat",
+    "--radius-container",
+    "--radius-element",
+    "--radius-full",
+    "--radius-inner",
+    "--shadow-low",
+    "--shadow-med",
+    "--size-element-md",
+    "--spacing-0",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-10",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--spacing-6",
+    "--spacing-8",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ChatComposer#styles",
+      "file": "src/Chat/ChatComposer.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatComposer.styles.root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "0"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "--_chat-composer-radius",
+            "value": "var(--radius-chat)"
+          },
+          {
+            "prop": "--_chat-composer-padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "--_button-radius",
+            "value": "max(var(--radius-element), calc(var(--_chat-composer-radius) - var(--_chat-composer-padding)))"
+          }
+        ],
+        "rootDisabled": [
+          {
+            "prop": "opacity",
+            "value": "0.6"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "body": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "2"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--_chat-composer-padding)"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_chat-composer-radius)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "cursor",
+            "value": "text"
+          },
+          {
+            "prop": "transition-property",
+            "value": "box-shadow, border-color"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "header": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "min-height",
+            "value": "28px"
+          }
+        ],
+        "headerLeft": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "headerRight": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "auto"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "inputArea": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "textarea": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "resize",
+            "value": "none"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "caret-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "max-height",
+            "value": "176px"
+          }
+        ],
+        "ChatComposer.styles.footer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "min-height",
+            "value": "32px"
+          }
+        ],
+        "footerLeft": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "footerRight": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "interruptibleFooter": [
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          }
+        ],
+        "statusBar": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          }
+        ],
+        "statusTop": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--_chat-composer-padding)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--_chat-composer-padding) + var(--_chat-composer-radius))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--_chat-composer-radius))"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--_chat-composer-radius)"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--_chat-composer-radius)"
+          }
+        ],
+        "statusBottom": [
+          {
+            "prop": "padding-block-start",
+            "value": "calc(var(--_chat-composer-padding) + var(--_chat-composer-radius))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--_chat-composer-padding)"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "calc(-1 * var(--_chat-composer-radius))"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--_chat-composer-radius)"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--_chat-composer-radius)"
+          }
+        ],
+        "ChatComposer.styles.statusError": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-error-muted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-error-muted)"
+          }
+        ],
+        "statusWarning": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-warning-muted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-warning-muted)"
+          }
+        ],
+        "compact": [
+          {
+            "prop": "--_chat-composer-padding",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "body": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "textarea": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-disabled)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "ChatComposer.styles.statusError": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "statusWarning": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "ChatComposer.styles.root": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 140
+        },
+        "rootDisabled": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 158
+        },
+        "body": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 162
+        },
+        "header": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 178
+        },
+        "headerLeft": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 185
+        },
+        "headerRight": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 190
+        },
+        "inputArea": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 199
+        },
+        "textarea": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 203
+        },
+        "ChatComposer.styles.footer": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 218
+        },
+        "footerLeft": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 228
+        },
+        "footerRight": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 236
+        },
+        "interruptibleFooter": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 242
+        },
+        "statusBar": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 247
+        },
+        "statusTop": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 258
+        },
+        "statusBottom": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 266
+        },
+        "ChatComposer.styles.statusError": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 274
+        },
+        "statusWarning": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 287
+        },
+        "compact": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 300
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatComposer#elevationStyles",
+      "file": "src/Chat/ChatComposer.tsx",
+      "variable": "elevationStyles",
+      "styles": {
+        "low": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          }
+        ],
+        "none": [
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "padding",
+            "value": "calc(var(--_chat-composer-padding) - var(--border-width))"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "low": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-med)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "var(--shadow-med)"
+              }
+            ]
+          }
+        ],
+        "none": [
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "var(--color-accent)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px var(--color-accent-muted)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "low": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 322
+        },
+        "none": {
+          "file": "src/Chat/ChatComposer.tsx",
+          "line": 333
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatComposerDrawer#styles",
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatComposerDrawer.styles.root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--spacing-3) + var(--_chat-composer-radius, var(--radius-chat)))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--_chat-composer-radius, var(--radius-chat)))"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "background-image",
+            "value": "linear-gradient(var(--color-background-muted), var(--color-background-muted))"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--_chat-composer-radius, var(--radius-chat))"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--_chat-composer-radius, var(--radius-chat))"
+          }
+        ],
+        "toggleRow": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "1fr"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-4))"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "toggleContent": [
+          {
+            "prop": "grid-row",
+            "value": "1"
+          },
+          {
+            "prop": "grid-column",
+            "value": "1"
+          },
+          {
+            "prop": "justify-self",
+            "value": "start"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "toggleContentHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "collapseLabel": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "collapseBarHandle": [
+          {
+            "prop": "grid-row",
+            "value": "1"
+          },
+          {
+            "prop": "grid-column",
+            "value": "1"
+          },
+          {
+            "prop": "justify-self",
+            "value": "center"
+          },
+          {
+            "prop": "align-self",
+            "value": "start"
+          },
+          {
+            "prop": "width",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-icon-secondary)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color, opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "collapseBarHandleHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "contentGrid": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-rows",
+            "value": "1fr"
+          },
+          {
+            "prop": "transition-property",
+            "value": "grid-template-rows"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "contentGridCollapsed": [
+          {
+            "prop": "grid-template-rows",
+            "value": "0fr"
+          }
+        ],
+        "ChatComposerDrawer.styles.content": [
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-medium)"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "contentCollapsed": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "transition-delay",
+            "value": "0ms"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          }
+        ]
+      },
+      "selectors": {
+        "toggleRow": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "collapseLabel": [
+          {
+            "path": [
+              ":where-ancestor(:hover, default)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-primary)"
+              }
+            ]
+          }
+        ],
+        "collapseBarHandle": [
+          {
+            "path": [
+              ":where-ancestor(:hover, default)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-icon-primary)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatComposerDrawer.styles.root": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 111
+        },
+        "toggleRow": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 138
+        },
+        "toggleCollapsed": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 151
+        },
+        "toggleContent": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 152
+        },
+        "toggleContentHidden": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 167
+        },
+        "collapseLabel": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 171
+        },
+        "collapseBarHandle": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 184
+        },
+        "collapseBarHandleHidden": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 203
+        },
+        "contentGrid": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 210
+        },
+        "contentGridCollapsed": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 217
+        },
+        "ChatComposerDrawer.styles.content": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 220
+        },
+        "contentCollapsed": {
+          "file": "src/Chat/ChatComposerDrawer.tsx",
+          "line": 232
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatComposerInput#styles",
+      "file": "src/Chat/ChatComposerInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatComposerInput.styles.root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-height",
+            "value": "22px"
+          }
+        ],
+        "editable": [
+          {
+            "prop": "min-height",
+            "value": "22px"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre-wrap"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-word"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "22px"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "caret-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "placeholder": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "22px"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "tokenSpan": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "1lh"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "top"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "editable": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ],
+        "placeholder": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "ChatComposerInput.styles.root": {
+          "file": "src/Chat/ChatComposerInput.tsx",
+          "line": 274
+        },
+        "editable": {
+          "file": "src/Chat/ChatComposerInput.tsx",
+          "line": 280
+        },
+        "placeholder": {
+          "file": "src/Chat/ChatComposerInput.tsx",
+          "line": 304
+        },
+        "disabled": {
+          "file": "src/Chat/ChatComposerInput.tsx",
+          "line": 323
+        },
+        "tokenSpan": {
+          "file": "src/Chat/ChatComposerInput.tsx",
+          "line": 327
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatDictationButton#styles",
+      "file": "src/Chat/ChatDictationButton.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatDictationButton.styles.wrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "barsContainer": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "bar": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "center"
+          },
+          {
+            "prop": "transition-property",
+            "value": "transform, background-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "0.06s"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "ease-out"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "bar": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "ChatDictationButton.styles.wrapper": {
+          "file": "src/Chat/ChatDictationButton.tsx",
+          "line": 65
+        },
+        "barsContainer": {
+          "file": "src/Chat/ChatDictationButton.tsx",
+          "line": 71
+        },
+        "bar": {
+          "file": "src/Chat/ChatDictationButton.tsx",
+          "line": 79
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatLayout#styles",
+      "file": "src/Chat/ChatLayout.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatLayout.styles.root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "container-type",
+            "value": "inline-size"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "rootScrollable": [
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overflow-x",
+            "value": "hidden"
+          }
+        ],
+        "messageArea": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "auto"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "auto"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          }
+        ],
+        "ChatLayout.styles.emptyState": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "200px"
+          }
+        ],
+        "dockContainer": [
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "0"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "dockContainerFixed": [
+          {
+            "prop": "position",
+            "value": "fixed"
+          }
+        ],
+        "dockContainerSticky": [
+          {
+            "prop": "position",
+            "value": "sticky"
+          }
+        ],
+        "blurLayer": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "backdrop-filter",
+            "value": "blur(12px)"
+          },
+          {
+            "prop": "-webkit-backdrop-filter",
+            "value": "blur(12px)"
+          },
+          {
+            "prop": "height",
+            "value": "100px"
+          },
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 36px)"
+          },
+          {
+            "prop": "-webkit-mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 36px)"
+          }
+        ],
+        "dock": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "dockInner": [
+          {
+            "prop": "margin-inline",
+            "value": "auto"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "messageAreaCompact": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          }
+        ],
+        "messageAreaBalanced": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          }
+        ],
+        "messageAreaSpacious": [
+          {
+            "prop": "max-width",
+            "value": "800px"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "blurLayerCompact": [
+          {
+            "prop": "height",
+            "value": "80px"
+          },
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 24px)"
+          },
+          {
+            "prop": "-webkit-mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 24px)"
+          }
+        ],
+        "blurLayerBalanced": [
+          {
+            "prop": "height",
+            "value": "100px"
+          },
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 36px)"
+          },
+          {
+            "prop": "-webkit-mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 36px)"
+          }
+        ],
+        "blurLayerSpacious": [
+          {
+            "prop": "height",
+            "value": "120px"
+          },
+          {
+            "prop": "mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 48px)"
+          },
+          {
+            "prop": "-webkit-mask-image",
+            "value": "linear-gradient(to bottom, transparent, black 48px)"
+          }
+        ],
+        "dockCompact": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "dockBalanced": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "dockSpacious": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "dockInnerCompact": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "dockInnerBalanced": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "dockInnerSpacious": [
+          {
+            "prop": "max-width",
+            "value": "800px"
+          }
+        ]
+      },
+      "selectors": {
+        "dockFocusRing": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {
+        "messageAreaEndRoom": {
+          "params": [
+            "room"
+          ],
+          "decls": [
+            {
+              "prop": "padding-block-end",
+              "value": "calc(var(--spacing-6) + {{room}}px)",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "dockLift": {
+          "params": [
+            "lift"
+          ],
+          "decls": [
+            {
+              "prop": "bottom",
+              "value": "lift",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "ChatLayout.styles.root": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 125
+        },
+        "rootScrollable": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 138
+        },
+        "messageArea": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 143
+        },
+        "messageAreaEndRoom": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 161
+        },
+        "ChatLayout.styles.emptyState": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 165
+        },
+        "dockContainer": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 174
+        },
+        "dockContainerFixed": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 185
+        },
+        "dockContainerSticky": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 188
+        },
+        "dockLift": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 193
+        },
+        "blurLayer": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 197
+        },
+        "dock": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 210
+        },
+        "dockFocusRing": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 220
+        },
+        "dockInner": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 227
+        },
+        "messageAreaCompact": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 234
+        },
+        "messageAreaBalanced": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 238
+        },
+        "messageAreaSpacious": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 242
+        },
+        "blurLayerCompact": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 247
+        },
+        "blurLayerBalanced": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 252
+        },
+        "blurLayerSpacious": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 257
+        },
+        "dockCompact": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 263
+        },
+        "dockBalanced": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 267
+        },
+        "dockSpacious": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 271
+        },
+        "dockInnerCompact": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 276
+        },
+        "dockInnerBalanced": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 279
+        },
+        "dockInnerSpacious": {
+          "file": "src/Chat/ChatLayout.tsx",
+          "line": 282
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatLayoutScrollButton#styles",
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatLayoutScrollButton.styles.wrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "container": [
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "contain",
+            "value": "layout style"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-med)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity, transform, max-width, visibility"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast-max)"
+          }
+        ],
+        "hidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "max-width",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "visible": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "visibility",
+            "value": "visible"
+          }
+        ],
+        "collapsed": [
+          {
+            "prop": "max-width",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "expanded": [
+          {
+            "prop": "max-width",
+            "value": "200px"
+          }
+        ],
+        "button": [
+          {
+            "prop": "--radius-element",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "buttonWithLabel": [
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "container": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "ChatLayoutScrollButton.styles.wrapper": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 65
+        },
+        "container": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 70
+        },
+        "hidden": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 91
+        },
+        "visible": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 101
+        },
+        "collapsed": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 106
+        },
+        "expanded": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 109
+        },
+        "button": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 112
+        },
+        "buttonWithLabel": {
+          "file": "src/Chat/ChatLayoutScrollButton.tsx",
+          "line": 120
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatMessage#styles",
+      "file": "src/Chat/ChatMessage.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatMessage.styles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "rootGapCompact": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "rootGapBalanced": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "rootGapSpacious": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "rootAssistant": [
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-start"
+          }
+        ],
+        "rootUser": [
+          {
+            "prop": "flex-direction",
+            "value": "row-reverse"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-start"
+          }
+        ],
+        "rootSystem": [
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "avatarOffset": [
+          {
+            "prop": "--_chat-avatar-offset",
+            "value": "0px"
+          }
+        ],
+        "avatarWrap": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--_chat-avatar-offset)"
+          }
+        ],
+        "contentColumn": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "contentColumnSystem": [
+          {
+            "prop": "max-width",
+            "value": "90%"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "contentColumnAssistant": [
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          }
+        ],
+        "contentColumnUser": [
+          {
+            "prop": "align-items",
+            "value": "flex-end"
+          }
+        ],
+        "name": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "childrenWrap": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "childrenAssistant": [
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          }
+        ],
+        "childrenUser": [
+          {
+            "prop": "align-items",
+            "value": "flex-end"
+          }
+        ],
+        "childrenSystem": [
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "childrenGapCompact": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "childrenGapBalanced": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "childrenGapSpacious": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {
+        "avatarOffset": [
+          {
+            "path": [
+              ":has([data-chat-name])"
+            ],
+            "suffix": ":has([data-chat-name])",
+            "decls": [
+              {
+                "prop": "--_chat-avatar-offset",
+                "value": "var(--spacing-5)"
+              }
+            ]
+          }
+        ],
+        "avatarWrap": [
+          {
+            "path": [
+              ":empty"
+            ],
+            "suffix": ":empty",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "name": [
+          {
+            "path": [
+              ":empty"
+            ],
+            "suffix": ":empty",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "metadata": [
+          {
+            "path": [
+              ":empty"
+            ],
+            "suffix": ":empty",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatMessage.styles.root": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 89
+        },
+        "rootGapCompact": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 94
+        },
+        "rootGapBalanced": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 97
+        },
+        "rootGapSpacious": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 100
+        },
+        "rootAssistant": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 103
+        },
+        "rootUser": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 107
+        },
+        "rootSystem": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 111
+        },
+        "avatarOffset": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 120
+        },
+        "avatarWrap": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 126
+        },
+        "contentColumn": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 133
+        },
+        "contentColumnSystem": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 139
+        },
+        "contentColumnAssistant": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 143
+        },
+        "contentColumnUser": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 146
+        },
+        "name": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 149
+        },
+        "metadata": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 157
+        },
+        "childrenWrap": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 160
+        },
+        "childrenAssistant": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 166
+        },
+        "childrenUser": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 169
+        },
+        "childrenSystem": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 172
+        },
+        "childrenGapCompact": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 175
+        },
+        "childrenGapBalanced": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 178
+        },
+        "childrenGapSpacious": {
+          "file": "src/Chat/ChatMessage.tsx",
+          "line": 181
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatMessageBubble#styles",
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatMessageBubble.styles.content": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "max-width",
+            "value": "max(80%, 280px)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-chat)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "overflow-wrap",
+            "value": "break-word"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-word"
+          }
+        ],
+        "radiusCompact": [
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-container)"
+          }
+        ],
+        "paddingCompact": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "paddingBalanced": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "paddingSpacious": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "paddingBlockNone": [
+          {
+            "prop": "padding-block",
+            "value": "0"
+          }
+        ],
+        "metadataPaddingCompact": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "metadataPaddingBalanced": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "metadataPaddingSpacious": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "metadataReducedGap": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc(-1 * var(--spacing-1-5))"
+          }
+        ],
+        "headerReducedGap": [
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--spacing-1-5))"
+          }
+        ],
+        "nameRow": [
+          {
+            "prop": "height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "alignEnd": [
+          {
+            "prop": "text-align",
+            "value": "end"
+          }
+        ],
+        "assistant": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "user": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "ghost": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "groupFirstAssistant": [
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--radius-inner)"
+          }
+        ],
+        "groupMiddleAssistant": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-inner)"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--radius-inner)"
+          }
+        ],
+        "groupLastAssistant": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-inner)"
+          }
+        ],
+        "groupFirstUser": [
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--radius-inner)"
+          }
+        ],
+        "groupMiddleUser": [
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--radius-inner)"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--radius-inner)"
+          }
+        ],
+        "groupLastUser": [
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--radius-inner)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatMessageBubble.styles.content": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 108
+        },
+        "radiusCompact": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 121
+        },
+        "paddingCompact": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 124
+        },
+        "paddingBalanced": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 128
+        },
+        "paddingSpacious": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 132
+        },
+        "paddingBlockNone": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 136
+        },
+        "metadataPaddingCompact": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 140
+        },
+        "metadataPaddingBalanced": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 143
+        },
+        "metadataPaddingSpacious": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 146
+        },
+        "metadataReducedGap": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 149
+        },
+        "headerReducedGap": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 152
+        },
+        "nameRow": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 155
+        },
+        "alignEnd": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 160
+        },
+        "assistant": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 166
+        },
+        "user": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 170
+        },
+        "ghost": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 174
+        },
+        "groupFirstAssistant": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 182
+        },
+        "groupMiddleAssistant": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 185
+        },
+        "groupLastAssistant": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 189
+        },
+        "groupFirstUser": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 195
+        },
+        "groupMiddleUser": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 198
+        },
+        "groupLastUser": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 202
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatMessageBubble#dynamicStyles",
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "sizing": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "none"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "sizing": {
+          "file": "src/Chat/ChatMessageBubble.tsx",
+          "line": 209
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatMessageList#styles",
+      "file": "src/Chat/ChatMessageList.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatMessageList.styles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "inner": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "gapCompact": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "gapBalanced": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "gapSpacious": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "spacer": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "loadingTop": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "ChatMessageList.styles.emptyState": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "focusRingInset": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatMessageList.styles.root": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 125
+        },
+        "focusRingInset": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 133
+        },
+        "inner": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 139
+        },
+        "gapCompact": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 145
+        },
+        "gapBalanced": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 150
+        },
+        "gapSpacious": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 155
+        },
+        "spacer": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 160
+        },
+        "loadingTop": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 164
+        },
+        "ChatMessageList.styles.emptyState": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 169
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatMessageList#gapStyles",
+      "file": "src/Chat/ChatMessageList.tsx",
+      "variable": "gapStyles",
+      "styles": {
+        "0": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "1": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "2": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "3": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "4": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "6": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "8": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "10": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-10)"
+          }
+        ],
+        "0.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "1.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "0": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 179
+        },
+        "1": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 185
+        },
+        "2": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 191
+        },
+        "3": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 194
+        },
+        "4": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 197
+        },
+        "5": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 200
+        },
+        "6": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 203
+        },
+        "8": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 206
+        },
+        "10": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 209
+        },
+        "0.5": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 182
+        },
+        "1.5": {
+          "file": "src/Chat/ChatMessageList.tsx",
+          "line": 188
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatMessageMetadata#styles",
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatMessageMetadata.styles.meta": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "metaUser": [
+          {
+            "prop": "flex-direction",
+            "value": "row-reverse"
+          }
+        ],
+        "metaAssistant": [
+          {
+            "prop": "flex-direction",
+            "value": "row"
+          }
+        ],
+        "statusRow": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "ChatMessageMetadata.styles.statusError": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-error)"
+          }
+        ],
+        "statusPulse": [
+          {
+            "prop": "animation-name",
+            "value": "pulseKeyframes",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-duration",
+            "value": "1.5s"
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "ease-in-out"
+          },
+          {
+            "prop": "animation-iteration-count",
+            "value": "infinite"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "statusPulse": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-name",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "ChatMessageMetadata.styles.meta": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "line": 57
+        },
+        "metaUser": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "line": 67
+        },
+        "metaAssistant": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "line": 70
+        },
+        "statusRow": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "line": 73
+        },
+        "ChatMessageMetadata.styles.statusError": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "line": 78
+        },
+        "statusPulse": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "line": 81
+        }
+      },
+      "keyframes": {
+        "pulseKeyframes": {
+          "file": "src/Chat/ChatMessageMetadata.tsx",
+          "frames": {
+            "0%, 100%": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              }
+            ],
+            "50%": [
+              {
+                "prop": "opacity",
+                "value": "0.5"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatPastedTextToken#styles",
+      "file": "src/Chat/ChatPastedTextToken.tsx",
+      "variable": "styles",
+      "styles": {
+        "preview": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "max-width",
+            "value": "480px"
+          }
+        ],
+        "previewText": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-code)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "pre-wrap"
+          },
+          {
+            "prop": "word-break",
+            "value": "break-word"
+          },
+          {
+            "prop": "max-height",
+            "value": "240px"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          }
+        ],
+        "ChatPastedTextToken.styles.footer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "ChatPastedTextToken.styles.meta": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "preview": {
+          "file": "src/Chat/ChatPastedTextToken.tsx",
+          "line": 56
+        },
+        "previewText": {
+          "file": "src/Chat/ChatPastedTextToken.tsx",
+          "line": 62
+        },
+        "ChatPastedTextToken.styles.footer": {
+          "file": "src/Chat/ChatPastedTextToken.tsx",
+          "line": 72
+        },
+        "ChatPastedTextToken.styles.meta": {
+          "file": "src/Chat/ChatPastedTextToken.tsx",
+          "line": 78
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatSendButton#styles",
+      "file": "src/Chat/ChatSendButton.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatSendButton.styles.root": [
+          {
+            "prop": "--_button-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_button-radius, var(--radius-full))"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatSendButton.styles.root": {
+          "file": "src/Chat/ChatSendButton.tsx",
+          "line": 66
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatSystemMessage#styles",
+      "file": "src/Chat/ChatSystemMessage.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatSystemMessage.styles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          }
+        ],
+        "dividerWrap": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "ChatSystemMessage.styles.content": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatSystemMessage.styles.root": {
+          "file": "src/Chat/ChatSystemMessage.tsx",
+          "line": 68
+        },
+        "dividerWrap": {
+          "file": "src/Chat/ChatSystemMessage.tsx",
+          "line": 81
+        },
+        "icon": {
+          "file": "src/Chat/ChatSystemMessage.tsx",
+          "line": 85
+        },
+        "ChatSystemMessage.styles.content": {
+          "file": "src/Chat/ChatSystemMessage.tsx",
+          "line": 91
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatTokenizedText#styles",
+      "file": "src/Chat/ChatTokenizedText.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatTokenizedText.styles.root": [
+          {
+            "prop": "display",
+            "value": "inline"
+          }
+        ],
+        "token": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "1lh"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "top"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "ChatTokenizedText.styles.root": {
+          "file": "src/Chat/ChatTokenizedText.tsx",
+          "line": 35
+        },
+        "token": {
+          "file": "src/Chat/ChatTokenizedText.tsx",
+          "line": 38
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ChatToolCalls#styles",
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "variable": "styles",
+      "styles": {
+        "ChatToolCalls.styles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "groupHeader": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "min-height",
+            "value": "24px"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "groupIcon": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "16px"
+          },
+          {
+            "prop": "height",
+            "value": "16px"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "groupLabel": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "chevron": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "14px"
+          },
+          {
+            "prop": "height",
+            "value": "14px"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "chevronTransition": [
+          {
+            "prop": "transition",
+            "value": "transform var(--duration-fast) var(--ease-standard)"
+          }
+        ],
+        "chevronExpanded": [
+          {
+            "prop": "transform",
+            "value": "rotate(180deg)"
+          }
+        ],
+        "groupContent": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-rows",
+            "value": "0fr"
+          },
+          {
+            "prop": "transition",
+            "value": "grid-template-rows var(--duration-medium) var(--ease-standard)"
+          }
+        ],
+        "groupContentExpanded": [
+          {
+            "prop": "grid-template-rows",
+            "value": "1fr"
+          }
+        ],
+        "groupContentInner": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-1))"
+          }
+        ],
+        "list": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-1))"
+          }
+        ],
+        "listIndented": [
+          {
+            "prop": "padding-inline-start",
+            "value": "0"
+          }
+        ],
+        "callRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          },
+          {
+            "prop": "min-height",
+            "value": "24px"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "callRowClickable": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "calc(-1 * var(--spacing-1))"
+          }
+        ],
+        "callRowToggle": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "statusIcon": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "16px"
+          },
+          {
+            "prop": "height",
+            "value": "16px"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "callName": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-code)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "4ch"
+          }
+        ],
+        "callLabel": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "10"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "callDuration": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "nodePill": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "stats": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "statsAdditions": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-success)"
+          }
+        ],
+        "statsDeletions": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-error)"
+          }
+        ],
+        "errorText": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-error)"
+          }
+        ],
+        "callDetailChevron": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "14px"
+          },
+          {
+            "prop": "height",
+            "value": "14px"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "auto"
+          }
+        ],
+        "callDetailContent": [
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(16px + var(--spacing-1-5))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "callCount": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "pileWrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          }
+        ],
+        "pileCard": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ],
+        "pileCard1": [
+          {
+            "prop": "transform",
+            "value": "translateY(-3px) scale(0.985)"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.3"
+          }
+        ],
+        "pileCard2": [
+          {
+            "prop": "transform",
+            "value": "translateY(-6px) scale(0.97)"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.15"
+          }
+        ],
+        "colorPending": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          }
+        ],
+        "colorRunning": [
+          {
+            "prop": "color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "colorComplete": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-success)"
+          }
+        ],
+        "colorError": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-error)"
+          }
+        ]
+      },
+      "selectors": {
+        "groupHeader": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "callRowFocusInset": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "callRowClickable": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          }
+        ],
+        "callRowToggle": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "chevronTransition": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "groupContent": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "ChatToolCalls.styles.root": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 112
+        },
+        "groupHeader": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 121
+        },
+        "groupIcon": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 133
+        },
+        "groupLabel": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 142
+        },
+        "chevron": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 149
+        },
+        "chevronTransition": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 160
+        },
+        "chevronExpanded": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 166
+        },
+        "groupContent": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 169
+        },
+        "groupContentExpanded": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 177
+        },
+        "groupContentInner": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 180
+        },
+        "list": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 196
+        },
+        "listIndented": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 202
+        },
+        "callRow": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 207
+        },
+        "callRowFocusInset": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 214
+        },
+        "callRowClickable": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 220
+        },
+        "callRowToggle": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 234
+        },
+        "statusIcon": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 240
+        },
+        "callName": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 250
+        },
+        "callLabel": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 262
+        },
+        "callDuration": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 273
+        },
+        "nodePill": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 281
+        },
+        "stats": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 284
+        },
+        "statsAdditions": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 294
+        },
+        "statsDeletions": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 297
+        },
+        "errorText": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 300
+        },
+        "callDetailChevron": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 305
+        },
+        "callDetailContent": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 315
+        },
+        "callCount": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 319
+        },
+        "pileWrapper": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 331
+        },
+        "pileCard": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 334
+        },
+        "pileCard1": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 343
+        },
+        "pileCard2": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 347
+        },
+        "colorPending": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 353
+        },
+        "colorRunning": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 354
+        },
+        "colorComplete": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 355
+        },
+        "colorError": {
+          "file": "src/Chat/ChatToolCalls.tsx",
+          "line": 356
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useTriggerMenu#styles",
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "variable": "styles",
+      "styles": {
+        "dropdown": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "max-height",
+            "value": "240px"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "min-width",
+            "value": "180px"
+          }
+        ],
+        "popoverSurface": [
+          {
+            "prop": "min-width",
+            "value": "180px"
+          }
+        ],
+        "item": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "itemHighlighted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "itemLabel": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "useTriggerMenu.styles.emptyState": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "loadingState": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "groupHeading": [
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "item": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "dropdown": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 119
+        },
+        "popoverSurface": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 126
+        },
+        "item": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 129
+        },
+        "itemHighlighted": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 150
+        },
+        "itemLabel": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 153
+        },
+        "useTriggerMenu.styles.emptyState": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 160
+        },
+        "loadingState": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 167
+        },
+        "groupHeading": {
+          "file": "src/Chat/useTriggerMenu.tsx",
+          "line": 174
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "0": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0)"
+      }
+    },
+    "1": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "2": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "3": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "4": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-4)"
+      }
+    },
+    "5": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-5)"
+      }
+    },
+    "6": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-6)"
+      }
+    },
+    "8": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-8)"
+      }
+    },
+    "10": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-10)"
+      }
+    },
+    "ChatComposer.styles.root": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "0",
+        "isolation": "isolate",
+        "display": "flex",
+        "flex-direction": "column",
+        "--_chat-composer-radius": "var(--radius-chat)",
+        "--_chat-composer-padding": "var(--spacing-3)",
+        "--_button-radius": "max(var(--radius-element), calc(var(--_chat-composer-radius) - var(--_chat-composer-padding)))"
+      }
+    },
+    "rootDisabled": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.6",
+        "pointer-events": "none"
+      }
+    },
+    "body": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "2",
+        "display": "flex",
+        "flex-direction": "column",
+        "padding": "var(--_chat-composer-padding)",
+        "gap": "var(--spacing-2)",
+        "border-radius": "var(--_chat-composer-radius)",
+        "background-color": "var(--color-background-popover)",
+        "cursor": [
+          "text",
+          "default"
+        ],
+        "transition-property": "box-shadow, border-color",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "header": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "min-height": "28px"
+      }
+    },
+    "headerLeft": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "headerRight": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "margin-inline-start": "auto",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "inputArea": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "textarea": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "resize": "none",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "font-family": "var(--font-family-body)",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-disabled)"
+        ],
+        "background-color": "transparent",
+        "caret-color": "var(--color-accent)",
+        "overflow-y": "auto",
+        "max-height": "176px"
+      }
+    },
+    "ChatComposer.styles.footer": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "min-height": "32px"
+      }
+    },
+    "footerLeft": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "min-width": "0"
+      }
+    },
+    "footerRight": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "flex-shrink": "0"
+      }
+    },
+    "interruptibleFooter": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "auto"
+      }
+    },
+    "statusBar": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "0",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-4)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-body)"
+      }
+    },
+    "statusTop": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--_chat-composer-padding)",
+        "padding-block-end": "calc(var(--_chat-composer-padding) + var(--_chat-composer-radius))",
+        "margin-block-end": "calc(-1 * var(--_chat-composer-radius))",
+        "border-start-start-radius": "var(--_chat-composer-radius)",
+        "border-start-end-radius": "var(--_chat-composer-radius)"
+      }
+    },
+    "statusBottom": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "calc(var(--_chat-composer-padding) + var(--_chat-composer-radius))",
+        "padding-block-end": "var(--_chat-composer-padding)",
+        "margin-block-start": "calc(-1 * var(--_chat-composer-radius))",
+        "border-end-start-radius": "var(--_chat-composer-radius)",
+        "border-end-end-radius": "var(--_chat-composer-radius)"
+      }
+    },
+    "ChatComposer.styles.statusError": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-error-muted)",
+        "color": "var(--color-on-error-muted)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "statusWarning": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-warning-muted)",
+        "color": "var(--color-on-warning-muted)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "compact": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_chat-composer-padding": "var(--spacing-2)",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "low": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": [
+          "var(--shadow-low)",
+          "var(--shadow-med)"
+        ]
+      }
+    },
+    "none": {
+      "file": "src/Chat/ChatComposer.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "var(--color-accent)"
+        ],
+        "padding": "calc(var(--_chat-composer-padding) - var(--border-width))",
+        "box-shadow": [
+          "none",
+          "inset 0px 0px 0px 2px var(--color-accent-muted)",
+          "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent)"
+        ]
+      }
+    },
+    "ChatComposerDrawer.styles.root": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "1",
+        "display": "flex",
+        "flex-direction": "column",
+        "overflow": "hidden",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block-start": "var(--spacing-3)",
+        "padding-block-end": "calc(var(--spacing-3) + var(--_chat-composer-radius, var(--radius-chat)))",
+        "margin-block-end": "calc(-1 * var(--_chat-composer-radius, var(--radius-chat)))",
+        "background-color": "var(--color-background-surface)",
+        "background-image": "linear-gradient(var(--color-background-muted), var(--color-background-muted))",
+        "border-start-start-radius": "var(--_chat-composer-radius, var(--radius-chat))",
+        "border-start-end-radius": "var(--_chat-composer-radius, var(--radius-chat))"
+      }
+    },
+    "toggleRow": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": "1fr",
+        "align-items": "center",
+        "height": "var(--spacing-5)",
+        "padding-inline": "var(--spacing-4)",
+        "margin-inline": "calc(-1 * var(--spacing-4))",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "user-select": "none"
+      }
+    },
+    "toggleCollapsed": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {}
+    },
+    "toggleContent": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-row": "1",
+        "grid-column": "1",
+        "justify-self": "start",
+        "display": "inline-flex",
+        "align-items": "center",
+        "pointer-events": "none",
+        "height": "var(--spacing-5)",
+        "gap": "var(--spacing-2)",
+        "border-radius": "var(--radius-full)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "toggleContentHidden": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "collapseLabel": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": [
+          "var(--color-text-secondary)",
+          "var(--color-text-primary)"
+        ],
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--spacing-5)",
+        "transition-property": "color",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "collapseBarHandle": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-row": "1",
+        "grid-column": "1",
+        "justify-self": "center",
+        "align-self": "start",
+        "width": "var(--spacing-5)",
+        "height": "var(--spacing-0-5)",
+        "border-radius": "var(--radius-full)",
+        "background-color": [
+          "var(--color-icon-secondary)",
+          "var(--color-icon-primary)"
+        ],
+        "opacity": "1",
+        "transition-property": "background-color, opacity",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "collapseBarHandleHidden": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "contentGrid": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-rows": "1fr",
+        "transition-property": "grid-template-rows",
+        "transition-duration": "var(--duration-medium)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "contentGridCollapsed": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-rows": "0fr"
+      }
+    },
+    "ChatComposerDrawer.styles.content": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "0",
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "gap": "var(--spacing-1)",
+        "align-items": "flex-start",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": "var(--duration-medium)",
+        "transition-delay": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "contentCollapsed": {
+      "file": "src/Chat/ChatComposerDrawer.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "transition-delay": "0ms",
+        "transition-duration": "var(--duration-fast)"
+      }
+    },
+    "ChatComposerInput.styles.root": {
+      "file": "src/Chat/ChatComposerInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "flex-direction": "column",
+        "min-height": "22px"
+      }
+    },
+    "editable": {
+      "file": "src/Chat/ChatComposerInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "22px",
+        "outline": "none",
+        "white-space": "pre-wrap",
+        "word-break": "break-word",
+        "overflow-y": "auto",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "22px",
+        "font-family": "var(--font-family-body)",
+        "color": "var(--color-text-primary)",
+        "caret-color": "var(--color-accent)",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "placeholder": {
+      "file": "src/Chat/ChatComposerInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "0",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "pointer-events": "none",
+        "color": "var(--color-text-secondary)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "22px",
+        "font-family": "var(--font-family-body)",
+        "user-select": "none",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "disabled": {
+      "file": "src/Chat/ChatComposerInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "pointer-events": "none"
+      }
+    },
+    "tokenSpan": {
+      "file": "src/Chat/ChatComposerInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "height": "1lh",
+        "vertical-align": "top"
+      }
+    },
+    "ChatDictationButton.styles.wrapper": {
+      "file": "src/Chat/ChatDictationButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center"
+      }
+    },
+    "barsContainer": {
+      "file": "src/Chat/ChatDictationButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "pointer-events": "none",
+        "z-index": "1"
+      }
+    },
+    "bar": {
+      "file": "src/Chat/ChatDictationButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-radius": "var(--radius-full)",
+        "transform-origin": "center",
+        "transition-property": "transform, background-color",
+        "transition-duration": [
+          "0.06s",
+          "0s"
+        ],
+        "transition-timing-function": "ease-out"
+      }
+    },
+    "ChatLayout.styles.root": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "container-type": "inline-size",
+        "min-height": "0",
+        "flex": "1",
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "rootScrollable": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow-y": "auto",
+        "overflow-x": "hidden"
+      }
+    },
+    "messageArea": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "margin-inline": "auto",
+        "flex-grow": "1",
+        "flex-shrink": "0",
+        "flex-basis": "auto",
+        "padding-block-end": "var(--spacing-6)",
+        "width": "100%",
+        "max-width": "100%",
+        "padding-inline": "0"
+      }
+    },
+    "messageAreaEndRoom": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "room"
+      ],
+      "declarations": {
+        "padding-block-end": {
+          "unresolved": true,
+          "expression": "calc(var(--spacing-6) + {{room}}px)"
+        }
+      }
+    },
+    "ChatLayout.styles.emptyState": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex": "1",
+        "min-height": "200px"
+      }
+    },
+    "dockContainer": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "bottom": "0",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "z-index": "0",
+        "isolation": "isolate",
+        "pointer-events": "none",
+        "flex-shrink": "0"
+      }
+    },
+    "dockContainerFixed": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "fixed"
+      }
+    },
+    "dockContainerSticky": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "sticky"
+      }
+    },
+    "dockLift": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "lift"
+      ],
+      "declarations": {
+        "bottom": {
+          "unresolved": true,
+          "expression": "lift"
+        }
+      }
+    },
+    "blurLayer": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "bottom": "0",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "pointer-events": "none",
+        "backdrop-filter": "blur(12px)",
+        "-webkit-backdrop-filter": "blur(12px)",
+        "height": "100px",
+        "mask-image": "linear-gradient(to bottom, transparent, black 36px)",
+        "-webkit-mask-image": "linear-gradient(to bottom, transparent, black 36px)"
+      }
+    },
+    "dock": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "1",
+        "pointer-events": "auto",
+        "padding-inline": "var(--spacing-3)",
+        "padding-block-end": "var(--spacing-3)"
+      }
+    },
+    "dockFocusRing": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "dockInner": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline": "auto",
+        "width": "100%",
+        "max-width": "100%"
+      }
+    },
+    "messageAreaCompact": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "padding-inline": "0"
+      }
+    },
+    "messageAreaBalanced": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "padding-inline": "0"
+      }
+    },
+    "messageAreaSpacious": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "800px",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "blurLayerCompact": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "80px",
+        "mask-image": "linear-gradient(to bottom, transparent, black 24px)",
+        "-webkit-mask-image": "linear-gradient(to bottom, transparent, black 24px)"
+      }
+    },
+    "blurLayerBalanced": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "100px",
+        "mask-image": "linear-gradient(to bottom, transparent, black 36px)",
+        "-webkit-mask-image": "linear-gradient(to bottom, transparent, black 36px)"
+      }
+    },
+    "blurLayerSpacious": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "120px",
+        "mask-image": "linear-gradient(to bottom, transparent, black 48px)",
+        "-webkit-mask-image": "linear-gradient(to bottom, transparent, black 48px)"
+      }
+    },
+    "dockCompact": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-2)",
+        "padding-block-end": "var(--spacing-2)"
+      }
+    },
+    "dockBalanced": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-3)",
+        "padding-block-end": "var(--spacing-3)"
+      }
+    },
+    "dockSpacious": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-4)",
+        "padding-block-end": "var(--spacing-3)"
+      }
+    },
+    "dockInnerCompact": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%"
+      }
+    },
+    "dockInnerBalanced": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%"
+      }
+    },
+    "dockInnerSpacious": {
+      "file": "src/Chat/ChatLayout.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "800px"
+      }
+    },
+    "ChatLayoutScrollButton.styles.wrapper": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "justify-content": "center",
+        "padding-block-end": "var(--spacing-3)"
+      }
+    },
+    "container": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "auto",
+        "contain": "layout style",
+        "overflow": "hidden",
+        "border-radius": "var(--radius-full)",
+        "background-color": "var(--color-background-popover)",
+        "box-shadow": "var(--shadow-med)",
+        "height": "var(--size-element-md)",
+        "transition-property": "opacity, transform, max-width, visibility",
+        "transition-timing-function": "var(--ease-standard)",
+        "transition-duration": [
+          "var(--duration-fast-max)",
+          "0s"
+        ]
+      }
+    },
+    "hidden": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "hidden",
+        "max-width": "var(--size-element-md)"
+      }
+    },
+    "visible": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1",
+        "pointer-events": "auto",
+        "visibility": "visible"
+      }
+    },
+    "collapsed": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "var(--size-element-md)"
+      }
+    },
+    "expanded": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "200px"
+      }
+    },
+    "button": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "--radius-element": "var(--radius-full)",
+        "white-space": "nowrap",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "buttonWithLabel": {
+      "file": "src/Chat/ChatLayoutScrollButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-end": "var(--spacing-3)"
+      }
+    },
+    "ChatMessage.styles.root": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "flex-start",
+        "max-width": "100%"
+      }
+    },
+    "rootGapCompact": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-1-5)"
+      }
+    },
+    "rootGapBalanced": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "rootGapSpacious": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "rootAssistant": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "row",
+        "justify-content": "flex-start"
+      }
+    },
+    "rootUser": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "row-reverse",
+        "justify-content": "flex-start"
+      }
+    },
+    "rootSystem": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "row",
+        "justify-content": "center"
+      }
+    },
+    "avatarOffset": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_chat-avatar-offset": [
+          "0px",
+          "var(--spacing-5)"
+        ]
+      }
+    },
+    "avatarWrap": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "margin-block-start": "var(--_chat-avatar-offset)",
+        "display": "none"
+      }
+    },
+    "contentColumn": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "contentColumnSystem": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "90%",
+        "align-items": "center"
+      }
+    },
+    "contentColumnAssistant": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "flex-start"
+      }
+    },
+    "contentColumnUser": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "flex-end"
+      }
+    },
+    "name": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "font-weight": "var(--font-weight-semibold)",
+        "color": "var(--color-text-secondary)",
+        "line-height": "var(--text-supporting-leading)",
+        "margin-block-end": "var(--spacing-1)",
+        "display": "none"
+      }
+    },
+    "metadata": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "childrenWrap": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "min-width": "0",
+        "width": "100%"
+      }
+    },
+    "childrenAssistant": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "flex-start"
+      }
+    },
+    "childrenUser": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "flex-end"
+      }
+    },
+    "childrenSystem": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "center"
+      }
+    },
+    "childrenGapCompact": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "childrenGapBalanced": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "childrenGapSpacious": {
+      "file": "src/Chat/ChatMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-1-5)"
+      }
+    },
+    "ChatMessageBubble.styles.content": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "max-width": "max(80%, 280px)",
+        "border-radius": "var(--radius-chat)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "overflow-wrap": "break-word",
+        "word-break": "break-word"
+      }
+    },
+    "radiusCompact": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-radius": "var(--radius-container)"
+      }
+    },
+    "paddingCompact": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-3)",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "paddingBalanced": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-3)",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "paddingSpacious": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-4)",
+        "padding-inline": "var(--spacing-5)"
+      }
+    },
+    "paddingBlockNone": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "0"
+      }
+    },
+    "metadataPaddingCompact": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "metadataPaddingBalanced": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "metadataPaddingSpacious": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-5)"
+      }
+    },
+    "metadataReducedGap": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "calc(-1 * var(--spacing-1-5))"
+      }
+    },
+    "headerReducedGap": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-end": "calc(-1 * var(--spacing-1-5))"
+      }
+    },
+    "nameRow": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "var(--spacing-5)",
+        "display": "flex",
+        "align-items": "center"
+      }
+    },
+    "alignEnd": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "text-align": "end"
+      }
+    },
+    "assistant": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-neutral)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "user": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-neutral)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "ghost": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "groupFirstAssistant": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-end-start-radius": "var(--radius-inner)"
+      }
+    },
+    "groupMiddleAssistant": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-start-radius": "var(--radius-inner)",
+        "border-end-start-radius": "var(--radius-inner)"
+      }
+    },
+    "groupLastAssistant": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-start-radius": "var(--radius-inner)"
+      }
+    },
+    "groupFirstUser": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-end-end-radius": "var(--radius-inner)"
+      }
+    },
+    "groupMiddleUser": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-end-radius": "var(--radius-inner)",
+        "border-end-end-radius": "var(--radius-inner)"
+      }
+    },
+    "groupLastUser": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-end-radius": "var(--radius-inner)"
+      }
+    },
+    "sizing": {
+      "file": "src/Chat/ChatMessageBubble.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "max-width": "none"
+      }
+    },
+    "ChatMessageList.styles.root": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex": "1",
+        "min-height": "0"
+      }
+    },
+    "focusRingInset": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "inner": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex": "1",
+        "min-height": "0"
+      }
+    },
+    "gapCompact": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-3)"
+      }
+    },
+    "gapBalanced": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-4)",
+        "padding-block": "var(--spacing-4)",
+        "padding-inline": "var(--spacing-4)"
+      }
+    },
+    "gapSpacious": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "var(--spacing-6)",
+        "padding-block": "var(--spacing-6)",
+        "padding-inline": "var(--spacing-6)"
+      }
+    },
+    "spacer": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "min-height": "0"
+      }
+    },
+    "loadingTop": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "justify-content": "center",
+        "padding-block": "var(--spacing-3)"
+      }
+    },
+    "ChatMessageList.styles.emptyState": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex": "1",
+        "min-height": "0"
+      }
+    },
+    "0.5": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "1.5": {
+      "file": "src/Chat/ChatMessageList.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1-5)"
+      }
+    },
+    "ChatMessageMetadata.styles.meta": {
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "margin-block-start": "var(--spacing-1)",
+        "font-size": "var(--text-supporting-size)",
+        "font-weight": "var(--font-weight-normal)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "metaUser": {
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "row-reverse"
+      }
+    },
+    "metaAssistant": {
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "row"
+      }
+    },
+    "statusRow": {
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "ChatMessageMetadata.styles.statusError": {
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-error)"
+      }
+    },
+    "statusPulse": {
+      "file": "src/Chat/ChatMessageMetadata.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-duration": "1.5s",
+        "animation-timing-function": "ease-in-out",
+        "animation-iteration-count": "infinite",
+        "animation-name": "none"
+      }
+    },
+    "preview": {
+      "file": "src/Chat/ChatPastedTextToken.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-2)",
+        "max-width": "480px"
+      }
+    },
+    "previewText": {
+      "file": "src/Chat/ChatPastedTextToken.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-code)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-primary)",
+        "white-space": "pre-wrap",
+        "word-break": "break-word",
+        "max-height": "240px",
+        "overflow-y": "auto"
+      }
+    },
+    "ChatPastedTextToken.styles.footer": {
+      "file": "src/Chat/ChatPastedTextToken.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "ChatPastedTextToken.styles.meta": {
+      "file": "src/Chat/ChatPastedTextToken.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "ChatSendButton.styles.root": {
+      "file": "src/Chat/ChatSendButton.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_button-radius": "var(--radius-full)",
+        "border-radius": "var(--_button-radius, var(--radius-full))",
+        "flex-shrink": "0"
+      }
+    },
+    "ChatSystemMessage.styles.root": {
+      "file": "src/Chat/ChatSystemMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-1)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "color": "var(--color-text-secondary)",
+        "text-align": "center"
+      }
+    },
+    "dividerWrap": {
+      "file": "src/Chat/ChatSystemMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "icon": {
+      "file": "src/Chat/ChatSystemMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "ChatSystemMessage.styles.content": {
+      "file": "src/Chat/ChatSystemMessage.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1-5)"
+      }
+    },
+    "ChatTokenizedText.styles.root": {
+      "file": "src/Chat/ChatTokenizedText.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline"
+      }
+    },
+    "token": {
+      "file": "src/Chat/ChatTokenizedText.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "height": "1lh",
+        "vertical-align": "top"
+      }
+    },
+    "ChatToolCalls.styles.root": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "max-width": "100%",
+        "margin-block-start": "var(--spacing-2)"
+      }
+    },
+    "groupHeader": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1-5)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "user-select": "none",
+        "min-height": "24px",
+        "padding-block": "var(--spacing-0-5)"
+      }
+    },
+    "groupIcon": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "16px",
+        "height": "16px",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "groupLabel": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-body)",
+        "font-weight": "var(--font-weight-medium)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "chevron": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "14px",
+        "height": "14px",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "chevronTransition": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition": [
+          "transform var(--duration-fast) var(--ease-standard)",
+          "none"
+        ]
+      }
+    },
+    "chevronExpanded": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "rotate(180deg)"
+      }
+    },
+    "groupContent": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-rows": "0fr",
+        "transition": [
+          "grid-template-rows var(--duration-medium) var(--ease-standard)",
+          "none"
+        ]
+      }
+    },
+    "groupContentExpanded": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-template-rows": "1fr"
+      }
+    },
+    "groupContentInner": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "min-height": "0",
+        "padding-inline": "var(--spacing-1)",
+        "margin-inline": "calc(-1 * var(--spacing-1))"
+      }
+    },
+    "list": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "padding-inline": "var(--spacing-1)",
+        "margin-inline": "calc(-1 * var(--spacing-1))"
+      }
+    },
+    "listIndented": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": "0"
+      }
+    },
+    "callRow": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1-5)",
+        "min-height": "24px",
+        "padding-block": "var(--spacing-0-5)"
+      }
+    },
+    "callRowFocusInset": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "callRowClickable": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "border-radius": "var(--radius-element)",
+        "padding-inline": "var(--spacing-1)",
+        "margin-inline": "calc(-1 * var(--spacing-1))",
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "callRowToggle": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "statusIcon": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "16px",
+        "height": "16px",
+        "border-radius": "var(--radius-full)"
+      }
+    },
+    "callName": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-code)",
+        "font-weight": "var(--font-weight-medium)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "flex-shrink": "1",
+        "min-width": "4ch"
+      }
+    },
+    "callLabel": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-body)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "flex-shrink": "10",
+        "min-width": "0"
+      }
+    },
+    "callDuration": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-body)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap",
+        "flex-shrink": "0"
+      }
+    },
+    "nodePill": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0"
+      }
+    },
+    "stats": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-body)",
+        "color": "var(--color-text-secondary)",
+        "flex-shrink": "0"
+      }
+    },
+    "statsAdditions": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-success)"
+      }
+    },
+    "statsDeletions": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-error)"
+      }
+    },
+    "errorText": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-error)"
+      }
+    },
+    "callDetailChevron": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "width": "14px",
+        "height": "14px",
+        "color": "var(--color-text-secondary)",
+        "margin-inline-start": "auto"
+      }
+    },
+    "callDetailContent": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": "calc(16px + var(--spacing-1-5))",
+        "padding-block-end": "var(--spacing-2)"
+      }
+    },
+    "callCount": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "gap": "var(--spacing-0-5)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-family": "var(--font-family-body)",
+        "color": "var(--color-text-secondary)",
+        "flex-shrink": "0"
+      }
+    },
+    "pileWrapper": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative"
+      }
+    },
+    "pileCard": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-inline": "0",
+        "top": "0",
+        "height": "100%",
+        "border-radius": "var(--radius-element)",
+        "background-color": "var(--color-background-muted)",
+        "opacity": "0.5"
+      }
+    },
+    "pileCard1": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(-3px) scale(0.985)",
+        "opacity": "0.3"
+      }
+    },
+    "pileCard2": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(-6px) scale(0.97)",
+        "opacity": "0.15"
+      }
+    },
+    "colorPending": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-disabled)"
+      }
+    },
+    "colorRunning": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-accent)"
+      }
+    },
+    "colorComplete": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-icon-success)"
+      }
+    },
+    "colorError": {
+      "file": "src/Chat/ChatToolCalls.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-icon-error)"
+      }
+    },
+    "dropdown": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "max-height": "240px",
+        "overflow-y": "auto",
+        "padding": "var(--spacing-1)",
+        "min-width": "180px"
+      }
+    },
+    "popoverSurface": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "180px"
+      }
+    },
+    "item": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "width": "100%",
+        "padding": "var(--spacing-2)",
+        "border-radius": "var(--radius-element)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none",
+        "background-color": "transparent",
+        "border-width": "0",
+        "border-style": "none",
+        "text-align": "start",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "itemHighlighted": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "itemLabel": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "min-width": "0",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap"
+      }
+    },
+    "useTriggerMenu.styles.emptyState": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-3)",
+        "text-align": "center",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "loadingState": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-3)",
+        "text-align": "center",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "groupHeading": {
+      "file": "src/Chat/useTriggerMenu.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "var(--spacing-2)",
+        "padding-block-start": "var(--spacing-2)",
+        "padding-block-end": "var(--spacing-1)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "user-select": "none"
+      }
+    }
+  },
+  "keyAliases": {
+    "ChatComposer.styles.root": {
+      "scope": "ChatComposer#styles",
+      "key": "root"
+    },
+    "ChatComposer.styles.footer": {
+      "scope": "ChatComposer#styles",
+      "key": "footer"
+    },
+    "ChatComposer.styles.statusError": {
+      "scope": "ChatComposer#styles",
+      "key": "statusError"
+    },
+    "ChatComposerDrawer.styles.root": {
+      "scope": "ChatComposerDrawer#styles",
+      "key": "root"
+    },
+    "ChatComposerDrawer.styles.content": {
+      "scope": "ChatComposerDrawer#styles",
+      "key": "content"
+    },
+    "ChatComposerInput.styles.root": {
+      "scope": "ChatComposerInput#styles",
+      "key": "root"
+    },
+    "ChatDictationButton.styles.wrapper": {
+      "scope": "ChatDictationButton#styles",
+      "key": "wrapper"
+    },
+    "ChatLayout.styles.root": {
+      "scope": "ChatLayout#styles",
+      "key": "root"
+    },
+    "ChatLayout.styles.emptyState": {
+      "scope": "ChatLayout#styles",
+      "key": "emptyState"
+    },
+    "ChatLayoutScrollButton.styles.wrapper": {
+      "scope": "ChatLayoutScrollButton#styles",
+      "key": "wrapper"
+    },
+    "ChatMessage.styles.root": {
+      "scope": "ChatMessage#styles",
+      "key": "root"
+    },
+    "ChatMessageBubble.styles.content": {
+      "scope": "ChatMessageBubble#styles",
+      "key": "content"
+    },
+    "ChatMessageList.styles.root": {
+      "scope": "ChatMessageList#styles",
+      "key": "root"
+    },
+    "ChatMessageList.styles.emptyState": {
+      "scope": "ChatMessageList#styles",
+      "key": "emptyState"
+    },
+    "ChatMessageMetadata.styles.meta": {
+      "scope": "ChatMessageMetadata#styles",
+      "key": "meta"
+    },
+    "ChatMessageMetadata.styles.statusError": {
+      "scope": "ChatMessageMetadata#styles",
+      "key": "statusError"
+    },
+    "ChatPastedTextToken.styles.footer": {
+      "scope": "ChatPastedTextToken#styles",
+      "key": "footer"
+    },
+    "ChatPastedTextToken.styles.meta": {
+      "scope": "ChatPastedTextToken#styles",
+      "key": "meta"
+    },
+    "ChatSendButton.styles.root": {
+      "scope": "ChatSendButton#styles",
+      "key": "root"
+    },
+    "ChatSystemMessage.styles.root": {
+      "scope": "ChatSystemMessage#styles",
+      "key": "root"
+    },
+    "ChatSystemMessage.styles.content": {
+      "scope": "ChatSystemMessage#styles",
+      "key": "content"
+    },
+    "ChatTokenizedText.styles.root": {
+      "scope": "ChatTokenizedText#styles",
+      "key": "root"
+    },
+    "ChatToolCalls.styles.root": {
+      "scope": "ChatToolCalls#styles",
+      "key": "root"
+    },
+    "useTriggerMenu.styles.emptyState": {
+      "scope": "useTriggerMenu#styles",
+      "key": "emptyState"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 19,
+    "styleKeys": 199,
+    "expectedStyleKeys": 199,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 3,
+    "declarations": 715,
+    "staticDeclarations": 712,
+    "dynamicDeclarations": 3,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 1,
+    "tokens": 59,
+    "coveragePercent": 100
+  }
+}

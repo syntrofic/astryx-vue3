@@ -1,0 +1,369 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ToggleButton",
+  "sources": [
+    "src/ToggleButton/ToggleButton.tsx",
+    "src/ToggleButton/ToggleButtonGroup.tsx",
+    "src/ToggleButton/index.ts"
+  ],
+  "source": "src/ToggleButton/ToggleButton.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/index.ts",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    }
+  ],
+  "tokens": [
+    "--color-overlay-pressed",
+    "--font-weight-semibold",
+    "--spacing-1"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ToggleButton#pressedStyles",
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "variable": "pressedStyles",
+      "styles": {
+        "background": [
+          {
+            "prop": "forced-color-adjust",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-pressed)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "background": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              },
+              {
+                "prop": "color",
+                "value": "HighlightText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "background": {
+          "file": "src/ToggleButton/ToggleButton.tsx",
+          "line": 50
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ToggleButton#labelStyles",
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "variable": "labelStyles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "visible": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "overflow-clip-margin",
+            "value": "2px"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          }
+        ],
+        "pressed": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          }
+        ],
+        "widthReservation": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/ToggleButton/ToggleButton.tsx",
+          "line": 74
+        },
+        "visible": {
+          "file": "src/ToggleButton/ToggleButton.tsx",
+          "line": 83
+        },
+        "pressed": {
+          "file": "src/ToggleButton/ToggleButton.tsx",
+          "line": 91
+        },
+        "widthReservation": {
+          "file": "src/ToggleButton/ToggleButton.tsx",
+          "line": 94
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ToggleButtonGroup#styles",
+      "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          },
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          }
+        ],
+        "tracking": [
+          {
+            "prop": "position",
+            "value": "relative"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+          "line": 85
+        },
+        "vertical": {
+          "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+          "line": 92
+        },
+        "tracking": {
+          "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+          "line": 99
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "background": {
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "group": "pressedStyles",
+      "declarations": {
+        "forced-color-adjust": "none",
+        "background-color": [
+          "var(--color-overlay-pressed)",
+          "Highlight"
+        ],
+        "color": "HighlightText"
+      }
+    },
+    "wrapper": {
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "group": "labelStyles",
+      "declarations": {
+        "display": "inline-flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "justify-content": "center",
+        "max-width": "100%"
+      }
+    },
+    "visible": {
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "group": "labelStyles",
+      "declarations": {
+        "max-width": "100%",
+        "overflow": "clip",
+        "overflow-clip-margin": "2px",
+        "text-overflow": "ellipsis"
+      }
+    },
+    "pressed": {
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "group": "labelStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-semibold)"
+      }
+    },
+    "widthReservation": {
+      "file": "src/ToggleButton/ToggleButton.tsx",
+      "group": "labelStyles",
+      "declarations": {
+        "max-width": "100%",
+        "display": "block",
+        "font-weight": "var(--font-weight-semibold)",
+        "height": "0",
+        "overflow": "hidden",
+        "visibility": "hidden",
+        "pointer-events": "none"
+      }
+    },
+    "group": {
+      "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "max-width": "100%"
+      }
+    },
+    "vertical": {
+      "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "column",
+        "flex-wrap": "nowrap",
+        "align-items": "stretch"
+      }
+    },
+    "tracking": {
+      "file": "src/ToggleButton/ToggleButtonGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 8,
+    "expectedStyleKeys": 8,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 30,
+    "staticDeclarations": 30,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 3,
+    "coveragePercent": 100
+  }
+}

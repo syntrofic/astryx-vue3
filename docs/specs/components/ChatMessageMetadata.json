@@ -1,0 +1,237 @@
+{
+  "name": "ChatMessageMetadata",
+  "displayName": "Chat Message Metadata",
+  "group": "Chat",
+  "category": "Chat",
+  "tier": 4,
+  "keywords": [],
+  "description": "Composable metadata row for chat messages. Renders timestamp, footer content, and delivery status in a single row. Direction reverses for user sender. Omits the row when both slots are omitted or non-rendering scalars and status is omitted.",
+  "usage": {
+    "description": "Place ChatMessageMetadata below a message or in the last ChatMessageBubble metadata slot to show a timestamp, footer content, and optional delivery status. Non-rendering scalar slots (booleans and empty strings) create no separator; numeric zero remains visible. Composite React content remains caller-owned.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Put metadata in the last bubble metadata slot when the message uses bubbles, so it follows the bubble content."
+      },
+      {
+        "guidance": true,
+        "description": "Pass timestamp and footer content independently; separators are omitted for non-rendering scalar slots. Composite React nodes are used as supplied."
+      },
+      {
+        "guidance": false,
+        "description": "Do not supply footer actions without their own accessible names and interaction behavior; the metadata row does not own those controls."
+      },
+      {
+        "guidance": false,
+        "description": "Do not put the same metadata on both a bubble and its enclosing message."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Metadata row",
+        "required": true,
+        "description": "Sender-aware line containing the visible metadata items."
+      },
+      {
+        "name": "Timestamp",
+        "required": false,
+        "description": "Caller-supplied time content at the start of the logical sequence."
+      },
+      {
+        "name": "Footer",
+        "required": false,
+        "description": "Caller-supplied information or actions between time and status."
+      },
+      {
+        "name": "Status",
+        "required": false,
+        "description": "Localized delivery icon and text when a status is supplied."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "timestamp",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Timestamp content: a string or Timestamp component.",
+      "slotElements": [
+        {
+          "__element": "Text",
+          "props": {
+            "type": "body"
+          },
+          "children": "Just now"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Footer content: model info, reaction buttons, copy button.",
+      "slotElements": [
+        {
+          "__element": "Text",
+          "props": {
+            "type": "body"
+          },
+          "children": "Footer content"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "'sending' | 'sent' | 'delivered' | 'read' | 'error'",
+      "required": false,
+      "default": null,
+      "description": "Message delivery status. Shows icon + label."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Chat",
+    "docDir": "Chat",
+    "files": [
+      "Chat.doc.mjs",
+      "ChatComposer.doc.mjs",
+      "ChatComposer.tsx",
+      "ChatComposerDrawer.doc.mjs",
+      "ChatComposerDrawer.tsx",
+      "ChatComposerInput.doc.mjs",
+      "ChatComposerInput.tsx",
+      "ChatComposerTokenElement.doc.mjs",
+      "ChatContext.tsx",
+      "ChatDictationButton.doc.mjs",
+      "ChatDictationButton.tsx",
+      "ChatLayout.doc.mjs",
+      "ChatLayout.tsx",
+      "ChatLayoutScrollButton.doc.mjs",
+      "ChatLayoutScrollButton.tsx",
+      "ChatMessage.doc.mjs",
+      "ChatMessage.tsx",
+      "ChatMessageBubble.doc.mjs",
+      "ChatMessageBubble.tsx",
+      "ChatMessageList.doc.mjs",
+      "ChatMessageList.tsx",
+      "ChatMessageMetadata.doc.mjs",
+      "ChatMessageMetadata.tsx",
+      "ChatPastedTextToken.tsx",
+      "ChatSendButton.doc.mjs",
+      "ChatSendButton.tsx",
+      "ChatSystemMessage.doc.mjs",
+      "ChatSystemMessage.tsx",
+      "ChatTokenizedText.doc.mjs",
+      "ChatTokenizedText.tsx",
+      "ChatToolCalls.doc.mjs",
+      "ChatToolCalls.tsx",
+      "chatComposerSelection.ts",
+      "chatMessage.vars.stylex.ts",
+      "index.ts",
+      "keyboardSurface.ts",
+      "pastedTextLabel.ts",
+      "useChatComposerTokens.ts",
+      "useChatDictation.doc.mjs",
+      "useChatDictation.ts",
+      "useChatKeyboard.ts",
+      "useChatNewMessages.ts",
+      "useChatPasteAsToken.doc.mjs",
+      "useChatPasteAsToken.ts",
+      "useChatStreamScroll.ts",
+      "useSpeechRecognition.doc.mjs",
+      "useSpeechRecognition.ts",
+      "useTriggerMenu.tsx"
+    ],
+    "loc": 9706,
+    "exports": [
+      "ChatComposer",
+      "ChatComposerProps",
+      "ChatComposerStatus",
+      "ChatComposerDensity",
+      "ChatSendButton",
+      "ChatSendButtonProps",
+      "ChatComposerDrawer",
+      "ChatComposerDrawerProps",
+      "ChatComposerInput",
+      "ChatComposerTokenElement",
+      "ChatComposerInputProps",
+      "ChatComposerInputHandle",
+      "ChatComposerTokenElementProps",
+      "ChatComposerToken",
+      "ChatComposerTrigger",
+      "ChatComposerTriggerItem",
+      "ChatTokenizedText",
+      "ChatTokenizedTextProps",
+      "ChatMessageList",
+      "ChatMessageListProps",
+      "ChatMessage",
+      "ChatMessageProps",
+      "ChatMessageBubble",
+      "ChatMessageBubbleProps",
+      "ChatMessageBubbleVariant",
+      "ChatMessageMetadata",
+      "ChatMessageMetadataProps",
+      "ChatMessageStatus",
+      "ChatSystemMessage",
+      "ChatSystemMessageProps",
+      "ChatSystemMessageVariant",
+      "useChatStreamScroll",
+      "ChatScrollToBottomOptions",
+      "UseChatStreamScrollOptions",
+      "UseChatStreamScrollReturn",
+      "useChatNewMessages",
+      "UseChatNewMessagesOptions",
+      "UseChatNewMessagesReturn",
+      "useChatPasteAsToken",
+      "UseChatPasteAsTokenOptions",
+      "UseChatPasteAsTokenReturn",
+      "useChatComposerTokens",
+      "UseChatComposerTokensOptions",
+      "UseChatComposerTokensReturn",
+      "TokenPortal",
+      "ChatMessageSender",
+      "ChatDensity",
+      "useChatLayoutContext",
+      "useChatComposerContext",
+      "ChatComposerContextValue",
+      "ChatComposerInputControl",
+      "ChatToolCalls",
+      "ChatToolCallsProps",
+      "ChatToolCallItem",
+      "ChatToolCallStatus",
+      "ChatLayout",
+      "ChatLayoutScrollButton",
+      "ChatLayoutScrollButtonProps",
+      "ChatLayoutProps",
+      "useSpeechRecognition",
+      "UseSpeechRecognitionOptions",
+      "UseSpeechRecognitionReturn",
+      "useChatDictation",
+      "UseChatDictationOptions",
+      "UseChatDictationReturn",
+      "ChatDictationButton",
+      "ChatDictationButtonProps"
+    ]
+  },
+  "publicNames": [
+    "ChatComposer",
+    "ChatComposerDrawer",
+    "ChatComposerInput",
+    "ChatDictationButton",
+    "ChatLayout",
+    "ChatLayoutScrollButton",
+    "ChatMessage",
+    "ChatMessageBubble",
+    "ChatMessageList",
+    "ChatMessageMetadata",
+    "ChatSendButton",
+    "ChatSystemMessage",
+    "ChatTokenizedText",
+    "ChatToolCalls"
+  ],
+  "categoryInherited": true
+}

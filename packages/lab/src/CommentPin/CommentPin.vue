@@ -1,0 +1,128 @@
+<script setup lang="ts">
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// Adapted from Astryx Lab v0.7.17 (MIT).
+import {computed, defineComponent, useAttrs, useTemplateRef, watch, type StyleValue} from 'vue';
+import {
+  Avatar, AvatarGroup, AvatarGroupOverflow, focusOutlineProps, Icon, interactionOverlayStyles,
+  StatusDot, themeProps, toStyle, useDevWarning, usePressFeedback, useTooltip, type AvatarSize,
+} from '@syntrofic/core';
+import type {CommentPinParticipant, CommentPinProps} from './CommentPin.types';
+
+defineOptions({inheritAttrs: false});
+const props = withDefaults(defineProps<CommentPinProps>(), {
+  size: 'sm',
+  threadCount: 1,
+  unreadCount: 0,
+});
+
+const focus = focusOutlineProps.focusVisible(interactionOverlayStyles.backgroundImage);
+const press = usePressFeedback();
+const attrs = useAttrs();
+const el = useTemplateRef<HTMLButtonElement>('el');
+defineExpose({el, focus: () => el.value?.focus()});
+
+const size = computed(() => props.size === 'md' || props.size === 'lg' ? props.size : 'sm');
+const faceSize = {sm: 22 as AvatarSize, md: 24 as const, lg: 28 as AvatarSize};
+const validThreadCount = computed(() => Number.isInteger(props.threadCount) && props.threadCount >= 1);
+const validUnreadCount = computed(() => Number.isInteger(props.unreadCount) && props.unreadCount >= 0);
+const total = computed(() => validThreadCount.value ? props.threadCount : 1);
+const hasUnread = computed(() => validUnreadCount.value && Math.min(props.unreadCount, total.value) > 0);
+const grouped = computed(() => total.value > 1);
+const faces = computed(() => {
+  const unique = new Map<string, CommentPinParticipant>();
+  for (const participant of props.participants) {
+    if (!unique.has(participant.id)) unique.set(participant.id, participant);
+    if (!grouped.value) break;
+  }
+  const distinct = [...unique.values()];
+  return {
+    visible: distinct.length > 3 ? distinct.slice(0, 2) : distinct.length ? distinct : [{id: '__anonymous__', name: '', avatarSrc: undefined}],
+    overflowCount: distinct.length > 3 ? distinct.length - 2 : 0,
+  };
+});
+const shown = computed(() => !props.isResolved || props.isSelected);
+const hasTooltip = computed(() => !props.isDisabled && props.label.trim() !== '');
+const tooltip = useTooltip({placement: 'above', get isEnabled() {return hasTooltip.value;}});
+watch([el, hasTooltip], ([button, enabled], _, cleanup) => {
+  if (!button || !enabled) return;
+  const release = tooltip.ref(button);
+  if (release) cleanup(release);
+}, {flush: 'post'});
+const PinTooltip = defineComponent({
+  setup: () => () => tooltip.renderTooltip(props.label),
+});
+
+useDevWarning('CommentPin', '`participants` should contain at least one participant. Pass the lead participant for a single thread or every distinct participant for a group.',
+  () => props.participants.length === 0);
+useDevWarning('CommentPin', '`threadCount` must be a finite positive integer. Invalid values fall back to 1.',
+  () => !validThreadCount.value);
+useDevWarning('CommentPin', '`unreadCount` must be a finite non-negative integer no greater than `threadCount`. Invalid values are ignored and larger values are capped.',
+  () => !validUnreadCount.value || props.unreadCount > total.value);
+useDevWarning('CommentPin', '`label` must be a non-empty accessible action name.',
+  () => props.label.trim() === '');
+
+function click(event: MouseEvent) {
+  if (props.isDisabled) {
+    event.preventDefault();
+    event.stopPropagation();
+  } else {
+    props.onClick?.(event);
+  }
+}
+
+function keydown(event: KeyboardEvent) {
+  if (props.isDisabled && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    event.stopPropagation();
+  } else {
+    props.onKeyDown?.(event);
+  }
+}
+
+const themed = computed(() => themeProps('comment-pin', {
+  size: size.value,
+  grouped: grouped.value ? 'grouped' : null,
+  unread: hasUnread.value ? 'unread' : null,
+  selected: props.isSelected ? 'selected' : null,
+  dimmed: props.isDimmed ? 'dimmed' : null,
+  resolved: props.isResolved ? 'resolved' : null,
+  disabled: props.isDisabled ? 'disabled' : null,
+}));
+
+function buttonAttrs() {
+  const {class: callerClass, style, ...rest} = attrs;
+  return {
+    ...rest,
+    ...press,
+    ...themed.value,
+    class: [themed.value.class, focus.class, callerClass, props.className],
+    style: [toStyle(props.xstyle), style as StyleValue, props.style],
+  };
+}
+</script>
+
+<template>
+  <template v-if="shown">
+    <button ref="el" v-bind="buttonAttrs()"
+      type="button" :aria-label="label" :aria-pressed="isSelected || false"
+      :aria-disabled="isDisabled || undefined" @click="click" @keydown="keydown">
+      <span class="astryx-comment-pin__avatar-rail" aria-hidden="true">
+        <AvatarGroup v-if="grouped" :size="faceSize[size]">
+          <Avatar v-for="participant in faces.visible" :key="participant.id" :name="participant.name" :src="participant.avatarSrc" :tooltip="false" />
+          <AvatarGroupOverflow v-if="faces.overflowCount > 0" :count="faces.overflowCount" :xstyle="{paddingInline: 0}">
+            <Icon icon="moreHorizontal" :size="size === 'lg' ? 'sm' : 'xsm'" />
+          </AvatarGroupOverflow>
+        </AvatarGroup>
+        <Avatar v-else v-for="participant in faces.visible" :key="participant.id" :name="participant.name"
+          :src="participant.avatarSrc" :size="faceSize[size]" :tooltip="false" />
+      </span>
+      <span v-if="grouped || hasUnread" class="astryx-comment-pin__trailing" aria-hidden="true">
+        <span v-if="grouped" class="astryx-comment-pin__count">{{ total }}</span>
+        <StatusDot v-if="hasUnread" class="astryx-comment-pin__unread-dot" variant="accent" label="" />
+      </span>
+    </button>
+    <PinTooltip v-if="hasTooltip" />
+  </template>
+</template>
+
+<style src="./commentPin.css"></style>

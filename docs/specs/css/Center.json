@@ -1,0 +1,213 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Center",
+  "sources": [
+    "src/Center/Center.tsx",
+    "src/Center/index.ts"
+  ],
+  "source": "src/Center/Center.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "paddingBlockEndStyles",
+        "paddingBlockStartStyles",
+        "paddingInlineEndStyles",
+        "paddingInlineStartStyles"
+      ],
+      "spec": "Layout.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Center#styles",
+      "file": "src/Center/Center.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "inline": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          }
+        ],
+        "alignItemsCenter": [
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "justifyContentCenter": [
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Center/Center.tsx",
+          "line": 31
+        },
+        "inline": {
+          "file": "src/Center/Center.tsx",
+          "line": 34
+        },
+        "alignItemsCenter": {
+          "file": "src/Center/Center.tsx",
+          "line": 37
+        },
+        "justifyContentCenter": {
+          "file": "src/Center/Center.tsx",
+          "line": 40
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Center#dynamicStyles",
+      "file": "src/Center/Center.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "sizing": {
+          "params": [
+            "width",
+            "height",
+            "maxWidth",
+            "minHeight"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "height",
+              "value": "height",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "maxWidth",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "min-height",
+              "value": "minHeight",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "sizing": {
+          "file": "src/Center/Center.tsx",
+          "line": 47
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/Center/Center.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex"
+      }
+    },
+    "inline": {
+      "file": "src/Center/Center.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex"
+      }
+    },
+    "alignItemsCenter": {
+      "file": "src/Center/Center.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "center"
+      }
+    },
+    "justifyContentCenter": {
+      "file": "src/Center/Center.tsx",
+      "group": "styles",
+      "declarations": {
+        "justify-content": "center"
+      }
+    },
+    "sizing": {
+      "file": "src/Center/Center.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "width",
+        "height",
+        "maxWidth",
+        "minHeight"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "height": {
+          "unresolved": true,
+          "expression": "height"
+        },
+        "max-width": {
+          "unresolved": true,
+          "expression": "maxWidth"
+        },
+        "min-height": {
+          "unresolved": true,
+          "expression": "minHeight"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 5,
+    "expectedStyleKeys": 5,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 8,
+    "staticDeclarations": 4,
+    "dynamicDeclarations": 4,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

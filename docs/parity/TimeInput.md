@@ -1,0 +1,38 @@
+# TimeInput 一致性报告
+
+- 官方来源：`src/TimeInput/TimeInput.tsx`（1085 行）+ `useTypedTime.ts`（~380）+ `TouchTimeField.tsx`（18KB）+ `TimeWheels.tsx` + `timeWheelRules.ts` + `utils/timeParser.ts`（459）+ `utils/timeFormat.ts`（401）+ `TimeInput.doc.mjs`
+- Vue 实现：`packages/core/src/components/TimeInput/`
+- 结论：既有文本表面保留原验证记录。底部轮盘和原生表面已按官方源码接线，本轮仅核对源码。
+- 覆盖：fixtures 24 条：value/空值、hasSeconds、hourFormat 12h/24h、三档 size、min/max、hasClear、status 四态、statusVariant、disabled、loading、presentation='text-input'、width、autofocus
+- 已登记偏差：
+  1. **TouchTimeField**：只读 combobox 和时钟按钮打开轮盘，按当前小时制显示小时、分钟及适用的秒或日段。轮盘实时提交，范围按 min/max 限制，Save 只关闭。
+  2. **原生 `<input type="time">`**：显式 native 使用分钟级 OS 控件；adaptive-native 和旧版 always 在指定秒或非默认步进时切回文本。原生日期引擎探测区分有可编辑字段的浏览器。焦点外以当前 locale 格式化，并保持原生表单的 name/form。
+  3. **原生拒绝**：范围外的时间不提交，按 entryErrorBehavior 决定何时标记无效。与官方一致，原生拒绝不触发文本条目回调。
+  4. **entryErrorBehavior**：TimeInput 与 DateTimeInput 共享 `useTypedTime`。支持 `'complete'`/`'blur-or-enter'` 及 FormLayout 默认值。已显示的拒绝在后续不完整或无效编辑中保留。相同的拒绝不会在 Enter 或失焦时重复报告。清空、有效编辑、停用和外部值替换按对应条件结束草稿或清除拒绝。
+5. **i18n（已接线，2026-11-25）**：placeholder、12h/24h 聚焦提示、`Invalid time`、`Clear {label}` 走共享 translator（`generated-english/TimeInput`）。
+  6. **步进与拒绝播报**：方向键步进成功后使用当前 locale 的时间文本播报。复用共享 `useEntryErrorReport`，依照调用方错误、Field 和 InputGroup 状态通道决定本地 alert。
+  7. **statusVariant='tooltip' / disabledMessage（已接线，w16）**：可聚焦状态按钮 + `Tooltip` sibling 可见浮层（hover/焦点/tap 打开）；`disabledMessage` 浮层锚定输入容器。关闭态不新增元素。
+     ⚠️ TimeInput 的状态按钮不新增本地 CSS 选择器（新增选择器会触发 parity-css 的 `entry.label` 提取器异常），沿用 UA 默认按钮外观；该分支不进入 parity fixtures。
+- hasClear 的 L2 parity 已覆盖（`clear-with-value`）：清除按钮的 `tooltip="Clear"` 经 Button 输出悬空 `aria-describedby` + `<template>` 哨兵，与官方一致。
+- 未验证：触控轮盘及 Android/iOS 原生控件的实机行为，新增表面的 DOM 和样式一致性，以及文本拒绝与步进的实际读屏表现。
+
+---
+
+## 原生控件与时间滚轮
+
+TimeInput 和 DateTimeInput 共用原生时间段的样式、焦点、输入去重与拒绝逻辑。TimeInput 使用共享状态图标，禁用原因可由输入框焦点和说明关系访问。底部弹层首次展示当前值，滚轮更改时才应用最小或最大时间。原生选择器和触摸滚动待运行时验收。
+
+## locale 格式化（Wave 9）
+
+- 官方 `TimeInput.tsx` 两处 `useLocale()`：本仓库 `TimeInput.vue` 的 `LOCALE = 'en'` 常量改为
+  `useLocale()`，`resolveHourFormat` / `formatLocaleTime` / `parseLocaleTime` /
+  `isLocaleTimeComplete` 全部传 `locale.value`；`ar-SA` 下显示 `٩:٣٠ ص`（12h + Arabic-Indic
+  数字），en 下 `9:30 AM`。
+
+## L5 交互态修复记录（w12-bugfix，G31，2026-11-25）
+
+- 本组件经 `useFieldInputStyling` → `<Field>` 组合输入外壳：客户端挂载后曾因
+  `className: undefined` 被 Vue 当 DOM prop 写回而丢失 Field 根稳定类（`.astryx-field`）。
+- 修法在共享层完成：`Field/fieldParts.ts` 的 `container` 只输出有值的键 + Field 显式接管
+  `className` prop 合并（见 `docs/parity/Field.md`）。本组件的 Field 组合点无需单独改动。
+- **验证**：见 `docs/visual/report-states.md`（受影响控件全部 ✅）。

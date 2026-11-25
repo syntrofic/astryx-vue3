@@ -1,0 +1,186 @@
+{
+  "name": "DropdownMenuCheckboxItem",
+  "displayName": "Dropdown Menu Checkbox Item",
+  "group": "DropdownMenu",
+  "category": "Action",
+  "tier": 4,
+  "keywords": [],
+  "description": "A checkable menu item (role=\"menuitemcheckbox\") that toggles an independent boolean. Use for on/off options inside a DropdownMenu; for a one-of-N choice use DropdownMenuRadioGroup.",
+  "usage": {
+    "description": "An independently checkable option inside DropdownMenu. The row owns menuitemcheckbox semantics while the shared Indicator supplies decorative checkbox paint.",
+    "anatomy": [
+      {
+        "name": "Checkable row",
+        "required": true,
+        "description": "The menuitemcheckbox root that owns the accessible name, checked state, focus, and activation."
+      },
+      {
+        "name": "Label/content",
+        "required": true,
+        "description": "Caller content laid out by Item: the required label plus optional description, icon, and end content."
+      },
+      {
+        "name": "Checkbox marker",
+        "required": true,
+        "description": "Decorative shared Indicator chrome that visualizes checked and disabled state without adding a second control."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Primary label text identifying the item."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary description text displayed below the label."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon to display before the label; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "value",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether the item is checked. Controlled; pair with onChange."
+    },
+    {
+      "name": "onChange",
+      "type": "(checked: boolean) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired with the next checked state when the item is toggled."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the item is disabled. A disabled item stays in the accessibility tree as disabled (aria-disabled), and the arrow keys and typeahead reach it so keyboard users find it. The pointer highlight skips it, and activation is blocked."
+    },
+    {
+      "name": "hasCloseOnSelect",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether toggling the item closes the menu. Checkbox items default to staying open so several can be toggled in a single session."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the row root, the element carrying role=\"menuitemcheckbox\". Register the row with an element-keyed observer or overlay."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content to render after the label and description, such as a keyboard shortcut hint or badge."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-dropdown-menu-item",
+        "visualProps": [
+          "size"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "DropdownMenu",
+    "docDir": "DropdownMenu",
+    "files": [
+      "DropdownMenu.doc.mjs",
+      "DropdownMenu.tsx",
+      "DropdownMenuCheckboxItem.doc.mjs",
+      "DropdownMenuCheckboxItem.tsx",
+      "DropdownMenuContext.tsx",
+      "DropdownMenuDivider.doc.mjs",
+      "DropdownMenuDivider.tsx",
+      "DropdownMenuGroup.doc.mjs",
+      "DropdownMenuGroup.tsx",
+      "DropdownMenuItem.doc.mjs",
+      "DropdownMenuItem.tsx",
+      "DropdownMenuRadioGroup.doc.mjs",
+      "DropdownMenuRadioGroup.tsx",
+      "DropdownMenuRadioItem.doc.mjs",
+      "DropdownMenuRadioItem.tsx",
+      "DropdownMenuSubMenu.doc.mjs",
+      "DropdownMenuSubMenu.tsx",
+      "MenuBottomSheet.tsx",
+      "MenuBottomSheetActionList.tsx",
+      "index.ts",
+      "lazyMenuBottomSheet.ts",
+      "menuBottomSheet.stylex.ts",
+      "menuItemHover.ts",
+      "menuItemRoles.ts",
+      "menuRegionStops.ts",
+      "menuRowCorners.stylex.ts",
+      "menuTouchAction.stylex.ts",
+      "menuWidth.ts",
+      "renderDropdownItems.tsx",
+      "useMenuDrillIn.tsx",
+      "useMenuOverflow.ts"
+    ],
+    "loc": 6109,
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuProps",
+      "DropdownMenuPresentation",
+      "DropdownMenuButtonProps",
+      "DropdownMenuTriggerProps",
+      "DropdownMenuItemData",
+      "DropdownMenuDividerData",
+      "DropdownMenuSection",
+      "DropdownMenuOption",
+      "MenuPresentation",
+      "DropdownMenuItem",
+      "DropdownMenuItemProps",
+      "DropdownMenuDivider",
+      "DropdownMenuDividerProps",
+      "DropdownMenuGroup",
+      "DropdownMenuGroupProps",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuCheckboxItemProps",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioGroupProps",
+      "DropdownMenuRadioItem",
+      "DropdownMenuRadioItemProps",
+      "DropdownMenuSubMenu",
+      "DropdownMenuSubMenuProps",
+      "DropdownMenuSubMenuPresentation",
+      "DropdownMenuContext",
+      "useDropdownMenuContext",
+      "DropdownMenuContextValue",
+      "DropdownMenuSize"
+    ]
+  },
+  "publicNames": [
+    "DropdownMenu",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuDivider",
+    "DropdownMenuGroup",
+    "DropdownMenuItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuSubMenu"
+  ],
+  "categoryInherited": true
+}

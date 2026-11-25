@@ -1,0 +1,69 @@
+# ListItem 一致性报告
+
+- 官方来源：`src/List/ListItem.tsx`（683 行）+ `src/Item/Item.tsx`（1156 行，已移植）+ `ListItem.doc.mjs`
+- Vue 实现：`packages/core/src/components/List/ListItem.vue`（<Item as="li"> 组合，官方结构）
+- 结论：DOM ✅ / 样式 ✅ / 行为 ✅（独立渲染分支）
+- 覆盖：fixtures 18 条（label/description/start/end/align×3/selected/disabled/href/target/rel/href-disabled/
+  itemKey/class/id/numeric label）；单测 17 条（含组合/接缝/插槽/ref 用例）
+- parity：`parity:dom List ListItem` 40 fixtures ✅ / 0 ❌（改造前 40 ✅ / 0 ❌，无回归）；
+  `parity:css List` keys 38 · ✅32 · ⚠️6 · ❌0（改造前后一致）
+
+## 与官方的组合关系（本轮改造）
+
+Vue 版现在是官方结构的直接平移：
+
+```
+provideItemListRow(true)                       // 官方 ListItem L660
+provideItemMarkerColumns(marker 或 null)        // 官方 L663-L667（仅 decimal 行）
+provideItemTrailing(null)                      // 官方 L672（重排 handle 未移植）
+provideItemLabelNeeded(false)                  // 官方 L674（重排 handle 未移植）
+<Item as="li" marker startContent label description endContent
+      onClick interactiveEl href target rel isDisabled isSelected align density
+      class="astryx-list-item …" data-astryx-item-key xstyle swipe>
+```
+
+- marker：ListItem 按官方 `markerStyles` 构造 VNode（`astryx-list-item__marker*` 内部类）；
+  Item 负责渲染与 `marker/content` 两格包裹（`ItemMarkerColumnsContext` 按 marker 身份匹配）。
+- 行布局 / 交互 / ARIA / 根 `data-*` 全部来自 Item：不再有 ListItem 私有的行 flex、start/end 槽、
+  label/description 排版、隐形 button/anchor、点击/指针委托、overlay/焦点环。
+- 原 `List/item.css`（232 行 Item.tsx 布局子集）删除；ListItem 的 `<style>` 仅保留官方
+  `ListItem.tsx` 的 `stylex.create` 声明（26 个 style key：marker / numberColumns / withCounter /
+  edge / divider / task marker / reorder handle 等），parity:css 逐 key 对照。
+
+## 已登记偏差
+
+- 见 `docs/parity/List.md`（parity:css 的 6 ⚠️：`content` 引号 / 动态 `counter-reset` 的 ADR-4 归一化；
+  reorderable / animatedLayout / task marker 未移植；触摸命中带已接线；Swipe 已接线，
+  手势/动画曲线为最小等价，见 `docs/parity/Swipe.md`）。
+- `interactiveEl`：官方 `interactiveRef: RefObject` → Vue `HTMLElement | null`（Vue 惯例，与 Item 一致）。
+- `target`：官方类型 `'_blank' | '_self'`；Vue ListItem 对外保持宽松 `string`（不改对外 API），
+  内部收窄后交给 Item。
+- 官方 `swipe` 经 `swipeWithItemKey(swipe, itemKey)` 包装后交给 Item；Vue 版同样包装
+  （Item 侧 `documented` 的 attach/桥接/层已接线）。`swipeActions` 已废弃但保留。
+- delegation 表面点击：与官方一致用 `dispatchEvent(new MouseEvent('click'))` 代理（旧内置实现直接
+  调用 `.click()`；本轮随 Item 复用对齐官方，单测相应改为监听 click 事件）。
+
+## 未覆盖
+
+- reorder handle（`ItemTrailingContext` / `ItemLabelNeededContext` 占位已就位）、
+  布局动画（travelling / keepPresentation）；触摸命中带已接线（`useHitAreaWatch` +
+  `astryx-list-item--hit-area::after`，见 composables §5）。
+- Swipe 面板/桥接已接线；输入层复用 `composables/gestures` 的 `createPan`（含触控板
+  连续滚动），settle 动画曲线为最小等价（见 `docs/parity/Swipe.md` 偏差 1）。
+- `ListMarkerScope` 的 task checkbox marker、`hasMarkerGutter`（`ListContext` 公开子集未含）。
+
+## L5 修复：编号 marker 的容器类（Wave 10）
+
+- 现象：Markdown 有序列表行高 35px（官方 28px）；Chromium computed style 显示 Vue 的 number
+  marker span 带 `margin-top: 7px`（= `(1em*leading - 6px)/2`，来自容器类
+  `.astryx-list-item__marker`）。
+- 根因：官方 `ListItem.tsx` 里编号 marker 用 `markerStyles.number`（**独立**于
+  `markerStyles.container`，无 `marginTop`、`width:auto + min-width: --spacing-4`）；
+  Vue 的 `renderMarker()` 把容器类 `astryx-list-item__marker` 与 number 类拼在同一个
+  span 上，容器 margin 把行撑高。
+- 修法：number marker 只输出 `astryx-list-item__marker-number` +
+  `astryx-list-item__marker-number--<kind>`（与官方 markerStyles.number 同一形态；
+  min-width 16px 已等价容器宽度，box-sizing 来自全局 reset，无视觉缺失）。
+- 回归：`parity:dom List ListItem` 40/40 ✅；`parity:css List` 0 ❌；List/ListItem/Markdown
+  单测 156 例全绿；Markdown L5 `list-ordered*` 从 800×72（❌）变 800×58（0.000%）。
+  （ListItem 独立 fixtures 不含 marker，故此前 L2/L5 未暴露；Markdown 是首个覆盖编号行 L5 的消费者。）

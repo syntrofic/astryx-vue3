@@ -1,0 +1,866 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "DateRangeInput",
+  "sources": [
+    "src/DateRangeInput/DateRangeInput.tsx",
+    "src/DateRangeInput/index.ts"
+  ],
+  "source": "src/DateRangeInput/DateRangeInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Calendar",
+      "module": "src/Calendar/index.ts",
+      "names": [
+        "Calendar",
+        "useCalendarConstraints"
+      ],
+      "spec": "Calendar.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/index.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/index.ts",
+      "names": [
+        "usePopover"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--border-width",
+    "--color-accent-muted",
+    "--color-border-emphasized",
+    "--color-overlay-hover",
+    "--color-text-accent",
+    "--color-text-disabled",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-label-leading",
+    "--text-label-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "DateRangeInput#styles",
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "trigger": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          }
+        ],
+        "triggerPlaceholder": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "triggerDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "iconButton": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "iconButtonDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "popoverScroll": [
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          },
+          {
+            "prop": "max-block-size",
+            "value": "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "popoverLayout": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          }
+        ],
+        "presetSidebar": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "border-inline-end-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-end-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-end-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "border-block-end-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-end-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-end-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--border-width))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--border-width))"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "140px"
+          }
+        ],
+        "calendarPane": [
+          {
+            "prop": "margin-inline-start",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "min-content"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1000000"
+          }
+        ],
+        "presetButton": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1) var(--spacing-2)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "presetButtonActive": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent-muted)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-accent)"
+          }
+        ],
+        "presetButtonDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ]
+      },
+      "selectors": {
+        "trigger": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "iconButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "presetButton": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "trigger": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "trigger": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 123
+        },
+        "triggerPlaceholder": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 153
+        },
+        "triggerDisabled": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 156
+        },
+        "iconButton": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 159
+        },
+        "iconButtonDisabled": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 174
+        },
+        "popoverScroll": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 179
+        },
+        "popoverLayout": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 195
+        },
+        "presetSidebar": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 200
+        },
+        "calendarPane": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 218
+        },
+        "presetButton": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 228
+        },
+        "presetButtonActive": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 252
+        },
+        "presetButtonDisabled": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 256
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "DateRangeInput#sizeStyles",
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "min-width",
+            "value": "180px"
+          }
+        ],
+        "md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "min-width",
+            "value": "180px"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "min-width",
+            "value": "180px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 264
+        },
+        "md": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 268
+        },
+        "lg": {
+          "file": "src/DateRangeInput/DateRangeInput.tsx",
+          "line": 272
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "trigger": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": "transparent",
+        "outline": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "white-space": "nowrap",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis"
+      }
+    },
+    "triggerPlaceholder": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "triggerDisabled": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "iconButton": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "iconButtonDisabled": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "popoverScroll": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain",
+        "max-block-size": [
+          "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "popoverLayout": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "overflow": "clip"
+      }
+    },
+    "presetSidebar": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-1)",
+        "padding": "var(--spacing-3)",
+        "border-inline-end-width": "var(--border-width)",
+        "border-inline-end-style": "solid",
+        "border-inline-end-color": "var(--color-border-emphasized)",
+        "border-block-end-width": "var(--border-width)",
+        "border-block-end-style": "solid",
+        "border-block-end-color": "var(--color-border-emphasized)",
+        "margin-inline-end": "calc(-1 * var(--border-width))",
+        "margin-block-end": "calc(-1 * var(--border-width))",
+        "flex-grow": "1",
+        "min-width": "140px"
+      }
+    },
+    "calendarPane": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "var(--border-width)",
+        "flex-basis": "min-content",
+        "flex-grow": "1000000"
+      }
+    },
+    "presetButton": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "width": "100%",
+        "padding": "var(--spacing-1) var(--spacing-2)",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "border-radius": "var(--radius-element)",
+        "background-color": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start"
+      }
+    },
+    "presetButtonActive": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-accent-muted)",
+        "color": "var(--color-text-accent)"
+      }
+    },
+    "presetButtonDisabled": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-disabled)",
+        "cursor": "default",
+        "background-color": "transparent"
+      }
+    },
+    "sm": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)",
+        "min-width": "180px"
+      }
+    },
+    "md": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)",
+        "min-width": "180px"
+      }
+    },
+    "lg": {
+      "file": "src/DateRangeInput/DateRangeInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)",
+        "min-width": "180px"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 15,
+    "expectedStyleKeys": 15,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 83,
+    "staticDeclarations": 83,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 24,
+    "coveragePercent": 100
+  }
+}

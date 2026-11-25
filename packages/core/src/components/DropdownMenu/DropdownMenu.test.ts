@@ -1,0 +1,259 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// DropdownMenu 测试：SSR 结构 / trigger ARIA / 打开关闭 / 键盘 / typeahead /
+// 数据与复合模式 / header+footer（regions）/ 受控状态。
+
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'vue';
+import {renderToString} from '@vue/server-renderer';
+import {mount} from '@vue/test-utils';
+import DropdownMenu from './DropdownMenu.vue';
+import DropdownMenuItem from './DropdownMenuItem.vue';
+import DropdownMenuDivider from './DropdownMenuDivider.vue';
+import type {DropdownMenuOption} from './DropdownMenu.types';
+
+const items: DropdownMenuOption[] = [
+  {label: 'Edit'},
+  {label: 'Duplicate'},
+  {type: 'divider'},
+  {label: 'Delete', variant: 'destructive'},
+];
+
+async function renderSSR(props: Record<string, unknown> = {}): Promise<string> {
+  const app = createSSRApp({render: () => h(DropdownMenu as Component, props)});
+  return renderToString(app);
+}
+
+async function flush(): Promise<void> {
+  await nextTick();
+  await new Promise(resolve => setTimeout(resolve, 20));
+  await nextTick();
+}
+
+function menuEl(): HTMLElement | null {
+  return document.body.querySelector<HTMLElement>('[role="menu"]');
+}
+
+function triggerEl(): HTMLElement | null {
+  return document.body.querySelector<HTMLElement>('button');
+}
+
+afterEach(() => {
+  document.body.innerHTML = '';
+});
+
+describe('DropdownMenu (SSR)', () => {
+  it('renders the trigger with menu ARIA and the inert layer marker', async () => {
+    const html = await renderSSR({button: {label: 'Actions'}, items});
+    expect(html).toContain('astryx-button');
+    expect(html).toContain('aria-haspopup="menu"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls=');
+    expect(html).toContain('<template');
+    // 关闭态不渲染菜单内容。
+    expect(html).not.toContain('role="menu"');
+  });
+
+  it('renders a chevron end content by default and omits it with hasChevron=false', async () => {
+    const withChevron = await renderSSR({button: {label: 'Actions'}, items});
+    expect(withChevron).toContain('M6 9l6 6 6-6');
+    const without = await renderSSR({button: {label: 'Actions'}, items, hasChevron: false});
+    expect(without).not.toContain('M6 9l6 6 6-6');
+  });
+
+  it('renders icon-only triggers with aria-label and reflects button variants', async () => {
+    const html = await renderSSR({
+      button: {label: 'More', isIconOnly: true, variant: 'ghost', size: 'sm'},
+      items,
+    });
+    expect(html).toContain('data-variant="ghost"');
+    expect(html).toContain('data-size="sm"');
+    expect(html).toContain('aria-label="More"');
+  });
+
+  it('opens the menu on click and renders data-mode rows with roles', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Actions'}, items},
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.click();
+    await flush();
+    const menu = menuEl();
+    expect(menu).not.toBeNull();
+    expect(menu?.getAttribute('data-presentation')).toBe('popover');
+    expect(menu?.querySelector('[aria-label="Actions"]')).toBeNull();
+    expect(menu?.querySelectorAll('[role="menuitem"]').length).toBe(3);
+    expect(menu?.querySelector('[role="separator"]')).not.toBeNull();
+    expect(triggerEl()?.getAttribute('aria-expanded')).toBe('true');
+    wrapper.unmount();
+  });
+
+  it('resolves the Button trigger ref to its DOM element and invoker-guards the opening click', async () => {
+    // G28：`<Button :ref>` 给到组件实例，必须解析成真实元素，否则 Layer 无锚点。
+    // G27：指针按下打开后，同一交互的 click 不得被浏览器 invoker toggle 关闭。
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Actions'}, items},
+      attachTo: document.body,
+    });
+    await flush();
+    const trigger = triggerEl();
+    expect(trigger).not.toBeNull();
+    const exposed = wrapper.vm as unknown as {triggerEl: HTMLElement | null};
+    expect(exposed.triggerEl).toBeInstanceOf(HTMLElement);
+    expect(exposed.triggerEl).toBe(trigger);
+
+    const pointerDown = new Event('pointerdown', {bubbles: true}) as Event & {
+      pointerType: string;
+    };
+    Object.defineProperty(pointerDown, 'pointerType', {value: 'mouse'});
+    trigger?.dispatchEvent(pointerDown);
+    await flush();
+    expect(menuEl()).not.toBeNull();
+    // 打开期间触发器是该 popover 的 invoker（click 不再触发原生 light dismiss）。
+    const popoverTarget = trigger?.getAttribute('popovertarget');
+    expect(popoverTarget).not.toBeNull();
+    expect(document.getElementById(popoverTarget ?? '')).not.toBeNull();
+
+    // 打开按压随后的 click：取消 invoker 默认 toggle，菜单保持打开。
+    const openingClick = new MouseEvent('click', {bubbles: true, detail: 1, cancelable: true});
+    trigger?.dispatchEvent(openingClick);
+    await flush();
+    expect(openingClick.defaultPrevented).toBe(true);
+    expect(menuEl()).not.toBeNull();
+    wrapper.unmount();
+  });
+
+  it('focuses the first row for a keyboard open and the menu container for a pointer open', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Actions'}, items},
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.focus();
+    triggerEl()?.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true}));
+    await flush();
+    expect(document.activeElement?.getAttribute('role')).toBe('menuitem');
+    expect(document.activeElement?.textContent).toContain('Edit');
+
+    // Escape 关闭（Layer 关闭栈或菜单键盘路径均会关闭）。
+    menuEl()?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+    await flush();
+    expect(menuEl()).toBeNull();
+    wrapper.unmount();
+  });
+
+  it('moves focus with arrows (wrapping), Home/End and typeahead', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Actions'}, items},
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.click();
+    await flush();
+    const menu = menuEl();
+    const rows = [...(menu?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    rows[0]?.focus();
+
+    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowUp', bubbles: true}));
+    await flush();
+    expect(document.activeElement).toBe(rows[rows.length - 1]);
+
+    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Home', bubbles: true}));
+    await flush();
+    expect(document.activeElement).toBe(rows[0]);
+
+    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'End', bubbles: true}));
+    await flush();
+    expect(document.activeElement).toBe(rows[rows.length - 1]);
+
+    // typeahead 从当前项之后循环：从最后一行（Delete）开始按 'd' 命中 Duplicate。
+    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'd', bubbles: true}));
+    await flush();
+    expect(document.activeElement?.textContent).toContain('Duplicate');
+    // 再按一次在同一前缀内继续循环到 Delete。
+    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'd', bubbles: true}));
+    await flush();
+    expect(document.activeElement?.textContent).toContain('Delete');
+    wrapper.unmount();
+  });
+
+  it('activates the focused row with Enter and closes the menu', async () => {
+    const onClick = vi.fn();
+    const wrapper = mount(DropdownMenu, {
+      props: {
+        button: {label: 'Actions'},
+        items: [{label: 'Edit', onClick}, {label: 'Delete'}],
+      },
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.click();
+    await flush();
+    const first = menuEl()?.querySelector<HTMLElement>('[role="menuitem"]');
+    first?.focus();
+    menuEl()?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+    await flush();
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(menuEl()).toBeNull();
+    wrapper.unmount();
+  });
+
+  it('renders compound children and closes on Tab', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Actions'}},
+      slots: {
+        default: () => [h(DropdownMenuItem, {label: 'One'}), h(DropdownMenuDivider)],
+      },
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.click();
+    await flush();
+    expect(menuEl()?.querySelectorAll('[role="menuitem"]').length).toBe(1);
+    menuEl()?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', bubbles: true}));
+    await flush();
+    expect(menuEl()).toBeNull();
+    wrapper.unmount();
+  });
+
+  it('supports controlled open state through v-model:menu-open', async () => {
+    const open = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(DropdownMenu, {
+            button: {label: 'Actions'},
+            items,
+            isMenuOpen: open.value,
+            'onUpdate:menuOpen': (value: boolean) => {
+              open.value = value;
+            },
+          });
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    await flush();
+    open.value = true;
+    await flush();
+    expect(menuEl()).not.toBeNull();
+    open.value = false;
+    await flush();
+    expect(menuEl()).toBeNull();
+    wrapper.unmount();
+  });
+
+  it('renders header/footer regions as a dialog with aria-haspopup=dialog', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Filter'}, items, header: 'Header', footer: 'Footer'},
+      attachTo: document.body,
+    });
+    await flush();
+    expect(triggerEl()?.getAttribute('aria-haspopup')).toBe('dialog');
+    triggerEl()?.click();
+    await flush();
+    expect(menuEl()?.getAttribute('tabindex')).toBe('0');
+    expect(document.body.textContent).toContain('Header');
+    expect(document.body.textContent).toContain('Footer');
+    wrapper.unmount();
+  });
+});

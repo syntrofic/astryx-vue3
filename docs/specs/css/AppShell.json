@@ -1,0 +1,1536 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "AppShell",
+  "sources": [
+    "src/AppShell/AppShell.tsx",
+    "src/AppShell/AppShellMobileContext.tsx",
+    "src/AppShell/index.ts",
+    "src/AppShell/observeMainOverflow.ts",
+    "src/AppShell/unreadWidthPoint.ts",
+    "src/AppShell/useAppShellMainId.ts",
+    "src/AppShell/useCloseMobileDrawerOnActivate.ts"
+  ],
+  "source": "src/AppShell/AppShell.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "focusVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Layout",
+      "module": "src/Layout/Layout.tsx",
+      "names": [
+        "Layout",
+        "LayoutContent",
+        "LayoutHeader",
+        "LayoutPanel"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "component": "MobileNav",
+      "module": "src/MobileNav/MobileNavToggle.tsx",
+      "names": [
+        "MobileNavToggle"
+      ],
+      "spec": "MobileNav.json"
+    },
+    {
+      "component": "SideNav",
+      "module": "src/SideNav/SideNavRenderContext.ts",
+      "names": [
+        "useSideNavRenderMode"
+      ],
+      "spec": "SideNav.json"
+    },
+    {
+      "component": "TopNav",
+      "module": "src/TopNav/TopNavRenderContext.ts",
+      "names": [
+        "useTopNavRenderMode"
+      ],
+      "spec": "TopNav.json"
+    }
+  ],
+  "tokens": [
+    "--_app-shell-header-height",
+    "--color-background-body",
+    "--color-background-surface",
+    "--color-text-accent",
+    "--container-padding-block-end",
+    "--focus-outline-width",
+    "--font-weight-semibold",
+    "--radius-page",
+    "--spacing-12",
+    "--spacing-2",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "AppShell#styles",
+      "file": "src/AppShell/AppShell.tsx",
+      "variable": "styles",
+      "styles": {
+        "root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          }
+        ],
+        "variantWash": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-body)"
+          }
+        ],
+        "variantSurface": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "variantSection": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "variantElevated": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-body)"
+          }
+        ],
+        "rootFill": [
+          {
+            "prop": "height",
+            "value": "100dvh"
+          }
+        ],
+        "rootAuto": [
+          {
+            "prop": "min-height",
+            "value": "100dvh"
+          }
+        ],
+        "skipLink": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip-path",
+            "value": "inset(50%)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-accent)"
+          },
+          {
+            "prop": "z-index",
+            "value": "9999"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          }
+        ],
+        "mainScrollRegionInset": [
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "elevatedBackdrop": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-page)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "contentWrapper": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "elevatedContentWrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ],
+        "contentBgSurface": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "contentBgWash": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-body)"
+          }
+        ],
+        "contentBgTransparent": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "navAreaWash": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-body)"
+          }
+        ],
+        "navAreaSurface": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "banner": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "hidden": [
+          {
+            "prop": "display",
+            "value": "none"
+          }
+        ],
+        "autoMobileTopBar": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-12)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "headerSticky": [
+          {
+            "prop": "position",
+            "value": "sticky"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "headerSafeAreaTop": [
+          {
+            "prop": "padding-block-start",
+            "value": "env(safe-area-inset-top, 0px)"
+          }
+        ],
+        "headerSafeAreaSides": [
+          {
+            "prop": "padding-inline-start",
+            "value": "env(safe-area-inset-left, 0px)"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "env(safe-area-inset-right, 0px)"
+          }
+        ],
+        "headerStickyBelowTopInset": [
+          {
+            "prop": "top",
+            "value": "env(safe-area-inset-top, 0px)"
+          }
+        ],
+        "mainSafeAreaEnd": [
+          {
+            "prop": "padding-block-end",
+            "value": "calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px))"
+          }
+        ],
+        "sideNavSticky": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "position",
+            "value": "sticky"
+          },
+          {
+            "prop": "top",
+            "value": "var(--_app-shell-header-height, 0px)"
+          },
+          {
+            "prop": "height",
+            "value": "calc(100dvh - var(--_app-shell-header-height, 0px))"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "panelAutoFill": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "overflow",
+            "value": "auto"
+          }
+        ]
+      },
+      "selectors": {
+        "skipLink": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "position",
+                "value": "fixed"
+              },
+              {
+                "prop": "width",
+                "value": "auto"
+              },
+              {
+                "prop": "height",
+                "value": "auto"
+              },
+              {
+                "prop": "padding-block",
+                "value": "var(--spacing-2)"
+              },
+              {
+                "prop": "padding-inline",
+                "value": "var(--spacing-4)"
+              },
+              {
+                "prop": "margin",
+                "value": "0"
+              },
+              {
+                "prop": "overflow",
+                "value": "visible"
+              },
+              {
+                "prop": "clip-path",
+                "value": "none"
+              },
+              {
+                "prop": "white-space",
+                "value": "normal"
+              },
+              {
+                "prop": "top",
+                "value": "var(--spacing-2)"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "var(--spacing-2)"
+              }
+            ]
+          }
+        ],
+        "mainFocusTarget": [
+          {
+            "path": [
+              ":focus"
+            ],
+            "suffix": ":focus",
+            "decls": [
+              {
+                "prop": "outline",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "mainElevatedCorner": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "var(--radius-page)"
+              }
+            ]
+          }
+        ],
+        "mainScrollRegionInset": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "headerSafeAreaSides": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "env(safe-area-inset-right, 0px)"
+              },
+              {
+                "prop": "padding-inline-end",
+                "value": "env(safe-area-inset-left, 0px)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 326
+        },
+        "variantWash": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 332
+        },
+        "variantSurface": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 335
+        },
+        "variantSection": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 338
+        },
+        "variantElevated": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 341
+        },
+        "rootFill": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 344
+        },
+        "rootAuto": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 347
+        },
+        "skipLink": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 350
+        },
+        "mainFocusTarget": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 409
+        },
+        "mainElevatedCorner": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 418
+        },
+        "mainScrollRegionInset": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 427
+        },
+        "elevatedBackdrop": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 434
+        },
+        "contentWrapper": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 441
+        },
+        "elevatedContentWrapper": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 444
+        },
+        "contentBgSurface": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 451
+        },
+        "contentBgWash": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 454
+        },
+        "contentBgTransparent": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 457
+        },
+        "navAreaWash": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 461
+        },
+        "navAreaSurface": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 464
+        },
+        "banner": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 467
+        },
+        "hidden": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 470
+        },
+        "autoMobileTopBar": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 473
+        },
+        "headerSticky": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 483
+        },
+        "headerSafeAreaTop": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 491
+        },
+        "headerSafeAreaSides": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 496
+        },
+        "headerStickyBelowTopInset": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 509
+        },
+        "mainSafeAreaEnd": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 516
+        },
+        "sideNavSticky": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 526
+        },
+        "panelAutoFill": {
+          "file": "src/AppShell/AppShell.tsx",
+          "line": 538
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "unreadWidthPoint#sideNavStyles",
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "variable": "sideNavStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {
+        "sideNavStyles.sm": [
+          {
+            "path": [
+              "@media not all and (min-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "sideNavStyles.md": [
+          {
+            "path": [
+              "@media not all and (min-width: 768px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "sideNavStyles.lg": [
+          {
+            "path": [
+              "@media not all and (min-width: 1024px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "sideNavStyles.xl": [
+          {
+            "path": [
+              "@media not all and (min-width: 1280px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "sideNavStyles.2xl": [
+          {
+            "path": [
+              "@media not all and (min-width: 1536px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "sideNavStyles.sm": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 49
+        },
+        "sideNavStyles.md": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 52
+        },
+        "sideNavStyles.lg": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 55
+        },
+        "sideNavStyles.xl": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 58
+        },
+        "sideNavStyles.2xl": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 61
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "unreadWidthPoint#cornerStyles",
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "variable": "cornerStyles",
+      "styles": {
+        "cornerStyles.sm": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-page)"
+          }
+        ],
+        "cornerStyles.md": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-page)"
+          }
+        ],
+        "cornerStyles.lg": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-page)"
+          }
+        ],
+        "cornerStyles.xl": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-page)"
+          }
+        ],
+        "cornerStyles.2xl": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-page)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "cornerStyles.sm": [
+          {
+            "path": [
+              "@media not all and (min-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "cornerStyles.md": [
+          {
+            "path": [
+              "@media not all and (min-width: 768px)"
+            ],
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "cornerStyles.lg": [
+          {
+            "path": [
+              "@media not all and (min-width: 1024px)"
+            ],
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "cornerStyles.xl": [
+          {
+            "path": [
+              "@media not all and (min-width: 1280px)"
+            ],
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "cornerStyles.2xl": [
+          {
+            "path": [
+              "@media not all and (min-width: 1536px)"
+            ],
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "cornerStyles.sm": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 66
+        },
+        "cornerStyles.md": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 72
+        },
+        "cornerStyles.lg": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 78
+        },
+        "cornerStyles.xl": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 84
+        },
+        "cornerStyles.2xl": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 90
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "unreadWidthPoint#topNavRegionStyles",
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "variable": "topNavRegionStyles",
+      "styles": {
+        "topNavRegionStyles.sm": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "topNavRegionStyles.md": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "topNavRegionStyles.lg": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "topNavRegionStyles.xl": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ],
+        "topNavRegionStyles.2xl": [
+          {
+            "prop": "display",
+            "value": "flex"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "topNavRegionStyles.sm": [
+          {
+            "path": [
+              "@media not all and (min-width: 640px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "topNavRegionStyles.md": [
+          {
+            "path": [
+              "@media not all and (min-width: 768px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "topNavRegionStyles.lg": [
+          {
+            "path": [
+              "@media not all and (min-width: 1024px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "topNavRegionStyles.xl": [
+          {
+            "path": [
+              "@media not all and (min-width: 1280px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "topNavRegionStyles.2xl": [
+          {
+            "path": [
+              "@media not all and (min-width: 1536px)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "topNavRegionStyles.sm": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 100
+        },
+        "topNavRegionStyles.md": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 103
+        },
+        "topNavRegionStyles.lg": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 106
+        },
+        "topNavRegionStyles.xl": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 112
+        },
+        "topNavRegionStyles.2xl": {
+          "file": "src/AppShell/unreadWidthPoint.ts",
+          "line": 118
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "root": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "position": "relative",
+        "overflow": "clip"
+      }
+    },
+    "variantWash": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-body)"
+      }
+    },
+    "variantSurface": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "variantSection": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "variantElevated": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-body)"
+      }
+    },
+    "rootFill": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "100dvh"
+      }
+    },
+    "rootAuto": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "100dvh"
+      }
+    },
+    "skipLink": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": [
+          "absolute",
+          "fixed"
+        ],
+        "width": [
+          "1px",
+          "auto"
+        ],
+        "height": [
+          "1px",
+          "auto"
+        ],
+        "padding-block": [
+          "0",
+          "var(--spacing-2)"
+        ],
+        "padding-inline": [
+          "0",
+          "var(--spacing-4)"
+        ],
+        "margin": [
+          "-1px",
+          "0"
+        ],
+        "overflow": [
+          "hidden",
+          "visible"
+        ],
+        "clip-path": [
+          "inset(50%)",
+          "none"
+        ],
+        "white-space": [
+          "nowrap",
+          "normal"
+        ],
+        "border-width": "0",
+        "top": [
+          "0",
+          "var(--spacing-2)"
+        ],
+        "inset-inline-start": [
+          "0",
+          "var(--spacing-2)"
+        ],
+        "background-color": "var(--color-background-surface)",
+        "color": "var(--color-text-accent)",
+        "z-index": "9999",
+        "text-decoration": "none",
+        "font-weight": "var(--font-weight-semibold)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)"
+      }
+    },
+    "mainFocusTarget": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline": "none"
+      }
+    },
+    "mainElevatedCorner": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-start-radius": "var(--radius-page)"
+      }
+    },
+    "mainScrollRegionInset": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-offset": [
+          "0",
+          "calc(-1 * var(--focus-outline-width))"
+        ]
+      }
+    },
+    "elevatedBackdrop": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "background-color": "var(--color-background-surface)",
+        "border-start-start-radius": "var(--radius-page)",
+        "pointer-events": "none"
+      }
+    },
+    "contentWrapper": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "elevatedContentWrapper": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "flex": "1",
+        "min-height": "0",
+        "height": "100%"
+      }
+    },
+    "contentBgSurface": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "contentBgWash": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-body)"
+      }
+    },
+    "contentBgTransparent": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent",
+        "isolation": "isolate"
+      }
+    },
+    "navAreaWash": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-body)"
+      }
+    },
+    "navAreaSurface": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "banner": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0"
+      }
+    },
+    "hidden": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "autoMobileTopBar": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "height": "var(--spacing-12)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "headerSticky": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "sticky",
+        "top": "0",
+        "z-index": "1"
+      }
+    },
+    "headerSafeAreaTop": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "env(safe-area-inset-top, 0px)"
+      }
+    },
+    "headerSafeAreaSides": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "env(safe-area-inset-left, 0px)",
+          "env(safe-area-inset-right, 0px)"
+        ],
+        "padding-inline-end": [
+          "env(safe-area-inset-right, 0px)",
+          "env(safe-area-inset-left, 0px)"
+        ]
+      }
+    },
+    "headerStickyBelowTopInset": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "top": "env(safe-area-inset-top, 0px)"
+      }
+    },
+    "mainSafeAreaEnd": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-end": "calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px))"
+      }
+    },
+    "sideNavSticky": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "overflow": "clip",
+        "position": "sticky",
+        "top": "var(--_app-shell-header-height, 0px)",
+        "height": "calc(100dvh - var(--_app-shell-header-height, 0px))",
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "panelAutoFill": {
+      "file": "src/AppShell/AppShell.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "overflow": "auto"
+      }
+    },
+    "sideNavStyles.sm": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "sideNavStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "sideNavStyles.md": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "sideNavStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "sideNavStyles.lg": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "sideNavStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "sideNavStyles.xl": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "sideNavStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "sideNavStyles.2xl": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "sideNavStyles",
+      "declarations": {
+        "display": "none"
+      }
+    },
+    "cornerStyles.sm": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "cornerStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "var(--radius-page)",
+          "0"
+        ]
+      }
+    },
+    "cornerStyles.md": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "cornerStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "var(--radius-page)",
+          "0"
+        ]
+      }
+    },
+    "cornerStyles.lg": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "cornerStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "var(--radius-page)",
+          "0"
+        ]
+      }
+    },
+    "cornerStyles.xl": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "cornerStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "var(--radius-page)",
+          "0"
+        ]
+      }
+    },
+    "cornerStyles.2xl": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "cornerStyles",
+      "declarations": {
+        "border-start-start-radius": [
+          "var(--radius-page)",
+          "0"
+        ]
+      }
+    },
+    "topNavRegionStyles.sm": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "topNavRegionStyles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none"
+        ]
+      }
+    },
+    "topNavRegionStyles.md": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "topNavRegionStyles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none"
+        ]
+      }
+    },
+    "topNavRegionStyles.lg": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "topNavRegionStyles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none"
+        ]
+      }
+    },
+    "topNavRegionStyles.xl": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "topNavRegionStyles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none"
+        ]
+      }
+    },
+    "topNavRegionStyles.2xl": {
+      "file": "src/AppShell/unreadWidthPoint.ts",
+      "group": "topNavRegionStyles",
+      "declarations": {
+        "display": [
+          "flex",
+          "none"
+        ]
+      }
+    }
+  },
+  "keyAliases": {
+    "sideNavStyles.sm": {
+      "scope": "unreadWidthPoint#sideNavStyles",
+      "key": "sm"
+    },
+    "sideNavStyles.md": {
+      "scope": "unreadWidthPoint#sideNavStyles",
+      "key": "md"
+    },
+    "sideNavStyles.lg": {
+      "scope": "unreadWidthPoint#sideNavStyles",
+      "key": "lg"
+    },
+    "sideNavStyles.xl": {
+      "scope": "unreadWidthPoint#sideNavStyles",
+      "key": "xl"
+    },
+    "sideNavStyles.2xl": {
+      "scope": "unreadWidthPoint#sideNavStyles",
+      "key": "2xl"
+    },
+    "cornerStyles.sm": {
+      "scope": "unreadWidthPoint#cornerStyles",
+      "key": "sm"
+    },
+    "cornerStyles.md": {
+      "scope": "unreadWidthPoint#cornerStyles",
+      "key": "md"
+    },
+    "cornerStyles.lg": {
+      "scope": "unreadWidthPoint#cornerStyles",
+      "key": "lg"
+    },
+    "cornerStyles.xl": {
+      "scope": "unreadWidthPoint#cornerStyles",
+      "key": "xl"
+    },
+    "cornerStyles.2xl": {
+      "scope": "unreadWidthPoint#cornerStyles",
+      "key": "2xl"
+    },
+    "topNavRegionStyles.sm": {
+      "scope": "unreadWidthPoint#topNavRegionStyles",
+      "key": "sm"
+    },
+    "topNavRegionStyles.md": {
+      "scope": "unreadWidthPoint#topNavRegionStyles",
+      "key": "md"
+    },
+    "topNavRegionStyles.lg": {
+      "scope": "unreadWidthPoint#topNavRegionStyles",
+      "key": "lg"
+    },
+    "topNavRegionStyles.xl": {
+      "scope": "unreadWidthPoint#topNavRegionStyles",
+      "key": "xl"
+    },
+    "topNavRegionStyles.2xl": {
+      "scope": "unreadWidthPoint#topNavRegionStyles",
+      "key": "2xl"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 44,
+    "expectedStyleKeys": 44,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 111,
+    "staticDeclarations": 111,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 13,
+    "coveragePercent": 100
+  }
+}

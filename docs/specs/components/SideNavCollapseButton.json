@@ -1,0 +1,99 @@
+{
+  "name": "SideNavCollapseButton",
+  "displayName": "Side Nav Collapse Button",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "Toggle button for sidenav collapse. Place inside SideNav (reads context automatically) or outside it (hand the same controlled collapsible config to both). Renders as an icon-only ghost button by default.",
+  "props": [
+    {
+      "name": "collapsible",
+      "type": "{isCollapsed: boolean, onCollapsedChange: (isCollapsed: boolean) => void, defaultIsCollapsed?: boolean, hasButton?: boolean, buttonLabel?: string}",
+      "required": false,
+      "default": null,
+      "description": "The same controlled collapsible config passed to SideNav, with all its keys. Only needed when the button is rendered outside the sidenav, where collapse context cannot reach it."
+    },
+    {
+      "name": "handleRef",
+      "type": "RefObject<SideNavImperativeCollapseHandle | null>",
+      "required": false,
+      "default": null,
+      "description": "Deprecated. Imperative collapse handle from SideNav; pass collapsible instead."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Custom button label. When provided, renders as a text button with chevron. When omitted, renders icon-only."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": null,
+      "description": "Button size. Defaults to the size its container cascades ('sm' inside a SideNav footer) and to 'md' with no container. Set it when the button sits outside a sized container and has to match its neighbours."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Custom button content. Overrides the default chevron icon and label."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "SideNav",
+    "docDir": "SideNav",
+    "files": [
+      "SideNav.doc.mjs",
+      "SideNav.tsx",
+      "SideNavCollapseButton.doc.mjs",
+      "SideNavCollapseButton.tsx",
+      "SideNavCollapseContext.ts",
+      "SideNavFocusTargetsContext.ts",
+      "SideNavHeading.doc.mjs",
+      "SideNavHeading.tsx",
+      "SideNavItem.doc.mjs",
+      "SideNavItem.tsx",
+      "SideNavRenderContext.ts",
+      "SideNavSection.doc.mjs",
+      "SideNavSection.tsx",
+      "index.ts",
+      "railMotion.ts"
+    ],
+    "loc": 3969,
+    "exports": [
+      "SideNav",
+      "SideNavProps",
+      "SideNavHeading",
+      "SideNavHeadingProps",
+      "SideNavItem",
+      "SideNavItemProps",
+      "SideNavSection",
+      "SideNavSectionProps",
+      "SideNavCollapseButton",
+      "SideNavCollapseButtonProps",
+      "useSideNavCollapse",
+      "SideNavCollapseState",
+      "SideNavCollapsibleConfig",
+      "SideNavControlledCollapsible",
+      "SideNavImperativeCollapseHandle",
+      "SideNavRenderContext",
+      "useSideNavRenderMode",
+      "SideNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "SideNav",
+    "SideNavCollapseButton",
+    "SideNavHeading",
+    "SideNavItem",
+    "SideNavSection"
+  ],
+  "categoryInherited": true
+}

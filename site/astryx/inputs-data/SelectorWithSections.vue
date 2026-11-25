@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { SSelect } from '../../../src'; const value=ref(); const options=[{label:'Apple',value:'apple',group:'Fruit'},{label:'Pear',value:'pear',group:'Fruit'},{label:'Carrot',value:'carrot',group:'Vegetables'},{label:'Pepper',value:'pepper',group:'Vegetables'}]</script><template><SSelect v-model="value" label="Produce" :options="options" searchable /></template>

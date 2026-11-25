@@ -1,0 +1,23 @@
+{
+  "name": "@syntrofic/theme-y2k",
+  "version": "0.1.0",
+  "private": true,
+  "displayName": "Y2K",
+  "description": "官方 @astryxdesign/theme-y2k@0.7.17 主题 CSS 的逐字节 vendor（MIT）。",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./theme.css": "./src/theme.css",
+    "./fonts.css": "./src/fonts.css"
+  },
+  "files": [
+    "src"
+  ]
+}

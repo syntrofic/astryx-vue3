@@ -1,0 +1,101 @@
+{
+  "name": "CommandPaletteFooter",
+  "displayName": "Command Palette Footer",
+  "group": "CommandPalette",
+  "category": "Overlay",
+  "tier": 4,
+  "keywords": [],
+  "description": "Footer with keyboard guidance. CommandPalette renders the default arrow, Enter, and Escape hints automatically.",
+  "usage": {
+    "description": "CommandPalette renders CommandPaletteFooter automatically. Pass a CommandPaletteFooter to the footer slot only when replacing the default guidance.",
+    "anatomy": [
+      {
+        "name": "Footer",
+        "required": true,
+        "description": "Supporting region that presents default guidance or caller-provided footer content."
+      },
+      {
+        "name": "Keyboard shortcut",
+        "required": false,
+        "description": "Default Kbd badges for navigation, selection, and dismissal."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Custom footer content. When omitted, renders default keyboard hints via Kbd."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be a stylex.create() value."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-command-palette-footer"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "CommandPalette",
+    "docDir": "CommandPalette",
+    "files": [
+      "CommandPalette.doc.mjs",
+      "CommandPalette.tsx",
+      "CommandPaletteContext.ts",
+      "CommandPaletteEmpty.doc.mjs",
+      "CommandPaletteEmpty.tsx",
+      "CommandPaletteFooter.doc.mjs",
+      "CommandPaletteFooter.tsx",
+      "CommandPaletteGroup.doc.mjs",
+      "CommandPaletteGroup.tsx",
+      "CommandPaletteInput.doc.mjs",
+      "CommandPaletteInput.tsx",
+      "CommandPaletteItem.doc.mjs",
+      "CommandPaletteItem.tsx",
+      "CommandPaletteList.doc.mjs",
+      "CommandPaletteList.tsx",
+      "busyStartSettle.ts",
+      "index.ts"
+    ],
+    "loc": 1944,
+    "exports": [
+      "CommandPalette",
+      "CommandPaletteProps",
+      "CommandPaletteInput",
+      "CommandPaletteInputProps",
+      "CommandPaletteList",
+      "CommandPaletteListProps",
+      "CommandPaletteItem",
+      "CommandPaletteItemProps",
+      "CommandPaletteGroup",
+      "CommandPaletteGroupProps",
+      "CommandPaletteFooter",
+      "CommandPaletteFooterProps",
+      "CommandPaletteEmpty",
+      "CommandPaletteEmptyProps",
+      "useCommandPaletteContext",
+      "CommandPaletteContextValue"
+    ]
+  },
+  "publicNames": [
+    "CommandPalette",
+    "CommandPaletteEmpty",
+    "CommandPaletteFooter",
+    "CommandPaletteGroup",
+    "CommandPaletteInput",
+    "CommandPaletteItem",
+    "CommandPaletteList"
+  ],
+  "categoryInherited": true
+}

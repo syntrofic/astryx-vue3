@@ -1,0 +1,241 @@
+{
+  "name": "ChatDictationButton",
+  "displayName": "Chat Dictation Button",
+  "group": "Chat",
+  "category": "Chat",
+  "tier": 4,
+  "keywords": [
+    "dictation",
+    "microphone",
+    "voice",
+    "speech",
+    "recording",
+    "stt",
+    "speech-to-text",
+    "voice-input",
+    "mic"
+  ],
+  "description": "ChatDictationButton is a toggle button that starts and stops voice dictation inside a chat composer. It pairs with useChatDictation to show a microphone icon when idle and animated frequency bars when listening. Place it in the sendActions slot of ChatComposer.",
+  "usage": {
+    "description": "ChatDictationButton is a toggle button that starts and stops voice dictation inside a chat composer. It pairs with useChatDictation to show a microphone icon when idle and animated frequency bars when listening. Place it in the sendActions slot of ChatComposer.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Place the dictation button in the sendActions slot of ChatComposer so it sits next to the send button where users expect voice input controls."
+      },
+      {
+        "guidance": true,
+        "description": "Pass an inputRef to useChatDictation so interim transcripts appear as ghost text in the composer input while the user speaks."
+      },
+      {
+        "guidance": true,
+        "description": "Enable hasSounds on useChatDictation to give users audio feedback when dictation starts and stops. This is especially helpful when the button's visual change is subtle."
+      },
+      {
+        "guidance": false,
+        "description": "Don't use the dictation button outside a chat composer context. It's designed for the composer's send-action layout, not as a standalone recording control."
+      },
+      {
+        "guidance": false,
+        "description": "Don't forget to handle the unsupported case. The button hides itself by default when the browser lacks SpeechRecognition, but you should still design the composer to work without it."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Microphone icon",
+        "required": true,
+        "description": "Shown in the idle state. Indicates that tapping will start voice input."
+      },
+      {
+        "name": "Frequency bars",
+        "required": false,
+        "description": "Animated equalizer bars that replace the icon during listening. React to real microphone volume."
+      },
+      {
+        "name": "Ghost button",
+        "required": true,
+        "description": "The underlying Button with ghost variant and isIconOnly, providing the hit target and focus ring."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "dictation",
+      "type": "UseSpeechRecognitionReturn",
+      "required": true,
+      "default": null,
+      "description": "The return value from useChatDictation or useSpeechRecognition. Controls all button state: listening, volume, bands, and toggle."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "required": false,
+      "default": "'md'",
+      "description": "Button size. Matches ChatComposer density."
+    },
+    {
+      "name": "isHiddenWhenUnsupported",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "When true, renders nothing if the browser does not support SpeechRecognition. When false, keeps the button visible but disabled."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accessible label override. Defaults to \"Start dictation\" or \"Stop dictation\" based on state."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Chat",
+    "docDir": "Chat",
+    "files": [
+      "Chat.doc.mjs",
+      "ChatComposer.doc.mjs",
+      "ChatComposer.tsx",
+      "ChatComposerDrawer.doc.mjs",
+      "ChatComposerDrawer.tsx",
+      "ChatComposerInput.doc.mjs",
+      "ChatComposerInput.tsx",
+      "ChatComposerTokenElement.doc.mjs",
+      "ChatContext.tsx",
+      "ChatDictationButton.doc.mjs",
+      "ChatDictationButton.tsx",
+      "ChatLayout.doc.mjs",
+      "ChatLayout.tsx",
+      "ChatLayoutScrollButton.doc.mjs",
+      "ChatLayoutScrollButton.tsx",
+      "ChatMessage.doc.mjs",
+      "ChatMessage.tsx",
+      "ChatMessageBubble.doc.mjs",
+      "ChatMessageBubble.tsx",
+      "ChatMessageList.doc.mjs",
+      "ChatMessageList.tsx",
+      "ChatMessageMetadata.doc.mjs",
+      "ChatMessageMetadata.tsx",
+      "ChatPastedTextToken.tsx",
+      "ChatSendButton.doc.mjs",
+      "ChatSendButton.tsx",
+      "ChatSystemMessage.doc.mjs",
+      "ChatSystemMessage.tsx",
+      "ChatTokenizedText.doc.mjs",
+      "ChatTokenizedText.tsx",
+      "ChatToolCalls.doc.mjs",
+      "ChatToolCalls.tsx",
+      "chatComposerSelection.ts",
+      "chatMessage.vars.stylex.ts",
+      "index.ts",
+      "keyboardSurface.ts",
+      "pastedTextLabel.ts",
+      "useChatComposerTokens.ts",
+      "useChatDictation.doc.mjs",
+      "useChatDictation.ts",
+      "useChatKeyboard.ts",
+      "useChatNewMessages.ts",
+      "useChatPasteAsToken.doc.mjs",
+      "useChatPasteAsToken.ts",
+      "useChatStreamScroll.ts",
+      "useSpeechRecognition.doc.mjs",
+      "useSpeechRecognition.ts",
+      "useTriggerMenu.tsx"
+    ],
+    "loc": 9706,
+    "exports": [
+      "ChatComposer",
+      "ChatComposerProps",
+      "ChatComposerStatus",
+      "ChatComposerDensity",
+      "ChatSendButton",
+      "ChatSendButtonProps",
+      "ChatComposerDrawer",
+      "ChatComposerDrawerProps",
+      "ChatComposerInput",
+      "ChatComposerTokenElement",
+      "ChatComposerInputProps",
+      "ChatComposerInputHandle",
+      "ChatComposerTokenElementProps",
+      "ChatComposerToken",
+      "ChatComposerTrigger",
+      "ChatComposerTriggerItem",
+      "ChatTokenizedText",
+      "ChatTokenizedTextProps",
+      "ChatMessageList",
+      "ChatMessageListProps",
+      "ChatMessage",
+      "ChatMessageProps",
+      "ChatMessageBubble",
+      "ChatMessageBubbleProps",
+      "ChatMessageBubbleVariant",
+      "ChatMessageMetadata",
+      "ChatMessageMetadataProps",
+      "ChatMessageStatus",
+      "ChatSystemMessage",
+      "ChatSystemMessageProps",
+      "ChatSystemMessageVariant",
+      "useChatStreamScroll",
+      "ChatScrollToBottomOptions",
+      "UseChatStreamScrollOptions",
+      "UseChatStreamScrollReturn",
+      "useChatNewMessages",
+      "UseChatNewMessagesOptions",
+      "UseChatNewMessagesReturn",
+      "useChatPasteAsToken",
+      "UseChatPasteAsTokenOptions",
+      "UseChatPasteAsTokenReturn",
+      "useChatComposerTokens",
+      "UseChatComposerTokensOptions",
+      "UseChatComposerTokensReturn",
+      "TokenPortal",
+      "ChatMessageSender",
+      "ChatDensity",
+      "useChatLayoutContext",
+      "useChatComposerContext",
+      "ChatComposerContextValue",
+      "ChatComposerInputControl",
+      "ChatToolCalls",
+      "ChatToolCallsProps",
+      "ChatToolCallItem",
+      "ChatToolCallStatus",
+      "ChatLayout",
+      "ChatLayoutScrollButton",
+      "ChatLayoutScrollButtonProps",
+      "ChatLayoutProps",
+      "useSpeechRecognition",
+      "UseSpeechRecognitionOptions",
+      "UseSpeechRecognitionReturn",
+      "useChatDictation",
+      "UseChatDictationOptions",
+      "UseChatDictationReturn",
+      "ChatDictationButton",
+      "ChatDictationButtonProps"
+    ]
+  },
+  "publicNames": [
+    "ChatComposer",
+    "ChatComposerDrawer",
+    "ChatComposerInput",
+    "ChatDictationButton",
+    "ChatLayout",
+    "ChatLayoutScrollButton",
+    "ChatMessage",
+    "ChatMessageBubble",
+    "ChatMessageList",
+    "ChatMessageMetadata",
+    "ChatSendButton",
+    "ChatSystemMessage",
+    "ChatTokenizedText",
+    "ChatToolCalls"
+  ]
+}

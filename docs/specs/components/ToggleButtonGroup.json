@@ -1,0 +1,121 @@
+{
+  "name": "ToggleButtonGroup",
+  "displayName": "Toggle Button Group",
+  "group": "Button",
+  "category": "Action",
+  "tier": 2,
+  "keywords": [
+    "togglegroup",
+    "buttontogglegroup"
+  ],
+  "description": "Groups toggle buttons for exclusive (single) or multi-select behavior. Uses discriminated union on type for type-safe value/onChange. Under the touch presentation a press tracks like a menu: press a toggle and slide across the others, and the highlight follows. Only the toggle you lift on toggles, and lifting outside the group toggles nothing. With a finger, each toggle's target grows toward 44 px, up to half the gap to a neighbour, without the toggles growing.",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "ToggleButton children. Give each member a value; the group owns its pressed state and ignores its isPressed, onPressedChange, and pressedChangeAction props. Member activation calls the group’s onChange without starting a member Action transition.",
+      "slotElements": [
+        {
+          "__element": "ToggleButton",
+          "props": {
+            "label": "Option",
+            "value": "option"
+          }
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Accessible label for the group (aria-label)."
+    },
+    {
+      "name": "type",
+      "type": "'single' | 'multiple'",
+      "required": false,
+      "default": "'single'",
+      "description": "Selection mode. Single allows one active button, multiple allows many."
+    },
+    {
+      "name": "value",
+      "type": "string | null | string[]",
+      "required": true,
+      "default": null,
+      "description": "Currently selected value(s). Type depends on selection mode."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string | null | string[]) => void",
+      "required": true,
+      "default": null,
+      "description": "Called when selection changes."
+    },
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "'horizontal'",
+      "description": "Layout direction of the button group."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'md'",
+      "description": "Default size for buttons in the group. Individual buttons can override."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether all buttons in the group are disabled."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector for automated testing frameworks."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "ToggleButton",
+    "docDir": "ToggleButton",
+    "files": [
+      "ToggleButton.doc.mjs",
+      "ToggleButton.tsx",
+      "ToggleButtonGroup.doc.mjs",
+      "ToggleButtonGroup.tsx",
+      "index.ts"
+    ],
+    "loc": 756,
+    "exports": [
+      "ToggleButton",
+      "ToggleButtonProps",
+      "ToggleButtonGroup",
+      "ToggleButtonGroupProps",
+      "ToggleButtonGroupSingleProps",
+      "ToggleButtonGroupMultipleProps"
+    ]
+  },
+  "publicNames": [
+    "ToggleButton",
+    "ToggleButtonGroup"
+  ],
+  "categoryInherited": true
+}

@@ -1,0 +1,73 @@
+{
+  "name": "CommandPaletteEmpty",
+  "displayName": "Command Palette Empty",
+  "group": "CommandPalette",
+  "category": "Overlay",
+  "tier": 4,
+  "keywords": [],
+  "description": "Empty state display for the results area. CommandPalette renders it automatically when a search returns no results, or when there is no query and bootstrap() returns nothing.",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Message or content to display."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "CommandPalette",
+    "docDir": "CommandPalette",
+    "files": [
+      "CommandPalette.doc.mjs",
+      "CommandPalette.tsx",
+      "CommandPaletteContext.ts",
+      "CommandPaletteEmpty.doc.mjs",
+      "CommandPaletteEmpty.tsx",
+      "CommandPaletteFooter.doc.mjs",
+      "CommandPaletteFooter.tsx",
+      "CommandPaletteGroup.doc.mjs",
+      "CommandPaletteGroup.tsx",
+      "CommandPaletteInput.doc.mjs",
+      "CommandPaletteInput.tsx",
+      "CommandPaletteItem.doc.mjs",
+      "CommandPaletteItem.tsx",
+      "CommandPaletteList.doc.mjs",
+      "CommandPaletteList.tsx",
+      "busyStartSettle.ts",
+      "index.ts"
+    ],
+    "loc": 1944,
+    "exports": [
+      "CommandPalette",
+      "CommandPaletteProps",
+      "CommandPaletteInput",
+      "CommandPaletteInputProps",
+      "CommandPaletteList",
+      "CommandPaletteListProps",
+      "CommandPaletteItem",
+      "CommandPaletteItemProps",
+      "CommandPaletteGroup",
+      "CommandPaletteGroupProps",
+      "CommandPaletteFooter",
+      "CommandPaletteFooterProps",
+      "CommandPaletteEmpty",
+      "CommandPaletteEmptyProps",
+      "useCommandPaletteContext",
+      "CommandPaletteContextValue"
+    ]
+  },
+  "publicNames": [
+    "CommandPalette",
+    "CommandPaletteEmpty",
+    "CommandPaletteFooter",
+    "CommandPaletteGroup",
+    "CommandPaletteInput",
+    "CommandPaletteItem",
+    "CommandPaletteList"
+  ],
+  "categoryInherited": true
+}

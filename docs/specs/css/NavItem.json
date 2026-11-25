@@ -1,0 +1,456 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "NavItem",
+  "sources": [
+    "src/NavItem/navItemStyles.stylex.ts"
+  ],
+  "source": "src/NavItem/navItemStyles.stylex.ts",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-neutral",
+    "--color-text-disabled",
+    "--color-text-primary",
+    "--font-weight-medium",
+    "--font-weight-normal",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--text-label-leading",
+    "--text-label-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "navItemStyles#navItemStyles",
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "variable": "navItemStyles",
+      "styles": {
+        "item": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          }
+        ],
+        "selected": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "sm": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "md": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {
+        "item": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "selected": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-neutral)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-neutral)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-neutral)"
+              },
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]"
+            ],
+            "suffix": "[data-astryx-press=\"fading\"]",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-neutral)"
+              },
+              {
+                "prop": "background-image",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"fading\"]",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "selected": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              },
+              {
+                "prop": "color",
+                "value": "HighlightText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "item": {
+          "file": "src/NavItem/navItemStyles.stylex.ts",
+          "line": 54
+        },
+        "selected": {
+          "file": "src/NavItem/navItemStyles.stylex.ts",
+          "line": 83
+        },
+        "disabled": {
+          "file": "src/NavItem/navItemStyles.stylex.ts",
+          "line": 135
+        },
+        "sm": {
+          "file": "src/NavItem/navItemStyles.stylex.ts",
+          "line": 142
+        },
+        "md": {
+          "file": "src/NavItem/navItemStyles.stylex.ts",
+          "line": 148
+        },
+        "lg": {
+          "file": "src/NavItem/navItemStyles.stylex.ts",
+          "line": 154
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "item": {
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "group": "navItemStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "min-height": "var(--size-element-md)",
+        "padding-inline": "var(--spacing-2)",
+        "padding-block": "0",
+        "border-radius": "var(--radius-element)",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": "var(--color-text-primary)",
+        "text-decoration": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "font-family": "inherit",
+        "font-size": "var(--text-label-size)",
+        "font-weight": "var(--font-weight-normal)",
+        "line-height": "var(--text-label-leading)",
+        "text-align": "start",
+        "box-sizing": "border-box"
+      }
+    },
+    "selected": {
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "group": "navItemStyles",
+      "declarations": {
+        "background-color": [
+          "var(--color-neutral)",
+          "Highlight"
+        ],
+        "font-weight": "var(--font-weight-medium)",
+        "color": "HighlightText",
+        "background-image": "none"
+      }
+    },
+    "disabled": {
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "group": "navItemStyles",
+      "declarations": {
+        "color": "var(--color-text-disabled)",
+        "cursor": "default",
+        "pointer-events": "none"
+      }
+    },
+    "sm": {
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "group": "navItemStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "md": {
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "group": "navItemStyles",
+      "declarations": {
+        "min-height": "var(--size-element-md)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "lg": {
+      "file": "src/NavItem/navItemStyles.stylex.ts",
+      "group": "navItemStyles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 6,
+    "expectedStyleKeys": 6,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 44,
+    "staticDeclarations": 44,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 13,
+    "coveragePercent": 100
+  }
+}

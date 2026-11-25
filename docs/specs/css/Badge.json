@@ -1,0 +1,681 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Badge",
+  "sources": [
+    "src/Badge/Badge.tsx",
+    "src/Badge/index.ts"
+  ],
+  "source": "src/Badge/Badge.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--_button-fill",
+    "--_button-on-fill",
+    "--color-background-blue",
+    "--color-background-cyan",
+    "--color-background-green",
+    "--color-background-orange",
+    "--color-background-pink",
+    "--color-background-purple",
+    "--color-background-red",
+    "--color-background-teal",
+    "--color-background-yellow",
+    "--color-error",
+    "--color-info",
+    "--color-neutral",
+    "--color-on-error",
+    "--color-on-info",
+    "--color-on-success",
+    "--color-on-warning",
+    "--color-success",
+    "--color-text-blue",
+    "--color-text-cyan",
+    "--color-text-green",
+    "--color-text-orange",
+    "--color-text-pink",
+    "--color-text-primary",
+    "--color-text-purple",
+    "--color-text-red",
+    "--color-text-teal",
+    "--color-text-yellow",
+    "--color-warning",
+    "--font-weight-medium",
+    "--radius-full",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-5",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Badge#styles",
+      "file": "src/Badge/Badge.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-5)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "width",
+            "value": "fit-content"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "grows": [
+          {
+            "prop": "min-height",
+            "value": "1lh"
+          }
+        ],
+        "label": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "unicode-bidi",
+            "value": "isolate"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 37
+        },
+        "grows": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 73
+        },
+        "label": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 80
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Badge#variants",
+      "file": "src/Badge/Badge.tsx",
+      "variable": "variants",
+      "styles": {
+        "neutral": [
+          {
+            "prop": "background-color",
+            "value": "var(--_button-on-fill, var(--color-neutral))"
+          },
+          {
+            "prop": "color",
+            "value": "var(--_button-fill, var(--color-text-primary))"
+          }
+        ],
+        "info": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-info)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-info)"
+          }
+        ],
+        "success": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-success)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-success)"
+          }
+        ],
+        "warning": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-warning)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-warning)"
+          }
+        ],
+        "error": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-error)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-error)"
+          }
+        ],
+        "blue": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-blue)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-blue)"
+          }
+        ],
+        "cyan": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-cyan)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-cyan)"
+          }
+        ],
+        "green": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-green)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-green)"
+          }
+        ],
+        "orange": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-orange)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-orange)"
+          }
+        ],
+        "pink": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-pink)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-pink)"
+          }
+        ],
+        "purple": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-purple)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-purple)"
+          }
+        ],
+        "red": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-red)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-red)"
+          }
+        ],
+        "teal": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-teal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-teal)"
+          }
+        ],
+        "yellow": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-yellow)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-yellow)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "info": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "success": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "warning": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "error": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "neutral": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 97
+        },
+        "info": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 101
+        },
+        "success": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 114
+        },
+        "warning": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 127
+        },
+        "error": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 140
+        },
+        "blue": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 154
+        },
+        "cyan": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 158
+        },
+        "green": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 162
+        },
+        "orange": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 166
+        },
+        "pink": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 170
+        },
+        "purple": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 174
+        },
+        "red": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 178
+        },
+        "teal": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 182
+        },
+        "yellow": {
+          "file": "src/Badge/Badge.tsx",
+          "line": 186
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "var(--spacing-1)",
+        "height": "var(--spacing-5)",
+        "padding-block": "0",
+        "padding-inline": "var(--spacing-2)",
+        "border-radius": "var(--radius-full)",
+        "font-family": "inherit",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-weight": "var(--font-weight-medium)",
+        "white-space": "nowrap",
+        "width": "fit-content",
+        "max-width": "100%",
+        "min-width": "0"
+      }
+    },
+    "grows": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "1lh"
+      }
+    },
+    "label": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "min-width": "0",
+        "unicode-bidi": "isolate"
+      }
+    },
+    "neutral": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--_button-on-fill, var(--color-neutral))",
+        "color": "var(--_button-fill, var(--color-text-primary))"
+      }
+    },
+    "info": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-info)",
+        "color": "var(--color-on-info)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "success": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-success)",
+        "color": "var(--color-on-success)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "warning": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-warning)",
+        "color": "var(--color-on-warning)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "error": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-error)",
+        "color": "var(--color-on-error)",
+        "outline-width": "1px",
+        "outline-style": "solid",
+        "outline-color": "CanvasText",
+        "outline-offset": "-1px"
+      }
+    },
+    "blue": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-blue)",
+        "color": "var(--color-text-blue)"
+      }
+    },
+    "cyan": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-cyan)",
+        "color": "var(--color-text-cyan)"
+      }
+    },
+    "green": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-green)",
+        "color": "var(--color-text-green)"
+      }
+    },
+    "orange": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-orange)",
+        "color": "var(--color-text-orange)"
+      }
+    },
+    "pink": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-pink)",
+        "color": "var(--color-text-pink)"
+      }
+    },
+    "purple": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-purple)",
+        "color": "var(--color-text-purple)"
+      }
+    },
+    "red": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-red)",
+        "color": "var(--color-text-red)"
+      }
+    },
+    "teal": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-teal)",
+        "color": "var(--color-text-teal)"
+      }
+    },
+    "yellow": {
+      "file": "src/Badge/Badge.tsx",
+      "group": "variants",
+      "declarations": {
+        "background-color": "var(--color-background-yellow)",
+        "color": "var(--color-text-yellow)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 17,
+    "expectedStyleKeys": 17,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 65,
+    "staticDeclarations": 65,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 37,
+    "coveragePercent": 100
+  }
+}

@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { SSelect } from '../../../src'; const value=ref([]); const options=[{label:'Name',value:'name',group:'Identity'},{label:'Email',value:'email',group:'Identity'},{label:'Role',value:'role',group:'Work'},{label:'Team',value:'team',group:'Work'}]</script><template><SSelect v-model="value" label="Columns" :options="options" multiple /></template>

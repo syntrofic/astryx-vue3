@@ -1,0 +1,190 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "AlertDialog",
+  "sources": [
+    "src/AlertDialog/AlertDialog.tsx",
+    "src/AlertDialog/index.ts",
+    "src/AlertDialog/useAlertMotion.ts",
+    "src/AlertDialog/useImperativeAlertDialog.tsx"
+  ],
+  "source": "src/AlertDialog/AlertDialog.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Text/text.stylex.ts",
+      "names": [
+        "colorStyles",
+        "defaultWeightByTypeStyles",
+        "displayStyles",
+        "sizeByLevelStyles",
+        "sizeByTypeStyles"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Dialog",
+      "module": "src/Dialog/Dialog.tsx",
+      "names": [
+        "Dialog"
+      ],
+      "spec": "Dialog.json"
+    },
+    {
+      "component": "Layout",
+      "module": "src/Layout/Layout.tsx",
+      "names": [
+        "Layout",
+        "LayoutContent",
+        "LayoutFooter"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "component": "Stack",
+      "module": "src/Stack/Stack.tsx",
+      "names": [
+        "Stack"
+      ],
+      "spec": "Stack.json"
+    }
+  ],
+  "tokens": [
+    "--astryx-motion-will-change-backdrop"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "AlertDialog#styles",
+      "file": "src/AlertDialog/AlertDialog.tsx",
+      "variable": "styles",
+      "styles": {
+        "trackingRow": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "touchMotion": [
+          {
+            "prop": "animation-name",
+            "value": "none"
+          }
+        ],
+        "action": [
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "stackedAction": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ]
+      },
+      "selectors": {
+        "touchMotion": [
+          {
+            "path": [
+              "::backdrop"
+            ],
+            "suffix": "::backdrop",
+            "decls": [
+              {
+                "prop": "will-change",
+                "value": "var(--astryx-motion-will-change-backdrop, auto)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "trackingRow": {
+          "file": "src/AlertDialog/AlertDialog.tsx",
+          "line": 68
+        },
+        "touchMotion": {
+          "file": "src/AlertDialog/AlertDialog.tsx",
+          "line": 75
+        },
+        "action": {
+          "file": "src/AlertDialog/AlertDialog.tsx",
+          "line": 81
+        },
+        "stackedAction": {
+          "file": "src/AlertDialog/AlertDialog.tsx",
+          "line": 85
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "trackingRow": {
+      "file": "src/AlertDialog/AlertDialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "touchMotion": {
+      "file": "src/AlertDialog/AlertDialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "animation-name": "none",
+        "will-change": "var(--astryx-motion-will-change-backdrop, auto)"
+      }
+    },
+    "action": {
+      "file": "src/AlertDialog/AlertDialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-width": "100%",
+        "min-width": "0"
+      }
+    },
+    "stackedAction": {
+      "file": "src/AlertDialog/AlertDialog.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 4,
+    "expectedStyleKeys": 4,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 6,
+    "staticDeclarations": 6,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 1,
+    "coveragePercent": 100
+  }
+}

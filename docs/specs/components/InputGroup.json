@@ -1,0 +1,215 @@
+{
+  "name": "InputGroup",
+  "displayName": "Input Group",
+  "group": "Field",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [
+    "inputgroup",
+    "addon",
+    "prefix",
+    "suffix",
+    "connected",
+    "grouped",
+    "input"
+  ],
+  "description": "Groups an input with prefix and suffix addons in one connected row. A focused member stays above its neighbours, so its focus ring shows in full.",
+  "usage": {
+    "description": "InputGroup connects an input with prefix/suffix addons in a single visual unit. Use it for URL fields, currency inputs, search fields with action buttons, or any input that needs contextual decorations.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use text addons to show units, prefixes, or suffixes that clarify the input format (e.g., \"$\", \"kg\", \"https://\")."
+      },
+      {
+        "guidance": true,
+        "description": "Use InputGroupText for static prefixes/suffixes like \"$\", \"kg\", or \"https://\"."
+      },
+      {
+        "guidance": true,
+        "description": "Use Button for an action attached to the input; InputGroup connects its corners automatically."
+      },
+      {
+        "guidance": true,
+        "description": "Use InputGroup with compatible single-line inputs: TextInput, NumberInput, TimeInput, DateInput, Typeahead, Tokenizer, Selector, and MultiSelector."
+      },
+      {
+        "guidance": true,
+        "description": "Keep each inner input's label specific; grouped inputs automatically combine the group label with their own label and inherit the group description/status context."
+      },
+      {
+        "guidance": true,
+        "description": "Keep multi-value controls (Tokenizer, MultiSelector) short inside a group — the group is a fixed-height single-line surface, so cap or summarize selections instead of letting them fill the row."
+      },
+      {
+        "guidance": false,
+        "description": "Don't put multiple text inputs in one group; use separate fields instead."
+      },
+      {
+        "guidance": false,
+        "description": "Don't use InputGroup for unrelated inputs; it's for a single input with decorations."
+      },
+      {
+        "guidance": false,
+        "description": "Don't use InputGroup with TextArea, Slider, Switch, CheckboxInput, or RadioList."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Label",
+        "required": true,
+        "description": "Text above the group."
+      },
+      {
+        "name": "Prefix addon",
+        "required": false,
+        "description": "Content before the input (text, icon, or button)."
+      },
+      {
+        "name": "Input",
+        "required": true,
+        "description": "The main input element (TextInput, NumberInput, TimeInput, DateInput, Typeahead, Tokenizer, Selector, or MultiSelector)."
+      },
+      {
+        "name": "Suffix addon",
+        "required": false,
+        "description": "Content after the input (text, icon, or button)."
+      },
+      {
+        "name": "Status message",
+        "required": false,
+        "description": "An error, warning, or success message below the group."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "InputGroupText, Button addons, and compatible input children: TextInput, NumberInput, TimeInput, DateInput, Typeahead, Tokenizer, Selector, or MultiSelector."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Accessible label for the group."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Visually hide the label."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Helper text between label and input group."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disable the entire group."
+    },
+    {
+      "name": "isOptional",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show the \"Optional\" indicator after the label."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Mark the field as required."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'md'",
+      "description": "Default size for inputs in the group."
+    },
+    {
+      "name": "status",
+      "type": "{type: 'warning' | 'error' | 'success', message?: string}",
+      "required": false,
+      "default": null,
+      "description": "Validation status. Its message shows below the group. The group border does not change; a theme can style the row from `data-status`."
+    },
+    {
+      "name": "labelTooltip",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Tooltip text at the end of the label."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-input-group",
+        "visualProps": [
+          "size",
+          "status"
+        ]
+      },
+      {
+        "className": "astryx-input-group-text"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "InputGroup",
+    "docDir": "InputGroup",
+    "files": [
+      "InputGroup.doc.mjs",
+      "InputGroup.tsx",
+      "InputGroupContext.ts",
+      "InputGroupInternalContext.ts",
+      "InputGroupText.doc.mjs",
+      "InputGroupText.tsx",
+      "groupStyles.ts",
+      "index.ts"
+    ],
+    "loc": 535,
+    "exports": [
+      "InputGroup",
+      "InputGroupProps",
+      "InputGroupSize",
+      "InputGroupText",
+      "InputGroupTextProps",
+      "useInputGroup",
+      "InputGroupContextValue"
+    ]
+  },
+  "publicNames": [
+    "InputGroup",
+    "InputGroupText"
+  ]
+}

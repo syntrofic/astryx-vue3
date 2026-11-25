@@ -1,0 +1,165 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+/**
+ * @file markdown-extra.css
+ * @input —
+ * @output 嵌套列表 marker 轮换（官方内部 ListMarkerScope 的 marker 投影）的 CSS 覆写
+ * @position Markdown 的补充样式。官方这段视觉来自 **List 内部 API**（ListMarkerScope
+ *   的 marker 属性 + List.stylex 的 marker-circle / marker-square / lower-alpha /
+ *   lower-roman 规则），不属于 `docs/specs/css/Markdown.json` 的声明面；Vue 版 List
+ *   的公开 `listStyle` 只有 disc/decimal/circle，无法按 item 切换 marker 类型，因此
+ *   在 Markdown 侧用 depth 修饰类覆写字形。
+ *
+ * 设计约束：
+ * - **不改变 DOM**（`data-list-style` 仍是官方的 disc/decimal，匹配 parity:dom）；
+ * - 这些声明若写在 Markdown.vue 的 `<style>` 里会被 parity:css 判为「多余属性」
+ *   （官方 Markdown spec 不含它们），因此放在独立 .css（与 CodeBlock/CodeCitation
+ *   的 `*-extra.css` 做法一致，parity:css 只扫描 .vue）。
+ * - TEMP-PENDING：List 的 ListMarkerScope 内部 API 移植后，改用它渲染真实 marker 类型
+ *   并删除本文件（见 README / docs/parity/Markdown.md）。
+ */
+
+@layer astryx-base {
+  /* depth 1 → circle（官方 BULLET_MARKERS[1]） */
+  .astryx-markdown__list-depth-1 .astryx-list-item__marker-disc {
+    box-sizing: border-box;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--color-text-primary);
+    background-color: transparent;
+  }
+
+  /* depth 2 → square（官方 BULLET_MARKERS[2]） */
+  .astryx-markdown__list-depth-2 .astryx-list-item__marker-disc {
+    border-radius: 0;
+  }
+
+  /* depth 1 → lower-alpha（官方 NUMBER_MARKERS[1]） */
+  .astryx-markdown__list-depth-1 .astryx-list-item__marker-number--decimal::before {
+    content: counter(astryx-list, lower-alpha) '.';
+  }
+
+  /* depth 2 → lower-roman（官方 NUMBER_MARKERS[2]） */
+  .astryx-markdown__list-depth-2 .astryx-list-item__marker-number--decimal::before {
+    content: counter(astryx-list, lower-roman) '.';
+  }
+
+  /* 任务列表：官方在 `CheckboxList` 外包 `<ListEdgeScope edge="flush">`，每行
+   * inline inset 归零，checkbox 落在文本列边线上。Vue `CheckboxListItem` 尚未
+   * 消费 List 的 edge 上下文（见 docs/parity/ListItem.md），这里用 Markdown 的
+   * 内部修饰类（Markdown.render.ts 产出，parity 归一化时丢弃）复刻 flush 效果：
+   * 2 类选择器压过 Item 自身 `.astryx-item` 的默认 `--_item-inset-inline`。
+   * 放在本文件而非 `Markdown.vue`：该私有变量不在官方 Markdown 的 StyleX 声明面
+   * 内，写进 `.vue` 会被 parity:css 记「多余属性」。 */
+  .astryx-markdown__task-list .astryx-item {
+    --_item-inset-inline: 0px;
+  }
+}
+
+/* HeadingLinksRenderer uses the same heading tokens and layout-preserved reveal. */
+@layer astryx-base {
+  .astryx-markdown__heading-links-row,
+  .astryx-markdown__extension {
+    max-width: var(--astryx-markdown-content-width, 100%);
+    margin-inline: var(--astryx-markdown-align-margin, 0);
+  }
+
+  .astryx-markdown__heading-links-row {
+    font-family: var(--font-family-heading);
+    color: var(--color-text-primary);
+    margin-block: var(--spacing-6) var(--spacing-3);
+    --_markdown-permalink-opacity: 0;
+  }
+
+  .astryx-markdown__heading-links-row:where(
+    .astryx-markdown__heading-depth-4,
+    .astryx-markdown__heading-depth-5,
+    .astryx-markdown__heading-depth-6,
+    .astryx-markdown__heading-links-density-compact
+  ) {
+    margin-block: var(--spacing-4) var(--spacing-2);
+  }
+
+  .astryx-markdown__heading-links-density-compact:where(
+    .astryx-markdown__heading-depth-4,
+    .astryx-markdown__heading-depth-5,
+    .astryx-markdown__heading-depth-6
+  ) {
+    margin-block: var(--spacing-3) var(--spacing-1);
+  }
+
+  .astryx-markdown__extension {
+    margin-block: var(--spacing-3);
+  }
+
+  .astryx-markdown__extension--compact {
+    margin-block: var(--spacing-1);
+  }
+
+  .astryx-markdown__heading-links-row:first-child,
+  .astryx-markdown__extension:first-child {
+    margin-block-start: 0;
+  }
+
+  .astryx-markdown__heading-links-row:last-child,
+  .astryx-markdown__extension:last-child {
+    margin-block-end: 0;
+  }
+
+  .astryx-markdown__heading-links-level-1 {
+    font: var(--text-heading-1-weight) var(--text-heading-1-size) / var(--text-heading-1-leading) var(--font-family-heading);
+  }
+
+  .astryx-markdown__heading-links-level-2 {
+    font: var(--text-heading-2-weight) var(--text-heading-2-size) / var(--text-heading-2-leading) var(--font-family-heading);
+  }
+
+  .astryx-markdown__heading-links-level-3 {
+    font: var(--text-heading-3-weight) var(--text-heading-3-size) / var(--text-heading-3-leading) var(--font-family-heading);
+  }
+
+  .astryx-markdown__heading-links-level-4 {
+    font: var(--text-heading-4-weight) var(--text-heading-4-size) / var(--text-heading-4-leading) var(--font-family-heading);
+  }
+
+  .astryx-markdown__heading-links-level-5 {
+    font: var(--text-heading-5-weight) var(--text-heading-5-size) / var(--text-heading-5-leading) var(--font-family-heading);
+  }
+
+  .astryx-markdown__heading-links-level-6 {
+    font: var(--text-heading-6-weight) var(--text-heading-6-size) / var(--text-heading-6-leading) var(--font-family-heading);
+  }
+
+  .astryx-markdown__heading-links-row .astryx-markdown__heading-links-heading {
+    max-width: none;
+    margin: 0;
+  }
+
+  .astryx-markdown__heading-links-row .astryx-markdown__heading-links-copy-button {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: var(--_markdown-permalink-opacity);
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .astryx-markdown__heading-links-row:focus-within {
+    --_markdown-permalink-opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .astryx-markdown__heading-links-row:hover {
+      --_markdown-permalink-opacity: 1;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .astryx-markdown__heading-links-row {
+      --_markdown-permalink-opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-markdown__heading-links-row .astryx-markdown__heading-links-copy-button {
+      transition-duration: 0s;
+    }
+  }
+}

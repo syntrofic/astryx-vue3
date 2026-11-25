@@ -1,0 +1,261 @@
+{
+  "name": "ChatSendButton",
+  "displayName": "Chat Send Button",
+  "group": "Chat",
+  "category": "Chat",
+  "tier": 4,
+  "keywords": [],
+  "description": "Circular send/stop toggle button for the chat composer. Place it inside ChatComposer where it reads context automatically: no wiring needed. When streaming starts, the button switches from a primary send icon to a secondary stop icon. Override any context value via props for standalone or custom usage.",
+  "usage": {
+    "description": "Use ChatSendButton as ChatComposer’s send control when the action should switch between sending and stopping. Inside ChatComposer it reads readiness, streaming state, and action callbacks from context; standalone usage supplies those values explicitly.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Place ChatSendButton inside ChatComposer when its readiness and send or stop lifecycle should follow composer context."
+      },
+      {
+        "guidance": true,
+        "description": "For standalone use, provide the state and matching onSend or onStop callback explicitly."
+      },
+      {
+        "guidance": true,
+        "description": "Keep the translated Send or Stop accessible name intact when supplying custom icon artwork; the icon is decorative and must not be the only name source."
+      },
+      {
+        "guidance": false,
+        "description": "Do not render the stop state without a working onStop callback from props or ChatComposer context."
+      },
+      {
+        "guidance": false,
+        "description": "Do not expect isDisabled to disable the stop action; it applies only to the send state."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Action button",
+        "required": true,
+        "description": "Circular icon-only Button that exposes the translated Send or Stop name and carries the chat-send-button theme target."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "isStopShown",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether the stop button is shown. Defaults to context value."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether the send button is disabled. Defaults to !canSend from context."
+    },
+    {
+      "name": "onSend",
+      "type": "() => void",
+      "required": false,
+      "default": null,
+      "description": "Called when the user clicks send. Defaults to context onSubmit."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false,
+      "default": null,
+      "description": "Called when the user clicks stop during streaming. Defaults to context onStop."
+    },
+    {
+      "name": "sendIcon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Custom icon for the send state. Defaults to arrowUp from icon registry.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "stopIcon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Custom icon for the stop state. Defaults to stop from icon registry.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "required": false,
+      "default": "'md'",
+      "description": "Button size."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value: not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Chat",
+    "docDir": "Chat",
+    "files": [
+      "Chat.doc.mjs",
+      "ChatComposer.doc.mjs",
+      "ChatComposer.tsx",
+      "ChatComposerDrawer.doc.mjs",
+      "ChatComposerDrawer.tsx",
+      "ChatComposerInput.doc.mjs",
+      "ChatComposerInput.tsx",
+      "ChatComposerTokenElement.doc.mjs",
+      "ChatContext.tsx",
+      "ChatDictationButton.doc.mjs",
+      "ChatDictationButton.tsx",
+      "ChatLayout.doc.mjs",
+      "ChatLayout.tsx",
+      "ChatLayoutScrollButton.doc.mjs",
+      "ChatLayoutScrollButton.tsx",
+      "ChatMessage.doc.mjs",
+      "ChatMessage.tsx",
+      "ChatMessageBubble.doc.mjs",
+      "ChatMessageBubble.tsx",
+      "ChatMessageList.doc.mjs",
+      "ChatMessageList.tsx",
+      "ChatMessageMetadata.doc.mjs",
+      "ChatMessageMetadata.tsx",
+      "ChatPastedTextToken.tsx",
+      "ChatSendButton.doc.mjs",
+      "ChatSendButton.tsx",
+      "ChatSystemMessage.doc.mjs",
+      "ChatSystemMessage.tsx",
+      "ChatTokenizedText.doc.mjs",
+      "ChatTokenizedText.tsx",
+      "ChatToolCalls.doc.mjs",
+      "ChatToolCalls.tsx",
+      "chatComposerSelection.ts",
+      "chatMessage.vars.stylex.ts",
+      "index.ts",
+      "keyboardSurface.ts",
+      "pastedTextLabel.ts",
+      "useChatComposerTokens.ts",
+      "useChatDictation.doc.mjs",
+      "useChatDictation.ts",
+      "useChatKeyboard.ts",
+      "useChatNewMessages.ts",
+      "useChatPasteAsToken.doc.mjs",
+      "useChatPasteAsToken.ts",
+      "useChatStreamScroll.ts",
+      "useSpeechRecognition.doc.mjs",
+      "useSpeechRecognition.ts",
+      "useTriggerMenu.tsx"
+    ],
+    "loc": 9706,
+    "exports": [
+      "ChatComposer",
+      "ChatComposerProps",
+      "ChatComposerStatus",
+      "ChatComposerDensity",
+      "ChatSendButton",
+      "ChatSendButtonProps",
+      "ChatComposerDrawer",
+      "ChatComposerDrawerProps",
+      "ChatComposerInput",
+      "ChatComposerTokenElement",
+      "ChatComposerInputProps",
+      "ChatComposerInputHandle",
+      "ChatComposerTokenElementProps",
+      "ChatComposerToken",
+      "ChatComposerTrigger",
+      "ChatComposerTriggerItem",
+      "ChatTokenizedText",
+      "ChatTokenizedTextProps",
+      "ChatMessageList",
+      "ChatMessageListProps",
+      "ChatMessage",
+      "ChatMessageProps",
+      "ChatMessageBubble",
+      "ChatMessageBubbleProps",
+      "ChatMessageBubbleVariant",
+      "ChatMessageMetadata",
+      "ChatMessageMetadataProps",
+      "ChatMessageStatus",
+      "ChatSystemMessage",
+      "ChatSystemMessageProps",
+      "ChatSystemMessageVariant",
+      "useChatStreamScroll",
+      "ChatScrollToBottomOptions",
+      "UseChatStreamScrollOptions",
+      "UseChatStreamScrollReturn",
+      "useChatNewMessages",
+      "UseChatNewMessagesOptions",
+      "UseChatNewMessagesReturn",
+      "useChatPasteAsToken",
+      "UseChatPasteAsTokenOptions",
+      "UseChatPasteAsTokenReturn",
+      "useChatComposerTokens",
+      "UseChatComposerTokensOptions",
+      "UseChatComposerTokensReturn",
+      "TokenPortal",
+      "ChatMessageSender",
+      "ChatDensity",
+      "useChatLayoutContext",
+      "useChatComposerContext",
+      "ChatComposerContextValue",
+      "ChatComposerInputControl",
+      "ChatToolCalls",
+      "ChatToolCallsProps",
+      "ChatToolCallItem",
+      "ChatToolCallStatus",
+      "ChatLayout",
+      "ChatLayoutScrollButton",
+      "ChatLayoutScrollButtonProps",
+      "ChatLayoutProps",
+      "useSpeechRecognition",
+      "UseSpeechRecognitionOptions",
+      "UseSpeechRecognitionReturn",
+      "useChatDictation",
+      "UseChatDictationOptions",
+      "UseChatDictationReturn",
+      "ChatDictationButton",
+      "ChatDictationButtonProps"
+    ]
+  },
+  "publicNames": [
+    "ChatComposer",
+    "ChatComposerDrawer",
+    "ChatComposerInput",
+    "ChatDictationButton",
+    "ChatLayout",
+    "ChatLayoutScrollButton",
+    "ChatMessage",
+    "ChatMessageBubble",
+    "ChatMessageList",
+    "ChatMessageMetadata",
+    "ChatSendButton",
+    "ChatSystemMessage",
+    "ChatTokenizedText",
+    "ChatToolCalls"
+  ],
+  "categoryInherited": true
+}

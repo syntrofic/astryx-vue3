@@ -1,0 +1,12 @@
+{
+  "reason": "未移植子系统保留官方声明面（TEMP-PENDING）：bottom-sheet 兜底关闭与滚动/未锚定状态",
+  "notes": [
+    "排期归属：随 BottomSheet/adaptive 呈现（w8-adaptive 子系统）落地后复核",
+    "滚动重定位（onPlacedAfresh/退出动效）与 usePopover 的状态类未移植"
+  ],
+  "n/aKeys": {
+    "sheetFallbackClose": "BottomSheet / adaptive 呈现未移植；sheet 兜底关闭按钮样式保留",
+    "surfaceScrollable": "滚动重定位（onPlacedAfresh）未移植，`--scrollable` 状态类不产出",
+    "unanchored": "未锚定（unanchored）状态类未产出（官方 usePopover 动态标记）"
+  }
+}

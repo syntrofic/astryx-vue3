@@ -1,0 +1,434 @@
+{
+  "name": "NumberInput",
+  "displayName": "Number Input",
+  "group": "NumberInput",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [
+    "numberinput",
+    "numberfield",
+    "stepper",
+    "spinner",
+    "counter",
+    "increment",
+    "decrement",
+    "quantity",
+    "numberpicker"
+  ],
+  "description": "A form input for numeric values with built-in validation, min/max constraints, and step controls. Use NumberInput for quantities, measurements, percentages, and similar inputs.",
+  "usage": {
+    "description": "A form input for numeric values with built-in validation, min/max constraints, and step controls. Use NumberInput for quantities, measurements, percentages, and similar inputs.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Let people paste formatted numbers: a pasted 1,234,234,234 is read under the field's locale and commits as 1234234234 on blur. Typing is never intercepted."
+      },
+      {
+        "guidance": true,
+        "description": "Set min, max, and step to guide users toward valid values."
+      },
+      {
+        "guidance": true,
+        "description": "Show units (e.g. \"%\" or \"GB\") so users know what the number represents."
+      },
+      {
+        "guidance": true,
+        "description": "Set isWheelEnabled={false} when the input appears in a scrolling surface where wheel gestures should always scroll the page."
+      },
+      {
+        "guidance": false,
+        "description": "Use NumberInput for free-form text that happens to contain numbers; use TextInput instead."
+      },
+      {
+        "guidance": false,
+        "description": "Set both isOptional and isRequired on the same field."
+      },
+      {
+        "guidance": false,
+        "description": "Wrap a disabled NumberInput in Tooltip to explain why it's disabled. Use the disabledMessage prop, which attaches the reason to the field itself."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Label",
+        "required": true,
+        "description": "The label for the number input."
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "description": "Additional description text below the label."
+      },
+      {
+        "name": "Icon",
+        "required": false,
+        "description": "An optional icon within the input."
+      },
+      {
+        "name": "Placeholder",
+        "required": false,
+        "description": "Placeholder text shown when the input is empty."
+      },
+      {
+        "name": "Number steppers",
+        "required": false,
+        "description": "Optional buttons that increment or decrement by the configured step."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Label text for the input (always rendered for accessibility)."
+    },
+    {
+      "name": "value",
+      "type": "number | null | undefined",
+      "required": true,
+      "default": null,
+      "description": "Current value of the input."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "required": true,
+      "default": null,
+      "description": "Callback fired when a valid text edit commits on blur or Enter, or when a step or clear control changes the value."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": "'md'",
+      "description": "Size variant."
+    },
+    {
+      "name": "isLabelHidden",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Visually hide the label (still accessible to screen readers)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Description text displayed between the label and input."
+    },
+    {
+      "name": "isOptional",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether the field is optional (mutually exclusive with isRequired)."
+    },
+    {
+      "name": "onKeyDown",
+      "type": "(e: KeyboardEvent<HTMLInputElement>) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired on keydown events on the input."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether the field is required (mutually exclusive with isOptional)."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether the input is disabled."
+    },
+    {
+      "name": "isReadOnly",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Makes the input read-only: the value is shown at full opacity and still submits with the form, but cannot be edited. Unlike isDisabled, a read-only input is not dimmed and keeps its form value. Stepping is off in every form while read-only: arrow keys, the wheel, and the number steppers. isDisabled takes precedence when both are set."
+    },
+    {
+      "name": "disabledMessage",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Explains why the input is disabled. With isDisabled, shows a tooltip on hover/keyboard focus and keeps the input focusable via aria-disabled (the field becomes read-only). Use this instead of wrapping a disabled NumberInput in Tooltip."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Placeholder text."
+    },
+    {
+      "name": "labelTooltip",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Tooltip text to display in an info icon at the end of the label."
+    },
+    {
+      "name": "startIcon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon to display at the start of the input; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "labelIcon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon to display before the label text; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "status",
+      "type": "{type: 'error' | 'warning' | 'success', message?: string}",
+      "required": false,
+      "default": null,
+      "description": "Validation status with optional message. Typing never shows a rejection: a typed number is complete only at commit. When Enter or blur meets text that is not a number, a fraction in an integer-only field, or any number while min is above max, the text stays in the field and the field shows its own error message in place of status. An error status with a message shows instead of that message, and the rejection is still announced and marks the field invalid. A warning or success status, or an error status without a message, never replaces it. A number outside an ordinary range clamps instead."
+    },
+    {
+      "name": "onEntryErrorChange",
+      "type": "(error: {kind: 'unreadable' | 'fractional' | 'outOfRange', text: string, value?: number} | null) => void",
+      "required": false,
+      "default": null,
+      "description": "Called each time the field's rejection of typed text changes, and with null when the rejection ends. A rejection starts only at Enter or blur. kind is 'unreadable' (text that is not a number), 'fractional' (a fraction when isIntegerOnly), or 'outOfRange' (any number while min is above max); text is the typed text; value is the number it names, for 'fractional' and 'outOfRange'. It also runs when an edit makes the text valid or empty, when a new value, min, max, or isIntegerOnly changes or ends the rejection, and when disabling the field drops the text, and never twice for the same rejection; it reports null when the field unmounts while a rejection stands. Pass an error status with a message to word the rejection yourself."
+    },
+    {
+      "name": "entryErrorBehavior",
+      "type": "'complete' | 'blur-or-enter'",
+      "required": false,
+      "default": "the nearest FormLayout's defaultEntryErrorBehavior, else 'complete'",
+      "description": "When the field shows its own entry error: typed text it rejects, as onEntryErrorChange reports it. It sets when the error shows, not when validation runs, so it is not React Aria's validationBehavior (native versus ARIA validation), and it never changes a caller status. A typed number is complete only at Enter or blur, so 'complete' and 'blur-or-enter' behave the same: the message, aria-invalid, the invalid styling, the announcement, and the onEntryErrorChange report appear together at Enter or blur, never while a person types, and an edit that makes the text valid or empty clears the error at once. Set it to match the other fields of a form; the field's own value wins over the nearest FormLayout's defaultEntryErrorBehavior."
+    },
+    {
+      "name": "statusVariant",
+      "type": "'attached' | 'detached' | 'tooltip'",
+      "required": false,
+      "default": "'attached'",
+      "description": "How the status message is placed relative to the input. attached overlaps directly below the input (bordered treatment); detached floats below as a separate element with spacing; tooltip hides the message box and surfaces it in a tooltip on the status icon."
+    },
+    {
+      "name": "min",
+      "type": "number | null",
+      "required": false,
+      "default": null,
+      "description": "Minimum value allowed. A smaller entry commits at this value on blur or Enter."
+    },
+    {
+      "name": "max",
+      "type": "number | null",
+      "required": false,
+      "default": null,
+      "description": "Maximum value allowed. A larger entry commits at this value on blur or Enter."
+    },
+    {
+      "name": "step",
+      "type": "number | null",
+      "required": false,
+      "default": "1",
+      "description": "Step increment for the input."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "default": null,
+      "description": "Formats the committed value while the input is not focused. The raw numeric value is shown on focus for editing and the formatted value is exposed through aria-valuetext."
+    },
+    {
+      "name": "isWheelEnabled",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether scrolling the wheel over the focused input steps the value. Disable this when page scrolling should always take priority."
+    },
+    {
+      "name": "hasNumberSteppers",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows increment and decrement buttons at the end of the input on fine pointers. Hidden on coarse pointers (such as touch screens); text entry and keyboard stepping remain available. Holding a button with a mouse or a pen repeats the step and commits once, when the hold ends."
+    },
+    {
+      "name": "units",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "Units text to display at the end of the input (e.g., \"%\" or \"GB\")."
+    },
+    {
+      "name": "isIntegerOnly",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Only allow integer values (no floating point)."
+    },
+    {
+      "name": "hasClear",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a clear (×) button when the input has a value. When true, the onChange callback also accepts null to signal the user cleared the input."
+    },
+    {
+      "name": "htmlName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "HTML name attribute for form submissions. While blur keeps rejected text, the form posts the committed number, until the person edits the text or a new value replaces it."
+    },
+    {
+      "name": "autoComplete",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "HTML autocomplete attribute."
+    },
+    {
+      "name": "width",
+      "type": "SizeValue",
+      "required": false,
+      "default": null,
+      "description": "Width of the field (number = pixels, string used as-is, e.g. \"100%\"). Sizes the whole field (label, control, and status) so they stay aligned."
+    },
+    {
+      "name": "hasAutoFocus",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether to focus the input on mount."
+    },
+    {
+      "name": "onFocus",
+      "type": "(e: FocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired when the input receives focus."
+    },
+    {
+      "name": "onBlur",
+      "type": "(e: FocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired when the input loses focus."
+    },
+    {
+      "name": "onEnter",
+      "type": "() => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired when the user presses the Enter key."
+    },
+    {
+      "name": "containerXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the field container (label, control, and status together). No effect inside InputGroup (style the InputGroup instead) or in a `horizontal-labels` FormLayout. Root `xstyle`, `className`, and `style` are not accepted."
+    },
+    {
+      "name": "containerClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "containerStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the field container. Same targeting as `containerXstyle`."
+    },
+    {
+      "name": "controlXstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the visual control box: the element that paints the border and background and holds icons and end controls. Never the native input."
+    },
+    {
+      "name": "controlClassName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Class name for the visual control box."
+    },
+    {
+      "name": "controlStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the visual control box."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-number-input",
+        "visualProps": [
+          "size",
+          "status"
+        ],
+        "states": [
+          "disabled",
+          "readonly"
+        ]
+      },
+      {
+        "className": "astryx-number-input-stepper",
+        "states": [
+          "direction"
+        ]
+      }
+    ],
+    "derived": [
+      {
+        "property": "padding",
+        "expand": "container"
+      },
+      {
+        "property": "borderRadius",
+        "vars": [
+          "--_field-radius"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "NumberInput",
+    "docDir": "NumberInput",
+    "files": [
+      "NumberInput.doc.mjs",
+      "NumberInput.tsx",
+      "index.ts",
+      "numberInputCommit.ts",
+      "numberParser.ts"
+    ],
+    "loc": 2160,
+    "exports": [
+      "NumberInput",
+      "NumberInputProps",
+      "NumberInputSize",
+      "NumberInputStatus",
+      "NumberInputStatusType",
+      "NumberInputEntryError",
+      "EntryErrorBehavior"
+    ]
+  },
+  "publicNames": [
+    "NumberInput"
+  ]
+}

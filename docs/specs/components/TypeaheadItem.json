@@ -1,0 +1,105 @@
+{
+  "name": "TypeaheadItem",
+  "displayName": "Typeahead Item",
+  "group": "Typeahead",
+  "category": "Form Controls",
+  "tier": 3,
+  "keywords": [],
+  "description": "Default dropdown item renderer for typeahead results. Shows label with optional icon, description, and avatar. Exported for use in custom renderItem implementations.",
+  "props": [
+    {
+      "name": "item",
+      "type": "SearchableItem",
+      "required": true,
+      "default": null,
+      "description": "The search result item to render."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Icon or avatar to display before the label.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Description text displayed below the label."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this item is visually disabled."
+    },
+    {
+      "name": "group",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "This prop has no effect. Set `item.auxiliaryData.group` on search-source items to group results in Typeahead or BaseTypeahead."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Typeahead",
+    "docDir": "Typeahead",
+    "files": [
+      "BaseTypeahead.doc.mjs",
+      "BaseTypeahead.tsx",
+      "BaseTypeaheadFocusContext.ts",
+      "Typeahead.doc.mjs",
+      "Typeahead.tsx",
+      "TypeaheadItem.doc.mjs",
+      "TypeaheadItem.tsx",
+      "busyIndicatorLane.tsx",
+      "committedChoicesKey.tsx",
+      "createStaticSource.ts",
+      "index.ts",
+      "trailingKeyDown.tsx",
+      "types.ts",
+      "utils.ts"
+    ],
+    "loc": 4127,
+    "exports": [
+      "SearchableItem",
+      "SearchContext",
+      "SearchSource",
+      "createStaticSource",
+      "CreateStaticSourceOptions",
+      "BaseTypeahead",
+      "BaseTypeaheadProps",
+      "BaseTypeaheadMenu",
+      "BaseTypeaheadHandle",
+      "BaseTypeaheadListboxMenuInfo",
+      "BaseTypeaheadDialogMenuInfo",
+      "Typeahead",
+      "TypeaheadProps",
+      "TypeaheadSize",
+      "TypeaheadStatus",
+      "TypeaheadStatusType",
+      "TypeaheadItem",
+      "TypeaheadItemProps"
+    ]
+  },
+  "publicNames": [
+    "BaseTypeahead",
+    "Typeahead",
+    "TypeaheadItem"
+  ],
+  "categoryInherited": true
+}

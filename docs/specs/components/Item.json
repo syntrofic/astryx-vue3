@@ -1,0 +1,170 @@
+{
+  "name": "Item",
+  "displayName": "Item",
+  "group": "Item",
+  "category": "Table & List",
+  "tier": 2,
+  "keywords": [
+    "item",
+    "list-item",
+    "media-object",
+    "row",
+    "cell",
+    "entity",
+    "contact",
+    "notification",
+    "preview"
+  ],
+  "description": "A single, flexible item primitive that unifies the \"start content + label + description + end content\" pattern across Astryx. Use it wherever you need a structured row: dropdown menus, selectors, contact lists, notifications, file browsers, and activity feeds.",
+  "usage": {
+    "description": "A single, flexible item primitive that unifies the \"start content + label + description + end content\" pattern across Astryx. Use it wherever you need a structured row: dropdown menus, selectors, contact lists, notifications, file browsers, and activity feeds.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use named slots (startContent, label, description, endContent) for the common layout. These cover the 80% case."
+      },
+      {
+        "guidance": true,
+        "description": "Use density=\"compact\" for menus and dense lists, \"balanced\" for standard rows, and \"spacious\" for roomier layouts."
+      },
+      {
+        "guidance": true,
+        "description": "Set labelLines and descriptionLines to control truncation when content length varies."
+      },
+      {
+        "guidance": true,
+        "description": "Use align=\"first-line\" when a wrapping label sits beside a small mark (a status dot, a radio, a timestamp) that belongs to its first line. Use align=\"start\" to line up the tops of a tall slot and the text."
+      },
+      {
+        "guidance": true,
+        "description": "Give a swipe action a second home in the row (a menu or a button in endContent): the swipe is a touch accelerator, and a verb reachable only by swipe is unreachable by keyboard and by mouse."
+      },
+      {
+        "guidance": false,
+        "description": "Don't nest interactive elements (buttons, links) inside an interactive Item; it creates confusing focus and click targets."
+      },
+      {
+        "guidance": false,
+        "description": "Don't use Item for navigation between views; use proper navigation components instead."
+      },
+      {
+        "guidance": false,
+        "description": "Don't add read/unread or inbox-specific behavior directly; compose a thin wrapper like PreviewItem instead."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Marker",
+        "required": false,
+        "description": "Optional list bullet/counter rendered before start content."
+      },
+      {
+        "name": "Start content",
+        "required": false,
+        "description": "Leading visual: avatar, icon, image, or checkbox."
+      },
+      {
+        "name": "Label",
+        "required": true,
+        "description": "Primary text identifying the item."
+      },
+      {
+        "name": "Description",
+        "required": false,
+        "description": "Secondary supporting text below the label."
+      },
+      {
+        "name": "End content",
+        "required": false,
+        "description": "End-aligned content: badges, timestamps, or action buttons."
+      }
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-item",
+        "visualProps": [
+          "density",
+          "align"
+        ],
+        "states": [
+          "highlighted",
+          "selected",
+          "disabled"
+        ]
+      },
+      {
+        "className": "astryx-item-swipe-panel",
+        "visualProps": [
+          "side"
+        ]
+      },
+      {
+        "className": "astryx-item-swipe-action",
+        "visualProps": [
+          "variant"
+        ]
+      }
+    ],
+    "vars": [
+      {
+        "name": "--_item-label-color",
+        "description": "Color of the label line. Unset by default (the label uses the primary text token); a parent sets it to recolor the label it renders, as the destructive dropdown/context menu item does.",
+        "default": "var(--color-text-primary)",
+        "private": true
+      },
+      {
+        "name": "--_item-description-color",
+        "description": "Companion to --_item-label-color for the secondary description line.",
+        "default": "var(--color-text-secondary)",
+        "private": true
+      },
+      {
+        "name": "--_item-inset-inline",
+        "description": "Inline inset of the row. Item derives its paddingInline from this variable, and List reads it to place rows for its edge treatments (edge=\"flush\", \"outset\", and \"bleed\"). Set paddingInline on `item` in a theme and both stay in sync.",
+        "default": "var(--spacing-2) (var(--spacing-3) for density=\"spacious\")",
+        "private": true
+      }
+    ],
+    "derived": [
+      {
+        "property": "paddingInline",
+        "vars": [
+          "--_item-inset-inline"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Item",
+    "docDir": "Item",
+    "files": [
+      "Item.doc.mjs",
+      "Item.tsx",
+      "ItemDescriptionContext.tsx",
+      "ItemLabelContext.tsx",
+      "ItemListRowContext.tsx",
+      "ItemMarkerColumnsContext.tsx",
+      "ItemTrailingContext.tsx",
+      "index.ts"
+    ],
+    "loc": 1325,
+    "exports": [
+      "Item",
+      "ItemProps",
+      "ItemAlign",
+      "ItemDensity",
+      "ItemSwipeAction",
+      "ItemSwipeActions",
+      "ItemSwipeActionVariant",
+      "ItemSwipeBehavior"
+    ]
+  },
+  "publicNames": [
+    "Item"
+  ]
+}

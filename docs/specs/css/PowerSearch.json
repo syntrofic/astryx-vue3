@@ -1,0 +1,2036 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "PowerSearch",
+  "sources": [
+    "src/PowerSearch/PowerSearch.tsx",
+    "src/PowerSearch/PowerSearchBottomSheet.tsx",
+    "src/PowerSearch/PowerSearchEditPopover.tsx",
+    "src/PowerSearch/PowerSearchFilterEditor.tsx",
+    "src/PowerSearch/PowerSearchToken.tsx",
+    "src/PowerSearch/PowerSearchValueEditor.tsx",
+    "src/PowerSearch/formatFilterValue.ts",
+    "src/PowerSearch/formatTokenValue.ts",
+    "src/PowerSearch/index.ts",
+    "src/PowerSearch/powerSearchDateZone.ts",
+    "src/PowerSearch/powerSearchSheetUtils.ts",
+    "src/PowerSearch/resolveDateTimeRangePart.ts",
+    "src/PowerSearch/resolveOperatorLabel.ts",
+    "src/PowerSearch/types.ts",
+    "src/PowerSearch/useInternalConfig.ts",
+    "src/PowerSearch/usePowerSearchConfig.ts",
+    "src/PowerSearch/usePowerSearchSource.ts",
+    "src/PowerSearch/utils.ts"
+  ],
+  "source": "src/PowerSearch/PowerSearch.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Layer/layerAnimations.stylex.ts",
+      "names": [
+        "layerAnimations"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Layout/padding.stylex.ts",
+      "names": [
+        "containerPaddingInlineVarStyles"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "module": "src/utils/rtlStyles.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Avatar",
+      "module": "src/Avatar/index.ts",
+      "names": [
+        "Avatar"
+      ],
+      "spec": "Avatar.json"
+    },
+    {
+      "component": "BottomSheet",
+      "module": "src/BottomSheet/BottomSheet.tsx",
+      "names": [
+        "BottomSheet"
+      ],
+      "spec": "BottomSheet.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Calendar",
+      "module": "src/Calendar/Calendar.tsx",
+      "names": [
+        "Calendar"
+      ],
+      "spec": "Calendar.json"
+    },
+    {
+      "component": "CheckboxList",
+      "module": "src/CheckboxList/CheckboxList.tsx",
+      "names": [
+        "CheckboxList",
+        "CheckboxListItem"
+      ],
+      "spec": "CheckboxList.json"
+    },
+    {
+      "component": "DateInput",
+      "module": "src/DateInput/index.ts",
+      "names": [
+        "DateInput"
+      ],
+      "spec": "DateInput.json"
+    },
+    {
+      "component": "DateRangeInput",
+      "module": "src/DateRangeInput/index.ts",
+      "names": [
+        "DateRangeInput"
+      ],
+      "spec": "DateRangeInput.json"
+    },
+    {
+      "component": "EmptyState",
+      "module": "src/EmptyState/EmptyState.tsx",
+      "names": [
+        "EmptyState"
+      ],
+      "spec": "EmptyState.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/Field.tsx",
+      "names": [
+        "Field"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/Heading.tsx",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "HStack",
+      "module": "src/HStack/HStack.tsx",
+      "names": [
+        "HStack"
+      ],
+      "spec": "HStack.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/IconButton.tsx",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    },
+    {
+      "component": "List",
+      "module": "src/List/List.tsx",
+      "names": [
+        "List",
+        "ListItem"
+      ],
+      "spec": "List.json"
+    },
+    {
+      "component": "NumberInput",
+      "module": "src/NumberInput/index.ts",
+      "names": [
+        "NumberInput"
+      ],
+      "spec": "NumberInput.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/usePopover.tsx",
+      "names": [
+        "usePopover"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "RadioList",
+      "module": "src/RadioList/RadioList.tsx",
+      "names": [
+        "RadioList",
+        "RadioListItem"
+      ],
+      "spec": "RadioList.json"
+    },
+    {
+      "component": "Selector",
+      "module": "src/Selector/index.ts",
+      "names": [
+        "Selector"
+      ],
+      "spec": "Selector.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Stack",
+      "module": "src/Stack/index.ts",
+      "names": [
+        "HStack",
+        "VStack"
+      ],
+      "spec": "Stack.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    },
+    {
+      "component": "TextInput",
+      "module": "src/TextInput/TextInput.tsx",
+      "names": [
+        "TextInput"
+      ],
+      "spec": "TextInput.json"
+    },
+    {
+      "component": "TimeInput",
+      "module": "src/TimeInput/index.ts",
+      "names": [
+        "TimeInput"
+      ],
+      "spec": "TimeInput.json"
+    },
+    {
+      "component": "Token",
+      "module": "src/Token/index.ts",
+      "names": [
+        "Token"
+      ],
+      "spec": "Token.json"
+    },
+    {
+      "component": "Tokenizer",
+      "module": "src/Tokenizer/index.ts",
+      "names": [
+        "Tokenizer"
+      ],
+      "spec": "Tokenizer.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "TreeList",
+      "module": "src/TreeList/index.ts",
+      "names": [
+        "TreeList"
+      ],
+      "spec": "TreeList.json"
+    },
+    {
+      "component": "Typeahead",
+      "module": "src/Typeahead/TypeaheadItem.tsx",
+      "names": [
+        "Typeahead",
+        "TypeaheadItem"
+      ],
+      "spec": "Typeahead.json"
+    }
+  ],
+  "tokens": [
+    "--_power-search-sheet-hit-content",
+    "--_power-search-sheet-hit-inset",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
+    "--color-background-muted",
+    "--color-background-surface",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--font-weight-bold",
+    "--radius-container",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-6",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "PowerSearch#tokenValueStyles",
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "variable": "tokenValueStyles",
+      "styles": {
+        "PowerSearch.tokenValueStyles.value": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-bold)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "PowerSearch.tokenValueStyles.value": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 166
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearch#popoverLayerStyles",
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "variable": "popoverLayerStyles",
+      "styles": {
+        "layer": [
+          {
+            "prop": "width",
+            "value": "anchor-size(width)"
+          },
+          {
+            "prop": "min-width",
+            "value": "min(400px, calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(400px, calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+            ]
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "layer": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 172
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearch#resultCountStyles",
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "variable": "resultCountStyles",
+      "styles": {
+        "text": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "text": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 186
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearch#sheetTriggerSizeStyles",
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "variable": "sheetTriggerSizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "md": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 198
+        },
+        "md": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 199
+        },
+        "lg": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 200
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearch#sheetTriggerStyles",
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "variable": "sheetTriggerStyles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "height",
+            "value": "auto"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "wrapperWithTokens": [
+          {
+            "prop": "padding-block",
+            "value": "calc(var(--spacing-1) - 1px)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--spacing-1) - 1px)"
+          }
+        ],
+        "contentSection": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "calc(var(--spacing-1) - 1px)"
+          }
+        ],
+        "startIconWithTokens": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(var(--spacing-2) - var(--spacing-1) + 1px)"
+          }
+        ],
+        "trigger": [
+          {
+            "prop": "appearance",
+            "value": "none"
+          },
+          {
+            "prop": "flex",
+            "value": "1 1 40px"
+          },
+          {
+            "prop": "min-width",
+            "value": "40px"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "placeholder": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "triggerWithTokens": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          }
+        ],
+        "statusIconSlot": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "endSection": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "wrapper": [
+          {
+            "path": [
+              ":is([aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is([aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "trigger": [
+          {
+            "path": [
+              ":is([aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is([aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 204
+        },
+        "wrapperWithTokens": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 214
+        },
+        "contentSection": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 218
+        },
+        "startIconWithTokens": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 228
+        },
+        "trigger": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 233
+        },
+        "placeholder": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 261
+        },
+        "triggerWithTokens": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 269
+        },
+        "statusIconSlot": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 278
+        },
+        "endSection": {
+          "file": "src/PowerSearch/PowerSearch.tsx",
+          "line": 281
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearchBottomSheet#styles",
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "variable": "styles",
+      "styles": {
+        "touchAction": [
+          {
+            "prop": "min-height",
+            "value": "44px"
+          }
+        ],
+        "touchHitArea": [
+          {
+            "prop": "--_power-search-sheet-hit-inset",
+            "value": "0px"
+          },
+          {
+            "prop": "--_power-search-sheet-hit-content",
+            "value": "none"
+          }
+        ],
+        "sheet": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-height",
+            "value": "100%"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "sheetWithFixedFooter": [
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "header": [
+          {
+            "prop": "position",
+            "value": "sticky"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "headerScrollsToTop": [
+          {
+            "prop": "margin-block-start",
+            "value": "calc(-1 * var(--spacing-6))"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "headerRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "headerText": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "body": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "scrollViewport": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overscroll-behavior-y",
+            "value": "contain"
+          }
+        ],
+        "scrollContent": [
+          {
+            "prop": "min-height",
+            "value": "100%"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "PowerSearchBottomSheet.styles.footer": [
+          {
+            "prop": "position",
+            "value": "sticky"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ],
+        "fixedFooter": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "inset-block-end",
+            "value": "auto"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "footerEqualAction": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "min-height",
+            "value": "44px"
+          }
+        ],
+        "footerSoleAction": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          }
+        ],
+        "empty": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-6)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          }
+        ],
+        "emptyState": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "controlSection": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          }
+        ],
+        "nestedEditorContainer": [
+          {
+            "prop": "container-type",
+            "value": "inline-size"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "rowValue": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-bold)"
+          }
+        ],
+        "editorInput": [
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {
+        "touchHitArea": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "var(--_power-search-sheet-hit-content)"
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "var(--_power-search-sheet-hit-inset)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "touchHitArea": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "--_power-search-sheet-hit-inset",
+                "value": "min(0px, calc((100% - 44px) / 2))"
+              },
+              {
+                "prop": "--_power-search-sheet-hit-content",
+                "value": "\"\""
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "touchAction": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 348
+        },
+        "touchHitArea": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 356
+        },
+        "sheet": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 377
+        },
+        "sheetWithFixedFooter": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 385
+        },
+        "header": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 389
+        },
+        "headerScrollsToTop": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 406
+        },
+        "headerRow": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 410
+        },
+        "headerText": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 415
+        },
+        "body": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 425
+        },
+        "scrollViewport": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 435
+        },
+        "scrollContent": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 441
+        },
+        "PowerSearchBottomSheet.styles.footer": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 449
+        },
+        "fixedFooter": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 461
+        },
+        "footerEqualAction": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 466
+        },
+        "footerSoleAction": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 472
+        },
+        "empty": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 475
+        },
+        "emptyState": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 479
+        },
+        "controlSection": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 487
+        },
+        "nestedEditorContainer": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 497
+        },
+        "rowValue": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 501
+        },
+        "editorInput": {
+          "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+          "line": 504
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearchEditPopover#styles",
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "container-type",
+            "value": "inline-size"
+          }
+        ],
+        "content": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "chipRow": [
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          }
+        ],
+        "chipRowWrapped": [
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          }
+        ],
+        "PowerSearchEditPopover.styles.footer": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-top",
+            "value": "0"
+          }
+        ],
+        "fieldSelector": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "operatorSelector": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "valueEditor": [
+          {
+            "prop": "flex-grow",
+            "value": "2"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "valueEditorFullWidth": [
+          {
+            "prop": "flex-basis",
+            "value": "100%"
+          }
+        ],
+        "nestedRootLabel": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          }
+        ],
+        "nestedFieldSelector": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "200px"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "nestedOperatorSelector": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "180px"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          }
+        ],
+        "nestedRow": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "nestedRowValueEditor": [
+          {
+            "prop": "flex-grow",
+            "value": "2"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "chipRow": [
+          {
+            "path": [
+              "@container (max-width: 399px)"
+            ],
+            "decls": [
+              {
+                "prop": "flex-wrap",
+                "value": "wrap"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 54
+        },
+        "content": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 58
+        },
+        "chipRow": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 61
+        },
+        "chipRowWrapped": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 67
+        },
+        "PowerSearchEditPopover.styles.footer": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 70
+        },
+        "fieldSelector": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 74
+        },
+        "operatorSelector": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 79
+        },
+        "valueEditor": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 86
+        },
+        "valueEditorFullWidth": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 90
+        },
+        "nestedRootLabel": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 94
+        },
+        "nestedFieldSelector": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 98
+        },
+        "nestedOperatorSelector": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 103
+        },
+        "nestedRow": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 108
+        },
+        "nestedRowValueEditor": {
+          "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+          "line": 111
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "PowerSearchToken#tokenValueStyles",
+      "file": "src/PowerSearch/PowerSearchToken.tsx",
+      "variable": "tokenValueStyles",
+      "styles": {
+        "PowerSearchToken.tokenValueStyles.value": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-bold)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "PowerSearchToken.tokenValueStyles.value": {
+          "file": "src/PowerSearch/PowerSearchToken.tsx",
+          "line": 32
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "PowerSearch.tokenValueStyles.value": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "tokenValueStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-bold)"
+      }
+    },
+    "layer": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "popoverLayerStyles",
+      "declarations": {
+        "width": "anchor-size(width)",
+        "min-width": [
+          "min(400px, calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "min(400px, calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+        ]
+      }
+    },
+    "text": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "resultCountStyles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap"
+      }
+    },
+    "sm": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)"
+      }
+    },
+    "md": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-md)"
+      }
+    },
+    "lg": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerSizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)"
+      }
+    },
+    "wrapper": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "position": "relative",
+        "flex-wrap": "nowrap",
+        "gap": "var(--spacing-1)",
+        "height": "auto",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "wrapperWithTokens": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "padding-block": "calc(var(--spacing-1) - 1px)",
+        "padding-inline": "calc(var(--spacing-1) - 1px)"
+      }
+    },
+    "contentSection": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "position": "relative",
+        "min-width": "0",
+        "flex-grow": "1",
+        "display": "flex",
+        "align-items": "center",
+        "flex-wrap": "wrap",
+        "column-gap": "var(--spacing-1)",
+        "row-gap": "calc(var(--spacing-1) - 1px)"
+      }
+    },
+    "startIconWithTokens": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "margin-inline-start": "calc(var(--spacing-2) - var(--spacing-1) + 1px)"
+      }
+    },
+    "trigger": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "appearance": "none",
+        "flex": "1 1 40px",
+        "min-width": "40px",
+        "align-self": "stretch",
+        "display": "flex",
+        "align-items": "center",
+        "padding-block": "0",
+        "padding-inline": "var(--spacing-1)",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": "var(--color-text-secondary)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "text-align": "start",
+        "white-space": "nowrap",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none"
+      }
+    },
+    "placeholder": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "min-width": "0",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap"
+      }
+    },
+    "triggerWithTokens": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "min-width": "0",
+        "padding-block": "0",
+        "padding-inline": "0"
+      }
+    },
+    "statusIconSlot": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "endSection": {
+      "file": "src/PowerSearch/PowerSearch.tsx",
+      "group": "sheetTriggerStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "flex-shrink": "0",
+        "padding-inline-end": "var(--spacing-1)"
+      }
+    },
+    "touchAction": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "44px"
+      }
+    },
+    "touchHitArea": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_power-search-sheet-hit-inset": [
+          "0px",
+          "min(0px, calc((100% - 44px) / 2))"
+        ],
+        "--_power-search-sheet-hit-content": [
+          "none",
+          "\"\""
+        ],
+        "content": "var(--_power-search-sheet-hit-content)",
+        "position": "absolute",
+        "inset": "var(--_power-search-sheet-hit-inset)"
+      }
+    },
+    "sheet": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "min-height": "100%",
+        "isolation": "isolate"
+      }
+    },
+    "sheetWithFixedFooter": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "100%",
+        "overflow": "hidden"
+      }
+    },
+    "header": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "sticky",
+        "inset-block-start": "0",
+        "z-index": "1",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-3)",
+        "padding-block-end": "var(--spacing-3)",
+        "padding-inline": "var(--spacing-4)",
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "headerScrollsToTop": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-start": "calc(-1 * var(--spacing-6))",
+        "padding-block-start": "var(--spacing-6)"
+      }
+    },
+    "headerRow": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "headerText": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "0",
+        "flex-grow": "1",
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "body": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-4)",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block-end": "var(--spacing-4)"
+      }
+    },
+    "scrollViewport": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-height": "0",
+        "overflow-y": "auto",
+        "overscroll-behavior-y": "contain"
+      }
+    },
+    "scrollContent": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "100%",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-4)",
+        "padding-inline": "var(--spacing-4)",
+        "padding-block-end": "var(--spacing-4)"
+      }
+    },
+    "PowerSearchBottomSheet.styles.footer": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "sticky",
+        "inset-block-end": "0",
+        "z-index": "1",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "padding-block": "var(--spacing-3)",
+        "padding-inline": "var(--spacing-4)",
+        "background-color": "var(--color-background-surface)"
+      }
+    },
+    "fixedFooter": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "inset-block-end": "auto",
+        "flex-shrink": "0"
+      }
+    },
+    "footerEqualAction": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-basis": "0",
+        "min-width": "0",
+        "min-height": "44px"
+      }
+    },
+    "footerSoleAction": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1"
+      }
+    },
+    "empty": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-6)",
+        "text-align": "center"
+      }
+    },
+    "emptyState": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center"
+      }
+    },
+    "controlSection": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-3)",
+        "border-radius": "var(--radius-container)",
+        "background-color": "var(--color-background-muted)"
+      }
+    },
+    "nestedEditorContainer": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "container-type": "inline-size",
+        "overflow": "hidden"
+      }
+    },
+    "rowValue": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-weight": "var(--font-weight-bold)"
+      }
+    },
+    "editorInput": {
+      "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-start": "var(--spacing-1)"
+      }
+    },
+    "container": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "container-type": "inline-size"
+      }
+    },
+    "content": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-4)"
+      }
+    },
+    "chipRow": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-wrap": [
+          "nowrap",
+          "wrap"
+        ]
+      }
+    },
+    "chipRowWrapped": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-wrap": "wrap"
+      }
+    },
+    "PowerSearchEditPopover.styles.footer": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-3)",
+        "padding-top": "0"
+      }
+    },
+    "fieldSelector": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "min-width": "0"
+      }
+    },
+    "operatorSelector": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-shrink": "0",
+        "max-width": "100%"
+      }
+    },
+    "valueEditor": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "2",
+        "min-width": "0"
+      }
+    },
+    "valueEditorFullWidth": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-basis": "100%"
+      }
+    },
+    "nestedRootLabel": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)"
+      }
+    },
+    "nestedFieldSelector": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "width": "200px",
+        "max-width": "100%"
+      }
+    },
+    "nestedOperatorSelector": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "width": "180px",
+        "max-width": "100%"
+      }
+    },
+    "nestedRow": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "nestedRowValueEditor": {
+      "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "2",
+        "flex-shrink": "1",
+        "min-width": "0"
+      }
+    },
+    "PowerSearchToken.tokenValueStyles.value": {
+      "file": "src/PowerSearch/PowerSearchToken.tsx",
+      "group": "tokenValueStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-bold)"
+      }
+    }
+  },
+  "keyAliases": {
+    "PowerSearch.tokenValueStyles.value": {
+      "scope": "PowerSearch#tokenValueStyles",
+      "key": "value"
+    },
+    "PowerSearchBottomSheet.styles.footer": {
+      "scope": "PowerSearchBottomSheet#styles",
+      "key": "footer"
+    },
+    "PowerSearchEditPopover.styles.footer": {
+      "scope": "PowerSearchEditPopover#styles",
+      "key": "footer"
+    },
+    "PowerSearchToken.tokenValueStyles.value": {
+      "scope": "PowerSearchToken#tokenValueStyles",
+      "key": "value"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 8,
+    "styleKeys": 51,
+    "expectedStyleKeys": 51,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 172,
+    "staticDeclarations": 172,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 24,
+    "coveragePercent": 100
+  }
+}

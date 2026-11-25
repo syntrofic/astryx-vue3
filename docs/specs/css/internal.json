@@ -1,0 +1,255 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "internal",
+  "sources": [
+    "src/internal/SheetConfirmation.tsx",
+    "src/internal/calendar-system.ts",
+    "src/internal/clipboard-copy.ts",
+    "src/internal/committed-ref.ts",
+    "src/internal/dialog-context.ts",
+    "src/internal/indicatorPress.stylex.ts",
+    "src/internal/line-clamp.ts",
+    "src/internal/page-scroller.ts",
+    "src/internal/reorder.ts",
+    "src/internal/scroll-anchoring.ts",
+    "src/internal/selectable-card.ts",
+    "src/internal/shared-context.ts",
+    "src/internal/sheetDraft.ts",
+    "src/internal/spinner-rotor.ts",
+    "src/internal/touch.ts",
+    "src/internal/touchHitArea.stylex.ts",
+    "src/internal/useDismissSearchOnTouchDrag.ts",
+    "src/internal/virtualization.ts"
+  ],
+  "source": "src/internal/SheetConfirmation.tsx",
+  "importedStyleModules": [],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "Dialog",
+      "module": "src/Dialog/Dialog.tsx",
+      "names": [
+        "Dialog"
+      ],
+      "spec": "Dialog.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/Heading.tsx",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "Layout",
+      "module": "src/Layout/Layout.tsx",
+      "names": [
+        "Layout",
+        "LayoutContent",
+        "LayoutFooter"
+      ],
+      "spec": "Layout.json"
+    },
+    {
+      "component": "Stack",
+      "module": "src/Stack/Stack.tsx",
+      "names": [
+        "Stack"
+      ],
+      "spec": "Stack.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--_hit-border-bottom",
+    "--_hit-border-left",
+    "--_hit-border-right",
+    "--_hit-border-top",
+    "--astryx-hit-inset-bottom",
+    "--astryx-hit-inset-left",
+    "--astryx-hit-inset-right",
+    "--astryx-hit-inset-top"
+  ],
+  "markers": {
+    "indicatorPressScope": {
+      "name": "indicatorPressScope",
+      "module": "src/internal/indicatorPress.stylex.ts"
+    }
+  },
+  "scopes": [
+    {
+      "id": "SheetConfirmation#styles",
+      "file": "src/internal/SheetConfirmation.tsx",
+      "variable": "styles",
+      "styles": {
+        "action": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "action": {
+          "file": "src/internal/SheetConfirmation.tsx",
+          "line": 42
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorPressScope": {
+          "name": "indicatorPressScope",
+          "module": "src/internal/indicatorPress.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "touchHitArea#touchHitAreaStyles",
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "variable": "touchHitAreaStyles",
+      "styles": {},
+      "selectors": {
+        "layer": [
+          {
+            "path": [
+              "::after",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)"
+              },
+              {
+                "prop": "clip-path",
+                "value": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+              }
+            ]
+          }
+        ],
+        "layerBelowChildren": [
+          {
+            "path": [
+              "::before",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)"
+              },
+              {
+                "prop": "clip-path",
+                "value": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "layer": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 64
+        },
+        "layerBelowChildren": {
+          "file": "src/internal/touchHitArea.stylex.ts",
+          "line": 67
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorPressScope": {
+          "name": "indicatorPressScope",
+          "module": "src/internal/indicatorPress.stylex.ts"
+        }
+      },
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "action": {
+      "file": "src/internal/SheetConfirmation.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "layer": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)",
+        "clip-path": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+      }
+    },
+    "layerBelowChildren": {
+      "file": "src/internal/touchHitArea.stylex.ts",
+      "group": "touchHitAreaStyles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1)",
+        "clip-path": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px))"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 3,
+    "expectedStyleKeys": 3,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 9,
+    "staticDeclarations": 9,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 8,
+    "coveragePercent": 100
+  }
+}

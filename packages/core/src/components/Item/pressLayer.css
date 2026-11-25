@@ -1,0 +1,77 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/privateAttributes/press.stylex.ts
+ *   （rowPressLayerStyles.cell，Item 组合在交互行根上）
+ *
+ * @file pressLayer.css
+ * @output 粗指针下的合成层按压：行 `::before` 的按压色层 + 释放时 opacity 1→0
+ *   的 keyframes 动画；细指针保持 Item.vue 里的 image 臂（主线程强度动画）
+ * @position 官方 Item.tsx 通过共享 `privateAttributes/press.stylex.ts` 取得这些
+ *   声明，不在自身 stylex.create 里。`animation-name` 引用了 keyframes，写进
+ *   .vue 会被 parity:css 判为「多余属性」，因此与 ClickableCard/pressOverlay.css
+ *   同形态放独立 CSS 文件，由 index.ts 引入。
+ *
+ * 合成层语义（官方注释逐条）：
+ * - 只在粗指针、且按压中（data-astryx-press=on/fading）出现：静止时行的
+ *   `::before` 与层叠上下文不受影响；
+ * - 按压色的 opacity 就是强度：on 立即全显，fading 跑 opacity 1→0 的动画，
+ *   引擎在合成线程推进（主线程阻塞时仍继续、不触发布局/重绘）；
+ * - `isolation: isolate` 把层压在行的背景（选中填充）之上、内容之下；
+ * - 粗指针下行的 `background-image` image 臂让位给该层（避免两份按压色）。
+ */
+
+@layer astryx-base {
+  @media (pointer: coarse) {
+    /* 行的 image 臂让位：按压由 ::before 层绘制。 */
+    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):is(
+        [data-astryx-press='on'],
+        [data-astryx-press='fading']
+      ) {
+      background-image: none;
+      /* 层的 z-index: -1 需要的局部层叠上下文，仅按压期间存在。 */
+      isolation: isolate;
+    }
+
+    .astryx-item--interactive:where(
+        :not(:disabled, [aria-disabled='true'])
+      ):is([data-astryx-press='on'], [data-astryx-press='fading'])::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background-color: var(--color-overlay-pressed);
+      /* on 立即全显；fading 由下面的动画接管。 */
+      opacity: 1;
+    }
+
+    .astryx-item--interactive:where(
+        :not(:disabled, [aria-disabled='true'])
+      )[data-astryx-press='fading']::before {
+      opacity: 0;
+      animation-name: astryx-item-press-layer-release;
+      animation-duration: var(--duration-exit);
+      animation-timing-function: var(--ease-exit);
+      animation-fill-mode: both;
+    }
+  }
+
+  /* Reduce Motion：释放不慢于 Reduced Motion 的交叉淡入上限。 */
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-item--interactive[data-astryx-press='fading']::before {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
+  @keyframes astryx-item-press-layer-release {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+}

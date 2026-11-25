@@ -1,0 +1,8876 @@
+[
+  {
+    "name": "neutral",
+    "title": "Neutral Theme Palette",
+    "subtitle": "Pure grayscale spine with an OKLCH-derived palette. Semantic badges use vivid T60 saturated pills (Material You / Linear style); categorical badges and banners use soft T85 pastels. Figtree across body and headings.",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "display": null,
+    "shadowDescription": null,
+    "swatches": [
+      {
+        "hex": "#fafafa",
+        "name": "Neutral 50"
+      },
+      {
+        "hex": "#f5f5f5",
+        "name": "Neutral 100 (body)"
+      },
+      {
+        "hex": "#e5e5e5",
+        "name": "Neutral 200"
+      },
+      {
+        "hex": "#737373",
+        "name": "Neutral 500"
+      },
+      {
+        "hex": "#262626",
+        "name": "Neutral 800 (accent)"
+      }
+    ],
+    "ramps": {
+      "light": [
+        {
+          "name": "Neutral",
+          "sourceHex": "#e5e5e5",
+          "note": "C=0",
+          "hue": 158,
+          "chroma": 0,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#111111"
+            },
+            {
+              "tone": 10,
+              "hex": "#1b1b1b"
+            },
+            {
+              "tone": 15,
+              "hex": "#262626"
+            },
+            {
+              "tone": 20,
+              "hex": "#303030"
+            },
+            {
+              "tone": 25,
+              "hex": "#3b3b3b"
+            },
+            {
+              "tone": 30,
+              "hex": "#474747"
+            },
+            {
+              "tone": 35,
+              "hex": "#525252"
+            },
+            {
+              "tone": 40,
+              "hex": "#5e5e5e"
+            },
+            {
+              "tone": 45,
+              "hex": "#6a6a6a"
+            },
+            {
+              "tone": 50,
+              "hex": "#777777"
+            },
+            {
+              "tone": 55,
+              "hex": "#848484"
+            },
+            {
+              "tone": 60,
+              "hex": "#919191"
+            },
+            {
+              "tone": 65,
+              "hex": "#9e9e9e"
+            },
+            {
+              "tone": 70,
+              "hex": "#ababab"
+            },
+            {
+              "tone": 75,
+              "hex": "#b9b9b9"
+            },
+            {
+              "tone": 80,
+              "hex": "#c6c6c6"
+            },
+            {
+              "tone": 85,
+              "hex": "#d4d4d4"
+            },
+            {
+              "tone": 90,
+              "hex": "#e2e2e2"
+            },
+            {
+              "tone": 95,
+              "hex": "#f1f1f1"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#eb183a",
+          "semantic": "Error",
+          "hue": 28,
+          "chroma": 84,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#590000"
+            },
+            {
+              "tone": 10,
+              "hex": "#630000"
+            },
+            {
+              "tone": 15,
+              "hex": "#6f0000"
+            },
+            {
+              "tone": 20,
+              "hex": "#7e0000"
+            },
+            {
+              "tone": 25,
+              "hex": "#8f000c"
+            },
+            {
+              "tone": 30,
+              "hex": "#a10015"
+            },
+            {
+              "tone": 35,
+              "hex": "#b5001c"
+            },
+            {
+              "tone": 40,
+              "hex": "#ca0023"
+            },
+            {
+              "tone": 45,
+              "hex": "#e0002b"
+            },
+            {
+              "tone": 50,
+              "hex": "#ea1639"
+            },
+            {
+              "tone": 55,
+              "hex": "#fb2f45"
+            },
+            {
+              "tone": 60,
+              "hex": "#ff5057"
+            },
+            {
+              "tone": 65,
+              "hex": "#ff6f6c"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff8782"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff9e97"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffb2ac"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc6c1"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd9d6"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffecea"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#d57113",
+          "hue": 61,
+          "chroma": 71,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#330000"
+            },
+            {
+              "tone": 10,
+              "hex": "#410700"
+            },
+            {
+              "tone": 15,
+              "hex": "#510e00"
+            },
+            {
+              "tone": 20,
+              "hex": "#621500"
+            },
+            {
+              "tone": 25,
+              "hex": "#731d00"
+            },
+            {
+              "tone": 30,
+              "hex": "#852600"
+            },
+            {
+              "tone": 35,
+              "hex": "#972f00"
+            },
+            {
+              "tone": 40,
+              "hex": "#a83a00"
+            },
+            {
+              "tone": 45,
+              "hex": "#b24c00"
+            },
+            {
+              "tone": 50,
+              "hex": "#bc5d00"
+            },
+            {
+              "tone": 55,
+              "hex": "#cb6906"
+            },
+            {
+              "tone": 60,
+              "hex": "#db761a"
+            },
+            {
+              "tone": 65,
+              "hex": "#eb8329"
+            },
+            {
+              "tone": 70,
+              "hex": "#fb9037"
+            },
+            {
+              "tone": 75,
+              "hex": "#ffa258"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffb67f"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc9a2"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdbc2"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffede0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#f8c723",
+          "semantic": "Warning",
+          "hue": 87,
+          "chroma": 79,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#250d00"
+            },
+            {
+              "tone": 10,
+              "hex": "#2f1900"
+            },
+            {
+              "tone": 15,
+              "hex": "#392300"
+            },
+            {
+              "tone": 20,
+              "hex": "#442d00"
+            },
+            {
+              "tone": 25,
+              "hex": "#503800"
+            },
+            {
+              "tone": 30,
+              "hex": "#5d4300"
+            },
+            {
+              "tone": 35,
+              "hex": "#6b4f00"
+            },
+            {
+              "tone": 40,
+              "hex": "#795a00"
+            },
+            {
+              "tone": 45,
+              "hex": "#876600"
+            },
+            {
+              "tone": 50,
+              "hex": "#957200"
+            },
+            {
+              "tone": 55,
+              "hex": "#a47f00"
+            },
+            {
+              "tone": 60,
+              "hex": "#b38c00"
+            },
+            {
+              "tone": 65,
+              "hex": "#c39800"
+            },
+            {
+              "tone": 70,
+              "hex": "#d2a600"
+            },
+            {
+              "tone": 75,
+              "hex": "#e1b300"
+            },
+            {
+              "tone": 80,
+              "hex": "#f1c119"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffce2d"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdf91"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffefcc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#358a3a",
+          "semantic": "Success",
+          "hue": 141,
+          "chroma": 55,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#002000"
+            },
+            {
+              "tone": 10,
+              "hex": "#002900"
+            },
+            {
+              "tone": 15,
+              "hex": "#003300"
+            },
+            {
+              "tone": 20,
+              "hex": "#003f00"
+            },
+            {
+              "tone": 25,
+              "hex": "#004a00"
+            },
+            {
+              "tone": 30,
+              "hex": "#005600"
+            },
+            {
+              "tone": 35,
+              "hex": "#006300"
+            },
+            {
+              "tone": 40,
+              "hex": "#007004"
+            },
+            {
+              "tone": 45,
+              "hex": "#067c22"
+            },
+            {
+              "tone": 50,
+              "hex": "#328738"
+            },
+            {
+              "tone": 55,
+              "hex": "#419544"
+            },
+            {
+              "tone": 60,
+              "hex": "#4fa250"
+            },
+            {
+              "tone": 65,
+              "hex": "#5cb05c"
+            },
+            {
+              "tone": 70,
+              "hex": "#6abe69"
+            },
+            {
+              "tone": 75,
+              "hex": "#78cc76"
+            },
+            {
+              "tone": 80,
+              "hex": "#86da83"
+            },
+            {
+              "tone": 85,
+              "hex": "#94e890"
+            },
+            {
+              "tone": 90,
+              "hex": "#a2f69e"
+            },
+            {
+              "tone": 95,
+              "hex": "#bfffba"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#0c7365",
+          "hue": 180,
+          "chroma": 30,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001e10"
+            },
+            {
+              "tone": 10,
+              "hex": "#00271a"
+            },
+            {
+              "tone": 15,
+              "hex": "#003125"
+            },
+            {
+              "tone": 20,
+              "hex": "#003c2f"
+            },
+            {
+              "tone": 25,
+              "hex": "#00473a"
+            },
+            {
+              "tone": 30,
+              "hex": "#005346"
+            },
+            {
+              "tone": 35,
+              "hex": "#006051"
+            },
+            {
+              "tone": 40,
+              "hex": "#006d5d"
+            },
+            {
+              "tone": 45,
+              "hex": "#007969"
+            },
+            {
+              "tone": 50,
+              "hex": "#288576"
+            },
+            {
+              "tone": 55,
+              "hex": "#389283"
+            },
+            {
+              "tone": 60,
+              "hex": "#479f8f"
+            },
+            {
+              "tone": 65,
+              "hex": "#55ad9d"
+            },
+            {
+              "tone": 70,
+              "hex": "#63baaa"
+            },
+            {
+              "tone": 75,
+              "hex": "#71c8b7"
+            },
+            {
+              "tone": 80,
+              "hex": "#7fd6c5"
+            },
+            {
+              "tone": 85,
+              "hex": "#8de4d3"
+            },
+            {
+              "tone": 90,
+              "hex": "#9bf3e1"
+            },
+            {
+              "tone": 95,
+              "hex": "#a9ffef"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#0c6f82",
+          "hue": 224,
+          "chroma": 26,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001b2b"
+            },
+            {
+              "tone": 10,
+              "hex": "#002438"
+            },
+            {
+              "tone": 15,
+              "hex": "#002e41"
+            },
+            {
+              "tone": 20,
+              "hex": "#00394b"
+            },
+            {
+              "tone": 25,
+              "hex": "#004457"
+            },
+            {
+              "tone": 30,
+              "hex": "#005063"
+            },
+            {
+              "tone": 35,
+              "hex": "#005c71"
+            },
+            {
+              "tone": 40,
+              "hex": "#00697f"
+            },
+            {
+              "tone": 45,
+              "hex": "#00768b"
+            },
+            {
+              "tone": 50,
+              "hex": "#2c8195"
+            },
+            {
+              "tone": 55,
+              "hex": "#3c8ea2"
+            },
+            {
+              "tone": 60,
+              "hex": "#4b9baf"
+            },
+            {
+              "tone": 65,
+              "hex": "#59a9bd"
+            },
+            {
+              "tone": 70,
+              "hex": "#68b6cb"
+            },
+            {
+              "tone": 75,
+              "hex": "#76c4d9"
+            },
+            {
+              "tone": 80,
+              "hex": "#84d2e7"
+            },
+            {
+              "tone": 85,
+              "hex": "#92e0f5"
+            },
+            {
+              "tone": 90,
+              "hex": "#a6edff"
+            },
+            {
+              "tone": 95,
+              "hex": "#d3f7ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#1679fa",
+          "semantic": "Info",
+          "hue": 287,
+          "chroma": 75,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001052"
+            },
+            {
+              "tone": 10,
+              "hex": "#001a5d"
+            },
+            {
+              "tone": 15,
+              "hex": "#00246b"
+            },
+            {
+              "tone": 20,
+              "hex": "#002e7c"
+            },
+            {
+              "tone": 25,
+              "hex": "#00398d"
+            },
+            {
+              "tone": 30,
+              "hex": "#0044a1"
+            },
+            {
+              "tone": 35,
+              "hex": "#004fb5"
+            },
+            {
+              "tone": 40,
+              "hex": "#005bca"
+            },
+            {
+              "tone": 45,
+              "hex": "#0066e0"
+            },
+            {
+              "tone": 50,
+              "hex": "#0072f2"
+            },
+            {
+              "tone": 55,
+              "hex": "#297fff"
+            },
+            {
+              "tone": 60,
+              "hex": "#588cff"
+            },
+            {
+              "tone": 65,
+              "hex": "#7699ff"
+            },
+            {
+              "tone": 70,
+              "hex": "#8fa7ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#a4b5ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#b8c3ff"
+            },
+            {
+              "tone": 85,
+              "hex": "#cbd2ff"
+            },
+            {
+              "tone": 90,
+              "hex": "#dde1ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#eef0ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#980fb2",
+          "hue": 322,
+          "chroma": 87,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#3f0065"
+            },
+            {
+              "tone": 10,
+              "hex": "#4a006c"
+            },
+            {
+              "tone": 15,
+              "hex": "#570076"
+            },
+            {
+              "tone": 20,
+              "hex": "#650083"
+            },
+            {
+              "tone": 25,
+              "hex": "#750092"
+            },
+            {
+              "tone": 30,
+              "hex": "#8500a4"
+            },
+            {
+              "tone": 35,
+              "hex": "#9600b7"
+            },
+            {
+              "tone": 40,
+              "hex": "#a800cb"
+            },
+            {
+              "tone": 45,
+              "hex": "#b213d0"
+            },
+            {
+              "tone": 50,
+              "hex": "#ba3dd3"
+            },
+            {
+              "tone": 55,
+              "hex": "#c94ce1"
+            },
+            {
+              "tone": 60,
+              "hex": "#d75af0"
+            },
+            {
+              "tone": 65,
+              "hex": "#e669fe"
+            },
+            {
+              "tone": 70,
+              "hex": "#ee7fff"
+            },
+            {
+              "tone": 75,
+              "hex": "#f297ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#f6acff"
+            },
+            {
+              "tone": 85,
+              "hex": "#fac1ff"
+            },
+            {
+              "tone": 90,
+              "hex": "#fdd6ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeaff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#b10e69",
+          "hue": 354,
+          "chroma": 65,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#54001e"
+            },
+            {
+              "tone": 10,
+              "hex": "#5f0027"
+            },
+            {
+              "tone": 15,
+              "hex": "#6b0031"
+            },
+            {
+              "tone": 20,
+              "hex": "#79003c"
+            },
+            {
+              "tone": 25,
+              "hex": "#8a0048"
+            },
+            {
+              "tone": 30,
+              "hex": "#9c0054"
+            },
+            {
+              "tone": 35,
+              "hex": "#af0061"
+            },
+            {
+              "tone": 40,
+              "hex": "#c3006e"
+            },
+            {
+              "tone": 45,
+              "hex": "#cc0b7a"
+            },
+            {
+              "tone": 50,
+              "hex": "#d23a85"
+            },
+            {
+              "tone": 55,
+              "hex": "#e14a92"
+            },
+            {
+              "tone": 60,
+              "hex": "#f0599f"
+            },
+            {
+              "tone": 65,
+              "hex": "#ff67ac"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff81b7"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff99c3"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffafce"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc3da"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd8e6"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffebf3"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ],
+      "dark": [
+        {
+          "name": "Neutral",
+          "sourceHex": "#e5e5e5",
+          "note": "C=0",
+          "hue": 158,
+          "chroma": 0,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#111111"
+            },
+            {
+              "tone": 5,
+              "hex": "#1b1b1b"
+            },
+            {
+              "tone": 10,
+              "hex": "#262626"
+            },
+            {
+              "tone": 15,
+              "hex": "#303030"
+            },
+            {
+              "tone": 20,
+              "hex": "#3b3b3b"
+            },
+            {
+              "tone": 25,
+              "hex": "#474747"
+            },
+            {
+              "tone": 30,
+              "hex": "#525252"
+            },
+            {
+              "tone": 35,
+              "hex": "#5e5e5e"
+            },
+            {
+              "tone": 40,
+              "hex": "#6a6a6a"
+            },
+            {
+              "tone": 45,
+              "hex": "#777777"
+            },
+            {
+              "tone": 50,
+              "hex": "#848484"
+            },
+            {
+              "tone": 55,
+              "hex": "#919191"
+            },
+            {
+              "tone": 60,
+              "hex": "#9e9e9e"
+            },
+            {
+              "tone": 65,
+              "hex": "#ababab"
+            },
+            {
+              "tone": 70,
+              "hex": "#b9b9b9"
+            },
+            {
+              "tone": 75,
+              "hex": "#c6c6c6"
+            },
+            {
+              "tone": 80,
+              "hex": "#d4d4d4"
+            },
+            {
+              "tone": 85,
+              "hex": "#dedede"
+            },
+            {
+              "tone": 90,
+              "hex": "#e7e7e7"
+            },
+            {
+              "tone": 95,
+              "hex": "#f1f1f1"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#eb183a",
+          "semantic": "Error",
+          "hue": 28,
+          "chroma": 84,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#590000"
+            },
+            {
+              "tone": 5,
+              "hex": "#630000"
+            },
+            {
+              "tone": 10,
+              "hex": "#6f0000"
+            },
+            {
+              "tone": 15,
+              "hex": "#7e0000"
+            },
+            {
+              "tone": 20,
+              "hex": "#8f000c"
+            },
+            {
+              "tone": 25,
+              "hex": "#a10015"
+            },
+            {
+              "tone": 30,
+              "hex": "#b5001c"
+            },
+            {
+              "tone": 35,
+              "hex": "#ca0023"
+            },
+            {
+              "tone": 40,
+              "hex": "#d60231"
+            },
+            {
+              "tone": 45,
+              "hex": "#dc3842"
+            },
+            {
+              "tone": 50,
+              "hex": "#ec484e"
+            },
+            {
+              "tone": 55,
+              "hex": "#fc565a"
+            },
+            {
+              "tone": 60,
+              "hex": "#ff6f6c"
+            },
+            {
+              "tone": 65,
+              "hex": "#ff8782"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff9e97"
+            },
+            {
+              "tone": 75,
+              "hex": "#ffb2ac"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffc6c1"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffd3cf"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffe0dc"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffecea"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#d57113",
+          "hue": 61,
+          "chroma": 71,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#330000"
+            },
+            {
+              "tone": 5,
+              "hex": "#410700"
+            },
+            {
+              "tone": 10,
+              "hex": "#510e00"
+            },
+            {
+              "tone": 15,
+              "hex": "#621500"
+            },
+            {
+              "tone": 20,
+              "hex": "#731d00"
+            },
+            {
+              "tone": 25,
+              "hex": "#852600"
+            },
+            {
+              "tone": 30,
+              "hex": "#963100"
+            },
+            {
+              "tone": 35,
+              "hex": "#a04200"
+            },
+            {
+              "tone": 40,
+              "hex": "#ab5200"
+            },
+            {
+              "tone": 45,
+              "hex": "#b46117"
+            },
+            {
+              "tone": 50,
+              "hex": "#c46e24"
+            },
+            {
+              "tone": 55,
+              "hex": "#d37b31"
+            },
+            {
+              "tone": 60,
+              "hex": "#e2883e"
+            },
+            {
+              "tone": 65,
+              "hex": "#f2954b"
+            },
+            {
+              "tone": 70,
+              "hex": "#ffa258"
+            },
+            {
+              "tone": 75,
+              "hex": "#ffb67f"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffc9a2"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffd5b7"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffe1cc"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffede0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#f8c723",
+          "semantic": "Warning",
+          "hue": 87,
+          "chroma": 79,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#250d00"
+            },
+            {
+              "tone": 5,
+              "hex": "#2f1900"
+            },
+            {
+              "tone": 10,
+              "hex": "#392300"
+            },
+            {
+              "tone": 15,
+              "hex": "#442d00"
+            },
+            {
+              "tone": 20,
+              "hex": "#503800"
+            },
+            {
+              "tone": 25,
+              "hex": "#5d4300"
+            },
+            {
+              "tone": 30,
+              "hex": "#6b4f00"
+            },
+            {
+              "tone": 35,
+              "hex": "#795a00"
+            },
+            {
+              "tone": 40,
+              "hex": "#876600"
+            },
+            {
+              "tone": 45,
+              "hex": "#947300"
+            },
+            {
+              "tone": 50,
+              "hex": "#a37f00"
+            },
+            {
+              "tone": 55,
+              "hex": "#b18c00"
+            },
+            {
+              "tone": 60,
+              "hex": "#c0990e"
+            },
+            {
+              "tone": 65,
+              "hex": "#cfa623"
+            },
+            {
+              "tone": 70,
+              "hex": "#deb433"
+            },
+            {
+              "tone": 75,
+              "hex": "#edc141"
+            },
+            {
+              "tone": 80,
+              "hex": "#fdcf4f"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffd978"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffe4a7"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffefcc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#358a3a",
+          "semantic": "Success",
+          "hue": 141,
+          "chroma": 55,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#002000"
+            },
+            {
+              "tone": 5,
+              "hex": "#002900"
+            },
+            {
+              "tone": 10,
+              "hex": "#003300"
+            },
+            {
+              "tone": 15,
+              "hex": "#003f00"
+            },
+            {
+              "tone": 20,
+              "hex": "#004a00"
+            },
+            {
+              "tone": 25,
+              "hex": "#005600"
+            },
+            {
+              "tone": 30,
+              "hex": "#006300"
+            },
+            {
+              "tone": 35,
+              "hex": "#006e1a"
+            },
+            {
+              "tone": 40,
+              "hex": "#287a2f"
+            },
+            {
+              "tone": 45,
+              "hex": "#418542"
+            },
+            {
+              "tone": 50,
+              "hex": "#4f934e"
+            },
+            {
+              "tone": 55,
+              "hex": "#5ca05a"
+            },
+            {
+              "tone": 60,
+              "hex": "#69ad67"
+            },
+            {
+              "tone": 65,
+              "hex": "#76bb73"
+            },
+            {
+              "tone": 70,
+              "hex": "#84c980"
+            },
+            {
+              "tone": 75,
+              "hex": "#91d78d"
+            },
+            {
+              "tone": 80,
+              "hex": "#9fe59b"
+            },
+            {
+              "tone": 85,
+              "hex": "#a8efa4"
+            },
+            {
+              "tone": 90,
+              "hex": "#b2f9ad"
+            },
+            {
+              "tone": 95,
+              "hex": "#bfffba"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#0c7365",
+          "hue": 180,
+          "chroma": 30,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#001e10"
+            },
+            {
+              "tone": 5,
+              "hex": "#00271a"
+            },
+            {
+              "tone": 10,
+              "hex": "#003125"
+            },
+            {
+              "tone": 15,
+              "hex": "#003c2f"
+            },
+            {
+              "tone": 20,
+              "hex": "#00473a"
+            },
+            {
+              "tone": 25,
+              "hex": "#005346"
+            },
+            {
+              "tone": 30,
+              "hex": "#006051"
+            },
+            {
+              "tone": 35,
+              "hex": "#006c5d"
+            },
+            {
+              "tone": 40,
+              "hex": "#1e776a"
+            },
+            {
+              "tone": 45,
+              "hex": "#3b8376"
+            },
+            {
+              "tone": 50,
+              "hex": "#489083"
+            },
+            {
+              "tone": 55,
+              "hex": "#569d90"
+            },
+            {
+              "tone": 60,
+              "hex": "#63ab9d"
+            },
+            {
+              "tone": 65,
+              "hex": "#71b8aa"
+            },
+            {
+              "tone": 70,
+              "hex": "#7ec6b8"
+            },
+            {
+              "tone": 75,
+              "hex": "#8cd4c5"
+            },
+            {
+              "tone": 80,
+              "hex": "#99e2d3"
+            },
+            {
+              "tone": 85,
+              "hex": "#a3ecdd"
+            },
+            {
+              "tone": 90,
+              "hex": "#acf5e6"
+            },
+            {
+              "tone": 95,
+              "hex": "#b5fff0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#0c6f82",
+          "hue": 224,
+          "chroma": 26,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#001b2b"
+            },
+            {
+              "tone": 5,
+              "hex": "#002438"
+            },
+            {
+              "tone": 10,
+              "hex": "#002e41"
+            },
+            {
+              "tone": 15,
+              "hex": "#00394b"
+            },
+            {
+              "tone": 20,
+              "hex": "#004457"
+            },
+            {
+              "tone": 25,
+              "hex": "#005063"
+            },
+            {
+              "tone": 30,
+              "hex": "#005c71"
+            },
+            {
+              "tone": 35,
+              "hex": "#00687d"
+            },
+            {
+              "tone": 40,
+              "hex": "#217486"
+            },
+            {
+              "tone": 45,
+              "hex": "#3e8090"
+            },
+            {
+              "tone": 50,
+              "hex": "#4c8d9d"
+            },
+            {
+              "tone": 55,
+              "hex": "#5a9aab"
+            },
+            {
+              "tone": 60,
+              "hex": "#67a7b8"
+            },
+            {
+              "tone": 65,
+              "hex": "#75b5c6"
+            },
+            {
+              "tone": 70,
+              "hex": "#83c2d4"
+            },
+            {
+              "tone": 75,
+              "hex": "#90d0e2"
+            },
+            {
+              "tone": 80,
+              "hex": "#9edef0"
+            },
+            {
+              "tone": 85,
+              "hex": "#a8e8fa"
+            },
+            {
+              "tone": 90,
+              "hex": "#b6f1ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#d3f7ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#1679fa",
+          "semantic": "Info",
+          "hue": 287,
+          "chroma": 75,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#001052"
+            },
+            {
+              "tone": 5,
+              "hex": "#001a5d"
+            },
+            {
+              "tone": 10,
+              "hex": "#00246b"
+            },
+            {
+              "tone": 15,
+              "hex": "#002e7c"
+            },
+            {
+              "tone": 20,
+              "hex": "#00398d"
+            },
+            {
+              "tone": 25,
+              "hex": "#0044a1"
+            },
+            {
+              "tone": 30,
+              "hex": "#004fb5"
+            },
+            {
+              "tone": 35,
+              "hex": "#005bca"
+            },
+            {
+              "tone": 40,
+              "hex": "#0066de"
+            },
+            {
+              "tone": 45,
+              "hex": "#3a73df"
+            },
+            {
+              "tone": 50,
+              "hex": "#4d7fee"
+            },
+            {
+              "tone": 55,
+              "hex": "#5e8cfc"
+            },
+            {
+              "tone": 60,
+              "hex": "#7699ff"
+            },
+            {
+              "tone": 65,
+              "hex": "#8fa7ff"
+            },
+            {
+              "tone": 70,
+              "hex": "#a4b5ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#b8c3ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#cbd2ff"
+            },
+            {
+              "tone": 85,
+              "hex": "#d7dcff"
+            },
+            {
+              "tone": 90,
+              "hex": "#e2e6ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#eef0ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#980fb2",
+          "hue": 322,
+          "chroma": 87,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#3f0065"
+            },
+            {
+              "tone": 5,
+              "hex": "#4a006c"
+            },
+            {
+              "tone": 10,
+              "hex": "#570076"
+            },
+            {
+              "tone": 15,
+              "hex": "#650083"
+            },
+            {
+              "tone": 20,
+              "hex": "#750092"
+            },
+            {
+              "tone": 25,
+              "hex": "#8500a4"
+            },
+            {
+              "tone": 30,
+              "hex": "#9600b7"
+            },
+            {
+              "tone": 35,
+              "hex": "#a004bd"
+            },
+            {
+              "tone": 40,
+              "hex": "#a932c1"
+            },
+            {
+              "tone": 45,
+              "hex": "#b14bc5"
+            },
+            {
+              "tone": 50,
+              "hex": "#c059d3"
+            },
+            {
+              "tone": 55,
+              "hex": "#ce66e1"
+            },
+            {
+              "tone": 60,
+              "hex": "#dd74f0"
+            },
+            {
+              "tone": 65,
+              "hex": "#eb82fe"
+            },
+            {
+              "tone": 70,
+              "hex": "#f297ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#f6acff"
+            },
+            {
+              "tone": 80,
+              "hex": "#fac1ff"
+            },
+            {
+              "tone": 85,
+              "hex": "#fccfff"
+            },
+            {
+              "tone": 90,
+              "hex": "#feddff"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeaff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#b10e69",
+          "hue": 354,
+          "chroma": 65,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#54001e"
+            },
+            {
+              "tone": 5,
+              "hex": "#5f0027"
+            },
+            {
+              "tone": 10,
+              "hex": "#6b0031"
+            },
+            {
+              "tone": 15,
+              "hex": "#79003c"
+            },
+            {
+              "tone": 20,
+              "hex": "#8a0048"
+            },
+            {
+              "tone": 25,
+              "hex": "#9c0054"
+            },
+            {
+              "tone": 30,
+              "hex": "#af0061"
+            },
+            {
+              "tone": 35,
+              "hex": "#b9006c"
+            },
+            {
+              "tone": 40,
+              "hex": "#bf3077"
+            },
+            {
+              "tone": 45,
+              "hex": "#c54a82"
+            },
+            {
+              "tone": 50,
+              "hex": "#d4578f"
+            },
+            {
+              "tone": 55,
+              "hex": "#e3659d"
+            },
+            {
+              "tone": 60,
+              "hex": "#f273aa"
+            },
+            {
+              "tone": 65,
+              "hex": "#ff81b7"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff99c3"
+            },
+            {
+              "tone": 75,
+              "hex": "#ffafce"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffc3da"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffd1e2"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdeea"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffebf3"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "stone",
+    "title": "Stone Theme Palette",
+    "subtitle": "A warm, earthy neutral theme inspired by natural stone and sandstone. Light mode uses pastel T90 surfaces with T30 text; dark mode uses T35 surfaces with T90 text, same hex as the light-mode pastel, clean palette symmetry. Montserrat for headings and display, Figtree for body, JetBrains Mono for code.",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "display": "Montserrat",
+    "shadowDescription": "Three shadow levels: warm, low-alpha drop shadow stack using Stone 900. Plain drops in both modes (no inset bezel); dark surfaces lift via a slightly lighter card token rather than a shadow rim.",
+    "swatches": [
+      {
+        "hex": "#28282A",
+        "name": "Stone 900"
+      },
+      {
+        "hex": "#84848B",
+        "name": "Stone 500"
+      },
+      {
+        "hex": "#D8D8DB",
+        "name": "Stone 300"
+      },
+      {
+        "hex": "#f3f3f5",
+        "name": "Stone 100"
+      },
+      {
+        "hex": "#FFFFFF",
+        "name": "White"
+      }
+    ],
+    "ramps": {
+      "light": [
+        {
+          "name": "Stone Neutral",
+          "sourceHex": "#e2e2e2",
+          "hue": 158,
+          "chroma": 0,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#101019"
+            },
+            {
+              "tone": 10,
+              "hex": "#1b1b21"
+            },
+            {
+              "tone": 15,
+              "hex": "#25252a"
+            },
+            {
+              "tone": 20,
+              "hex": "#2f2f36"
+            },
+            {
+              "tone": 25,
+              "hex": "#3a3a42"
+            },
+            {
+              "tone": 30,
+              "hex": "#46464e"
+            },
+            {
+              "tone": 35,
+              "hex": "#525259"
+            },
+            {
+              "tone": 40,
+              "hex": "#5f5f64"
+            },
+            {
+              "tone": 45,
+              "hex": "#6b6b6f"
+            },
+            {
+              "tone": 50,
+              "hex": "#77777c"
+            },
+            {
+              "tone": 55,
+              "hex": "#848489"
+            },
+            {
+              "tone": 60,
+              "hex": "#919197"
+            },
+            {
+              "tone": 65,
+              "hex": "#9e9da5"
+            },
+            {
+              "tone": 70,
+              "hex": "#ababb3"
+            },
+            {
+              "tone": 75,
+              "hex": "#b8b8c2"
+            },
+            {
+              "tone": 80,
+              "hex": "#c6c5d0"
+            },
+            {
+              "tone": 85,
+              "hex": "#d4d3dd"
+            },
+            {
+              "tone": 90,
+              "hex": "#e2e2e8"
+            },
+            {
+              "tone": 95,
+              "hex": "#f0f0f7"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#d7e4f5",
+          "hue": 264,
+          "chroma": 10,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#08111e"
+            },
+            {
+              "tone": 10,
+              "hex": "#0f1c2d"
+            },
+            {
+              "tone": 15,
+              "hex": "#17263a"
+            },
+            {
+              "tone": 20,
+              "hex": "#203148"
+            },
+            {
+              "tone": 25,
+              "hex": "#293c56"
+            },
+            {
+              "tone": 30,
+              "hex": "#344861"
+            },
+            {
+              "tone": 35,
+              "hex": "#42546b"
+            },
+            {
+              "tone": 40,
+              "hex": "#516074"
+            },
+            {
+              "tone": 45,
+              "hex": "#5f6b7c"
+            },
+            {
+              "tone": 50,
+              "hex": "#6c7888"
+            },
+            {
+              "tone": 55,
+              "hex": "#788597"
+            },
+            {
+              "tone": 60,
+              "hex": "#8292a8"
+            },
+            {
+              "tone": 65,
+              "hex": "#8ba0ba"
+            },
+            {
+              "tone": 70,
+              "hex": "#96adcb"
+            },
+            {
+              "tone": 75,
+              "hex": "#a4bbda"
+            },
+            {
+              "tone": 80,
+              "hex": "#b3c9e6"
+            },
+            {
+              "tone": 85,
+              "hex": "#c2d6f1"
+            },
+            {
+              "tone": 90,
+              "hex": "#d3e4fc"
+            },
+            {
+              "tone": 95,
+              "hex": "#e8f2ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#cce8e5",
+          "hue": 190,
+          "chroma": 10,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#031418"
+            },
+            {
+              "tone": 10,
+              "hex": "#061f25"
+            },
+            {
+              "tone": 15,
+              "hex": "#0c2a31"
+            },
+            {
+              "tone": 20,
+              "hex": "#14363e"
+            },
+            {
+              "tone": 25,
+              "hex": "#1d414a"
+            },
+            {
+              "tone": 30,
+              "hex": "#264d57"
+            },
+            {
+              "tone": 35,
+              "hex": "#305862"
+            },
+            {
+              "tone": 40,
+              "hex": "#3a646e"
+            },
+            {
+              "tone": 45,
+              "hex": "#446e79"
+            },
+            {
+              "tone": 50,
+              "hex": "#507b86"
+            },
+            {
+              "tone": 55,
+              "hex": "#5d8893"
+            },
+            {
+              "tone": 60,
+              "hex": "#6c96a1"
+            },
+            {
+              "tone": 65,
+              "hex": "#7ba5b0"
+            },
+            {
+              "tone": 70,
+              "hex": "#8ab3be"
+            },
+            {
+              "tone": 75,
+              "hex": "#99c1cb"
+            },
+            {
+              "tone": 80,
+              "hex": "#a9ced8"
+            },
+            {
+              "tone": 85,
+              "hex": "#badbe4"
+            },
+            {
+              "tone": 90,
+              "hex": "#cbe9f0"
+            },
+            {
+              "tone": 95,
+              "hex": "#def6fc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#d0e9ce",
+          "semantic": "Success",
+          "hue": 142,
+          "chroma": 17,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0a1408"
+            },
+            {
+              "tone": 10,
+              "hex": "#122010"
+            },
+            {
+              "tone": 15,
+              "hex": "#1a2b17"
+            },
+            {
+              "tone": 20,
+              "hex": "#233620"
+            },
+            {
+              "tone": 25,
+              "hex": "#2d4229"
+            },
+            {
+              "tone": 30,
+              "hex": "#354f31"
+            },
+            {
+              "tone": 35,
+              "hex": "#3c5e37"
+            },
+            {
+              "tone": 40,
+              "hex": "#416d3b"
+            },
+            {
+              "tone": 45,
+              "hex": "#487d40"
+            },
+            {
+              "tone": 50,
+              "hex": "#528b49"
+            },
+            {
+              "tone": 55,
+              "hex": "#609757"
+            },
+            {
+              "tone": 60,
+              "hex": "#6ea366"
+            },
+            {
+              "tone": 65,
+              "hex": "#7eaf76"
+            },
+            {
+              "tone": 70,
+              "hex": "#8ebb87"
+            },
+            {
+              "tone": 75,
+              "hex": "#9fc798"
+            },
+            {
+              "tone": 80,
+              "hex": "#b0d3aa"
+            },
+            {
+              "tone": 85,
+              "hex": "#bfdfbb"
+            },
+            {
+              "tone": 90,
+              "hex": "#d2eccf"
+            },
+            {
+              "tone": 95,
+              "hex": "#e7f6e5"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#d4e7dc",
+          "hue": 159,
+          "chroma": 9,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#051410"
+            },
+            {
+              "tone": 10,
+              "hex": "#0a201a"
+            },
+            {
+              "tone": 15,
+              "hex": "#112b24"
+            },
+            {
+              "tone": 20,
+              "hex": "#19372e"
+            },
+            {
+              "tone": 25,
+              "hex": "#224339"
+            },
+            {
+              "tone": 30,
+              "hex": "#2c4f44"
+            },
+            {
+              "tone": 35,
+              "hex": "#365b50"
+            },
+            {
+              "tone": 40,
+              "hex": "#40675c"
+            },
+            {
+              "tone": 45,
+              "hex": "#4c7468"
+            },
+            {
+              "tone": 50,
+              "hex": "#588174"
+            },
+            {
+              "tone": 55,
+              "hex": "#658e81"
+            },
+            {
+              "tone": 60,
+              "hex": "#729b8e"
+            },
+            {
+              "tone": 65,
+              "hex": "#81a89b"
+            },
+            {
+              "tone": 70,
+              "hex": "#91b4a8"
+            },
+            {
+              "tone": 75,
+              "hex": "#a1c1b6"
+            },
+            {
+              "tone": 80,
+              "hex": "#b2cec4"
+            },
+            {
+              "tone": 85,
+              "hex": "#c3dbd2"
+            },
+            {
+              "tone": 90,
+              "hex": "#d4e8e1"
+            },
+            {
+              "tone": 95,
+              "hex": "#e6f5ef"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#f4e1b7",
+          "semantic": "Warning",
+          "hue": 90,
+          "chroma": 23,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#151101"
+            },
+            {
+              "tone": 10,
+              "hex": "#211b02"
+            },
+            {
+              "tone": 15,
+              "hex": "#2d2605"
+            },
+            {
+              "tone": 20,
+              "hex": "#38300b"
+            },
+            {
+              "tone": 25,
+              "hex": "#443b13"
+            },
+            {
+              "tone": 30,
+              "hex": "#524818"
+            },
+            {
+              "tone": 35,
+              "hex": "#61551a"
+            },
+            {
+              "tone": 40,
+              "hex": "#736419"
+            },
+            {
+              "tone": 45,
+              "hex": "#83721a"
+            },
+            {
+              "tone": 50,
+              "hex": "#927f25"
+            },
+            {
+              "tone": 55,
+              "hex": "#a08c36"
+            },
+            {
+              "tone": 60,
+              "hex": "#ac9848"
+            },
+            {
+              "tone": 65,
+              "hex": "#b8a35a"
+            },
+            {
+              "tone": 70,
+              "hex": "#c3af6c"
+            },
+            {
+              "tone": 75,
+              "hex": "#cfbb7f"
+            },
+            {
+              "tone": 80,
+              "hex": "#dbc790"
+            },
+            {
+              "tone": 85,
+              "hex": "#e7d3a4"
+            },
+            {
+              "tone": 90,
+              "hex": "#f4e1b7"
+            },
+            {
+              "tone": 95,
+              "hex": "#fdf0d3"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#ffdcbb",
+          "hue": 71,
+          "chroma": 22,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1b0d04"
+            },
+            {
+              "tone": 10,
+              "hex": "#291607"
+            },
+            {
+              "tone": 15,
+              "hex": "#36200d"
+            },
+            {
+              "tone": 20,
+              "hex": "#442a14"
+            },
+            {
+              "tone": 25,
+              "hex": "#51341d"
+            },
+            {
+              "tone": 30,
+              "hex": "#5e3f27"
+            },
+            {
+              "tone": 35,
+              "hex": "#6a4a31"
+            },
+            {
+              "tone": 40,
+              "hex": "#77573c"
+            },
+            {
+              "tone": 45,
+              "hex": "#836448"
+            },
+            {
+              "tone": 50,
+              "hex": "#8f7154"
+            },
+            {
+              "tone": 55,
+              "hex": "#9c7d5f"
+            },
+            {
+              "tone": 60,
+              "hex": "#aa8a6b"
+            },
+            {
+              "tone": 65,
+              "hex": "#b99776"
+            },
+            {
+              "tone": 70,
+              "hex": "#c8a382"
+            },
+            {
+              "tone": 75,
+              "hex": "#d7b18d"
+            },
+            {
+              "tone": 80,
+              "hex": "#e5be9b"
+            },
+            {
+              "tone": 85,
+              "hex": "#f2cdaa"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdcbb"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeddd"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#f9dcd7",
+          "semantic": "Error",
+          "hue": 34,
+          "chroma": 11,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1c0c09"
+            },
+            {
+              "tone": 10,
+              "hex": "#2b1411"
+            },
+            {
+              "tone": 15,
+              "hex": "#381d19"
+            },
+            {
+              "tone": 20,
+              "hex": "#462722"
+            },
+            {
+              "tone": 25,
+              "hex": "#53312c"
+            },
+            {
+              "tone": 30,
+              "hex": "#603c37"
+            },
+            {
+              "tone": 35,
+              "hex": "#6a4943"
+            },
+            {
+              "tone": 40,
+              "hex": "#745752"
+            },
+            {
+              "tone": 45,
+              "hex": "#7e6460"
+            },
+            {
+              "tone": 50,
+              "hex": "#8a716d"
+            },
+            {
+              "tone": 55,
+              "hex": "#987d79"
+            },
+            {
+              "tone": 60,
+              "hex": "#a98984"
+            },
+            {
+              "tone": 65,
+              "hex": "#ba948e"
+            },
+            {
+              "tone": 70,
+              "hex": "#caa099"
+            },
+            {
+              "tone": 75,
+              "hex": "#d8ada6"
+            },
+            {
+              "tone": 80,
+              "hex": "#e4bcb5"
+            },
+            {
+              "tone": 85,
+              "hex": "#f0cac4"
+            },
+            {
+              "tone": 90,
+              "hex": "#fbdad4"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffece9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#f0dde8",
+          "hue": 340,
+          "chroma": 9,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1a0c15"
+            },
+            {
+              "tone": 10,
+              "hex": "#271420"
+            },
+            {
+              "tone": 15,
+              "hex": "#341d2c"
+            },
+            {
+              "tone": 20,
+              "hex": "#412737"
+            },
+            {
+              "tone": 25,
+              "hex": "#4e3143"
+            },
+            {
+              "tone": 30,
+              "hex": "#5a3c4f"
+            },
+            {
+              "tone": 35,
+              "hex": "#644959"
+            },
+            {
+              "tone": 40,
+              "hex": "#6e5765"
+            },
+            {
+              "tone": 45,
+              "hex": "#786470"
+            },
+            {
+              "tone": 50,
+              "hex": "#83727c"
+            },
+            {
+              "tone": 55,
+              "hex": "#927d89"
+            },
+            {
+              "tone": 60,
+              "hex": "#a28898"
+            },
+            {
+              "tone": 65,
+              "hex": "#b394a6"
+            },
+            {
+              "tone": 70,
+              "hex": "#c39fb4"
+            },
+            {
+              "tone": 75,
+              "hex": "#d1adc2"
+            },
+            {
+              "tone": 80,
+              "hex": "#ddbbcf"
+            },
+            {
+              "tone": 85,
+              "hex": "#e9cadc"
+            },
+            {
+              "tone": 90,
+              "hex": "#f5d9ea"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeaf6"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#e8dff3",
+          "hue": 308,
+          "chroma": 11,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#130e1b"
+            },
+            {
+              "tone": 10,
+              "hex": "#1f1828"
+            },
+            {
+              "tone": 15,
+              "hex": "#2a2135"
+            },
+            {
+              "tone": 20,
+              "hex": "#352b42"
+            },
+            {
+              "tone": 25,
+              "hex": "#40364f"
+            },
+            {
+              "tone": 30,
+              "hex": "#4c405b"
+            },
+            {
+              "tone": 35,
+              "hex": "#574d66"
+            },
+            {
+              "tone": 40,
+              "hex": "#635a70"
+            },
+            {
+              "tone": 45,
+              "hex": "#6f677a"
+            },
+            {
+              "tone": 50,
+              "hex": "#7b7486"
+            },
+            {
+              "tone": 55,
+              "hex": "#888094"
+            },
+            {
+              "tone": 60,
+              "hex": "#968ca4"
+            },
+            {
+              "tone": 65,
+              "hex": "#a398b4"
+            },
+            {
+              "tone": 70,
+              "hex": "#b1a4c4"
+            },
+            {
+              "tone": 75,
+              "hex": "#beb2d2"
+            },
+            {
+              "tone": 80,
+              "hex": "#ccc0de"
+            },
+            {
+              "tone": 85,
+              "hex": "#d9cfea"
+            },
+            {
+              "tone": 90,
+              "hex": "#e7def5"
+            },
+            {
+              "tone": 95,
+              "hex": "#f4edff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ],
+      "dark": [
+        {
+          "name": "Stone Neutral",
+          "sourceHex": "#e2e2e2",
+          "hue": 158,
+          "chroma": 0,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#101018"
+            },
+            {
+              "tone": 10,
+              "hex": "#1b1b21"
+            },
+            {
+              "tone": 15,
+              "hex": "#25252a"
+            },
+            {
+              "tone": 20,
+              "hex": "#302f36"
+            },
+            {
+              "tone": 25,
+              "hex": "#3a3a42"
+            },
+            {
+              "tone": 30,
+              "hex": "#46464e"
+            },
+            {
+              "tone": 35,
+              "hex": "#525159"
+            },
+            {
+              "tone": 40,
+              "hex": "#5e5e64"
+            },
+            {
+              "tone": 45,
+              "hex": "#6a6a70"
+            },
+            {
+              "tone": 50,
+              "hex": "#77777c"
+            },
+            {
+              "tone": 55,
+              "hex": "#838489"
+            },
+            {
+              "tone": 60,
+              "hex": "#909097"
+            },
+            {
+              "tone": 65,
+              "hex": "#9d9ea5"
+            },
+            {
+              "tone": 70,
+              "hex": "#ababb3"
+            },
+            {
+              "tone": 75,
+              "hex": "#b8b8c2"
+            },
+            {
+              "tone": 80,
+              "hex": "#c6c6cf"
+            },
+            {
+              "tone": 85,
+              "hex": "#d4d4dd"
+            },
+            {
+              "tone": 90,
+              "hex": "#e2e2e8"
+            },
+            {
+              "tone": 95,
+              "hex": "#f0f0f9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#d7e4f5",
+          "hue": 264,
+          "chroma": 10,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#09111c"
+            },
+            {
+              "tone": 10,
+              "hex": "#111c2a"
+            },
+            {
+              "tone": 15,
+              "hex": "#1a2637"
+            },
+            {
+              "tone": 20,
+              "hex": "#233145"
+            },
+            {
+              "tone": 25,
+              "hex": "#2c3c52"
+            },
+            {
+              "tone": 30,
+              "hex": "#37485e"
+            },
+            {
+              "tone": 35,
+              "hex": "#445469"
+            },
+            {
+              "tone": 40,
+              "hex": "#515f72"
+            },
+            {
+              "tone": 45,
+              "hex": "#5f6b7c"
+            },
+            {
+              "tone": 50,
+              "hex": "#6c7888"
+            },
+            {
+              "tone": 55,
+              "hex": "#778596"
+            },
+            {
+              "tone": 60,
+              "hex": "#8292a6"
+            },
+            {
+              "tone": 65,
+              "hex": "#8ea0b7"
+            },
+            {
+              "tone": 70,
+              "hex": "#9aadc7"
+            },
+            {
+              "tone": 75,
+              "hex": "#a7bbd5"
+            },
+            {
+              "tone": 80,
+              "hex": "#b6c8e1"
+            },
+            {
+              "tone": 85,
+              "hex": "#c5d6ed"
+            },
+            {
+              "tone": 90,
+              "hex": "#d5e4f8"
+            },
+            {
+              "tone": 95,
+              "hex": "#e8f2ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#cce8e5",
+          "hue": 190,
+          "chroma": 10,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#051317"
+            },
+            {
+              "tone": 10,
+              "hex": "#0b1f24"
+            },
+            {
+              "tone": 15,
+              "hex": "#122a30"
+            },
+            {
+              "tone": 20,
+              "hex": "#1a353c"
+            },
+            {
+              "tone": 25,
+              "hex": "#234048"
+            },
+            {
+              "tone": 30,
+              "hex": "#2c4c54"
+            },
+            {
+              "tone": 35,
+              "hex": "#345761"
+            },
+            {
+              "tone": 40,
+              "hex": "#3c636d"
+            },
+            {
+              "tone": 45,
+              "hex": "#456e79"
+            },
+            {
+              "tone": 50,
+              "hex": "#507b86"
+            },
+            {
+              "tone": 55,
+              "hex": "#5d8893"
+            },
+            {
+              "tone": 60,
+              "hex": "#6e96a0"
+            },
+            {
+              "tone": 65,
+              "hex": "#7ea4ae"
+            },
+            {
+              "tone": 70,
+              "hex": "#8fb2bb"
+            },
+            {
+              "tone": 75,
+              "hex": "#9ebfc8"
+            },
+            {
+              "tone": 80,
+              "hex": "#aecdd5"
+            },
+            {
+              "tone": 85,
+              "hex": "#bedae2"
+            },
+            {
+              "tone": 90,
+              "hex": "#cfe8ee"
+            },
+            {
+              "tone": 95,
+              "hex": "#e1f5fa"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#d0e9ce",
+          "semantic": "Success",
+          "hue": 142,
+          "chroma": 17,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0b1409"
+            },
+            {
+              "tone": 10,
+              "hex": "#141f12"
+            },
+            {
+              "tone": 15,
+              "hex": "#1c2a1a"
+            },
+            {
+              "tone": 20,
+              "hex": "#253523"
+            },
+            {
+              "tone": 25,
+              "hex": "#2f412c"
+            },
+            {
+              "tone": 30,
+              "hex": "#384e35"
+            },
+            {
+              "tone": 35,
+              "hex": "#3e5d38"
+            },
+            {
+              "tone": 40,
+              "hex": "#426d3b"
+            },
+            {
+              "tone": 45,
+              "hex": "#487d40"
+            },
+            {
+              "tone": 50,
+              "hex": "#528b49"
+            },
+            {
+              "tone": 55,
+              "hex": "#609857"
+            },
+            {
+              "tone": 60,
+              "hex": "#6fa467"
+            },
+            {
+              "tone": 65,
+              "hex": "#80af78"
+            },
+            {
+              "tone": 70,
+              "hex": "#90ba8a"
+            },
+            {
+              "tone": 75,
+              "hex": "#a3c59d"
+            },
+            {
+              "tone": 80,
+              "hex": "#b3d0af"
+            },
+            {
+              "tone": 85,
+              "hex": "#c3ddbf"
+            },
+            {
+              "tone": 90,
+              "hex": "#d5e9d2"
+            },
+            {
+              "tone": 95,
+              "hex": "#e9f4e7"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#d4e7dc",
+          "hue": 159,
+          "chroma": 9,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#071410"
+            },
+            {
+              "tone": 10,
+              "hex": "#0e201a"
+            },
+            {
+              "tone": 15,
+              "hex": "#152b24"
+            },
+            {
+              "tone": 20,
+              "hex": "#1e362f"
+            },
+            {
+              "tone": 25,
+              "hex": "#274239"
+            },
+            {
+              "tone": 30,
+              "hex": "#304e45"
+            },
+            {
+              "tone": 35,
+              "hex": "#3a5b50"
+            },
+            {
+              "tone": 40,
+              "hex": "#43675b"
+            },
+            {
+              "tone": 45,
+              "hex": "#4d7567"
+            },
+            {
+              "tone": 50,
+              "hex": "#588174"
+            },
+            {
+              "tone": 55,
+              "hex": "#668e80"
+            },
+            {
+              "tone": 60,
+              "hex": "#749a8d"
+            },
+            {
+              "tone": 65,
+              "hex": "#84a79b"
+            },
+            {
+              "tone": 70,
+              "hex": "#94b3a9"
+            },
+            {
+              "tone": 75,
+              "hex": "#a5c0b7"
+            },
+            {
+              "tone": 80,
+              "hex": "#b5cdc5"
+            },
+            {
+              "tone": 85,
+              "hex": "#c6dad3"
+            },
+            {
+              "tone": 90,
+              "hex": "#d6e7e1"
+            },
+            {
+              "tone": 95,
+              "hex": "#e7f4f0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#f4e1b7",
+          "semantic": "Warning",
+          "hue": 90,
+          "chroma": 23,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#141103"
+            },
+            {
+              "tone": 10,
+              "hex": "#201b06"
+            },
+            {
+              "tone": 15,
+              "hex": "#2c260c"
+            },
+            {
+              "tone": 20,
+              "hex": "#373013"
+            },
+            {
+              "tone": 25,
+              "hex": "#433b1b"
+            },
+            {
+              "tone": 30,
+              "hex": "#514821"
+            },
+            {
+              "tone": 35,
+              "hex": "#615620"
+            },
+            {
+              "tone": 40,
+              "hex": "#72641d"
+            },
+            {
+              "tone": 45,
+              "hex": "#84721b"
+            },
+            {
+              "tone": 50,
+              "hex": "#927f25"
+            },
+            {
+              "tone": 55,
+              "hex": "#a08c37"
+            },
+            {
+              "tone": 60,
+              "hex": "#ab9849"
+            },
+            {
+              "tone": 65,
+              "hex": "#b7a45b"
+            },
+            {
+              "tone": 70,
+              "hex": "#c2af6e"
+            },
+            {
+              "tone": 75,
+              "hex": "#cdba81"
+            },
+            {
+              "tone": 80,
+              "hex": "#d9c794"
+            },
+            {
+              "tone": 85,
+              "hex": "#e5d3a6"
+            },
+            {
+              "tone": 90,
+              "hex": "#f1e1b9"
+            },
+            {
+              "tone": 95,
+              "hex": "#fbf0d5"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#ffdcbb",
+          "hue": 71,
+          "chroma": 22,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1a0e05"
+            },
+            {
+              "tone": 10,
+              "hex": "#28170b"
+            },
+            {
+              "tone": 15,
+              "hex": "#342112"
+            },
+            {
+              "tone": 20,
+              "hex": "#412b19"
+            },
+            {
+              "tone": 25,
+              "hex": "#4e3522"
+            },
+            {
+              "tone": 30,
+              "hex": "#5b402b"
+            },
+            {
+              "tone": 35,
+              "hex": "#684c34"
+            },
+            {
+              "tone": 40,
+              "hex": "#75583f"
+            },
+            {
+              "tone": 45,
+              "hex": "#836448"
+            },
+            {
+              "tone": 50,
+              "hex": "#8f7154"
+            },
+            {
+              "tone": 55,
+              "hex": "#9c7e5f"
+            },
+            {
+              "tone": 60,
+              "hex": "#ab8b6b"
+            },
+            {
+              "tone": 65,
+              "hex": "#ba9777"
+            },
+            {
+              "tone": 70,
+              "hex": "#c9a382"
+            },
+            {
+              "tone": 75,
+              "hex": "#d6b18e"
+            },
+            {
+              "tone": 80,
+              "hex": "#e5be9c"
+            },
+            {
+              "tone": 85,
+              "hex": "#f2cdab"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdcbb"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeedd"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#f9dcd7",
+          "semantic": "Error",
+          "hue": 34,
+          "chroma": 11,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1b0c0a"
+            },
+            {
+              "tone": 10,
+              "hex": "#291613"
+            },
+            {
+              "tone": 15,
+              "hex": "#361f1b"
+            },
+            {
+              "tone": 20,
+              "hex": "#432825"
+            },
+            {
+              "tone": 25,
+              "hex": "#50332e"
+            },
+            {
+              "tone": 30,
+              "hex": "#5c3e3a"
+            },
+            {
+              "tone": 35,
+              "hex": "#684a45"
+            },
+            {
+              "tone": 40,
+              "hex": "#735752"
+            },
+            {
+              "tone": 45,
+              "hex": "#7d6460"
+            },
+            {
+              "tone": 50,
+              "hex": "#8a716d"
+            },
+            {
+              "tone": 55,
+              "hex": "#987e79"
+            },
+            {
+              "tone": 60,
+              "hex": "#a78985"
+            },
+            {
+              "tone": 65,
+              "hex": "#b79590"
+            },
+            {
+              "tone": 70,
+              "hex": "#c6a29c"
+            },
+            {
+              "tone": 75,
+              "hex": "#d4afa9"
+            },
+            {
+              "tone": 80,
+              "hex": "#e0bdb8"
+            },
+            {
+              "tone": 85,
+              "hex": "#ecccc7"
+            },
+            {
+              "tone": 90,
+              "hex": "#f7dbd7"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffece9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#f0dde8",
+          "hue": 340,
+          "chroma": 9,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#180c14"
+            },
+            {
+              "tone": 10,
+              "hex": "#261620"
+            },
+            {
+              "tone": 15,
+              "hex": "#321f2b"
+            },
+            {
+              "tone": 20,
+              "hex": "#3e2836"
+            },
+            {
+              "tone": 25,
+              "hex": "#4b3242"
+            },
+            {
+              "tone": 30,
+              "hex": "#573e4e"
+            },
+            {
+              "tone": 35,
+              "hex": "#624a59"
+            },
+            {
+              "tone": 40,
+              "hex": "#6d5864"
+            },
+            {
+              "tone": 45,
+              "hex": "#776570"
+            },
+            {
+              "tone": 50,
+              "hex": "#83727c"
+            },
+            {
+              "tone": 55,
+              "hex": "#917d89"
+            },
+            {
+              "tone": 60,
+              "hex": "#a08997"
+            },
+            {
+              "tone": 65,
+              "hex": "#b095a5"
+            },
+            {
+              "tone": 70,
+              "hex": "#bfa1b3"
+            },
+            {
+              "tone": 75,
+              "hex": "#cdaec1"
+            },
+            {
+              "tone": 80,
+              "hex": "#dabdce"
+            },
+            {
+              "tone": 85,
+              "hex": "#e6ccdb"
+            },
+            {
+              "tone": 90,
+              "hex": "#f2dbe8"
+            },
+            {
+              "tone": 95,
+              "hex": "#fdebf6"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#e8dff3",
+          "hue": 308,
+          "chroma": 11,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#130e19"
+            },
+            {
+              "tone": 10,
+              "hex": "#1e1827"
+            },
+            {
+              "tone": 15,
+              "hex": "#292233"
+            },
+            {
+              "tone": 20,
+              "hex": "#342c40"
+            },
+            {
+              "tone": 25,
+              "hex": "#3f374c"
+            },
+            {
+              "tone": 30,
+              "hex": "#4b4258"
+            },
+            {
+              "tone": 35,
+              "hex": "#574e64"
+            },
+            {
+              "tone": 40,
+              "hex": "#625b6f"
+            },
+            {
+              "tone": 45,
+              "hex": "#6f687a"
+            },
+            {
+              "tone": 50,
+              "hex": "#7b7486"
+            },
+            {
+              "tone": 55,
+              "hex": "#888194"
+            },
+            {
+              "tone": 60,
+              "hex": "#958da2"
+            },
+            {
+              "tone": 65,
+              "hex": "#a399b1"
+            },
+            {
+              "tone": 70,
+              "hex": "#b0a5c0"
+            },
+            {
+              "tone": 75,
+              "hex": "#beb3ce"
+            },
+            {
+              "tone": 80,
+              "hex": "#cbc1da"
+            },
+            {
+              "tone": 85,
+              "hex": "#d9d0e7"
+            },
+            {
+              "tone": 90,
+              "hex": "#e6def3"
+            },
+            {
+              "tone": 95,
+              "hex": "#f4edfe"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "gothic",
+    "title": "Gothic Theme Palette",
+    "subtitle": "Dark-only theme: deep blue-gray surfaces, distressed display heading, pastel categorical accents that glow against the dark page like illuminated panels.",
+    "modes": [
+      "dark"
+    ],
+    "display": "Manufacturing Consent",
+    "shadowDescription": null,
+    "swatches": [
+      {
+        "hex": "#101314",
+        "name": "Body / Surface"
+      },
+      {
+        "hex": "#191D20",
+        "name": "Card"
+      },
+      {
+        "hex": "#24292D",
+        "name": "Popover"
+      },
+      {
+        "hex": "#495056",
+        "name": "Border emp."
+      },
+      {
+        "hex": "#96A0AB",
+        "name": "Text secondary"
+      },
+      {
+        "hex": "#E8F1F6",
+        "name": "Text primary"
+      }
+    ],
+    "ramps": {
+      "dark": [
+        {
+          "name": "Gothic Neutral",
+          "sourceHex": "#5D646B",
+          "hue": 257,
+          "chroma": 5,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0b0d0d"
+            },
+            {
+              "tone": 10,
+              "hex": "#101314"
+            },
+            {
+              "tone": 15,
+              "hex": "#191d20"
+            },
+            {
+              "tone": 20,
+              "hex": "#24292d"
+            },
+            {
+              "tone": 25,
+              "hex": "#2d3338"
+            },
+            {
+              "tone": 30,
+              "hex": "#363c42"
+            },
+            {
+              "tone": 35,
+              "hex": "#3e454b"
+            },
+            {
+              "tone": 40,
+              "hex": "#495056"
+            },
+            {
+              "tone": 45,
+              "hex": "#545b62"
+            },
+            {
+              "tone": 50,
+              "hex": "#5e676e"
+            },
+            {
+              "tone": 55,
+              "hex": "#687279"
+            },
+            {
+              "tone": 60,
+              "hex": "#737d86"
+            },
+            {
+              "tone": 65,
+              "hex": "#7e8791"
+            },
+            {
+              "tone": 70,
+              "hex": "#8a939e"
+            },
+            {
+              "tone": 75,
+              "hex": "#96a0ab"
+            },
+            {
+              "tone": 80,
+              "hex": "#a7b1bb"
+            },
+            {
+              "tone": 85,
+              "hex": "#bec8cf"
+            },
+            {
+              "tone": 90,
+              "hex": "#d5dfe5"
+            },
+            {
+              "tone": 95,
+              "hex": "#e8f1f6"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#779E5D",
+          "semantic": "Success / forest moss",
+          "hue": 131,
+          "chroma": 39,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#071607"
+            },
+            {
+              "tone": 10,
+              "hex": "#10250f"
+            },
+            {
+              "tone": 15,
+              "hex": "#1a3419"
+            },
+            {
+              "tone": 20,
+              "hex": "#244023"
+            },
+            {
+              "tone": 25,
+              "hex": "#2e4f27"
+            },
+            {
+              "tone": 30,
+              "hex": "#3a5e2c"
+            },
+            {
+              "tone": 35,
+              "hex": "#476a37"
+            },
+            {
+              "tone": 40,
+              "hex": "#567644"
+            },
+            {
+              "tone": 45,
+              "hex": "#668254"
+            },
+            {
+              "tone": 50,
+              "hex": "#768f63"
+            },
+            {
+              "tone": 55,
+              "hex": "#869b72"
+            },
+            {
+              "tone": 60,
+              "hex": "#96a880"
+            },
+            {
+              "tone": 65,
+              "hex": "#9cb983"
+            },
+            {
+              "tone": 70,
+              "hex": "#a3c987"
+            },
+            {
+              "tone": 75,
+              "hex": "#b3c79a"
+            },
+            {
+              "tone": 80,
+              "hex": "#c2d2ac"
+            },
+            {
+              "tone": 85,
+              "hex": "#cfdebd"
+            },
+            {
+              "tone": 90,
+              "hex": "#deeacf"
+            },
+            {
+              "tone": 95,
+              "hex": "#ecf6e1"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#7D5E51",
+          "semantic": "Error / blood crimson",
+          "hue": 49,
+          "chroma": 16,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#220806"
+            },
+            {
+              "tone": 10,
+              "hex": "#30110d"
+            },
+            {
+              "tone": 15,
+              "hex": "#3c1c17"
+            },
+            {
+              "tone": 20,
+              "hex": "#4a2520"
+            },
+            {
+              "tone": 25,
+              "hex": "#54302a"
+            },
+            {
+              "tone": 30,
+              "hex": "#5e3a35"
+            },
+            {
+              "tone": 35,
+              "hex": "#6b4540"
+            },
+            {
+              "tone": 40,
+              "hex": "#77514c"
+            },
+            {
+              "tone": 45,
+              "hex": "#825e59"
+            },
+            {
+              "tone": 50,
+              "hex": "#8d6a66"
+            },
+            {
+              "tone": 55,
+              "hex": "#987774"
+            },
+            {
+              "tone": 60,
+              "hex": "#a48581"
+            },
+            {
+              "tone": 65,
+              "hex": "#b0908c"
+            },
+            {
+              "tone": 70,
+              "hex": "#bb9996"
+            },
+            {
+              "tone": 75,
+              "hex": "#c6a6a2"
+            },
+            {
+              "tone": 80,
+              "hex": "#d5b5b1"
+            },
+            {
+              "tone": 85,
+              "hex": "#e8c4c0"
+            },
+            {
+              "tone": 90,
+              "hex": "#f2d8d5"
+            },
+            {
+              "tone": 95,
+              "hex": "#fbece9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#CCA74C",
+          "semantic": "Warning / aged gold",
+          "hue": 86,
+          "chroma": 51,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#211301"
+            },
+            {
+              "tone": 10,
+              "hex": "#3b2904"
+            },
+            {
+              "tone": 15,
+              "hex": "#573f0b"
+            },
+            {
+              "tone": 20,
+              "hex": "#6c5010"
+            },
+            {
+              "tone": 25,
+              "hex": "#795b12"
+            },
+            {
+              "tone": 30,
+              "hex": "#876515"
+            },
+            {
+              "tone": 35,
+              "hex": "#93701b"
+            },
+            {
+              "tone": 40,
+              "hex": "#9b7b28"
+            },
+            {
+              "tone": 45,
+              "hex": "#a1853e"
+            },
+            {
+              "tone": 50,
+              "hex": "#a68f52"
+            },
+            {
+              "tone": 55,
+              "hex": "#ad9a64"
+            },
+            {
+              "tone": 60,
+              "hex": "#b6a775"
+            },
+            {
+              "tone": 65,
+              "hex": "#e6b85e"
+            },
+            {
+              "tone": 70,
+              "hex": "#dec074"
+            },
+            {
+              "tone": 75,
+              "hex": "#d3c490"
+            },
+            {
+              "tone": 80,
+              "hex": "#dfd1a0"
+            },
+            {
+              "tone": 85,
+              "hex": "#e9dcae"
+            },
+            {
+              "tone": 90,
+              "hex": "#f3e7bc"
+            },
+            {
+              "tone": 95,
+              "hex": "#fcf2cf"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#6170BF",
+          "hue": 291,
+          "chroma": 46,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#080f26"
+            },
+            {
+              "tone": 10,
+              "hex": "#0f1937"
+            },
+            {
+              "tone": 15,
+              "hex": "#162145"
+            },
+            {
+              "tone": 20,
+              "hex": "#1f2c54"
+            },
+            {
+              "tone": 25,
+              "hex": "#243462"
+            },
+            {
+              "tone": 30,
+              "hex": "#2a3b6e"
+            },
+            {
+              "tone": 35,
+              "hex": "#35487c"
+            },
+            {
+              "tone": 40,
+              "hex": "#445789"
+            },
+            {
+              "tone": 45,
+              "hex": "#556795"
+            },
+            {
+              "tone": 50,
+              "hex": "#6677a0"
+            },
+            {
+              "tone": 55,
+              "hex": "#7787ac"
+            },
+            {
+              "tone": 60,
+              "hex": "#8696b8"
+            },
+            {
+              "tone": 65,
+              "hex": "#8aa1d8"
+            },
+            {
+              "tone": 70,
+              "hex": "#96acd7"
+            },
+            {
+              "tone": 75,
+              "hex": "#a3b5d6"
+            },
+            {
+              "tone": 80,
+              "hex": "#b2c3e3"
+            },
+            {
+              "tone": 85,
+              "hex": "#c3d2ee"
+            },
+            {
+              "tone": 90,
+              "hex": "#d6e1f6"
+            },
+            {
+              "tone": 95,
+              "hex": "#eaf0fc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#A363BD",
+          "hue": 318,
+          "chroma": 56,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1a0822"
+            },
+            {
+              "tone": 10,
+              "hex": "#2b0d35"
+            },
+            {
+              "tone": 15,
+              "hex": "#391347"
+            },
+            {
+              "tone": 20,
+              "hex": "#481b58"
+            },
+            {
+              "tone": 25,
+              "hex": "#511f64"
+            },
+            {
+              "tone": 30,
+              "hex": "#5a2370"
+            },
+            {
+              "tone": 35,
+              "hex": "#65307c"
+            },
+            {
+              "tone": 40,
+              "hex": "#6f3f86"
+            },
+            {
+              "tone": 45,
+              "hex": "#784f8d"
+            },
+            {
+              "tone": 50,
+              "hex": "#815f94"
+            },
+            {
+              "tone": 55,
+              "hex": "#896f9b"
+            },
+            {
+              "tone": 60,
+              "hex": "#947da6"
+            },
+            {
+              "tone": 65,
+              "hex": "#9f87b0"
+            },
+            {
+              "tone": 70,
+              "hex": "#a790ba"
+            },
+            {
+              "tone": 75,
+              "hex": "#b29bc4"
+            },
+            {
+              "tone": 80,
+              "hex": "#c39adb"
+            },
+            {
+              "tone": 85,
+              "hex": "#d2ade9"
+            },
+            {
+              "tone": 90,
+              "hex": "#e5c9f7"
+            },
+            {
+              "tone": 95,
+              "hex": "#f4e7fc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#B15876",
+          "hue": 360,
+          "chroma": 39,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#280510"
+            },
+            {
+              "tone": 10,
+              "hex": "#430d20"
+            },
+            {
+              "tone": 15,
+              "hex": "#5c182f"
+            },
+            {
+              "tone": 20,
+              "hex": "#71223c"
+            },
+            {
+              "tone": 25,
+              "hex": "#7f2844"
+            },
+            {
+              "tone": 30,
+              "hex": "#8d2d4c"
+            },
+            {
+              "tone": 35,
+              "hex": "#983958"
+            },
+            {
+              "tone": 40,
+              "hex": "#9d4863"
+            },
+            {
+              "tone": 45,
+              "hex": "#9f556d"
+            },
+            {
+              "tone": 50,
+              "hex": "#a16276"
+            },
+            {
+              "tone": 55,
+              "hex": "#a37082"
+            },
+            {
+              "tone": 60,
+              "hex": "#aa7d8e"
+            },
+            {
+              "tone": 65,
+              "hex": "#d97580"
+            },
+            {
+              "tone": 70,
+              "hex": "#d28897"
+            },
+            {
+              "tone": 75,
+              "hex": "#c89aab"
+            },
+            {
+              "tone": 80,
+              "hex": "#d7aaba"
+            },
+            {
+              "tone": 85,
+              "hex": "#e8bbcc"
+            },
+            {
+              "tone": 90,
+              "hex": "#f4d2de"
+            },
+            {
+              "tone": 95,
+              "hex": "#fce9f0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#6A9EB1",
+          "hue": 231,
+          "chroma": 20,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#021620"
+            },
+            {
+              "tone": 10,
+              "hex": "#0b2834"
+            },
+            {
+              "tone": 15,
+              "hex": "#183a47"
+            },
+            {
+              "tone": 20,
+              "hex": "#204858"
+            },
+            {
+              "tone": 25,
+              "hex": "#245367"
+            },
+            {
+              "tone": 30,
+              "hex": "#2a5e75"
+            },
+            {
+              "tone": 35,
+              "hex": "#366a82"
+            },
+            {
+              "tone": 40,
+              "hex": "#45768c"
+            },
+            {
+              "tone": 45,
+              "hex": "#568094"
+            },
+            {
+              "tone": 50,
+              "hex": "#668c9d"
+            },
+            {
+              "tone": 55,
+              "hex": "#7798a7"
+            },
+            {
+              "tone": 60,
+              "hex": "#86a4b1"
+            },
+            {
+              "tone": 65,
+              "hex": "#90afbc"
+            },
+            {
+              "tone": 70,
+              "hex": "#98b8c5"
+            },
+            {
+              "tone": 75,
+              "hex": "#a3c2cf"
+            },
+            {
+              "tone": 80,
+              "hex": "#b1d0dc"
+            },
+            {
+              "tone": 85,
+              "hex": "#beddea"
+            },
+            {
+              "tone": 90,
+              "hex": "#caeaf7"
+            },
+            {
+              "tone": 95,
+              "hex": "#e0f5fe"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#C87A4A",
+          "hue": 56,
+          "chroma": 47,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#270a01"
+            },
+            {
+              "tone": 10,
+              "hex": "#411904"
+            },
+            {
+              "tone": 15,
+              "hex": "#5a2a0a"
+            },
+            {
+              "tone": 20,
+              "hex": "#6e3812"
+            },
+            {
+              "tone": 25,
+              "hex": "#7d4015"
+            },
+            {
+              "tone": 30,
+              "hex": "#8a4818"
+            },
+            {
+              "tone": 35,
+              "hex": "#955425"
+            },
+            {
+              "tone": 40,
+              "hex": "#9e6136"
+            },
+            {
+              "tone": 45,
+              "hex": "#a36f49"
+            },
+            {
+              "tone": 50,
+              "hex": "#a77c5a"
+            },
+            {
+              "tone": 55,
+              "hex": "#ae896d"
+            },
+            {
+              "tone": 60,
+              "hex": "#b6987d"
+            },
+            {
+              "tone": 65,
+              "hex": "#c0a387"
+            },
+            {
+              "tone": 70,
+              "hex": "#caac8e"
+            },
+            {
+              "tone": 75,
+              "hex": "#d3b89a"
+            },
+            {
+              "tone": 80,
+              "hex": "#e0c5a9"
+            },
+            {
+              "tone": 85,
+              "hex": "#edd2b5"
+            },
+            {
+              "tone": 90,
+              "hex": "#fbdfc1"
+            },
+            {
+              "tone": 95,
+              "hex": "#feefde"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#5AA091",
+          "hue": 178,
+          "chroma": 26,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#011813"
+            },
+            {
+              "tone": 10,
+              "hex": "#072922"
+            },
+            {
+              "tone": 15,
+              "hex": "#103b33"
+            },
+            {
+              "tone": 20,
+              "hex": "#174a40"
+            },
+            {
+              "tone": 25,
+              "hex": "#1b5449"
+            },
+            {
+              "tone": 30,
+              "hex": "#1f5e52"
+            },
+            {
+              "tone": 35,
+              "hex": "#2a6b5c"
+            },
+            {
+              "tone": 40,
+              "hex": "#3c7768"
+            },
+            {
+              "tone": 45,
+              "hex": "#528175"
+            },
+            {
+              "tone": 50,
+              "hex": "#648d80"
+            },
+            {
+              "tone": 55,
+              "hex": "#76988d"
+            },
+            {
+              "tone": 60,
+              "hex": "#86a499"
+            },
+            {
+              "tone": 65,
+              "hex": "#82b5a6"
+            },
+            {
+              "tone": 70,
+              "hex": "#7cc5b3"
+            },
+            {
+              "tone": 75,
+              "hex": "#a3c2b6"
+            },
+            {
+              "tone": 80,
+              "hex": "#b4cec5"
+            },
+            {
+              "tone": 85,
+              "hex": "#c4dcd2"
+            },
+            {
+              "tone": 90,
+              "hex": "#d2e9e0"
+            },
+            {
+              "tone": 95,
+              "hex": "#e1f7ee"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "butter",
+    "title": "Butter Theme Palette",
+    "subtitle": "Golden buttery theme with blue accents. Sarina for Display, Outfit for headings and body.",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "display": "Sarina",
+    "shadowDescription": null,
+    "swatches": [
+      {
+        "hex": "#225BFF",
+        "name": "#225BFF",
+        "dark": {
+          "hex": "#FDEE8C",
+          "name": "#FDEE8C"
+        }
+      },
+      {
+        "hex": "#5681FF",
+        "name": "#5681FF",
+        "dark": {
+          "hex": "#EDD64B",
+          "name": "#EDD64B"
+        }
+      },
+      {
+        "hex": "#FDEE8C",
+        "name": "#FDEE8C",
+        "dark": {
+          "hex": "#725538",
+          "name": "#725538"
+        }
+      },
+      {
+        "hex": "#FDFBE4",
+        "name": "#FDFBE4",
+        "dark": {
+          "hex": "#36261C",
+          "name": "#36261C"
+        }
+      },
+      {
+        "hex": "#FFFFFF",
+        "name": "#FFFFFF",
+        "dark": {
+          "hex": "#261A13",
+          "name": "#261A13"
+        }
+      }
+    ],
+    "ramps": {
+      "light": [
+        {
+          "name": "Brand Blue",
+          "sourceHex": "#225BFF",
+          "hue": 297,
+          "chroma": 96,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#00073c"
+            },
+            {
+              "tone": 10,
+              "hex": "#010e55"
+            },
+            {
+              "tone": 15,
+              "hex": "#02166b"
+            },
+            {
+              "tone": 20,
+              "hex": "#052185"
+            },
+            {
+              "tone": 25,
+              "hex": "#0a2ea5"
+            },
+            {
+              "tone": 30,
+              "hex": "#103cc8"
+            },
+            {
+              "tone": 35,
+              "hex": "#194ce8"
+            },
+            {
+              "tone": 40,
+              "hex": "#225bff"
+            },
+            {
+              "tone": 45,
+              "hex": "#356cff"
+            },
+            {
+              "tone": 50,
+              "hex": "#4278ff"
+            },
+            {
+              "tone": 55,
+              "hex": "#4d82ff"
+            },
+            {
+              "tone": 60,
+              "hex": "#5a8cff"
+            },
+            {
+              "tone": 65,
+              "hex": "#6c9aff"
+            },
+            {
+              "tone": 70,
+              "hex": "#81a9ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#96b8ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#abc6ff"
+            },
+            {
+              "tone": 85,
+              "hex": "#c0d5ff"
+            },
+            {
+              "tone": 90,
+              "hex": "#d5e3ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#eaf1ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Butter Neutral",
+          "sourceHex": "#79786A",
+          "hue": 106,
+          "chroma": 8,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#100f09"
+            },
+            {
+              "tone": 10,
+              "hex": "#15150c"
+            },
+            {
+              "tone": 15,
+              "hex": "#1d1c11"
+            },
+            {
+              "tone": 20,
+              "hex": "#2a291a"
+            },
+            {
+              "tone": 25,
+              "hex": "#3b3927"
+            },
+            {
+              "tone": 30,
+              "hex": "#4a4732"
+            },
+            {
+              "tone": 35,
+              "hex": "#5c5034"
+            },
+            {
+              "tone": 40,
+              "hex": "#725538"
+            },
+            {
+              "tone": 45,
+              "hex": "#605f52"
+            },
+            {
+              "tone": 50,
+              "hex": "#6d6b5d"
+            },
+            {
+              "tone": 55,
+              "hex": "#79786a"
+            },
+            {
+              "tone": 60,
+              "hex": "#89877a"
+            },
+            {
+              "tone": 65,
+              "hex": "#9c9b8d"
+            },
+            {
+              "tone": 70,
+              "hex": "#adac9e"
+            },
+            {
+              "tone": 75,
+              "hex": "#c7c4b2"
+            },
+            {
+              "tone": 80,
+              "hex": "#d6d3b8"
+            },
+            {
+              "tone": 85,
+              "hex": "#e5e3d4"
+            },
+            {
+              "tone": 90,
+              "hex": "#f3f2e2"
+            },
+            {
+              "tone": 95,
+              "hex": "#fdfbe4"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#FF7553",
+          "semantic": "Error",
+          "hue": 41,
+          "chroma": 67,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#2b0000"
+            },
+            {
+              "tone": 10,
+              "hex": "#3b0200"
+            },
+            {
+              "tone": 15,
+              "hex": "#4c0700"
+            },
+            {
+              "tone": 20,
+              "hex": "#5d0e00"
+            },
+            {
+              "tone": 25,
+              "hex": "#6f1400"
+            },
+            {
+              "tone": 30,
+              "hex": "#821b00"
+            },
+            {
+              "tone": 35,
+              "hex": "#952100"
+            },
+            {
+              "tone": 40,
+              "hex": "#a92800"
+            },
+            {
+              "tone": 45,
+              "hex": "#b93611"
+            },
+            {
+              "tone": 50,
+              "hex": "#c84422"
+            },
+            {
+              "tone": 55,
+              "hex": "#d75332"
+            },
+            {
+              "tone": 60,
+              "hex": "#e56241"
+            },
+            {
+              "tone": 65,
+              "hex": "#f37151"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff8162"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff9a80"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffb09b"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc5b5"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd9cf"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffece7"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#FFA347",
+          "hue": 66,
+          "chroma": 66,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#260500"
+            },
+            {
+              "tone": 10,
+              "hex": "#351000"
+            },
+            {
+              "tone": 15,
+              "hex": "#431a00"
+            },
+            {
+              "tone": 20,
+              "hex": "#522500"
+            },
+            {
+              "tone": 25,
+              "hex": "#622e00"
+            },
+            {
+              "tone": 30,
+              "hex": "#723901"
+            },
+            {
+              "tone": 35,
+              "hex": "#804404"
+            },
+            {
+              "tone": 40,
+              "hex": "#8f4f0b"
+            },
+            {
+              "tone": 45,
+              "hex": "#9e5a13"
+            },
+            {
+              "tone": 50,
+              "hex": "#ab681b"
+            },
+            {
+              "tone": 55,
+              "hex": "#ba7423"
+            },
+            {
+              "tone": 60,
+              "hex": "#c88031"
+            },
+            {
+              "tone": 65,
+              "hex": "#d48f45"
+            },
+            {
+              "tone": 70,
+              "hex": "#de9e58"
+            },
+            {
+              "tone": 75,
+              "hex": "#e8ad6c"
+            },
+            {
+              "tone": 80,
+              "hex": "#f2bd81"
+            },
+            {
+              "tone": 85,
+              "hex": "#fbcb96"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdcb6"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeedb"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Butter Yellow",
+          "sourceHex": "#FDEE8C",
+          "semantic": "Warning",
+          "hue": 99,
+          "chroma": 50,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#161100"
+            },
+            {
+              "tone": 10,
+              "hex": "#211c00"
+            },
+            {
+              "tone": 15,
+              "hex": "#2c2600"
+            },
+            {
+              "tone": 20,
+              "hex": "#383100"
+            },
+            {
+              "tone": 25,
+              "hex": "#443c00"
+            },
+            {
+              "tone": 30,
+              "hex": "#514700"
+            },
+            {
+              "tone": 35,
+              "hex": "#5e5300"
+            },
+            {
+              "tone": 40,
+              "hex": "#6b5f00"
+            },
+            {
+              "tone": 45,
+              "hex": "#796b00"
+            },
+            {
+              "tone": 50,
+              "hex": "#877800"
+            },
+            {
+              "tone": 55,
+              "hex": "#958500"
+            },
+            {
+              "tone": 60,
+              "hex": "#a49200"
+            },
+            {
+              "tone": 65,
+              "hex": "#b19f1a"
+            },
+            {
+              "tone": 70,
+              "hex": "#bfae35"
+            },
+            {
+              "tone": 75,
+              "hex": "#cfbe48"
+            },
+            {
+              "tone": 80,
+              "hex": "#dfcf5b"
+            },
+            {
+              "tone": 85,
+              "hex": "#f0df72"
+            },
+            {
+              "tone": 90,
+              "hex": "#fdee8c"
+            },
+            {
+              "tone": 95,
+              "hex": "#fff7c0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#5DCE5F",
+          "semantic": "Success",
+          "hue": 140,
+          "chroma": 71,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001800"
+            },
+            {
+              "tone": 10,
+              "hex": "#002400"
+            },
+            {
+              "tone": 15,
+              "hex": "#003001"
+            },
+            {
+              "tone": 20,
+              "hex": "#003d03"
+            },
+            {
+              "tone": 25,
+              "hex": "#004a05"
+            },
+            {
+              "tone": 30,
+              "hex": "#04570e"
+            },
+            {
+              "tone": 35,
+              "hex": "#136419"
+            },
+            {
+              "tone": 40,
+              "hex": "#217125"
+            },
+            {
+              "tone": 45,
+              "hex": "#2e7e31"
+            },
+            {
+              "tone": 50,
+              "hex": "#3c8b3d"
+            },
+            {
+              "tone": 55,
+              "hex": "#4a984a"
+            },
+            {
+              "tone": 60,
+              "hex": "#58a658"
+            },
+            {
+              "tone": 65,
+              "hex": "#69b368"
+            },
+            {
+              "tone": 70,
+              "hex": "#7bbf7a"
+            },
+            {
+              "tone": 75,
+              "hex": "#8ecb8d"
+            },
+            {
+              "tone": 80,
+              "hex": "#a2d7a0"
+            },
+            {
+              "tone": 85,
+              "hex": "#b6e3b4"
+            },
+            {
+              "tone": 90,
+              "hex": "#caeec8"
+            },
+            {
+              "tone": 95,
+              "hex": "#ddfadc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#60CFD3",
+          "hue": 201,
+          "chroma": 33,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001517"
+            },
+            {
+              "tone": 10,
+              "hex": "#002123"
+            },
+            {
+              "tone": 15,
+              "hex": "#002e30"
+            },
+            {
+              "tone": 20,
+              "hex": "#00393c"
+            },
+            {
+              "tone": 25,
+              "hex": "#004649"
+            },
+            {
+              "tone": 30,
+              "hex": "#005356"
+            },
+            {
+              "tone": 35,
+              "hex": "#006063"
+            },
+            {
+              "tone": 40,
+              "hex": "#006c70"
+            },
+            {
+              "tone": 45,
+              "hex": "#007a7e"
+            },
+            {
+              "tone": 50,
+              "hex": "#00878b"
+            },
+            {
+              "tone": 55,
+              "hex": "#00959a"
+            },
+            {
+              "tone": 60,
+              "hex": "#01a3a7"
+            },
+            {
+              "tone": 65,
+              "hex": "#33b0b3"
+            },
+            {
+              "tone": 70,
+              "hex": "#54bbbd"
+            },
+            {
+              "tone": 75,
+              "hex": "#71c6c8"
+            },
+            {
+              "tone": 80,
+              "hex": "#8dd2d3"
+            },
+            {
+              "tone": 85,
+              "hex": "#9be1e1"
+            },
+            {
+              "tone": 90,
+              "hex": "#a9eff0"
+            },
+            {
+              "tone": 95,
+              "hex": "#ccfafb"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#6CD9A8",
+          "hue": 161,
+          "chroma": 45,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001709"
+            },
+            {
+              "tone": 10,
+              "hex": "#002312"
+            },
+            {
+              "tone": 15,
+              "hex": "#002f1c"
+            },
+            {
+              "tone": 20,
+              "hex": "#003b24"
+            },
+            {
+              "tone": 25,
+              "hex": "#00482d"
+            },
+            {
+              "tone": 30,
+              "hex": "#005538"
+            },
+            {
+              "tone": 35,
+              "hex": "#006342"
+            },
+            {
+              "tone": 40,
+              "hex": "#00704c"
+            },
+            {
+              "tone": 45,
+              "hex": "#0c7d59"
+            },
+            {
+              "tone": 50,
+              "hex": "#208a65"
+            },
+            {
+              "tone": 55,
+              "hex": "#319672"
+            },
+            {
+              "tone": 60,
+              "hex": "#42a37f"
+            },
+            {
+              "tone": 65,
+              "hex": "#54b08e"
+            },
+            {
+              "tone": 70,
+              "hex": "#68bc9c"
+            },
+            {
+              "tone": 75,
+              "hex": "#7ec8ac"
+            },
+            {
+              "tone": 80,
+              "hex": "#94d3bb"
+            },
+            {
+              "tone": 85,
+              "hex": "#a2e1c9"
+            },
+            {
+              "tone": 90,
+              "hex": "#b0f0d7"
+            },
+            {
+              "tone": 95,
+              "hex": "#cffbe9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#5681FF",
+          "hue": 290,
+          "chroma": 72,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#020e2f"
+            },
+            {
+              "tone": 10,
+              "hex": "#051941"
+            },
+            {
+              "tone": 15,
+              "hex": "#0d234f"
+            },
+            {
+              "tone": 20,
+              "hex": "#182f5d"
+            },
+            {
+              "tone": 25,
+              "hex": "#203a6c"
+            },
+            {
+              "tone": 30,
+              "hex": "#2c457d"
+            },
+            {
+              "tone": 35,
+              "hex": "#37508c"
+            },
+            {
+              "tone": 40,
+              "hex": "#435c9b"
+            },
+            {
+              "tone": 45,
+              "hex": "#5068a9"
+            },
+            {
+              "tone": 50,
+              "hex": "#5d75b7"
+            },
+            {
+              "tone": 55,
+              "hex": "#6b81c4"
+            },
+            {
+              "tone": 60,
+              "hex": "#798ed1"
+            },
+            {
+              "tone": 65,
+              "hex": "#899cdc"
+            },
+            {
+              "tone": 70,
+              "hex": "#98a9e6"
+            },
+            {
+              "tone": 75,
+              "hex": "#aab6ec"
+            },
+            {
+              "tone": 80,
+              "hex": "#bdc5eb"
+            },
+            {
+              "tone": 85,
+              "hex": "#ccd3f5"
+            },
+            {
+              "tone": 90,
+              "hex": "#dbe1ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#edf0ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#B780F6",
+          "hue": 310,
+          "chroma": 68,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#1a052b"
+            },
+            {
+              "tone": 10,
+              "hex": "#280a40"
+            },
+            {
+              "tone": 15,
+              "hex": "#361156"
+            },
+            {
+              "tone": 20,
+              "hex": "#451969"
+            },
+            {
+              "tone": 25,
+              "hex": "#52237b"
+            },
+            {
+              "tone": 30,
+              "hex": "#5f2f8a"
+            },
+            {
+              "tone": 35,
+              "hex": "#6c3a97"
+            },
+            {
+              "tone": 40,
+              "hex": "#7946a4"
+            },
+            {
+              "tone": 45,
+              "hex": "#8554b0"
+            },
+            {
+              "tone": 50,
+              "hex": "#9261bc"
+            },
+            {
+              "tone": 55,
+              "hex": "#9e6fc6"
+            },
+            {
+              "tone": 60,
+              "hex": "#aa7dd0"
+            },
+            {
+              "tone": 65,
+              "hex": "#b78bd9"
+            },
+            {
+              "tone": 70,
+              "hex": "#c49be3"
+            },
+            {
+              "tone": 75,
+              "hex": "#d0aaed"
+            },
+            {
+              "tone": 80,
+              "hex": "#ddb9f6"
+            },
+            {
+              "tone": 85,
+              "hex": "#eac8fd"
+            },
+            {
+              "tone": 90,
+              "hex": "#f2daff"
+            },
+            {
+              "tone": 95,
+              "hex": "#f8ecff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#F680E8",
+          "hue": 331,
+          "chroma": 67,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#230021"
+            },
+            {
+              "tone": 10,
+              "hex": "#360034"
+            },
+            {
+              "tone": 15,
+              "hex": "#490047"
+            },
+            {
+              "tone": 20,
+              "hex": "#5b0058"
+            },
+            {
+              "tone": 25,
+              "hex": "#6c0a68"
+            },
+            {
+              "tone": 30,
+              "hex": "#7a1976"
+            },
+            {
+              "tone": 35,
+              "hex": "#892783"
+            },
+            {
+              "tone": 40,
+              "hex": "#963690"
+            },
+            {
+              "tone": 45,
+              "hex": "#a3459b"
+            },
+            {
+              "tone": 50,
+              "hex": "#ae54a7"
+            },
+            {
+              "tone": 55,
+              "hex": "#b963b2"
+            },
+            {
+              "tone": 60,
+              "hex": "#c573bc"
+            },
+            {
+              "tone": 65,
+              "hex": "#d083c8"
+            },
+            {
+              "tone": 70,
+              "hex": "#da92d2"
+            },
+            {
+              "tone": 75,
+              "hex": "#e5a3dd"
+            },
+            {
+              "tone": 80,
+              "hex": "#f0b3e8"
+            },
+            {
+              "tone": 85,
+              "hex": "#fac3f3"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd5fb"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeafd"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ],
+      "dark": [
+        {
+          "name": "Brand Blue",
+          "sourceHex": "#225BFF",
+          "hue": 297,
+          "chroma": 96,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#010a36"
+            },
+            {
+              "tone": 10,
+              "hex": "#03134d"
+            },
+            {
+              "tone": 15,
+              "hex": "#051c61"
+            },
+            {
+              "tone": 20,
+              "hex": "#0a267a"
+            },
+            {
+              "tone": 25,
+              "hex": "#0e329d"
+            },
+            {
+              "tone": 30,
+              "hex": "#133fc3"
+            },
+            {
+              "tone": 35,
+              "hex": "#194ce6"
+            },
+            {
+              "tone": 40,
+              "hex": "#225bff"
+            },
+            {
+              "tone": 45,
+              "hex": "#336bff"
+            },
+            {
+              "tone": 50,
+              "hex": "#4178ff"
+            },
+            {
+              "tone": 55,
+              "hex": "#4d81ff"
+            },
+            {
+              "tone": 60,
+              "hex": "#5b8cfc"
+            },
+            {
+              "tone": 65,
+              "hex": "#6c9aff"
+            },
+            {
+              "tone": 70,
+              "hex": "#81a9ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#96b8ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#abc6ff"
+            },
+            {
+              "tone": 85,
+              "hex": "#c0d5ff"
+            },
+            {
+              "tone": 90,
+              "hex": "#d5e3ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#eaf1ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Butter Neutral",
+          "sourceHex": "#79786A",
+          "hue": 106,
+          "chroma": 8,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#131107"
+            },
+            {
+              "tone": 10,
+              "hex": "#261a13"
+            },
+            {
+              "tone": 15,
+              "hex": "#2e2117"
+            },
+            {
+              "tone": 20,
+              "hex": "#3a2a1f"
+            },
+            {
+              "tone": 25,
+              "hex": "#433827"
+            },
+            {
+              "tone": 30,
+              "hex": "#4a4732"
+            },
+            {
+              "tone": 35,
+              "hex": "#49473b"
+            },
+            {
+              "tone": 40,
+              "hex": "#725538"
+            },
+            {
+              "tone": 45,
+              "hex": "#605f52"
+            },
+            {
+              "tone": 50,
+              "hex": "#6c6c5e"
+            },
+            {
+              "tone": 55,
+              "hex": "#79786a"
+            },
+            {
+              "tone": 60,
+              "hex": "#939184"
+            },
+            {
+              "tone": 65,
+              "hex": "#9f9e91"
+            },
+            {
+              "tone": 70,
+              "hex": "#adac9e"
+            },
+            {
+              "tone": 75,
+              "hex": "#c2c0aa"
+            },
+            {
+              "tone": 80,
+              "hex": "#d6d3b8"
+            },
+            {
+              "tone": 85,
+              "hex": "#f0edd4"
+            },
+            {
+              "tone": 90,
+              "hex": "#f3f2e2"
+            },
+            {
+              "tone": 95,
+              "hex": "#fdfbe4"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#FF7553",
+          "semantic": "Error",
+          "hue": 41,
+          "chroma": 67,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#2a0000"
+            },
+            {
+              "tone": 10,
+              "hex": "#3b0200"
+            },
+            {
+              "tone": 15,
+              "hex": "#4c0700"
+            },
+            {
+              "tone": 20,
+              "hex": "#5d0e00"
+            },
+            {
+              "tone": 25,
+              "hex": "#6f1400"
+            },
+            {
+              "tone": 30,
+              "hex": "#801f03"
+            },
+            {
+              "tone": 35,
+              "hex": "#902a0f"
+            },
+            {
+              "tone": 40,
+              "hex": "#a0361b"
+            },
+            {
+              "tone": 45,
+              "hex": "#af4328"
+            },
+            {
+              "tone": 50,
+              "hex": "#be5035"
+            },
+            {
+              "tone": 55,
+              "hex": "#cc5d42"
+            },
+            {
+              "tone": 60,
+              "hex": "#da6c50"
+            },
+            {
+              "tone": 65,
+              "hex": "#e87a5f"
+            },
+            {
+              "tone": 70,
+              "hex": "#f4896f"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff9a80"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffb09b"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc5b5"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd9cf"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffece7"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#FFA347",
+          "hue": 66,
+          "chroma": 66,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#250600"
+            },
+            {
+              "tone": 10,
+              "hex": "#351000"
+            },
+            {
+              "tone": 15,
+              "hex": "#431a00"
+            },
+            {
+              "tone": 20,
+              "hex": "#522500"
+            },
+            {
+              "tone": 25,
+              "hex": "#622e00"
+            },
+            {
+              "tone": 30,
+              "hex": "#723900"
+            },
+            {
+              "tone": 35,
+              "hex": "#814301"
+            },
+            {
+              "tone": 40,
+              "hex": "#904e02"
+            },
+            {
+              "tone": 45,
+              "hex": "#9e5a0f"
+            },
+            {
+              "tone": 50,
+              "hex": "#aa681a"
+            },
+            {
+              "tone": 55,
+              "hex": "#b7762b"
+            },
+            {
+              "tone": 60,
+              "hex": "#c3833b"
+            },
+            {
+              "tone": 65,
+              "hex": "#d0904b"
+            },
+            {
+              "tone": 70,
+              "hex": "#dc9f5c"
+            },
+            {
+              "tone": 75,
+              "hex": "#e7ad6e"
+            },
+            {
+              "tone": 80,
+              "hex": "#f2bd81"
+            },
+            {
+              "tone": 85,
+              "hex": "#fbcc98"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdcb6"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeedb"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Butter Yellow",
+          "sourceHex": "#FDEE8C",
+          "semantic": "Warning",
+          "hue": 99,
+          "chroma": 50,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#161100"
+            },
+            {
+              "tone": 10,
+              "hex": "#211c00"
+            },
+            {
+              "tone": 15,
+              "hex": "#2c2600"
+            },
+            {
+              "tone": 20,
+              "hex": "#383100"
+            },
+            {
+              "tone": 25,
+              "hex": "#443c00"
+            },
+            {
+              "tone": 30,
+              "hex": "#514700"
+            },
+            {
+              "tone": 35,
+              "hex": "#5e5300"
+            },
+            {
+              "tone": 40,
+              "hex": "#6b5f00"
+            },
+            {
+              "tone": 45,
+              "hex": "#796b00"
+            },
+            {
+              "tone": 50,
+              "hex": "#877800"
+            },
+            {
+              "tone": 55,
+              "hex": "#958510"
+            },
+            {
+              "tone": 60,
+              "hex": "#a19229"
+            },
+            {
+              "tone": 65,
+              "hex": "#aea03e"
+            },
+            {
+              "tone": 70,
+              "hex": "#bcae4e"
+            },
+            {
+              "tone": 75,
+              "hex": "#cdbe59"
+            },
+            {
+              "tone": 80,
+              "hex": "#dfce65"
+            },
+            {
+              "tone": 85,
+              "hex": "#eedf75"
+            },
+            {
+              "tone": 90,
+              "hex": "#fdee8c"
+            },
+            {
+              "tone": 95,
+              "hex": "#fff7c2"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#5DCE5F",
+          "semantic": "Success",
+          "hue": 140,
+          "chroma": 71,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001701"
+            },
+            {
+              "tone": 10,
+              "hex": "#002401"
+            },
+            {
+              "tone": 15,
+              "hex": "#013004"
+            },
+            {
+              "tone": 20,
+              "hex": "#063c0a"
+            },
+            {
+              "tone": 25,
+              "hex": "#0f4812"
+            },
+            {
+              "tone": 30,
+              "hex": "#19551c"
+            },
+            {
+              "tone": 35,
+              "hex": "#246226"
+            },
+            {
+              "tone": 40,
+              "hex": "#2f6e30"
+            },
+            {
+              "tone": 45,
+              "hex": "#3b7b3c"
+            },
+            {
+              "tone": 50,
+              "hex": "#488948"
+            },
+            {
+              "tone": 55,
+              "hex": "#559655"
+            },
+            {
+              "tone": 60,
+              "hex": "#63a362"
+            },
+            {
+              "tone": 65,
+              "hex": "#72b071"
+            },
+            {
+              "tone": 70,
+              "hex": "#83bc82"
+            },
+            {
+              "tone": 75,
+              "hex": "#96c894"
+            },
+            {
+              "tone": 80,
+              "hex": "#a8d4a6"
+            },
+            {
+              "tone": 85,
+              "hex": "#bbe1b9"
+            },
+            {
+              "tone": 90,
+              "hex": "#cdedcc"
+            },
+            {
+              "tone": 95,
+              "hex": "#e0f9df"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#60CFD3",
+          "hue": 201,
+          "chroma": 33,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001517"
+            },
+            {
+              "tone": 10,
+              "hex": "#002123"
+            },
+            {
+              "tone": 15,
+              "hex": "#002e30"
+            },
+            {
+              "tone": 20,
+              "hex": "#00393c"
+            },
+            {
+              "tone": 25,
+              "hex": "#004649"
+            },
+            {
+              "tone": 30,
+              "hex": "#005356"
+            },
+            {
+              "tone": 35,
+              "hex": "#006063"
+            },
+            {
+              "tone": 40,
+              "hex": "#006c70"
+            },
+            {
+              "tone": 45,
+              "hex": "#007a7e"
+            },
+            {
+              "tone": 50,
+              "hex": "#00888c"
+            },
+            {
+              "tone": 55,
+              "hex": "#119599"
+            },
+            {
+              "tone": 60,
+              "hex": "#2aa2a5"
+            },
+            {
+              "tone": 65,
+              "hex": "#41aeb1"
+            },
+            {
+              "tone": 70,
+              "hex": "#5ababc"
+            },
+            {
+              "tone": 75,
+              "hex": "#74c6c7"
+            },
+            {
+              "tone": 80,
+              "hex": "#8dd2d3"
+            },
+            {
+              "tone": 85,
+              "hex": "#9ce0e1"
+            },
+            {
+              "tone": 90,
+              "hex": "#a9eff0"
+            },
+            {
+              "tone": 95,
+              "hex": "#cef9fa"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#6CD9A8",
+          "hue": 161,
+          "chroma": 45,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001709"
+            },
+            {
+              "tone": 10,
+              "hex": "#002312"
+            },
+            {
+              "tone": 15,
+              "hex": "#002f1c"
+            },
+            {
+              "tone": 20,
+              "hex": "#003b24"
+            },
+            {
+              "tone": 25,
+              "hex": "#00482d"
+            },
+            {
+              "tone": 30,
+              "hex": "#045538"
+            },
+            {
+              "tone": 35,
+              "hex": "#106144"
+            },
+            {
+              "tone": 40,
+              "hex": "#1b6e4f"
+            },
+            {
+              "tone": 45,
+              "hex": "#277b5b"
+            },
+            {
+              "tone": 50,
+              "hex": "#328767"
+            },
+            {
+              "tone": 55,
+              "hex": "#3d9474"
+            },
+            {
+              "tone": 60,
+              "hex": "#4ba282"
+            },
+            {
+              "tone": 65,
+              "hex": "#5aae8f"
+            },
+            {
+              "tone": 70,
+              "hex": "#6cbb9e"
+            },
+            {
+              "tone": 75,
+              "hex": "#80c7ac"
+            },
+            {
+              "tone": 80,
+              "hex": "#94d3bb"
+            },
+            {
+              "tone": 85,
+              "hex": "#a2e1c9"
+            },
+            {
+              "tone": 90,
+              "hex": "#b0f0d7"
+            },
+            {
+              "tone": 95,
+              "hex": "#d1fbea"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#5681FF",
+          "hue": 290,
+          "chroma": 72,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#030f2b"
+            },
+            {
+              "tone": 10,
+              "hex": "#081a3e"
+            },
+            {
+              "tone": 15,
+              "hex": "#0f234d"
+            },
+            {
+              "tone": 20,
+              "hex": "#172f5c"
+            },
+            {
+              "tone": 25,
+              "hex": "#203a6c"
+            },
+            {
+              "tone": 30,
+              "hex": "#2b457c"
+            },
+            {
+              "tone": 35,
+              "hex": "#37508a"
+            },
+            {
+              "tone": 40,
+              "hex": "#435c98"
+            },
+            {
+              "tone": 45,
+              "hex": "#5168a4"
+            },
+            {
+              "tone": 50,
+              "hex": "#5e76b1"
+            },
+            {
+              "tone": 55,
+              "hex": "#6d82bc"
+            },
+            {
+              "tone": 60,
+              "hex": "#7c8fc8"
+            },
+            {
+              "tone": 65,
+              "hex": "#8c9cd2"
+            },
+            {
+              "tone": 70,
+              "hex": "#9caadc"
+            },
+            {
+              "tone": 75,
+              "hex": "#abb7e6"
+            },
+            {
+              "tone": 80,
+              "hex": "#bdc5eb"
+            },
+            {
+              "tone": 85,
+              "hex": "#ccd3f5"
+            },
+            {
+              "tone": 90,
+              "hex": "#dbe1ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#edf0ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#B780F6",
+          "hue": 310,
+          "chroma": 68,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#180729"
+            },
+            {
+              "tone": 10,
+              "hex": "#270c3f"
+            },
+            {
+              "tone": 15,
+              "hex": "#351154"
+            },
+            {
+              "tone": 20,
+              "hex": "#441969"
+            },
+            {
+              "tone": 25,
+              "hex": "#52237b"
+            },
+            {
+              "tone": 30,
+              "hex": "#5f2e8a"
+            },
+            {
+              "tone": 35,
+              "hex": "#6c3a98"
+            },
+            {
+              "tone": 40,
+              "hex": "#7847a3"
+            },
+            {
+              "tone": 45,
+              "hex": "#8554b0"
+            },
+            {
+              "tone": 50,
+              "hex": "#9162bb"
+            },
+            {
+              "tone": 55,
+              "hex": "#9e70c5"
+            },
+            {
+              "tone": 60,
+              "hex": "#aa7ecf"
+            },
+            {
+              "tone": 65,
+              "hex": "#b68cd8"
+            },
+            {
+              "tone": 70,
+              "hex": "#c39ce3"
+            },
+            {
+              "tone": 75,
+              "hex": "#d0aaec"
+            },
+            {
+              "tone": 80,
+              "hex": "#ddb9f6"
+            },
+            {
+              "tone": 85,
+              "hex": "#e8c9fc"
+            },
+            {
+              "tone": 90,
+              "hex": "#f2daff"
+            },
+            {
+              "tone": 95,
+              "hex": "#f8ecff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#F680E8",
+          "hue": 331,
+          "chroma": 67,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#22031f"
+            },
+            {
+              "tone": 10,
+              "hex": "#350332"
+            },
+            {
+              "tone": 15,
+              "hex": "#490045"
+            },
+            {
+              "tone": 20,
+              "hex": "#5c0158"
+            },
+            {
+              "tone": 25,
+              "hex": "#6c0a68"
+            },
+            {
+              "tone": 30,
+              "hex": "#7a1975"
+            },
+            {
+              "tone": 35,
+              "hex": "#882882"
+            },
+            {
+              "tone": 40,
+              "hex": "#95378e"
+            },
+            {
+              "tone": 45,
+              "hex": "#a2469b"
+            },
+            {
+              "tone": 50,
+              "hex": "#ad55a5"
+            },
+            {
+              "tone": 55,
+              "hex": "#b964b1"
+            },
+            {
+              "tone": 60,
+              "hex": "#c474bc"
+            },
+            {
+              "tone": 65,
+              "hex": "#cf83c6"
+            },
+            {
+              "tone": 70,
+              "hex": "#d993d2"
+            },
+            {
+              "tone": 75,
+              "hex": "#e4a3dc"
+            },
+            {
+              "tone": 80,
+              "hex": "#f0b3e8"
+            },
+            {
+              "tone": 85,
+              "hex": "#f7c4f2"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd5fb"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffebfd"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "y2k",
+    "title": "Y2K Theme Palette",
+    "subtitle": "A bubbly, playful pop theme: hot pink body, lime green accents, Crimson Text headings + Poppins body.",
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "display": "Crimson Text",
+    "shadowDescription": null,
+    "swatches": [],
+    "ramps": {
+      "light": [
+        {
+          "name": "Y2K Neutral",
+          "sourceHex": "#FFF6ED",
+          "hue": 75,
+          "chroma": 6,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#15100b"
+            },
+            {
+              "tone": 10,
+              "hex": "#211a13"
+            },
+            {
+              "tone": 15,
+              "hex": "#2d241b"
+            },
+            {
+              "tone": 20,
+              "hex": "#382e24"
+            },
+            {
+              "tone": 25,
+              "hex": "#433930"
+            },
+            {
+              "tone": 30,
+              "hex": "#4f453b"
+            },
+            {
+              "tone": 35,
+              "hex": "#5a5146"
+            },
+            {
+              "tone": 40,
+              "hex": "#675d52"
+            },
+            {
+              "tone": 45,
+              "hex": "#73695e"
+            },
+            {
+              "tone": 50,
+              "hex": "#7f766a"
+            },
+            {
+              "tone": 55,
+              "hex": "#8d8275"
+            },
+            {
+              "tone": 60,
+              "hex": "#9a8f82"
+            },
+            {
+              "tone": 65,
+              "hex": "#a99c8e"
+            },
+            {
+              "tone": 70,
+              "hex": "#b6aa9c"
+            },
+            {
+              "tone": 75,
+              "hex": "#c4b8a9"
+            },
+            {
+              "tone": 80,
+              "hex": "#d1c5b8"
+            },
+            {
+              "tone": 85,
+              "hex": "#dfd5c9"
+            },
+            {
+              "tone": 90,
+              "hex": "#f1e6db"
+            },
+            {
+              "tone": 95,
+              "hex": "#fff6ed"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Periwinkle",
+          "sourceHex": "#CCCFFA",
+          "hue": 290,
+          "chroma": 23,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0e0634"
+            },
+            {
+              "tone": 10,
+              "hex": "#180d4a"
+            },
+            {
+              "tone": 15,
+              "hex": "#21155e"
+            },
+            {
+              "tone": 20,
+              "hex": "#2a1e71"
+            },
+            {
+              "tone": 25,
+              "hex": "#342883"
+            },
+            {
+              "tone": 30,
+              "hex": "#3e3395"
+            },
+            {
+              "tone": 35,
+              "hex": "#493fa6"
+            },
+            {
+              "tone": 40,
+              "hex": "#544bb6"
+            },
+            {
+              "tone": 45,
+              "hex": "#5f58c6"
+            },
+            {
+              "tone": 50,
+              "hex": "#6b65d5"
+            },
+            {
+              "tone": 55,
+              "hex": "#7772e3"
+            },
+            {
+              "tone": 60,
+              "hex": "#8482f1"
+            },
+            {
+              "tone": 65,
+              "hex": "#9595fc"
+            },
+            {
+              "tone": 70,
+              "hex": "#a7a9fd"
+            },
+            {
+              "tone": 75,
+              "hex": "#babefb"
+            },
+            {
+              "tone": 80,
+              "hex": "#cccffa"
+            },
+            {
+              "tone": 85,
+              "hex": "#daddfa"
+            },
+            {
+              "tone": 90,
+              "hex": "#e5e7fc"
+            },
+            {
+              "tone": 95,
+              "hex": "#f1f1fe"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#C5E17A",
+          "semantic": "Success",
+          "hue": 118,
+          "chroma": 53,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0d1400"
+            },
+            {
+              "tone": 10,
+              "hex": "#171f00"
+            },
+            {
+              "tone": 15,
+              "hex": "#212a00"
+            },
+            {
+              "tone": 20,
+              "hex": "#2a3600"
+            },
+            {
+              "tone": 25,
+              "hex": "#344200"
+            },
+            {
+              "tone": 30,
+              "hex": "#3f4e00"
+            },
+            {
+              "tone": 35,
+              "hex": "#495b00"
+            },
+            {
+              "tone": 40,
+              "hex": "#546800"
+            },
+            {
+              "tone": 45,
+              "hex": "#5f7500"
+            },
+            {
+              "tone": 50,
+              "hex": "#6a8300"
+            },
+            {
+              "tone": 55,
+              "hex": "#769100"
+            },
+            {
+              "tone": 60,
+              "hex": "#83a013"
+            },
+            {
+              "tone": 65,
+              "hex": "#93b02e"
+            },
+            {
+              "tone": 70,
+              "hex": "#a4c246"
+            },
+            {
+              "tone": 75,
+              "hex": "#b5d360"
+            },
+            {
+              "tone": 80,
+              "hex": "#c5e17a"
+            },
+            {
+              "tone": 85,
+              "hex": "#d4ec96"
+            },
+            {
+              "tone": 90,
+              "hex": "#dff3b2"
+            },
+            {
+              "tone": 95,
+              "hex": "#ecfacd"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#FF6F7A",
+          "semantic": "Error",
+          "hue": 21,
+          "chroma": 60,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#2b0004"
+            },
+            {
+              "tone": 10,
+              "hex": "#3d0009"
+            },
+            {
+              "tone": 15,
+              "hex": "#4f000f"
+            },
+            {
+              "tone": 20,
+              "hex": "#610016"
+            },
+            {
+              "tone": 25,
+              "hex": "#75001c"
+            },
+            {
+              "tone": 30,
+              "hex": "#880023"
+            },
+            {
+              "tone": 35,
+              "hex": "#9d002a"
+            },
+            {
+              "tone": 40,
+              "hex": "#b20031"
+            },
+            {
+              "tone": 45,
+              "hex": "#c70039"
+            },
+            {
+              "tone": 50,
+              "hex": "#d91b44"
+            },
+            {
+              "tone": 55,
+              "hex": "#e83250"
+            },
+            {
+              "tone": 60,
+              "hex": "#f7465e"
+            },
+            {
+              "tone": 65,
+              "hex": "#ff5f6f"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff7d85"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff969a"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffadaf"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc3c3"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd7d7"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffebeb"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#FFD34F",
+          "semantic": "Warning",
+          "hue": 88,
+          "chroma": 68,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#190f00"
+            },
+            {
+              "tone": 10,
+              "hex": "#251a00"
+            },
+            {
+              "tone": 15,
+              "hex": "#312400"
+            },
+            {
+              "tone": 20,
+              "hex": "#3d2e00"
+            },
+            {
+              "tone": 25,
+              "hex": "#4a3900"
+            },
+            {
+              "tone": 30,
+              "hex": "#584400"
+            },
+            {
+              "tone": 35,
+              "hex": "#664f00"
+            },
+            {
+              "tone": 40,
+              "hex": "#745b00"
+            },
+            {
+              "tone": 45,
+              "hex": "#836700"
+            },
+            {
+              "tone": 50,
+              "hex": "#927300"
+            },
+            {
+              "tone": 55,
+              "hex": "#a17f00"
+            },
+            {
+              "tone": 60,
+              "hex": "#b08c00"
+            },
+            {
+              "tone": 65,
+              "hex": "#c09900"
+            },
+            {
+              "tone": 70,
+              "hex": "#d0a600"
+            },
+            {
+              "tone": 75,
+              "hex": "#e0b300"
+            },
+            {
+              "tone": 80,
+              "hex": "#eec130"
+            },
+            {
+              "tone": 85,
+              "hex": "#f9d059"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffe08a"
+            },
+            {
+              "tone": 95,
+              "hex": "#fff0c7"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#00A8FF",
+          "hue": 264,
+          "chroma": 53,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001226"
+            },
+            {
+              "tone": 10,
+              "hex": "#001e35"
+            },
+            {
+              "tone": 15,
+              "hex": "#002844"
+            },
+            {
+              "tone": 20,
+              "hex": "#003454"
+            },
+            {
+              "tone": 25,
+              "hex": "#003f65"
+            },
+            {
+              "tone": 30,
+              "hex": "#004b76"
+            },
+            {
+              "tone": 35,
+              "hex": "#005788"
+            },
+            {
+              "tone": 40,
+              "hex": "#00649b"
+            },
+            {
+              "tone": 45,
+              "hex": "#0071ae"
+            },
+            {
+              "tone": 50,
+              "hex": "#007ec1"
+            },
+            {
+              "tone": 55,
+              "hex": "#008bd5"
+            },
+            {
+              "tone": 60,
+              "hex": "#0099e9"
+            },
+            {
+              "tone": 65,
+              "hex": "#00a7fd"
+            },
+            {
+              "tone": 70,
+              "hex": "#49b4ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#70c1ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#90ceff"
+            },
+            {
+              "tone": 85,
+              "hex": "#addbff"
+            },
+            {
+              "tone": 90,
+              "hex": "#c9e7ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#e4f3ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#FF72B6",
+          "hue": 351,
+          "chroma": 61,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#290014"
+            },
+            {
+              "tone": 10,
+              "hex": "#3a0020"
+            },
+            {
+              "tone": 15,
+              "hex": "#4b002b"
+            },
+            {
+              "tone": 20,
+              "hex": "#5d0037"
+            },
+            {
+              "tone": 25,
+              "hex": "#6f0043"
+            },
+            {
+              "tone": 30,
+              "hex": "#82004f"
+            },
+            {
+              "tone": 35,
+              "hex": "#96005c"
+            },
+            {
+              "tone": 40,
+              "hex": "#aa0069"
+            },
+            {
+              "tone": 45,
+              "hex": "#be0077"
+            },
+            {
+              "tone": 50,
+              "hex": "#ce1e83"
+            },
+            {
+              "tone": 55,
+              "hex": "#dd3390"
+            },
+            {
+              "tone": 60,
+              "hex": "#ec469d"
+            },
+            {
+              "tone": 65,
+              "hex": "#f958aa"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff73b6"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff8fc2"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffa8cd"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffbfd9"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd5e6"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeaf2"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#A589FF",
+          "hue": 303,
+          "chroma": 66,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#150136"
+            },
+            {
+              "tone": 10,
+              "hex": "#21014e"
+            },
+            {
+              "tone": 15,
+              "hex": "#2c0662"
+            },
+            {
+              "tone": 20,
+              "hex": "#370f75"
+            },
+            {
+              "tone": 25,
+              "hex": "#431a88"
+            },
+            {
+              "tone": 30,
+              "hex": "#4e259a"
+            },
+            {
+              "tone": 35,
+              "hex": "#5a31ac"
+            },
+            {
+              "tone": 40,
+              "hex": "#663ebd"
+            },
+            {
+              "tone": 45,
+              "hex": "#724bcd"
+            },
+            {
+              "tone": 50,
+              "hex": "#7e58dc"
+            },
+            {
+              "tone": 55,
+              "hex": "#8a66ea"
+            },
+            {
+              "tone": 60,
+              "hex": "#9775f7"
+            },
+            {
+              "tone": 65,
+              "hex": "#a385ff"
+            },
+            {
+              "tone": 70,
+              "hex": "#af98ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#bbaaff"
+            },
+            {
+              "tone": 80,
+              "hex": "#c8bcff"
+            },
+            {
+              "tone": 85,
+              "hex": "#d5cdff"
+            },
+            {
+              "tone": 90,
+              "hex": "#e3deff"
+            },
+            {
+              "tone": 95,
+              "hex": "#f1eeff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#42D4D0",
+          "hue": 193,
+          "chroma": 40,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001615"
+            },
+            {
+              "tone": 10,
+              "hex": "#002221"
+            },
+            {
+              "tone": 15,
+              "hex": "#002d2c"
+            },
+            {
+              "tone": 20,
+              "hex": "#003938"
+            },
+            {
+              "tone": 25,
+              "hex": "#004544"
+            },
+            {
+              "tone": 30,
+              "hex": "#005250"
+            },
+            {
+              "tone": 35,
+              "hex": "#005f5d"
+            },
+            {
+              "tone": 40,
+              "hex": "#006d6b"
+            },
+            {
+              "tone": 45,
+              "hex": "#007b78"
+            },
+            {
+              "tone": 50,
+              "hex": "#008986"
+            },
+            {
+              "tone": 55,
+              "hex": "#009794"
+            },
+            {
+              "tone": 60,
+              "hex": "#00a6a3"
+            },
+            {
+              "tone": 65,
+              "hex": "#00b5b1"
+            },
+            {
+              "tone": 70,
+              "hex": "#00c4c0"
+            },
+            {
+              "tone": 75,
+              "hex": "#47d0cc"
+            },
+            {
+              "tone": 80,
+              "hex": "#73dbd7"
+            },
+            {
+              "tone": 85,
+              "hex": "#95e5e2"
+            },
+            {
+              "tone": 90,
+              "hex": "#b2f0ed"
+            },
+            {
+              "tone": 95,
+              "hex": "#cdfcf9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#FF9F4A",
+          "hue": 63,
+          "chroma": 64,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#240600"
+            },
+            {
+              "tone": 10,
+              "hex": "#320f00"
+            },
+            {
+              "tone": 15,
+              "hex": "#411800"
+            },
+            {
+              "tone": 20,
+              "hex": "#502100"
+            },
+            {
+              "tone": 25,
+              "hex": "#5f2a00"
+            },
+            {
+              "tone": 30,
+              "hex": "#703400"
+            },
+            {
+              "tone": 35,
+              "hex": "#803e00"
+            },
+            {
+              "tone": 40,
+              "hex": "#904800"
+            },
+            {
+              "tone": 45,
+              "hex": "#a15300"
+            },
+            {
+              "tone": 50,
+              "hex": "#b05f00"
+            },
+            {
+              "tone": 55,
+              "hex": "#c26a00"
+            },
+            {
+              "tone": 60,
+              "hex": "#d47500"
+            },
+            {
+              "tone": 65,
+              "hex": "#e77f00"
+            },
+            {
+              "tone": 70,
+              "hex": "#fa8b00"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff9e48"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffb477"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc89d"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdbbf"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffede0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#48C99A",
+          "hue": 164,
+          "chroma": 48,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#00170c"
+            },
+            {
+              "tone": 10,
+              "hex": "#002315"
+            },
+            {
+              "tone": 15,
+              "hex": "#002f1e"
+            },
+            {
+              "tone": 20,
+              "hex": "#003b28"
+            },
+            {
+              "tone": 25,
+              "hex": "#004731"
+            },
+            {
+              "tone": 30,
+              "hex": "#00553b"
+            },
+            {
+              "tone": 35,
+              "hex": "#006246"
+            },
+            {
+              "tone": 40,
+              "hex": "#007050"
+            },
+            {
+              "tone": 45,
+              "hex": "#007e5b"
+            },
+            {
+              "tone": 50,
+              "hex": "#008d65"
+            },
+            {
+              "tone": 55,
+              "hex": "#009b70"
+            },
+            {
+              "tone": 60,
+              "hex": "#00ab7c"
+            },
+            {
+              "tone": 65,
+              "hex": "#0ab987"
+            },
+            {
+              "tone": 70,
+              "hex": "#42c696"
+            },
+            {
+              "tone": 75,
+              "hex": "#64d1a6"
+            },
+            {
+              "tone": 80,
+              "hex": "#81dcb6"
+            },
+            {
+              "tone": 85,
+              "hex": "#9ce7c6"
+            },
+            {
+              "tone": 90,
+              "hex": "#b6f2d7"
+            },
+            {
+              "tone": 95,
+              "hex": "#cffde8"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ],
+      "dark": [
+        {
+          "name": "Y2K Neutral",
+          "sourceHex": "#FFF6ED",
+          "hue": 75,
+          "chroma": 6,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0e0f1a"
+            },
+            {
+              "tone": 10,
+              "hex": "#16182b"
+            },
+            {
+              "tone": 15,
+              "hex": "#1a1d31"
+            },
+            {
+              "tone": 20,
+              "hex": "#1f2238"
+            },
+            {
+              "tone": 25,
+              "hex": "#2c3048"
+            },
+            {
+              "tone": 30,
+              "hex": "#3d415b"
+            },
+            {
+              "tone": 35,
+              "hex": "#4a4f6b"
+            },
+            {
+              "tone": 40,
+              "hex": "#565b79"
+            },
+            {
+              "tone": 45,
+              "hex": "#636889"
+            },
+            {
+              "tone": 50,
+              "hex": "#6f7599"
+            },
+            {
+              "tone": 55,
+              "hex": "#7c83a9"
+            },
+            {
+              "tone": 60,
+              "hex": "#8a91b8"
+            },
+            {
+              "tone": 65,
+              "hex": "#989fc8"
+            },
+            {
+              "tone": 70,
+              "hex": "#a6acd6"
+            },
+            {
+              "tone": 75,
+              "hex": "#b5badd"
+            },
+            {
+              "tone": 80,
+              "hex": "#c2c7e4"
+            },
+            {
+              "tone": 85,
+              "hex": "#d0d4eb"
+            },
+            {
+              "tone": 90,
+              "hex": "#dfe2f3"
+            },
+            {
+              "tone": 95,
+              "hex": "#edeffc"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Periwinkle",
+          "sourceHex": "#CCCFFA",
+          "hue": 290,
+          "chroma": 23,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0e092f"
+            },
+            {
+              "tone": 10,
+              "hex": "#171143"
+            },
+            {
+              "tone": 15,
+              "hex": "#211a56"
+            },
+            {
+              "tone": 20,
+              "hex": "#2a2367"
+            },
+            {
+              "tone": 25,
+              "hex": "#342e79"
+            },
+            {
+              "tone": 30,
+              "hex": "#3e3989"
+            },
+            {
+              "tone": 35,
+              "hex": "#49449a"
+            },
+            {
+              "tone": 40,
+              "hex": "#5450a9"
+            },
+            {
+              "tone": 45,
+              "hex": "#605db9"
+            },
+            {
+              "tone": 50,
+              "hex": "#6b69c7"
+            },
+            {
+              "tone": 55,
+              "hex": "#7877d5"
+            },
+            {
+              "tone": 60,
+              "hex": "#8586e3"
+            },
+            {
+              "tone": 65,
+              "hex": "#9698ee"
+            },
+            {
+              "tone": 70,
+              "hex": "#a7aaf9"
+            },
+            {
+              "tone": 75,
+              "hex": "#babefb"
+            },
+            {
+              "tone": 80,
+              "hex": "#cccffa"
+            },
+            {
+              "tone": 85,
+              "hex": "#daddfa"
+            },
+            {
+              "tone": 90,
+              "hex": "#e5e7fc"
+            },
+            {
+              "tone": 95,
+              "hex": "#f1f1fe"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Green",
+          "sourceHex": "#C5E17A",
+          "semantic": "Success",
+          "hue": 118,
+          "chroma": 53,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#0d1400"
+            },
+            {
+              "tone": 10,
+              "hex": "#171f00"
+            },
+            {
+              "tone": 15,
+              "hex": "#212a00"
+            },
+            {
+              "tone": 20,
+              "hex": "#2a3600"
+            },
+            {
+              "tone": 25,
+              "hex": "#344200"
+            },
+            {
+              "tone": 30,
+              "hex": "#3f4e00"
+            },
+            {
+              "tone": 35,
+              "hex": "#495b00"
+            },
+            {
+              "tone": 40,
+              "hex": "#546800"
+            },
+            {
+              "tone": 45,
+              "hex": "#5f7500"
+            },
+            {
+              "tone": 50,
+              "hex": "#6b8212"
+            },
+            {
+              "tone": 55,
+              "hex": "#778f27"
+            },
+            {
+              "tone": 60,
+              "hex": "#859f35"
+            },
+            {
+              "tone": 65,
+              "hex": "#95b041"
+            },
+            {
+              "tone": 70,
+              "hex": "#a5c251"
+            },
+            {
+              "tone": 75,
+              "hex": "#b5d263"
+            },
+            {
+              "tone": 80,
+              "hex": "#c5e17a"
+            },
+            {
+              "tone": 85,
+              "hex": "#d3ec96"
+            },
+            {
+              "tone": 90,
+              "hex": "#e0f3b4"
+            },
+            {
+              "tone": 95,
+              "hex": "#ecf9d1"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "sourceHex": "#FF6F7A",
+          "semantic": "Error",
+          "hue": 21,
+          "chroma": 60,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#2b0004"
+            },
+            {
+              "tone": 10,
+              "hex": "#3d0009"
+            },
+            {
+              "tone": 15,
+              "hex": "#4f000f"
+            },
+            {
+              "tone": 20,
+              "hex": "#610016"
+            },
+            {
+              "tone": 25,
+              "hex": "#75001c"
+            },
+            {
+              "tone": 30,
+              "hex": "#880023"
+            },
+            {
+              "tone": 35,
+              "hex": "#9c022b"
+            },
+            {
+              "tone": 40,
+              "hex": "#ad1835"
+            },
+            {
+              "tone": 45,
+              "hex": "#bd2940"
+            },
+            {
+              "tone": 50,
+              "hex": "#cc384c"
+            },
+            {
+              "tone": 55,
+              "hex": "#db4859"
+            },
+            {
+              "tone": 60,
+              "hex": "#ea5866"
+            },
+            {
+              "tone": 65,
+              "hex": "#f76874"
+            },
+            {
+              "tone": 70,
+              "hex": "#ff7d85"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff969a"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffadaf"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc3c3"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd7d7"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffebeb"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Yellow",
+          "sourceHex": "#FFD34F",
+          "semantic": "Warning",
+          "hue": 88,
+          "chroma": 68,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#190f00"
+            },
+            {
+              "tone": 10,
+              "hex": "#251a00"
+            },
+            {
+              "tone": 15,
+              "hex": "#312400"
+            },
+            {
+              "tone": 20,
+              "hex": "#3d2e00"
+            },
+            {
+              "tone": 25,
+              "hex": "#4a3900"
+            },
+            {
+              "tone": 30,
+              "hex": "#584400"
+            },
+            {
+              "tone": 35,
+              "hex": "#664f00"
+            },
+            {
+              "tone": 40,
+              "hex": "#745b00"
+            },
+            {
+              "tone": 45,
+              "hex": "#836700"
+            },
+            {
+              "tone": 50,
+              "hex": "#927300"
+            },
+            {
+              "tone": 55,
+              "hex": "#a17f00"
+            },
+            {
+              "tone": 60,
+              "hex": "#b08c00"
+            },
+            {
+              "tone": 65,
+              "hex": "#c09900"
+            },
+            {
+              "tone": 70,
+              "hex": "#d0a601"
+            },
+            {
+              "tone": 75,
+              "hex": "#dcb436"
+            },
+            {
+              "tone": 80,
+              "hex": "#e8c255"
+            },
+            {
+              "tone": 85,
+              "hex": "#f3d172"
+            },
+            {
+              "tone": 90,
+              "hex": "#fde08f"
+            },
+            {
+              "tone": 95,
+              "hex": "#fff0c7"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Blue",
+          "sourceHex": "#00A8FF",
+          "hue": 264,
+          "chroma": 53,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001226"
+            },
+            {
+              "tone": 10,
+              "hex": "#001e35"
+            },
+            {
+              "tone": 15,
+              "hex": "#002844"
+            },
+            {
+              "tone": 20,
+              "hex": "#003454"
+            },
+            {
+              "tone": 25,
+              "hex": "#003f65"
+            },
+            {
+              "tone": 30,
+              "hex": "#004b76"
+            },
+            {
+              "tone": 35,
+              "hex": "#005788"
+            },
+            {
+              "tone": 40,
+              "hex": "#00649b"
+            },
+            {
+              "tone": 45,
+              "hex": "#0071ae"
+            },
+            {
+              "tone": 50,
+              "hex": "#007ec1"
+            },
+            {
+              "tone": 55,
+              "hex": "#008bd5"
+            },
+            {
+              "tone": 60,
+              "hex": "#0099e9"
+            },
+            {
+              "tone": 65,
+              "hex": "#00a7fd"
+            },
+            {
+              "tone": 70,
+              "hex": "#49b4ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#70c1ff"
+            },
+            {
+              "tone": 80,
+              "hex": "#90ceff"
+            },
+            {
+              "tone": 85,
+              "hex": "#addbff"
+            },
+            {
+              "tone": 90,
+              "hex": "#c9e7ff"
+            },
+            {
+              "tone": 95,
+              "hex": "#e4f3ff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Pink",
+          "sourceHex": "#FF72B6",
+          "hue": 351,
+          "chroma": 61,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#290014"
+            },
+            {
+              "tone": 10,
+              "hex": "#3a0020"
+            },
+            {
+              "tone": 15,
+              "hex": "#4b002b"
+            },
+            {
+              "tone": 20,
+              "hex": "#5d0037"
+            },
+            {
+              "tone": 25,
+              "hex": "#6f0043"
+            },
+            {
+              "tone": 30,
+              "hex": "#82004f"
+            },
+            {
+              "tone": 35,
+              "hex": "#94065c"
+            },
+            {
+              "tone": 40,
+              "hex": "#a41968"
+            },
+            {
+              "tone": 45,
+              "hex": "#b42975"
+            },
+            {
+              "tone": 50,
+              "hex": "#c33982"
+            },
+            {
+              "tone": 55,
+              "hex": "#d2488e"
+            },
+            {
+              "tone": 60,
+              "hex": "#e0579b"
+            },
+            {
+              "tone": 65,
+              "hex": "#ee67a9"
+            },
+            {
+              "tone": 70,
+              "hex": "#fa78b6"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff8fc2"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffa8cd"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffbfd9"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffd5e6"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffeaf2"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Purple",
+          "sourceHex": "#A589FF",
+          "hue": 303,
+          "chroma": 66,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#140531"
+            },
+            {
+              "tone": 10,
+              "hex": "#200946"
+            },
+            {
+              "tone": 15,
+              "hex": "#2a1159"
+            },
+            {
+              "tone": 20,
+              "hex": "#361a6b"
+            },
+            {
+              "tone": 25,
+              "hex": "#41247d"
+            },
+            {
+              "tone": 30,
+              "hex": "#4c2f8e"
+            },
+            {
+              "tone": 35,
+              "hex": "#583a9f"
+            },
+            {
+              "tone": 40,
+              "hex": "#6446af"
+            },
+            {
+              "tone": 45,
+              "hex": "#7053be"
+            },
+            {
+              "tone": 50,
+              "hex": "#7c5fcd"
+            },
+            {
+              "tone": 55,
+              "hex": "#886ddb"
+            },
+            {
+              "tone": 60,
+              "hex": "#957be9"
+            },
+            {
+              "tone": 65,
+              "hex": "#a289f5"
+            },
+            {
+              "tone": 70,
+              "hex": "#af98ff"
+            },
+            {
+              "tone": 75,
+              "hex": "#bbaaff"
+            },
+            {
+              "tone": 80,
+              "hex": "#c8bcff"
+            },
+            {
+              "tone": 85,
+              "hex": "#d5cdff"
+            },
+            {
+              "tone": 90,
+              "hex": "#e3deff"
+            },
+            {
+              "tone": 95,
+              "hex": "#f1eeff"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Cyan",
+          "sourceHex": "#42D4D0",
+          "hue": 193,
+          "chroma": 40,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#001615"
+            },
+            {
+              "tone": 10,
+              "hex": "#002221"
+            },
+            {
+              "tone": 15,
+              "hex": "#002d2c"
+            },
+            {
+              "tone": 20,
+              "hex": "#003938"
+            },
+            {
+              "tone": 25,
+              "hex": "#004544"
+            },
+            {
+              "tone": 30,
+              "hex": "#005250"
+            },
+            {
+              "tone": 35,
+              "hex": "#005f5d"
+            },
+            {
+              "tone": 40,
+              "hex": "#006d6b"
+            },
+            {
+              "tone": 45,
+              "hex": "#007b78"
+            },
+            {
+              "tone": 50,
+              "hex": "#008986"
+            },
+            {
+              "tone": 55,
+              "hex": "#009794"
+            },
+            {
+              "tone": 60,
+              "hex": "#00a6a3"
+            },
+            {
+              "tone": 65,
+              "hex": "#00b5b1"
+            },
+            {
+              "tone": 70,
+              "hex": "#39c2be"
+            },
+            {
+              "tone": 75,
+              "hex": "#63cdc9"
+            },
+            {
+              "tone": 80,
+              "hex": "#84d8d4"
+            },
+            {
+              "tone": 85,
+              "hex": "#a1e3e0"
+            },
+            {
+              "tone": 90,
+              "hex": "#baeeec"
+            },
+            {
+              "tone": 95,
+              "hex": "#d3faf8"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "sourceHex": "#FF9F4A",
+          "hue": 63,
+          "chroma": 64,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#240600"
+            },
+            {
+              "tone": 10,
+              "hex": "#320f00"
+            },
+            {
+              "tone": 15,
+              "hex": "#411800"
+            },
+            {
+              "tone": 20,
+              "hex": "#502100"
+            },
+            {
+              "tone": 25,
+              "hex": "#5f2a00"
+            },
+            {
+              "tone": 30,
+              "hex": "#703400"
+            },
+            {
+              "tone": 35,
+              "hex": "#803e00"
+            },
+            {
+              "tone": 40,
+              "hex": "#904800"
+            },
+            {
+              "tone": 45,
+              "hex": "#a15300"
+            },
+            {
+              "tone": 50,
+              "hex": "#b05f00"
+            },
+            {
+              "tone": 55,
+              "hex": "#c26a00"
+            },
+            {
+              "tone": 60,
+              "hex": "#d47500"
+            },
+            {
+              "tone": 65,
+              "hex": "#e77f00"
+            },
+            {
+              "tone": 70,
+              "hex": "#f48f2c"
+            },
+            {
+              "tone": 75,
+              "hex": "#ff9e48"
+            },
+            {
+              "tone": 80,
+              "hex": "#ffb477"
+            },
+            {
+              "tone": 85,
+              "hex": "#ffc89d"
+            },
+            {
+              "tone": 90,
+              "hex": "#ffdbbf"
+            },
+            {
+              "tone": 95,
+              "hex": "#ffede0"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        },
+        {
+          "name": "Teal",
+          "sourceHex": "#48C99A",
+          "hue": 164,
+          "chroma": 48,
+          "stops": [
+            {
+              "tone": 0,
+              "hex": "#000000"
+            },
+            {
+              "tone": 5,
+              "hex": "#00170c"
+            },
+            {
+              "tone": 10,
+              "hex": "#002315"
+            },
+            {
+              "tone": 15,
+              "hex": "#002f1e"
+            },
+            {
+              "tone": 20,
+              "hex": "#003b28"
+            },
+            {
+              "tone": 25,
+              "hex": "#004731"
+            },
+            {
+              "tone": 30,
+              "hex": "#00553b"
+            },
+            {
+              "tone": 35,
+              "hex": "#006246"
+            },
+            {
+              "tone": 40,
+              "hex": "#007050"
+            },
+            {
+              "tone": 45,
+              "hex": "#007e5b"
+            },
+            {
+              "tone": 50,
+              "hex": "#008d65"
+            },
+            {
+              "tone": 55,
+              "hex": "#009b70"
+            },
+            {
+              "tone": 60,
+              "hex": "#23a97d"
+            },
+            {
+              "tone": 65,
+              "hex": "#40b68b"
+            },
+            {
+              "tone": 70,
+              "hex": "#5bc29a"
+            },
+            {
+              "tone": 75,
+              "hex": "#75cea9"
+            },
+            {
+              "tone": 80,
+              "hex": "#8ed9b9"
+            },
+            {
+              "tone": 85,
+              "hex": "#a6e5c9"
+            },
+            {
+              "tone": 90,
+              "hex": "#bdf0d9"
+            },
+            {
+              "tone": 95,
+              "hex": "#d4fce9"
+            },
+            {
+              "tone": 100,
+              "hex": "#ffffff"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

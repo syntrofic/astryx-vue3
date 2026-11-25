@@ -1,0 +1,344 @@
+{
+  "name": "Pagination",
+  "displayName": "Pagination",
+  "group": "Pagination",
+  "category": "Navigation",
+  "tier": 4,
+  "keywords": [
+    "pagination",
+    "pager",
+    "paginator",
+    "pagenavigation",
+    "paging",
+    "paginate",
+    "pages",
+    "pagecontrol"
+  ],
+  "description": "Pagination lets users step through pages of content. Place it below a table, list, or card grid so users can move forward and backward through results. Pick a variant to match the context: numbered pages for data tables, a count for large lists, compact for tight spaces, or dots for carousels.",
+  "usage": {
+    "description": "Pagination lets users step through pages of content. Place it below a table, list, or card grid so users can move forward and backward through results. Pick a variant to match the context: numbered pages for data tables, a count for large lists, compact for tight spaces, or dots for carousels.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Place pagination below the content it controls so users see results before navigating."
+      },
+      {
+        "guidance": true,
+        "description": "Use the pages variant for data tables where users need to jump to a specific page."
+      },
+      {
+        "guidance": true,
+        "description": "Use the count variant with a page size selector when users need to control how many items they see at once."
+      },
+      {
+        "guidance": true,
+        "description": "Use the dots variant for carousels and walkthroughs where the total is small and position matters more than a number."
+      },
+      {
+        "guidance": true,
+        "description": "Pass totalItems when the total is known so users can see how much content remains."
+      },
+      {
+        "guidance": true,
+        "description": "Pass getPageHref when each page has its own URL, so a page opens in a new tab and its address can be copied."
+      },
+      {
+        "guidance": false,
+        "description": "Show pagination when all items fit on a single page; there is nothing to paginate."
+      },
+      {
+        "guidance": false,
+        "description": "Use the dots variant for more than about 10 pages; the dots become too small to be useful."
+      },
+      {
+        "guidance": false,
+        "description": "Place pagination above the content; users expect it at the bottom."
+      },
+      {
+        "guidance": false,
+        "description": "Navigate in onChange when getPageHref is set; the link navigates, so keep onChange for state or analytics."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Pagination",
+        "required": true,
+        "description": "Navigation landmark containing the current paging controls and optional page-size selector."
+      },
+      {
+        "name": "Control row",
+        "required": true,
+        "description": "The row that holds the previous/next, first/last and page-number buttons and the readout between them."
+      },
+      {
+        "name": "Page-size selector",
+        "required": false,
+        "description": "Optional Selector for choosing how many items appear per page."
+      },
+      {
+        "name": "First/last buttons",
+        "required": false,
+        "description": "Optional Button controls that jump to the first or last known page."
+      },
+      {
+        "name": "Previous/next buttons",
+        "required": true,
+        "description": "Button controls that move backward or forward through the pages."
+      },
+      {
+        "name": "Page number button",
+        "required": false,
+        "description": "Button for one directly selectable page in the numbered presentation."
+      },
+      {
+        "name": "Ellipsis",
+        "required": false,
+        "description": "Visual omission marker between non-adjacent page-number buttons."
+      },
+      {
+        "name": "Count readout",
+        "required": false,
+        "description": "Text showing the current item range and total item count."
+      },
+      {
+        "name": "Compact readout",
+        "required": false,
+        "description": "Text showing the current page and total page count."
+      },
+      {
+        "name": "Dot",
+        "required": false,
+        "description": "Page indicator control that reflects and changes the active page."
+      },
+      {
+        "name": "Page input label",
+        "required": false,
+        "description": "Leading visible label for the editable page-number field."
+      },
+      {
+        "name": "Page input",
+        "required": false,
+        "description": "NumberInput used to enter a page directly."
+      },
+      {
+        "name": "Page input total",
+        "required": false,
+        "description": "Trailing text showing the known total page count."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "page",
+      "type": "number",
+      "required": true,
+      "default": null,
+      "description": "Current page number (1-based). Page 1 is the first page."
+    },
+    {
+      "name": "onChange",
+      "type": "(page: number) => void",
+      "required": true,
+      "default": null,
+      "description": "Called when the page changes. With getPageHref it also runs when a page link is activated: use it there for state or analytics, and do not navigate in it, because the link navigates."
+    },
+    {
+      "name": "changeAction",
+      "type": "(page: number) => void | Promise<void>",
+      "required": false,
+      "default": null,
+      "description": "Async action on page change. Fires after onChange and uses React transitions for built-in loading state."
+    },
+    {
+      "name": "getPageHref",
+      "type": "(page: number, pageSize?: number) => string",
+      "required": false,
+      "default": null,
+      "description": "Returns the URL of a page. When set, the page number, previous, next, first and last controls render as links to it, so a page opens in a new tab, its address can be copied, and it works before scripts load. onChange still runs when a link is activated. pageSize is the current page size when pageSize or pageSizeOptions is set. The dots, the page box and the page-size selector are not links. For a page-size choice, navigate in onPageSizeChange to the URL of page 1 with the new size, not in the onChange(1) that follows. When onChange navigates for the dots or the page box, leave getPageHref unset in the dots and input variants, or their arrow links navigate twice. In cursor pagination, map the page before or after the current one to the cursor's URL. The destination follows the shared navigation rule described on the Link `href` prop."
+    },
+    {
+      "name": "as",
+      "type": "ComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom link component for the links getPageHref makes (e.g. Next.js Link). Overrides the LinkProvider default."
+    },
+    {
+      "name": "totalItems",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Total number of items. Used to calculate page count. Takes precedence over totalPages if both provided."
+    },
+    {
+      "name": "totalPages",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Total number of pages. Use when you know page count but not item count."
+    },
+    {
+      "name": "hasMore",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Whether more pages exist after the current one. Use for cursor-based pagination where total is unknown."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "default": "10",
+      "description": "Number of items per page. Coerced to a positive integer; non-finite values fall back to the default."
+    },
+    {
+      "name": "pageSizeOptions",
+      "type": "number[]",
+      "required": false,
+      "default": null,
+      "description": "Available page size options. Shows a page size selector dropdown when provided."
+    },
+    {
+      "name": "onPageSizeChange",
+      "type": "(pageSize: number) => void",
+      "required": false,
+      "default": null,
+      "description": "Called when the page size changes. Automatically resets to page 1."
+    },
+    {
+      "name": "variant",
+      "type": "'pages' | 'count' | 'compact' | 'dots' | 'input' | 'none'",
+      "required": false,
+      "default": "'pages'",
+      "description": "Visual variant controlling what appears between prev/next buttons. 'pages' shows page number buttons with ellipsis, 'count' shows 'X-Y of Z' text, 'compact' shows 'Page X of Y' (add first/last buttons with hasFirstLast), 'dots' shows dot indicators, 'input' shows an editable page-number box with a leading label ('Page [ n ] / N') flanked by first/last buttons by default (the box needs a known total to clamp against, so it is disabled in cursor/hasMore mode), 'none' shows just prev/next buttons."
+    },
+    {
+      "name": "pageLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The noun rendered before the editable box in the 'input' variant, e.g. 'Page' or 'Row'. Navigation is always page-based (via onChange); this only relabels the box. Defaults to the localized 'Page'."
+    },
+    {
+      "name": "hasFirstLast",
+      "type": "boolean",
+      "required": false,
+      "default": "true for 'input'; false for 'compact'",
+      "description": "Whether to show first/last («/») double-chevron buttons flanking prev/next. Applies to the 'input' variant (shown unless false) and the 'compact' variant (shown only when true); other variants ignore it. Omitted when the page count is unknown (cursor/hasMore pagination)."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Number of pages the previous/next buttons advance per click. Clamped to the valid page range, so a step that would overshoot lands on the first/last page. When greater than 1, the buttons' accessible names reflect the stride. Non-integer or values < 1 fall back to 1."
+    },
+    {
+      "name": "siblingCount",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Number of page buttons to show on each side of the current page. Only applies when variant='pages'."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "required": false,
+      "default": "'md'",
+      "description": "Size of the pagination controls."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the component is disabled."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "'Pagination'",
+      "description": "Accessible label for the navigation landmark."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-pagination",
+        "visualProps": [
+          "size",
+          "variant"
+        ]
+      },
+      {
+        "className": "astryx-pagination-list",
+        "visualProps": [
+          "size",
+          "variant"
+        ]
+      },
+      {
+        "className": "astryx-pagination-item",
+        "states": [
+          "selected",
+          "first",
+          "last"
+        ]
+      },
+      {
+        "className": "astryx-pagination-ellipsis"
+      },
+      {
+        "className": "astryx-pagination-dot",
+        "visualProps": [
+          "size"
+        ],
+        "states": [
+          "active"
+        ]
+      },
+      {
+        "className": "astryx-pagination-input-label",
+        "visualProps": [
+          "size"
+        ]
+      },
+      {
+        "className": "astryx-pagination-input-total",
+        "visualProps": [
+          "size"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Pagination",
+    "docDir": "Pagination",
+    "files": [
+      "Pagination.doc.mjs",
+      "Pagination.tsx",
+      "index.ts"
+    ],
+    "loc": 1079,
+    "exports": [
+      "Pagination",
+      "generatePageRange",
+      "PaginationProps",
+      "PaginationVariant",
+      "PaginationSize"
+    ]
+  },
+  "publicNames": [
+    "Pagination"
+  ]
+}

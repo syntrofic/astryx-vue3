@@ -1,0 +1,235 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "ButtonGroup",
+  "sources": [
+    "src/ButtonGroup/ButtonGroup.tsx",
+    "src/ButtonGroup/ButtonGroupContext.ts",
+    "src/ButtonGroup/index.ts"
+  ],
+  "source": "src/ButtonGroup/ButtonGroup.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "radiusVars",
+        "shadowVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    }
+  ],
+  "tokens": [
+    "--radius-element",
+    "--shadow-high",
+    "--shadow-low",
+    "--shadow-med"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ButtonGroup#styles",
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "tracking": [
+          {
+            "prop": "position",
+            "value": "relative"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 102
+        },
+        "vertical": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 106
+        },
+        "tracking": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 111
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ButtonGroup#elevationStyles",
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "variable": "elevationStyles",
+      "styles": {
+        "none": [
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          }
+        ],
+        "low": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "med": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-med)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "high": [
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-high)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "none": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 121
+        },
+        "low": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 122
+        },
+        "med": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 126
+        },
+        "high": {
+          "file": "src/ButtonGroup/ButtonGroup.tsx",
+          "line": 130
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "group": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "stretch"
+      }
+    },
+    "vertical": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "column"
+      }
+    },
+    "tracking": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative"
+      }
+    },
+    "none": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "none"
+      }
+    },
+    "low": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "var(--shadow-low)",
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "med": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "var(--shadow-med)",
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "high": {
+      "file": "src/ButtonGroup/ButtonGroup.tsx",
+      "group": "elevationStyles",
+      "declarations": {
+        "box-shadow": "var(--shadow-high)",
+        "border-radius": "var(--radius-element)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 7,
+    "expectedStyleKeys": 7,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 11,
+    "staticDeclarations": 11,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 4,
+    "coveragePercent": 100
+  }
+}

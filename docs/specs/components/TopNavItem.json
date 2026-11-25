@@ -1,0 +1,134 @@
+{
+  "name": "TopNavItem",
+  "displayName": "Top Nav Item",
+  "group": "Navigation",
+  "category": "Navigation",
+  "tier": 5,
+  "keywords": [],
+  "description": "Navigation link item for use in TopNav startContent: renders as an anchor with hover and selected states.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Accessible label for the nav item. Rendered as visible text by default. When isIconOnly is true, used as aria-label instead."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Navigation target URL."
+    },
+    {
+      "name": "isSelected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this nav item is currently selected. Sets aria-current=\"page\" and applies highlighted styles."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the nav item is disabled. Sets aria-disabled, drops href/target so the item cannot navigate, and prevents interaction."
+    },
+    {
+      "name": "isIconOnly",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Renders the item as a square icon-only element. When true, label becomes the aria-label and visible text is hidden. Requires icon to be set."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Optional icon to display before the label.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Custom content to render instead of the label text."
+    },
+    {
+      "name": "as",
+      "type": "LinkComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom component to render instead of <a>. Overrides the provider-level default set by LinkProvider. Must accept href, className, style, and children props."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "TopNav",
+    "docDir": "TopNav",
+    "files": [
+      "TopNav.doc.mjs",
+      "TopNav.tsx",
+      "TopNavContext.ts",
+      "TopNavHeading.doc.mjs",
+      "TopNavHeading.tsx",
+      "TopNavItem.doc.mjs",
+      "TopNavItem.tsx",
+      "TopNavMegaMenu.doc.mjs",
+      "TopNavMegaMenu.tsx",
+      "TopNavMegaMenuFeaturedCard.doc.mjs",
+      "TopNavMegaMenuFeaturedCard.tsx",
+      "TopNavMegaMenuItem.doc.mjs",
+      "TopNavMegaMenuItem.tsx",
+      "TopNavMenu.doc.mjs",
+      "TopNavMenu.tsx",
+      "TopNavMobileContentContext.ts",
+      "TopNavRenderContext.ts",
+      "index.ts"
+    ],
+    "loc": 3651,
+    "exports": [
+      "TopNav",
+      "TopNavProps",
+      "TopNavHeading",
+      "TopNavHeadingProps",
+      "TopNavItem",
+      "TopNavItemProps",
+      "TopNavMenu",
+      "TopNavMenuProps",
+      "TopNavMenuItemData",
+      "TopNavMegaMenu",
+      "TopNavMegaMenuProps",
+      "TopNavMegaMenuItem",
+      "TopNavMegaMenuItemProps",
+      "TopNavMegaMenuFeaturedCard",
+      "TopNavMegaMenuFeaturedCardProps",
+      "TopNavRenderContext",
+      "useTopNavRenderMode",
+      "TopNavRenderMode"
+    ]
+  },
+  "publicNames": [
+    "TopNav",
+    "TopNavHeading",
+    "TopNavItem",
+    "TopNavMegaMenu",
+    "TopNavMegaMenuFeaturedCard",
+    "TopNavMegaMenuItem",
+    "TopNavMenu"
+  ],
+  "categoryInherited": true
+}

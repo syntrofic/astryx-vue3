@@ -1,0 +1,1465 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "SegmentedControl",
+  "sources": [
+    "src/SegmentedControl/SegmentedControl.tsx",
+    "src/SegmentedControl/SegmentedControlContext.ts",
+    "src/SegmentedControl/SegmentedControlItem.tsx",
+    "src/SegmentedControl/index.ts",
+    "src/SegmentedControl/useSegmentedSelectionMotion.ts",
+    "src/SegmentedControl/useSegmentedTouchTracking.ts"
+  ],
+  "source": "src/SegmentedControl/SegmentedControl.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "fontWeightVars",
+        "radiusVars",
+        "shadowVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    }
+  ],
+  "tokens": [
+    "--_segmented-after-backdrop-filter",
+    "--_segmented-after-background-clip",
+    "--_segmented-after-background-color",
+    "--_segmented-after-background-image",
+    "--_segmented-after-background-origin",
+    "--_segmented-after-background-position",
+    "--_segmented-after-background-repeat",
+    "--_segmented-after-background-size",
+    "--_segmented-after-border-bottom-color",
+    "--_segmented-after-border-bottom-left-radius",
+    "--_segmented-after-border-bottom-right-radius",
+    "--_segmented-after-border-bottom-style",
+    "--_segmented-after-border-bottom-width",
+    "--_segmented-after-border-left-color",
+    "--_segmented-after-border-left-style",
+    "--_segmented-after-border-left-width",
+    "--_segmented-after-border-right-color",
+    "--_segmented-after-border-right-style",
+    "--_segmented-after-border-right-width",
+    "--_segmented-after-border-top-color",
+    "--_segmented-after-border-top-left-radius",
+    "--_segmented-after-border-top-right-radius",
+    "--_segmented-after-border-top-style",
+    "--_segmented-after-border-top-width",
+    "--_segmented-after-box-shadow",
+    "--_segmented-after-height",
+    "--_segmented-after-left",
+    "--_segmented-after-top",
+    "--_segmented-after-visibility",
+    "--_segmented-after-webkit-backdrop-filter",
+    "--_segmented-after-width",
+    "--_segmented-control-padding",
+    "--_segmented-control-radius",
+    "--_segmented-lens-backdrop-filter",
+    "--_segmented-lens-background-clip",
+    "--_segmented-lens-background-color",
+    "--_segmented-lens-background-image",
+    "--_segmented-lens-background-origin",
+    "--_segmented-lens-background-position",
+    "--_segmented-lens-background-repeat",
+    "--_segmented-lens-background-size",
+    "--_segmented-lens-border-bottom-color",
+    "--_segmented-lens-border-bottom-left-radius",
+    "--_segmented-lens-border-bottom-right-radius",
+    "--_segmented-lens-border-bottom-style",
+    "--_segmented-lens-border-bottom-width",
+    "--_segmented-lens-border-left-color",
+    "--_segmented-lens-border-left-style",
+    "--_segmented-lens-border-left-width",
+    "--_segmented-lens-border-right-color",
+    "--_segmented-lens-border-right-style",
+    "--_segmented-lens-border-right-width",
+    "--_segmented-lens-border-top-color",
+    "--_segmented-lens-border-top-left-radius",
+    "--_segmented-lens-border-top-right-radius",
+    "--_segmented-lens-border-top-style",
+    "--_segmented-lens-border-top-width",
+    "--_segmented-lens-box-shadow",
+    "--_segmented-lens-height",
+    "--_segmented-lens-left",
+    "--_segmented-lens-top",
+    "--_segmented-lens-visibility",
+    "--_segmented-lens-webkit-backdrop-filter",
+    "--_segmented-lens-width",
+    "--astryx-motion-will-change-after",
+    "--astryx-motion-will-change-before",
+    "--color-background-surface",
+    "--color-neutral",
+    "--color-text-disabled",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--font-weight-medium",
+    "--font-weight-semibold",
+    "--radius-element",
+    "--shadow-low",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "SegmentedControl#styles",
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "fit-content"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "min-width",
+            "value": "auto"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "--_segmented-control-padding",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--_segmented-control-padding)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          }
+        ],
+        "SegmentedControl.styles.fill": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "SegmentedControl.styles.disabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ]
+      },
+      "selectors": {
+        "container": [
+          {
+            "path": [
+              ":has([role=\"radio\"]:not([aria-label]))"
+            ],
+            "suffix": ":has([role=\"radio\"]:not([aria-label]))",
+            "decls": [
+              {
+                "prop": "max-width",
+                "value": "100%"
+              },
+              {
+                "prop": "min-width",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "lens": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "z-index",
+                "value": "-1"
+              },
+              {
+                "prop": "left",
+                "value": "var(--_segmented-lens-left, 0px)"
+              },
+              {
+                "prop": "top",
+                "value": "var(--_segmented-lens-top, 0px)"
+              },
+              {
+                "prop": "width",
+                "value": "var(--_segmented-lens-width, 0px)"
+              },
+              {
+                "prop": "height",
+                "value": "var(--_segmented-lens-height, 0px)"
+              },
+              {
+                "prop": "box-sizing",
+                "value": "border-box"
+              },
+              {
+                "prop": "transform-origin",
+                "value": "50% 50%"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "visibility",
+                "value": "var(--_segmented-lens-visibility, hidden)"
+              },
+              {
+                "prop": "will-change",
+                "value": "var(--astryx-motion-will-change-before, auto)"
+              },
+              {
+                "prop": "forced-color-adjust",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_segmented-lens-background-color, transparent)"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_segmented-lens-background-image, none)"
+              },
+              {
+                "prop": "background-position",
+                "value": "var(--_segmented-lens-background-position, 0% 0%)"
+              },
+              {
+                "prop": "background-size",
+                "value": "var(--_segmented-lens-background-size, auto)"
+              },
+              {
+                "prop": "background-repeat",
+                "value": "var(--_segmented-lens-background-repeat, repeat)"
+              },
+              {
+                "prop": "background-origin",
+                "value": "var(--_segmented-lens-background-origin, padding-box)"
+              },
+              {
+                "prop": "background-clip",
+                "value": "var(--_segmented-lens-background-clip, border-box)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "var(--_segmented-lens-box-shadow, none)"
+              },
+              {
+                "prop": "border-top-left-radius",
+                "value": "var(--_segmented-lens-border-top-left-radius, 0px)"
+              },
+              {
+                "prop": "border-top-right-radius",
+                "value": "var(--_segmented-lens-border-top-right-radius, 0px)"
+              },
+              {
+                "prop": "border-bottom-right-radius",
+                "value": "var(--_segmented-lens-border-bottom-right-radius, 0px)"
+              },
+              {
+                "prop": "border-bottom-left-radius",
+                "value": "var(--_segmented-lens-border-bottom-left-radius, 0px)"
+              },
+              {
+                "prop": "border-top-width",
+                "value": "var(--_segmented-lens-border-top-width, 0px)"
+              },
+              {
+                "prop": "border-right-width",
+                "value": "var(--_segmented-lens-border-right-width, 0px)"
+              },
+              {
+                "prop": "border-bottom-width",
+                "value": "var(--_segmented-lens-border-bottom-width, 0px)"
+              },
+              {
+                "prop": "border-left-width",
+                "value": "var(--_segmented-lens-border-left-width, 0px)"
+              },
+              {
+                "prop": "border-top-style",
+                "value": "var(--_segmented-lens-border-top-style, none)"
+              },
+              {
+                "prop": "border-right-style",
+                "value": "var(--_segmented-lens-border-right-style, none)"
+              },
+              {
+                "prop": "border-bottom-style",
+                "value": "var(--_segmented-lens-border-bottom-style, none)"
+              },
+              {
+                "prop": "border-left-style",
+                "value": "var(--_segmented-lens-border-left-style, none)"
+              },
+              {
+                "prop": "border-top-color",
+                "value": "var(--_segmented-lens-border-top-color, currentcolor)"
+              },
+              {
+                "prop": "border-right-color",
+                "value": "var(--_segmented-lens-border-right-color, currentcolor)"
+              },
+              {
+                "prop": "border-bottom-color",
+                "value": "var(--_segmented-lens-border-bottom-color, currentcolor)"
+              },
+              {
+                "prop": "border-left-color",
+                "value": "var(--_segmented-lens-border-left-color, currentcolor)"
+              },
+              {
+                "prop": "backdrop-filter",
+                "value": "var(--_segmented-lens-backdrop-filter, none)"
+              },
+              {
+                "prop": "-webkit-backdrop-filter",
+                "value": "var(--_segmented-lens-webkit-backdrop-filter, none)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "z-index",
+                "value": "-1"
+              },
+              {
+                "prop": "left",
+                "value": "var(--_segmented-after-left, 0px)"
+              },
+              {
+                "prop": "top",
+                "value": "var(--_segmented-after-top, 0px)"
+              },
+              {
+                "prop": "width",
+                "value": "var(--_segmented-after-width, 0px)"
+              },
+              {
+                "prop": "height",
+                "value": "var(--_segmented-after-height, 0px)"
+              },
+              {
+                "prop": "box-sizing",
+                "value": "border-box"
+              },
+              {
+                "prop": "transform-origin",
+                "value": "50% 50%"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              },
+              {
+                "prop": "visibility",
+                "value": "var(--_segmented-after-visibility, hidden)"
+              },
+              {
+                "prop": "will-change",
+                "value": "var(--astryx-motion-will-change-after, auto)"
+              },
+              {
+                "prop": "forced-color-adjust",
+                "value": "none"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--_segmented-after-background-color, transparent)"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_segmented-after-background-image, none)"
+              },
+              {
+                "prop": "background-position",
+                "value": "var(--_segmented-after-background-position, 0% 0%)"
+              },
+              {
+                "prop": "background-size",
+                "value": "var(--_segmented-after-background-size, auto)"
+              },
+              {
+                "prop": "background-repeat",
+                "value": "var(--_segmented-after-background-repeat, repeat)"
+              },
+              {
+                "prop": "background-origin",
+                "value": "var(--_segmented-after-background-origin, padding-box)"
+              },
+              {
+                "prop": "background-clip",
+                "value": "var(--_segmented-after-background-clip, border-box)"
+              },
+              {
+                "prop": "box-shadow",
+                "value": "var(--_segmented-after-box-shadow, none)"
+              },
+              {
+                "prop": "border-top-left-radius",
+                "value": "var(--_segmented-after-border-top-left-radius, 0px)"
+              },
+              {
+                "prop": "border-top-right-radius",
+                "value": "var(--_segmented-after-border-top-right-radius, 0px)"
+              },
+              {
+                "prop": "border-bottom-right-radius",
+                "value": "var(--_segmented-after-border-bottom-right-radius, 0px)"
+              },
+              {
+                "prop": "border-bottom-left-radius",
+                "value": "var(--_segmented-after-border-bottom-left-radius, 0px)"
+              },
+              {
+                "prop": "border-top-width",
+                "value": "var(--_segmented-after-border-top-width, 0px)"
+              },
+              {
+                "prop": "border-right-width",
+                "value": "var(--_segmented-after-border-right-width, 0px)"
+              },
+              {
+                "prop": "border-bottom-width",
+                "value": "var(--_segmented-after-border-bottom-width, 0px)"
+              },
+              {
+                "prop": "border-left-width",
+                "value": "var(--_segmented-after-border-left-width, 0px)"
+              },
+              {
+                "prop": "border-top-style",
+                "value": "var(--_segmented-after-border-top-style, none)"
+              },
+              {
+                "prop": "border-right-style",
+                "value": "var(--_segmented-after-border-right-style, none)"
+              },
+              {
+                "prop": "border-bottom-style",
+                "value": "var(--_segmented-after-border-bottom-style, none)"
+              },
+              {
+                "prop": "border-left-style",
+                "value": "var(--_segmented-after-border-left-style, none)"
+              },
+              {
+                "prop": "border-top-color",
+                "value": "var(--_segmented-after-border-top-color, currentcolor)"
+              },
+              {
+                "prop": "border-right-color",
+                "value": "var(--_segmented-after-border-right-color, currentcolor)"
+              },
+              {
+                "prop": "border-bottom-color",
+                "value": "var(--_segmented-after-border-bottom-color, currentcolor)"
+              },
+              {
+                "prop": "border-left-color",
+                "value": "var(--_segmented-after-border-left-color, currentcolor)"
+              },
+              {
+                "prop": "backdrop-filter",
+                "value": "var(--_segmented-after-backdrop-filter, none)"
+              },
+              {
+                "prop": "-webkit-backdrop-filter",
+                "value": "var(--_segmented-after-webkit-backdrop-filter, none)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 101
+        },
+        "SegmentedControl.styles.fill": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 130
+        },
+        "SegmentedControl.styles.disabled": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 137
+        },
+        "lens": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 147
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SegmentedControl#sizeStyles",
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "SegmentedControl.sizeStyles.sm": [
+          {
+            "prop": "--_segmented-control-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_segmented-control-radius)"
+          }
+        ],
+        "SegmentedControl.sizeStyles.md": [
+          {
+            "prop": "--_segmented-control-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_segmented-control-radius)"
+          }
+        ],
+        "SegmentedControl.sizeStyles.lg": [
+          {
+            "prop": "--_segmented-control-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_segmented-control-radius)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "SegmentedControl.sizeStyles.sm": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 277
+        },
+        "SegmentedControl.sizeStyles.md": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 281
+        },
+        "SegmentedControl.sizeStyles.lg": {
+          "file": "src/SegmentedControl/SegmentedControl.tsx",
+          "line": 285
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SegmentedControlItem#styles",
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "transition-property",
+            "value": "color, background-color, box-shadow"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "selected": [
+          {
+            "prop": "forced-color-adjust",
+            "value": "none"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "var(--shadow-low)"
+          }
+        ],
+        "SegmentedControlItem.styles.disabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-disabled)"
+          }
+        ],
+        "SegmentedControlItem.styles.fill": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "iconOnly": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "labelText": [
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "touchPresentation": [
+          {
+            "prop": "transition-property",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "base": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "selected": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "color",
+                "value": "HighlightText"
+              },
+              {
+                "prop": "background-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 80
+        },
+        "selected": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 107
+        },
+        "SegmentedControlItem.styles.disabled": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 131
+        },
+        "SegmentedControlItem.styles.fill": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 135
+        },
+        "iconOnly": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 141
+        },
+        "icon": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 144
+        },
+        "labelText": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 150
+        },
+        "touchPresentation": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 158
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SegmentedControlItem#sizeStyles",
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "SegmentedControlItem.sizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "calc(var(--size-element-sm) - 4px)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "SegmentedControlItem.sizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "calc(var(--size-element-md) - 4px)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "SegmentedControlItem.sizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "calc(var(--size-element-lg) - 4px)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "SegmentedControlItem.sizeStyles.sm": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 167
+        },
+        "SegmentedControlItem.sizeStyles.md": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 174
+        },
+        "SegmentedControlItem.sizeStyles.lg": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 179
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SegmentedControlItem#iconSizeStyles",
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "variable": "iconSizeStyles",
+      "styles": {
+        "iconSizeStyles.sm": [
+          {
+            "prop": "width",
+            "value": "14px"
+          },
+          {
+            "prop": "height",
+            "value": "14px"
+          }
+        ],
+        "iconSizeStyles.md": [
+          {
+            "prop": "width",
+            "value": "16px"
+          },
+          {
+            "prop": "height",
+            "value": "16px"
+          }
+        ],
+        "iconSizeStyles.lg": [
+          {
+            "prop": "width",
+            "value": "18px"
+          },
+          {
+            "prop": "height",
+            "value": "18px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "iconSizeStyles.sm": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 187
+        },
+        "iconSizeStyles.md": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 188
+        },
+        "iconSizeStyles.lg": {
+          "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+          "line": 189
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "container": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "isolation": "isolate",
+        "display": "inline-flex",
+        "align-items": "center",
+        "width": "fit-content",
+        "max-width": [
+          "none",
+          "100%"
+        ],
+        "min-width": [
+          "auto",
+          "0"
+        ],
+        "gap": "var(--spacing-0-5)",
+        "--_segmented-control-padding": "var(--spacing-0-5)",
+        "padding": "var(--_segmented-control-padding)",
+        "background-color": "var(--color-neutral)"
+      }
+    },
+    "SegmentedControl.styles.fill": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "width": "100%"
+      }
+    },
+    "SegmentedControl.styles.disabled": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5"
+      }
+    },
+    "lens": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "z-index": "-1",
+        "left": [
+          "var(--_segmented-lens-left, 0px)",
+          "var(--_segmented-after-left, 0px)"
+        ],
+        "top": [
+          "var(--_segmented-lens-top, 0px)",
+          "var(--_segmented-after-top, 0px)"
+        ],
+        "width": [
+          "var(--_segmented-lens-width, 0px)",
+          "var(--_segmented-after-width, 0px)"
+        ],
+        "height": [
+          "var(--_segmented-lens-height, 0px)",
+          "var(--_segmented-after-height, 0px)"
+        ],
+        "box-sizing": "border-box",
+        "transform-origin": "50% 50%",
+        "pointer-events": "none",
+        "visibility": [
+          "var(--_segmented-lens-visibility, hidden)",
+          "var(--_segmented-after-visibility, hidden)"
+        ],
+        "will-change": [
+          "var(--astryx-motion-will-change-before, auto)",
+          "var(--astryx-motion-will-change-after, auto)"
+        ],
+        "forced-color-adjust": "none",
+        "background-color": [
+          "var(--_segmented-lens-background-color, transparent)",
+          "var(--_segmented-after-background-color, transparent)"
+        ],
+        "background-image": [
+          "var(--_segmented-lens-background-image, none)",
+          "var(--_segmented-after-background-image, none)"
+        ],
+        "background-position": [
+          "var(--_segmented-lens-background-position, 0% 0%)",
+          "var(--_segmented-after-background-position, 0% 0%)"
+        ],
+        "background-size": [
+          "var(--_segmented-lens-background-size, auto)",
+          "var(--_segmented-after-background-size, auto)"
+        ],
+        "background-repeat": [
+          "var(--_segmented-lens-background-repeat, repeat)",
+          "var(--_segmented-after-background-repeat, repeat)"
+        ],
+        "background-origin": [
+          "var(--_segmented-lens-background-origin, padding-box)",
+          "var(--_segmented-after-background-origin, padding-box)"
+        ],
+        "background-clip": [
+          "var(--_segmented-lens-background-clip, border-box)",
+          "var(--_segmented-after-background-clip, border-box)"
+        ],
+        "box-shadow": [
+          "var(--_segmented-lens-box-shadow, none)",
+          "var(--_segmented-after-box-shadow, none)"
+        ],
+        "border-top-left-radius": [
+          "var(--_segmented-lens-border-top-left-radius, 0px)",
+          "var(--_segmented-after-border-top-left-radius, 0px)"
+        ],
+        "border-top-right-radius": [
+          "var(--_segmented-lens-border-top-right-radius, 0px)",
+          "var(--_segmented-after-border-top-right-radius, 0px)"
+        ],
+        "border-bottom-right-radius": [
+          "var(--_segmented-lens-border-bottom-right-radius, 0px)",
+          "var(--_segmented-after-border-bottom-right-radius, 0px)"
+        ],
+        "border-bottom-left-radius": [
+          "var(--_segmented-lens-border-bottom-left-radius, 0px)",
+          "var(--_segmented-after-border-bottom-left-radius, 0px)"
+        ],
+        "border-top-width": [
+          "var(--_segmented-lens-border-top-width, 0px)",
+          "var(--_segmented-after-border-top-width, 0px)"
+        ],
+        "border-right-width": [
+          "var(--_segmented-lens-border-right-width, 0px)",
+          "var(--_segmented-after-border-right-width, 0px)"
+        ],
+        "border-bottom-width": [
+          "var(--_segmented-lens-border-bottom-width, 0px)",
+          "var(--_segmented-after-border-bottom-width, 0px)"
+        ],
+        "border-left-width": [
+          "var(--_segmented-lens-border-left-width, 0px)",
+          "var(--_segmented-after-border-left-width, 0px)"
+        ],
+        "border-top-style": [
+          "var(--_segmented-lens-border-top-style, none)",
+          "var(--_segmented-after-border-top-style, none)"
+        ],
+        "border-right-style": [
+          "var(--_segmented-lens-border-right-style, none)",
+          "var(--_segmented-after-border-right-style, none)"
+        ],
+        "border-bottom-style": [
+          "var(--_segmented-lens-border-bottom-style, none)",
+          "var(--_segmented-after-border-bottom-style, none)"
+        ],
+        "border-left-style": [
+          "var(--_segmented-lens-border-left-style, none)",
+          "var(--_segmented-after-border-left-style, none)"
+        ],
+        "border-top-color": [
+          "var(--_segmented-lens-border-top-color, currentcolor)",
+          "var(--_segmented-after-border-top-color, currentcolor)"
+        ],
+        "border-right-color": [
+          "var(--_segmented-lens-border-right-color, currentcolor)",
+          "var(--_segmented-after-border-right-color, currentcolor)"
+        ],
+        "border-bottom-color": [
+          "var(--_segmented-lens-border-bottom-color, currentcolor)",
+          "var(--_segmented-after-border-bottom-color, currentcolor)"
+        ],
+        "border-left-color": [
+          "var(--_segmented-lens-border-left-color, currentcolor)",
+          "var(--_segmented-after-border-left-color, currentcolor)"
+        ],
+        "backdrop-filter": [
+          "var(--_segmented-lens-backdrop-filter, none)",
+          "var(--_segmented-after-backdrop-filter, none)"
+        ],
+        "-webkit-backdrop-filter": [
+          "var(--_segmented-lens-webkit-backdrop-filter, none)",
+          "var(--_segmented-after-webkit-backdrop-filter, none)"
+        ]
+      }
+    },
+    "SegmentedControl.sizeStyles.sm": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--_segmented-control-radius": "var(--radius-element)",
+        "border-radius": "var(--_segmented-control-radius)"
+      }
+    },
+    "SegmentedControl.sizeStyles.md": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--_segmented-control-radius": "var(--radius-element)",
+        "border-radius": "var(--_segmented-control-radius)"
+      }
+    },
+    "SegmentedControl.sizeStyles.lg": {
+      "file": "src/SegmentedControl/SegmentedControl.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--_segmented-control-radius": "var(--radius-element)",
+        "border-radius": "var(--_segmented-control-radius)"
+      }
+    },
+    "base": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-3)",
+        "background-color": "transparent",
+        "border-width": "0",
+        "border-style": "none",
+        "font-family": "inherit",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "font-weight": "var(--font-weight-medium)",
+        "color": "var(--color-text-secondary)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "white-space": "nowrap",
+        "min-width": "0",
+        "transition-property": "color, background-color, box-shadow",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "selected": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "forced-color-adjust": "none",
+        "color": [
+          "var(--color-text-primary)",
+          "HighlightText"
+        ],
+        "font-weight": "var(--font-weight-semibold)",
+        "background-color": [
+          "var(--color-background-surface)",
+          "Highlight"
+        ],
+        "box-shadow": "var(--shadow-low)"
+      }
+    },
+    "SegmentedControlItem.styles.disabled": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "color": "var(--color-text-disabled)"
+      }
+    },
+    "SegmentedControlItem.styles.fill": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "min-width": "0",
+        "justify-content": "center"
+      }
+    },
+    "iconOnly": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0"
+      }
+    },
+    "icon": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "labelText": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "min-width": "0"
+      }
+    },
+    "touchPresentation": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "none"
+      }
+    },
+    "SegmentedControlItem.sizeStyles.sm": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "calc(var(--size-element-sm) - 4px)",
+        "border-radius": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))",
+        "padding-inline": "var(--spacing-2)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "SegmentedControlItem.sizeStyles.md": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "calc(var(--size-element-md) - 4px)",
+        "border-radius": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))",
+        "padding-inline": "var(--spacing-3)"
+      }
+    },
+    "SegmentedControlItem.sizeStyles.lg": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "calc(var(--size-element-lg) - 4px)",
+        "border-radius": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))",
+        "padding-inline": "var(--spacing-3)"
+      }
+    },
+    "iconSizeStyles.sm": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "14px",
+        "height": "14px"
+      }
+    },
+    "iconSizeStyles.md": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "16px",
+        "height": "16px"
+      }
+    },
+    "iconSizeStyles.lg": {
+      "file": "src/SegmentedControl/SegmentedControlItem.tsx",
+      "group": "iconSizeStyles",
+      "declarations": {
+        "width": "18px",
+        "height": "18px"
+      }
+    }
+  },
+  "keyAliases": {
+    "SegmentedControl.styles.fill": {
+      "scope": "SegmentedControl#styles",
+      "key": "fill"
+    },
+    "SegmentedControl.styles.disabled": {
+      "scope": "SegmentedControl#styles",
+      "key": "disabled"
+    },
+    "SegmentedControl.sizeStyles.sm": {
+      "scope": "SegmentedControl#sizeStyles",
+      "key": "sm"
+    },
+    "SegmentedControl.sizeStyles.md": {
+      "scope": "SegmentedControl#sizeStyles",
+      "key": "md"
+    },
+    "SegmentedControl.sizeStyles.lg": {
+      "scope": "SegmentedControl#sizeStyles",
+      "key": "lg"
+    },
+    "SegmentedControlItem.styles.disabled": {
+      "scope": "SegmentedControlItem#styles",
+      "key": "disabled"
+    },
+    "SegmentedControlItem.styles.fill": {
+      "scope": "SegmentedControlItem#styles",
+      "key": "fill"
+    },
+    "SegmentedControlItem.sizeStyles.sm": {
+      "scope": "SegmentedControlItem#sizeStyles",
+      "key": "sm"
+    },
+    "SegmentedControlItem.sizeStyles.md": {
+      "scope": "SegmentedControlItem#sizeStyles",
+      "key": "md"
+    },
+    "SegmentedControlItem.sizeStyles.lg": {
+      "scope": "SegmentedControlItem#sizeStyles",
+      "key": "lg"
+    },
+    "iconSizeStyles.sm": {
+      "scope": "SegmentedControlItem#iconSizeStyles",
+      "key": "sm"
+    },
+    "iconSizeStyles.md": {
+      "scope": "SegmentedControlItem#iconSizeStyles",
+      "key": "md"
+    },
+    "iconSizeStyles.lg": {
+      "scope": "SegmentedControlItem#iconSizeStyles",
+      "key": "lg"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 5,
+    "styleKeys": 21,
+    "expectedStyleKeys": 21,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 159,
+    "staticDeclarations": 159,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 88,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,2212 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Tokenizer",
+  "sources": [
+    "src/Tokenizer/Tokenizer.tsx",
+    "src/Tokenizer/TokenizerBottomSheet.tsx",
+    "src/Tokenizer/TokenizerClearAllMessageContext.ts",
+    "src/Tokenizer/TokenizerItemRemovableContext.ts",
+    "src/Tokenizer/index.ts",
+    "src/Tokenizer/useEndLaneReserve.ts"
+  ],
+  "source": "src/Tokenizer/Tokenizer.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/InputGroup/groupStyles.ts",
+      "names": [
+        "groupStyles"
+      ],
+      "spec": "InputGroup.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "BottomSheet",
+      "module": "src/BottomSheet/BottomSheet.tsx",
+      "names": [
+        "BottomSheet"
+      ],
+      "spec": "BottomSheet.json"
+    },
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "EmptyState",
+      "module": "src/EmptyState/EmptyState.tsx",
+      "names": [
+        "EmptyState"
+      ],
+      "spec": "EmptyState.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/fieldParts.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "PanelSearchInput",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/CheckboxIndicator.tsx",
+      "names": [
+        "CheckboxIndicator"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/InputGroupContext.ts",
+      "names": [
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/useLayer.tsx",
+      "names": [
+        "useLayer",
+        "useTapStop"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "OverflowList",
+      "module": "src/OverflowList/index.ts",
+      "names": [
+        "OverflowList"
+      ],
+      "spec": "OverflowList.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    },
+    {
+      "component": "Token",
+      "module": "src/Token/index.ts",
+      "names": [
+        "Token"
+      ],
+      "spec": "Token.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "Typeahead",
+      "module": "src/Typeahead/busyIndicatorLane.tsx",
+      "names": [
+        "BaseTypeahead",
+        "useIsBusy"
+      ],
+      "spec": "Typeahead.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_tokenizer-end-lane-reserve",
+    "--color-border",
+    "--color-border-emphasized",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-6",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Tokenizer#styles",
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "cursor",
+            "value": "text"
+          },
+          {
+            "prop": "height",
+            "value": "auto"
+          }
+        ],
+        "wrapperWithTokens": [
+          {
+            "prop": "padding-block",
+            "value": "calc(var(--spacing-1) - 1px)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--spacing-1) - 1px)"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "calc(calc(var(--spacing-1) - 1px) + var(--_tokenizer-end-lane-reserve, 0px))"
+          },
+          {
+            "prop": "row-gap",
+            "value": "calc(var(--spacing-1) - 1px)"
+          }
+        ],
+        "startIconWithTokens": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(var(--spacing-2) - var(--spacing-1) + 1px)"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "token": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "max-width",
+            "value": "100%"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "statusIconSlot": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "endSection": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "idleSpinner": [
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "content-visibility",
+            "value": "hidden"
+          }
+        ],
+        "inputAtMax": [
+          {
+            "prop": "width",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "flex",
+            "value": "0 0 0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "position",
+            "value": "absolute"
+          }
+        ],
+        "inputCompact": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "z-index",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "40px"
+          },
+          {
+            "prop": "flex",
+            "value": "1 1 40px"
+          },
+          {
+            "prop": "width",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--spacing-2) - var(--spacing-1) + 1px)"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "0"
+          }
+        ],
+        "truncatedWrapper": [
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "inGroupWrapper": [
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          }
+        ],
+        "inGroupTrack": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "flex",
+            "value": "1 1 0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "calc(-1 * calc(var(--spacing-1) - 1px))"
+          },
+          {
+            "prop": "padding",
+            "value": "calc(var(--spacing-1) - 1px)"
+          },
+          {
+            "prop": "scrollbar-width",
+            "value": "none"
+          },
+          {
+            "prop": "scroll-padding-inline",
+            "value": "calc(calc(var(--spacing-1) - 1px) + var(--spacing-6))"
+          },
+          {
+            "prop": "--_scroll-fade-inset",
+            "value": "calc(var(--spacing-1) - 1px)"
+          },
+          {
+            "prop": "--_scroll-fade-length",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "inGroupTrackContent": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "flex",
+            "value": "none"
+          },
+          {
+            "prop": "min-width",
+            "value": "100%"
+          }
+        ],
+        "inGroupTrackContentTruncated": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "inGroupInput": [
+          {
+            "prop": "min-width",
+            "value": "40px"
+          },
+          {
+            "prop": "flex",
+            "value": "1 1 40px"
+          },
+          {
+            "prop": "width",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--spacing-2) - var(--spacing-1) + 1px)"
+          }
+        ],
+        "inGroupEndSection": [
+          {
+            "prop": "position",
+            "value": "static"
+          },
+          {
+            "prop": "transform",
+            "value": "none"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(var(--spacing-1) - 1px)"
+          }
+        ],
+        "inGroupEndSectionWithTokens": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(var(--spacing-2) - calc(var(--spacing-1) - 1px))"
+          }
+        ],
+        "layerPopover": [
+          {
+            "prop": "width",
+            "value": "anchor-size(width)"
+          }
+        ],
+        "overflowText": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "sheetField": [
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "sheetFieldDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "sheetTrigger": [
+          {
+            "prop": "appearance",
+            "value": "none"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "sheetTriggerWithTokens": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          }
+        ],
+        "sheetTriggerDisabled": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ],
+        "sheetTriggerPlaceholder": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "sheetTriggerPlaceholderDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "sheetTokenDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ]
+      },
+      "selectors": {
+        "wrapper": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "inputCompact": [
+          {
+            "path": [
+              ":placeholder-shown:is(:not(:focus), :read-only)"
+            ],
+            "suffix": ":placeholder-shown:is(:not(:focus), :read-only)",
+            "decls": [
+              {
+                "prop": "min-width",
+                "value": "0"
+              },
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(-1 * var(--spacing-1))"
+              },
+              {
+                "prop": "padding-inline-start",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":placeholder-shown:focus:not(:read-only)"
+            ],
+            "suffix": ":placeholder-shown:focus:not(:read-only)",
+            "decls": [
+              {
+                "prop": "min-width",
+                "value": "calc(calc(var(--spacing-2) - var(--spacing-1) + 1px) + 2px)"
+              },
+              {
+                "prop": "margin-inline-end",
+                "value": "calc(-1 * 2px)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":placeholder-shown"
+            ],
+            "suffix": ":placeholder-shown",
+            "decls": [
+              {
+                "prop": "flex",
+                "value": "1 1 0px"
+              }
+            ]
+          }
+        ],
+        "sheetField": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "sheetTrigger": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "inGroupTrack": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "scrollbar-width",
+                "value": "thin"
+              }
+            ]
+          }
+        ],
+        "sheetTriggerDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "GrayText"
+              },
+              {
+                "prop": "color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ],
+        "sheetTriggerPlaceholderDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ],
+        "sheetTokenDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 444
+        },
+        "wrapperWithTokens": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 454
+        },
+        "startIconWithTokens": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 468
+        },
+        "token": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 475
+        },
+        "statusIconSlot": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 486
+        },
+        "endSection": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 489
+        },
+        "idleSpinner": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 501
+        },
+        "inputAtMax": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 509
+        },
+        "inputCompact": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 517
+        },
+        "truncatedWrapper": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 558
+        },
+        "inGroupWrapper": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 562
+        },
+        "inGroupTrack": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 569
+        },
+        "inGroupTrackContent": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 599
+        },
+        "inGroupTrackContentTruncated": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 608
+        },
+        "inGroupInput": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 612
+        },
+        "inGroupEndSection": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 621
+        },
+        "inGroupEndSectionWithTokens": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 629
+        },
+        "layerPopover": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 634
+        },
+        "overflowText": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 640
+        },
+        "sheetField": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 652
+        },
+        "sheetFieldDisabled": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 662
+        },
+        "sheetTrigger": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 668
+        },
+        "sheetTriggerWithTokens": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 691
+        },
+        "sheetTriggerDisabled": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 698
+        },
+        "sheetTriggerPlaceholder": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 708
+        },
+        "sheetTriggerPlaceholderDisabled": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 714
+        },
+        "sheetTokenDisabled": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 723
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Tokenizer#sizeStyles",
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sizeStyles.sm": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "sizeStyles.md": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "sizeStyles.lg": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sizeStyles.sm": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 732
+        },
+        "sizeStyles.md": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 733
+        },
+        "sizeStyles.lg": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 734
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Tokenizer#endSectionSizeStyles",
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "variable": "endSectionSizeStyles",
+      "styles": {
+        "endSectionSizeStyles.sm": [
+          {
+            "prop": "top",
+            "value": "calc(var(--size-element-sm) / 2 - 1px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(-50%)"
+          }
+        ],
+        "endSectionSizeStyles.md": [
+          {
+            "prop": "top",
+            "value": "calc(var(--size-element-md) / 2 - 1px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(-50%)"
+          }
+        ],
+        "endSectionSizeStyles.lg": [
+          {
+            "prop": "top",
+            "value": "calc(var(--size-element-lg) / 2 - 1px)"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(-50%)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "endSectionSizeStyles.sm": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 738
+        },
+        "endSectionSizeStyles.md": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 742
+        },
+        "endSectionSizeStyles.lg": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 746
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Tokenizer#truncatedSizeStyles",
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "variable": "truncatedSizeStyles",
+      "styles": {
+        "truncatedSizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "truncatedSizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "truncatedSizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "truncatedSizeStyles.sm": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 753
+        },
+        "truncatedSizeStyles.md": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 754
+        },
+        "truncatedSizeStyles.lg": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 755
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Tokenizer#layerPlaceholderSizeStyles",
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "variable": "layerPlaceholderSizeStyles",
+      "styles": {
+        "layerPlaceholderSizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "layerPlaceholderSizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "layerPlaceholderSizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "layerPlaceholderSizeStyles.sm": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 759
+        },
+        "layerPlaceholderSizeStyles.md": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 760
+        },
+        "layerPlaceholderSizeStyles.lg": {
+          "file": "src/Tokenizer/Tokenizer.tsx",
+          "line": 761
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TokenizerBottomSheet#styles",
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "variable": "styles",
+      "styles": {
+        "body": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "searchRow": [
+          {
+            "prop": "padding-block-end",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "searchField": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "list": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ],
+        "rows": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "rowItem": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "row": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-height",
+            "value": "44px"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "rowDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "rowLabel": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "indicatorDisabled": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "createRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "min-height",
+            "value": "44px"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "createLabel": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "footer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-top",
+            "value": "auto"
+          }
+        ],
+        "footerAction": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "0"
+          }
+        ],
+        "emptyHost": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "empty": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          }
+        ],
+        "pending": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "min-height",
+            "value": "44px"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          }
+        ]
+      },
+      "selectors": {
+        "row": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "rowDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ],
+        "indicatorDisabled": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "border-color",
+                "value": "GrayText"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "body": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 88
+        },
+        "searchRow": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 101
+        },
+        "searchField": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 107
+        },
+        "list": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 111
+        },
+        "rows": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 118
+        },
+        "rowItem": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 122
+        },
+        "row": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 125
+        },
+        "rowDisabled": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 148
+        },
+        "rowLabel": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 154
+        },
+        "indicatorDisabled": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 160
+        },
+        "createRow": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 166
+        },
+        "createLabel": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 175
+        },
+        "footer": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 179
+        },
+        "footerAction": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 186
+        },
+        "emptyHost": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 190
+        },
+        "empty": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 193
+        },
+        "pending": {
+          "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+          "line": 196
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "useEndLaneReserve#reserveStyles",
+      "file": "src/Tokenizer/useEndLaneReserve.ts",
+      "variable": "reserveStyles",
+      "styles": {
+        "reserve": [
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--_tokenizer-end-lane-reserve, 0px)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "reserve": {
+          "file": "src/Tokenizer/useEndLaneReserve.ts",
+          "line": 55
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "wrapper": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "flex-wrap": "wrap",
+        "gap": "var(--spacing-1)",
+        "cursor": [
+          "text",
+          "default"
+        ],
+        "height": "auto"
+      }
+    },
+    "wrapperWithTokens": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "calc(var(--spacing-1) - 1px)",
+        "padding-inline": "calc(var(--spacing-1) - 1px)",
+        "padding-inline-end": "calc(calc(var(--spacing-1) - 1px) + var(--_tokenizer-end-lane-reserve, 0px))",
+        "row-gap": "calc(var(--spacing-1) - 1px)"
+      }
+    },
+    "startIconWithTokens": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-start": "calc(var(--spacing-2) - var(--spacing-1) + 1px)",
+        "position": "relative",
+        "z-index": "1"
+      }
+    },
+    "token": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-shrink": "0",
+        "max-width": "100%",
+        "position": "relative",
+        "z-index": "1"
+      }
+    },
+    "statusIconSlot": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "endSection": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-inline-end": "var(--spacing-2)",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "flex-shrink": "0",
+        "z-index": "1"
+      }
+    },
+    "idleSpinner": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "visibility": "hidden",
+        "content-visibility": "hidden"
+      }
+    },
+    "inputAtMax": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "0",
+        "min-width": "0",
+        "flex": "0 0 0",
+        "padding": "0",
+        "opacity": "0",
+        "position": "absolute"
+      }
+    },
+    "inputCompact": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "box-sizing": "border-box",
+        "z-index": "0",
+        "min-width": [
+          "40px",
+          "0",
+          "calc(calc(var(--spacing-2) - var(--spacing-1) + 1px) + 2px)"
+        ],
+        "flex": [
+          "1 1 40px",
+          "1 1 0px"
+        ],
+        "width": "0",
+        "margin-inline-start": [
+          "0",
+          "calc(-1 * var(--spacing-1))"
+        ],
+        "margin-inline-end": [
+          "0",
+          "calc(-1 * 2px)"
+        ],
+        "padding-inline-start": [
+          "calc(var(--spacing-2) - var(--spacing-1) + 1px)",
+          "0"
+        ],
+        "padding-inline-end": "0"
+      }
+    },
+    "truncatedWrapper": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-wrap": "nowrap",
+        "overflow": "hidden"
+      }
+    },
+    "inGroupWrapper": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-wrap": "nowrap"
+      }
+    },
+    "inGroupTrack": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "align-self": "stretch",
+        "flex": "1 1 0",
+        "min-width": "0",
+        "margin": "calc(-1 * calc(var(--spacing-1) - 1px))",
+        "padding": "calc(var(--spacing-1) - 1px)",
+        "scrollbar-width": [
+          "none",
+          "thin"
+        ],
+        "scroll-padding-inline": "calc(calc(var(--spacing-1) - 1px) + var(--spacing-6))",
+        "--_scroll-fade-inset": "calc(var(--spacing-1) - 1px)",
+        "--_scroll-fade-length": "var(--spacing-6)"
+      }
+    },
+    "inGroupTrackContent": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "flex": "none",
+        "min-width": "100%"
+      }
+    },
+    "inGroupTrackContentTruncated": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "inGroupInput": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "40px",
+        "flex": "1 1 40px",
+        "width": "0",
+        "padding-inline-start": "calc(var(--spacing-2) - var(--spacing-1) + 1px)"
+      }
+    },
+    "inGroupEndSection": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "static",
+        "transform": "none",
+        "margin-inline-start": "calc(var(--spacing-1) - 1px)"
+      }
+    },
+    "inGroupEndSectionWithTokens": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": "calc(var(--spacing-2) - calc(var(--spacing-1) - 1px))"
+      }
+    },
+    "layerPopover": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "anchor-size(width)"
+      }
+    },
+    "overflowText": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "white-space": "nowrap",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "sheetField": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "sheetFieldDisabled": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "sheetTrigger": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "appearance": "none",
+        "flex-grow": "1",
+        "align-self": "stretch",
+        "display": "flex",
+        "align-items": "center",
+        "min-width": "0",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "line-height": "inherit",
+        "color": "inherit",
+        "text-align": "start",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none"
+      }
+    },
+    "sheetTriggerWithTokens": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0"
+      }
+    },
+    "sheetTriggerDisabled": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border-emphasized)",
+          "GrayText"
+        ],
+        "color": "GrayText"
+      }
+    },
+    "sheetTriggerPlaceholder": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "sheetTriggerPlaceholderDisabled": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": [
+          "var(--color-text-secondary)",
+          "GrayText"
+        ]
+      }
+    },
+    "sheetTokenDisabled": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": [
+          "var(--color-text-primary)",
+          "GrayText"
+        ]
+      }
+    },
+    "sizeStyles.sm": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)"
+      }
+    },
+    "sizeStyles.md": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-md)"
+      }
+    },
+    "sizeStyles.lg": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)"
+      }
+    },
+    "endSectionSizeStyles.sm": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "endSectionSizeStyles",
+      "declarations": {
+        "top": "calc(var(--size-element-sm) / 2 - 1px)",
+        "transform": "translateY(-50%)"
+      }
+    },
+    "endSectionSizeStyles.md": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "endSectionSizeStyles",
+      "declarations": {
+        "top": "calc(var(--size-element-md) / 2 - 1px)",
+        "transform": "translateY(-50%)"
+      }
+    },
+    "endSectionSizeStyles.lg": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "endSectionSizeStyles",
+      "declarations": {
+        "top": "calc(var(--size-element-lg) / 2 - 1px)",
+        "transform": "translateY(-50%)"
+      }
+    },
+    "truncatedSizeStyles.sm": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "truncatedSizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "truncatedSizeStyles.md": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "truncatedSizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "truncatedSizeStyles.lg": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "truncatedSizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    },
+    "layerPlaceholderSizeStyles.sm": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "layerPlaceholderSizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "layerPlaceholderSizeStyles.md": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "layerPlaceholderSizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "layerPlaceholderSizeStyles.lg": {
+      "file": "src/Tokenizer/Tokenizer.tsx",
+      "group": "layerPlaceholderSizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    },
+    "body": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "height": "100%",
+        "min-height": "0",
+        "padding-inline": "var(--spacing-3)",
+        "padding-block-start": "var(--spacing-2)",
+        "padding-block-end": "var(--spacing-3)"
+      }
+    },
+    "searchRow": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-end": "var(--spacing-2)"
+      }
+    },
+    "searchField": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)",
+        "padding-block": "var(--spacing-1)"
+      }
+    },
+    "list": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "flex-grow": "1",
+        "overflow-y": "auto",
+        "min-height": "0"
+      }
+    },
+    "rows": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "rowItem": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "row": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "min-height": "44px",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-1)",
+        "border-width": "0",
+        "border-radius": "var(--radius-element)",
+        "background-color": "transparent",
+        "color": "var(--color-text-primary)",
+        "font-family": "inherit",
+        "text-align": "start",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "rowDisabled": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": [
+          "var(--color-text-primary)",
+          "GrayText"
+        ]
+      }
+    },
+    "rowLabel": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-width": "0"
+      }
+    },
+    "indicatorDisabled": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-color": [
+          "var(--color-border)",
+          "GrayText"
+        ]
+      }
+    },
+    "createRow": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "min-height": "44px",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-1)"
+      }
+    },
+    "createLabel": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-width": "0"
+      }
+    },
+    "footer": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "padding-block-start": "var(--spacing-3)",
+        "margin-top": "auto"
+      }
+    },
+    "footerAction": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-basis": "0"
+      }
+    },
+    "emptyHost": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "empty": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1"
+      }
+    },
+    "pending": {
+      "file": "src/Tokenizer/TokenizerBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "min-height": "44px",
+        "padding-block": "var(--spacing-2)"
+      }
+    },
+    "reserve": {
+      "file": "src/Tokenizer/useEndLaneReserve.ts",
+      "group": "reserveStyles",
+      "declarations": {
+        "padding-inline-end": "var(--_tokenizer-end-lane-reserve, 0px)"
+      }
+    }
+  },
+  "keyAliases": {
+    "sizeStyles.sm": {
+      "scope": "Tokenizer#sizeStyles",
+      "key": "sm"
+    },
+    "sizeStyles.md": {
+      "scope": "Tokenizer#sizeStyles",
+      "key": "md"
+    },
+    "sizeStyles.lg": {
+      "scope": "Tokenizer#sizeStyles",
+      "key": "lg"
+    },
+    "endSectionSizeStyles.sm": {
+      "scope": "Tokenizer#endSectionSizeStyles",
+      "key": "sm"
+    },
+    "endSectionSizeStyles.md": {
+      "scope": "Tokenizer#endSectionSizeStyles",
+      "key": "md"
+    },
+    "endSectionSizeStyles.lg": {
+      "scope": "Tokenizer#endSectionSizeStyles",
+      "key": "lg"
+    },
+    "truncatedSizeStyles.sm": {
+      "scope": "Tokenizer#truncatedSizeStyles",
+      "key": "sm"
+    },
+    "truncatedSizeStyles.md": {
+      "scope": "Tokenizer#truncatedSizeStyles",
+      "key": "md"
+    },
+    "truncatedSizeStyles.lg": {
+      "scope": "Tokenizer#truncatedSizeStyles",
+      "key": "lg"
+    },
+    "layerPlaceholderSizeStyles.sm": {
+      "scope": "Tokenizer#layerPlaceholderSizeStyles",
+      "key": "sm"
+    },
+    "layerPlaceholderSizeStyles.md": {
+      "scope": "Tokenizer#layerPlaceholderSizeStyles",
+      "key": "md"
+    },
+    "layerPlaceholderSizeStyles.lg": {
+      "scope": "Tokenizer#layerPlaceholderSizeStyles",
+      "key": "lg"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 7,
+    "styleKeys": 57,
+    "expectedStyleKeys": 57,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 199,
+    "staticDeclarations": 199,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 15,
+    "coveragePercent": 100
+  }
+}

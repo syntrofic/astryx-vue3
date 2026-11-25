@@ -1,0 +1,7 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+@layer astryx-base {
+  [data-astryx-menu-press-lit] {
+    --_menu-row-focus-paint: var(--color-overlay-pressed);
+    --_menu-row-active-paint: var(--color-overlay-pressed);
+  }
+}

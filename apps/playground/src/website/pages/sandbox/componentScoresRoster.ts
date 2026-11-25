@@ -1,0 +1,52 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+// Public component roster derived from the pinned Astryx v0.7.17 package barrels and component docs.
+export const rosterByPackage: Record<string, readonly string[]> = {
+  core: [
+    "AlertDialog", "AppShell", "AspectRatio", "Avatar", "AvatarGroup", "AvatarGroupOverflow", "AvatarStatusDot",
+    "Badge", "Banner", "BaseTypeahead", "Blockquote", "BottomSheet", "BottomSheetSwitcher", "BreadcrumbItem",
+    "Breadcrumbs", "Button", "ButtonGroup", "Calendar", "Card", "Carousel", "Center",
+    "ChatComposer", "ChatComposerDrawer", "ChatComposerInput", "ChatComposerTokenElement", "ChatDictationButton", "ChatLayout", "ChatLayoutScrollButton",
+    "ChatMessage", "ChatMessageBubble", "ChatMessageList", "ChatMessageMetadata", "ChatSendButton", "ChatSystemMessage", "ChatTokenizedText",
+    "ChatToolCalls", "CheckIndicator", "CheckboxIndicator", "CheckboxInput", "CheckboxList", "CheckboxListItem", "Citation",
+    "ClickableCard", "Code", "CodeBlock", "Collapsible", "CollapsibleGroup", "CommandPalette", "CommandPaletteEmpty",
+    "CommandPaletteFooter", "CommandPaletteGroup", "CommandPaletteInput", "CommandPaletteItem", "CommandPaletteList", "ComplexSelector", "ContextMenu",
+    "ContextMenuItem", "DateInput", "DateRangeInput", "DateTimeInput", "Dialog", "DialogHeader", "Divider",
+    "Drawer", "DrawerHeader", "DropdownMenu", "DropdownMenuCheckboxItem", "DropdownMenuDivider", "DropdownMenuGroup", "DropdownMenuItem",
+    "DropdownMenuRadioGroup", "DropdownMenuRadioItem", "DropdownMenuSubMenu", "EmptyState", "Field", "FieldLabel", "FieldStatus",
+    "FileInput", "FormLayout", "Grid", "GridSpan", "HStack", "Heading", "HoverCard",
+    "Icon", "IconButton", "InfoTip", "InputGroup", "InputGroupText", "Item", "Kbd",
+    "LayerProvider", "Layout", "LayoutContent", "LayoutFooter", "LayoutHeader", "LayoutPanel", "Lightbox",
+    "Link", "LinkProvider", "List", "ListItem", "Markdown", "MetadataList", "MetadataListItem",
+    "MobileNav", "MobileNavToggle", "MoreMenu", "MultiSelector", "NavHeadingMenu", "NavHeadingMenuItem", "NavIcon",
+    "NumberInput", "Outline", "OverflowList", "Overlay", "Pagination", "Popover", "PowerSearch",
+    "ProgressBar", "RadioIndicator", "RadioList", "RadioListItem", "ResizeHandle", "ScrollableArea", "Section",
+    "SegmentedControl", "SegmentedControlItem", "SelectableCard", "Selector", "SelectorOption", "SideNav", "SideNavCollapseButton",
+    "SideNavHeading", "SideNavItem", "SideNavSection", "Skeleton", "Slider", "Spinner", "Stack",
+    "StackItem", "StatusDot", "Step", "Stepper", "Switch", "Tab", "TabList",
+    "TabMenu", "Table", "TableBody", "TableCell", "TableFooter", "TableHeader", "TableHeaderCell",
+    "TableRow", "TableSelectionToolbar", "Text", "TextArea", "TextInput", "Thumbnail", "TimeInput",
+    "Timer", "Timestamp", "Toast", "ToggleButton", "ToggleButtonGroup", "Token", "Tokenizer",
+    "Toolbar", "Tooltip", "TopNav", "TopNavHeading", "TopNavItem", "TopNavMegaMenu", "TopNavMegaMenuFeaturedCard",
+    "TopNavMegaMenuItem", "TopNavMenu", "TreeList", "Typeahead", "TypeaheadItem", "VStack", "VisuallyHidden",
+  ],
+  lab: [
+    "AudioPlayer", "ChartArea", "ChartBar", "ChartCandlestick", "ChartDot", "ChartDotGL", "ChartDotGLInteractive",
+    "ChartHeatmapGL", "ChartLine", "ChartStreamGL", "ChatEmojiPicker", "ChatReactionBar", "ChatReasoning", "ChatTypingIndicator",
+    "ChatUnreadDivider", "ChatVirtualizer", "CircleCheckIndicator", "CircularProgress", "CodeEditor", "CommentComposer", "CommentPin",
+    "CommentThread", "Comments", "DialogHeroHeader", "DiffViewer", "EmojiPicker", "LineClamp", "ListInput",
+    "LogStream", "MediaCaptionsButton", "MediaFullscreenButton", "MediaPlayButton", "MediaPlaybackRate", "MediaPlayer", "MediaPlayerElement",
+    "MediaSeekButton", "MediaTime", "MediaTimeSlider", "MediaVolume", "NavigationScreen", "NavigationStack", "PageControl",
+    "RadialChart", "SVGIcon", "SankeyChart", "Schedule", "SelectableCardGroup", "Stat", "TabBar",
+    "TabBarItem", "TabBarMoreList", "ThreeDBar", "ThreeDChart", "ThreeDScatter", "ThreeDScatterGL", "ThreeDSurface",
+    "Tour", "TourStep", "TransferList", "TransferListSelector", "VideoPlayer", "WeightedSVGIcon",
+  ],
+  charts: [
+    "Chart", "ChartAxis", "ChartGrid", "ChartLegend", "ChartSwatch", "ChartTooltip",
+  ],
+  richtext: [
+    "RichTextEditor", "RichTextEditorAutoLinkPlugin", "RichTextEditorToolbar", "RichTextView",
+  ],
+  vega: [
+    "VegaChart",
+  ],
+};

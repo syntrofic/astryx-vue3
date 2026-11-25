@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { SToolbar, SSelect } from '../../../src'; const status=ref(); const options=['All','Scheduled','In progress','Complete'].map(x=>({label:x,value:x}))</script><template><SToolbar label="Job filters"><template #start><SSelect v-model="status" label="Status" :options="options" variant="ghost"/></template><template #end><span>{{status||'All statuses'}}</span></template></SToolbar></template>

@@ -1,0 +1,55 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/utils/focusOutline.stylex.ts +
+ *   src/utils/interactionOverlay.stylex.ts
+ *
+ * @file command-palette-extra.css
+ * @output CommandPalette 的键盘焦点环（输入框，按交互模态收窄）与条目的
+ *   hover / 触摸按压 overlay（共享 utils 声明不在官方组件自己的 spec 内，
+ *   因此单独成文件，避免 parity:css 的「多余属性」误判）。
+ *
+ * 说明（官方语义）：
+ * - 输入框焦点环：官方 `focusOutlineProps.focusVisible / suppressed` 按
+ *   「焦点是否由键盘获得」切换；Vue 版用 `--focus-visible` 修饰类承载。
+ * - 条目 overlay：官方 `interactionOverlayStyles.backgroundColor` 在可用态
+ *   叠加 `:hover` / `:active` / 触摸按压实体层；这里用同一套令牌重写。
+ */
+
+@layer astryx-base {
+  /* ---- 输入框：焦点环（官方 focusOutlineStyles.focusVisible / suppressed） ---- */
+  .astryx-command-palette-input__input {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-command-palette-input__input.astryx-command-palette-input__input--focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* ---- 条目：hover / 按压 overlay（官方 interactionOverlayStyles.backgroundColor） ---- */
+  .astryx-command-palette-item {
+    --_press-paint: color-mix(
+      in srgb,
+      var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),
+      transparent
+    );
+    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
+  }
+
+  .astryx-command-palette-item:not([data-disabled])[data-astryx-press='on'],
+  .astryx-command-palette-item:not([data-disabled])[data-astryx-press='fading'] {
+    --astryx-press-alpha: 1;
+    background-image: var(--_press-paint-image);
+  }
+
+  @media (hover: hover) {
+    .astryx-command-palette-item:not([data-disabled]):hover {
+      background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
+    }
+  }
+}

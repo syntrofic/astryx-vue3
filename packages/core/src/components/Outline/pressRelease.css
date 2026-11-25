@@ -1,0 +1,20 @@
+/* The release animation belongs to upstream interactionOverlayStyles.backgroundColor. */
+@layer astryx-base {
+  .astryx-outline-item[data-astryx-press='fading'] {
+    animation-name: astryx-outline-press-release;
+    animation-duration: var(--duration-exit);
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-outline-item[data-astryx-press='fading'] {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
+  @keyframes astryx-outline-press-release {
+    from { --astryx-press-alpha: 1; }
+    to { --astryx-press-alpha: 0; }
+  }
+}

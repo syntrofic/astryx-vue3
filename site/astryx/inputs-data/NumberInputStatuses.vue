@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<template><div style="display:grid;gap:1rem"><SNumberField label="Default" :model-value="12"/><SNumberField label="Invalid quantity" :model-value="-1" :status="{type:'error',message:'Enter a positive quantity.'}"/><SNumberField label="Available stock" :model-value="8" :status="{type:'success',message:'In stock.'}"/></div></template><script setup lang="ts">import { SNumberField } from '../../../src'</script>

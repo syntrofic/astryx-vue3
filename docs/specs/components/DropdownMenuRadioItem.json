@@ -1,0 +1,143 @@
+{
+  "name": "DropdownMenuRadioItem",
+  "displayName": "Dropdown Menu Radio Item",
+  "group": "DropdownMenu",
+  "category": "Action",
+  "tier": 4,
+  "keywords": [],
+  "description": "A single option in a DropdownMenuRadioGroup (role=\"menuitemradio\"). Must be used inside a DropdownMenuRadioGroup.",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "The value this item represents within its group. The group's value matches against this to determine the checked state."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Primary label text identifying the option."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary description text displayed below the label."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon to display before the label; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether this individual radio item is disabled. A disabled item stays in the accessibility tree as disabled (aria-disabled), and the arrow keys and typeahead reach it so keyboard users find it. The pointer highlight skips it, and selection is blocked."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Content to render after the label and description, such as a badge or metadata."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the row root, the element carrying role=\"menuitemradio\". Register the row with an element-keyed observer or overlay."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "DropdownMenu",
+    "docDir": "DropdownMenu",
+    "files": [
+      "DropdownMenu.doc.mjs",
+      "DropdownMenu.tsx",
+      "DropdownMenuCheckboxItem.doc.mjs",
+      "DropdownMenuCheckboxItem.tsx",
+      "DropdownMenuContext.tsx",
+      "DropdownMenuDivider.doc.mjs",
+      "DropdownMenuDivider.tsx",
+      "DropdownMenuGroup.doc.mjs",
+      "DropdownMenuGroup.tsx",
+      "DropdownMenuItem.doc.mjs",
+      "DropdownMenuItem.tsx",
+      "DropdownMenuRadioGroup.doc.mjs",
+      "DropdownMenuRadioGroup.tsx",
+      "DropdownMenuRadioItem.doc.mjs",
+      "DropdownMenuRadioItem.tsx",
+      "DropdownMenuSubMenu.doc.mjs",
+      "DropdownMenuSubMenu.tsx",
+      "MenuBottomSheet.tsx",
+      "MenuBottomSheetActionList.tsx",
+      "index.ts",
+      "lazyMenuBottomSheet.ts",
+      "menuBottomSheet.stylex.ts",
+      "menuItemHover.ts",
+      "menuItemRoles.ts",
+      "menuRegionStops.ts",
+      "menuRowCorners.stylex.ts",
+      "menuTouchAction.stylex.ts",
+      "menuWidth.ts",
+      "renderDropdownItems.tsx",
+      "useMenuDrillIn.tsx",
+      "useMenuOverflow.ts"
+    ],
+    "loc": 6109,
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuProps",
+      "DropdownMenuPresentation",
+      "DropdownMenuButtonProps",
+      "DropdownMenuTriggerProps",
+      "DropdownMenuItemData",
+      "DropdownMenuDividerData",
+      "DropdownMenuSection",
+      "DropdownMenuOption",
+      "MenuPresentation",
+      "DropdownMenuItem",
+      "DropdownMenuItemProps",
+      "DropdownMenuDivider",
+      "DropdownMenuDividerProps",
+      "DropdownMenuGroup",
+      "DropdownMenuGroupProps",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuCheckboxItemProps",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioGroupProps",
+      "DropdownMenuRadioItem",
+      "DropdownMenuRadioItemProps",
+      "DropdownMenuSubMenu",
+      "DropdownMenuSubMenuProps",
+      "DropdownMenuSubMenuPresentation",
+      "DropdownMenuContext",
+      "useDropdownMenuContext",
+      "DropdownMenuContextValue",
+      "DropdownMenuSize"
+    ]
+  },
+  "publicNames": [
+    "DropdownMenu",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuDivider",
+    "DropdownMenuGroup",
+    "DropdownMenuItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuSubMenu"
+  ],
+  "categoryInherited": true
+}

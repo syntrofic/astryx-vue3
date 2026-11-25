@@ -1,0 +1,224 @@
+{
+  "name": "DropdownMenuItem",
+  "displayName": "Dropdown Menu Item",
+  "group": "DropdownMenu",
+  "category": "Action",
+  "tier": 4,
+  "keywords": [],
+  "description": "One action or destination row in the pointer presentation of DropdownMenu. The parent menu owns keyboard navigation; the row owns activation, disabled state, destination behavior, content layout, and its theme target. Supported host attributes, DOM handlers, className, style, xstyle, and ref reach or compose on the role=\"menuitem\" root.",
+  "usage": {
+    "description": "Use DropdownMenuItem inside DropdownMenu compound mode for one action or destination. Keep label, description, icon, and endContent non-interactive; controls belong in separate rows or the menu header/footer.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use href for a destination so LinkProvider, modified clicks, middle clicks, and browser link affordances remain available."
+      },
+      {
+        "guidance": true,
+        "description": "Use hasCloseOnSelect=false only when activation reports a result in place on the same row."
+      },
+      {
+        "guidance": false,
+        "description": "Put buttons, links, or other focusable controls inside label, description, or endContent. Each menu row is one interactive target."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Row",
+        "required": true,
+        "description": "The role=\"menuitem\" root that owns activation, disabled state, destination behavior, and theme state."
+      },
+      {
+        "name": "Content",
+        "required": true,
+        "description": "The non-interactive label plus optional icon, description, and end content."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "icon",
+      "type": "ReactNode | IconType",
+      "required": false,
+      "default": null,
+      "description": "Icon to display before the label; pass a semantic icon name such as 'search' (see `astryx docs icons`), an icon component, or an icon element."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Primary label text."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Secondary description text displayed below the label."
+    },
+    {
+      "name": "onClick",
+      "type": "(event: MouseEvent) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback when the item is selected. A keyboard activation arrives as a synthesized click carrying the key's modifiers. On a row with `href` it runs before the browser navigates and is skipped for a modified click (⌘, Ctrl, Shift, Alt, middle button), which is left to the browser."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Address the row navigates to. The row then renders as a real anchor with role=\"menuitem\" (through LinkProvider), so a modified click or a middle click keeps the browser's meaning — a new tab — instead of running onClick."
+    },
+    {
+      "name": "target",
+      "type": "'_blank' | '_self'",
+      "required": false,
+      "default": null,
+      "description": "Link target. Only used with href."
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link relationship. noopener noreferrer is added for target=\"_blank\". Only used with href."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the row is unavailable. Disabled rows expose aria-disabled, remove link destinations, and suppress activation."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Non-interactive content rendered after the label and description."
+    },
+    {
+      "name": "hasCloseOnSelect",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether activating the item closes the menu. Set false for an action that reports its result on the item itself."
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'destructive'",
+      "required": false,
+      "default": "'default'",
+      "description": "Visual variant. 'destructive' renders the label, description, and icon in the error color for dangerous actions (e.g. Delete)."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value: not an inline style object like style={{}}."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the row root, the element carrying role=\"menuitem\". Register the row with an element-keyed observer or overlay."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-dropdown-menu-item",
+        "visualProps": [
+          "size",
+          "variant"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "DropdownMenu",
+    "docDir": "DropdownMenu",
+    "files": [
+      "DropdownMenu.doc.mjs",
+      "DropdownMenu.tsx",
+      "DropdownMenuCheckboxItem.doc.mjs",
+      "DropdownMenuCheckboxItem.tsx",
+      "DropdownMenuContext.tsx",
+      "DropdownMenuDivider.doc.mjs",
+      "DropdownMenuDivider.tsx",
+      "DropdownMenuGroup.doc.mjs",
+      "DropdownMenuGroup.tsx",
+      "DropdownMenuItem.doc.mjs",
+      "DropdownMenuItem.tsx",
+      "DropdownMenuRadioGroup.doc.mjs",
+      "DropdownMenuRadioGroup.tsx",
+      "DropdownMenuRadioItem.doc.mjs",
+      "DropdownMenuRadioItem.tsx",
+      "DropdownMenuSubMenu.doc.mjs",
+      "DropdownMenuSubMenu.tsx",
+      "MenuBottomSheet.tsx",
+      "MenuBottomSheetActionList.tsx",
+      "index.ts",
+      "lazyMenuBottomSheet.ts",
+      "menuBottomSheet.stylex.ts",
+      "menuItemHover.ts",
+      "menuItemRoles.ts",
+      "menuRegionStops.ts",
+      "menuRowCorners.stylex.ts",
+      "menuTouchAction.stylex.ts",
+      "menuWidth.ts",
+      "renderDropdownItems.tsx",
+      "useMenuDrillIn.tsx",
+      "useMenuOverflow.ts"
+    ],
+    "loc": 6109,
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuProps",
+      "DropdownMenuPresentation",
+      "DropdownMenuButtonProps",
+      "DropdownMenuTriggerProps",
+      "DropdownMenuItemData",
+      "DropdownMenuDividerData",
+      "DropdownMenuSection",
+      "DropdownMenuOption",
+      "MenuPresentation",
+      "DropdownMenuItem",
+      "DropdownMenuItemProps",
+      "DropdownMenuDivider",
+      "DropdownMenuDividerProps",
+      "DropdownMenuGroup",
+      "DropdownMenuGroupProps",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuCheckboxItemProps",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioGroupProps",
+      "DropdownMenuRadioItem",
+      "DropdownMenuRadioItemProps",
+      "DropdownMenuSubMenu",
+      "DropdownMenuSubMenuProps",
+      "DropdownMenuSubMenuPresentation",
+      "DropdownMenuContext",
+      "useDropdownMenuContext",
+      "DropdownMenuContextValue",
+      "DropdownMenuSize"
+    ]
+  },
+  "publicNames": [
+    "DropdownMenu",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuDivider",
+    "DropdownMenuGroup",
+    "DropdownMenuItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuSubMenu"
+  ],
+  "categoryInherited": true
+}

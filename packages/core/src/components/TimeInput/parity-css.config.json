@@ -1,0 +1,6 @@
+{
+  "notes": [
+    "TouchTimeField 底部弹层的控件、主体、滚轮和页脚均有模板落点。",
+    "原生时间段的公共样式由 DateTimeInput 的 NativeTimeSegment 提供。"
+  ]
+}

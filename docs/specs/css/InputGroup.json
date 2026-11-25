@@ -1,0 +1,597 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "InputGroup",
+  "sources": [
+    "src/InputGroup/InputGroup.tsx",
+    "src/InputGroup/InputGroupContext.ts",
+    "src/InputGroup/InputGroupInternalContext.ts",
+    "src/InputGroup/InputGroupText.tsx",
+    "src/InputGroup/groupStyles.ts",
+    "src/InputGroup/index.ts"
+  ],
+  "source": "src/InputGroup/InputGroup.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/index.ts",
+      "names": [
+        "Field"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    }
+  ],
+  "tokens": [
+    "--border-width",
+    "--color-background-muted",
+    "--color-border-emphasized",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-2",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "groupStyles#groupStyles",
+      "file": "src/InputGroup/groupStyles.ts",
+      "variable": "groupStyles",
+      "styles": {
+        "inGroup": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--border-width))"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "buttonAddon": [
+          {
+            "path": [
+              ":where(.astryx-input-group > [data-astryx-input-group-item]):not(:first-child)"
+            ],
+            "suffix": ":where(.astryx-input-group > [data-astryx-input-group-item]):not(:first-child)",
+            "decls": [
+              {
+                "prop": "border-start-start-radius",
+                "value": "0"
+              },
+              {
+                "prop": "border-end-start-radius",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(.astryx-input-group > [data-astryx-input-group-item]):not(:nth-last-child(1 of :not([popover]):not(template):not(dialog)))"
+            ],
+            "suffix": ":where(.astryx-input-group > [data-astryx-input-group-item]):not(:nth-last-child(1 of :not([popover]):not(template):not(dialog)))",
+            "decls": [
+              {
+                "prop": "border-start-end-radius",
+                "value": "0"
+              },
+              {
+                "prop": "border-end-end-radius",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(.astryx-input-group > [data-astryx-input-group-item])"
+            ],
+            "suffix": ":where(.astryx-input-group > [data-astryx-input-group-item])",
+            "decls": [
+              {
+                "prop": "height",
+                "value": "100%"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(.astryx-input-group > [data-astryx-input-group-item]):focus-visible"
+            ],
+            "suffix": ":where(.astryx-input-group > [data-astryx-input-group-item]):focus-visible",
+            "decls": [
+              {
+                "prop": "z-index",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "inGroup": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "0"
+              },
+              {
+                "prop": "border-start-start-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-start-radius",
+                "value": "var(--radius-element)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))"
+            ],
+            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
+            "decls": [
+              {
+                "prop": "border-start-end-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-end-radius",
+                "value": "var(--radius-element)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "z-index",
+                "value": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "buttonAddon": {
+          "file": "src/InputGroup/groupStyles.ts",
+          "line": 48
+        },
+        "inGroup": {
+          "file": "src/InputGroup/groupStyles.ts",
+          "line": 75
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "InputGroup#styles",
+      "file": "src/InputGroup/InputGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/InputGroup/InputGroup.tsx",
+          "line": 36
+        },
+        "disabled": {
+          "file": "src/InputGroup/InputGroup.tsx",
+          "line": 41
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "InputGroup#sizeStyles",
+      "file": "src/InputGroup/InputGroup.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/InputGroup/InputGroup.tsx",
+          "line": 48
+        },
+        "md": {
+          "file": "src/InputGroup/InputGroup.tsx",
+          "line": 51
+        },
+        "lg": {
+          "file": "src/InputGroup/InputGroup.tsx",
+          "line": 54
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "InputGroupText#styles",
+      "file": "src/InputGroup/InputGroupText.tsx",
+      "variable": "styles",
+      "styles": {
+        "text": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "unicode-bidi",
+            "value": "isolate"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--border-width))"
+          },
+          {
+            "prop": "border-start-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "0"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "text": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "0"
+              },
+              {
+                "prop": "border-start-start-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-start-radius",
+                "value": "var(--radius-element)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":last-child"
+            ],
+            "suffix": ":last-child",
+            "decls": [
+              {
+                "prop": "border-start-end-radius",
+                "value": "var(--radius-element)"
+              },
+              {
+                "prop": "border-end-end-radius",
+                "value": "var(--radius-element)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "text": {
+          "file": "src/InputGroup/InputGroupText.tsx",
+          "line": 35
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "group": {
+      "file": "src/InputGroup/InputGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "align-items": "stretch",
+        "background-color": "transparent"
+      }
+    },
+    "disabled": {
+      "file": "src/InputGroup/InputGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "opacity": "0.5"
+      }
+    },
+    "sm": {
+      "file": "src/InputGroup/InputGroup.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "md": {
+      "file": "src/InputGroup/InputGroup.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "lg": {
+      "file": "src/InputGroup/InputGroup.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    },
+    "text": {
+      "file": "src/InputGroup/InputGroupText.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "padding-inline": "var(--spacing-2)",
+        "background-color": "var(--color-background-muted)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap",
+        "unicode-bidi": "isolate",
+        "flex-shrink": "0",
+        "border-width": "var(--border-width)",
+        "border-style": "solid",
+        "border-color": "var(--color-border-emphasized)",
+        "margin-inline-start": [
+          "calc(-1 * var(--border-width))",
+          "0"
+        ],
+        "border-start-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-start-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ]
+      }
+    },
+    "buttonAddon": {
+      "file": "src/InputGroup/groupStyles.ts",
+      "group": "groupStyles",
+      "declarations": {
+        "border-start-start-radius": "0",
+        "border-end-start-radius": "0",
+        "border-start-end-radius": "0",
+        "border-end-end-radius": "0",
+        "height": "100%",
+        "z-index": "2"
+      }
+    },
+    "inGroup": {
+      "file": "src/InputGroup/groupStyles.ts",
+      "group": "groupStyles",
+      "declarations": {
+        "flex": "1",
+        "min-width": "0",
+        "height": "100%",
+        "margin-inline-start": [
+          "calc(-1 * var(--border-width))",
+          "0"
+        ],
+        "border-start-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-start-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-start-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "border-end-end-radius": [
+          "0",
+          "var(--radius-element)"
+        ],
+        "z-index": "2"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 8,
+    "expectedStyleKeys": 8,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 52,
+    "staticDeclarations": 52,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 12,
+    "coveragePercent": 100
+  }
+}

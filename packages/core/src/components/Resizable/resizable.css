@@ -1,0 +1,306 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * 移植自 @astryxdesign/core@0.7.17 src/Resizable/ResizeHandle.tsx（stylex.create 部分）
+ *
+ * @file resizable.css
+ * @output `.astryx-resize-handle`（分隔线/根）与 `.astryx-resize-handle__hit-area`
+ *   / `.astryx-resize-handle__pill`（抓取区 / 抓握 pill）的声明。
+ * @position Resizable 是内部模块（hook-first，无公开组件 SFC），样式与
+ *   Item/pressLayer.css 同形态放独立 CSS 文件，由 index.ts 引入。
+ *
+ * 动态值（抓取区长度、pill 偏移）用内部修饰类 + CSS 变量表达（ADR-4）；
+ * `.astryx-resize-handle-pill` 是官方主题可覆写的稳定类（themeProps 产出）。
+ */
+
+@layer astryx-base {
+  /* ---- styles.handle：根 / 分隔线 ---- */
+  .astryx-resize-handle {
+    position: relative;
+    /* 抓取区与 pill 在相邻内容之上。glide 的 translate 会让手柄成为层叠上下文，
+       把它们的 z-index 困在里面。 */
+    z-index: 2;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-border);
+    transition-property: background-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  /* ---- styles.overlay：在父面板内绝对定位，而非 flex 流中的兄弟 ---- */
+  .astryx-resize-handle--overlay {
+    position: absolute;
+    z-index: 2;
+    background-color: transparent;
+  }
+
+  .astryx-resize-handle--overlay-horizontal {
+    inset-inline-end: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--resize-handle-hit-area, 16px);
+  }
+
+  .astryx-resize-handle--overlay-vertical {
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    height: var(--resize-handle-hit-area, 16px);
+  }
+
+  .astryx-resize-handle--overlay-short-pane-horizontal {
+    width: min(var(--resize-handle-hit-area, 16px), 50%);
+  }
+
+  .astryx-resize-handle--overlay-short-pane-vertical {
+    height: min(var(--resize-handle-hit-area, 16px), 50%);
+  }
+
+  .astryx-resize-handle--horizontal {
+    width: 1px;
+    height: 100%;
+    cursor: col-resize;
+  }
+
+  .astryx-resize-handle--vertical {
+    height: 1px;
+    width: 100%;
+    cursor: row-resize;
+  }
+
+  .astryx-resize-handle--horizontal:is(:disabled, [aria-disabled='true']),
+  .astryx-resize-handle--vertical:is(:disabled, [aria-disabled='true']),
+  .astryx-resize-handle__hit-area:is(:disabled, [aria-disabled='true']),
+  .astryx-resize-handle__pill:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  .astryx-resize-handle--no-divider-horizontal {
+    background-color: transparent;
+    width: 0;
+  }
+
+  .astryx-resize-handle--no-divider-vertical {
+    background-color: transparent;
+    height: 0;
+  }
+
+  .astryx-resize-handle--hover {
+    background-color: var(--color-border);
+  }
+
+  .astryx-resize-handle--active {
+    background-color: var(--color-border-emphasized);
+  }
+
+  .astryx-resize-handle--disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* 共享焦点环（官方 focusOutlineProps.focusVisible(styles.handle)）。 */
+  .astryx-resize-handle:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* ---- styles.hitArea：更宽的不可见抓取区 ---- */
+  .astryx-resize-handle__hit-area {
+    position: absolute;
+    z-index: 1;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .astryx-resize-handle__hit-area--horizontal {
+    width: var(--spacing-4);
+    top: 0;
+    bottom: 0;
+    cursor: col-resize;
+  }
+
+  .astryx-resize-handle__hit-area--vertical {
+    height: var(--spacing-4);
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    cursor: row-resize;
+  }
+
+  /* 水平抓取区在逻辑内联方向居中（物理 left + translateX，LTR/RTL 对称）。 */
+  .astryx-resize-handle__hit-area--center-inline {
+    left: 50%;
+    transform: translate(-50%, 0px);
+  }
+
+  .astryx-resize-handle__hit-area--center-block {
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+  }
+
+  .astryx-resize-handle__hit-area--within-handle-x {
+    width: min(var(--spacing-4), 100%);
+  }
+
+  .astryx-resize-handle__hit-area--within-handle-y {
+    height: min(var(--spacing-4), 100%);
+  }
+
+  /* 内联手柄的抓取区居中于分隔线，最多占它调整的面板的一半（官方
+     dynamicStyles.hitAreaLengthX/Y）；长度由内联变量提供。 */
+  .astryx-resize-handle__hit-area--horizontal.astryx-resize-handle__hit-area--center-inline {
+    width: min(
+      var(--spacing-4),
+      var(--astryx-resize-handle-pane-length, var(--spacing-4))
+    );
+  }
+
+  .astryx-resize-handle__hit-area--vertical.astryx-resize-handle__hit-area--center-block {
+    height: min(
+      var(--spacing-4),
+      var(--astryx-resize-handle-pane-length, var(--spacing-4))
+    );
+  }
+
+  /* ---- styles.pill：抓握指示器（主题以 .astryx-resize-handle-pill 定位） ---- */
+  .astryx-resize-handle__pill {
+    position: absolute;
+    z-index: 2;
+    touch-action: none;
+    user-select: none;
+    border-radius: var(--radius-full);
+    background-color: var(--color-border);
+    transition-property: opacity, background-color, transform;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+    top: 50%;
+  }
+
+  .astryx-resize-handle__pill--grab-horizontal {
+    cursor: col-resize;
+  }
+
+  .astryx-resize-handle__pill--grab-vertical {
+    cursor: row-resize;
+  }
+
+  .astryx-resize-handle__pill--horizontal {
+    width: 3px;
+    height: var(--spacing-8);
+  }
+
+  .astryx-resize-handle__pill--vertical {
+    width: var(--spacing-8);
+    height: 3px;
+  }
+
+  /* 隐藏的 pill 不画任何东西，也不接收指针。 */
+  .astryx-resize-handle__pill--hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .astryx-resize-handle__pill--visible {
+    opacity: 1;
+  }
+
+  .astryx-resize-handle__pill--hover {
+    opacity: 1;
+    pointer-events: auto;
+    background-color: var(--color-border);
+  }
+
+  .astryx-resize-handle__pill--active {
+    opacity: 1;
+    pointer-events: auto;
+    background-color: var(--color-border-emphasized);
+  }
+
+  /* pill 偏移：偏离分隔线一个 spacing-1 + 1px，朝内容侧。 */
+  .astryx-resize-handle__pill--offset-start-x {
+    inset-inline-start: 0;
+    transform: translate(
+      calc(-1 * (100% + var(--spacing-1))),
+      -50%
+    );
+  }
+
+  .astryx-resize-handle__pill--offset-end-x {
+    inset-inline-start: 0;
+    transform: translate(calc(100% + var(--spacing-1)), -50%);
+  }
+
+  .astryx-resize-handle__pill--offset-start-y {
+    top: 0;
+    transform: translate(
+      -50%,
+      calc(-1 * (100% + var(--spacing-1)))
+    );
+  }
+
+  .astryx-resize-handle__pill--offset-end-y {
+    top: 0;
+    transform: translate(-50%, calc(100% + var(--spacing-1)));
+  }
+
+  .astryx-resize-handle__pill--center {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* 悬停才出现的 pill 可能落在抓取区之外。这条不可见延伸跨过朝手柄的缝隙，
+     指针移向 pill 时保持悬停；只到 pill 为止，且只在 pill 接收指针时生效。
+     pill 的偏移是物理 translate，朝手柄的一侧也是物理侧。 */
+  .astryx-resize-handle__pill--bridge-right::before,
+  .astryx-resize-handle__pill--bridge-left::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+  }
+
+  .astryx-resize-handle__pill--bridge-right::before {
+    inset-inline-start: 0;
+    inset-inline-end: calc(-1 * var(--spacing-1) - 1px);
+  }
+
+  .astryx-resize-handle__pill--bridge-left::before {
+    inset-inline-start: calc(-1 * var(--spacing-1) - 1px);
+    inset-inline-end: 0;
+  }
+
+  .astryx-resize-handle__pill--bridge-down::before,
+  .astryx-resize-handle__pill--bridge-up::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+  }
+
+  .astryx-resize-handle__pill--bridge-down::before {
+    inset-block-start: 0;
+    inset-block-end: calc(-1 * var(--spacing-1) - 1px);
+  }
+
+  .astryx-resize-handle__pill--bridge-up::before {
+    inset-block-start: calc(-1 * var(--spacing-1) - 1px);
+    inset-block-end: 0;
+  }
+
+  /* RTL：把朝手柄的物理侧镜像（官方 :is([dir="rtl"] *) 分支）。 */
+  :is([dir='rtl'] *) .astryx-resize-handle__pill--bridge-right::before {
+    inset-inline-start: calc(-1 * var(--spacing-1) - 1px);
+    inset-inline-end: 0;
+  }
+
+  :is([dir='rtl'] *) .astryx-resize-handle__pill--bridge-left::before {
+    inset-inline-start: 0;
+    inset-inline-end: calc(-1 * var(--spacing-1) - 1px);
+  }
+
+  .astryx-resize-handle__pill--hidden.astryx-resize-handle__pill--hover,
+  .astryx-resize-handle__pill--hidden.astryx-resize-handle__pill--active {
+    pointer-events: auto;
+  }
+}

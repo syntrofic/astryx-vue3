@@ -1,0 +1,504 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Timestamp",
+  "sources": [
+    "src/Timestamp/Timestamp.tsx",
+    "src/Timestamp/TimestampHoverCard.tsx",
+    "src/Timestamp/formatInstant.ts",
+    "src/Timestamp/formatRelativeTime.ts",
+    "src/Timestamp/index.ts",
+    "src/Timestamp/tooltipEntries.ts"
+  ],
+  "source": "src/Timestamp/Timestamp.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "HoverCard",
+      "module": "src/HoverCard/useHoverCard.tsx",
+      "names": [
+        "useHoverCard"
+      ],
+      "spec": "HoverCard.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/ComponentIcon.tsx",
+      "names": [
+        "ComponentIcon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/IconButton.tsx",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/index.ts",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-weight-normal",
+    "--spacing-2",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Timestamp#styles",
+      "file": "src/Timestamp/Timestamp.tsx",
+      "variable": "styles",
+      "styles": {
+        "time": [
+          {
+            "prop": "display",
+            "value": "inline"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-style",
+            "value": "normal"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-weight",
+            "value": "inherit"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "time": {
+          "file": "src/Timestamp/Timestamp.tsx",
+          "line": 205
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TimestampHoverCard#styles",
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "variable": "styles",
+      "styles": {
+        "dl": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          }
+        ],
+        "row": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "label": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "TimestampHoverCard.styles.value": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "valueCells": [
+          {
+            "prop": "grid-column",
+            "value": "span 2"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "subgrid"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "action": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-end"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "valueCells": [
+          {
+            "path": [
+              "@supports (grid-template-columns: subgrid)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "grid"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "dl": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 58
+        },
+        "row": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 68
+        },
+        "label": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 75
+        },
+        "TimestampHoverCard.styles.value": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 85
+        },
+        "valueCells": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 97
+        },
+        "action": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 109
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TimestampHoverCard#gridTemplates",
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "variable": "gridTemplates",
+      "styles": {
+        "labelValueAction": [
+          {
+            "prop": "grid-template-columns",
+            "value": "auto 1fr auto"
+          }
+        ],
+        "labelValue": [
+          {
+            "prop": "grid-template-columns",
+            "value": "auto 1fr"
+          }
+        ],
+        "valueAction": [
+          {
+            "prop": "grid-template-columns",
+            "value": "1fr auto"
+          }
+        ],
+        "gridTemplates.value": [
+          {
+            "prop": "grid-template-columns",
+            "value": "1fr"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "labelValueAction": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 122
+        },
+        "labelValue": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 123
+        },
+        "valueAction": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 124
+        },
+        "gridTemplates.value": {
+          "file": "src/Timestamp/TimestampHoverCard.tsx",
+          "line": 125
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "time": {
+      "file": "src/Timestamp/Timestamp.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline",
+        "font-family": "inherit",
+        "font-style": "normal",
+        "font-size": "inherit",
+        "line-height": "inherit",
+        "color": "inherit",
+        "font-weight": "inherit"
+      }
+    },
+    "dl": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "align-items": "center",
+        "column-gap": "var(--spacing-4)",
+        "row-gap": "var(--spacing-2)",
+        "margin": "0",
+        "padding": "0"
+      }
+    },
+    "row": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "label": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "margin": "0",
+        "padding": "0",
+        "white-space": "nowrap"
+      }
+    },
+    "TimestampHoverCard.styles.value": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-primary)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "margin": "0",
+        "padding": "0",
+        "white-space": "nowrap"
+      }
+    },
+    "valueCells": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "grid-column": "span 2",
+        "display": [
+          "flex",
+          "grid"
+        ],
+        "justify-content": "space-between",
+        "grid-template-columns": "subgrid",
+        "align-items": "center"
+      }
+    },
+    "action": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "justify-content": "flex-end",
+        "align-items": "center"
+      }
+    },
+    "labelValueAction": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "gridTemplates",
+      "declarations": {
+        "grid-template-columns": "auto 1fr auto"
+      }
+    },
+    "labelValue": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "gridTemplates",
+      "declarations": {
+        "grid-template-columns": "auto 1fr"
+      }
+    },
+    "valueAction": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "gridTemplates",
+      "declarations": {
+        "grid-template-columns": "1fr auto"
+      }
+    },
+    "gridTemplates.value": {
+      "file": "src/Timestamp/TimestampHoverCard.tsx",
+      "group": "gridTemplates",
+      "declarations": {
+        "grid-template-columns": "1fr"
+      }
+    }
+  },
+  "keyAliases": {
+    "TimestampHoverCard.styles.value": {
+      "scope": "TimestampHoverCard#styles",
+      "key": "value"
+    },
+    "gridTemplates.value": {
+      "scope": "TimestampHoverCard#gridTemplates",
+      "key": "value"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 11,
+    "expectedStyleKeys": 11,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 41,
+    "staticDeclarations": 41,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 9,
+    "coveragePercent": 100
+  }
+}

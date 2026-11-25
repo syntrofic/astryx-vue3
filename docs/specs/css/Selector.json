@@ -1,0 +1,2243 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Selector",
+  "sources": [
+    "src/Selector/Selector.tsx",
+    "src/Selector/SelectorBottomSheet.tsx",
+    "src/Selector/SelectorOption.tsx",
+    "src/Selector/SelectorRowLayoutContext.ts",
+    "src/Selector/hooks.ts",
+    "src/Selector/index.ts",
+    "src/Selector/optionShape.ts",
+    "src/Selector/selectableOptionEntries.ts",
+    "src/Selector/selectorPresentation.stylex.ts",
+    "src/Selector/types.ts",
+    "src/Selector/useSelectorPresentation.ts",
+    "src/Selector/utils.ts"
+  ],
+  "source": "src/Selector/Selector.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/Layer/layerAnimations.stylex.ts",
+      "names": [
+        "layerAnimations"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionFadeConsts"
+      ],
+      "spec": "motion.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "focusVars",
+        "fontWeightVars",
+        "radiusVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/InputGroup/groupStyles.ts",
+      "names": [
+        "groupStyles"
+      ],
+      "spec": "InputGroup.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Divider",
+      "module": "src/Divider/index.ts",
+      "names": [
+        "Divider"
+      ],
+      "spec": "Divider.json"
+    },
+    {
+      "component": "DropdownMenu",
+      "module": "src/DropdownMenu/useMenuOverflow.ts",
+      "names": [
+        "useMenuOverflow"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/index.ts",
+      "names": [
+        "Field",
+        "InternalInputClearButton",
+        "PanelSearchInput",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Heading",
+      "module": "src/Heading/index.ts",
+      "names": [
+        "Heading"
+      ],
+      "spec": "Heading.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/index.ts",
+      "names": [
+        "useIndicator"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/InputGroupContext.ts",
+      "names": [
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "Item",
+      "module": "src/Item/index.ts",
+      "names": [
+        "Item"
+      ],
+      "spec": "Item.json"
+    },
+    {
+      "component": "Layer",
+      "module": "src/Layer/useLayer.tsx",
+      "names": [
+        "useKeepLayerOpenProps",
+        "useOutsidePress",
+        "usePresentationHold"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/usePopover.tsx",
+      "names": [
+        "usePopoverInternal"
+      ],
+      "spec": "Popover.json"
+    },
+    {
+      "component": "Section",
+      "module": "src/Section/index.ts",
+      "names": [
+        "Section"
+      ],
+      "spec": "Section.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/index.ts",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
+    "--border-width",
+    "--color-border-emphasized",
+    "--color-icon-primary",
+    "--color-neutral",
+    "--color-overlay-hover",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--duration-fast",
+    "--ease-standard",
+    "--focus-outline-color",
+    "--focus-outline-style",
+    "--focus-outline-width",
+    "--font-family-body",
+    "--font-weight-medium",
+    "--radius-element",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Selector#styles",
+      "file": "src/Selector/Selector.tsx",
+      "variable": "styles",
+      "styles": {
+        "triggerContainer": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "trigger": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "font-family",
+            "value": "inherit"
+          },
+          {
+            "prop": "font-size",
+            "value": "inherit"
+          },
+          {
+            "prop": "line-height",
+            "value": "inherit"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "triggerPlaceholder": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "triggerLabel": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "triggerInGroup": [
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "line-height",
+            "value": "max(var(--spacing-5), 20px, 1rem)"
+          }
+        ],
+        "triggerValue": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          }
+        ],
+        "triggerButtonInGroup": [
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          }
+        ],
+        "triggerValueInGroup": [
+          {
+            "prop": "max-height",
+            "value": "100%"
+          }
+        ],
+        "triggerIcon": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "triggerIconRotation": [
+          {
+            "prop": "transition-property",
+            "value": "transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "center"
+          }
+        ],
+        "triggerIconOpen": [
+          {
+            "prop": "transform",
+            "value": "rotate(180deg)"
+          }
+        ],
+        "triggerGhost": [
+          {
+            "prop": "width",
+            "value": "auto"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "line-height",
+            "value": "max(var(--spacing-5), 20px, 1rem)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-image, background-color, color, opacity, transform"
+          },
+          {
+            "prop": "transform",
+            "value": "scale(1)"
+          }
+        ],
+        "triggerSecondary": [
+          {
+            "prop": "width",
+            "value": "auto"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "line-height",
+            "value": "max(var(--spacing-5), 20px, 1rem)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-neutral)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-image, background-color, color, opacity, transform"
+          },
+          {
+            "prop": "transform",
+            "value": "scale(1)"
+          }
+        ],
+        "triggerGhostDisabled": [
+          {
+            "prop": "background-image",
+            "value": "none"
+          },
+          {
+            "prop": "transform",
+            "value": "none"
+          }
+        ],
+        "triggerReadOnly": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "triggerGhostReadOnly": [
+          {
+            "prop": "background-image",
+            "value": "none"
+          },
+          {
+            "prop": "transform",
+            "value": "none"
+          }
+        ],
+        "statusButton": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          }
+        ],
+        "searchPanel": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "max-height",
+            "value": "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "dropdown": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "ease"
+          }
+        ],
+        "dropdownInput": [
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--spacing-1) + var(--border-width))"
+          }
+        ],
+        "touchPinchZoom": [
+          {
+            "prop": "touch-action",
+            "value": "pinch-zoom"
+          }
+        ],
+        "touchPanYPinchZoom": [
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ],
+        "searchRowInput": [
+          {
+            "prop": "padding-inline",
+            "value": "calc(var(--spacing-1) + var(--border-width))"
+          }
+        ],
+        "dropdownHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "transition-property",
+            "value": "none"
+          }
+        ],
+        "popover": [
+          {
+            "prop": "min-width",
+            "value": "min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+              "anchor-size(width)"
+            ]
+          }
+        ],
+        "emptyState": [
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          }
+        ],
+        "sectionHeading": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "divider": [
+          {
+            "prop": "margin-block",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "item": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-element)"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "text-align",
+            "value": "start"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          }
+        ],
+        "itemContent": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "itemMarkColumn": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "1rem"
+          }
+        ],
+        "itemCheckmark": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "16px"
+          },
+          {
+            "prop": "height",
+            "value": "16px"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-icon-primary)"
+          }
+        ],
+        "itemHighlighted": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "itemKeyboardHighlighted": [
+          {
+            "prop": "outline-width",
+            "value": "var(--focus-outline-width)"
+          },
+          {
+            "prop": "outline-style",
+            "value": "var(--focus-outline-style)"
+          },
+          {
+            "prop": "outline-color",
+            "value": "var(--focus-outline-color)"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
+          }
+        ],
+        "itemSelected": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-medium)"
+          }
+        ],
+        "itemDisabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ]
+      },
+      "selectors": {
+        "triggerContainer": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "trigger": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "triggerGhost": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":has([aria-expanded=\"true\"])"
+            ],
+            "suffix": ":has([aria-expanded=\"true\"])",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "background-image, background-color, color, opacity"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:not(:has([aria-expanded=\"true\"]))"
+            ],
+            "suffix": ":active:not(:has([aria-expanded=\"true\"]))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:not(:has([aria-expanded=\"true\"]))",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          }
+        ],
+        "triggerSecondary": [
+          {
+            "path": [
+              ":hover:not(:focus-within):where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":focus-within"
+            ],
+            "suffix": ":focus-within",
+            "decls": [
+              {
+                "prop": "box-shadow",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":has([aria-expanded=\"true\"])"
+            ],
+            "suffix": ":has([aria-expanded=\"true\"])",
+            "decls": [
+              {
+                "prop": "transition-property",
+                "value": "background-image, background-color, color, opacity"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:not(:has([aria-expanded=\"true\"]))"
+            ],
+            "suffix": ":active:not(:has([aria-expanded=\"true\"]))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":active:not(:has([aria-expanded=\"true\"]))",
+              "@media (pointer: coarse)"
+            ],
+            "suffix": "@media (pointer: coarse)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]:not(:has([aria-expanded=\"true\"]))",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "scale(0.98)"
+              }
+            ]
+          }
+        ],
+        "triggerGhostDisabled": [
+          {
+            "path": [
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "triggerGhostReadOnly": [
+          {
+            "path": [
+              ":active"
+            ],
+            "suffix": ":active",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "[data-astryx-press=\"on\"]"
+            ],
+            "suffix": "[data-astryx-press=\"on\"]",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "statusButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "itemMarkColumn": [
+          {
+            "path": [
+              ":empty"
+            ],
+            "suffix": ":empty",
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "triggerContainer": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-label-size))"
+              }
+            ]
+          }
+        ],
+        "dropdown": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "200ms"
+              },
+              {
+                "prop": "transition-timing-function",
+                "value": "cubic-bezier(0.42, 0, 0.58, 1)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "triggerContainer": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 149
+        },
+        "trigger": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 177
+        },
+        "triggerPlaceholder": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 205
+        },
+        "triggerLabel": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 208
+        },
+        "triggerInGroup": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 224
+        },
+        "triggerValue": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 233
+        },
+        "triggerButtonInGroup": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 250
+        },
+        "triggerValueInGroup": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 253
+        },
+        "triggerIcon": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 259
+        },
+        "triggerIconRotation": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 268
+        },
+        "triggerIconOpen": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 274
+        },
+        "triggerGhost": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 279
+        },
+        "triggerSecondary": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 315
+        },
+        "triggerGhostDisabled": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 343
+        },
+        "triggerReadOnly": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 351
+        },
+        "triggerGhostReadOnly": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 354
+        },
+        "statusButton": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 364
+        },
+        "searchPanel": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 382
+        },
+        "dropdown": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 395
+        },
+        "dropdownInput": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 427
+        },
+        "touchPinchZoom": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 437
+        },
+        "touchPanYPinchZoom": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 440
+        },
+        "searchRowInput": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 446
+        },
+        "dropdownHidden": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 449
+        },
+        "popover": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 457
+        },
+        "emptyState": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 466
+        },
+        "sectionHeading": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 480
+        },
+        "divider": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 491
+        },
+        "item": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 496
+        },
+        "itemContent": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 519
+        },
+        "itemMarkColumn": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 531
+        },
+        "itemCheckmark": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 541
+        },
+        "itemHighlighted": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 547
+        },
+        "itemKeyboardHighlighted": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 553
+        },
+        "itemSelected": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 559
+        },
+        "itemDisabled": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 562
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Selector#sizeStyles",
+      "file": "src/Selector/Selector.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sizeStyles.sm": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-sm)"
+          },
+          {
+            "prop": "line-height",
+            "value": "max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+          }
+        ],
+        "sizeStyles.md": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-md)"
+          },
+          {
+            "prop": "line-height",
+            "value": "max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+          }
+        ],
+        "sizeStyles.lg": [
+          {
+            "prop": "min-height",
+            "value": "var(--size-element-lg)"
+          },
+          {
+            "prop": "line-height",
+            "value": "max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sizeStyles.sm": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 590
+        },
+        "sizeStyles.md": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 595
+        },
+        "sizeStyles.lg": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 600
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Selector#itemSizeStyles",
+      "file": "src/Selector/Selector.tsx",
+      "variable": "itemSizeStyles",
+      "styles": {
+        "itemSizeStyles.sm": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "itemSizeStyles.md": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1-5)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "itemSizeStyles.sm": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 614
+        },
+        "itemSizeStyles.md": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 618
+        },
+        "itemSizeStyles.lg": {
+          "file": "src/Selector/Selector.tsx",
+          "line": 621
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SelectorBottomSheet#styles",
+      "file": "src/Selector/SelectorBottomSheet.tsx",
+      "variable": "styles",
+      "styles": {
+        "content": [
+          {
+            "prop": "width",
+            "value": "100%"
+          }
+        ],
+        "heading": [
+          {
+            "prop": "margin-block-end",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-inline",
+            "value": "var(--spacing-3)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "content": {
+          "file": "src/Selector/SelectorBottomSheet.tsx",
+          "line": 25
+        },
+        "heading": {
+          "file": "src/Selector/SelectorBottomSheet.tsx",
+          "line": 28
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "SelectorOption#embeddedStyles",
+      "file": "src/Selector/SelectorOption.tsx",
+      "variable": "embeddedStyles",
+      "styles": {
+        "root": [
+          {
+            "prop": "padding-block",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "border-radius",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Selector/SelectorOption.tsx",
+          "line": 23
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "selectorPresentation#selectorPresentationStyles",
+      "file": "src/Selector/selectorPresentation.stylex.ts",
+      "variable": "selectorPresentationStyles",
+      "styles": {
+        "pointerRestoredFocus": [
+          {
+            "prop": "border-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "box-shadow",
+            "value": "none"
+          },
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "pointerRestoredFocus": {
+          "file": "src/Selector/selectorPresentation.stylex.ts",
+          "line": 14
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "triggerContainer": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-3)",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-label-size)",
+          "max(1rem, var(--text-label-size))"
+        ],
+        "color": "var(--color-text-primary)",
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "trigger": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "flex-basis": "0",
+        "min-width": "0",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "font-family": "inherit",
+        "font-size": "inherit",
+        "line-height": "inherit",
+        "color": "inherit",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none"
+      }
+    },
+    "triggerPlaceholder": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "triggerLabel": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-width": "0",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap",
+        "text-align": "start"
+      }
+    },
+    "triggerInGroup": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-height": "0",
+        "padding-block": "0",
+        "line-height": "max(var(--spacing-5), 20px, 1rem)"
+      }
+    },
+    "triggerValue": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-width": "0",
+        "overflow": "hidden",
+        "text-align": "start"
+      }
+    },
+    "triggerButtonInGroup": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-self": "stretch"
+      }
+    },
+    "triggerValueInGroup": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-height": "100%"
+      }
+    },
+    "triggerIcon": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0"
+      }
+    },
+    "triggerIconRotation": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "transform",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)",
+        "transform-origin": "center"
+      }
+    },
+    "triggerIconOpen": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "rotate(180deg)"
+      }
+    },
+    "triggerGhost": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "auto",
+        "border-width": "0",
+        "line-height": "max(var(--spacing-5), 20px, 1rem)",
+        "background-color": "transparent",
+        "box-shadow": "none",
+        "font-weight": "var(--font-weight-medium)",
+        "transition-property": [
+          "background-image, background-color, color, opacity, transform",
+          "background-image, background-color, color, opacity"
+        ],
+        "transform": [
+          "scale(1)",
+          "scale(0.98)"
+        ]
+      }
+    },
+    "triggerSecondary": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "auto",
+        "border-width": "0",
+        "line-height": "max(var(--spacing-5), 20px, 1rem)",
+        "background-color": "var(--color-neutral)",
+        "box-shadow": "none",
+        "font-weight": "var(--font-weight-medium)",
+        "transition-property": [
+          "background-image, background-color, color, opacity, transform",
+          "background-image, background-color, color, opacity"
+        ],
+        "transform": [
+          "scale(1)",
+          "scale(0.98)"
+        ]
+      }
+    },
+    "triggerGhostDisabled": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-image": "none",
+        "transform": "none"
+      }
+    },
+    "triggerReadOnly": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "triggerGhostReadOnly": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-image": "none",
+        "transform": "none"
+      }
+    },
+    "statusButton": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "background-color": "transparent",
+        "color": "inherit",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "border-radius": "var(--radius-element)"
+      }
+    },
+    "searchPanel": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "max-height": [
+          "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "dropdown": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "min-height": "0",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "overflow-y": "auto",
+        "outline": "none",
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-1)",
+        "opacity": "1",
+        "transition-property": "opacity",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "200ms",
+          "0s"
+        ],
+        "transition-timing-function": [
+          "ease",
+          "cubic-bezier(0.42, 0, 0.58, 1)"
+        ]
+      }
+    },
+    "dropdownInput": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "calc(var(--spacing-1) + var(--border-width))"
+      }
+    },
+    "touchPinchZoom": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pinch-zoom"
+      }
+    },
+    "touchPanYPinchZoom": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "touch-action": "pan-y pinch-zoom",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "searchRowInput": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline": "calc(var(--spacing-1) + var(--border-width))"
+      }
+    },
+    "dropdownHidden": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "transition-property": "none"
+      }
+    },
+    "popover": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": [
+          "min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))",
+          "anchor-size(width)"
+        ]
+      }
+    },
+    "emptyState": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding": "var(--spacing-3)",
+        "text-align": "center",
+        "color": "var(--color-text-secondary)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)"
+      }
+    },
+    "sectionHeading": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "user-select": "none"
+      }
+    },
+    "divider": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block": "var(--spacing-1)"
+      }
+    },
+    "item": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "width": "100%",
+        "padding": "var(--spacing-2)",
+        "border-radius": "var(--radius-element)",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "background-color": "transparent",
+        "border-width": "0",
+        "border-style": "none",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "text-align": "start",
+        "outline-style": "none"
+      }
+    },
+    "itemContent": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)",
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "itemMarkColumn": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": [
+          "inline-flex",
+          "none"
+        ],
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "min-width": "1rem"
+      }
+    },
+    "itemCheckmark": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "width": "16px",
+        "height": "16px",
+        "color": "var(--color-icon-primary)"
+      }
+    },
+    "itemHighlighted": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "itemKeyboardHighlighted": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-width": "var(--focus-outline-width)",
+        "outline-style": "var(--focus-outline-style)",
+        "outline-color": "var(--focus-outline-color)",
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
+      }
+    },
+    "itemSelected": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-weight": "var(--font-weight-medium)"
+      }
+    },
+    "itemDisabled": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "sizeStyles.sm": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-sm)",
+        "line-height": "max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
+        "padding-block": "calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+      }
+    },
+    "sizeStyles.md": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-md)",
+        "line-height": "max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
+        "padding-block": "calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+      }
+    },
+    "sizeStyles.lg": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "min-height": "var(--size-element-lg)",
+        "line-height": "max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
+        "padding-block": "calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+      }
+    },
+    "itemSizeStyles.sm": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-2)"
+      }
+    },
+    "itemSizeStyles.md": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {
+        "padding-block": "var(--spacing-1-5)"
+      }
+    },
+    "itemSizeStyles.lg": {
+      "file": "src/Selector/Selector.tsx",
+      "group": "itemSizeStyles",
+      "declarations": {}
+    },
+    "content": {
+      "file": "src/Selector/SelectorBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%"
+      }
+    },
+    "heading": {
+      "file": "src/Selector/SelectorBottomSheet.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-block-end": "var(--spacing-2)",
+        "margin-inline": "var(--spacing-3)"
+      }
+    },
+    "root": {
+      "file": "src/Selector/SelectorOption.tsx",
+      "group": "embeddedStyles",
+      "declarations": {
+        "padding-block": "0",
+        "padding-inline": "0",
+        "border-radius": "0",
+        "min-width": "0"
+      }
+    },
+    "pointerRestoredFocus": {
+      "file": "src/Selector/selectorPresentation.stylex.ts",
+      "group": "selectorPresentationStyles",
+      "declarations": {
+        "border-color": "var(--color-border-emphasized)",
+        "box-shadow": "none",
+        "outline-width": "0",
+        "outline-style": "none"
+      }
+    }
+  },
+  "keyAliases": {
+    "sizeStyles.sm": {
+      "scope": "Selector#sizeStyles",
+      "key": "sm"
+    },
+    "sizeStyles.md": {
+      "scope": "Selector#sizeStyles",
+      "key": "md"
+    },
+    "sizeStyles.lg": {
+      "scope": "Selector#sizeStyles",
+      "key": "lg"
+    },
+    "itemSizeStyles.sm": {
+      "scope": "Selector#itemSizeStyles",
+      "key": "sm"
+    },
+    "itemSizeStyles.md": {
+      "scope": "Selector#itemSizeStyles",
+      "key": "md"
+    },
+    "itemSizeStyles.lg": {
+      "scope": "Selector#itemSizeStyles",
+      "key": "lg"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 6,
+    "styleKeys": 46,
+    "expectedStyleKeys": 46,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 209,
+    "staticDeclarations": 209,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 33,
+    "coveragePercent": 100
+  }
+}

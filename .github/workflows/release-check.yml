@@ -1,0 +1,201 @@
+name: Vue release check
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_branch:
+        description: Branch to verify, matching the branch selected for the workflow
+        type: string
+        required: true
+      expected_head:
+        description: Full commit SHA to verify
+        type: string
+        required: true
+      release_version:
+        description: Version recorded by the active marker for a release branch
+        type: string
+        required: false
+      plan_digest:
+        description: SHA-256 digest recorded by the active marker for a release branch
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vue-release-check-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24.22.1'
+
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      receipt: ${{ steps.plan.outputs.receipt }}
+    steps:
+      - name: Check selected branch and commit
+        env:
+          RELEASE_BRANCH: ${{ inputs.release_branch }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: |
+          if [[ ! "$EXPECTED_HEAD" =~ ^[a-f0-9]{40}$ || "$GITHUB_SHA" != "$EXPECTED_HEAD" || \
+            "$GITHUB_REF" != "refs/heads/$RELEASE_BRANCH" ]]; then
+            echo '::error::Select the release branch and enter the full SHA of its expected workflow commit.'
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - name: Verify pre-cut commit or active release plan
+        id: plan
+        env:
+          RELEASE_BRANCH: ${{ inputs.release_branch }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
+          PLAN_DIGEST: ${{ inputs.plan_digest }}
+        run: |
+          receipt=$(node scripts/release/active-release.mjs validate --branch "$RELEASE_BRANCH" \
+            --default-branch "$DEFAULT_BRANCH" --expected-head "$EXPECTED_HEAD" \
+            --version "$RELEASE_VERSION" --plan-digest "$PLAN_DIGEST")
+          echo "receipt=$receipt" >> "$GITHUB_OUTPUT"
+
+  verification:
+    name: Build, types, unit tests, CSS and DOM
+    needs: authority
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run setup:reference
+      - run: pnpm run build
+      - run: pnpm run check
+
+  visual:
+    name: Fixture screenshots and representative interaction states
+    needs: authority
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run setup:reference
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Generate fresh visual reports
+        run: |
+          rm -f docs/visual/report.json docs/visual/report-states.json
+          result=0
+          pnpm run parity:visual || result=1
+          pnpm run parity:visual:states || result=1
+          exit "$result"
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() && !cancelled() }}
+        with:
+          name: vue-release-visual
+          path: |
+            docs/visual/report.json
+            docs/visual/report-states.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  accessibility:
+    needs: authority
+    uses: ./.github/workflows/storybook-accessibility.yml
+    with:
+      full_scope: true
+
+  rtl:
+    needs: authority
+    uses: ./.github/workflows/storybook-rtl.yml
+    with:
+      full_scope: true
+
+  swizzle:
+    needs: authority
+    uses: ./.github/workflows/swizzle-proof.yml
+    with:
+      full_scope: true
+
+  release-check:
+    name: Verify release evidence
+    needs: [authority, verification, visual, accessibility, rtl, swizzle]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          RELEASE_BRANCH: ${{ inputs.release_branch }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+          PLAN_DIGEST: ${{ inputs.plan_digest }}
+          AUTHORITY_RECEIPT: ${{ needs.authority.outputs.receipt }}
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        with:
+          script: |
+            const {writeFile} = require('node:fs/promises');
+            const {join} = require('node:path');
+            const branch = process.env.RELEASE_BRANCH;
+            const expectedHead = process.env.EXPECTED_HEAD;
+            const results = Object.fromEntries(Object.entries(JSON.parse(process.env.JOB_RESULTS))
+              .map(([job, {result}]) => [job, result]));
+            const failed = Object.entries(results).filter(([, result]) => result !== 'success');
+            if (failed.length) throw new Error(`Incomplete release checks: ${failed.map(([job, result]) => `${job}=${result}`).join(', ')}`);
+            const authority = JSON.parse(process.env.AUTHORITY_RECEIPT);
+            if (authority.branch !== branch || authority.head !== expectedHead ||
+              (authority.planDigest ?? '') !== process.env.PLAN_DIGEST ||
+              context.ref !== `refs/heads/${branch}` || context.sha !== expectedHead) {
+              throw new Error('Release evidence does not match the validated branch, commit and plan.');
+            }
+
+            const {data: ref} = await github.rest.git.getRef({...context.repo, ref: `heads/${branch}`});
+            const branchHead = ref.object.sha;
+            if (branchHead !== expectedHead) {
+              if (branch !== context.payload.repository.default_branch) {
+                throw new Error(`Release branch moved from ${expectedHead} to ${branchHead}.`);
+              }
+              const {data: comparison} = await github.rest.repos.compareCommitsWithBasehead({
+                ...context.repo, basehead: `${expectedHead}...${branchHead}`, per_page: 1,
+              });
+              if (comparison.status !== 'ahead') {
+                throw new Error(`${expectedHead} is no longer an ancestor of ${branchHead}.`);
+              }
+            }
+
+            const evidence = {branch, expectedHead, branchHead, runId: context.runId, ...authority, results};
+            await writeFile(join(process.env.RUNNER_TEMP, 'vue-release-check.json'), JSON.stringify(evidence, null, 2) + '\n');
+            await core.summary.addHeading('Vue release evidence').addCodeBlock(JSON.stringify(evidence, null, 2), 'json').write();
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vue-release-check
+          path: ${{ runner.temp }}/vue-release-check.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true

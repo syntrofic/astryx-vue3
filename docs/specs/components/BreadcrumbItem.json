@@ -1,0 +1,124 @@
+{
+  "name": "BreadcrumbItem",
+  "displayName": "Breadcrumb Item",
+  "group": "Breadcrumbs",
+  "category": "Navigation",
+  "tier": 2,
+  "keywords": [],
+  "description": "Individual breadcrumb item that renders as a link when href is provided, or as plain text for the current page.",
+  "usage": {
+    "description": "BreadcrumbItem represents one destination, action, current location, or sibling-menu trigger inside a Breadcrumbs trail."
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Label content for the breadcrumb item."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "URL the breadcrumb links to; omit for non-navigable items."
+    },
+    {
+      "name": "onClick",
+      "type": "(e: MouseEvent) => void",
+      "required": false,
+      "default": null,
+      "description": "Click handler for the breadcrumb item."
+    },
+    {
+      "name": "isCurrent",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Marks this item as the current page, applying aria-current=\"page\". When omitted, the last item is auto-detected if no item is explicitly current; pass false to opt out."
+    },
+    {
+      "name": "startIcon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Icon rendered before the item label.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "DropdownMenuOption[] | ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Menu opened when the item is activated, using the same item API as DropdownMenu/MoreMenu/ContextMenu (a DropdownMenuOption[] array or composed DropdownMenuItem children). Renders a link-styled menu trigger with a chevron and aria-haspopup=\"menu\". Takes precedence over href/onClick."
+    },
+    {
+      "name": "menuSize",
+      "type": "'sm' | 'md' | 'lg'",
+      "required": false,
+      "default": null,
+      "description": "Size passed to the menu items. Defaults from the breadcrumb variant ('supporting' → 'sm', otherwise 'md')."
+    },
+    {
+      "name": "as",
+      "type": "LinkComponentType",
+      "required": false,
+      "default": null,
+      "description": "Custom link component to render instead of <a>. Overrides the provider-level default from LinkProvider. Only applies to non-current items."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Breadcrumbs",
+    "docDir": "Breadcrumbs",
+    "files": [
+      "BreadcrumbItem.doc.mjs",
+      "BreadcrumbItem.tsx",
+      "Breadcrumbs.doc.mjs",
+      "Breadcrumbs.tsx",
+      "index.ts"
+    ],
+    "loc": 1009,
+    "exports": [
+      "Breadcrumbs",
+      "BreadcrumbsProps",
+      "BreadcrumbsVariant",
+      "BreadcrumbItem",
+      "BreadcrumbItemProps",
+      "BreadcrumbMenuItem",
+      "BreadcrumbMenuItemProps",
+      "BreadcrumbMenuDivider",
+      "BreadcrumbMenuDividerProps",
+      "BreadcrumbMenuGroup",
+      "BreadcrumbMenuGroupProps",
+      "BreadcrumbMenuCheckboxItem",
+      "BreadcrumbMenuCheckboxItemProps",
+      "BreadcrumbMenuRadioGroup",
+      "BreadcrumbMenuRadioGroupProps",
+      "BreadcrumbMenuRadioItem",
+      "BreadcrumbMenuRadioItemProps",
+      "BreadcrumbMenuSubMenu",
+      "BreadcrumbMenuSubMenuProps",
+      "BreadcrumbMenuOption",
+      "BreadcrumbMenuItemData",
+      "BreadcrumbMenuDividerData",
+      "BreadcrumbMenuSection"
+    ]
+  },
+  "publicNames": [
+    "BreadcrumbItem",
+    "Breadcrumbs"
+  ],
+  "categoryInherited": true
+}

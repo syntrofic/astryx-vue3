@@ -1,0 +1,719 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "CheckboxInput",
+  "sources": [
+    "src/CheckboxInput/CheckboxInput.tsx",
+    "src/CheckboxInput/CheckboxRowPressContext.ts",
+    "src/CheckboxInput/index.ts"
+  ],
+  "source": "src/CheckboxInput/CheckboxInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/rtlStyles.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Indicator/indicator.markers.stylex.ts",
+      "names": [
+        "indicatorScope"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "module": "src/internal/indicatorPress.stylex.ts",
+      "names": [
+        "indicatorPressScope"
+      ],
+      "spec": "internal.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/privateAttributes/press.stylex.ts",
+      "names": [
+        "indicatorPressPaintStyles"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/FieldLabel.tsx",
+      "names": [
+        "FieldLabel"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "FieldStatus",
+      "module": "src/FieldStatus/FieldStatus.tsx",
+      "names": [
+        "FieldStatus"
+      ],
+      "spec": "FieldStatus.json"
+    },
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/useIndicator.ts",
+      "names": [
+        "useIndicator"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "component": "Spinner",
+      "module": "src/Spinner/Spinner.tsx",
+      "names": [
+        "Spinner"
+      ],
+      "spec": "Spinner.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/useTooltip.tsx",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_checkbox-input-gap",
+    "--_checkbox-row-press-paint",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--font-weight-normal",
+    "--radius-inner",
+    "--spacing-2",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {
+    "indicatorScope": {
+      "name": "indicatorScope",
+      "module": "src/Indicator/indicator.markers.stylex.ts"
+    },
+    "indicatorPressScope": {
+      "name": "indicatorPressScope",
+      "module": "src/internal/indicatorPress.stylex.ts"
+    }
+  },
+  "scopes": [
+    {
+      "id": "CheckboxInput#styles",
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--_checkbox-input-gap, var(--spacing-2))"
+          }
+        ],
+        "containerLabelHidden": [
+          {
+            "prop": "gap",
+            "value": "0"
+          }
+        ],
+        "indicatorRowPressImage": [
+          {
+            "prop": "--_indicator-press-image",
+            "value": "var(--_checkbox-row-press-paint, none)"
+          },
+          {
+            "prop": "--_indicator-active-press",
+            "value": "transparent"
+          }
+        ],
+        "checkboxWrapper": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "indicatorSlot": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "input": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "labelWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "description": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-normal)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ]
+      },
+      "selectors": {
+        "indicatorPressOverlay": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "var(--radius-inner)"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after",
+              ":where-descendant(:is(*), indicatorPressScope)"
+            ],
+            "suffix": ":where-descendant(:is(*), indicatorPressScope)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "indicatorRowPressOverlay": [
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "transparent"
+              },
+              {
+                "prop": "background-image",
+                "value": "var(--_checkbox-row-press-paint, none)"
+              }
+            ]
+          }
+        ],
+        "input": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "hitAreaHost": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "position",
+                "value": "relative"
+              }
+            ]
+          }
+        ],
+        "inputCoarse": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "min-inline-size",
+                "value": "24px"
+              },
+              {
+                "prop": "min-block-size",
+                "value": "24px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 86
+        },
+        "containerLabelHidden": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 95
+        },
+        "hitAreaHost": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 99
+        },
+        "indicatorRowPressImage": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 105
+        },
+        "checkboxWrapper": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 114
+        },
+        "indicatorPressOverlay": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 132
+        },
+        "indicatorRowPressOverlay": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 150
+        },
+        "indicatorSlot": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 159
+        },
+        "input": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 162
+        },
+        "inputCoarse": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 174
+        },
+        "inputDisabled": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 180
+        },
+        "labelWrapper": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 183
+        },
+        "description": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 187
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        },
+        "indicatorPressScope": {
+          "name": "indicatorPressScope",
+          "module": "src/internal/indicatorPress.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "CheckboxInput#wrapperSizeStyles",
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "variable": "wrapperSizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          }
+        ],
+        "md": [
+          {
+            "prop": "width",
+            "value": "24px"
+          },
+          {
+            "prop": "height",
+            "value": "24px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 197
+        },
+        "md": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 201
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        },
+        "indicatorPressScope": {
+          "name": "indicatorPressScope",
+          "module": "src/internal/indicatorPress.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "CheckboxInput#dynamicWidthStyles",
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "variable": "dynamicWidthStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "width": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "width": {
+          "file": "src/CheckboxInput/CheckboxInput.tsx",
+          "line": 328
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "indicatorScope": {
+          "name": "indicatorScope",
+          "module": "src/Indicator/indicator.markers.stylex.ts"
+        },
+        "indicatorPressScope": {
+          "name": "indicatorPressScope",
+          "module": "src/internal/indicatorPress.stylex.ts"
+        }
+      },
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "container": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--_checkbox-input-gap, var(--spacing-2))"
+      }
+    },
+    "containerLabelHidden": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "gap": "0"
+      }
+    },
+    "hitAreaHost": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative"
+      }
+    },
+    "indicatorRowPressImage": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "--_indicator-press-image": "var(--_checkbox-row-press-paint, none)",
+        "--_indicator-active-press": "transparent"
+      }
+    },
+    "checkboxWrapper": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex-shrink": "0",
+        "isolation": "isolate"
+      }
+    },
+    "indicatorPressOverlay": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": [
+          "\"\"",
+          "none"
+        ],
+        "position": "absolute",
+        "inset": "0",
+        "border-radius": "var(--radius-inner)",
+        "pointer-events": "none"
+      }
+    },
+    "indicatorRowPressOverlay": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent",
+        "background-image": "var(--_checkbox-row-press-paint, none)"
+      }
+    },
+    "indicatorSlot": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "input": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "50%",
+        "margin": "0",
+        "padding": "0",
+        "opacity": "0",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "z-index": "1"
+      }
+    },
+    "inputCoarse": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-inline-size": "24px",
+        "min-block-size": "24px"
+      }
+    },
+    "inputDisabled": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "labelWrapper": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "description": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "font-weight": "var(--font-weight-normal)",
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "sm": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "width": "20px",
+        "height": "20px"
+      }
+    },
+    "md": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "wrapperSizeStyles",
+      "declarations": {
+        "width": "24px",
+        "height": "24px"
+      }
+    },
+    "width": {
+      "file": "src/CheckboxInput/CheckboxInput.tsx",
+      "group": "dynamicWidthStyles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 3,
+    "styleKeys": 16,
+    "expectedStyleKeys": 16,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 45,
+    "staticDeclarations": 44,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 9,
+    "coveragePercent": 100
+  }
+}

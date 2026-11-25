@@ -1,0 +1,54 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+/* Sheet trigger and nested editor layout. The inline field uses Tokenizer. */
+@layer astryx-base {
+  .astryx-power-search__start-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .astryx-power-search__token {
+    display: flex;
+    flex-shrink: 0;
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .astryx-power-search__nested-root-label {
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-leading);
+  }
+
+  .astryx-power-search__nested-field {
+    flex-shrink: 0;
+    width: 200px;
+    max-width: 100%;
+  }
+
+  .astryx-power-search__nested-operator {
+    flex-shrink: 0;
+    width: 180px;
+    max-width: 100%;
+  }
+
+  .astryx-power-search__nested-row {
+    flex-wrap: nowrap;
+  }
+
+  .astryx-power-search__nested-value {
+    flex-grow: 2;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .astryx-power-search__nested-sheet-container {
+    container-type: inline-size;
+    overflow: hidden;
+  }
+
+  @container (max-width: 399px) {
+    .astryx-power-search__nested-row {
+      flex-wrap: wrap;
+    }
+  }
+}

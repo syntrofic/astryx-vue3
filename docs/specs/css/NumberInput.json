@@ -1,0 +1,751 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "NumberInput",
+  "sources": [
+    "src/NumberInput/NumberInput.tsx",
+    "src/NumberInput/index.ts",
+    "src/NumberInput/numberInputCommit.ts",
+    "src/NumberInput/numberParser.ts"
+  ],
+  "source": "src/NumberInput/NumberInput.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "sizeVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/Field/index.ts",
+      "names": [
+        "inputStatusBorderStyles",
+        "inputStatusFocusWithinStyles",
+        "inputStatusHoverShadowStyles",
+        "inputWrapperStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/utils/interactionOverlay.stylex.ts",
+      "names": [
+        "interactionOverlayStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Field/inputDisabledFocus.ts",
+      "names": [
+        "inputDisabledFocusStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "module": "src/InputGroup/groupStyles.ts",
+      "names": [
+        "groupStyles"
+      ],
+      "spec": "InputGroup.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/index.ts",
+      "names": [
+        "Field",
+        "InputClearButton",
+        "useEntryErrorReport",
+        "useFieldInputStyling",
+        "useValueReplacesEntry"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "InputGroup",
+      "module": "src/InputGroup/InputGroupContext.ts",
+      "names": [
+        "useInputGroup"
+      ],
+      "spec": "InputGroup.json"
+    },
+    {
+      "component": "SizeContext",
+      "module": "src/SizeContext/SizeContext.ts",
+      "names": [
+        "useSize"
+      ],
+      "spec": "SizeContext.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_field-radius",
+    "--astryx-number-input-padding",
+    "--astryx-number-input-padding-block-end",
+    "--astryx-number-input-padding-block-start",
+    "--astryx-number-input-padding-inline",
+    "--astryx-number-input-padding-inline-end",
+    "--astryx-number-input-padding-inline-start",
+    "--border-width",
+    "--color-background-surface",
+    "--color-border-emphasized",
+    "--color-icon-disabled",
+    "--color-icon-secondary",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-family-body",
+    "--size-element-lg",
+    "--size-element-md",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "NumberInput#styles",
+      "file": "src/NumberInput/NumberInput.tsx",
+      "variable": "styles",
+      "styles": {
+        "wrapper": [
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "padding-block-start",
+            "value": "var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1)))"
+          },
+          {
+            "prop": "padding-block-end",
+            "value": "var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1)))"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--astryx-number-input-padding-inline-start, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))))"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "var(--astryx-number-input-padding-inline-end, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))))"
+          }
+        ],
+        "wrapperWithNumberSteppers": [
+          {
+            "prop": "padding-inline-end",
+            "value": "0"
+          }
+        ],
+        "input": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "inputDisabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "inputInvalid": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "units": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "numberSteppers": [
+          {
+            "prop": "align-self",
+            "value": "stretch"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "calc(-1 * var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1))))"
+          },
+          {
+            "prop": "margin-block-end",
+            "value": "calc(-1 * var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1))))"
+          },
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border-emphasized)"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--_field-radius)"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--_field-radius)"
+          }
+        ],
+        "numberStepperButton": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-icon-secondary)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          }
+        ],
+        "numberStepperButtonDisabled": [
+          {
+            "prop": "color",
+            "value": "var(--color-icon-disabled)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "background-image",
+            "value": "none"
+          }
+        ],
+        "decrementButton": [
+          {
+            "prop": "border-block-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ],
+        "incrementIcon": [
+          {
+            "prop": "transform",
+            "value": "rotate(180deg)"
+          }
+        ]
+      },
+      "selectors": {
+        "input": [
+          {
+            "path": [
+              "::placeholder"
+            ],
+            "suffix": "::placeholder",
+            "decls": [
+              {
+                "prop": "color",
+                "value": "var(--color-text-secondary)"
+              }
+            ]
+          }
+        ],
+        "numberStepperButton": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "wrapperWithNumberSteppers": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-end",
+                "value": "var(--astryx-number-input-padding-inline-end, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))))"
+              }
+            ]
+          }
+        ],
+        "input": [
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "font-size",
+                "value": "max(1rem, var(--text-body-size))"
+              }
+            ]
+          }
+        ],
+        "numberSteppers": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "display",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "wrapper": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 98
+        },
+        "wrapperWithNumberSteppers": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 109
+        },
+        "input": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 115
+        },
+        "inputDisabled": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 140
+        },
+        "inputInvalid": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 143
+        },
+        "units": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 146
+        },
+        "numberSteppers": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 153
+        },
+        "numberStepperButton": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 177
+        },
+        "numberStepperButtonDisabled": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 196
+        },
+        "decrementButton": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 201
+        },
+        "incrementIcon": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 206
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "NumberInput#sizeStyles",
+      "file": "src/NumberInput/NumberInput.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "md": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-md)"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "height",
+            "value": "var(--size-element-lg)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 212
+        },
+        "md": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 215
+        },
+        "lg": {
+          "file": "src/NumberInput/NumberInput.tsx",
+          "line": 218
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "wrapper": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "z-index": "1",
+        "padding-block-start": "var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1)))",
+        "padding-block-end": "var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1)))",
+        "padding-inline-start": "var(--astryx-number-input-padding-inline-start, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))))",
+        "padding-inline-end": "var(--astryx-number-input-padding-inline-end, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))))"
+      }
+    },
+    "wrapperWithNumberSteppers": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-end": [
+          "0",
+          "var(--astryx-number-input-padding-inline-end, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))))"
+        ]
+      }
+    },
+    "input": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "flex": "1",
+        "min-width": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "padding": "0",
+        "font-family": "var(--font-family-body)",
+        "font-size": [
+          "var(--text-body-size)",
+          "max(1rem, var(--text-body-size))"
+        ],
+        "line-height": "var(--text-body-leading)",
+        "color": [
+          "var(--color-text-primary)",
+          "var(--color-text-secondary)"
+        ],
+        "background-color": "transparent",
+        "outline": "none"
+      }
+    },
+    "inputDisabled": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default"
+      }
+    },
+    "inputInvalid": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "units": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)",
+        "color": "var(--color-text-secondary)",
+        "flex-shrink": "0"
+      }
+    },
+    "numberSteppers": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-self": "stretch",
+        "display": [
+          "flex",
+          "none"
+        ],
+        "flex-direction": "column",
+        "flex-shrink": "0",
+        "width": "var(--spacing-4)",
+        "margin-block-start": "calc(-1 * var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1))))",
+        "margin-block-end": "calc(-1 * var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1))))",
+        "border-inline-start-width": "var(--border-width)",
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border-emphasized)",
+        "overflow": "hidden",
+        "border-start-end-radius": "var(--_field-radius)",
+        "border-end-end-radius": "var(--_field-radius)"
+      }
+    },
+    "numberStepperButton": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "flex": "1",
+        "min-height": "0",
+        "padding": "0",
+        "margin": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "color": "var(--color-icon-secondary)",
+        "background-color": "var(--color-background-surface)",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "outline": "none"
+      }
+    },
+    "numberStepperButtonDisabled": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "var(--color-icon-disabled)",
+        "cursor": "default",
+        "background-image": "none"
+      }
+    },
+    "decrementButton": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-block-start-width": "var(--border-width)",
+        "border-block-start-style": "solid",
+        "border-block-start-color": "var(--color-border-emphasized)"
+      }
+    },
+    "incrementIcon": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "rotate(180deg)"
+      }
+    },
+    "sm": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-sm)"
+      }
+    },
+    "md": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-md)"
+      }
+    },
+    "lg": {
+      "file": "src/NumberInput/NumberInput.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "height": "var(--size-element-lg)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 14,
+    "expectedStyleKeys": 14,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 67,
+    "staticDeclarations": 67,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 23,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,131 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17：
+ * - src/NavItem/navItemStyles.stylex.ts（SideNavItem / TopNavItem / 抽屉行共享外观）
+ * - src/utils/focusOutline.stylex.ts（focusVisible 焦点环）
+ * - src/utils/interactionOverlay.stylex.ts（hover / press 覆盖层）
+ *
+ * 为什么独立 CSS 文件：这些声明属于官方 `src/NavItem/`、`src/utils/` 的共享
+ * 样式模块，不在 `src/TopNav/` 目录的 parity:css 官方声明集内；若写进组件的
+ * <style> 会被 L3 判为「多余属性」。导航行外观是跨组件共享声明 → 放共享 CSS，
+ * 由 TopNav/index.ts 引入（与 SideNav/sideNavItemStyles.css 同一做法）。
+ */
+@layer astryx-base {
+  /* ---- navItemStyles.item ---- */
+  .astryx-top-nav__nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    min-height: var(--size-element-md);
+    padding-inline: var(--spacing-2);
+    padding-block: 0;
+    border-radius: var(--radius-element);
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-label-size);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--text-label-leading);
+    text-align: start;
+    box-sizing: border-box;
+  }
+  .astryx-top-nav__nav-item:is(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  /* ---- navItemStyles.selected ---- */
+  .astryx-top-nav__nav-item-selected {
+    background-color: var(--color-neutral);
+    font-weight: var(--font-weight-medium);
+  }
+  @media (forced-colors: active) {
+    .astryx-top-nav__nav-item-selected {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+  .astryx-top-nav__nav-item-selected:active {
+    background-color: var(--color-neutral);
+  }
+  .astryx-top-nav__nav-item-selected[data-astryx-press='on'],
+  .astryx-top-nav__nav-item-selected[data-astryx-press='fading'] {
+    background-color: var(--color-neutral);
+    background-image: none;
+  }
+
+  /* ---- navItemStyles.disabled ---- */
+  .astryx-top-nav__nav-item-disabled {
+    color: var(--color-text-disabled);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* ---- navItemStyles.sm / md / lg ---- */
+  .astryx-top-nav__nav-item-sm {
+    min-height: var(--size-element-sm);
+    padding-inline: var(--spacing-1);
+  }
+  .astryx-top-nav__nav-item-md {
+    min-height: var(--size-element-md);
+    padding-inline: var(--spacing-2);
+  }
+  .astryx-top-nav__nav-item-lg {
+    min-height: var(--size-element-lg);
+    padding-inline: var(--spacing-2);
+  }
+
+  /* ---- interactionOverlayStyles.backgroundColor（hover / press 覆盖层） ---- */
+  .astryx-top-nav__nav-item:not(:disabled, [aria-disabled='true']) {
+    transition-property: background-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+  @media (hover: hover) {
+    .astryx-top-nav__nav-item:not(:disabled, [aria-disabled='true']):hover {
+      background-color: var(--color-overlay-hover);
+    }
+  }
+  .astryx-top-nav__nav-item:not(:disabled, [aria-disabled='true']):active {
+    background-color: var(--color-overlay-pressed);
+  }
+  .astryx-top-nav__nav-item[data-astryx-press='on'],
+  .astryx-top-nav__nav-item[data-astryx-press='fading'] {
+    background-color: transparent;
+  }
+
+  /* ---- focusOutlineStyles.focusVisible（焦点环只在 :focus-visible 显示） ---- */
+  .astryx-top-nav__focus-visible:focus-visible,
+  .astryx-top-nav__nav-item:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+  .astryx-top-nav__focus-visible:not(:focus-visible),
+  .astryx-top-nav__nav-item:not(:focus-visible) {
+    outline-width: 0;
+    outline-style: none;
+    outline-color: transparent;
+    outline-offset: 0;
+  }
+
+  /* ---- 导航 chevron 的 em 钉定（官方 chevronGlyph：1em / inherit，覆盖 Icon 尺寸） ---- */
+  .astryx-top-nav__icon-em.astryx-icon {
+    width: 1em;
+    height: 1em;
+    font-size: inherit;
+  }
+
+  /* ---- 官方 Icon 组件模式的 display 兜底（1em 图稿跟随盒子） ---- */
+  .astryx-top-nav__icon-em.astryx-icon__wrapper {
+    width: 1em;
+    height: 1em;
+    font-size: inherit;
+  }
+}

@@ -1,0 +1,1151 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Grid",
+  "sources": [
+    "src/Grid/Grid.tsx",
+    "src/Grid/GridSpan.tsx",
+    "src/Grid/index.ts"
+  ],
+  "source": "src/Grid/Grid.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--spacing-0",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-1-5",
+    "--spacing-10",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--spacing-5",
+    "--spacing-6",
+    "--spacing-8"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Grid#baseStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "baseStyles",
+      "styles": {
+        "grid": [
+          {
+            "prop": "display",
+            "value": "grid"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "grid": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 153
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Grid#dynamicStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "templateColumns": {
+          "params": [
+            "value"
+          ],
+          "decls": [
+            {
+              "prop": "grid-template-columns",
+              "value": "value",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "autoRows": {
+          "params": [
+            "value"
+          ],
+          "decls": [
+            {
+              "prop": "grid-auto-rows",
+              "value": "{{value}}px",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "templateColumns": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 163
+        },
+        "autoRows": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 166
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Grid#alignStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "alignStyles",
+      "styles": {
+        "alignStyles.start": [
+          {
+            "prop": "align-items",
+            "value": "start"
+          }
+        ],
+        "alignStyles.center": [
+          {
+            "prop": "align-items",
+            "value": "center"
+          }
+        ],
+        "alignStyles.end": [
+          {
+            "prop": "align-items",
+            "value": "end"
+          }
+        ],
+        "alignStyles.stretch": [
+          {
+            "prop": "align-items",
+            "value": "stretch"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "alignStyles.start": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 172
+        },
+        "alignStyles.center": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 175
+        },
+        "alignStyles.end": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 178
+        },
+        "alignStyles.stretch": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 181
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Grid#justifyStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "justifyStyles",
+      "styles": {
+        "justifyStyles.start": [
+          {
+            "prop": "justify-items",
+            "value": "start"
+          }
+        ],
+        "justifyStyles.center": [
+          {
+            "prop": "justify-items",
+            "value": "center"
+          }
+        ],
+        "justifyStyles.end": [
+          {
+            "prop": "justify-items",
+            "value": "end"
+          }
+        ],
+        "justifyStyles.stretch": [
+          {
+            "prop": "justify-items",
+            "value": "stretch"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "justifyStyles.start": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 187
+        },
+        "justifyStyles.center": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 190
+        },
+        "justifyStyles.end": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 193
+        },
+        "justifyStyles.stretch": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 196
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Grid#gapStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "gapStyles",
+      "styles": {
+        "gapStyles.0": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "gapStyles.0.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "gapStyles.1": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "gapStyles.1.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "gapStyles.2": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "gapStyles.3": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "gapStyles.4": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "gapStyles.5": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "gapStyles.6": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "gapStyles.8": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "gapStyles.10": [
+          {
+            "prop": "gap",
+            "value": "var(--spacing-10)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "gapStyles.0": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 202
+        },
+        "gapStyles.0.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 205
+        },
+        "gapStyles.1": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 208
+        },
+        "gapStyles.1.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 211
+        },
+        "gapStyles.2": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 214
+        },
+        "gapStyles.3": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 217
+        },
+        "gapStyles.4": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 220
+        },
+        "gapStyles.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 223
+        },
+        "gapStyles.6": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 226
+        },
+        "gapStyles.8": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 229
+        },
+        "gapStyles.10": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 232
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Grid#rowGapStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "rowGapStyles",
+      "styles": {
+        "rowGapStyles.0": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "rowGapStyles.0.5": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "rowGapStyles.1": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "rowGapStyles.1.5": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "rowGapStyles.2": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "rowGapStyles.3": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "rowGapStyles.4": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "rowGapStyles.5": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "rowGapStyles.6": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "rowGapStyles.8": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "rowGapStyles.10": [
+          {
+            "prop": "row-gap",
+            "value": "var(--spacing-10)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "rowGapStyles.0": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 238
+        },
+        "rowGapStyles.0.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 241
+        },
+        "rowGapStyles.1": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 244
+        },
+        "rowGapStyles.1.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 247
+        },
+        "rowGapStyles.2": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 250
+        },
+        "rowGapStyles.3": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 253
+        },
+        "rowGapStyles.4": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 256
+        },
+        "rowGapStyles.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 259
+        },
+        "rowGapStyles.6": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 262
+        },
+        "rowGapStyles.8": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 265
+        },
+        "rowGapStyles.10": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 268
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Grid#columnGapStyles",
+      "file": "src/Grid/Grid.tsx",
+      "variable": "columnGapStyles",
+      "styles": {
+        "columnGapStyles.0": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-0)"
+          }
+        ],
+        "columnGapStyles.0.5": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-0-5)"
+          }
+        ],
+        "columnGapStyles.1": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "columnGapStyles.1.5": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-1-5)"
+          }
+        ],
+        "columnGapStyles.2": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "columnGapStyles.3": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "columnGapStyles.4": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-4)"
+          }
+        ],
+        "columnGapStyles.5": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-5)"
+          }
+        ],
+        "columnGapStyles.6": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-6)"
+          }
+        ],
+        "columnGapStyles.8": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "columnGapStyles.10": [
+          {
+            "prop": "column-gap",
+            "value": "var(--spacing-10)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "columnGapStyles.0": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 274
+        },
+        "columnGapStyles.0.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 277
+        },
+        "columnGapStyles.1": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 280
+        },
+        "columnGapStyles.1.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 283
+        },
+        "columnGapStyles.2": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 286
+        },
+        "columnGapStyles.3": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 289
+        },
+        "columnGapStyles.4": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 292
+        },
+        "columnGapStyles.5": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 295
+        },
+        "columnGapStyles.6": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 298
+        },
+        "columnGapStyles.8": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 301
+        },
+        "columnGapStyles.10": {
+          "file": "src/Grid/Grid.tsx",
+          "line": 304
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "GridSpan#baseStyles",
+      "file": "src/Grid/GridSpan.tsx",
+      "variable": "baseStyles",
+      "styles": {
+        "span": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr)"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "span": {
+          "file": "src/Grid/GridSpan.tsx",
+          "line": 47
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "grid": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "baseStyles",
+      "declarations": {
+        "display": "grid"
+      }
+    },
+    "templateColumns": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "value"
+      ],
+      "declarations": {
+        "grid-template-columns": {
+          "unresolved": true,
+          "expression": "value"
+        }
+      }
+    },
+    "autoRows": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "value"
+      ],
+      "declarations": {
+        "grid-auto-rows": {
+          "unresolved": true,
+          "expression": "{{value}}px"
+        }
+      }
+    },
+    "alignStyles.start": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "alignStyles",
+      "declarations": {
+        "align-items": "start"
+      }
+    },
+    "alignStyles.center": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "alignStyles",
+      "declarations": {
+        "align-items": "center"
+      }
+    },
+    "alignStyles.end": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "alignStyles",
+      "declarations": {
+        "align-items": "end"
+      }
+    },
+    "alignStyles.stretch": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "alignStyles",
+      "declarations": {
+        "align-items": "stretch"
+      }
+    },
+    "justifyStyles.start": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "justifyStyles",
+      "declarations": {
+        "justify-items": "start"
+      }
+    },
+    "justifyStyles.center": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "justifyStyles",
+      "declarations": {
+        "justify-items": "center"
+      }
+    },
+    "justifyStyles.end": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "justifyStyles",
+      "declarations": {
+        "justify-items": "end"
+      }
+    },
+    "justifyStyles.stretch": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "justifyStyles",
+      "declarations": {
+        "justify-items": "stretch"
+      }
+    },
+    "gapStyles.0": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0)"
+      }
+    },
+    "gapStyles.0.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-0-5)"
+      }
+    },
+    "gapStyles.1": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "gapStyles.1.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-1-5)"
+      }
+    },
+    "gapStyles.2": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "gapStyles.3": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "gapStyles.4": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-4)"
+      }
+    },
+    "gapStyles.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-5)"
+      }
+    },
+    "gapStyles.6": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-6)"
+      }
+    },
+    "gapStyles.8": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-8)"
+      }
+    },
+    "gapStyles.10": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "gapStyles",
+      "declarations": {
+        "gap": "var(--spacing-10)"
+      }
+    },
+    "rowGapStyles.0": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-0)"
+      }
+    },
+    "rowGapStyles.0.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-0-5)"
+      }
+    },
+    "rowGapStyles.1": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-1)"
+      }
+    },
+    "rowGapStyles.1.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-1-5)"
+      }
+    },
+    "rowGapStyles.2": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-2)"
+      }
+    },
+    "rowGapStyles.3": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-3)"
+      }
+    },
+    "rowGapStyles.4": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-4)"
+      }
+    },
+    "rowGapStyles.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-5)"
+      }
+    },
+    "rowGapStyles.6": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-6)"
+      }
+    },
+    "rowGapStyles.8": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-8)"
+      }
+    },
+    "rowGapStyles.10": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "rowGapStyles",
+      "declarations": {
+        "row-gap": "var(--spacing-10)"
+      }
+    },
+    "columnGapStyles.0": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-0)"
+      }
+    },
+    "columnGapStyles.0.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-0-5)"
+      }
+    },
+    "columnGapStyles.1": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-1)"
+      }
+    },
+    "columnGapStyles.1.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-1-5)"
+      }
+    },
+    "columnGapStyles.2": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-2)"
+      }
+    },
+    "columnGapStyles.3": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-3)"
+      }
+    },
+    "columnGapStyles.4": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-4)"
+      }
+    },
+    "columnGapStyles.5": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-5)"
+      }
+    },
+    "columnGapStyles.6": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-6)"
+      }
+    },
+    "columnGapStyles.8": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-8)"
+      }
+    },
+    "columnGapStyles.10": {
+      "file": "src/Grid/Grid.tsx",
+      "group": "columnGapStyles",
+      "declarations": {
+        "column-gap": "var(--spacing-10)"
+      }
+    },
+    "span": {
+      "file": "src/Grid/GridSpan.tsx",
+      "group": "baseStyles",
+      "declarations": {
+        "min-width": "0",
+        "display": "grid",
+        "grid-template-columns": "minmax(0, 1fr)",
+        "height": "100%"
+      }
+    }
+  },
+  "keyAliases": {
+    "alignStyles.start": {
+      "scope": "Grid#alignStyles",
+      "key": "start"
+    },
+    "alignStyles.center": {
+      "scope": "Grid#alignStyles",
+      "key": "center"
+    },
+    "alignStyles.end": {
+      "scope": "Grid#alignStyles",
+      "key": "end"
+    },
+    "alignStyles.stretch": {
+      "scope": "Grid#alignStyles",
+      "key": "stretch"
+    },
+    "justifyStyles.start": {
+      "scope": "Grid#justifyStyles",
+      "key": "start"
+    },
+    "justifyStyles.center": {
+      "scope": "Grid#justifyStyles",
+      "key": "center"
+    },
+    "justifyStyles.end": {
+      "scope": "Grid#justifyStyles",
+      "key": "end"
+    },
+    "justifyStyles.stretch": {
+      "scope": "Grid#justifyStyles",
+      "key": "stretch"
+    },
+    "gapStyles.0": {
+      "scope": "Grid#gapStyles",
+      "key": "0"
+    },
+    "gapStyles.0.5": {
+      "scope": "Grid#gapStyles",
+      "key": "0.5"
+    },
+    "gapStyles.1": {
+      "scope": "Grid#gapStyles",
+      "key": "1"
+    },
+    "gapStyles.1.5": {
+      "scope": "Grid#gapStyles",
+      "key": "1.5"
+    },
+    "gapStyles.2": {
+      "scope": "Grid#gapStyles",
+      "key": "2"
+    },
+    "gapStyles.3": {
+      "scope": "Grid#gapStyles",
+      "key": "3"
+    },
+    "gapStyles.4": {
+      "scope": "Grid#gapStyles",
+      "key": "4"
+    },
+    "gapStyles.5": {
+      "scope": "Grid#gapStyles",
+      "key": "5"
+    },
+    "gapStyles.6": {
+      "scope": "Grid#gapStyles",
+      "key": "6"
+    },
+    "gapStyles.8": {
+      "scope": "Grid#gapStyles",
+      "key": "8"
+    },
+    "gapStyles.10": {
+      "scope": "Grid#gapStyles",
+      "key": "10"
+    },
+    "rowGapStyles.0": {
+      "scope": "Grid#rowGapStyles",
+      "key": "0"
+    },
+    "rowGapStyles.0.5": {
+      "scope": "Grid#rowGapStyles",
+      "key": "0.5"
+    },
+    "rowGapStyles.1": {
+      "scope": "Grid#rowGapStyles",
+      "key": "1"
+    },
+    "rowGapStyles.1.5": {
+      "scope": "Grid#rowGapStyles",
+      "key": "1.5"
+    },
+    "rowGapStyles.2": {
+      "scope": "Grid#rowGapStyles",
+      "key": "2"
+    },
+    "rowGapStyles.3": {
+      "scope": "Grid#rowGapStyles",
+      "key": "3"
+    },
+    "rowGapStyles.4": {
+      "scope": "Grid#rowGapStyles",
+      "key": "4"
+    },
+    "rowGapStyles.5": {
+      "scope": "Grid#rowGapStyles",
+      "key": "5"
+    },
+    "rowGapStyles.6": {
+      "scope": "Grid#rowGapStyles",
+      "key": "6"
+    },
+    "rowGapStyles.8": {
+      "scope": "Grid#rowGapStyles",
+      "key": "8"
+    },
+    "rowGapStyles.10": {
+      "scope": "Grid#rowGapStyles",
+      "key": "10"
+    },
+    "columnGapStyles.0": {
+      "scope": "Grid#columnGapStyles",
+      "key": "0"
+    },
+    "columnGapStyles.0.5": {
+      "scope": "Grid#columnGapStyles",
+      "key": "0.5"
+    },
+    "columnGapStyles.1": {
+      "scope": "Grid#columnGapStyles",
+      "key": "1"
+    },
+    "columnGapStyles.1.5": {
+      "scope": "Grid#columnGapStyles",
+      "key": "1.5"
+    },
+    "columnGapStyles.2": {
+      "scope": "Grid#columnGapStyles",
+      "key": "2"
+    },
+    "columnGapStyles.3": {
+      "scope": "Grid#columnGapStyles",
+      "key": "3"
+    },
+    "columnGapStyles.4": {
+      "scope": "Grid#columnGapStyles",
+      "key": "4"
+    },
+    "columnGapStyles.5": {
+      "scope": "Grid#columnGapStyles",
+      "key": "5"
+    },
+    "columnGapStyles.6": {
+      "scope": "Grid#columnGapStyles",
+      "key": "6"
+    },
+    "columnGapStyles.8": {
+      "scope": "Grid#columnGapStyles",
+      "key": "8"
+    },
+    "columnGapStyles.10": {
+      "scope": "Grid#columnGapStyles",
+      "key": "10"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 8,
+    "styleKeys": 45,
+    "expectedStyleKeys": 45,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 2,
+    "declarations": 48,
+    "staticDeclarations": 46,
+    "dynamicDeclarations": 2,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 11,
+    "coveragePercent": 100
+  }
+}

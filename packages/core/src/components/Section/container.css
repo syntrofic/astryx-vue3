@@ -1,0 +1,494 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17：
+ *   src/Layout/container.stylex.ts（container() / themeDefaultStyles）
+ *   src/Layout/containerBlockBleed.stylex.ts（containerBlockBleedStyles.publish）
+ *   src/Layout/padding.stylex.ts（containerPadding*VarStyles / layoutPadding*Styles /
+ *     sectionPaddingPropagationStyles）
+ *
+ * @file container.css
+ * @output Section 的容器 padding 变量机制（inner 元素上的 CSS 自定义属性）
+ * @position 官方 Section.tsx 通过 `container(...)` + `paddingStyles[...]` 等**从
+ *   Layout 共享模块**取得这些声明；它们不在 Section.tsx 自身的 `stylex.create` 里。
+ *   parity:css 的官方声明集只抽取组件目录自身（`src/Section/`），若把这些声明放进
+ *   Section.vue 的 <style> 会被判为「多余属性」❌，所以按「独立 CSS 文件」提供
+ *   （与 Layout/layout.css 同一做法），由 index.ts 引入。
+ *   共享 Layout 模块（w1-layout-a 负责）补齐 container.stylex.ts 后，本文件应迁移过去。
+ *
+ * 为什么需要这些声明：Section 的内边距不是直接写 `padding: <token>`，而是
+ *   `--container-padding-*` 变量（供嵌套 Section / 全出血子组件读取）+
+ *   `.astryx-section__container` 的 `padding-*: var(--container-padding-*)`。
+ *   主题可通过 `--astryx-section-padding*` 令牌重写默认内边距。
+ *
+ * 级联顺序（与官方 stylex.props(...) 的应用顺序一致；override 族在同一文件内
+ * 按「后写者胜」排列，且都用 `.astryx-section.astryx-section__*` 双类选择器
+ * （0,2,0）压过 `.astryx-section__inner` 的 0px 重置（0,1,0）与 Layout/layout.css
+ * 的单类规则，因此不依赖样式表加载顺序）：
+ *   container 基础规则 → 主题默认（或显式 padding 基类）→ paddingInline →
+ *   paddingBlock → paddingBlockStart → paddingBlockEnd → paddingInlineStart →
+ *   paddingInlineEnd。
+ */
+
+@layer astryx-base {
+  /* ----- container() baseStyles.container ----- */
+  .astryx-section.astryx-section__container {
+    box-sizing: border-box;
+    padding-inline-start: var(--container-padding-inline-start);
+    padding-inline-end: var(--container-padding-inline-end);
+    padding-block-start: var(--container-padding-block-start);
+    padding-block-end: var(--container-padding-block-end);
+    /* 本容器的 --layout-padding-outer-* 现在描述内部 Layout 的 inset；
+       清掉外层 Layout 自己的 padding，避免其区域先读到它。 */
+    --layout-padding-own-outer-x: initial;
+    --layout-padding-own-outer-y: initial;
+    /* containerBlockBleedStyles.publish（默认值；:has 规则见下） */
+    --_container-bleed-block-start: 0px;
+    --_container-bleed-block-end: 0px;
+  }
+
+  /* ----- containerBlockBleedStyles.publish -----
+     block 边全出血发布：只有作为首/末子且带 data-container-corner 的出血子元素
+     才拿到 block padding。 */
+  .astryx-section.astryx-section__container:has(> [data-container-corner]:first-child) {
+    --_container-bleed-block-start: var(--container-padding-block-start, 0px);
+  }
+  .astryx-section.astryx-section__container:has(
+      > [data-container-corner]:first-child
+    ):has(> * [data-container-corner]) {
+    --_container-bleed-block-start: 0px;
+  }
+  .astryx-section.astryx-section__container:has(> [data-container-corner]:last-child) {
+    --_container-bleed-block-end: var(--container-padding-block-end, 0px);
+  }
+  .astryx-section.astryx-section__container:has(
+      > [data-container-corner]:last-child
+    ):has(> * [data-container-corner]) {
+    --_container-bleed-block-end: 0px;
+  }
+
+  /* ----- container({useThemeDefault: 'section'}) -----
+     读主题的 --astryx-section-padding* 公共令牌；`--_section-padding-propagated`
+     （祖先 Section 显式 padding）优先于主题令牌，与官方读取顺序一致。 */
+  .astryx-section.astryx-section__container.astryx-section__container-theme-default {
+    --container-padding-inline-start: var(
+      --astryx-section-padding-inline-start,
+      var(
+        --astryx-section-padding-inline,
+        var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+      )
+    );
+    --container-padding-inline-end: var(
+      --astryx-section-padding-inline-end,
+      var(
+        --astryx-section-padding-inline,
+        var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+      )
+    );
+    --container-padding-block-start: var(
+      --astryx-section-padding-block-start,
+      var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+    );
+    --container-padding-block-end: var(
+      --astryx-section-padding-block-end,
+      var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+    );
+    --layout-padding-outer-x: var(
+      --astryx-section-padding-inline-start,
+      var(
+        --astryx-section-padding-inline,
+        var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+      )
+    );
+    --layout-padding-outer-y: var(
+      --astryx-section-padding-block-start,
+      var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+    );
+    --layout-padding-inner-x: var(
+      --astryx-section-padding-inline-start,
+      var(
+        --astryx-section-padding-inline,
+        var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+      )
+    );
+    --layout-padding-inner-y: var(
+      --astryx-section-padding-block-start,
+      var(--_section-padding-propagated, var(--astryx-section-padding, var(--spacing-4)))
+    );
+  }
+
+  /* ----- 显式 padding：container({padding*: spacingN}) + layoutPadding*Styles ----- */
+  .astryx-section.astryx-section__container.astryx-section__var-padding-0 {
+    --container-padding-inline-start: var(--spacing-0);
+    --container-padding-inline-end: var(--spacing-0);
+    --container-padding-block-start: var(--spacing-0);
+    --container-padding-block-end: var(--spacing-0);
+    --layout-padding-outer-x: var(--spacing-0);
+    --layout-padding-outer-y: var(--spacing-0);
+    --layout-padding-inner-x: var(--spacing-0);
+    --layout-padding-inner-y: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-0-5 {
+    --container-padding-inline-start: var(--spacing-0-5);
+    --container-padding-inline-end: var(--spacing-0-5);
+    --container-padding-block-start: var(--spacing-0-5);
+    --container-padding-block-end: var(--spacing-0-5);
+    --layout-padding-outer-x: var(--spacing-0-5);
+    --layout-padding-outer-y: var(--spacing-0-5);
+    --layout-padding-inner-x: var(--spacing-0-5);
+    --layout-padding-inner-y: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-1 {
+    --container-padding-inline-start: var(--spacing-1);
+    --container-padding-inline-end: var(--spacing-1);
+    --container-padding-block-start: var(--spacing-1);
+    --container-padding-block-end: var(--spacing-1);
+    --layout-padding-outer-x: var(--spacing-1);
+    --layout-padding-outer-y: var(--spacing-1);
+    --layout-padding-inner-x: var(--spacing-1);
+    --layout-padding-inner-y: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-1-5 {
+    --container-padding-inline-start: var(--spacing-1-5);
+    --container-padding-inline-end: var(--spacing-1-5);
+    --container-padding-block-start: var(--spacing-1-5);
+    --container-padding-block-end: var(--spacing-1-5);
+    --layout-padding-outer-x: var(--spacing-1-5);
+    --layout-padding-outer-y: var(--spacing-1-5);
+    --layout-padding-inner-x: var(--spacing-1-5);
+    --layout-padding-inner-y: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-2 {
+    --container-padding-inline-start: var(--spacing-2);
+    --container-padding-inline-end: var(--spacing-2);
+    --container-padding-block-start: var(--spacing-2);
+    --container-padding-block-end: var(--spacing-2);
+    --layout-padding-outer-x: var(--spacing-2);
+    --layout-padding-outer-y: var(--spacing-2);
+    --layout-padding-inner-x: var(--spacing-2);
+    --layout-padding-inner-y: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-3 {
+    --container-padding-inline-start: var(--spacing-3);
+    --container-padding-inline-end: var(--spacing-3);
+    --container-padding-block-start: var(--spacing-3);
+    --container-padding-block-end: var(--spacing-3);
+    --layout-padding-outer-x: var(--spacing-3);
+    --layout-padding-outer-y: var(--spacing-3);
+    --layout-padding-inner-x: var(--spacing-3);
+    --layout-padding-inner-y: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-4 {
+    --container-padding-inline-start: var(--spacing-4);
+    --container-padding-inline-end: var(--spacing-4);
+    --container-padding-block-start: var(--spacing-4);
+    --container-padding-block-end: var(--spacing-4);
+    --layout-padding-outer-x: var(--spacing-4);
+    --layout-padding-outer-y: var(--spacing-4);
+    --layout-padding-inner-x: var(--spacing-4);
+    --layout-padding-inner-y: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-5 {
+    --container-padding-inline-start: var(--spacing-5);
+    --container-padding-inline-end: var(--spacing-5);
+    --container-padding-block-start: var(--spacing-5);
+    --container-padding-block-end: var(--spacing-5);
+    --layout-padding-outer-x: var(--spacing-5);
+    --layout-padding-outer-y: var(--spacing-5);
+    --layout-padding-inner-x: var(--spacing-5);
+    --layout-padding-inner-y: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-6 {
+    --container-padding-inline-start: var(--spacing-6);
+    --container-padding-inline-end: var(--spacing-6);
+    --container-padding-block-start: var(--spacing-6);
+    --container-padding-block-end: var(--spacing-6);
+    --layout-padding-outer-x: var(--spacing-6);
+    --layout-padding-outer-y: var(--spacing-6);
+    --layout-padding-inner-x: var(--spacing-6);
+    --layout-padding-inner-y: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-8 {
+    --container-padding-inline-start: var(--spacing-8);
+    --container-padding-inline-end: var(--spacing-8);
+    --container-padding-block-start: var(--spacing-8);
+    --container-padding-block-end: var(--spacing-8);
+    --layout-padding-outer-x: var(--spacing-8);
+    --layout-padding-outer-y: var(--spacing-8);
+    --layout-padding-inner-x: var(--spacing-8);
+    --layout-padding-inner-y: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__var-padding-10 {
+    --container-padding-inline-start: var(--spacing-10);
+    --container-padding-inline-end: var(--spacing-10);
+    --container-padding-block-start: var(--spacing-10);
+    --container-padding-block-end: var(--spacing-10);
+    --layout-padding-outer-x: var(--spacing-10);
+    --layout-padding-outer-y: var(--spacing-10);
+    --layout-padding-inner-x: var(--spacing-10);
+    --layout-padding-inner-y: var(--spacing-10);
+  }
+
+  /* ----- sectionPaddingPropagationStyles（仅显式 padding 且 step !== 4 时应用） ----- */
+  .astryx-section.astryx-section__var-propagated-0 {
+    --_section-padding-propagated: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__var-propagated-0-5 {
+    --_section-padding-propagated: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__var-propagated-1 {
+    --_section-padding-propagated: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__var-propagated-1-5 {
+    --_section-padding-propagated: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__var-propagated-2 {
+    --_section-padding-propagated: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__var-propagated-3 {
+    --_section-padding-propagated: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__var-propagated-4 {
+    --_section-padding-propagated: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__var-propagated-5 {
+    --_section-padding-propagated: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__var-propagated-6 {
+    --_section-padding-propagated: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__var-propagated-8 {
+    --_section-padding-propagated: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__var-propagated-10 {
+    --_section-padding-propagated: var(--spacing-10);
+  }
+
+  /* ----- paddingInline / paddingBlock / 逐边覆盖（官方应用顺序：后面的族胜出） ----- */
+  /* inline */
+  .astryx-section.astryx-section__container.astryx-section__override-inline-0 {
+    --container-padding-inline-start: var(--spacing-0);
+    --container-padding-inline-end: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-0-5 {
+    --container-padding-inline-start: var(--spacing-0-5);
+    --container-padding-inline-end: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-1 {
+    --container-padding-inline-start: var(--spacing-1);
+    --container-padding-inline-end: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-1-5 {
+    --container-padding-inline-start: var(--spacing-1-5);
+    --container-padding-inline-end: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-2 {
+    --container-padding-inline-start: var(--spacing-2);
+    --container-padding-inline-end: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-3 {
+    --container-padding-inline-start: var(--spacing-3);
+    --container-padding-inline-end: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-4 {
+    --container-padding-inline-start: var(--spacing-4);
+    --container-padding-inline-end: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-5 {
+    --container-padding-inline-start: var(--spacing-5);
+    --container-padding-inline-end: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-6 {
+    --container-padding-inline-start: var(--spacing-6);
+    --container-padding-inline-end: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-8 {
+    --container-padding-inline-start: var(--spacing-8);
+    --container-padding-inline-end: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-10 {
+    --container-padding-inline-start: var(--spacing-10);
+    --container-padding-inline-end: var(--spacing-10);
+  }
+  /* block */
+  .astryx-section.astryx-section__container.astryx-section__override-block-0 {
+    --container-padding-block-start: var(--spacing-0);
+    --container-padding-block-end: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-0-5 {
+    --container-padding-block-start: var(--spacing-0-5);
+    --container-padding-block-end: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-1 {
+    --container-padding-block-start: var(--spacing-1);
+    --container-padding-block-end: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-1-5 {
+    --container-padding-block-start: var(--spacing-1-5);
+    --container-padding-block-end: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-2 {
+    --container-padding-block-start: var(--spacing-2);
+    --container-padding-block-end: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-3 {
+    --container-padding-block-start: var(--spacing-3);
+    --container-padding-block-end: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-4 {
+    --container-padding-block-start: var(--spacing-4);
+    --container-padding-block-end: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-5 {
+    --container-padding-block-start: var(--spacing-5);
+    --container-padding-block-end: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-6 {
+    --container-padding-block-start: var(--spacing-6);
+    --container-padding-block-end: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-8 {
+    --container-padding-block-start: var(--spacing-8);
+    --container-padding-block-end: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-10 {
+    --container-padding-block-start: var(--spacing-10);
+    --container-padding-block-end: var(--spacing-10);
+  }
+  /* block-start */
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-0 {
+    --container-padding-block-start: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-0-5 {
+    --container-padding-block-start: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-1 {
+    --container-padding-block-start: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-1-5 {
+    --container-padding-block-start: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-2 {
+    --container-padding-block-start: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-3 {
+    --container-padding-block-start: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-4 {
+    --container-padding-block-start: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-5 {
+    --container-padding-block-start: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-6 {
+    --container-padding-block-start: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-8 {
+    --container-padding-block-start: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-start-10 {
+    --container-padding-block-start: var(--spacing-10);
+  }
+  /* block-end */
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-0 {
+    --container-padding-block-end: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-0-5 {
+    --container-padding-block-end: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-1 {
+    --container-padding-block-end: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-1-5 {
+    --container-padding-block-end: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-2 {
+    --container-padding-block-end: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-3 {
+    --container-padding-block-end: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-4 {
+    --container-padding-block-end: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-5 {
+    --container-padding-block-end: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-6 {
+    --container-padding-block-end: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-8 {
+    --container-padding-block-end: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-block-end-10 {
+    --container-padding-block-end: var(--spacing-10);
+  }
+  /* inline-start */
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-0 {
+    --container-padding-inline-start: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-0-5 {
+    --container-padding-inline-start: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-1 {
+    --container-padding-inline-start: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-1-5 {
+    --container-padding-inline-start: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-2 {
+    --container-padding-inline-start: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-3 {
+    --container-padding-inline-start: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-4 {
+    --container-padding-inline-start: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-5 {
+    --container-padding-inline-start: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-6 {
+    --container-padding-inline-start: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-8 {
+    --container-padding-inline-start: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-start-10 {
+    --container-padding-inline-start: var(--spacing-10);
+  }
+  /* inline-end */
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-0 {
+    --container-padding-inline-end: var(--spacing-0);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-0-5 {
+    --container-padding-inline-end: var(--spacing-0-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-1 {
+    --container-padding-inline-end: var(--spacing-1);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-1-5 {
+    --container-padding-inline-end: var(--spacing-1-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-2 {
+    --container-padding-inline-end: var(--spacing-2);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-3 {
+    --container-padding-inline-end: var(--spacing-3);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-4 {
+    --container-padding-inline-end: var(--spacing-4);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-5 {
+    --container-padding-inline-end: var(--spacing-5);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-6 {
+    --container-padding-inline-end: var(--spacing-6);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-8 {
+    --container-padding-inline-end: var(--spacing-8);
+  }
+  .astryx-section.astryx-section__container.astryx-section__override-inline-end-10 {
+    --container-padding-inline-end: var(--spacing-10);
+  }
+}

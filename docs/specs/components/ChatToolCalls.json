@@ -1,0 +1,287 @@
+{
+  "name": "ChatToolCalls",
+  "displayName": "Chat Tool Calls",
+  "group": "Chat",
+  "category": "Chat",
+  "tier": 4,
+  "keywords": [
+    "tool",
+    "function",
+    "call",
+    "invocation",
+    "llm",
+    "agent",
+    "bash",
+    "edit",
+    "read",
+    "search",
+    "status",
+    "running",
+    "error",
+    "complete",
+    "diff",
+    "stats"
+  ],
+  "description": "ChatToolCalls displays tool or function call invocations from an LLM response. Pass an array of calls and the component handles the rest: a single call renders inline, while multiple calls collapse into a summary with the latest call visible at the surface. Use it anywhere an AI agent shows what actions it took.",
+  "usage": {
+    "description": "ChatToolCalls displays tool or function call invocations from an LLM response. Pass an array of calls and the component handles the rest: a single call renders inline, while multiple calls collapse into a summary with the latest call visible at the surface. Use it anywhere an AI agent shows what actions it took.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Include a target string on every call so the user can see what the tool acted on: a file path, a shell command, or a search query."
+      },
+      {
+        "guidance": true,
+        "description": "Show a duration on completed calls so users can judge which tools are slow and understand why a response took time."
+      },
+      {
+        "guidance": true,
+        "description": "Provide a group label when the automatic count does not explain what the calls represent."
+      },
+      {
+        "guidance": true,
+        "description": "Provide resultDetail with a code block for calls that produce output (diffs for edits, terminal output for shell commands) so users can inspect results inline."
+      },
+      {
+        "guidance": true,
+        "description": "Set a unique key on each call item when streaming so React can animate additions without re-mounting completed rows."
+      },
+      {
+        "guidance": false,
+        "description": "Don't omit the status field. Without it the call defaults to complete, which is misleading for calls that are still running or have failed."
+      },
+      {
+        "guidance": false,
+        "description": "Don't display tool calls outside a chat message context; they are designed to sit inside an assistant message, not as standalone UI."
+      },
+      {
+        "guidance": false,
+        "description": "Don't use custom wrappers around individual calls; the component handles single vs. grouped layout automatically based on the array length."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Status icon",
+        "required": true,
+        "description": "A themed semantic success/error icon, or a spinner while the call is pending or running."
+      },
+      {
+        "name": "Tool name",
+        "required": true,
+        "description": "The function or tool name displayed in monospace: bash, edit, read, web_search, etc."
+      },
+      {
+        "name": "Node badge",
+        "required": false,
+        "description": "A neutral pill badge showing which sandbox or environment ran the tool, like cli:remote-server or workspace."
+      },
+      {
+        "name": "Target label",
+        "required": false,
+        "description": "The target of the action (a file path, command, or search query) shown after the tool name."
+      },
+      {
+        "name": "Diff stats",
+        "required": false,
+        "description": "Green additions and red deletions counts for edit operations, displayed inline after the target."
+      },
+      {
+        "name": "Duration",
+        "required": false,
+        "description": "Execution time shown on the trailing edge for completed calls."
+      },
+      {
+        "name": "Group header",
+        "required": false,
+        "description": "A wrench icon with a call count, shown when multiple calls are present. Clicking toggles between the summary and the full list."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "calls",
+      "type": "ChatToolCallItem[]",
+      "required": true,
+      "default": null,
+      "description": "Array of tool call data. Each item has name, status, target, duration, node, additions, deletions, stats, errorMessage, resultDetail, key, and data. status is one of 'pending', 'running', 'complete', or 'error' (defaults to 'complete')."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Custom summary label shown for an expanded group. The translated call count is used when omitted."
+    },
+    {
+      "name": "isExpanded",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Controlled expanded state for the group."
+    },
+    {
+      "name": "defaultIsExpanded",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Default expanded state when uncontrolled."
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(isExpanded: boolean) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired when the expanded state changes."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Chat",
+    "docDir": "Chat",
+    "files": [
+      "Chat.doc.mjs",
+      "ChatComposer.doc.mjs",
+      "ChatComposer.tsx",
+      "ChatComposerDrawer.doc.mjs",
+      "ChatComposerDrawer.tsx",
+      "ChatComposerInput.doc.mjs",
+      "ChatComposerInput.tsx",
+      "ChatComposerTokenElement.doc.mjs",
+      "ChatContext.tsx",
+      "ChatDictationButton.doc.mjs",
+      "ChatDictationButton.tsx",
+      "ChatLayout.doc.mjs",
+      "ChatLayout.tsx",
+      "ChatLayoutScrollButton.doc.mjs",
+      "ChatLayoutScrollButton.tsx",
+      "ChatMessage.doc.mjs",
+      "ChatMessage.tsx",
+      "ChatMessageBubble.doc.mjs",
+      "ChatMessageBubble.tsx",
+      "ChatMessageList.doc.mjs",
+      "ChatMessageList.tsx",
+      "ChatMessageMetadata.doc.mjs",
+      "ChatMessageMetadata.tsx",
+      "ChatPastedTextToken.tsx",
+      "ChatSendButton.doc.mjs",
+      "ChatSendButton.tsx",
+      "ChatSystemMessage.doc.mjs",
+      "ChatSystemMessage.tsx",
+      "ChatTokenizedText.doc.mjs",
+      "ChatTokenizedText.tsx",
+      "ChatToolCalls.doc.mjs",
+      "ChatToolCalls.tsx",
+      "chatComposerSelection.ts",
+      "chatMessage.vars.stylex.ts",
+      "index.ts",
+      "keyboardSurface.ts",
+      "pastedTextLabel.ts",
+      "useChatComposerTokens.ts",
+      "useChatDictation.doc.mjs",
+      "useChatDictation.ts",
+      "useChatKeyboard.ts",
+      "useChatNewMessages.ts",
+      "useChatPasteAsToken.doc.mjs",
+      "useChatPasteAsToken.ts",
+      "useChatStreamScroll.ts",
+      "useSpeechRecognition.doc.mjs",
+      "useSpeechRecognition.ts",
+      "useTriggerMenu.tsx"
+    ],
+    "loc": 9706,
+    "exports": [
+      "ChatComposer",
+      "ChatComposerProps",
+      "ChatComposerStatus",
+      "ChatComposerDensity",
+      "ChatSendButton",
+      "ChatSendButtonProps",
+      "ChatComposerDrawer",
+      "ChatComposerDrawerProps",
+      "ChatComposerInput",
+      "ChatComposerTokenElement",
+      "ChatComposerInputProps",
+      "ChatComposerInputHandle",
+      "ChatComposerTokenElementProps",
+      "ChatComposerToken",
+      "ChatComposerTrigger",
+      "ChatComposerTriggerItem",
+      "ChatTokenizedText",
+      "ChatTokenizedTextProps",
+      "ChatMessageList",
+      "ChatMessageListProps",
+      "ChatMessage",
+      "ChatMessageProps",
+      "ChatMessageBubble",
+      "ChatMessageBubbleProps",
+      "ChatMessageBubbleVariant",
+      "ChatMessageMetadata",
+      "ChatMessageMetadataProps",
+      "ChatMessageStatus",
+      "ChatSystemMessage",
+      "ChatSystemMessageProps",
+      "ChatSystemMessageVariant",
+      "useChatStreamScroll",
+      "ChatScrollToBottomOptions",
+      "UseChatStreamScrollOptions",
+      "UseChatStreamScrollReturn",
+      "useChatNewMessages",
+      "UseChatNewMessagesOptions",
+      "UseChatNewMessagesReturn",
+      "useChatPasteAsToken",
+      "UseChatPasteAsTokenOptions",
+      "UseChatPasteAsTokenReturn",
+      "useChatComposerTokens",
+      "UseChatComposerTokensOptions",
+      "UseChatComposerTokensReturn",
+      "TokenPortal",
+      "ChatMessageSender",
+      "ChatDensity",
+      "useChatLayoutContext",
+      "useChatComposerContext",
+      "ChatComposerContextValue",
+      "ChatComposerInputControl",
+      "ChatToolCalls",
+      "ChatToolCallsProps",
+      "ChatToolCallItem",
+      "ChatToolCallStatus",
+      "ChatLayout",
+      "ChatLayoutScrollButton",
+      "ChatLayoutScrollButtonProps",
+      "ChatLayoutProps",
+      "useSpeechRecognition",
+      "UseSpeechRecognitionOptions",
+      "UseSpeechRecognitionReturn",
+      "useChatDictation",
+      "UseChatDictationOptions",
+      "UseChatDictationReturn",
+      "ChatDictationButton",
+      "ChatDictationButtonProps"
+    ]
+  },
+  "publicNames": [
+    "ChatComposer",
+    "ChatComposerDrawer",
+    "ChatComposerInput",
+    "ChatDictationButton",
+    "ChatLayout",
+    "ChatLayoutScrollButton",
+    "ChatMessage",
+    "ChatMessageBubble",
+    "ChatMessageList",
+    "ChatMessageMetadata",
+    "ChatSendButton",
+    "ChatSystemMessage",
+    "ChatTokenizedText",
+    "ChatToolCalls"
+  ]
+}

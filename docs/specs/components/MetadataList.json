@@ -1,0 +1,186 @@
+{
+  "name": "MetadataList",
+  "displayName": "Metadata List",
+  "group": "MetadataList",
+  "category": "Table & List",
+  "tier": 4,
+  "keywords": [
+    "metadata",
+    "description",
+    "definition",
+    "keyvalue",
+    "properties",
+    "details",
+    "attributes",
+    "summary",
+    "descriptionlist",
+    "descriptions"
+  ],
+  "description": "Container for metadata items with column layout, orientation, and collapse support.",
+  "usage": {
+    "description": "MetadataList displays key-value pairs for object attributes like quality, condition, and status, in a structured layout. Use it for detail panels, settings summaries, and record information.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Choose label position based on content: \"start\" for short values, \"top\" for long or complex values."
+      },
+      {
+        "guidance": true,
+        "description": "Collapse long lists with `maxNumOfItems` to keep the page scannable."
+      },
+      {
+        "guidance": true,
+        "description": "Give each MetadataListItem a short label that names its value. Assistive technology reads each label with its value as a term and its definition."
+      },
+      {
+        "guidance": true,
+        "description": "The title does not name the list or add a heading. Pass a heading element as the title when the list needs a place in the page outline."
+      },
+      {
+        "guidance": false,
+        "description": "Use for extensive form input; use a form layout instead."
+      },
+      {
+        "guidance": false,
+        "description": "Use for data that doesn't have a clear key-value structure."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Title",
+        "required": false,
+        "description": "Optional title for the metadata list."
+      },
+      {
+        "name": "Label",
+        "required": true,
+        "description": "The key label for each metadata entry."
+      },
+      {
+        "name": "Metadata",
+        "required": true,
+        "description": "The value displayed in various formats."
+      },
+      {
+        "name": "Disclosure",
+        "required": false,
+        "description": "Collapse/expand control for the list."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Metadata items (MetadataListItem components).",
+      "slotElements": [
+        {
+          "__element": "MetadataListItem",
+          "props": {
+            "label": "Key"
+          },
+          "children": "Value"
+        }
+      ]
+    },
+    {
+      "name": "columns",
+      "type": "'multi' | 'single' | number",
+      "required": false,
+      "default": "'single'",
+      "description": "Column layout mode."
+    },
+    {
+      "name": "label",
+      "type": "{ position?: 'start' | 'top', width?: number | string }",
+      "required": false,
+      "default": "{ position: 'start' } (vertical single-column) / { position: 'top' } (multi-column or horizontal)",
+      "description": "Label display configuration. position controls label placement, width sets a custom label column width. Defaults to { position: 'top' } for multi-column layouts. Position is ignored in horizontal mode, which always uses { position: 'top' }."
+    },
+    {
+      "name": "maxNumOfItems",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Maximum items to show before collapsing with a show more/less toggle."
+    },
+    {
+      "name": "orientation",
+      "type": "'vertical' | 'horizontal'",
+      "required": false,
+      "default": "'vertical'",
+      "description": "Layout orientation. Horizontal mode flows items in a row with flex-wrap."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Optional title or heading above the list."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization. Must be a stylex.create() value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the root element. Prefer xstyle for styling; className is provided for integration with non-StyleX systems."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the root element. Prefer xstyle for styling; inline styles bypass StyleX optimization."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-metadata-list",
+        "visualProps": [
+          "columns",
+          "orientation"
+        ]
+      },
+      {
+        "className": "astryx-metadata-list-item"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "MetadataList",
+    "docDir": "MetadataList",
+    "files": [
+      "MetadataList.doc.mjs",
+      "MetadataList.tsx",
+      "MetadataListContext.tsx",
+      "MetadataListItem.doc.mjs",
+      "MetadataListItem.tsx",
+      "index.ts"
+    ],
+    "loc": 614,
+    "exports": [
+      "MetadataList",
+      "MetadataListProps",
+      "MetadataListColumns",
+      "MetadataListItem",
+      "MetadataListItemProps",
+      "MetadataListLabelConfig"
+    ]
+  },
+  "publicNames": [
+    "MetadataList",
+    "MetadataListItem"
+  ]
+}

@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<template><div style="display:grid;gap:1rem"><STokenizer label="Editable" :options="options"/><STokenizer label="Required" :options="options" required/><STokenizer label="Disabled" :options="options" disabled/></div></template><script setup lang="ts">import { STokenizer } from '../../../src'; const options=['Alpha','Beta','Gamma'].map(x=>({label:x,value:x}))</script>

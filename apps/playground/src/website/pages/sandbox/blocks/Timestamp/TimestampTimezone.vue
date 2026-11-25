@@ -1,0 +1,50 @@
+<!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
+
+<script setup lang="ts">
+import {Stack, Text, Timestamp} from '@syntrofic/core';
+
+const DATE = '2026-02-19T17:00:00Z';
+</script>
+
+<template>
+  <Stack direction="vertical" :gap="4">
+    <Stack direction="vertical" :gap="1">
+      <Text type="supporting" color="secondary">
+        User-facing with timezone
+      </Text>
+      <Stack direction="horizontal" :gap="4" v-align="center">
+        <Timestamp
+          :value="DATE"
+          format="date_time"
+          is-timezone-shown
+          color="primary"
+        />
+        <Timestamp
+          :value="DATE"
+          format="time"
+          is-timezone-shown
+          color="primary"
+        />
+      </Stack>
+    </Stack>
+    <Stack direction="vertical" :gap="1">
+      <Text type="supporting" color="secondary">
+        System formats stay machine-readable — never suffixed with a zone
+      </Text>
+      <Stack direction="horizontal" :gap="4" v-align="center">
+        <Timestamp
+          :value="DATE"
+          format="system_date_time"
+          type="code"
+          color="primary"
+        />
+        <Timestamp
+          :value="DATE"
+          format="system_time"
+          type="code"
+          color="primary"
+        />
+      </Stack>
+    </Stack>
+  </Stack>
+</template>

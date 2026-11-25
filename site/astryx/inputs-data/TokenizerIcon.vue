@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { STokenizer } from '../../../src'; const values=ref(['docs']); const options=[{label:'Documentation',value:'docs',icon:'file-text'},{label:'Design',value:'design',icon:'palette'}]</script><template><STokenizer v-model="values" label="Categories" :options="options" start-icon="tag" /></template>

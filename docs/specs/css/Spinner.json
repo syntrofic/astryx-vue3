@@ -1,0 +1,795 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Spinner",
+  "sources": [
+    "src/Spinner/Spinner.tsx",
+    "src/Spinner/SpinnerOwnerContext.ts",
+    "src/Spinner/index.ts",
+    "src/Spinner/spinnerRotor.ts"
+  ],
+  "source": "src/Spinner/Spinner.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Indicator",
+      "module": "src/Indicator/useThemeIndicator.ts",
+      "names": [
+        "useThemeIndicator"
+      ],
+      "spec": "Indicator.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    }
+  ],
+  "tokens": [
+    "--_astryx-pre-tempo-duration-slow-min",
+    "--_spinner-box-size",
+    "--_spinner-ring-diameter",
+    "--_spinner-ring-stroke",
+    "--color-accent",
+    "--color-on-dark",
+    "--color-text-secondary",
+    "--color-track",
+    "--duration-slow-min",
+    "--spacing-2",
+    "--spinner-arc-fraction",
+    "--spinner-color",
+    "--spinner-diameter",
+    "--spinner-stroke-width",
+    "--spinner-track-color"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Spinner#styles",
+      "file": "src/Spinner/Spinner.tsx",
+      "variable": "styles",
+      "styles": {
+        "themeSpinner": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "grid-area",
+            "value": "1 / 1"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ],
+        "wrapper": [
+          {
+            "prop": "display",
+            "value": "inline-flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "spinner": [
+          {
+            "prop": "display",
+            "value": "inline-grid"
+          },
+          {
+            "prop": "place-items",
+            "value": "center"
+          },
+          {
+            "prop": "vertical-align",
+            "value": "middle"
+          },
+          {
+            "prop": "--_spinner-ring-diameter",
+            "value": "var(--spinner-diameter)"
+          },
+          {
+            "prop": "--_spinner-ring-stroke",
+            "value": "var(--spinner-stroke-width)"
+          },
+          {
+            "prop": "--_spinner-box-size",
+            "value": "calc(var(--_spinner-ring-diameter) + var(--_spinner-ring-stroke) * 2)"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "ring": [
+          {
+            "prop": "backface-visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "grid-area",
+            "value": "1 / 1"
+          },
+          {
+            "prop": "width",
+            "value": "var(--_spinner-box-size)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_spinner-box-size)"
+          },
+          {
+            "prop": "overflow",
+            "value": "visible"
+          }
+        ],
+        "rotor": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "grid-area",
+            "value": "1 / 1"
+          },
+          {
+            "prop": "width",
+            "value": "var(--_spinner-box-size)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--_spinner-box-size)"
+          }
+        ],
+        "circle": [
+          {
+            "prop": "fill",
+            "value": "none"
+          },
+          {
+            "prop": "transform-box",
+            "value": "fill-box"
+          },
+          {
+            "prop": "transform-origin",
+            "value": "center"
+          },
+          {
+            "prop": "stroke-linecap",
+            "value": "round"
+          },
+          {
+            "prop": "r",
+            "value": "calc(var(--_spinner-ring-diameter) / 2)"
+          },
+          {
+            "prop": "stroke-width",
+            "value": "var(--_spinner-ring-stroke)"
+          }
+        ],
+        "arc": [
+          {
+            "prop": "stroke",
+            "value": "var(--spinner-color)"
+          },
+          {
+            "prop": "transform",
+            "value": "rotate(-90deg)"
+          },
+          {
+            "prop": "stroke-dasharray",
+            "value": "calc(var(--_spinner-ring-diameter) * 3.141592653589793 * var(--spinner-arc-fraction)) calc(var(--_spinner-ring-diameter) * 3.141592653589793 * (1 - var(--spinner-arc-fraction)))"
+          }
+        ],
+        "track": [
+          {
+            "prop": "stroke",
+            "value": "var(--spinner-track-color)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "themeSpinner": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 166
+        },
+        "wrapper": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 172
+        },
+        "spinner": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 178
+        },
+        "ring": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 217
+        },
+        "rotor": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 240
+        },
+        "circle": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 246
+        },
+        "arc": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 281
+        },
+        "track": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 286
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Spinner#sizeStyles",
+      "file": "src/Spinner/Spinner.tsx",
+      "variable": "sizeStyles",
+      "styles": {
+        "sm": [
+          {
+            "prop": "--spinner-diameter",
+            "value": "10px"
+          },
+          {
+            "prop": "--spinner-stroke-width",
+            "value": "2px"
+          },
+          {
+            "prop": "--spinner-arc-fraction",
+            "value": "0.375"
+          }
+        ],
+        "md": [
+          {
+            "prop": "--spinner-diameter",
+            "value": "14px"
+          },
+          {
+            "prop": "--spinner-stroke-width",
+            "value": "3px"
+          },
+          {
+            "prop": "--spinner-arc-fraction",
+            "value": "0.375"
+          }
+        ],
+        "lg": [
+          {
+            "prop": "--spinner-diameter",
+            "value": "18px"
+          },
+          {
+            "prop": "--spinner-stroke-width",
+            "value": "3px"
+          },
+          {
+            "prop": "--spinner-arc-fraction",
+            "value": "0.375"
+          }
+        ],
+        "xl": [
+          {
+            "prop": "--spinner-diameter",
+            "value": "28px"
+          },
+          {
+            "prop": "--spinner-stroke-width",
+            "value": "4px"
+          },
+          {
+            "prop": "--spinner-arc-fraction",
+            "value": "0.375"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "sm": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 312
+        },
+        "md": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 317
+        },
+        "lg": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 322
+        },
+        "xl": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 327
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Spinner#shadeStyles",
+      "file": "src/Spinner/Spinner.tsx",
+      "variable": "shadeStyles",
+      "styles": {
+        "shadeStyles.default": [
+          {
+            "prop": "--spinner-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "--spinner-track-color",
+            "value": "var(--color-track)"
+          }
+        ],
+        "shadeStyles.subtle": [
+          {
+            "prop": "--spinner-color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "--spinner-track-color",
+            "value": "var(--color-track)"
+          }
+        ],
+        "shadeStyles.onMedia": [
+          {
+            "prop": "--spinner-color",
+            "value": "var(--color-on-dark)"
+          },
+          {
+            "prop": "--spinner-track-color",
+            "value": "var(--color-on-dark)"
+          }
+        ],
+        "shadeStyles.inherit": [
+          {
+            "prop": "--spinner-color",
+            "value": "currentColor"
+          },
+          {
+            "prop": "--spinner-track-color",
+            "value": "currentColor"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "shadeStyles.default": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 335
+        },
+        "shadeStyles.subtle": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 339
+        },
+        "shadeStyles.onMedia": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 343
+        },
+        "shadeStyles.inherit": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 347
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Spinner#trackOpacityStyles",
+      "file": "src/Spinner/Spinner.tsx",
+      "variable": "trackOpacityStyles",
+      "styles": {
+        "trackOpacityStyles.default": [
+          {
+            "prop": "stroke-opacity",
+            "value": "1"
+          }
+        ],
+        "trackOpacityStyles.subtle": [
+          {
+            "prop": "stroke-opacity",
+            "value": "1"
+          }
+        ],
+        "trackOpacityStyles.onMedia": [
+          {
+            "prop": "stroke-opacity",
+            "value": "0.30196078431372547"
+          }
+        ],
+        "trackOpacityStyles.inherit": [
+          {
+            "prop": "stroke-opacity",
+            "value": "0.3"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "trackOpacityStyles.default": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 357
+        },
+        "trackOpacityStyles.subtle": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 358
+        },
+        "trackOpacityStyles.onMedia": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 359
+        },
+        "trackOpacityStyles.inherit": {
+          "file": "src/Spinner/Spinner.tsx",
+          "line": 360
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "spinnerRotor#spinnerRotorStyles",
+      "file": "src/Spinner/spinnerRotor.ts",
+      "variable": "spinnerRotorStyles",
+      "styles": {
+        "turn": [
+          {
+            "prop": "will-change",
+            "value": "transform"
+          },
+          {
+            "prop": "animation-duration",
+            "value": "calc(var(--_astryx-pre-tempo-duration-slow-min, var(--duration-slow-min)) * 100)"
+          },
+          {
+            "prop": "animation-iteration-count",
+            "value": "infinite"
+          },
+          {
+            "prop": "animation-name",
+            "value": "rotation",
+            "keyframes": true
+          },
+          {
+            "prop": "animation-timing-function",
+            "value": "linear"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "turn": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "animation-duration",
+                "value": "calc(3s * 100)"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "turn": {
+          "file": "src/Spinner/spinnerRotor.ts",
+          "line": 43
+        }
+      },
+      "keyframes": {
+        "rotation": {
+          "file": "src/Spinner/spinnerRotor.ts",
+          "frames": {
+            "0%": [
+              {
+                "prop": "transform",
+                "value": "rotate(0deg)"
+              }
+            ],
+            "100%": [
+              {
+                "prop": "transform",
+                "value": "rotate(36000deg)"
+              }
+            ]
+          }
+        }
+      },
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "themeSpinner": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "grid-area": "1 / 1",
+        "width": "100%",
+        "height": "100%"
+      }
+    },
+    "wrapper": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-flex",
+        "flex-direction": "column",
+        "align-items": "center",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "spinner": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "inline-grid",
+        "place-items": "center",
+        "vertical-align": "middle",
+        "--_spinner-ring-diameter": "var(--spinner-diameter)",
+        "--_spinner-ring-stroke": "var(--spinner-stroke-width)",
+        "--_spinner-box-size": "calc(var(--_spinner-ring-diameter) + var(--_spinner-ring-stroke) * 2)",
+        "flex-shrink": "0"
+      }
+    },
+    "ring": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "backface-visibility": "hidden",
+        "display": "block",
+        "grid-area": "1 / 1",
+        "width": "var(--_spinner-box-size)",
+        "height": "var(--_spinner-box-size)",
+        "overflow": "visible"
+      }
+    },
+    "rotor": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "block",
+        "grid-area": "1 / 1",
+        "width": "var(--_spinner-box-size)",
+        "height": "var(--_spinner-box-size)"
+      }
+    },
+    "circle": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "fill": "none",
+        "transform-box": "fill-box",
+        "transform-origin": "center",
+        "stroke-linecap": "round",
+        "r": "calc(var(--_spinner-ring-diameter) / 2)",
+        "stroke-width": "var(--_spinner-ring-stroke)"
+      }
+    },
+    "arc": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "stroke": "var(--spinner-color)",
+        "transform": "rotate(-90deg)",
+        "stroke-dasharray": "calc(var(--_spinner-ring-diameter) * 3.141592653589793 * var(--spinner-arc-fraction)) calc(var(--_spinner-ring-diameter) * 3.141592653589793 * (1 - var(--spinner-arc-fraction)))"
+      }
+    },
+    "track": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "styles",
+      "declarations": {
+        "stroke": "var(--spinner-track-color)"
+      }
+    },
+    "sm": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--spinner-diameter": "10px",
+        "--spinner-stroke-width": "2px",
+        "--spinner-arc-fraction": "0.375"
+      }
+    },
+    "md": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--spinner-diameter": "14px",
+        "--spinner-stroke-width": "3px",
+        "--spinner-arc-fraction": "0.375"
+      }
+    },
+    "lg": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--spinner-diameter": "18px",
+        "--spinner-stroke-width": "3px",
+        "--spinner-arc-fraction": "0.375"
+      }
+    },
+    "xl": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "sizeStyles",
+      "declarations": {
+        "--spinner-diameter": "28px",
+        "--spinner-stroke-width": "4px",
+        "--spinner-arc-fraction": "0.375"
+      }
+    },
+    "shadeStyles.default": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "shadeStyles",
+      "declarations": {
+        "--spinner-color": "var(--color-accent)",
+        "--spinner-track-color": "var(--color-track)"
+      }
+    },
+    "shadeStyles.subtle": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "shadeStyles",
+      "declarations": {
+        "--spinner-color": "var(--color-text-secondary)",
+        "--spinner-track-color": "var(--color-track)"
+      }
+    },
+    "shadeStyles.onMedia": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "shadeStyles",
+      "declarations": {
+        "--spinner-color": "var(--color-on-dark)",
+        "--spinner-track-color": "var(--color-on-dark)"
+      }
+    },
+    "shadeStyles.inherit": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "shadeStyles",
+      "declarations": {
+        "--spinner-color": "currentColor",
+        "--spinner-track-color": "currentColor"
+      }
+    },
+    "trackOpacityStyles.default": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "trackOpacityStyles",
+      "declarations": {
+        "stroke-opacity": "1"
+      }
+    },
+    "trackOpacityStyles.subtle": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "trackOpacityStyles",
+      "declarations": {
+        "stroke-opacity": "1"
+      }
+    },
+    "trackOpacityStyles.onMedia": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "trackOpacityStyles",
+      "declarations": {
+        "stroke-opacity": "0.30196078431372547"
+      }
+    },
+    "trackOpacityStyles.inherit": {
+      "file": "src/Spinner/Spinner.tsx",
+      "group": "trackOpacityStyles",
+      "declarations": {
+        "stroke-opacity": "0.3"
+      }
+    },
+    "turn": {
+      "file": "src/Spinner/spinnerRotor.ts",
+      "group": "spinnerRotorStyles",
+      "declarations": {
+        "will-change": "transform",
+        "animation-duration": [
+          "calc(var(--_astryx-pre-tempo-duration-slow-min, var(--duration-slow-min)) * 100)",
+          "calc(3s * 100)"
+        ],
+        "animation-iteration-count": "infinite",
+        "animation-timing-function": "linear"
+      }
+    }
+  },
+  "keyAliases": {
+    "shadeStyles.default": {
+      "scope": "Spinner#shadeStyles",
+      "key": "default"
+    },
+    "shadeStyles.subtle": {
+      "scope": "Spinner#shadeStyles",
+      "key": "subtle"
+    },
+    "shadeStyles.onMedia": {
+      "scope": "Spinner#shadeStyles",
+      "key": "onMedia"
+    },
+    "shadeStyles.inherit": {
+      "scope": "Spinner#shadeStyles",
+      "key": "inherit"
+    },
+    "trackOpacityStyles.default": {
+      "scope": "Spinner#trackOpacityStyles",
+      "key": "default"
+    },
+    "trackOpacityStyles.subtle": {
+      "scope": "Spinner#trackOpacityStyles",
+      "key": "subtle"
+    },
+    "trackOpacityStyles.onMedia": {
+      "scope": "Spinner#trackOpacityStyles",
+      "key": "onMedia"
+    },
+    "trackOpacityStyles.inherit": {
+      "scope": "Spinner#trackOpacityStyles",
+      "key": "inherit"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 5,
+    "styleKeys": 21,
+    "expectedStyleKeys": 21,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 65,
+    "staticDeclarations": 65,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 1,
+    "tokens": 15,
+    "coveragePercent": 100
+  }
+}

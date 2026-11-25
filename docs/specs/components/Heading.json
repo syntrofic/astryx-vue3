@@ -1,0 +1,181 @@
+{
+  "name": "Heading",
+  "displayName": "Heading",
+  "group": "Heading",
+  "category": "Content",
+  "tier": 1,
+  "keywords": [],
+  "description": "Semantic heading component that renders h1-h6 elements with themed styling, themed sizing via type scale tokens, and line-clamp truncation.",
+  "props": [
+    {
+      "name": "level",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "required": true,
+      "default": null,
+      "description": "Heading level. Determines the semantic HTML element (h1-h6) and the visual styling from the theme (unless `type` is set). Pass it on every heading: without a level from 1 to 6, the heading renders as `h2` and warns in development."
+    },
+    {
+      "name": "type",
+      "type": "'display-1' | 'display-2' | 'display-3'",
+      "required": false,
+      "default": null,
+      "description": "Display type variant. Overrides the visual styling from `level` with display-scale sizing (larger, lighter weight, tighter line-height). Themes may add custom visual types. The `level` still determines the HTML element for accessibility. Use for hero banners, marketing headlines, and data callouts."
+    },
+    {
+      "name": "weight",
+      "type": "'normal' | 'medium' | 'semibold' | 'bold'",
+      "required": false,
+      "default": null,
+      "description": "Explicit font-weight override. Wins over the selected visual type or heading-level default."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Heading content."
+    },
+    {
+      "name": "accessibilityLevel",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "default": null,
+      "description": "Accessibility level override. When set and different from `level`, applies `aria-level` so the document outline differs from the visual style."
+    },
+    {
+      "name": "color",
+      "type": "'primary' | 'secondary' | 'disabled' | 'placeholder' | 'accent' | 'inherit'",
+      "required": false,
+      "default": "'primary'",
+      "description": "Text color. Themes may add custom colors."
+    },
+    {
+      "name": "display",
+      "type": "'inline' | 'block'",
+      "required": false,
+      "default": "'block'",
+      "description": "Display type. Silently overridden to 'block' when maxLines > 0 or hasCapsize is true."
+    },
+    {
+      "name": "maxLines",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Maximum lines before truncation. 0 means no truncation. When set, shows a tooltip on hover if content is truncated."
+    },
+    {
+      "name": "hasTruncateTooltip",
+      "type": "boolean | 'above' | 'below' | 'start' | 'end'",
+      "required": false,
+      "default": "true",
+      "description": "Controls tooltip behavior for truncated text. true shows the tooltip at the default position, false disables it, or a placement string ('above' | 'below' | 'start' | 'end') sets a specific position."
+    },
+    {
+      "name": "wordBreak",
+      "type": "'break-word' | 'break-all'",
+      "required": false,
+      "default": null,
+      "description": "Word break behavior when truncating. Defaults to 'break-all' for single-line truncation, 'break-word' otherwise. Without truncation, a token longer than its line (a URL, an ID) wraps (`overflow-wrap: break-word`), so in ordinary flow text does not make the page scroll sideways. Inside a flex row, give the flex child `min-width: 0` so it can shrink. A container you style with `overflow-wrap: anywhere` does not reach this text; Astryx's own containers pass their wrap through."
+    },
+    {
+      "name": "textWrap",
+      "type": "'wrap' | 'nowrap' | 'balance' | 'pretty'",
+      "required": false,
+      "default": null,
+      "description": "Text wrapping behavior."
+    },
+    {
+      "name": "justify",
+      "type": "'start' | 'center' | 'end'",
+      "required": false,
+      "default": "'start'",
+      "description": "Text alignment (justification). Uses logical values (start/end) for i18n/RTL compatibility."
+    },
+    {
+      "name": "hasCapsize",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Enable optical alignment using text-box-trim. Forces block display."
+    },
+    {
+      "name": "hasStrikethrough",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Apply strikethrough text decoration."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "HTML id attribute."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles applied to the heading element. Must be a stylex.create() value: not an inline style object like style={{}}."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name applied to the heading element."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles applied to the heading element. When `maxLines` is above 1, its line clamp replaces any `WebkitLineClamp` in `style`."
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLHeadingElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the heading element."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-heading",
+        "visualProps": [
+          "level",
+          "color",
+          "type",
+          "weight"
+        ]
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Heading",
+    "docDir": "Text",
+    "files": [
+      "Heading.tsx",
+      "index.ts"
+    ],
+    "loc": 414,
+    "exports": [
+      "Heading",
+      "HeadingProps",
+      "HeadingLevel",
+      "HeadingType"
+    ]
+  },
+  "publicNames": [
+    "Heading"
+  ],
+  "categoryInherited": true,
+  "needsReview": [
+    "doc.mjs 位于 Text/（官方分组；实现目录 Heading/）"
+  ]
+}

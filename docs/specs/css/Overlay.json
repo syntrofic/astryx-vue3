@@ -1,0 +1,819 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Overlay",
+  "sources": [
+    "src/Overlay/Overlay.tsx",
+    "src/Overlay/OverlayScrim.tsx",
+    "src/Overlay/index.ts",
+    "src/Overlay/overlay.markers.stylex.ts",
+    "src/Overlay/useOverlay.tsx"
+  ],
+  "source": "src/Overlay/Overlay.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-overlay",
+    "--duration-fast",
+    "--ease-standard",
+    "--spacing-2",
+    "--spacing-3"
+  ],
+  "markers": {
+    "overlayScope": {
+      "name": "overlayScope",
+      "module": "src/Overlay/overlay.markers.stylex.ts"
+    }
+  },
+  "scopes": [
+    {
+      "id": "overlay_markers#overlayContainerStyles",
+      "file": "src/Overlay/overlay.markers.stylex.ts",
+      "variable": "overlayContainerStyles",
+      "styles": {
+        "root": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "root": {
+          "file": "src/Overlay/overlay.markers.stylex.ts",
+          "line": 22
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "overlayScope": {
+          "name": "overlayScope",
+          "module": "src/Overlay/overlay.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "OverlayScrim#styles",
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "variable": "styles",
+      "styles": {
+        "base": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity, visibility, transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "fill": [
+          {
+            "prop": "inset",
+            "value": "0"
+          }
+        ],
+        "bottom": [
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          }
+        ],
+        "top": [
+          {
+            "prop": "inset-inline",
+            "value": "0"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          }
+        ],
+        "alignStart": [
+          {
+            "prop": "align-items",
+            "value": "flex-start"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-start"
+          }
+        ],
+        "alignCenter": [
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ],
+        "alignEnd": [
+          {
+            "prop": "align-items",
+            "value": "flex-end"
+          },
+          {
+            "prop": "justify-content",
+            "value": "flex-start"
+          }
+        ],
+        "scrimDark": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-overlay)"
+          }
+        ],
+        "scrimLight": [
+          {
+            "prop": "background-color",
+            "value": "color-mix(in srgb, white 60%, transparent)"
+          }
+        ],
+        "hidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          }
+        ],
+        "hiddenBottom": [
+          {
+            "prop": "transform",
+            "value": "translateY(100%)"
+          }
+        ],
+        "hiddenTop": [
+          {
+            "prop": "transform",
+            "value": "translateY(-100%)"
+          }
+        ],
+        "visible": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "visibility",
+            "value": "visible"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(0)"
+          }
+        ],
+        "hoverReveal": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "hoverRevealBottom": [
+          {
+            "prop": "transform",
+            "value": "translateY(100%)"
+          }
+        ],
+        "hoverRevealTop": [
+          {
+            "prop": "transform",
+            "value": "translateY(-100%)"
+          }
+        ],
+        "focusReveal": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "visibility",
+            "value": "hidden"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "focusRevealBottom": [
+          {
+            "prop": "transform",
+            "value": "translateY(100%)"
+          }
+        ],
+        "focusRevealTop": [
+          {
+            "prop": "transform",
+            "value": "translateY(-100%)"
+          }
+        ]
+      },
+      "selectors": {
+        "hoverReveal": [
+          {
+            "path": [
+              ":where-ancestor(:hover, overlayScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "visibility",
+                "value": "visible"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "auto"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:focus-within, overlayScope)"
+            ],
+            "suffix": ":where-ancestor(:focus-within, overlayScope)",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "visibility",
+                "value": "visible"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "auto"
+              }
+            ]
+          }
+        ],
+        "hoverRevealBottom": [
+          {
+            "path": [
+              ":where-ancestor(:hover, overlayScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:focus-within, overlayScope)"
+            ],
+            "suffix": ":where-ancestor(:focus-within, overlayScope)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          }
+        ],
+        "hoverRevealTop": [
+          {
+            "path": [
+              ":where-ancestor(:hover, overlayScope)",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:focus-within, overlayScope)"
+            ],
+            "suffix": ":where-ancestor(:focus-within, overlayScope)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          }
+        ],
+        "focusReveal": [
+          {
+            "path": [
+              ":where-ancestor(:focus-within, overlayScope)"
+            ],
+            "suffix": ":where-ancestor(:focus-within, overlayScope)",
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "1"
+              },
+              {
+                "prop": "visibility",
+                "value": "visible"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "auto"
+              }
+            ]
+          }
+        ],
+        "focusRevealBottom": [
+          {
+            "path": [
+              ":where-ancestor(:focus-within, overlayScope)"
+            ],
+            "suffix": ":where-ancestor(:focus-within, overlayScope)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          }
+        ],
+        "focusRevealTop": [
+          {
+            "path": [
+              ":where-ancestor(:focus-within, overlayScope)"
+            ],
+            "suffix": ":where-ancestor(:focus-within, overlayScope)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateY(0)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "base": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "visible": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "visibleFromBottom": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translateY(100%)"
+              }
+            ]
+          }
+        ],
+        "visibleFromTop": [
+          {
+            "path": [
+              "@starting-style"
+            ],
+            "decls": [
+              {
+                "prop": "opacity",
+                "value": "0"
+              },
+              {
+                "prop": "transform",
+                "value": "translateY(-100%)"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "base": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 51
+        },
+        "fill": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 67
+        },
+        "bottom": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 68
+        },
+        "top": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 69
+        },
+        "alignStart": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 72
+        },
+        "alignCenter": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 73
+        },
+        "alignEnd": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 74
+        },
+        "scrimDark": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 77
+        },
+        "scrimLight": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 79
+        },
+        "hidden": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 82
+        },
+        "hiddenBottom": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 83
+        },
+        "hiddenTop": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 84
+        },
+        "visible": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 87
+        },
+        "visibleFromBottom": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 98
+        },
+        "visibleFromTop": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 104
+        },
+        "hoverReveal": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 112
+        },
+        "hoverRevealBottom": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 137
+        },
+        "hoverRevealTop": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 146
+        },
+        "focusReveal": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 157
+        },
+        "focusRevealBottom": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 172
+        },
+        "focusRevealTop": {
+          "file": "src/Overlay/OverlayScrim.tsx",
+          "line": 178
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "overlayScope": {
+          "name": "overlayScope",
+          "module": "src/Overlay/overlay.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "base": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-2)",
+        "padding": "var(--spacing-3)",
+        "pointer-events": "none",
+        "transition-property": "opacity, visibility, transform",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "fill": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset": "0"
+      }
+    },
+    "bottom": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline": "0",
+        "bottom": "0"
+      }
+    },
+    "top": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline": "0",
+        "top": "0"
+      }
+    },
+    "alignStart": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "flex-start",
+        "justify-content": "flex-start"
+      }
+    },
+    "alignCenter": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "center",
+        "justify-content": "center"
+      }
+    },
+    "alignEnd": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "align-items": "flex-end",
+        "justify-content": "flex-start"
+      }
+    },
+    "scrimDark": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-overlay)"
+      }
+    },
+    "scrimLight": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "color-mix(in srgb, white 60%, transparent)"
+      }
+    },
+    "hidden": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "visibility": "hidden"
+      }
+    },
+    "hiddenBottom": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(100%)"
+      }
+    },
+    "hiddenTop": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(-100%)"
+      }
+    },
+    "visible": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "1",
+          "0"
+        ],
+        "visibility": "visible",
+        "pointer-events": "auto",
+        "transform": "translateY(0)"
+      }
+    },
+    "visibleFromBottom": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "transform": "translateY(100%)"
+      }
+    },
+    "visibleFromTop": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "transform": "translateY(-100%)"
+      }
+    },
+    "hoverReveal": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "0",
+          "1"
+        ],
+        "visibility": [
+          "hidden",
+          "visible"
+        ],
+        "pointer-events": [
+          "none",
+          "auto"
+        ]
+      }
+    },
+    "hoverRevealBottom": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateY(100%)",
+          "translateY(0)"
+        ]
+      }
+    },
+    "hoverRevealTop": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateY(-100%)",
+          "translateY(0)"
+        ]
+      }
+    },
+    "focusReveal": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": [
+          "0",
+          "1"
+        ],
+        "visibility": [
+          "hidden",
+          "visible"
+        ],
+        "pointer-events": [
+          "none",
+          "auto"
+        ]
+      }
+    },
+    "focusRevealBottom": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateY(100%)",
+          "translateY(0)"
+        ]
+      }
+    },
+    "focusRevealTop": {
+      "file": "src/Overlay/OverlayScrim.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateY(-100%)",
+          "translateY(0)"
+        ]
+      }
+    },
+    "root": {
+      "file": "src/Overlay/overlay.markers.stylex.ts",
+      "group": "overlayContainerStyles",
+      "declarations": {
+        "position": "relative",
+        "overflow": "clip"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 22,
+    "expectedStyleKeys": 22,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 63,
+    "staticDeclarations": 63,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 5,
+    "coveragePercent": 100
+  }
+}

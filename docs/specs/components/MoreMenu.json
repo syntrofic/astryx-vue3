@@ -1,0 +1,193 @@
+{
+  "name": "MoreMenu",
+  "displayName": "More Menu",
+  "group": "MoreMenu",
+  "category": "Action",
+  "tier": 4,
+  "keywords": [
+    "moremenu",
+    "overflow",
+    "kebab",
+    "dotmenu",
+    "threedot",
+    "ellipsis",
+    "dropdown",
+    "contextmenu",
+    "actionmenu"
+  ],
+  "description": "MoreMenu is a three-dot button that opens a list of actions. Use it for secondary actions that don't need to be always visible, like in table rows, card headers, or toolbars. Host `data-*` attributes reach the trigger button; its accessible name, `id`, and menu disclosure attributes stay component-owned.",
+  "usage": {
+    "description": "MoreMenu is a three-dot button that opens a list of actions. Use it for secondary actions that don't need to be always visible, like in table rows, card headers, or toolbars. Host `data-*` attributes reach the trigger button; its accessible name, `id`, and menu disclosure attributes stay component-owned.",
+    "bestPractices": [
+      {
+        "guidance": true,
+        "description": "Use for overflow or secondary actions; keep primary actions visible outside the menu."
+      },
+      {
+        "guidance": true,
+        "description": "Use dividers or sections to group related actions when the menu has many items."
+      },
+      {
+        "guidance": true,
+        "description": "Use `presentation=\"adaptive\"` when the visible overflow trigger should open a thumb-reachable BottomSheet on compact touch devices."
+      },
+      {
+        "guidance": false,
+        "description": "Hide primary actions inside a MoreMenu; they should be directly visible."
+      }
+    ],
+    "anatomy": [
+      {
+        "name": "Trigger button",
+        "required": true,
+        "description": "Icon-only Button that provides the visible overflow-menu entry point."
+      },
+      {
+        "name": "Icon-resolved trigger icon",
+        "required": false,
+        "description": "Default semantic three-dot artwork resolved from the active Icon registry."
+      },
+      {
+        "name": "Caller-rendered trigger content",
+        "required": false,
+        "description": "Arbitrary React content supplied directly as the trigger icon override."
+      },
+      {
+        "name": "Menu surface",
+        "required": true,
+        "description": "DropdownMenu panel that also carries MoreMenu’s current public target."
+      },
+      {
+        "name": "Pointer action row",
+        "required": false,
+        "description": "Action or nested-action trigger row rendered by DropdownMenu in the anchored presentation."
+      },
+      {
+        "name": "Touch action row",
+        "required": false,
+        "description": "ListItem button rendered by DropdownMenu in the BottomSheet presentation."
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "DropdownMenuOption[]",
+      "required": true,
+      "default": null,
+      "description": "Menu items: data array of actions, dividers, and sections. Same type as DropdownMenu items prop."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "'More options'",
+      "description": "Accessible label for the trigger button (aria-label) and tooltip text."
+    },
+    {
+      "name": "variant",
+      "type": "ButtonVariant",
+      "required": false,
+      "default": "'ghost'",
+      "description": "Visual style variant of the trigger button."
+    },
+    {
+      "name": "size",
+      "type": "ButtonSize",
+      "required": false,
+      "default": "'md'",
+      "description": "Size of the trigger button. Without it, the trigger takes the surrounding size (from a SizeProvider, ButtonGroup, or Toolbar), else md."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Override the default three-dot icon. Accepts any ReactNode.",
+      "slotElements": [
+        {
+          "__element": "Icon",
+          "props": {
+            "icon": "check",
+            "size": "sm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the menu trigger is disabled."
+    },
+    {
+      "name": "placement",
+      "type": "'above' | 'below' | 'start' | 'end'",
+      "required": false,
+      "default": "'below'",
+      "description": "Position of the menu relative to the trigger. Logical: start/end resolve against the menu's own inherited direction (RTL mirrors)."
+    },
+    {
+      "name": "alignment",
+      "type": "'start' | 'center' | 'end'",
+      "required": false,
+      "default": "'start'",
+      "description": "Alignment along the placement axis. Use 'end' to align the menu with the trigger's trailing edge, which is usually what an overflow menu wants."
+    },
+    {
+      "name": "presentation",
+      "type": "'popover' | 'bottom-sheet' | 'adaptive'",
+      "required": false,
+      "default": null,
+      "description": "Presentation policy forwarded to DropdownMenu. `adaptive` keeps the anchored popover on pointer-based layouts and uses a BottomSheet on a compact touch screen: a coarse primary pointer, and a viewport narrower than the theme `md` breakpoint (768px by default) or shorter than 500px. Omitted, the menu is the anchored popover, and under a finger or a pen, on every device, its trigger opens as it is pressed (inside a scroll view, after the 150 ms content-touch delay), and the opening finger picks after moving 10 px. Pass 'popover' to keep the pointer behavior on every device, a 500 ms hold included."
+    },
+    {
+      "name": "isMenuOpen",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Controlled open state of the menu. Pair it with onOpenChange; without it, the menu manages its own open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(isOpen: boolean) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback fired when the menu opens or closes."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for layout customization (margins, positioning, sizing). Must be a stylex.create() value, not an inline style object like style={{}}."
+    }
+  ],
+  "examples": [],
+  "theming": {
+    "targets": [
+      {
+        "className": "astryx-more-menu"
+      }
+    ]
+  },
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "MoreMenu",
+    "docDir": "MoreMenu",
+    "files": [
+      "MoreMenu.doc.mjs",
+      "MoreMenu.tsx",
+      "index.ts"
+    ],
+    "loc": 204,
+    "exports": [
+      "MoreMenu",
+      "MoreMenuProps"
+    ]
+  },
+  "publicNames": [
+    "MoreMenu"
+  ]
+}

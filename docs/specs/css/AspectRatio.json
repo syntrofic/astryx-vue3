@@ -1,0 +1,296 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "AspectRatio",
+  "sources": [
+    "src/AspectRatio/AspectRatio.tsx",
+    "src/AspectRatio/index.ts"
+  ],
+  "source": "src/AspectRatio/AspectRatio.tsx",
+  "importedStyleModules": [],
+  "componentDependencies": [],
+  "tokens": [],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "AspectRatio#styles",
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "variable": "styles",
+      "styles": {
+        "container": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "overflow",
+            "value": "clip"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "ellipse": [
+          {
+            "prop": "border-radius",
+            "value": "50%"
+          }
+        ],
+        "child": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          }
+        ],
+        "childCenter": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          }
+        ]
+      },
+      "selectors": {
+        "childFill": [
+          {
+            "path": [
+              ":not([stylex-hack]) > *"
+            ],
+            "suffix": ":not([stylex-hack]) > *",
+            "decls": [
+              {
+                "prop": "width",
+                "value": "100%"
+              },
+              {
+                "prop": "height",
+                "value": "100%"
+              }
+            ]
+          }
+        ],
+        "childCover": [
+          {
+            "path": [
+              ":not([stylex-hack]) > :is(img, video)"
+            ],
+            "suffix": ":not([stylex-hack]) > :is(img, video)",
+            "decls": [
+              {
+                "prop": "object-fit",
+                "value": "cover"
+              }
+            ]
+          }
+        ],
+        "childContain": [
+          {
+            "path": [
+              ":not([stylex-hack]) > :is(img, video)"
+            ],
+            "suffix": ":not([stylex-hack]) > :is(img, video)",
+            "decls": [
+              {
+                "prop": "object-fit",
+                "value": "contain"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "container": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 121
+        },
+        "ellipse": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 128
+        },
+        "child": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 133
+        },
+        "childCenter": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 142
+        },
+        "childFill": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 152
+        },
+        "childCover": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 158
+        },
+        "childContain": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 163
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "AspectRatio#dynamicStyles",
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "ratio": {
+          "params": [
+            "ratio"
+          ],
+          "decls": [
+            {
+              "prop": "aspect-ratio",
+              "value": "ratio",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "ratio": {
+          "file": "src/AspectRatio/AspectRatio.tsx",
+          "line": 179
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "container": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "width": "100%",
+        "overflow": "clip",
+        "min-height": "0",
+        "flex-shrink": "0"
+      }
+    },
+    "ellipse": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-radius": "50%"
+      }
+    },
+    "child": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "top": "0",
+        "inset-inline-start": "0",
+        "width": "100%",
+        "height": "100%"
+      }
+    },
+    "childCenter": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center"
+      }
+    },
+    "childFill": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "100%",
+        "height": "100%"
+      }
+    },
+    "childCover": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "object-fit": "cover"
+      }
+    },
+    "childContain": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "styles",
+      "declarations": {
+        "object-fit": "contain"
+      }
+    },
+    "ratio": {
+      "file": "src/AspectRatio/AspectRatio.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "ratio"
+      ],
+      "declarations": {
+        "aspect-ratio": {
+          "unresolved": true,
+          "expression": "ratio"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 8,
+    "expectedStyleKeys": 8,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 19,
+    "staticDeclarations": 18,
+    "dynamicDeclarations": 1,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 0,
+    "coveragePercent": 100
+  }
+}

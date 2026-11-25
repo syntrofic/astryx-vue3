@@ -1,0 +1,64 @@
+{
+  "name": "TabMenu",
+  "displayName": "Tab Menu",
+  "group": "Tabs",
+  "category": "Navigation",
+  "tier": 4,
+  "keywords": [],
+  "description": "Overflow menu trigger that opens a dropdown of additional tab options, showing the selected option's label as the trigger text. Host attributes and DOM event handlers (id, aria-*, data-*, drag and drop) reach the trigger button, not the popup or its options. The button keeps its role, tab stop, and menu disclosure attributes.",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Label for the trigger button (shown when no option is selected) and the dropdown heading divider."
+    },
+    {
+      "name": "options",
+      "type": "TabMenuOption[]",
+      "required": true,
+      "default": null,
+      "description": "Array of menu options rendered in the dropdown."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "TabList",
+    "docDir": "TabList",
+    "files": [
+      "Tab.doc.mjs",
+      "Tab.tsx",
+      "TabList.doc.mjs",
+      "TabList.tsx",
+      "TabListContext.ts",
+      "TabMenu.doc.mjs",
+      "TabMenu.tsx",
+      "index.ts",
+      "tab.markers.stylex.ts"
+    ],
+    "loc": 1861,
+    "exports": [
+      "TabList",
+      "TabListProps",
+      "TabListOverflow",
+      "Tab",
+      "TabProps",
+      "TabMenu",
+      "TabMenuProps",
+      "TabMenuOption",
+      "useTabListContext",
+      "TabListSize",
+      "TabListLayout",
+      "TabListPattern"
+    ]
+  },
+  "publicNames": [
+    "Tab",
+    "TabList",
+    "TabMenu"
+  ],
+  "categoryInherited": true
+}

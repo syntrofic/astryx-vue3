@@ -1,0 +1,7 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+
+@layer astryx-theme {
+  :where([data-family-order='after']) .astryx-button[data-variant='primary'] {
+    background-color: var(--color-error);
+  }
+}

@@ -1,0 +1,243 @@
+<!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
+<script setup lang="ts" generic="T">
+import {computed, defineComponent, h, nextTick, ref, useId, type PropType, type VNodeChild} from 'vue';
+import {provideSize} from '@syntrofic/core';
+import {Button} from '@syntrofic/core/Button';
+import {EmptyState} from '@syntrofic/core/EmptyState';
+import {FieldLabel} from '@syntrofic/core/Field';
+import {FieldStatus} from '@syntrofic/core/FieldStatus';
+import {useAnimatedLayout, useAnnounce, useContainerReveal} from '@syntrofic/core/hooks';
+import {IconButton} from '@syntrofic/core/IconButton';
+import {Icon} from '@syntrofic/core/Icon';
+import {useTranslator} from '@syntrofic/core/i18n';
+import {List, ListItem} from '@syntrofic/core/List';
+import {themeProps, toStyle} from '@syntrofic/core/utils';
+import type {ListInputColumn, ListInputProps} from './types';
+
+const props = withDefaults(defineProps<ListInputProps<T>>(), {itemName: 'item'});
+const root = ref<HTMLDivElement | null>(null);
+defineExpose({el: root});
+const animatedLayout = useAnimatedLayout({containerRef: root});
+provideSize('md');
+const announce = useAnnounce();
+const t = useTranslator();
+const reveal = useContainerReveal();
+const revealControls = reveal.getContentRevealProps({isLayoutPreserved: true});
+const records = computed(() => props.value.map((item, index) => ({
+  item, index, key: props.getItemKey(item), status: props.getItemStatus?.(item, index),
+})));
+const id = useId();
+const groupId = id + '-group';
+const labelId = id + '-label';
+const descriptionId = id + '-description';
+const statusId = id + '-status';
+const describedBy = computed(() => [props.description ? descriptionId : '', props.status?.message ? statusId : ''].filter(Boolean).join(' ') || undefined);
+const locked = computed(() => props.isDisabled || props.isLoading);
+const groupTheme = computed(() => themeProps('list-input', {
+  state: props.isLoading ? 'loading' : props.isDisabled ? 'disabled' : undefined,
+  reorderable: props.reorderable ? 'true' : undefined,
+}));
+const maxReached = computed(() => props.maxItems !== undefined && props.value.length >= props.maxItems);
+const tracks = computed(() => props.columns.map(({width}) => width?.type === 'pixel'
+  ? width.value + 'px' : `minmax(${width?.minWidth ?? 140}px, ${width?.value ?? 1}fr)`).join(' '));
+const removeIcon = () => h(Icon, {icon: 'close', size: 'sm'});
+
+const RenderCell = defineComponent({
+  props: {render: {type: Function as PropType<() => VNodeChild>, required: true}},
+  setup(props) { return () => props.render(); },
+});
+function renderCell(item: T, index: number, column: ListInputColumn<T>) {
+  return column.renderInput({
+    item, index, label: index === 0 ? column.header : t('@astryx.listInput.fieldLabelWithPosition', {
+      header: column.header, itemName: props.itemName, position: index + 1, total: props.value.length,
+    }),
+    isLabelHidden: true, isDisabled: Boolean(locked.value), isLoading: props.isLoading ?? false,
+    status: props.getFieldStatus?.(item, column.key, index), statusVariant: 'tooltip',
+    updateItem(nextItem, columnKey = column.key) {
+      if (locked.value) return;
+      const currentIndex = props.value.findIndex(record => props.getItemKey(record) === props.getItemKey(item));
+      if (currentIndex < 0) return;
+      const next = [...props.value];
+      const previousItem = next[currentIndex]!;
+      next[currentIndex] = nextItem;
+      props.onChange(next, {type: 'update', item: nextItem, previousItem, index: currentIndex, columnKey});
+    },
+  });
+}
+function record(key: string | number) {
+  return Array.from(root.value?.querySelectorAll<HTMLElement>('[data-list-input-row]') ?? [])
+    .find(element => element.dataset.listInputRow === String(key));
+}
+function addElement() { return root.value?.querySelector<HTMLElement>('button[data-list-input-add]'); }
+function focusAdd() { addElement()?.focus(); }
+
+/** Keep the Add control near its pointer location while outer scrollports have room. */
+function preserveAddPosition(button: HTMLElement, previousTop: number) {
+  const doc = button.ownerDocument;
+  const view = doc.defaultView;
+  if (!view) return;
+  for (let parent = button.parentElement; parent; parent = parent.parentElement) {
+    const remaining = button.getBoundingClientRect().top - previousTop;
+    if (Math.abs(remaining) < 1) return;
+    if (parent !== doc.scrollingElement && /^(auto|scroll|overlay)$/.test(view.getComputedStyle(parent).overflowY)) {
+      parent.scrollBy({top: remaining, behavior: 'instant'});
+    }
+  }
+  view.scrollBy({top: button.getBoundingClientRect().top - previousTop, behavior: 'instant'});
+}
+
+async function add(event: MouseEvent) {
+  if (locked.value || maxReached.value) return;
+  const previousTop = event.detail > 0 ? addElement()?.getBoundingClientRect().top : undefined;
+  const item = props.createItem();
+  const index = props.value.length;
+  props.onChange([...props.value, item], {type: 'add', item, index});
+  await nextTick();
+  const row = record(props.getItemKey(item));
+  if (!row) return;
+  const button = addElement();
+  if (button && previousTop != null) preserveAddPosition(button, previousTop);
+  row.querySelector<HTMLElement>('[data-list-input-cell] input:not([disabled]), [data-list-input-cell] button:not([disabled]), [data-list-input-cell] select:not([disabled]), [data-list-input-cell] textarea:not([disabled]), [data-list-input-cell] [tabindex="0"]')?.focus({preventScroll: previousTop != null});
+  announce(t('@astryx.listInput.announceAdded', {itemName: props.itemName, position: index + 1}));
+}
+async function remove(key: string | number) {
+  if (locked.value) return;
+  const index = props.value.findIndex(item => props.getItemKey(item) === key);
+  if (index < 0) return;
+  const item = props.value[index]!;
+  const next = props.value.filter((_, i) => index !== i);
+  const neighbor = next[Math.min(index, next.length - 1)];
+  props.onChange(next, {type: 'remove', item, index});
+  await nextTick();
+  if (record(key)) return;
+  const target = neighbor === undefined ? undefined : record(props.getItemKey(neighbor))?.querySelector<HTMLElement>('[data-list-input-remove]');
+  if (target) target.focus();
+  else focusAdd();
+  announce(t('@astryx.listInput.announceRemoved', {itemName: props.itemName, position: index + 1}));
+}
+</script>
+
+<template>
+  <div :id="groupId" ref="root" v-bind="groupTheme" :class="['lab-list-input', className]"
+    :style="[{'--lab-list-input-fields': tracks, '--_item-inset-inline': '0px'}, toStyle(xstyle), props.style]"
+    role="group" :aria-labelledby="labelId" :aria-describedby="describedBy" :aria-invalid="status?.type === 'error' || undefined"
+    :aria-disabled="isDisabled || undefined" :aria-busy="isLoading || undefined">
+    <FieldLabel :input-i-d="groupId" :label-i-d="labelId" :label="label" is-group-label :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired" />
+    <p v-if="description" :id="descriptionId" class="lab-list-input__description">{{ description }}</p>
+    <List edge="flush" :animated-layout="animatedLayout" :reorderable="reorderable" :aria-labelledby="labelId" :aria-describedby="describedBy">
+      <li v-if="!value.length">
+        <EmptyState :title="t('@astryx.listInput.emptyTitle', {itemName})" :description="t('@astryx.listInput.emptyDescription', {itemName})" is-compact />
+      </li>
+      <ListItem v-for="{item, index, key, status: itemStatus} in records" :key="key" :item-key="key"
+        v-bind="reveal.getContainerProps()" :data-list-input-row="String(key)" :aria-label="t('@astryx.listInput.itemName', {itemName, position: index + 1})"
+        :aria-posinset="index + 1" :aria-setsize="value.length" :is-disabled="locked"
+        :aria-describedby="itemStatus?.message ? id + '-record-' + index : undefined"
+        :aria-invalid="itemStatus?.type === 'error' || undefined">
+        <template #label>
+          <span class="lab-list-input__fields">
+            <span v-for="(column, columnIndex) in columns" :key="column.key" :data-list-input-cell="columnIndex">
+              <span class="lab-list-input__column-label" aria-hidden="true" :data-list-input-column-label="index ? 'responsive' : 'primary'">{{ column.header }}</span>
+              <RenderCell :render="() => renderCell(item, index, column)" />
+            </span>
+          </span>
+        </template>
+        <template v-if="itemStatus?.message" #description>
+          <FieldStatus :id="id + '-record-' + index"
+            :type="itemStatus.type" :message="itemStatus.message"
+            variant="detached" data-list-input-item-status="" />
+        </template>
+        <template #end>
+          <span class="lab-list-input__remove">
+            <IconButton :label="t('@astryx.listInput.removeItem', {itemName, position: index + 1})"
+              :tooltip="locked ? t('@astryx.listInput.removeUnavailable', {itemName}) : t('@astryx.listInput.removeItem', {itemName, position: index + 1})" :icon="removeIcon()" variant="ghost" size="md"
+              :is-disabled="locked" data-list-input-remove="" v-bind="revealControls" @click="remove(key)" />
+          </span>
+        </template>
+      </ListItem>
+    </List>
+    <div class="lab-list-input__add">
+      <Button :label="t('@astryx.listInput.addItem', {itemName})" variant="secondary" width="100%" :is-disabled="isDisabled || maxReached" :is-loading="isLoading" data-list-input-add="" @click="add" />
+    </div>
+    <FieldStatus v-if="status?.message" :id="statusId" :type="status.type" :message="status.message" variant="detached" />
+  </div>
+</template>
+
+<style>
+.lab-list-input {
+  min-width: 0;
+  width: 100%;
+  container: lab-list-input / inline-size;
+  overflow-anchor: none;
+}
+.lab-list-input__description {
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-2);
+}
+.lab-list-input .astryx-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+.lab-list-input [data-list-input-row] {
+  --_item-inset-inline: 0px;
+  padding: 0;
+  align-items: flex-end;
+  gap: var(--spacing-1);
+}
+.lab-list-input__fields {
+  display: grid;
+  align-items: end;
+  gap: var(--spacing-1);
+  grid-template-columns: var(--lab-list-input-fields);
+}
+.lab-list-input [data-list-input-row] .astryx-item__end {
+  align-items: center;
+  gap: var(--spacing-1);
+}
+.lab-list-input__fields > span {
+  min-width: 0;
+}
+.lab-list-input__column-label {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-leading);
+  font-weight: var(--font-weight-medium);
+  margin-block-end: var(--spacing-0-5);
+}
+.lab-list-input__column-label[data-list-input-column-label='responsive'] {
+  display: none;
+}
+.lab-list-input [data-list-input-row] .astryx-list-item__reorder-handle {
+  opacity: var(--_reveal-opacity, 1);
+}
+.lab-list-input[data-reorderable] [data-list-input-row]:not(:has([data-astryx-list-reorder])) .lab-list-input__remove {
+  margin-inline-end: calc(28px + var(--spacing-1));
+}
+.lab-list-input__add {
+  margin-block-start: var(--spacing-2);
+  padding-inline-end: calc(var(--size-element-md) + var(--spacing-1));
+}
+.lab-list-input[data-reorderable] .lab-list-input__add {
+  padding-inline-end: calc(var(--size-element-md) + 28px + 2 * var(--spacing-1));
+}
+@container lab-list-input (max-width: 640px) {
+  .lab-list-input .astryx-list {
+    gap: var(--spacing-8);
+  }
+  .lab-list-input [data-list-input-row] .astryx-item__end {
+    align-self: start;
+    margin-block-start: calc(var(--text-label-leading) * var(--text-label-size) + var(--spacing-1));
+  }
+  .lab-list-input__fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-2);
+  }
+  .lab-list-input__column-label {
+    margin-block-end: var(--spacing-1);
+  }
+  .lab-list-input__column-label[data-list-input-column-label='responsive'] {
+    display: block;
+  }
+}
+</style>

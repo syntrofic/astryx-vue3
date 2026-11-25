@@ -1,0 +1,1619 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Slider",
+  "sources": [
+    "src/Slider/Slider.tsx",
+    "src/Slider/index.ts",
+    "src/Slider/sliderTouchController.ts",
+    "src/Slider/useSliderTouch.ts"
+  ],
+  "source": "src/Slider/Slider.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars",
+        "typographyVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/Field.tsx",
+      "names": [
+        "Field",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/index.ts",
+      "names": [
+        "useTooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/index.ts",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_slider-fill-end",
+    "--_slider-fill-start",
+    "--_slider-hit-bottom",
+    "--_slider-hit-end",
+    "--_slider-hit-start",
+    "--_slider-hit-top",
+    "--_slider-progress",
+    "--color-accent",
+    "--color-background-muted",
+    "--color-overlay-pressed",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--color-tint-hover",
+    "--color-track",
+    "--duration-fast",
+    "--ease-standard",
+    "--font-family-body",
+    "--radius-full",
+    "--spacing-2",
+    "--text-label-leading",
+    "--text-label-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "Slider#styles",
+      "file": "src/Slider/Slider.tsx",
+      "variable": "styles",
+      "styles": {
+        "sliderRow": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          }
+        ],
+        "trackContainer": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "touch-action",
+            "value": "none"
+          },
+          {
+            "prop": "-webkit-user-select",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "isolation",
+            "value": "isolate"
+          }
+        ],
+        "travelBox": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "container-type",
+            "value": "size"
+          }
+        ],
+        "valueAnchor": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "valueAnchorHorizontal": [
+          {
+            "prop": "top",
+            "value": "calc(50% - 10px)"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "calc(var(--_slider-progress) * (100cqi - 20px))"
+          }
+        ],
+        "valueAnchorVertical": [
+          {
+            "prop": "inset-inline-start",
+            "value": "calc(50% - 10px)"
+          },
+          {
+            "prop": "bottom",
+            "value": "calc(var(--_slider-progress) * (100cqb - 20px))"
+          }
+        ],
+        "trackContainerHorizontal": [
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "trackContainerVertical": [
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "160px"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "trackContainerDisabled": [
+          {
+            "prop": "opacity",
+            "value": "0.5"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "track": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-track)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "trackHorizontal": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "4px"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(-50%)"
+          }
+        ],
+        "trackVertical": [
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "4px"
+          }
+        ],
+        "fillClip": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "fillClipHorizontal": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "4px"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(-50%)"
+          }
+        ],
+        "fillClipVertical": [
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "4px"
+          }
+        ],
+        "fillMover": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "fillMoverRangeStartHorizontal": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "fillMoverRangeStartVertical": [
+          {
+            "prop": "border-end-start-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "fillMoverRangeHorizontal": [
+          {
+            "prop": "translate",
+            "value": "calc(10px + var(--_slider-fill-start) * (100cqi - 20px)) 0"
+          }
+        ],
+        "fillMoverRangeVertical": [
+          {
+            "prop": "translate",
+            "value": "0 calc(-10px - var(--_slider-fill-start) * (100cqb - 20px))"
+          }
+        ],
+        "filledTrack": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset",
+            "value": "0"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "filledTrackHorizontal": [
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "border-end-end-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "filledTrackVertical": [
+          {
+            "prop": "border-start-start-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "border-start-end-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "filledTrackSingleHorizontal": [
+          {
+            "prop": "translate",
+            "value": "calc(10px + var(--_slider-fill-end) * (100cqi - 20px) - 100cqi) 0"
+          }
+        ],
+        "filledTrackSingleVertical": [
+          {
+            "prop": "translate",
+            "value": "0 calc(100cqb - 10px - var(--_slider-fill-end) * (100cqb - 20px))"
+          }
+        ],
+        "filledTrackRangeHorizontal": [
+          {
+            "prop": "translate",
+            "value": "calc((var(--_slider-fill-end) - var(--_slider-fill-start)) * (100cqi - 20px) - 100cqi) 0"
+          }
+        ],
+        "filledTrackRangeVertical": [
+          {
+            "prop": "translate",
+            "value": "0 calc(100cqb - (var(--_slider-fill-end) - var(--_slider-fill-start)) * (100cqb - 20px))"
+          }
+        ],
+        "thumb": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "20px"
+          },
+          {
+            "prop": "height",
+            "value": "20px"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color, box-shadow"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "outline",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "grab"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "thumbHorizontal": [
+          {
+            "prop": "top",
+            "value": "calc(50% - 10px)"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "translate",
+            "value": "calc(var(--_slider-progress) * (100cqi - 20px)) 0"
+          }
+        ],
+        "thumbVertical": [
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "calc(50% - 10px)"
+          },
+          {
+            "prop": "translate",
+            "value": "0 calc(var(--_slider-progress) * (20px - 100cqb))"
+          }
+        ],
+        "thumbHover": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "thumbPressed": [
+          {
+            "prop": "background-image",
+            "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+          }
+        ],
+        "thumbDisabled": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-muted)"
+          },
+          {
+            "prop": "cursor",
+            "value": "default"
+          }
+        ],
+        "textValue": [
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-label-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-label-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "marksContainer": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          }
+        ],
+        "marksContainerHorizontal": [
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          }
+        ],
+        "marksContainerVertical": [
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "50%"
+          }
+        ],
+        "mark": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-track)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          }
+        ],
+        "markFilled": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-accent)"
+          }
+        ],
+        "markHorizontal": [
+          {
+            "prop": "width",
+            "value": "2px"
+          },
+          {
+            "prop": "height",
+            "value": "8px"
+          },
+          {
+            "prop": "transform",
+            "value": "translate(-50%, -50%)"
+          }
+        ],
+        "markVertical": [
+          {
+            "prop": "height",
+            "value": "2px"
+          },
+          {
+            "prop": "width",
+            "value": "8px"
+          },
+          {
+            "prop": "transform",
+            "value": "translate(-50%, 50%)"
+          }
+        ],
+        "markLabel": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "font-family",
+            "value": "var(--font-family-body)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ],
+        "markLabelHorizontal": [
+          {
+            "prop": "transform",
+            "value": "translateX(-50%)"
+          },
+          {
+            "prop": "top",
+            "value": "14px"
+          }
+        ],
+        "markLabelVertical": [
+          {
+            "prop": "transform",
+            "value": "translateY(50%)"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "14px"
+          }
+        ],
+        "sliderRowMarkLabels": [
+          {
+            "prop": "padding-block-end",
+            "value": "calc(4px + var(--text-supporting-size) * var(--text-supporting-leading))"
+          }
+        ]
+      },
+      "selectors": {
+        "trackContainerHorizontal": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "trackContainerVertical": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "fillMoverRangeHorizontal": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "translate",
+                "value": "calc(-10px - var(--_slider-fill-start) * (100cqi - 20px)) 0"
+              }
+            ]
+          }
+        ],
+        "filledTrackSingleHorizontal": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "translate",
+                "value": "calc(100cqi - 10px - var(--_slider-fill-end) * (100cqi - 20px)) 0"
+              }
+            ]
+          }
+        ],
+        "filledTrackRangeHorizontal": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "translate",
+                "value": "calc(100cqi - (var(--_slider-fill-end) - var(--_slider-fill-start)) * (100cqi - 20px)) 0"
+              }
+            ]
+          }
+        ],
+        "thumb": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "thumbHorizontal": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "translate",
+                "value": "calc(var(--_slider-progress) * (20px - 100cqi)) 0"
+              }
+            ]
+          }
+        ],
+        "thumbHit": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "top",
+                "value": "var(--_slider-hit-top)"
+              },
+              {
+                "prop": "bottom",
+                "value": "var(--_slider-hit-bottom)"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "var(--_slider-hit-start)"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "var(--_slider-hit-end)"
+              }
+            ]
+          }
+        ],
+        "thumbHover": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+              }
+            ]
+          }
+        ],
+        "markHorizontal": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translate(50%, -50%)"
+              }
+            ]
+          }
+        ],
+        "markLabelHorizontal": [
+          {
+            "path": [
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "transform",
+                "value": "translateX(50%)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "trackContainer": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "touch-action",
+                "value": "manipulation"
+              }
+            ]
+          }
+        ],
+        "trackContainerHorizontal": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "min-block-size",
+                "value": "24px"
+              }
+            ]
+          }
+        ],
+        "trackContainerVertical": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "min-inline-size",
+                "value": "24px"
+              }
+            ]
+          }
+        ],
+        "thumb": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "sliderRowMarkLabels": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-block-end",
+                "value": "calc(2px + var(--text-supporting-size) * var(--text-supporting-leading))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "sliderRow": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 233
+        },
+        "trackContainer": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 238
+        },
+        "travelBox": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 265
+        },
+        "valueAnchor": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 276
+        },
+        "valueAnchorHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 282
+        },
+        "valueAnchorVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 286
+        },
+        "trackContainerHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 290
+        },
+        "trackContainerVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 307
+        },
+        "trackContainerDisabled": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 327
+        },
+        "track": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 331
+        },
+        "trackHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 336
+        },
+        "trackVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 343
+        },
+        "fillClip": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 353
+        },
+        "fillClipHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 359
+        },
+        "fillClipVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 366
+        },
+        "fillMover": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 371
+        },
+        "fillMoverRangeStartHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 379
+        },
+        "fillMoverRangeStartVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 383
+        },
+        "fillMoverRangeHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 387
+        },
+        "fillMoverRangeVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 393
+        },
+        "filledTrack": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 396
+        },
+        "filledTrackHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 402
+        },
+        "filledTrackVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 406
+        },
+        "filledTrackSingleHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 411
+        },
+        "filledTrackSingleVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 417
+        },
+        "filledTrackRangeHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 422
+        },
+        "filledTrackRangeVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 428
+        },
+        "thumb": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 431
+        },
+        "thumbHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 450
+        },
+        "thumbHit": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 470
+        },
+        "thumbVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 480
+        },
+        "thumbHover": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 487
+        },
+        "thumbPressed": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 501
+        },
+        "thumbDisabled": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 504
+        },
+        "textValue": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 508
+        },
+        "marksContainer": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 516
+        },
+        "marksContainerHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 519
+        },
+        "marksContainerVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 524
+        },
+        "mark": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 529
+        },
+        "markFilled": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 537
+        },
+        "markHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 540
+        },
+        "markVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 548
+        },
+        "markLabel": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 553
+        },
+        "markLabelHorizontal": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 561
+        },
+        "markLabelVertical": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 568
+        },
+        "sliderRowMarkLabels": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 576
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "sliderRow": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-2)"
+      }
+    },
+    "trackContainer": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "display": "flex",
+        "align-items": "center",
+        "flex-grow": "1",
+        "touch-action": [
+          "none",
+          "manipulation"
+        ],
+        "-webkit-user-select": "none",
+        "user-select": "none",
+        "isolation": "isolate"
+      }
+    },
+    "travelBox": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "container-type": "size"
+      }
+    },
+    "valueAnchor": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "20px",
+        "height": "20px",
+        "pointer-events": "none"
+      }
+    },
+    "valueAnchorHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "top": "calc(50% - 10px)",
+        "inset-inline-start": "calc(var(--_slider-progress) * (100cqi - 20px))"
+      }
+    },
+    "valueAnchorVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "calc(50% - 10px)",
+        "bottom": "calc(var(--_slider-progress) * (100cqb - 20px))"
+      }
+    },
+    "trackContainerHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "20px",
+        "width": "100%",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "min-block-size": "24px"
+      }
+    },
+    "trackContainerVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "20px",
+        "height": "160px",
+        "flex-direction": "column",
+        "justify-content": "center",
+        "cursor": [
+          "pointer",
+          "default"
+        ],
+        "min-inline-size": "24px"
+      }
+    },
+    "trackContainerDisabled": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0.5",
+        "cursor": "default"
+      }
+    },
+    "track": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "background-color": "var(--color-track)",
+        "border-radius": "var(--radius-full)"
+      }
+    },
+    "trackHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "height": "4px",
+        "top": "50%",
+        "transform": "translateY(-50%)"
+      }
+    },
+    "trackVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "top": "0",
+        "bottom": "0",
+        "width": "4px"
+      }
+    },
+    "fillClip": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "overflow": "hidden",
+        "border-radius": "var(--radius-full)",
+        "pointer-events": "none"
+      }
+    },
+    "fillClipHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "height": "4px",
+        "top": "50%",
+        "transform": "translateY(-50%)"
+      }
+    },
+    "fillClipVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "top": "0",
+        "bottom": "0",
+        "width": "4px"
+      }
+    },
+    "fillMover": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "overflow": "hidden"
+      }
+    },
+    "fillMoverRangeStartHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-start-radius": "var(--radius-full)",
+        "border-end-start-radius": "var(--radius-full)"
+      }
+    },
+    "fillMoverRangeStartVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-end-start-radius": "var(--radius-full)",
+        "border-end-end-radius": "var(--radius-full)"
+      }
+    },
+    "fillMoverRangeHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "translate": [
+          "calc(10px + var(--_slider-fill-start) * (100cqi - 20px)) 0",
+          "calc(-10px - var(--_slider-fill-start) * (100cqi - 20px)) 0"
+        ]
+      }
+    },
+    "fillMoverRangeVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "translate": "0 calc(-10px - var(--_slider-fill-start) * (100cqb - 20px))"
+      }
+    },
+    "filledTrack": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset": "0",
+        "background-color": "var(--color-accent)"
+      }
+    },
+    "filledTrackHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-end-radius": "var(--radius-full)",
+        "border-end-end-radius": "var(--radius-full)"
+      }
+    },
+    "filledTrackVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-start-start-radius": "var(--radius-full)",
+        "border-start-end-radius": "var(--radius-full)"
+      }
+    },
+    "filledTrackSingleHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "translate": [
+          "calc(10px + var(--_slider-fill-end) * (100cqi - 20px) - 100cqi) 0",
+          "calc(100cqi - 10px - var(--_slider-fill-end) * (100cqi - 20px)) 0"
+        ]
+      }
+    },
+    "filledTrackSingleVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "translate": "0 calc(100cqb - 10px - var(--_slider-fill-end) * (100cqb - 20px))"
+      }
+    },
+    "filledTrackRangeHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "translate": [
+          "calc((var(--_slider-fill-end) - var(--_slider-fill-start)) * (100cqi - 20px) - 100cqi) 0",
+          "calc(100cqi - (var(--_slider-fill-end) - var(--_slider-fill-start)) * (100cqi - 20px)) 0"
+        ]
+      }
+    },
+    "filledTrackRangeVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "translate": "0 calc(100cqb - (var(--_slider-fill-end) - var(--_slider-fill-start)) * (100cqb - 20px))"
+      }
+    },
+    "thumb": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "width": "20px",
+        "height": "20px",
+        "border-radius": "var(--radius-full)",
+        "background-color": "var(--color-accent)",
+        "transition-property": "background-color, box-shadow",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
+        "transition-timing-function": "var(--ease-standard)",
+        "outline": "none",
+        "cursor": [
+          "grab",
+          "default"
+        ],
+        "z-index": "1"
+      }
+    },
+    "thumbHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "top": "calc(50% - 10px)",
+        "inset-inline-start": "0",
+        "translate": [
+          "calc(var(--_slider-progress) * (100cqi - 20px)) 0",
+          "calc(var(--_slider-progress) * (20px - 100cqi)) 0"
+        ]
+      }
+    },
+    "thumbHit": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "top": "var(--_slider-hit-top)",
+        "bottom": "var(--_slider-hit-bottom)",
+        "inset-inline-start": "var(--_slider-hit-start)",
+        "inset-inline-end": "var(--_slider-hit-end)"
+      }
+    },
+    "thumbVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "bottom": "0",
+        "inset-inline-start": "calc(50% - 10px)",
+        "translate": "0 calc(var(--_slider-progress) * (20px - 100cqb))"
+      }
+    },
+    "thumbHover": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": [
+          "var(--color-accent)",
+          "color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%)"
+        ]
+      }
+    },
+    "thumbPressed": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-image": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+      }
+    },
+    "thumbDisabled": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-background-muted)",
+        "cursor": "default"
+      }
+    },
+    "textValue": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-label-size)",
+        "line-height": "var(--text-label-leading)",
+        "color": "var(--color-text-primary)",
+        "white-space": "nowrap",
+        "flex-shrink": "0"
+      }
+    },
+    "marksContainer": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute"
+      }
+    },
+    "marksContainerHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "top": "50%"
+      }
+    },
+    "marksContainerVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "top": "0",
+        "bottom": "0",
+        "inset-inline-start": "50%"
+      }
+    },
+    "mark": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "background-color": "var(--color-track)",
+        "border-radius": "var(--radius-full)"
+      }
+    },
+    "markFilled": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-accent)"
+      }
+    },
+    "markHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "2px",
+        "height": "8px",
+        "transform": [
+          "translate(-50%, -50%)",
+          "translate(50%, -50%)"
+        ]
+      }
+    },
+    "markVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "2px",
+        "width": "8px",
+        "transform": "translate(-50%, 50%)"
+      }
+    },
+    "markLabel": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "font-family": "var(--font-family-body)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)",
+        "color": "var(--color-text-secondary)",
+        "white-space": "nowrap"
+      }
+    },
+    "markLabelHorizontal": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": [
+          "translateX(-50%)",
+          "translateX(50%)"
+        ],
+        "top": "14px"
+      }
+    },
+    "markLabelVertical": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "transform": "translateY(50%)",
+        "inset-inline-start": "14px"
+      }
+    },
+    "sliderRowMarkLabels": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block-end": [
+          "calc(4px + var(--text-supporting-size) * var(--text-supporting-leading))",
+          "calc(2px + var(--text-supporting-size) * var(--text-supporting-leading))"
+        ]
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 46,
+    "expectedStyleKeys": 46,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 151,
+    "staticDeclarations": 151,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 23,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,191 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17：
+ * - src/utils/focusOutline.stylex.ts（focusOutlineStyles.publishFocusVisibleVars
+ *   + focusVisible 的 `--_focus-outline*` 发布；行内环由 TreeList.vue 的
+ *   `outline: var(--_focus-outline, none)` 读取）
+ * - src/utils/interactionOverlay.stylex.ts（interactionOverlayStyles.backgroundImage：
+ *   hover / :active / 触摸按压的 background-image 叠加）
+ * - src/privateAttributes/press.stylex.ts（rowPressLayerStyles.cell / cellOnImage 的按压释放动画；
+ *   复用共享 composables/pressFeedback 控制器，粗主指针下由合成层绘制）
+ *
+ * @file treeList.css
+ * @output 焦点环变量发布（--_focus-outline / --_focus-outline-offset）、行 hover/按压
+ *   overlay、触摸按压强度与释放 keyframes
+ * @position 这些声明来自官方**共享 .stylex.ts 模块**，不在 TreeList 自身
+ *   `styles` 的 spec 声明集里（`--_focus-outline*` 不在 docs/specs/css/TreeList.json 的
+ *   styleKeys 中）。写进 .vue 会被 parity:css 判为「多余属性」❌，因此与
+ *   List/item.css、ClickableCard/pressOverlay.css 同样处理：独立 CSS，由 index.ts 引入。
+ *   等共享 utils 样式模块的 Vue 等价物落地后应迁移。
+ *
+ * 强度变量由 tokens.css 的 `@property --astryx-press-alpha` 注册（初始 0、可插值、
+ * 继承）；press 控制器在按住时写 `data-astryx-press="on"`、释放后写 `"fading"`。
+ */
+
+@layer astryx-base {
+  /* ------------------------------------------------------------------------
+   * focusOutlineStyles.publishFocusVisibleVars（每级 <li> 重声明默认值）
+   * ---------------------------------------------------------------------- */
+  .astryx-tree-list__item {
+    --_focus-outline: none;
+    --_focus-outline-offset: 0;
+  }
+
+  .astryx-tree-list__item:focus-visible {
+    --_focus-outline: var(--focus-outline-width) var(--focus-outline-style)
+      var(--focus-outline-color);
+    --_focus-outline-offset: var(--focus-outline-offset);
+  }
+
+  /* ------------------------------------------------------------------------
+   * interactionOverlayStyles.backgroundImage（仅交互行表面）
+   * 官方 = linear-gradient(overlay) 叠在 background-color 之上。
+   * ---------------------------------------------------------------------- */
+  .astryx-tree-list-item--interactive {
+    --_press-paint: color-mix(
+      in srgb,
+      var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),
+      transparent
+    );
+    --_press-paint-image: linear-gradient(
+      var(--_press-paint),
+      var(--_press-paint)
+    );
+  }
+
+  .astryx-tree-list-item--interactive:where(
+      :not([data-disabled='disabled'])
+    ):active {
+    background-image: linear-gradient(
+      var(--color-overlay-pressed),
+      var(--color-overlay-pressed)
+    );
+  }
+
+  /* 粗主指针由控制器绘制；悬停设备上的鼠标仍保留 :active。 */
+  @media (pointer: coarse) {
+    .astryx-tree-list-item--interactive:where(
+        :not([data-disabled='disabled'])
+      ):active {
+      background-image: none;
+    }
+  }
+
+  @media (hover: hover) {
+    .astryx-tree-list-item--interactive:where(
+        :not([data-disabled='disabled'])
+      ):hover {
+      background-image: linear-gradient(
+        var(--color-overlay-hover),
+        var(--color-overlay-hover)
+      );
+    }
+
+    .astryx-tree-list-item--interactive:where(
+        :not([data-disabled='disabled'])
+      ):active {
+      background-image: linear-gradient(
+        var(--color-overlay-pressed),
+        var(--color-overlay-pressed)
+      );
+    }
+  }
+
+  /* pressStrength：按住与释放期间强度为 1（释放由 keyframes 动画 1 → 0）。 */
+  .astryx-tree-list-item--interactive[data-astryx-press='on'],
+  .astryx-tree-list-item--interactive[data-astryx-press='fading'] {
+    --astryx-press-alpha: 1;
+  }
+
+  .astryx-tree-list-item--interactive:where(:not([data-disabled='disabled'])):is(
+      [data-astryx-press='on'],
+      [data-astryx-press='fading']
+    ) {
+    background-image: var(--_press-paint-image);
+  }
+
+  /* 释放动画：播放主题的 exit 时长与曲线，只在 fading 阶段。 */
+  .astryx-tree-list-item--interactive[data-astryx-press='fading'] {
+    animation-name: astryx-tree-list-press-release;
+    animation-duration: var(--duration-exit);
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-tree-list-item--interactive[data-astryx-press='fading'] {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .astryx-tree-list-item--interactive:is(
+        [data-astryx-press='on'],
+        [data-astryx-press='fading']
+      ) {
+      isolation: isolate;
+    }
+
+    .astryx-tree-list-item--interactive:where(:not([data-disabled='disabled'])):is(
+        [data-astryx-press='on'],
+        [data-astryx-press='fading']
+      ) {
+      background-image: none;
+    }
+
+    .astryx-tree-list-item--interactive[data-astryx-press='fading'] {
+      animation-name: none;
+    }
+
+    /* Keep the tint above the selected background and below the row content. */
+    .astryx-tree-list-item--interactive:where(:not([data-disabled='disabled'])):is(
+        [data-astryx-press='on'],
+        [data-astryx-press='fading']
+      )::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background-color: var(--color-overlay-pressed);
+      opacity: 1;
+    }
+
+    .astryx-tree-list-item--interactive:where(
+        :not([data-disabled='disabled'])
+      )[data-astryx-press='fading']::before {
+      opacity: 0;
+      animation: astryx-tree-list-press-layer-release var(--duration-exit) var(--ease-exit) both;
+    }
+  }
+
+  @media (pointer: coarse) and (prefers-reduced-motion: reduce) {
+    .astryx-tree-list-item--interactive:where(
+        :not([data-disabled='disabled'])
+      )[data-astryx-press='fading']::before {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
+  @keyframes astryx-tree-list-press-layer-release {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes astryx-tree-list-press-release {
+    from {
+      --astryx-press-alpha: 1;
+    }
+
+    to {
+      --astryx-press-alpha: 0;
+    }
+  }
+}

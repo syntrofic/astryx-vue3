@@ -1,0 +1,842 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Breadcrumbs",
+  "sources": [
+    "src/Breadcrumbs/BreadcrumbItem.tsx",
+    "src/Breadcrumbs/Breadcrumbs.tsx",
+    "src/Breadcrumbs/index.ts"
+  ],
+  "source": "src/Breadcrumbs/BreadcrumbItem.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "fontWeightVars",
+        "radiusVars",
+        "spacingVars",
+        "typeScaleVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/DropdownMenu/menuTouchAction.stylex.ts",
+      "names": [
+        "menuTouchActionStyles"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "module": "src/Layer/layerAnimations.stylex.ts",
+      "names": [
+        "layerAnimations"
+      ],
+      "spec": "Layer.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "AppShell",
+      "module": "src/AppShell/useCloseMobileDrawerOnActivate.ts",
+      "names": [
+        "useCloseMobileDrawerOnActivate",
+        "useIsInAppShellMobileDrawer"
+      ],
+      "spec": "AppShell.json"
+    },
+    {
+      "component": "DropdownMenu",
+      "module": "src/DropdownMenu/useMenuOverflow.ts",
+      "names": [
+        "useMenuOverflow"
+      ],
+      "spec": "DropdownMenu.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/index.ts",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "Popover",
+      "module": "src/Popover/usePopover.tsx",
+      "names": [
+        "usePopoverInternal"
+      ],
+      "spec": "Popover.json"
+    }
+  ],
+  "tokens": [
+    "--_dropdown-menu-radius",
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--color-text-primary",
+    "--color-text-secondary",
+    "--font-weight-semibold",
+    "--radius-container",
+    "--separator-display",
+    "--spacing-0-5",
+    "--spacing-1",
+    "--spacing-4",
+    "--text-body-leading",
+    "--text-body-size",
+    "--text-supporting-leading",
+    "--text-supporting-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "BreadcrumbItem#itemStyles",
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "variable": "itemStyles",
+      "styles": {
+        "itemStyles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "--separator-display",
+            "value": "flex"
+          }
+        ],
+        "defaultSize": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-body-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-body-leading)"
+          }
+        ],
+        "supportingSize": [
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "contentWrapper": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "link": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          },
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          }
+        ],
+        "buttonReset": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "font",
+            "value": "inherit"
+          }
+        ],
+        "defaultLink": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "supportingLink": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "current": [
+          {
+            "prop": "font-weight",
+            "value": "var(--font-weight-semibold)"
+          }
+        ],
+        "defaultCurrent": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          }
+        ],
+        "supportingCurrent": [
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          }
+        ],
+        "icon": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
+        "chevron": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "height",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "font-size",
+            "value": "var(--text-supporting-size)"
+          },
+          {
+            "prop": "line-height",
+            "value": "var(--text-supporting-leading)"
+          }
+        ],
+        "separator": [
+          {
+            "prop": "display",
+            "value": "var(--separator-display)"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-secondary)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ]
+      },
+      "selectors": {
+        "itemStyles.root": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "--separator-display",
+                "value": "none"
+              }
+            ]
+          }
+        ],
+        "link": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "text-decoration",
+                "value": "underline"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "itemStyles.root": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 153
+        },
+        "defaultSize": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 163
+        },
+        "supportingSize": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 167
+        },
+        "contentWrapper": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 171
+        },
+        "link": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 176
+        },
+        "buttonReset": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 196
+        },
+        "defaultLink": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 204
+        },
+        "supportingLink": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 207
+        },
+        "current": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 210
+        },
+        "defaultCurrent": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 213
+        },
+        "supportingCurrent": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 216
+        },
+        "icon": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 219
+        },
+        "chevron": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 224
+        },
+        "separator": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 236
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "BreadcrumbItem#menuStyles",
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "variable": "menuStyles",
+      "styles": {
+        "menu": [
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-0-5)"
+          },
+          {
+            "prop": "max-height",
+            "value": "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "--_dropdown-menu-radius",
+            "value": "var(--radius-container)"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-radius-end-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_dropdown-menu-padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--_dropdown-menu-radius)"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "popover": [
+          {
+            "prop": "min-width",
+            "value": "160px"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "menu": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 258
+        },
+        "popover": {
+          "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+          "line": 286
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Breadcrumbs#navStyles",
+      "file": "src/Breadcrumbs/Breadcrumbs.tsx",
+      "variable": "navStyles",
+      "styles": {
+        "navStyles.root": [
+          {
+            "prop": "display",
+            "value": "block"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "navStyles.root": {
+          "file": "src/Breadcrumbs/Breadcrumbs.tsx",
+          "line": 100
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Breadcrumbs#listStyles",
+      "file": "src/Breadcrumbs/Breadcrumbs.tsx",
+      "variable": "listStyles",
+      "styles": {
+        "listStyles.root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "list-style",
+            "value": "none"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "listStyles.root": {
+          "file": "src/Breadcrumbs/Breadcrumbs.tsx",
+          "line": 106
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "itemStyles.root": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "margin": "0",
+        "--separator-display": [
+          "flex",
+          "none"
+        ]
+      }
+    },
+    "defaultSize": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "font-size": "var(--text-body-size)",
+        "line-height": "var(--text-body-leading)"
+      }
+    },
+    "supportingSize": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "contentWrapper": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)"
+      }
+    },
+    "link": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
+        "padding-block": "var(--spacing-1)",
+        "text-decoration": [
+          "none",
+          "underline"
+        ],
+        "cursor": [
+          "pointer",
+          "default"
+        ]
+      }
+    },
+    "buttonReset": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "background-color": "transparent",
+        "border-width": "0",
+        "border-style": "none",
+        "padding-inline": "0",
+        "margin": "0",
+        "font": "inherit"
+      }
+    },
+    "defaultLink": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "supportingLink": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "current": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "font-weight": "var(--font-weight-semibold)"
+      }
+    },
+    "defaultCurrent": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "color": "var(--color-text-primary)"
+      }
+    },
+    "supportingCurrent": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "color": "var(--color-text-secondary)"
+      }
+    },
+    "icon": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex-shrink": "0"
+      }
+    },
+    "chevron": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex-shrink": "0",
+        "width": "var(--text-supporting-size)",
+        "height": "var(--text-supporting-size)",
+        "font-size": "var(--text-supporting-size)",
+        "line-height": "var(--text-supporting-leading)"
+      }
+    },
+    "separator": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "itemStyles",
+      "declarations": {
+        "display": "var(--separator-display)",
+        "align-items": "center",
+        "color": "var(--color-text-secondary)",
+        "padding-block": "var(--spacing-1)",
+        "user-select": "none"
+      }
+    },
+    "menu": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "menuStyles",
+      "declarations": {
+        "box-sizing": "border-box",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-0-5)",
+        "max-height": [
+          "min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ],
+        "overflow-y": "auto",
+        "--_dropdown-menu-radius": "var(--radius-container)",
+        "--_dropdown-menu-radius-top-left": "initial",
+        "--_dropdown-menu-radius-top-right": "initial",
+        "--_dropdown-menu-radius-bottom-right": "initial",
+        "--_dropdown-menu-radius-bottom-left": "initial",
+        "--_dropdown-menu-radius-start-start": "initial",
+        "--_dropdown-menu-radius-start-end": "initial",
+        "--_dropdown-menu-radius-end-start": "initial",
+        "--_dropdown-menu-radius-end-end": "initial",
+        "--_dropdown-menu-padding": "var(--spacing-1)",
+        "padding": "var(--spacing-1)",
+        "border-radius": "var(--_dropdown-menu-radius)",
+        "user-select": "none"
+      }
+    },
+    "popover": {
+      "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
+      "group": "menuStyles",
+      "declarations": {
+        "min-width": "160px"
+      }
+    },
+    "navStyles.root": {
+      "file": "src/Breadcrumbs/Breadcrumbs.tsx",
+      "group": "navStyles",
+      "declarations": {
+        "display": "block"
+      }
+    },
+    "listStyles.root": {
+      "file": "src/Breadcrumbs/Breadcrumbs.tsx",
+      "group": "listStyles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex-wrap": "wrap",
+        "list-style": "none",
+        "margin": "0",
+        "padding": "0",
+        "gap": "var(--spacing-1)"
+      }
+    }
+  },
+  "keyAliases": {
+    "itemStyles.root": {
+      "scope": "BreadcrumbItem#itemStyles",
+      "key": "root"
+    },
+    "navStyles.root": {
+      "scope": "Breadcrumbs#navStyles",
+      "key": "root"
+    },
+    "listStyles.root": {
+      "scope": "Breadcrumbs#listStyles",
+      "key": "root"
+    }
+  },
+  "unparsed": [],
+  "stats": {
+    "scopes": 4,
+    "styleKeys": 18,
+    "expectedStyleKeys": 18,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 75,
+    "staticDeclarations": 75,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 16,
+    "coveragePercent": 100
+  }
+}

@@ -1,0 +1,17 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * 移植自 @astryxdesign/core@0.7.17 src/utils/focusOutline.stylex.ts
+ *
+ * @file citation-extra.css
+ * @output Citation 链接/按钮的键盘焦点环（共享 utils 声明不在 Citation spec 内）。
+ */
+
+@layer astryx-base {
+  .astryx-citation:focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+}

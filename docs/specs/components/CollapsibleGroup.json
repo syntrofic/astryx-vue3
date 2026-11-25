@@ -1,0 +1,146 @@
+{
+  "name": "CollapsibleGroup",
+  "displayName": "Collapsible Group",
+  "group": "Collapsible",
+  "category": "Container",
+  "tier": 4,
+  "keywords": [],
+  "description": "Coordinates multiple Collapsible instances so only one (single mode) or any number (multiple mode) can be open at a time. Renders no wrapper DOM element unless dividers are enabled.",
+  "props": [
+    {
+      "name": "type",
+      "type": "'single' | 'multiple'",
+      "required": false,
+      "default": "'single'",
+      "description": "Whether one or many items can be open simultaneously."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | string[]",
+      "required": false,
+      "default": null,
+      "description": "Default open item(s) for uncontrolled usage. Use a string for single mode and an array for multiple mode."
+    },
+    {
+      "name": "value",
+      "type": "string | string[]",
+      "required": false,
+      "default": null,
+      "description": "Controlled open item(s)."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string | string[]) => void",
+      "required": false,
+      "default": null,
+      "description": "Callback invoked when the set of open items changes."
+    },
+    {
+      "name": "hasDividers",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether to draw hairline dividers between the group's items. When set, the group renders a wrapper div and items default to 'balanced' density. Pair with bare Collapsible children; Card-wrapped items provide their own separation."
+    },
+    {
+      "name": "density",
+      "type": "'compact' | 'balanced' | 'spacious'",
+      "required": false,
+      "default": null,
+      "description": "Row density controlling trigger and content block padding on the group's items. Defaults to 'balanced' when dividers are shown; otherwise items keep their default unpadded look."
+    },
+    {
+      "name": "chevronPosition",
+      "type": "'start' | 'end'",
+      "required": false,
+      "default": "'end'",
+      "description": "Logical position shared by the group's direct Collapsible items. `end` is the default trailing indicator; `start` is a leading disclosure arrow that points inward when collapsed (mirrored under RTL) and down when expanded. An individual Collapsible can still override it."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "default": null,
+      "description": "Collapsible instances to coordinate.",
+      "slotElements": [
+        {
+          "__element": "Collapsible",
+          "props": {
+            "trigger": "Section"
+          },
+          "children": "Content"
+        }
+      ]
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLElement>",
+      "required": false,
+      "default": null,
+      "description": "Ref forwarded to the group wrapper when hasDividers renders one."
+    },
+    {
+      "name": "xstyle",
+      "type": "StyleXStyles",
+      "required": false,
+      "default": null,
+      "description": "StyleX styles for the group wrapper when hasDividers renders one. Must be a stylex.create() value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "CSS class name for the group wrapper when hasDividers renders one. Prefer xstyle for styling."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": "Inline styles for the group wrapper when hasDividers renders one. Prefer xstyle for StyleX-optimized styling."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Test selector forwarded to the group wrapper when hasDividers renders one."
+    }
+  ],
+  "examples": [],
+  "theming": {},
+  "accessibilityCount": 0,
+  "source": {
+    "dir": "Collapsible",
+    "docDir": "Collapsible",
+    "files": [
+      "Collapsible.doc.mjs",
+      "Collapsible.tsx",
+      "CollapsibleGroup.doc.mjs",
+      "CollapsibleGroup.tsx",
+      "CollapsibleGroupContext.tsx",
+      "index.ts",
+      "useCollapsible.doc.mjs",
+      "useCollapsible.ts"
+    ],
+    "loc": 1160,
+    "exports": [
+      "Collapsible",
+      "CollapsibleProps",
+      "CollapsibleGroup",
+      "CollapsibleGroupProps",
+      "CollapsibleChevronPosition",
+      "CollapsibleGroupDensity",
+      "useCollapsible",
+      "CollapsibleConfig",
+      "UseCollapsibleOptions",
+      "UseCollapsibleReturn"
+    ]
+  },
+  "publicNames": [
+    "Collapsible",
+    "CollapsibleGroup"
+  ],
+  "categoryInherited": true
+}

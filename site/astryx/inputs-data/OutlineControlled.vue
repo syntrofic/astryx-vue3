@@ -1,2 +1,0 @@
-<!-- Ported from Astryx. Copyright (c) Meta Platforms, Inc. (MIT). -->
-<script setup lang="ts">import { ref } from 'vue'; import { SOutline } from '../../../src'; const active=ref('usage'); const items=[{id:'overview',label:'Overview',level:2},{id:'usage',label:'Usage',level:2},{id:'api',label:'API',level:2}]</script><template><SOutline v-model:active="active" :items="items" label="Sections" :scroll-on-click="false"/><p>Active section: {{active}}</p></template>

@@ -1,0 +1,1296 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "Resizable",
+  "sources": [
+    "src/Resizable/ResizeHandle.tsx",
+    "src/Resizable/createResizable.ts",
+    "src/Resizable/index.ts",
+    "src/Resizable/resizableModel.ts",
+    "src/Resizable/resizablePane.ts",
+    "src/Resizable/resizeGesture.ts",
+    "src/Resizable/separatorAttributes.ts",
+    "src/Resizable/useResizable.ts",
+    "src/Resizable/utils.ts"
+  ],
+  "source": "src/Resizable/ResizeHandle.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "colorVars",
+        "durationVars",
+        "easeVars",
+        "radiusVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/index.ts",
+      "names": [
+        "rtlStyles"
+      ],
+      "spec": "utils.json"
+    }
+  ],
+  "componentDependencies": [],
+  "tokens": [
+    "--color-border",
+    "--color-border-emphasized",
+    "--duration-fast",
+    "--ease-standard",
+    "--radius-full",
+    "--resize-handle-hit-area",
+    "--spacing-1",
+    "--spacing-4",
+    "--spacing-8"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "ResizeHandle#styles",
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "variable": "styles",
+      "styles": {
+        "handle": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "2"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "background-color"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          }
+        ],
+        "overlay": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "z-index",
+            "value": "2"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          }
+        ],
+        "overlayHorizontal": [
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "width",
+            "value": "var(--resize-handle-hit-area, 16px)"
+          }
+        ],
+        "overlayVertical": [
+          {
+            "prop": "inset-block-end",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "height",
+            "value": "var(--resize-handle-hit-area, 16px)"
+          }
+        ],
+        "overlayHorizontalOnShortPane": [
+          {
+            "prop": "width",
+            "value": "min(var(--resize-handle-hit-area, 16px), 50%)"
+          }
+        ],
+        "overlayVerticalOnShortPane": [
+          {
+            "prop": "height",
+            "value": "min(var(--resize-handle-hit-area, 16px), 50%)"
+          }
+        ],
+        "horizontal": [
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
+          },
+          {
+            "prop": "cursor",
+            "value": "col-resize"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "cursor",
+            "value": "row-resize"
+          }
+        ],
+        "noDividerHorizontal": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "width",
+            "value": "0"
+          }
+        ],
+        "noDividerVertical": [
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "height",
+            "value": "0"
+          }
+        ],
+        "handleHover": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "handleActive": [
+          {
+            "prop": "background-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ],
+        "disabled": [
+          {
+            "prop": "cursor",
+            "value": "default"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "hitArea": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          },
+          {
+            "prop": "touch-action",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
+        "hitAreaHorizontal": [
+          {
+            "prop": "width",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "top",
+            "value": "0"
+          },
+          {
+            "prop": "bottom",
+            "value": "0"
+          },
+          {
+            "prop": "cursor",
+            "value": "col-resize"
+          }
+        ],
+        "hitAreaVertical": [
+          {
+            "prop": "height",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "cursor",
+            "value": "row-resize"
+          }
+        ],
+        "hitAreaCenteredY": [
+          {
+            "prop": "inset-block-start",
+            "value": "50%"
+          },
+          {
+            "prop": "transform",
+            "value": "translateY(-50%)"
+          }
+        ],
+        "hitAreaWithinHandleX": [
+          {
+            "prop": "width",
+            "value": "min(var(--spacing-4), 100%)"
+          }
+        ],
+        "hitAreaWithinHandleY": [
+          {
+            "prop": "height",
+            "value": "min(var(--spacing-4), 100%)"
+          }
+        ],
+        "pill": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "z-index",
+            "value": "2"
+          },
+          {
+            "prop": "touch-action",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          },
+          {
+            "prop": "border-radius",
+            "value": "var(--radius-full)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "transition-property",
+            "value": "opacity, background-color, transform"
+          },
+          {
+            "prop": "transition-duration",
+            "value": "var(--duration-fast)"
+          },
+          {
+            "prop": "transition-timing-function",
+            "value": "var(--ease-standard)"
+          },
+          {
+            "prop": "top",
+            "value": "50%"
+          }
+        ],
+        "pillGrabHorizontal": [
+          {
+            "prop": "cursor",
+            "value": "col-resize"
+          }
+        ],
+        "pillGrabVertical": [
+          {
+            "prop": "cursor",
+            "value": "row-resize"
+          }
+        ],
+        "pillHorizontal": [
+          {
+            "prop": "width",
+            "value": "3px"
+          },
+          {
+            "prop": "height",
+            "value": "var(--spacing-8)"
+          }
+        ],
+        "pillVertical": [
+          {
+            "prop": "width",
+            "value": "var(--spacing-8)"
+          },
+          {
+            "prop": "height",
+            "value": "3px"
+          }
+        ],
+        "pillHidden": [
+          {
+            "prop": "opacity",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          }
+        ],
+        "pillVisible": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          }
+        ],
+        "pillHover": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "pillActive": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-border-emphasized)"
+          }
+        ]
+      },
+      "selectors": {
+        "horizontal": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "vertical": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "hitAreaHorizontal": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "hitAreaVertical": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "pillGrabHorizontal": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "pillGrabVertical": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ],
+        "pillBridgeRight": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "calc(-1 * var(--spacing-1) - 1px)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "calc(-1 * var(--spacing-1) - 1px)"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "0"
+              }
+            ]
+          }
+        ],
+        "pillBridgeLeft": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "calc(-1 * var(--spacing-1) - 1px)"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::before",
+              ":is([dir=\"rtl\"] *)"
+            ],
+            "suffix": ":is([dir=\"rtl\"] *)",
+            "decls": [
+              {
+                "prop": "inset-inline-start",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "calc(-1 * var(--spacing-1) - 1px)"
+              }
+            ]
+          }
+        ],
+        "pillBridgeDown": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-inline",
+                "value": "0"
+              },
+              {
+                "prop": "inset-block-start",
+                "value": "0"
+              },
+              {
+                "prop": "inset-block-end",
+                "value": "calc(-1 * var(--spacing-1) - 1px)"
+              }
+            ]
+          }
+        ],
+        "pillBridgeUp": [
+          {
+            "path": [
+              "::before"
+            ],
+            "suffix": "::before",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-inline",
+                "value": "0"
+              },
+              {
+                "prop": "inset-block-start",
+                "value": "calc(-1 * var(--spacing-1) - 1px)"
+              },
+              {
+                "prop": "inset-block-end",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "handle": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 82
+        },
+        "overlay": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 100
+        },
+        "overlayHorizontal": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 105
+        },
+        "overlayVertical": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 111
+        },
+        "overlayHorizontalOnShortPane": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 117
+        },
+        "overlayVerticalOnShortPane": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 120
+        },
+        "horizontal": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 123
+        },
+        "vertical": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 131
+        },
+        "noDividerHorizontal": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 139
+        },
+        "noDividerVertical": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 143
+        },
+        "handleHover": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 147
+        },
+        "handleActive": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 150
+        },
+        "disabled": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 153
+        },
+        "hitArea": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 158
+        },
+        "hitAreaHorizontal": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 164
+        },
+        "hitAreaVertical": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 173
+        },
+        "hitAreaCenteredY": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 186
+        },
+        "hitAreaWithinHandleX": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 190
+        },
+        "hitAreaWithinHandleY": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 193
+        },
+        "pill": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 198
+        },
+        "pillGrabHorizontal": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 210
+        },
+        "pillGrabVertical": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 216
+        },
+        "pillHorizontal": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 222
+        },
+        "pillVertical": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 226
+        },
+        "pillHidden": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 231
+        },
+        "pillVisible": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 232
+        },
+        "pillHover": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 233
+        },
+        "pillActive": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 238
+        },
+        "pillBridgeRight": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 248
+        },
+        "pillBridgeLeft": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 263
+        },
+        "pillBridgeDown": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 278
+        },
+        "pillBridgeUp": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 287
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "ResizeHandle#dynamicStyles",
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "variable": "dynamicStyles",
+      "styles": {},
+      "selectors": {},
+      "media": {},
+      "dynamic": {
+        "hitAreaLengthX": {
+          "params": [
+            "pane"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "min(var(--spacing-4), {{pane}}px)",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "hitAreaLengthY": {
+          "params": [
+            "pane"
+          ],
+          "decls": [
+            {
+              "prop": "height",
+              "value": "min(var(--spacing-4), {{pane}}px)",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "pillOffsetX": {
+          "params": [
+            "dir"
+          ],
+          "decls": [
+            {
+              "prop": "inset-inline-start",
+              "value": "0"
+            },
+            {
+              "prop": "transform",
+              "value": "translate(calc({{dir}} * (100% + var(--spacing-1))), -50%)",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        },
+        "pillOffsetY": {
+          "params": [
+            "dir"
+          ],
+          "decls": [
+            {
+              "prop": "top",
+              "value": "0"
+            },
+            {
+              "prop": "transform",
+              "value": "translate(-50%, calc({{dir}} * (100% + var(--spacing-1))))",
+              "dynamic": true
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "hitAreaLengthX": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 303
+        },
+        "hitAreaLengthY": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 306
+        },
+        "pillOffsetX": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 309
+        },
+        "pillOffsetY": {
+          "file": "src/Resizable/ResizeHandle.tsx",
+          "line": 316
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "handle": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "z-index": "2",
+        "flex-shrink": "0",
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "background-color": "var(--color-border)",
+        "transition-property": "background-color",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)"
+      }
+    },
+    "overlay": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "z-index": "2",
+        "background-color": "transparent"
+      }
+    },
+    "overlayHorizontal": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-inline-end": "0",
+        "top": "0",
+        "bottom": "0",
+        "width": "var(--resize-handle-hit-area, 16px)"
+      }
+    },
+    "overlayVertical": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-end": "0",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "height": "var(--resize-handle-hit-area, 16px)"
+      }
+    },
+    "overlayHorizontalOnShortPane": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "min(var(--resize-handle-hit-area, 16px), 50%)"
+      }
+    },
+    "overlayVerticalOnShortPane": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "min(var(--resize-handle-hit-area, 16px), 50%)"
+      }
+    },
+    "horizontal": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "1px",
+        "height": "100%",
+        "cursor": [
+          "col-resize",
+          "default"
+        ]
+      }
+    },
+    "vertical": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "1px",
+        "width": "100%",
+        "cursor": [
+          "row-resize",
+          "default"
+        ]
+      }
+    },
+    "noDividerHorizontal": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent",
+        "width": "0"
+      }
+    },
+    "noDividerVertical": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "transparent",
+        "height": "0"
+      }
+    },
+    "handleHover": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-border)"
+      }
+    },
+    "handleActive": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "background-color": "var(--color-border-emphasized)"
+      }
+    },
+    "disabled": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": "default",
+        "pointer-events": "none"
+      }
+    },
+    "hitArea": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "z-index": "1",
+        "touch-action": "none",
+        "user-select": "none"
+      }
+    },
+    "hitAreaHorizontal": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "var(--spacing-4)",
+        "top": "0",
+        "bottom": "0",
+        "cursor": [
+          "col-resize",
+          "default"
+        ]
+      }
+    },
+    "hitAreaVertical": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "var(--spacing-4)",
+        "inset-inline-start": "0",
+        "inset-inline-end": "0",
+        "cursor": [
+          "row-resize",
+          "default"
+        ]
+      }
+    },
+    "hitAreaCenteredY": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "50%",
+        "transform": "translateY(-50%)"
+      }
+    },
+    "hitAreaWithinHandleX": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "min(var(--spacing-4), 100%)"
+      }
+    },
+    "hitAreaWithinHandleY": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "height": "min(var(--spacing-4), 100%)"
+      }
+    },
+    "pill": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "z-index": "2",
+        "touch-action": "none",
+        "user-select": "none",
+        "border-radius": "var(--radius-full)",
+        "background-color": "var(--color-border)",
+        "transition-property": "opacity, background-color, transform",
+        "transition-duration": "var(--duration-fast)",
+        "transition-timing-function": "var(--ease-standard)",
+        "top": "50%"
+      }
+    },
+    "pillGrabHorizontal": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "col-resize",
+          "default"
+        ]
+      }
+    },
+    "pillGrabVertical": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "row-resize",
+          "default"
+        ]
+      }
+    },
+    "pillHorizontal": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "3px",
+        "height": "var(--spacing-8)"
+      }
+    },
+    "pillVertical": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "width": "var(--spacing-8)",
+        "height": "3px"
+      }
+    },
+    "pillHidden": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "0",
+        "pointer-events": "none"
+      }
+    },
+    "pillVisible": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1"
+      }
+    },
+    "pillHover": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1",
+        "pointer-events": "auto",
+        "background-color": "var(--color-border)"
+      }
+    },
+    "pillActive": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1",
+        "pointer-events": "auto",
+        "background-color": "var(--color-border-emphasized)"
+      }
+    },
+    "pillBridgeRight": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-block": "0",
+        "inset-inline-start": [
+          "0",
+          "calc(-1 * var(--spacing-1) - 1px)"
+        ],
+        "inset-inline-end": [
+          "calc(-1 * var(--spacing-1) - 1px)",
+          "0"
+        ]
+      }
+    },
+    "pillBridgeLeft": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-block": "0",
+        "inset-inline-start": [
+          "calc(-1 * var(--spacing-1) - 1px)",
+          "0"
+        ],
+        "inset-inline-end": [
+          "0",
+          "calc(-1 * var(--spacing-1) - 1px)"
+        ]
+      }
+    },
+    "pillBridgeDown": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-inline": "0",
+        "inset-block-start": "0",
+        "inset-block-end": "calc(-1 * var(--spacing-1) - 1px)"
+      }
+    },
+    "pillBridgeUp": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset-inline": "0",
+        "inset-block-start": "calc(-1 * var(--spacing-1) - 1px)",
+        "inset-block-end": "0"
+      }
+    },
+    "hitAreaLengthX": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "pane"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "min(var(--spacing-4), {{pane}}px)"
+        }
+      }
+    },
+    "hitAreaLengthY": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "pane"
+      ],
+      "declarations": {
+        "height": {
+          "unresolved": true,
+          "expression": "min(var(--spacing-4), {{pane}}px)"
+        }
+      }
+    },
+    "pillOffsetX": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "dir"
+      ],
+      "declarations": {
+        "inset-inline-start": "0",
+        "transform": {
+          "unresolved": true,
+          "expression": "translate(calc({{dir}} * (100% + var(--spacing-1))), -50%)"
+        }
+      }
+    },
+    "pillOffsetY": {
+      "file": "src/Resizable/ResizeHandle.tsx",
+      "group": "dynamicStyles",
+      "dynamic": true,
+      "params": [
+        "dir"
+      ],
+      "declarations": {
+        "top": "0",
+        "transform": {
+          "unresolved": true,
+          "expression": "translate(-50%, calc({{dir}} * (100% + var(--spacing-1))))"
+        }
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 36,
+    "expectedStyleKeys": 36,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 4,
+    "declarations": 114,
+    "staticDeclarations": 110,
+    "dynamicDeclarations": 4,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 9,
+    "coveragePercent": 100
+  }
+}
