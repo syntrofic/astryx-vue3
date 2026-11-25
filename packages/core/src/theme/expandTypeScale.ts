@@ -305,7 +305,7 @@ export function expandTypeScale(config: TypeScaleConfig): TypeScaleTokens {
   // ── Layer 1: Raw size tokens (rem) ────────────────────────────────────────
   for (let step = -5; step <= 6; step++) {
     const size = computeSize(base, ratio, step);
-    tokens[STEP_TO_SIZE_TOKEN[step]] = pxToRem(size);
+    tokens[STEP_TO_SIZE_TOKEN[step]!] = pxToRem(size);
   }
 
   // ── Layer 2: Semantic tokens ──────────────────────────────────────────────
@@ -319,8 +319,8 @@ export function expandTypeScale(config: TypeScaleConfig): TypeScaleTokens {
     const size = computeSize(base, ratio, step);
     const leading = computeLeading(size);
 
-    tokens[`--text-heading-${level}-size`] = `var(${STEP_TO_SIZE_TOKEN[step]})`;
-    tokens[`--text-heading-${level}-weight`] = headingWeights[level];
+    tokens[`--text-heading-${level}-size`] = `var(${STEP_TO_SIZE_TOKEN[step]!})`;
+    tokens[`--text-heading-${level}-weight`] = headingWeights[level]!;
     tokens[`--text-heading-${level}-leading`] = `${leading}`;
   }
 
@@ -329,8 +329,8 @@ export function expandTypeScale(config: TypeScaleConfig): TypeScaleTokens {
     const size = computeSize(base, ratio, step);
     const leading = computeLeading(size);
 
-    tokens[`--text-${type}-size`] = `var(${STEP_TO_SIZE_TOKEN[step]})`;
-    tokens[`--text-${type}-weight`] = textWeights[type];
+    tokens[`--text-${type}-size`] = `var(${STEP_TO_SIZE_TOKEN[step]!})`;
+    tokens[`--text-${type}-weight`] = textWeights[type]!;
     tokens[`--text-${type}-leading`] = `${leading}`;
   }
 
@@ -400,7 +400,7 @@ export function generateTypeScaleComponents(
     'display-3',
   ]) {
     textRules[`type:${type}`] = {
-      fontFamily: TEXT_FONT_FAMILIES[type],
+      fontFamily: TEXT_FONT_FAMILIES[type]!,
       fontSize: `var(--text-${type}-size)`,
       lineHeight: `var(--text-${type}-leading)`,
     };

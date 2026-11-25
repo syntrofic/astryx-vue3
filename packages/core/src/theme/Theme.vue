@@ -16,7 +16,12 @@ import {provideIconThemeSource} from '../components/Icon/registry';
 import {isDefinedTheme, type DefinedTheme} from './defineTheme';
 import {registerTheme} from './themeRegistry';
 import {injectThemeStyles, warnNotATheme} from './themeInjection';
-import {setRootScheme} from './privateAttributes';
+import {
+  reducedMotionMarkProps,
+  setRootReducedMotionMark,
+  setRootScheme,
+} from './privateAttributes';
+import {REDUCED_MOTION_PROPERTY, resolveMotionKnobs} from './themeMotion';
 import {
   SystemSchemeContextKey,
   ThemeContextKey,
@@ -125,6 +130,14 @@ onMounted(() => {
 });
 onBeforeUnmount(() => releaseTextSize?.());
 
+// resolveMotionKnobs resolves no public theme to 'always', so no theme
+// marks its root.
+const reducesMotion = computed(
+  () =>
+    resolveMotionKnobs(applied.value?.__axes?.motion).reducedMotion ===
+    'always',
+);
+
 const forcesScheme = computed(
   () => props.mode === 'light' || props.mode === 'dark',
 );
@@ -153,6 +166,12 @@ function syncRootAttrs(): void {
     root,
     forcesScheme.value ? (mode as 'light' | 'dark') : pageScheme.value,
   );
+  setRootReducedMotionMark(root, reducesMotion.value);
+  if (reducesMotion.value) {
+    root.style.setProperty(REDUCED_MOTION_PROPERTY, '1');
+  } else {
+    root.style.removeProperty(REDUCED_MOTION_PROPERTY);
+  }
 }
 
 function clearRootAttrs(): void {
@@ -163,6 +182,8 @@ function clearRootAttrs(): void {
   root.removeAttribute('data-theme');
   root.removeAttribute(dataAttr('theme'));
   setRootScheme(root, null);
+  setRootReducedMotionMark(root, false);
+  root.style.removeProperty(REDUCED_MOTION_PROPERTY);
 }
 
 // Client-only (official useIsomorphicLayoutEffect): SSR renders no document
@@ -171,7 +192,12 @@ let stopRootWatch: (() => void) | null = null;
 onMounted(() => {
   syncRootAttrs();
   stopRootWatch = watch(
-    [() => props.mode, () => applied.value?.name ?? null, pageScheme],
+    [
+      () => props.mode,
+      () => applied.value?.name ?? null,
+      pageScheme,
+      reducesMotion,
+    ],
     () => syncRootAttrs(),
   );
 });
@@ -217,13 +243,19 @@ const schemeClass = computed<string | undefined>(() => {
   }
   return parentForces.value ? 'astryx-theme__scheme-system' : undefined;
 });
+
+// Official `reducedMotionMarkProps` — the private mark on the theme root.
+const reducedMotionAttrs = computed(() =>
+  reducedMotionMarkProps(reducesMotion.value),
+);
 </script>
 
 <template>
   <div
     class="astryx-theme__root"
-    :class="schemeClass"
+    :class="[schemeClass, reducesMotion && 'astryx-theme__reduced-motion']"
     :data-astryx-theme="applied?.name"
+    v-bind="reducedMotionAttrs"
     :data-theme="props.mode === 'system' ? undefined : props.mode"
   >
     <slot />
@@ -254,6 +286,12 @@ const schemeClass = computed<string | undefined>(() => {
 
   .astryx-theme__scheme-system {
     color-scheme: light dark;
+  }
+
+  /* The mark's custom property (REDUCED_MOTION_PROPERTY), which every element
+     under the mark inherits. */
+  .astryx-theme__reduced-motion {
+    --_astryx-reduced-motion: 1;
   }
 }
 </style>

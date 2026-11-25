@@ -244,9 +244,9 @@ export function effectiveAdaptationTokenValues(
     const rule = rules[index];
     assignTokenCascade(
       effective,
-      rule.tokens,
+      rule!.tokens,
       Object.fromEntries(conditionalAliases[index] ?? []),
-      rule.localTokens,
+      rule!.localTokens,
     );
   }
   // Emission replays authored roles after every ordinary adaptation block so
@@ -254,7 +254,7 @@ export function effectiveAdaptationTokenValues(
   for (const index of matchingRuleIndexes) {
     assignTokenCascade(
       effective,
-      Object.fromEntries(authoredStatusRoleEntries(rules[index].tokens)),
+      Object.fromEntries(authoredStatusRoleEntries(rules[index]!.tokens)),
     );
   }
   return effective.values;

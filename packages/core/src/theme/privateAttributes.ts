@@ -47,3 +47,42 @@ export const PRESS_BELIEVED_SELECTOR =
   `:is(${PRESS_ON}, ` +
   `${PRESS_ON} :where(:not(${PRESSABLE}, ${PRESS_ON} ${PRESSABLE} *)), ` +
   `:where(:not(${PRESSABLE})):has(${PRESS_ON}))`;
+
+// -----------------------------------------------------------------------------
+// 减动效（reduced motion）私有属性
+// 移植自 @astryxdesign/core@0.7.17 src/privateAttributes/reducedMotion.stylex.ts
+// -----------------------------------------------------------------------------
+
+const REDUCED_MOTION = 'data-astryx-reduced-motion';
+
+/** Spread on a theme's root when the theme reduces motion for everyone. */
+export function reducedMotionMarkProps(
+  isMarked: boolean,
+): Readonly<Record<string, string>> {
+  return isMarked ? {[REDUCED_MOTION]: ''} : {};
+}
+
+/**
+ * Marks or unmarks `<html>` for the root theme, so a layer portaled outside
+ * the theme's root reads the mark too.
+ */
+export function setRootReducedMotionMark(
+  root: HTMLElement,
+  isMarked: boolean,
+): void {
+  if (isMarked) {
+    root.setAttribute(REDUCED_MOTION, '');
+  } else {
+    root.removeAttribute(REDUCED_MOTION);
+  }
+}
+
+/**
+ * Whether the theme `element` is in reduces motion for everyone: its root,
+ * or `<html>` for the root theme, carries the mark.
+ */
+export function themeReducesMotion(
+  element: Element | null | undefined,
+): boolean {
+  return element?.closest?.(`[${REDUCED_MOTION}]`) != null;
+}

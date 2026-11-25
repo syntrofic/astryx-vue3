@@ -13,6 +13,7 @@
  */
 
 import {dataAttr} from '../utils';
+import {warnOnce} from '../composables/devWarning';
 import type {DefinedTheme} from './defineTheme';
 import {generateThemeCSS, THEME_LAYER_ORDER} from './generateThemeRules';
 
@@ -101,6 +102,17 @@ export function injectThemeStyles(
   const themeKey = `astryx-theme-${theme.name}`;
   let entry = injectedThemes.get(themeKey);
   if (entry == null) {
+    // A theme records no package or file, so the hint names neither.
+    warnOnce(
+      `theme-injection:${theme.name}`,
+      'Theme',
+      `"${theme.name}" is using runtime style injection. ` +
+        `For better performance, build the theme:\n\n` +
+        `  npx @astryxdesign/cli theme build <the file that defines it> --detail full\n\n` +
+        `and use the import lines it prints for the built .js and .css. ` +
+        `A theme from an Astryx theme package ships both built: its ` +
+        `/built entry and its theme.css (see the package README).`,
+    );
     entry = {
       users: new Map(),
       owner: instance,

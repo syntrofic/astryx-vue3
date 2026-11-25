@@ -351,7 +351,7 @@ export function resolveThemeValues(
   if (input.syntax) {
     const prefix = '--color-syntax-';
     for (const [key, value] of Object.entries(input.syntax.tokens)) {
-      if (value !== undefined) tokens[prefix + key] = value;
+      tokens[prefix + key] = value;
     }
   }
 

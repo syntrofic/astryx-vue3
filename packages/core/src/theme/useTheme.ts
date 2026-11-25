@@ -157,10 +157,9 @@ function subscribeRootAttrs(onStoreChange: () => void): () => void {
 function useRootAttrsVersion(enabled: () => boolean) {
   const version = ref(0);
   let unsubscribe: (() => void) | null = null;
-  let mounted = false;
 
   function sync(): void {
-    const shouldSubscribe = mounted && enabled();
+    const shouldSubscribe = enabled();
     if (!shouldSubscribe) {
       unsubscribe?.();
       unsubscribe = null;
@@ -173,8 +172,19 @@ function useRootAttrsVersion(enabled: () => boolean) {
     version.value += 1;
   }
 
-  watch(enabled, sync, {flush: 'sync'});
-  onMounted(() => { mounted = true; sync(); });
+  // The subscription is client-only — server rendering reads null and
+  // subscribes to nothing, as the official store does — so the watcher is
+  // created inside onMounted, which never runs during SSR. It also uses the
+  // default (pre) flush rather than 'sync': Vue routes sync-flush watchers
+  // created while its SSR-setup flag is set through useSSRContext(), which
+  // throws outside a server render. That flag is module-global and outlives
+  // an aborted SSR pass in the same process, so a sync-flush watcher here
+  // can crash unrelated client mounts with a TypeError reading
+  // `__watcherHandles`. Pre-flush still re-syncs before the next render.
+  onMounted(() => {
+    sync();
+    watch(enabled, sync);
+  });
   onBeforeUnmount(() => unsubscribe?.());
 
   return {

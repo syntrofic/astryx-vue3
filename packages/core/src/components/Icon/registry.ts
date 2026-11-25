@@ -24,7 +24,7 @@
  * - 最近的主题通过 `defineTheme({icons, iconVariants, componentIcons})` 提供图标。
  */
 
-import {computed, createVNode, inject, provide, unref, type ComputedRef, type InjectionKey, type MaybeRef} from 'vue';
+import {computed, createVNode, inject, provide, toValue, type ComputedRef, type InjectionKey, type MaybeRefOrGetter} from 'vue';
 import {defaultIconGlyphs, type IconRenderable} from '../../icons';
 import {getRegisteredTheme} from '../../theme/themeRegistry';
 import {sharedWeakMap} from '../../utils/sharedRealm';
@@ -138,9 +138,9 @@ export interface IconThemeSource {
   /** 继承条目「定义它的主题」列出的变体名（内部字段）。 */
   readonly __iconEntryVariants?: Readonly<Record<string, readonly string[] | undefined>> | null;
   /** 主题的组件图标槽（静态视图）。 */
-  readonly componentIcons?: Readonly<Record<string, StoredComponentIconValue>> | null;
+  readonly componentIcons?: Readonly<Record<string, StoredComponentIconValue | undefined>> | null;
   /** defineTheme 在有函数槽值时的完整槽表（内部字段）。 */
-  readonly __componentIcons?: Readonly<Record<string, StoredComponentIconValue>> | null;
+  readonly __componentIcons?: Readonly<Record<string, StoredComponentIconValue | undefined>> | null;
 }
 
 /** 官方 `IconRegistrySource = DefinedTheme | string | null | undefined`。 */
@@ -190,12 +190,12 @@ export function resetWarnings(): void {
  * 官方 `useThemeDefinition()` 从最近的 `<Theme>` 读取主题定义；Vue 版由 Theme 组件
  * （或应用根组件）通过 `provideIconThemeSource(thunk)` 提供，支持响应式切换。
  */
-export const IconThemeSourceKey: InjectionKey<MaybeRef<IconRegistrySource>> = Symbol.for(
+export const IconThemeSourceKey: InjectionKey<MaybeRefOrGetter<IconRegistrySource>> = Symbol.for(
   'astryx.iconThemeSource',
 );
 
 /** 向子树提供主题图标来源（等价官方 `<Theme>` 的 icons 面）。 */
-export function provideIconThemeSource(source: MaybeRef<IconRegistrySource>): void {
+export function provideIconThemeSource(source: MaybeRefOrGetter<IconRegistrySource>): void {
   provide(IconThemeSourceKey, source);
 }
 
@@ -207,7 +207,7 @@ export function useIconThemeSource(
   fallback: IconRegistrySource = null,
 ): ComputedRef<IconRegistrySource> {
   const injected = inject(IconThemeSourceKey, undefined);
-  return computed(() => (injected === undefined ? fallback : unref(injected)));
+  return computed(() => (injected === undefined ? fallback : toValue(injected)));
 }
 
 // =============================================================================

@@ -61,7 +61,7 @@ const CHARACTERS: ReadonlyArray<MotionCharacter> = [
 
 /** `config` 的旋钮，填好默认值、夹取 tempo。 */
 export function resolveMotionKnobs(
-  config: ThemeMotionKnobs | undefined,
+  config: ThemeMotionConfig | undefined,
 ): ResolvedMotionKnobs {
   const tempoIsSet =
     typeof config?.tempo === 'number' && Number.isFinite(config.tempo);

@@ -127,7 +127,7 @@ export function dynamicTypeScale(
   category: TextSizeCategory,
 ): number {
   const row = typography[style];
-  return (row[TEXT_SIZE_CATEGORIES.indexOf(category)] ?? row[LARGE]) / row[LARGE];
+  return row[TEXT_SIZE_CATEGORIES.indexOf(category)]! / row[LARGE]!;
 }
 
 /** The custom property that carries `style`'s scale. The root Theme's stylesheet sets it on `:root`. */
@@ -173,7 +173,7 @@ function scaleRuleForColumn(column: number): string {
     return '';
   }
   return scaleRule(style =>
-    formatScale((typography[style][column] ?? typography[style][LARGE]) / typography[style][LARGE]),
+    formatScale(typography[style][column]! / typography[style][LARGE]!),
   );
 }
 

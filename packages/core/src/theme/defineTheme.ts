@@ -139,12 +139,44 @@ type ThemePaletteInput = Omit<GeneratedThemePalette, 'recipe' | 'tokens'> & {
 type ThemeIconEntries<Variant extends string> = Partial<Record<IconName | NamespacedIconName, IconEntry<Variant>>>;
 type ThemeIconNodes = Partial<Record<IconName | NamespacedIconName, IconNodeValue>>;
 
-type ThemeIconVariant<Variants, Base> =
-  Variants extends readonly (infer Variant extends string)[] ? Variant :
-    Base extends {readonly __iconVariant?: infer Inherited extends string} ? Inherited : never;
+/**
+ * The variant names a base theme lists: exact for a theme from `defineTheme`,
+ * any string for another `DefinedTheme`, none without a base.
+ */
+type BaseThemeIconVariant<Base> = Base extends DefinedTheme
+  ? '__iconVariant' extends keyof Base
+    ? Base extends {name: string; __iconVariant?(variant: infer Variant): void}
+      ? Extract<Variant, string>
+      : string
+    : string
+  : never;
+
+/**
+ * The variant names a theme lists: its own `iconVariants` when it sets the
+ * field, otherwise the list it inherits from `extends`.
+ */
+type ThemeIconVariant<
+  IconVariants extends ReadonlyArray<string> | undefined,
+  Base,
+> = [IconVariants] extends [ReadonlyArray<infer Variant extends string>]
+  ? Variant
+  : BaseThemeIconVariant<Base>;
+
+/**
+ * The same names, as a type `defineTheme` does not infer from: only
+ * `iconVariants` and `extends` decide a theme's names, never the parameter
+ * types of its icon entry functions.
+ */
+type ThemeIconEntryVariant<
+  IconVariants extends ReadonlyArray<string> | undefined,
+  Base,
+> = [ThemeIconVariant<IconVariants, Base>][IconVariants extends unknown
+  ? 0
+  : never];
 
 export interface DefineThemeInput<
-  Variants extends readonly string[] | undefined = readonly string[] | undefined,
+  IconVariants extends ReadonlyArray<string> | undefined =
+    ReadonlyArray<string> | undefined,
   Base extends DefinedTheme | undefined = DefinedTheme | undefined,
 > {
   /** Theme name — used for data-astryx-theme attribute and identification */
@@ -199,11 +231,11 @@ export interface DefineThemeInput<
   components?: ComponentStyleMap;
 
   /** Semantic icon entries, keyed by icon name. */
-  icons?: ThemeIconEntries<NoInfer<ThemeIconVariant<Variants, Base>>>;
+  icons?: ThemeIconEntries<ThemeIconEntryVariant<IconVariants, Base>>;
   /** This theme's supported requests. An omitted list inherits the base list. */
-  iconVariants?: Variants;
+  iconVariants?: IconVariants;
   /** Replace individual icon slots used by components. */
-  componentIcons?: ComponentIconMap<NoInfer<ThemeIconVariant<Variants, Base>>>;
+  componentIcons?: ComponentIconMap<ThemeIconEntryVariant<IconVariants, Base>>;
   /** Replace individual selection indicator families. */
   indicators?: IndicatorRegistry;
 
@@ -264,14 +296,25 @@ export interface DefinedTheme {
   __axes?: ThemeGenerativeAxes;
 }
 
-/** A theme produced by the current defineTheme implementation. */
-export type ResolvedDefinedTheme<Variant extends string = string> = DefinedTheme & {
-  __adaptations: NormalizedThemeAdaptations;
-  __adaptationRules: ResolvedThemeAdaptationRule[] | undefined;
-  __axes: ThemeGenerativeAxes;
-  /** @internal Carries the supported names into an extending definition. */
-  readonly __iconVariant?: Variant;
-};
+/**
+ * A theme produced by the current defineTheme implementation. `IconVariant`
+ * is the names in its `iconVariants` list.
+ */
+export type ResolvedDefinedTheme<IconVariant extends string = string> =
+  DefinedTheme & {
+    __adaptations: NormalizedThemeAdaptations;
+    __axes: ThemeGenerativeAxes;
+    /**
+     * Type-only: the names in `iconVariants`, so a theme that `extends` this
+     * one types its icon entries by the list it inherits. Never set. Method
+     * syntax keeps resolved themes with different lists assignable to each
+     * other, as they were before the list existed. `astryx theme build` writes
+     * the same marker into a built theme's declaration.
+     * SYNC: packages/cli/api/theme/build/build.mjs (builtThemeType)
+     * @internal
+     */
+    __iconVariant?(variant: IconVariant): void;
+  };
 
 // =============================================================================
 // All defaults merged into a single flat map
@@ -478,9 +521,11 @@ export function definedThemeOwnComponents(theme: DefinedTheme): Readonly<NonNull
 }
 
 export function defineTheme<
-  const Variants extends readonly string[] | undefined = undefined,
+  const IconVariants extends ReadonlyArray<string> | undefined = undefined,
   Base extends DefinedTheme | undefined = undefined,
->(input: DefineThemeInput<Variants, Base>): ResolvedDefinedTheme<ThemeIconVariant<Variants, Base>> {
+>(
+  input: DefineThemeInput<IconVariants, Base>,
+): ResolvedDefinedTheme<ThemeIconVariant<IconVariants, Base>> {
   // A base that is not a theme is refused rather than ignored: `extends` used
   // to inherit nothing when its value was undefined, which is what a named
   // import silently resolving to the wrong module hands over, and the theme
@@ -499,7 +544,8 @@ export function defineTheme<
   if ('extends' in input && !isDefinedTheme(input.extends)) {
     throw new Error(
       `defineTheme("${input.name}"): \`extends\` must be a theme from defineTheme(), got ${describeBadBase(input.extends)}. ` +
-        `Check that the import naming your base theme resolves to its source and exports that name.`,
+        `Check that the import naming your base theme resolves to its source and exports that name — ` +
+        `a generated \`<theme>.js\` artifact sitting next to the source exports \`<name>Theme\`, not the source's own export.`,
     );
   }
 
@@ -511,10 +557,6 @@ export function defineTheme<
   const paletteTokens = Object.fromEntries(
     Object.entries(palette?.tokens ?? {}).map(([key, value]) => [key, resolveTokenValue(value)]),
   );
-  const syntaxTokens: Record<string, string> = {};
-  for (const [key, value] of Object.entries(input.syntax?.tokens ?? {})) {
-    if (value !== undefined) syntaxTokens[`--color-syntax-${key}`] = value;
-  }
   const baseMotion = base?.__axes?.motion;
   const motionConfig = input.motion && baseMotion ? {...baseMotion, ...input.motion} : input.motion;
   if (motionConfig) assertCompleteMotionScale(motionConfig, input.name);
@@ -548,8 +590,12 @@ export function defineTheme<
   );
 
   const __inputTokens: Partial<Record<string, TokenValue>> | undefined =
-    base?.__inputTokens || palette || input.syntax || input.tokens
-      ? {...base?.__inputTokens, ...syntaxTokens, ...paletteTokens, ...input.tokens}
+    base?.__inputTokens || palette || input.tokens
+      ? {
+          ...base?.__inputTokens,
+          ...(palette?.tokens as Partial<Record<string, TokenValue>> | undefined),
+          ...input.tokens,
+        }
       : undefined;
 
   const __axes = resolveThemeGenerativeAxes(base?.__axes, {
@@ -584,7 +630,7 @@ export function defineTheme<
     ? {...base.indicators, ...input.indicators}
     : input.indicators ?? base?.indicators;
 
-  const theme: ResolvedDefinedTheme<ThemeIconVariant<Variants, Base>> = {
+  const theme: ResolvedDefinedTheme<ThemeIconVariant<IconVariants, Base>> = {
     name: input.name,
     tokens,
     ...(localTokenContract

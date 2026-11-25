@@ -236,7 +236,9 @@ function hctComponentToHex(
 // Tonal Palette
 // =============================================================================
 
-const PALETTE_TONES = [0, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99, 100];
+const PALETTE_TONES = [0, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99, 100] as const;
+
+type TonalPalette = Record<(typeof PALETTE_TONES)[number], string>;
 
 /**
  * Generate a tonal palette: hex colors at standard tones
@@ -245,8 +247,8 @@ const PALETTE_TONES = [0, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99, 100];
 export function tonalPalette(
   hue: number,
   chroma: number,
-): Record<number, string> {
-  const result: Record<number, string> = {};
+): TonalPalette {
+  const result = {} as TonalPalette;
   for (const tone of PALETTE_TONES) {
     result[tone] = hctToHex({hue, chroma, tone});
   }

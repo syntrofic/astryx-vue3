@@ -23,7 +23,6 @@
 
 import {tokenDefaults, type DefinedTheme, type TokenName} from './defineTheme';
 import {generatedScopedStatusRoleDefaults} from './statusRoleDefaults';
-import {resolvedAdaptationRules} from './themeAdaptations';
 import {resolveTokenReferences} from './tokenReferences';
 import {
   evaluateColorFunctions,
@@ -113,8 +112,7 @@ export function resolveThemeTokens(
   // JavaScript and CSS agree (architecture:theme-tokens INV6).
   for (const [key, value] of generatedScopedStatusRoleDefaults(
     theme.tokens,
-    theme.localTokens,
-    resolvedAdaptationRules(theme),
+    theme.localTokens ?? {},
   )) {
     resolved[key] = resolveXDSTokenValue(value, mode);
   }
