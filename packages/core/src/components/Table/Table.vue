@@ -35,7 +35,7 @@
   </TableShell>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends Record<string, unknown>">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Table/Table.tsx（456 行）
 //           + src/Table/BaseTable.tsx（1324 行，children / data 两模式 + 行窗口化渲染）
@@ -170,7 +170,7 @@ registerEnglishFallback(english);
 
 defineOptions({name: 'Table', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TableProps>(), {
+const props = withDefaults(defineProps<TableProps<T>>(), {
   density: 'balanced',
   dividers: 'rows',
   isStriped: false,
@@ -1293,10 +1293,11 @@ const TableShell = defineComponent({
   setup(_, {slots: shellSlots}) {
     return () => {
       const {htmlProps, xstyle, beforeTable, afterTable} = scrollWrapperRenderProps.value;
-      const table = shellSlots.default?.();
+      const table = shellSlots.default?.() ?? [];
       const CustomWrapper = props.scrollWrapper;
       const wrapper = CustomWrapper
         ? h(CustomWrapper, {
+            children: table,
             htmlProps: {...htmlProps, ref: setViewport},
             xstyle,
             beforeTable,

@@ -181,9 +181,9 @@ export interface ScrollWrapperRenderProps {
   htmlProps: TableHtmlProps;
   xstyle: XStyle[];
   /** Content rendered before the `<table>`, inside the scroll container. */
-  beforeTable?: TableContent;
+  beforeTable?: VNodeChild;
   /** Content rendered after the `<table>`, inside the scroll container. */
-  afterTable?: TableContent;
+  afterTable?: VNodeChild;
 }
 
 // =============================================================================
@@ -344,10 +344,11 @@ export interface BaseTableProps<T extends Record<string, unknown> = TableRowData
    * Used by `Table` to add a horizontal scroll container.
    */
   scrollWrapper?: Component<{
-    htmlProps: TableHtmlProps;
-    xstyle: XStyle[];
-    beforeTable?: TableContent;
-    afterTable?: TableContent;
+    children: VNodeChild;
+    htmlProps?: TableHtmlProps;
+    xstyle?: XStyle[];
+    beforeTable?: VNodeChild;
+    afterTable?: VNodeChild;
   }>;
   /**
    * How default-rendered cell text behaves when it exceeds column width.
