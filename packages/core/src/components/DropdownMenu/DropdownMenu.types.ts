@@ -13,7 +13,7 @@
 import type {VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 import type {LayerAlignment, LayerPlacement} from '../Layer';
-import type {ButtonProps} from '../Button';
+import type {ButtonContent, ButtonProps} from '../Button';
 import type {MenuItemIcon} from './DropdownMenuItem.types';
 
 /** 官方 `AdaptivePresentation`（BottomSheet 自适应呈现）。 */
@@ -77,7 +77,13 @@ export type DropdownMenuOption =
   | DropdownMenuSection;
 
 /** trigger 使用设计系统 Button 时的 props（官方 `DropdownMenuButtonProps`）。 */
-export type DropdownMenuButtonProps = Omit<ButtonProps, 'onClick'>;
+export type DropdownMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
+  /**
+   * 官方 `ButtonProps.children`：在嵌套的 `button` 配置对象里没有插槽可投影，
+   * 因此保留为内容 prop；直接渲染 `<Button>` 时仍使用默认插槽（ADR-5）。
+   */
+  children?: ButtonContent;
+};
 
 /**
  * `renderTrigger` 收到的 props（官方 `DropdownMenuTriggerProps`）：按下模型、
@@ -154,10 +160,3 @@ export type DropdownMenuProps = DropdownMenuBaseProps & (
   | {items: DropdownMenuOption[]; presentation?: DropdownMenuPresentation; children?: undefined}
   | {items?: undefined; presentation?: 'popover'; children?: VNodeChild}
 );
-
-/** Flat inputs for the Vue component and its default slot. */
-export interface DropdownMenuRuntimeProps extends DropdownMenuBaseProps {
-  items?: DropdownMenuOption[];
-  presentation?: DropdownMenuPresentation;
-  children?: VNodeChild;
-}

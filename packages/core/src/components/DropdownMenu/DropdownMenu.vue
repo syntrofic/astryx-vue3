@@ -23,6 +23,7 @@
     @pointerdown="handleTriggerPointerDown"
     @contextmenu="handleTriggerContextMenu"
     @focus="handleTriggerFocus">
+    <template v-if="hasButtonChildren" #default><ButtonChildren /></template>
     <template v-if="hasChevron && triggerEndContent == null" #end-content>
       <Icon icon="chevronDown" size="sm" color="inherit" />
     </template>
@@ -193,7 +194,7 @@ import {MENU_PRESS_LONG_PRESS_MS, useMenuPress} from '../../composables/useMenuP
 import {renderDropdownItems} from './renderDropdownItems';
 import RenderTrigger from './RenderTrigger';
 import type {
-  DropdownMenuRuntimeProps,
+  DropdownMenuProps,
   DropdownMenuTriggerProps,
 } from './DropdownMenu.types';
 
@@ -202,7 +203,9 @@ registerEnglishFallback(english);
 defineOptions({name: 'AstryxDropdownMenu', inheritAttrs: false});
 provide(PressGroupContext, null);
 
-const props = withDefaults(defineProps<DropdownMenuRuntimeProps>(), {
+// 官方 `DropdownMenuProps = DataProps | CompoundProps`（items 与默认插槽
+// 互斥的联合）；Vue 运行时按扁平 props 读取。
+const props = withDefaults(defineProps<DropdownMenuProps>(), {
   isMenuOpen: undefined,
   hasChevron: true,
   placement: 'below',
@@ -227,6 +230,7 @@ watch([usesSheet, isHydrating], ([sheet, hydrating]) => {
 }, {flush: 'post'});
 const HeaderContent: FunctionalComponent = () => props.header;
 const FooterContent: FunctionalComponent = () => props.footer;
+const ButtonChildren: FunctionalComponent = () => button.value?.children;
 
 const t = useComponentTranslator();
 
@@ -275,7 +279,7 @@ const buttonLabel = computed(
  * tooltip 由 Button 的 Tooltip/Layer 子系统渲染。
  */
 const buttonProps = computed(() => {
-  const {endContent: _endContent, ...rest} = button.value ?? {};
+  const {endContent: _endContent, children: _children, ...rest} = button.value ?? {};
   return {
     ...rest,
     label: buttonLabel.value,
@@ -287,6 +291,7 @@ const hasChevron = computed(() => props.hasChevron && !isIconOnly.value);
 const triggerEndContent = computed(() =>
   isRenderableContent(button.value?.endContent) ? button.value?.endContent : undefined,
 );
+const hasButtonChildren = computed(() => isRenderableContent(button.value?.children));
 
 const dataTestid = computed(() => getDataTestId(props));
 

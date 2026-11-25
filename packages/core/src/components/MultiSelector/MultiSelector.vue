@@ -156,7 +156,7 @@
       :open="isOpen"
       :id="popupId"
       :anchor="anchorEl"
-      :placement="placement ?? 'below'"
+      placement="below"
       alignment="start"
       :offset="'var(--spacing-1)'"
       :light-dismiss="true"
@@ -183,7 +183,7 @@
   </component>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends MultiSelectorOptionType">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/MultiSelector/MultiSelector.tsx（2897 行）
 //           + hooks.ts（395 行）+ types.ts
@@ -235,8 +235,8 @@ import {
 import {isImeKeyEvent, themeProps, toStyle} from '../../utils';
 import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {getInputARIA, joinAriaIDs} from '../../utils/inputAria';
-import {activeElementFor, isHTMLElement, useAnnounce, useDevWarning, usePressFeedback} from '../../composables';
-import {isDocument, isShadowRoot} from '../../composables/nodeType';
+import {isHTMLElement, useAnnounce, useDevWarning, usePressFeedback} from '../../composables';
+import {activeElementFor, isDocument, isShadowRoot} from '../../composables/nodeType';
 import {useAnnounceAt} from '../../composables/useAnnounce';
 import {useAnnounceRenderedText} from '../../composables/useAnnounceRenderedText';
 import {useImperativeHandle} from '../../composables/useMergedRefs';
@@ -275,7 +275,7 @@ registerEnglishFallback(english);
 
 defineOptions({name: 'AstryxMultiSelector', inheritAttrs: false});
 
-const props = withDefaults(defineProps<MultiSelectorProps>(), {
+const props = withDefaults(defineProps<MultiSelectorProps<T>>(), {
   isLabelHidden: false,
   isOptional: false,
   isRequired: false,

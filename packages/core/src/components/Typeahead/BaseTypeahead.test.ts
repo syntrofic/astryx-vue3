@@ -31,7 +31,7 @@ async function render(props: Record<string, unknown> = {}): Promise<string> {
 
 function mountBase(props: Record<string, unknown> = {}) {
   return mount(BaseTypeahead as Component, {
-    props: {searchSource: makeSource(), ...props},
+    props: {searchSource: makeSource(), hasEntriesOnFocus: true, ...props},
     attachTo: document.body,
   });
 }

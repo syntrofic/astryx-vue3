@@ -27,6 +27,7 @@ export interface SideNavCollapsibleConfig {
   isCollapsed?: boolean;
   onCollapsedChange?: (isCollapsed: boolean) => void;
   hasButton?: boolean;
+  buttonLabel?: string;
 }
 
 export const SideNavCollapseContext: InjectionKey<ComputedRef<SideNavCollapseState>> =

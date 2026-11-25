@@ -28,7 +28,7 @@ const SFC_SOURCE = readFileSync(
 async function renderSsr(
   props: Record<string, unknown>,
 ): Promise<string> {
-  const app = createSSRApp({render: () => h(InputClearButton, props as never)});
+  const app = createSSRApp({render: () => h(InputClearButton, {onClick: () => {}, ...props} as never)});
   return renderToString(app);
 }
 

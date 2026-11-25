@@ -126,11 +126,9 @@ export interface BaseTypeaheadProps<T extends SearchableItem = SearchableItem> {
   inputXStyle?: XStyle;
   ariaLabelledBy?: string;
   ariaDescribedBy?: string;
-  menuWidth?: number | string;
+  menuWidth?: number;
   menu?: BaseTypeaheadMenu;
   anchorRef?: ((el: HTMLElement | null) => void) | {current: HTMLElement | null};
-  menuAnchor?: HTMLElement | null;
-  inputReturnTarget?: () => HTMLElement | null;
   handleRef?: VueRef<BaseTypeaheadHandle>;
   xstyle?: XStyle;
   onOpenChange?: (isOpen: boolean) => void;
@@ -170,15 +168,14 @@ export interface TypeaheadProps<T extends SearchableItem = SearchableItem>
   onOpenChange?: (isOpen: boolean) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
   handleRef?: VueRef<BaseTypeaheadHandle>;
-  menuWidth?: number | string;
+  menuWidth?: number;
   menu?: BaseTypeaheadMenu;
-  contentXstyle?: XStyle;
   'data-testid'?: string;
 }
 
 /** 官方 TypeaheadItemProps 的 Vue 投影。 */
-export interface TypeaheadItemProps {
-  item: SearchableItem;
+export interface TypeaheadItemProps<T extends SearchableItem = SearchableItem> {
+  item: T;
   icon?: TypeaheadContent;
   description?: string;
   isDisabled?: boolean;

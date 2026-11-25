@@ -17,8 +17,8 @@ export interface InputClearButtonProps {
    * The visible tooltip is always the localized generic "Clear".
    */
   label: string;
-  /** 点击清除（官方 `onClick`）。 */
-  onClick?: (event: MouseEvent) => void;
+  /** 点击清除（官方必填 `onClick`）。 */
+  onClick: (event: MouseEvent) => void;
   /** 调用方样式（官方 `xstyle`；官方把 `height/flex-shrink` 加在这里）。 */
   xstyle?: XStyle;
   /** 附加到清除图标上的类名（官方 `iconClassName`）。 */

@@ -6,7 +6,7 @@
       <div>（Field 输入/状态包装层）
         <div class="astryx-typeahead" data-size [data-status]>
           <VisuallyHidden v-if="inputGroup" :id="ids.inputLabelId">{{ label }}</VisuallyHidden>
-      <div class="astryx-typeahead__content-lane" :style="toStyle(contentXstyle)">
+      <div class="astryx-typeahead__content-lane">
             [token 隐藏标签 + token]
             <input role=combobox … />
             <template>（BaseTypeahead 的 Layer 惰性哨兵）
@@ -42,7 +42,7 @@
       @keydown="handleWrapperKeyDown">
       <RenderContent v-if="leadingIcon != null" :content="leadingIcon" />
       <VisuallyHidden v-if="inputGroup" :id="ids.inputLabelId">{{ label }}</VisuallyHidden>
-      <div class="astryx-typeahead__content-lane" :style="toStyle(contentXstyle)">
+      <div class="astryx-typeahead__content-lane">
         <template v-if="showToken">
           <span :id="ids.tokenValueId" hidden>{{ valueLabel }}</span>
           <span
@@ -91,8 +91,7 @@
           :aria-required="isEffectivelyRequired ? 'true' : callerAriaRequired()"
           :menu="resolvedMenu"
           :menu-width="menuWidth"
-          :menu-anchor="wrapperEl"
-          :input-return-target="getInputReturnTarget"
+          :anchor-ref="wrapperAnchorRef"
           :handle-ref="handleRef"
           @change="handleChange"
           @change-query="handleChangeQuery"
@@ -124,7 +123,7 @@
   </component>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends SearchableItem">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Typeahead/Typeahead.tsx（918 行）
 
@@ -165,6 +164,7 @@ import {Icon, renderIconSlot} from '../Icon';
 import {Tooltip} from '../Tooltip';
 import {Spinner} from '../Spinner';
 import {provideTypeaheadBusyIndicator} from './busyIndicatorLane';
+import {provideBaseTypeaheadFocus} from './BaseTypeaheadFocusContext';
 import {useAnnounce} from '../../composables';
 import {useInputStatusIcon} from '../../composables/useInputStatusIcon';
 import {isImeKeyEvent} from '../../composables/platform';
@@ -178,7 +178,7 @@ import type {
 
 defineOptions({name: 'AstryxTypeahead', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TypeaheadProps>(), {
+const props = withDefaults(defineProps<TypeaheadProps<T>>(), {
   isLabelHidden: false,
   isOptional: false,
   isRequired: false,
@@ -199,14 +199,13 @@ const props = withDefaults(defineProps<TypeaheadProps>(), {
   emptySearchText: undefined,
   disabledMessage: undefined,
   startIcon: undefined,
-  contentXstyle: undefined,
-});
+ });
 
 const size = useSize(() => props.size, 'md');
 
 const emit = defineEmits<{
-  (e: 'change', value: TypeaheadValue): void;
-  (e: 'update:value', value: TypeaheadValue): void;
+  (e: 'change', value: TypeaheadValue<T>): void;
+  (e: 'update:value', value: TypeaheadValue<T>): void;
   (e: 'changeQuery', query: string): void;
   (e: 'openChange', isOpen: boolean): void;
 }>();
@@ -268,6 +267,8 @@ const resolvedMenu = computed(() => props.menu == null
 function getInputReturnTarget(): HTMLElement | null {
   return showToken.value ? tokenButtonEl.value : baseRef.value?.el ?? null;
 }
+provideBaseTypeaheadFocus({inputReturnTarget: getInputReturnTarget});
+const wrapperAnchorRef = computed(() => ({current: wrapperEl.value}));
 const showsDisabledMessage = computed(() => isDisabled.value && !!props.disabledMessage);
 const leadingIcon = computed(() => renderIconSlot(props.startIcon, {size: 'sm', color: 'secondary'}));
 const {statusIcon, describedBy: statusDescribedBy} = useInputStatusIcon(() => ({
@@ -354,7 +355,7 @@ function inputAttrs() {
 }
 
 // ---- 事件转发 --------------------------------------------------------------
-function handleChange(value: TypeaheadValue): void {
+function handleChange(value: TypeaheadValue<T>): void {
   isEditing.value = false;
   emit('update:value', value);
   emit('change', value);
@@ -434,8 +435,6 @@ defineExpose({
   close: () => baseRef.value?.close(),
 });
 
-// 保留类型引用
-export type {SearchableItem};
 </script>
 
 <style>

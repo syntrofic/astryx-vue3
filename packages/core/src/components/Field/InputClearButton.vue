@@ -35,7 +35,7 @@
     :style="props.style"
     :aria-describedby="describedBy"
     is-icon-only
-    @click.capture="props.onClickCapture?.($event)"
+    @click.capture="internalClickCapture?.($event)"
     @pointerdown="handlePointerDown"
     @mousedown.prevent
     @click="handleClick">
@@ -75,17 +75,21 @@ provideButtonHitArea(CLEAR_BUTTON_HIT_AREA);
 
 defineOptions({name: 'AstryxInputClearButton', inheritAttrs: false});
 
-const props = withDefaults(defineProps<InputClearButtonProps & {
-  /** Internal hooks for clearing next to an open popover. */
-  onPointerDown?: (event: PointerEvent) => void;
-  onClickCapture?: (event: MouseEvent) => void;
-}>(), {
+const props = withDefaults(defineProps<InputClearButtonProps>(), {
   xstyle: undefined,
   iconClassName: undefined,
 });
 
 const attrs = useAttrs();
 const t = useFieldTranslator();
+// 官方 InternalInputClearButton 的内部钩子不是公共 props。Vue 侧经 attrs
+// 接收同一对象键，既不暴露进 `InputClearButtonProps`，也不把它们透传到 DOM。
+const internalClickCapture = computed(() =>
+  attrs.onClickCapture as ((event: MouseEvent) => void) | undefined,
+);
+const internalPointerDown = computed(() =>
+  (attrs.onPointerDown ?? attrs.onPointerdown) as ((event: PointerEvent) => void) | undefined,
+);
 
 /** 官方 `themeProps('input-clear-button')` / `themeProps('input-clear-icon')`。 */
 const buttonTargetClass = themeProps('input-clear-button').class;
@@ -137,11 +141,11 @@ function handlePointerDown(event: PointerEvent): void {
   if (event.pointerType !== 'touch') {
     event.preventDefault();
   }
-  props.onPointerDown?.(event);
+  internalPointerDown.value?.(event);
 }
 
 function handleClick(event: MouseEvent): void {
-  props.onClick?.(event);
+  props.onClick(event);
 }
 </script>
 

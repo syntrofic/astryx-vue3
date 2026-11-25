@@ -440,9 +440,9 @@ export interface PowerSearchEditorProps {
 
 export interface PowerSearchComponentOverride {
   /** Replaces the full token pill for filters of this type. */
-  readonly Token?: Component;
+  readonly Token?: Component<PowerSearchTokenProps>;
   /** Replaces the full editor popover content for filters of this type. */
-  readonly Editor?: Component;
+  readonly Editor?: Component<PowerSearchEditorProps>;
 }
 
 export type PowerSearchComponents = Partial<
