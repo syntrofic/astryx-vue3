@@ -176,7 +176,9 @@ describe('defineTheme({motion})', () => {
   it('未设置 motion 的主题令牌与默认一致', () => {
     const theme = defineTheme({name: 'noMotion'});
     expect(theme.tokens['--duration-medium']).toBeUndefined();
-    expect(theme.__axes).toBeUndefined();
+    // Official resolveThemeGenerativeAxes always returns an object (empty
+    // here): every defined theme carries `__axes`, possibly empty.
+    expect(theme.__axes).toEqual({});
     expect(resolveThemeMotion(theme).durations['--duration-medium']).toBe(
       '410ms',
     );

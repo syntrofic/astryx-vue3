@@ -69,7 +69,7 @@ function collectCustomPropertyReferences(
       match;
       match = CSS_VAR_PATTERN.exec(value)
     ) {
-      refs.add(match[1]);
+      refs.add(match[1]!);
     }
     return;
   }
@@ -194,7 +194,7 @@ export function assertNoTokenCycles(
 
     const hasCycle =
       component.length > 1 ||
-      (dependencies.get(component[0]) ?? []).includes(component[0]);
+      (dependencies.get(component[0]!) ?? []).includes(component[0]!);
     if (
       !hasCycle ||
       (relevantNames &&
@@ -205,7 +205,7 @@ export function assertNoTokenCycles(
 
     const start =
       component.find(componentName => relevantNames?.has(componentName)) ??
-      component[0];
+      component[0]!;
     const cycle = findCyclePath(start, new Set(component)).join(' -> ');
     throw new Error(
       `${context ? `${context}: ` : ''}Theme token cycle detected: ${cycle}.`,

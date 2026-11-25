@@ -97,14 +97,14 @@ export function fromOklch(color: OKLCH): RGBA {
   for (let i = 0; i < 40; i++) {
     const rgb = oklchToLinear({...color, c});
     if (rgb.every(v => v >= -1e-4 && v <= 1 + 1e-4)) {
-      const [r, g, b] = rgb.map(v => fromLinear(Math.min(1, Math.max(0, v))));
+      const [r, g, b] = rgb.map(v => fromLinear(Math.min(1, Math.max(0, v)))) as [number, number, number];
       return {r, g, b, a: 1};
     }
     c *= 0.9;
   }
   const [r, g, b] = oklchToLinear({...color, c: 0}).map(v =>
     fromLinear(Math.min(1, Math.max(0, v))),
-  );
+  ) as [number, number, number];
   return {r, g, b, a: 1};
 }
 

@@ -29,25 +29,25 @@
  */
 
 /** Newline per CSS Syntax §4.2 (after preprocessing, CR and FF are newlines). */
-function isNewline(ch: string): boolean {
+function isNewline(ch: string | undefined): boolean {
   return ch === '\n' || ch === '\r' || ch === '\f';
 }
 
-function isWhitespace(ch: string): boolean {
+function isWhitespace(ch: string | undefined): boolean {
   return ch === ' ' || ch === '\t' || isNewline(ch);
 }
 
-function isHexDigit(ch: string): boolean {
-  return /^[0-9a-fA-F]$/.test(ch);
+function isHexDigit(ch: string | undefined): boolean {
+  return ch !== undefined && /^[0-9a-fA-F]$/.test(ch);
 }
 
 /** Name-start code point: letter, underscore, or any non-ASCII code point. */
-function isNameStart(ch: string): boolean {
-  return /^[A-Za-z_]$/.test(ch) || ch.charCodeAt(0) >= 0x80;
+function isNameStart(ch: string | undefined): boolean {
+  return ch !== undefined && (/^[A-Za-z_]$/.test(ch) || ch.charCodeAt(0) >= 0x80);
 }
 
-function isNameChar(ch: string): boolean {
-  return isNameStart(ch) || /^[0-9-]$/.test(ch);
+function isNameChar(ch: string | undefined): boolean {
+  return ch !== undefined && (isNameStart(ch) || /^[0-9-]$/.test(ch));
 }
 
 /** CSS Syntax §3.3 preprocessing, for scanning only; emitted bytes stay intact. */
@@ -59,7 +59,7 @@ function preprocess(input: string): string {
     if (code >= 0xd800 && code <= 0xdbff) {
       const next = normalized.charCodeAt(index + 1);
       if (next >= 0xdc00 && next <= 0xdfff) {
-        output += normalized[index] + normalized[index + 1];
+        output += normalized[index]! + normalized[index + 1]!;
         index++;
       } else {
         output += '\uFFFD';
@@ -67,7 +67,7 @@ function preprocess(input: string): string {
     } else if (code >= 0xdc00 && code <= 0xdfff) {
       output += '\uFFFD';
     } else {
-      output += normalized[index];
+      output += normalized[index]!;
     }
   }
   return output;
@@ -202,7 +202,7 @@ function consumeUrl(
 ): {end: number} | {reason: string} {
   let i = pos;
   while (i < input.length) {
-    const ch = input[i];
+    const ch = input[i]!;
     if (ch === ')') {
       return {end: i + 1};
     }
@@ -250,7 +250,7 @@ export function checkDeclarationValue(input: string): string | null {
   const open: string[] = [];
   let i = 0;
   while (i < value.length) {
-    const ch = value[i];
+    const ch = value[i]!;
 
     if (ch === '/' && value[i + 1] === '*') {
       const close = value.indexOf('*/', i + 2);
@@ -309,7 +309,7 @@ export function checkDeclarationValue(input: string): string | null {
       if (ch === '{' && open.length === 0) {
         return 'an unquoted "{" would open a nested block';
       }
-      open.push(CLOSER[ch]);
+      open.push(CLOSER[ch]!);
       i++;
       continue;
     }
@@ -482,7 +482,7 @@ export function analyzeDeclarationValue(
 
   let index = 0;
   while (index < value.length) {
-    const character = value[index];
+    const character = value[index]!;
     if (isWhitespace(character)) {
       index++;
       continue;
@@ -558,7 +558,7 @@ export function analyzeDeclarationValue(
     }
     if (character === '(' || character === '[' || character === '{') {
       recordTopLevel({type: 'other', value: character});
-      open.push(CLOSER[character]);
+      open.push(CLOSER[character]!);
       index++;
       continue;
     }

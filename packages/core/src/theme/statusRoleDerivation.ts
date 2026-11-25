@@ -109,7 +109,7 @@ function resolveValue(
   }
   const ref = /^var\(\s*(--[\w-]+)\s*(?:,(.*))?\)$/s.exec(value);
   if (ref) {
-    const resolved = resolveToken(tokens, ref[1], mode, seen);
+    const resolved = resolveToken(tokens, ref[1]!, mode, seen);
     return (
       resolved ??
       (ref[2] ? resolveValue(tokens, ref[2], mode, seen) : undefined)

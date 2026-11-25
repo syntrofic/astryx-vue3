@@ -1,15 +1,48 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// Port of @astryxdesign/core@0.7.17 src/theme/themeAdaptations.ts.
+// 移植自 @astryxdesign/core@0.7.17 src/theme/themeAdaptations.ts（全量对齐版；
+// 仅 MotionScaleConfig 改从本地合并模块 ./themeMotion 导入）
 
-import {assertNoTokenCycles, resolveAdaptationLocalTokens} from './localTokens';
-import {analyzeDeclarationValue, checkDeclarationValue, checkDeclarationName} from './declarationBoundary';
-import type {ComponentStyleMap, DefinedTheme, TokenName, TokenValue} from './defineTheme';
+/**
+ * @file themeAdaptations.ts
+ * @input Ordered environment-conditioned theme value rules from defineTheme
+ * @output Validated breakpoint metadata, the compact definition, the size-edge
+ *   spellings (range features and the StyleX "below" key), and resolved
+ *   CSS-first rule layers
+ * @position Theme system core; consumed by defineTheme, AppShell, and the CSS compiler
+ *
+ * Adaptations are deliberately closed and ordered. Width points are fixed names,
+ * sparse rules and reserved token routing are rejected during normalization,
+ * condition fields are ANDed, and rule order is the precedence model: every
+ * matching rule writes after the root theme and later matching writes win.
+ * Invariant type-scale component defaults already declared at root are omitted;
+ * authored rule leaves and generated token writes retain their cascade order.
+ * Token cycles are judged after each reachable ordered cascade is complete.
+ *
+ * SYNC: When modified, update:
+ * - /packages/core/src/theme/defineTheme.ts (`DefineThemeInput.adaptations`)
+ * - /packages/core/src/theme/generateThemeRules.ts (`generateAdaptationCSS`)
+ * - /packages/core/src/AppShell/AppShell.tsx (named breakpoint consumption)
+ * - /packages/cli/assets/theme.template.ts
+ * - /packages/cli/assets/docs/theme.doc.mjs
+ * - /packages/cli/api/theme/build/build.mjs
+ */
+
+import type {ComponentStyleMap, TokenName, TokenValue} from './defineTheme';
 import type {TypographyConfig, TypographyRole} from './types';
+import type {
+  MotionScaleConfig,
+  ThemeMotionConfig,
+  ThemeMotionKnobs,
+} from './themeMotion';
 import type {RadiusScaleConfig} from './expandRadiusScale';
 import type {ColorScaleConfig} from './expandColorScale';
-import {resolveThemeValues} from './resolveThemeValues';
+import {resolveThemeValues, type ThemeValuesInput} from './resolveThemeValues';
 import {withoutUnsetComponents} from './mergeComponents';
-import type {MotionScaleConfig, ThemeMotionConfig, ThemeMotionKnobs} from './themeMotion';
+import {assertNoTokenCycles, resolveAdaptationLocalTokens} from './localTokens';
+
+// =============================================================================
+// Public authoring vocabulary
+// =============================================================================
 
 /** Fixed names for viewport-width tier start points. */
 export const WIDTH_BREAKPOINT_NAMES = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
@@ -529,6 +562,9 @@ export function normalizeThemeAdaptations(
   };
 }
 
+// =============================================================================
+// Axis completion and rule resolution
+// =============================================================================
 
 function mergeRole(
   root: TypographyRole | undefined,
@@ -671,6 +707,49 @@ function completeMotion(
   };
 }
 
+function valueToThemeInput(
+  themeName: string,
+  ruleIndex: number,
+  value: ThemeAdaptationValue,
+  axes: ThemeGenerativeAxes,
+): ThemeValuesInput {
+  const path = `defineTheme("${themeName}").adaptations.rules[${ruleIndex}].value`;
+  return {
+    typography: value.typography
+      ? completeTypography(
+          axes.typography,
+          value.typography,
+          `${path}.typography`,
+        )
+      : undefined,
+    color: value.color ? {...axes.color, ...value.color} : undefined,
+    radius: value.radius
+      ? completeRadius(axes.radius, value.radius, `${path}.radius`)
+      : undefined,
+    motion: value.motion
+      ? completeMotion(axes.motion, value.motion, `${path}.motion`)
+      : undefined,
+    tokens: value.tokens,
+    components: value.components,
+  };
+}
+
+function assertConcreteLeaf(value: unknown, path: string): void {
+  if (typeof value === 'string') {
+    if (/\b(?:NaN|undefined)\b/.test(value)) {
+      throw new Error(`${path} resolved to the invalid CSS value "${value}".`);
+    }
+    return;
+  }
+  if (isRecord(value)) {
+    for (const [key, nested] of Object.entries(value)) {
+      assertConcreteLeaf(nested, `${path}.${key}`);
+    }
+    return;
+  }
+  throw new Error(`${path} must resolve to a concrete CSS string.`);
+}
+
 function mediaQueryForCondition(
   themeName: string,
   ruleIndex: number,
@@ -715,113 +794,163 @@ function mediaQueryForCondition(
   return parts.join(' and ');
 }
 
+type PointerEnvironment =
+  NonNullable<ThemeAdaptationCondition['pointer']> | 'none';
+type ContrastEnvironment =
+  NonNullable<ThemeAdaptationCondition['contrast']> | 'custom';
+type MotionEnvironment = NonNullable<ThemeAdaptationCondition['motion']>;
 
-function assertConcreteLeaf(value: unknown, path: string): void {
-  if (typeof value === 'string') {
-    const reason = checkDeclarationValue(value);
-    if (reason || /\b(?:NaN|undefined)\b/.test(value)) {
-      throw new Error(`${path} resolved to an invalid CSS value${reason ? `: ${reason}` : ''}.`);
-    }
-    return;
-  }
-  if (isRecord(value)) {
-    for (const [key, nested] of Object.entries(value)) {
-      if (nested === undefined) continue;
-      if (typeof nested === 'string' && checkDeclarationName(key)) {
-        throw new Error(`${path}.${key} must use a valid CSS property name.`);
-      }
-      assertConcreteLeaf(nested, `${path}.${key}`);
-    }
-    return;
-  }
-  throw new Error(`${path} must resolve to a concrete CSS string.`);
+interface AdaptationEnvironment {
+  width: number;
+  pointer: PointerEnvironment;
+  contrast: ContrastEnvironment;
+  motion: MotionEnvironment;
 }
 
-function assertNoAdaptationCycles(
+const ENVIRONMENT_VALUES = {
+  pointer: ['coarse', 'fine', 'none'],
+  contrast: ['more', 'less', 'no-preference', 'custom'],
+  motion: ['reduce', 'no-preference'],
+} as const satisfies {
+  pointer: ReadonlyArray<PointerEnvironment>;
+  contrast: ReadonlyArray<ContrastEnvironment>;
+  motion: ReadonlyArray<MotionEnvironment>;
+};
+type EnvironmentTypes = {
+  pointer: PointerEnvironment;
+  contrast: ContrastEnvironment;
+  motion: MotionEnvironment;
+};
+const COMPLETE_ENVIRONMENT_VALUES: {
+  [Axis in keyof EnvironmentTypes]: Exclude<
+    EnvironmentTypes[Axis],
+    (typeof ENVIRONMENT_VALUES)[Axis][number]
+  > extends never
+    ? (typeof ENVIRONMENT_VALUES)[Axis]
+    : never;
+} = ENVIRONMENT_VALUES;
+
+/** Whether one normalized rule matches one representative environment cell. */
+function conditionMatchesEnvironment(
+  condition: ThemeAdaptationCondition,
+  points: WidthBreakpoints,
+  environment: AdaptationEnvironment,
+): boolean {
+  const from = condition.width?.from;
+  if (from !== undefined && environment.width < points[from]) {
+    return false;
+  }
+  const below = condition.width?.below;
+  if (below !== undefined && environment.width >= points[below]) {
+    return false;
+  }
+  if (
+    condition.pointer !== undefined &&
+    condition.pointer !== environment.pointer
+  ) {
+    return false;
+  }
+  if (
+    condition.contrast !== undefined &&
+    condition.contrast !== environment.contrast
+  ) {
+    return false;
+  }
+  if (
+    condition.motion !== undefined &&
+    condition.motion !== environment.motion
+  ) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Reject token cycles reachable in any matching adaptation-rule cascade.
+ *
+ * Conditions use a finite, closed vocabulary. Sampling zero and each named
+ * width boundary covers every distinct width truth region; the discrete axes
+ * enumerate every browser state relevant to the supported queries. For each
+ * reachable match set, portable and local writes are applied in authored order
+ * before checking the effective graph, so a later matching rule may
+ * intentionally repair an earlier cycle just as it does in CSS.
+ */
+function assertNoReachableTokenCycles(
   themeName: string,
   points: WidthBreakpoints,
-  root: Record<string, string>,
+  rootTokens: Record<string, string>,
+  rootLocalTokens: Record<string, string> | undefined,
   rules: ResolvedThemeAdaptationRule[],
 ): void {
-  const writes = rules.map(rule => ({...rule.localTokens, ...rule.tokens}));
-  if (writes.every(write => Object.keys(write).length === 0)) return;
-
-  const checked = new Set<string>();
-  const analyze = new Map<string, ReturnType<typeof analyzeDeclarationValue>>();
-  function read(value: string) {
-    let result = analyze.get(value);
-    if (!result) {
-      result = analyzeDeclarationValue(String(value));
-      analyze.set(value, result);
-    }
-    return result;
+  const tokenRuleIndexes = rules.flatMap((rule, index) =>
+    Object.keys(rule.tokens).length > 0 ||
+    (rule.localTokens && Object.keys(rule.localTokens).length > 0)
+      ? [index]
+      : [],
+  );
+  if (tokenRuleIndexes.length === 0) {
+    return;
   }
-  for (const width of [0, ...WIDTH_BREAKPOINT_NAMES.map(name => points[name])]) {
-    for (const pointer of ['coarse', 'fine', 'none']) {
-      for (const contrast of ['more', 'less', 'no-preference', 'custom']) {
-        for (const motion of ['reduce', 'no-preference']) {
-          const indices = rules.flatMap(({when}, index) => {
-            const {from, below} = when.width ?? {};
-            return Object.keys(writes[index]).length > 0 &&
-              (from === undefined || width >= points[from]) &&
-              (below === undefined || width < points[below]) &&
-              (when.pointer === undefined || when.pointer === pointer) &&
-              (when.contrast === undefined || when.contrast === contrast) &&
-              (when.motion === undefined || when.motion === motion)
-              ? [index] : [];
-          });
-          const signature = indices.join(',');
-          if (!signature || checked.has(signature)) continue;
-          checked.add(signature);
 
-          const effective = new Map(Object.entries(root));
-          const relevant = new Set<string>();
-          for (const index of indices) {
-            for (const [name, value] of Object.entries(writes[index])) {
-              const previous = effective.get(name);
-              if (previous !== undefined && read(previous).important && !read(value).important) continue;
-              effective.set(name, value);
-              relevant.add(name);
+  const widthEnvironments = [
+    0,
+    ...WIDTH_BREAKPOINT_NAMES.map(name => points[name]),
+  ];
+  const checkedMatchSets = new Set<string>();
+
+  for (const width of widthEnvironments) {
+    for (const pointer of COMPLETE_ENVIRONMENT_VALUES.pointer) {
+      for (const contrast of COMPLETE_ENVIRONMENT_VALUES.contrast) {
+        for (const motion of COMPLETE_ENVIRONMENT_VALUES.motion) {
+          const environment = {width, pointer, contrast, motion};
+          const matchingRuleIndexes = tokenRuleIndexes.filter(index =>
+            conditionMatchesEnvironment(rules[index]!.when, points, environment),
+          );
+          if (matchingRuleIndexes.length === 0) {
+            continue;
+          }
+
+          const signature = matchingRuleIndexes.join(',');
+          if (checkedMatchSets.has(signature)) {
+            continue;
+          }
+          checkedMatchSets.add(signature);
+
+          const effective = {...rootTokens, ...rootLocalTokens};
+          const relevantNames = new Set<string>();
+          for (const index of matchingRuleIndexes) {
+            const rule = rules[index]!;
+            Object.assign(effective, rule.tokens, rule.localTokens);
+            for (const name of Object.keys(rule.tokens)) {
+              relevantNames.add(name);
+            }
+            for (const name of Object.keys(rule.localTokens ?? {})) {
+              relevantNames.add(name);
             }
           }
+
+          const indexes = matchingRuleIndexes.join(', ');
+          const queries = matchingRuleIndexes
+            .map(index => rules[index]!.query)
+            .join('; ');
+          const ruleContext = `defineTheme("${themeName}").adaptations ${
+            matchingRuleIndexes.length === 1 ? 'rule' : 'overlapping rules'
+          } [${indexes}] (${queries})`;
           assertNoTokenCycles(
-            Object.fromEntries(effective),
-            `defineTheme("${themeName}").adaptations rules [${signature}]`,
-            relevant,
+            effective,
+            ruleContext,
+            relevantNames,
+            // A value no matching rule sets is the theme's own root token (a
+            // root local token that holds itself is refused before this).
+            name =>
+              relevantNames.has(name)
+                ? ruleContext
+                : `defineTheme("${themeName}").tokens`,
           );
         }
       }
     }
   }
-}
-
-function resolveWrites(
-  values: Partial<Record<string, TokenValue>> | undefined,
-  path: string,
-  locals: Record<string, string>,
-): Record<string, string> {
-  const writes: [string, string][] = [];
-  for (const [name, value] of Object.entries(values ?? {})) {
-    if (value === undefined) continue;
-    if (!/^--[^\s:;{}()[\]"'\\]+$/u.test(name)) {
-      throw new Error(`${path}["${name}"] must use a valid CSS custom-property name.`);
-    }
-    if (Object.hasOwn(locals, name)) {
-      throw new Error(`${path}["${name}"] must be written through value.localTokens.`);
-    }
-    if (typeof value === 'string') {
-      assertConcreteLeaf(value, `${path}["${name}"]`);
-      writes.push([name, value]);
-    } else if (Array.isArray(value) && value.length === 2 &&
-      typeof value[0] === 'string' && typeof value[1] === 'string') {
-      const resolved = `light-dark(${value[0]}, ${value[1]})`;
-      assertConcreteLeaf(resolved, `${path}["${name}"]`);
-      writes.push([name, resolved]);
-    } else {
-      throw new Error(`${path}["${name}"] must be a string or a [light, dark] string pair.`);
-    }
-  }
-  return Object.fromEntries(writes);
 }
 
 /**
@@ -954,79 +1083,95 @@ function omitRootTypeScaleDefaults(
   return Object.keys(components).length > 0 ? components : undefined;
 }
 
-/** Lower ordered environment rules to the declarations the theme will emit. */
+/** Lower ordered normalized rules to concrete CSS writes. */
 export function resolveThemeAdaptationRules(
   themeName: string,
   adaptations: NormalizedThemeAdaptations,
   axes: ThemeGenerativeAxes,
   rootTokens: Record<string, string>,
-  rootLocals: Record<string, string> = {},
+  rootLocalTokens: Record<string, string> | undefined,
   rootComponents?: ComponentStyleMap,
 ): ResolvedThemeAdaptationRule[] | undefined {
-  if (adaptations.rules.length === 0) return undefined;
-  const rules = adaptations.rules.map(({when, value}, index) => {
-    const path = `defineTheme("${themeName}").adaptations.rules[${index}].value`;
-    const typography = value.typography
-      ? completeTypography(axes.typography, value.typography, `${path}.typography`)
-      : undefined;
-    const ownTokens = resolveWrites(value.tokens, `${path}.tokens`, rootLocals);
-    const resolved = resolveThemeValues({
-      typography,
-      color: value.color ? {...axes.color, ...value.color} : undefined,
-      radius: value.radius ? completeRadius(axes.radius, value.radius, `${path}.radius`) : undefined,
-      motion: value.motion ? completeMotion(axes.motion, value.motion, `${path}.motion`) : undefined,
-      tokens: ownTokens,
-      components: value.components,
-    }, undefined, {
-      strictTokens: true,
-      inheritedCharacter: axes.motion?.character,
-      standardBeneath: rootTokens['--ease-standard'],
-    });
-    const localTokens = resolveAdaptationLocalTokens(themeName, index, value.localTokens, rootLocals);
-    for (const [name, value] of Object.entries(localTokens ?? {})) {
-      assertConcreteLeaf(value, `${path}.localTokens["${name}"]`);
+  if (adaptations.rules.length === 0) {
+    return undefined;
+  }
+
+  const resolvedRules = adaptations.rules.map((rule, index) => {
+    const input = valueToThemeInput(themeName, index, rule.value, axes);
+    const resolved = resolveThemeValues(
+      input,
+      undefined,
+      // Authored adaptation values are a new surface with no legacy
+      // acceptance to preserve, so a malformed token is rejected here rather
+      // than emitted. The root path stays lenient for compatibility.
+      // SYNC: packages/core/src/theme/resolveThemeValues.ts (resolveTokenValue)
+      // A rule without motion of its own keeps the theme's character, so its
+      // explicit --ease-standard leaves that character's curves alone; one
+      // at 'standard' matches the theme's --ease-standard.
+      {
+        strictTokens: true,
+        inheritedCharacter: axes.motion?.character,
+        standardBeneath: rootTokens['--ease-standard'],
+      },
+    );
+    for (const [name, value] of Object.entries(resolved.tokens)) {
+      assertConcreteLeaf(
+        value,
+        `defineTheme("${themeName}").adaptations.rules[${index}].value.tokens["${name}"]`,
+      );
     }
-    assertConcreteLeaf(resolved.tokens, `${path}.tokens`);
-    if (resolved.components) assertConcreteLeaf(resolved.components, `${path}.components`);
+    if (resolved.components) {
+      assertConcreteLeaf(
+        resolved.components,
+        `defineTheme("${themeName}").adaptations.rules[${index}].value.components`,
+      );
+    }
+
+    for (const name of Object.keys(rule.value.tokens ?? {})) {
+      if (
+        rootLocalTokens &&
+        Object.prototype.hasOwnProperty.call(rootLocalTokens, name)
+      ) {
+        throw new Error(
+          `defineTheme("${themeName}").adaptations.rules[${index}].value.tokens["${name}"] matches an enrolled theme-local declaration; write it through value.localTokens instead.`,
+        );
+      }
+    }
+
+    const localTokens = resolveAdaptationLocalTokens(
+      themeName,
+      index,
+      rule.value.localTokens,
+      rootLocalTokens,
+    );
+
     return {
-      when,
-      query: mediaQueryForCondition(themeName, index, when, adaptations.widthBreakpoints),
+      when: rule.when,
+      query: mediaQueryForCondition(
+        themeName,
+        index,
+        rule.when,
+        adaptations.widthBreakpoints,
+      ),
       tokens: resolved.tokens,
       localTokens,
-      components: typography?.scale
-        ? omitRootTypeScaleDefaults(resolved.components, rootComponents, withoutUnsetComponents(value.components))
+      components: input.typography?.scale
+        ? omitRootTypeScaleDefaults(
+            resolved.components,
+            rootComponents,
+            // A value the rule leaves undefined is no write of its own.
+            withoutUnsetComponents(rule.value.components),
+          )
         : resolved.components,
     };
   });
-  assertNoAdaptationCycles(themeName, adaptations.widthBreakpoints, {...rootTokens, ...rootLocals}, rules);
-  return rules;
-}
 
-/** Read or reconstruct the rules retained by a runtime or prebuilt theme. */
-export function resolvedAdaptationRules(
-  theme: DefinedTheme,
-): ResolvedThemeAdaptationRule[] {
-  // Retained metadata is part of the built-theme contract. Validate it even
-  // when a concrete rule cache is present so a stale or malformed breakpoint
-  // map cannot bypass the same checks live themes receive.
-  const normalized =
-    theme.__adaptations === undefined
-      ? undefined
-      : normalizeThemeAdaptations(theme.name, theme.__adaptations, undefined);
-  if (Array.isArray(theme.__adaptationRules)) {
-    return theme.__adaptationRules;
-  }
-  if (normalized === undefined) {
-    return [];
-  }
-  return (
-    resolveThemeAdaptationRules(
-      theme.name,
-      normalized,
-      theme.__axes ?? {},
-      theme.tokens,
-      theme.localTokens,
-      theme.components,
-    ) ?? []
+  assertNoReachableTokenCycles(
+    themeName,
+    adaptations.widthBreakpoints,
+    rootTokens,
+    rootLocalTokens,
+    resolvedRules,
   );
+  return resolvedRules;
 }

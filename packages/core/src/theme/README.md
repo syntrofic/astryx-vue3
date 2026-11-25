@@ -128,5 +128,11 @@ node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json
   derived var 与容器 padding、`@dark` 三种模式分支。
 - `Theme.test.ts`：SSR 输出面（属性/类/无 `<style>`）、嵌套、`useTheme` SSR 读取、客户端样式注入与清理、
   `<html>` 根同步、mode 切换响应性、无 Provider 时按注册表 + `<html>` 回退。
+- `useTheme.test.ts`：SSR 无 Provider 渲染、客户端 `<html data-theme>` 回退，以及一条针对性回归——
+  此前 `useRootAttrsVersion` 在 setup 里以 `flush: 'sync'` 创建 watcher；Vue 会把 SSR-setup 标志置位期间
+  创建的 sync watcher 路由进 `useSSRContext()`，而该标志在 SSR 中断（组件 setup 抛错）后不会复位，
+  导致同进程后续**客户端**挂载以 `TypeError: __watcherHandles` 崩溃。修复后 watcher 只在 `onMounted`
+  内按默认 flush 创建（SSR 不产生任何订阅，与官方「server 读 null、不订阅」一致），
+  回归用例验证 SSR 中断后的客户端挂载不再放大故障。
 
 未覆盖 / 裁剪项见 `docs/parity/Theme.md`。

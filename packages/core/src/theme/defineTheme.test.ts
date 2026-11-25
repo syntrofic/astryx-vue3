@@ -233,23 +233,17 @@ describe('defineTheme', () => {
     });
   });
 
-  describe('trimmed authoring fields', () => {
-    it('throws for each trimmed field', () => {
-      const fields = [
-        ['icons', {}],
-        ['iconVariants', ['outline']],
-        ['indicators', {}],
-      ] as const;
-      for (const [field, value] of fields) {
-        expect(() =>
-          defineTheme({
-            name: `trimmed-${field}`,
-            tokens: {},
-            [field]: value,
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          } as any),
-        ).toThrow(new RegExp(`\`${field}\` is not ported`));
-      }
+  describe('authoring fields', () => {
+    it('accepts `icons`, `iconVariants` and `indicators` (ported fields)', () => {
+      const theme = defineTheme({
+        name: 'full-authoring',
+        icons: {},
+        iconVariants: ['outline'],
+        indicators: {},
+      });
+      expect(theme.icons).toEqual({});
+      expect(theme.iconVariants).toEqual(['outline']);
+      expect(theme.indicators).toEqual({});
     });
 
     it('accepts `motion` (tempo / character / MotionScaleConfig)', () => {

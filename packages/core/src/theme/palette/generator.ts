@@ -707,12 +707,12 @@ function darkChromaMultiplier(
     ? taper.familyMultipliers[family.id]
     : taper.edgeMultiplier;
   if (stop <= taper.throughStop) {
-    return edge;
+    return edge!;
   }
   const recovery = smoothstep(
     (stop - taper.throughStop) / (taper.recoverAtStop - taper.throughStop),
   );
-  return edge + (1 - edge) * recovery;
+  return edge! + (1 - edge!) * recovery;
 }
 
 function generateRamp(
