@@ -1824,7 +1824,7 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
   return {fromFile, shapeFor, callableBinding, valueBinding, componentProps, vueComponentParameters, vueNativeBase};
 }
 
-function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRef}) {
+function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRef}, componentName) {
   const {props: expected} = upstream;
   const {props: actual} = local;
   const missing = [...expected.keys()].filter(name => !actual.has(name)).sort();
@@ -1878,6 +1878,12 @@ function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRe
     const alias = name.endsWith('El') ? `${name.slice(0, -2)}Ref` : name === 'anchor' ? 'anchorRef' : undefined;
     if (alias && expected.has(alias) && actual.has(alias)) {
       observedVueExtraBindings[name] = {elementAlias: alias};
+    }
+    if (componentName === 'Tokenizer' && name === 'tokens' && expected.has('value') && actual.has('value')) {
+      observedVueExtraBindings[name] = {vueAlias: 'value'};
+    }
+    if (componentName === 'Tooltip' && name === 'id' && expected.has('content')) {
+      observedVueExtraBindings[name] = {internalProjection: 'tooltip-id'};
     }
   }
 
@@ -2388,7 +2394,7 @@ function hasInheritedAttributes(type, depth = 0) {
 
 function isReactRenderer(type) {
   if (type?.library === 'react') {
-    return ['ReactNode', 'ReactElement', 'JSX.Element'].includes(type.symbol);
+    return ['ReactNode', 'ReactElement', 'JSX.Element', 'FunctionComponentElement'].includes(type.symbol);
   }
   if (type?.union) {
     return type.union.map(member => JSON.parse(member)).every(member =>
@@ -2455,7 +2461,7 @@ function compareVueSfcSignature(evidence, expected, record, comparison) {
     templateForwardsAttrs(record.template);
   if (inheritedAttributes && !forwardsAttributes) return fail('attrs', bindings);
 
-  const props = componentPropComparison(upstreamProps, localProps, bindings);
+  const props = componentPropComparison(upstreamProps, localProps, bindings, evidence.name);
   const unmappedMissing = props.missing.filter(name => props.observedVueBindings[name] === undefined &&
     !(name === 'data-testid' && forwardsAttributes));
   const unmappedExtra = props.extra.filter(name => !isVueBasePropExtra(name, inheritedAttributes) &&

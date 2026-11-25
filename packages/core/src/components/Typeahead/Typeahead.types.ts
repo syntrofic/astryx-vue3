@@ -168,7 +168,6 @@ export interface TypeaheadProps<T extends SearchableItem = SearchableItem>
   onOpenChange?: (isOpen: boolean) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
   handleRef?: VueRef<BaseTypeaheadHandle>;
-  menuWidth?: number;
   menu?: BaseTypeaheadMenu;
   'data-testid'?: string;
 }
