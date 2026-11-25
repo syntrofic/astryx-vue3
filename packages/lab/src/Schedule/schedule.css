@@ -1,11 +1,11 @@
 /* Copyright (c) Meta Platforms, Inc. and affiliates. */
 @layer astryx-base {
   .astryx-schedule { display: flex; flex-direction: column; min-width: 0; min-height: 0; color: var(--color-text-primary); }
-  .astryx-schedule__frame, .astryx-schedule__content { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; min-width: 0; }
-  .astryx-schedule__frame { flex: 1; overflow: hidden; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-container); background: var(--color-background-card); }
+  .astryx-schedule__frame { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: hidden; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-container); background: var(--color-background-card); }
   .astryx-schedule__header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--spacing-3); align-items: center; padding: var(--spacing-3) var(--spacing-4); border-block-end: var(--border-width) solid var(--color-border); }
-  .astryx-schedule__header > div { display: flex; align-items: center; gap: var(--spacing-8); }
-  .astryx-schedule__header > div:last-child { justify-content: end; }
+  .astryx-schedule__header-controls { justify-self: start; }
+  .astryx-schedule__header-title { justify-self: center; min-width: 0; text-align: center; }
+  .astryx-schedule__header-status { justify-self: end; min-width: 0; }
   .astryx-schedule__title { display: inline-flex; align-items: center; gap: var(--spacing-2); }
   .astryx-schedule__title-emphasis { font-weight: var(--font-weight-bold); }
   .astryx-schedule__loading-spinner { display: inline-flex; }
@@ -253,10 +253,6 @@
   .astryx-schedule__agenda-now { position: relative; block-size: 10px; margin-block: var(--spacing-0-5); }
   .astryx-schedule__agenda-now::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: 4px; border-block-start: 2px solid var(--color-border-orange); }
   .astryx-schedule__agenda-now::after { content: ''; position: absolute; inset-inline-start: -1px; inline-size: 10px; block-size: 10px; border-radius: var(--radius-full); background: var(--color-border-orange); }
-  @media (max-width: 560px) {
-    .astryx-schedule__header { grid-template-columns: 1fr 1fr; }
-    .astryx-schedule__header > div:nth-child(2) { grid-row: 1; grid-column: 1 / -1; }
-  }
 }
 
 @layer astryx-base {

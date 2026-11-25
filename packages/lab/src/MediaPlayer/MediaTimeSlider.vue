@@ -70,13 +70,18 @@ const segments = computed(() => {
       start,
       width: Math.max(
         0,
-        edges[index + 1] - (index + 2 === edges.length ? 0 : 1) - start,
+        (edges[index + 1] ?? width.value) - (index + 2 === edges.length ? 0 : 1) - start,
       ),
     };
   });
 });
-const chapterAt = (time: number) =>
-  chapters.value.findLast((chapter) => chapter.start <= time);
+const chapterAt = (time: number) => {
+  let found;
+  for (const chapter of chapters.value) {
+    if (chapter.start <= time) found = chapter;
+  }
+  return found;
+};
 const markersAt = (time: number, reach: number) =>
   (props.markers ?? []).filter(
     (marker) => Math.abs(marker.time - time) <= reach,

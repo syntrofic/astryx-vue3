@@ -6,7 +6,9 @@ import {IconButton} from '@syntrofic/core/IconButton';
 import {useCommittedRef} from '@syntrofic/core/composables';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {themeProps} from '@syntrofic/core/utils';
-import {MediaPlayButton, MediaSeekButton, MediaTime} from './MediaButtons';
+import MediaPlayButton from './MediaPlayButton.vue';
+import MediaSeekButton from './MediaSeekButton.vue';
+import MediaTime from './MediaTime.vue';
 import {mediaIcon} from './mediaIcons';
 import {useMediaPlayerContext} from './MediaPlayerContext';
 import MediaPlaybackRate from './MediaPlaybackRate.vue';
@@ -37,6 +39,8 @@ watch([root, () => props.title, () => props.subtitle, () => props.artworkSrc,
   const session = view?.navigator.mediaSession;
   const Metadata = view?.MediaMetadata;
   if (!session || !Metadata) return;
+  const mediaSession = session;
+  const MediaMetadataCtor = Metadata;
   let metadata: MediaMetadata | undefined;
   const handlers: Partial<Record<MediaSessionAction, MediaSessionActionHandler>> = {
     play: () => void store.actions.play(),
@@ -51,22 +55,22 @@ watch([root, () => props.title, () => props.subtitle, () => props.artworkSrc,
     try { session?.setActionHandler(action, handler); } catch { /* Platform-specific action. */ }
   }
   const actions = new Set([...Object.keys(handlers), 'previoustrack', 'nexttrack'] as MediaSessionAction[]);
-  const ownsSession = () => metadata != null && session.metadata === metadata;
+  const ownsSession = () => metadata != null && mediaSession.metadata === metadata;
   function syncSession() {
     const {isPaused} = store.getState();
     if (!isPaused && !ownsSession()) {
-      metadata = new Metadata({title: props.title, artist: props.subtitle ?? '',
+      metadata = new MediaMetadataCtor({title: props.title, artist: props.subtitle ?? '',
         artwork: props.artworkSrc != null ? [{src: props.artworkSrc}] : []});
-      session.metadata = metadata;
+      mediaSession.metadata = metadata;
       for (const action of actions) setHandler(action, handlers[action] ?? null);
     }
-    if (ownsSession()) session.playbackState = isPaused ? 'paused' : 'playing';
+    if (ownsSession()) mediaSession.playbackState = isPaused ? 'paused' : 'playing';
   }
   const stop = store.subscribe(syncSession);
   cleanup(() => {
     stop();
     if (ownsSession()) {
-      session.metadata = null;
+      mediaSession.metadata = null;
       for (const action of actions) setHandler(action, null);
     }
   });

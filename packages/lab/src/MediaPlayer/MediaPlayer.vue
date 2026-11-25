@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, mergeProps, onBeforeUnmount, provide, ref, shallowRef, useAttrs, useTemplateRef, watch} from 'vue';
-import {isElement, isHTMLElement, isNode, useAnnounce} from '@syntrofic/core/composables';
+import {isElement, isHTMLElement, useAnnounce} from '@syntrofic/core/composables';
 import {useLocale, useTranslator} from '@syntrofic/core/i18n';
 import {useInteractionModalityTracking} from '@syntrofic/core/internal/touch';
 import {composeEventHandlers, focusOutlineProps, themeProps, toStyle} from '@syntrofic/core/utils';
@@ -32,6 +32,8 @@ let touch = false;
 let disposed = false;
 const focusStyle = focusOutlineProps.focusVisible();
 const shortcutInputTypes = new Set(['button', 'checkbox', 'radio', 'range', 'reset', 'submit']);
+const isNode = (value: unknown): value is Node =>
+  typeof value === 'object' && value != null && typeof (value as Node).nodeType === 'number';
 
 const stop = store.subscribe(() => {
   const previous = state.value;
@@ -136,7 +138,7 @@ function onKeydownInternal(event: KeyboardEvent) {
       const rates = DEFAULT_PLAYBACK_RATES;
       const found = rates.findIndex(rate => rate >= info.playbackRate);
       const index = found < 0 ? rates.length - 1 : found;
-      const next = rates[Math.max(0, Math.min(rates.length - 1, index + (event.key === '>' ? 1 : -1)))];
+      const next = rates[Math.max(0, Math.min(rates.length - 1, index + (event.key === '>' ? 1 : -1)))] ?? info.playbackRate;
       actions.setPlaybackRate(next);
       announce(t('@astryx.mediaPlayer.announceSpeed', {rate: new Intl.NumberFormat(locale.value, {maximumFractionDigits: 2}).format(next)}));
       break;

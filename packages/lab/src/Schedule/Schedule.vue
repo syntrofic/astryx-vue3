@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="Options extends ScheduleViewOptions = ScheduleViewOptions">
+<script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, onMounted, provide, shallowRef, useTemplateRef, watch} from 'vue';
 import {plainDateFromInstant, themeProps, toStyle, useLocale} from '@syntrofic/core';
@@ -9,10 +9,10 @@ import {getRangeEvents} from './eventLoader';
 import {defaultSchedulePlugins} from './plugins';
 import {createZonedDateTime} from './zonedDateTime';
 import type {ScheduleProps} from './Schedule.types';
-import type {ScheduleViewOptions, ZonedDateTimeRange} from './types';
+import type {ZonedDateTimeRange} from './types';
 import './schedule.css';
 
-const props = withDefaults(defineProps<ScheduleProps<Options>>(), {headingLevel: 3});
+const props = withDefaults(defineProps<ScheduleProps>(), {headingLevel: 3});
 const mountTime = Date.now();
 const locale = useLocale();
 const timezone = computed(() => props.timezoneID ?? getBrowserTimezoneID());
@@ -90,7 +90,8 @@ function syncLoadingAnnouncement() {
   if (!doc) return;
   const shouldAnnounce = isLoading.value && !announcedLoading;
   announcedLoading = isLoading.value;
-  if (shouldAnnounce && doc.readyState === 'complete') announce('Loading events', 'polite');
+  const insideLiveContainer = el.value?.parentElement?.closest('[role="log"], [role="status"], [role="alert"], [aria-live="polite"], [aria-live="assertive"]') != null;
+  if (shouldAnnounce && doc.readyState === 'complete' && !insideLiveContainer) announce('Loading events', 'polite');
 }
 onMounted(syncLoadingAnnouncement);
 watch(isLoading, syncLoadingAnnouncement, {flush: 'post'});
