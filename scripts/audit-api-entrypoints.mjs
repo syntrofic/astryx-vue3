@@ -1856,7 +1856,7 @@ function componentPropComparison(upstream, local, {emits, defaultSlot, exposesRe
   // they do not obscure real discriminated-union differences.
   const branchNoise = name =>
     vueBasePropExtras.has(name) || domPropExtras.has(name) || name === 'ref' ||
-    name === 'defaultValue' || name === 'modelValue' || name.startsWith('onUpdate:');
+    name === 'containerRef' || name === 'dialogRef' || name === 'defaultValue' || name === 'modelValue' || name.startsWith('onUpdate:');
   const canonicalBranches = (branches, side) => [...new Set(branches.map(shape => JSON.stringify(
     JSON.parse(shape)
       .map(([name]) => name)
