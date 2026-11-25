@@ -41,6 +41,19 @@ export interface UseGestureRecognizerOptions {
   isEnabled?: MaybeRefOrGetter<boolean>;
   /** Let the host set touch-action (and long-press callout) styles. @default true */
   manageStyle?: boolean;
+  /**
+   * Accepted and ignored: every attachment reads each event's pointer
+   * (`spec:AST-094` FR43). Kept so callers written before FR43 compile.
+   * @deprecated
+   */
+  perEventPointer?: boolean;
+  /**
+   * The element is an action group, sibling actions a held pointer slides
+   * across (`family:action-groups` FR5): the host serves it where the
+   * primary pointer is fine too (`AttachOptions.actionGroup`).
+   * @default false
+   */
+  actionGroup?: boolean;
 }
 
 /**
@@ -128,7 +141,13 @@ export function useGestureRecognizer<R extends GestureRecognizer>(
     detachAttachment = getGestureHost(target.ownerDocument).attach(
       target,
       recognizer,
-      {manageStyle},
+      {
+        manageStyle,
+        // `perEventPointer` 与 `actionGroup`：官方在 AttachOptions 上接受；
+        // 本版宿主不消费（上游 0.7.17 中 registration.actionGroup 只写不读）。
+        perEventPointer: options.perEventPointer,
+        actionGroup: options.actionGroup,
+      },
     );
   }
 

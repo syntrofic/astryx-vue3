@@ -3,7 +3,7 @@
 
 /**
  * @file useFocusTrap.ts
- * @output useFocusTrap / useFocusRegionContainment /
+ * @output useFocusTrap / useFocusTrapInternal / useFocusRegionContainment /
  *   useFocusTrapEscapeCompatibilitySignal / hasActiveFocusTrapEscape /
  *   collapseRadioGroups / getFocusableElements（re-export）
  * @position 焦点陷阱与 Tab 包含逻辑。Dialog / BottomSheet / Drawer / Lightbox /
@@ -22,17 +22,19 @@
  * - 键盘导航导致焦点逃出容器时拉回；鼠标点击逃出不拉回（交给 light dismiss）。
  * - 容器的程序化初始焦点（容器自身或 tabindex=-1 的标题）也按文档顺序决定
  *   Tab/Shift+Tab 的边缘。
- *
- * 语义差异（Vue ↔ React / 未移植部分，登记在 docs/parity/composables.md）：
- * - 官方把 Escape 交给共享的 layer dismissal 栈（`Layer/useLayerDismissal`），
- *   trap 自身**不监听** Escape；Vue 版该栈尚未移植，因此当调用方提供
- *   `onEscape` 且 trap 激活时，trap 自己监听 document keydown 的 Escape。
- *   等 Layer 移植后应删除这段监听并改为加入共享栈（接口保持 `onEscape`）。
- *   同时保留官方的 `hasActiveFocusTrapEscape` 兼容计数。
+ * - Escape 交给共享 layer dismissal 栈（`Layer/useLayerDismissal`）：trap 自身
+ *   不监听 Escape，栈把每次按键路由给最上层注册层。没有 `onEscape` 的 trap 不可
+ *   dismiss、不入栈。
  * - 共享 focusReturn 跟踪 opener、trigger、anchor 和移除后的焦点修复。
  *   Modal dialog 的关闭后恢复由其原生宿主处理。
- * - `isActive` 与 `onEscape` 在 Vue 版是响应式的（`MaybeRefOrGetter`），
- *   React 版通过重新渲染传递；行为等价。
+ *
+ * Vue ↔ React 适配（合法映射）：
+ * - `isActive` / `tracksFocusWhile` / `restoresFocus` 接受 `MaybeRefOrGetter`，
+ *   React 版通过重新渲染传递最新值；行为等价。
+ * - `containerRef` 是 Vue `Ref<T | null>`（模板 ref），对应 React `RefObject`。
+ * - `tracksFocusWhile` / `restoresFocus` 是 Vue 侧内部扩展（Layer.vue 的
+ *   `returnFocus` prop 与「打开期间跟踪、trap 只在 trapFocus 时包含」需要），
+ *   仅出现在 InternalFocusTrapOptions 上，公开 `useFocusTrap` 签名与官方一致。
  */
 
 import {
@@ -47,7 +49,7 @@ import {
   type Ref,
 } from 'vue';
 import {getFocusableElements} from './focusableSelector';
-import {isHTMLElement} from './nodeType';
+import {isHTMLElement, isModalDialog} from './nodeType';
 import {
   cancelLayerFocus,
   moveFocusOutOfHiddenLayer,
@@ -56,21 +58,28 @@ import {
   trackLayerFocus,
   type LayerFocusRecord,
 } from '../utils/focusReturn';
+import {sharedState} from '../utils/sharedRealm';
+import {useLayerDismissal} from '../components/Layer/useLayerDismissal';
 
 // 与官方一致：重新导出给需要自行走 Tab 停靠点的模块。
 export {getFocusableElements};
+
+// 已挂载的 Escape-dismissible 焦点陷阱数。`hasActiveFocusTrapEscape` 早于共享
+// 栈存在，必须继续只统计焦点陷阱 —— 栈现在还承载了从不困住焦点的层族
+// （tooltip、hover card），把它们算进去会误报「上方有 trap」。各 Core 副本共享。
+const escapeTraps = sharedState('hooks/use-focus-trap/escape-traps', 1, () => ({
+  count: 0,
+}));
 
 /**
  * 当前是否有「可被 Escape 关闭」的焦点陷阱处于激活状态。
  *
  * @deprecated 官方的焦点陷阱不再拥有 Escape 协调 —— 所有覆盖层共用同一个
- *   dismissal 栈。Vue 版在 Layer 移植前保留该只读兼容信号。
+ *   dismissal 栈。保留该只读兼容信号。
  */
 export function hasActiveFocusTrapEscape(): boolean {
   return escapeTraps.count > 0;
 }
-
-const escapeTraps = {count: 0};
 
 /**
  * 为「Escape 由别处（共享栈）协调」的焦点陷阱维护已弃用的兼容信号。
@@ -79,6 +88,10 @@ const escapeTraps = {count: 0};
 export function useFocusTrapEscapeCompatibilitySignal(
   isActive: MaybeRefOrGetter<boolean>,
 ): void {
+  // SSR：官方 useEffect 不在服务端运行，服务端渲染不注册。
+  if (typeof window === 'undefined') {
+    return;
+  }
   // 同步模块级计数；兼容信号读它。
   watchEffect(onCleanup => {
     if (!toValue(isActive)) {
@@ -188,8 +201,12 @@ function focusLastDescendant(container: HTMLElement): boolean {
 }
 
 // 所有焦点 region 共享的容器集合：持有焦点的最内层 region 响应 Tab，
-// 嵌套 region 不会同时应答一次按键。
-const activeRegionContainers = new Set<HTMLElement>();
+// 嵌套 region 不会同时应答一次按键。各 Core 副本共享。
+const activeRegionContainers = sharedState(
+  'hooks/use-focus-trap/active-region-containers',
+  1,
+  () => new Set<HTMLElement>(),
+);
 
 function hasInnerRegionHolding(
   container: HTMLElement,
@@ -219,6 +236,7 @@ function hasInnerRegionHolding(
  *
  * `useFocusTrap` 组合本函数；Dialog / BottomSheet / Lightbox 直接调用它
  * （它们的原生生命周期已经拥有焦点进入与返回）。
+ * 内部 API：不从 hooks 入口再导出。
  */
 export function useFocusRegionContainment(
   containerRef: Readonly<Ref<HTMLElement | null>>,
@@ -391,17 +409,8 @@ export function useFocusRegionContainment(
 export interface UseFocusTrapOptions {
   /** 焦点陷阱当前是否激活。 */
   isActive: MaybeRefOrGetter<boolean>;
-  tracksFocusWhile?: MaybeRefOrGetter<boolean>;
   /** Escape 按下时的回调。 */
   onEscape?: () => void;
-  restoresFocus?: MaybeRefOrGetter<boolean>;
-  /** Explicit opener when a caller moved focus inside before activation. */
-  getRestoreTarget?: () => HTMLElement | null;
-  getTrigger?: () => HTMLElement | null;
-  getAnchor?: () => Element | null;
-  getRestoreFallback?: () => HTMLElement | null;
-  restoreFocusTo?: (element: HTMLElement) => void;
-  layerId?: string | null;
 }
 
 /** `useFocusTrap` 的返回值。 */
@@ -412,13 +421,14 @@ export interface UseFocusTrapReturn<
   containerRef: Ref<T | null>;
   /** 聚焦容器内第一个可聚焦元素。 */
   focusFirst: () => void;
-  /** 立即执行焦点返回（覆盖层开始关闭、且仍持有焦点时调用）。 */
-  returnFocus: () => void;
-  moveFocusOut: (first?: HTMLElement | null) => void;
 }
 
 /**
- * 在容器元素内困住焦点，实现 WAI-ARIA dialog 焦点陷阱模式。
+ * 在容器元素内困住焦点，实现 WAI-ARIA dialog 焦点陷阱模式：
+ * - 监听容器所属 document 的焦点事件，逃出即拉回；
+ * - Tab / Shift+Tab 两端回绕；
+ * - 失活或卸载时把焦点还给激活前的元素（焦点已自行离开、或从未进入的除外），
+ *   共享的 focusReturn 链负责 opener / trigger / anchor 的取舍。
  *
  * @example
  * ```ts
@@ -433,18 +443,97 @@ export interface UseFocusTrapReturn<
 export function useFocusTrap<T extends HTMLElement = HTMLElement>(
   options: UseFocusTrapOptions,
 ): UseFocusTrapReturn<T> {
+  return useFocusTrapInternal<T>(options);
+}
+
+/**
+ * 包内部选项；不从包入口再导出（对应官方 InternalFocusTrapOptions）。
+ * `tracksFocusWhile` / `restoresFocus` 是 Vue 侧扩展，供 Layer 这类
+ * 「打开期间要跟踪、但 trap 只在 trapFocus 时包含」的宿主使用。
+ */
+export interface InternalFocusTrapOptions extends UseFocusTrapOptions {
+  /**
+   * 失活时要恢复焦点的元素，在激活时读取。对「激活前已把焦点移进层内」的
+   * 覆盖层，激活时的焦点已在内部，所以由覆盖层指定 opener。返回 null 则回退
+   * 到激活时聚焦的元素。
+   */
+  getRestoreTarget?: () => HTMLElement | null;
+  /** opener 消失时组件自己的替身，在失活时读取，排在 opener 与 trigger 之后。 */
+  getRestoreFallback?: () => HTMLElement | null;
+  /**
+   * 替代共享移动的自定义聚焦函数，让调用方知道哪次聚焦属于归还。
+   */
+  restoreFocusTo?: (element: HTMLElement) => void;
+  /** 覆盖层当前的 trigger，应对 opener 重新挂载。 */
+  getTrigger?: () => HTMLElement | null;
+  /** 覆盖层当前的 anchor（不是 trigger 时）。 */
+  getAnchor?: () => Element | null;
+  /** trigger 的 `aria-controls` 所指的 id。 */
+  layerId?: string | null;
+  /**
+   * Vue 扩展：焦点跟踪（opener 记录 / 归还链）的激活条件；缺省与 `isActive`
+   * 相同。Layer 用它把「打开即记录」与「trapFocus 才包含焦点」解耦。
+   */
+  tracksFocusWhile?: MaybeRefOrGetter<boolean>;
+  /**
+   * Vue 扩展：false 时既不开始记录、失活/卸载也只取消记录而不归还焦点
+   * （宿主自己处理焦点恢复，或明确关闭归还）。
+   */
+  restoresFocus?: MaybeRefOrGetter<boolean>;
+}
+
+export interface InternalFocusTrapReturn<
+  T extends HTMLElement = HTMLElement,
+> extends UseFocusTrapReturn<T> {
+  /**
+   * 立即执行焦点返回（覆盖层开始关闭、且仍持有焦点时调用）。
+   * 之后的失活清理发现记录已结束，无事可做。
+   */
+  returnFocus: () => void;
+  /**
+   * 在层保持打开的状态下把焦点移出容器：先尝试 `first` 中第一个可聚焦者，
+   * 再沿焦点归还链。
+   */
+  moveFocusOut: (first: ReadonlyArray<Element | null>) => boolean;
+}
+
+/**
+ * `useFocusTrap` 的内部形态：公开 API 委托给它，包内的覆盖层
+ * （Popover 等）通过它接入焦点归还链。
+ */
+export function useFocusTrapInternal<T extends HTMLElement = HTMLElement>(
+  options: InternalFocusTrapOptions,
+): InternalFocusTrapReturn<T> {
   const containerRef: Ref<T | null> = shallowRef<T | null>(null);
-  const isMounted = shallowRef(false);
 
   // 与官方一致：一个表达式同时驱动共享栈注册与已弃用的兼容计数，两者不会对
-  // 「本 trap 是否激活」产生分歧。没有 onEscape 的 trap 不可 dismiss。
-  useFocusTrapEscapeCompatibilitySignal(
-    computed(() => toValue(options.isActive) && options.onEscape != null),
+  // 「本 trap 是否激活」产生分歧。没有 onEscape 的 trap 不可 dismiss、不入栈，
+  // 按键继续向下传给底下的层。
+  const isEscapeTrap = computed(
+    () => toValue(options.isActive) && options.onEscape != null,
   );
 
   // Tab / Shift+Tab 在激活期间于容器内回绕。
-  useFocusRegionContainment(containerRef as Readonly<Ref<HTMLElement | null>>, options.isActive);
+  useFocusRegionContainment(
+    containerRef as Readonly<Ref<HTMLElement | null>>,
+    options.isActive,
+  );
 
+  // 加入共享 layer dismissal 栈：trap 自己不监听 Escape，栈持有一份监听器并
+  // 把每次按键路由给最上层（DOM 嵌套 + 深度 + 注册顺序）。
+  useLayerDismissal({
+    isActive: isEscapeTrap,
+    onDismiss: () => {
+      options.onEscape?.();
+    },
+    // trap 自己不渲染，无法包一层 depth provider；把容器交给栈，两个 DOM 嵌套
+    // 的 trap 仍按正确次序应答。
+    getContainer: () => containerRef.value,
+  });
+
+  useFocusTrapEscapeCompatibilitySignal(isEscapeTrap);
+
+  /** 聚焦容器内第一个可聚焦元素。 */
   const focusFirst = (): void => {
     const container = containerRef.value;
     if (container != null) {
@@ -452,117 +541,118 @@ export function useFocusTrap<T extends HTMLElement = HTMLElement>(
     }
   };
 
+  /**
+   * 共享层焦点归还（`utils/focusReturn`）。激活时记录 opener 及其替身；
+   * 失活 —— 或提前的 `returnFocus` —— 归还关闭时会被遗落的焦点。覆盖层是
+   * 命令式打开的（`showPopover()`），浏览器只为 opener 仍在的 auto popover
+   * 恢复焦点，所以归还由 trap 拥有。从未进入容器的焦点（保持焦点在输入框的
+   * listbox popup）或已自行离开的焦点不被移动。
+   */
   let focusReturnRecord: LayerFocusRecord | null = null;
-  const tracksFocus = () => toValue(options.tracksFocusWhile ?? options.isActive);
+  // 移除修复在记录建立时就装好：观察器必须先于 DOM 拆除就位。
+  let repairOnRemoval: ((repair: () => void) => void) | null = null;
 
-  const beginFocusReturnRecord = (): void => {
+  const tracksFocus = (): boolean =>
+    toValue(options.tracksFocusWhile ?? options.isActive);
+
+  const beginTracking = (): void => {
+    if (focusReturnRecord != null || toValue(options.restoresFocus) === false) {
+      return;
+    }
     const container = containerRef.value;
-    if (!container || focusReturnRecord || toValue(options.restoresFocus) === false) return;
-    const ownerDocument = container.ownerDocument;
-    const doc = ownerDocument.hasFocus() || typeof document === 'undefined' ? ownerDocument : document;
     focusReturnRecord = trackLayerFocus({
       getLayer: () => containerRef.value ?? container,
-      opener: options.getRestoreTarget?.(),
-      getTrigger: options.getTrigger,
-      getAnchor: options.getAnchor,
-      getRestoreFallback: options.getRestoreFallback,
-      focus: options.restoreFocusTo,
-      layerId: options.layerId,
-      doc,
+      opener: options.getRestoreTarget?.() ?? null,
+      getTrigger: () => options.getTrigger?.() ?? null,
+      getRestoreFallback: () => options.getRestoreFallback?.() ?? null,
+      getAnchor: () => options.getAnchor?.() ?? null,
+      layerId: options.layerId ?? null,
+      focus:
+        options.restoreFocusTo == null
+          ? undefined
+          : element => options.restoreFocusTo?.(element),
+      doc: container?.ownerDocument,
     });
+    repairOnRemoval =
+      container == null ? null : prepareFocusRepairOnRemoval(container);
   };
 
-  const restoreFocus = (): void => {
+  /** 失活/卸载清理，顺序与官方 effect cleanup 一致。 */
+  const endTracking = (): void => {
     const record = focusReturnRecord;
+    const repair = repairOnRemoval;
     focusReturnRecord = null;
-    if (!record) return;
-    if (toValue(options.restoresFocus) !== false) restoreLayerFocus(record);
-    else cancelLayerFocus(record);
+    repairOnRemoval = null;
+    if (record == null || record.isDone) {
+      return;
+    }
+    if (toValue(options.restoresFocus) === false) {
+      cancelLayerFocus(record);
+      return;
+    }
+    const container = containerRef.value;
+    // 退出全程保持 modal 的 <dialog>（滑出的 scrim Drawer）把归还交给
+    // dialog 自己的关闭：页面其余部分仍是 inert。
+    if (container != null && isModalDialog(container)) {
+      cancelLayerFocus(record);
+      return;
+    }
+    if (container == null || container.isConnected) {
+      restoreLayerFocus(record);
+      cancelLayerFocus(record);
+      return;
+    }
+    // 激活期间被移除（连同宿主或整个视图）。仍在页面上的 opener 立即接焦点；
+    // 否则归还需等移除完成，避免落在同一次移除正在带走的元素上。
+    if (restoreLayerFocus(record, {isOpenerOnly: true})) {
+      return;
+    }
+    repair?.(() => {
+      restoreLayerFocus(record, {warnsWhenNothingQualifies: false});
+    });
+    queueMicrotask(() => cancelLayerFocus(record));
   };
 
   watch(
     [containerRef, tracksFocus],
-    ([container, isActive]) => {
-      if (container && isActive) beginFocusReturnRecord();
-      else restoreFocus();
+    ([, tracking]) => {
+      if (tracking) {
+        beginTracking();
+      } else {
+        endTracking();
+      }
     },
     {flush: 'post'},
   );
 
-  // ---- Escape（临时偏差：官方由共享 layer dismissal 栈协调） ----
-  let escapeDocument: Document | null = null;
-  const handleEscape = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape' && event.key !== 'Esc') {
-      return;
-    }
-    if (event.defaultPrevented || event.isComposing) {
-      return;
-    }
-    options.onEscape?.();
-  };
-  const syncEscapeListener = (): void => {
-    const shouldListen =
-      isMounted.value &&
-      toValue(options.isActive) &&
-      options.onEscape != null &&
-      containerRef.value != null;
-    const doc = containerRef.value?.ownerDocument ?? null;
-    if (!shouldListen || doc == null) {
-      if (escapeDocument != null) {
-        escapeDocument.removeEventListener('keydown', handleEscape);
-        escapeDocument = null;
-      }
-      return;
-    }
-    if (escapeDocument === doc) {
-      return;
-    }
-    const previous = escapeDocument;
-    previous?.removeEventListener('keydown', handleEscape);
-    escapeDocument = doc;
-    doc.addEventListener('keydown', handleEscape);
-  };
-
   onMounted(() => {
-    isMounted.value = true;
+    // `watch` 只追踪变化：挂载时就处于激活态的 trap（SSR 水合、初始打开）
+    // 在这里补记，与官方 effect 的首跑对应。容器尚未就位也照记 —— 记录通过
+    // getLayer 闭包在归还时再解析元素。
     if (tracksFocus()) {
-      // `watch(..., {immediate})` 在水合/首次渲染时容器可能尚未赋值，挂载后补记。
-      if (focusReturnRecord == null) {
-        beginFocusReturnRecord();
-      }
-    }
-    syncEscapeListener();
-  });
-  watch([containerRef, () => toValue(options.isActive)], syncEscapeListener, {
-    flush: 'post',
-  });
-  onBeforeUnmount(() => {
-    isMounted.value = false;
-    if (escapeDocument != null) {
-      escapeDocument.removeEventListener('keydown', handleEscape);
-      escapeDocument = null;
-    }
-    const record = focusReturnRecord;
-    const container = containerRef.value;
-    focusReturnRecord = null;
-    if (!record) return;
-    if (container && toValue(options.restoresFocus) !== false) {
-      prepareFocusRepairOnRemoval(container)(() => {
-        restoreLayerFocus(record, {warnsWhenNothingQualifies: false});
-      });
-      queueMicrotask(() => cancelLayerFocus(record));
-    } else {
-      cancelLayerFocus(record);
+      beginTracking();
     }
   });
+  onBeforeUnmount(endTracking);
 
-  /** 立即执行焦点返回（官方同名 API：覆盖层开始关闭且仍持有焦点时调用）。 */
+  /** 立即执行焦点返回；记录保留，失活清理凭 isDone 跳过。 */
   const returnFocus = (): void => {
-    restoreFocus();
+    const record = focusReturnRecord;
+    if (record != null) {
+      restoreLayerFocus(record);
+    }
   };
 
-  const moveFocusOut = (first: HTMLElement | null = null): void => {
-    if (focusReturnRecord) moveFocusOutOfHiddenLayer(focusReturnRecord, [first]);
+  const moveFocusOut = (first: ReadonlyArray<Element | null>): boolean => {
+    const record = focusReturnRecord;
+    if (record == null) {
+      return false;
+    }
+    // 并行开发过渡：个别调用方仍按旧签名传单个元素；归一化为列表后语义相同。
+    const list: ReadonlyArray<Element | null> = Array.isArray(first)
+      ? first
+      : ([first] as unknown as Array<Element | null>);
+    return moveFocusOutOfHiddenLayer(record, list);
   };
 
   return {containerRef, focusFirst, returnFocus, moveFocusOut};

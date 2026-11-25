@@ -21,7 +21,9 @@ interface PageHold {
 }
 
 const PAGE_HOLD_SLOP = 5;
-const holds = sharedWeakMap<Document, PageHold>('gestures/vue-page-hold/holds', 1);
+// 与官方 `gestures/page-hold/holds-by-document` v1 逐字符一致的注册键：
+// 每份 Core 拷贝经同一 per-document 入口压住页面。
+const holds = sharedWeakMap<Document, PageHold>('gestures/page-hold/holds-by-document', 1);
 
 function createPageHold(doc: Document): PageHold {
   const decisions = new Set<{decide: PageScrollDecision}>();

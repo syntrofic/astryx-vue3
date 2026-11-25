@@ -17,8 +17,14 @@
  */
 
 import {getCurrentScope, onScopeDispose} from 'vue';
+import {sharedState} from '../../utils/sharedRealm';
 
-const sync = {syncingDepth: 0};
+// 与官方 `gestures/gesture-sync/state` v1 逐字符一致的注册键：一份页面上
+// 每份 Core 拷贝共享同一个同步深度（一份拷贝的 effect 内取消同样压住
+// 另一份拷贝的回调）。
+const sync = sharedState('gestures/gesture-sync/state', 1, () => ({
+  syncingDepth: 0,
+}));
 
 /** Runs `body` as a gesture sync (see `syncingDepth`). */
 export function syncingGestures<T>(body: () => T): T {

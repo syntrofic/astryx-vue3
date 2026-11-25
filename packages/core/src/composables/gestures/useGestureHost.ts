@@ -33,6 +33,7 @@ import {subscribeInput} from '../../utils/inputStream';
 import {markTouchEndCancelled} from '../../utils/touchEndMark';
 import {holdsTouch, isInputShield} from '../../components/Layer/inputHold';
 import {isApplePlatform} from '../platform';
+import {isCoarsePointer, watchCoarsePointer} from '../mediaQuery';
 import {deriveTouchAction, intersectTouchAction} from './touchAction';
 import {markTouchAction, TOUCH_ACTION_ATTRIBUTE, unmarkTouchAction} from './touchActionRule';
 import {createNativeScrollProbe} from './nativeScroll';
@@ -65,6 +66,14 @@ export interface GestureHostOptions {
   inputMode?: 'auto' | 'pointer-events';
   /** Auto corrects iOS WebKit's layout hit test during compositor motion. */
   presentedHitTesting?: 'auto' | 'always' | 'never';
+  /**
+   * Whether the primary pointer is coarse (a phone, a tablet). Gestures
+   * attach for every pointer (`spec:AST-094` FR43); where it is fine, an
+   * element that uses a gesture keeps one passive `pointerdown` listener and
+   * the page's listeners last only a press (FR24).
+   * @default `(pointer: coarse)` on the document's window
+   */
+  isPrimaryPointerCoarse?: () => boolean;
 }
 
 export interface AttachOptions {
@@ -74,6 +83,19 @@ export interface AttachOptions {
    * @default true
    */
   manageStyle?: boolean;
+  /**
+   * Accepted and ignored: every attachment reads each event's pointer
+   * (`spec:AST-094` FR43). Kept so callers written before FR43 compile.
+   * @deprecated
+   */
+  perEventPointer?: boolean;
+  /**
+   * An action group (`family:action-groups` FR5): the host serves it where
+   * the primary pointer is fine too. Accepted for parity; the 0.7.17 host
+   * records the flag without a reader, so it changes no behavior.
+   * @default false
+   */
+  actionGroup?: boolean;
 }
 
 interface Registration {
@@ -202,6 +224,20 @@ export class GestureHost {
   private readonly wheelInput: GestureWheelInput;
   private installed = false;
   private retainCount = 0;
+  /**
+   * Whether the primary pointer is coarse (`spec:AST-094` FR19), read when
+   * something first attaches and kept current while anything is attached.
+   */
+  private isCoarse = false;
+  private readonly followsPointer: boolean;
+  private readonly readPrimaryPointerCoarse: () => boolean;
+  private stopWatchingPointer: (() => void) | null = null;
+  /**
+   * Where the primary pointer is fine, the page's listeners last one press:
+   * they come at the `pointerdown` an armed element hears and go once the
+   * press's contacts end and the arena drops their last record (FR24).
+   */
+  private isArmedPress = false;
 
   constructor(doc: Document, options: GestureHostOptions = {}) {
     this.document = doc;
@@ -211,7 +247,14 @@ export class GestureHost {
       environment: options.environment ?? {
         ...DEFAULT_ENVIRONMENT,
         viewportSize: () => ({width: doc.defaultView?.innerWidth ?? 0, height: doc.defaultView?.innerHeight ?? 0}),
-        viewRect: view => isElementNode(view) ? this.presentedRect(view) : null,
+        // A screen-edge pan tells a view within its edge band from any other
+        // by its box (spec:AST-094 FR18): the layout box, as upstream reads
+        // it — width and height, not the presented hit box's edges.
+        viewRect: view => {
+          if (!isElementNode(view)) return null;
+          const {left, top, width, height} = view.getBoundingClientRect();
+          return {left, top, width, height};
+        },
       },
       onDeferredClick: (touch, allowed) => {
         if (allowed) this.dispatchClick(touch.target, touch.x, touch.y);
@@ -221,6 +264,9 @@ export class GestureHost {
       onRelease: ids => this.releaseClaimedDrags(ids),
       refusesClaim: touch => this.selectingContacts.has(touch.id) &&
         (touch.x !== touch.startX || touch.y !== touch.startY),
+      // A press whose decision waited on a timer (a tap waiting on a double
+      // tap) ends here: an armed press stops listening (FR24).
+      onIdle: () => this.releaseArmedPress(),
     });
     this.wheelInput = new GestureWheelInput({
       arena: this.arena,
@@ -247,7 +293,7 @@ export class GestureHost {
         onBegin: input => this.lockSelectionFor(
           input.id,
           this.arena.participantsOf(input.id),
-          input.target,
+          input.target as EventTarget | null,
           input.pointerType,
           this.arena.consumerOf(input.id),
         ),
@@ -263,6 +309,11 @@ export class GestureHost {
         },
       })
       : null;
+    // A test may pass its own read; otherwise the one coarse-pointer gate,
+    // followed as it changes.
+    this.followsPointer = options.isPrimaryPointerCoarse == null;
+    this.readPrimaryPointerCoarse =
+      options.isPrimaryPointerCoarse ?? (() => isCoarsePointer(doc.defaultView));
   }
 
   private get touchInput(): GestureTouchInput | null {
@@ -422,7 +473,7 @@ export class GestureHost {
       this.refresh(element, registration);
       this.cleanup(element, registration);
       if (edgePan) this.syncLayoutWatch();
-      this.syncListeners();
+      this.uninstallIfIdle();
     };
   }
 
@@ -439,7 +490,7 @@ export class GestureHost {
       }
       this.refresh(element, registration);
       this.cleanup(element, registration);
-      this.syncListeners();
+      this.uninstallIfIdle();
     };
   }
 
@@ -499,6 +550,8 @@ export class GestureHost {
    */
   retain(): () => void {
     this.retainCount += 1;
+    // A watch is not an attach: no warning where the pointer is fine.
+    this.watchPointer();
     this.syncListeners();
     let released = false;
     return () => {
@@ -507,7 +560,7 @@ export class GestureHost {
       }
       released = true;
       this.retainCount -= 1;
-      this.syncListeners();
+      this.uninstallIfIdle();
     };
   }
 
@@ -519,6 +572,7 @@ export class GestureHost {
   // --- Registry plumbing -----------------------------------------------------
 
   private registrationFor(element: Element): Registration {
+    this.watchPointer();
     let registration = this.registry.get(element);
     if (registration == null) {
       registration = {
@@ -531,7 +585,10 @@ export class GestureHost {
       this.registry.set(element, registration);
       // A control can keep a press from reaching an ancestor, as picker
       // wheels do inside sheets. Arm that press before its bubble handlers.
-      element.addEventListener('pointerdown', this.onPointerDown as EventListener, {
+      // Where the primary pointer is fine this one passive listener is also
+      // the element's arming wire (FR24): the page's listeners come at the
+      // press it hears.
+      element.addEventListener('pointerdown', this.onElementPointerDown, {
         capture: true,
         passive: true,
       });
@@ -539,17 +596,67 @@ export class GestureHost {
     return registration;
   }
 
+  /**
+   * A press on a registered element, heard in its capture phase. Where the
+   * host's page listeners are installed this only hands the press on (the
+   * window's capture phase already took it; takeEvent dedupes). Where they
+   * are not and the primary pointer is fine, a press on an element with an
+   * enabled recognizer or press consumer arms the host: the page's
+   * listeners install for this press and go once it ends (`spec:AST-094`
+   * FR24, FR43). Coarse-and-not-installed means nothing enabled is attached,
+   * so the press is not the host's.
+   */
+  private readonly onElementPointerDown = (event: Event): void => {
+    const press = event as PointerEvent;
+    if (!this.installed) {
+      if (this.isCoarse) {
+        return;
+      }
+      const element = event.currentTarget;
+      const registration = isElementNode(element) ? this.registry.get(element) : undefined;
+      const usable = registration != null && (
+        registration.consumers.some(consumer => consumer.isEnabled?.() !== false) ||
+        registration.recognizers.some(recognizer =>
+          recognizer.isEnabled &&
+          // One that takes only scroll input has no press to arm.
+          (recognizer.allowedPointerTypes == null || recognizer.allowedPointerTypes.size > 0))
+      );
+      if (!usable) {
+        return;
+      }
+      const type = press.pointerType;
+      if (type !== 'touch' && type !== 'pen' && type !== 'mouse') {
+        return;
+      }
+      // A finger, a pen or a mouse's primary button: a right click, a pen's
+      // barrel button and a macOS ctrl-click start no press.
+      if (type !== 'touch' && (press.button !== 0 ||
+          (type === 'mouse' && press.ctrlKey && isApplePlatform()))) {
+        return;
+      }
+      this.isArmedPress = true;
+      this.syncKeptPresses();
+      this.syncListeners();
+    }
+    this.onPointerDown(press);
+  };
+
   private refresh(element: Element, registration: Registration): void {
     const active = registration.recognizers.filter(
       recognizer => recognizer.isEnabled,
     );
     this.applyTouchAction(element, registration);
+    // A kept press needs the blocking `touchmove` only while a press is
+    // held: a phone's before every touch (Safari honours a blocking listener
+    // only when registered before the touch began), a fine pointer's only
+    // during an armed press, whose `pointerdown` comes before the touch it
+    // brings (`spec:AST-094` FR24).
     const needsBlocking = active.some(recognizer =>
       (!this.touchInput && claimsWhileMoving(recognizer)) ||
       (recognizer.claimsTouches && recognizer.allowedPointerTypes?.has('pen') === true),
     ) || (!this.touchInput && registration.consumers.some(consumer =>
       consumer.keepsTouch && consumer.isEnabled?.() !== false,
-    ));
+    ) && (this.isCoarse || this.isArmedPress));
     if (needsBlocking !== registration.blocksTouchMove) {
       registration.blocksTouchMove = needsBlocking;
       if (needsBlocking) {
@@ -679,13 +786,133 @@ export class GestureHost {
     ) {
       unmarkTouchAction(element);
       this.registry.delete(element);
-      element.removeEventListener('pointerdown', this.onPointerDown as EventListener, true);
+      element.removeEventListener('pointerdown', this.onElementPointerDown, true);
     }
   }
 
+  /** Whether anything attached could take input. */
+  private needsInput(): boolean {
+    return this.registry.size > 0 || this.retainCount > 0;
+  }
+
+  /**
+   * Whether the page's listeners should be on (`spec:AST-094` FR19, FR24,
+   * FR43): where the primary pointer is coarse, while an enabled recognizer
+   * or press consumer is attached (or a retainer holds the host); where it
+   * is fine, only while a press an element armed is held.
+   */
+  private shouldListen(): boolean {
+    if (!this.needsInput()) {
+      return false;
+    }
+    // A retainer (a finger-scroll watch) listens only where the pointer is
+    // coarse: it follows a finger's scroll, which a fine pointer's page
+    // leaves to the browser (FR24).
+    if (this.isCoarse && this.retainCount > 0) {
+      return true;
+    }
+    let isUsed = false;
+    for (const registration of this.registry.values()) {
+      if (
+        registration.consumers.some(consumer => consumer.isEnabled?.() !== false) ||
+        registration.recognizers.some(recognizer => recognizer.isEnabled)
+      ) {
+        isUsed = true;
+        break;
+      }
+    }
+    return isUsed && (this.isCoarse || this.isArmedPress);
+  }
+
+  /** Read the primary pointer, and follow it while anything is attached. */
+  private watchPointer(): void {
+    if (this.stopWatchingPointer != null) {
+      return;
+    }
+    this.isCoarse = this.readPrimaryPointerCoarse();
+    this.stopWatchingPointer = this.followsPointer
+      ? watchCoarsePointer(this.document.defaultView, isCoarse => this.pointerChanged(isCoarse))
+      : () => {};
+  }
+
+  /**
+   * The primary pointer turned coarse or fine (a tablet docking a mouse):
+   * install or remove everything, as if each attach happened now.
+   */
+  private pointerChanged(isCoarse: boolean): void {
+    if (isCoarse === this.isCoarse) {
+      return;
+    }
+    this.isCoarse = isCoarse;
+    if (!isCoarse) {
+      this.cancelAll();
+    }
+    for (const [element, registration] of this.registry) {
+      this.refresh(element, registration);
+    }
+    this.syncListeners();
+  }
+
+  /** A kept press's blocking `touchmove` follows the armed press. */
+  private syncKeptPresses(): void {
+    for (const [element, registration] of this.registry) {
+      if (registration.consumers.some(consumer => consumer.keepsTouch != null)) {
+        this.refresh(element, registration);
+      }
+    }
+  }
+
+  /**
+   * After a contact ends: an armed press that is over stops listening. A
+   * contact the lost focus cancelled still owes its lift, so the press is
+   * not over until that lift comes. A lift the page never hears ends it at
+   * the next press, or at a cancel.
+   */
+  private releaseArmedPress(): void {
+    if (!this.isArmedPress) {
+      return;
+    }
+    queueMicrotask(() => {
+      if (
+        this.isArmedPress &&
+        this.arena.touches.length === 0 &&
+        this.cancelledPointers.size === 0
+      ) {
+        this.isArmedPress = false;
+        this.syncKeptPresses();
+        this.syncListeners();
+      }
+    });
+  }
+
+  /** With nothing attached, stop following the pointer and let the host's notes go. */
+  private uninstallIfIdle(): void {
+    this.syncListeners();
+    if (this.registry.size === 0 && this.retainCount === 0) {
+      this.stopWatchingPointer?.();
+      this.stopWatchingPointer = null;
+      this.releaseWhenIdle();
+    }
+  }
+
+  /**
+   * In the microtask after the last detach, unless something attached again
+   * in the same task (a component that remounts mid-press keeps its notes):
+   * no selection note outlives the host's last attachment (`spec:AST-094`
+   * FR24).
+   */
+  private releaseWhenIdle(): void {
+    queueMicrotask(() => {
+      if (this.registry.size > 0 || this.retainCount > 0) {
+        return;
+      }
+      this.pressSelections.clear();
+      this.selectingContacts.clear();
+    });
+  }
+
   private syncListeners(): void {
-    const wanted = this.retainCount > 0 || this.registry.size > 0 ||
-      this.pointerIds.size > 0 || this.touchInput?.isActive === true;
+    const wanted = this.shouldListen();
     if (wanted === this.installed) {
       return;
     }
@@ -718,6 +945,12 @@ export class GestureHost {
         add('pointercancel', this.onPointerCancel as EventListener, {passive: true});
       }
     } else {
+      // Unheard from here on: a contact in flight is cancelled, as upstream's
+      // uninstall cancels everything — its recognizers are gone or the press
+      // is over, so nothing may keep deciding on it.
+      if (this.pointerIds.size > 0 || this.touchInput?.isActive === true) {
+        this.cancelAll();
+      }
       doc.removeEventListener('pointerdown', this.preflightPointer as EventListener, true);
       remove('pointerdown', this.onPointerDown as EventListener);
       if (!view) {
@@ -789,10 +1022,22 @@ export class GestureHost {
   }
 
   /** The live hit box on engines that retain an animation's initial transform. */
-  presentedRect(element: Element): {left: number; top: number; width: number; height: number} {
-    const {left, top, width, height} = element.getBoundingClientRect();
-    const offset = this.hitTestsLayout() ? presentedOffsetOf(element) : {x: 0, y: 0};
-    return {left: left + offset.x, top: top + offset.y, width, height};
+  /**
+   * The live hit box on engines that retain an animation's initial transform.
+   * Edges match upstream exactly (`usePressTracker`'s `getBounds` reads it as
+   * `PressBounds`); width and height ride along as derived properties so
+   * hit-testing consumers can read the same adjusted box either way.
+   */
+  presentedRect(element: Element): {
+    left: number; top: number; right: number; bottom: number; width: number; height: number;
+  } {
+    const box = element.getBoundingClientRect();
+    const {x, y} = this.hitTestsLayout() ? presentedOffsetOf(element) : {x: 0, y: 0};
+    const left = box.left + x;
+    const top = box.top + y;
+    const right = box.right + x;
+    const bottom = box.bottom + y;
+    return {left, top, right, bottom, width: right - left, height: bottom - top};
   }
 
   private drawnAt(x: number, y: number): Element | null {
@@ -932,11 +1177,13 @@ export class GestureHost {
   };
 
   private readonly onWindowPointerUp = (event: PointerEvent): void => {
+    this.releaseArmedPress();
     if (!this.touchInput) this.notePointerFinger(event);
     this.onPointerUp(event);
   };
 
   private readonly onWindowPointerCancel = (event: PointerEvent): void => {
+    this.releaseArmedPress();
     if (!this.touchInput) this.notePointerFinger(event);
     this.onPointerCancel(event);
   };
