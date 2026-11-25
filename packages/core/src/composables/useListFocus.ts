@@ -96,7 +96,7 @@ export function oneTabStopAmong(
 export function useInternalListFocus<T extends HTMLElement = HTMLElement>(
   input: MaybeRefOrGetter<InternalListFocusOptions> = {},
 ): UseListFocusReturn<T> {
-  const listRef = shallowRef<T | null>(null);
+  const listRef = shallowRef<T | null>(null) as Ref<T | null>;
   const options = () => toValue(input);
   const hasRovingTabIndex = () => options().hasRovingTabIndex ?? false;
   const focusFollowsLastInput = () => options().focusFollowsLastInput ?? false;
@@ -244,7 +244,9 @@ export function useInternalListFocus<T extends HTMLElement = HTMLElement>(
   watch([
     listRef, hasRovingTabIndex, () => options().itemSelector,
     () => options().boundarySelector, () => options().tabStopOrder,
-  ], ([list, roving], _previous, onCleanup) => {
+  ], (values, _previous, onCleanup) => {
+    const list = values[0] as T | null;
+    const roving = values[1] as boolean;
     if (!list || !roving) return;
     repairTabStop();
     const Observer = list.ownerDocument.defaultView?.MutationObserver;

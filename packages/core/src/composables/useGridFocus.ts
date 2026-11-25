@@ -208,7 +208,7 @@ export interface UseGridFocusReturn<T extends HTMLElement = HTMLElement> {
 export function useGridFocus<T extends HTMLElement = HTMLElement>(
   options: MaybeRefOrGetter<UseGridFocusOptions>,
 ): UseGridFocusReturn<T> {
-  const gridRef = shallowRef<T | null>(null);
+  const gridRef = shallowRef<T | null>(null) as ShallowRef<T | null>;
   const defaultSelector = 'button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   /**

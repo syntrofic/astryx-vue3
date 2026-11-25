@@ -84,8 +84,8 @@ export function playCompositorSettle({
   const bends = new Set(parts.flatMap(part => part.bends ?? []));
   for (const bend of bends) {
     for (let index = 0; index < grid.length - 1; index += 1) {
-      let low = grid[index];
-      let high = grid[index + 1];
+      let low = grid[index]!;
+      let high = grid[index + 1]!;
       if ((valueAt(low) - bend) * (valueAt(high) - bend) >= 0) {
         continue;
       }
@@ -114,7 +114,7 @@ export function playCompositorSettle({
             const end = part.offset(curve.to);
             const animation = part.element.animate(
               values.map((value, index) => ({
-                offset: offsets[index],
+                offset: offsets[index]!,
                 translate: `${part.offset(value) - end}px 0px`,
               })),
               // Backwards: until the first frame paints, the part holds its

@@ -291,7 +291,7 @@ function touchOfPointer(
   if (touches.some(touch => touch.identifier === pointerId)) {
     return pointerId;
   }
-  return touches.length === 1 ? touches[0].identifier : null;
+  return touches.length === 1 ? touches[0]!.identifier : null;
 }
 
 function isRowFocusable(row: HTMLElement): boolean {

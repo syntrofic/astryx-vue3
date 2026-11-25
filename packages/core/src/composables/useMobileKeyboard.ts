@@ -157,7 +157,7 @@ export function useMobileKeyboard(
         const {move, offset} = options;
         detach = move === undefined
           ? keepFieldAboveKeyboard(target, {offset})
-          : followKeyboard(target, {move, offset});
+          : followKeyboard(target, {move, offset: offset ?? FIELD_OFFSET});
       }
       return;
     }
@@ -530,7 +530,7 @@ export function useMobileKeyboard(
     let layoutFrame: number | null = null;
     function scheduleReveal(): void {
       if (stopped || layoutFrame != null) return;
-      layoutFrame = win.requestAnimationFrame(() => {
+      layoutFrame = win!.requestAnimationFrame(() => {
         layoutFrame = null;
         revealFocusedControl();
       });
@@ -539,9 +539,9 @@ export function useMobileKeyboard(
     scheduleCurrentReveal = scheduleReveal;
     const resizeTargets = new Map<Element, () => void>();
     function refreshObservedLayout(): void {
-      const active = win.document.activeElement;
-      const targets = new Set<Element>([body, target, ...body.children]);
-      if (active && body.contains(active)) {
+      const active = win!.document.activeElement;
+      const targets = new Set<Element>([body!, target!, ...Array.from(body!.children)]);
+      if (active && body!.contains(active)) {
         for (let node: Element | null = active; node && node !== body; node = node.parentElement) {
           targets.add(node);
         }
@@ -559,8 +559,8 @@ export function useMobileKeyboard(
 
     function handleDocumentScroll(event: Event): void {
       if (isNode(event.target) && !isDocument(event.target)) return;
-      if (documentPosition && (win.scrollX !== documentPosition.x || win.scrollY !== documentPosition.y)) {
-        win.scrollTo({left: documentPosition.x, top: documentPosition.y, behavior: 'instant'});
+      if (documentPosition && (win!.scrollX !== documentPosition.x || win!.scrollY !== documentPosition.y)) {
+        win!.scrollTo({left: documentPosition.x, top: documentPosition.y, behavior: 'instant'});
         scheduleReveal();
       }
     }

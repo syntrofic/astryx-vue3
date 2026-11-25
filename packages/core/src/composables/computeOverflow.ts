@@ -96,7 +96,7 @@ function computeSingleLineFit(
       break;
     }
 
-    const itemWidth = orderedWidths[i];
+    const itemWidth = orderedWidths[i]!;
     const gapWidth = i > 0 ? gap : 0;
     const candidateWidth = totalWidth + itemWidth + gapWidth;
 
@@ -134,7 +134,7 @@ function packRows(
   let rowWidth = 0;
 
   for (let i = 0; i < orderedWidths.length; i++) {
-    const w = orderedWidths[i];
+    const w = orderedWidths[i]!;
     const isFirstInRow = rowWidth === 0;
     const candidate = isFirstInRow ? w : rowWidth + gap + w;
 
@@ -183,7 +183,7 @@ export function countRows(
   let rows = 1;
   let rowWidth = 0;
   for (let i = 0; i < orderedWidths.length; i++) {
-    const w = orderedWidths[i];
+    const w = orderedWidths[i]!;
     const isFirstInRow = rowWidth === 0;
     const candidate = isFirstInRow ? w : rowWidth + gap + w;
     if (candidate <= availableWidth || isFirstInRow) {

@@ -346,7 +346,7 @@ export function createSnapDrag(
           : (compositor?.velocity() ?? animator.getVelocity(axis));
       const from = position();
       holdCompositor();
-      const to = points[target];
+      const to = points[target]!;
       // At the theme's tempo, as the animator plays a role spring.
       const curve = solveSpring(toSpring(resolveMotion(element, spring)), {
         from,
@@ -398,7 +398,7 @@ export function createSnapDrag(
     }
     holdCompositor();
     const handle = animator.animate(
-      {[axis]: points[target]},
+      {[axis]: points[target]!},
       {
         spring,
         ...(velocity != null && velocity !== 0
@@ -573,7 +573,7 @@ export function createSnapDrag(
         (drag == null || !drag.caught) && inFlight?.turn === turn
           ? inFlight
           : null;
-      const heading = flight == null ? null : points[targetIndex];
+      const heading = flight == null ? null : points[targetIndex]!;
       // The point a drag started on: where it rested, or the settle's target.
       const startPoint = drag == null ? null : points[drag.startIndex];
       points = sortedSnapPoints(snapPoints);

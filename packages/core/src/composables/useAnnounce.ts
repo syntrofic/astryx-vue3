@@ -389,7 +389,7 @@ export function installModalRoute(route: ModalRoute): void {
 /** Whether `dialog` is open as a native modal right now. */
 export function isOpenModal(
   dialog: HTMLDialogElement | null | undefined,
-): dialog is HTMLDialogElement {
+): dialog is HTMLDialogElement & {readonly open: true} {
   return dialog != null && dialog.open && isModalDialog(dialog);
 }
 

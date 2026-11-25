@@ -490,8 +490,8 @@ function selectRanges(
   selection: Selection,
   ranges: ReadonlyArray<AbstractRange>,
 ): void {
-  const [only] = ranges;
   if (ranges.length === 1 && typeof selection.setBaseAndExtent === 'function') {
+    const only = ranges[0]!;
     selection.setBaseAndExtent(
       only.startContainer,
       only.startOffset,
