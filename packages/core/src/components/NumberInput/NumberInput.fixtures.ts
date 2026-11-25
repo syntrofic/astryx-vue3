@@ -32,7 +32,6 @@ export const fixtures = [
   {name: 'status-warning', props: {label: 'Qty', value: 5, status: {type: 'warning', message: 'Careful'}}},
   {name: 'status-success', props: {label: 'Qty', value: 5, status: {type: 'success', message: 'Ok'}}},
   {name: 'status-detached', props: {label: 'Qty', value: 5, status: {type: 'success', message: 'Ok'}, statusVariant: 'detached'}},
-  {name: 'loading', props: {label: 'Qty', value: 5, isLoading: true}},
   {name: 'html-name', props: {label: 'Qty', value: 5, htmlName: 'qty'}},
   {name: 'width-string', props: {label: 'Qty', value: 5, width: '100%'}},
   {name: 'autofocus', props: {label: 'Qty', value: 5, hasAutoFocus: true}},

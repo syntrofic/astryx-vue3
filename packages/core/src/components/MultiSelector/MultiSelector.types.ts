@@ -14,8 +14,7 @@ import type {
   FieldContainerStyleProps,
   FieldControlStyleProps,
 } from '../Field';
-import type {LayerPlacement} from '../Layer';
-import type {SizeValue, XStyle} from '../../utils';
+import type {SizeValue} from '../../utils';
 import type {VueRef} from '../../composables/useMergedRefs';
 import type {
   SelectorDivider as MultiSelectorDivider,
@@ -85,11 +84,13 @@ export type MultiSelectorTriggerRenderer = (
 ) => VNodeChild;
 
 /** 官方 MultiSelectorProps 的 Vue 投影。 */
-export interface MultiSelectorProps
+export interface MultiSelectorProps<
+  T extends MultiSelectorOptionType = MultiSelectorOptionType,
+>
   extends FieldContainerStyleProps,
     FieldControlStyleProps {
   label: string;
-  options: MultiSelectorOptionType[];
+  options: T[];
   /** 受控值：选中的 value 数组。 */
   value?: string[];
   /** Reports a selection change and includes the create action when applicable. */
@@ -132,7 +133,6 @@ export interface MultiSelectorProps
   hasCreate?: boolean;
   renderOption?: (option: MultiSelectorOptionData) => unknown;
   indicatorPosition?: 'start' | 'end';
-  placement?: LayerPlacement;
   presentation?: MultiSelectorPresentation;
   isDefaultOpen?: boolean;
   htmlName?: string;
@@ -141,7 +141,6 @@ export interface MultiSelectorProps
   handleRef?: VueRef<MultiSelectorHandle>;
   onOpenChange?: (isOpen: boolean) => void;
   changeAction?: (value: string[]) => void | Promise<void>;
-  contentXstyle?: XStyle;
   'data-testid'?: string;
 }
 

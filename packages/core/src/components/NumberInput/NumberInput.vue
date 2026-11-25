@@ -204,7 +204,6 @@ const props = withDefaults(defineProps<NumberInputRuntimeProps>(), {
   isRequired: false,
   isDisabled: false,
   isReadOnly: false,
-  isLoading: false,
   isIntegerOnly: false,
   isWheelEnabled: true,
   hasNumberSteppers: false,

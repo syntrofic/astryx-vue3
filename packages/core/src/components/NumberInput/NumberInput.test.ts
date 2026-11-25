@@ -71,7 +71,7 @@ describe('NumberInput — SSR', () => {
     expect(html).toContain('aria-label="Clear Qty"');
   });
 
-  it('status / disabled / readonly / loading', async () => {
+  it('status / disabled / readonly', async () => {
     const status = await renderSsr({label: 'Q', value: 1, status: {type: 'error', message: 'm'}});
     expect(status).toContain('data-status="error"');
     expect(status).toContain('aria-invalid="true"');
@@ -80,9 +80,6 @@ describe('NumberInput — SSR', () => {
     expect(disabled).toContain('data-disabled="disabled"');
     const readonly = await renderSsr({label: 'Q', value: 1, isReadOnly: true});
     expect(readonly).toContain('data-readonly="readonly"');
-    // 官方 NumberInput 的 isLoading 只驱动 busy 播报，不写 DOM 属性
-    const loading = await renderSsr({label: 'Q', value: 1, isLoading: true});
-    expect(loading).toContain('astryx-number-input');
   });
 
   it('htmlName 且无 formatValue → input 自身带 name', async () => {

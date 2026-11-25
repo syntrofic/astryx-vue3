@@ -130,7 +130,7 @@
   </Layer>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends SearchableItem">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Typeahead/BaseTypeahead.tsx（2529 行，核心子集）
 
@@ -186,6 +186,7 @@ import {Icon} from '../Icon';
 import {Spinner} from '../Spinner';
 import {useTypeaheadBusyIndicator} from './busyIndicatorLane';
 import {useCommittedChoices} from './committedChoicesKey';
+import {resetBaseTypeaheadFocusForChildren, useBaseTypeaheadFocus} from './BaseTypeaheadFocusContext';
 import TypeaheadItem from './TypeaheadItem.vue';
 import type {
   BaseTypeaheadHandle,
@@ -196,7 +197,7 @@ import type {
 
 defineOptions({name: 'AstryxBaseTypeahead', inheritAttrs: false});
 
-const props = withDefaults(defineProps<BaseTypeaheadProps>(), {
+const props = withDefaults(defineProps<BaseTypeaheadProps<T>>(), {
   value: undefined,
   placeholder: undefined,
   size: 'md',
@@ -224,7 +225,7 @@ const props = withDefaults(defineProps<BaseTypeaheadProps>(), {
 });
 
 const emit = defineEmits<{
-  (e: 'change', value: TypeaheadValue): void;
+  (e: 'change', value: TypeaheadValue<T>): void;
   (e: 'changeQuery', query: string): void;
   (e: 'openChange', isOpen: boolean): void;
 }>();
@@ -250,7 +251,9 @@ const dialogLabel = computed(() => props.menu?.role === 'dialog'
 const layerEl = shallowRef<{el: HTMLElement | null; focusFirst: () => void} | null>(null);
 const listboxEl = shallowRef<HTMLDivElement | null>(null);
 const emptyStateEl = shallowRef<HTMLDivElement | null>(null);
-const menuAnchor = computed(() => props.menuAnchor ??
+const focusWiring = useBaseTypeaheadFocus();
+resetBaseTypeaheadFocusForChildren();
+const menuAnchor = computed(() =>
   (props.anchorRef && typeof props.anchorRef === 'object' ? props.anchorRef.current : null) ??
   inputEl.value);
 const getFocusTrigger = () => inputEl.value;
@@ -396,7 +399,7 @@ async function runSearch(nextQuery: string): Promise<void> {
     rawShown = uncommitted;
     const capped = uncommitted.slice(0, props.maxMenuItems);
     const fetched = groupItems(capped, {ungroupedFirst: true}).flatMap(group => group.items);
-    const derived = final ? props.__queryEntries?.(nextQuery, capped) ?? [] : [];
+    const derived = final ? props.__queryEntries?.(nextQuery, capped as T[]) ?? [] : [];
     const next = [...fetched, ...derived];
     totalMatches = uncommitted.length + derived.length;
     queryEntryCount.value = derived.length;
@@ -584,7 +587,7 @@ function closeSurface(): void {
       if (isOpen.value) return;
       const input = inputEl.value;
       const target = opener === input || !opener.isConnected
-        ? props.inputReturnTarget?.() ?? input
+        ? focusWiring?.inputReturnTarget?.() ?? input
         : opener;
       returningDialogFocus = true;
       try {
@@ -702,7 +705,7 @@ function selectEntry(entry: {index: number; item: SearchableItem}): void {
     if (next !== undefined) {
       keptFocusPicks.add(entry.item.id);
       keptFocusListOpen = true;
-      emit('change', entry.item);
+      emit('change', entry.item as T);
       highlightedIndex.value = next;
       inputEl.value?.focus();
       return;
@@ -716,7 +719,7 @@ function selectEntry(entry: {index: number; item: SearchableItem}): void {
   selectingItem = true;
   keepMenuAfterPick = false;
   try {
-    emit('change', legacy ? entry.item.id : entry.item);
+    emit('change', legacy ? entry.item.id : (entry.item as T));
   } finally {
     selectingItem = false;
   }
@@ -736,7 +739,7 @@ function selectEntry(entry: {index: number; item: SearchableItem}): void {
 
 function renderItemNode(item: SearchableItem): VNode | null {
   if (props.renderItem) {
-    return toVNodeContent(props.renderItem(item));
+    return toVNodeContent(props.renderItem(item as T));
   }
   return h(TypeaheadItem, {item, class: 'astryx-base-typeahead__default-item'});
 }

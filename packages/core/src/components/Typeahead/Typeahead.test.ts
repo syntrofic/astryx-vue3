@@ -39,6 +39,7 @@ function mountTypeahead(props: Record<string, unknown> = {}) {
     props: {
       label: 'Search',
       searchSource: makeSource(),
+      hasEntriesOnFocus: true,
       ...props,
     },
     attachTo: document.body,

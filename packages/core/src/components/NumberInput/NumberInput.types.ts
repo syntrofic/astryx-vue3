@@ -73,10 +73,6 @@ export interface NumberInputRuntimeProps extends FieldInputBaseProps {
   size?: NumberInputSize;
   /** 值变化回调（官方签名；hasClear 时也收到 null）。 */
   onChange?: (value: number | null) => void;
-  /** 值变化后的异步动作。 */
-  changeAction?: (value: number | null) => void | Promise<void>;
-  /** Loading 状态。@default false */
-  isLoading?: boolean;
   /** Placeholder 文本。 */
   placeholder?: string;
   /** 字段宽度：数字按 px，字符串原样。 */
@@ -117,11 +113,11 @@ export interface NumberInputRuntimeProps extends FieldInputBaseProps {
   hasClear?: boolean;
 }
 
-type NumberInputValueProps = Omit<NumberInputRuntimeProps, 'value' | 'hasClear' | 'onChange' | 'changeAction'> & {
+type NumberInputValueProps = Omit<NumberInputRuntimeProps, 'value' | 'hasClear' | 'onChange'> & {
   value: number | null | undefined;
 };
 
 export type NumberInputProps = NumberInputValueProps & (
-  | {hasClear?: false; onChange: (value: number) => void; changeAction?: (value: number) => void | Promise<void>}
-  | {hasClear: true; onChange: (value: number | null) => void; changeAction?: (value: number | null) => void | Promise<void>}
+  | {hasClear?: false; onChange: (value: number) => void}
+  | {hasClear: true; onChange: (value: number | null) => void}
 );

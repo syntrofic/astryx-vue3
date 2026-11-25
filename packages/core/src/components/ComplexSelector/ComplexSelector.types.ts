@@ -63,11 +63,7 @@ export interface ComplexSelectorHandle {
 export interface ComplexSelectorRenderTriggerProps {
   ref: (element: HTMLElement | null) => void;
   id: string;
-  onClick: (event?: {
-    defaultPrevented?: boolean;
-    preventDefault?: () => void;
-    stopPropagation?: () => void;
-  }) => void;
+  onClick: (event: MouseEvent) => void;
   onKeyDown: (event: KeyboardEvent) => void;
   /** Native Vue DOM listener spelling for v-bind. */
   onKeydown: (event: KeyboardEvent) => void;
@@ -76,8 +72,8 @@ export interface ComplexSelectorRenderTriggerProps {
   'aria-expanded': boolean;
   'aria-controls': string;
   'aria-busy': boolean | undefined;
-  'aria-required'?: 'true';
-  'aria-disabled'?: 'true' | 'false';
+  'aria-required': 'true' | undefined;
+  'aria-disabled': 'true' | undefined;
   'aria-label': string | undefined;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
