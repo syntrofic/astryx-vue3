@@ -6,6 +6,7 @@
  * @output Public plugin protocol plus validated internal preparation and execution
  * @position Shared Markdown extension boundary consumed by the parser and renderer
  */
+import type {VNodeChild} from 'vue';
 import {devError, warnOnce} from '../../composables/devWarning';
 import {isSafeMarkdownParserUrl, normalizedMarkdownDestination} from './Markdown.url';
 import type {
@@ -232,7 +233,7 @@ export function markMarkdownTransformClaim<
 
 export interface MarkdownExtensionRenderer<Node extends MarkdownExtensionNode> {
   /** Pure render callback. Hooks belong in components returned by this callback. */
-  readonly render: (props: {node: Node}) => unknown;
+  readonly render: (props: {node: Node}) => VNodeChild;
   readonly toText: (node: Node) => string;
 }
 

@@ -77,7 +77,9 @@ export interface MarkdownInlinePlugin {
 }
 
 /** Markdown 组件的 props（官方 `MarkdownProps` 的 Vue 映射）。 */
-export interface MarkdownProps {
+export interface MarkdownProps<
+  Plugins extends ReadonlyArray<MarkdownPluginEntry> = readonly [],
+> {
   /**
    * Markdown 源字符串。也可用默认插槽（文本）替代。
    * 官方为必填：两者都为空时开发环境会告警。
@@ -137,7 +139,7 @@ export interface MarkdownProps {
   /** 自定义渲染器（见 `MarkdownComponents`）。 */
   components?: Partial<MarkdownComponents>;
   /** 按顺序运行的 Markdown 插件。 */
-  plugins?: ReadonlyArray<MarkdownPluginEntry>;
+  plugins?: Plugins;
   /** 行内文本匹配插件。 */
   inlinePlugins?: MarkdownInlinePlugin[];
   /** GFM 自动链接开关。 */
