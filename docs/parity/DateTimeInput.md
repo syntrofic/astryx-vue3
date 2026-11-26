@@ -14,7 +14,8 @@
   nativePicker='always'、presentation='bottom-sheet'（关闭态）。
   行为：受控/非受控、清除、键入日期/时间提交与拒绝、`entry-error-change`、
   方向键步进（含 min/max 约束）、日历弹层选择/Escape、预设时间列表打开与选择、
-  native 日期/时间提交与合并、native 超范围拒绝、sheet 关闭态只读。
+  native 日期/时间提交与合并、native 超范围拒绝、sheet 关闭态只读、
+  sheet Date/Time 面板切换（`inert` / `aria-hidden` 同步）与小时滚轮提交。
 
 ## 表面切换（官方 `resolvePickerPresentation` + `useCalendarPresentation`）
 

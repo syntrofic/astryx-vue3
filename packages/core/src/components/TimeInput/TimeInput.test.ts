@@ -147,13 +147,17 @@ describe('TimeInput — 交互', () => {
     expect(html).toContain('aria-label="Clear S"');
   });
 
-  it('受控：以 prop 为准，仍发 update:value', async () => {
+  it('受控：键入草稿优先显示；blur 后未接受的提交回退到 prop', async () => {
     const wrapper = mount(TimeInput, {
       props: {label: 'S', value: '09:00' as ISOTimeString, hourFormat: '24h'},
     });
     const input = wrapper.find('input');
     await input.setValue('10:00');
     expect(wrapper.emitted('update:value')?.[0]).toEqual(['10:00']);
+    // 官方 useTypedTime 的 displayValue 让 pendingInput 优先于受控 value；
+    // blur 接受提交并丢弃草稿后，未更新 value 的调用方才重新看到 09:00。
+    expect((input.element as HTMLInputElement).value).toBe('10:00');
+    await input.trigger('blur');
     expect((input.element as HTMLInputElement).value).toBe('09:00');
     wrapper.unmount();
   });
