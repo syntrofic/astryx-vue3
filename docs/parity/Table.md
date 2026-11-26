@@ -122,20 +122,62 @@ SSR 和 hydration 首帧按 `initialViewportHeight` / `initialViewportWidth` 规
 3. 插件样式：`__vendor-*` 声明级 vendor（见 §2），插件渲染 DOM 后应迁移。
 4. selection：数据行独立订阅选择快照。使用稳定插件和响应式配置时，选择变化只更新涉及的行与全选控件。调用方重建插件对象时，Vue 仍重新应用插件。
 5. sort：使用主题 `table-sort-indicator`、原生表头按钮、可读排序优先级、懒求值菜单；多列 Shift 切换保留既有优先顺序，after 保留为相邻槽。
-6. pagination：复用 Pagination 及其页大小 Selector。分页控件位于滚动容器外，支持 pages/count/compact/dots、上方和下方定位、已知及游标总数；双分页有分别命名的导航地标和一个页码播报区。
+6. pagination：复用 Pagination 及其页大小 Selector。分页控件位于滚动容器外，支持 pages/count/compact/dots、上方和下方定位、已知及游标总数；双分页有分别命名的导航地标。2026-11-26 对齐：`variant='none'` 不再早退（官方仍渲染 wrapper + `<nav>`，内容由 Pagination 决定）；`totalItems/totalPages <= 0` 由 Pagination 自身守卫（官方 plugin 层不挡）；移除 Vue 额外加的 VisuallyHidden 页码播报（官方无此元素，播报走 Pagination 的 `useAnnounce`）。
 7. columnResize：已接分隔符、拖拽、键盘、多列联动和滚动提示门控。
 8. stickyColumns：窗口化固定段接入滚动、共享 resize 订阅及 RTL 边缘阴影。每侧仅末端固定列绘制阴影。固定列以伪元素重绘行底色和折叠分隔线。
 9. groupedRows：真实跨列表头、可访问折叠按钮、固定标题及自定义内容已接入。合成标题使用专用标记，通用字段读取返回空字符串。tree 支持可延迟加载的行、全树展开、祖先循环保护和独立的同级排序。原生披露按钮随 DOM 变化更新直接子行 ID 引用。rowExpansion 使用官方列键、可访问列标题、空白行名回退、RTL 菜单图标、主题图标、可选行点击、面板配色和真实 colspan。展开与收起已接 animatedLayout。详情面板入场，收起后相邻行回移，滚动容器暂时保留收起高度。列分隔线模式即时更新。减少动态效果时取消位移动画，粗指针开启使用淡入。数据行独立订阅展开状态，面板继承展开行生效的下边缘。滑动期间临时接管折叠边缘，包括相邻行和行组的分隔线。
    详情行在共享布局批次中读取折叠边，开始滑动后仅跟踪实际移动的行，按它们的完成信号撤销临时分隔线和高度占位。
 10. infiniteScroll：使用 IntersectionObserver 观察哨兵，保留手动加载命令。请求进行中去重，失败暂停自动重试，数据耗尽后将焦点交还滚动区域。还有更多数据时，窗口化表格使用未知总行数的 ARIA 标志。
-11. filtering：已接弹层 Apply/Reset 和内嵌即时筛选，并返回可供 PowerSearch 使用的类型化筛选项。
+11. filtering：已接弹层 Apply/Reset 和内嵌即时筛选，并返回可供 PowerSearch 使用的类型化筛选项。2026-11-26 对齐：`searchConfig` 改为必填（官方 `UseTableFilteringConfig` 要求；类型仍放宽为 `PowerSearchConfigLike`），删除多余的 `position` 字段（官方无此配置）。
 12. contextMenuActions：表头和正文单元格均已接入 ContextMenu，支持分组和延后求值。正文触发器承接整格和密度内边距，表头触发器以内层静态定位让单元格接管光标锚点与列宽手柄。实际右键覆盖与粘滞列联动待浏览器验收。
 13. `transformTableContext` 与自定义 `scrollWrapper` 已接线。插件 `renderState` 已订阅，加载期间暂停空占位。
+14. `useBaseTablePlugins`：2026-11-26 补齐官方两件套——合并结果经 `internByIdentity` 寄存（同元素同序返回同一数组，React 丢弃的渲染也不会留下第二份）；并按数组身份去重的 dev `validatePlugin` 警告（未知键 / transform 非函数 / 空插件）。
+
+## 5.1 2026-11-26 残余对齐（插件钩子 / 类型 / 严格模式）
+
+本轮逐项核对 15 个插件钩子与共享类型的公开面（`useTableSelection(State)`、`useTableSortable(State)`、
+`useTablePagination`、`useTableColumnSettings(State)`、`useTableColumnResize`、`useTableStickyColumns`、
+`useTableGroupedRows`、`useTableRowIndex`、`useTableInfiniteScroll`、`useTableRowStatus`、`useTableRowExpansion`、
+`useTableTreeData`、`useTableFiltering`、`useBaseTablePlugins`），实修如下：
+
+1. **selection：补 `.astryx-table__selection-cell` 居中规则**（官方 `selectionColumnStyles.center`：
+   `display:flex;align-items:center;justify-content:center`）。此前类名存在但无规则，复选框不居中。
+2. **pagination：wrapper 去掉多余的 `data-align` 属性与内联样式**（官方无此属性；样式是静态 StyleX 类）。
+   对齐/侧向 margin 迁为内部修饰类（`astryx-table__pagination--align-*` / `--above` / `--below`，L2 忽略）
+   + `@layer astryx-base` 规则，恢复主题可覆写性（内联样式优先级过高，主题压不住）。
+3. **`applyPlugins` 补 `devError` 上报**：官方插件 transform 抛错时输出
+   `Table: Plugin at index N threw in transform:`（生产也输出），此前 Vue 侧静默吞错。
+4. **严格模式类型修复（24 → 0）**：仓库 tsconfig 开 `noUncheckedIndexedAccess`（官方未开），
+   `rowDivider.ts` 的六元候选数组与 `strength` 改为显式 tuple 类型、`TableColumnResizeHandle.vue` 的
+   快照索引访问按构造不变量加非空断言、`TableExpansionPanelCell` 的三元平行数组改 tuple、
+   `columnResize.ts` 的函数式 ref 参数放宽为 `MergedRefValue<Element>` 并以 `instanceof Element` 收窄、
+   `selection.ts` 全选表头组件对象按 normalizeContent 内部契约断言为 `VNodeChild`。全部为类型层对齐，
+   运行时行为不变。
+5. **测试基础设施**：`Table.virtualization.test.ts` 的 `getComputedStyle` mock 改为代理真实
+   `CSSStyleDeclaration`（只覆盖 overflow/writing-mode/direction/display 少量属性，其余含
+   `getPropertyValue` 透传）。此前裸对象 mock 缺 `getPropertyValue`，泄漏进 `rowDivider`/`stickyColumns`
+   的 rAF 回调造成 3 个 unhandled errors（测试本身全绿但进程退出码 1）。
+6. **`TableRenderContext.viewport` 类型收紧**：`unknown` → `Readonly<Ref<HTMLDivElement | null>>`
+   （官方 `React.RefObject<HTMLDivElement | null>`，`RefObject.current` 只读 ≡ 只读 Ref）。
+   此前 `unknown` 是真实类型弱化，消费方必须盲 cast；`ReactNode → unknown` 的登记适配只覆盖
+   内容类型，不覆盖 ref。`Table.vue` 赋值端保留一次 cast（`useScrollableArea` 共享类型为
+   `HTMLElement`，实际元素恒为 div）。
+
+核对结论（无偏差）：sortable 单击循环 / Shift 多列 / `aria-sort` / 优先级序号与官方逐项一致；
+pagination 两个早退（`position='none'`、单页无更多）与官方一致；selection 的全选冻结语义
+（不可操作但已选中键保留）、indeterminate 边界与官方一致；columnSettings/filtering/tree/
+groupedRows/rowIndex/infiniteScroll/rowStatus/rowExpansion/stickyColumns/columnResize 的
+config 字段与官方 `.d.ts` 逐字段一致。
+
+仍为已登记适配（不变）：`MaybeRefOrGetter` 响应式配置、`ReadonlySet`/`ReadonlyArray` 入参放宽
+（输入位置变宽，不收窄）、`TableRenderContext` 额外可选字段 `isLoadingAdmitted`/`hasBlockViewport`
+（官方经私有 `TableRuntimeContext` 传递同义信息，Vue 侧挂在 render context 上）、
+`viewport` 为 Vue Ref（官方 `React.RefObject`）、`transformTableContext` 的内容类型。
 
 ## 6. 验收命令
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH="$PWD/.tools/node/bin:$PATH"  # 仓库自带 Node（scripts/setup-node.sh 安装）
 node_modules/.bin/vitest run packages/core/src/components/Table packages/core/src/components/ScrollableArea  # 71 tests ✅
 node scripts/parity/parity-css.mjs Table TableBody TableCell TableFooter TableHeader TableHeaderCell TableRow TableSelectionToolbar  # 0 ❌
 node scripts/parity/parity-dom.mjs  Table TableBody TableCell TableFooter TableHeader TableHeaderCell TableRow TableSelectionToolbar  # 75/75 ✅

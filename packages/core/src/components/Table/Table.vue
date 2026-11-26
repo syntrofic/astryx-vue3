@@ -89,6 +89,7 @@ import {
   useTemplateRef,
   watch,
   type CSSProperties,
+  type Ref,
   type VNode,
 } from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
@@ -295,7 +296,8 @@ const renderContext = computed<TableRenderContext>(() =>
     rowModel: admission.value.rowModel,
     logicalRowCount: (props.data as unknown[] | undefined)?.length ?? 0,
     headerRowCount: !isChildrenMode.value && hasColumns.value ? 1 : 0,
-    viewport: wrapperRef as unknown,
+    // useScrollableArea 的元素类型是共享的 HTMLElement；此处的 ref 永远指向滚动 wrapper 的 div。
+    viewport: wrapperRef as Ref<HTMLDivElement | null>,
     isLoadingAdmitted: !props.scrollWrapper,
     hasBlockViewport: hasBlockViewport.value,
   }),
@@ -1857,6 +1859,21 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   th:hover .astryx-table__sort-indicator[data-unsorted],
   .astryx-table__sort-button:focus-visible .astryx-table__sort-indicator[data-unsorted] { opacity: 1; }
   .astryx-table__sort-rank { font-size: 10px; line-height: 1; color: var(--color-text-accent); }
+
+  /* --- 选择插件单元格（官方 useTableSelection selectionColumnStyles.center） --- */
+  .astryx-table__selection-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* --- 分页插件 wrapper（官方 useTablePagination styles.wrapper/marginTop/marginBottom/align*） --- */
+  .astryx-table__pagination { display: flex; }
+  .astryx-table__pagination--below { margin-top: var(--spacing-2); }
+  .astryx-table__pagination--above { margin-bottom: var(--spacing-2); }
+  .astryx-table__pagination--align-start { justify-content: flex-start; }
+  .astryx-table__pagination--align-center { justify-content: center; }
+  .astryx-table__pagination--align-end { justify-content: flex-end; }
 
   /* ==========================================================================
    * 官方 Table 目录 StyleX 声明面（声明级 vendor）——TEMP-PENDING

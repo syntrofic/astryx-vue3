@@ -116,7 +116,11 @@ function stubGeometry(
 }
 
 function stubComputedStyle(): void {
-  vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+  // jsdom 的 overflow/writing-mode 计算值为空串，滚动几何永远「不可滚动」。
+  // 代理真实 CSSStyleDeclaration：只覆盖几何判定所需的少数属性，
+  // 其余（含 getPropertyValue，rowDivider / stickyColumns 依赖）全部透传。
+  const original = window.getComputedStyle.bind(window);
+  const overrides: Record<string, string> = {
     display: 'block',
     writingMode: 'horizontal-tb',
     direction: 'ltr',
@@ -124,7 +128,22 @@ function stubComputedStyle(): void {
     overflowY: 'auto',
     overflowInline: 'auto',
     overflowBlock: 'auto',
-  } as CSSStyleDeclaration);
+  };
+  vi.spyOn(window, 'getComputedStyle').mockImplementation(
+    (element: Element, pseudoElt?: string | null): CSSStyleDeclaration => {
+      const real = original(element, pseudoElt ?? undefined);
+      return new Proxy(real, {
+        get(target, property) {
+          if (typeof property === 'string' && property in overrides) {
+            return overrides[property];
+          }
+          // jsdom 的访问器/方法依赖真实对象的内部槽，不能用 proxy 作 receiver。
+          const value = Reflect.get(target, property);
+          return typeof value === 'function' ? value.bind(target) : value;
+        },
+      });
+    },
+  );
 }
 
 /** jsdom 的 style 序列化会在冒号/分号后补空格；断言前归一化空白。 */

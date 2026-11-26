@@ -52,8 +52,11 @@ export const TableExpansionPanelCell = defineComponent({
       const own = view.getComputedStyle(element);
       if (edge.color === own.borderBottomColor && edge.style === own.borderBottomStyle &&
         (edge.width === 'initial' || edge.width === own.borderBottomWidth)) return;
-      const values = [edge.width, edge.style, edge.color];
-      dividerProperties.forEach((property, index) => element.style.setProperty(property, values[index]));
+      const values: [string, string, string] = [edge.width, edge.style, edge.color];
+      dividerProperties.forEach((property, index) =>
+        // Both tuples are parallel triples, so the index is always in range.
+        element.style.setProperty(property, values[index]!),
+      );
     }
 
     watch([() => theme.name, () => theme.mode, () => context.value?.dividers], update, {flush: 'post'});

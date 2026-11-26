@@ -12,7 +12,7 @@
  * 行属性仍在 SSR 首帧输出。通过稳定插件与响应式配置 getter 接收受控选择变化。
  */
 
-import {computed, h, type ComputedRef} from 'vue';
+import {computed, h, type ComputedRef, type VNodeChild} from 'vue';
 import {CheckboxInput} from '../../CheckboxInput';
 import {registerEnglishFallback} from '../../../i18n';
 import english from '../../../i18n/generated-english/Table/plugins/selection/useTableSelection.generated';
@@ -227,7 +227,9 @@ export function useTableSelection<
               config.onSelectAll({isAllSelected: !config.getIsAllSelected()}),
           }),
         ),
-    } as unknown,
+      // 组件选项对象不是 VNodeChild，但 Table.vue 的 normalizeContent 按约定
+      // 识别带 render 的对象并包成 VNode（见该函数注释）；此处仅为该内部契约断言。
+    } as unknown as VNodeChild,
     width: SELECTION_COLUMN_WIDTH,
     resizable: false,
     renderCell: (item: T) =>

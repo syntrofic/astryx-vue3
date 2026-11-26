@@ -5,7 +5,6 @@ import {Fragment, h, toValue, type MaybeRefOrGetter, type VNodeChild} from 'vue'
 import {registerEnglishFallback} from '../../../i18n';
 import english from '../../../i18n/generated-english/Table/plugins/pagination/useTablePagination.generated';
 import {Pagination, type PaginationSize} from '../../Pagination';
-import {VisuallyHidden} from '../../VisuallyHidden';
 import type {TablePlugin} from '../Table.types';
 import {usePluginTranslator} from './i18n';
 
@@ -42,8 +41,6 @@ export function paginateData<T>(data: T[], page: number, pageSize: number): T[] 
   return data.slice(start, start + size);
 }
 
-const alignment = {start: 'flex-start', center: 'center', end: 'flex-end'} as const;
-
 export function useTablePagination<
   T extends Record<string, unknown> = Record<string, unknown>,
 >(source: MaybeRefOrGetter<UseTablePaginationConfig>): TablePlugin<T> {
@@ -55,39 +52,34 @@ export function useTablePagination<
         page, totalItems, hasMore, onPageChange, onPageSizeChange, pageSizeOptions,
         variant = 'pages', size = 'md', position = 'below', align = 'center',
       } = config;
-      if (position === 'none' || variant === 'none') return children;
+      if (position === 'none') return children;
 
       const pageSize = positiveInteger(config.pageSize ?? 10, 10);
       const totalPages = config.totalPages ?? (totalItems == null ? undefined : Math.ceil(totalItems / pageSize));
-      if ((totalPages != null && totalPages <= 0) || (totalItems != null && totalItems <= 0) ||
-        (totalPages === 1 && hasMore !== true)) return children;
+      // 官方唯一的早退：单页且无更多数据（其余交给 Pagination 自身的空值守卫，
+      // 空数据时它仍渲染外层 wrapper + null Pagination）。
+      if (totalPages === 1 && hasMore !== true) return children;
 
       const label = config.label ?? t('@astryx.table.pagination.label');
-      const announcement = totalPages == null
-        ? t('@astryx.pagination.pageAnnounce', {current: page})
-        : t('@astryx.pagination.pageOfTotal', {current: page, total: totalPages});
 
       function controls(side: 'above' | 'below') {
         const landmarkLabel = position === 'both'
           ? t(side === 'above' ? '@astryx.table.pagination.labelAbove' : '@astryx.table.pagination.labelBelow', {label})
           : label;
+        // 官方 wrapper 是静态 StyleX 类（display:flex + 对齐 + 侧向 margin）；
+        // 内部修饰类做锚点，规则在 Table.vue 的样式块，主题可覆写。
         return h('div', {
           key: side,
-          class: 'astryx-table__pagination',
-          'data-align': align,
-          style: {
-            display: 'flex',
-            justifyContent: alignment[align],
-            [side === 'above' ? 'marginBottom' : 'marginTop']: 'var(--spacing-2)',
-          },
+          class: [
+            'astryx-table__pagination',
+            `astryx-table__pagination--align-${align}`,
+            `astryx-table__pagination--${side}`,
+          ],
         }, [
           h(Pagination, {
             page, totalItems, totalPages, hasMore, pageSize, pageSizeOptions, onPageSizeChange,
             variant, size, label: landmarkLabel, onChange: onPageChange,
           }),
-          position !== 'both' || side === 'below'
-            ? h(VisuallyHidden, {role: 'status', 'aria-live': 'polite'}, () => announcement)
-            : null,
         ]);
       }
       return h(Fragment, [
