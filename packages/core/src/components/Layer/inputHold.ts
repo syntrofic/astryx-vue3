@@ -348,6 +348,9 @@ function openings(points: ReadonlyArray<MousePoint>): Opening[] {
     };
     for (let index = boxes.length - 1; index >= 0; index--) {
       const other = boxes[index];
+      if (other == null) {
+        continue;
+      }
       if (
         box.left < other.right &&
         other.left < box.right &&
