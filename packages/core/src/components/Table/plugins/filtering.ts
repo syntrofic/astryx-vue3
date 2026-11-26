@@ -57,12 +57,20 @@ export function useTableFilterState(
 }
 
 export interface UseTableFilteringConfig {
-  /** Read from a getter when the filter state is managed by a Vue ref or composable. */
+  /** Current filter state — map from column key to filter value. */
   filters: TableFilterState;
+  /** Called when the user changes a filter value. `null` clears the filter. */
   onFilterChange: (key: string, value: TableFilterValue | null) => void;
-  searchConfig?: PowerSearchConfigLike;
+  /**
+   * PowerSearch configuration that defines the available filter fields.
+   * Columns reference fields by key; the plugin resolves the operator's
+   * value type and renders the matching control.
+   * （官方类型为必填的 `PowerSearchConfig`；此处放宽为 `PowerSearchConfigLike`，
+   *   完整 config 依然满足。）
+   */
+  searchConfig: PowerSearchConfigLike;
+  /** Display variant for the filter UI. @default 'popover' */
   variant?: TableFilterVariant;
-  position?: 'below' | 'above';
 }
 
 function resolveOperator(field: PowerSearchField, key?: string) {

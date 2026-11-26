@@ -15,7 +15,7 @@
  * - `HTMLAttributes<...>` 保留为 DOM 属性记录类型，用于插件 transform 的 `htmlProps`。
  */
 
-import type {Component, CSSProperties, VNode, VNodeChild} from 'vue';
+import type {Component, CSSProperties, Ref, VNode, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 import type {PixelWidth} from '../../utils/pixelWidth';
 import type {TableVirtualizationCapability} from './windowing/tableVirtualization';
@@ -229,8 +229,9 @@ export interface TableRenderContext {
   readonly logicalRowCount: number;
   /** The number of header rows: 1 when Table renders a header, else 0. */
   readonly headerRowCount: number;
-  /** The scroll container around the `<table>`. */
-  readonly viewport: unknown;
+  /** The scroll container around the `<table>`. Its reference is stable.
+   * （官方 `React.RefObject<HTMLDivElement | null>`；Vue 映射为只读 Ref。） */
+  readonly viewport: Readonly<Ref<HTMLDivElement | null>>;
   /** Whether loading chrome can use the owned scroll wrapper. */
   readonly isLoadingAdmitted?: boolean;
   /** Whether the owned scroll wrapper is the block viewport. */

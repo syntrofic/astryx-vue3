@@ -9,6 +9,7 @@
  * @position Table 内部工具（非公开导出）；Table.vue 与插件实现共用。
  */
 
+import {devError} from '../../composables/devWarning';
 import type {
   TablePlugin,
   TableRenderContext,
@@ -164,7 +165,7 @@ export function sortNamedPlugins<T extends Record<string, unknown>>(
 
 /**
  * Run a value through a pipeline of plugin transform functions.
- * 单个插件抛错时跳过该插件（官方行为：dev 环境记日志）。
+ * 单个插件抛错时跳过该插件并上报（官方行为：devError 含插件序号，生产也输出）。
  */
 export function applyPlugins<TPlugin, TProps, TArgs extends unknown[]>(
   plugins: TPlugin[],
@@ -174,12 +175,13 @@ export function applyPlugins<TPlugin, TProps, TArgs extends unknown[]>(
   initial: TProps,
   ...args: TArgs
 ): TProps {
-  return plugins.reduce<TProps>((acc, plugin) => {
+  return plugins.reduce<TProps>((acc, plugin, index) => {
     const transform = getter(plugin);
     if (!transform) return acc;
     try {
       return transform(acc, ...args);
-    } catch {
+    } catch (error) {
+      devError('Table', `Plugin at index ${index} threw in transform:`, error);
       return acc;
     }
   }, initial);

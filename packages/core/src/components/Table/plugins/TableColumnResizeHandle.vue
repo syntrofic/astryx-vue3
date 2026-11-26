@@ -125,12 +125,14 @@ type ResizeSnapshot = NonNullable<ReturnType<typeof takeSnapshot>>;
 function calculateWidths(snapshot: ResizeSnapshot, delta: number): number[] {
   const {snapshots, index, neighbor, width} = snapshot;
   const widths = snapshots.map(column => column.width);
-  const target = snapshots[index];
+  // `index` was verified in range by takeSnapshot and `widths` is a fresh
+  // copy of the same length, so every indexed read below is in range.
+  const target = snapshots[index]!;
   if (neighbor >= 0) {
-    const next = snapshots[neighbor];
+    const next = snapshots[neighbor]!;
     const amount = Math.max(target.min - target.width, Math.min(delta, next.width - next.min));
-    widths[index] += amount;
-    widths[neighbor] -= amount;
+    widths[index] = widths[index]! + amount;
+    widths[neighbor] = widths[neighbor]! - amount;
   } else {
     widths[index] = Math.min(target.max, Math.max(target.min, target.width + delta));
   }
@@ -138,7 +140,7 @@ function calculateWidths(snapshot: ResizeSnapshot, delta: number): number[] {
   const last = widths.length - 1;
   if (width > 0) {
     const allocated = widths.slice(0, last).reduce((sum, item) => sum + item, 0);
-    widths[last] = Math.max(snapshots[last].min, width - allocated);
+    widths[last] = Math.max(snapshots[last]!.min, width - allocated);
   }
   return widths;
 }
@@ -154,7 +156,7 @@ function commitWidths(snapshot: ResizeSnapshot, widths: number[]) {
   paintWidths(snapshot, widths);
   const updates: Record<string, number> = {};
   snapshot.snapshots.slice(0, -1).forEach(({key}, index) => {
-    updates[key] = widths[index];
+    updates[key] = widths[index]!;
   });
   if (Object.keys(updates).length > 0) props.runtime.readConfig().onColumnResizeEnd?.(updates);
 }
@@ -217,7 +219,7 @@ function moveWithKeyboard(event: KeyboardEvent) {
   const snapshot = takeSnapshot(event.currentTarget as HTMLElement);
   if (!snapshot) return;
   event.preventDefault();
-  const width = props.currentWidth ?? snapshot.snapshots[snapshot.index].width;
+  const width = props.currentWidth ?? snapshot.snapshots[snapshot.index]!.width;
   const step = event.shiftKey ? 50 : 10;
   let delta: number;
   switch (event.key) {

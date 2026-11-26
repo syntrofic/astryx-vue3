@@ -2,7 +2,7 @@
 // Vue port of @astryxdesign/core Table/plugins/columnResize/useTableColumnResize.
 
 import {h, type CSSProperties} from 'vue';
-import {mergeRefs, type VueRef} from '../../../composables/useMergedRefs';
+import {mergeRefs, type MergedRefValue, type VueRef} from '../../../composables/useMergedRefs';
 import {observeResize} from '../../../utils/sharedResizeObserver';
 import {cx, type ClassInput} from '../../../utils';
 import {
@@ -48,12 +48,16 @@ export function useTableColumnResize<
   let innerViewportRef: VueRef<HTMLElement>;
   let mergedViewportRef: ReturnType<typeof mergeRefs<HTMLElement>> | undefined;
 
-  function attachTable(host: Element | null) {
-    if (host === measureHost) return;
-    measureHost = host;
+  function attachTable(host: MergedRefValue<Element>) {
+    // The ref target is a plain `<div>`, so the value is its element or null;
+    // the wider union only exists because Vue's VNodeRef also allows a
+    // component instance.
+    const element = host instanceof Element ? host : null;
+    if (element === measureHost) return;
+    measureHost = element;
     stopMeasure?.();
     stopMeasure = undefined;
-    const table = host?.querySelector('table');
+    const table = element?.querySelector('table');
     if (!table) return;
     stopMeasure = observeResize(table, () => {
       const bounds = table.getBoundingClientRect();

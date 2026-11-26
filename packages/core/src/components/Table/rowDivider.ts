@@ -70,7 +70,14 @@ export function collapsedBottom(cell: HTMLTableCellElement): BottomEdge & {
   const nextCell = nextRow?.children[cell.cellIndex] ?? null;
   const isSectionEdge = row != null && row.nextElementSibling == null;
   // In tie order.
-  const candidates = [
+  const candidates: [
+    BottomEdge,
+    BottomEdge,
+    BottomEdge,
+    BottomEdge,
+    BottomEdge,
+    BottomEdge,
+  ] = [
     edgeOf(cell, 'Bottom'),
     edgeOf(nextCell, 'Top'),
     edgeOf(row, 'Bottom'),
@@ -88,7 +95,7 @@ export function collapsedBottom(cell: HTMLTableCellElement): BottomEdge & {
       isRow: false,
     };
   }
-  const strength = (edge: BottomEdge) =>
+  const strength = (edge: BottomEdge): [number, number] =>
     edge.style === 'none' || edge.width === 0
       ? [-1, -1]
       : [edge.width, STYLE_RANK.indexOf(edge.style)];

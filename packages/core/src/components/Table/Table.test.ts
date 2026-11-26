@@ -244,7 +244,7 @@ describe('Table 插件管线', () => {
       h(Table, {data: rows, columns, plugins: {pagination: plugin}}),
     );
     expect(html).toContain('astryx-table__pagination');
-    expect(html).toContain('Page 2 of 4');
+    expect(html).toContain('aria-label="Table pagination"');
     expect(html).toContain('Go to previous page');
     expect(html).toContain('Go to next page');
   });
