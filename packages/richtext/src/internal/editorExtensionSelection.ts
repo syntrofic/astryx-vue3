@@ -75,7 +75,7 @@ export function registerExtensionSelection(
           : null;
         const toggleOn = first
           ? (first.getFormatFlags(format, null) &
-              TEXT_TYPE_TO_FORMAT[format]) !==
+              TEXT_TYPE_TO_FORMAT[format]!) !==
             0
           : !nodes.every((node) => node.hasFormat(format));
         if ($isRangeSelection(selection)) selection.formatText(format);

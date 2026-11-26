@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {cloneVNode, h} from 'vue';
+import type {ButtonContent} from '@syntrofic/core';
 import {getExtendedIcon, isIconGlyph, renderIconGlyph} from '@syntrofic/core/Icon';
 import {useThemeName} from '@syntrofic/core/theme';
 
@@ -49,6 +50,6 @@ export function useToolbarIcon() {
   const theme = useThemeName();
   return (name: ToolbarIconName) => {
     const icon = getExtendedIcon(RICHTEXT_ICON_KEYS[name], fallback(name), theme.value);
-    return isIconGlyph(icon) ? cloneVNode(renderIconGlyph(icon), {width: 16, height: 16, 'aria-hidden': 'true'}) : icon;
+    return (isIconGlyph(icon) ? cloneVNode(renderIconGlyph(icon), {width: 16, height: 16, 'aria-hidden': 'true'}) : icon) as ButtonContent;
   };
 }

@@ -84,9 +84,9 @@ function readOpening(line: string): Opening | null {
   }
   const [, indentation, fence, info] = match;
   // A backtick fence's info string holds no backtick.
-  return fence.startsWith('`') && info.includes('`')
+  return fence!.startsWith('`') && info!.includes('`')
     ? null
-    : {indentation: indentation.length, fence, info};
+    : {indentation: indentation!.length, fence: fence!, info: info!};
 }
 
 /** The longest run of three or more of `character` in `text`, or 0. */
@@ -116,7 +116,7 @@ function $importFencedCode(
   // Each code line loses as much indentation as the opening fence has.
   const fenceIndentation = new RegExp(`^ {0,${indentation}}`);
   let end = startLineIndex + 1;
-  while (end < lines.length && !closing.test(lines[end])) {
+  while (end < lines.length && !closing.test(lines[end]!)) {
     end++;
   }
   // A fence left open runs to the end of the document, whose final line
@@ -181,7 +181,7 @@ const exportFencedCode: ElementTransformer['export'] = node => {
 export const BACKTICK_CODE: MultilineElementTransformer = {
   ...CODE,
   handleImportAfterStartMatch: args => {
-    const opening = readOpening(args.lines[args.startLineIndex]);
+    const opening = readOpening(args.lines[args.startLineIndex]!);
     if (opening == null) {
       return CODE.handleImportAfterStartMatch?.(args) ?? null;
     }
@@ -206,7 +206,7 @@ export const TILDE_CODE: MultilineElementTransformer = {
   regExpStart: /^( {0,3}~{3,})(.*)$/,
   regExpEnd: {optional: true, regExp: /^ {0,3}~{3,}[ \t]*$/},
   handleImportAfterStartMatch: ({lines, rootNode, startLineIndex}) => {
-    const opening = readOpening(lines[startLineIndex]);
+    const opening = readOpening(lines[startLineIndex]!);
     return opening == null
       ? null
       : [true, $importFencedCode(rootNode, lines, startLineIndex, opening)];

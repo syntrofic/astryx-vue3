@@ -102,12 +102,12 @@ function $pasteTableIntoCells(
   }
   for (let count = grid.length; count < minRow + rows; count++) {
     const [current] = $computeTableMapSkipCellCheck(table, null, null);
-    $insertTableRowAtNode(current[current.length - 1][0].cell);
+    $insertTableRowAtNode(current[current.length - 1]![0]!.cell);
   }
-  for (let count = grid[0].length; count < minColumn + columns; count++) {
+  for (let count = grid[0]!.length; count < minColumn + columns; count++) {
     const [current] = $computeTableMapSkipCellCheck(table, null, null);
     $insertTableColumnAtNode(
-      current[0][current[0].length - 1].cell,
+      current[0]![current[0]!.length - 1]!.cell,
       true,
       false,
     );
@@ -115,7 +115,7 @@ function $pasteTableIntoCells(
   const [target] = $computeTableMapSkipCellCheck(table, null, null);
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
-      const entry = source[row][column];
+      const entry = source[row]![column];
       if (
         entry == null ||
         entry.startRow !== row ||
@@ -123,7 +123,7 @@ function $pasteTableIntoCells(
       ) {
         continue;
       }
-      const cell = target[minRow + row][minColumn + column].cell;
+      const cell = target[minRow + row]![minColumn + column]!.cell;
       const replaced = cell.getChildren();
       cell.append(...entry.cell.getChildren());
       for (const node of replaced) {
@@ -131,7 +131,7 @@ function $pasteTableIntoCells(
       }
     }
   }
-  target[minRow][minColumn].cell.selectEnd();
+  target[minRow]![minColumn]!.cell.selectEnd();
 }
 
 /**

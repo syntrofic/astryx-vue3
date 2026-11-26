@@ -31,7 +31,7 @@ import {
 } from 'lexical';
 
 const STRIKETHROUGH = TEXT_TYPE_TO_FORMAT.strikethrough;
-const BOLD_ITALIC = TEXT_TYPE_TO_FORMAT.bold | TEXT_TYPE_TO_FORMAT.italic;
+const BOLD_ITALIC = TEXT_TYPE_TO_FORMAT.bold! | TEXT_TYPE_TO_FORMAT.italic!;
 
 /**
  * The elements this version of `node` sits inside, outermost first. Reads the
@@ -41,7 +41,7 @@ const BOLD_ITALIC = TEXT_TYPE_TO_FORMAT.bold | TEXT_TYPE_TO_FORMAT.italic;
 function wrappersOf(node: TextNode): ReadonlyArray<'del' | 'em'> {
   const format = node.__format;
   const wrappers: Array<'del' | 'em'> = [];
-  if ((format & STRIKETHROUGH) !== 0) {
+  if ((format & STRIKETHROUGH!) !== 0) {
     wrappers.push('del');
   }
   // Lexical draws bold italic text as a `<strong>` with an italic class.

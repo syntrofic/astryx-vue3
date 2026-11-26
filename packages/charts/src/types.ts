@@ -174,7 +174,8 @@ export interface SeriesDef {
   /**
    * Render the mark given resolved positions.
    * Called by the chart root during the render pass.
-   * Returns SVG elements (or manages its own canvas for WebGL).
+   * Returns SVG elements (or manages its own canvas for WebGL). This is the
+   * documented Vue renderer form of the official React `ReactNode` return.
    */
   render(resolved: ResolvedPoint[], ctx: SeriesContext): VNodeChild;
 }
@@ -207,7 +208,12 @@ export interface ChartContext {
   yBandScale?: BandScale;
   resolved: Map<string, ResolvedPoint[]>;
   onPointer: (handler: (e: ChartPointerEvent) => void) => () => void;
-  svgRef: Readonly<Ref<SVGSVGElement | null>>;
+  /**
+   * The chart SVG element. This is the documented Vue form of the official
+   * React `RefObject`; the object identity is stable and `value` is populated
+   * by the chart template.
+   */
+  svgRef: Ref<SVGSVGElement | null>;
 }
 
 /**

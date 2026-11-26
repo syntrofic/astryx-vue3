@@ -16,11 +16,18 @@ const layout = computed(() => vertical.value
 </script>
 
 <template>
-  <component :is="vertical ? VStack : HStack" v-if="items.length" v-bind="layout"
+  <VStack v-if="vertical && items.length" :gap="2" :h-align="alignment"
     role="list" :aria-label="t('@astryx.chartLegend.label')">
-    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="2" v-align="center" role="listitem">
+    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="2" :vAlign="'center'" role="listitem">
       <ChartSwatch :color="item.color" :variant="swatchVariantForType(item.type)" />
       <Text type="supporting">{{ item.label }}</Text>
     </HStack>
-  </component>
+  </VStack>
+  <HStack v-else-if="items.length" :gap="4" :justify="alignment" :vAlign="'center'" wrap="wrap"
+    role="list" :aria-label="t('@astryx.chartLegend.label')">
+    <HStack v-for="(item, index) in items" :key="item.label + '-' + index" :gap="2" :vAlign="'center'" role="listitem">
+      <ChartSwatch :color="item.color" :variant="swatchVariantForType(item.type)" />
+      <Text type="supporting">{{ item.label }}</Text>
+    </HStack>
+  </HStack>
 </template>

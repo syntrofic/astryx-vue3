@@ -136,7 +136,7 @@ export class CodeLineTokens {
     let high = this.starts.length - 1;
     while (low < high) {
       const mid = (low + high + 1) >>> 1;
-      if (this.starts[mid] <= offset) {
+      if (this.starts[mid]! <= offset) {
         low = mid;
       } else {
         high = mid - 1;
@@ -154,11 +154,11 @@ export class CodeLineTokens {
   replace(offset: number, removed: number, inserted: string): number[] | null {
     const line = this.lineAt(offset);
     const before = this.lines[line];
-    const column = offset - this.starts[line];
+    const column = offset - this.starts[line]!;
     if (
       this.family == null ||
       !this.linesStandAlone ||
-      column + removed > before.length ||
+      column + removed > before!.length ||
       inserted.includes('\n')
     ) {
       const text = this.text;
@@ -168,7 +168,7 @@ export class CodeLineTokens {
       return null;
     }
     const after =
-      before.slice(0, column) + inserted + before.slice(column + removed);
+      before!.slice(0, column) + inserted + before!.slice(column + removed);
     this.lines[line] = after;
     const tokens = this.tokenizeLine(line);
     if (!standsAlone(after, tokens, this.family)) {
@@ -177,19 +177,19 @@ export class CodeLineTokens {
     }
     this.tokens[line] = tokens;
     for (let i = line + 1; i < this.starts.length; i++) {
-      this.starts[i] += inserted.length - removed;
+      this.starts[i]! += inserted.length - removed;
     }
     const changed = [line];
     // A name that ends an earlier line looks past blank lines for `(`, so a
     // new first visible character here can change that name's color.
-    if (firstVisible(before) !== firstVisible(after)) {
+    if (firstVisible(before!) !== firstVisible(after)) {
       let above = line - 1;
-      while (above >= 0 && firstVisible(this.lines[above]) === '') {
+      while (above >= 0 && firstVisible(this.lines[above]!) === '') {
         above--;
       }
       if (
         above >= 0 &&
-        endsInOpenName(this.lines[above], this.tokens[above] ?? [])
+        endsInOpenName(this.lines[above]!, this.tokens[above] ?? [])
       ) {
         this.tokens[above] = this.tokenizeLine(above);
         changed.unshift(above);
@@ -206,20 +206,20 @@ export class CodeLineTokens {
    */
   private tokenizeLine(line: number): TokenLine {
     let text = this.lines[line];
-    if (NAME_END.test(text)) {
+    if (NAME_END.test(text!)) {
       for (let next = line + 1; next < this.lines.length; next++) {
-        const visible = /\S/.exec(this.lines[next]);
+        const visible = /\S/.exec(this.lines[next]!);
         text +=
           '\n' +
           (visible == null
             ? this.lines[next]
-            : this.lines[next].slice(0, visible.index + 1));
+            : this.lines[next]!.slice(0, visible.index + 1));
         if (visible != null) {
           break;
         }
       }
     }
-    return tokenize(text, this.language)[0] ?? [];
+    return tokenize(text!, this.language)[0] ?? [];
   }
 
   private tokenizeAll(text: string): void {

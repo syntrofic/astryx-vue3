@@ -43,7 +43,7 @@ export function attachRichTextDecorators(
       const node = deriveExtensionNode(facts, entries);
       let content: VNodeChild = node ? h(MarkdownPluginNodeRenderer, {plugins: entries, node}) : facts.source;
       for (const [mark, tag] of marks) {
-        if ((format & TEXT_TYPE_TO_FORMAT[mark]) !== 0) content = h(tag, [content]);
+        if ((format & TEXT_TYPE_TO_FORMAT[mark]!) !== 0) content = h(tag, [content]);
       }
       return content;
     };

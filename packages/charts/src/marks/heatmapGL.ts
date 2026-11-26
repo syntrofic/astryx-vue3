@@ -92,16 +92,16 @@ function sampleRamp(
   }
   const c = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0));
   if (ramp.length === 1) {
-    return ramp[0];
+    return ramp[0]!;
   }
   const s = c * (ramp.length - 1);
   const lo = Math.floor(s);
   const hi = Math.min(lo + 1, ramp.length - 1);
   const f = s - lo;
   return [
-    ramp[lo][0] + f * (ramp[hi][0] - ramp[lo][0]),
-    ramp[lo][1] + f * (ramp[hi][1] - ramp[lo][1]),
-    ramp[lo][2] + f * (ramp[hi][2] - ramp[lo][2]),
+    ramp[lo]![0] + f * (ramp[hi]![0] - ramp[lo]![0]),
+    ramp[lo]![1] + f * (ramp[hi]![1] - ramp[lo]![1]),
+    ramp[lo]![2] + f * (ramp[hi]![2] - ramp[lo]![2]),
   ];
 }
 
@@ -109,7 +109,7 @@ const HeatmapGLCanvas = defineComponent({
   props: {
     ctx: {type: Object as PropType<SeriesContext>, required: true},
     options: {type: Object as PropType<HeatmapCellOptions>, required: true},
-    domain: Array as PropType<[number, number]>,
+    domain: Array as unknown as PropType<[number, number]>,
   },
   setup(props) {
     const geometry = computed(() => cellGeometry(props.ctx, props.options, props.domain));

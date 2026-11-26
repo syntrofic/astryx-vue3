@@ -69,7 +69,7 @@ watch([header, title, () => props.element, () => props.label], ([row, text, bloc
     <span v-if="language" ref="title" class="astryx-richtext-view__code-title">{{ label ?? language }}</span>
     <IconButton
       class="astryx-richtext-view__code-copy"
-      size="sm" variant="ghost"
+      size="sm" variant="ghost" :icon="null"
       :tooltip="t('@astryx.codeBlock.copyCode')"
       :label="t(isCopied ? '@astryx.codeBlock.copied' : '@astryx.codeBlock.copyCode')"
       @click="copyCode">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, isRef, onBeforeUnmount, onUpdated, toRaw, useTemplateRef, watch} from 'vue';
+import {isRef, onBeforeUnmount, onUpdated, toRaw, useTemplateRef, watch} from 'vue';
 import {parse, View} from 'vega';
 import {compile} from 'vega-lite';
 import {parseSchema} from './schema';
@@ -28,13 +28,6 @@ function readViewInputs(): ViewInputs {
     viewOptions: props.viewOptions,
   };
 }
-
-// Track reactive edits through the same bounded plain-object comparison that
-// governs a View rebuild. Logger and loader instances remain opaque.
-const observedInputs = computed<ViewInputsLatch>(previous => {
-  const inputs = readViewInputs();
-  return previous && latchIsCurrent(previous, inputs) ? previous : latchViewInputs(inputs);
-});
 
 function dispose() {
   const previous = session;
@@ -95,7 +88,10 @@ watch([container, () => props.containerRef], ([element, target], _previous, clea
     cleanup(() => { target.current = null; });
   }
 }, {flush: 'post'});
-watch([container, observedInputs], synchronize, {flush: 'post'});
+// A deep watch is what makes an in-place edit through a Vue reactive object
+// observable here. Equality still comes from the bounded latch comparison, so
+// an equal inline object or an opaque class instance does not rebuild a View.
+watch([container, () => readViewInputs()], synchronize, {deep: true, flush: 'post'});
 // Recheck plain objects if the component updated without a reactive edit.
 onUpdated(synchronize);
 onBeforeUnmount(dispose);

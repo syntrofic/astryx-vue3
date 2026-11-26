@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, h, onScopeDispose, ref, useSlots, useTemplateRef} from 'vue';
+import {computed, h, onScopeDispose, ref, useSlots, useTemplateRef, type VNode} from 'vue';
 import {
   $createParagraphNode, $createTextNode, $getSelection, $isNodeSelection, $isRangeSelection, $setSelection,
   CAN_REDO_COMMAND, CAN_UNDO_COMMAND, COMMAND_PRIORITY_CRITICAL, COMMAND_PRIORITY_NORMAL, IS_APPLE,
@@ -225,7 +225,7 @@ const unlinkIcon = () => h('svg', {width: 16, height: 16, viewBox: '0 0 24 24', 
 ]);
 const directional = (name: 'undo' | 'redo') => h('span', {
   'aria-hidden': 'true', style: {display: 'inline-flex', transform: direction.value === 'rtl' ? 'scaleX(-1)' : undefined},
-}, [icon(name)]);
+}, [icon(name) as VNode]);
 const renderEnd = () => props.endContent;
 const compactToolbar = {
   '--astryx-section-padding-inline-start': 'var(--spacing-1)', '--astryx-section-padding-inline-end': 'var(--spacing-1)',
@@ -280,7 +280,7 @@ function preventUrlEnterDefault(event: KeyboardEvent) {
     :width="320" :padding="2" @update:open="changedOpen">
     <template #content>
       <div v-if="linkOpen" ref="linkForm" @keydown="formKeyDown">
-        <HStack :gap="1" v-align="start">
+        <HStack :gap="1" :vAlign="'start'">
           <StackItem size="fill">
             <TextInput :label="t('@astryx.richTextEditor.link.url')" is-label-hidden :value="address" :size="size"
               width="100%" auto-complete="url" input-mode="url" :has-spell-check="false"

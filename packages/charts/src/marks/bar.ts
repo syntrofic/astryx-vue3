@@ -117,7 +117,7 @@ export function bar(dataKey: string, options: BarOptions = {}): SeriesDef {
         const d = data[i];
         // Unknown categories aren't in the band domain → NaN px so render skips
         // them rather than stacking phantom bars at the origin.
-        const xBase = bandScale(String(d[xKey]));
+        const xBase = bandScale(String(d![xKey]));
         const px = xBase == null ? NaN : xBase + barOffset + barWidth / 2;
 
         let py: number;
@@ -127,7 +127,7 @@ export function bar(dataKey: string, options: BarOptions = {}): SeriesDef {
           py = offset ? yScale(offset.y1) : NaN;
           py0 = offset ? yScale(offset.y0) : NaN;
         } else {
-          const raw = d[dataKey];
+          const raw = d![dataKey];
           const v = typeof raw === 'number' && Number.isFinite(raw) ? raw : NaN;
           py = yScale(v);
           py0 = yScale(0);

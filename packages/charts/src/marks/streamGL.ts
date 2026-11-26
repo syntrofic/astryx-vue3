@@ -1,9 +1,17 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {defineComponent, h, isRef, markRaw, onMounted, watch, type PropType} from 'vue';
+/**
+ * @file marks/streamGL.ts
+ * @output WebGL streaming time-series line — ring buffer, canvas outside SVG
+ *
+ * Data is pushed imperatively through the handle published to `handleRef`, not
+ * from the chart's static dataset. The chart's scales map pushed values to
+ * pixels. Draws are coalesced onto one animation frame.
+ */
+
+import {defineComponent, h, markRaw, onMounted, watch, type PropType} from 'vue';
 import {mergeRefs, type VueRef} from '@syntrofic/core/composables';
 import type {SeriesContext, SeriesDef} from '../types';
-import {isBandScale} from '../utils';
 import {bindAttribute, useGLCanvas} from './glCanvas';
 import {createProgram, hexToGL, setupGLState} from './glWebgl';
 
@@ -36,23 +44,39 @@ export interface StreamGLOptions {
   bufferSize?: number;
   lineWidth?: number;
   opacity?: number;
+  /**
+   * Receives the push/clear handle. This is the documented Vue form of the
+   * official React `MutableRefObject`: a writable Vue ref, a function ref, or
+   * a mutable object with a `current` field are all accepted.
+   */
   handleRef?: VueRef<StreamGLHandle>;
+}
+
+interface StreamRing {
+  data: Float32Array;
+  head: number;
+  count: number;
+  capacity: number;
 }
 
 const StreamGLCanvas = defineComponent({
   props: {
     ctx: {type: Object as PropType<SeriesContext>, required: true},
-    options: {type: Object as PropType<StreamGLOptions>, required: true},
+    color: {type: String, required: true},
+    bufferSize: {type: Number, required: true},
+    lineWidth: {type: Number, required: true},
+    opacity: {type: Number, required: true},
+    handleRef: {type: null as unknown as PropType<VueRef<StreamGLHandle>>, default: undefined},
   },
   setup(props) {
-    function capacity() {
-      const value = props.options.bufferSize ?? 500;
-      return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 500;
-    }
-    let ring = new Float64Array(capacity() * 2);
-    let scratch = new Float32Array(ring.length);
-    let head = 0;
-    let count = 0;
+    const ring: StreamRing = {
+      data: new Float32Array(props.bufferSize * 2),
+      head: 0,
+      count: 0,
+      capacity: props.bufferSize,
+    };
+    let scratch = new Float32Array(props.bufferSize * 2);
+
     const {marker, schedule, clearFrame} = useGLCanvas(() => props.ctx, (gl) => {
       const program = createProgram(gl, VERT, FRAG);
       const buffer = gl.createBuffer();
@@ -68,20 +92,23 @@ const StreamGLCanvas = defineComponent({
       return {
         draw(width, height) {
           setupGLState(gl);
-          const {xScale, yScale} = props.ctx;
-          if (count < 2 || isBandScale(xScale)) return;
-          const slots = ring.length / 2;
-          for (let i = 0; i < count; i++) {
-            const offset = ((head - count + i + slots) % slots) * 2;
-            scratch[i * 2] = xScale(ring[offset]);
-            scratch[i * 2 + 1] = yScale(ring[offset + 1]);
+          const {count, capacity, data, head} = ring;
+          if (count < 2) return;
+
+          const linearX = props.ctx.xScale as (value: number) => number;
+          for (let index = 0; index < count; index++) {
+            const offset = ((head - count + index + capacity) % capacity) * 2;
+            scratch[index * 2] = linearX(data[offset]!);
+            scratch[index * 2 + 1] = props.ctx.yScale(data[offset + 1]!);
           }
+
           gl.useProgram(program);
           bindAttribute(gl, buffer, position, 2, scratch.subarray(0, count * 2), gl.DYNAMIC_DRAW);
+          const [red, green, blue] = hexToGL(props.color);
           gl.uniform2f(resolution, width, height);
-          gl.uniform3f(color, ...hexToGL(props.options.color));
-          gl.uniform1f(opacity, props.options.opacity ?? 1);
-          gl.lineWidth(props.options.lineWidth ?? 2);
+          gl.uniform3f(color, red, green, blue);
+          gl.uniform1f(opacity, props.opacity);
+          gl.lineWidth(props.lineWidth);
           gl.drawArrays(gl.LINE_STRIP, 0, count);
         },
         dispose() {
@@ -94,53 +121,71 @@ const StreamGLCanvas = defineComponent({
     const handle = markRaw<StreamGLHandle>({
       push(x, y) {
         if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-        const slots = ring.length / 2;
-        if (slots === 0) return;
-        ring[head * 2] = x;
-        ring[head * 2 + 1] = y;
-        head = (head + 1) % slots;
-        count = Math.min(count + 1, slots);
+        const index = ring.head * 2;
+        ring.data[index] = x;
+        ring.data[index + 1] = y;
+        ring.head = (ring.head + 1) % ring.capacity;
+        ring.count = Math.min(ring.count + 1, ring.capacity);
         schedule();
       },
       clear() {
-        head = 0;
-        count = 0;
+        ring.head = 0;
+        ring.count = 0;
         clearFrame();
       },
     });
+
     onMounted(() => {
-      watch(() => props.options.handleRef, (target, _previous, cleanup) => {
+      watch(() => props.handleRef, (target, _previous, onCleanup) => {
         if (target == null) return;
-        if (typeof target === 'function') {
-          const detach = mergeRefs(target)(handle);
-          if (detach) cleanup(detach);
-        } else if (isRef(target)) {
-          target.value = handle;
-          cleanup(() => { if (target.value === handle) target.value = null; });
-        } else {
-          target.current = handle;
-          cleanup(() => { if (target.current === handle) target.current = null; });
-        }
+        const release = mergeRefs(target)(handle);
+        if (release) onCleanup(release);
       }, {immediate: true, flush: 'post'});
     });
-    watch(capacity, (value) => {
-      ring = new Float64Array(value * 2);
-      scratch = new Float32Array(ring.length);
-      handle.clear();
-    });
-    watch([() => props.ctx, () => props.options.color, () => props.options.lineWidth, () => props.options.opacity],
-      schedule, {flush: 'post'});
-    return () => h('g', {ref: marker, 'aria-hidden': 'true'});
+
+    watch(() => props.bufferSize, (bufferSize) => {
+      if (ring.capacity === bufferSize) return;
+      ring.data = new Float32Array(bufferSize * 2);
+      ring.head = 0;
+      ring.count = 0;
+      ring.capacity = bufferSize;
+      scratch = new Float32Array(bufferSize * 2);
+    }, {flush: 'post'});
+    watch(
+      [() => props.ctx.xScale, () => props.ctx.yScale, () => props.color, () => props.lineWidth, () => props.opacity],
+      schedule,
+      {flush: 'post'},
+    );
+
+    return () => props.ctx.width > 0 && props.ctx.height > 0
+      ? h('g', {ref: marker})
+      : null;
   },
 });
 
+/**
+ * WebGL streaming line. Data is pushed imperatively through `handleRef`, not
+ * from the chart's static dataset. Internally uses a ring buffer.
+ */
 export function streamGL(options: StreamGLOptions): SeriesDef {
+  const {color, handleRef} = options;
+  const bufferSize = options.bufferSize ?? 500;
+  const lineWidth = options.lineWidth ?? 2;
+  const opacity = options.opacity ?? 1;
+
   return {
     type: 'streamGL',
     key: 'stream',
     dataKeys: [],
     layout: {},
     resolve: () => [],
-    render: (_points, ctx) => h(StreamGLCanvas, {ctx, options}),
+    render: (_points, ctx) => h(StreamGLCanvas, {
+      ctx,
+      color,
+      bufferSize,
+      lineWidth,
+      opacity,
+      handleRef,
+    }),
   };
 }

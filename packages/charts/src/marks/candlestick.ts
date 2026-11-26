@@ -34,7 +34,7 @@ function candleSlot(resolved: ResolvedPoint[], ctx: SeriesContext): number {
     .sort((a, b) => a - b);
   let minGap = Infinity;
   for (let i = 1; i < xs.length; i++) {
-    const gap = xs[i] - xs[i - 1];
+    const gap = xs[i]! - xs[i - 1]!;
     if (gap > 0 && gap < minGap) {
       minGap = gap;
     }
@@ -60,9 +60,9 @@ export function candlestick(options: CandlestickOptions): SeriesDef {
       const points: ResolvedPoint[] = [];
       for (let i = 0; i < data.length; i++) {
         const d = data[i];
-        const close = readNumber(d, options.close);
+        const close = readNumber(d!, options.close);
         points.push({
-          px: xPixel(d, xKey, xScale),
+          px: xPixel(d!, xKey, xScale),
           py: yScale(close),
           py0: yScale(0),
           dataIndex: i,
@@ -78,10 +78,10 @@ export function candlestick(options: CandlestickOptions): SeriesDef {
       return svg('g', null, [
         resolved.map((p) => {
           const d = data[p.dataIndex];
-          const o = readNumber(d, options.open);
-          const c = readNumber(d, options.close);
-          const h = readNumber(d, options.high);
-          const l = readNumber(d, options.low);
+          const o = readNumber(d!, options.open);
+          const c = readNumber(d!, options.close);
+          const h = readNumber(d!, options.high);
+          const l = readNumber(d!, options.low);
           // Drop candles missing any OHLC field (or an unplaceable x) — a gap
           // reads more honestly than a full-height candle anchored at 0.
           if (

@@ -113,7 +113,7 @@ function codeRangesByKind(text: string): {
     if (fence == null) {
       const open = FENCE_OPEN.exec(line);
       if (open != null) {
-        fence = {marker: open[1], start: lineStart};
+        fence = {marker: open[1]!, start: lineStart};
       }
     } else if (
       new RegExp(
@@ -175,7 +175,7 @@ function codeRangesByKind(text: string): {
     let high = starts.length;
     while (low < high) {
       const middle = (low + high) >> 1;
-      if (starts[middle] < after) {
+      if (starts[middle]! < after) {
         low = middle + 1;
       } else {
         high = middle;
@@ -250,7 +250,7 @@ export function protectBackslashEscapes(markdown: string): ProtectedMarkdown {
   let codeIndex = 0;
   let index = markdown.indexOf('\\');
   while (index !== -1) {
-    while (code[codeIndex] != null && code[codeIndex][1] <= index) {
+    while (code[codeIndex] != null && code[codeIndex]![1] <= index) {
       codeIndex++;
     }
     const range = code[codeIndex];
@@ -297,11 +297,11 @@ function pairedDelimiters(
   const parentheses: number[] = [];
   let codeIndex = 0;
   for (let index = 0; index < text.length; index++) {
-    while (codeIndex < code.length && code[codeIndex][1] <= index) {
+    while (codeIndex < code.length && code[codeIndex]![1] <= index) {
       codeIndex++;
     }
-    if (codeIndex < code.length && code[codeIndex][0] <= index) {
-      index = code[codeIndex][1] - 1;
+    if (codeIndex < code.length && code[codeIndex]![0] <= index) {
+      index = code[codeIndex]![1] - 1;
       continue;
     }
     const character = text[index];
@@ -450,18 +450,18 @@ export function protectRefusedLinks(markdown: string): ProtectedMarkdown {
     if (index < probedTo || open === -1 || close === -1) {
       continue;
     }
-    probedTo = close;
+    probedTo = close!;
     if (!coreRefusesDestination(markdown.slice(index + 2, close))) {
       continue;
     }
-    const source = markdown.slice(open, close + 1);
+    const source = markdown.slice(open!, close! + 1);
     const [only, ...rest] = parseInlineAst(source);
     if (rest.length === 0 && only?.type === 'text' && only.value === source) {
       // A whole link stands for the refused links found inside it.
-      while (refused.length > 0 && refused[refused.length - 1].start >= open) {
+      while (refused.length > 0 && refused[refused.length - 1]!.start >= open!) {
         refused.pop();
       }
-      refused.push({start: open, end: close + 1, whole: true});
+      refused.push({start: open!, end: close! + 1, whole: true});
     } else {
       refused.push({start: index + 1, end: index + 2, whole: false});
     }
@@ -529,11 +529,11 @@ export function protectImages(markdown: string): {
   ) {
     const open = start + 1;
     const textClose = pair[open];
-    if (textClose === -1 || textClose < open) {
+    if (textClose === -1 || textClose! < open) {
       continue;
     }
     // An image inside another image's text belongs to the outer one.
-    if (found.length > 0 && start < found[found.length - 1].end) {
+    if (found.length > 0 && start < found[found.length - 1]!.end) {
       continue;
     }
     let backslashes = 0;
@@ -543,23 +543,23 @@ export function protectImages(markdown: string): {
     if (backslashes % 2 === 1) {
       continue;
     }
-    const after = markdown[textClose + 1];
+    const after = markdown[textClose! + 1];
     if (after === '(') {
-      const angleClose = angleDestinationEnd(markdown, textClose + 1);
+      const angleClose = angleDestinationEnd(markdown, textClose! + 1);
       const close =
-        typeof angleClose === 'number' ? angleClose : pair[textClose + 1];
+        typeof angleClose === 'number' ? angleClose : pair[textClose! + 1];
       if (close === -1 || angleClose === 'refused') {
         continue;
       }
-      const [only, ...rest] = parseInlineAst(markdown.slice(start, close + 1));
+      const [only, ...rest] = parseInlineAst(markdown.slice(start, close! + 1));
       if (rest.length > 0 || only?.type !== 'image') {
         continue;
       }
-      found.push({start, end: close + 1});
-    } else if (after === '[' && pair[textClose + 1] > textClose + 1) {
-      found.push({start, end: pair[textClose + 1] + 1});
+      found.push({start, end: close! + 1});
+    } else if (after === '[' && pair[textClose! + 1]! > textClose! + 1) {
+      found.push({start, end: pair[textClose! + 1]! + 1});
     } else {
-      found.push({start, end: textClose + 1});
+      found.push({start, end: textClose! + 1});
     }
   }
   if (found.length === 0) {
@@ -671,7 +671,7 @@ export function protectLinkDestinationParentheses(
   let codeIndex = 0;
   let index = markdown.indexOf('](');
   while (index !== -1) {
-    while (code[codeIndex] != null && code[codeIndex][1] <= index) {
+    while (code[codeIndex] != null && code[codeIndex]![1] <= index) {
       codeIndex++;
     }
     const range = code[codeIndex];
@@ -688,7 +688,7 @@ export function protectLinkDestinationParentheses(
     let isLink = markdown[position] !== '<';
     for (; isLink && position < markdown.length; position++) {
       const character = markdown[position];
-      if (/\s/.test(character)) {
+      if (/\s/.test(character!)) {
         isLink = depth === 1;
         break;
       }
@@ -787,7 +787,7 @@ function linkTargetRanges(
     const angleClose = angleDestinationEnd(markdown, index + 1);
     const close = typeof angleClose === 'number' ? angleClose : pair[index + 1];
     if (pair[index] !== -1 && close !== -1) {
-      ranges.push([index + 1, close + 1]);
+      ranges.push([index + 1, close! + 1]);
     }
   }
   return ranges;
@@ -806,15 +806,15 @@ function tableRowRanges(markdown: string): Array<readonly [number, number]> {
   for (let index = 1; index < lines.length; index++) {
     const line = lines[index];
     if (
-      line.includes('|') &&
-      isTableDelimiterRow(line) &&
-      lines[index - 1].includes('|')
+      line!.includes('|') &&
+      isTableDelimiterRow(line!) &&
+      lines[index - 1]!.includes('|')
     ) {
       let end = index + 1;
-      while (end < lines.length && lines[end].trim() !== '') {
+      while (end < lines.length && lines[end]!.trim() !== '') {
         end++;
       }
-      ranges.push([starts[index - 1], starts[end - 1] + lines[end - 1].length]);
+      ranges.push([starts[index - 1]!, starts[end - 1]! + lines[end - 1]!.length]);
       index = end;
     }
   }
@@ -849,8 +849,8 @@ export function protectCodeSpans(markdown: string): ProtectedCodeSpans {
     let next = 0;
     let coveredTo = -1;
     return (position: number): boolean => {
-      while (next < ranges.length && ranges[next][0] <= position) {
-        coveredTo = Math.max(coveredTo, ranges[next][1]);
+      while (next < ranges.length && ranges[next]![0] <= position) {
+        coveredTo = Math.max(coveredTo, ranges[next]![1]);
         next++;
       }
       return position < coveredTo;
@@ -991,7 +991,7 @@ export function protectCharacterReferences(
   let codeIndex = 0;
   let index = markdown.indexOf('&');
   while (index !== -1) {
-    while (code[codeIndex] != null && code[codeIndex][1] <= index) {
+    while (code[codeIndex] != null && code[codeIndex]![1] <= index) {
       codeIndex++;
     }
     const range = code[codeIndex];

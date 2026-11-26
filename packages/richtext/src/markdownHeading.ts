@@ -27,7 +27,7 @@ export const HEADING_MARKERS: ElementTransformer = {
   ...HEADING,
   regExp: /^ {0,3}(#{1,6})\s/,
   replace: (parentNode, children, match, isImport) =>
-    isImport || SHORTCUT_MARKER.test(match[0])
+    isImport || SHORTCUT_MARKER.test(match[0]!)
       ? HEADING.replace(parentNode, children, match, isImport)
       : false,
 };

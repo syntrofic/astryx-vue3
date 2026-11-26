@@ -29,7 +29,7 @@ export const QUOTE_MARKERS: ElementTransformer = {
   ...QUOTE,
   regExp: /^ {0,3}>[ \t]?/,
   replace: (parentNode, children, match, isImport) =>
-    isImport || SHORTCUT_MARKER.test(match[0])
+    isImport || SHORTCUT_MARKER.test(match[0]!)
       ? QUOTE.replace(parentNode, children, match, isImport)
       : false,
 };

@@ -35,12 +35,12 @@ export function band(options: BandOptions): SeriesDef {
         const d = data[i];
         // NaN for missing/non-numeric bounds so render() can gap the area
         // rather than draw a spike down to the axis.
-        const upperVal = d[options.upper];
-        const lowerVal = d[options.lower];
+        const upperVal = d![options.upper];
+        const lowerVal = d![options.lower];
         const upper = typeof upperVal === 'number' && Number.isFinite(upperVal) ? upperVal : NaN;
         const lower = typeof lowerVal === 'number' && Number.isFinite(lowerVal) ? lowerVal : NaN;
         points.push({
-          px: xPixel(d, xKey, xScale),
+          px: xPixel(d!, xKey, xScale),
           py: yScale(upper),
           py0: yScale(lower),
           dataIndex: i,

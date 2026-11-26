@@ -43,14 +43,14 @@ export const THEMATIC_BREAK: ElementTransformer = {
     const previous = parentNode.getPreviousSibling();
     if (
       isImport &&
-      SETEXT_UNDERLINE.test(match[0]) &&
+      SETEXT_UNDERLINE.test(match[0]!) &&
       $isParagraphNode(previous) &&
       previous.getTextContentSize() > 0
     ) {
       const [line] = children;
       if ($isTextNode(line)) {
         // The pattern is anchored to the whole line, so its match is the line.
-        line.setTextContent(match[0]);
+        line.setTextContent(match[0]!);
       }
       return false;
     }

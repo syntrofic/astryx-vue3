@@ -240,7 +240,7 @@ export function splitMarkdownChunks(markdown: string): Array<MarkdownChunk> {
   let leading = '';
   let index = 0;
   // Blank lines before the first chunk.
-  while (index < lines.length && BLANK_LINE.test(lines[index])) {
+  while (index < lines.length && BLANK_LINE.test(lines[index]!)) {
     if (index === lines.length - 1) {
       // Whitespace with no content at all.
       return [];
@@ -260,26 +260,26 @@ export function splitMarkdownChunks(markdown: string): Array<MarkdownChunk> {
         const close = new RegExp(
           `^ {0,3}${fence[0]}{${fence.length},}[ \\t]*\\r?$`,
         );
-        if (close.test(line)) {
+        if (close.test(line!)) {
           fence = null;
         }
         continue;
       }
-      if (BLANK_LINE.test(line)) {
+      if (BLANK_LINE.test(line!)) {
         break;
       }
       const isRule =
-        THEMATIC_BREAK_LINE.test(line) &&
-        !(isParagraph && index > start && SETEXT_DASHES.test(line));
+        THEMATIC_BREAK_LINE.test(line!) &&
+        !(isParagraph && index > start && SETEXT_DASHES.test(line!));
       if (isRule && index > start) {
         // The rule starts a chunk of its own.
         break;
       }
-      const open = FENCE_OPEN.exec(line);
+      const open = FENCE_OPEN.exec(line!);
       if (open != null) {
-        fence = open[1];
+        fence = open[1]!;
       }
-      if (open != null || BLOCK_START.test(line)) {
+      if (open != null || BLOCK_START.test(line!)) {
         isParagraph = false;
       }
       index++;
@@ -295,7 +295,7 @@ export function splitMarkdownChunks(markdown: string): Array<MarkdownChunk> {
       content = content.slice(0, -1);
       trailing = '\r';
     }
-    while (index < lines.length && BLANK_LINE.test(lines[index])) {
+    while (index < lines.length && BLANK_LINE.test(lines[index]!)) {
       trailing += `\n${lines[index]}`;
       index++;
     }
@@ -555,20 +555,20 @@ function $recordGroups(
   let index = 0;
   let isFirstGroup = true;
   while (index < children.length) {
-    const firstChunk = chunkOf(children[index]);
+    const firstChunk = chunkOf(children[index]!);
     if (firstChunk == null) {
       index++;
       continue;
     }
     const group: Array<LexicalNode> = [];
-    while (index < children.length && chunkOf(children[index]) === firstChunk) {
-      group.push(children[index]);
+    while (index < children.length && chunkOf(children[index]!) === firstChunk) {
+      group.push(children[index]!);
       index++;
     }
     const nextChunk =
       index === children.length
         ? chunks.length
-        : (chunkOf(children[index]) ?? chunks.length);
+        : (chunkOf(children[index]!) ?? chunks.length);
     const startChunk = isFirstGroup ? 0 : firstChunk;
     isFirstGroup = false;
     const covered = chunks.slice(startChunk, nextChunk);
@@ -652,7 +652,7 @@ function $canonicalMarkdown(
   transformers: Array<Transformer>,
 ): {readonly markdown: string; readonly hash: string} {
   const descendants = descendantsOf(nodes);
-  const cached = canonicalCache.get(nodes[0]);
+  const cached = canonicalCache.get(nodes[0]!);
   if (
     cached != null &&
     cached.transformers === transformers &&
@@ -679,7 +679,7 @@ function $canonicalMarkdown(
     markdown = markdown.split(placeholder).join(source);
   }
   const entry = {descendants, transformers, markdown, hash: hashOf(markdown)};
-  canonicalCache.set(nodes[0], entry);
+  canonicalCache.set(nodes[0]!, entry);
   return entry;
 }
 
@@ -978,16 +978,16 @@ export function $exportMarkdownKeepingSource(
   let index = 0;
   while (index < children.length) {
     const first = children[index];
-    const record = $getState(first, groupState);
-    const group: Array<LexicalNode> = [first];
+    const record = $getState(first!, groupState);
+    const group: Array<LexicalNode> = [first!];
     index++;
     if (record?.content != null) {
       while (
         index < children.length &&
-        $getState(children[index], groupState)?.group === record.group &&
-        $getState(children[index], groupState)?.content == null
+        $getState(children[index]!, groupState)?.group === record.group &&
+        $getState(children[index]!, groupState)?.content == null
       ) {
-        group.push(children[index]);
+        group.push(children[index]!);
         index++;
       }
     }
@@ -1036,7 +1036,7 @@ export function $exportMarkdownKeepingSource(
   pieces.forEach((piece, position) => {
     output += piece.text;
     if (position < pieces.length - 1) {
-      output += keepsRecordedTrailing(piece, pieces[position + 1])
+      output += keepsRecordedTrailing(piece, pieces[position + 1]!)
         ? (piece.trailing ?? '')
         : separator;
     }
