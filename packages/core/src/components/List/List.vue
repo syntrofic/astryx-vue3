@@ -4,7 +4,7 @@
     :class="wrapperClass"
     v-bind="wrapperAttrs">
     <div :id="headerId" class="astryx-list__header">
-      <slot name="header">{{ header }}</slot>
+      <slot name="header"><RenderContent :content="header" /></slot>
     </div>
     <component :is="listTag" :ref="setListEl" v-bind="listAttrs" :class="listClass" @focusout="reorder.onFocusOut">
       <slot />
@@ -41,7 +41,8 @@
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, inject, provide, shallowReactive, shallowRef, useAttrs, useId, useSlots} from 'vue';
+import {computed, Fragment, h, inject, provide, shallowReactive, shallowRef, useAttrs, useId, useSlots,
+  type FunctionalComponent, type VNodeArrayChildren} from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import type {CSSProperties} from 'vue';
 import ListReorderHint from './ListReorderHint.vue';
@@ -88,6 +89,11 @@ const reachesContainerPadding = computed(
 const isOrdered = computed(() => props.listStyle === 'decimal');
 const listTag = computed(() => (isOrdered.value ? 'ol' : 'ul'));
 const hasHeader = computed(() => slots.header != null || props.header != null);
+
+// 官方 `header: ReactNode` → Vue 内容值（prop 与 #header 插槽并存）。
+const RenderContent: FunctionalComponent<{content?: unknown}> = (
+  contentProps,
+) => h(Fragment, null, [contentProps.content] as VNodeArrayChildren);
 const hasDividers = computed(() => props.hasDividers);
 const density = computed(() => props.density);
 
@@ -139,18 +145,19 @@ const callerAttrs = computed(() => {
 const callerClass = computed(() => (attrs.class as string | undefined) ?? undefined);
 
 const listAttrs = computed(() => {
-  const out: Record<string, unknown> = {};
-  if (props.listStyle !== 'none' && props.start != null && props.start !== 1) {
-    // 官方只对有序列表写 start；无序列表不写。
-    if (isOrdered.value) out['start'] = props.start;
-  }
+  // 官方 `{...props}` 最先展开，随后的契约属性（data-testid / aria-labelledby /
+  // start / role / data-container-corner / theme data-* / class / style）一律获胜。
+  const out: Record<string, unknown> = {...callerAttrs.value};
+  out['data-testid'] = getDataTestId(props);
   if (hasHeader.value) out['aria-labelledby'] = headerId;
+  // 官方只对有序列表写 start；无序列表不写。
+  if (isOrdered.value && props.start != null && props.start !== 1) {
+    out['start'] = props.start;
+  }
   out['role'] = 'list';
   if (edge.value === 'bleed' && !hasHeader.value) out['data-container-corner'] = '';
   const {class: _themedClass, ...themedAttrs} = themedData.value;
   Object.assign(out, themedAttrs);
-  Object.assign(out, callerAttrs.value);
-  out['data-testid'] = getDataTestId(props);
   const style = listStyleValue.value;
   if (style != null) out['style'] = style;
   return out;

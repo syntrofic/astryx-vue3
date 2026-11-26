@@ -420,13 +420,13 @@ const createQuery = computed(() => {
 });
 const createItem = computed<MultiSelectorOptionData | null>(() =>
   createQuery.value === null ? null : {
-    value: createQuery.value,
+    value: `${CREATE_VALUE_PREFIX}${createQuery.value}`,
     label: t('@astryx.multiSelector.createOption', {query: createQuery.value}),
   },
 );
 const selectAllItem = computed<MultiSelectorOptionData | null>(() =>
   props.hasSelectAll && filteredItems.value.length ? {
-    value: '',
+    value: SELECT_ALL_VALUE,
     label: props.selectAllLabel ?? t('@astryx.multiSelector.selectAll'),
   } : null,
 );
@@ -456,6 +456,14 @@ const someEnabledSelected = computed(() =>
     item => !item.disabled && selectedSet.value.has(item.value),
   ),
 );
+
+// 官方哨兵值：select-all / create 行在键盘导航与点击分发里的占位 value，
+// 永不可能是真实选项值（官方 MultiSelector.tsx 同形）。
+const SELECT_ALL_VALUE = '__xds_select_all__';
+const CREATE_VALUE_PREFIX = '__astryx_multi_selector_create__';
+function isCreateValue(value: string): boolean {
+  return value.startsWith(CREATE_VALUE_PREFIX);
+}
 
 // ---- 图标 / 内容 -----------------------------------------------------------
 const STATUS_ICON_MAP: Record<MultiSelectorStatusType, IconName> = {
@@ -608,12 +616,8 @@ const combobox = useMultiCombobox({
   onOpen: showSurface,
   onClose: hideSurface,
   get onClear() { return props.hasClear ? handleClear : undefined; },
-  onToggle: (_value, index) => {
-    const item = navigableItems.value[index];
-    if (item) toggleValue(item);
-  },
+  onToggle: handleNavigableToggle,
   listboxId: ids.listboxId,
-  listboxRef: listboxEl,
   rowHasAction: index => navigableItems.value[index]?.action != null,
   onActivateAction: index => {
     const listbox = listboxEl.value;
@@ -624,7 +628,11 @@ const combobox = useMultiCombobox({
     }
   },
 });
-const {activeDescendantId, highlightedIndex, highlightedCell, keyboardHighlight, getItemId: itemId} = combobox;
+const {activeDescendantId, highlightedIndex, highlightedCell, getItemId: itemId} = combobox;
+
+// 官方 useKeyboardHighlight 的简化移植：键盘按键置 true、指针悬停置 false、
+// 关闭复位。（官方按共享交互模态判定；SelectorControl 同型简化。）
+const keyboardHighlight = ref(false);
 
 function setAnchorEl(instance: unknown): void {
   anchorEl.value = (instance as HTMLElement | null) ?? null;
@@ -658,7 +666,7 @@ function CustomTrigger() {
     ref: setExternalTrigger,
     id: ids.triggerId,
     onClick: readOnly
-      ? callerClick && ((event) => { if (event) callerClick(event as MouseEvent); })
+      ? callerClick && ((event: MouseEvent) => callerClick(event))
       : handleTriggerClick,
     onKeyDown: readOnly ? callerKeyDown : handleTriggerKeyDown,
     onFocus: event => props.onFocus?.(event),
@@ -693,6 +701,7 @@ function hideSurface(): void {
   if (!isOpen.value) return;
   isOpen.value = false;
   searchQuery.value = '';
+  keyboardHighlight.value = false;
   combobox.setHighlightedIndex(-1);
   emit('openChange', false);
   if (usesSheet.value) return;
@@ -741,29 +750,38 @@ function commitValue(next: string[], change?: {type: 'create'; query: string}): 
   }
 }
 
-function toggleValue(item: MultiSelectorOptionData): void {
-  if (isDisabled.value || isEffectivelyReadOnly.value || item.disabled) return;
-  if (item === selectAllItem.value) {
-    toggleSelectAll();
-    return;
-  }
-  if (item === createItem.value) {
-    const query = createQuery.value;
-    if (query === null) return;
-    commitValue(selectedSet.value.has(query) ? currentValue.value : [...currentValue.value, query], {
-      type: 'create',
-      query,
-    });
-    searchQuery.value = '';
-    combobox.setHighlightedIndex(-1);
-    announce(t('@astryx.multiSelector.optionCreated', {label: query}));
-    return;
-  }
-  const next = selectedSet.value.has(item.value)
-    ? currentValue.value.filter(entry => entry !== item.value)
-    : [...currentValue.value, item.value];
+function commitCreate(query: string): void {
+  if (isDisabled.value || isEffectivelyReadOnly.value) return;
+  commitValue(selectedSet.value.has(query) ? currentValue.value : [...currentValue.value, query], {
+    type: 'create',
+    query,
+  });
+  searchQuery.value = '';
+  combobox.setHighlightedIndex(-1);
+  announce(t('@astryx.multiSelector.optionCreated', {label: query}));
+}
+
+function handleToggle(itemValue: string): void {
+  if (isDisabled.value || isEffectivelyReadOnly.value) return;
+  const next = selectedSet.value.has(itemValue)
+    ? currentValue.value.filter(entry => entry !== itemValue)
+    : [...currentValue.value, itemValue];
   commitValue(next);
   announce(t('@astryx.multiSelector.selectionCount', {count: next.length, total: selectableItems.value.length}));
+}
+
+// 官方 handleNavigableToggle：select-all 哨兵 → toggleSelectAll，
+// create 前缀 → commitCreate，其余 → handleToggle。
+function handleNavigableToggle(itemValue: string): void {
+  if (itemValue === SELECT_ALL_VALUE) {
+    toggleSelectAll();
+  } else if (isCreateValue(itemValue)) {
+    commitCreate(itemValue.slice(CREATE_VALUE_PREFIX.length));
+  } else {
+    // 点击路径对禁用行不挂守卫，这里按官方 hook 之外的防线保留禁用检查。
+    if (selectableItems.value.find(entry => entry.value === itemValue)?.disabled) return;
+    handleToggle(itemValue);
+  }
 }
 
 function toggleSelectAll(): void {
@@ -784,14 +802,15 @@ function handleClear(event?: MouseEvent): void {
 }
 
 // ---- 事件 ------------------------------------------------------------------
-function handleTriggerClick(event?: {preventDefault?: () => void; stopPropagation?: () => void}): void {
+function handleTriggerClick(event?: MouseEvent): void {
   if (isDisabled.value) {
-    event?.preventDefault?.();
-    event?.stopPropagation?.();
+    event?.preventDefault();
+    event?.stopPropagation();
     return;
   }
   combobox.onTriggerClick();
-  if (event) props.onClick?.(event as MouseEvent);
+  keyboardHighlight.value = false;
+  if (event) props.onClick?.(event);
 }
 
 function handleTriggerKeyDown(event: KeyboardEvent): void {
@@ -801,6 +820,7 @@ function handleTriggerKeyDown(event: KeyboardEvent): void {
     return;
   }
   combobox.onKeyDown(event);
+  keyboardHighlight.value = true;
   if (!event.defaultPrevented) {
     const caller = props.onKeyDown ?? (attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined);
     caller?.(event);
@@ -839,19 +859,23 @@ function handleSearchKeyDown(event: KeyboardEvent): void {
   }
   if (key === 'Enter' && highlightedIndex.value < 0 && createItem.value) {
     event.preventDefault();
-    toggleValue(createItem.value);
+    handleNavigableToggle(createItem.value.value);
     return;
   }
   const gridArrow = isGrid.value && highlightedIndex.value >= 0 && (key === 'ArrowLeft' || key === 'ArrowRight');
   if (!gridArrow && key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'PageUp' &&
       key !== 'PageDown' && key !== 'Enter' && key !== 'Escape') return;
   combobox.onKeyDown(event);
+  keyboardHighlight.value = true;
   if (key === 'Escape' && !usesSheet.value) triggerEl.value?.focus();
 }
 
 function handleSearchContainerKeyDown(event: KeyboardEvent): void {
   if (event.target === searchEl.value || usesSheet.value || isImeKeyEvent(event)) return;
-  if (event.key === 'Tab' && !event.shiftKey) combobox.onKeyDown(event);
+  if (event.key === 'Tab' && !event.shiftKey) {
+    combobox.onKeyDown(event);
+    keyboardHighlight.value = true;
+  }
 }
 
 // ---- 面板 ------------------------------------------------------------------
@@ -911,7 +935,7 @@ function buildRows(): PanelRow[] {
 }
 
 function renderCheckbox(item: MultiSelectorOptionData): VNode {
-  const isSelectAll = item === selectAllItem.value;
+  const isSelectAll = item.value === SELECT_ALL_VALUE;
   const checked = isSelectAll ? allEnabledSelected.value : selectedSet.value.has(item.value);
   const value = isSelectAll && !checked && someEnabledSelected.value ? 'indeterminate' : checked;
   return h('div', {
@@ -929,8 +953,8 @@ function renderCheckbox(item: MultiSelectorOptionData): VNode {
 function renderOptionRow(row: PanelOption): VNode {
   const {item, index} = row;
   const isHighlighted = index === highlightedIndex.value;
-  const isSelectAll = item === selectAllItem.value;
-  const isCreate = item === createItem.value;
+  const isSelectAll = item.value === SELECT_ALL_VALUE;
+  const isCreate = isCreateValue(item.value);
   const isSelected = isSelectAll ? allEnabledSelected.value : !isCreate && selectedSet.value.has(item.value);
   const themed = themeProps('multi-selector-option', {
     size: size.value,
@@ -956,8 +980,11 @@ function renderOptionRow(row: PanelOption): VNode {
       ? t('@astryx.multiSelector.selectAllPartiallySelected', {label: item.label ?? ''})
       : undefined,
     'aria-disabled': item.disabled ? 'true' : undefined,
-    onClick: isGrid.value ? undefined : () => toggleValue(item),
-    onMouseenter: isGrid.value ? undefined : () => combobox.onItemMouseEnter(item, index),
+    onClick: isGrid.value ? undefined : () => handleNavigableToggle(item.value),
+    onMouseenter: isGrid.value ? undefined : () => {
+      combobox.onItemMouseEnter(item, index);
+      keyboardHighlight.value = false;
+    },
     ...themed,
     class: [
       themed.class,
@@ -971,8 +998,11 @@ function renderOptionRow(row: PanelOption): VNode {
       id: `${itemId(index)}-option`,
       role: 'gridcell',
       class: 'astryx-multi-selector__option-cell',
-      onClick: () => toggleValue(item),
-      onMouseenter: () => combobox.onItemMouseEnter(item, index),
+      onClick: () => handleNavigableToggle(item.value),
+      onMouseenter: () => {
+        combobox.onItemMouseEnter(item, index);
+        keyboardHighlight.value = false;
+      },
     }, props.indicatorPosition === 'start' ? [mark, label] : [label, mark]),
     h('div', {
       id: combobox.getActionCellId(index),
@@ -983,7 +1013,10 @@ function renderOptionRow(row: PanelOption): VNode {
         isHighlighted && highlightedCell.value === 'action' && keyboardHighlight.value
           && 'astryx-multi-selector__action-cell--active',
       ],
-      onMouseenter: item.action != null ? () => combobox.onItemMouseEnter(item, index, 'action') : undefined,
+      onMouseenter: item.action != null ? () => {
+        combobox.onItemMouseEnter(item, index, 'action');
+        keyboardHighlight.value = false;
+      } : undefined,
     }, [isSelectAll || isCreate ? null : toVNodeContent(item.action)]),
   ] : props.indicatorPosition === 'start' ? [mark, label] : [label, mark]);
 }

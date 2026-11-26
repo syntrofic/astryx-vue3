@@ -238,8 +238,10 @@ describe('MultiSelector', () => {
     await triggerOf(wrapper).trigger('click');
     await nextTick();
     await nextTick();
+    // 官方搜索行是共享 PanelSearchInput：输入框在 `astryx-multi-selector-search`
+    // 包装内，role=combobox（官方没有把输入框打上组件私有类）。
     const input = document.querySelector<HTMLInputElement>(
-      'input.astryx-multi-selector__search-input',
+      '.astryx-multi-selector-search input[role="combobox"]',
     );
     expect(input).not.toBeNull();
     expect(input?.getAttribute('role')).toBe('combobox');

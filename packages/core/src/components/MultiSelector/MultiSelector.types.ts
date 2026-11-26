@@ -60,11 +60,15 @@ export interface MultiSelectorHandle {
   isOpen: () => boolean;
 }
 
-/** 官方 MultiSelectorRenderTriggerProps（自绘控件模式）。 */
+/**
+ * 官方 MultiSelectorRenderTriggerProps（自绘控件模式）。
+ * 官方接口额外继承 `Omit<FieldInputBaseProps, …>`（BaseProps 的 HTML/aria 属性
+ * 载体）；Vue 版把运行时会透传的常用字段列为可选字段，事件用原生事件类型。
+ */
 export interface MultiSelectorRenderTriggerProps {
   ref: (element: HTMLElement | null) => void;
   id: string;
-  onClick?: (event?: {preventDefault?: () => void; stopPropagation?: () => void}) => void;
+  onClick?: (event: MouseEvent) => void;
   onKeyDown?: (event: KeyboardEvent) => void;
   onFocus: (event: FocusEvent) => void;
   role?: string;
@@ -74,7 +78,7 @@ export interface MultiSelectorRenderTriggerProps {
   'aria-expanded': boolean;
   'aria-controls'?: string;
   'aria-busy': boolean | undefined;
-  'aria-disabled': boolean | string | undefined;
+  'aria-disabled'?: boolean | string | undefined;
   'aria-readonly'?: boolean;
 }
 

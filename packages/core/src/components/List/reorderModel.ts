@@ -54,11 +54,11 @@ export function movableRange(
   dragged: number,
 ): {start: number; end: number} {
   let start = 0;
-  while (start < dragged && rows[start].isFixed) {
+  while (start < dragged && rows[start]!.isFixed) {
     start += 1;
   }
   let end = rows.length - 1;
-  while (end > dragged && rows[end].isFixed) {
+  while (end > dragged && rows[end]!.isFixed) {
     end -= 1;
   }
   return {start, end};
@@ -81,13 +81,13 @@ export function dropPosition(
   center: number,
 ): number {
   const {rows, gap} = geometry;
-  const height = rows[dragged].height;
+  const height = rows[dragged]!.height;
   let position = 0;
   for (let index = 0; index < rows.length; index += 1) {
     if (index === dragged) {
       continue;
     }
-    const {top, height: rowHeight} = rows[index];
+    const {top, height: rowHeight} = rows[index]!;
     const boundary =
       index < dragged
         ? Math.min(top + height, top + rowHeight) + gap / 2
@@ -110,21 +110,21 @@ export function autoscrollStep(depth: number): number {
   if (depth < -startInset) {
     return 0;
   }
-  if (depth <= depths[0]) {
-    return stepsPt[0];
+  if (depth <= depths[0]!) {
+    return stepsPt[0]!;
   }
   const last = depths.length - 1;
-  if (depth >= depths[last]) {
-    return stepsPt[last];
+  if (depth >= depths[last]!) {
+    return stepsPt[last]!;
   }
   let index = 1;
-  while (depths[index] < depth) {
+  while (depths[index]! < depth) {
     index += 1;
   }
-  const d0 = depths[index - 1];
-  const d1 = depths[index];
-  const s0 = stepsPt[index - 1];
-  const s1 = stepsPt[index];
+  const d0 = depths[index - 1]!;
+  const d1 = depths[index]!;
+  const s0 = stepsPt[index - 1]!;
+  const s1 = stepsPt[index]!;
   return Math.round(s0 + ((s1 - s0) * (depth - d0)) / (d1 - d0));
 }
 

@@ -53,7 +53,10 @@ export const ListReorderScope = defineComponent({
   name: 'ListReorderScope',
   props: {reorder: Object as PropType<ListReorderContextValue | null>},
   setup(props, {slots}) {
-    return () => props.reorder
+    // 官方 `useListReorderScope` 在没有会话时返回 null、`ListReorderScope` 只渲染
+    // children；Vue 的会话对象始终存在，`enabled`（无 reorderable/options 时为 false）
+    // 是等价的「无会话」判据。
+    return () => props.reorder != null && props.reorder.enabled.value
       ? h(ReorderProvider, {reorder: props.reorder}, slots)
       : slots.default?.();
   },
