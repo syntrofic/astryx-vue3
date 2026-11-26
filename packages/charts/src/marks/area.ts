@@ -81,12 +81,12 @@ export function area(dataKey: string, options: AreaOptions = {}): SeriesDef {
           py = offset ? yScale(offset.y1) : NaN;
           py0 = offset ? yScale(offset.y0) : NaN;
         } else {
-          const raw = d[dataKey];
+          const raw = d![dataKey];
           const v = typeof raw === 'number' && Number.isFinite(raw) ? raw : NaN;
           py = yScale(v);
           py0 = yScale(0);
         }
-        points.push({px: xPixel(d, xKey, xScale), py, py0, dataIndex: i});
+        points.push({px: xPixel(d!, xKey, xScale), py, py0, dataIndex: i});
       }
       return points;
     },

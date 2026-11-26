@@ -73,7 +73,7 @@ function markerOf(
   const heading = /^(#{1,6}) $/.exec(prefix);
   if (heading != null) {
     return {
-      marker: {kind: 'heading', tag: `h${heading[1].length}` as HeadingTagType},
+      marker: {kind: 'heading', tag: `h${heading[1]!.length}` as HeadingTagType},
       line: prefix,
     };
   }

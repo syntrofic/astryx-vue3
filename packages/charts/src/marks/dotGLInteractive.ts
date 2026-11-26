@@ -208,7 +208,7 @@ function makePickScene(
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.readPixels(px, frameHeight - 1 - row, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      return ((pixel[0] << 16) | (pixel[1] << 8) | pixel[2]) - 1;
+      return ((pixel[0]! << 16) | (pixel[1]! << 8) | pixel[2]!) - 1;
     },
     dispose,
   };

@@ -110,13 +110,13 @@ function $offsetOf(
 ): number {
   if (point.key === code.getKey()) {
     return point.offset < layout.children.length
-      ? layout.starts[point.offset]
+      ? layout.starts[point.offset]!
       : layout.text.length;
   }
   const index = layout.children.findIndex(
     (child) => child.getKey() === point.key,
   );
-  return index < 0 ? 0 : layout.starts[index] + point.offset;
+  return index < 0 ? 0 : layout.starts[index]! + point.offset;
 }
 
 /**
@@ -129,8 +129,8 @@ function $placePoint(code: CodeNode, point: PointType, offset: number): void {
   let start = 0;
   for (let index = 0; index < children.length; index++) {
     const child = children[index];
-    const size = child.getTextContentSize();
-    if ($isPlainText(child) && offset >= start && offset <= start + size) {
+    const size = child!.getTextContentSize();
+    if ($isPlainText(child!) && offset >= start && offset <= start + size) {
       point.set(child.getKey(), offset - start, 'text');
       return;
     }
@@ -150,17 +150,17 @@ function $insertAt(code: CodeNode, offset: number, text: string): void {
     const child = children[index];
     const start = starts[index];
     if (
-      $isPlainText(child) &&
-      offset >= start &&
-      offset <= start + child.getTextContentSize()
+      $isPlainText(child!) &&
+      offset >= start! &&
+      offset <= start! + child.getTextContentSize()
     ) {
       const content = child.getTextContent();
-      const at = offset - start;
+      const at = offset - start!;
       child.setTextContent(content.slice(0, at) + text + content.slice(at));
       return;
     }
-    if (offset <= start) {
-      child.insertBefore($createTextNode(text));
+    if (offset <= start!) {
+      child!.insertBefore($createTextNode(text));
       return;
     }
   }
@@ -173,11 +173,11 @@ function $removeAt(code: CodeNode, offset: number, count: number): void {
   let left = count;
   for (let index = 0; index < children.length && left > 0; index++) {
     const child = children[index];
-    const size = child.getTextContentSize();
-    if (!$isTextNode(child) || starts[index] + size <= offset) {
+    const size = child!.getTextContentSize();
+    if (!$isTextNode(child) || starts[index]! + size <= offset) {
       continue;
     }
-    const from = Math.max(0, offset - starts[index]);
+    const from = Math.max(0, offset - starts[index]!);
     const removed = Math.min(left, size - from);
     const content = child.getTextContent();
     const rest = content.slice(0, from) + content.slice(from + removed);
@@ -209,7 +209,7 @@ function $shiftLines(
   }
   const lineAt = (offset: number) => {
     let line = 0;
-    while (line + 1 < lineStarts.length && lineStarts[line + 1] <= offset) {
+    while (line + 1 < lineStarts.length && lineStarts[line + 1]! <= offset) {
       line++;
     }
     return line;
@@ -234,16 +234,16 @@ function $shiftLines(
   for (let line = last; line >= first; line--) {
     const at = lineStarts[line];
     if (!isOutdent) {
-      $insertAt(code, at, unit);
-      edits.push([at, unit.length]);
+      $insertAt(code, at!, unit);
+      edits.push([at!, unit.length]);
       continue;
     }
-    const removed = lines[line].startsWith('\t')
+    const removed = lines[line]!.startsWith('\t')
       ? 1
-      : Math.min(leadingSpaces(lines[line]), spaceUnit);
+      : Math.min(leadingSpaces(lines[line]!), spaceUnit);
     if (removed > 0) {
-      $removeAt(code, at, removed);
-      edits.push([at, -removed]);
+      $removeAt(code, at!, removed);
+      edits.push([at!, -removed]);
     }
   }
   // A point keeps its character: text added at or before it pushes it on,

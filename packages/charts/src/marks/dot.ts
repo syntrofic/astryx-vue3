@@ -48,10 +48,10 @@ export function dot(dataKey: string, options: DotOptions = {}): SeriesDef {
       const points: ResolvedPoint[] = [];
       for (let i = 0; i < data.length; i++) {
         const d = data[i];
-        const raw = d[dataKey];
+        const raw = d![dataKey];
         const v = typeof raw === 'number' && Number.isFinite(raw) ? raw : NaN;
         points.push({
-          px: xPixel(d, xKey, xScale),
+          px: xPixel(d!, xKey, xScale),
           py: yScale(v),
           py0: yScale(0),
           dataIndex: i,

@@ -25,6 +25,7 @@ export function useGLCanvas<T extends GLScene>(
   const marker = shallowRef<SVGGraphicsElement>();
   const host = shallowRef<HTMLElement>();
   let canvas: HTMLCanvasElement | undefined;
+  let mounted = false;
   let view: Window | null = null;
   let context: WebGLRenderingContext | null = null;
   let scene: T | undefined;
@@ -38,7 +39,7 @@ export function useGLCanvas<T extends GLScene>(
     frame = undefined;
     if (!canvas) return;
     const {width, height} = size();
-    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    if (width <= 0 || height <= 0) {
       canvas.style.display = 'none';
       detach?.();
       detach = undefined;
@@ -67,7 +68,23 @@ export function useGLCanvas<T extends GLScene>(
     scene?.draw(width, height, dpr);
   }
 
+  function createCanvas() {
+    if (!mounted || canvas) return;
+    const anchor = embedded ? host.value : marker.value;
+    if (!anchor) return;
+    view = anchor.ownerDocument.defaultView;
+    canvas = anchor.ownerDocument.createElement('canvas');
+    canvas.style.pointerEvents = 'none';
+    if (embedded) host.value?.appendChild(canvas);
+    unregister = registerContextLossHandlers(canvas, () => {
+      cancelPaint();
+      scene = undefined;
+      onContextLost?.();
+    }, schedule);
+  }
+
   function schedule() {
+    createCanvas();
     if (canvas && frame === undefined) frame = view?.requestAnimationFrame(paint);
   }
 
@@ -85,22 +102,13 @@ export function useGLCanvas<T extends GLScene>(
   }
 
   onMounted(() => {
-    const anchor = embedded ? host.value : marker.value;
-    if (!anchor) return;
-    view = anchor.ownerDocument.defaultView;
-    canvas = anchor.ownerDocument.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    canvas.style.pointerEvents = 'none';
-    if (embedded) host.value?.appendChild(canvas);
-    unregister = registerContextLossHandlers(canvas, () => {
-      cancelPaint();
-      scene = undefined;
-      onContextLost?.();
-    }, schedule);
+    mounted = true;
     schedule();
   });
 
-  watch([() => size().width, () => size().height], schedule, {flush: 'post'});
+  // A zero-sized stream mark renders no SVG anchor. Once the plot gets a size,
+  // the anchor appears in the same render pass that updates these dimensions.
+  watch([marker, host, () => size().width, () => size().height], schedule, {flush: 'post'});
 
   onBeforeUnmount(() => {
     cancelPaint();
@@ -111,6 +119,7 @@ export function useGLCanvas<T extends GLScene>(
     canvas?.remove();
     scene = undefined;
     canvas = undefined;
+    mounted = false;
   });
 
   return {marker, host, schedule, clearFrame, scene: () => scene};
@@ -122,7 +131,7 @@ export function bindAttribute(
   location: number,
   size: number,
   data: Float32Array,
-  usage = gl.STATIC_DRAW,
+  usage: number = gl.STATIC_DRAW,
 ) {
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, data, usage);

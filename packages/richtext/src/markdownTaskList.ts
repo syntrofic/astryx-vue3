@@ -128,7 +128,7 @@ export const TASK_LIST: ElementTransformer = {
     if (!isImport) {
       item.select(0, 0);
     }
-    const indent = indentOf(match[1]);
+    const indent = indentOf(match[1]!);
     if (indent > 0) {
       item.setIndent(indent);
     }

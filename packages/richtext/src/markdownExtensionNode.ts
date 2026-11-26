@@ -146,15 +146,15 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
    */
   __format: number;
 
-  static getType(): string {
+  static override getType(): string {
     return 'astryx-markdown-extension';
   }
 
-  static clone(node: RichTextExtensionNode): RichTextExtensionNode {
+  static override clone(node: RichTextExtensionNode): RichTextExtensionNode {
     return new RichTextExtensionNode(node.__facts, node.__format, node.__key);
   }
 
-  static importJSON(
+  static override importJSON(
     serialized: SerializedLexicalNode & Record<string, unknown>,
   ): RichTextExtensionNode {
     // Stored state is read defensively, so a damaged node still loads.
@@ -165,7 +165,7 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
     ).updateFromJSON(serialized);
   }
 
-  static importDOM(): DOMConversionMap {
+  static override importDOM(): DOMConversionMap {
     return {span: importExtensionElement, div: importExtensionElement};
   }
 
@@ -182,7 +182,7 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
     this.__format = facts.display === 'inline' ? format : 0;
   }
 
-  exportJSON(): SerializedRichTextExtensionNode {
+  override exportJSON(): SerializedRichTextExtensionNode {
     const latest = this.getLatest();
     return {
       ...super.exportJSON(),
@@ -207,7 +207,7 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
   }
 
   hasFormat(type: TextFormatType): boolean {
-    return (this.getFormat() & TEXT_TYPE_TO_FORMAT[type]) !== 0;
+    return (this.getFormat() & TEXT_TYPE_TO_FORMAT[type]!) !== 0;
   }
 
   /** Puts the node inside, or takes it out of, one text format. */
@@ -215,12 +215,12 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
     const writable = this.getWritable();
     const flag = TEXT_TYPE_TO_FORMAT[type];
     writable.__format = isOn
-      ? writable.__format | flag
-      : writable.__format & ~flag;
+      ? writable.__format | flag!
+      : writable.__format & ~flag!;
     return writable;
   }
 
-  createDOM(config: EditorConfig): HTMLElement {
+  override createDOM(config: EditorConfig): HTMLElement {
     const element = document.createElement(
       this.__facts.display === 'inline' ? 'span' : 'div',
     );
@@ -235,7 +235,7 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
     return element;
   }
 
-  exportDOM(): DOMExportOutput {
+  override exportDOM(): DOMExportOutput {
     const element = document.createElement(
       this.__facts.display === 'inline' ? 'span' : 'div',
     );
@@ -244,7 +244,7 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
     return {element};
   }
 
-  updateDOM(prevNode: RichTextExtensionNode, dom: HTMLElement): false {
+  override updateDOM(prevNode: RichTextExtensionNode, dom: HTMLElement): false {
     // A mark toggled on the node changes what its element carries.
     if (prevNode.__format !== this.__format) {
       dom.setAttribute(FACTS_ATTRIBUTE, factsAttribute(this));
@@ -252,16 +252,16 @@ export class RichTextExtensionNode extends DecoratorNode<unknown> {
     return false;
   }
 
-  isInline(): boolean {
+  override isInline(): boolean {
     return this.__facts.display === 'inline';
   }
 
   /** The node's text is its source, so plain-text copies and search see it. */
-  getTextContent(): string {
+  override getTextContent(): string {
     return this.getLatest().__facts.source;
   }
 
-  decorate(editor: LexicalEditor): unknown {
+  override decorate(editor: LexicalEditor): unknown {
     return (
       decorators.get(editor)?.(this.__facts, this.__format, this.__key) ??
       this.__facts.source

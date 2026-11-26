@@ -10,7 +10,8 @@ export {createRichTextExtension, RichTextExtensionError, type RichTextMarkdownEx
 export {default as RichTextEditorToolbar} from './RichTextEditorToolbar.vue';
 export type {RichTextEditorToolbarProps} from './RichTextEditorToolbar.types';
 export {RICHTEXT_ICON_KEYS} from './toolbarIcons';
+export {default as RichTextEditorAutoLinkPlugin} from './RichTextEditorAutoLinkPlugin.vue';
 export {
-  DEFAULT_LINK_MATCHERS, NEW_TAB_LINK_ATTRIBUTES, RichTextEditorAutoLinkPlugin, type RichTextEditorAutoLinkPluginProps,
+  DEFAULT_LINK_MATCHERS, NEW_TAB_LINK_ATTRIBUTES, type RichTextEditorAutoLinkPluginProps,
 } from './RichTextEditorAutoLinkPlugin';
 export {sanitizeUrl, validateUrl} from './linkUtils';

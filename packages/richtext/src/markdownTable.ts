@@ -193,10 +193,10 @@ function oneLine(markdown: string): string {
     return markdown;
   }
   const lines = markdown.split('\n');
-  let joined = lines[0].trimEnd();
+  let joined = lines[0]!.trimEnd();
   for (let index = 1; index < lines.length; index++) {
     const isLast = index === lines.length - 1;
-    const line = isLast ? lines[index].trimStart() : lines[index].trim();
+    const line = isLast ? lines[index]!.trimStart() : lines[index]!.trim();
     // A blank line is part of the run of spaces around it.
     if (line !== '' || isLast) {
       joined += ` ${line}`;
@@ -235,20 +235,20 @@ export const TABLE: MultilineElementTransformer = {
     if (!isDelimiterRow(lines[startLineIndex + 1])) {
       return null;
     }
-    const alignments = splitTableRow(lines[startLineIndex + 1]).map(
+    const alignments = splitTableRow(lines[startLineIndex + 1]!).map(
       columnAlignment,
     );
     const rowSources: Array<Array<string>> = [
-      splitTableRow(lines[startLineIndex]),
+      splitTableRow(lines[startLineIndex]!),
     ];
     let lastLineIndex = startLineIndex + 1;
     while (
       lastLineIndex + 1 < lines.length &&
-      lines[lastLineIndex + 1].includes('|') &&
-      lines[lastLineIndex + 1].trim() !== ''
+      lines[lastLineIndex + 1]!.includes('|') &&
+      lines[lastLineIndex + 1]!.trim() !== ''
     ) {
       lastLineIndex++;
-      rowSources.push(splitTableRow(lines[lastLineIndex]));
+      rowSources.push(splitTableRow(lines[lastLineIndex]!));
     }
     const columnCount = Math.max(...rowSources.map(cells => cells.length));
     const table = $createTableNode();

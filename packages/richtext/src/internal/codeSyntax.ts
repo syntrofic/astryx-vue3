@@ -213,7 +213,6 @@ function $indexText(
       ? editor.getElementByKey(child.getKey())
       : null;
     const index =
-      !text ||
       dom?.childNodes.length === 1
         ? indexes.get(dom.firstChild as Text)
         : undefined;

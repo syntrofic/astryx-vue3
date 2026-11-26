@@ -42,12 +42,12 @@ export function errorBar(options: ErrorBarOptions): SeriesDef {
         const d = data[i];
         // NaN for a missing bound so render() skips the whole whisker instead
         // of anchoring a cap at the axis (a misleading zero-height error bar).
-        const hiVal = d[high];
-        const loVal = d[low];
+        const hiVal = d![high];
+        const loVal = d![low];
         const upper = typeof hiVal === 'number' && Number.isFinite(hiVal) ? hiVal : NaN;
         const lower = typeof loVal === 'number' && Number.isFinite(loVal) ? loVal : NaN;
         points.push({
-          px: xPixel(d, xKey, xScale),
+          px: xPixel(d!, xKey, xScale),
           py: yScale(upper),
           py0: yScale(lower),
           dataIndex: i,

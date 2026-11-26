@@ -20,7 +20,7 @@ export function listedLanguage(
     return undefined;
   }
   for (let i = languages.length - 1; i >= 0; i--) {
-    if (languages[i].identifiers.includes(word)) {
+    if (languages[i]!.identifiers.includes(word)) {
       return languages[i];
     }
   }

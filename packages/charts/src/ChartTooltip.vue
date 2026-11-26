@@ -106,7 +106,7 @@ const dots = computed(() => {
         <Text type="body" weight="semibold">{{ String(xValue) }}</Text>
         <Text v-if="rows.length === 1" type="supporting">{{ String(rows[0]?.value) }}</Text>
         <VStack v-else :gap="1">
-          <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" v-align="center">
+          <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
             <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
             <Text type="supporting">{{ row.label }}</Text>
             <Text type="supporting" weight="semibold">{{ String(row.value) }}</Text>
