@@ -101,13 +101,15 @@ function rootProps(hasLabel: boolean) {
   const {class: themeClass, ...themeData} = theme.value;
   const style = toStyle(props.xstyle,
     callerStyle == null ? undefined : normalizeStyle([callerStyle]) as CSSProperties);
+  const ariaLabelAttr = ariaLabel as string | undefined;
+  const labelledByAttr = labelledBy as string | undefined;
   return {
     ...rest,
     ...themeData,
     role: 'separator',
     'aria-orientation': props.orientation,
-    'aria-label': ariaLabel,
-    'aria-labelledby': labelledBy ?? (hasLabel && ariaLabel == null ? labelId : undefined),
+    'aria-label': ariaLabelAttr,
+    'aria-labelledby': labelledByAttr ?? (hasLabel && ariaLabelAttr == null ? labelId : undefined),
     class: cx(themeClass, props.isFullBleed &&
       (isHorizontal.value ? 'astryx-divider__full-bleed-horizontal' : 'astryx-divider__full-bleed-vertical'),
       props.className, callerClass as ClassInput),

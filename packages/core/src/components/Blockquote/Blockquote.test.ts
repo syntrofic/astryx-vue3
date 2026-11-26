@@ -12,7 +12,7 @@ async function render(
   slots: Record<string, unknown> = {},
 ): Promise<string> {
   const app = createSSRApp({
-    render: () => h(Blockquote, props, {default: () => slot, ...slots}),
+    render: () => h(Blockquote, props as never, {default: () => slot, ...slots}),
   });
   return renderToString(app);
 }

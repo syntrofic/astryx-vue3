@@ -588,7 +588,7 @@ export function useCombobox<T extends ComboboxOption = SelectorOptionData>(
         const next = key === 'ArrowDown'
           ? (position + 1) % enabled.length
           : position < 0 ? enabled.length - 1 : (position - 1 + enabled.length) % enabled.length;
-        setHighlightedIndex(enabled[next]);
+        setHighlightedIndex(enabled[next]!);
         break;
       }
       case 'Enter': {
