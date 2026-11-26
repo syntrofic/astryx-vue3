@@ -98,6 +98,20 @@ async function waitFor(predicate: () => boolean, label: string): Promise<void> {
 }
 
 describe('Layer (SSR)', () => {
+  it('hydrates a closed context layer without replacing its template marker', async () => {
+    const host = document.createElement('div');
+    host.innerHTML = await renderSSR();
+    const marker = host.querySelector('template');
+    expect(marker).not.toBeNull();
+    const app = createSSRApp({render: () => h(Layer, {}, {default: () => 'Layer content'})});
+    app.mount(host);
+    try {
+      expect(host.querySelector('template')).toBe(marker);
+    } finally {
+      app.unmount();
+    }
+  });
+
   it('renders only the inert <template> marker for a closed context layer', async () => {
     const html = await renderSSR();
     expect(html).toMatch(/<template/);

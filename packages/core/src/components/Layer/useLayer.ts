@@ -68,6 +68,7 @@ import {
   getSelfAlignment,
   LAYER_CLEARANCE_PROPERTY,
   LAYER_LIFT_PROPERTY,
+  layerViewportBlockFit,
   toCssLength,
 } from './layerPositioning';
 import {useLayerDismissalStack} from './useLayerDismissal';
@@ -350,6 +351,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     () => mode.value === 'context' && positioning.value === 'anchor',
   );
   const keyboardClearance = useLayerKeyboardClearance(() => isOpen.value && !usesRender.value, layerRef);
+  const fitsViewportBlock = shallowRef(false);
 
   // Layer.vue 的 `anchor` prop 与组件内部的 setTrigger 二选一。
   watchEffect(() => {
@@ -360,7 +362,33 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     }
   });
 
+  function fitViewportCappedLayer(layer: HTMLElement, anchor: Element | null): void {
+    if (!isAnchoredLayer.value || options.keepsAnchorClear === true) {
+      fitsViewportBlock.value = false;
+      return;
+    }
+    const side = placement.value;
+    const view = layer.ownerDocument.defaultView;
+    const rect = anchor?.getBoundingClientRect();
+    const wasFitted = fitsViewportBlock.value;
+    let fit = false;
+    if (view && rect && (side === 'above' || side === 'below') &&
+        rect.bottom > 0 && rect.top < view.innerHeight &&
+        rect.right > 0 && rect.left < view.innerWidth) {
+      const cap = Number.parseFloat(view.getComputedStyle(layer).maxBlockSize);
+      // A viewport-height box cannot fit on either side of its visible
+      // anchor. Chromium can retain a flipped inset and clip its last rows.
+      fit = cap > 0 && layer.offsetHeight >= cap - 1;
+    }
+    fitsViewportBlock.value = fit;
+    if (fit || wasFitted) {
+      layer.style.setProperty('position-try-fallbacks',
+        fit ? layerViewportBlockFit : getPositionTryFallbacks(side));
+    }
+  }
+
   function placeEntrance(layer: HTMLElement, anchor: Element | null): void {
+    fitViewportCappedLayer(layer, anchor);
     const boxes = isAnchoredLayer.value && options.keepsAnchorClear === true
       ? keepAnchorClear(layer, anchor)
       : null;
@@ -663,7 +691,8 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
           ? getAnchorClearFallbacks(placement.value)
           : '';
       style['position-try-fallbacks'] =
-        clearFallbacks !== '' ? clearFallbacks : getPositionTryFallbacks(placement.value);
+        clearFallbacks || (fitsViewportBlock.value && anchorInView.value
+          ? layerViewportBlockFit : getPositionTryFallbacks(placement.value));
       Object.assign(style, getSelfAlignment(placement.value, alignment.value, anchorInView.value));
       if (clearFallbacks !== '') {
         style['align-self'] = anchorClearAlignment(placement.value);

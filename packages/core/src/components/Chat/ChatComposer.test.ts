@@ -53,6 +53,15 @@ describe('ChatComposer — SSR', () => {
     expect(withHeader).toContain('astryx-chat-composer__footer-left');
   });
 
+  it('renders arrays of action nodes passed through the header prop', async () => {
+    const html = await renderSsr({headerActions: [
+      h('button', {type: 'button'}, 'Attach file'),
+      h('button', {type: 'button'}, 'Mention someone'),
+    ]});
+    expect(html).toContain('>Attach file</button>');
+    expect(html).toContain('>Mention someone</button>');
+  });
+
   it('status 条：top/bottom 位置、error/warning 类型', async () => {
     const bottom = await renderSsr({onSubmit: () => {}, status: {type: 'error', message: 'Failed'}});
     expect(bottom).toContain('astryx-chat-composer__status--bottom');

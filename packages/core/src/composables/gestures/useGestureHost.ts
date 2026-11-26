@@ -225,7 +225,7 @@ export class GestureHost {
   private readonly ownScrollFrames = new WeakMap<Node, () => void>();
   private readonly pointerLifts: (ContactPlace & {time: number})[] = [];
   private stopWatchingPointerLifts: (() => void) | undefined;
-  private pointerLiftsTimer: ReturnType<typeof setTimeout> | undefined;
+  private pointerLiftsTimer: number | undefined;
   private readonly driftedPens = new Set<number>();
   private readonly layoutWatched = new Set<Element>();
   private layoutObserver: ResizeObserver | null = null;
@@ -1291,7 +1291,6 @@ export class GestureHost {
       if (this.takeEvent(event)) this.touchInput.pointerDown(event);
       return;
     }
-    this.endMissedMouseLift(event);
     this.beginPointer(event, event.composedPath()[0] ?? event.target);
   };
 
@@ -1299,6 +1298,9 @@ export class GestureHost {
     if (!this.takeEvent(event)) {
       return;
     }
+    // The same press can arrive from the window, an attached element and the
+    // document. A duplicate delivery is not evidence of a missed mouse lift.
+    this.endMissedMouseLift(event);
     const time = this.eventTime(event);
     this.wheelInput.end(time);
     const pointerType = event.pointerType as PointerKind;
@@ -1475,8 +1477,8 @@ export class GestureHost {
     this.pointerLifts.push({...placeOf(event, event), time});
     if (this.pointerLifts.length > CLAIMED_LIFT_LIMIT) this.pointerLifts.shift();
     this.stopWatchingPointerLifts ??= subscribeInput(view, 'touchend', this.onPointerTouchEnd, {cancels: true});
-    if (this.pointerLiftsTimer != null) clearTimeout(this.pointerLiftsTimer);
-    this.pointerLiftsTimer = setTimeout(() => this.clearPointerLifts(), CLAIMED_LIFT_MS);
+    if (this.pointerLiftsTimer != null) view.clearTimeout(this.pointerLiftsTimer);
+    this.pointerLiftsTimer = view.setTimeout(() => this.clearPointerLifts(), CLAIMED_LIFT_MS);
   }
 
   private readonly onPointerTouchEnd = (event: TouchEvent): void => {
@@ -1501,7 +1503,7 @@ export class GestureHost {
     this.pointerLifts.length = 0;
     this.stopWatchingPointerLifts?.();
     this.stopWatchingPointerLifts = undefined;
-    if (this.pointerLiftsTimer != null) clearTimeout(this.pointerLiftsTimer);
+    if (this.pointerLiftsTimer != null) this.document.defaultView?.clearTimeout(this.pointerLiftsTimer);
     this.pointerLiftsTimer = undefined;
   }
 

@@ -11,6 +11,11 @@
   13 个 variant、4 个 elevation、显式 padding、sizing、调用方 class/data-*、
   嵌套交互元素内容。组件单测 24 例（SSR 分支 + 点击语义 + 导航 + 禁用 + attrs + 样式契约）。
 
+禁用故事中的标题、正文和卡片操作共同构成一个不可操作组，故事为该组提供
+`role="group"` 和 `aria-disabled="true"`。组件的禁用样式保留固定版的整体透明度 0.5，
+组件会单独禁用卡片本身的操作，卡片内独立控件可继续操作。Chromium 中该禁用故事
+的 axe 扫描通过，报告为 0 项问题。[WCAG 2.2 最低对比度要求](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
+
 ## 验收记录（可复现）
 
 ```bash

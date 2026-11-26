@@ -1,6 +1,15 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 export const richTextSamples = {
+  richtext__RichTextEditor: (C, _copied, pkg, h, _ref, core) => {
+    const plugin = core.createMarkdownPlugin({
+      name: 'swizzle-proof', apiVersion: 1, parseKey: 'v1',
+      syntax: {inline: [{startsWith: ['{!'], maxSpan: 2, tokenize: () => ({status: 'no-match'})}]},
+      renderers: {proof: {render: () => null}},
+    });
+    return h(C, {label: 'Notes', markdownExtensions: [pkg.createRichTextExtension(plugin)]});
+  },
+
   richtext__RichTextEditorToolbar: (C, copied, pkg, h) =>
     h(copied.RichTextEditor ?? pkg.RichTextEditor, {label: 'Notes'}, {toolbar: () => h(C)}),
 

@@ -3,7 +3,7 @@
 
 import {describe, expect, it} from 'vitest';
 import {mount} from '@vue/test-utils';
-import {createSSRApp, h} from 'vue';
+import {createSSRApp, h, nextTick, shallowRef} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import Table from './Table.vue';
 import TableHeader from './TableHeader.vue';
@@ -40,6 +40,21 @@ async function ssr(node: unknown): Promise<string> {
 }
 
 describe('Table（data 模式）', () => {
+  it('binds a plugin ref to the native row and clears it on unmount', async () => {
+    const rowRef = shallowRef<HTMLTableRowElement | null>(null);
+    const wrapper = mount(Table, {props: {data: rows, columns, plugins: {
+      observeFirstRow: {transformBodyRow: (row, _item, index) =>
+        index === 0 ? {...row, ref: rowRef} : row},
+    }}});
+    try {
+      await nextTick();
+      expect(rowRef.value).toBe(wrapper.get('tbody tr').element);
+    } finally {
+      wrapper.unmount();
+    }
+    expect(rowRef.value).toBeNull();
+  });
+
   it('SSR：滚动区域 role=group / aria-label=Table + astryx-table + 行列结构', async () => {
     const html = await ssr(h(Table, {data: rows, columns}));
     expect(html).toContain('role="group"');

@@ -384,7 +384,9 @@ const checkSizes: Fixture['play'] = async (canvas, signal) => {
     const line = Number.parseFloat(styles.lineHeight);
     const borders = Number.parseFloat(styles.borderTopWidth) + Number.parseFloat(styles.borderBottomWidth);
     const expected = testId?.endsWith('-multiline') ? Math.max(size + line, 2 * line + borders) : size;
-    if (!(Math.abs(height - expected) <= 0.1)) throw new Error(`Selector height differs for ${trigger.textContent}`);
+    if (!(Math.abs(height - expected) <= 0.1)) {
+      throw new Error(`Selector ${trigger.dataset.size}/${testId ?? trigger.textContent}: expected ${expected}px, received ${height}px`);
+    }
   }
 };
 

@@ -8,9 +8,11 @@ const FOCUS_INPUT_TYPES = new Set([
 ]);
 const POPUP_TYPES = new Set(['true', 'menu', 'listbox', 'tree', 'grid', 'dialog']);
 
+type InputContainerControl = HTMLInputElement | HTMLTextAreaElement | HTMLElement;
+
 export interface UseInputContainerOptions {
   containerRef: Readonly<Ref<HTMLElement | null>>;
-  inputRef: Readonly<Ref<HTMLElement | null>> | {readonly current: HTMLElement | null};
+  inputRef: Readonly<Ref<InputContainerControl | null>> | {readonly current: InputContainerControl | null};
   disabled?: MaybeRefOrGetter<boolean>;
 }
 

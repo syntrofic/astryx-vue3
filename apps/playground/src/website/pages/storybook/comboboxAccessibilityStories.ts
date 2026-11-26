@@ -48,7 +48,10 @@ function accessibleName(element: HTMLElement): string {
   const doc = element.ownerDocument;
   const references = (element.getAttribute('aria-labelledby') ?? '').split(/\s+/);
   const labelledBy = references.map(id => doc.getElementById(id)?.textContent ?? '').join(' ').trim();
-  const name = labelledBy || element.getAttribute('aria-label') || element.textContent || '';
+  const labels = 'labels' in element
+    ? Array.from((element as HTMLButtonElement).labels ?? [], label => label.textContent ?? '').join(' ').trim()
+    : '';
+  const name = labelledBy || element.getAttribute('aria-label') || labels || element.textContent || '';
   return name.replace(/\s+/g, ' ').trim();
 }
 
@@ -62,7 +65,7 @@ function findFruitTrigger(canvas: HTMLElement, search = false) {
   const role = search ? 'button:not([role]), button[role="button"]' : 'button[role="combobox"]';
   return [...canvas.querySelectorAll<HTMLButtonElement>(role)].find(button => {
     const label = accessibleName(button);
-    return search ? /Fruit/.test(label) : label === 'Fruit';
+    return /^Fruit(?:\s|$)/u.test(label);
   });
 }
 

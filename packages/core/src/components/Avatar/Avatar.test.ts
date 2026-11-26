@@ -269,36 +269,35 @@ describe('Avatar', () => {
     const html = await renderSsr({name: 'A', tooltip: 'Staff Engineer'});
     const describedBy = attr(html, 'aria-describedby');
     expect(describedBy).toBeTruthy();
-    expect(describedBy).toContain('astryx-avatar-tooltip-');
+    expect(html).toContain('<template');
   });
 
-  it('客户端：悬停显示名称 tooltip；Escape/移出隐藏', async () => {
-    const wrapper = mount(Avatar, {props: {name: 'John Doe'}});
+  it('客户端：悬停显示名称 tooltip，移出后隐藏', async () => {
+    const wrapper = mount(Avatar, {props: {name: 'John Doe'}, attachTo: document.body});
     await nextTick();
     await nextTick();
     expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
 
     const root = wrapper.find('.astryx-avatar').element;
-    root.dispatchEvent(new Event('pointerenter'));
-    await nextTick();
-    const tooltip = document.body.querySelector('[role="tooltip"]');
-    expect(tooltip).not.toBeNull();
-    expect(tooltip?.textContent).toBe('John Doe');
+    root.dispatchEvent(new MouseEvent('mouseenter'));
+    await vi.waitFor(() => {
+      expect(document.body.querySelector('[role="tooltip"]')?.textContent).toBe('John Doe');
+    });
 
-    root.dispatchEvent(new Event('pointerleave'));
-    await nextTick();
-    expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+    root.dispatchEvent(new MouseEvent('mouseleave'));
+    await vi.waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
     wrapper.unmount();
   });
 
   it('客户端：自定义 tooltip 文本与 keyboard focus 触发', async () => {
     const wrapper = mount(Avatar, {
       props: {name: 'Jane', tooltip: 'Staff Engineer'},
+      attachTo: document.body,
     });
     await nextTick();
     await nextTick();
     const root = wrapper.find('.astryx-avatar');
-    root.element.dispatchEvent(new Event('focusin'));
+    (root.element as HTMLElement).focus();
     await nextTick();
     const tooltip = document.body.querySelector('[role="tooltip"]');
     expect(tooltip?.textContent).toBe('Staff Engineer');

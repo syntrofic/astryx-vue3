@@ -1,11 +1,14 @@
 // Heroicons v2.2.0, MIT (templates/shared/LICENSE.heroicons).
-import {h} from 'vue';
+import {h, type FunctionalComponent, type SVGAttributes} from 'vue';
 
 function icon(paths: string[]) {
-  return () => h('svg', {
+  const Glyph: FunctionalComponent<SVGAttributes> = attrs => h('svg', {
     xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24',
     'stroke-width': 1.5, stroke: 'currentColor', 'aria-hidden': true, 'data-slot': 'icon',
+    ...attrs,
   }, paths.map(d => h('path', {'stroke-linecap': 'round', 'stroke-linejoin': 'round', d})));
+  Glyph.inheritAttrs = false;
+  return Glyph;
 }
 
 export const UserIcon = icon([

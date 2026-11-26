@@ -32,3 +32,10 @@
 - 标题内的 `NavHeadingMenu` 使用宿主菜单角色。折叠时选中即关闭，展开时沿用独立的外部释放关闭回调。
 - 展开浮层使用官方叠压偏移，折叠浮层位于触发器下方。定位和焦点交接待运行验证。
 - 折叠态 Tooltip 的 hover 延迟/触摸行为（复用已移植 Tooltip，官方 nav 变体差异）。
+
+## props API 差异（审计残留说明）
+
+- **`dialogLabel` 移除**：非官方公开 prop；官方经
+  `usePopoverInternal({dialogLabel: t('@astryx.sideNav.heading.dialogLabel')})`
+  内部取 catalog 翻译（`role='none'` 时不消费），本地同款移除公开 prop，
+  弹层 `role="menu"` 仍用 `heading` 作 `aria-label`。

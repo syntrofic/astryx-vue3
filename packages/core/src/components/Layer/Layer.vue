@@ -56,7 +56,7 @@ import {
   type ComponentPublicInstance,
   type CSSProperties,
 } from 'vue';
-import {useFocusTrap} from '../../composables/useFocusTrap';
+import {useFocusTrapInternal} from '../../composables/useFocusTrap';
 import {clearNativeLayerOpener, noteNativeLayerOpener} from '../../utils/focusReturn';
 import {useScrollLock} from '../../composables/useScrollLock';
 import {observeMutations} from '../../composables/sharedMutationObserver';
@@ -74,6 +74,7 @@ import {
 } from './layerContext';
 import {useLayer} from './useLayer';
 import {dispatchLayerEscapeKeyDown} from './useLayerDismissal';
+import './layerAnimations.css';
 
 defineOptions({name: 'AstryxLayer', inheritAttrs: false});
 
@@ -272,7 +273,7 @@ function getFocusTrigger(): HTMLElement | null {
 }
 
 // ---- 焦点 / 滚动锁 ---------------------------------------------------------
-const focusTrap = useFocusTrap({
+const focusTrap = useFocusTrapInternal({
   isActive: () => props.trapFocus && isOpen.value,
   tracksFocusWhile: isOpen,
   restoresFocus: () => props.returnFocus,
@@ -577,10 +578,10 @@ defineExpose({
     animation-fill-mode: backwards;
     transform-origin: var(--_astryx-layer-enter-origin, 50% 50%);
   }
-  .astryx-layer__root:is([dir='rtl'] *).astryx-layer__placement-end {
+  .astryx-layer__root:where([dir='rtl'] *).astryx-layer__placement-end {
     animation-name: astryx-layer-enter-end-rtl;
   }
-  .astryx-layer__root:is([dir='rtl'] *).astryx-layer__placement-start {
+  .astryx-layer__root:where([dir='rtl'] *).astryx-layer__placement-start {
     animation-name: astryx-layer-enter-start-rtl;
   }
 
@@ -602,5 +603,3 @@ defineExpose({
 
 }
 </style>
-
-<style src="./layerAnimations.css"></style>

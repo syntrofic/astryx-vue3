@@ -55,3 +55,12 @@ transform/opacity 亚像素抖动，harness `animations:'disabled'` 落定后消
 
 > 该 harness 修正同时消除了其他使用 `MediaTheme` 的组件（Overlay/Lightbox 等）的同类假差异；
 > 运行时测色与 `MediaDarkPage` 已接入，相关浏览器行为未重新验收。
+
+## props API 差异（审计残留说明）
+
+- **内部 props 拆分**：官方 `Toast` 公开组件（`ToastProps`）与内部 `ToastSurface`
+  （`ToastSurfaceProps extends ToastProps`，额外携带 `announce` / `timerKey` /
+  `isRenderedBodyAnnouncement` / `hasEntryStarted` / `gestureDirection`）分层。本地把
+  原 `Toast.vue` 实现整体移入新 `ToastSurface.vue`（含 `ToastSurfaceProps`），
+  `Toast.vue` 改为薄包装（固定 `gestureDirection=1`），`ToastRow.vue` 直接消费
+  `ToastSurface`。公开 `ToastProps` 不再含内部 props，与官方逐字一致。

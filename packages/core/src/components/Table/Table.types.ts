@@ -16,6 +16,7 @@
  */
 
 import type {Component, CSSProperties, Ref, VNode, VNodeChild} from 'vue';
+import type {VueRef} from '../../composables/useMergedRefs';
 import type {XStyle} from '../../utils';
 import type {PixelWidth} from '../../utils/pixelWidth';
 import type {TableVirtualizationCapability} from './windowing/tableVirtualization';
@@ -157,7 +158,7 @@ export interface BodyRowRenderProps {
   xstyle: XStyle[];
   children: TableContent;
   /** Ref for the `<tr>` element. */
-  ref?: unknown;
+  ref?: VueRef<HTMLTableRowElement>;
   /** Extra content rendered as a sibling immediately after this row's `<tr>`. */
   afterRow?: TableContent;
 }

@@ -35,8 +35,6 @@ export interface SideNavHeadingProps {
    * chevron 区域是 trigger。
    */
   menu?: unknown;
-  /** 弹层级 `aria-label` 覆盖（默认取 catalog `@astryx.sideNav.heading.dialogLabel`）。 */
-  dialogLabel?: string;
   /** 普通 CSS 属性对象（ADR-5）。 */
   xstyle?: XStyle;
   className?: string;

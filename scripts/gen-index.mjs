@@ -23,16 +23,7 @@ const require = createRequire(join(root, 'package.json'));
 const ts = require('typescript');
 
 /** 用 TypeScript 解析某个入口文件对外的导出名（含 export * 的传递展开）。 */
-function exportedNames(entryPath, cache) {
-  if (cache.has(entryPath)) return cache.get(entryPath);
-  const program = ts.createProgram([entryPath], {
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
-    module: ts.ModuleKind.ESNext,
-    target: ts.ScriptTarget.ES2022,
-    skipLibCheck: true,
-    noEmit: true,
-  });
-  const checker = program.getTypeChecker();
+function exportedNames(entryPath, program, checker) {
   const sf = program.getSourceFile(entryPath);
   const names = new Map();
   if (sf) {
@@ -49,7 +40,6 @@ function exportedNames(entryPath, cache) {
       }
     }
   }
-  cache.set(entryPath, names);
   return names;
 }
 
@@ -146,7 +136,6 @@ function componentExportNames(indexPath) {
 }
 
 function build() {
-  const cache = new Map();
   const owner = new Map(); // exportName -> module specifier
   const duplicates = [];
   const modules = [{
@@ -164,12 +153,21 @@ function build() {
     modules.push({spec: `./components/${name}`, indexPath: join(componentsDir, name, 'index.ts'), isComponent: true});
   }
 
+  const program = ts.createProgram(modules.map(module => module.indexPath), {
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    module: ts.ModuleKind.ESNext,
+    target: ts.ScriptTarget.ES2022,
+    skipLibCheck: true,
+    noEmit: true,
+  });
+  const checker = program.getTypeChecker();
+
   for (const m of modules) {
     // 源码解析（能看见 .vue 再导出）与 TS 解析（能展开 export *）取并集：
     // - 源码解析判定为值的，优先按值导出（.vue 默认导出在 TS program 里不可见）；
     // - 仅 TS 解析能看到的（export * 展开），沿用其 value/type 判定。
     const src = componentExportNames(m.indexPath);
-    const tsNames = exportedNames(m.indexPath, cache);
+    const tsNames = exportedNames(m.indexPath, program, checker);
     const values = new Set(src.values);
     const types = new Set(src.types);
     for (const [n, isValue] of tsNames.entries()) {

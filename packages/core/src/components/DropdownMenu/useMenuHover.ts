@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {nextTick, onScopeDispose, shallowRef, toValue, watch, type MaybeRefOrGetter, type Ref} from 'vue';
+import {nextTick, onScopeDispose, shallowRef, toValue, watch, type MaybeRefOrGetter, type Ref, type ShallowRef} from 'vue';
 import {containsAlongFlatTree, deepActiveElementFor} from '../../composables/flatTree';
 import {useMediaQuery} from '../../composables/useMediaQuery';
 import {focusForLastInput} from '../../utils/focusReturn';
@@ -98,7 +98,9 @@ export function useMenuHover<T extends HTMLElement = HTMLElement>(
   input: MaybeRefOrGetter<UseMenuHoverOptions>,
 ) {
   const hasHover = useMediaQuery('(hover: hover)');
-  const menuRef = shallowRef<T | null>(null);
+  // 显式标注：shallowRef 的条件返回类型对未解析的泛型 T 退化为 any，
+  // 泛型元素上的 querySelector<HTMLElement> 因此报 TS2347。
+  const menuRef: ShallowRef<T | null> = shallowRef(null);
   const trigger = shallowRef<HTMLElement | null>(null);
   let showTimer: ReturnType<typeof setTimeout> | undefined;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;

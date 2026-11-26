@@ -325,6 +325,7 @@ import {useLocale} from '../../i18n';
 import {calendarDayOfMonth, formatCalendarMonthLabel} from '../../i18n/calendarSystem';
 import {resolveShownCalendar} from '../../i18n/useCalendarSystem';
 import {useToday} from '../../composables/useToday';
+import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
 import {
   formatSharedDate,
   nearestAcceptedDate,
@@ -561,6 +562,12 @@ function handleClear(): void {
 // BottomSheet 开关
 // ---------------------------------------------------------------------------
 const isSheetOpen = ref(false);
+const sheetBodyEl = ref<HTMLDivElement | null>(null);
+useBusyAnnouncement(
+  () => isBusy.value,
+  () => strings.loading,
+  () => isSheetOpen.value ? sheetBodyEl.value : inputEl.value,
+);
 const isWheelOpen = ref(false);
 const scrollerEl = ref<InstanceType<typeof MonthScroller> | null>(null);
 

@@ -484,6 +484,24 @@ describe('ResizeHandle — SSR 结构', () => {
   });
 });
 
+it('forwards the native resize handle and renders supplied children and class', () => {
+  const elementRef = vi.fn<(element: HTMLDivElement | null) => void>();
+  const wrapper = mount(ResizeHandle, {props: {
+    elementRef,
+    className: 'custom-handle',
+    children: h('span', 'Custom handle'),
+  }});
+  try {
+    const handle = wrapper.get('[role="separator"]');
+    expect(elementRef).toHaveBeenLastCalledWith(handle.element);
+    expect(handle.classes()).toContain('custom-handle');
+    expect(handle.text()).toContain('Custom handle');
+  } finally {
+    wrapper.unmount();
+  }
+  expect(elementRef).toHaveBeenLastCalledWith(null);
+});
+
 // ===========================================================================
 // LayoutPanel.resizable 契约
 // ===========================================================================

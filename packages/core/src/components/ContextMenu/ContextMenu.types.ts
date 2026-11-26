@@ -58,9 +58,3 @@ export type ContextMenuProps = ContextMenuBaseProps & (
   | {items: ContextMenuOption[]; menuContent?: undefined}
   | {items?: undefined; menuContent?: VNodeChild}
 );
-
-/** Flat inputs for the Vue component and its slots. */
-export interface ContextMenuRuntimeProps extends ContextMenuBaseProps {
-  items?: ContextMenuOption[];
-  menuContent?: VNodeChild;
-}

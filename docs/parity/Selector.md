@@ -45,8 +45,49 @@
    （placeholder / searchPlaceholder / empty / emptySearchResults / clearLabel /
    resultCount / readOnly / required / statusButton.*）；本地英文表删除，
    缺省文案改为 `undefined` + resolved computed。
-  8. **PanelSearchInput**：搜索行为最小实现（输入 + combobox 语义 + 方向键/Enter/Escape），
-     无内建清除按钮与搜索行 xstyle 组合。
+  8. **PanelSearchInput**：搜索行完整复用共享 PanelSearchInput（放大镜 + 无边框 input +
+     有值时的 InputClearButton），combobox 语义（role/aria-autocomplete/aria-expanded/
+     aria-controls/aria-activedescendant/aria-required）按官方 comboboxes-4 全部落在
+     `<input>` 上；`astryx-selector-search` 稳定类与 `astryx-selector__search-row`
+     （官方 `styles.searchRowInput` 的 padding-inline）落在外层行——与官方一致，
+     **输入框本身没有组件私有类**（官方 className 只到 outer row）。
+     输入事件经 `onValueChange` 同步过滤并播报结果数。
+
+## 2026-11-26 运行时测试修复（w15-selector-runtime）
+
+背景：并行施工期间 `Selector.test.ts` 7 例失败（搜索渲染/过滤、disabled/read-only
+不开、focus/open/close expose、分组、空态、changeAction）。逐条对照上游
+`Selector.tsx`/`PanelSearchInput.tsx` 后定性：
+
+- **唯一真实缺陷在测试选择器**：`input.astryx-selector__search-input` 匹配的是
+  早期「手写搜索行」实现的私有类；实现升级为共享 PanelSearchInput（与官方一致）后，
+  输入框只带 `astryx-field-panel-search__input`，稳定类 `astryx-selector-search` 在
+  外层行。已改为 `.astryx-selector-search input[role="combobox"]`（同 MultiSelector
+  测试口径），实现行为（渲染 + 子串过滤）本身与官方一致，未改动。
+- **其余 6 例全是级联污染**：hasSearch 用例在 `wrapper.unmount()` 之前断言失败，
+  仍挂载的打开面板经 Layer Teleport 留在 body，后续用例的 `listbox()`/`options()`
+  查到的是上一个用例的陈旧列表（3 个选项的 DOM 证据）。已给 `mountSelector` 加
+  跟踪 + `afterEach` 统一卸载清场（`wrapper.unmount()` 幂等，显式卸载不受影响），
+  单例失败不再级联。disabled/read-only 不开、expose、分组、空态、changeAction
+  的实现行为逐条对照上游**本就正确**（隔离运行全过）。
+- **`normalizedOf` 键形对齐上游**：由 value 字符串键改为「调用方给定的原始选项」
+  （字符串或对象同一性）键（上游 `Map(entry.source → entry.item)`），分区内字符串/
+  对象与重复 value 边缘场景与官方逐条一致；fallback 改用共享 `normalizeOption`，
+  匹配断言改用共享 `optionMatchesQuery`。
+- **parity-css.config.json 删除**：`dropdownHidden`（overlay 测量）与 `heading`
+  （BottomSheet 标题）两条 n/a 登记已随对应子系统落地而失效（工具判定两 key
+  均可渲染且 ✅）；失效登记会触发审计脚本崩溃路径，按工具建议移除登记。
+
+修复后验收（本轮重跑）：
+
+- `vitest run packages/core/src/components/Selector`：**29/29 ✅**（含 afterEach
+  级联防护的自验证）
+- `parity:css -- Selector`：keys 46 · ✅ 46 · ⚠️ 0 · ❌ 0
+- `parity:dom -- Selector SelectorOption`：fixtures ✅ 42 / ❌ 0 · 组件 2/2
+  （`is-loading` 曾一度 ❌，根因是 Spinner 自身根元素 `<div>`/`<span>` 偏差——
+  属 Spinner 范围，由并行代理修复后回归 ✅）
+- `vue-tsc -p packages/core`：Selector 范围内 0 错误（唯一报错在
+  CommandPalette.vue 的 TS2589，属该组件并行代理的在途泛型改造）
 ## Item 复用（技术债清理：SelectorOption 不再内联行布局）
 
 官方 `SelectorOption = <Item startContent={icon} label description layout endContent

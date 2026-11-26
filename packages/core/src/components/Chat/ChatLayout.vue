@@ -116,6 +116,7 @@ const rootEl = ref<HTMLDivElement | null>(null);
 defineExpose({el: rootEl});
 const dockEl = ref<HTMLElement | null>(null);
 const messagesEl = ref<HTMLElement | null>(null);
+const composerEl = ref<HTMLElement | null>(null);
 
 const isSelfScrolling = computed(() => props.scrollRef == null);
 const scrollContainerRef = computed<HTMLElement | null>(

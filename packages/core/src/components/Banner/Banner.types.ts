@@ -8,6 +8,7 @@
  * @position Banner 组件公共类型，与官方 .d.ts 逐条对齐。
  */
 
+import type {VNodeChild} from 'vue';
 import type {Elevation, XStyle} from '../../utils';
 import type {VueRef} from '../../composables/useMergedRefs';
 

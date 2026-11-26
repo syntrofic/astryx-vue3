@@ -64,3 +64,16 @@ Layer 的 `id`（`TooltipProps.id` → `Layer` 的 `id`，运行时同源，悬�
   的是组件实例，旧实现会把它当元素用于 wireTrigger（触发 `addEventListener` 失败）/ Layer
   anchor（被丢弃）。解析顺序：元素 → `$el` → `defineExpose({el})`。
 - 文本 / 元素触发器（wrapper 首子元素）本来就从 DOM 读取，不涉及实例解析。
+
+## props API 差异（审计残留说明）
+
+- **`positionAnchor` prop 移除**：非官方公开 prop。官方需要「交互/定位分离锚点」的
+  调用方（CheckboxInput 的 disabledMessage、ComplexSelector）本就走 `useTooltip`
+  hook 的 `interactionRef` / `positionRef`，不走组件 prop——本地已同步改为同款
+  `useTooltip` 接线；`<Tooltip>` 组件内部统一 `positionRef(trigger)`。
+- **`anchor?: HTMLElement | null` 保留**：官方 `anchorRef` 的元素形态（Vue 消费方
+  常持有元素而非 RefObject），与 `anchorRef` 并存、读取同一外部锚点入口，
+  `anchor` 优先。
+- **`id` 保留（Vue 适配）**：官方层 id 留在内部；Vue 版父组件（InfoTip /
+  disabled·status Tooltip / UndescribedTooltip）需管理 `aria-describedby` 引用，
+  故暴露层容器 id 覆盖，已在 prop 注释标明无官方同义 prop。

@@ -18,7 +18,8 @@ const compDir = join(root, 'packages/core/src/components');
 const parityDir = join(root, 'docs/parity');
 const strict = process.argv.includes('--strict');
 
-const REQUIRED = ['{n}.vue', '{n}.types.ts', '{n}.fixtures.ts', '{n}.test.ts', 'index.ts', 'README.md'];
+const REQUIRED = ['.vue', '.types.ts', '.fixtures.ts', '.test.ts'];
+const COMPONENT_FAMILIES = {NavMenu: ['NavHeadingMenu', 'NavHeadingMenuItem']};
 
 /** 组件目录名 → 期望的稳定类名（kebab-case） */
 function kebab(name) {
@@ -52,8 +53,8 @@ for (const dir of dirs) {
   }
 
   // 1. 必需文件
-  for (const tpl of REQUIRED) {
-    const file = tpl.replace('{n}', dir);
+  const members = COMPONENT_FAMILIES[dir] ?? [dir];
+  for (const file of [...members.flatMap(name => REQUIRED.map(suffix => name + suffix)), 'index.ts', 'README.md']) {
     if (!files.includes(file)) issues.push(`缺少 ${file}`);
   }
 
@@ -84,10 +85,14 @@ for (const dir of dirs) {
   }
 
   // 5. fixtures 数量
-  const fxFile = join(base, `${dir}.fixtures.ts`);
   let fixtureCount = 0;
-  if (existsSync(fxFile)) fixtureCount = countMatches(readFileSync(fxFile, 'utf8'), /\bname:\s*['"`]/g);
-  if (existsSync(fxFile) && fixtureCount < 2) issues.push(`fixtures 少于 2 条（当前 ${fixtureCount}）`);
+  for (const name of members) {
+    const file = join(base, `${name}.fixtures.ts`);
+    if (!existsSync(file)) continue;
+    const count = countMatches(readFileSync(file, 'utf8'), /\bname:\s*['"`]/g);
+    fixtureCount += count;
+    if (count < 2) issues.push(`${name} fixtures 少于 2 条（当前 ${count}）`);
+  }
 
   // 6. parity 文档
   if (!existsSync(join(parityDir, `${dir}.md`))) issues.push(`缺少 docs/parity/${dir}.md`);

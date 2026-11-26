@@ -21,7 +21,7 @@
  *   node scripts/audit-api-parity.mjs --json          # 只打印 JSON
  *   node scripts/audit-api-parity.mjs --md /tmp/x.md  # 指定 markdown 输出
  *   node scripts/audit-api-parity.mjs --no-md         # 不写文件
- *   node scripts/audit-api-parity.mjs --entries <astryx-checkout> [--tree <git-tree.json>] [--literals] [--records] [--signatures]
+ *   node scripts/audit-api-parity.mjs --entries <astryx-checkout> [--tree <git-tree.json>] [--literals] [--records] [--signatures] [--strict-signatures]
  */
 
 import fs from 'node:fs';
@@ -47,6 +47,11 @@ const WRITE_MD = !flag('--no-md');
 const MD_OUT = path.resolve(ROOT, opt('--md', 'docs/api-parity.md'));
 const JSON_ONLY = flag('--json');
 const SHOW_ALL = flag('--verbose');
+const STRICT_SIGNATURES = flag('--strict-signatures');
+
+if (STRICT_SIGNATURES && (!flag('--entries') || !flag('--signatures'))) {
+  throw new Error('--strict-signatures requires --entries and --signatures');
+}
 
 if (flag('--entries')) {
   const reference = opt('--entries');
@@ -58,7 +63,9 @@ if (flag('--entries')) {
     signatures: flag('--signatures'),
   });
   fs.writeSync(1, JSON.stringify(report, null, 2) + '\n');
-  process.exitCode = report.reports.some(item => item.gaps.length) ? 1 : 0;
+  process.exitCode = report.reports.some(item => item.gaps.length || STRICT_SIGNATURES && [
+    item.callSignatures.differences, item.callSignatures.unresolved, item.callSignatures.unresolvedUpstream,
+  ].some(results => results.length)) ? 1 : 0;
   process.exit();
 }
 

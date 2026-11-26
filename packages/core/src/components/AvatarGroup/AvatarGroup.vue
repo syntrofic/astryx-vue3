@@ -145,6 +145,8 @@ function rootAttrs() {
   const out: Record<string, unknown> = {...rest, ...themeData, role: 'group'};
   out['aria-label'] = ariaLabel.value;
   out['aria-describedby'] = describedBy.value;
+  // Vue camelizes the declared prop when resolving the component's inputs.
+  out['data-testid'] = (props as typeof props & {dataTestid?: string}).dataTestid;
   out.class = cx(themeClass, props.className, consumerClass);
   const overlapVars = {
     '--astryx-avatar-group-overlap': `${-overlap.value}px`,

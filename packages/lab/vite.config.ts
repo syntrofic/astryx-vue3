@@ -4,6 +4,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig({
   plugins: [vue()],
+  // Preserve explicit and inherited direction (Lightning CSS Features.DirSelector).
+  css: {lightningcss: {exclude: 4}},
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),

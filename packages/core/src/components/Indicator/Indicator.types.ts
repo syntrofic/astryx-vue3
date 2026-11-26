@@ -105,7 +105,7 @@ export type CoreIndicatorName = 'check' | 'checkbox' | 'radio';
  * {@link IndicatorStateProps} 约束（见三个官方组件的 props 类型）。
  */
 export type IndicatorComponent<F extends IndicatorFamily = IndicatorFamily> =
-  Component;
+  Component<IndicatorStateProps<F>>;
 
 /**
  * 主题提供的 indicator 覆写，按名字寻址。

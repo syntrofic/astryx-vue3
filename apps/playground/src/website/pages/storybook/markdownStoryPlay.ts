@@ -7,7 +7,8 @@ function pane(canvas: HTMLElement, selector: string) {
   return element;
 }
 function link(canvas: HTMLElement, text: string) {
-  return Array.from(canvas.querySelectorAll<HTMLAnchorElement>('a[href]')).find(anchor => anchor.textContent?.trim() === text);
+  return Array.from(canvas.querySelectorAll<HTMLAnchorElement>('a[href]'))
+    .find(anchor => anchor.innerText.replace(/\s+/gu, ' ').trim() === text);
 }
 function hasText(canvas: HTMLElement, text: string) {
   return canvas.textContent?.includes(text);
@@ -48,7 +49,9 @@ export function playSoftBreaks(canvas: HTMLElement, signal: AbortSignal) {
   for (const section of [native, remark]) {
     assert(section.querySelectorAll('br').length === 2, 'Expected two soft line breaks');
     assert(link(section, 'Linked label')?.getAttribute('href') === '/docs', 'The authored link must retain its destination');
-    assert(section.querySelector('code')?.textContent === 'fenced\ncode', 'The fenced code must retain its source');
+    const lines = section.querySelectorAll('pre code .astryx-code-block__line-content');
+    assert(Array.from(lines, line => line.textContent).join('\n') === 'fenced\ncode',
+      'The fenced code must retain its source');
   }
   assert(native.querySelector('p')?.innerHTML === remark.querySelector('p')?.innerHTML, 'Native and adapted prose must match');
 }

@@ -300,7 +300,7 @@
 /**
  * @file SideNavHeading.vue
  * @input icon / heading / headingHref / superheading(+Href) / subheading(+Href) /
- *   headerEndContent / menu / as / dialogLabel
+ *   headerEndContent / menu / as
  * @output SideNav header 槽：产品/套件/账号标题；智能交互边界（整标题链接 /
  *   整标题 trigger / 独立链接 + chevron trigger / 静态）；折叠模式（icon-only +
  *   tooltip + 菜单浮层）
@@ -339,11 +339,7 @@ import type {SideNavHeadingProps} from './SideNavHeading.types';
 
 registerEnglishFallback(english);
 
-const props = withDefaults(defineProps<SideNavHeadingProps>(), {
-  // dialogLabel 的英文默认值来自 catalog（官方 generated-english/SideNav/SideNavHeading）；
-  // 最小 Popover（role='none'）不消费它，与官方一致不输出 aria-label。
-  dialogLabel: undefined,
-});
+const props = defineProps<SideNavHeadingProps>();
 
 const attrs = useAttrs();
 const slots = useSlots();

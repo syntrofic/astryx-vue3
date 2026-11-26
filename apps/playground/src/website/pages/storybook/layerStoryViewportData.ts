@@ -395,6 +395,7 @@ export const viewportPlay: Record<string, NonNullable<Fixture['play']>> = {
   LayerOpensAsInsetArrives: async canvasElement => {
     // The provider mounts with its inset and the layer opens in the same
     // commit; the first frame is already above the bar.
+    await committed();
     const first = rects(canvasElement);
     assertAboveBar(first, 160, 'first frame');
     await settle(canvasElement);

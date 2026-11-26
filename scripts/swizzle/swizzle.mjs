@@ -182,7 +182,8 @@ function main() {
   }}, null, 2));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && lstatSync(process.argv[1], {throwIfNoEntry: false}) &&
+    import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try {
     main();
   } catch (error) {

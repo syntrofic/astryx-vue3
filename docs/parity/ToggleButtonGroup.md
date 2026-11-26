@@ -37,3 +37,10 @@
     「子组件 fixture schema」或在 parity 文档登记为自定义对照；
   - 键盘行为：官方 ToggleButtonGroup 无 roving tabindex（成员各自为 Tab 停靠点，
     由浏览器原生行为处理），Vue 版一致，无额外实现。
+
+## props API 差异（审计残留说明）
+
+- **联合分支保持、成员放宽**：`ToggleButtonGroupRuntimeProps` 保留官方的
+  `{type?: 'single'} | {type: 'multiple'}` 判别联合；两分支的 `value` / `onChange`
+  放宽为可选——Vue 消费方可用 `v-model:value` / `@change` 替代必填回调 prop
+  （emit 经 vnode props 同样调用传入的 `onChange`）。判别字段与分支结构不变。

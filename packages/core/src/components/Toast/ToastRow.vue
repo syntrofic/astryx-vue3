@@ -9,7 +9,7 @@
       class="astryx-toast__row-inner"
       :class="{'astryx-toast__row-inner--settled': isSettled && !isExiting}">
       <ToastCallerTheme :source="entry.callerTheme">
-        <Toast
+        <ToastSurface
           :type="resolved.type"
           :body="entry.options.body"
           :end-content="entry.options.endContent"
@@ -50,12 +50,12 @@
  * - 兜底视口的行回放调用方 Theme。
  */
 
-import {computed, defineComponent, h, onBeforeUnmount, onMounted, provide, ref, type PropType} from 'vue';
+import {computed, defineComponent, h, onBeforeUnmount, onMounted, provide, ref, watch, type PropType} from 'vue';
 import {Theme} from '../../theme';
 import {ThemeNestingContextKey} from '../../theme/useTheme';
 import type {AnnounceFn} from '../../composables';
 import {cx} from '../../utils';
-import Toast from './Toast.vue';
+import ToastSurface from './ToastSurface.vue';
 import type {
   ToastDismissReason,
   ToastEntry,
@@ -132,6 +132,26 @@ function handleDismiss(reason: ToastDismissReason): void {
   emit('dismiss', props.entry.id, reason);
 }
 
+let reportedExit: string | undefined;
+function notifyExited(id: string): void {
+  if (!props.isExiting || props.entry.id !== id || reportedExit === id) return;
+  reportedExit = id;
+  emit('exited', id);
+}
+
+watch([rowEl, () => props.entry.id, () => props.isExiting], ([row, id, exiting], _previous, onCleanup) => {
+  if (!row || !exiting || typeof row.getAnimations !== 'function') return;
+  // A toast dismissed before its first paint can skip the grid transition.
+  // Finish that exit even when the browser has no transitionend event to emit.
+  const transitions = row.getAnimations().filter(animation =>
+    'transitionProperty' in animation && animation.transitionProperty === 'grid-template-rows');
+  let active = true;
+  onCleanup(() => { active = false; });
+  void Promise.allSettled(transitions.map(transition => transition.finished)).then(() => {
+    if (active) notifyExited(id);
+  });
+}, {flush: 'post'});
+
 function handleTransitionEnd(event: TransitionEvent): void {
   // `grid-template-rows` is not private to this wrapper — any descendant may
   // animate its own grid, and transitionend bubbles. Only the row's own
@@ -143,7 +163,7 @@ function handleTransitionEnd(event: TransitionEvent): void {
     return;
   }
   if (props.isExiting) {
-    emit('exited', props.entry.id);
+    notifyExited(props.entry.id);
     return;
   }
   // The row is fully open now. Release only the paint clip; the wrapper still

@@ -11,6 +11,7 @@ export function createSharedContext<T>(name: string, version: number, defaultVal
   const contexts = realmValue(
     sharedKey(`vue-context/${name}`, version),
     () => new WeakMap<typeof provide, SharedContext<unknown>>(),
+    value => value instanceof WeakMap,
   );
   const existing = contexts.get(provide);
   if (existing) return existing as SharedContext<T>;

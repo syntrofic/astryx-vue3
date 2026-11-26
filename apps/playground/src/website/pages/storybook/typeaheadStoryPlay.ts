@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {nextTick} from 'vue';
+import {layerLayoutRect} from './layerStoryGeometry';
 
 type IncrementalMode = 'append' | 'above' | 'scrolled' | 'below' | 'resting';
 
@@ -58,6 +59,10 @@ export function incrementalPlay(mode: IncrementalMode) {
     const listbox = () => openTypeaheadListbox(input);
     const options = () => [...(listbox()?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])]
       .filter(option => option.getClientRects().length > 0 && !option.closest('[aria-hidden="true"], [inert]'));
+    const layoutRect = (option: HTMLElement) => {
+      const layer = option.closest<HTMLElement>('.astryx-layer__root');
+      return layer ? layerLayoutRect(layer, view, option) : option.getBoundingClientRect();
+    };
     const pressKey = (key: string) => {
       const event = {key, code: key, bubbles: true, cancelable: true, composed: true};
       input.dispatchEvent(new view.KeyboardEvent('keydown', event));
@@ -79,7 +84,7 @@ export function incrementalPlay(mode: IncrementalMode) {
     await until(() => options().length === (mode === 'scrolled' ? 12 : 2), 'The local results did not appear.');
     const [first] = options();
     check(first, 'The first local option is missing.');
-    const firstTop = first.getBoundingClientRect().top;
+    const firstTop = layoutRect(first).top;
 
     let active: string | null = null;
     let scroller: HTMLElement | null = null;
@@ -93,7 +98,7 @@ export function incrementalPlay(mode: IncrementalMode) {
       active = input.getAttribute('aria-activedescendant');
       check(active, 'The combobox has no active option.');
     } else if (mode === 'above') {
-      check(first.getBoundingClientRect().bottom <= input.getBoundingClientRect().top, 'The initial results did not open above the field.');
+      check(layoutRect(first).bottom <= input.getBoundingClientRect().top, 'The initial results did not open above the field.');
     } else if (mode === 'below') {
       check(firstTop >= input.getBoundingClientRect().bottom, 'The initial results did not open below the field.');
     } else {
@@ -106,7 +111,7 @@ export function incrementalPlay(mode: IncrementalMode) {
       check(scrolledTo > 0, 'The partial list could not scroll.');
       const lastShown = options().find(option => option.textContent?.trim() === 'Alex L. Local');
       check(lastShown, 'The last local option did not render.');
-      lastShownTop = lastShown.getBoundingClientRect().top;
+      lastShownTop = layoutRect(lastShown).top;
     }
 
     const expectedCount = mode === 'scrolled' ? 20 : mode === 'below' ? 10 : 4;
@@ -124,10 +129,10 @@ export function incrementalPlay(mode: IncrementalMode) {
     } else if (mode === 'scrolled') {
       check(scroller && Math.abs(scroller.scrollTop - scrolledTo) < 1, 'Appending results changed the scroll offset.');
       const lastShown = options().find(option => option.textContent?.trim() === 'Alex L. Local');
-      check(lastShown && Math.abs(lastShown.getBoundingClientRect().top - lastShownTop) < 1, 'Appending results moved the last local row.');
+      check(lastShown && Math.abs(layoutRect(lastShown).top - lastShownTop) < 1, 'Appending results moved the last local row.');
     } else {
       const [firstAfterAppend] = options();
-      check(firstAfterAppend && Math.abs(firstAfterAppend.getBoundingClientRect().top - firstTop) < 1,
+      check(firstAfterAppend && Math.abs(layoutRect(firstAfterAppend).top - firstTop) < 1,
         'Appending results moved the first local row.');
       if (mode === 'below') {
         const popup = listbox()?.getBoundingClientRect();

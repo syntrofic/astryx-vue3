@@ -1,6 +1,6 @@
 <template>
   <tr ref="rootEl" v-bind="rootAttrs" :class="[rootClass, props.className, attrs.class]">
-    <slot />
+    <slot><TableSlotContent v-if="props.children != null" :nodes="props.children" /></slot>
   </tr>
 </template>
 
@@ -23,8 +23,10 @@
 
 import {computed, normalizeStyle, useAttrs, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
+import {useElementRef} from '../../composables/useMergedRefs';
 import {cx, themeProps, toStyle} from '../../utils';
 import {useTableContextRef, useTableRowPlacement} from './table-context';
+import TableSlotContent from './TableSlotContent';
 import type {TableRowProps} from './TableRow.types';
 
 defineOptions({name: 'TableRow', inheritAttrs: false});
@@ -34,6 +36,7 @@ const props = withDefaults(defineProps<TableRowProps>(), {
 });
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLTableRowElement>('rootEl');
+useElementRef(() => rootEl.value, () => props.elementRef);
 
 const ctx = useTableContextRef();
 const placement = useTableRowPlacement();

@@ -150,3 +150,9 @@ TopNav 侧另有 3 例直接以 provider 模拟 AppShell 的上下文，覆盖
 - 测试：AppShell 23 例（新增「sideNav-only 自动抽屉 = SideNav drawer 形态」与
   「移动顶栏 = SideNav topbar 形态」各 1 例）。`resizable` 不是 AppShell 的 prop
   （官方 `AppShell.tsx` 无此字段），由放在 `sideNav` 槽里的 `<SideNav resizable>` 自己拥有。
+
+## 默认移动导航（2026-11-26）
+
+- 省略 `mobileNav` 时，AppShell 在主题的 `md` 断点以下自动使用移动顶栏和抽屉。
+  Vue 显式将省略值保留为 `undefined`，使 `mobileNav={false}` 对应固定版的关闭语义。
+- 单测覆盖媒体查询匹配后的默认导航、开关的折叠状态，以及调用方改为显式关闭后的更新。

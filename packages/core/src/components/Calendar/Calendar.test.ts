@@ -235,17 +235,13 @@ describe('Calendar 受控 / 非受控', () => {
   });
 
   it('非受控 focusDate（无回调）→ 点 next 内部切月并 emit update:focusDate', async () => {
-    const updates: unknown[] = [];
-    const wrapper = mountCalendar({
-      focusDate: '2026-03-10',
-      'onUpdate:focusDate': (iso: unknown) => updates.push(iso),
-    });
+    const wrapper = mountCalendar({focusDate: '2026-03-10'});
     await nextTick();
     const next = wrapper
       .findAll('button')
       .find(btn => btn.attributes('aria-label') === 'Next month')!;
     await next.trigger('click');
-    expect(updates).toEqual(['2026-04-01']);
+    expect(wrapper.emitted('update:focusDate')).toEqual([['2026-04-01']]);
     expect(wrapper.find('[role="grid"]').attributes('aria-label')).toBe('April 2026');
   });
 

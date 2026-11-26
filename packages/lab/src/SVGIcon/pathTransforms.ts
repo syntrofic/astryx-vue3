@@ -61,141 +61,143 @@ function parsePath(d: string): PathCommand[] {
 
   while ((match = re.exec(d)) !== null) {
     const cmd = match[1];
-    const args = (match[2].match(/-?[\d.]+(?:e[+-]?\d+)?/gi) || []).map(Number);
+    const args = (match[2]!.match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/gi) ?? []).map(Number);
 
     switch (cmd) {
       case 'M':
-        cx = args[0];
-        cy = args[1];
+        if (args.length < 2) break;
+        cx = args[0]!;
+        cy = args[1]!;
         sx = cx;
         sy = cy;
         commands.push({type: 'M', x: cx, y: cy});
         // Implicit L for additional coordinate pairs
-        for (let i = 2; i < args.length; i += 2) {
-          cx = args[i];
-          cy = args[i + 1];
+        for (let i = 2; i + 1 < args.length; i += 2) {
+          cx = args[i]!;
+          cy = args[i + 1]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'm':
-        cx += args[0];
-        cy += args[1];
+        if (args.length < 2) break;
+        cx += args[0]!;
+        cy += args[1]!;
         sx = cx;
         sy = cy;
         commands.push({type: 'M', x: cx, y: cy});
-        for (let i = 2; i < args.length; i += 2) {
-          cx += args[i];
-          cy += args[i + 1];
+        for (let i = 2; i + 1 < args.length; i += 2) {
+          cx += args[i]!;
+          cy += args[i + 1]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'L':
-        for (let i = 0; i < args.length; i += 2) {
-          cx = args[i];
-          cy = args[i + 1];
+        for (let i = 0; i + 1 < args.length; i += 2) {
+          cx = args[i]!;
+          cy = args[i + 1]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'l':
-        for (let i = 0; i < args.length; i += 2) {
-          cx += args[i];
-          cy += args[i + 1];
+        for (let i = 0; i + 1 < args.length; i += 2) {
+          cx += args[i]!;
+          cy += args[i + 1]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'H':
         for (let i = 0; i < args.length; i++) {
-          cx = args[i];
+          cx = args[i]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'h':
         for (let i = 0; i < args.length; i++) {
-          cx += args[i];
+          cx += args[i]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'V':
         for (let i = 0; i < args.length; i++) {
-          cy = args[i];
+          cy = args[i]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'v':
         for (let i = 0; i < args.length; i++) {
-          cy += args[i];
+          cy += args[i]!;
           commands.push({type: 'L', x: cx, y: cy});
         }
         break;
       case 'C':
-        for (let i = 0; i < args.length; i += 6) {
+        for (let i = 0; i + 5 < args.length; i += 6) {
           commands.push({
             type: 'C',
-            x1: args[i],
-            y1: args[i + 1],
-            x2: args[i + 2],
-            y2: args[i + 3],
-            x: args[i + 4],
-            y: args[i + 5],
+            x1: args[i]!,
+            y1: args[i + 1]!,
+            x2: args[i + 2]!,
+            y2: args[i + 3]!,
+            x: args[i + 4]!,
+            y: args[i + 5]!,
           });
-          cx = args[i + 4];
-          cy = args[i + 5];
+          cx = args[i + 4]!;
+          cy = args[i + 5]!;
         }
         break;
       case 'c':
-        for (let i = 0; i < args.length; i += 6) {
+        for (let i = 0; i + 5 < args.length; i += 6) {
           commands.push({
             type: 'C',
-            x1: cx + args[i],
-            y1: cy + args[i + 1],
-            x2: cx + args[i + 2],
-            y2: cy + args[i + 3],
-            x: cx + args[i + 4],
-            y: cy + args[i + 5],
+            x1: cx + args[i]!,
+            y1: cy + args[i + 1]!,
+            x2: cx + args[i + 2]!,
+            y2: cy + args[i + 3]!,
+            x: cx + args[i + 4]!,
+            y: cy + args[i + 5]!,
           });
-          cx += args[i + 4];
-          cy += args[i + 5];
+          cx += args[i + 4]!;
+          cy += args[i + 5]!;
         }
         break;
       case 'Q':
-        for (let i = 0; i < args.length; i += 4) {
+        for (let i = 0; i + 3 < args.length; i += 4) {
           commands.push({
             type: 'Q',
-            cx: args[i],
-            cy: args[i + 1],
-            x: args[i + 2],
-            y: args[i + 3],
+            cx: args[i]!,
+            cy: args[i + 1]!,
+            x: args[i + 2]!,
+            y: args[i + 3]!,
           });
-          cx = args[i + 2];
-          cy = args[i + 3];
+          cx = args[i + 2]!;
+          cy = args[i + 3]!;
         }
         break;
       case 'q':
-        for (let i = 0; i < args.length; i += 4) {
+        for (let i = 0; i + 3 < args.length; i += 4) {
           commands.push({
             type: 'Q',
-            cx: cx + args[i],
-            cy: cy + args[i + 1],
-            x: cx + args[i + 2],
-            y: cy + args[i + 3],
+            cx: cx + args[i]!,
+            cy: cy + args[i + 1]!,
+            x: cx + args[i + 2]!,
+            y: cy + args[i + 3]!,
           });
-          cx += args[i + 2];
-          cy += args[i + 3];
+          cx += args[i + 2]!;
+          cy += args[i + 3]!;
         }
         break;
       case 'A':
       case 'a': {
         const rel = cmd === 'a';
-        for (let i = 0; i < args.length; i += 7) {
-          const nx = rel ? cx + args[i + 5] : args[i + 5];
-          const ny = rel ? cy + args[i + 6] : args[i + 6];
+        for (let i = 0; i + 6 < args.length; i += 7) {
+          const nx = rel ? cx + args[i + 5]! : args[i + 5]!;
+          const ny = rel ? cy + args[i + 6]! : args[i + 6]!;
           commands.push({
             type: 'A',
-            rx: args[i],
-            ry: args[i + 1],
-            rotation: args[i + 2],
-            large: args[i + 3],
-            sweep: args[i + 4],
+            rx: args[i]!,
+            ry: args[i + 1]!,
+            rotation: args[i + 2]!,
+            large: args[i + 3]!,
+            sweep: args[i + 4]!,
             x: nx,
             y: ny,
           });
@@ -280,7 +282,7 @@ export function roundCorners(d: string, cornerRounding: number): string {
 
   for (let i = 0; i < cmds.length; i++) {
     const prev = i > 0 ? cmds[i - 1] : null;
-    const curr = cmds[i];
+    const curr = cmds[i]!;
     const next = i < cmds.length - 1 ? cmds[i + 1] : null;
 
     // Handle Z: insert rounding for the closing corner
@@ -288,11 +290,11 @@ export function roundCorners(d: string, cornerRounding: number): string {
     if (curr.type === 'Z' && prev && (prev.type === 'L' || prev.type === 'Q')) {
       // Find the M that started this subpath
       let mIdx = i - 1;
-      while (mIdx >= 0 && cmds[mIdx].type !== 'M') {
+      while (mIdx >= 0 && cmds[mIdx]!.type !== 'M') {
         mIdx--;
       }
       if (mIdx >= 0) {
-        const mCmd = cmds[mIdx];
+        const mCmd = cmds[mIdx]!;
         const mPt = getEndpoint(mCmd);
         const prevPt = getEndpoint(prev);
         if (!mPt || !prevPt) {
@@ -301,11 +303,11 @@ export function roundCorners(d: string, cornerRounding: number): string {
         }
         // Find the first L after M
         let firstL = mIdx + 1;
-        while (firstL < cmds.length && cmds[firstL].type !== 'L') {
+        while (firstL < cmds.length && cmds[firstL]!.type !== 'L') {
           firstL++;
         }
         if (firstL < cmds.length) {
-          const firstLPt = getEndpoint(cmds[firstL]);
+          const firstLPt = getEndpoint(cmds[firstL]!);
           if (!firstLPt) {
             result.push(curr);
             continue;
@@ -435,7 +437,7 @@ export function addCurvature(d: string, curvature: number): string {
 
   for (let i = 0; i < cmds.length; i++) {
     const prev = i > 0 ? cmds[i - 1] : null;
-    const curr = cmds[i];
+    const curr = cmds[i]!;
 
     if (curr.type === 'L' && prev) {
       const prevPt = getEndpoint(prev);
@@ -503,7 +505,7 @@ export function adjustTension(d: string, tension: number): string {
 
   for (let i = 0; i < cmds.length; i++) {
     const prev = i > 0 ? cmds[i - 1] : null;
-    const curr = cmds[i];
+    const curr = cmds[i]!;
 
     if (curr.type === 'C' && prev) {
       const start = getEndpoint(prev) || {x: 0, y: 0};

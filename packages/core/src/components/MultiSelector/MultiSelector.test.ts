@@ -253,6 +253,30 @@ describe('MultiSelector', () => {
     wrapper.unmount();
   });
 
+  it.each([
+    {panel: 'listbox', group: 'group', item: 'option', withAction: false},
+    {panel: 'grid', group: 'rowgroup', item: 'row', withAction: true},
+  ])('uses valid groups and decorative dividers in a $panel', async ({panel, group, item, withAction}) => {
+    const wrapper = mountSelector({
+      options: [
+        {type: 'section', title: 'Popular', options: [
+          {value: 'apple', label: 'Apple', ...(withAction && {action: h('button', 'Details')})},
+        ]},
+        {type: 'divider'},
+        {value: 'bananas', label: 'Bananas'},
+      ],
+    });
+    try {
+      await triggerOf(wrapper).trigger('click');
+      await nextTick();
+      const popup = document.querySelector(`[role="${panel}"].astryx-multi-selector__dropdown`);
+      expect(popup?.querySelector(`[role="${group}"][aria-label="Popular"] > [role="${item}"]`)?.textContent).toContain('Apple');
+      expect(popup?.querySelector('.astryx-multi-selector__divider')?.getAttribute('aria-hidden')).toBe('true');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('v-model:value round-trips through update:value', async () => {
     const value = ref<string[]>([]);
     const Host = defineComponent({

@@ -19,38 +19,44 @@ const outline = [
   {id: 'configure-theming', label: 'Configure theming', level: 2},
   {id: 'next-steps', label: 'Next steps', level: 2},
 ];
-const prompt = 'Help me get set up with Product Name. Based on my project, do the following: 1. Install @astryxdesign/core and import its precompiled reset.css and astryx.css once at the app entry point. 2. Wrap my app in Theme with a theme package such as @astryxdesign/theme-neutral. 3. Replace one existing component with an Astryx equivalent.';
+const prompt = 'Help me set up Syntrofic in my Vue workspace. Add the Core and Neutral theme workspace packages, import reset.css and styles.css at the app entry point, and wrap my app in Theme. Then migrate one component to Syntrofic.';
 const copyPrompt = prompt + ' After setup, suggest relevant next steps based on my project.';
-const prerequisites = ['Node.js 18+', 'React 19 or later', 'A package manager (npm, yarn, or pnpm)'];
+const prerequisites = ['Node.js 22 or later', 'Vue 3.5 or later', 'pnpm 11'];
 const steps = [
   {
     title: 'Step 1: Install the core package',
     language: 'bash',
-    code: 'npm install @astryxdesign/core',
+    code: 'pnpm add @syntrofic/core@workspace:* @syntrofic/theme-neutral@workspace:*',
   },
   {
     title: 'Step 2: Import the precompiled styles',
-    description: 'Astryx ships precompiled CSS, so there is no build plugin to configure. Import the reset and component stylesheets once at your app entry point.',
-    language: 'tsx',
-    code: "import '@astryxdesign/core/reset.css';\nimport '@astryxdesign/core/astryx.css';",
+    description: 'Build Core and import its reset and component stylesheets once at your app entry point.',
+    language: 'ts',
+    code: "import '@syntrofic/core/reset.css';\nimport '@syntrofic/core/styles.css';",
   },
   {
     title: 'Step 3: Import your first component',
-    language: 'tsx',
-    code: `import { Button } from '@astryxdesign/core/Button';
+    language: 'html',
+    code: `<script setup lang="ts">
+import {Button} from '@syntrofic/core/Button';
+<\/script>
 
-export default function App() {
-  return <Button label="Hello Astryx" variant="primary" />;
-}`,
+<template>
+  <Button label="Hello Syntrofic" variant="primary" />
+</template>`,
   },
 ];
-const theming = `import { Theme } from '@astryxdesign/core/theme';
-import { neutralTheme } from '@astryxdesign/theme-neutral/built';
-import '@astryxdesign/theme-neutral/theme.css';
+const theming = `<script setup lang="ts">
+import {Theme, type DefinedTheme} from '@syntrofic/core/theme';
+import {themeName} from '@syntrofic/theme-neutral';
+import '@syntrofic/theme-neutral/theme.css';
 
-export default function App({ children }) {
-  return <Theme theme={neutralTheme}>{children}</Theme>;
-}`;
+const neutralTheme: DefinedTheme = {name: themeName, tokens: {}, __built: true};
+<\/script>
+
+<template>
+  <Theme :theme="neutralTheme"><slot /></Theme>
+</template>`;
 const nextSteps = [
   'Fundamental concepts — How theming, layout, and composition work',
   'Component API reference — Props, variants, and examples for every component',
@@ -116,9 +122,9 @@ const optionsButton = {
     <VStack :gap="4">
       <Heading id="configure-theming" :level="2">Configure theming</Heading>
       <Text type="body">
-        Astryx ships with a default theme that works out of the box. To customize colors, typography, and spacing, install a theme package, import its stylesheet, and wrap your app in Theme.
+        To apply the Neutral theme to colors, typography, and spacing, import its stylesheet and wrap your app in Theme.
       </Text>
-      <CodeBlock :has-copy-button="isInteractive" :code="theming" language="tsx" width="100%" />
+      <CodeBlock :has-copy-button="isInteractive" :code="theming" language="html" width="100%" />
       <Text type="body" color="secondary">See the theming guide for the full list of customizable tokens.</Text>
     </VStack>
     <Divider />

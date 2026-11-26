@@ -9,14 +9,16 @@ import {computed, ref} from 'vue';
 import {Theme} from '@syntrofic/core/theme';
 import type {DefinedTheme} from '@syntrofic/core/theme';
 import {Button} from '@syntrofic/core/Button';
-import {useToast} from '@syntrofic/core/Toast';
+import {CodeBlock} from '@syntrofic/core/CodeBlock';
+import {Popover} from '@syntrofic/core/Popover';
+import {Text} from '@syntrofic/core/Text';
 import {SITE_THEMES} from '../data/themes';
+import {templatePath} from '../data/portedTemplates';
 import ThemePreview from '../ThemePreview.vue';
 
-const showToast = useToast();
 const selectedName = ref('neutral');
 const selected = computed(
-  () => SITE_THEMES.find(theme => theme.name === selectedName.value) ?? SITE_THEMES[0],
+  () => SITE_THEMES.find(theme => theme.name === selectedName.value) ?? SITE_THEMES[0]!,
 );
 const previewTheme = computed<DefinedTheme>(() => ({
   name: selected.value.name,
@@ -24,12 +26,29 @@ const previewTheme = computed<DefinedTheme>(() => ({
   tokens: {},
 }));
 
-const useTheme = () => {
-  showToast({
-    body: `Demo: the ${selected.value.displayName} theme would be installed here.`,
-    uniqueID: `use-theme-${selected.value.name}`,
-  });
-};
+const themeSource = computed(() => {
+  const packageName = `@syntrofic/theme-${selected.value.name}`;
+  return [
+    '<script setup lang="ts">',
+    "import {Theme} from '@syntrofic/core/theme';",
+    "import '@syntrofic/core/reset.css';",
+    "import '@syntrofic/core/styles.css';",
+    `import '${packageName}/fonts.css';`,
+    `import '${packageName}/theme.css';`,
+    '',
+    `const theme = {name: '${selected.value.name}', __built: true, tokens: {}} as const;`,
+    '</' + 'script>',
+    '',
+    '<template>',
+    '  <Theme :theme="theme" mode="light">',
+    '    <slot />',
+    '  </Theme>',
+    '</template>',
+  ].join('\n');
+});
+const playgroundHref = computed(() =>
+  `#${templatePath('theme-showcase')}?${new URLSearchParams({theme: selected.value.name})}`,
+);
 </script>
 
 <template>
@@ -50,15 +69,14 @@ const useTheme = () => {
               </a>.
             </p>
             <div class="s-themes-card__actions">
-              <Button label="Use this theme" variant="primary" width="100%" @click="useTheme" />
-              <Button
-                label="Try in Playground"
-                variant="secondary"
-                width="100%"
-                @click="showToast({
-                  body: `Demo: the ${selected.displayName} theme would open in the playground.`,
-                  uniqueID: 'try-theme',
-                })" />
+              <Popover label="Use this theme" placement="below" :width="420">
+                <Button label="Use this theme" variant="primary" width="100%" />
+                <template #content>
+                  <Text>Copy this Vue wrapper into an app with the {{ selected.displayName }} theme package.</Text>
+                  <CodeBlock :code="themeSource" language="vue" size="sm" is-wrapped />
+                </template>
+              </Popover>
+              <Button label="Try in Playground" variant="secondary" width="100%" :href="playgroundHref" />
             </div>
             <p style="margin-block: 14px 0; font-size: 12px">
               Selected: <strong>{{ selected.displayName }}</strong> ·

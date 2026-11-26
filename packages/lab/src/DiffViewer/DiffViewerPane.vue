@@ -11,7 +11,7 @@ const {viewportRef, contentRef, getViewportProps, getContentProps} = useScrollab
 });
 const viewport = computed(() => {
   const attrs = getViewportProps({class: 'diff-viewer__pane', onScroll: props.onScroll});
-  if (attrs['data-scrollable-inline'] === 'true') return {...attrs, style: {...attrs.style, overscrollBehaviorX: 'none'}};
+  if (attrs['data-scrollable-inline'] === 'true') return {...attrs, style: {...attrs.style, overscrollBehaviorX: 'none' as const}};
   return attrs;
 });
 defineExpose({el: viewportRef});

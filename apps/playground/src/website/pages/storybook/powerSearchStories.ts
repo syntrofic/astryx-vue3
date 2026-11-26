@@ -565,6 +565,7 @@ const NearFullTokenRowRender: (args: SearchArgs) => () => VNodeChild = (args) =>
 
 const NearFullTokenRowOptions = {
   title: 'Near-full Token Row',
+  decorator: {style: {inlineSize: 'min(100%, 558px)'}},
   args: {
     placeholder: 'Add more filters...',
   },

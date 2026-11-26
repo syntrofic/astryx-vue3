@@ -14,10 +14,11 @@ import type {AvatarShape, AvatarSize} from '../Avatar';
  * 官方 `AvatarGroupProps` 的 Vue 映射。
  *
  * `children`（Avatar 列表，可选一个 AvatarGroupOverflow）→ **默认插槽**。
- * `ref`/`data-testid`/`aria-*`/原生事件走 Vue attrs 透传（`ref` 用模板 ref）。
+ * `aria-*` 和原生事件走 Vue attrs 透传（`ref` 用模板 ref）。
  */
 export interface AvatarGroupProps {
   className?: string;
+  'data-testid'?: string;
   /**
    * 通过上下文应用到所有头像的尺寸。**组的 size 总是优先于每个子 Avatar 自己的
    * `size`（包括组使用默认值时）**，请在这里设置尺寸而不是在子元素上。

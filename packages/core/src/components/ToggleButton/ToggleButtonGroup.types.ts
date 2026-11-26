@@ -71,7 +71,14 @@ export type ToggleButtonGroupProps =
   | ToggleButtonGroupSingleProps
   | ToggleButtonGroupMultipleProps;
 
-/** The Vue component also accepts event listeners and content through template bindings. */
+/**
+ * SFC `defineProps` 使用的类型（官方 `ToggleButtonGroupProps` 的 Vue 投影）。
+ *
+ * 与官方联合的唯一差异：两分支的 `value` / `onChange` 放宽为可选——Vue
+ * 消费方可用 `v-model:value` / `@change` 监听替代必填回调 prop（emit 经
+ * vnode props 同样会调用传入的 `onChange`，见 ToggleButtonGroup.vue 注释）。
+ * 分支结构与判别字段 `type` 与官方一致。
+ */
 export type ToggleButtonGroupRuntimeProps = ToggleButtonGroupBaseProps & (
   | {type?: 'single'; value?: string | null; onChange?: (value: string | null) => void}
   | {type: 'multiple'; value?: string[]; onChange?: (value: string[]) => void}

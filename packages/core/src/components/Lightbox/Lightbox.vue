@@ -217,6 +217,7 @@ import {
 import {activeElementFor} from '../../composables/nodeType';
 import {TapGestureRecognizer, useGestureRecognizer} from '../../composables/gestures';
 import {usePressTracker} from '../../composables/gestures/usePressTracker';
+import {useElementRef} from '../../composables/useMergedRefs';
 import {provideLayerDepth, resolveAnchor, useLayerDepth, useLayerDismissal, useLayerId} from '../Layer';
 import {MediaTheme} from '../../theme';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
@@ -273,6 +274,7 @@ function isRenderable(node: unknown): boolean {
 // DOM refs / 引用
 // =============================================================================
 const dialogEl = ref<HTMLDialogElement | null>(null);
+useElementRef(() => dialogEl.value, () => props.elementRef);
 const {ref: trackDialogModality} = useInteractionModalityTracking();
 const containerEl = ref<HTMLDivElement | null>(null);
 const imageWrapperEl = ref<HTMLDivElement | null>(null);
@@ -649,8 +651,8 @@ const zoomStage = useZoomStage(zoom, {
       void nextTick(() => {
         if (isOpen.value) restoreAfterDismissal();
         else {
-          fadedEngines = [];
           for (const animator of fadedEngines) animator.set({opacity: 1});
+          fadedEngines = [];
         }
       });
     },

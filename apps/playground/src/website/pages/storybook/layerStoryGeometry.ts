@@ -30,6 +30,23 @@ function getViewportTrigger(canvas: HTMLElement) {
   return trigger;
 }
 
+export function layerLayoutRect(layer: HTMLElement, view: Window, element: HTMLElement = layer) {
+  const rect = element.getBoundingClientRect();
+  const style = view.getComputedStyle(layer);
+  if (!style.animationName.startsWith('astryx-layer-enter-') || style.transform === 'none') return rect;
+  // The entrance keyframes translate and scale about the transform origin.
+  // Remove that paint effect to compare CSS anchor layout on the first frame.
+  const matrix = new DOMMatrixReadOnly(style.transform);
+  const [x = 0, y = 0] = style.transformOrigin.split(' ').map(Number.parseFloat);
+  const host = layer.getBoundingClientRect();
+  return new DOMRect(
+    host.left - x * (1 - matrix.a) - matrix.e + (rect.left - host.left) / matrix.a,
+    host.top - y * (1 - matrix.d) - matrix.f + (rect.top - host.top) / matrix.d,
+    rect.width / matrix.a,
+    rect.height / matrix.d,
+  );
+}
+
 export function rects(canvas: HTMLElement): Rects {
   const trigger = getViewportTrigger(canvas);
   const view = canvas.ownerDocument.defaultView;
@@ -37,7 +54,7 @@ export function rects(canvas: HTMLElement): Rects {
   if (!view || !layerHost) throw new Error('The trigger has no open anchored layer');
   return {
     trigger: trigger.getBoundingClientRect(),
-    layer: layerHost.getBoundingClientRect(),
+    layer: layerLayoutRect(layerHost, view),
     layerHost,
     vw: view.innerWidth,
     vh: view.innerHeight,

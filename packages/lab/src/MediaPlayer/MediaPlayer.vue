@@ -51,7 +51,9 @@ watch(root, (node, _, cleanup) => {
   store.attachContainer(node);
   if (node) cleanup(modality.ref(node));
 }, {flush: 'post'});
-watch(element, node => store.attachMedia(node), {flush: 'sync'});
+// Metadata can already be available when a server-rendered media element
+// hydrates. Keep the initial readout stable until its siblings hydrate too.
+watch(element, node => store.attachMedia(node), {flush: 'post'});
 watch(playing, active => { if (active) scheduleIdle(); else clearTimeout(timer); });
 onBeforeUnmount(() => { disposed = true; clearTimeout(timer); stop(); store.attachMedia(null); store.attachContainer(null); });
 

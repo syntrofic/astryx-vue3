@@ -323,7 +323,7 @@
               :operator-options="draftOperatorOptions"
               :has-root-operator-picker="false"
               :max-menu-items="maxOperatorMenuItems ?? maxMenuItems"
-              :timezone-id="timezoneID"
+              :timezone-i-d="timezoneID"
               :is-read-only="!isInteractive"
               class="astryx-power-search__nested-sheet-container"
               @partial-filter-change="handleNestedValueChange" />
@@ -335,7 +335,7 @@
               :max-menu-items="maxMenuItems"
               :is-disabled="!isInteractive"
               :on-unstage="handleValueUnstage"
-              :timezone-id="timezoneID"
+              :timezone-i-d="timezoneID"
               :field-label="draftFieldLabel"
               :presentation="'bottom-sheet'"
               @change="handleValueChange" />

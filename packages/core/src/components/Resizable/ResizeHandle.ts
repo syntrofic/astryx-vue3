@@ -32,6 +32,7 @@ import {
 } from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {useDevWarning} from '../../composables';
+import {useElementRef, type VueRef} from '../../composables/useMergedRefs';
 import {registerResizableHandle, setResizablePointerDrag} from './resizablePane';
 import {
   registerEnglishFallback,
@@ -150,13 +151,16 @@ export const ResizeHandle = defineComponent({
       default: 'auto',
     },
     label: {type: String, default: undefined},
+    className: {type: String, default: undefined},
+    children: {type: [String, Number, Object, Array, Boolean] as PropType<VNodeChild>, default: undefined},
+    elementRef: {type: [Object, Function] as PropType<VueRef<HTMLDivElement>>, default: undefined},
     resizable: {
       type: [Object, Function] as PropType<ResizableRegion | ResizableProps>,
       default: undefined,
     },
     xstyle: {type: [Object, Array] as PropType<XStyle>, default: undefined},
   },
-  setup(props) {
+  setup(props, {expose}) {
     const attrs = useAttrs();
     const slots = useSlots();
     const t = useComponentTranslator();
@@ -164,6 +168,8 @@ export const ResizeHandle = defineComponent({
     const isFocused = ref(false);
     const isDragging = ref(false);
     const handleRef = shallowRef<HTMLDivElement | null>(null);
+    useElementRef(() => handleRef.value, () => props.elementRef);
+    expose({el: handleRef});
 
     const isHorizontal = computed(() => props.direction === 'horizontal');
     const isOverlay = computed(() => props.position === 'overlay');
@@ -723,7 +729,7 @@ export const ResizeHandle = defineComponent({
         classes.push('astryx-resize-handle--disabled');
       }
       const callerClass = (attrs as Record<string, unknown>).class;
-      out.class = cx(themed.class, ...classes, callerClass as never);
+      out.class = cx(themed.class, ...classes, props.className, callerClass as never);
       const style = toStyle(
         props.xstyle,
         (attrs as Record<string, unknown>).style as XStyle,
@@ -768,9 +774,7 @@ export const ResizeHandle = defineComponent({
     return () => {
       const children: VNodeChild[] = [
         h('div', hitAreaProps()),
-        slots.default != null
-          ? (slots.default() as VNodeChild)
-          : h('div', pillProps()),
+        slots.default?.() ?? props.children ?? h('div', pillProps()),
       ];
       return h('div', rootBindings.value, children);
     };

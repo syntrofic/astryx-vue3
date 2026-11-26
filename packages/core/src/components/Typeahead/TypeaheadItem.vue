@@ -28,7 +28,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends SearchableItem">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Typeahead/TypeaheadItem.tsx（180 行）
 
@@ -42,11 +42,11 @@
 
 import {computed, defineComponent, Fragment, h, isVNode, ref, type VNode, type VNodeChild} from 'vue';
 import {themeProps, toStyle} from '../../utils';
-import type {TypeaheadItemProps} from './Typeahead.types';
+import type {SearchableItem, TypeaheadItemProps} from './Typeahead.types';
 
 defineOptions({name: 'AstryxTypeaheadItem', inheritAttrs: true});
 
-const props = withDefaults(defineProps<TypeaheadItemProps>(), {
+const props = withDefaults(defineProps<TypeaheadItemProps<T>>(), {
   icon: undefined,
   description: undefined,
   isDisabled: false,

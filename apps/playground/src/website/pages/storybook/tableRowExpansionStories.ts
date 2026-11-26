@@ -92,7 +92,7 @@ const replayCellMenus: NonNullable<Fixture['play']> = async (canvas, signal) => 
     firstRow.querySelector<HTMLButtonElement>('[data-expansion-toggle]'),
   );
   const nameCell = await waitForStoryElement(canvas, signal, () =>
-    firstRow.querySelector<HTMLElement>('td:nth-child(2) .astryx-table-cell__menu-trigger'),
+    firstRow.querySelector<HTMLElement>('td:nth-child(2) .astryx-context-menu__trigger'),
   );
   const openMenu = () => waitForStoryElement(canvas, signal, () =>
     doc.querySelector<HTMLElement>('[popover]:popover-open [role="menu"]'),

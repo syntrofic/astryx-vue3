@@ -8,7 +8,7 @@
  * @position ChatComposerInput 公共类型；与官方 .d.ts 对齐（differences 见 README）。
  */
 
-import type {XStyle} from './chatTypes';
+import type {ChatContent, XStyle} from './chatTypes';
 import type {ChatComposerToken} from './chatComposerToken';
 import type {SearchableItem, SearchSource} from '../Typeahead';
 import type {VueRef} from '../../composables/useMergedRefs';
@@ -32,6 +32,8 @@ export interface ChatComposerInputHandle {
 export interface ChatComposerTokenElementProps {
   /** Token rendered as a Badge or by its custom render function. */
   token: ChatComposerToken;
+  /** Receives the native token wrapper. */
+  elementRef?: VueRef<HTMLSpanElement>;
   /** 普通 CSS 属性对象 / 数组。 */
   xstyle?: XStyle;
   /** 迁移别名：React className → Vue class。 */
@@ -48,13 +50,13 @@ export type ChatComposerTrigger = {
   /** Search source providing items for this trigger. */
   searchSource: SearchSource;
   /** How to render each item in the trigger menu. */
-  renderItem?: (item: SearchableItem) => unknown;
+  renderItem?: (item: SearchableItem) => ChatContent;
   /** What to insert when an item is selected. */
   onSelect: (item: SearchableItem) => string | ChatComposerToken;
   /** Parse serialized tokens back into rendered tokens. */
   deserialize?: (value: string) => ChatComposerToken | null;
   /** Content shown when the query matched nothing. */
-  emptySearchText?: unknown;
+  emptySearchText?: ChatContent;
   /** Text shown during async search. @default 'Searching…' */
   loadingText?: string;
   /** Accessible label for the menu. @default 'Suggestions' */

@@ -7,7 +7,9 @@
       :class="inlineClass"
       :style="inlineStyle">
       <div ref="innerEl" :class="innerClass" :style="innerStyle">
-        <LayerContentBoundary><slot><DialogChildren /></slot></LayerContentBoundary>
+        <LayerContentBoundary>
+          <DialogLayoutBoundary><slot><DialogChildren /></slot></DialogLayoutBoundary>
+        </LayerContentBoundary>
       </div>
     </div>
   </template>
@@ -26,7 +28,9 @@
     @pointercancel.capture="handlePointerCancelCapture">
     <div ref="innerEl" :class="innerClass" :style="innerStyle">
       <ModalAnnounceProvider :dialog="dialogEl" :is-open="isOpen">
-        <LayerContentBoundary><slot><DialogChildren /></slot></LayerContentBoundary>
+        <LayerContentBoundary>
+          <DialogLayoutBoundary><slot><DialogChildren /></slot></DialogLayoutBoundary>
+        </LayerContentBoundary>
       </ModalAnnounceProvider>
     </div>
   </dialog>
@@ -89,7 +93,7 @@ import {useElementRef} from '../../composables/useMergedRefs';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {provideLayerDepth, useLayerDepth, useLayerDismissal, useLayerId} from '../Layer';
 import '../Layout/layout.css';
-import {provideLayoutContainer} from './Dialog.context';
+import {DialogLayoutBoundary} from './Dialog.context';
 import type {DialogProps} from './Dialog.types';
 import {useBackdropPress} from '../Layer/useBackdropPress';
 import {useSettledOpen} from './useSettledOpen';
@@ -183,7 +187,6 @@ function syncDefaultName(isTitleMounted?: boolean): void {
   }
 }
 
-provideLayoutContainer('dialog');
 provideLayerDepth(useLayerDepth());
 // 标题 id 与同步函数通过 DialogContext 交给 DialogHeader。
 import {DialogContext} from './Dialog.context';
@@ -317,6 +320,7 @@ const innerClass = computed(() => {
   } else {
     const suffix = String(props.padding).replace('.', '-');
     classes.push(
+      'astryx-dialog__inner--explicit-padding',
       `astryx-layout__container-padding-inline-${suffix}`,
       `astryx-layout__container-padding-block-start-${suffix}`,
       `astryx-layout__container-padding-block-end-${suffix}`,
@@ -757,6 +761,13 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
     --layout-padding-outer-y: var(--astryx-dialog-padding, var(--spacing-4));
     --layout-padding-inner-x: var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, var(--spacing-4)));
     --layout-padding-inner-y: var(--astryx-dialog-padding, var(--spacing-4));
+  }
+
+  .astryx-dialog__inner--explicit-padding {
+    --layout-padding-outer-x: var(--container-padding-inline-start);
+    --layout-padding-outer-y: var(--container-padding-block-start);
+    --layout-padding-inner-x: var(--container-padding-inline-start);
+    --layout-padding-inner-y: var(--container-padding-block-start);
   }
 
   /* 全屏 + 主题默认 padding：安全区兜底（官方 styles.fullscreenSafeArea） */

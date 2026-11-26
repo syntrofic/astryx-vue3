@@ -90,6 +90,7 @@ import {
   selectComponents,
   clipFromRect,
 } from './parity-visual.mjs';
+import {referenceComponentEntrypoints} from './reference-component-entrypoints.mjs';
 
 // =============================================================================
 // 0. 路径、常量、状态矩阵
@@ -99,7 +100,9 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const COMPONENTS_DIR = join(ROOT, 'packages/core/src/components');
 const REFERENCE_PACKAGE = join(ROOT, '.reference/package.json');
 
-const VISUAL_DIR = join(ROOT, 'docs/visual');
+const VISUAL_DIR = process.env.PARITY_VISUAL_OUTPUT_DIR
+  ? resolve(process.env.PARITY_VISUAL_OUTPUT_DIR)
+  : join(ROOT, 'docs/visual');
 const ARTIFACT_DIR = join(VISUAL_DIR, 'artifacts-states');
 const REPORT_MD = join(VISUAL_DIR, 'report-states.md');
 const REPORT_JSON = join(VISUAL_DIR, 'report-states.json');
@@ -745,10 +748,7 @@ async function collectVueRuntimeCss(vite) {
 // =============================================================================
 
 function resolveReactSubpath(require, descriptor) {
-  const subpaths = [];
-  if (descriptor.dir !== descriptor.name) subpaths.push(`@astryxdesign/core/${descriptor.dir}`);
-  subpaths.push(`@astryxdesign/core/${descriptor.name}`);
-  subpaths.push('@astryxdesign/core');
+  const subpaths = referenceComponentEntrypoints(descriptor);
   for (const subpath of subpaths) {
     try {
       return require.resolve(subpath);
@@ -2544,7 +2544,7 @@ async function main() {
           '@syntrofic/theme-neutral': join(ROOT, 'packages/theme-neutral/src/index.ts'),
         },
       },
-      server: {middlewareMode: true, hmr: false},
+      server: {middlewareMode: true, ws: false},
     });
   } catch (error) {
     console.error(`❌ 启动 vite SSR 失败: ${error.message}`);

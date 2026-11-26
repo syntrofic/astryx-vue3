@@ -35,7 +35,11 @@ const fixtures: readonly Fixture[] = [
       label: 'Add to cart', variant: 'primary', onClick: () => record('Added to cart! (card did NOT navigate)'),
     })),
   ), {title: 'Nested Interactive Elements'}),
-  story('Disabled', () => () => card({label: 'Disabled card', href: '/settings', target: '_blank', isDisabled: true},
+  story('Disabled', () => () => card({
+    label: 'Disabled card', href: '/settings', target: '_blank', isDisabled: true,
+    // Here the entire group is inactive and the slot has no separate control.
+    role: 'group', 'aria-disabled': true,
+  },
     () => details('Disabled', 'This card cannot be clicked'),
   )),
   story('ColorVariants', record => () => horizontal(() => [

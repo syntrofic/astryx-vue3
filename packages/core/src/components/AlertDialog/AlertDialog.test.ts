@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // AlertDialog 测试：SSR 结构/ARIA 连线 + 动作/取消 + Escape + 遮罩不可关。
 
-import {afterEach, describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {createSSRApp, h, nextTick, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
@@ -12,6 +12,8 @@ const BASE = {
   title: 'Delete item?',
   description: 'This action cannot be undone.',
   actionLabel: 'Delete',
+  // 官方 `onAction` 是必填 prop（alert dialog 没有动作无意义）。
+  onAction: () => {},
 };
 
 async function renderSSR(props: Record<string, unknown> = {}): Promise<string> {
@@ -95,6 +97,19 @@ describe('AlertDialog (SSR)', () => {
 });
 
 describe('AlertDialog (client)', () => {
+  it('forwards the native modal through elementRef', async () => {
+    const elementRef = vi.fn<(element: HTMLDialogElement | null) => void>();
+    const wrapper = mount(AlertDialog, {attachTo: document.body, props: {...BASE, elementRef}});
+    try {
+      await flush();
+      expect(dialogEl()).toBeInstanceOf(HTMLDialogElement);
+      expect(elementRef).toHaveBeenLastCalledWith(dialogEl());
+    } finally {
+      wrapper.unmount();
+    }
+    expect(elementRef).toHaveBeenLastCalledWith(null);
+  });
+
   it('focuses the cancel action on open (least destructive)', async () => {
     const wrapper = mount(AlertDialog, {
       attachTo: document.body,

@@ -431,7 +431,7 @@ function validatePhysicalPosition(value, storyId) {
   }
   if (typeof value.within !== 'string' || !value.within.trim()) {
     throw new Error(
-      `${storyId} rtlAudit.D5.within must name the plot with a non-empty selector`,
+      `${storyId} rtlAudit.D5.within must name the region with a non-empty selector`,
     );
   }
   return {physical: value.physical, within: value.within.trim()};
@@ -665,8 +665,10 @@ export function finishFiniteAnimations(doc) {
  * `chart`: elements inside the declared plot sit in chart coordinates, which
  * stay physical in RTL (`design:bidirectionality` DR5), such as a tooltip that
  * follows a plotted bar.
+ * `resize-handle`: a block-axis grip keeps its physical inline alignment, and
+ * a story with its own fixed direction keeps its physical grip offset.
  */
-export const PHYSICAL_POSITION_MARKERS = Object.freeze(['chart']);
+export const PHYSICAL_POSITION_MARKERS = Object.freeze(['chart', 'resize-handle']);
 
 /**
  * Fail closed on a `rtlAudit.D5.within` selector the page cannot parse, so a
@@ -693,8 +695,8 @@ export function bindDetectorValue(source, placeholder, value) {
 /**
  * Grade one LTR/RTL pair of D5 positioned elements. By default the RTL center
  * must mirror the LTR center about the parent's center. Under a declared
- * `chart` marker it must keep the same physical position instead, and a
- * mirrored chart overlay fails. An unknown marker fails closed rather than
+ * physical marker it must keep the same physical position. A mirrored
+ * physical region fails. An unknown marker fails closed rather than
  * being guessed at.
  */
 export function gradePositionedPair(ltr, rtl, tolerance) {
@@ -708,7 +710,7 @@ export function gradePositionedPair(ltr, rtl, tolerance) {
       reason: `unknown rtlAudit.D5 physical kind "${marker}"`,
     };
   }
-  const expectation = marker === 'chart' ? 'physical' : 'mirror';
+  const expectation = marker == null ? 'mirror' : 'physical';
   const expected =
     expectation === 'physical' ? ltr.relCenterX : ltr.parentW - ltr.relCenterX;
   const delta = Math.abs(rtl.relCenterX - expected);

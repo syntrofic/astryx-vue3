@@ -68,11 +68,12 @@
   3. **菜单内容和焦点**：listbox renderer 收到列表、query、busy、empty 和 close；dialog renderer 收到 query 和 close。dialog 由共享 Layer 命名、接管焦点，关闭时归还 opener 或选中 token。选中回调内再次调用 open 可以在同一层切换角色。官方 v0.7.17 的这两个组件都没有独立 BottomSheet 表面。
   4. **渐进搜索**：忽略已关闭或已替换的请求；当前请求的批次以追加顺序更新。当批次增长时保留上方列表的高度，或把下方列表限制在剩余视口。违规排序会给开发期提示。
   5. **i18n**：固定英文 fallback（placeholder "Search…"、emptySearchText）。
-  6. **回调兼容**：保留字符串选择值的旧用法，并继续支持完整选项对象及空值。Typeahead 透传 menu 和 imperative handle，调用方的键盘回调在字段内置处理后执行。
+  6. **回调兼容**：保留字符串选择值的旧用法，并继续支持完整选项对象及空值。Typeahead 透传 menu 和 imperative handle，调用方的键盘回调在字段内置处理后执行（Tokenizer 经 `TrailingKeyDownContext` 注入；BaseTypeahead 自己的 `onKeyDown` 仍是上游内部前置钩子）。
+  7. **选择后的焦点归还（Vue 同步响应式适配）**：官方依靠 React 批处理，使选择后归还焦点时仍看到选择前结果，因而不会重新 bootstrap；Vue ref 同步更新，实现中显式抑制这一次由选择触发的 focus 重开。用户随后点击已聚焦输入仍会按官方重新加载 focus entries。
 - 未覆盖/后续：
   - `item.action`（AST-058）在 typeahead 面板不渲染（官方同）。
 
 ## 值和提示
 
-- 传入 `SearchableItem | null` 时，选中回传完整项目，清空回传 `null`。字符串或省略 `value` 时保留项目 ID 与空字符串事件。
+- 省略 `value` 或传入 `SearchableItem | null` 时，选中回传完整项目，清空回传 `null`。显式传入字符串时保留旧用法，选中回传项目 ID，清空回传空字符串。
 - `startIcon` 使用共享图标槽，禁用说明以及 tooltip 状态提示可通过鼠标悬停和键盘聚焦访问。

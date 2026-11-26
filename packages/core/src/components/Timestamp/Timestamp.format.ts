@@ -376,6 +376,7 @@ export function formatRelativeTime(
 
 const LOCAL_ZONE_ALIAS = 'local';
 const warnedTimezoneIDs = new Set<string>();
+declare const process: {readonly env?: {readonly NODE_ENV?: string}} | undefined;
 
 /**
  * 把消费者提供的时区标识解析成可安全交给 Intl 的值。

@@ -17,7 +17,7 @@ const messages = Array.from({length: 40}, (_, i) => `Message ${i + 1}`);
 
 function row(label: string, onClick?: () => void, description?: string) {
   return h(ListItem, {key: label, label, description, onClick}, onClick ? {
-    end: () => h(Icon, {icon: 'chevronRight', color: 'secondary', xstyle: rtlStyles.mirror}),
+    end: () => h(Icon, {icon: 'chevronRight', color: 'secondary', class: rtlStyles.mirror}),
   } : undefined);
 }
 function list(content: () => VNode[]) {

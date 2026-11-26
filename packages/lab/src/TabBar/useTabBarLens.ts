@@ -119,7 +119,8 @@ export function useTabBarLens(
   }
 
   function chase(current: Press, selected: number) {
-    return current.onBar ? lensTarget(current.x, current.centers) - current.centers[selected] : 0;
+    const center = current.centers[selected];
+    return current.onBar && center !== undefined ? lensTarget(current.x, current.centers) - center : 0;
   }
 
   function moveLens(current: Press, selected: number, grow: boolean) {
@@ -190,7 +191,9 @@ export function useTabBarLens(
     if (!current.hasLens || current.isIgnored || selected < 0) return;
     const at = now();
     lift(false, at, current.size, true);
-    settle(chosen < 0 ? 0 : current.centers[chosen] - current.centers[selected], at);
+    const chosenCenter = current.centers[chosen];
+    const selectedCenter = current.centers[selected];
+    settle(chosenCenter === undefined || selectedCenter === undefined ? 0 : chosenCenter - selectedCenter, at);
     fromLift = chosen >= 0 && chosen !== selected ? chosen : undefined;
     dropAtRest();
   }
@@ -240,7 +243,10 @@ export function useTabBarLens(
     if (!element || !touch.value.isTouch || from === selected || from < 0 || from >= count || selected < 0) return;
     const at = now();
     const centers = itemCenters(element.offsetWidth, count, isRtlElement(element));
-    const offset = body.get('x', at) + centers[from] - centers[selected];
+    const fromCenter = centers[from];
+    const selectedCenter = centers[selected];
+    if (fromCenter === undefined || selectedCenter === undefined) return;
+    const offset = body.get('x', at) + fromCenter - selectedCenter;
     const velocity = body.getVelocity('x', at);
     const released = fromLift === selected;
     fromLift = undefined;

@@ -137,7 +137,7 @@ describe('Typeahead', () => {
     expect(option).not.toBeNull();
     option?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
     await nextTick();
-    expect(wrapper.emitted('change')?.[0]).toEqual(['jane']);
+    expect(wrapper.emitted('change')?.[0]).toEqual([{id: 'jane', label: 'Jane Doe'}]);
     expect(wrapper.emitted('openChange')?.at(-1)).toEqual([false]);
     wrapper.unmount();
   });
@@ -151,7 +151,7 @@ describe('Typeahead', () => {
     await input.trigger('keydown', {key: 'ArrowDown'});
     await input.trigger('keydown', {key: 'Enter'});
     await nextTick();
-    expect(wrapper.emitted('change')?.[0]).toEqual(['jane']);
+    expect(wrapper.emitted('change')?.[0]).toEqual([{id: 'sam', label: 'Sam Lee'}]);
     wrapper.unmount();
   });
 
@@ -188,6 +188,7 @@ describe('Typeahead', () => {
           h(Typeahead as Component, {
             label: 'Search',
             searchSource: makeSource(),
+            hasEntriesOnFocus: true,
             value: value.value,
             'onUpdate:value': (next: string) => {
               value.value = next;
@@ -200,7 +201,7 @@ describe('Typeahead', () => {
     await input.trigger('focus');
     await flushPromises();
     await nextTick();
-    await input.trigger('keydown', {key: 'ArrowDown'});
+    // The first bootstrapped row is already highlighted upstream.
     await input.trigger('keydown', {key: 'Enter'});
     await nextTick();
     expect(value.value).toBe('jane');

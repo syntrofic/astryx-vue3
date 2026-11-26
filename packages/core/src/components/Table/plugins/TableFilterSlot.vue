@@ -109,7 +109,8 @@ function commit(next: TableFilterValue | null) {
   }
   .astryx-table__filter-trigger {
     background-color: transparent;
-    border: none;
+    border-width: 0;
+    border-style: none;
     border-radius: var(--radius-element);
     cursor: pointer;
     display: inline-flex;

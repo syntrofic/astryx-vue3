@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {defineAsyncComponent, defineComponent, h} from 'vue';
+import {defineAsyncComponent, defineComponent, h, type Component} from 'vue';
 
 type ActionListModule = typeof import('./MenuBottomSheetActionList.vue');
 let loadedActions: ActionListModule | undefined;
@@ -42,7 +42,9 @@ export const MenuBottomSheetActionList = defineComponent({
   setup(_, {attrs, slots}) {
     // Keep the selected component for this mount so resolving a preload
     // cannot replace the action list and drop its focus.
-    const ActionList = loadedActions?.default ?? LazyActionList;
+    // 已经预加载时是具体 SFC、否则是异步包装，两者 props 类型不同；
+    // attrs 原样透传（与官方 spread 一致），按通用 Component 渲染。
+    const ActionList: Component = loadedActions?.default ?? LazyActionList;
     return () => h(ActionList, attrs, slots);
   },
 });

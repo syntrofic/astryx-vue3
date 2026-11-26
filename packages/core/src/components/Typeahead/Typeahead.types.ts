@@ -69,6 +69,8 @@ export interface BaseTypeaheadHandle {
   el?: HTMLInputElement | null;
   isOpen?: () => boolean;
   setQuery?: (query: string) => void;
+  /** @internal Clear the input with pick semantics, without scheduling another search. */
+  clearQueryForSelection?: () => void;
 }
 
 /** Information passed to a listbox menu renderer. Render the listbox once. */
@@ -87,17 +89,19 @@ export interface BaseTypeaheadDialogMenuInfo {
 
 export type BaseTypeaheadMenu =
   | {
+      /** @internal Vue adaptation: Typeahead/Tokenizer supply the SSR-stable listbox id. */
       id?: string;
       role: 'listbox';
       render?: (info: BaseTypeaheadListboxMenuInfo) => TypeaheadContent;
     }
   | {
+      /** @internal Vue adaptation: a caller-owned dialog may supply its layer id. */
       id?: string;
       role: 'dialog';
+      /** The dialog's accessible name. */
       label: string;
       render: (info: BaseTypeaheadDialogMenuInfo) => TypeaheadContent;
-    }
-  | {id: string; role: 'dialog'; label?: string; render?: undefined};
+    };
 
 export type TypeaheadValue<T extends SearchableItem = SearchableItem> = string | T | null;
 type ChangeValue<T extends SearchableItem> = {change(value: TypeaheadValue<T>): void}['change'];

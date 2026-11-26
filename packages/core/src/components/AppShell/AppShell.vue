@@ -198,6 +198,8 @@ defineOptions({name: 'AppShell', inheritAttrs: true});
 const props = withDefaults(defineProps<AppShellProps>(), {
   variant: 'elevated',
   height: 'fill',
+  // Keep Vue's Boolean casting from treating omitted mobileNav as explicit false.
+  mobileNav: undefined,
 });
 
 const slots = useSlots();

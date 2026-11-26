@@ -25,3 +25,9 @@
 
 - 从菜单返回独立 chevron 按钮的焦点和触摸滑动选中待运行验证；
 - `popoverOverlap` 在 RTL、窄视口及浮层翻转中的视觉效果待运行验证。
+
+## props API 差异（审计残留说明）
+
+- **`dialogLabel` 移除**：非官方公开 prop；弹层 `role="menu"` 的 `aria-label`
+  现与官方一致取 `heading ?? t('@astryx.topNav.heading.dialogLabel')`（catalog
+  翻译，无消费方可覆盖入口）。

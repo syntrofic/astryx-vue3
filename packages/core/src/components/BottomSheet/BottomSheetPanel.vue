@@ -442,8 +442,7 @@ defineExpose({
     min-height: 0;
     box-sizing: border-box;
     touch-action: pan-y pinch-zoom;
-    overflow-x: var(--astryx-scroll-overflow-x, auto);
-    overflow-y: var(--astryx-scroll-overflow-y, auto);
+    overflow: var(--astryx-scroll-overflow-x, auto) var(--astryx-scroll-overflow-y, auto);
     outline-offset: 0;
     background-color: var(--color-background-surface);
     padding-block-end: 0;

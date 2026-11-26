@@ -1,5 +1,14 @@
 /* Copyright (c) Meta Platforms, Inc. and affiliates. */
 @layer astryx-base {
+  .astryx-list__reorder-scope {
+    overflow-inline: clip;
+    overflow-x: clip;
+  }
+
+  [data-astryx-reorder-scope-row]:has([data-astryx-list-reorder]:focus-visible):not(:focus-visible) {
+    outline: none;
+  }
+
   .astryx-list__reorder-instructions {
     position: absolute;
     width: 1px;

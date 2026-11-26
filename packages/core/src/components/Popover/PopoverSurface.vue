@@ -8,7 +8,7 @@
     :aria-label="layerAriaLabel"
     :class="layerClass"
     :style="positionedLayerStyle"
-    :xstyle="layerXstyle"
+    :xstyle="layerXstyle ?? undefined"
     @mouseenter="onLayerMouseEnter"
     @mouseleave="onLayerMouseLeave"
     :anchor="anchor"
@@ -30,6 +30,7 @@
     @placed-afresh="emit('placedAfresh')"
     @update:open="onLayerOpenChange">
     <div
+      v-bind="attrs"
       :id="id"
       ref="surfaceEl"
       class="astryx-popover"
@@ -74,7 +75,7 @@
  *
  */
 
-import {computed, onBeforeUnmount, ref, watch, watchPostEffect, type CSSProperties} from 'vue';
+import {computed, onBeforeUnmount, ref, useAttrs, watch, watchPostEffect, type CSSProperties} from 'vue';
 import {getFocusableElements, isDisabledWithin, preferTabStops} from '../../composables/focusableSelector';
 import {closestAlongFlatTree, containsAlongFlatTree, deepActiveElementFor} from '../../composables/flatTree';
 import {activeElementFor} from '../../composables/nodeType';
@@ -150,6 +151,9 @@ const emit = defineEmits<{
 }>();
 
 const t = useComponentTranslator();
+// 调用方 attrs（class/style/data-*/aria-*）合并到表面元素——与官方
+// className/style/xstyle 的落点一致；内部接线属性显式绑定、优先。
+const attrs = useAttrs();
 const surfaceEl = ref<HTMLDivElement | null>(null);
 const layerControl = ref<{focusFirst: () => void; moveFocusOut: (trigger?: HTMLElement | null) => void} | null>(null);
 const overflow = ref(false);

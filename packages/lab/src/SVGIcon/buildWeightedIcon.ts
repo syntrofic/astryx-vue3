@@ -56,7 +56,7 @@ export interface BuildWeightedIconOptions {
 export function parseSVGPaths(svg: string): WeightedIconPath[] {
   const paths: WeightedIconPath[] = [];
   for (const match of svg.matchAll(/<path\b([^>]*)>/g)) {
-    const attrs = match[1];
+    const attrs = match[1]!;
     const d = /\sd=(["'])([^"']+)\1/.exec(attrs)?.[2];
     if (d == null) {
       continue;
@@ -68,8 +68,8 @@ export function parseSVGPaths(svg: string): WeightedIconPath[] {
   return paths;
 }
 
-function nearestKept(weight: IconWeight, kept: readonly IconWeight[]) {
-  let best = kept[0];
+function nearestKept(weight: IconWeight, first: IconWeight, kept: readonly IconWeight[]) {
+  let best = first;
   for (const candidate of kept) {
     const distance = Math.abs(candidate - weight);
     const bestDistance = Math.abs(best - weight);
@@ -100,14 +100,15 @@ export function buildWeightedIcon(
   const kept = (options.weights ?? ICON_WEIGHTS).filter(w =>
     available.includes(w),
   );
-  if (kept.length === 0) {
+  const first = kept[0];
+  if (first === undefined) {
     throw new Error(
       `buildWeightedIcon(${name}): no drawing for any kept weight`,
     );
   }
 
   const pathsFor = (w: IconWeight): readonly WeightedIconPath[] => {
-    const drawing = drawings[nearestKept(w, kept)];
+    const drawing = drawings[nearestKept(w, first, kept)];
     return typeof drawing === 'string'
       ? parseSVGPaths(drawing)
       : (drawing ?? []);

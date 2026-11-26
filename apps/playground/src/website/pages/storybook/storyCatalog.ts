@@ -686,22 +686,36 @@ export function portedStory(fixtures: readonly Fixture[], path: string, name: st
 }
 
 export async function resolvePinnedStory(id: string, mode: 'story' | 'docs') {
-  const groups = upstream.entries.filter(entry => mode === 'docs'
-    ? `${storyGroupId(entry.path, entry.title)}--docs` === id
-    : entry.stories.some(name => storyId(entry.path, entry.title, name) === id));
+  const separator = id.lastIndexOf('--');
+  if (separator < 0) return;
+  const prefix = id.slice(0, separator);
+  const groups = upstream.entries.filter(entry => storyGroupId(entry.path, entry.title) === prefix &&
+    (mode === 'docs' ? id.slice(separator + 2) === 'docs'
+      : entry.stories.some(name => storyId(entry.path, entry.title, name) === id)));
   const group = groups.find(entry => normalizeStory(entry.name) === normalizeStory(entry.title?.split('/').at(-1) ?? '')) ?? groups[0];
   if (!group) return;
-  const subjects = storyComponents.filter(item => componentStoryGroups(item.name).includes(group));
-  const exact = subjects.find(item => normalizeStory(item.name) === normalizeStory(group.name));
+  const groupName = normalizeStory(group.name);
+  const ownsGroup = (item: (typeof storyComponents)[number]) => componentStoryGroups(item.name).includes(group);
+  const exact = storyComponents.find(item => normalizeStory(item.name) === groupName && ownsGroup(item));
   if (mode === 'docs') {
-    const owner = exact ?? subjects[0];
+    const owner = exact ?? storyComponents.find(ownsGroup);
     return owner ? {component: owner.name, fixture: 'docs'} : undefined;
   }
   const name = group.stories.find(item => storyId(group.path, group.title, item) === id);
   if (!name) return;
-  for (const subject of exact ? [exact, ...subjects.filter(item => item !== exact)] : subjects) {
+  async function resolveFixture(subject: (typeof storyComponents)[number]) {
     const {fixtures} = await loadStoryGroup(subject.name);
     const fixture = portedStory(fixtures, group.path, name);
     if (fixture) return {component: subject.name, fixture: fixtureRouteName(fixture)};
+  }
+  if (exact) {
+    const target = await resolveFixture(exact);
+    if (target) return target;
+  }
+  for (const subject of storyComponents) {
+    if (subject !== exact && ownsGroup(subject)) {
+      const target = await resolveFixture(subject);
+      if (target) return target;
+    }
   }
 }

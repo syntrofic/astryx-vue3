@@ -182,7 +182,9 @@ export default [
     'footer-actions': () => ['Auto', 'Settings'].map(label => h(Button, {key: label, label, variant: 'ghost', size: 'md'})),
     'send-actions': () => action('Microphone', mic, 'md'),
   }),
-  staticStory('Disabled', () => composer({onSubmit: noop, isDisabled: true, placeholder: 'Composer is disabled'})),
+  staticStory('Disabled', () => h('div', {role: 'group', 'aria-disabled': 'true'}, [
+    composer({onSubmit: noop, isDisabled: true, placeholder: 'Composer is disabled'}),
+  ])),
   staticStory('WithManyAttachments', () => composer({}, {
     drawer: () => attachments(['new_feature_prd.docx', '2026_roadmap.docx', 'user_flow.pdf',
       'launch_plan.docx', 'user_feedback.csv', 'kpis.csv'], 6),

@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Selector 测试：SSR 结构 / 变体反射 / aria 连线 / 键盘与 typeahead / 受控语义。
 
-import {describe, expect, it, vi} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {createSSRApp, defineComponent, h, nextTick, ref, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
@@ -17,11 +17,25 @@ async function render(
   return renderToString(app);
 }
 
+// 浮层经 Layer Teleport 到 body：断言一旦提前失败，测试尾部的 unmount 不会执行，
+// 仍挂着的打开面板会污染后续用例（一串假失败）。统一在 afterEach 兜底卸载并清场
+// （wrapper.unmount() 幂等，测试内的显式卸载不受影响）。
+const mountedWrappers: Array<{unmount: () => void}> = [];
+
+afterEach(() => {
+  while (mountedWrappers.length > 0) {
+    mountedWrappers.pop()?.unmount();
+  }
+  document.body.innerHTML = '';
+});
+
 async function mountSelector(props: Record<string, unknown> = {}) {
-  return mount(Selector as Component, {
+  const wrapper = mount(Selector as Component, {
     props,
     attachTo: document.body,
   });
+  mountedWrappers.push(wrapper);
+  return wrapper;
 }
 
 function listbox(): HTMLElement | null {
@@ -219,6 +233,7 @@ describe('Selector', () => {
       },
     });
     const wrapper = mount(Host, {attachTo: document.body});
+    mountedWrappers.push(wrapper);
     await wrapper.get('button[role="combobox"]').trigger('click');
     await nextTick();
     await nextTick();
@@ -251,8 +266,11 @@ describe('Selector', () => {
     await wrapper.get('button.astryx-selector__trigger').trigger('click');
     await nextTick();
     await nextTick();
+    // 官方搜索行是共享 PanelSearchInput：稳定类 `astryx-selector-search` 落在
+    // 外层行（上游 className 只到 outer row），combobox 语义在 `<input>` 上
+    // （comboboxes-4）——输入框本身没有组件私有类（同 MultiSelector 测试口径）。
     const input = document.querySelector<HTMLInputElement>(
-      'input.astryx-selector__search-input',
+      '.astryx-selector-search input[role="combobox"]',
     );
     expect(input).not.toBeNull();
     expect(input?.getAttribute('role')).toBe('combobox');

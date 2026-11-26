@@ -167,13 +167,17 @@ const playPageLinksDots: NonNullable<Fixture['play']> = async (canvas, signal) =
   const firstNext = await waitForStoryElement(canvas, signal, () => control(canvas, nextLabel, 'a'));
   firstNext.focus();
   for (let page = 2; page <= 8; page++) {
-    const next = await waitForStoryElement(canvas, signal, () => control(canvas, nextLabel, 'a'));
+    const href = storyFragmentHref(`page-${page}`);
+    const next = await waitForStoryElement(canvas, signal, () => {
+      const link = control(canvas, nextLabel, 'a');
+      return link?.getAttribute('href') === href ? link : undefined;
+    });
     if (canvas.ownerDocument.activeElement !== next) throw new Error('Next link lost focus');
     next.click();
     await waitForStoryElement(canvas, signal, () => {
       const dot = control(canvas, `Page ${page}`);
       return dot?.getAttribute('aria-checked') === 'true' &&
-        canvas.ownerDocument.defaultView?.location.hash === storyFragmentHref(`page-${page}`) ? dot : undefined;
+        canvas.ownerDocument.defaultView?.location.hash === href ? dot : undefined;
     });
   }
   await waitForStoryElement(canvas, signal, () => focusedDisabledButton(canvas, nextLabel));

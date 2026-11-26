@@ -1042,7 +1042,9 @@ useModalOutlet(dialogEl, () => isOpen.value && hasScrim.value, () => stackView.v
 
   .astryx-bottom-sheet__positioner--aligning {
     transform: translateY(var(--_sheet-switcher-alignment, 0px));
-    transition: transform var(--duration-medium) var(--ease-standard);
+    transition-property: transform;
+    transition-duration: var(--duration-medium);
+    transition-timing-function: var(--ease-standard);
   }
 
   .astryx-bottom-sheet__positioner[hidden] {

@@ -4,6 +4,7 @@
 import type {CSSProperties} from 'vue';
 import type {LayerPlacement} from './Layer.types';
 import './layerAnimations.css';
+import './layerAnimationPreferences.css';
 
 const base: CSSProperties = {
   animationDuration: 'var(--_astryx-layer-reduced-duration, var(--duration-fast-max))',

@@ -21,7 +21,6 @@
         :is-read-only="effectiveReadOnly"
         :is-loading="isBusy"
         :size="checkboxSize"
-        :row-press-surface="rowOwnsPress"
         :on-toggle="handleToggle"
         :on-control-click="handleControlClick" />
     </template>
@@ -82,6 +81,7 @@ import {
   h,
   onBeforeUnmount,
   onMounted,
+  provide,
   shallowRef,
   useAttrs,
   useId,
@@ -95,6 +95,7 @@ import {cx} from '../../utils';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/CheckboxList/CheckboxListItem.generated';
 import {CheckboxInput} from '../CheckboxInput';
+import {CheckboxRowPressContext} from '../CheckboxInput/CheckboxRowPressContext';
 import type {CheckboxInputValue} from '../CheckboxInput';
 import {Item, useItemDescription} from '../Item';
 import {
@@ -202,6 +203,10 @@ const hasRowInteraction = computed(
 const rowOwnsPress = computed(
   () => hasRowInteraction.value && !effectiveDisabled.value,
 );
+// Only the row's own checkbox: a checkbox placed in the row's content
+// keeps its own press（官方 `CheckboxRowPressContext value={rowOwnsPress}`，
+// 由插槽内容归属的消费者组件树天然隔离）。
+provide(CheckboxRowPressContext, rowOwnsPress);
 const isCheckedRow = computed(
   () =>
     resolvedChecked.value === true &&
@@ -376,7 +381,6 @@ const DescribedCheckboxInput = defineComponent({
     isReadOnly: {type: Boolean, default: false},
     isLoading: {type: Boolean, default: false},
     size: {type: String as PropType<'sm' | 'md'>, default: 'md'},
-    rowPressSurface: {type: Boolean, default: false},
     onToggle: {
       type: Function as PropType<(checked: boolean) => void>,
       default: undefined,
@@ -415,7 +419,6 @@ const DescribedCheckboxInput = defineComponent({
         isReadOnly: childProps.isReadOnly,
         isLoading: childProps.isLoading,
         size: childProps.size,
-        rowPressSurface: childProps.rowPressSurface,
         status: checkboxListContext?.value?.isInvalid
           ? ERROR_STATUS
           : undefined,

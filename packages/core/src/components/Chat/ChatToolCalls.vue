@@ -412,9 +412,6 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
     min-height: 24px;
     padding-block: var(--spacing-0-5);
   }
-  .astryx-chat-tool-calls__call-row--focus-inset:focus-visible {
-    outline-offset: calc(-1 * var(--focus-outline-width));
-  }
   .astryx-chat-tool-calls__call-row--clickable {
     cursor: pointer;
     border-radius: var(--radius-element);
@@ -429,6 +426,9 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);
     outline-offset: var(--focus-outline-offset);
+  }
+  .astryx-chat-tool-calls__call-row--focus-inset:focus-visible {
+    outline-offset: calc(-1 * var(--focus-outline-width));
   }
   @media (hover: hover) {
     .astryx-chat-tool-calls__call-row--clickable:hover:where(:not(:disabled, [aria-disabled='true'])) {

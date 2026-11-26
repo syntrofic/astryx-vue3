@@ -1,5 +1,4 @@
 import {sharedWeakMap} from '../../utils/sharedRealm';
-import './spinnerRotor.css';
 
 export const SPINNER_ARC_FRACTION = 0.375;
 export const spinnerRotorStyles = {turn: 'astryx-spinner__rotor'} as const;

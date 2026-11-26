@@ -63,3 +63,17 @@ node_modules/.bin/vitest run packages/core/src/components/ContextMenu
 node scripts/parity/parity-css.mjs ContextMenu   # keys 12 · ✅ 11 · ⚠️ 1 · ❌ 0
 node scripts/parity/parity-dom.mjs ContextMenu   # fixtures ✅ 8 / ❌ 0
 ```
+
+## props API 差异（审计残留说明）
+
+- **联合分支**：官方 `ContextMenuProps` 为判别联合
+  `{items; menuContent?: undefined} | {items?: undefined; menuContent}`。本地
+  `ContextMenu.types.ts` 已对齐为同形联合（`ContextMenuProps`），原运行时宽化别名
+  `ContextMenuRuntimeProps` 删除，`ContextMenu.vue` 直接声明联合类型。
+- **行/内容类型为渲染器适配（2026-11-26 核实登记）**：`label`/`description`/`endContent`/
+  `menuContent`/`children` 为 `VNodeChild`（官方 `ReactNode`）；`icon` 为 Vue `Component`
+  （官方 `ComponentType<SVGProps> | ReactNode`）；`onClick` 参数为原生 DOM `MouseEvent`
+  （官方 React 合成事件）；`items` 递归差异全部由以上三类构成。`triggerXstyle`/`xstyle`
+  为精确 `XStyle`（官方 .d.ts 为 `any`——比官方更严格，有意保留）。
+  注：ContextMenu* 行组件是 DropdownMenu 家族的 re-export（与官方 alias 结构一致），
+  Checkbox/Radio 行的 `label`/`description`/`endContent` 宽化随 DropdownMenu 一并生效。

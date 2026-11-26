@@ -550,7 +550,8 @@ function editObject(key: string, event: Event): void {
   </CanvasTheme>
   <CanvasTheme v-else-if="standalone">
     <InternationalizationProvider locale="en" :dir="direction">
-      <main :id="fixture && group && !viewportFrame ? 'storybook-root' : undefined" :dir="direction" class="storybook-fullscreen"
+      <!-- The story can supply its own page landmarks. -->
+      <div :id="fixture && group && !viewportFrame ? 'storybook-root' : undefined" :dir="direction" class="storybook-fullscreen"
         :class="{'storybook-padded': fixture && !pageFrame && !viewportFrame, 'storybook-preview--themed': theme}"
         :data-astryx-rtl-audit="rtlAudit"
         :data-storybook-fixture="fixture && !viewportFrame ? fixtureRouteName(fixture) : undefined"
@@ -578,7 +579,7 @@ function editObject(key: string, event: Event): void {
         <Text v-else role="status" class="storybook-fullscreen__status">
           {{ loading ? 'Loading story…' : loadFailed ? 'This story could not be loaded.' : 'Story not found.' }}
         </Text>
-      </main>
+      </div>
     </InternationalizationProvider>
   </CanvasTheme>
   <div v-else class="storybook-page s-page">

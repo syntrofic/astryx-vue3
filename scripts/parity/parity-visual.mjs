@@ -69,6 +69,7 @@ import {createServer} from 'vite';
 import vuePlugin from '@vitejs/plugin-vue';
 import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
+import {referenceComponentEntrypoints} from './reference-component-entrypoints.mjs';
 
 // =============================================================================
 // 0. 路径、常量、CLI
@@ -86,9 +87,12 @@ const REFERENCE_THEME_NEUTRAL = join(
 );
 const OUR_THEME_NEUTRAL = join(ROOT, 'packages/theme-neutral/src');
 
-const VISUAL_DIR = join(ROOT, 'docs/visual');
+const DEFAULT_VISUAL_DIR = join(ROOT, 'docs/visual');
+const VISUAL_DIR = process.env.PARITY_VISUAL_OUTPUT_DIR
+  ? resolve(process.env.PARITY_VISUAL_OUTPUT_DIR)
+  : DEFAULT_VISUAL_DIR;
 const ARTIFACT_DIR = join(VISUAL_DIR, 'artifacts');
-const BASELINE_DIR = join(VISUAL_DIR, 'baselines');
+const BASELINE_DIR = join(DEFAULT_VISUAL_DIR, 'baselines');
 const REPORT_MD = join(VISUAL_DIR, 'report.md');
 const REPORT_JSON = join(VISUAL_DIR, 'report.json');
 
@@ -131,6 +135,7 @@ const HELP = `parity-visual (L5) — 官方 React 版 vs Vue 版的像素级视�
   docs/visual/report.json    机器可读结果
   docs/visual/artifacts/...  差异截图（react / vue / diff，仅差异项）
   docs/visual/baselines/...  --update 生成的基线
+  PARITY_VISUAL_OUTPUT_DIR   将报告和差异截图写到独立目录
 
 退出码: 0 全部通过 · 1 存在 ❌ · 2 harness 失败（依赖/样式/浏览器不可用）
 `;
@@ -240,17 +245,30 @@ export function collectVueStyles() {
       const source = readFileSync(join(dirPath, file), 'utf8');
       for (const match of source.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g)) {
         const attrs = match[1] ?? '';
-        const css = match[2] ?? '';
         const label = `${labelPrefix}/${file}`;
         if (/\bscoped\b|\bmodule\b/.test(attrs)) {
           state.problems.push(`${label}: <style${attrs}>（scoped/module 不在 L5 支持范围）`);
           continue;
         }
+        let css = match[2] ?? '';
+        let styleDir = dirPath;
+        const src = /(?:^|\s)src\s*=\s*['"]([^'"]+)['"]/.exec(attrs)?.[1];
+        if (src) {
+          const stylesheet = resolve(dirPath, src);
+          if (state.inlined.has(stylesheet)) continue;
+          if (!existsSync(stylesheet)) {
+            state.problems.push(`${label}: 样式文件不存在 ${src}`);
+            continue;
+          }
+          state.inlined.add(stylesheet);
+          styleDir = dirname(stylesheet);
+          css = readFileSync(stylesheet, 'utf8');
+        }
         if (/v-bind\s*\(/.test(css)) {
           state.problems.push(`${label}: CSS v-bind() 无法静态提取`);
           continue;
         }
-        parts.push(`/* ---- ${label} ---- */\n${expandCssImports(css, dirPath, state, label).trim()}`);
+        parts.push(`/* ---- ${label} ---- */\n${expandCssImports(css, styleDir, state, label).trim()}`);
       }
     }
     return parts;
@@ -805,6 +823,12 @@ export async function applyHtmlAndMeasure(page, html) {
 
   return page.evaluate(() => {
     const stage = document.getElementById('stage');
+    // The screenshot also finishes finite motion. Measure that same state so
+    // a fractional transform in flight cannot add a row or column to the clip.
+    for (const animation of document.getAnimations()) {
+      const endTime = animation.effect?.getComputedTiming().endTime;
+      if (animation.playbackRate !== 0 && Number.isFinite(endTime)) animation.finish();
+    }
     const elements = [...stage.children];
     if (elements.length === 0) return null;
     let x0 = Infinity;
@@ -1123,10 +1147,7 @@ function writeBaseline(descriptor, slug, buffer) {
 export async function loadReactComponent(require, descriptor, cache) {
   const cacheKey = `${descriptor.dir}/${descriptor.name}`;
   if (cache.has(cacheKey)) return cache.get(cacheKey);
-  const subpaths = [];
-  if (descriptor.dir !== descriptor.name) subpaths.push(`@astryxdesign/core/${descriptor.dir}`);
-  subpaths.push(`@astryxdesign/core/${descriptor.name}`);
-  subpaths.push('@astryxdesign/core');
+  const subpaths = referenceComponentEntrypoints(descriptor);
   for (const subpath of subpaths) {
     let entry;
     try {
@@ -1296,7 +1317,7 @@ async function runComponent({
               2,
             ),
           );
-          console.log(`      🐞 debug 快照: docs/visual/.debug/${base}.json`);
+          console.log(`      🐞 debug 快照: ${join(debugDir, `${base}.json`)}`);
         }
 
         if (!reactRect && !vueRect) {
@@ -1961,7 +1982,7 @@ async function main() {
           '@syntrofic/theme-neutral': join(ROOT, 'packages/theme-neutral/src/index.ts'),
         },
       },
-      server: {middlewareMode: true, hmr: false},
+      server: {middlewareMode: true, ws: false},
     });
   } catch (error) {
     console.error(`❌ 启动 vite SSR 失败: ${error.message}`);
@@ -2179,7 +2200,7 @@ async function main() {
         ? ` · 加载失败 ${summary.components.errored.length}（${summary.components.errored.join(', ')}）`
         : ''),
   );
-  console.log(`报告: docs/visual/report.md（+ report.json）`);
+  console.log(`报告: ${relative(ROOT, REPORT_MD)}（+ report.json）`);
   const artifactCount = results.reduce(
     (sum, result) => sum + result.records.reduce((n, record) => n + record.artifacts.length, 0),
     0,

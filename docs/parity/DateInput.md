@@ -41,7 +41,7 @@
      影响：非英文 locale 下日期文本已本地化，但按钮/错误文案仍是英文（待 i18n 批次接线）。
   10. **错误报告和原生拒绝**：DateInput 与 DateTimeInput 的日期文本段复用共享 `useEntryErrorReport`，按实际提供的监听器决定调用方错误优先级。原生表面在 Enter 或失焦后显示拒绝，状态区与 alert 分工。文本条目回调只报告文本表面的拒绝。
   11. **`changeAction` optimistic busy**：用本地 pending 状态表达；`useOptimistic/useTransition` 调度语义不逐一复刻。
-  12. **`useBusyAnnouncement`**：loading 开始的屏幕阅读器播报未接入（无 DOM 影响）；`aria-busy` 已输出。
+  12. **`useBusyAnnouncement`**：文本、原生和触摸表面使用共享的 Loading 播报，自动用例验证三种表面的忙碌标记和 live region。触摸弹层开启时从该弹层内播报，实际读屏待核验。
   13. **入口层与根样式**：本组件不接受根 `xstyle`/`className`/`style`（官方 FR10 契约），base props 落在日期 input；弹层表面视觉（背景/圆角/阴影/兜底关闭按钮）用运行时注入样式表（对应官方 Popover 的 StyleX 模块，避免 L3 假失败）。
 14. **软键盘（TEMP-PENDING，W10-A04：键盘抽象已移植，触摸表面待接线）**
     `useMobileKeyboard` / `keyboardLayoutGuide`，见 `docs/parity/composables.md` §4）；

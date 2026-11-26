@@ -41,7 +41,7 @@ const ViewportLayer = defineComponent({
         size: 'sm', 'data-testid': 'trigger', 'data-story-layer-id': layer.id,
       });
       const triggerStyle: CSSProperties = {position: 'absolute', margin: 0, ...item.at};
-      return h('div', {
+      const canvas = h('div', {
         'data-testid': 'canvas', style: {position: 'relative', minBlockSize: '100dvh', inlineSize: item.wide ? '3000px' : '100%',
           overflow: item.wide ? 'visible' : 'clip', boxSizing: 'border-box'},
       }, [
@@ -51,6 +51,11 @@ const ViewportLayer = defineComponent({
         props.inline ? null : surface,
         slots.default?.(),
       ]);
+      // The horizontal-scroll cases describe physical viewport coordinates.
+      // Keep their oversized canvas at the same scroll origin in both directions.
+      return item.wide
+        ? h('div', {style: {display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'left'}}, [canvas])
+        : canvas;
     };
   },
 });

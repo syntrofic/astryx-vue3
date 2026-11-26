@@ -85,7 +85,12 @@ export interface CalendarHandle {
 // ─── Base Props (shared across all modes) ─────────────────────
 
 export interface CalendarBaseProps {
-  /** Receives the calendar's outer element through a Vue ref or callback. */
+  /**
+   * 官方 `ref?: React.Ref<HTMLDivElement>` 的 Vue 投影（Vue 保留字 `ref`
+   * 不能作 prop 名）：Ref 对象 / 可写 current / callback 均接收根元素；
+   * `defineExpose({el})` 已让模板 ref 拿到同一元素，该 prop 保留给需要
+   * callback-ref 语义的迁移代码。
+   */
   containerRef?: VueRef<HTMLDivElement>;
   /** Receives the imperative navigation handle after mounting. */
   handleRef?: VueRef<CalendarHandle>;

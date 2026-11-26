@@ -18,13 +18,13 @@
     :aria-activedescendant="activeOptionId"
     aria-autocomplete="list"
     :aria-busy="isLoading || undefined"
-    :aria-labelledby="props.ariaLabelledBy ?? attrs['aria-labelledby']"
-    :aria-describedby="props.ariaDescribedBy ?? attrs['aria-describedby']"
+    :aria-labelledby="props.ariaLabelledBy ?? (attrs['aria-labelledby'] as string | undefined)"
+    :aria-describedby="props.ariaDescribedBy ?? (attrs['aria-describedby'] as string | undefined)"
     :placeholder="props.placeholder ?? t('@astryx.typeahead.searchPlaceholder')"
     :aria-disabled="props.isFocusableDisabled ? 'true' : undefined"
     :disabled="props.isDisabled && !props.isFocusableDisabled ? true : undefined"
     :readonly="props.isFocusableDisabled ? true : undefined"
-    :tabindex="props.inputTabIndex ?? attrs.tabindex ?? attrs.tabIndex"
+    :tabindex="props.inputTabIndex ?? (attrs.tabindex as number | string | undefined) ?? (attrs.tabIndex as number | string | undefined)"
     :autofocus="props.hasAutoFocus"
     :data-autofocus="props.hasAutoFocus || undefined"
     :style="[toStyle(props.inputXStyle, props.xstyle), attrs.style as CSSProperties | string | undefined]"
@@ -35,7 +35,7 @@
     class="astryx-base-typeahead__input"
     :value="query"
     @input="handleInput"
-    @keydown="handleKeyDown"
+    @keydown="handleInputKeyDown"
     @pointerdown="rememberPointerFocus"
     @click="handleInputClick"
     @focus="handleFocus"
@@ -175,6 +175,7 @@ import {
   watch,
   type Component,
   type CSSProperties,
+  type Ref,
   type VNode,
   type VNodeChild,
 } from 'vue';
@@ -187,6 +188,7 @@ import {Spinner} from '../Spinner';
 import {useTypeaheadBusyIndicator} from './busyIndicatorLane';
 import {useCommittedChoices} from './committedChoicesKey';
 import {resetBaseTypeaheadFocusForChildren, useBaseTypeaheadFocus} from './BaseTypeaheadFocusContext';
+import {useTrailingKeyDown} from './trailingKeyDown';
 import TypeaheadItem from './TypeaheadItem.vue';
 import type {
   BaseTypeaheadHandle,
@@ -252,6 +254,7 @@ const layerEl = shallowRef<{el: HTMLElement | null; focusFirst: () => void} | nu
 const listboxEl = shallowRef<HTMLDivElement | null>(null);
 const emptyStateEl = shallowRef<HTMLDivElement | null>(null);
 const focusWiring = useBaseTypeaheadFocus();
+const trailingKeyDown = useTrailingKeyDown();
 resetBaseTypeaheadFocusForChildren();
 const menuAnchor = computed(() =>
   (props.anchorRef && typeof props.anchorRef === 'object' ? props.anchorRef.current : null) ??
@@ -265,7 +268,7 @@ function setInputEl(instance: unknown): void {
   if (typeof props.anchorRef === 'function') props.anchorRef(inputEl.value);
 }
 
-const results = ref<SearchableItem[]>([]);
+const results = ref<T[]>([]) as Ref<T[]>;
 watch(results, items => {
   if (items.some(item => item.action != null)) {
     warnOnce(
@@ -285,7 +288,7 @@ const announce = useAnnounceAt(() => inputEl.value);
 const settleBusy = useBusyAnnouncement(() => isLoading.value, () => t('@astryx.typeahead.loading'), inputEl);
 const isOpen = ref(false);
 const highlightedIndex = ref(-1);
-function valueLabel(value: TypeaheadValue | undefined): string {
+function valueLabel(value: TypeaheadValue<T> | undefined): string {
   return typeof value === 'string' ? value : value?.label ?? '';
 }
 const query = ref(committed?.value.initialQuery?.() ?? valueLabel(props.value));
@@ -345,6 +348,7 @@ let resultSource = props.searchSource;
 let keepMenuAfterPick = false;
 let dialogOpener: HTMLElement | null = null;
 let returningDialogFocus = false;
+let suppressSelectionFocusOpen = false;
 let blurTimer: ReturnType<typeof setTimeout> | undefined;
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -390,16 +394,16 @@ async function runSearch(nextQuery: string): Promise<void> {
   settled.value = undefined;
   isLoading.value = true;
   let isSettled = false;
-  let shown: SearchableItem[] | null = null;
-  let rawShown: SearchableItem[] = [];
+  let shown: T[] | null = null;
+  let rawShown: T[] = [];
   let totalMatches = 0;
 
-  function show(items: SearchableItem[], final = false): void {
+  function show(items: T[], final = false): void {
     const uncommitted = items.filter(item => !committed?.value.ids.has(item.id));
     rawShown = uncommitted;
     const capped = uncommitted.slice(0, props.maxMenuItems);
     const fetched = groupItems(capped, {ungroupedFirst: true}).flatMap(group => group.items);
-    const derived = final ? props.__queryEntries?.(nextQuery, capped as T[]) ?? [] : [];
+    const derived = props.__queryEntries?.(nextQuery, capped) ?? [];
     const next = [...fetched, ...derived];
     totalMatches = uncommitted.length + derived.length;
     queryEntryCount.value = derived.length;
@@ -601,8 +605,13 @@ function closeSurface(): void {
 
 function shouldDismissMenu(event: PointerEvent): boolean {
   const anchor = menuAnchor.value;
+  const layer = layerEl.value?.el;
   const NodeClass = anchor?.ownerDocument.defaultView?.Node;
-  return !(NodeClass && event.target instanceof NodeClass && anchor?.contains(event.target));
+  return !(
+    NodeClass &&
+    event.target instanceof NodeClass &&
+    (anchor?.contains(event.target) === true || layer?.contains(event.target) === true)
+  );
 }
 
 function handleLayerOpenChange(open: boolean): void {
@@ -619,7 +628,7 @@ function resumeDroppedQuery(): boolean {
 }
 
 function handleFocus(): void {
-  if (isEffectivelyDisabled.value || returningDialogFocus || isDialogMenu.value) return;
+  if (isEffectivelyDisabled.value || returningDialogFocus || isDialogMenu.value || suppressSelectionFocusOpen) return;
   dismissed = false;
   if (isLoading.value || debounceTimer != null || resumeDroppedQuery()) return;
   const hasCurrentResults = resultSource === props.searchSource && results.value.length > 0;
@@ -658,17 +667,20 @@ const visibleGroups = computed(() => {
   const sourceEnd = Math.max(0, results.value.length - queryEntryCount.value);
   const source = groupItems(results.value.slice(0, sourceEnd), {ungroupedFirst: true});
   let index = 0;
+  const seenIds = new Set<string>();
   return [
     ...source.map(group => ({...group, key: group.heading == null ? 'ungrouped' : `group-${group.heading}`})),
     {key: 'query-entries', heading: null, items: results.value.slice(sourceEnd)},
   ].map(group => ({
     heading: group.heading,
     key: group.key,
-    options: group.items.map(item => ({
-      id: `${listboxId.value}-option-${encodeURIComponent(item.id)}`,
-      index: index++,
-      item,
-    })),
+    options: group.items.map(item => {
+      const rowIndex = index++;
+      const byItem = `${listboxId.value}-option-${encodeURIComponent(item.id)}`;
+      const id = seenIds.has(byItem) ? `${byItem}-${rowIndex}` : byItem;
+      seenIds.add(byItem);
+      return {id, index: rowIndex, item};
+    }),
   }));
 });
 
@@ -693,7 +705,7 @@ const {highlightFromHover: highlightFromPointerMove} = useHighlightedOptionScrol
   listboxRef: listboxEl,
 });
 
-function selectEntry(entry: {index: number; item: SearchableItem}): void {
+function selectEntry(entry: {index: number; item: T}): void {
   const choices = committed?.value;
   if (isEffectivelyDisabled.value || choices?.isAtLimit || choices?.ids.has(entry.item.id)) return;
   if (choices && props.hasEntriesOnFocus && !isDialogMenu.value && isOpen.value &&
@@ -714,7 +726,7 @@ function selectEntry(entry: {index: number; item: SearchableItem}): void {
   keptFocusPicks.clear();
   keptFocusListOpen = false;
   isSettledFocusList = false;
-  const legacy = typeof props.value === 'string' || props.value === undefined;
+  const legacy = typeof props.value === 'string';
   cancelPending();
   selectingItem = true;
   keepMenuAfterPick = false;
@@ -733,13 +745,19 @@ function selectEntry(entry: {index: number; item: SearchableItem}): void {
   heldHeight.value = null;
   if (!keepMenuAfterPick) {
     closeSurface();
+    // React's render batching lets the upstream focus-return path still see
+    // the pre-pick rows; Vue refs update synchronously, so the focus event
+    // would otherwise mistake the invalidated empty list for a fresh focus
+    // and bootstrap the menu open again.
+    suppressSelectionFocusOpen = true;
     inputEl.value?.focus();
+    suppressSelectionFocusOpen = false;
   }
 }
 
-function renderItemNode(item: SearchableItem): VNode | null {
+function renderItemNode(item: T): VNode | null {
   if (props.renderItem) {
-    return toVNodeContent(props.renderItem(item as T));
+    return toVNodeContent(props.renderItem(item));
   }
   return h(TypeaheadItem, {item, class: 'astryx-base-typeahead__default-item'});
 }
@@ -788,8 +806,11 @@ const MenuContent = defineComponent({
 });
 
 function handleKeyDown(event: KeyboardEvent): void {
+  // `onKeyDown` is the owning field's internal hook in the upstream contract;
+  // it runs first and may prevent the built-in handling. Consumer handlers
+  // arrive through TrailingKeyDownContext and run after the built-in handling.
+  props.onKeyDown?.(event);
   if (event.defaultPrevented || isImeKeyEvent(event)) {
-    props.onKeyDown?.(event);
     return;
   }
   if (isEffectivelyDisabled.value) {
@@ -798,28 +819,24 @@ function handleKeyDown(event: KeyboardEvent): void {
       if (event.key === 'Escape') event.preventDefault();
       closeSurface();
     }
-    props.onKeyDown?.(event);
-    return;
+      return;
   }
   if (!isOpen.value && event.key === 'Escape' && (isLoading.value || debounceTimer != null)) {
     event.preventDefault();
     closeSurface();
-    props.onKeyDown?.(event);
-    return;
+      return;
   }
   if (isDialogMenu.value) {
     if (event.key === 'Escape' && isOpen.value) {
       event.preventDefault();
       closeSurface();
     }
-    props.onKeyDown?.(event);
-    return;
+      return;
   }
-  if (!isOpen.value && (event.key === 'ArrowDown' || event.key === 'ArrowUp') && results.value.length === 0) {
+  if (!isOpen.value && event.key === 'ArrowDown' && results.value.length === 0) {
     event.preventDefault();
     requestOpen();
-    props.onKeyDown?.(event);
-    return;
+      return;
   }
   const count = results.value.length;
   switch (event.key) {
@@ -834,13 +851,8 @@ function handleKeyDown(event: KeyboardEvent): void {
       highlightedIndex.value = highlightedIndex.value < count - 1 ? highlightedIndex.value + 1 : 0;
       break;
     case 'ArrowUp':
+      if (!isOpen.value || count === 0) return;
       event.preventDefault();
-      if (!isOpen.value && count > 0) {
-        openSurface();
-        highlightedIndex.value = count - 1;
-        return;
-      }
-      if (count === 0) return;
       highlightedIndex.value = highlightedIndex.value > 0 ? highlightedIndex.value - 1 : count - 1;
       break;
     case 'Home':
@@ -855,9 +867,11 @@ function handleKeyDown(event: KeyboardEvent): void {
       break;
     case 'Enter': {
       const item = results.value[highlightedIndex.value];
-      if (isOpen.value && item != null) {
+      if (isOpen.value) {
+        // Even an empty/open list swallows Enter so it does not submit an
+        // enclosing form; a highlighted row is the one selected.
         event.preventDefault();
-        selectEntry({index: highlightedIndex.value, item});
+        if (item != null) selectEntry({index: highlightedIndex.value, item});
       }
       break;
     }
@@ -873,7 +887,11 @@ function handleKeyDown(event: KeyboardEvent): void {
     default:
       break;
   }
-  props.onKeyDown?.(event);
+}
+
+function handleInputKeyDown(event: KeyboardEvent): void {
+  handleKeyDown(event);
+  trailingKeyDown?.(event);
 }
 
 let announcedCount: typeof settled.value;
@@ -977,12 +995,26 @@ onBeforeUnmount(() => {
   cancelPending();
 });
 
+function clearQueryForSelection(): void {
+  cancelPending();
+  if (query.value !== '') {
+    query.value = '';
+    emit('changeQuery', '');
+  }
+  results.value = [];
+  hasSearched.value = false;
+  highlightedIndex.value = -1;
+  heldHeight.value = null;
+  closeSurface();
+}
+
 const handle: BaseTypeaheadHandle = {
   focus: () => inputEl.value?.focus(),
   blur: () => inputEl.value?.blur(),
   open: requestOpen,
   close: closeSurface,
   setQuery,
+  clearQueryForSelection,
   get el() { return inputEl.value; },
   isOpen: () => isOpen.value,
 };

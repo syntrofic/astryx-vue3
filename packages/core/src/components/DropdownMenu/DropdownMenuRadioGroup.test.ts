@@ -65,7 +65,7 @@ describe('DropdownMenuRadioGroup (interaction)', () => {
     document.body.querySelector<HTMLElement>('[role="menuitemradio"]')?.click();
     await flush();
     expect(onChange).toHaveBeenCalledWith('b');
-    expect(document.body.querySelector('[role="menu"]')).toBeNull();
+    expect(wrapper.get('button[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('false');
     wrapper.unmount();
   });
 });

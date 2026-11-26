@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, reactive, ref} from 'vue';
+import {computed, reactive, ref, watch} from 'vue';
 import {AppShell} from '@syntrofic/core/AppShell';
 import {AspectRatio} from '@syntrofic/core/AspectRatio';
 import {Badge} from '@syntrofic/core/Badge';
@@ -11,7 +11,7 @@ import {Selector} from '@syntrofic/core/Selector';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {TextInput} from '@syntrofic/core/TextInput';
-import {Theme, type DefinedTheme, type ThemeMode} from '@syntrofic/core/theme';
+import {Theme, useTheme, useThemeName, type DefinedTheme, type ThemeMode} from '@syntrofic/core/theme';
 import {useToast} from '@syntrofic/core/Toast';
 import {TopNav, TopNavHeading, TopNavItem} from '@syntrofic/core/TopNav';
 import {SITE_THEMES} from '../../website/data/themes';
@@ -21,8 +21,15 @@ import ShowcaseChat from './ShowcaseChat.vue';
 import ShowcaseCheckout from './ShowcaseCheckout.vue';
 import ShowcaseInventory from './ShowcaseInventory.vue';
 
-const themeName = ref('neutral');
-const preferredMode = ref<ThemeMode>('light');
+const parentName = useThemeName();
+const parentTheme = useTheme();
+const inheritedTheme = computed(() => SITE_THEMES.find(item => item.name === parentName.value));
+const themeName = ref(inheritedTheme.value?.name ?? 'neutral');
+const preferredMode = ref<ThemeMode>(parentTheme.mode);
+watch(inheritedTheme, entry => {
+  if (entry) themeName.value = entry.name;
+});
+watch(() => parentTheme.mode, mode => { preferredMode.value = mode; });
 const themeOptions = SITE_THEMES.map(theme => ({value: theme.name, label: theme.displayName}));
 const theme = computed(() => SITE_THEMES.find(item => item.name === themeName.value) ?? SITE_THEMES[0]!);
 const selectedTheme = computed<DefinedTheme>(() => ({name: theme.value.name, __built: true, tokens: {}}));

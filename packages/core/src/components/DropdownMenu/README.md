@@ -62,12 +62,13 @@ DOM 键盘路径（`useMenuKeyboard`）。
 | `menuWidth` / `menuMaxHeight` | 同名 | 数字按 px；字符串原样（含 intrinsic 关键字 → `inline-size`） |
 | `onClick` | `onClick` | trigger 点击（打开/关闭都算） |
 | `ref`（DropdownMenuItem） | 组件 `ref` → 根元素 | |
+| `button.ref`（官方 `Ref<HTMLButtonElement>`） | `button` 配置对象里的 `ref` 键：`VueRef<HTMLButtonElement>`（Vue `Ref` / 回调 / `{current}` 对象） | 与官方 `useMergedRefs(…, button.ref)` 一致：接收渲染出的 `<button>` 元素，卸载时清空 |
 | `icon` / `endContent` / `label` / `description`（ReactNode） | prop（文本 / 图标名 / 组件）+ 同名插槽 | 插槽优先 |
 | `onClick`（行） | `onClick` prop（**不是** emits） | 载荷与官方一致，含链接行的浏览器导航豁免 |
 | `xstyle` / `className` / `style` / `aria-*` / `data-*` / 原生事件 | attrs 透传（`className` 也作为迁移别名 prop） | |
 
-行/子组件的 `label`/`description`/`endContent` 为 `string` 时直接渲染；任意节点用
-`#label` / `#description` / `#end-content` 插槽。
+行/子组件的 `label`/`description`/`endContent` 类型为 `VNodeChild`（官方 `ReactNode`）：
+文本/节点/组件直接作为 prop 渲染，或用 `#label` / `#description` / `#end-content` 插槽（插槽优先）。
 
 ## DOM 契约（逐字符对齐官方 SSR）
 

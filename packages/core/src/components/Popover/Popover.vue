@@ -7,6 +7,7 @@
   <template v-if="usesSheet">
     <PopoverSheet
       v-if="!isHydrating"
+      v-bind="attrs"
       :open="open"
       :id="sheetId"
       :label="sheetLabel"
@@ -27,6 +28,7 @@
   </template>
   <PopoverSurface
     v-else
+    v-bind="attrs"
     has-touch-motion
     :open="open"
     :anchor="surfaceAnchor"
@@ -98,6 +100,7 @@ import {
   onUpdated,
   ref,
   shallowRef,
+  useAttrs,
   useSlots,
   watch,
 } from 'vue';
@@ -138,6 +141,10 @@ const emit = defineEmits<{
 }>();
 
 const slots = useSlots();
+// 官方 Pick<BaseProps,'xstyle'|'className'|'style'> 之外的调用方 attrs
+// （class/style/id/data-*/aria-*/事件）落到同一落点：弹层表面
+// （sheet 呈现时经 PopoverSheet → BottomSheet 面板）。
+const attrs = useAttrs();
 const t = useComponentTranslator();
 const isHydrating = useIsHydrating();
 const ContentValue = () => props.content ?? null;

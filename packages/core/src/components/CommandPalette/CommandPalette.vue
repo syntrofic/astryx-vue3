@@ -83,7 +83,7 @@
   </Dialog>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends SearchableItem = SearchableItem">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/CommandPalette/CommandPalette.tsx（747 行）
 
@@ -126,7 +126,6 @@ import {
   ref,
   useAttrs,
   useId,
-  useSlots,
   watch,
   type Component,
   type CSSProperties,
@@ -137,14 +136,11 @@ import {cx, toStyle} from '../../utils';
 import {Dialog} from '../Dialog';
 import {
   Layout,
-  LayoutContainerContext,
   LayoutContent,
   LayoutFooter,
   LayoutHeader,
-  type LayoutContainer,
 } from '../Layout';
 import {useCombobox} from '../Selector';
-import type {SelectorOptionData} from '../Selector';
 import type {SearchableItem, SearchSource} from '../Typeahead';
 import {
   BusyStartSettleContext,
@@ -170,7 +166,7 @@ defineOptions({name: 'AstryxCommandPalette', inheritAttrs: false});
 
 const t = useComponentTranslator();
 
-const props = withDefaults(defineProps<CommandPaletteProps>(), {
+const props = withDefaults(defineProps<CommandPaletteProps<T>>(), {
   isInline: false,
   width: 640,
   maxHeight: 480,
@@ -184,7 +180,12 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
-const slots = useSlots();
+// slots 类型镜像官方 renderItem / 结构插槽：item 与 props.renderItem 同构。
+const slots = defineSlots<{
+  input?: () => unknown;
+  footer?: () => unknown;
+  item?: (props: {item: T; isSelected: boolean}) => unknown;
+}>();
 
 // 官方把 `{...rest}`（BaseProps 的 className / style / id / data-* / aria-* 等）
 // 透传给 Dialog：class/style 显式绑定，其余原样透传；xstyle 走 Dialog 的 xstyle prop。
@@ -241,8 +242,16 @@ const NodeContent = defineComponent({
 const search = ref('');
 /** 乐观查询：按键立即更新，驱动输入框与空态。 */
 const optimisticSearch = ref('');
-const searchResults = ref<SearchableItem[]>([]);
-const optimisticResults = ref<SearchableItem[]>([]);
+interface CommandPaletteResult {
+  id: string;
+  label: string;
+  element?: unknown;
+  action?: unknown;
+  auxiliaryData?: unknown;
+}
+
+const searchResults = ref<CommandPaletteResult[]>([]);
+const optimisticResults = ref<CommandPaletteResult[]>([]);
 const isBusy = ref(false);
 const listId = useId();
 const announce = useAnnounceAt(() => dialogRef.value?.el ?? listRef.value?.el ?? null);
@@ -262,19 +271,25 @@ const selectItem = (itemValue: string): void => {
 };
 
 // ---- 扁平可选列表（与 ItemRenderer 的渲染顺序严格一致） -------------------
-function getGroup(item: SearchableItem): string | undefined {
+function getGroup(item: CommandPaletteResult): string | undefined {
   const aux = item.auxiliaryData as Record<string, unknown> | undefined;
   return typeof aux?.group === 'string' ? aux.group : undefined;
 }
 
-function buildSelectableItems(items: SearchableItem[]): SelectorOptionData[] {
+interface CommandPaletteSelectableItem {
+  value: string;
+  label?: string;
+  disabled?: boolean;
+}
+
+function buildSelectableItems(items: CommandPaletteResult[]): CommandPaletteSelectableItem[] {
   const hasGroups = items.some(item => getGroup(item) != null);
   if (!hasGroups) {
     return items.map(item => ({value: item.id, label: item.label}));
   }
   const groupOrder: string[] = [];
-  const groups = new Map<string, SearchableItem[]>();
-  const ungrouped: SearchableItem[] = [];
+  const groups = new Map<string, CommandPaletteResult[]>();
+  const ungrouped: CommandPaletteResult[] = [];
   for (const item of items) {
     const group = getGroup(item);
     if (group != null) {
@@ -287,7 +302,7 @@ function buildSelectableItems(items: SearchableItem[]): SelectorOptionData[] {
       ungrouped.push(item);
     }
   }
-  const result: SelectorOptionData[] = [];
+  const result: CommandPaletteSelectableItem[] = [];
   for (const heading of groupOrder) {
     for (const item of groups.get(heading) ?? []) {
       result.push({value: item.id, label: item.label});
@@ -299,7 +314,7 @@ function buildSelectableItems(items: SearchableItem[]): SelectorOptionData[] {
   return result;
 }
 
-const selectableItems = computed(() => buildSelectableItems(optimisticResults.value));
+const selectableItems = computed<CommandPaletteSelectableItem[]>(() => buildSelectableItems(optimisticResults.value));
 
 /** O(1) value → index（保留首个重复值，与官方 findIndex 行为一致）。 */
 const valueLookup = computed(() => {
@@ -317,7 +332,7 @@ const hasGroups = computed(() =>
 const groupedResults = computed(() => {
   if (!hasGroups.value) return [];
   const order: string[] = [];
-  const groups = new Map<string, SearchableItem[]>();
+  const groups = new Map<string, CommandPaletteResult[]>();
   for (const item of optimisticResults.value) {
     const group = getGroup(item);
     if (group == null) continue;
@@ -381,7 +396,7 @@ function runSearch(query: string): void {
   }
 
   void (async () => {
-    let items: SearchableItem[] = [];
+    let items: CommandPaletteResult[] = [];
     try {
       const result = isBootstrap
         ? props.searchSource.bootstrap()
@@ -413,8 +428,8 @@ function runSearch(query: string): void {
       const index = items.findIndex(item => item.id === value.value);
       if (index >= 0) {
         if (props.isInline) {
-          const item = items[index];
-          if (item) hoverHighlight({value: item.id}, index);
+          const option = selectableItems.value[index];
+          if (option) combobox.onItemMouseEnter(option, index);
         } else {
           combobox.setHighlightedIndex(index);
         }
@@ -530,11 +545,11 @@ function handleListMouseOver(event: MouseEvent): void {
 }
 
 // ---- 逐项渲染（官方 ItemRenderer / renderItem） --------------------------
-function renderItemNode(item: SearchableItem): unknown {
+function renderItemNode(item: CommandPaletteResult): unknown {
   const isSelected = item.id === value.value;
-  if (props.renderItem != null) return props.renderItem(item, isSelected);
+  if (props.renderItem != null) return props.renderItem(item as T, isSelected);
   const scoped = slots.item;
-  if (scoped != null) return scoped({item, isSelected});
+  if (scoped != null) return scoped({item: item as T, isSelected});
   return item.label;
 }
 
@@ -584,7 +599,7 @@ const contextValue: CommandPaletteContextValue = {
     return selectableItems.value;
   },
   get searchResults() {
-    return optimisticResults.value;
+    return optimisticResults.value as SearchableItem[];
   },
   selectItem,
   onKeyDown: handleKeyDown,
@@ -597,13 +612,6 @@ const contextValue: CommandPaletteContextValue = {
   },
 };
 
-// Dialog 的 Layout 容器名（官方由 Dialog 的 LayoutContainerContext 提供；
-// Vue 版 Dialog 目前用自己的同名私有 key，这里在子树内补一个同值 provider，
-// 保证 `data-container="dialog"` 与官方一致。见 docs/parity/CommandPalette.md。
-provide(
-  LayoutContainerContext,
-  computed<LayoutContainer | null>(() => 'dialog'),
-);
 provide(CommandPaletteContext, contextValue);
 provide(BusyStartSettleContext, registerBusyAnnouncementSettle);
 provide(CommandPaletteSurfaceContext, {

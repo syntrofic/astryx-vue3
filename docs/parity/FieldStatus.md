@@ -33,3 +33,9 @@ tooltip 变体丢了 margin/padding。
 **修法**：`FieldStatus.vue` 的 detached 规则选择器加 `[data-variant='tooltip']`。
 
 **修复后**：8/8 ✅、最大差异率 0.000%。
+
+## props API 差异（审计残留说明）
+
+- **联合分支**：官方 `FieldStatusProps` 含 deprecated `variant: 'tooltip'` 的
+  overload 分支。本地 `FieldStatusProps` 已扩为同形联合，保留该分支（含
+  deprecation 注释），与官方分支结构一致。

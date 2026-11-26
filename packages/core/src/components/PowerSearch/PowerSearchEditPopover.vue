@@ -23,7 +23,7 @@
           :partial-filter="partialFilter"
           :operator-options="operatorOptions"
           :max-menu-items="maxMenuItems"
-          :timezone-id="timezoneID"
+          :timezone-i-d="timezoneID"
           :is-read-only="isReadOnly"
           @operator-change="handleOperatorChange"
           @partial-filter-change="partialFilter = $event" />
@@ -95,7 +95,7 @@
             :config="config"
             :max-menu-items="maxMenuItems"
             :is-disabled="isReadOnly"
-            :timezone-id="timezoneID" />
+            :timezone-i-d="timezoneID" />
         </div>
       </HStack>
     </div>

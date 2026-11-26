@@ -56,3 +56,12 @@ TabMenu 使用内部 `ownsOutsidePan` 选项。打开菜单时，Popover 仍负�
 - 修复：`renderTriggerEl` 的 ref 回调（`triggerSlotProps.ref` / `setRenderTrigger`）统一走
   `resolveAnchor`（元素 → `$el` → `defineExpose({el})`）。sibling 模式的外部 `anchor` 由
   `Layer.vue` 的同款防御解析。
+
+## props API 差异（审计残留说明）
+
+- **attrs 落点**：官方 rest props 落在 surface（弹层根）上；Vue 的 `useAttrs()`
+  现由 `Popover.vue` 经 `PopoverSurface` / `PopoverSheet` 透传入 `Layer`，
+  由 Layer 合并到弹层根元素——与官方 rest-props 落点一致。
+- **内容/ref 类型为渲染器适配（2026-11-26 核实登记）**：`content`/`children` 为
+  `VNodeChild` 联合（官方 `ReactNode`）；`anchorRef` 为含 `ComponentPublicInstance`
+  的 `VueRef` 联合（官方 `RefObject<HTMLElement>`）——框架 ref 语义差异，不可消除。

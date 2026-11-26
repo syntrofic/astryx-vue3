@@ -97,24 +97,27 @@ const dots = computed(() => {
     stroke="var(--color-text-primary)" stroke-width="1" pointer-events="none" />
   <circle v-for="dot in dots" :key="dot.key" :cx="dot.x" :cy="dot.y" r="4"
     fill="var(--color-background-surface)" :stroke="dot.color" stroke-width="2" pointer-events="none" />
-  <Layer v-if="portal" :open="showCard" mode="fixed" :teleport-to="portal"
-    :x="coordinates.x" :y="coordinates.y" :dismiss-on-outside-press="false" :return-focus="false"
-    class-name="astryx-charts__tooltip">
-    <div v-if="showCard" ref="content" role="tooltip">
-      <component :is="renderContent" v-if="render" />
-      <VStack v-else :gap="1">
-        <Text type="body" weight="semibold">{{ String(xValue) }}</Text>
-        <Text v-if="rows.length === 1" type="supporting">{{ String(rows[0]?.value) }}</Text>
+  <!-- A Teleport retains its source namespace. The native popover needs HTML. -->
+  <foreignObject v-if="portal" width="0" height="0" aria-hidden="true">
+    <Layer :open="showCard" mode="fixed" :teleport-to="portal"
+      :x="coordinates.x" :y="coordinates.y" :dismiss-on-outside-press="false" :return-focus="false"
+      class-name="astryx-charts__tooltip">
+      <div v-if="showCard" ref="content" role="tooltip">
+        <component :is="renderContent" v-if="render" />
         <VStack v-else :gap="1">
-          <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
-            <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
-            <Text type="supporting">{{ row.label }}</Text>
-            <Text type="supporting" weight="semibold">{{ String(row.value) }}</Text>
-          </HStack>
+          <Text type="body" weight="semibold">{{ String(xValue) }}</Text>
+          <Text v-if="rows.length === 1" type="supporting">{{ String(rows[0]?.value) }}</Text>
+          <VStack v-else :gap="1">
+            <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
+              <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
+              <Text type="supporting">{{ row.label }}</Text>
+              <Text type="supporting" weight="semibold">{{ String(row.value) }}</Text>
+            </HStack>
+          </VStack>
         </VStack>
-      </VStack>
-    </div>
-  </Layer>
+      </div>
+    </Layer>
+  </foreignObject>
 </template>
 
 <style>

@@ -10,6 +10,7 @@
  */
 
 import type {CSSProperties} from 'vue';
+import type {VueRef} from '../../composables/useMergedRefs';
 import type {ButtonVariant} from '../Button';
 import type {XStyle} from '../../utils';
 
@@ -57,6 +58,8 @@ export interface AlertDialogProps {
    * @default 400
    */
   width?: number | string;
+  /** Receives the native dialog element for the modal presentation. */
+  elementRef?: VueRef<HTMLDialogElement>;
   /** 官方 xstyle（Dialog 根上合并）。 */
   xstyle?: XStyle;
   /** 官方 className。 */

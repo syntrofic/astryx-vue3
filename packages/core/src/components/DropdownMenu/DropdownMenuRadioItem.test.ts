@@ -85,7 +85,7 @@ describe('DropdownMenuRadioItem (interaction)', () => {
     radios[1]?.click();
     await flush();
     expect(onChange).toHaveBeenCalledWith('oldest');
-    expect(document.body.querySelector('[role="menu"]')).toBeNull();
+    expect(wrapper.get('button[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('false');
     wrapper.unmount();
   });
 });

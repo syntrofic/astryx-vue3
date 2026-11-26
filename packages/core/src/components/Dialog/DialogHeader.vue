@@ -13,7 +13,7 @@
         <div
           v-if="hasStartContent"
           class="astryx-dialog-header-start-content astryx-dialog-header__actions astryx-dialog-header__start-slot">
-          <slot name="start-content">{{ startContent }}</slot>
+          <slot name="start-content"><RenderContent :value="startContent" /></slot>
         </div>
         <div class="astryx-dialog-header-title-block astryx-dialog-header__title-block">
           <Heading
@@ -22,10 +22,10 @@
             :tabindex="-1"
             :data-autofocus="shouldAutoFocus ? 'dialog-title' : undefined"
             :class="['astryx-dialog-header__title', {'astryx-dialog-header__title--focusable': true}]">
-            <slot name="title">{{ title }}</slot>
+            <slot name="title"><RenderContent :value="title" /></slot>
           </Heading>
           <Text v-if="hasSubtitle" type="body" size="sm" color="secondary">
-            <slot name="subtitle">{{ subtitle }}</slot>
+            <slot name="subtitle"><RenderContent :value="subtitle" /></slot>
           </Text>
         </div>
         <div
@@ -35,7 +35,7 @@
             'astryx-dialog-header--end-block-comp': shouldCompensateEndBlock,
             'astryx-dialog-header--end-inline-comp': shouldCompensateEndInline,
           }">
-          <slot name="end-content">{{ endContent }}</slot>
+          <slot name="end-content"><RenderContent :value="endContent" /></slot>
           <Button
             v-if="hasOpenChange"
             variant="ghost"
@@ -82,16 +82,17 @@
  * 标记与官方 useTooltip 同形。
  */
 
-import {computed, useTemplateRef, onBeforeUnmount, onMounted, useAttrs, useSlots, type CSSProperties} from 'vue';
+import {computed, useTemplateRef, onBeforeUnmount, onMounted, useAttrs, useSlots, type CSSProperties, type FunctionalComponent} from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {Button} from '../Button';
 import {Heading} from '../Heading';
 import {Icon} from '../Icon';
 import {Text} from '../Text';
-import {useDialogContext, useLayoutContainer} from './Dialog.context';
+import {useLayoutContainer} from '../Layout';
+import {useDialogContext} from './Dialog.context';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Dialog/DialogHeader.generated';
-import type {DialogHeaderProps} from './Dialog.types';
+import type {DialogContent, DialogHeaderProps} from './Dialog.types';
 
 defineOptions({name: 'AstryxDialogHeader', inheritAttrs: false});
 
@@ -102,6 +103,7 @@ const props = withDefaults(defineProps<DialogHeaderProps>(), {
 
 const attrs = useAttrs();
 const slots = useSlots();
+const RenderContent: FunctionalComponent<{value?: DialogContent}> = ({value}) => value;
 registerEnglishFallback(english);
 const t = useComponentTranslator();
 const closeLabel = computed(() => t('@astryx.dialog.close'));
@@ -152,7 +154,7 @@ const callerClass = computed(() => attrs.class as string | undefined);
 const callerStyle = computed(() => attrs.style as CSSProperties | undefined);
 
 const rootClass = computed(() =>
-  cx(themeProps('layout-header', {container}).class, props.className, callerClass.value),
+  cx(themeProps('layout-header', {container: container.value ?? undefined}).class, props.className, callerClass.value),
 );
 
 /**

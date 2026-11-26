@@ -42,7 +42,10 @@ registerEnglishFallback(english);
 defineOptions({name: 'SideNavCollapseButton', inheritAttrs: true});
 
 // 官方默认 size='sm'（Button 的 icon-only 折叠按钮尺寸）。
-const props = withDefaults(defineProps<SideNavCollapseButtonProps>(), {size: 'sm'});
+const props = withDefaults(defineProps<SideNavCollapseButtonProps>(), {
+  children: undefined,
+  size: 'sm',
+});
 
 const rootEl = useTemplateRef<InstanceType<typeof Button> | null>('rootEl');
 const contextCollapse = useSideNavCollapse();

@@ -8,7 +8,6 @@ import {groupItems, themeProps} from '../../utils';
 import {Popover} from '../Popover';
 import type {SearchableItem} from '../Typeahead';
 import {ChatContentNode} from './ChatContentNode';
-import type {ChatContent} from './chatTypes';
 import type {ChatComposerTrigger} from './ChatComposerInput.types';
 import type {ChatComposerToken} from './chatComposerToken';
 import {useChatTranslate} from './i18n';
@@ -398,7 +397,7 @@ export function useTriggerMenu(options: Options) {
           onMouseenter: () => highlightFromHover(position),
         }, trigger.renderItem == null
           ? [h('span', {class: `${prefix}-item-label`}, item.label)]
-          : [h(ChatContentNode, {content: trigger.renderItem(item) as ChatContent})]);
+          : [h(ChatContentNode, {content: trigger.renderItem(item)})]);
       });
       return group.heading == null
         ? groupRows
@@ -433,7 +432,7 @@ export function useTriggerMenu(options: Options) {
         ? [h('div', {class: `${prefix}-loading`}, loadingText.value)]
         : items.value.length === 0
           ? [h('div', {class: `${prefix}-empty`}, [
-              h(ChatContentNode, {content: (trigger.emptySearchText ?? t('@astryx.chatTriggerMenu.noResults')) as ChatContent}),
+              h(ChatContentNode, {content: trigger.emptySearchText ?? t('@astryx.chatTriggerMenu.noResults')}),
             ])]
           : rows),
     });

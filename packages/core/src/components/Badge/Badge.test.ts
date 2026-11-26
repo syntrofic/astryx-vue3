@@ -94,6 +94,24 @@ describe('Badge — SSR 结构与 data 属性', () => {
     expect(html).not.toContain('title=');
     expect(html).not.toContain('astryx-badge--has-label');
   });
+
+  it('hydrates a text badge whose optional icon is absent', async () => {
+    const render = () => h(Badge, {label: 'Active'});
+    const host = document.createElement('div');
+    host.innerHTML = await renderToString(createSSRApp({render}));
+    const label = host.querySelector('.astryx-badge__label');
+    const app = createSSRApp({render});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      app.mount(host);
+      expect(host.querySelector('.astryx-badge__label')).toBe(label);
+      expect(label?.textContent).toBe('Active');
+      expect(warn.mock.calls.flat().join(' ')).not.toMatch(/hydration.*mismatch/iu);
+    } finally {
+      app.unmount();
+      warn.mockRestore();
+    }
+  });
 });
 
 describe('Badge — 插槽与 attrs 透传', () => {

@@ -39,6 +39,11 @@ function violationKey(component, story, ruleId) {
   return `${storyKey(component, story)}::${ruleId}`;
 }
 
+function publishedStoryKeys({owner, publishedId}) {
+  if (!publishedId) return [];
+  return [...new Set([storyKey(owner, publishedId), storyKey(owner.toLowerCase(), publishedId)])];
+}
+
 function violationIdentities(report, component, story, storyId) {
   const legacyStoryKey = storyKey(component, story);
   const auditedStories = Array.isArray(report?.auditedStories)
@@ -60,6 +65,7 @@ function violationIdentities(report, component, story, storyId) {
   return owners.map(entry => ({
     keyPrefix: storyKey(entry.owner, entry.storyId),
     legacyKeyPrefix: entry.legacyStoryKey || legacyStoryKey,
+    publishedKeyPrefixes: publishedStoryKeys(entry),
     component: entry.owner,
     story: entry.storyId,
   }));
@@ -99,6 +105,7 @@ function collectViolations(report) {
             occurrences.push({
               key: `${identity.keyPrefix}::${violation.id}`,
               legacyKey: `${identity.legacyKeyPrefix}::${violation.id}`,
+              publishedKeys: (identity.publishedKeyPrefixes ?? []).map(prefix => `${prefix}::${violation.id}`),
               component: identity.component,
               story: identity.story,
               ruleId: violation.id,
@@ -172,7 +179,7 @@ function hasOnePackage(owners) {
 function auditedScope(report) {
   if (Array.isArray(report?.auditedStories)) {
     const canonicalStoryKeys = new Set(
-      report.auditedStories.map(entry => storyKey(entry.owner, entry.storyId)),
+      report.auditedStories.flatMap(entry => [storyKey(entry.owner, entry.storyId), ...publishedStoryKeys(entry)]),
     );
     const exactLegacyStoryKeys = Object.entries(report.legacyStoryOwners || {})
       .filter(
@@ -228,7 +235,7 @@ function baselineKeyWasAudited(key, scope) {
 }
 
 function safeLegacyAliases(occurrence, report) {
-  const aliases = new Set();
+  const aliases = new Set(occurrence.publishedKeys ?? []);
   if (!occurrence.legacyKey) return aliases;
   if (occurrence.legacyKey === occurrence.key) {
     aliases.add(occurrence.legacyKey);

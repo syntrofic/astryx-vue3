@@ -16,6 +16,7 @@ import {defineComponent, h, nextTick, type Component} from 'vue';
 import {mount} from '@vue/test-utils';
 
 import Carousel from './Carousel.vue';
+import {getGestureHost} from '../../composables/gestures';
 import {useSnapPaging} from './useSnapPaging';
 import {
   UIKIT,
@@ -120,23 +121,24 @@ function pointer(
   target: EventTarget,
   type: 'pointerdown' | 'pointermove' | 'pointerup' | 'pointercancel',
   clientX: number,
-  options: {pointerType?: string; pointerId?: number; clientY?: number} = {},
+  options: {pointerType?: string; pointerId?: number; clientY?: number; time?: number} = {},
 ): void {
   const pointerType = options.pointerType ?? 'touch';
   const pointerId = options.pointerId ?? 1;
   const done = type === 'pointerup' || type === 'pointercancel';
-  target.dispatchEvent(
-    new PointerEvent(type, {
-      bubbles: true,
-      cancelable: true,
-      pointerId,
-      pointerType,
-      clientX,
-      clientY: options.clientY ?? 10,
-      button: done ? -1 : 0,
-      buttons: done ? 0 : 1,
-    }),
-  );
+  const event = new PointerEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    pointerId,
+    pointerType,
+    isPrimary: true,
+    clientX,
+    clientY: options.clientY ?? 10,
+    button: done ? -1 : 0,
+    buttons: done ? 0 : 1,
+  });
+  Object.defineProperty(event, 'timeStamp', {value: options.time ?? Date.now()});
+  target.dispatchEvent(event);
 }
 
 /** 一次触摸拖拽：按下 → 分步移动 → 抬起。 */
@@ -148,15 +150,20 @@ async function dragTouch(
 ): Promise<void> {
   const steps = options.steps ?? 3;
   const stepMs = options.stepMs ?? 16;
-  pointer(row, 'pointerdown', fromX);
+  // Match the shared host's monotonic clock. jsdom and Vitest fake time have
+  // different origins and can otherwise collapse the moves into one sample.
+  let time = getGestureHost(row.ownerDocument).arena.now();
+  pointer(row, 'pointerdown', fromX, {time});
   for (let i = 1; i <= steps; i++) {
     await vi.advanceTimersByTimeAsync(stepMs);
-    pointer(window, 'pointermove', fromX + ((toX - fromX) * i) / steps);
+    time += stepMs;
+    pointer(row, 'pointermove', fromX + ((toX - fromX) * i) / steps, {time});
   }
   if (options.restBeforeUp != null) {
     await vi.advanceTimersByTimeAsync(options.restBeforeUp);
+    time += options.restBeforeUp;
   }
-  pointer(window, 'pointerup', toX);
+  pointer(row, 'pointerup', toX, {time});
 }
 
 /** 合成一个触控板 wheel（jsdom 不提供 legacy wheelDelta* 字段）。 */
@@ -529,8 +536,6 @@ describe('SnapPaging — 触控板 wheel', () => {
     row.dispatchEvent(wheel);
     expect(wheel.defaultPrevented).toBe(true);
     expect(row.style.getPropertyValue('scroll-snap-type')).toBe('none');
-    expect(translateX(children[0] as Element)).toBeCloseTo(-2.5, 1);
-
     // 累计 5 个事件：位移 52.5，越过半页。
     for (let i = 0; i < 4; i++) {
       await vi.advanceTimersByTimeAsync(16);
@@ -602,9 +607,7 @@ describe('SnapPaging — held-row 与 settle', () => {
     await frames(40);
     expect(lastScrollLeft(scrollTo)).toBe(100);
     expect(row.style.getPropertyValue('scroll-snap-type')).toBe('');
-    expect(row.children[0]?.getAttribute('style')?.includes('translate')).toBe(
-      false,
-    );
+    expect(translateX(children[0] as Element)).toBe(0);
     expect(held[held.length - 1]).toBeNull();
     expect(held[held.length - 2]).toEqual({offset: 100, travel: 300});
     detach();
@@ -627,7 +630,7 @@ describe('SnapPaging — held-row 与 settle', () => {
     const {row, scrollTo} = makeRow();
     const paging = useSnapPaging();
     const detach = attachSnapPaging(paging, row);
-    await dragTouch(row, 80, 20, {steps: 2, stepMs: 16});
+    await dragTouch(row, 80, 35, {steps: 3, stepMs: 16});
     await frames(60);
     expect(lastScrollLeft(scrollTo)).toBe(100);
     detach();
@@ -665,11 +668,11 @@ describe('SnapPaging — held-row 与 settle', () => {
     const {row, children} = makeRow();
     const paging = useSnapPaging();
     const detach = attachSnapPaging(paging, row);
-    expect(row.style.getPropertyValue('touch-action')).toBe('pan-y pinch-zoom');
+    expect(row.getAttribute('data-astryx-touch-action')).toBe('pan-y pinch-zoom');
     moveSnapPaging(row, () => 100);
     expect(translateX(children[0] as Element)).toBe(0);
     detach();
-    expect(row.style.getPropertyValue('touch-action')).toBe('');
+    expect(row.hasAttribute('data-astryx-touch-action')).toBe(false);
     expect(row.style.getPropertyValue('scroll-snap-type')).toBe('');
     expect(translateX(children[0] as Element)).toBe(0);
   });

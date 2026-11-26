@@ -214,6 +214,7 @@ import {ensureDateInputPopoverStyles} from './DateInput.popoverStyles';
 import {getInputARIA, joinAriaIDs} from '../../utils/inputAria';
 import {isImeKeyEvent} from '../../composables/platform';
 import {useInputContainer} from '../../composables/useInputContainer';
+import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
 import {
   createDateConstraintCheck,
   useTypedDateField,
@@ -293,6 +294,7 @@ const calendarEl = ref<InstanceType<typeof Calendar> | null>(null);
 const popoverEl = ref<HTMLElement | null>(null);
 const fieldEl = ref<HTMLElement | null>(null);
 const inputEl = ref<HTMLInputElement | null>(null);
+useBusyAnnouncement(() => isBusy.value, () => strings.loading, inputEl);
 
 // ---------------------------------------------------------------------------
 // aria 连线（官方 getInputARIA + joinAriaIDs）

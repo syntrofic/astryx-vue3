@@ -13,6 +13,8 @@
  */
 
 import type {Ref, VNodeChild} from 'vue';
+import type {BaseProps} from '../../BaseProps';
+import type {VueRef} from '../../composables/useMergedRefs';
 import type {SizeValue, XStyle} from '../../utils';
 import type {ResizableSize} from './Resizable.utils';
 
@@ -154,7 +156,9 @@ export interface ResizableProps {
 /** 手柄 pill 的放置侧。 */
 export type PillPlacement = 'start' | 'end' | 'center' | 'auto';
 
-export interface ResizeHandleProps {
+export interface ResizeHandleProps extends Omit<BaseProps<HTMLDivElement>, 'style'> {
+  /** Native separator element ref. */
+  elementRef?: VueRef<HTMLDivElement>;
   /**
    * 布局方向——决定光标与指示器朝向。@default 'horizontal'
    */

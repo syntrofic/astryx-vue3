@@ -142,8 +142,8 @@ function eventSurface(canvas: HTMLElement) {
 }
 
 function tooltipHost(canvas: HTMLElement) {
-  return eventSurface(canvas)?.closest('.astryx-charts__plot')
-    ?.querySelector<HTMLElement>('[role="tooltip"]') ?? null;
+  return eventSurface(canvas)?.ownerSVGElement?.parentElement
+    ?.querySelector<HTMLElement>('.astryx-charts__tooltip:has([role="tooltip"])') ?? null;
 }
 
 async function waitFor(

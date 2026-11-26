@@ -88,15 +88,16 @@ function readQuoted(
       return {value: utf8.decode(new Uint8Array(bytes)), end: i + 1};
     }
     if (ch === '\\' && i + 1 < text.length) {
-      const next = text[i + 1];
+      const next = text.charAt(i + 1);
       const octal = /^[0-7]{3}/.exec(text.slice(i + 1, i + 4));
       if (octal != null) {
         bytes.push(parseInt(octal[0], 8));
         i += 4;
         continue;
       }
-      if (next in C_ESCAPES) {
-        bytes.push(C_ESCAPES[next]);
+      const escaped = C_ESCAPES[next];
+      if (escaped !== undefined) {
+        bytes.push(escaped);
         i += 2;
         continue;
       }
@@ -203,7 +204,7 @@ function emptyFile(): MutableFile {
  * tab+timestamp and decodes a quoted path.
  */
 function cleanPath(raw: string, prefix: 'a/' | 'b/'): string | null {
-  let path = unquotePath(raw.split('\t')[0].trim());
+  let path = unquotePath(raw.split('\t', 1)[0]!.trim());
   if (path === '/dev/null') {
     return null;
   }
@@ -279,7 +280,7 @@ export function parseUnifiedDiff(patch: string): DiffViewerFile[] {
   };
 
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
+    const line = lines[i]!;
 
     // Inside a hunk: consume body lines until both counts are spent.
     if (hunk != null && (oldRemaining > 0 || newRemaining > 0)) {
@@ -339,10 +340,8 @@ export function parseUnifiedDiff(patch: string): DiffViewerFile[] {
       continue;
     }
 
-    if (
-      line.startsWith('--- ') &&
-      (lines[i + 1]?.startsWith('+++ ') ?? false)
-    ) {
+    const nextLine = lines[i + 1];
+    if (line.startsWith('--- ') && nextLine?.startsWith('+++ ')) {
       // A `---`/`+++` pair opens a new file unless it belongs to a
       // `diff --git` header whose hunks have not started yet. A binary entry
       // never takes a pair: in `diff -r` output it was a file of its own.
@@ -352,7 +351,7 @@ export function parseUnifiedDiff(patch: string): DiffViewerFile[] {
       }
       const current: MutableFile = file;
       current.oldPath = cleanPath(line.slice(4), 'a/');
-      current.newPath = cleanPath(lines[i + 1].slice(4), 'b/');
+      current.newPath = cleanPath(nextLine.slice(4), 'b/');
       if (current.oldPath == null && current.status == null) {
         current.status = 'added';
       } else if (current.newPath == null && current.status == null) {

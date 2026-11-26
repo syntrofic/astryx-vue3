@@ -60,7 +60,7 @@ const BadgeNode = defineComponent({
       (content != null && typeof content === 'object' && !Array.isArray(content) && !isVNode(content))) {
       return h(content as Component);
     }
-    return isRenderableValue(content) ? content as VNodeChild : '';
+    return isRenderableValue(content) ? content as VNodeChild : null;
   },
 });
 

@@ -198,10 +198,6 @@ function unmountDecorator(readOnly: boolean): Fixture['play'] {
     );
     landscape.click();
     const control = await waitFor(canvas, signal, () => findButton(canvas, 'Smaller'));
-    const layer = await waitFor(canvas, signal, () => {
-      const ids = control.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
-      return ids.map(id => document.getElementById(id)).find(node => node?.getAttribute('role') === 'tooltip');
-    });
     const rect = control.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) throw new Error('The tooltip trigger is not visible');
     const coordinates = {clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2};
@@ -210,11 +206,16 @@ function unmountDecorator(readOnly: boolean): Fixture['play'] {
     control.dispatchEvent(new view.PointerEvent('pointerenter', pointer));
     control.dispatchEvent(new view.MouseEvent('mouseover', {...coordinates, bubbles: true}));
     control.dispatchEvent(new view.MouseEvent('mouseenter', coordinates));
-    await waitFor(canvas, signal, () => {
+    const layer = await waitFor(canvas, signal, () => {
+      const ids = control.getAttribute('aria-describedby')?.split(/\s+/) ?? [];
+      const tooltip = ids.map(id => document.getElementById(id))
+        .find(node => node?.getAttribute('role') === 'tooltip');
+      if (!tooltip) return;
+      const host = tooltip.closest('[popover]') ?? tooltip;
       const isOpen = view.CSS.supports('selector(:popover-open)')
-        ? layer.matches(':popover-open')
-        : layer.getClientRects().length > 0;
-      return isOpen ? layer : undefined;
+        ? host.matches(':popover-open')
+        : host.getClientRects().length > 0;
+      return isOpen ? tooltip : undefined;
     });
     if (layer.textContent?.trim() !== 'Narrow it') {
       throw new Error('The Smaller control did not open its own tooltip');

@@ -8,7 +8,7 @@
 - 共享 composable：`packages/core/src/composables/useScrollableArea.ts` +
   `scrollGeometry.ts` + `scrollGeometrySubscriptions.ts` + `scrollOwnerRegistry.ts`
   （与 ScrollableArea 共用，Table 内**无本地滚动几何副本**）
-- 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（含行/列窗口化；jsdom 全量 fallback 显式策略）**
+- 结论：**SSR DOM 通过，CSS 声明审计无阻塞，浏览器交互待完成验收。**
 - i18n：已接线（无 Provider 时英文回退，DOM 不变）。Table 本体 2 key：`@astryx.table.label`
   （滚动区域默认名）与 `@astryx.table.noData`（默认空状态标题）；选择插件 3 key；
   其余插件 8 key。`TableSelectionToolbar` 见其独立报告。
@@ -48,16 +48,15 @@
 
 ## 2. 样式（L3）
 
-`parity:css`：131 style keys，**0 ❌ / 0 多余属性 / ✅ 44 / ⚠️ 87**：
+`parity:css` 覆盖 131 个样式键，92 项匹配，39 项提醒，额外属性为 0。
 
-- 87 条 ⚠️ 中 84 条是**声明面占位**（未渲染插件的 style key 以 `astryx-table__vendor-*`
-  选择器声明级 vendor，供声明级校验与主题覆写面保留）；随插件移植逐步迁为真实选择器。
+- 其中 35 项提醒来自声明占位。需要检查这些样式是否已可从对应插件路径渲染。
+- 固定列、行移动期间的分隔线、滚动渐隐和展开面板密度规则改用固定版的 CSS 声明。Table 目录 60 条单测通过。
 - 窗口化的两个官方 style key 已从占位迁为真实规则：
   `scrollWrapperStyles.blockViewport`（`--_table-bleed-block-start/end`、`height`、`min-height`）
   与 `TableColumnWindow.styles.spacer`（width/min-width/max-width/padding/border-width，
   由列 spacer 内联样式产出，声明集合与官方一致）。
 - 其余值差异：`content: ""`（StyleX 归一化形态）与 ADR-4 动态值变量间接，均已登记。
-- 声明面覆盖含**未移植插件**的 style keys；随插件移植逐步迁移为真实选择器。
 
 ## 3. 行为
 

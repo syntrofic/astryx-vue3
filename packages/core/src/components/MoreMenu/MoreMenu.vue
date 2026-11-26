@@ -1,7 +1,6 @@
 <template>
   <DropdownMenu
     ref="menu"
-    :class="menuClassName"
     :class-name="menuClassName"
     :xstyle="xstyle"
     :style="style"
@@ -123,6 +122,6 @@ const buttonProps = computed<DropdownMenuButtonProps>(() => ({
 
 /** 官方透传 style / xstyle / className 到 DropdownMenu（作用于菜单元素）。 */
 const style = computed<CSSProperties | undefined>(
-  () => (attrs.style as CSSProperties | undefined) ?? undefined,
+  () => props.style ?? (attrs.style as CSSProperties | undefined) ?? undefined,
 );
 </script>

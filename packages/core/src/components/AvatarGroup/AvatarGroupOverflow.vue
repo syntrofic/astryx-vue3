@@ -43,7 +43,7 @@ registerEnglishFallback(english);
 
 defineOptions({name: 'AstryxAvatarGroupOverflow', inheritAttrs: false});
 
-const props = defineProps<AvatarGroupOverflowProps>();
+const props = withDefaults(defineProps<AvatarGroupOverflowProps>(), {children: undefined});
 
 /** 官方 BORDER_WIDTH = 2；OVERFLOW_FONT_RATIO = 0.35。 */
 const BORDER_WIDTH = 2;

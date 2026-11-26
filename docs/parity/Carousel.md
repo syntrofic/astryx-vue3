@@ -93,3 +93,8 @@
 - `label` / `scrollLeft` / `scrollRight` / `slideLabel` 四个 key 全部走共享 i18n
   （`useComponentTranslator`），删除 `Carousel.i18n.ts`；`{current, number}` /
   `{total, number}` 由共享 ICU 子集格式化。Carousel 45 例通过。
+
+## props API 差异（审计残留说明）
+
+- **`containerRef`（Vue 适配）**：官方 `ref` 转发容器元素；React ref 无法作
+  Vue prop，故投影为具名 `containerRef` prop。

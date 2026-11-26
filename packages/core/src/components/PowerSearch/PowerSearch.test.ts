@@ -119,8 +119,8 @@ async function waitForMenu() {
 
 async function selectFirstOption(wrapper: ReturnType<typeof mount>) {
   const input = inputOf(wrapper);
-  await input.trigger('keydown', {key: 'ArrowDown'});
-  await nextTick();
+  // Upstream highlights the first row as soon as results load; Enter selects it
+  // directly. ArrowDown would move the highlight to the second row.
   await input.trigger('keydown', {key: 'Enter'});
   await waitForMenu();
 }
@@ -152,7 +152,7 @@ describe('PowerSearch SSR', () => {
     for (const size of ['sm', 'md', 'lg']) {
       const html = await ssr({size});
       expect(html, size).toContain(`data-size="${size}"`);
-      expect(html, size).toContain(`astryx-field-input__box--size-${size}`);
+      expect(html, size).toContain(`astryx-tokenizer--size-${size}`);
     }
   });
 
@@ -328,7 +328,7 @@ describe('PowerSearch 交互', () => {
         {...filters[1], isReadOnly: true},
       ],
     });
-    const clear = wrapper.get('.astryx-power-search__clear-button');
+    const clear = wrapper.get('.astryx-tokenizer__clear');
     await clear.trigger('click');
     const emitted = wrapper.emitted('change');
     expect(emitted?.[0]?.[1]).toBe('remove');

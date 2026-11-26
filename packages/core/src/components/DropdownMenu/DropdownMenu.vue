@@ -17,7 +17,7 @@
     :aria-haspopup="usesSheet || hasRegions ? 'dialog' : 'menu'"
     :aria-expanded="isOpen"
     :aria-controls="usesSheet ? undefined : hasRegions ? layerId : menuId"
-    @click.capture="handleTriggerClickCapture"
+    :onClickCapture="handleTriggerClickCapture"
     @click="handleTriggerClick"
     @keydown="handleTriggerKeyDown"
     @pointerdown="handleTriggerPointerDown"
@@ -169,6 +169,7 @@ import {containsAlongFlatTree, deepActiveElementFor} from '../../composables/fla
 import {useIsHydrating} from '../../composables/useIsHydrating';
 import {PressGroupContext} from '../../composables/pressGroupContext';
 import {useFocusReturnVisibility} from '../../composables/useFocusReturnVisibility';
+import {useElementRef} from '../../composables/useMergedRefs';
 import {Button} from '../Button';
 import {MenuBottomSheet, preloadMenuBottomSheetActionList} from './lazyMenuBottomSheet';
 import MenuSurfaceProvider from './MenuSurfaceProvider';
@@ -277,15 +278,27 @@ const buttonLabel = computed(
  * 透传给 Button 的 props（去掉本组件接管字段）。官方
  * `tooltip={isOpen ? undefined : button.tooltip}`：关闭透传、打开清空，
  * tooltip 由 Button 的 Tooltip/Layer 子系统渲染。
+ * `ref` 必须摘出：Vue 会把 v-bind 对象里的 `ref` 键当作模板 ref，
+ * 与 `:ref="setTriggerEl"` 冲突；调用方 ref 改由下方 useElementRef 合并。
  */
 const buttonProps = computed(() => {
-  const {endContent: _endContent, children: _children, ...rest} = button.value ?? {};
+  const {endContent: _endContent, children: _children, ref: _consumerRef, ...rest} = button.value ?? {};
   return {
     ...rest,
     label: buttonLabel.value,
     tooltip: isOpen.value ? undefined : button.value?.tooltip,
   };
 });
+
+/**
+ * 官方 `useMergedRefs(buttonRef, modality.ref, button.ref)`（bottom-sheet
+ * 路径）与 `buttonTriggerRef`（popover 路径）：调用方在 `button` 配置对象里
+ * 传的 `ref` 随菜单自己的 trigger ref 一起接收渲染出的 `<button>` 元素。
+ */
+useElementRef(
+  () => triggerEl.value as HTMLButtonElement | null,
+  () => button.value?.ref,
+);
 
 const hasChevron = computed(() => props.hasChevron && !isIconOnly.value);
 const triggerEndContent = computed(() =>
@@ -479,6 +492,12 @@ onBeforeUnmount(() => {
   releaseInvoker?.();
 });
 
+/**
+ * 模板里用 `:onClickCapture` 而不是 `@click.capture`：两者客户端编译产物相同
+ * （`onClickCapture` 键），但 SSR 编译会把 `@click.capture` 与 `@click` 归并进
+ * 同一个 `onClick` 数组（capture 在 SSR 无意义），触发 Button 的 Function prop
+ * 校验噪音；显式 prop 绑定在两条编译路径下键名都保持不变。
+ */
 function handleTriggerClickCapture(event: MouseEvent): void {
   if (triggerEl.value?.getAttribute('popovertarget') === layerId && releaseInvoker) {
     event.preventDefault();
@@ -506,6 +525,9 @@ function handleTriggerContextMenu(event: MouseEvent): void {
 function handleOpeningPress(pointerType: string): boolean {
   if (isOpen.value) {
     if (pointerType === 'mouse') {
+      // The controller may decline the close request. Keep the trigger a
+      // native invoker for this press so light dismiss cannot close it first.
+      if (isControlled.value) holdTriggerInvoker(triggerEl.value);
       props.onClick?.();
       closeMenu();
     }
@@ -610,8 +632,8 @@ const menuPress = useMenuPress(() => ({
 // ---- 派生 class / style / aria --------------------------------------------
 const menuClass = computed(() =>
   cx(
+    // themeProps 已输出稳定契约类 `astryx-dropdown-menu`，不再手拼（契约：禁止重复）。
     themeProps('dropdown-menu', {presentation: 'popover'}).class,
-    'astryx-dropdown-menu',
     hasOverflow.value && 'astryx-dropdown-menu__scrollable',
     hasRegions.value && 'astryx-dropdown-menu__in-frame',
     hasRegions.value && isMenuKeyboardFocused.value && focusOutlineStyles.focusVisible,
@@ -949,9 +971,10 @@ defineExpose({
     display: block;
     max-inline-size: none;
     max-height: none;
-    background: none;
+    background-color: transparent;
     box-shadow: none;
-    border: none;
+    border-width: 0;
+    border-style: none;
     border-radius: 0;
     touch-action: auto;
     width: 100%;

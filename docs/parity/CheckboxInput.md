@@ -92,3 +92,13 @@
 - 原生 checkbox：Space 切换（浏览器行为）；本组件不拦截键盘事件，`onClick`/键盘
   监听按官方顺序透传到 input（禁用时除 focus/blur 外的 `on*` 全部撤下）。
 - `changeAction` pending 期间阻塞激活（官方 `isBusy` 守卫），并恢复原生 indeterminate。
+
+## props API 差异（审计残留说明）
+
+- **`rowPressSurface` prop 移除**：官方无此公开 prop——行按压归属经内部
+  `CheckboxRowPressContext`（`createLayerScopedContext`）传递。本地还原同款：
+  新增 `CheckboxRowPressContext.ts`（复用 `Layer/layerScopedContext`），
+  `CheckboxInput.vue` `inject`（默认 `false`），`CheckboxListItem` 在 setup 中
+  `provide(rowOwnsPress)`。Vue 的 provide/inject 只及声明在 `CheckboxListItem`
+  模板内的子树——行插槽内容属于消费方实例树，天然不会误取该值，与官方
+  Provider 仅包裹 checkbox 的作用域语义一致。

@@ -312,7 +312,7 @@ describe('FileInput — 交互', () => {
     expect(wrapper.text()).toContain('Drop files here');
   });
 
-  it('disabled + disabledMessage：容器接线 aria-describedby（Tooltip sibling）', async () => {
+  it('disabled + disabledMessage：选择按钮接线 aria-describedby（Tooltip sibling）', async () => {
     const wrapper = mount(FileInput, {
       props: {
         label: 'Resume',
@@ -322,7 +322,7 @@ describe('FileInput — 交互', () => {
       },
     });
     await flushPromises();
-    expect(wrapper.find('.astryx-file-input').attributes('aria-describedby')).toBeTruthy();
+    expect(wrapper.get('button[aria-disabled="true"]').attributes('aria-describedby')).toBeTruthy();
     // SSR 只渲染 tooltip 的惰性 <template> 哨兵。
     expect(wrapper.html()).toContain('<template>');
   });

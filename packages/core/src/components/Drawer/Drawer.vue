@@ -362,7 +362,7 @@ useModalOutlet(dialogEl, () => isOpen.value && props.hasScrim);
     transform: translateX(100%);
   }
 
-  .astryx-drawer--open {
+  .astryx-drawer[data-side].astryx-drawer--open {
     transform: translateX(0);
   }
 
@@ -373,6 +373,14 @@ useModalOutlet(dialogEl, () => isOpen.value && props.hasScrim);
 
     .astryx-drawer[data-side='start'].astryx-drawer--open {
       transform: translateX(-100%);
+    }
+
+    .astryx-drawer[data-side='end'].astryx-drawer--open:dir(rtl) {
+      transform: translateX(-100%);
+    }
+
+    .astryx-drawer[data-side='start'].astryx-drawer--open:dir(rtl) {
+      transform: translateX(100%);
     }
   }
 

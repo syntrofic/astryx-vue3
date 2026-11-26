@@ -18,7 +18,7 @@ function bindHost(element: unknown): void {
   <div
     class="astryx-dropdown-menu__drill-tree"
     :hidden="drilled"
-    :inert="drilled">
+    :inert="drilled || undefined">
     <slot />
   </div>
   <div :ref="bindHost" class="astryx-dropdown-menu__drill-tree" />

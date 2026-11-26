@@ -126,7 +126,7 @@ export const specBadgePlugin = createMarkdownPlugin<
 // Use its synchronous text-to-break behavior through the same Remark adapter.
 const remarkBreaks: MarkdownRemarkPlugin = () => tree => {
   function replaceBreaks(node: DemoNode) {
-    if (node.type === 'link' || node.children == null) return;
+    if (node.children == null) return;
     node.children = node.children.flatMap(child => {
       if (child.type !== 'text' || typeof child.value !== 'string') {
         replaceBreaks(child);

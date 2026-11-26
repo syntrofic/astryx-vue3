@@ -8,6 +8,7 @@
  * @position DropdownMenu 家族；单选组（role="group" 的 menuitemradio）。
  */
 
+import type {VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 export interface DropdownMenuRadioGroupProps {
@@ -32,7 +33,7 @@ export interface DropdownMenuRadioGroupProps {
    */
   hasCloseOnSelect?: boolean;
   /** 组内的 DropdownMenuRadioItem。 */
-  children?: unknown;
+  children?: VNodeChild;
   /** 普通 CSS 属性对象/数组。 */
   xstyle?: XStyle;
   /** 迁移别名（官方 className）。 */

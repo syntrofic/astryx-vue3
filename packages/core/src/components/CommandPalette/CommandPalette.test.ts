@@ -168,7 +168,9 @@ describe('CommandPalette — 搜索与列表', () => {
     await flushPromises();
     await nextTick();
     expect(wrapper.find('[role="listbox"]').exists()).toBe(false);
-    expect(wrapper.find('.astryx-command-palette-empty').text()).toBe('No results');
+    await vi.waitFor(() => {
+      expect(wrapper.find('.astryx-command-palette-empty').text()).toBe('No results');
+    });
     wrapper.unmount();
   });
 
@@ -183,7 +185,10 @@ describe('CommandPalette — 搜索与列表', () => {
     });
     await flushPromises();
     await nextTick();
-    expect(wrapper.find('.astryx-command-palette-empty').text()).toBe('Type to search');
+    // 同上：bootstrap 空态依赖异步链，等最终态。
+    await vi.waitFor(() => {
+      expect(wrapper.find('.astryx-command-palette-empty').text()).toBe('Type to search');
+    });
     wrapper.unmount();
   });
 

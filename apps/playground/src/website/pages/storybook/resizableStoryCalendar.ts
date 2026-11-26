@@ -57,5 +57,6 @@ export const GrabZoneOnShortItems = {
     h(CalendarEvent, {testId: 'thirty', minutes: 30, initialTop: 24, pillPlacement: args.pillPlacement as PillPlacement, position: args.position as Position}),
     h(CalendarEvent, {testId: 'fifteen', minutes: 15, initialTop: 120, pillPlacement: args.pillPlacement as PillPlacement, position: args.position as Position}),
   ]), {pillPlacement: 'auto', position: 'inline'}),
+  rtlAudit: {D5: {physical: 'resize-handle', within: '.astryx-resize-handle__pill--vertical'}},
   argOptions: {pillPlacement: ['auto', 'start', 'center', 'end'], position: ['inline', 'overlay']},
 };

@@ -102,12 +102,8 @@
     "reason": "The ThreeD documentation family renders Cartesian x/y/z data visualizations in SVG and WebGL. Its axes and pointer-drag rotation are physical data-space interactions that intentionally remain invariant across writing directions; it has no reading-order controls, inline-start/end placement, directional glyphs, or overlays to mirror."
   },
   {
-    "component": "core/Button",
-    "reason": "Button lays out icon, label, and end content in an inline flex row with logical gap and `paddingInline` only; its source carries no physical `left`/`right`, margin, padding, border, or inset anywhere, and the loading overlay is pinned with `insetInlineStart`/`insetInlineEnd`. Nothing is side-specific, nothing scrolls or drags, and the only positioned affordance is the disabled-reason tooltip, which sits on the block axis (above) rather than to a side. The icon slot mirrors with the flex row by construction, and the glyphs the stories use are non-directional. Verified by the audit's own detectors over every Button and IconButton story: D1 icon-mirror, D5 positional-mirror, and the decoration pass all returned N-A with zero not-RTL findings."
-  },
-  {
     "component": "core/IconButton",
-    "reason": "IconButton is a thin wrapper that renders Button with `isIconOnly`, adding no layout, no positioning, and no directional affordance of its own, so it inherits `core/Button`'s verification above exactly. Its single icon is centred in a square control, which has no reading direction to mirror."
+    "reason": "IconButton renders Button with `isIconOnly`. The supplied icon is centred in a square control, and the wrapper adds no layout, positioning, or directional affordance."
   },
   {
     "component": "core/InfoTip",
@@ -464,5 +460,377 @@
   {
     "component": "core/MobileNavToggle",
     "reason": "MobileNavToggle is one icon-only ghost Button. Its default `menu` glyph is three horizontal bars, symmetric about the block axis, so it has nothing to mirror; caller `children` replace that glyph and are the caller's content. It positions, orders, scrolls, drags and animates nothing along the inline axis, and its only keyboard behavior is the native button activation. Where it sits in a bar is the placing component's layout (AppShell's mobile top bar, TopNav's mobile bar, or the caller's own row)."
+  },
+  {
+    "component": "core/BreadcrumbMenuCheckboxItem",
+    "reason": "BreadcrumbMenuCheckboxItem is a direct export alias of DropdownMenuCheckboxItem. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/BreadcrumbMenuDivider",
+    "reason": "BreadcrumbMenuDivider is a direct export alias of DropdownMenuDivider. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/BreadcrumbMenuGroup",
+    "reason": "BreadcrumbMenuGroup is a direct export alias of DropdownMenuGroup. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/BreadcrumbMenuItem",
+    "reason": "BreadcrumbMenuItem is a direct export alias of DropdownMenuItem. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/BreadcrumbMenuRadioGroup",
+    "reason": "BreadcrumbMenuRadioGroup is a direct export alias of DropdownMenuRadioGroup. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/BreadcrumbMenuRadioItem",
+    "reason": "BreadcrumbMenuRadioItem is a direct export alias of DropdownMenuRadioItem. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/BreadcrumbMenuSubMenu",
+    "reason": "BreadcrumbMenuSubMenu is a direct export alias of DropdownMenuSubMenu. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/CheckboxIndicator",
+    "reason": "The centered check or mixed mark expresses state without a directional meaning. The containing Checkbox or menu row owns the inline placement of the indicator."
+  },
+  {
+    "component": "core/CheckIndicator",
+    "reason": "The check and mixed marks are centered in the state shape. The containing field or menu owns their inline placement."
+  },
+  {
+    "component": "core/ComponentIcon",
+    "reason": "ComponentIcon resolves the configured icon and calls the shared Icon renderer. The icon definition and its consuming component own directionality and placement."
+  },
+  {
+    "component": "core/ContextMenuCheckboxItem",
+    "reason": "ContextMenuCheckboxItem is a direct export alias of DropdownMenuCheckboxItem. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/ContextMenuDivider",
+    "reason": "ContextMenuDivider is a direct export alias of DropdownMenuDivider. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/ContextMenuGroup",
+    "reason": "ContextMenuGroup is a direct export alias of DropdownMenuGroup. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/ContextMenuItem",
+    "reason": "ContextMenuItem is a direct export alias of DropdownMenuItem. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/ContextMenuRadioGroup",
+    "reason": "ContextMenuRadioGroup is a direct export alias of DropdownMenuRadioGroup. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/ContextMenuRadioItem",
+    "reason": "ContextMenuRadioItem is a direct export alias of DropdownMenuRadioItem. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/ContextMenuSubMenu",
+    "reason": "ContextMenuSubMenu is a direct export alias of DropdownMenuSubMenu. The shared DropdownMenu renderer owns its inline layout, indicators, and submenu direction."
+  },
+  {
+    "component": "core/IconDefaultSizeProvider",
+    "reason": "This provider supplies the default icon size to descendants and owns no element, flow, gesture, or keyboard behavior."
+  },
+  {
+    "component": "core/InputClearButton",
+    "reason": "The centered close icon and its native button action are direction-neutral. Input families own which end of the field holds the button."
+  },
+  {
+    "component": "core/InternationalizationProvider",
+    "reason": "This provider resolves and distributes locale and writing direction. Consumers and the canvas apply the resulting direction to their own DOM and interactions."
+  },
+  {
+    "component": "core/LayerDepthProvider",
+    "reason": "This provider supplies a numeric layer depth for stacking. Layer owns the actual portal and logical placement."
+  },
+  {
+    "component": "core/LayerProvider",
+    "reason": "This provider supplies the layer host and related context. The Layer component owns overlay placement, which its curated RTL story tests."
+  },
+  {
+    "component": "core/LayoutAreaProvider",
+    "reason": "This provider distributes named layout-area defaults through Vue context. Layout owns the positioning of the resulting regions."
+  },
+  {
+    "component": "core/LinkProvider",
+    "reason": "This provider supplies link navigation policy and a navigation handler. Link renders the DOM and any directional glyph."
+  },
+  {
+    "component": "core/ListEdgeScope",
+    "reason": "ListEdgeScope supplies list edge roles and registration. List rows and their action renderers place the visible leading and trailing content."
+  },
+  {
+    "component": "core/ListMarkerScope",
+    "reason": "ListMarkerScope maintains marker context for descendant items. The descendants render markers through their own list layout."
+  },
+  {
+    "component": "core/MarkdownPluginBoundary",
+    "reason": "This boundary scopes plugin rendering and fallback handling. The Markdown renderer and plugin output determine text direction and geometry."
+  },
+  {
+    "component": "core/MarkdownPluginNodeRenderer",
+    "reason": "This renderer dispatches nodes to the selected Markdown plugin. The selected plugin supplies the visible content and its layout."
+  },
+  {
+    "component": "core/MediaTheme",
+    "reason": "MediaTheme applies theme adaptations and scopes tokens for media conditions. The consuming component owns inline geometry, navigation, and animation."
+  },
+  {
+    "component": "core/RadioIndicator",
+    "reason": "The selected radio dot and its circular outline share a center. The containing radio row owns placement relative to the label."
+  },
+  {
+    "component": "core/SizeProvider",
+    "reason": "This provider passes the default control size through context. It owns no inline geometry or direction-dependent interaction."
+  },
+  {
+    "component": "core/Skeleton",
+    "reason": "Skeleton renders a solid placeholder shape and its opacity pulse. Its centered geometry has no directional gesture, offset, or inline order."
+  },
+  {
+    "component": "core/SyntaxTheme",
+    "reason": "SyntaxTheme supplies syntax color tokens to descendants. CodeBlock and CodeEditor own the rendered code and editor interaction."
+  },
+  {
+    "component": "core/TableBody",
+    "reason": "TableBody renders a native tbody and supplies row-position context. The parent table and its cells determine column order and logical alignment."
+  },
+  {
+    "component": "core/TableFooter",
+    "reason": "TableFooter renders a native tfoot around caller rows. The parent table owns positioning, column order and direction-aware pagination."
+  },
+  {
+    "component": "core/TableHeader",
+    "reason": "TableHeader is the native thead section. The parent table and TableHeaderCell own column order, alignment, and interactive headers."
+  },
+  {
+    "component": "core/Theme",
+    "reason": "Theme scopes CSS variables and theme attributes. Its children own writing direction, logical layout, and gestures."
+  },
+  {
+    "component": "core/Timer",
+    "reason": "Timer displays a formatted countdown or label. Native bidi and localized number formatting determine ordering within the text."
+  },
+  {
+    "component": "core/VisuallyHidden",
+    "reason": "The content is clipped to a one-pixel accessibility-only box. It has no visible geometry or direction-dependent interaction to mirror."
+  },
+  {
+    "component": "core/Wheel",
+    "reason": "The picker scrolls and selects along the block axis. Its up/down keys, vertical snapping and centered labels are direction-neutral."
+  },
+  {
+    "component": "lab/ChartArea",
+    "reason": "The path and fill use physical Cartesian x and y scales. The data series keeps the same progression on the plot in both directions."
+  },
+  {
+    "component": "lab/ChartAxis",
+    "reason": "Tick positions, tick labels and the chosen top, right, bottom, or left plot edge are physical chart coordinates."
+  },
+  {
+    "component": "lab/ChartBar",
+    "reason": "Bar rectangles and their stacking use data-domain Cartesian coordinates. A datum retains the same x/y position across writing directions."
+  },
+  {
+    "component": "lab/ChartBrush",
+    "reason": "The brush projects pointer x into the data scale and updates the selected interval in physical plot coordinates."
+  },
+  {
+    "component": "lab/ChartCandlestick",
+    "reason": "The candle wicks and bodies use fixed chronological x and price y coordinates. The time axis keeps its physical progression."
+  },
+  {
+    "component": "lab/ChartDot",
+    "reason": "Points use x/y scale projection in the physical plot. Their shape and data coordinates are independent of writing direction."
+  },
+  {
+    "component": "lab/ChartDotGL",
+    "reason": "The WebGL scatter mark projects points into physical clip-space coordinates. The data stays in the same positions across writing directions."
+  },
+  {
+    "component": "lab/ChartDotGLInteractive",
+    "reason": "Interactive WebGL points, picking and lasso use the chart coordinate system and map physical pointer positions to data points."
+  },
+  {
+    "component": "lab/ChartErrorBar",
+    "reason": "Error-range endpoints and their caps are calculated from the physical Cartesian data axes."
+  },
+  {
+    "component": "lab/ChartGrid",
+    "reason": "This SVG layer draws physical scale grid lines. The chart edges, divisions and data axes keep their coordinate positions."
+  },
+  {
+    "component": "lab/ChartHeatmapGL",
+    "reason": "The WebGL texture cells follow their physical x/y bin indexes. Pointer lookup uses the same data grid in both directions."
+  },
+  {
+    "component": "lab/ChartLine",
+    "reason": "Path points and their interpolation use physical Cartesian scales. The series data order remains fixed."
+  },
+  {
+    "component": "lab/ChartReferenceLine",
+    "reason": "A horizontal or vertical annotation is tied to a physical value coordinate and the selected physical plot axis."
+  },
+  {
+    "component": "lab/ChartSelect",
+    "reason": "Pointer ranges select physical plot coordinates. Their endpoints retain their data-domain order in either document direction."
+  },
+  {
+    "component": "lab/ChartStreamGL",
+    "reason": "Samples enter the time-series plot in physical time-axis order. The shader and retained values use fixed x/y coordinates."
+  },
+  {
+    "component": "lab/ChartTooltip",
+    "reason": "The hover point is a physical plot coordinate. The tooltip follows that point and clamps against the physical viewport edges."
+  },
+  {
+    "component": "lab/ChartZoom",
+    "reason": "Wheel and drag gestures change the physical chart domain at the pointer coordinate. Data axis order is stable across text directions."
+  },
+  {
+    "component": "lab/ChatVirtualizer",
+    "reason": "The virtualizer computes the vertical range, scroll anchoring, and block-axis item offsets. Rendered chat rows own inline layout."
+  },
+  {
+    "component": "lab/CircleCheckIndicator",
+    "reason": "A centered circular outline encodes checked and partial states with a centered mark. The control using it owns inline placement."
+  },
+  {
+    "component": "lab/CodeEditor",
+    "reason": "The editor scroller explicitly uses LTR to preserve code order, line numbers, and selection geometry. Placeholder text uses its own natural direction."
+  },
+  {
+    "component": "lab/InfoTip",
+    "reason": "Lab directly exports Core InfoTip. The Core component owns tooltip placement, button activation and the touch dialog."
+  },
+  {
+    "component": "lab/MediaCaptionsButton",
+    "reason": "The centered captions glyph and native activation toggle captions. Media player control groups own its position."
+  },
+  {
+    "component": "lab/MediaFullscreenButton",
+    "reason": "The centered fullscreen glyph changes with fullscreen state. The composed control bar owns its inline position."
+  },
+  {
+    "component": "lab/MediaPlayButton",
+    "reason": "The play/pause control invokes media transport. The play glyph follows the physical media timeline; pause and play state do not depend on document direction."
+  },
+  {
+    "component": "lab/MediaPlayer",
+    "reason": "MediaPlayer supplies playback state and the media container. The AudioPlayer and VideoPlayer control surfaces own control ordering and positioning."
+  },
+  {
+    "component": "lab/MediaPlayerElement",
+    "reason": "This component hosts the browser audio or video element and synchronizes media state. The video frame and native media coordinates stay physical."
+  },
+  {
+    "component": "lab/MediaSeekButton",
+    "reason": "Skip forward and back follow signed offsets on the physical media timeline. The player control group owns the button position."
+  },
+  {
+    "component": "lab/MediaTime",
+    "reason": "MediaTime intentionally uses LTR for elapsed time, duration and timecode punctuation inside either document direction."
+  },
+  {
+    "component": "lab/MediaTimeSlider",
+    "reason": "MediaTimeSlider intentionally fixes the track to LTR. Left/right keys and seeking follow the physical, chronological media timeline."
+  },
+  {
+    "component": "lab/NavigationScreen",
+    "reason": "NavigationScreen describes title, content and end slots to NavigationStack. The stack renders the screen and owns RTL motion and controls."
+  },
+  {
+    "component": "lab/RadialArea",
+    "reason": "A series is projected into physical polar coordinates using its ordered angle and radius. The polygon retains its orientation."
+  },
+  {
+    "component": "lab/RadialAxis",
+    "reason": "The angle, tick positions and their radial offsets are fixed by the physical polar projection."
+  },
+  {
+    "component": "lab/RadialChart",
+    "reason": "The chart establishes physical angle and radius scales for its SVG plot. Data rotation and polar ordering are independent of writing direction."
+  },
+  {
+    "component": "lab/RadialGrid",
+    "reason": "Concentric rings and angular spokes are derived from unchanged physical polar coordinates."
+  },
+  {
+    "component": "lab/RadialSlice",
+    "reason": "Angular arc starts, ends and clockwise sweep follow the data series around the physical chart, including hit testing."
+  },
+  {
+    "component": "lab/RadialTooltip",
+    "reason": "The hovered slice or datum supplies a physical plot anchor. The tooltip follows the datum position and clamps to the chart bounds."
+  },
+  {
+    "component": "lab/SankeyChart",
+    "reason": "The flow lays out stages along a physical data axis. Columns and links keep their data-defined progression in either direction."
+  },
+  {
+    "component": "lab/SankeyGrid",
+    "reason": "Stage markers use the fixed Sankey column positions and the physical plot coordinate system."
+  },
+  {
+    "component": "lab/SankeyLabel",
+    "reason": "The label attaches to a specific node edge in physical Sankey geometry. The text can use native bidi while the anchor stays at the same node."
+  },
+  {
+    "component": "lab/SankeyLink",
+    "reason": "The link path connects the physical source and destination coordinates of a data flow. Its orientation is determined by those coordinates."
+  },
+  {
+    "component": "lab/SankeyNode",
+    "reason": "Node rectangles and hit regions use fixed x/y stage positions from the Sankey layout."
+  },
+  {
+    "component": "lab/SelectableCardGroupItem",
+    "reason": "Each item connects the group value to the existing Core SelectableCard. The group owns flow order, and SelectableCard owns the rendered control."
+  },
+  {
+    "component": "lab/SVGIcon",
+    "reason": "SVGIcon renders the supplied view box and path data. Callers choose the icon drawing and the controls that give it directional meaning."
+  },
+  {
+    "component": "lab/ThreeDAxis",
+    "reason": "The axis and ticks project physical three-dimensional coordinates through the camera. Document direction never changes data positions."
+  },
+  {
+    "component": "lab/ThreeDBar",
+    "reason": "Bar faces and hit targets project fixed 3D world coordinates into the physical viewport."
+  },
+  {
+    "component": "lab/ThreeDChart",
+    "reason": "The scene camera projects and rotates physical world coordinates. Drag directions and data axes keep their spatial meaning."
+  },
+  {
+    "component": "lab/ThreeDGrid",
+    "reason": "Grid lines project fixed 3D planes through the scene camera, independent of document direction."
+  },
+  {
+    "component": "lab/ThreeDScatter",
+    "reason": "Scatter points project world x/y/z values to the same physical positions in either writing direction."
+  },
+  {
+    "component": "lab/ThreeDScatterGL",
+    "reason": "WebGL projects the scatter buffers through the same physical camera transform. Point coordinates are independent of document direction."
+  },
+  {
+    "component": "lab/ThreeDSurface",
+    "reason": "The mesh vertices and faces are data coordinates passed through the physical scene projection."
+  },
+  {
+    "component": "lab/Tour",
+    "reason": "Tour manages step registration, index and dismissal. TourStep renders the highlight, anchor, focus, and directional controls."
+  },
+  {
+    "component": "lab/WeightedIconSprite",
+    "reason": "This sprite provides SVG definitions for the configured weight layers. It has no visible layout or independent direction behavior."
+  },
+  {
+    "component": "lab/WeightedSVGIcon",
+    "reason": "WeightedSVGIcon selects paths by weight and renders a caller-supplied view box. The consuming control owns directional intent and placement."
   }
 ]

@@ -124,3 +124,13 @@ Tooltip 侧仍保留官方参数（`:delay="0"` / `:hide-delay="0"` / `focus-tri
 单测：`Slider.test.ts` 的「值 tooltip 状态机（delay / hold / 关闭）」8 例，覆盖
 hover 打开/桥接隐藏、focus/blur、拖拽保持、释放延迟、悬停保持、外部按下、Escape、
 范围双 thumb 强制关闭与官方参数断言。
+
+## props API 差异（审计残留说明）
+
+- **联合分支**：`SliderComponentProps` 已改为「单值 | 范围」的扁平判别联合
+  （`value?: number | [number,number]` 各归其位）并含 `defaultValue`，与官方
+  `SliderProps` 分支结构一致。
+- **`onChange` / `onChangeEnd` 回调 prop**：官方为必填回调；Vue 版作为可选 prop
+  保留，消费方也可用 `@change` / `@change-end` 监听——`emit('change'|'changeEnd')`
+  经 vnode props 找到并调用传入的 `onX`（与 prop 同义，无重复调用），故不再手动
+  `props.onChange?.()`。
