@@ -270,7 +270,9 @@ const isHorizontal = computed(() => props.orientation === 'horizontal');
 const isDisabled = computed(() => props.isDisabled);
 
 const minStepsBetweenThumbs = computed(() =>
-  isRange.value ? props.minStepsBetweenThumbs ?? 0 : 0,
+  isRange.value
+    ? (props as {minStepsBetweenThumbs?: number}).minStepsBetweenThumbs ?? 0
+    : 0,
 );
 
 const showsDisabledMessage = computed(
@@ -292,6 +294,8 @@ const emitValue = (next: SliderValue): void => {
   if (!isControlled.value) {
     internalValue.value = next;
   }
+  // 官方 `onChange(value)`：emit 经 vnode props 找到调用方的
+  // `onChange`（prop 或 @change 监听）并调用，无需再手动 props.onChange。
   emit('change', next);
   emit('update:value', next);
 };
@@ -334,11 +338,11 @@ const updateValue = (
 /** 交互结束（官方 fireChangeEnd）：范围模式传 [lower, upper]，单值传 number。 */
 const fireChangeEnd = (newValues?: readonly number[]): void => {
   const currentValues = newValues ?? values.value;
-  if (isRange.value) {
-    emit('changeEnd', [currentValues[0], currentValues[1]] as [number, number]);
-  } else {
-    emit('changeEnd', currentValues[0] as number);
-  }
+  // 官方 `onChangeEnd(value)`：同上，emit 经 vnode props 调用 `onChangeEnd`。
+  const settled: SliderValue = isRange.value
+    ? [currentValues[0], currentValues[1]] as [number, number]
+    : currentValues[0] as number;
+  emit('changeEnd', settled);
 };
 
 // =============================================================================
@@ -1269,8 +1273,11 @@ const touchModel: SliderTouchModel = {
     return mark && control?.contains(mark) ? Number(mark.dataset.markValue) : getValueFromPosition(x, y);
   },
   thumbFor(raw) {
-    if (isRange.value && values.value[0] === values.value[1]) {
-      return raw > values.value[0] ? 1 : 0;
+    if (isRange.value) {
+      const lower = values.value[0] as number;
+      if (lower === values.value[1]) {
+        return raw > lower ? 1 : 0;
+      }
     }
     return getClosestThumb(raw);
   },
@@ -1311,8 +1318,10 @@ const onThumbFocus = (thumbIndex: number, event: FocusEvent): void => {
   // 禁用的 thumb 仍显示焦点环（spec:AST-085 FR6）。
   const keyboard = readModality() === 'keyboard';
   keyboardFocusThumb.value = keyboard ? thumbIndex : null;
-  // 官方 useTooltip 的 focus 路径：焦点到达立即显示（不受 hover delay 影响）。
-  if ((keyboard && draggingThumb.value === null) || draggingThumb.value === thumbIndex) {
+  // 官方 useTooltip 的 focusTrigger: 'always'：焦点到达立即显示（不受
+  // hover delay 或指针/键盘 modality 影响）。拖拽期间另一个 thumb 仍由
+  // 受控 isOpen 强制关闭。
+  if (draggingThumb.value === null || draggingThumb.value === thumbIndex) {
     showValueTooltipNow(thumbIndex);
     // 焦点从另一个 thumb 移来：它的 tooltip 按 hideDelay 收起。
     if (isRange.value) {

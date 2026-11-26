@@ -112,10 +112,4 @@ export interface CheckboxInputProps {
   className?: string;
   /** 调用方根元素内联样式（官方 `style` prop）。 */
   style?: CSSProperties;
-  /**
-   * 内部（非官方 prop）：由 `CheckboxListItem` 设置——所在行自己拥有触控按压，
-   * 复选框不再输出 `data-astryx-pressable` 行标记（官方 `CheckboxRowPressContext`）。
-   * @internal
-   */
-  rowPressSurface?: boolean;
 }

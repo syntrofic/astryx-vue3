@@ -3,10 +3,11 @@
 // changeAction 乐观 busy / v-model:value。
 
 import {describe, expect, it, vi} from 'vitest';
-import {createSSRApp, defineComponent, h, nextTick, type Component} from 'vue';
+import {createSSRApp, defineComponent, h, nextTick, provide, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import CheckboxInput from './CheckboxInput.vue';
+import {CheckboxRowPressContext} from './CheckboxRowPressContext';
 
 async function render(props: Record<string, unknown> = {}): Promise<string> {
   const app = createSSRApp({
@@ -17,9 +18,20 @@ async function render(props: Record<string, unknown> = {}): Promise<string> {
 
 function mountInput(props: Record<string, unknown> = {}) {
   return mount(CheckboxInput as Component, {
+    // The press controller is delegated at window capture, as in the browser;
+    // a detached Vue Test Utils root never reaches it (RTL attaches by default).
+    attachTo: document.body,
     props: {label: 'Accept terms', value: false, ...props},
   });
 }
+
+/** 以 `CheckboxRowPressContext` 包裹（官方 CheckboxListItem 的 provide 形态）。 */
+const RowPressHost = defineComponent({
+  setup(_props, {attrs}) {
+    provide(CheckboxRowPressContext, true);
+    return () => h(CheckboxInput as Component, {label: 'Accept terms', value: false, ...attrs});
+  },
+});
 
 describe('CheckboxInput', () => {
   it('SSR renders the stable class, data-size and a native checkbox input', async () => {
@@ -276,12 +288,12 @@ describe('CheckboxInput', () => {
   });
 
   it('does not paint the fine-pointer press when disabled or on a row-owned surface (G29)', () => {
-    for (const props of [
-      {isDisabled: true},
-      // CheckboxList 行（rowPressSurface）拥有按压：本组件不代画外层行的漆。
-      {rowPressSurface: true},
+    for (const mountCase of [
+      () => mountInput({isDisabled: true}),
+      // CheckboxList 行（CheckboxRowPressContext）拥有按压：本组件不代画外层行的漆。
+      () => mount(RowPressHost),
     ]) {
-      const wrapper = mountInput(props);
+      const wrapper = mountCase();
       const row = wrapper.find('.astryx-checkbox-input__row').element as HTMLElement;
       row.dispatchEvent(
         new PointerEvent('pointerdown', {

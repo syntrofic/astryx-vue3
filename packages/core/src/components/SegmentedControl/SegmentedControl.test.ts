@@ -108,7 +108,17 @@ describe('SegmentedControl', () => {
 
   it('ArrowRight/ArrowLeft 移动焦点并选中（selection-follows-focus）', async () => {
     const onChange = vi.fn();
-    const wrapper = mountControl({value: 'grid', label: 'L', onChange});
+    // SegmentedControl is controlled, as upstream: roving tabindex follows the
+    // rendered checked segment only after the parent applies onChange. A frozen
+    // `value` prop would keep the stop on the old segment by design.
+    const wrapper = mountControl({
+      value: 'grid',
+      label: 'L',
+      onChange: (next: string) => {
+        onChange(next);
+        void wrapper.setProps({value: next});
+      },
+    });
     // 等 hook 的 mount 后 tab stop 修复完成（官方在 commit 后修复，Vue 用 nextTick）。
     await nextTick();
     await new Promise(resolve => setTimeout(resolve, 0));
