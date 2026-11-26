@@ -121,7 +121,7 @@
             :value="activePanel"
             :label="t('@astryx.dateTimeInput.pickerMode')"
             layout="fill"
-            :on-change="handlePanelChange">
+            @change="handlePanelChange">
             <SegmentedControlItem
               value="date"
               :label="t('@astryx.dateTimeInput.dateTab')" />

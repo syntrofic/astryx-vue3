@@ -13,7 +13,7 @@ import {mount} from '@vue/test-utils';
 
 import DateTimeInput from './DateTimeInput.vue';
 import {InternationalizationProvider} from '../InternationalizationProvider';
-import type {ISODateTimeString} from './DateTimeInput.types';
+import type {DateInputEntryError, ISODateTimeString} from './DateTimeInput.types';
 
 const dt = (value: string): ISODateTimeString => value as ISODateTimeString;
 
@@ -187,8 +187,15 @@ describe('DateTimeInput — 键入 / 键盘', () => {
   });
 
   it('不可读日期在 Enter 后保持文本并显示 Invalid date', async () => {
+    const entryErrors: Array<DateInputEntryError | null> = [];
     const wrapper = mount(DateTimeInput, {
-      props: {label: 'Meeting', value: dt('2026-01-15T14:30')},
+      props: {
+        label: 'Meeting',
+        value: dt('2026-01-15T14:30'),
+        onEntryErrorChange: (error: DateInputEntryError | null) => {
+          entryErrors.push(error);
+        },
+      },
       attachTo: document.body,
     });
     const dateInput = wrapper.find('input[role="combobox"]');
@@ -196,6 +203,7 @@ describe('DateTimeInput — 键入 / 键盘', () => {
     await dateInput.trigger('keydown', {key: 'Enter'});
     expect(dateInput.attributes('aria-invalid')).toBe('true');
     expect(wrapper.text()).toContain('Invalid date');
+    expect(entryErrors).toEqual([{kind: 'unreadable', text: 'not a date'}]);
     expect(wrapper.emitted('entryErrorChange')?.[0]).toEqual([
       {kind: 'unreadable', text: 'not a date'},
     ]);
@@ -463,10 +471,13 @@ describe('DateTimeInput — sheet 表面交互（最小可用）', () => {
       '[data-panel="time"]',
     ) as HTMLElement;
     expect(timePanel.getAttribute('aria-hidden')).toBeNull();
-    // 12h 轮盘 hour=11 保留当前 PM → 23:30（官方 composeWheelTime 同语义）
-    const hourSelect = timePanel.querySelector('select') as HTMLSelectElement;
-    hourSelect.value = '11';
-    hourSelect.dispatchEvent(new Event('change', {bubbles: true}));
+    // 官方滚轮不是 select：useWheelListbox 的 row 是 role="option"，点击 row 提交。
+    // 12h 轮盘 hour=11 保留当前 PM → 23:30（官方 composeWheelTime 同语义）。
+    const hourOption = Array.from(
+      timePanel.querySelectorAll('[role="listbox"][aria-label="Hour"] [role="option"]'),
+    ).find(option => option.textContent?.trim() === '11') as HTMLElement | undefined;
+    expect(hourOption).toBeDefined();
+    hourOption!.click();
     await nextTick();
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual([
       '2026-01-15T23:30',
@@ -499,7 +510,9 @@ describe('DateTimeInput — 非 Gregorian 历法显示', () => {
       props: {
         label: 'D',
         calendar: 'persian',
-        defaultValue: '2024-03-20T12:00',
+        // 官方 useTypedDate 的 report() 会抑制已等于当前值的日期；用前一天
+        // 才能验证 Persian 键入提交并保留时间。
+        defaultValue: '2024-03-19T12:00',
       } as never,
       attachTo: document.body,
     });
