@@ -54,16 +54,12 @@
       <VisuallyHidden v-if="isHydrating" :id="disabledMessageId">{{
         disabledMessage
       }}</VisuallyHidden>
-      <Tooltip
+      <DisabledMessageTooltip
         v-else
-        :anchor="rowEl"
-        :position-anchor="inputEl"
-        placement="above"
-        focus-trigger="always">
-        <template #content>
-          <span :id="disabledMessageId">{{ disabledMessage }}</span>
-        </template>
-      </Tooltip>
+        :message="disabledMessage ?? ''"
+        :message-id="disabledMessageId"
+        :row-el="rowEl"
+        :input-el="inputEl" />
     </template>
   </div>
 </template>
@@ -110,16 +106,23 @@
 
 import {
   computed,
+  defineComponent,
+  h,
+  inject,
   nextTick,
   normalizeStyle,
+  onBeforeUnmount,
   onMounted,
   getCurrentInstance,
   ref,
+  toValue,
   useAttrs,
   useId,
+  ssrContextKey,
   useTemplateRef,
   watch,
   type CSSProperties,
+  type PropType,
 } from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {registerBoxHold} from '../../utils/boxHold';
@@ -136,8 +139,9 @@ import {Spinner} from '../Spinner';
 import {FieldStatus} from '../FieldStatus';
 import {FieldLabel} from '../Field';
 import {VisuallyHidden} from '../VisuallyHidden';
-import {Tooltip} from '../Tooltip';
+import {useTooltip} from '../Tooltip';
 import {textChangeEvent} from '../TextInput';
+import {CheckboxRowPressContext} from './CheckboxRowPressContext';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/CheckboxInput/CheckboxInput.generated';
 import type {
@@ -253,6 +257,7 @@ function syncIndeterminate(): void {
   if (el) el.indeterminate = isIndeterminate.value;
 }
 watch([inputEl, isIndeterminate], syncIndeterminate, {flush: 'post'});
+onMounted(syncIndeterminate);
 /** 受控值未更新时，把原生 checked / indeterminate 收回到受控状态。 */
 function restoreNativeState(): void {
   void nextTick(() => {
@@ -361,7 +366,10 @@ const rootAttrs = computed<Record<string, unknown>>(() => {
 });
 
 /** 官方 `ownsPress = !isDisabled && !isRowPressSurface`（行内按压表面）。 */
-const isRowPressSurface = computed(() => props.rowPressSurface === true);
+// A row around the checkbox that answers a press anywhere on it (a
+// CheckboxListItem) owns the touch press instead — 官方 `use(CheckboxRowPressContext)`。
+const rowPressSurfaceContext = inject(CheckboxRowPressContext, false);
+const isRowPressSurface = computed(() => toValue(rowPressSurfaceContext) === true);
 const ownsPress = computed(() => !props.isDisabled && !isRowPressSurface.value);
 const hasHitArea = computed(
   () => !props.isLabelHidden && !props.isDisabled && !props.isReadOnly,
@@ -399,8 +407,12 @@ useBusyAnnouncement(() => isBusy.value, () => t('@astryx.spinner.loading'), indi
 // 官方 `useTouchHitArea(hasHitArea)`：粗指针下整行的不可见命中带（insets 写到
 // 行上，由行 `::after` 带读取；行在 coarse 下 position: relative）。
 useHitAreaWatch(rowEl, hasHitArea);
-// Vue 3.5 supplies a DOM node on the component VNode before hydration setup.
-const isHydrating = ref(typeof window === 'undefined' || getCurrentInstance()?.vnode.el != null);
+// SSR must not depend on whether the test runner itself has a jsdom window:
+// the SSR context key is the render-time signal; a vnode element means hydration.
+// Inject it directly (with a default) rather than useSSRContext(), which warns in
+// a purely client-rendered component.
+const isServerRendering = inject(ssrContextKey, null) != null;
+const isHydrating = ref(isServerRendering || getCurrentInstance()?.vnode.el != null);
 onMounted(() => { isHydrating.value = false; });
 function syncIndicatorScope(): void {
   const el = rowEl.value;
@@ -489,6 +501,49 @@ defineExpose({
   el: inputEl,
   focus: () => inputEl.value?.focus(),
   blur: () => inputEl.value?.blur(),
+});
+
+/**
+ * 官方 `DisabledMessageTooltip`：禁用原因作为 tooltip——行上任意位置
+ * hover/focus 打开，层定位在复选框上。官方经 `useTooltip` 的
+ * `interactionRef(row)` / `positionRef(input)` 挂接父级渲染的两个元素；
+ * Vue 版同款（不走 `<Tooltip>` 组件 prop）。
+ */
+const DisabledMessageTooltip = defineComponent({
+  name: 'CheckboxDisabledMessageTooltip',
+  props: {
+    /** 提示文案（禁用原因）。 */
+    message: {type: String, required: true},
+    /** input 的 aria-describedby 指向的 span id（水合完成前不渲染本组件）。 */
+    messageId: {type: String as PropType<string | undefined>, default: undefined},
+    /** 交互锚点：整行。 */
+    rowEl: {type: Object as PropType<HTMLElement | null>, default: null},
+    /** 定位锚点：原生 checkbox。 */
+    inputEl: {type: Object as PropType<HTMLElement | null>, default: null},
+  },
+  setup(dp) {
+    const tooltip = useTooltip({
+      placement: 'above',
+      // The container row is not naturally focusable; focusin bubbles up
+      // from the native checkbox, so always attach focus listeners.
+      focusTrigger: 'always',
+    });
+    // 官方 useIsomorphicLayoutEffect：把行与复选框挂到 tooltip；元素在
+    // 挂载后才有值，故用 flush:'post' 的 watcher 跟随模板 ref。
+    watch(
+      () => [dp.rowEl, dp.inputEl] as const,
+      ([row, input]) => {
+        tooltip.interactionRef(row);
+        tooltip.positionRef(input);
+      },
+      {immediate: true, flush: 'post'},
+    );
+    onBeforeUnmount(() => {
+      tooltip.interactionRef(null);
+      tooltip.positionRef(null);
+    });
+    return () => tooltip.renderTooltip(h('span', {id: dp.messageId}, dp.message));
+  },
 });
 </script>
 

@@ -141,12 +141,48 @@ function pointer(
   return new PointerEvent(type, {
     bubbles: true,
     cancelable: true,
+    composed: true,
     pointerId: id,
     pointerType: 'touch',
     isPrimary: true,
     clientX: x,
     clientY: y,
   });
+}
+
+/**
+ * jsdom advertises `ontouchstart`, so the shared gesture host correctly puts
+ * a finger's lifetime on native Touch Events and uses the paired pointer only
+ * for samples/the lift stamp. Dispatch both halves of that real input stream;
+ * the official React tests use the same native-touch shape.
+ */
+function dispatchFinger(
+  target: EventTarget,
+  type: 'pointerdown' | 'pointermove' | 'pointerup' | 'pointercancel',
+  point: {x: number; y?: number; id?: number},
+): void {
+  const {x, y = 12, id = 1} = point;
+  target.dispatchEvent(pointer(type, {x, y, id}));
+  const touchType = {
+    pointerdown: 'touchstart',
+    pointermove: 'touchmove',
+    pointerup: 'touchend',
+    pointercancel: 'touchcancel',
+  }[type];
+  const event = new Event(touchType, {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+  });
+  const touch = {identifier: id, clientX: x, clientY: y, target};
+  Object.defineProperty(event, 'changedTouches', {value: [touch]});
+  Object.defineProperty(event, 'touches', {
+    value: type === 'pointerup' || type === 'pointercancel' ? [] : [touch],
+  });
+  Object.defineProperty(event, 'targetTouches', {
+    value: type === 'pointerup' || type === 'pointercancel' ? [] : [touch],
+  });
+  target.dispatchEvent(event);
 }
 
 async function frames(count = 4): Promise<void> {
@@ -164,12 +200,12 @@ afterEach(() => {
 describe('SwitchTouchController (touch presentation)', () => {
   it('lifts the thumb on press and follows a horizontal drag', async () => {
     const {surface, thumb, controller} = createParts();
-    surface.dispatchEvent(pointer('pointerdown', {x: 20}));
+    dispatchFinger(surface, 'pointerdown', {x: 20});
     await frames();
     // 按住：拇指长到间隙一半（scale > 1）。
     expect(parseFloat(thumb.style.scale || '1')).toBeGreaterThan(1);
 
-    document.dispatchEvent(pointer('pointermove', {x: 40}));
+    dispatchFinger(document, 'pointermove', {x: 40});
     await frames();
     // 跟手：thumb 的 translate 跟着手指走（不再停在 0）。
     const translate = thumb.style.translate;
@@ -182,19 +218,19 @@ describe('SwitchTouchController (touch presentation)', () => {
     const {surface, track, input} = createParts();
     const changes: boolean[] = [];
     input.addEventListener('click', () => changes.push(input.checked));
-    surface.dispatchEvent(pointer('pointerdown', {x: 20}));
+    dispatchFinger(surface, 'pointerdown', {x: 20});
     await frames();
-    document.dispatchEvent(pointer('pointermove', {x: 60}));
+    dispatchFinger(document, 'pointermove', {x: 60});
     await frames();
     // 第二个事件真正 flip（第一个只 arm）。
-    document.dispatchEvent(pointer('pointermove', {x: 62}));
+    dispatchFinger(document, 'pointermove', {x: 62});
     await frames(20);
     // 淡化层朝 on 侧走（数据上已 flip，wellOn 弹簧 0.68s）。
     const fade = parseFloat(
       track.style.getPropertyValue('--astryx-switch-fade-opacity') || '0',
     );
     expect(fade).toBeGreaterThan(0.3);
-    document.dispatchEvent(pointer('pointerup', {x: 60}));
+    dispatchFinger(document, 'pointerup', {x: 60});
     await frames();
     // 翻转过：开关自己点 input（浏览器不再补 click）。
     expect(changes).toEqual([true]);
@@ -204,9 +240,9 @@ describe('SwitchTouchController (touch presentation)', () => {
     const {surface, input} = createParts();
     const clicks: boolean[] = [];
     input.addEventListener('click', () => clicks.push(input.checked));
-    surface.dispatchEvent(pointer('pointerdown', {x: 20}));
+    dispatchFinger(surface, 'pointerdown', {x: 20});
     await frames();
-    document.dispatchEvent(pointer('pointerup', {x: 21}));
+    dispatchFinger(document, 'pointerup', {x: 21});
     // 浏览器随后的 click = 激活（本实现的 awaitBrowserClick 认它）。
     input.click();
     await frames();
@@ -217,10 +253,10 @@ describe('SwitchTouchController (touch presentation)', () => {
     const {surface, input} = createParts();
     const clicks: boolean[] = [];
     input.addEventListener('click', () => clicks.push(input.checked));
-    surface.dispatchEvent(pointer('pointerdown', {x: 20}));
+    dispatchFinger(surface, 'pointerdown', {x: 20});
     await frames();
-    document.dispatchEvent(pointer('pointermove', {x: 22, y: 40}));
-    document.dispatchEvent(pointer('pointercancel', {x: 22, y: 40}));
+    dispatchFinger(document, 'pointermove', {x: 22, y: 40});
+    dispatchFinger(document, 'pointercancel', {x: 22, y: 40});
     await frames();
     expect(clicks).toEqual([]);
   });
@@ -229,11 +265,11 @@ describe('SwitchTouchController (touch presentation)', () => {
     const {surface, thumb, input} = createParts('pointer');
     const clicks: boolean[] = [];
     input.addEventListener('click', () => clicks.push(input.checked));
-    surface.dispatchEvent(pointer('pointerdown', {x: 20}));
-    document.dispatchEvent(pointer('pointermove', {x: 60}));
+    dispatchFinger(surface, 'pointerdown', {x: 20});
+    dispatchFinger(document, 'pointermove', {x: 60});
     await frames();
     expect(thumb.style.scale).toBe('');
-    document.dispatchEvent(pointer('pointerup', {x: 60}));
+    dispatchFinger(document, 'pointerup', {x: 60});
     await frames();
     expect(clicks).toEqual([true]);
   });
@@ -295,15 +331,15 @@ describe('Switch touch wiring', () => {
       // 记录 click；值由 Vue 的 change 处理器走 update:value。
     });
 
-    row.dispatchEvent(pointer('pointerdown', {x: 20}));
+    dispatchFinger(row, 'pointerdown', {x: 20});
     await flush();
     await frames(3);
     expect(parseFloat(thumb.style.scale || '1')).toBeGreaterThan(1);
-    document.dispatchEvent(pointer('pointermove', {x: 60}));
+    dispatchFinger(document, 'pointermove', {x: 60});
     await flush();
     await frames(3);
     expect(thumb.style.translate).not.toBe('');
-    document.dispatchEvent(pointer('pointerup', {x: 60}));
+    dispatchFinger(document, 'pointerup', {x: 60});
     await flush();
     expect(wrapper.emitted('update:value')?.[0]).toEqual([true]);
   });
@@ -315,7 +351,7 @@ describe('Switch touch wiring', () => {
     });
     await flush();
     const row = wrapper.find('.astryx-switch-field__wrapper').element as HTMLElement;
-    row.dispatchEvent(pointer('pointerdown', {x: 20}));
+    dispatchFinger(row, 'pointerdown', {x: 20});
     await frames(2);
     const thumb = wrapper.find('.astryx-switch-thumb').element as HTMLElement;
     expect(thumb.style.scale).toBe('');

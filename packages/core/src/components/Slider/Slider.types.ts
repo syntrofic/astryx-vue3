@@ -124,12 +124,21 @@ export type SliderProps = SliderSingleProps | SliderRangeProps;
 export type SliderValue = number | [number, number];
 
 /**
- * SFC `defineProps` 使用的扁平类型：把官方联合类型展开为「值可选」，
- * 以便 `v-model:value` 与非受控模式（`defaultValue`）共用。
+ * SFC `defineProps` 使用的类型：保留官方联合的双分支（单值/范围的
+ * `value` 与回调签名分开），`value` 放宽为可选并增补 `defaultValue`，
+ * 以便 `v-model:value` 与非受控模式共用。`onChange` / `onChangeEnd`
+ * 回调 prop 与 `@change` / `@change-end` 事件等价（组件两者都调）。
  */
-export interface SliderComponentProps extends SliderBaseProps {
-  value?: SliderValue;
-  /** Initial value when using the Vue component without a controlled value. */
-  defaultValue?: SliderValue;
-  minStepsBetweenThumbs?: number;
-}
+export type SliderComponentProps =
+  | (Omit<SliderSingleProps, 'value'> & {
+      /** 当前值（单 thumb 模式）；可选以支持非受控。 */
+      value?: number;
+      /** Initial value when using the Vue component without a controlled value. */
+      defaultValue?: number;
+    })
+  | (Omit<SliderRangeProps, 'value'> & {
+      /** 当前值（范围模式：[min, max]）；可选以支持非受控。 */
+      value?: [number, number];
+      /** Initial value when using the Vue component without a controlled value. */
+      defaultValue?: [number, number];
+    });
