@@ -1241,6 +1241,7 @@ async function compareComponent(component) {
         if (compared.status === '✅' && !compared.placeholder) {
           staleNaKeys.push(entry.label);
           results.push({
+            entry,
             ...compared,
             notes: [
               ...compared.notes,

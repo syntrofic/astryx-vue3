@@ -137,13 +137,15 @@ import {
 } from '../../i18n';
 import english from '../../i18n/generated-english/ContextMenu/ContextMenu.generated';
 import {renderContextItems} from './renderContextItems';
-import type {ContextMenuRuntimeProps} from './ContextMenu.types';
+import type {ContextMenuProps} from './ContextMenu.types';
 
 registerEnglishFallback(english);
 
 defineOptions({name: 'AstryxContextMenu', inheritAttrs: false});
 
-const props = withDefaults(defineProps<ContextMenuRuntimeProps>(), {
+// 官方 `ContextMenuProps = DataProps | CompoundProps`（items 与 menuContent
+// 互斥的联合）；Vue 运行时按扁平 props 读取，items/menuContent 都按可选处理。
+const props = withDefaults(defineProps<ContextMenuProps>(), {
   triggerAs: 'div',
   size: 'md',
   isDisabled: false,
@@ -418,7 +420,7 @@ const menuContext: DropdownMenuContextValue = {
 defineExpose({
   el: triggerEl,
   isOpen,
-  show: () => openAtLocalPoint(0, 0),
+  show: () => openAtLocalPoint(0, 0, getAnchorBaseRect()),
   hide: closeMenu,
   close: closeMenu,
 });

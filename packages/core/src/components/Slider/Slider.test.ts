@@ -624,23 +624,37 @@ describe('Slider — 值 tooltip 状态机（delay / hold / 关闭）', () => {
     });
     const control = wrapper.find('.astryx-slider-control');
     const thumb = wrapper.find('[role="slider"]');
+    mockRect(control.element as HTMLElement, {left: 0, top: 0, width: 200, height: 20});
+    mockRect(thumb.element as HTMLElement, {left: 90, top: 0, width: 20, height: 20});
     await thumb.trigger('mouseenter');
     await nextTick();
     await nextTick();
     expect(valueTooltipLayers()).toHaveLength(1);
 
-    // 按下 thumb 开始拖拽（官方拖拽期间 isOpen=true）。
+    // 按下并移动超过识别器的阈值后，拖拽接管 tooltip。
     thumb.element.dispatchEvent(
       new PointerEvent('pointerdown', {
         pointerId: 1,
         pointerType: 'mouse',
         button: 0,
-        clientX: 20,
+        buttons: 1,
+        isPrimary: true,
+        clientX: 100,
         clientY: 10,
         bubbles: true,
         cancelable: true,
       }),
     );
+    await vi.advanceTimersByTimeAsync(16);
+    thumb.element.dispatchEvent(new PointerEvent('pointermove', {
+      pointerId: 1,
+      pointerType: 'mouse',
+      buttons: 1,
+      isPrimary: true,
+      clientX: 125,
+      clientY: 10,
+      bubbles: true,
+    }));
     await nextTick();
     // 指针离开 thumb + 空闲 300ms：拖拽期间仍保持显示。
     await thumb.trigger('mouseleave');
@@ -653,7 +667,7 @@ describe('Slider — 值 tooltip 状态机（delay / hold / 关闭）', () => {
       new PointerEvent('pointerup', {
         pointerId: 1,
         pointerType: 'mouse',
-        clientX: 20,
+        clientX: 125,
         clientY: 10,
         bubbles: true,
       }),

@@ -172,7 +172,7 @@ const isLink = computed(() => !!props.href && !props.isDisabled);
 const controlTag = computed(() => isLink.value ? LinkComponent.value : 'button');
 const hasRailIcon = computed(() => isRenderableValue(props.icon) || !!slots.icon);
 const focusTargets = useSideNavFocusTargets();
-watch([rowEl, hasRailIcon, depth], ([element, hasIcon, level], _previous, onCleanup) => {
+watch([rowEl, hasRailIcon, () => depth.value], ([element, hasIcon, level], _previous, onCleanup) => {
   if (element != null && focusTargets != null) {
     onCleanup(focusTargets.registerRow(element, hasIcon && level === 0));
   }

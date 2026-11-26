@@ -11,7 +11,10 @@ import {MediaTheme} from '@syntrofic/core/theme';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import type {DialogHeroHeaderProps} from './DialogHeroHeader.types';
 
-const props = withDefaults(defineProps<DialogHeroHeaderProps>(), {hasDivider: undefined});
+const props = withDefaults(defineProps<DialogHeroHeaderProps>(), {
+  hasDivider: undefined,
+  startContent: undefined,
+});
 const slots = useSlots();
 const dialog = useDialogContext();
 const t = useTranslator();
@@ -92,7 +95,7 @@ onBeforeUnmount(() => {
 const TitleRow = defineComponent({
   setup() {
     return () => h('div', {class: 'astryx-dialog-hero-header__title-row'}, [
-      slots.start || props.startContent != null
+      slots.start || props.startContent != null && typeof props.startContent !== 'boolean'
         ? h('div', {class: 'astryx-dialog-hero-header__start'}, slots.start?.() ?? [props.startContent])
         : null,
       !slots.title && typeof props.title === 'string'

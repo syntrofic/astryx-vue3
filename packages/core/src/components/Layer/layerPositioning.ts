@@ -42,6 +42,7 @@ export const LAYER_VIEWPORT_INSET = {
 export const LAYER_CLEARANCE_PROPERTY = '--_astryx-layer-clearance';
 /** 层的软件键盘抬升自定义属性（官方 LAYER_LIFT_PROPERTY）。 */
 export const LAYER_LIFT_PROPERTY = '--_astryx-layer-lift';
+export const layerViewportBlockFit = '--astryx-layer-viewport-block-fit';
 
 /** 官方 getPositionTryFallbacks：flip 后沿对齐轴滑动。 */
 export function getPositionTryFallbacks(
@@ -196,6 +197,10 @@ export function slideRulesCss(): string {
     besideRule('start'),
     fitRule('above'),
     fitRule('below'),
+    `@position-try ${layerViewportBlockFit}{` +
+      `inset-block-start:calc(${LAYER_VIEWPORT_INSET.gutterBlockStart} - ${LIFT});` +
+      `inset-block-end:calc(${LAYER_VIEWPORT_INSET.gutterBlockEnd} + ${LIFT});` +
+      `margin-block-start:0;margin-block-end:0;align-self:start;${spanGeometry('below')}}`,
   ].join('');
 }
 

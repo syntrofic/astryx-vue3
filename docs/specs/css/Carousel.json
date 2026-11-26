@@ -28,6 +28,13 @@
       "spec": "utils.json"
     },
     {
+      "module": "src/privateAttributes/focusOwner.stylex.ts",
+      "names": [
+        "focusWithinOwnerOverlay"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
       "module": "src/utils/index.ts",
       "names": [
         "rtlStyles"

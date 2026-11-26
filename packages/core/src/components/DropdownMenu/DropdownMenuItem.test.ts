@@ -93,7 +93,7 @@ describe('DropdownMenuItem (interaction)', () => {
     row?.click();
     await flush();
     expect(onClick).toHaveBeenCalledTimes(1);
-    expect(document.body.querySelector('[role="menu"]')).toBeNull();
+    expect(wrapper.get('button[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('false');
     wrapper.unmount();
   });
 
@@ -111,7 +111,7 @@ describe('DropdownMenuItem (interaction)', () => {
     row?.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));
     await flush();
     expect(onClick).not.toHaveBeenCalled();
-    expect(document.body.querySelector('[role="menu"]')).not.toBeNull();
+    expect(wrapper.get('button[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('true');
     wrapper.unmount();
   });
 
@@ -131,7 +131,7 @@ describe('DropdownMenuItem (interaction)', () => {
     document.body.querySelector<HTMLElement>('[role="menuitem"]')?.click();
     await flush();
     expect(onClick).toHaveBeenCalledTimes(1);
-    expect(document.body.querySelector('[role="menu"]')).not.toBeNull();
+    expect(wrapper.get('button[aria-haspopup="menu"]').attributes('aria-expanded')).toBe('true');
     wrapper.unmount();
   });
 

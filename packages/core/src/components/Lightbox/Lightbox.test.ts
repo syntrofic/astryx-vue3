@@ -219,6 +219,23 @@ describe('Lightbox (SSR)', () => {
 // 客户端：原生 dialog / 关闭栈 / 焦点返回
 // =============================================================================
 describe('Lightbox (client)', () => {
+  it('forwards the native dialog through elementRef and clears it on unmount', async () => {
+    const elementRef = vi.fn<(element: HTMLDialogElement | null) => void>();
+    const wrapper = mount(Lightbox, {attachTo: document.body, props: {
+      isOpen: true,
+      media: PHOTOS[0]!,
+      elementRef,
+    }});
+    try {
+      await flush();
+      expect(elementRef).toHaveBeenLastCalledWith(dialogEl());
+      expect(dialogEl()).toBeInstanceOf(HTMLDialogElement);
+    } finally {
+      wrapper.unmount();
+    }
+    expect(elementRef).toHaveBeenLastCalledWith(null);
+  });
+
   it('opens the dialog after mount and closes it when isOpen becomes false', async () => {
     const wrapper = mountLightbox({
       isOpen: true,

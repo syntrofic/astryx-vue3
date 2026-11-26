@@ -13,13 +13,17 @@
  * render 函数创建真正的 template 元素。
  */
 
-import {defineComponent, h, ref} from 'vue';
+import {createStaticVNode, defineComponent, getCurrentInstance} from 'vue';
 
 export const LayerMarker = defineComponent({
   name: 'AstryxLayerMarker',
   setup(_props, {expose}) {
-    const el = ref<HTMLTemplateElement | null>(null);
-    expose({el});
-    return () => h('template', {ref: el});
+    const instance = getCurrentInstance();
+    expose({
+      get el() { return (instance?.subTree?.el ?? null) as HTMLTemplateElement | null; },
+    });
+    // Vue unwraps a template during element hydration as a Transition marker.
+    // A static vnode keeps this intentional, empty HTML template in place.
+    return () => createStaticVNode('<template></template>', 1);
   },
 });

@@ -34,4 +34,4 @@ watch(
 );
 </script>
 
-<template></template>
+<template><template v-if="false" /></template>

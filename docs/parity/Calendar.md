@@ -157,3 +157,10 @@ div.astryx-calendar[data-mode]
   `dir=rtl` 下 ArrowRight = 前一天（`i18n/rtlWiring.test.ts` 行为用例覆盖）。
 - **Provider 方向传播**：Calendar 自身不读 context direction（官方同款——日期网格的
   逻辑位置由 CSS 逻辑属性 + DOM dir 决定），因此 `dir` 仍由使用方设在祖先元素上。
+
+## props API 差异（审计残留说明）
+
+- **`containerRef`（Vue 适配）**：官方 `ref?: React.Ref<HTMLDivElement>` 转发容器
+  `<div>`；React ref 无法作 Vue prop，故投影为具名 `containerRef` prop。
+- **联合分支（v-model 扁平化）**：官方 single/range 为判别联合；Vue 消费方用
+  `v-model:value` 等事件形态，各分支的值/回调放宽为可选，判别字段结构不变。

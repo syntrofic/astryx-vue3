@@ -1,5 +1,6 @@
 <template>
-  <Field
+  <component
+    :is="inputGroup ? InlineTokenizerSurface : Field"
     :label="label"
     :is-label-hidden="isLabelHidden"
     :description="description"
@@ -20,11 +21,14 @@
     <template v-if="isSheetPresentation">
       <div
         ref="wrapperEl"
-        v-bind="themeProps('tokenizer', {
-          size,
-          status: localStatus?.type ?? null,
-          disabled: isDisabled ? 'disabled' : null,
-        })"
+        v-bind="{
+          ...themeProps('tokenizer', {
+            size,
+            status: localStatus?.type ?? null,
+            disabled: isDisabled ? 'disabled' : null,
+          }),
+          ...(inputGroup ? inputGroupItemProps : undefined),
+        }"
         :class="sheetFieldClasses"
         :style="controlStyle"
         @click="handleSheetFieldClick"
@@ -45,6 +49,7 @@
           </slot>
         </span>
 
+        <VisuallyHidden v-if="inputGroup" :id="groupInputLabelId">{{ label }}</VisuallyHidden>
         <button
           ref="triggerEl"
           type="button"
@@ -169,11 +174,14 @@
       ref="wrapperEl"
       role="group"
       :aria-label="label"
-      v-bind="themeProps('tokenizer', {
-        size,
-        status: localStatus?.type ?? null,
-        disabled: isDisabled ? 'disabled' : null,
-      })"
+      v-bind="{
+        ...themeProps('tokenizer', {
+          size,
+          status: localStatus?.type ?? null,
+          disabled: isDisabled ? 'disabled' : null,
+        }),
+        ...(isInGroupRow ? inputGroupItemProps : undefined),
+      }"
       :class="wrapperClasses"
       :style="controlStyle"
       @pointerdown.capture="handlePointerDown"
@@ -184,6 +192,8 @@
       @focusin="handleFocusIn"
       @focusout="handleFocusOut"
       @keydown="handleWrapperKeyDown">
+      <VisuallyHidden v-if="inputGroup" :id="groupInputLabelId">{{ label }}</VisuallyHidden>
+      <GroupedTokenTrack>
       <span
         v-if="hasStartIcon"
         class="astryx-tokenizer__start-icon"
@@ -198,7 +208,6 @@
         </slot>
       </span>
 
-      <GroupedTokenTrack>
       <!-- 未聚焦的溢出折叠：官方用 OverflowList 折叠为 “+N more”。 -->
       <TruncatedTokenList v-if="isTruncated" />
       <TokenList v-else />
@@ -218,15 +227,15 @@
         :max-menu-items="maxMenuItems"
         :menu-width="menuWidth"
         :empty-search-text="resolvedEmptySearchText"
-        :render-item="renderItem"
+        :render-item="typeaheadRenderItem"
         :input-id="inputId"
         :aria-labelled-by="inputLabelledBy"
         :aria-described-by="inputDescribedBy"
         :menu="resolvedMenu"
         :on-key-down="handleInputKeyDown"
-        :on-change="handleBaseChange"
-        :on-open-change="handleOpenChange"
-        :on-change-query="handleChangeQuery"
+        @change="handleBaseChange"
+        @open-change="handleOpenChange"
+        @change-query="handleChangeQuery"
         v-bind="inputAttrsWithAria" />
       </GroupedTokenTrack>
 
@@ -243,7 +252,11 @@
         v-if="rendersEndLane"
         ref="endLaneEl"
         class="astryx-tokenizer__end-section"
-        :class="`astryx-tokenizer__end-section--${size}`">
+        :class="[
+          `astryx-tokenizer__end-section--${size}`,
+          isInGroupRow && 'astryx-tokenizer__group-end-section',
+          isInGroupRow && items.length > 0 && 'astryx-tokenizer__group-end-section--with-tokens',
+        ]">
         <!--
           idle 占位镜像：官方 EndLane 在“有 token、未达上限、非禁用”时常驻一个
           Spinner（idle 时 aria-hidden + visibility/content-visibility:hidden）。
@@ -309,10 +322,10 @@
       :content="disabledMessage"
       placement="above"
       focus-trigger="always" />
-  </Field>
+  </component>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends SearchableItem">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Tokenizer/Tokenizer.tsx（2573 行）
 
@@ -353,6 +366,7 @@
 import {TokenizerClearAllMessageContext, TokenizerItemRemovableContext} from './TokenizerCompositionContext';
 import {useSize} from '../SizeContext';
 import {InputGroupInternalContext, useInputGroupContext} from '../InputGroup/InputGroupContext';
+import {groupStyles, inputGroupItemProps} from '../InputGroup/groupStyles';
 import {
   computed,
   inject,
@@ -391,6 +405,7 @@ import {useScrollableArea} from '../../composables/useScrollableArea';
 import {hasInteractiveAncestor} from '../../composables/useClickableContainer';
 import {isElement} from '../../composables/nodeType';
 import {useInteractionModalityTracking} from '../../utils/interactionModality';
+import {provideTrailingKeyDown} from '../Typeahead/trailingKeyDown';
 import {observeResize} from '../../utils/sharedResizeObserver';
 import {
   BaseTypeahead,
@@ -399,6 +414,7 @@ import {
   type BaseTypeaheadHandle,
   type SearchContext,
   type SearchSource,
+  type TypeaheadContent,
   type TypeaheadValue,
 } from '../Typeahead';
 import {
@@ -424,7 +440,7 @@ import TokenizerBottomSheet from './TokenizerBottomSheet.vue';
 
 defineOptions({name: 'AstryxTokenizer', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TokenizerProps>(), {
+const props = withDefaults(defineProps<TokenizerProps<T>>(), {
   isLabelHidden: false,
   isRequired: false,
   isOptional: false,
@@ -438,9 +454,9 @@ const props = withDefaults(defineProps<TokenizerProps>(), {
 });
 
 const emit = defineEmits<{
-  'update:value': [items: SearchableItem[]];
-  'update:tokens': [items: SearchableItem[]];
-  change: [items: SearchableItem[], change: TokenizerChange];
+  'update:value': [items: T[]];
+  'update:tokens': [items: T[]];
+  change: [items: T[], change: TokenizerChange<T>];
   changeQuery: [query: string];
   openChange: [isOpen: boolean];
 }>();
@@ -537,6 +553,7 @@ function commit(
 const generatedInputId = useId();
 const inputId = computed(() => callerId.value ?? generatedInputId);
 const fieldLabelId = useId();
+const groupInputLabelId = useId();
 const descriptionId = useId();
 const statusMessageId = useId();
 const disabledMessageId = useId();
@@ -552,7 +569,7 @@ const inputGroup = useInputGroupContext();
 const groupState = inject(InputGroupInternalContext, null);
 const size = useSize<TokenizerSize>(() => inputGroup.value ? undefined : props.size, 'md');
 const isDisabled = computed(() => props.isDisabled || toValue(groupState)?.isDisabled === true);
-const localStatus = computed<InputStatus | undefined>(() => props.status);
+const localStatus = computed<InputStatus | undefined>(() => inputGroup.value ? undefined : props.status);
 const showsDisabledMessage = computed(
   () => isDisabled.value && Boolean(props.disabledMessage),
 );
@@ -587,16 +604,18 @@ const fieldLabelIdForField = computed(() =>
 
 const inputLabelledBy = computed(() => {
   const caller = callerAriaLabelledBy.value;
+  if (inputGroup.value) return joinIds(inputGroup.value.labelID, groupInputLabelId, caller);
   if (caller == null) return undefined;
   return joinIds(fieldLabelId, caller);
 });
 
 const inputDescribedBy = computed(() => {
   const parts = [
+    inputGroup.value?.describedByIDs,
     callerAriaDescribedBy.value,
     statusDescribedBy.value,
-    props.description ? descriptionId : null,
-    props.status?.message && props.statusVariant !== 'tooltip'
+    !inputGroup.value && props.description ? descriptionId : null,
+    localStatus.value?.message && props.statusVariant !== 'tooltip'
       ? statusMessageId
       : null,
     showsDisabledMessage.value ? disabledMessageId : null,
@@ -611,7 +630,7 @@ const ariaRequired = computed(() =>
     : callerAriaRequired.value,
 );
 const ariaInvalid = computed(() =>
-  props.status?.type === 'error' || callerAriaInvalid.value
+  localStatus.value?.type === 'error' || callerAriaInvalid.value
     ? 'true'
     : callerAriaInvalid.value,
 );
@@ -646,6 +665,7 @@ function canRemoveItem(item: SearchableItem): boolean {
 }
 
 const isLayerMode = computed(() => props.tokenOverflowBehavior === 'unfocusedLayer');
+const isInGroupRow = computed(() => inputGroup.value != null && !isLayerMode.value);
 const isOverflowOpen = ref(false);
 const overflowPlaceholder = shallowRef<HTMLDivElement | null>(null);
 const overflowLayerId = useId();
@@ -654,6 +674,7 @@ let pendingOverflowMenu = false;
 let restoringOverflowFocus = false;
 
 const InlineTokenizerSurface = defineComponent({
+  inheritAttrs: false,
   setup(_props, {slots}) {
     return () => slots.default?.();
   },
@@ -666,6 +687,7 @@ const overflowLayerBindings = computed(() => isLayerMode.value ? {
   positioning: 'custom',
   open: isOverflowOpen.value,
   className: 'astryx-tokenizer__layer-popover',
+  style: {top: 'anchor(top)', left: 'anchor(start)'},
   waitsForAnchor: true,
   shouldDismissOutsidePress: (event: PointerEvent) => !isWithinTokenizer(event.target),
   returnFocus: false,
@@ -696,15 +718,27 @@ const tokenScroll = useScrollableArea({
 });
 const scrollViewportProps = computed(() => tokenScroll.getViewportProps({
   ref: (element: unknown) => { tokenScroll.viewportRef.value = element as HTMLElement | null; },
-  class: 'astryx-tokenizer__scroll-track',
+  class: 'astryx-tokenizer__group-track',
+  onFocusin: revealFocusedTokenTrackItem,
 }));
 const scrollContentProps = computed(() => tokenScroll.getContentProps({
   ref: (element: unknown) => { tokenScroll.contentRef.value = element as HTMLElement | null; },
-  class: 'astryx-tokenizer__scroll-content',
+  class: cx('astryx-tokenizer__group-track-content', isTruncated.value && 'astryx-tokenizer__group-track-content--truncated'),
 }));
+
+function revealFocusedTokenTrackItem(event: FocusEvent): void {
+  const viewport = event.currentTarget;
+  const target = event.target;
+  if (!isElement(viewport) || !isElement(target) || !target.matches(':focus-visible')) return;
+  const content = viewport.firstElementChild;
+  let item: Element | null = target;
+  while (item && item.parentElement !== content) item = item.parentElement;
+  item?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+}
+
 const GroupedTokenTrack = defineComponent({
   setup(_props, {slots}) {
-    return () => inputGroup.value && !isLayerMode.value
+    return () => isInGroupRow.value
       ? h('div', scrollViewportProps.value, [h('div', scrollContentProps.value, slots.default?.())])
       : slots.default?.();
   },
@@ -712,9 +746,9 @@ const GroupedTokenTrack = defineComponent({
 
 const endLaneEl = shallowRef<HTMLDivElement | null>(null);
 const endLaneReserve = '--_tokenizer-end-lane-reserve';
-watch(endLaneEl, (node, _previous, onCleanup) => {
+watch([endLaneEl, isInGroupRow], ([node, grouped], _previous, onCleanup) => {
   const host = node?.parentElement;
-  if (!node || !host) return;
+  if (grouped || !node || !host) return;
   const unobserve = observeResize(node, () => {
     const width = node.offsetWidth;
     if (width > 0) host.style.setProperty(endLaneReserve, `calc(var(--spacing-2) + ${width}px)`);
@@ -748,14 +782,13 @@ function renderTokenNode(item: SearchableItem, isSheet = false): VNode {
   if (slots.token || props.renderToken) {
     const content = slots.token
       ? slots.token({item, onRemove, isDisabled: !removable})
-      : props.renderToken?.(item, onRemove);
+      : props.renderToken?.(item as T, onRemove);
     const children = isComponentContent(content) && !isVNode(content)
       ? [h(content as Component)]
       : Array.isArray(content) ? content : [content];
     return h('span', {
       key: item.id,
       class: 'astryx-tokenizer__token',
-      'data-astryx-tokenizer-slot': '',
     }, children as VNodeChild[]);
   }
   return h(Token, {
@@ -809,6 +842,7 @@ const TruncatedTokenList = defineComponent({
 // ---------------------------------------------------------------------------
 const isBusy = ref(false);
 provideTypeaheadBusyIndicator(isBusy);
+provideTrailingKeyDown(event => props.onKeyDown?.(event));
 // Mirror the inline query for its handoff to the sheet.
 const query = ref('');
 
@@ -853,6 +887,17 @@ const filteredSource = computed<SearchSource>(() => {
 
 const resolvedEmptySearchText = computed<TokenizerContent>(
   () => props.emptySearchText as TokenizerContent,
+);
+
+/**
+ * `props.renderItem`（`(item: T) => …`）适配到内部 BaseTypeahead 的
+ * `SearchableItem` 签名：内部列表条目始终是 `searchSource` 产出的 `T`，
+ * 由调用方类型关系保证；运行时不做任何转换。
+ */
+const typeaheadRenderItem = computed(() =>
+  props.renderItem == null
+    ? undefined
+    : (props.renderItem as unknown as (item: SearchableItem) => TypeaheadContent),
 );
 
 // ---------------------------------------------------------------------------
@@ -900,6 +945,7 @@ const wrapperClasses = computed(() => {
     inputWrapperStyles.base,
     inputWrapperStyles.textField,
   ];
+  if (isInGroupRow.value) classes.push(groupStyles.inGroup, 'astryx-tokenizer__group-wrapper');
   if (items.value.length > 0) classes.push('astryx-tokenizer--with-tokens');
   if (isTruncated.value && !isLayerMode.value) {
     classes.push('astryx-tokenizer--truncated', `astryx-tokenizer--height-${size.value}`);
@@ -907,6 +953,7 @@ const wrapperClasses = computed(() => {
     classes.push(`astryx-tokenizer--size-${size.value}`);
   }
   if (isAtMax.value || (isTruncated.value && !isLayerMode.value)) classes.push('astryx-tokenizer--at-max');
+  else if (isInGroupRow.value) classes.push('astryx-tokenizer--group-input');
   else if (items.value.length > 0) classes.push('astryx-tokenizer--input-compact');
   else classes.push('astryx-tokenizer--empty');
   if (isDisabled.value) {
@@ -1023,10 +1070,28 @@ function handleInputKeyDown(event: KeyboardEvent): void {
   ) {
     event.preventDefault();
     handleRemove(items.value[items.value.length - 1] as SearchableItem);
-    props.onKeyDown?.(event);
     return;
   }
-  props.onKeyDown?.(event);
+  // Vue adaptation recorded in docs/parity/Tokenizer.md: Enter can commit the
+  // typed value immediately, before the debounced search has produced the
+  // synthetic Create row. A highlighted row still wins through BaseTypeahead's
+  // normal Enter handling.
+  if (
+    event.key === 'Enter' &&
+    props.hasCreate &&
+    target != null &&
+    !isDisabled.value &&
+    !isAtMax.value &&
+    target.getAttribute('aria-activedescendant') == null
+  ) {
+    const trimmed = target.value.trim();
+    const entry = createEntries(trimmed, [])[0];
+    if (entry != null) {
+      event.preventDefault();
+      handleBaseChange(entry);
+      baseRef.value?.clearQueryForSelection?.();
+    }
+  }
 }
 
 function handleWrapperKeyDown(event: KeyboardEvent): void {
@@ -1078,7 +1143,7 @@ function isWithinTokenizer(target: EventTarget | null): boolean {
   const document = placeholder.ownerDocument;
   return placeholder.contains(target) ||
     document.getElementById(overflowLayerId)?.contains(target) === true ||
-    document.getElementById(resolvedMenu.value.id)?.contains(target) === true;
+    (resolvedMenu.value.id != null && document.getElementById(resolvedMenu.value.id)?.contains(target) === true);
 }
 
 function focusExpandedInput(): void {
@@ -1124,7 +1189,7 @@ function handleOverflowPlaceholderKeyDown(event: KeyboardEvent): void {
 function handleLayerLabelClick(event: MouseEvent): void {
   if (!isLayerMode.value || isSheetPresentation.value || !isElement(event.target)) return;
   const label = event.target.closest('label');
-  if (label?.htmlFor === inputId && !event.defaultPrevented) focusOverflowField();
+  if (label?.htmlFor === inputId.value && !event.defaultPrevented) focusOverflowField();
 }
 
 function focusOverflowField(): void {
@@ -1165,7 +1230,7 @@ function handleWrapperClick(event: MouseEvent): void {
   if (isDisabled.value || event.defaultPrevented) return;
   const target = event.target;
   const wrapper = wrapperEl.value;
-  if (wrapper && isElement(target) && hasInteractiveAncestor(target, wrapper)) return;
+  if (target !== inputEl.value && wrapper && isElement(target) && hasInteractiveAncestor(target, wrapper)) return;
   inputEl.value?.focus();
 }
 
@@ -1313,6 +1378,7 @@ const sheetFieldClasses = computed(() => {
     'astryx-tokenizer__sheet-field',
     `astryx-tokenizer--size-${size.value}`,
   ];
+  if (inputGroup.value) classes.push(groupStyles.inGroup);
   if (items.value.length > 0) classes.push('astryx-tokenizer--with-tokens');
   if (isDisabled.value) {
     classes.push(
@@ -1659,7 +1725,7 @@ defineExpose({
     overflow: hidden;
   }
 
-  /* 官方 inGroup*（InputGroup 组合未移植，类规则保留以对齐声明面）。 */
+  /* Grouped Tokenizer keeps its tokens and input on a shared scroll track. */
   .astryx-tokenizer__group-wrapper {
     flex-wrap: nowrap;
   }
@@ -1669,6 +1735,7 @@ defineExpose({
     align-self: stretch;
     flex: 1 1 0;
     min-width: 0;
+    overflow: var(--astryx-scroll-overflow-x, clip) var(--astryx-scroll-overflow-y, clip);
     margin: calc(-1 * calc(var(--spacing-1) - 1px));
     padding: calc(var(--spacing-1) - 1px);
     scrollbar-width: none;
@@ -1691,7 +1758,7 @@ defineExpose({
   .astryx-tokenizer__group-track-content--truncated {
     width: 100%;
   }
-  .astryx-tokenizer__group-input {
+  .astryx-tokenizer--group-input input {
     min-width: 40px;
     flex: 1 1 40px;
     width: 0;
@@ -1712,8 +1779,6 @@ defineExpose({
 
   .astryx-tokenizer__layer-popover {
     inset: auto;
-    inset-block-start: anchor(start);
-    inset-inline-start: anchor(start);
     width: anchor-size(width);
     margin: 0;
   }
@@ -1745,21 +1810,6 @@ defineExpose({
   }
   .astryx-tokenizer--height-lg {
     height: var(--size-element-lg);
-  }
-
-  .astryx-tokenizer__scroll-track {
-    flex: 1;
-    min-inline-size: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .astryx-tokenizer__scroll-content {
-    display: flex;
-    align-items: center;
-    inline-size: max-content;
-    min-inline-size: 100%;
-    gap: inherit;
   }
 
   /* ===== 官方 styles（src/Tokenizer/TokenizerBottomSheet.tsx，已接入呈现） =====

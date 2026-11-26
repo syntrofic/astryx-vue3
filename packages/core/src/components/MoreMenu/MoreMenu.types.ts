@@ -8,7 +8,7 @@
  * @position MoreMenu 类型入口；官方 props 与 DropdownMenu 的按钮数据项同形。
  */
 
-import type {VNode, VNodeChild} from 'vue';
+import type {CSSProperties, VNode, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 import type {ButtonSize, ButtonVariant} from '../Button';
 import type {LayerAlignment, LayerPlacement} from '../Layer';
@@ -41,6 +41,8 @@ export interface MoreMenuProps {
   xstyle?: XStyle;
   /** 迁移别名（官方 className，作用于菜单元素）。 */
   className?: string;
+  /** 官方 `style`（BaseProps）：作用于菜单元素的内联样式。 */
+  style?: CSSProperties;
   /** 测试 id。 */
   'data-testid'?: string;
 }

@@ -164,7 +164,7 @@
  * - `renderItem` is inline-only, as in the pinned implementation.
  */
 
-import {computed, defineComponent, h, isVNode, nextTick, onBeforeUnmount, ref, watch,
+import {computed, defineComponent, h, isVNode, nextTick, onBeforeUnmount, ref, shallowRef, watch,
   type Component, type VNodeChild} from 'vue';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Tokenizer/TokenizerBottomSheet.generated';
@@ -235,9 +235,9 @@ const emptyContentEl = ref<HTMLElement | null>(null);
 // ---------------------------------------------------------------------------
 // draft（打开时的选择快照 + 编辑中的 draft）
 // ---------------------------------------------------------------------------
-const valueAtOpen = ref<SearchableItem[]>([...props.value]);
-const draftValue = ref<SearchableItem[]>([...props.value]);
-const lastDraftChange = ref<TokenizerChange | null>(null);
+const valueAtOpen = shallowRef<SearchableItem[]>([...props.value]);
+const draftValue = shallowRef<SearchableItem[]>([...props.value]);
+const lastDraftChange = shallowRef<TokenizerChange | null>(null);
 const selectedIds = computed(
   () => new Set(draftValue.value.map(item => item.id)),
 );
@@ -303,13 +303,13 @@ function nameDraftChange(): TokenizerChange | null {
 // sheet session：查询、结果、可见行
 // ---------------------------------------------------------------------------
 const query = ref(props.initialQuery);
-const sourceResults = ref<SearchableItem[]>([]);
-const sourceHidden = ref<SearchableItem[]>([]);
+const sourceResults = shallowRef<SearchableItem[]>([]);
+const sourceHidden = shallowRef<SearchableItem[]>([]);
 const isPending = ref(false);
 /** 每次真正运行的搜索一个编号：结果播报以它去重（官方 searchId）。 */
 const searchId = ref(0);
 const announcedSearchId = ref(-1);
-const selectedItemsAtOpen = ref<SearchableItem[]>([...props.value]);
+const selectedItemsAtOpen = shallowRef<SearchableItem[]>([...props.value]);
 
 const loadingLabel = computed(() => t('@astryx.typeahead.loading'));
 

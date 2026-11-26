@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, Fragment, h, ref, shallowRef, toValue, useId, watch, type ComputedRef, type MaybeRefOrGetter, type VNode} from 'vue';
+import {computed, defineComponent, Fragment, h, ref, shallowRef, toValue, useId, watch, type ComputedRef, type MaybeRefOrGetter, type VNode} from 'vue';
 import type {FieldStatusType} from '../components/Field/Field.types';
 import type {FieldStatusPlacement} from '../components/Field/fieldStatusPlacement';
 import Icon from '../components/Icon/Icon.vue';
@@ -68,7 +68,8 @@ export function useInputStatusIcon(
   );
 
   const press = useInputStatusTooltipPress(() => describedBy.value !== undefined);
-  const statusIcon = computed(() => {
+  // Give the trigger ref a render owner even when callers read statusIcon in setup.
+  const StatusIcon = defineComponent(() => () => {
     const current = status.value;
     if (!current) return null;
     const {size = 'md'} = toValue(options);
@@ -99,6 +100,7 @@ export function useInputStatusIcon(
       }),
     ]);
   });
+  const statusIcon = computed(() => status.value ? h(StatusIcon) : null);
 
   return {statusIcon, describedBy};
 }

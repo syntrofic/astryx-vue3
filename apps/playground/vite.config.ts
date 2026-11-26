@@ -6,6 +6,8 @@ import {storybookPublication} from './src/website/data/storybook-publication';
 
 export default defineConfig({
   plugins: [vue(), blogPublication(), storybookPublication()],
+  // Lightning CSS Features.DirSelector. Language and document direction differ.
+  css: {lightningcss: {exclude: 4}},
   build: {
     rolldownOptions: {
       input: ['index.html', 'iframe.html', 'storybook/index.html', 'storybook/iframe.html']

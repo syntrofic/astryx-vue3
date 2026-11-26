@@ -24,7 +24,7 @@ export interface TopNavItemProps {
   /** 触发下载。 */
   download?: string | boolean;
   /** referrer policy。 */
-  referrerPolicy?: string;
+  referrerPolicy?: ReferrerPolicy;
   /** 渲染为自定义链接组件而非 `<a>`。 */
   as?: LinkComponentType;
   /** 可访问名称（`isIconOnly` 时作为 aria-label，否则作为可见文本）。 */

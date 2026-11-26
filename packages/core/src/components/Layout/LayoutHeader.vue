@@ -67,12 +67,17 @@ const innerClasses = computed(() =>
   classes(
     layoutStyleKey('LayoutHeader.styles.inner'),
     isZeroPadding.value && layoutStyleKey('LayoutHeader.styles.fullBleed'),
-    props.padding != null && layoutStyleKey(`paddingStyles.${spacingKey(props.padding)}`),
+    props.padding != null && props.paddingBlockEnd == null &&
+      layoutStyleKey(`paddingStyles.${spacingKey(props.padding)}`),
+    props.padding != null && props.paddingBlockEnd != null &&
+      layoutStyleKey(`paddingInlineStyles.${spacingKey(props.padding)}`),
+    props.padding != null && props.paddingBlockEnd != null &&
+      layoutStyleKey(`paddingBlockStartStyles.${spacingKey(props.padding)}`),
     props.padding != null &&
       layoutStyleKey(`containerPaddingInlineVarStyles.${spacingKey(props.padding)}`),
     props.padding != null &&
       layoutStyleKey(`containerPaddingBlockStartVarStyles.${spacingKey(props.padding)}`),
-    props.padding != null &&
+    props.padding != null && props.paddingBlockEnd == null &&
       layoutStyleKey(`containerPaddingBlockEndVarStyles.${spacingKey(props.padding)}`),
     props.paddingBlockEnd != null &&
       layoutStyleKey(`paddingBlockEndStyles.${spacingKey(props.paddingBlockEnd)}`),

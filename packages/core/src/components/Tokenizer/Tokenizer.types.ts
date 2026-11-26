@@ -12,7 +12,6 @@
  */
 
 import type {VueRef} from '../../composables/useMergedRefs';
-import type {Component, VNode} from 'vue';
 import type {
   FieldContainerStyleProps,
   FieldControlStyleProps,
@@ -24,6 +23,7 @@ import type {
   BaseTypeaheadMenu,
   SearchableItem,
   SearchSource,
+  TypeaheadContent,
 } from '../Typeahead';
 import type {SizeValue, XStyle} from '../../utils';
 
@@ -35,14 +35,7 @@ export type {
 } from '../Typeahead';
 
 /** 内容型 prop（官方 ReactNode）的 Vue 形态。 */
-export type TokenizerContent =
-  | Component
-  | VNode
-  | string
-  | number
-  | boolean
-  | null
-  | undefined;
+export type TokenizerContent = TypeaheadContent;
 
 /**
  * 变更元数据（官方 `TokenizerChange<T>`）。

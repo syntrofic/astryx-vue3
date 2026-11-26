@@ -74,7 +74,7 @@ const pinnedIntegrations = {
     .map(name => [name, `./src/${name}.vue`]),
   richtext: [
     ['RichTextEditor', './src/RichTextEditor.vue'],
-    ['RichTextEditorAutoLinkPlugin', './src/RichTextEditorAutoLinkPlugin.ts'],
+    ['RichTextEditorAutoLinkPlugin', './src/RichTextEditorAutoLinkPlugin.vue'],
     ['RichTextEditorToolbar', './src/RichTextEditorToolbar.vue'],
     ['RichTextView', './src/RichTextView.vue'],
   ],

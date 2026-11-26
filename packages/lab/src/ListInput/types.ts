@@ -6,7 +6,8 @@ import type {ColumnWidth} from '@syntrofic/core/Table';
 import type {XStyle} from '@syntrofic/core/utils';
 
 export type ListInputChange<T> =
-  | {type: 'add' | 'remove'; item: T; index: number}
+  | {type: 'add'; item: T; index: number}
+  | {type: 'remove'; item: T; index: number}
   | {type: 'update'; item: T; previousItem: T; index: number; columnKey?: string};
 
 export interface ListInputValueContext<T> {
@@ -36,7 +37,7 @@ export interface ListInputProps<T> {
   description?: string;
   value: T[];
   onChange(next: T[], detail: ListInputChange<T>): void;
-  getItemKey(item: T): string | number;
+  getItemKey(item: T): string | number | bigint;
   createItem(): T;
   columns: ListInputColumn<T>[];
   itemName?: string;

@@ -30,6 +30,7 @@ import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 
 import {diffTrees, formatDiff, formatTree, normalizeHtml} from './normalize.mjs';
+import {referenceComponentEntrypoints} from './reference-component-entrypoints.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const COMPONENTS_DIR = join(ROOT, 'packages/core/src/components');
@@ -174,12 +175,7 @@ async function loadVueComponent(vite, descriptor) {
 async function loadReactComponent(require, descriptor) {
   // 官方「组件=目录」：先在目录同名子模块里找导出，再尝试组件同名子模块，
   // 最后退回包主入口（主入口会加载全部组件，较慢，仅作兜底）。
-  const subpaths = [];
-  if (descriptor.dir !== descriptor.name) {
-    subpaths.push(`@astryxdesign/core/${descriptor.dir}`);
-  }
-  subpaths.push(`@astryxdesign/core/${descriptor.name}`);
-  subpaths.push('@astryxdesign/core');
+  const subpaths = referenceComponentEntrypoints(descriptor);
   for (const subpath of subpaths) {
     let entry;
     try {
@@ -222,7 +218,7 @@ async function createViteServer() {
         '@syntrofic/theme-neutral': join(ROOT, 'packages/theme-neutral/src/index.ts'),
       },
     },
-    server: {middlewareMode: true, hmr: false},
+    server: {middlewareMode: true, ws: false},
   });
 }
 

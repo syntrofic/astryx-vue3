@@ -27,8 +27,8 @@ import {__resetLiveRegionsForTest} from '../../composables';
 import {__resetToastHostForTest} from './useToast';
 import type {ToastType} from './Toast.types';
 
-const TOAST_VUE_SOURCE = readFileSync(
-  join(process.cwd(), 'packages/core/src/components/Toast/Toast.vue'),
+const TOAST_SURFACE_VUE_SOURCE = readFileSync(
+  join(process.cwd(), 'packages/core/src/components/Toast/ToastSurface.vue'),
   'utf8',
 );
 const STACK_VUE_SOURCE = readFileSync(
@@ -146,11 +146,11 @@ describe('Toast — SSR 结构与主题反射', () => {
   });
 
   it('样式契约：@layer astryx-base / 官方令牌 / 稳定类名', () => {
-    expect(TOAST_VUE_SOURCE).toContain('@layer astryx-base');
-    expect(TOAST_VUE_SOURCE).toContain("themeProps('toast'");
-    expect(TOAST_VUE_SOURCE).toContain('var(--color-background-inverted)');
-    expect(TOAST_VUE_SOURCE).toContain('var(--color-background-error-inverted)');
-    expect(TOAST_VUE_SOURCE).not.toMatch(/<style\s+scoped/);
+    expect(TOAST_SURFACE_VUE_SOURCE).toContain('@layer astryx-base');
+    expect(TOAST_SURFACE_VUE_SOURCE).toContain("themeProps('toast'");
+    expect(TOAST_SURFACE_VUE_SOURCE).toContain('var(--color-background-inverted)');
+    expect(TOAST_SURFACE_VUE_SOURCE).toContain('var(--color-background-error-inverted)');
+    expect(TOAST_SURFACE_VUE_SOURCE).not.toMatch(/<style\s+scoped/);
     expect(STACK_VUE_SOURCE).toContain('@layer astryx-base');
     expect(STACK_VUE_SOURCE).toContain('var(--astryx-layer-inset-inline-start, 0px)');
   });

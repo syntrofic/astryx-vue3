@@ -47,7 +47,8 @@ import {
   RichTextExtensionNode,
 } from './markdownExtensionNode';
 
-const extensionPlugin = Symbol('RichTextMarkdownExtension.plugin');
+// A source-copied editor can receive an extension from the installed package.
+const extensionPlugin = Symbol.for('@syntrofic/richtext/markdown-extension/v1');
 
 /**
  * One Markdown plugin adopted by RichText. Opaque: create it with
@@ -111,7 +112,7 @@ export function createRichTextExtension(
  * transformer that imports or exports plugin nodes.
  */
 export function pluginsOf(
-  extensions: ReadonlyArray<RichTextMarkdownExtension>,
+  extensions: ReadonlyArray<Pick<RichTextMarkdownExtension, 'name'>>,
   transformers: ReadonlyArray<Transformer>,
 ): ReadonlyArray<MarkdownPluginEntry> {
   const seen = new Set<string>();
@@ -140,7 +141,11 @@ export function pluginsOf(
       }
     });
   }
-  return extensions.map(extension => extension[extensionPlugin]);
+  return extensions.map(extension => {
+    const plugin = (extension as Partial<RichTextMarkdownExtension>)[extensionPlugin];
+    if (!plugin) throw new TypeError(`RichText extension "${extension.name}" must come from createRichTextExtension().`);
+    return plugin;
+  });
 }
 
 // ---------------------------------------------------------------------------

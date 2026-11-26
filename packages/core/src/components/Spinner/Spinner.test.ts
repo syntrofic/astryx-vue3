@@ -25,6 +25,10 @@ const SFC_SOURCE = readFileSync(
   join(process.cwd(), 'packages/core/src/components/Spinner/Spinner.vue'),
   'utf8',
 );
+const ROTOR_CSS = readFileSync(
+  join(process.cwd(), 'packages/core/src/components/Spinner/spinnerRotor.css'),
+  'utf8',
+);
 
 async function renderSsr(props: Record<string, unknown> = {}): Promise<string> {
   const app = createSSRApp({render: () => h(Spinner, props)});
@@ -185,19 +189,19 @@ describe('Spinner — 样式契约（SFC <style> 字符串）', () => {
   });
 
   it('动画 keyframes 逐帧照抄官方 rotation（0deg → 36000deg = 100 圈）', () => {
-    expect(SFC_SOURCE).toContain('@keyframes spinner-rotation {');
-    expect(SFC_SOURCE).toContain('transform: rotate(0deg);');
-    expect(SFC_SOURCE).toContain('transform: rotate(36000deg);');
-    expect(SFC_SOURCE).toContain(
+    expect(ROTOR_CSS).toContain('@keyframes spinner-rotation {');
+    expect(ROTOR_CSS).toContain('transform: rotate(0deg);');
+    expect(ROTOR_CSS).toContain('transform: rotate(36000deg);');
+    expect(ROTOR_CSS).toContain(
       'animation-duration: calc(var(--_astryx-pre-tempo-duration-slow-min, var(--duration-slow-min)) * 100);',
     );
-    expect(SFC_SOURCE).toContain(
+    expect(ROTOR_CSS).toContain(
       '@media (prefers-reduced-motion: reduce)',
     );
-    expect(SFC_SOURCE).toContain('animation-duration: calc(3s * 100);');
-    expect(SFC_SOURCE).toContain('will-change: transform;');
-    expect(SFC_SOURCE).toContain('animation-timing-function: linear;');
-    expect(SFC_SOURCE).toContain('animation-iteration-count: infinite;');
+    expect(ROTOR_CSS).toContain('animation-duration: calc(3s * 100);');
+    expect(ROTOR_CSS).toContain('will-change: transform;');
+    expect(ROTOR_CSS).toContain('animation-timing-function: linear;');
+    expect(ROTOR_CSS).toContain('animation-iteration-count: infinite;');
   });
 
   it('样式包裹在 @layer astryx-base、非 scoped、无 !important', () => {

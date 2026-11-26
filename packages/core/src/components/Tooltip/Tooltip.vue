@@ -164,7 +164,7 @@ function syncTrigger(): void {
   const trigger = readExternalAnchor() ?? textEl.value ?? resolveAnchor(wrapperEl.value?.firstElementChild);
   if (trigger !== triggerEl.value) triggerEl.value = trigger;
   tooltip.interactionRef(trigger);
-  tooltip.positionRef(resolveAnchor(props.positionAnchor) ?? trigger);
+  tooltip.positionRef(trigger);
   const described = trigger !== textEl.value ? trigger : null;
   const id = describedBy.value;
   if (described !== describedTrigger || id !== describedId) {
@@ -178,7 +178,7 @@ function syncTrigger(): void {
 }
 
 let triggerObserver: MutationObserver | undefined;
-watch([wrapperEl, textEl, readExternalAnchor, () => props.positionAnchor, describedBy], () => {
+watch([wrapperEl, textEl, readExternalAnchor, describedBy], () => {
   triggerObserver?.disconnect();
   syncTrigger();
   const wrapper = wrapperEl.value;

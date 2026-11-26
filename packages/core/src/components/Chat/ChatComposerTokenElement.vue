@@ -26,6 +26,7 @@
  */
 
 import {useTemplateRef} from 'vue';
+import {useElementRef} from '../../composables/useMergedRefs';
 import {themeProps, toStyle} from '../../utils';
 import {ChatTokenNode} from './ChatTokenNode';
 import type {ChatComposerTokenElementProps} from './ChatComposerInput.types';
@@ -41,6 +42,7 @@ const props = withDefaults(defineProps<ChatComposerTokenElementProps>(), {
   style: undefined,
 });
 const rootEl = useTemplateRef<HTMLSpanElement>('rootEl');
+useElementRef(() => rootEl.value, () => props.elementRef);
 defineExpose({el: rootEl});
 </script>
 

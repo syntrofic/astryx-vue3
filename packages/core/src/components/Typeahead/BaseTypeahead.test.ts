@@ -132,7 +132,19 @@ describe('BaseTypeahead', () => {
     await wrapper.vm.$nextTick();
     await input.trigger('keydown', {key: 'ArrowDown'});
     await input.trigger('keydown', {key: 'Enter'});
-    expect(wrapper.emitted('change')?.[0]).toEqual(['jane']);
+    expect(wrapper.emitted('change')?.[0]).toEqual([{id: 'sam', label: 'Sam Lee'}]);
+    wrapper.unmount();
+  });
+
+  it('keeps string output for a caller that passes a string value', async () => {
+    const wrapper = mountBase({value: ''});
+    const input = wrapper.get('input');
+    await input.trigger('focus');
+    await flushPromises();
+    await wrapper.vm.$nextTick();
+    await input.trigger('keydown', {key: 'ArrowDown'});
+    await input.trigger('keydown', {key: 'Enter'});
+    expect(wrapper.emitted('change')?.[0]).toEqual(['sam']);
     wrapper.unmount();
   });
 
@@ -151,7 +163,7 @@ describe('BaseTypeahead', () => {
     await wrapper.vm.$nextTick();
     await input.trigger('keydown', {key: 'ArrowDown'});
     await input.trigger('keydown', {key: 'Enter'});
-    expect(onChange).toHaveBeenCalledWith('jane');
+    expect(onChange).toHaveBeenCalledWith({id: 'sam', label: 'Sam Lee'});
     wrapper.unmount();
   });
 

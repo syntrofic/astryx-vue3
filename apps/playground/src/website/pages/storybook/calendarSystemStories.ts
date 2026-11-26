@@ -121,4 +121,7 @@ const stories: readonly Fixture[] = [
   ])),
 ];
 
-export default stories;
+export default stories.map(story => ({
+  ...story,
+  rtlAudit: {D1: {applicable: false, reason: 'The calendar sets its own writing direction from the locale being demonstrated.'}},
+}));

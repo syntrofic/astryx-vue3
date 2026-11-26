@@ -110,6 +110,7 @@ function replayCollapseFocus(hasToggle: boolean): NonNullable<Fixture['play']> {
     await waitForStoryElement(canvas, signal, () => row('/reports'));
     const teamRow = await waitForStoryElement(canvas, signal, () => row('/team'));
     teamRow.focus();
+    if (doc.activeElement !== teamRow) throw new Error('The expanded Team row did not accept focus');
     pressShortcut();
     await waitForStoryElement(canvas, signal, () => {
       const current = row('/team');

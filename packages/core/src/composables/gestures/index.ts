@@ -6,8 +6,8 @@
  * @file index.ts
  * @input The modules of composables/gestures
  * @output Re-exports the gesture system for core's own components
- * @position Core's own barrel of composables/gestures. Not exported from the
- *   package entry (Lead adds the public names to composables/index.ts).
+ * @position Core's gesture barrel. The internal entry keeps source-copied
+ *   components on the installed gesture kernel.
  */
 
 export {GestureArena, browserClock} from './GestureArena';
@@ -85,7 +85,7 @@ export {
 export type {GestureHostStyle} from './touchAction';
 export {markTouchAction, unmarkTouchAction, TOUCH_ACTION_ATTRIBUTE} from './touchActionRule';
 export type * from './types';
-export {DEFAULT_ENVIRONMENT} from './types';
+export {DEFAULT_ENVIRONMENT, type GestureTouch, type Point, type PointerKind, type TouchSample} from './types';
 export {useGestureRecognizer} from './useGestureRecognizer';
 export type {UseGestureRecognizerOptions} from './useGestureRecognizer';
 export {usePressTracker} from './usePressTracker';

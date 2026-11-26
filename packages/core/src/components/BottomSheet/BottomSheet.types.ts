@@ -59,8 +59,8 @@ export interface StandaloneBottomSheetProps extends BottomSheetSharedProps {
   hasScrim?: boolean;
   /** Element that receives focus after the sheet closes. */
   finalFocusRef?: HTMLElement | Readonly<Ref<HTMLElement | null>> | {readonly current: HTMLElement | null} | null;
-  /** 仅在 BottomSheetSwitcher 内使用；独立模式忽略。 */
-  sheetId?: undefined;
+  /** 仅在 BottomSheetSwitcher 内使用；独立模式忽略（官方 `sheetId?: never`）。 */
+  sheetId?: never;
 }
 
 /** BottomSheetSwitcher 内的 step（官方 SwitcherBottomSheetProps，已废弃但保留）。 */
@@ -78,14 +78,28 @@ export interface SwitcherBottomSheetProps extends BottomSheetSharedProps {
 /** 官方 BottomSheetProps 的联合类型。 */
 export type BottomSheetProps = StandaloneBottomSheetProps | SwitcherBottomSheetProps;
 
-/** The Vue component accepts v-model listeners for a standalone sheet. */
+/**
+ * `BottomSheet.vue` 实际声明的 props（官方 `BottomSheetProps` 的 Vue 投影）。
+ *
+ * 与官方联合的唯一差异：独立分支的 `isOpen` / `onOpenChange` 放宽为可选——
+ * Vue 消费方可以改用 `v-model:is-open` / `@open-change` 事件而不传回调 prop；
+ * `onOpenChange` 回调 prop 仍然保留（官方同名）。分支结构、其余成员与
+ * `sheetId?: never` 守卫均与官方一致。
+ */
 export type BottomSheetRuntimeProps =
   | (Omit<StandaloneBottomSheetProps, 'isOpen' | 'onOpenChange'> & Partial<Pick<StandaloneBottomSheetProps, 'isOpen' | 'onOpenChange'>>)
   | SwitcherBottomSheetProps;
 
 /** BottomSheetSwitcher 的公共 props（官方 BottomSheetSwitcherProps）。 */
 export interface BottomSheetSwitcherProps {
-  /** Native dialog hosting the active, exiting, or most recently presented step. */
+  /**
+   * Native dialog hosting the active, exiting, or most recently presented step.
+   *
+   * Vue 适配（无官方同义 prop）：官方 `ref?: React.Ref<HTMLDialogElement>`
+   * 在 Vue 里拆成两个入口——组件实例的模板 ref 经 `defineExpose({el, dialog})`
+   * 暴露同一宿主；需要官方 callback-ref 语义（含跨 step 迁移与 cleanup）时
+   * 传本 prop。
+   */
   dialogRef?:
     | Ref<HTMLDialogElement | null>
     | {current: HTMLDialogElement | null}

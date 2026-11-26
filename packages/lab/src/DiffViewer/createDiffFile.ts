@@ -169,10 +169,11 @@ function shortestEditScript(
   const toIds = (lines: string[], end: number) => {
     const out = new Int32Array(end - start);
     for (let i = start; i < end; i++) {
-      let id = ids.get(lines[i]);
+      const line = lines[i]!;
+      let id = ids.get(line);
       if (id === undefined) {
         id = ids.size;
-        ids.set(lines[i], id);
+        ids.set(line, id);
       }
       out[i - start] = id;
     }
@@ -186,10 +187,10 @@ function shortestEditScript(
   // limit (a rewrite, for example), skip the search.
   const surplus = new Int32Array(ids.size);
   for (const id of oldIds) {
-    surplus[id]++;
+    surplus[id] = surplus[id]! + 1;
   }
   for (const id of newIds) {
-    surplus[id]--;
+    surplus[id] = surplus[id]! - 1;
   }
   let minEdits = 0;
   for (const count of surplus) {
@@ -229,9 +230,9 @@ function shortestEditScript(
       for (let k = -d; k <= d; k += 2) {
         let x =
           k === -d ||
-          (k !== d && forward[offset + k - 1] < forward[offset + k + 1])
-            ? forward[offset + k + 1]
-            : forward[offset + k - 1] + 1;
+          (k !== d && forward[offset + k - 1]! < forward[offset + k + 1]!)
+            ? forward[offset + k + 1]!
+            : forward[offset + k - 1]! + 1;
         let y = x - k;
         while (x < n && y < m && oldIds[aLo + x] === newIds[bLo + y]) {
           x++;
@@ -247,7 +248,7 @@ function shortestEditScript(
           y <= m &&
           back >= 1 - d &&
           back <= d - 1 &&
-          x + backward[offset + back] >= n
+          x + backward[offset + back]! >= n
         ) {
           return [aLo + x, bLo + y];
         }
@@ -258,9 +259,9 @@ function shortestEditScript(
       for (let k = -d; k <= d; k += 2) {
         let x =
           k === -d ||
-          (k !== d && backward[offset + k - 1] < backward[offset + k + 1])
-            ? backward[offset + k + 1]
-            : backward[offset + k - 1] + 1;
+          (k !== d && backward[offset + k - 1]! < backward[offset + k + 1]!)
+            ? backward[offset + k + 1]!
+            : backward[offset + k - 1]! + 1;
         let y = x - k;
         while (x < n && y < m && oldIds[aHi - 1 - x] === newIds[bHi - 1 - y]) {
           x++;
@@ -274,9 +275,9 @@ function shortestEditScript(
           y <= m &&
           front >= -d &&
           front <= d &&
-          x + forward[offset + front] >= n
+          x + forward[offset + front]! >= n
         ) {
-          const meetX = forward[offset + front];
+          const meetX = forward[offset + front]!;
           return [aLo + meetX, bLo + meetX - front];
         }
       }
@@ -395,9 +396,9 @@ function tracedEditScript(
     trace.push(v.slice(offset - d, offset + d + 1));
     for (let k = -d; k <= d; k += 2) {
       let x =
-        k === -d || (k !== d && v[offset + k - 1] < v[offset + k + 1])
-          ? v[offset + k + 1]
-          : v[offset + k - 1] + 1;
+        k === -d || (k !== d && v[offset + k - 1]! < v[offset + k + 1]!)
+          ? v[offset + k + 1]!
+          : v[offset + k - 1]! + 1;
       let y = x - k;
       while (x < n && y < m && a[start + x] === b[start + y]) {
         x++;
@@ -414,7 +415,7 @@ function tracedEditScript(
   let x = n;
   let y = m;
   for (let d = trace.length - 1; d >= 0; d--) {
-    const vd = trace[d];
+    const vd = trace[d]!;
     // Outside the stored window (only k = 1 at d = 0) v was still zero.
     const at = (k: number) => vd[k + d] ?? 0;
     const k = x - y;
@@ -492,24 +493,25 @@ export function createDiffFile({
   const hunks: DiffViewerHunk[] = [];
   let g = 0;
   while (g < changed.length) {
-    let last = changed[g];
+    const first = changed[g]!;
+    let last = first;
     let h = g + 1;
-    while (h < changed.length && changed[h] - last - 1 <= context * 2) {
-      last = changed[h];
+    while (h < changed.length && changed[h]! - last - 1 <= context * 2) {
+      last = changed[h]!;
       h++;
     }
-    const start = Math.max(0, changed[g] - context);
+    const start = Math.max(0, first - context);
     const end = Math.min(ops.length - 1, last + context);
 
     const lines: DiffViewerLine[] = [];
     let oldCount = 0;
     let newCount = 0;
     for (let i = start; i <= end; i++) {
-      const op = ops[i];
+      const op = ops[i]!;
       if (op.kind === 'context') {
         lines.push({
           kind: 'context',
-          content: a[op.a],
+          content: a[op.a]!,
           oldLineNumber: op.a + 1,
           newLineNumber: op.b + 1,
         });
@@ -518,7 +520,7 @@ export function createDiffFile({
       } else if (op.kind === 'removed') {
         lines.push({
           kind: 'removed',
-          content: a[op.a],
+          content: a[op.a]!,
           oldLineNumber: op.a + 1,
           newLineNumber: null,
         });
@@ -526,7 +528,7 @@ export function createDiffFile({
       } else {
         lines.push({
           kind: 'added',
-          content: b[op.b],
+          content: b[op.b]!,
           oldLineNumber: null,
           newLineNumber: op.b + 1,
         });
@@ -538,7 +540,7 @@ export function createDiffFile({
     let oldBefore = 0;
     let newBefore = 0;
     for (let i = 0; i < start; i++) {
-      const op = ops[i];
+      const op = ops[i]!;
       if (op.kind !== 'added') {
         oldBefore++;
       }

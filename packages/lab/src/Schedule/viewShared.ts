@@ -88,22 +88,28 @@ export function isolatedTime(time: string, locale: string) {
 }
 type ViewContext = ReturnType<typeof useScheduleContext>;
 
+function stableRangeLabel(label: string) {
+  // ICU versions in Node and Chromium differ in the spacing around this
+  // separator. Normalize it before rendering labels that Vue will hydrate.
+  return label.replace(/[ \u2009\u202f]+–[ \u2009\u202f]+/gu, ' – ');
+}
+
 export function categoryName(event: CalendarEvent) {
   return event.category ?? 'Event';
 }
 
 export function weekDateRange(first: PlainDate, last: PlainDate, ctx: ViewContext, calendar: CalendarSystem) {
-  return formatCalendarInstantRange(calendar,
+  return stableRangeLabel(formatCalendarInstantRange(calendar,
     new Date(plainDateToInstant(first, ctx.timezoneID, 12)),
     new Date(plainDateToInstant(last, ctx.timezoneID, 12)),
-    {month: 'long', day: 'numeric', year: 'numeric'}, ctx.locale, ctx.timezoneID);
+    {month: 'long', day: 'numeric', year: 'numeric'}, ctx.locale, ctx.timezoneID));
 }
 
 export function spokenEventTime(event: CalendarEvent, ctx: ViewContext, calendar?: CalendarSystem) {
   if (isDayEvent(event)) return 'all day';
   if (calendar && isAllDaySpan(event)) {
-    return formatCalendarInstantRange(calendar, new Date(event.start), new Date(event.end),
-      {month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit'}, ctx.locale, ctx.timezoneID);
+    return stableRangeLabel(formatCalendarInstantRange(calendar, new Date(event.start), new Date(event.end),
+      {month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit'}, ctx.locale, ctx.timezoneID));
   }
   return eventTime(event, ctx);
 }

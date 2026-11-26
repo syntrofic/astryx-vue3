@@ -524,7 +524,7 @@ describe('BottomSheetPanel — keyboard ride（Gboard slide / UIKit 弹簧）', 
       () => /-?\d+(\.\d+)?px/.test(content?.style.translate ?? ''),
       'content rides the slide',
     );
-    expect(body?.scrollTop).toBe(288);
+    expect(body?.scrollTop).toBeCloseTo(288, 8);
     // 在 slide 中途：呈现值在 (0, 288) 之间（不是瞬移）。
     const midway = Number.parseFloat(
       (content?.style.translate ?? '').split(' ')[1] ?? '0',

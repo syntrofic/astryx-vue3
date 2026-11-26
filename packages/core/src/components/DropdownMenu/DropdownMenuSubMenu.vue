@@ -56,7 +56,7 @@
         class="astryx-dropdown-menu-submenu__drill-view"
         @keydown="handleRegionKeyDown"
         :hidden="!isTopView"
-        :inert="!isTopView">
+        :inert="!isTopView || undefined">
         <div v-if="hasHeader" ref="headerEl" class="astryx-dropdown-menu-submenu__region">
           <slot name="header"><HeaderContent /></slot>
         </div>

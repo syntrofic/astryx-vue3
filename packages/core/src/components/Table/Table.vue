@@ -821,6 +821,7 @@ interface RenderedBodyRow {
   htmlProps: Record<string, unknown>;
   xstyle: CSSProperties | undefined;
   children: unknown;
+  elementRef: BodyRowRenderProps['ref'];
   afterRow: TableContent;
 }
 
@@ -1047,6 +1048,7 @@ function renderDataRow(rowIndex: number): RenderedBodyRow | null {
     htmlProps,
     xstyle: rowXstyle,
     children: rowRenderProps.children,
+    elementRef: rowRenderProps.ref,
     afterRow: rowRenderProps.afterRow,
   };
 }
@@ -1061,7 +1063,7 @@ const TableDataRow = defineComponent({
       if (!current) return null;
       return h(TableRowPlacementProvider, {value: current.placement}, {
         default: () => [
-          h(TableRow, {...current.htmlProps, xstyle: current.xstyle}, {
+          h(TableRow, {...current.htmlProps, elementRef: current.elementRef, xstyle: current.xstyle}, {
             default: () => h(TableSlotContent, {nodes: current.children}),
           }),
           current.afterRow ? h(TableSlotContent, {nodes: current.afterRow}) : null,
@@ -1336,37 +1338,43 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    --_table-pinned-divider-width: var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px));
-    --_table-pinned-base: var(--table-sticky-background, var(--color-background-card));
-    margin-block-end: calc(-1 * var(--_table-pinned-divider-width));
-    border-block-end-width: var(--_table-pinned-divider-width);
-    border-block-end-style: inherit;
-    border-block-end-color: inherit;
+    margin-bottom: calc(-1 * var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px)));
+    border-bottom-width: var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px));
+    border-bottom-style: inherit;
+    border-bottom-color: inherit;
     background-color: var(--table-row-overlay, transparent);
-    background-image: linear-gradient(var(--_table-pinned-base), var(--_table-pinned-base));
-    background-size: 100% var(--_table-pinned-divider-width);
+    background-image: linear-gradient(
+      var(--table-sticky-background, var(--color-background-card)),
+      var(--table-sticky-background, var(--color-background-card))
+    );
+    background-size: 100% var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px));
     background-position: bottom;
     background-repeat: no-repeat;
     background-origin: border-box;
     background-clip: border-box;
-    transition: background-color var(--duration-fast) var(--ease-standard);
+    transition-property: background-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
   }
 
   .astryx-table [data-astryx-table-pinned='carry']::before {
-    border-block-end-style: var(--_table-row-divider-app-style, solid);
-    border-block-end-color: var(--_table-row-divider-app-color, var(--color-border));
+    border-bottom-style: var(--_table-row-divider-app-style, solid);
+    border-bottom-color: var(--_table-row-divider-app-color, var(--color-border));
   }
 
   .astryx-table [data-astryx-table-pinned][data-astryx-cell-gliding]::before {
-    --_table-pinned-divider-width: var(--_table-row-glide-width, 0px);
-    border-block-end-style: var(--_table-row-glide-style, solid);
-    border-block-end-color: var(--_table-row-glide-color, var(--color-border));
+    margin-bottom: calc(-1 * var(--_table-row-glide-width, var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px))));
+    border-bottom-width: var(--_table-row-glide-width, var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px)));
+    border-bottom-style: var(--_table-row-glide-style, solid);
+    border-bottom-color: var(--_table-row-glide-color, var(--color-border));
+    background-size: 100% var(--_table-row-glide-width, var(--_table-row-divider-app-width, var(--_table-row-divider-width, 0px)));
   }
 
   .astryx-table [data-astryx-sticky-edge]::after {
     content: '';
     position: absolute;
-    inset-block: 0;
+    top: 0;
+    bottom: 0;
     width: 6px;
     pointer-events: none;
     transition: opacity 150ms ease;
@@ -1394,34 +1402,38 @@ defineExpose({el: tableEl, viewport: wrapperRef});
 
   @media (pointer: coarse) {
     .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
-      --_scroll-fade-direction: to right;
-      --_table-scroll-fade-size: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
       --_scroll-fade-start-0: 0px;
       --_scroll-fade-start-1: 0px;
       --_scroll-fade-end-0: 0px;
       --_scroll-fade-end-1: 0px;
       mask-image: linear-gradient(
-        var(--_scroll-fade-direction),
+        to right,
         transparent var(--_scroll-fade-start-0),
         black var(--_scroll-fade-start-1),
         black calc(100% - var(--_scroll-fade-end-1)),
         transparent calc(100% - var(--_scroll-fade-end-0))
       );
-      scroll-padding-inline: var(--_table-scroll-fade-size);
+      scroll-padding-inline: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
     }
 
     .astryx-table-scroll-wrapper[data-astryx-scroll-fade-start]:not([data-astryx-sticky-start]) {
       --_scroll-fade-start-0: var(--_scroll-fade-inset, 0px);
-      --_scroll-fade-start-1: var(--_table-scroll-fade-size);
+      --_scroll-fade-start-1: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
     }
 
     .astryx-table-scroll-wrapper[data-astryx-scroll-fade-end]:not([data-astryx-sticky-end]) {
       --_scroll-fade-end-0: var(--_scroll-fade-inset, 0px);
-      --_scroll-fade-end-1: var(--_table-scroll-fade-size);
+      --_scroll-fade-end-1: calc(var(--_scroll-fade-inset, 0px) + var(--_scroll-fade-length, var(--spacing-8)));
     }
 
-    .astryx-table-scroll-wrapper:dir(rtl) {
-      --_scroll-fade-direction: to left;
+    .astryx-table-scroll-wrapper:where(:dir(rtl)):is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]) {
+      mask-image: linear-gradient(
+        to left,
+        transparent var(--_scroll-fade-start-0),
+        black var(--_scroll-fade-start-1),
+        black calc(100% - var(--_scroll-fade-end-1)),
+        transparent calc(100% - var(--_scroll-fade-end-0))
+      );
     }
 
     .astryx-table-scroll-wrapper:is([data-astryx-scroll-fade-start], [data-astryx-scroll-fade-end]):focus-visible {
@@ -1718,7 +1730,8 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     justify-content: center;
     padding: 0;
     background-color: transparent;
-    border: 0;
+    border-width: 0;
+    border-style: none;
     border-radius: var(--radius-inner);
     color: var(--color-icon-secondary);
     cursor: pointer;
@@ -1746,20 +1759,38 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     }
   }
   .astryx-table__disclosure-chevron { display: inline-flex; transition: transform 150ms; }
+  .astryx-table__detail-toggle > .astryx-table__disclosure-chevron {
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    font-size: 0.75rem;
+  }
+  .astryx-table__detail-glyph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   [aria-expanded='true'] > .astryx-table__disclosure-chevron { transform: rotate(90deg); }
   .astryx-table__disclosure-chevron:dir(rtl) { transform: scaleX(-1); }
   [aria-expanded='true'] > .astryx-table__disclosure-chevron:dir(rtl) { transform: scaleX(-1) rotate(90deg); }
 
   .astryx-table__detail-toggle {
-    --_table-detail-inset: var(--spacing-3);
     inline-size: min(var(--spacing-6), 40px);
     block-size: min(var(--spacing-6), 40px);
-    margin-inline-start: calc((40px - min(var(--spacing-6), 40px)) / 2 - var(--_table-detail-inset));
+    margin-inline-start: calc((40px - min(var(--spacing-6), 40px)) / 2 - var(--spacing-3));
   }
   .astryx-table-header-cell.astryx-table__expansion-header { padding-inline: 0; }
   .astryx-table-cell.astryx-table__expansion-control { padding-inline-start: 0; }
-  [data-density='compact'] .astryx-table__detail-toggle { --_table-detail-inset: var(--spacing-2); }
-  [data-density='spacious'] .astryx-table__detail-toggle { --_table-detail-inset: var(--spacing-4); }
+  [data-density='compact'] .astryx-table__detail-toggle {
+    margin-inline-start: calc((40px - min(var(--spacing-6), 40px)) / 2 - var(--spacing-2));
+  }
+  [data-density='spacious'] .astryx-table__detail-toggle {
+    margin-inline-start: calc((40px - min(var(--spacing-6), 40px)) / 2 - var(--spacing-4));
+  }
   .astryx-table__row--with-expansion > .astryx-table-cell[data-density] {
     border-bottom-width: 0;
   }
@@ -1771,17 +1802,25 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     position: absolute;
     inset-inline: 0;
     bottom: calc(-1 * var(--_table-row-glide-offset, 0px));
-    border-bottom: var(--_table-row-glide-width, 0px) var(--_table-row-glide-style, solid) var(--_table-row-glide-color, var(--color-border));
+    height: 0;
+    border-bottom-width: var(--_table-row-glide-width, 0px);
+    border-bottom-style: var(--_table-row-glide-style, solid);
+    border-bottom-color: var(--_table-row-glide-color, var(--color-border));
     pointer-events: none;
   }
 
   .astryx-table__expansion-panel-cell {
-    --_table-detail-inset: var(--spacing-3);
-    padding: var(--spacing-3) var(--_table-detail-inset);
-    padding-inline-start: calc(40px + var(--_table-detail-inset));
+    padding: var(--spacing-3);
+    padding-inline-start: calc(40px + var(--spacing-3));
   }
-  tr:has(> [data-density='compact']) + tr > .astryx-table__expansion-panel-cell { --_table-detail-inset: var(--spacing-2); }
-  tr:has(> [data-density='spacious']) + tr > .astryx-table__expansion-panel-cell { --_table-detail-inset: var(--spacing-4); }
+  tr:has(> [data-density='compact']) + tr > .astryx-table__expansion-panel-cell {
+    padding-inline-end: var(--spacing-2);
+    padding-inline-start: calc(40px + var(--spacing-2));
+  }
+  tr:has(> [data-density='spacious']) + tr > .astryx-table__expansion-panel-cell {
+    padding-inline-end: var(--spacing-4);
+    padding-inline-start: calc(40px + var(--spacing-4));
+  }
   .astryx-table__expansion-panel-cell--muted { background-color: var(--color-background-muted); }
   :is(.astryx-table__dividers-rows, .astryx-table__dividers-grid)
     .astryx-table__expansion-panel:not(:last-child) > .astryx-table__expansion-panel-cell {
@@ -1793,8 +1832,10 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__group-row {
     cursor: pointer;
     user-select: none;
-    background: var(--color-background-muted);
-    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-background-muted);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-border);
   }
   .astryx-table__group-row:is(:disabled,[aria-disabled='true']) { cursor: default; }
   .astryx-table__group-cell { padding-block: var(--spacing-2); padding-inline: 0 var(--spacing-3); }
@@ -1807,8 +1848,9 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     justify-content: center;
     margin: 0;
     padding: 0;
-    border: 0;
-    background: transparent;
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
     color: var(--color-icon-secondary);
     cursor: pointer;
   }
@@ -1832,8 +1874,9 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    background: transparent;
-    border: none;
+    background-color: transparent;
+    border-width: 0;
+    border-style: none;
     padding: 0;
     margin: 0;
     cursor: pointer;

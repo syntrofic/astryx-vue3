@@ -36,8 +36,6 @@ export interface TopNavHeadingProps {
   menu?: unknown;
   /** 渲染为自定义链接组件。 */
   as?: LinkComponentType;
-  /** 弹层级 `aria-label` 覆盖（menu 模式）。 */
-  dialogLabel?: string;
   /** 普通 CSS 属性对象（ADR-5）。 */
   xstyle?: XStyle;
   className?: string;

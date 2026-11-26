@@ -2,11 +2,73 @@
 // List 组件测试：SSR 结构 / density / edge / header / listStyle / 上下文传播。
 
 import {describe, expect, it} from 'vitest';
-import {createSSRApp, defineComponent, h, type Component} from 'vue';
+import {createSSRApp, defineComponent, h, nextTick, ref, shallowRef, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import List from './List.vue';
 import ListItem from './ListItem.vue';
+import {createReorderable, type Reorderable} from '../../reorderable';
+import {ListReorderScope, useListReorderScope} from './ListReorderScope';
+
+describe('ListReorderScope', () => {
+  it('provides a nullable session and reorders native rows through its handles', async () => {
+    const order = ref(['Alpha', 'Beta', 'Fixed']);
+    const enabled = shallowRef<Reorderable | undefined>(createReorderable({
+      onReorder({key, to}) {
+        const next = [...order.value];
+        next.splice(next.indexOf(String(key)), 1);
+        next.splice(to, 0, String(key));
+        order.value = next;
+      },
+    }));
+    let scope: ReturnType<typeof useListReorderScope> | undefined;
+    const wrapper = mount(defineComponent({
+      setup() {
+        const list = shallowRef<HTMLElement | null>(null);
+        const fixed = shallowRef<HTMLElement | null>(null);
+        const reorder = useListReorderScope(enabled, () => list.value, 'scope-instructions');
+        scope = reorder;
+        return () => {
+          const context = reorder.value;
+          const session = context?.session;
+          return h(ListReorderScope, {reorder: context}, {
+            default: () => h('div', {ref: list, ...session?.listStyle}, order.value.map(key => h('div', {
+              key, 'data-row': key, ...session?.rowStyle, ...(key === 'Fixed' && {ref: fixed}),
+            }, [
+              key,
+              session == null ? null : key === 'Fixed'
+                ? h(session.RowName, {row: fixed, label: 'Fixed'})
+                : h(session.Handle, {itemKey: key, label: h('strong', key)}),
+            ]))),
+          });
+        };
+      },
+    }), {attachTo: document.body});
+    try {
+      const session = scope?.value?.session;
+      expect(session).toBeDefined();
+      expect(scope?.value?.options.onReorder).toBeTypeOf('function');
+      session?.commit();
+      const firstHandle = wrapper.get('[data-row="Alpha"] button');
+      expect(firstHandle.attributes('aria-label')).toMatch(/Alpha/u);
+      expect(wrapper.find('#scope-instructions').exists()).toBe(true);
+      await firstHandle.trigger('click');
+      expect(session?.ownsCommit()).toBe(true);
+      await firstHandle.trigger('keydown', {key: 'ArrowDown'});
+      await nextTick();
+      expect(wrapper.findAll('[data-row]').map(row => row.attributes('data-row'))).toEqual(['Beta', 'Alpha', 'Fixed']);
+      await wrapper.get('[data-row="Alpha"] button').trigger('keydown', {key: 'Escape'});
+      expect(session?.ownsCommit()).toBe(false);
+      enabled.value = undefined;
+      await nextTick();
+      expect(scope?.value).toBeNull();
+      expect(wrapper.find('[data-astryx-list-reorder]').exists()).toBe(false);
+      expect(wrapper.get('[data-row="Alpha"]').text()).toBe('Alpha');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+});
 
 async function render(
   props: Record<string, unknown> = {},

@@ -39,7 +39,9 @@ const alternateExport = {
 const samples = {...coreSamples, ...labChartSamples, ...labSamples, ...richTextSamples};
 const smokeProps = {
   core__AlertDialog: {isOpen: true, title: 'Delete file?', description: 'This cannot be undone.', actionLabel: 'Delete'},
+  core__Badge: {label: 'Active'},
   core__Button: {label: 'Continue'},
+  core__Citation: {source: {title: 'Design source', url: 'https://example.com/design'}, number: 1},
   core__Heading: {level: 2},
   core__Kbd: {keys: 'mod+k'},
   core__Link: {href: '#proof'},
@@ -106,9 +108,9 @@ function selectedWork(planPath, slice) {
   };
 }
 
-function runNode(args, cwd) {
+function runNode(args, cwd, timeout = 180_000) {
   const result = spawnSync(process.execPath, args, {
-    cwd, encoding: 'utf8', timeout: 180_000, maxBuffer: 8 * 1024 * 1024,
+    cwd, encoding: 'utf8', timeout, maxBuffer: 8 * 1024 * 1024,
   });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error([result.stdout, result.stderr].filter(Boolean).join('\n').trim() || `Node exited with ${result.signal ?? result.status}`);
@@ -189,7 +191,12 @@ function writeConsumer(project, destination, target, key, chromium) {
   const sampleProps = name === 'ChartTooltip' ? '{series}' : props;
   const slots = key === 'core__Heading' ? `, () => 'Section title'` : '';
   const sample = samples[key];
-  const render = sample ? 'renderSample(exports[name], copied, pkg, h, ref, core)' : chartSample
+  const sampleSource = sample?.toString();
+  const sampleBody = sampleSource?.slice(sampleSource.indexOf('=>') + 2) ?? '';
+  const importsPackage = /\bpkg\b/u.test(sampleBody);
+  const importsCore = /\bcore\b/u.test(sampleBody);
+  const render = sample ? `renderSample(exports[name], copied, ${importsPackage ? 'pkg' : '{}'},
+    h, ref, ${importsCore ? 'core' : '{}'})` : chartSample
     ? `h(${chartSlot ? 'Chart' : 'exports[name] as Component'}, {
       data: [{month: 'Jan', revenue: 3}, {month: 'Feb', revenue: 5}, {month: 'Mar', revenue: 4}],
       xKey: 'month', series, title: 'Revenue',
@@ -202,7 +209,7 @@ function writeConsumer(project, destination, target, key, chromium) {
     copyFileSync(join(root, 'apps/playground/public/template-assets/Nature-1.mp4'), join(project, 'public/clip.mp4'));
   }
   if (sample) {
-    writeFileSync(join(project, 'src/sample.js'), `export default (${sample.toString()});\n`);
+    writeFileSync(join(project, 'src/sample.js'), `export default (${sampleSource});\n`);
     writeFileSync(join(project, 'src/sample.d.ts'), `
 import type {VNodeChild, h, ref} from 'vue';
 export default function renderSample(component: unknown, copied: object, pkg: object, create: typeof h, createRef: typeof ref, core: object): VNodeChild;
@@ -211,9 +218,9 @@ export default function renderSample(component: unknown, copied: object, pkg: ob
   writeFileSync(join(project, entry), `
 import {createSSRApp, defineComponent, h, ref, type Component} from 'vue';
 import * as copied from ${JSON.stringify(specifier)};
-${sample ? `import * as pkg from ${JSON.stringify(target.packageName)};
-import * as core from '@syntrofic/core';
-import renderSample from './sample.js';` : ''}
+${importsPackage ? `import * as pkg from ${JSON.stringify(target.packageName)};` : ''}
+${importsCore ? "import * as core from '@syntrofic/core';" : ''}
+${sample ? "import renderSample from './sample.js';" : ''}
 ${chartImports}
 ${chartSample ? "const series = [bar('revenue', {label: 'Revenue'})];" : ''}
 const exports = copied as Record<string, unknown>;
@@ -264,6 +271,9 @@ function viteConfig(project, packages) {
     logLevel: 'silent',
     cacheDir: join(project, '.vite'),
     plugins: [vue()],
+    css: {lightningcss: {exclude: 4}}, // Preserve :dir() in the production bundle.
+    build: {reportCompressedSize: false},
+    define: {__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'true'},
     resolve: {dedupe: ['vue', '@vue/server-renderer']},
     server: {fs: {allow: [project, root]}, watch: null},
     ssr: {noExternal: [...packages.keys()]},
@@ -308,22 +318,34 @@ async function chromiumRender(browser, project, packages, html) {
     page.on('console', message => {
       if (message.type() === 'error' || /hydration.*mismatch/i.test(message.text())) errors.push(message.text());
     });
-    await page.goto(`http://127.0.0.1:${address.port}/`, {timeout: 20_000});
-    await page.locator('body[data-proof-mounted="yes"] #app > main[data-proof]').waitFor({timeout: 20_000});
+    try {
+      await page.goto(`http://127.0.0.1:${address.port}/`, {waitUntil: 'domcontentloaded', timeout: 20_000});
+      // Portal and trigger-only components can leave a zero-height root.
+      // The marker records that the SSR application actually mounted.
+      await page.locator('body[data-proof-mounted="yes"] #app > main[data-proof]')
+        .waitFor({state: 'attached', timeout: 20_000});
+    } catch (error) {
+      if (errors.length) throw new Error(errors.join('\n'), {cause: error});
+      throw error;
+    }
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {
     try {
       await page?.close();
     } finally {
-      await new Promise((resolve, reject) => server.httpServer.close(error => error ? reject(error) : resolve()));
+      await new Promise((resolve, reject) => {
+        server.httpServer.close(error => error ? reject(error) : resolve());
+        server.httpServer.closeAllConnections();
+      });
     }
   }
 }
 
-async function prove({target, key, slice, packages, browser, browserError, chromium}) {
+async function prove({target, key, slice, packages, browser, browserError, chromium, typeCache, progress}) {
   const project = realpathSync(mkdtempSync(join(tmpdir(), 'syntrofic-swizzle-proof-')));
   const steps = [];
   async function step(name, action) {
+    if (progress) console.error(`running ${key} · ${name}`);
     try {
       const value = await action();
       steps.push({name, status: 'passed'});
@@ -347,7 +369,8 @@ async function prove({target, key, slice, packages, browser, browserError, chrom
     if (prepared.ok) {
       await step('typecheck', () => runNode([
         join(root, 'node_modules/vue-tsc/bin/vue-tsc.js'), '--noEmit', '-p', join(project, 'tsconfig.json'),
-      ], project));
+        '--incremental', '--tsBuildInfoFile', join(typeCache, `${target.packageName.split('/').at(-1)}.tsbuildinfo`),
+      ], project, 900_000));
       const bundled = await step('vite-build', () => build(viteConfig(project, packages)));
       const rendered = await step(nonVisual.has(key) ? 'ssr-import' : 'ssr', () => serverRender(project, packages, key));
       if (nonVisual.has(key)) skip('ssr', nonVisual.get(key));
@@ -370,11 +393,14 @@ async function prove({target, key, slice, packages, browser, browserError, chrom
 
 async function main() {
   const {values} = parseArgs({options: {
-    plan: {type: 'string'}, slice: {type: 'string'}, chromium: {type: 'boolean'},
+    plan: {type: 'string'}, slice: {type: 'string'}, chromium: {type: 'boolean'}, progress: {type: 'boolean'},
   }});
   const {selected, ...evidence} = selectedWork(values.plan, values.slice);
   const packages = workspacePackages();
   const registry = new Map(listVueSwizzleTargets(root).map(target => [keyOf(target), target]));
+  // Keep dependency diagnostics between compiler runs. Every target still has
+  // a separate project and module graph, which TypeScript invalidates by path.
+  const typeCache = realpathSync(mkdtempSync(join(tmpdir(), 'syntrofic-swizzle-types-')));
   const results = [];
   let browser;
   let browserError;
@@ -388,12 +414,19 @@ async function main() {
       }
     }
     for (const work of selected) {
-      results.push(await prove({
-        ...work, target: registry.get(work.key), packages, browser, browserError, chromium: values.chromium,
-      }));
+      const result = await prove({
+        ...work, target: registry.get(work.key), packages, browser, browserError, chromium: values.chromium, typeCache,
+        progress: values.progress,
+      });
+      results.push(result);
+      console.error(`${result.status} ${result.key}${result.steps.filter(step => step.status === 'failed').map(step => ` · ${step.name}: ${step.error.split('\n')[0]}`).join('')}`);
     }
   } finally {
-    await browser?.close();
+    try {
+      await browser?.close();
+    } finally {
+      rmSync(typeCache, {recursive: true, force: true});
+    }
   }
   const failed = results.filter(result => result.status === 'failed').length;
   console.log(JSON.stringify({
@@ -405,7 +438,8 @@ async function main() {
   if (failed) process.exitCode = 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && lstatSync(process.argv[1], {throwIfNoEntry: false}) &&
+    import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try {
     await main();
   } catch (error) {

@@ -132,9 +132,9 @@ describe('BreadcrumbItem 行为', () => {
     expect(menu!.textContent).toContain('Profile');
 
     // 打开后焦点落到第一行。
-    expect(document.activeElement).toBe(rows[0]);
+    await vi.waitFor(() => expect(document.activeElement).toBe(rows[0]));
 
-    menu!.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+    rows[0]?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
     await nextTick();
     await nextTick();
     expect(document.body.querySelector('[role="menu"]')).toBeNull();
@@ -205,11 +205,13 @@ describe('BreadcrumbItem 行为', () => {
     await nextTick();
     await nextTick();
     const menu = document.body.querySelector('[role="menu"]')!;
-    menu.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+    const item = menu.querySelector('[role="menuitem"]');
+    await vi.waitFor(() => expect(document.activeElement).toBe(item));
+    item?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
     await nextTick();
     await nextTick();
     expect(document.body.querySelector('[role="menu"]')).toBeNull();
-    expect(document.activeElement).toBe(trigger.element);
+    await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element));
     wrapper.unmount();
   });
 

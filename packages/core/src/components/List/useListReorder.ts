@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, nextTick, onMounted, onScopeDispose, onUpdated, shallowRef, watch, type Ref} from 'vue';
+import {computed, nextTick, onMounted, onScopeDispose, onUpdated, shallowRef, watch,
+  type ComputedRef, type Ref, type ShallowRef} from 'vue';
 import {useAnnounce} from '../../composables/useAnnounce';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n/useComponentTranslator';
 import english from '../../i18n/generated-english/List/listReorderEngine.generated';
@@ -21,6 +22,27 @@ export interface ListReorderRow {
   disabled(): boolean;
 }
 
+export interface ListReorder {
+  instructionsId: string;
+  instructions: ComputedRef<string>;
+  enabled: ComputedRef<boolean>;
+  activeKey: ShallowRef<ReorderKey | null>;
+  activeHandle: ComputedRef<HTMLButtonElement | null>;
+  hints: ComputedRef<{up: string; down: string; done: string}>;
+  register(row: ListReorderRow): () => void;
+  positionOf(element: Element | null): number;
+  canReorder(key: ReorderKey | undefined): boolean;
+  toggle(key: ReorderKey): void;
+  move(key: ReorderKey, direction: -1 | 1): void;
+  finish(): void;
+  onKey(event: KeyboardEvent, key: ReorderKey): void;
+  onFocusOut(event: FocusEvent): void;
+  pointerDown(event: PointerEvent, key: ReorderKey): void;
+  isDragging: ComputedRef<boolean>;
+  commit(): void;
+  ownsCommit(): boolean;
+}
+
 interface Drag {
   stop: () => void;
   source: HTMLElement;
@@ -36,7 +58,8 @@ export function useListReorder(
   list: Readonly<Ref<HTMLElement | null>>,
   getReorderable: () => Reorderable | undefined,
   instructionsId: string,
-) {
+  allowsNonListRows = false,
+): ListReorder {
   const rows = new WeakMap<Element, ListReorderRow>();
   const activeKey = shallowRef<ReorderKey | null>(null);
   const drag = shallowRef<Drag | null>(null);
@@ -52,11 +75,11 @@ export function useListReorder(
     const element = list.value;
     if (!element) return [];
     return Array.from(element.children).flatMap(child => {
-      if (child.tagName !== 'LI' || child.hasAttribute('data-astryx-leaving')) return [];
+      if (!isHTMLElement(child) || !allowsNonListRows && child.tagName !== 'LI' ||
+          child.hasAttribute('data-astryx-leaving')) return [];
       const registered = rows.get(child);
       if (registered) return [registered];
-      const row = child as HTMLElement;
-      return [{element: row, key: undefined, label: () => row.textContent?.trim() ?? '', disabled: () => true}];
+      return [{element: child, key: undefined, label: () => child.textContent?.trim() ?? '', disabled: () => true}];
     });
   }
 
@@ -71,7 +94,9 @@ export function useListReorder(
   function findHandle(key: ReorderKey): HTMLButtonElement | undefined {
     const row = readRows().find(row => row.key === key)?.element;
     return row == null ? undefined : Array.from(row.querySelectorAll<HTMLButtonElement>(selector))
-      .find(button => button.closest('li') === row);
+      .find(button => allowsNonListRows
+        ? button.closest('[data-astryx-reorder-scope-row], li') === row
+        : button.closest('li') === row);
   }
 
   function start(key: ReorderKey): boolean {
@@ -377,6 +402,8 @@ export function useListReorder(
   onScopeDispose(() => cancelPress?.());
 
   function onFocusOut(event: FocusEvent) {
+    // Moving a keyed row can blur its focused handle until the commit restores it.
+    if (committing && event.relatedTarget == null) return;
     const target = isHTMLElement(event.relatedTarget) ? event.relatedTarget : null;
     if (!target?.closest('.astryx-list__reorder-hint') && !list.value?.contains(target)) finish();
   }
@@ -428,8 +455,8 @@ export function useListReorder(
     onKey,
     onFocusOut,
     pointerDown,
+    commit: refreshOrder,
+    ownsCommit: () => committing || drag.value != null || activeKey.value != null,
     isDragging: computed(() => drag.value != null),
   };
 }
-
-export type ListReorder = ReturnType<typeof useListReorder>;

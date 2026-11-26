@@ -41,12 +41,13 @@ const edge: CSSProperties = {display: 'flex', justifyContent: 'flex-end'};
 
 function story(
   name: string, setup: Setup,
-  config: {title?: string; defaults?: StoryArgs; fullscreen?: boolean; play?: Fixture['play']} = {},
+  config: {title?: string; defaults?: StoryArgs; fullscreen?: boolean; pageFrame?: boolean; play?: Fixture['play']} = {},
 ): Fixture {
   return {
     name,
     title: config.title,
     layout: config.fullscreen ? 'fullscreen' : undefined,
+    pageFrame: config.pageFrame,
     play: config.play,
     props: {'data-testid': '', ...config.defaults},
     argOptions: config.defaults?.presentation
@@ -134,15 +135,12 @@ const submenuViewportPlay: NonNullable<Fixture['play']> = async (canvas, signal)
   flyoutTrigger.click();
   const submenu = await waitForStoryElement(canvas, signal, () => openControlledDropdown(flyoutTrigger));
 
-  const view = canvas.ownerDocument.defaultView;
-  if (!view) throw new Error('The submenu replay requires a browser window');
-  await new Promise<void>(resolve => view.requestAnimationFrame(() => resolve()));
-  if (signal.aborted) return;
-  const parentRect = parentMenu.getBoundingClientRect();
-  const submenuRect = submenu.getBoundingClientRect();
-  if (submenuRect.right > parentRect.left && submenuRect.left < parentRect.right) {
-    throw new Error('Submenu must not overlap its parent menu');
-  }
+  await waitForStoryElement(canvas, signal, () => {
+    const parentRect = parentMenu.getBoundingClientRect();
+    const submenuRect = submenu.getBoundingClientRect();
+    const fitsBesideParent = submenuRect.right <= parentRect.left || submenuRect.left >= parentRect.right;
+    return fitsBesideParent && parentRect.width > 0 && submenuRect.width > 0 ? submenu : undefined;
+  });
 };
 
 const compactDrillInPlay: NonNullable<Fixture['play']> = async (canvas, signal) => {
@@ -388,12 +386,13 @@ const stories: readonly Fixture[] = [
       destinations.map(([label, description]) => item(label, undefined, {description}))),
   ]), {title: 'Readiness / tall content overflow', fullscreen: true, play: actionPlay('Move to project'),
     defaults: {...compoundDefaults, menuWidth: 280}}),
+  // The canvas supplies its own viewport gutter so both 140px menus fit at 320px.
   story('SubmenuViewportFit', args => () => h('div', {style: viewport}, [h('div', {style: edge}, [
     menu(args, {button: {label: 'Project actions'}, alignment: 'end', menuWidth: 140}, () => [
       item('Rename'), sub('Move to', () => [item('Research'), item('Platform'), item('Engineering')], {menuWidth: 140}),
       item('Archive'),
     ]),
-  ])]), {title: 'Readiness / submenu edge fit', fullscreen: true, play: submenuViewportPlay,
+  ])]), {title: 'Readiness / submenu edge fit', fullscreen: true, pageFrame: true, play: submenuViewportPlay,
     defaults: {placement: 'below', alignment: 'end', menuWidth: 140}}),
   story('CustomTrigger', args => () => menu(args, {}, () => [
     item('Rename', undefined, {icon: PencilIcon}),

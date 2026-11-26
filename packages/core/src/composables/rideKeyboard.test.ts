@@ -38,6 +38,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   window.matchMedia = originalMatchMedia;
   document.body.innerHTML = '';
 });
@@ -94,6 +95,7 @@ async function settled(handle: MotionHandle): Promise<boolean> {
 
 describe('rideKeyboard', () => {
   it('按键盘自己的曲线从 transition.start 骑到目标（Gboard slide）', async () => {
+    vi.spyOn(performance, 'now').mockReturnValue(performance.now());
     const driver = driven();
     const {animator} = driver;
     const handle = rideKeyboard(animator, {y: -300}, transition());

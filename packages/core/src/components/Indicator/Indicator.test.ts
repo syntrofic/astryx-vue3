@@ -423,7 +423,7 @@ describe('indicatorScope — 交互态通道', () => {
 // 插槽可渲染判定（官方 isRenderable 等价物）
 // ---------------------------------------------------------------------------
 describe('hasRenderableSlot — 官方 isRenderable 的插槽等价物', () => {
-  it('无插槽 / 空数组 / 注释 / 空文本都不可渲染', () => {
+  it('无插槽 / 空数组 / 注释 / 空字符串都不可渲染', () => {
     expect(hasRenderableSlot({})).toBe(false);
     expect(hasRenderableSlot({default: () => []})).toBe(false);
     expect(hasRenderableSlot({default: () => [null]})).toBe(false);
@@ -433,12 +433,10 @@ describe('hasRenderableSlot — 官方 isRenderable 的插槽等价物', () => {
     expect(hasRenderableSlot({default: () => [createTextVNode('')]})).toBe(
       false,
     );
-    expect(hasRenderableSlot({default: () => [createTextVNode('  ')]})).toBe(
-      false,
-    );
   });
 
   it('元素与文本节点视为可渲染', () => {
+    expect(hasRenderableSlot({default: () => [createTextVNode('  ')]})).toBe(true);
     expect(hasRenderableSlot({default: () => [h('span', 'x')]})).toBe(true);
     expect(hasRenderableSlot({default: () => [createTextVNode('x')]})).toBe(
       true,

@@ -13,9 +13,9 @@
  * - `ReactNode` → {@link ToastContent}（Vue 节点、节点数组或组件；body 也可用默认插槽）；
  * - `onDismiss` 回调 → `emit('dismiss', reason)`（契约 §4 / ADR-5）；
  * - 视口用 `default` 插槽代替 `children`；
- * - `ToastProps` 里新增的 `announce` / `timerKey` / … 是 ToastViewport 内部接线，
- *   官方同样由 ToastViewport 传给 ToastSurface，只是 React 版把它们留在
- *   未公开的 ToastSurfaceProps 中。
+ * - `ToastSurfaceProps`（announce / timerKey / …）是 ToastViewport →
+ *   ToastSurface 的内部接线；与官方一致，它们不在公开的 `ToastProps` 上，
+ *   也不从 index.ts 导出。
  */
 
 import type {Component, ComputedRef, VNodeChild} from 'vue';
@@ -152,29 +152,35 @@ export interface ToastProps {
    * `Toast` renders use the same contract as `ToastOptions.renderContent`.
    */
   renderContent?: ToastContentRenderFn;
-  // ---- 以下为 ToastViewport → ToastSurface 的内部接线（官方 ToastSurfaceProps） ----
-  /** The viewport's modal-aware announcement channel. @internal */
+}
+
+/**
+ * `ToastSurface` 的 props（官方 Toast.tsx 里未导出的 `ToastSurfaceProps`）。
+ *
+ * 与官方一致：这些入口只属于 ToastViewport → ToastSurface 的内部接线，
+ * 公开 `Toast`（`ToastProps`）不暴露它们；`gestureDirection` 在官方 `Toast`
+ * 包装层恒为 1，视口里按 isReversed 传 1 | -1。
+ */
+export interface ToastSurfaceProps extends ToastProps {
+  /** The viewport's modal-aware announcement channel. */
   announce?: AnnounceFn;
   /**
    * Changes when a uniqueID overwrite updates this card in place: the new
-   * toast's auto-hide timer starts over. @internal
+   * toast's auto-hide timer starts over.
    */
   timerKey?: string;
-  /** Read the body after render when its text comes from a child component. @internal */
+  /** Read the body after render when its text comes from a child component. */
   isRenderedBodyAnnouncement?: boolean;
   /**
    * True once the toast's row has started to open. The card then has no
    * starting style, so a move between modal outlets starts no transition.
-   * @internal
    */
   hasEntryStarted?: boolean;
   /**
    * 滑动关闭方向：1 = 向下（底部视口），-1 = 向上（顶部视口）。
-   * 官方 `Toast` 恒为 1，由 ToastSurface 在视口里按 isReversed 传入。
-   * @internal
-   * @default 1
+   * 官方 `Toast` 恒为 1，由视口按 isReversed 传入。
    */
-  gestureDirection?: 1 | -1;
+  gestureDirection: 1 | -1;
 }
 
 /** `ToastViewport` 的 props（官方同名 interface）。 */

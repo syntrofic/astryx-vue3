@@ -35,12 +35,7 @@
       @update:open="handleSurfaceOpenChange">
       <Content />
     </Layer>
-    <Tooltip
-      v-if="showsDisabledMessage"
-      :id="disabledMessageId"
-      :anchor="triggerEl"
-      :content="disabledMessage"
-      placement="above" />
+    <DisabledMessageTooltip v-if="showsDisabledMessage" />
   </template>
   <Field
     v-else
@@ -158,13 +153,7 @@
           @update:open="handleSurfaceOpenChange">
           <Content />
         </Layer>
-    <Tooltip
-      v-if="showsDisabledMessage"
-      :id="disabledMessageId"
-      :anchor="triggerEl"
-      :position-anchor="anchorEl"
-      :content="disabledMessage"
-      placement="above" />
+    <DisabledMessageTooltip v-if="showsDisabledMessage" />
   </Field>
 </template>
 
@@ -216,7 +205,7 @@ import {joinAriaIDs} from '../../utils/inputAria';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import statusEnglish from '../../i18n/generated-english/hooks/useInputStatusIcon.generated';
 import selectorEnglish from '../../i18n/generated-english/Selector/Selector.generated';
-import {Tooltip} from '../Tooltip';
+import {Tooltip, useTooltip} from '../Tooltip';
 import {useBusyAnnouncement, useDevWarning, usePressFeedback} from '../../composables';
 import {Field, useFieldInputStyling, useResolvedRequired} from '../Field';
 import {inputWrapperStyles} from '../Field';
@@ -305,7 +294,6 @@ const showStatusTip = computed(
 );
 const statusButtonEl = ref<HTMLButtonElement | null>(null);
 const statusTooltipId = useId();
-const disabledMessageId = useId();
 const hasStatusTooltip = computed(() =>
   effectiveStatusVariant.value === 'tooltip' && !!props.status?.message,
 );
@@ -453,6 +441,30 @@ const triggerCallbackRef = (instance: unknown): void => {
   setTriggerEl(instance);
   anchorEl.value = triggerEl.value;
 };
+
+// ---- 禁用原因 tooltip ------------------------------------------------------
+// 官方 `useTooltip({placement:'above', isEnabled: showsDisabledMessage})`：
+// 交互锚点是 trigger 按钮（官方把 interactionRef 合入 trigger ref），定位锚点
+// 是控件盒（官方在 selectorContent 的 ref 回调里 positionRef(el)）；caller-
+// trigger 模式下 anchorEl 已回落为 triggerEl，与官方「positionRef 未挂时回落
+// 到 trigger」一致。
+const disabledMessageTooltip = useTooltip({
+  placement: 'above',
+  get isEnabled() {
+    return showsDisabledMessage.value;
+  },
+});
+const disabledMessageId = disabledMessageTooltip.describedBy;
+const DisabledMessageTooltip = () =>
+  disabledMessageTooltip.renderTooltip(props.disabledMessage);
+watch(
+  [triggerEl, anchorEl],
+  ([trigger, anchor]) => {
+    disabledMessageTooltip.interactionRef(trigger);
+    disabledMessageTooltip.positionRef(anchor ?? trigger);
+  },
+  {immediate: true, flush: 'post'},
+);
 
 const hasCallerTrigger = computed(() => props.renderTrigger != null || slots.trigger != null);
 
@@ -674,8 +686,9 @@ defineExpose({el: triggerEl, ...handle});
     align-items: center;
     justify-content: center;
     padding: 0;
-    border: 0;
-    background: transparent;
+    border-width: 0;
+    border-style: none;
+    background-color: transparent;
     border-radius: var(--radius-element);
     cursor: pointer;
   }

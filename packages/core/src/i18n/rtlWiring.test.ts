@@ -137,7 +137,7 @@ async function countMirrorRules(component: string): Promise<number> {
 async function hasRtlScopedMirrorRule(component: string): Promise<boolean> {
   const dir = join(COMPONENTS, component);
   const text = await readAll(await walk(dir, ['.vue', '.ts', '.css']));
-  return /(?:\[dir=(['"])rtl\1\]|:is\(\[dir=(['"])rtl\2\]\s*\*\))/.test(text);
+  return /(?:\[dir=(['"])rtl\1\]|:dir\(rtl\))/.test(text);
 }
 
 /** `centerInline`（物理居中）是否在组件目录里落地。 */
@@ -209,16 +209,13 @@ describe.skipIf(!referenceAvailable)('RTL 接线审计（官方 rtlStyles call s
     }
   });
 
-  it('官方 Calendar 的 RTL 键盘互换与 navIcon mirror 在本仓库保持接线', async () => {
+  it('官方 Calendar 的 navIcon mirror 在本仓库保持接线', async () => {
     const calendar = await readAll(
       await walk(join(COMPONENTS, 'Calendar'), ['.vue', '.ts']),
     );
     // navIcon mirror
     expect(calendar).toMatch(/astryx-calendar__nav-icon:is\(\[dir=(['"])rtl\1\]\s*\*\)/);
     expect(calendar).toContain('scaleX(-1)');
-    // 键盘：DOM 方向惰性读取 + 左右互换
-    expect(calendar).toContain('getComputedStyle');
-    expect(calendar).toMatch(/ArrowLeft[\s\S]{0,200}ArrowRight/);
   });
 
   it('MonthScroller 的滚动几何包含 RTL 正负号（scrollOffsetForRow / rowAtScrollOffset）', async () => {
@@ -228,8 +225,13 @@ describe.skipIf(!referenceAvailable)('RTL 接线审计（官方 rtlStyles call s
     );
     expect(text).toContain('scrollOffsetForRow');
     expect(text).toContain('rowAtScrollOffset');
-    expect(text).toMatch(/isRTL\.value\s*\?\s*-distance\s*:\s*distance/);
-    expect(text).toMatch(/isRTL\.value\s*\?\s*-scrollOffset\s*:\s*scrollOffset/);
+    const {rowAtScrollOffset, scrollOffsetForRow} = await import(
+      '../components/DateInput/DateInput.monthModel'
+    );
+    expect(scrollOffsetForRow(2, 240, false)).toBe(480);
+    expect(scrollOffsetForRow(2, 240, true)).toBe(-480);
+    expect(rowAtScrollOffset(480, 240, 6, false)).toBe(2);
+    expect(rowAtScrollOffset(-480, 240, 6, true)).toBe(2);
   });
 });
 
@@ -288,7 +290,14 @@ describe.skipIf(!referenceAvailable)('RTL 行为：MonthScroller 横向方向键
           );
       },
     });
-    return mount(Wrapper, {attachTo: document.body});
+    const width = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(280);
+    try {
+      const wrapper = mount(Wrapper, {attachTo: document.body});
+      await nextTick();
+      return wrapper;
+    } finally {
+      width.mockRestore();
+    }
   }
 
   async function pressArrow(

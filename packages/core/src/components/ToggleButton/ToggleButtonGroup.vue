@@ -46,6 +46,7 @@ defineOptions({name: 'AstryxToggleButtonGroup', inheritAttrs: false});
 const props = defineProps<ToggleButtonGroupRuntimeProps>();
 
 const emit = defineEmits<{
+  change: [value: string | string[] | null];
   'update:value': [value: string | string[] | null];
 }>();
 
@@ -65,13 +66,8 @@ const selectedValues = computed<Set<string>>(() => {
   return single != null ? new Set([single]) : new Set<string>();
 });
 
-function notify<T extends string | string[] | null>(next: T, change?: (value: T) => void): void {
-  // A listener passed through v-bind can be merged with a template @change.
-  if (Array.isArray(change)) {
-    for (const listener of change as Array<(value: T) => void>) listener(next);
-  } else {
-    change?.(next);
-  }
+function notify(next: string | string[] | null): void {
+  emit('change', next);
   emit('update:value', next);
 }
 
@@ -82,13 +78,12 @@ function toggle(itemValue: string): void {
       current.includes(itemValue)
         ? current.filter(value => value !== itemValue)
         : [...current, itemValue],
-      props.onChange,
     );
     return;
   }
   const current = typeof props.value === 'string' ? props.value : null;
   // 允许取消选中：点已选中的 → null
-  notify(current === itemValue ? null : itemValue, props.onChange);
+  notify(current === itemValue ? null : itemValue);
 }
 
 const touch = useTouchPresentation();

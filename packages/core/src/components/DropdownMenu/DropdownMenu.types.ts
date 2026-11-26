@@ -11,6 +11,7 @@
  */
 
 import type {VNodeChild} from 'vue';
+import type {VueRef} from '../../composables/useMergedRefs';
 import type {XStyle} from '../../utils';
 import type {LayerAlignment, LayerPlacement} from '../Layer';
 import type {ButtonContent, ButtonProps} from '../Button';
@@ -83,6 +84,15 @@ export type DropdownMenuButtonProps = Omit<ButtonProps, 'onClick'> & {
    * 因此保留为内容 prop；直接渲染 `<Button>` 时仍使用默认插槽（ADR-5）。
    */
   children?: ButtonContent;
+  /**
+   * 官方 `ButtonProps.ref`：菜单把它和自己的 trigger ref 合并
+   * （官方 `useMergedRefs(buttonRef, modality.ref, button.ref)` /
+   * popover 路径的 `buttonTriggerRef`），调用方因此拿到渲染出的
+   * `<button>` 元素。`button` 是嵌套配置对象而不是模板 vnode，`ref`
+   * 在 Vue 里只是普通键，不涉及模板 ref 语义，沿用官方同名 prop；
+   * 值接受 Vue `Ref` / 回调 ref / React 风格 `{current}` 对象（`VueRef`）。
+   */
+  ref?: VueRef<HTMLButtonElement>;
 };
 
 /**

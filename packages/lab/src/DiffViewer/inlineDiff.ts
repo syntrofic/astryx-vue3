@@ -86,23 +86,24 @@ function toRanges(
       i++;
       continue;
     }
-    const start = pieces[i].start;
-    let end = pieces[i].end;
+    const {start, end: firstEnd} = pieces[i]!;
+    let end = firstEnd;
     i++;
     while (i < pieces.length) {
+      const piece = pieces[i]!;
       if (changed[i]) {
-        end = pieces[i].end;
+        end = piece.end;
         i++;
         continue;
       }
       // Bridge one unchanged whitespace run between two changes.
       if (
         granularity === 'word' &&
-        isBlank(pieces[i].text) &&
+        isBlank(piece.text) &&
         i + 1 < pieces.length &&
         changed[i + 1]
       ) {
-        end = pieces[i + 1].end;
+        end = pieces[i + 1]!.end;
         i += 2;
         continue;
       }
@@ -160,11 +161,12 @@ export function diffInlineRanges(
   const width = m + 1;
   const lengths = new Uint32Array((n + 1) * width);
   for (let i = n - 1; i >= 0; i--) {
+    const oldPiece = a[i]!;
     for (let j = m - 1; j >= 0; j--) {
       lengths[i * width + j] =
-        a[i].text === b[j].text
-          ? lengths[(i + 1) * width + j + 1] + 1
-          : Math.max(lengths[(i + 1) * width + j], lengths[i * width + j + 1]);
+        oldPiece.text === b[j]!.text
+          ? lengths[(i + 1) * width + j + 1]! + 1
+          : Math.max(lengths[(i + 1) * width + j]!, lengths[i * width + j + 1]!);
     }
   }
 
@@ -174,15 +176,16 @@ export function diffInlineRanges(
   let i = 0;
   let j = 0;
   while (i < n && j < m) {
-    if (a[i].text === b[j].text) {
+    const {text} = a[i]!;
+    if (text === b[j]!.text) {
       oldChanged[i] = false;
       newChanged[j] = false;
-      if (!isBlank(a[i].text)) {
-        shared += a[i].text.length;
+      if (!isBlank(text)) {
+        shared += text.length;
       }
       i++;
       j++;
-    } else if (lengths[(i + 1) * width + j] >= lengths[i * width + j + 1]) {
+    } else if (lengths[(i + 1) * width + j]! >= lengths[i * width + j + 1]!) {
       i++;
     } else {
       j++;

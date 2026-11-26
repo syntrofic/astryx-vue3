@@ -286,6 +286,8 @@ export function useHoverCard(options: HoverCardOptions = {}): HoverCardReturn {
   ): VNode => {
     const ariaLabel = label.value;
     const layerProps: Record<string, unknown> = {
+      // 调用方 attrs 先铺底，内部接线的 id/role/ariaLabel 显式覆盖。
+      ...renderProps.attrs,
       as: 'div',
       id,
       open: isOpen.value,

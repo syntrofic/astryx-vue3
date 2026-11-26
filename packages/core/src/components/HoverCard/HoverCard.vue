@@ -49,7 +49,7 @@
  * - 触摸 tap 判定为简化实现；
  */
 
-import {computed, onBeforeUnmount, shallowRef, useSlots, watch, type VNode} from 'vue';
+import {computed, onBeforeUnmount, shallowRef, useAttrs, useSlots, watch, type VNode} from 'vue';
 import {Comment, Fragment, Text} from 'vue';
 import {isHTMLElement} from '../../composables';
 import type {HoverCardProps} from './HoverCard.types';
@@ -78,6 +78,9 @@ const emit = defineEmits<{
 }>();
 
 const slots = useSlots();
+// 官方 Pick<BaseProps,'xstyle'|'className'|'style'> 之外的调用方 attrs
+// （class/style/id/data-*/aria-*/事件）落到同一落点：卡片层容器（Layer 根）。
+const attrs = useAttrs();
 
 const hoverCard = useHoverCard({
   placement: () => props.placement,
@@ -106,9 +109,16 @@ const id = hoverCard.id;
 const open = hoverCard.isOpen;
 
 /** 卡片表面：内容 = content 插槽或 content prop。 */
+// `XStyle` 允许 null、`LayerXStyle` 不允许；null 与 undefined 运行时都不产
+// 生样式，边界处归一为 undefined。
 const RenderCard = () => hoverCard.renderHoverCard(
   () => slots.content?.() ?? props.content,
-  {className: props.className, xstyle: props.xstyle, style: props.style},
+  {
+    className: props.className,
+    xstyle: props.xstyle ?? undefined,
+    style: props.style,
+    attrs: {...attrs, waitsForAnchor: slots.default != null},
+  },
 );
 
 // ---- 纯文本 / 元素模式 -----------------------------------------------------

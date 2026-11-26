@@ -93,6 +93,7 @@ function card(name: string, id: string, initial: boolean, isDisabled = false) {
     const value = ref(initial);
     return () => h(SelectableCard, {
       'data-a11y-pointer-target': '', label: 'Analytics', isSelected: value.value, isDisabled,
+      ...(isDisabled && {role: 'group', 'aria-disabled': true}),
       onChange: (next: boolean) => { value.value = next; action(next); },
     }, {default: () => visibleLabel('Analytics')});
   });

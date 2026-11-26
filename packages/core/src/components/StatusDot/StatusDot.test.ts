@@ -58,8 +58,10 @@ describe('StatusDot — SSR 结构与 a11y', () => {
 
   it('字符串 icon 渲染在 aria-hidden 的内部包裹中（官方 styles.icon）', async () => {
     const html = await renderSsr({variant: 'success', label: 'Verified', icon: '✓'});
-    expect(html).toContain('aria-hidden="true" class="astryx-status-dot__icon"');
-    expect(html).toContain('✓');
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    const icon = dom.querySelector('.astryx-status-dot__icon');
+    expect(icon?.getAttribute('aria-hidden')).toBe('true');
+    expect(icon?.textContent).toBe('✓');
   });
 
   it('tooltip 分支：复用 Tooltip 的元素触发器包裹（display:contents 锚点），点仍带 a11y 名', async () => {

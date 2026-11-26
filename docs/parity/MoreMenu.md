@@ -15,7 +15,8 @@
 | 默认图标 `useIcon('moreHorizontal')` | `useIcon('moreHorizontal')` → `renderIconGlyph` 裸 `<svg>` | 与官方一致：**没有** `astryx-icon` 包裹 |
 | `useSize(sizeProp, 'md')` | 共享 `useSize` | 显式尺寸优先，其次读取 SizeContext，默认 `md` |
 | `pickDataAttributes(rest)` | 把调用方 `data-*` 放进 Button props | ✅ |
-| `stableClassName('more-menu')`（作用于菜单元素） | `className` 透传给 DropdownMenu | ✅（SSR 不可见，打开态生效） |
+| `stableClassName('more-menu')`（作用于菜单元素） | `className` 透传给 DropdownMenu | ✅（SSR 不可见，打开态生效；2026 复审修正：去掉了与 `class-name` 重复的 `:class` attr，菜单元素不再出现 `class="astryx-more-menu astryx-more-menu"`） |
+| `style`（BaseProps，作用于菜单元素） | `style` prop 透传给 DropdownMenu | ✅（2026 复审补齐：官方 `pick(..., 'xstyle'\|'className'\|'style')`，本地此前只在 attrs 兜底，已补为正式 prop；attrs.style 仍兜底非 prop 传法） |
 | `label` 默认 `@astryx.moreMenu.label` = "More options" | `props.label ?? t('@astryx.moreMenu.label')`（`MoreMenu.generated` 英文回退） | ✅ |
 | `isMenuOpen` / `onOpenChange` | 同（受控/非受控） | ✅ |
 

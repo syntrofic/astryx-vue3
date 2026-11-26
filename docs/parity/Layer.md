@@ -4,7 +4,7 @@
   useLayerDismissal / layerStack / layerAnimations / layerViewportInset / layerSlideRules /
   layerEntranceSide / layerHost / anchorName / LayerContext / LayerProvider 等 30+ 文件）
 - Vue 实现：`packages/core/src/components/Layer/`
-- 结论：样式 ✅（0 ❌ / 4 ⚠️）· DOM **n/a**（官方只有 hook 导出，没有 React 组件可比较）
+- 结论：样式通过，4 项动态 offset 说明见下。DOM **n/a**（官方只提供 hook 和 provider）。
 - 覆盖：fixtures 7 条（context/fixed、四种 placement、role、light dismiss）
 
 ## parity:css
@@ -17,9 +17,20 @@
 - `placementBelow.margin-block-start`、`placementAbove.margin-block-end`
 - `placementEnd.margin-inline-start`、`placementStart.margin-inline-end`
 
-其余 100% 对齐：base reset、text/structure reset、keyboardCap 三变量、
-viewportFit、全部 side/align/held/center 几何、四种入场动画键、slide/beside/fit
-`@position-try` 规则（运行时表，与官方同款）。
+公开的 `layerAnimations` 样式对象以内联 CSS 变量接入
+`layerAnimationPreferences.css`，由该样式对象的入口加载。Layer 容器使用自己的
+方向与媒体查询规则。两条入口共用 `layerAnimations.css` 的关键帧。
+Chromium 逐项核对了四个放置方向、LTR 和 RTL、粗细指针以及减少动效开关的 32 种组合。
+粗指针减少动效时，两条入口均使用 200 ms 淡入。
+
+Chrome 对达到视口高度上限的气泡可能保留翻转后的锚点位置，使底部超出视口。
+Layer 在首次呈现时检查实际高度。大于上下可用空间且达到上限的表面使用视口块轴
+范围，行内轴继续跟随锚点。普通尺寸、离开视口的锚点和要求避让锚点的表面沿用
+固定版回退选择。全高、离屏保持及滚动后重新对齐均在浏览器故事中复测。
+
+闭合的 context Layer 用静态 VNode 水合 `<template>` 哨兵。Vue 的普通元素水合
+会把空哨兵当成过渡模板并尝试取出子节点。保留同一个 DOM 节点的回归用例通过，
+独立复制的 Tooltip、DropdownMenu 和 HoverCard 也通过了 Chromium 水合。
 
 ## 软键盘 clearance（W9-softkb）
 

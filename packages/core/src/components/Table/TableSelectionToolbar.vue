@@ -16,8 +16,10 @@
     <template v-if="slots.start" #start><slot name="start" /></template>
     <template v-if="slots.center" #center><slot name="center" /></template>
     <template #end>
-      <span v-if="renderSelectionLabel == null">{{ selectionLabel }}</span>
-      <TableSlotContent v-else :nodes="customSelectionLabel" />
+      <span>
+        <TableSlotContent v-if="renderSelectionLabel" :nodes="customSelectionLabel" />
+        <template v-else>{{ selectionLabel }}</template>
+      </span>
       <Button :label="clearLabel" variant="ghost" :size="size" @click="onClear" />
     </template>
   </Toolbar>

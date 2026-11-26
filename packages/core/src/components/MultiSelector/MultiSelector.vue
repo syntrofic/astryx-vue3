@@ -1040,11 +1040,11 @@ function renderRows(): VNode[] | VNode {
   const nodes = leadingItems.value.map((item, index) => renderOptionRow({kind: 'option', item, index}));
   for (const row of rows.value) {
     if (row.kind === 'divider') {
-      nodes.push(h(Divider, {class: 'astryx-multi-selector__divider', key: row.key}));
+      nodes.push(h(Divider, {class: 'astryx-multi-selector__divider', 'aria-hidden': 'true', key: row.key}));
     } else if (row.kind === 'section') {
       const themed = themeProps('multi-selector-section-heading');
       nodes.push(
-        h('div', {role: 'group', 'aria-label': row.title, key: row.key}, [
+        h('div', {role: isGrid.value ? 'rowgroup' : 'group', 'aria-label': row.title, key: row.key}, [
           row.title
             ? h('div', {
                 'aria-hidden': 'true',

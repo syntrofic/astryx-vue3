@@ -269,7 +269,7 @@ const statusColors: Partial<Record<DiffViewerFileStatus, TokenColor>> = {added: 
 function renderHeader() {
   const end = slots['header-end']?.() ?? props.headerEnd;
   if (displayedPath.value == null && end == null) return null;
-  const pathNode = h('span', {...themeProps('diff-viewer-path'), class: 'astryx-diff-viewer-path diff-viewer__path'}, displayedPath.value);
+  const pathNode = h('span', {...themeProps('diff-viewer-path'), class: 'astryx-diff-viewer-path diff-viewer__path'}, displayedPath.value ?? undefined);
   const color = statusColors[props.file.status];
   const status = props.file.status === 'added' ? '@astryx.diffViewer.statusAdded' :
     props.file.status === 'deleted' ? '@astryx.diffViewer.statusDeleted' : '@astryx.diffViewer.statusRenamed';

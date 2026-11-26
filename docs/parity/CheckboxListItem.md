@@ -112,3 +112,10 @@ fixtures 中。本次改造用同一套归一化器（`scripts/parity/normalize.
   由上文独立 SSR 对比 + `CheckboxList.test.ts` 的挂载用例覆盖。
 - `List` / `ListItem` 落地后：行改用 `ListItem`（取得 List 行上下文：edge/reorder/
   divider 等），并删除「活元素句柄」中仅因 Item 委托链路缺 `disabled` 守卫而存在的分支。
+
+## props API 差异（审计残留说明）
+
+- **`CheckboxRowPressContext` provide**：官方 `CheckboxListItem` 经
+  `<CheckboxRowPressContext value={rowOwnsPress}>` 向行内 checkbox 传按压归属；
+  本地在 `CheckboxListItem.vue` setup 中 `provide(CheckboxRowPressContext,
+  rowOwnsPress)` 等价（仅影响本组件模板声明的子树），见 CheckboxInput.md 同节。

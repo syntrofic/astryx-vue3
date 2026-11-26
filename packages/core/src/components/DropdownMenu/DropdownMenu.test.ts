@@ -30,7 +30,9 @@ async function flush(): Promise<void> {
 }
 
 function menuEl(): HTMLElement | null {
-  return document.body.querySelector<HTMLElement>('[role="menu"]');
+  const menu = document.body.querySelector<HTMLElement>('[role="menu"]');
+  const layer = menu?.closest<HTMLElement>('[data-astryx-layer-root]');
+  return layer?.style.display === 'none' ? null : menu;
 }
 
 function triggerEl(): HTMLElement | null {
@@ -102,10 +104,10 @@ describe('DropdownMenu (SSR)', () => {
     expect(exposed.triggerEl).toBeInstanceOf(HTMLElement);
     expect(exposed.triggerEl).toBe(trigger);
 
-    const pointerDown = new Event('pointerdown', {bubbles: true}) as Event & {
-      pointerType: string;
-    };
-    Object.defineProperty(pointerDown, 'pointerType', {value: 'mouse'});
+    const pointerDown = new PointerEvent('pointerdown', {
+      bubbles: true, cancelable: true, button: 0, buttons: 1,
+      pointerType: 'mouse', pointerId: 1, isPrimary: true,
+    });
     trigger?.dispatchEvent(pointerDown);
     await flush();
     expect(menuEl()).not.toBeNull();
@@ -123,6 +125,60 @@ describe('DropdownMenu (SSR)', () => {
     wrapper.unmount();
   });
 
+  it('forwards a consumer button.ref to the rendered trigger element and clears it on unmount', async () => {
+    // 官方 `useMergedRefs(buttonRef, modality.ref, button.ref)`（sheet 路径）与
+    // `buttonTriggerRef`（popover 路径）：`button` 配置对象里的调用方 ref 与菜单
+    // 内部 trigger ref 一起接收渲染出的 `<button>`。
+    const received: (HTMLButtonElement | null)[] = [];
+    const objectRef = {current: null as HTMLButtonElement | null};
+    const wrapper = mount(DropdownMenu, {
+      props: {
+        button: {
+          label: 'Actions',
+          ref: (value: HTMLButtonElement | null) => {
+            received.push(value);
+          },
+        },
+        items,
+      },
+      attachTo: document.body,
+    });
+    await flush();
+    const trigger = triggerEl();
+    expect(trigger).not.toBeNull();
+    expect(received.length).toBeGreaterThan(0);
+    expect(received[received.length - 1]).toBe(trigger);
+    wrapper.unmount();
+    // 卸载时函数式 ref 收到 null（mergeRefs 的解绑语义）。
+    expect(received[received.length - 1]).toBeNull();
+
+    // React 风格 `{current}` 对象形式同样写入渲染出的元素。
+    const wrapper2 = mount(DropdownMenu, {
+      props: {button: {label: 'Actions', ref: objectRef}, items},
+      attachTo: document.body,
+    });
+    await flush();
+    expect(objectRef.current).toBe(triggerEl());
+    wrapper2.unmount();
+    expect(objectRef.current).toBeNull();
+  });
+
+  it('strips the consumer ref key from the props forwarded to Button', async () => {
+    // v-bind 对象里的 `ref` 键会被 Vue 当作模板 ref 并覆盖 `:ref="setTriggerEl"`，
+    // 必须摘出——否则内部 trigger 解析失效（Layer 无锚点）。
+    const wrapper = mount(DropdownMenu, {
+      props: {
+        button: {label: 'Actions', ref: () => {}},
+        items,
+      },
+      attachTo: document.body,
+    });
+    await flush();
+    const exposed = wrapper.vm as unknown as {triggerEl: HTMLElement | null};
+    expect(exposed.triggerEl).toBeInstanceOf(HTMLElement);
+    wrapper.unmount();
+  });
+
   it('focuses the first row for a keyboard open and the menu container for a pointer open', async () => {
     const wrapper = mount(DropdownMenu, {
       props: {button: {label: 'Actions'}, items},
@@ -132,7 +188,7 @@ describe('DropdownMenu (SSR)', () => {
     triggerEl()?.focus();
     triggerEl()?.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true}));
     await flush();
-    expect(document.activeElement?.getAttribute('role')).toBe('menuitem');
+    await vi.waitFor(() => expect(document.activeElement?.getAttribute('role')).toBe('menuitem'));
     expect(document.activeElement?.textContent).toContain('Edit');
 
     // Escape 关闭（Layer 关闭栈或菜单键盘路径均会关闭）。
@@ -152,26 +208,30 @@ describe('DropdownMenu (SSR)', () => {
     await flush();
     const menu = menuEl();
     const rows = [...(menu?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    await vi.waitFor(() => expect(document.activeElement).toBe(rows[0]));
     rows[0]?.focus();
 
-    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowUp', bubbles: true}));
+    const press = (key: string) => document.activeElement?.dispatchEvent(
+      new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}),
+    );
+    press('ArrowUp');
     await flush();
     expect(document.activeElement).toBe(rows[rows.length - 1]);
 
-    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Home', bubbles: true}));
+    press('Home');
     await flush();
     expect(document.activeElement).toBe(rows[0]);
 
-    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'End', bubbles: true}));
+    press('End');
     await flush();
     expect(document.activeElement).toBe(rows[rows.length - 1]);
 
     // typeahead 从当前项之后循环：从最后一行（Delete）开始按 'd' 命中 Duplicate。
-    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'd', bubbles: true}));
+    press('d');
     await flush();
     expect(document.activeElement?.textContent).toContain('Duplicate');
     // 再按一次在同一前缀内继续循环到 Delete。
-    menu?.dispatchEvent(new KeyboardEvent('keydown', {key: 'd', bubbles: true}));
+    press('d');
     await flush();
     expect(document.activeElement?.textContent).toContain('Delete');
     wrapper.unmount();
@@ -190,8 +250,8 @@ describe('DropdownMenu (SSR)', () => {
     triggerEl()?.click();
     await flush();
     const first = menuEl()?.querySelector<HTMLElement>('[role="menuitem"]');
-    first?.focus();
-    menuEl()?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+    await vi.waitFor(() => expect(document.activeElement).toBe(first));
+    first?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}));
     await flush();
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(menuEl()).toBeNull();
@@ -240,6 +300,32 @@ describe('DropdownMenu (SSR)', () => {
     await flush();
     expect(menuEl()).toBeNull();
     wrapper.unmount();
+  });
+
+  it('keeps a controlled menu open when its trigger close request is declined', async () => {
+    const onOpenChange = vi.fn();
+    const wrapper = mount(DropdownMenu, {
+      attachTo: document.body,
+      props: {button: {label: 'Actions'}, items, isMenuOpen: true, onOpenChange},
+    });
+    try {
+      await flush();
+      const trigger = triggerEl()!;
+      trigger.dispatchEvent(new PointerEvent('pointerdown', {
+        bubbles: true, cancelable: true, button: 0, buttons: 1,
+        pointerType: 'mouse', pointerId: 1, isPrimary: true,
+      }));
+      expect(trigger.getAttribute('popovertarget')).not.toBeNull();
+      const click = new MouseEvent('click', {bubbles: true, cancelable: true, detail: 1});
+      trigger.dispatchEvent(click);
+      await flush();
+      expect(click.defaultPrevented).toBe(true);
+      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(trigger.getAttribute('aria-expanded')).toBe('true');
+      expect(menuEl()).not.toBeNull();
+    } finally {
+      wrapper.unmount();
+    }
   });
 
   it('renders header/footer regions as a dialog with aria-haspopup=dialog', async () => {

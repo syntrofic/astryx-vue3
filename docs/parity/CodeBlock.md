@@ -201,6 +201,25 @@ tokenize 内建 41 标识符等）+ 本波次 11 个：9 语言值元数据、9 
 
 ---
 
+## 本轮补核（core-markdown 代理）
+
+- **Highlight API 复核**：`hasHighlightAPI()` / `isSafari()` 与官方逐字一致；
+  `useRanges` 计算等价官方 `!useSpans`（`isDiff`/`'spans'`/`'auto'+无API/`'auto'+Safari`
+  全部分支逐一对应）；range 模式下 `applyHighlightRangesChunked` 的 watch 清理
+  （`onCleanup`）等价官方 `useEffect` 返回 cleanup；`ensureHighlightStyles` 在
+  mount 时注入等价 `useInsertionEffect`。`highlightMode='ranges'` 在无 API 环境仍输出
+  range 形态 DOM 但不应用高亮——与官方行为一致。
+- **开发诊断补齐**：官方 `typeof code !== 'string'` → `devPropError('CodeBlock','code',…)`
+  （CodeBlock.tsx L1066）；本轮在 `codeLines` computed（渲染期求值）补同款 throw。
+- **跨范围 blocker（测试内旁路）**：`useComponentTranslator → translatingContext →
+  i18n/resolve → composables barrel → useKeyboardHint → useComponentTranslator`
+  的循环导入使 `useKeyboardHint` 模块体在半初始化 re-export 绑定上调用
+  `registerEnglishFallback`（`TypeError: registerEnglishFallback is not a function`）。
+  CodeBlock.test.ts 以先序 `import '../../composables/useKeyboardHint'` 旁路
+  （安全求值序）；根治需 Lead 在共享文件断环（见测试文件 TEMP-WORKAROUND 注释）。
+
+---
+
 ## RTL（Wave 9）
 
 - 折叠 chevron 对齐官方 `rtlStyles.mirror`（官方把 mirror 放在 chevron 外层 span，

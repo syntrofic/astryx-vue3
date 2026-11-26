@@ -75,6 +75,15 @@ export const labSamples = {
       onSubmit: () => {},
     }),
   ]),
+  lab__Comments: (C, copied, pkg, h) => h(C, {
+    layout: 'embedded',
+    comments: [{
+      id: 'margin', author: {id: 'maya', name: 'Maya Chen'},
+      body: 'Should this say three days?', createdAt: '2026-09-30T19:00:00Z',
+    }],
+    currentUser: {id: 'avery', name: 'Avery Kim'},
+    onSubmit: () => {},
+  }),
   lab__DiffViewer: (C, copied, pkg, h) => {
     const parse = copied.parseUnifiedDiff ?? pkg.parseUnifiedDiff;
     const patch = [

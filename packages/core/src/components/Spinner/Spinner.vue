@@ -90,7 +90,7 @@
 import {getDataTestId} from '../../utils/getDataTestId';
 import {computed, defineComponent, useAttrs, useId, useSlots, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
-import {cx, themeProps, toStyle} from '../../utils';
+import {cx, isRenderable, themeProps, toStyle} from '../../utils';
 import {isElement} from '../../composables';
 import {useAnnounceRenderedText} from '../../composables/useAnnounceRenderedText';
 import type {ClassInput} from '../../utils';
@@ -144,9 +144,19 @@ const slots = useSlots();
 const labelId = useId();
 const ThemeSpinner = useThemeIndicatorComponent('spinner');
 
-/** 官方 `hasLabel = label != null`；富内容走 `label` 命名插槽。 */
+/**
+ * 官方 `hasLabel = label != null`；富内容走 `label` 命名插槽。
+ *
+ * Vue 适配：`label` 的类型含 boolean（VNodeChild），运行时 prop 类型表因此带上
+ * Boolean，触发 Vue 的布尔转换——**未传** `label` 时 `props.label` 是 `false`
+ * 而非 `undefined`，`false != null` 会让 hasLabel 永真（无标签也渲染 wrapper 分支）。
+ * 布尔转换后「未传」与「显式 `:label="false"`」不可区分，只能一并视为缺席；
+ * 空字符串同理归入不渲染。这正是官方 `isRenderable` 的语义
+ * （"React treats null, undefined, true, false, and '' as empty"），
+ * 与 Divider/Banner/MetadataList 的同款适配一致；数字 0 仍然渲染。
+ */
 const RichLabel = defineComponent({setup: () => () => props.label});
-const hasLabel = computed(() => props.label != null || slots.label != null);
+const hasLabel = computed(() => isRenderable(props.label) || slots.label != null);
 
 /** 官方 `SIZES[size]`：几何来源。 */
 const geometry = computed(() => SIZES[props.size]);
@@ -232,9 +242,11 @@ const wrapperProps = computed<Record<string, unknown>>(() => {
   const {themeClass, data} = themeData.value;
   const {consumerClass, consumerStyle, rest} = mergeAttrs();
   const style = toStyle(props.xstyle, consumerStyle);
+  // 官方顺序：`{...restProps}` 在前、`{...mergeProps(themeProps, …)}` 在后——
+  // 主题的 data-size/data-shade 永远压过调用方同名属性，其余 attrs 照常透传。
   return {
-    ...data,
     ...rest,
+    ...data,
     class: cx(themeClass, 'astryx-spinner__wrapper', props.className, consumerClass),
     ...(style !== undefined ? {style} : {}),
   };
@@ -254,11 +266,14 @@ const rootProps = computed<Record<string, unknown>>(() => {
   const {themeClass, data} = themeData.value;
   const {consumerClass, consumerStyle, rest} = mergeAttrs();
   const style = toStyle(props.xstyle, consumerStyle, boxStyle.value);
+  // 官方顺序：role/aria-label 在前，`{...restProps}` 居中（调用方 role 可覆盖
+  // progressbar，即 hasShippedSilentRole 的语义），`{...mergeProps(themeProps, …)}`
+  // 在最后——主题的 data-size/data-shade 永远压过调用方同名属性。
   return {
-    ...data,
     role: 'progressbar',
     'aria-label': resolvedAriaLabel.value,
     ...rest,
+    ...data,
     class: cx(themeClass, 'astryx-spinner__spinner', props.className, consumerClass),
     ...(style !== undefined ? {style} : {}),
   };
@@ -272,6 +287,8 @@ useAnnounceRenderedText(
 );
 defineExpose({el: rootEl});
 </script>
+
+<style src="./spinnerRotor.css"></style>
 
 <style>
 @layer astryx-base {

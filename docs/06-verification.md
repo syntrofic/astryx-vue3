@@ -1,6 +1,6 @@
 # 一致性校验（Verification）
 
-2026-11-26 的停工交接只完成了静态公开声明审计。最新工作树的源码、DOM 和视觉验收状态，以及固定版审计复跑命令，见 [状态交接](12-status-handover.md#接手入口)。按交接约束，源码补齐后再执行本页门禁。
+最新验收结果和固定版审计的复跑方法见[状态交接](12-status-handover.md#接手入口)。
 
 ## 发布校验
 
@@ -20,6 +20,8 @@ node scripts/release/active-release.mjs create \
 发布分支消耗完计划内的 Changesets 后，再用该分支当前提交作为 `expected_head`，并填入 `release_version` 和生成的 `plan_digest`。工作流从切点重新生成计划并核对摘要，要求唯一活跃发布分支在校验期间保持同一提交。
 
 工作流汇总构建、类型、单测、CSS 与 DOM 对齐、现有首帧和代表组件交互态视觉报告、全量 Storybook axe 及五个包的 RTL 报告。axe 合并时会比较固定版完整故事清单以及实际完成的故事，登记的基线用于识别新增无障碍问题。RTL 发现作为警告，扫描失败或证据不全会阻止通过。成功后下载 `vue-release-check` 查看此次提交和各任务结果。
+
+Storybook 的 axe 基线取自固定版 Astryx 提交 `0b48882df9c0bf8e49c8f7306737b6972c8dcd15` 的文件对象 `fff136102e1fe30d9791c6da44f568762cea8e68`。禁用 ClickableCard、SelectableCard、ChatComposer 和 ChatComposerInput 的四项已定向通过并从基线移除。全量仍扫描每个故事，报告保留既有项、新增项和已修复项。
 
 稳定版本标签建立后，可从 `vX.Y.Z` 手动触发 **Vue stable release receipt**，填写已验证的分支、版本、头提交和计划摘要。它检查标签与发布分支指向同一提交，并搜索默认分支切点和发布分支头提交的两条通过记录。需要重新选切点时，输出默认分支历史中最近通过的切点。回执产物 `vue-stable-release-receipt-<SHA>` 记录两个 Actions 运行链接与计划摘要。此步骤使用读权限。
 
@@ -117,6 +119,11 @@ node scripts/release/active-release.mjs next-plan-version --released-version 0.1
 node scripts/release/active-release.mjs canary-eligibility --default-branch main --expected-head "$CANARY_COMMIT"
 node scripts/release/active-release.mjs canary-pending --default-branch main --expected-head "$CANARY_COMMIT"
 ```
+
+生产版 Storybook、包含方向样式的包和 Swizzle 证明保留 CSS 的 `:dir()`。Vite 8 的
+Lightning CSS 用 `Features.DirSelector` 掩码 `4` 排除这项转换，使 `dir="rtl"` 在英文内容中
+和更深层的方向覆盖都能按原样生效。使用同一压缩器构建复制的 Vue 源码时可设置
+`css: {lightningcss: {exclude: 4}}`。
 
 ## 校验工具（L2 / L3 / 契约审计）
 
@@ -278,6 +285,14 @@ node scripts/gen-index.mjs --check
 macOS 若遇 Node 签名导致 Rolldown 加载失败，按 `AGENTS.md` 运行 `scripts/setup-node.sh`，并把当前仓库的 `$PWD/.tools/node/bin` 加入 `PATH`。根构建脚本会再次调用 `pnpm`，运行前确认该命令也在 `PATH` 上。
 
 `pnpm parity` 执行 CSS 声明和 SSR DOM 对比。视觉脚本分别覆盖首帧和代表组件交互态。全量 Storybook axe、RTL、发布证明以及真机检查还有单独流程，见上方[发布校验](#发布校验)和[当前仍待核验](12-status-handover.md#当前仍待核验)。2026-11-25 的构建、用例和视觉数量保存在[历史快照](11-final-report.md)，新工作树的结果需要重跑留证。
+
+### 完整范围的通过条件
+
+- 五个包的公开入口、类型检查和构建通过。每个公开组件都可从消费者工程导入，其适用的默认、受控、禁用、键盘与指针路径按固定版验收。Vue 的插槽、响应式引用和事件映射在 parity 文档登记。
+- 公开调用签名使用 `audit-api-parity.mjs --entries <固定版目录> --signatures --strict-signatures` 验收。导出缺口、签名差异或未解析的签名会返回非零退出码，同时保留 JSON 供定位。
+- 适用的 DOM、CSS、首帧视觉与交互态用例通过。Storybook 故事可运行与重放，并完成其无障碍及 RTL 检查。标为不适用的检查须能追溯到对应组件的实际职责。
+- 七个主题都可切换，官网工具和 58 个模板的预览及关键操作可用。CLI 的 182 个源码复制目标按计划验证复制、消费端类型检查、构建、SSR 及适用的 Chromium 水合。
+- 以同一工作树的证据汇总验收。测试失败、审计阻塞及尚未核验的适用行为均保留在交接清单中。
 
 ## 单组件验收命令
 

@@ -12,6 +12,10 @@ export const coreSamples = {
         onAction: () => { open.value = false; }});
     },
   }),
+  core__BottomSheet: (C, _copied, _pkg, h) => h('section', [
+    h('p', 'Project filters'),
+    h(C, {label: 'Filter projects', isOpen: true, onOpenChange() {}}, () => h('p', 'Choose a status')),
+  ]),
   core__CommandPalette: (C, copied, pkg, h) => {
     const items = [{id: 'open', label: 'Open file'}, {id: 'save', label: 'Save file'}];
     return h(C, {isOpen: true, isInline: true, onOpenChange() {},
@@ -22,7 +26,10 @@ export const coreSamples = {
       }});
   },
   core__Heading: (C, copied, pkg, h) => h(C, {level: 2}, () => 'Section title'),
+  core__HStack: (C, _copied, _pkg, h) =>
+    h(C, {gap: 2}, () => [h('span', 'First'), h('span', 'Second')]),
   core__Kbd: (C, copied, pkg, h) => h(C, {keys: 'mod+k'}),
+  core__Markdown: (C, _copied, _pkg, h) => h(C, {children: 'A **formatted** paragraph.'}),
   core__SelectableCard: (C, copied, pkg, h) =>
     h(C, {label: 'Standard shipping', isSelected: false, onChange() {}}),
   core__Toast: (C, copied, pkg, h) => h(C, {body: 'Changes saved', onDismiss() {}}),
@@ -102,6 +109,10 @@ export const coreSamples = {
       [h('circle', {cx: 8, cy: 8, r: 6})]),
   }),
   core__NumberInput: (C, copied, pkg, h) => h(C, {label: 'Quantity', value: 3, onChange() {}}),
+  core__Outline: (C, copied, pkg, h) => h('section', [
+    h(C, {items: [{id: 'example-heading', label: 'Example', level: 2}]}),
+    h('h2', {id: 'example-heading'}, 'Example'),
+  ]),
   core__Pagination: (C, copied, pkg, h) => h(C, {page: 2, totalPages: 8, onChange() {}}),
   core__PowerSearch: (C, copied, pkg, h) => h(C, {
     label: 'Search issues', filters: [], onChange() {},
@@ -129,8 +140,15 @@ export const coreSamples = {
       h(Item, {label: 'Overview', value: 'overview'}), h(Item, {label: 'Details', value: 'details'}),
     ]);
   },
+  core__Tooltip: (C, _copied, pkg, h) =>
+    h(C, {content: 'Additional information'}, () => h(pkg.Button, {label: 'More information'})),
   core__TimeInput: (C, copied, pkg, h) => h(C, {label: 'Start time'}),
   core__Token: (C, copied, pkg, h) => h(C, {label: 'Design'}),
+  core__TreeList: (C, _copied, _pkg, h) => h(C, {
+    label: 'Files',
+    items: [{id: 'docs', label: 'Documents', isExpanded: true,
+      children: [{id: 'readme', label: 'Readme'}]}],
+  }),
   core__Tokenizer: (C, copied, pkg, h) => {
     const items = [
       {id: 'design', label: 'Design'}, {id: 'engineering', label: 'Engineering'},

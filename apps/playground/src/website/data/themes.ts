@@ -10,11 +10,17 @@
  */
 import '@syntrofic/theme-neutral/theme.css';
 import '../../../../../packages/theme-butter/src/theme.css';
+import '../../../../../packages/theme-butter/src/fonts.css';
 import '../../../../../packages/theme-chocolate/src/theme.css';
+import '../../../../../packages/theme-chocolate/src/fonts.css';
 import '../../../../../packages/theme-matcha/src/theme.css';
+import '../../../../../packages/theme-matcha/src/fonts.css';
 import '../../../../../packages/theme-stone/src/theme.css';
+import '../../../../../packages/theme-stone/src/fonts.css';
 import '../../../../../packages/theme-gothic/src/theme.css';
+import '../../../../../packages/theme-gothic/src/fonts.css';
 import '../../../../../packages/theme-y2k/src/theme.css';
+import '../../../../../packages/theme-y2k/src/fonts.css';
 
 import {
   themeColorModes as neutralModes,

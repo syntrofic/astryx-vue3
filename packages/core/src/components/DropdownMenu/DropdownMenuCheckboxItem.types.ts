@@ -8,14 +8,15 @@
  * @position DropdownMenu 家族；可独立勾选的菜单行（role="menuitemcheckbox"）。
  */
 
+import type {VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 import type {MenuItemIcon} from './DropdownMenuItem.types';
 
 export interface DropdownMenuCheckboxItemProps {
   /** 标识该项的主标签文本（也可用 `#label` 插槽）。 */
-  label: string;
+  label: VNodeChild;
   /** 标签下方的次要描述（也可用 `#description` 插槽）。 */
-  description?: string;
+  description?: VNodeChild;
   /** 标签前的图标。 */
   icon?: MenuItemIcon;
   /** 是否已勾选（受控——配合 onChange）。 */
@@ -32,7 +33,7 @@ export interface DropdownMenuCheckboxItemProps {
    */
   hasCloseOnSelect?: boolean;
   /** 标签/描述后的内容，如快捷键提示或徽标。 */
-  endContent?: string;
+  endContent?: VNodeChild;
   /** 调用方 click（在行自身切换之后运行）。 */
   onClick?: (event: MouseEvent) => void;
   /** 普通 CSS 属性对象/数组。 */

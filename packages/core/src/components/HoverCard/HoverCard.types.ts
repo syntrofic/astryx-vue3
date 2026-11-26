@@ -99,7 +99,13 @@ export interface HoverCardOptions {
 }
 
 /** `renderHoverCard` 的渲染选项（官方 `ContextRenderProps` 去掉 `positioning`）。 */
-export type HoverCardRenderProps = Omit<LayerContextRenderProps, 'positioning'>;
+export type HoverCardRenderProps = Omit<LayerContextRenderProps, 'positioning'> & {
+  /**
+   * Vue attrs 透传（内部）：调用方未声明的 attrs（class/style/id/data-*
+   * 和 aria-* / 事件）落到层容器——与官方 className/style/xstyle 的落点一致。
+   */
+  attrs?: Record<string, unknown>;
+};
 
 /**
  * `useHoverCard` 的返回面（官方 `HoverCardReturn` 的 Vue 投影）。

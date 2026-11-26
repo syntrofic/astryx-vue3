@@ -48,7 +48,7 @@ const AutoToast = view<Record<string, never>>(() => {
 });
 const FlatSurfaceThemeView = view<Record<string, never>>(() => {
     const theme = useTheme();
-    return () => ((h(Theme, { theme: flatSurfaceTheme, mode: mode }, { default: () => [h(Stack, { gap: 5 }, { default: () => [
+    return () => ((h(Theme, { theme: flatSurfaceTheme, mode: theme.mode }, { default: () => [h(Stack, { gap: 5 }, { default: () => [
                     h(Text, null, { default: () => [
                             "This theme sets ",
                             h("code", null, ["--color-background-inverted"]),

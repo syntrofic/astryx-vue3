@@ -11,6 +11,7 @@ import {createSSRApp, defineComponent, h, nextTick, ref} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {flushPromises, mount} from '@vue/test-utils';
 
+import {InputGroup} from '../InputGroup';
 import Tokenizer from './Tokenizer.vue';
 import type {SearchableItem, SearchSource} from './Tokenizer.types';
 
@@ -64,6 +65,26 @@ afterEach(() => {
 });
 
 describe('Tokenizer — SSR', () => {
+  it('uses the group label and a separate input label inside InputGroup', async () => {
+    const wrapper = mount(InputGroup, {
+      props: {label: 'Search filters', description: 'Choose any number of filters'},
+      slots: {
+        default: () => h(Tokenizer, {label: 'Tags', searchSource: makeSource(), value: []}),
+      },
+      attachTo: document.body,
+    });
+    try {
+      const input = wrapper.get('[role="combobox"]');
+      const labels = input.attributes('aria-labelledby')?.split(/\s+/) ?? [];
+      expect(labels.map(id => document.getElementById(id)?.textContent?.trim()))
+        .toEqual(['Search filters', 'Tags']);
+      expect(wrapper.findAll('.astryx-field')).toHaveLength(1);
+      expect(wrapper.get('.astryx-tokenizer__group-track').find('[role="combobox"]').exists()).toBe(true);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('渲染 Field 外壳 + role=group 字段盒 + combobox input', async () => {
     const html = await renderSsr();
     expect(html).toContain('class="astryx-field');
@@ -307,6 +328,44 @@ describe('Tokenizer — 输入与下拉', () => {
     ];
     expect(change[1].type).toBe('create');
     expect((input.element as HTMLInputElement).value).toBe('');
+    wrapper.unmount();
+  });
+
+  it('hasCreate：低于 minQueryLength 时仍经 query entries 提供创建行', async () => {
+    const wrapper = mountTokenizer({
+      value: [],
+      hasCreate: true,
+      minQueryLength: 3,
+      debounceMs: 0,
+      searchSource: {bootstrap: () => [], search: () => []} as SearchSource,
+    });
+    const input = inputOf(wrapper);
+    (input.element as HTMLInputElement).value = 'ne';
+    await input.trigger('input');
+    await flushPromises();
+    await nextTick();
+    const options = document.querySelectorAll<HTMLElement>('[role="option"]');
+    expect(options.length).toBe(1);
+    expect(options[0]?.textContent).toContain('Create "ne"');
+    wrapper.unmount();
+  });
+
+  it('onKeyDown 在内置选择处理后执行（TrailingKeyDownContext）', async () => {
+    const onKeyDown = vi.fn();
+    const wrapper = mountTokenizer({
+      value: [],
+      hasEntriesOnFocus: true,
+      onKeyDown,
+    });
+    const input = inputOf(wrapper);
+    await input.trigger('focus');
+    await flushPromises();
+    await nextTick();
+    await input.trigger('keydown', {key: 'Enter'});
+    await nextTick();
+    expect(wrapper.emitted('update:value')?.[0]).toEqual([[design]]);
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect((onKeyDown.mock.calls[0]?.[0] as KeyboardEvent).defaultPrevented).toBe(true);
     wrapper.unmount();
   });
 

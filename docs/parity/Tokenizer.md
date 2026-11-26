@@ -102,12 +102,10 @@ fixtures 20 条（`parity:dom` 输入）：
    `pendingSearches` 计数驱动 Spinner。idle 态 Spinner 按官方 DOM 逐属性镜像（因为 Vue 的
    `Spinner` 组件把 `role` 固定为 `progressbar`，官方允许 `role="img"` 覆写——跨组件缺口，
    见 `docs/parity/Spinner.md` 之外的登记）；busy 态复用 `Spinner` 组件（`role="progressbar"`）。
-8. **`hasCreate` 的创建行**：官方经 `__queryEntries` 让 “Create X” 即使在查询长度低于
-   `minQueryLength` 时也出现（并作为默认高亮行，Enter 直接提交）；Vue 版把创建项拼进
-   （包装后的）`searchSource` 结果，因此**低于 `minQueryLength` 时列表里不显示创建行**，但
-   Vue 版在 `onKeyDown` 末尾补齐了 Enter 语义：无结果/无高亮行且键入文本非空时直接创建
-   token（`type: 'create'`）并清空查询；有结果但用户未移动高亮时 Enter 选中第一行（对齐官方
-   “默认高亮第一行”）。
+8. **`hasCreate` 的创建行**：与官方一样经 `__queryEntries` 派生 “Create X”，因此查询长度低于
+   `minQueryLength`、搜索未返回或结果为空时仍可出现；创建行不参与搜索源的条数上限。Vue 版另保留
+   一条即时提交适配：debounce 尚未产生创建行时，无高亮行的 Enter 也会直接创建 token
+   （`type: 'create'`）并按选择语义清空查询；已有高亮行时仍由 BaseTypeahead 选中该行。
 9. **`tokenOverflowBehavior='unfocusedLayer'`**：收起时为一个可聚焦的命名组，显示折叠 token。聚焦或点击后将输入与 token 移到覆盖原字段的 Layer，使用锚点宽度和逻辑起始边定位。焦点离开时收起，Escape 收起后焦点回到原位置。禁用时保留键盘停靠点和原因提示，禁止展开。表单隐藏字段始终留在原表单内。
 10. **Token 锁定与 Clear all 文案**：PowerSearch 在主字段作用域提供可移除谓词和清除播报文案。普通 Tokenizer 继续使用组件默认行为。
 11. **i18n**：固定官方 en fallback（“Remove {label}”“Clear all”“All items removed”
@@ -115,11 +113,10 @@ fixtures 20 条（`parity:dom` 输入）：
 12. **InputGroup 组合**：官方在 InputGroup 内去掉自己的 Field、按组尺寸、单行滚动轨道；Vue 版
     始终渲染自己的 Field 盒（与 MultiSelector/Typeahead 的既有裁剪一致），`inGroup*`
     styleKeys 仅为 L3 声明面保留。
-13. **受控查询文本（跨组件适配）**：Vue 版 `BaseTypeahead` 的 input `value` 绑定在自身重渲染
-    （搜索 isLoading 切换即触发）时会把 DOM 值拉回 `props.value`，导致键入内容被清空。Tokenizer
-    因此用受控 `query` 跟踪键入文本并作为 `value` 传给 `BaseTypeahead`，选中/创建后清空。
-    DOM 与官方一致（`value=""`）；行为差异仅在于高亮索引会随每次键入重置（官方只在 value
-    变化时重置），用户方向键导航不受影响。建议后续在 BaseTypeahead 内修正（非本任务范围）。
+13. **查询文本所有权**：与官方一样，Tokenizer 给 BaseTypeahead 的选中值恒为 `null`；输入文本
+    由 BaseTypeahead 自己持有。Tokenizer 内的 `query` 只用于 inline → bottom-sheet 的查询交接，
+    不参与受控选择值。消费方 `onKeyDown` 经 `TrailingKeyDownContext` 在内置导航/选择处理后执行，
+    不能取消内置行为（对齐官方 FR10）。
 14. **粘贴拆分 / `tokens` + `update:tokens` 是 Vue 扩展**：官方 Tokenizer 没有粘贴拆分，也没有
     `tokens` 别名（官方是 `value` + `onChange`）。Vue 版为满足受控/非受控与批量粘贴诉求：
     - `value`（官方）/ `tokens`（别名）提供即受控，`defaultValue` 为非受控初值；

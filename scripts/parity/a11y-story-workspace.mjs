@@ -7,7 +7,7 @@ import {normalizePath} from 'vite';
 import identityTools from './a11y-story-identity.cjs';
 import shardTools from './a11y-shards.cjs';
 import {isStoryCanvasSource, storyDirectory} from './a11y-story-paths.mjs';
-import {storyId} from '../../apps/playground/src/website/pages/storybook/storyIdentity.mjs';
+import {storyExportLabel, storyId} from '../../apps/playground/src/website/pages/storybook/storyIdentity.mjs';
 
 const auditInputs = [
   'apps/playground', 'packages', 'docs/specs', 'scripts/parity',
@@ -23,6 +23,7 @@ export async function pinnedStoryIdentities(workspace) {
       return [`${file}/${name}`, {
         id,
         owner: identityTools.ownerForA11yStory(id),
+        legacyStoryKey: `${group.title?.split('/').at(-1) || id}::${storyExportLabel(name)}`,
         legacyAliases: identityTools.legacyBaselineStoryKeys(id),
       }];
     });

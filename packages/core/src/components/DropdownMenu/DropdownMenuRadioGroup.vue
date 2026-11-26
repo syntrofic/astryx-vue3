@@ -4,7 +4,7 @@
     v-bind="rootAttrs()"
     role="group"
     :aria-label="label">
-    <slot />
+    <slot><GroupChildren /></slot>
   </div>
 </template>
 
@@ -37,6 +37,8 @@ const props = withDefaults(defineProps<DropdownMenuRadioGroupProps>(), {
   hasCloseOnSelect: true,
 });
 const attrs = useAttrs();
+/** 官方 `children` 是必填 ReactNode；Vue 版默认插槽优先，`children` prop 为插槽回退（与 DropdownMenuGroup 一致）。 */
+const GroupChildren = () => props.children;
 
 function rootAttrs() {
   const {class: callerClass, style: callerStyle, ...rest} = attrs;

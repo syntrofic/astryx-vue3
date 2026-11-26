@@ -129,6 +129,7 @@ import {
 } from '../InputGroup';
 import {hasEditableDateSegments} from './nativeDateSegments';
 import {TOUCH_QUERY, useMediaQuery} from '../../composables';
+import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
 import {useNativeDateRejectionStatus} from '../../composables/useEntryErrorReport';
 import DateInputSurface from './DateInputSurface.vue';
 import DateInputStatusIcon from './DateInputStatusIcon.vue';
@@ -207,6 +208,7 @@ const inputLabelID = useId();
 const descriptionID = useId();
 const statusMessageID = useId();
 const inputEl = ref<HTMLInputElement | null>(null);
+useBusyAnnouncement(() => isBusy.value, () => strings.loading, inputEl);
 const fieldEl = ref<HTMLElement | null>(null);
 
 const ariaDescribedByProp = computed(

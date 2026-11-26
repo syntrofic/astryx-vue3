@@ -256,7 +256,7 @@ describe('PowerSearch bottom-sheet — 三 sheet 堆叠', () => {
         document.body.querySelectorAll<HTMLDialogElement>('dialog[aria-label]'),
       ).find(dialog => dialog.getAttribute('aria-label') === 'Filters')
         ?.getAttribute('data-sheet-stack'),
-    ).toBe('top');
+    ).toBeNull();
     wrapper.unmount();
   });
 });

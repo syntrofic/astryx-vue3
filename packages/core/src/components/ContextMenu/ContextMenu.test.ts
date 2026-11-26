@@ -29,7 +29,9 @@ async function flush(): Promise<void> {
 }
 
 function menuEl(): HTMLElement | null {
-  return document.body.querySelector<HTMLElement>('[role="menu"]');
+  const menu = document.body.querySelector<HTMLElement>('[role="menu"]');
+  const layer = menu?.closest<HTMLElement>('[data-astryx-layer-root]');
+  return layer?.style.display === 'none' ? null : menu;
 }
 
 afterEach(() => {

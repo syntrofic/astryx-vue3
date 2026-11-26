@@ -4,18 +4,12 @@
 
 /**
  * @file Dialog.context.ts
- * @input Dialog 内部 provide；LayoutContainerContext 的容器名
- * @output DialogContext / useDialogContext / LayoutContainerContext /
- *   provideLayoutContainer / useLayoutContainer
- * @position Dialog 内部上下文；DialogHeader 与 Layout 系组件读取。
- *
- * Vue ↔ React 差异：官方用 React Context；Vue 用 provide/inject
- * （InjectionKey，同 ADR-5）。`LayoutContainerContext` 官方是 Layout 目录的
- * 公开内部上下文，Vue 版 Layout 组件尚未移植，这里提供最小同名语义，
- * 供 DialogHeader 产出官方 SSR 相同的 `data-container="dialog"`。
+ * @output Dialog 的标题上下文及布局容器边界。
+ * @position 在浮层重置继承的布局上下文后，为 Dialog 内容提供容器名。
  */
 
-import {inject, provide, type InjectionKey} from 'vue';
+import {computed, defineComponent, inject, provide, type InjectionKey} from 'vue';
+import {LayoutContainerContext, type LayoutContainer} from '../Layout';
 import type {DialogContextValue} from './Dialog.types';
 
 /** 官方 `DialogContext`。 */
@@ -23,20 +17,14 @@ export const DialogContext: InjectionKey<DialogContextValue> = Symbol(
   'AstryxDialogContext',
 );
 
-/** 官方 `LayoutContainerContext`（值：容器组件名，如 'dialog'）。 */
-export const LayoutContainerContext: InjectionKey<string> = Symbol(
-  'AstryxLayoutContainerContext',
-);
-
 export function useDialogContext(): DialogContextValue | null {
   return inject(DialogContext, null);
 }
 
-export function useLayoutContainer(): string | undefined {
-  return inject(LayoutContainerContext, undefined);
-}
-
-/** Dialog 内容边界：为子树提供 `dialog` 容器名（官方同名 provider）。 */
-export function provideLayoutContainer(container: string): void {
-  provide(LayoutContainerContext, container);
-}
+export const DialogLayoutBoundary = defineComponent({
+  name: 'AstryxDialogLayoutBoundary',
+  setup(_props, {slots}) {
+    provide(LayoutContainerContext, computed<LayoutContainer>(() => 'dialog'));
+    return () => slots.default?.();
+  },
+});

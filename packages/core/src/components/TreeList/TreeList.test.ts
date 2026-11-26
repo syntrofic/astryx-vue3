@@ -363,8 +363,8 @@ describe('TreeList behavior', () => {
     const items: TreeListItemData[] = [{id: 'link', label: 'Link', href: '/docs'}];
     const wrapper = mountTree(items);
     const clickSpy = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(() => undefined);
+      .spyOn(HTMLAnchorElement.prototype, 'dispatchEvent')
+      .mockImplementation(() => true);
     await wrapper.find('.astryx-tree-list__indent').trigger('click');
     expect(clickSpy).toHaveBeenCalledTimes(1);
     clickSpy.mockRestore();

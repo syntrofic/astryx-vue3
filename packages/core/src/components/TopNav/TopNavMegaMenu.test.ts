@@ -34,7 +34,7 @@ describe('TopNavMegaMenu', () => {
       slots: {items: () => h('a', {href: '/a'}, 'Analytics'), featured: () => h('span', {}, 'Promo')},
       attachTo: document.body,
     });
-    await wrapper.find('button').trigger('click');
+    await wrapper.find('button').trigger('click', {detail: 1});
     await nextTick();
     const panel = document.querySelector('[role="group"]');
     expect(panel).not.toBeNull();
@@ -49,10 +49,10 @@ describe('TopNavMegaMenu', () => {
       props: {label: 'Products', onOpenChange: (open: boolean) => events.push(open)},
       attachTo: document.body,
     });
-    await wrapper.find('button').trigger('click');
+    await wrapper.find('button').trigger('click', {detail: 1});
     await nextTick();
     expect(events).toEqual([true]);
-    await wrapper.find('button').trigger('click');
+    await wrapper.find('button').trigger('click', {detail: 1});
     expect(events).toEqual([true, false]);
     wrapper.unmount();
   });

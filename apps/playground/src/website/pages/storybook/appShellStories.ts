@@ -128,10 +128,11 @@ const replayMobileHeading: NonNullable<Fixture['play']> = async (canvas, signal)
   const doc = canvas.ownerDocument;
   const view = doc.defaultView;
   if (!view || view.innerWidth !== 320) return;
-  const navigation = await waitForStoryElement(canvas, signal, () =>
-    canvas.querySelector<HTMLElement>('nav[aria-label="Main navigation"], [role="navigation"][aria-label="Main navigation"]'),
-  );
-  const toggle = await waitForStoryElement(canvas, signal, () => storyButton(navigation, 'Open navigation'));
+  const {navigation, toggle} = await waitForStoryElement(canvas, signal, () => {
+    const navigation = canvas.querySelector<HTMLElement>('nav[aria-label="Main navigation"]');
+    const toggle = navigation && storyButton(navigation, 'Open navigation');
+    return navigation && toggle ? {navigation, toggle} : undefined;
+  });
   const fitsInline = (inner: DOMRect, outer: DOMRect) => inner.width > 0 && inner.left >= outer.left && inner.right <= outer.right;
   if (!fitsInline(toggle.getBoundingClientRect(), navigation.getBoundingClientRect())) {
     throw new Error('The long heading pushed the navigation toggle out of the bar');

@@ -43,6 +43,14 @@
 > `<BottomSheet :is-open>`（官方注释说明独立写法覆盖同一 replace handoff 场景）。Vue 版因此只保证
 > 「能切换当前 step」的最小行为，完整编排留给后续批次或迁移到独立 sheet 写法。
 
+## props API 差异（审计残留说明）
+
+- **`dialogRef`（额外 prop）**：官方 `ref?: React.Ref<HTMLDialogElement>` 的 Vue 投影。
+  官方 ref 解析为「当前宿主 dialog」（活动 step 的；退场期的退场 step 的；关闭后最后一个宿主）。
+  Vue 模板 ref 拿到的是组件实例，故保留 `dialogRef` prop 承接 callback-ref / Ref 对象语义
+  （含跨 step 迁移与 cleanup）；同时 `defineExpose({el, dialog})` 让模板 ref 拿到同一宿主。
+  无官方同义 prop 可复用。
+
 ## 未覆盖 / 后续（GAP 依赖见 docs/09-known-gaps.md 与 docs/parity/temp-pending-triage.md）
 
 - 完整 `BottomSheetSwitcherContext` 与 handoff 状态机

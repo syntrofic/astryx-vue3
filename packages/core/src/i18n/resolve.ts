@@ -26,7 +26,7 @@
 import type {Locale, Overrides, ProviderMessagesByLocale, RuntimeCatalog} from './types';
 import {englishFallback} from './englishFallback';
 import {__resetMessageFormatCacheForTests, formatMessage} from './messageFormat';
-import {warnOnce, __resetDevWarnings} from '../composables';
+import {warnOnce, __resetDevWarnings} from '../composables/devWarning';
 
 /**
  * Walk a BCP 47 tag from most-specific to least-specific.

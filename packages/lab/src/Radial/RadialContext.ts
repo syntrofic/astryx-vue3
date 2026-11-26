@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {inject, provide, type ComputedRef, type InjectionKey} from 'vue';
+import {computed, inject, provide, type ComputedRef, type InjectionKey} from 'vue';
 import type {RadialContext} from './types';
 
 type InternalContext = RadialContext & {interactive: boolean};

@@ -7,6 +7,12 @@ const px = (value: string) => Number.parseFloat(value);
 const rect = (element: Element) => element.getBoundingClientRect();
 const style = (element: HTMLElement) => element.ownerDocument.defaultView!.getComputedStyle(element);
 
+function inlineAxis(element: HTMLElement) {
+  return style(element).direction === 'rtl'
+    ? {start: (box: DOMRect) => -box.right, end: (box: DOMRect) => -box.left}
+    : {start: (box: DOMRect) => box.left, end: (box: DOMRect) => box.right};
+}
+
 function same(label: string, actual: number, expected: number) {
   if (!Number.isFinite(actual) || !Number.isFinite(expected) || Math.abs(actual - expected) > closeEnough) {
     throw new Error(`${label}: expected ${expected.toFixed(2)}px, received ${actual.toFixed(2)}px`);
@@ -86,6 +92,7 @@ function headerParts(wrapper: HTMLElement) {
 }
 
 function assertHeaderSeam(name: string, parts: ReturnType<typeof headerParts>) {
+  const {start} = inlineAxis(parts.strip);
   same(`${name}: published inline-start inset`, parts.varStart, parts.padStart);
   same(`${name}: published inline-end inset`, parts.varEnd, parts.padEnd);
   same(`${name}: block-end padding docked`, parts.padBlockEnd, 0);
@@ -96,9 +103,10 @@ function assertHeaderSeam(name: string, parts: ReturnType<typeof headerParts>) {
   const overhang = parts.indicatorRect.height - parts.dividerWidth;
   same(`${name}: underline docks on the divider`, parts.indicatorRect.bottom, parts.headerRect.bottom);
   same(`${name}: underline top relative to the divider rail`, parts.indicatorRect.top - dividerTop, -overhang);
-  same(`${name}: strip box start on the header edge`, parts.stripRect.left, parts.headerRect.left);
+  same(`${name}: strip box start on the header edge`, start(parts.stripRect), start(parts.headerRect));
   same(`${name}: strip pad-back start`, parts.stripPadStart, Math.max(parts.padStart - parts.firstStopPad, 0));
-  same(`${name}: first stop content on the start inset`, parts.firstStopRect.left + parts.firstStopPad, parts.headerRect.left + parts.padStart);
+  same(`${name}: first stop content on the start inset`,
+    start(parts.firstStopRect) + parts.firstStopPad, start(parts.headerRect) + parts.padStart);
 }
 
 export async function playFullBleedGeometry(canvas: HTMLElement, signal: AbortSignal) {
@@ -119,43 +127,45 @@ export async function playFullBleedGeometry(canvas: HTMLElement, signal: AbortSi
   const fillStrip = find(fill, stripSelector);
   const fillMenu = find(fillStrip, lastStopSelector);
 
-  const hugLeft = rect(hug).left;
-  const inset = hugLeft + FULL_BLEED_FIXTURE_PADDING;
-  const insetEnd = rect(fill).right - FULL_BLEED_FIXTURE_PADDING;
+  const {start, end} = inlineAxis(hugStrip);
+  const hugStart = start(rect(hug));
+  const inset = hugStart + FULL_BLEED_FIXTURE_PADDING;
+  const insetEnd = end(rect(fill)) - FULL_BLEED_FIXTURE_PADDING;
   const stopPadding = px(style(hugStop).paddingInlineStart);
   const menuPaddingEnd = px(style(fillMenu).paddingInlineEnd);
-  same('strip box start', rect(hugStrip).left, hugLeft);
-  same('first label start', rect(hugLabel).left, inset);
+  same('strip box start', start(rect(hugStrip)), hugStart);
+  same('first label start', start(rect(hugLabel)), inset);
   same('stop padding coupling', px(style(hugStrip).paddingInlineStart), FULL_BLEED_FIXTURE_PADDING - stopPadding);
-  same('first stop content start', rect(hugStop).left + stopPadding, inset);
+  same('first stop content start', start(rect(hugStop)) + stopPadding, inset);
   same('TabMenu padding coupling', px(style(fillStrip).paddingInlineEnd), FULL_BLEED_FIXTURE_PADDING - menuPaddingEnd);
-  same('last stop content end', rect(fillMenu).right - menuPaddingEnd, insetEnd);
+  same('last stop content end', end(rect(fillMenu)) - menuPaddingEnd, insetEnd);
 
   const clamp = fixture('clamp');
   const clampStrip = find(clamp, stripSelector);
   const clampStop = find(clampStrip, firstStopSelector);
   const clampLabel = find(clampStop, labelSelector);
   const clampInset = px(style(clampStop).paddingInlineStart);
-  const clampLeft = rect(clamp).left;
-  same('clamp strip box start', rect(clampStrip).left, clampLeft);
+  const clampStart = start(rect(clamp));
+  same('clamp strip box start', start(rect(clampStrip)), clampStart);
   same('clamp strip pad-back', px(style(clampStrip).paddingInlineStart), 0);
-  same('clamp preserves stop inset', rect(clampLabel).left, clampLeft + clampInset);
+  same('clamp preserves stop inset', start(rect(clampLabel)), clampStart + clampInset);
   if (clampInset <= CLAMP_FIXTURE_PADDING) {
     throw new Error(`clamp fixture: stop inset ${clampInset}px must exceed wrapper inset ${CLAMP_FIXTURE_PADDING}px`);
   }
 
   const noop = find(fixture('noop'), stripSelector);
   const control = find(fixture('noop-control'), stripSelector);
-  same('no-op strip start', rect(noop).left, rect(control).left);
-  same('no-op strip end', rect(noop).right, rect(control).right);
+  same('no-op strip start', start(rect(noop)), start(rect(control)));
+  same('no-op strip end', end(rect(noop)), end(rect(control)));
   same('no-op strip padding', px(style(noop).paddingInlineStart), px(style(control).paddingInlineStart));
 
   const dock = headerParts(fixture('header-dock'));
   assertHeaderSeam('header-dock', dock);
   const dockSlot = dock.nav.parentElement;
   if (!dockSlot) throw new Error('header-dock: tab stack slot did not render');
-  same('header-dock: first label on the start inset', rect(find(dock.firstStop, labelSelector)).left, dock.headerRect.left + dock.padStart);
-  same('header-dock: strip end bleeds past its stack slot', dock.navRect.right, rect(dockSlot).right + dock.padEnd);
+  same('header-dock: first label on the start inset',
+    start(rect(find(dock.firstStop, labelSelector))), start(dock.headerRect) + dock.padStart);
+  same('header-dock: strip end bleeds past its stack slot', end(dock.navRect), end(rect(dockSlot)) + dock.padEnd);
 
   const headerFill = headerParts(fixture('header-fill'));
   assertHeaderSeam('header-fill', headerFill);
@@ -164,7 +174,8 @@ export async function playFullBleedGeometry(canvas: HTMLElement, signal: AbortSi
   }
   const headerFillMenu = find(headerFill.strip, lastStopSelector);
   const headerMenuPadding = px(style(headerFillMenu).paddingInlineEnd);
-  same('header-fill: strip box end on the header edge', headerFill.stripRect.right, headerFill.headerRect.right);
+  same('header-fill: strip box end on the header edge', end(headerFill.stripRect), end(headerFill.headerRect));
   same('header-fill: strip pad-back end', headerFill.stripPadEnd, Math.max(headerFill.padEnd - headerMenuPadding, 0));
-  same('header-fill: last stop content on the end inset', rect(headerFillMenu).right - headerMenuPadding, headerFill.headerRect.right - headerFill.padEnd);
+  same('header-fill: last stop content on the end inset',
+    end(rect(headerFillMenu)) - headerMenuPadding, end(headerFill.headerRect) - headerFill.padEnd);
 }

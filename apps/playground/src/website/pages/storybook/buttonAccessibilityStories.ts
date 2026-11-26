@@ -76,7 +76,7 @@ function iconButton(activate: Activate, props: Partial<IconButtonProps> = {}) {
 
 function billingCard(
   activate: Activate,
-  props: Partial<ClickableCardProps> & {'data-a11y-pointer-target'?: boolean},
+  props: Partial<ClickableCardProps> & {'data-a11y-pointer-target'?: boolean; role?: 'group'; 'aria-disabled'?: boolean},
 ) {
   return h(ClickableCard, {...props, label: 'Open billing settings', onClick: activate}, {
     default: () => h('div', 'Billing'),
@@ -110,7 +110,7 @@ const fixtures: readonly Fixture[] = [
     'data-a11y-pointer-target': true,
   })),
   story('ClickableCardDisabled', activate => billingCard(activate, {
-    'data-a11y-pointer-target': true, isDisabled: true,
+    'data-a11y-pointer-target': true, isDisabled: true, role: 'group', 'aria-disabled': true,
   })),
   story('SidenavCollapseIcon', activate => h(CollapseHarness, {onActivate: activate})),
   story('SidenavCollapseLabelled', activate => h(CollapseHarness, {

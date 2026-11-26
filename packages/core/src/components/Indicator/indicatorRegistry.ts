@@ -23,7 +23,7 @@
  *
  */
 
-import {computed, type ComputedRef} from 'vue';
+import {computed, type Component, type ComputedRef} from 'vue';
 import CheckboxIndicator from './CheckboxIndicator.vue';
 import CheckIndicator from './CheckIndicator.vue';
 import RadioIndicator from './RadioIndicator.vue';
@@ -106,13 +106,13 @@ export function getIndicator<N extends IndicatorName>(
 export function getIndicator(
   name: IndicatorName,
   source?: IndicatorRegistrySource,
-): IndicatorComponent | undefined {
+): Component | undefined {
   const override = getThemeIndicators(source)?.[name];
   return (
     override ??
     // `name` 可能是增强出来的名字，这张表里没有它的条目 —— 因此对这类调用方
     // 暴露的是 `| undefined`。
-    (defaultIndicators as Partial<Record<IndicatorName, IndicatorComponent>>)[name]
+    (defaultIndicators as Partial<Record<IndicatorName, Component>>)[name]
   );
 }
 
@@ -144,7 +144,7 @@ export function useIndicator<N extends IndicatorName>(
 export function useIndicator(
   name: IndicatorName,
   options?: {reactive: true},
-): IndicatorComponent | ComputedRef<IndicatorComponent | undefined> | undefined {
+): Component | ComputedRef<Component | undefined> | undefined {
   const indicator = useIndicatorComponent(name);
   return options?.reactive ? indicator : indicator.value;
 }
@@ -157,7 +157,7 @@ export function useIndicatorComponent<N extends IndicatorName>(
 ): ComputedRef<IndicatorComponent<IndicatorMap[N]> | undefined>;
 export function useIndicatorComponent(
   name: IndicatorName,
-): ComputedRef<IndicatorComponent | undefined> {
+): ComputedRef<Component | undefined> {
   const theme = useThemeDefinition();
   return computed(() => getIndicator(name, theme.value));
 }

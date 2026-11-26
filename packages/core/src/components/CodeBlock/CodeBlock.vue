@@ -73,6 +73,7 @@ import {isRenderableValue} from '../../utils/isRenderable';
 import {toRenderable} from '../TopNav/renderNode';
 import {useClipboardCopy} from '../../composables/useClipboard';
 import {useScrollableArea} from '../../composables/useScrollableArea';
+import {devPropError} from '../../composables/devWarning';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n/useComponentTranslator';
 import english from '../../i18n/generated-english/CodeBlock/CodeBlock.generated';
 import SyntaxTheme from '../../theme/syntax/SyntaxTheme.vue';
@@ -214,6 +215,14 @@ const startLine = computed(() => {
 
 /** 官方 `lines`：split 后去掉末尾空行（`code` 以 `\n` 结尾时）。 */
 const codeLines = computed(() => {
+  // 官方 CodeBlock.tsx（非生产构建）：`code` 必须是字符串，否则 throw devPropError。
+  if (import.meta.env.DEV && typeof props.code !== 'string') {
+    throw devPropError(
+      'CodeBlock',
+      'code',
+      'must be a string, for example <CodeBlock code="const a = 1;" language="ts" />. CodeBlock does not read children.',
+    );
+  }
   const value = props.code.split('\n');
   if (value.length > 1 && value[value.length - 1] === '') value.pop();
   return value;

@@ -11,6 +11,7 @@ import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount, type VueWrapper} from '@vue/test-utils';
 
+import {__resetLiveRegionsForTest} from '../../composables/useAnnounce';
 import DateInput from './DateInput.vue';
 import {InternationalizationProvider} from '../InternationalizationProvider';
 import type {DateInputEntryError} from './DateInput.types';
@@ -33,6 +34,7 @@ afterEach(() => {
   while (mounted.length > 0) {
     mounted.pop()?.unmount();
   }
+  __resetLiveRegionsForTest();
   document.body.innerHTML = '';
 });
 
@@ -52,6 +54,17 @@ async function type(wrapper: VueWrapper, text: string): Promise<void> {
   input.dispatchEvent(new Event('input', {bubbles: true}));
   await wrapper.vm.$nextTick();
 }
+
+describe('DateInput busy announcements', () => {
+  it.each(['popover', 'native', 'bottom-sheet'])('announces a busy start in the %s presentation', async presentation => {
+    const wrapper = mountInput({label: 'Event date', presentation});
+    await wrapper.setProps({isLoading: true});
+    await vi.waitFor(() => {
+      expect(wrapper.find('input[aria-busy="true"]').exists()).toBe(true);
+      expect(document.querySelector('[data-astryx-live-region][aria-live="polite"]')?.textContent).toBe('Loading');
+    });
+  });
+});
 
 describe('DateInput — SSR', () => {
   it('渲染 Field 外壳 + .astryx-date-input + combobox input 与 label 连线', async () => {

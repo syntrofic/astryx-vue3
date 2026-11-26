@@ -26,6 +26,7 @@
 
 import {computed, createVNode, inject, provide, toValue, type ComputedRef, type InjectionKey, type MaybeRefOrGetter} from 'vue';
 import {defaultIconGlyphs, type IconRenderable} from '../../icons';
+import type {DefinedTheme} from '../../theme/defineTheme';
 import {getRegisteredTheme} from '../../theme/themeRegistry';
 import {sharedWeakMap} from '../../utils/sharedRealm';
 import type {IconSize, IconVariant} from './Icon.types';
@@ -144,7 +145,7 @@ export interface IconThemeSource {
 }
 
 /** 官方 `IconRegistrySource = DefinedTheme | string | null | undefined`。 */
-export type IconRegistrySource = IconThemeSource | string | null | undefined;
+export type IconRegistrySource = DefinedTheme | IconThemeSource | string | null | undefined;
 
 /** 公开单参数读取使用的固定请求。 */
 const PUBLIC_READ_REQUEST: IconRequest<never> = {size: 'md'};
@@ -154,6 +155,8 @@ const PUBLIC_READ_REQUEST: IconRequest<never> = {size: 'md'};
 // =============================================================================
 
 const warnedKeys = new Set<string>();
+
+declare const process: {readonly env?: {readonly NODE_ENV?: string}} | undefined;
 
 function isProduction(): boolean {
   try {

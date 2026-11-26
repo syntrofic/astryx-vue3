@@ -37,8 +37,11 @@ export default defineComponent({
         try {
           await play(playSurface.value, controller.signal);
           if (!controller.signal.aborted) playState.value = 'ready';
-        } catch {
-          if (!controller.signal.aborted) playState.value = 'error';
+        } catch (error) {
+          if (!controller.signal.aborted) {
+            playState.value = 'error';
+            console.error(`Story ${props.fixture.name} failed to replay`, error);
+          }
         }
       });
     }
@@ -53,8 +56,9 @@ export default defineComponent({
       !props.fixture.props?.isInline;
     const launched = ref(false);
 
-    onErrorCaptured(() => {
+    onErrorCaptured(error => {
       failed.value = true;
+      console.error(`Story ${props.fixture.name} failed to render`, error);
       return false;
     });
     const slots = Object.fromEntries(Object.entries(props.fixture.slots ?? {}).map(([name, node]) =>

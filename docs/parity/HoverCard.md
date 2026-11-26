@@ -52,3 +52,17 @@
 
 - 本轮未运行验收。触摸手势和 Escape 焦点恢复待浏览器验证。
 - 根 barrel（Lead 维护）对外暴露 `useHoverCard` + 三个新类型。
+
+## props API 差异（审计残留说明）
+
+- **attrs 落点**：官方 rest props 落在 surface 根上；`HoverCardRenderProps` 新增
+  `attrs` 选项，经 `renderHoverCard` → `Layer` 合并到层根；`HoverCard.vue` 传入
+  `useAttrs()`，与官方 rest-props 落点一致。
+- **`useHoverCard` 调用签名差异 = 审计归一化盲区（非真实偏差）**：逐项 probe
+  （`vueTypeEquivalent`）证实差异片段类型等价：`renderHoverCard` 参数在官方
+  基础上带 Vue 适配字段 `attrs`（见上），返回/参数中的响应式值以 `ComputedRef`
+  包装（审计不展开）；`BaseProps` 附带 `className`/`style`/`data-testid` 迁移别名。
+  审计脚本不可改，差异在此登记为已核实适配。
+- `content` / `children` 等内容字段为 `VNodeChild`（官方 `ReactNode`）；
+  `anchorRef` 类 ref 字段为含 `ComponentPublicInstance` 的 `VueRef` 联合
+  （官方 `RefObject<HTMLElement>`）——渲染器/框架适配，不可消除。

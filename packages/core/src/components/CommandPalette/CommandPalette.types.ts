@@ -68,7 +68,7 @@ export interface CommandPaletteContextValue {
 }
 
 /** 官方 `CommandPaletteProps` 的 Vue 映射。 */
-export interface CommandPaletteProps {
+export interface CommandPaletteProps<T extends SearchableItem = SearchableItem> {
   /** 命令面板是否打开（必填，受控）。 */
   isOpen: boolean;
   /** Requests a change to the controlled open state. */
@@ -86,7 +86,7 @@ export interface CommandPaletteProps {
    * `searchSource` 同一接口。静态列表用 `createStaticSource`。
    * 打开期间传入新的 source 会用当前查询重新执行。
    */
-  searchSource: SearchSource;
+  searchSource: SearchSource<T>;
 
   /**
    * 搜索输入框插槽。默认 `<CommandPaletteInput />`。
@@ -106,7 +106,7 @@ export interface CommandPaletteProps {
    * （按钮/链接不能嵌在 option 里）。`auxiliaryData.group` 的自动分组保持。
    * 省略时渲染条目的 `label` 文本。
    */
-  renderItem?: (item: SearchableItem, isSelected: boolean) => unknown;
+  renderItem?: (item: T, isSelected: boolean) => unknown;
 
   /**
    * 搜索无结果时的内容。默认 `'No results'`。

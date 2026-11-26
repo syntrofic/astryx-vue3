@@ -44,31 +44,17 @@ parity:dom 40 条 fixture 的归一化 DOM（tag / 稳定 class / data-* / aria 
 - 根元素属性顺序对齐官方 `{...props}` 最先展开：调用方 attrs 先写入，`data-testid` /
   `aria-labelledby` / `start` / `role` / `data-container-corner` / theme `data-*` / class / style
   等契约属性一律覆盖调用方（此前调用方可覆盖 `role`、`aria-labelledby` 等，与官方相反）。
-- `ListReorderScope`：官方 `useListReorderScope` 无会话时返回 `null`、组件只渲染 children；
-  Vue 会话对象始终存在，改由 `reorder.enabled`（无 reorderable/options 时为 `false`）作等价判据，
-  无会话时不再 provide `ListContext`、不渲染 hint。
 
-## 2026-11-27 签名审计证据（useListReorderScope / ListReorderScope 仍 unresolved）
+## 重排作用域的 Vue 签名
 
-审计对照：`dist/List/ListReorderScope.d.ts` vs `packages/core/src/components/List/ListReorderScope.ts`。
-结论：**解析器限制 + 真实架构差异并存**，本轮保留为 unresolved 并记录证据，不削类型迁就解析器。
+`@syntrofic/core/internal/reorder` 的 `useListReorderScope` 通过计算引用返回
+`{session, options}`。会话未启用时，引用值是 `null`，`ListReorderScope` 输出默认插槽。
+会话提供 `commit`、`ownsCommit`、`Host`、`Handle`、`RowName` 以及可用 `v-bind`
+应用的行与列表样式属性。现有扁平控制器仍可用于旧调用。Vue 用共享绑定集合为适配后的
+重排对象保留发起方，公开构造函数接受字符串和数字的键。
 
-1. **解析器层面**：本地返回类型标注为 `ListReorderContextValue`，其定义为
-   `ListReorder = ReturnType<typeof useListReorder>`——`ReturnType<typeof …>` 工具类型链
-   审计解析器无法展开，形状抽取失败 → unresolved。即使改写为显式接口也无法进入
-   matched/vueAdaptations，因为存在下面的结构性差异，故不做只为解析器的类型 churn。
-2. **真实架构差异**：官方 `useListReorderScope(reorderable)` 返回
-   `{session: {commit, ownsCommit, Host, Handle, RowName, rowStyle, listStyle}, options} | null`
-   （见官方 `List/listReorderContext.ts`：会话即引擎，`Host`/`Handle`/`RowName` 是渲染时
-   组件，`rowStyle`/`listStyle` 是拖动位移样式）；本地会话是扁平对象
-   `{instructionsId, instructions, enabled, activeKey, activeHandle, hints, register, positionOf,
-   canReorder, toggle, move, finish, onKey, onFocusOut, pointerDown, isDragging}`，
-   无可空分支、无会话组件/样式成员。这是重排引擎简化移植的既定架构适配（引擎差异见下文
-   「重排与动画接线」），不是可以在类型层对齐的偏差；消费方（lab ListInput 等）按
-   `reorder.enabled` 判据接线。
-3. 严格模式修复（本轮）：`reorderModel.ts` / `useListReorder.ts` 的 26 个
-   `noUncheckedIndexedAccess` 报错全部以非空断言消除（索引上界均由同一循环/常量表保证，
-   断言在编译后零开销、行为逐字节一致），vue-tsc 本目录 0 错。
+回归测试使用原生 `div` 行、两个可重排把手和一个固定行，测试开启、键盘移动、退出及
+关闭后保留默认插槽。拖拽实现见「重排与动画接线」。
 
 ## 覆盖
 

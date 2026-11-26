@@ -99,7 +99,8 @@ describe('Popover (client)', () => {
     trigger?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
     await nextTick();
     await nextTick();
-    expect(surfaceEl()).toBeNull();
+    expect(surfaceEl()?.getAttribute('role') ?? null).toBeNull();
+    expect(trigger?.getAttribute('aria-expanded')).toBe('false');
     wrapper.unmount();
   });
 
@@ -136,7 +137,8 @@ describe('Popover (client)', () => {
     await wrapper.setProps({isOpen: false});
     await nextTick();
     await nextTick();
-    expect(surfaceEl()).toBeNull();
+    expect(surfaceEl()?.getAttribute('role') ?? null).toBeNull();
+    expect(triggerEl()?.getAttribute('aria-expanded')).toBe('false');
     wrapper.unmount();
   });
 

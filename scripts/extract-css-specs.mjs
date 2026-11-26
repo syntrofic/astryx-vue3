@@ -2198,6 +2198,12 @@ function isStyleExportSymbol(targetRec, importedName, seen) {
       const method = stylexMethodOf(rec, node);
       return ['create', 'defineVars', 'defineConsts', 'defineMarker', 'keyframes'].includes(method);
     }
+    if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
+      const owner = unwrap(node.expression);
+      if (!ts.isIdentifier(owner)) return false;
+      name = owner.text;
+      continue;
+    }
     return false;
   }
   return false;

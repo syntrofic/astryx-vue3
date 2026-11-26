@@ -189,3 +189,51 @@ Vue 侧原先把 `itemSizeStyles` 翻译成挂在四类行共享主题类 `.astr
 `fixtures: undefined / ❌ 未通过`。现 harness 已把它们记为组件级 `status: 'na'`：
 报告判定为 `➖ 跳过（n/a）`、摘要单列 skipped 名单、`report.json` 的
 `summary.components.skipped` 与 `.failed` 分开；不影响退出码与阈值。
+
+## props API 差异（审计残留说明）
+
+- **联合分支**：官方 `DropdownMenuProps` 为判别联合
+  `{items; menuContent?: undefined} | {items?: undefined; menuContent}`。本地
+  `DropdownMenu.types.ts` 已对齐为同形联合（`DropdownMenuProps`），运行时宽化别名
+  删除，`DropdownMenu.vue` 直接声明联合类型。
+- **`button.ref` 透传（2026-11-26 补齐）**：官方在两条呈现路径都把调用方
+  `button.ref` 合入 trigger ref——bottom-sheet 路径
+  `useMergedRefs(buttonRef, modality.ref, button.ref)`（官方 DropdownMenu.tsx
+  L605–613），popover 路径 `buttonTriggerRef` 转发函数/对象两种形式（L1746–1764）。
+  Vue 版原先完全未接线（类型与运行时都缺）。现已补齐：
+  `DropdownMenuButtonProps` 增加 `ref?: VueRef<HTMLButtonElement>`
+  （接受 Vue `Ref` / 回调 ref / React 风格 `{current}`），`DropdownMenu.vue` 用
+  `useElementRef(() => triggerEl.value, () => button.value?.ref)` 把渲染出的
+  `<button>` 元素写入调用方 ref，卸载时清空；`buttonProps` 计算属性把 `ref` 键从
+  `v-bind` 对象中摘出（否则 Vue 把它当模板 ref 覆盖 `:ref="setTriggerEl"`，
+  内部 trigger 解析失效）。运行时等价官方：单模板 trigger 同时服务两种呈现，
+  无需分路径合并。回归用例：「forwards a consumer button.ref to the rendered
+  trigger element and clears it on unmount」「strips the consumer ref key from
+  the props forwarded to Button」。
+- **Checkbox/Radio 行的 `label` / `description` / `endContent` 宽化**
+  （2026-11-26）：官方三者均为 `ReactNode`（DropdownMenuCheckboxItem.tsx L102/106/141、
+  DropdownMenuRadioItem.tsx L103/107/125）。Vue 版原先窄化为 `string`，与官方
+  及本仓库 `DropdownMenuItem`（`VNodeChild`）都不一致；运行时 MenuRow 本来就按
+  `VNodeChild` 渲染，typeahead 走 DOM `textContent` 不依赖 prop 类型，故纯类型修正：
+  三个字段宽化为 `VNodeChild`。审计 componentPropTypes 差异从每项 4 处降到 1 处
+  （仅剩 `icon` 的渲染器适配）。
+- **`DropdownMenuRadioGroup.children` 修正**（2026-11-26）：官方
+  `children: ReactNode`（必填）。Vue 版原先 `children?: unknown` 且 SFC 不渲染
+  该 prop。已改为 `children?: VNodeChild`（Vue 习惯默认插槽优先，prop 为插槽回退，
+  与 `DropdownMenuGroup` 同款模式），SFC 增加 `<slot><GroupChildren /></slot>` 回退渲染。
+- **其余审计差异均为渲染器适配（不可消除，登记）**：
+  `onClick`/`renderTrigger` 事件参数为原生 DOM `MouseEvent`/`FocusEvent`/`KeyboardEvent`
+  （官方为 React 合成事件泛型）；`label`/`children`/`content`/`menuContent` 为
+  `VNodeChild`（官方 `ReactNode`）；`icon` 为 Vue `Component`（官方
+  `ComponentType<SVGProps> | ReactNode`）；`anchorRef` 为含
+  `ComponentPublicInstance` 的 `VueRef` 联合（官方 `RefObject<HTMLElement>`）；
+  `triggerXstyle`/`xstyle` 为精确 `XStyle`（官方 .d.ts 为 `any`——比官方更严格，有意保留）；
+  `className`/`data-testid`/`xstyle` 为已登记迁移别名。
+- **`onClickCapture` 绑定形式**（2026-11-26）：trigger 的捕获阶段 click 处理器用
+  显式 `:onClickCapture` prop 绑定而非 `@click.capture` 修饰符。两者客户端编译产物
+  逐字节相同（`onClickCapture` 键），但 Vue 的 SSR 编译会把 `.capture` 修饰符与
+  普通 `@click` 归并进同一个 `onClick` 数组（capture 在 SSR 无意义），在 SSR dev
+  环境触发 Button 的 prop 校验噪音（每 fixture 一条）。改绑定形式后 SSR/客户端
+  键名一致，`parity:dom` 17/17 ✅ 且 0 条 prop 警告。
+- **菜单根 class 去重**（2026-11-26）：`themeProps('dropdown-menu')` 已输出稳定契约类
+  `astryx-dropdown-menu`，删除手拼的重复类名（契约 §坑2：不得重复拼接主题类）。

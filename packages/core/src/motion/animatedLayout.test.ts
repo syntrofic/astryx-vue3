@@ -104,12 +104,13 @@ describe('reportLayoutChange / animate（FLIP 滑动）', () => {
     expect(animator.get('y')).toBeLessThan(-99);
     expect(animator.get('y')).toBeGreaterThan(-101);
     // 落定后回到布局位置（恒等值被移除）。
-    time += 500;
-    while (frameCallback) {
+    for (let frame = 0; frame < 120 && frameCallback; frame += 1) {
+      time += 1000 / 60;
       const callback = frameCallback;
       frameCallback = undefined;
       callback(time);
     }
+    expect(frameCallback).toBeUndefined();
     expect(Math.abs(animator.get('y'))).toBeLessThan(0.5);
     expect(sibling.style.translate).toBe('');
   });

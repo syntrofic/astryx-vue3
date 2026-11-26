@@ -57,6 +57,14 @@
 | **主题指示器（useThemeIndicator 'tree-disclosure'）** | 已接线（官方同款）：`useThemeIndicator('tree-disclosure')` 有值时渲染主题标记（不旋转），否则内置 glyph 走 `components/Indicator` 的 `type="arrow"`。Vue 主题引擎尚未携带 `indicators` 字段（见 Indicator parity），因此当前恒走内置 glyph；主题条目落地后无需再改 TreeList。 |
 | **TreeListItem`xstyle` / item.style 组合** | `item.xstyle` 按 ADR-5 合并为内联样式（fixtures 禁 `xstyle`，由 `item-class-and-style` fixture 覆盖 `item.style` 的内联行为）。 |
 
+## 2026-11-26 签名核对
+
+- `useTreeFocus` 公开签名与官方 `dist/hooks/useTreeFocus.d.ts` 逐项对齐（options 全部可选、
+  返回 `treeRef`/`handleFocus`/`handleKeyDown`/`focusFirst`/`focusLast`）。审计标记的差异均为
+  合法 Vue 适配：`options` 接受 `MaybeRefOrGetter`；另有一个内部重载（`{treeEl}` 外部注入 ref，
+  返回交集多出内部 `takeTabStop`）供 TreeList 收起父项时手动移交 tab stop；`handleFocus` 的
+  event 参数为可选（可不带参调用）。
+
 ## 与官方的行为等价说明
 
 - **受控/非受控展开集合**：官方 0.7.17 的 `TreeListProps` 没有 `expandedKeys`/`onExpandedChange`；

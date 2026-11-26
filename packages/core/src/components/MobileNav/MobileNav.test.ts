@@ -5,7 +5,7 @@
  * @output MobileNav / MobileNavToggle 的 SSR + 开关用例
  */
 
-import {afterEach, describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {mount} from '@vue/test-utils';
 import {createSSRApp, h, nextTick} from 'vue';
 import {renderToString} from '@vue/server-renderer';
@@ -64,9 +64,7 @@ describe('MobileNav', () => {
     expect(dialog?.open).toBe(true);
     const closeButton = document.querySelector<HTMLElement>('dialog button');
     closeButton?.click();
-    await nextTick();
-    await nextTick();
-    expect(dialog?.open).toBe(false);
+    await vi.waitFor(() => expect(dialog?.open).toBe(false));
     wrapper.unmount();
   });
 
@@ -162,10 +160,9 @@ describe('MobileNav — 抽屉开合动画（共享 motion）', () => {
     )!;
     await wrapper.setProps({isOpen: false});
     await nextTick();
-    expect(document.querySelector('dialog')?.open).toBe(false);
-    // 退场期间：内联 transform:none 让 CSS 的 ±100% 不参与，位移交给 animator；
-    // 关闭仍是同步 close()（dialog.open 立即为 false，焦点恢复时序不变）。
+    // 退场期间由 animator 的 translate 接管，动画结束后再关闭原生 dialog。
     expect(drawer.style.transform).toBe('none');
+    await vi.waitFor(() => expect(document.querySelector('dialog')?.open).toBe(false));
     wrapper.unmount();
   });
 });

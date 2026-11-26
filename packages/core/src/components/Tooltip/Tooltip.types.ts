@@ -26,14 +26,14 @@ export type TooltipContent = VNodeChild;
 /** Tooltip props（官方 `TooltipProps`；children → 默认插槽）。 */
 export interface TooltipProps {
   /**
-   * 外部锚点（官方 `anchorRef`）。
-   * 提供且没有默认插槽时进入 sibling 模式：只渲染层，触发器由调用方渲染。
+   * 外部锚点（官方 `anchorRef` 的元素形态：Vue 消费方常持有元素而非
+   * RefObject，故与 `anchorRef` 并存；两者读取同一「外部锚点」入口，
+   * `anchor` 优先）。提供且没有默认插槽时进入 sibling 模式：只渲染层，
+   * 触发器由调用方渲染。
    */
   anchor?: HTMLElement | null;
-  /** Position and interaction anchor supplied as a live ref. */
+  /** Position and interaction anchor supplied as a live ref（官方 `anchorRef`）。 */
   anchorRef?: Ref<HTMLElement | null> | {current: HTMLElement | null};
-  /** Optional position anchor when a different element owns tooltip interactions. */
-  positionAnchor?: HTMLElement | null;
   /** 提示内容（官方 `content`；也可用同名插槽）。 */
   content?: TooltipContent;
   /** 放置方位。 @default 'above' */
@@ -48,7 +48,11 @@ export interface TooltipProps {
   focusTrigger?: TooltipFocusTrigger;
   /** 触摸触发行为。 @default 'auto' */
   touchTrigger?: TooltipTouchTrigger;
-  /** 层容器 id 覆盖（InfoTip 等由父组件管理 aria 引用时传入）。 */
+  /**
+   * 层容器 id 覆盖（Vue 适配，无官方同义 prop）：官方把层 id 留在内部，
+   * Vue 版由父组件（InfoTip / 各输入的 disabled/status Tooltip /
+   * UndescribedTooltip）管理 aria-describedby 引用时传入。
+   */
   id?: string;
   /** 是否启用。 @default true */
   isEnabled?: boolean;

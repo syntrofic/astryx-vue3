@@ -55,6 +55,15 @@
 | 多次 sheet 堆叠（recede/covered/让位、scrim 交接、replace handoff） | 同提交、同文档与同模态性的独立 sheet 单开单关时，对齐后淡出旧面板，并把 opener 移交给新面板。按压来源参与替换判定，同批关完后只归还一次焦点。处理中途返回旧面板，以及新面板关闭后清理被替换面板 | ⚠️ 部分 |
 | useMobileKeyboard（tall 键盘 inset / ride）、BottomSheetEdgeTint | **inset + ride 已接线**：tall sheet 订阅键盘高度，在滚动区内容末尾预留 inset（`--astryx-bottom-sheet-keyboard-inset` + `--keyboard-inset` 类），并 reveal 聚焦控件；reveal 滚动由内容骑 Gboard 的 show slide 曲线，hide slide 期间保留 inset 并让内容骑回静止位置、slide 结束后一次性提交；无 guide 的触摸浏览器走 `KEYBOARD_SPRING`。BottomSheetEdgeTint 在两种宿主呈现期间渲染，使用官方 12px WebKit 取色区以及主题表面颜色 | 源码已接线 |
 
+## props API 差异（审计残留说明）
+
+- **联合分支**：官方 `BottomSheetProps = Standalone | Switcher`。`BottomSheet.vue` 声明
+  `BottomSheetRuntimeProps`：独立分支的 `isOpen` / `onOpenChange` 放宽为可选——Vue 消费方用
+  `v-model:is-open` / `@open-change` 事件替代回调 prop（`onOpenChange` prop 仍保留）。
+  `sheetId?: never` 守卫与 Switcher 分支的 `isOpen?/onOpenChange?/hasScrim?: never` 与官方逐字一致。
+- **`ref`**：官方 `ref` 转发到面板 `<div>`；Vue 经 `defineExpose({el, dialogEl})` 暴露同一元素，
+  属模板 ref 惯例，不重复声明 `ref` prop。
+
 ## 已登记偏差
 
 1. **拖拽/吸附**。Detent 释放按速度选位并使用 spring。接受触摸滑动关闭后，以手势速度启动 `sheetDismissSwipe`，宿主等动画完成后关闭 dialog。

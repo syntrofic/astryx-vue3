@@ -1,14 +1,25 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {h, shallowRef, type VNode} from 'vue';
+import {h, shallowRef, type VNode, type VNodeChild} from 'vue';
 import {useMenuPress} from '../../composables/useMenuPress';
 import {Divider} from '../Divider';
 import {Heading} from '../Heading';
 import {Icon, renderIconSlot} from '../Icon';
 import {resolveAnchor} from '../Layer';
-import {List, ListItem} from '../List';
+import {List, ListItem, type ListItemContent} from '../List';
 import type {DropdownMenuItemData, DropdownMenuOption} from './DropdownMenu.types';
 import {isModifiedClick} from './menuItemRoles';
+
+/**
+ * 行的 `label`/`description`/`endContent` 在官方两侧都是 ReactNode（Vue 投影
+ * `VNodeChild`）；`ListItemContent` 是 List 自己的收窄（string/number/VNode），
+ * 但运行时 ListItem 把内容原样交给 Item（`ItemContent = VNodeChild`）渲染，
+ * 布尔/数组/空值与 React 一样不渲染或按片段渲染。这里只做类型边界的收窄断言，
+ * 不改公共类型，运行时行为不受影响。
+ */
+function asRowContent(content: VNodeChild): ListItemContent {
+  return content as ListItemContent;
+}
 
 const props = defineProps<{items: DropdownMenuOption[]}>();
 const emit = defineEmits<{
@@ -48,14 +59,14 @@ function actionRow(item: DropdownMenuItemData, index: number): VNode {
   }
   return h(ListItem, {
     key: item.id ?? index,
-    label: item.label,
-    description: item.description,
+    label: asRowContent(item.label),
+    description: asRowContent(item.description),
     endContent: isSubmenu ? h(Icon, {
       icon: 'chevronRight',
       size: 'sm',
       color: 'secondary',
       class: 'astryx-dropdown-menu__sheet-chevron',
-    }) : item.endContent,
+    }) : asRowContent(item.endContent),
     isDisabled: item.isDisabled,
     href: isLink ? item.href : undefined,
     target: isLink ? item.target : undefined,

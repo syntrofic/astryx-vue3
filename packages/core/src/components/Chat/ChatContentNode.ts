@@ -7,7 +7,7 @@
  *   props 与官方 ReactNode 渲染结果一致（空值不渲染）。
  */
 
-import {h, isVNode, type Component, type FunctionalComponent, type VNodeChild} from 'vue';
+import {h, isVNode, type Component, type FunctionalComponent} from 'vue';
 import type {ChatContent} from './chatTypes';
 
 const ChatContentNodeImpl: FunctionalComponent<{content: ChatContent}> = props => {
@@ -18,8 +18,8 @@ const ChatContentNodeImpl: FunctionalComponent<{content: ChatContent}> = props =
   if (typeof content === 'string' || typeof content === 'number') {
     return String(content);
   }
-  if (isVNode(content)) {
-    return content as VNodeChild;
+  if (isVNode(content) || Array.isArray(content)) {
+    return content;
   }
   return h(content as Component);
 };

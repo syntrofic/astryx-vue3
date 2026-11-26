@@ -373,7 +373,7 @@ function handleOpenChange(isOpen: boolean): void {
 
 function handleClear(): void {
   if (isDisabled.value) return;
-  const legacy = typeof props.value === 'string' || props.value === undefined;
+  const legacy = typeof props.value === 'string';
   const label = valueLabel.value;
   if (label) announce(t('@astryx.typeahead.selectionCleared', {label}));
   baseRef.value?.setQuery?.('');

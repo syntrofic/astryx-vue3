@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, onBeforeUnmount, onMounted, provide, shallowRef, watch, type CSSProperties} from 'vue';
+import {computed, onBeforeUnmount, onMounted, provide, shallowRef, useAttrs, watch, type CSSProperties} from 'vue';
 import {BottomSheet} from '../BottomSheet';
 import {BottomSheetEscapeContext} from '../BottomSheet/bottomSheetEscape';
 import {Button} from '../Button';
@@ -30,6 +30,9 @@ const emit = defineEmits<{
   settled: [];
   surfaceChange: [surface: HTMLElement | null];
 }>();
+// 调用方 attrs → BottomSheet（官方 className/style/xstyle 落在 sheet 面板上；
+// BottomSheet 的 attrs 合并把其余调用方 attrs 落在同一面板根）。
+const attrs = useAttrs();
 provide(BottomSheetEscapeContext, computed(() => props.hasEscapeDismiss));
 
 const sheet = shallowRef<InstanceType<typeof BottomSheet> | null>(null);
@@ -42,28 +45,31 @@ onMounted(() => {
 });
 watch([() => props.open, panel], ([open, element], _, onCleanup) => {
   if (!open || !element) return;
+  // 提升的 function 声明不保留解构参数的窄化（TS 闭包捕获规则），
+  // 用窄化后的 const 捕获供闭包使用。
+  const surface = element;
   const view = element.ownerDocument.defaultView;
   if (!view) return;
   function focusContent() {
     const dialog = sheet.value?.dialogEl;
-    if (!props.open || panel.value !== element || !dialog?.open || dialog.hasAttribute('inert')) return;
-    const active = deepActiveElementFor(element);
+    if (!props.open || panel.value !== surface || !dialog?.open || dialog.hasAttribute('inert')) return;
+    const active = deepActiveElementFor(surface);
     const fallbackClose = '[data-astryx-popover-fallback-close]';
-    if (active !== element && containsAlongFlatTree(element, active) &&
+    if (active !== surface && containsAlongFlatTree(surface, active) &&
         !closestAlongFlatTree(active, fallbackClose)) return;
 
-    const target = element.querySelector<HTMLElement>('[data-autofocus]') ??
-      preferTabStops(getFocusableElements(element).filter(candidate =>
-        candidate.parentElement !== element &&
+    const target = surface.querySelector<HTMLElement>('[data-autofocus]') ??
+      preferTabStops(getFocusableElements(surface).filter(candidate =>
+        candidate.parentElement !== surface &&
         closestAlongFlatTree(candidate, 'dialog') === dialog &&
         !closestAlongFlatTree(candidate, fallbackClose) &&
-        !isDisabledWithin(candidate, element),
+        !isDisabledWithin(candidate, surface),
       ))[0];
     if (target) {
       target.focus({preventScroll: true});
       return;
     }
-    const scroller = Array.from(element.children).find((child): child is HTMLElement =>
+    const scroller = Array.from(surface.children).find((child): child is HTMLElement =>
       isHTMLElement(child) && child.getAttribute('role') === 'group');
     if (!scroller) return;
     if (!scroller.hasAttribute('tabindex')) scroller.tabIndex = -1;
@@ -94,6 +100,7 @@ watch(() => props.open, (open, _prior, onCleanup) => {
 
 <template>
   <BottomSheet
+    v-bind="attrs"
     :id="id"
     ref="sheet"
     :is-open="open"

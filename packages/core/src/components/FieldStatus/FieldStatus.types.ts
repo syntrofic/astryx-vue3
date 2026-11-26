@@ -48,7 +48,7 @@ export type FieldStatusVariant = keyof FieldStatusVariantMap;
  * `id` / `aria-*` / `data-*` / 原生事件属于官方 `BaseProps<HTMLDivElement>`，
  * 在 Vue 里走 attrs 透传到根元素（ADR-5）。
  */
-export interface FieldStatusProps {
+export interface FieldStatusBaseProps {
   className?: string;
   /**
    * The type of status to display.
@@ -74,3 +74,23 @@ export interface FieldStatusProps {
    */
   xstyle?: XStyle;
 }
+
+/**
+ * 官方 `FieldStatus` 是两个调用签名（重载）：
+ * 1. `FieldStatusProps & {variant: 'tooltip'}`（已废弃，画普通消息框）；
+ * 2. `FieldStatusProps`。
+ * Vue SFC 没有重载，用等价的联合投影保留同一分支结构；
+ * 第二分支已含 `tooltip`，与官方语义一致（deprecated 仅为诊断标记）。
+ */
+export type FieldStatusProps =
+  | (FieldStatusBaseProps & {
+      /**
+       * @deprecated FieldStatus has no `tooltip` presentation
+       * (`component:FieldStatus` FR7): it draws a plain message box with no
+       * tooltip. Set `statusVariant="tooltip"` on the field control instead,
+       * which shows the message from its on-field status icon. Removed in the
+       * next minor release.
+       */
+      variant: 'tooltip';
+    })
+  | FieldStatusBaseProps;

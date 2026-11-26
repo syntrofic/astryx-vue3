@@ -6,18 +6,19 @@ import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {chromium} from 'playwright';
-import {createServer} from 'vite';
+import {createServer, preview} from 'vite';
 import baselineTools from './a11y-baseline.cjs';
 import offlineMedia from './a11y-offline-media.cjs';
 import shardTools from './a11y-shards.cjs';
 import {mergeStoryShards, pinnedStoryIdentities, readChangedStoryFiles, selectChangedStoryRoutes, workspaceDigest} from './a11y-story-workspace.mjs';
 
 const {buildBaseline, diffAgainstBaseline, formatDiffSummary, formatResolvedWarning, storyKey} = baselineTools;
-const {routeRemoteImages} = offlineMedia;
+const {isRemoteImage, routeRemoteImages, STAND_IN_IMAGE} = offlineMedia;
 const {parseShard, shardFile, shardItems} = shardTools;
 const playground = fileURLToPath(new URL('../../apps/playground/', import.meta.url));
 const workspace = resolve(playground, '..', '..');
 const defaultViewport = {width: 1280, height: 720};
+const storyRoot = '#storybook-root[data-storybook-fixture]';
 const disabledRules = [
   'html-has-lang', 'document-title', 'landmark-one-main', 'page-has-heading-one', 'region',
 ];
@@ -38,6 +39,7 @@ const {values: options} = parseArgs({
     concurrency: {type: 'string', default: '1'},
     port: {type: 'string', default: '0'},
     output: {type: 'string', default: 'a11y-report.json'},
+    'storybook-dir': {type: 'string'},
     baseline: {type: 'string'},
     'fail-on-new': {type: 'boolean'},
     'update-baseline': {type: 'boolean'},
@@ -171,8 +173,10 @@ async function loadStoryRoutes(context, origin, scope) {
             component, owners: [owner], storyId, fixtureName,
             story: catalog.fixtureLabel(fixture),
             path: catalog.storyCanvasPath(component, fixtureName, settings),
+            publishedId: upstream.id,
             viewport: fixture.viewport,
             upstreamPath: group.path,
+            legacyStoryKey: upstream.legacyStoryKey,
             legacyAliases: upstream.legacyAliases,
             sourceModules: fixture.localSource ? [fixture.localSource] : [],
           });
@@ -207,7 +211,7 @@ async function settleLayout(page) {
   });
   let previous;
   for (let attempt = 0; attempt < 12; attempt += 1) {
-    const geometry = await page.locator('main[data-storybook-fixture]').evaluate(root =>
+    const geometry = await page.locator(storyRoot).evaluate(root =>
       Array.from(root.querySelectorAll('*'), node => {
         const {x, y, width, height} = node.getBoundingClientRect();
         return [x, y, width, height, node.scrollWidth, node.scrollHeight].map(Math.round).join(',');
@@ -218,17 +222,55 @@ async function settleLayout(page) {
   }
 }
 
-async function scanStory(context, origin, route) {
+async function openAuditPage(context, origin) {
   const page = await context.newPage();
+  const session = await context.newCDPSession(page);
+  session.on('Fetch.requestPaused', event => {
+    const request = {url: event.request.url, resourceType: event.resourceType.toLowerCase()};
+    const requestId = event.requestId;
+    const answer = isRemoteImage(request, origin)
+      ? session.send('Fetch.fulfillRequest', {
+        requestId,
+        responseCode: 200,
+        responseHeaders: [{name: 'Content-Type', value: 'image/svg+xml'}],
+        body: STAND_IN_IMAGE.toString('base64'),
+      })
+      : session.send('Fetch.continueRequest', {requestId});
+    void answer.catch(() => {}); // A navigation may cancel the request before the reply.
+  });
+  // Intercept image loads only. Playwright context routing disables the HTTP
+  // cache for the entire session, including the published site bundles.
+  await session.send('Fetch.enable', {patterns: ['Image', 'XHR', 'Fetch'].map(resourceType => ({resourceType}))});
+  return page;
+}
+
+function hasCrossOriginFrame(page, origin) {
+  return page.frames().some(frame => {
+    if (!/^https?:\/\//u.test(frame.url())) return false;
+    return new URL(frame.url()).origin !== new URL(origin).origin;
+  });
+}
+
+async function scanStory(page, origin, route, scanCrossOrigin = false) {
+  const errors = [];
+  const onPageError = error => errors.push(error.message);
+  const onConsole = message => {
+    if (message.type() === 'error' && /^Story .+ failed to (replay|render)\b/.test(message.text())) errors.push(message.text());
+  };
+  page.on('pageerror', onPageError);
+  page.on('console', onConsole);
   try {
     await page.setViewportSize(route.viewport ?? defaultViewport);
-    await page.goto(origin + '#' + route.path, {waitUntil: 'commit', timeout: 15000});
-    await page.waitForFunction(name => {
-      const root = document.querySelector('main[data-storybook-fixture]');
+    const target = options['storybook-dir']
+      ? `/storybook/iframe.html?${new URLSearchParams({id: route.publishedId, viewMode: 'story', viewportFrame: '1'})}`
+      : `#${route.path}`;
+    await page.goto(new URL(target, origin).href, {waitUntil: 'domcontentloaded', timeout: 15000});
+    await page.waitForFunction(({selector, name}) => {
+      const root = document.querySelector(selector);
       return root?.getAttribute('data-storybook-fixture') === name &&
         !root.querySelector('[data-storybook-play-state="pending"]');
-    }, route.fixtureName, {timeout: 30000});
-    const root = page.locator('main[data-storybook-fixture]');
+    }, {selector: storyRoot, name: route.fixtureName}, {polling: 100, timeout: 30000});
+    const root = page.locator(storyRoot);
     if (await root.locator('[data-storybook-render-error], [data-storybook-play-state="error"]').count()) {
       throw new Error('The Vue story failed to render or replay.');
     }
@@ -236,6 +278,7 @@ async function scanStory(context, origin, route) {
       await page.locator(options['ready-selector']).first().waitFor({state: 'visible', timeout: 5000});
     }
     await settleLayout(page);
+    if (!scanCrossOrigin && hasCrossOriginFrame(page, origin)) return null;
     const {violations} = await new AxeBuilder({page})
       .disableRules(disabledRules)
       .exclude('.storybook-fullscreen__actions')
@@ -243,9 +286,11 @@ async function scanStory(context, origin, route) {
     console.log(`${route.owners.join(', ')} / ${route.story}: ${violations.length} issues`);
     return violations;
   } catch (error) {
-    throw new Error(`Accessibility scan failed for ${route.owners.join(', ')} / ${route.storyId}: ${error.message}`, {cause: error});
+    const details = errors.length ? ` Browser errors: ${[...new Set(errors)].join('; ')}` : '';
+    throw new Error(`Accessibility scan failed for ${route.owners.join(', ')} / ${route.storyId}: ${error.message}${details}`, {cause: error});
   } finally {
-    await page.close();
+    page.off('pageerror', onPageError);
+    page.off('console', onConsole);
   }
 }
 
@@ -258,9 +303,9 @@ function reportFor(routes, results, scope) {
   const legacyBaselineAliases = Object.create(null);
   let totalViolations = 0;
   for (const [index, route] of routes.entries()) {
-    const {component, owners, story, storyId, legacyAliases} = route;
+    const {component, owners, story, storyId, publishedId, legacyAliases} = route;
     const violations = results[index];
-    const legacyStoryKey = storyKey(component, story);
+    const legacyStoryKey = route.legacyStoryKey ?? storyKey(component, story);
     const result = components[component] ??= {storiesAudited: 0, violations: [], storyDetails: []};
     result.storiesAudited += 1;
     legacyStoryOwners[legacyStoryKey] ??= [];
@@ -270,7 +315,7 @@ function reportFor(routes, results, scope) {
       (ownerStoryKeys[owner] ??= []).push(key);
       legacyStoryOwners[legacyStoryKey].push(key);
       for (const alias of legacyAliases) (legacyBaselineAliases[alias] ??= []).push(key);
-      auditedStories.push({owner, storyId, legacyStoryKey});
+      auditedStories.push({owner, storyId, publishedId, legacyStoryKey});
     }
     if (!violations.length) continue;
     totalViolations += violations.length;
@@ -320,23 +365,58 @@ async function applyBaseline(report) {
 
 async function scanRoutes(context, origin, routes) {
   const results = new Array(routes.length);
+  const scanErrors = [];
   let next = 0;
-  let failed = false;
   async function worker() {
-    while (!failed && next < routes.length) {
-      const index = next++;
-      try {
-        results[index] = await scanStory(context, origin, routes[index]);
-      } catch (error) {
-        failed = true;
-        throw error;
+    let page = await openAuditPage(context, origin);
+    try {
+      while (next < routes.length) {
+        const index = next++;
+        const route = routes[index];
+        try {
+          // Reload the document for every story while retaining the browser tab.
+          // Hash routes in the Vite development server also need a fresh document.
+          if (!options['storybook-dir'] && page.url() !== 'about:blank') await page.goto('about:blank');
+          results[index] = await scanStory(page, origin, route).catch(async error => {
+            if (error.cause?.name !== 'TimeoutError') throw error;
+            console.warn(`Retrying accessibility readiness for ${route.storyId} after a browser timeout.`);
+            await page.close();
+            page = await openAuditPage(context, origin);
+            return scanStory(page, origin, route);
+          });
+          if (results[index] === null) {
+            // Chromium isolates cross-origin frames in separate targets.
+            // Routes for those stories use the browser-wide image interceptor.
+            const fallback = await context.browser().newContext({viewport: defaultViewport, reducedMotion: 'reduce'});
+            try {
+              await routeRemoteImages(fallback, origin);
+              await initAuditDocument(fallback);
+              results[index] = await scanStory(await fallback.newPage(), origin, route, true);
+            } finally {
+              await fallback.close();
+            }
+          }
+        } catch (error) {
+          const failure = {storyId: route.storyId, message: error.message};
+          scanErrors.push(failure);
+          console.error(failure.message);
+          if (page.isClosed()) page = await openAuditPage(context, origin);
+        }
       }
+    } finally {
+      await page.close();
     }
   }
-  const workers = await Promise.allSettled(Array.from({length: Math.min(concurrency, routes.length)}, worker));
-  const errors = workers.flatMap(result => result.status === 'rejected' ? [result.reason] : []);
-  if (errors.length) throw new AggregateError(errors, 'The accessibility audit did not complete.');
-  return results;
+  await Promise.all(Array.from({length: Math.min(concurrency, routes.length)}, worker));
+  return {results, scanErrors};
+}
+
+async function initAuditDocument(context) {
+  await context.addInitScript(css => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  }, freezeCss);
 }
 
 async function scanWorkspace(scope) {
@@ -345,34 +425,48 @@ async function scanWorkspace(scope) {
   }
   const server = await createServer({
     root: playground,
-    server: {host: '127.0.0.1', port, strictPort: true, open: false},
+    optimizeDeps: {
+      // Discovering dependencies while loading lazy stories invalidates modules
+      // that are already in use by the audit page.
+      noDiscovery: true,
+      include: ['react', 'react-dom', 'react-dom/client', 'react-is', 'recharts'],
+    },
+    server: {host: '127.0.0.1', port, strictPort: true, open: false, ws: false},
     configFile: resolve(playground, 'vite.config.ts'),
   });
   let browser;
+  let published;
   try {
     await server.listen();
     const address = server.httpServer?.address();
     if (!address || typeof address === 'string') throw new Error('The Vue preview server has no TCP address.');
     const origin = `http://127.0.0.1:${address.port}/`;
+    if (options['storybook-dir']) {
+      published = await preview({
+        root: playground,
+        configFile: resolve(playground, 'vite.config.ts'),
+        build: {outDir: resolve(options['storybook-dir'])},
+        preview: {
+          host: '127.0.0.1', port: 0, strictPort: true,
+          headers: {'Cache-Control': 'public, max-age=3600'},
+        },
+      });
+    }
+    const canvasOrigin = published ? published.resolvedUrls?.local[0] : origin;
+    if (!canvasOrigin) throw new Error('The published Storybook server has no local URL.');
     browser = await chromium.launch();
     const context = await browser.newContext({viewport: defaultViewport, reducedMotion: 'reduce'});
-    await routeRemoteImages(context, origin);
-    await context.addInitScript(css => {
-      const sheet = new CSSStyleSheet();
-      sheet.replaceSync(css);
-      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-    }, freezeCss);
+    await initAuditDocument(context);
     const manifest = await loadStoryRoutes(context, origin, scope);
     const routes = scope.changedFiles ? selectChangedStoryRoutes(manifest, scope, server, workspace) : manifest;
     const selected = shard ? shardItems(routes, shard) : routes;
     if (shard) console.log(`Shard ${shard.index}/${shard.count}: ${selected.length} of ${routes.length} stories`);
-    const results = await scanRoutes(context, origin, selected);
-    return {routes, results};
+    return {routes, ...await scanRoutes(context, canvasOrigin, selected)};
   } finally {
     try {
       await browser?.close();
     } finally {
-      await server.close();
+      await Promise.all([server.close(), published?.close()]);
     }
   }
 }
@@ -387,9 +481,16 @@ async function run() {
   };
   const merge = options['merge-shards'];
   const storybookSha = shard || merge ? await workspaceDigest(workspace) : null;
-  const {routes, results} = merge
+  const {routes, results, scanErrors = []} = merge
     ? mergeStoryShards(merge, scope, storybookSha)
     : await scanWorkspace(scope);
+  if (scanErrors.length) {
+    const selected = shard ? shardItems(routes, shard) : routes;
+    const completedRoutes = selected.filter((_, index) => Array.isArray(results[index]));
+    const report = reportFor(completedRoutes, results.filter(Array.isArray), scope);
+    await saveJson(options.output, {...report, scanErrors, plannedStories: selected.length});
+    throw new Error(`Accessibility coverage is incomplete. ${scanErrors.length} story scan(s) failed. Details written to ${options.output}.`);
+  }
   if (shard) {
     if (await workspaceDigest(workspace) !== storybookSha) {
       throw new Error('Storybook sources changed during the accessibility scan.');

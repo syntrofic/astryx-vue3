@@ -142,7 +142,9 @@ const stories: readonly Fixture[] = [
     ]);
   }),
   simple('CustomPlaceholder', 'Ask me anything about Astryx...'),
-  simple('Disabled', 'Input is disabled', {isDisabled: true}, noSubmit),
+  chatInputStory('Disabled', () => () => h('div', {role: 'group', 'aria-disabled': 'true'}, [
+    composer(() => input({placeholder: 'Input is disabled', isDisabled: true}), {onSubmit: noSubmit, isDisabled: true}),
+  ])),
   chatInputStory('DisabledHeightToggle', () => {
     const disabled = ref(false);
     return () => h('div', [

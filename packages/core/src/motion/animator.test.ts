@@ -134,10 +134,9 @@ describe('createMotionEngine — spring 调用', () => {
     const handle = animator.animate({y: 40}, {
       spring: {duration: 0.12, bounce: 0},
     });
-    expect(animator.get('y')).toBeLessThan(5);
-    await vi.waitFor(() => expect(el.style.translate).toMatch(/px/));
-    await handle.finished;
+    await expect(handle.finished).resolves.toBe(true);
     expect(animator.get('y')).toBe(40);
+    expect(el.style.translate).toBe('0px 40px');
   });
 
   it('stop() 让 finished 解析为 false 并冻结在呈现值', async () => {

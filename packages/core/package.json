@@ -61,6 +61,10 @@
       "types": "./src/internal/touch.ts",
       "default": "./src/internal/touch.ts"
     },
+    "./internal/gestures": {
+      "types": "./src/composables/gestures/index.ts",
+      "default": "./src/composables/gestures/index.ts"
+    },
     "./internal/chartScales": {
       "types": "./src/internal/chartScales.ts",
       "default": "./src/internal/chartScales.ts"

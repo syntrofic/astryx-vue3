@@ -60,7 +60,7 @@ export interface LinkProps {
   download?: string | boolean;
 
   /** Referrer policy。 */
-  referrerPolicy?: string;
+  referrerPolicy?: ReferrerPolicy;
 
   /** 点击处理（href 存在时先于导航，否则为主操作）。 */
   onClick?: (event: MouseEvent) => void;

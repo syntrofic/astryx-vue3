@@ -98,7 +98,7 @@
         :placeholder="resolvedPlaceholder"
         :max-search-results="props.maxSearchResults"
         :max-operator-menu-items="maxOperatorMenuItems"
-        :timezone-id="timezoneID"
+        :timezone-i-d="timezoneID"
         :save-button-label="popoverSaveButtonLabel"
         :result-count-text="resultCountText"
         @open-change="handleSheetOpenChange"
@@ -171,7 +171,7 @@
         :on-cancel="handlePopoverCancel"
         :save-button-label="popoverSaveButtonLabel"
         :is-read-only="isReadOnly"
-        :timezone-id="timezoneID" />
+        :timezone-i-d="timezoneID" />
       <PowerSearchEditPopover
         v-else
         :key="editorKey"
@@ -183,7 +183,7 @@
         :save-button-label="popoverSaveButtonLabel"
         :max-menu-items="maxOperatorMenuItems"
         :is-read-only="isReadOnly"
-        :timezone-id="timezoneID" />
+        :timezone-i-d="timezoneID" />
     </template>
   </Layer>
 </template>

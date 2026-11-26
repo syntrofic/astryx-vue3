@@ -156,6 +156,7 @@ const HoverPillOnOverlayHandle = {
       content: () => content(() => heading('Content')),
     }, 400, args.dir === 'rtl' ? 'rtl' : 'ltr');
   }, {pillPlacement: 'start', dir: 'ltr'}),
+  rtlAudit: {D5: {physical: 'resize-handle', within: '.astryx-resize-handle-pill'}},
   argOptions: {pillPlacement: ['start', 'end'], dir: ['ltr', 'rtl']},
 };
 

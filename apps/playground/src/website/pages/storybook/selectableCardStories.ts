@@ -50,8 +50,10 @@ const fixtures: readonly Fixture[] = [
   multi('ColorVariants', 'Color Variants', ['blue', 'purple'], true),
   story('Disabled', () => () => horizontal(() => [
     card({label: 'Enabled', isSelected: true, width: 200}, () => bold('Selected & Enabled')),
-    card({label: 'Disabled', isSelected: true, isDisabled: true, width: 200}, () => bold('Selected & Disabled')),
-    card({label: 'Disabled unselected', isSelected: false, isDisabled: true, width: 200}, () => bold('Unselected & Disabled')),
+    card({label: 'Disabled', isSelected: true, isDisabled: true, width: 200, role: 'group', 'aria-disabled': true},
+      () => bold('Selected & Disabled')),
+    card({label: 'Disabled unselected', isSelected: false, isDisabled: true, width: 200, role: 'group', 'aria-disabled': true},
+      () => bold('Unselected & Disabled')),
   ])),
 ];
 

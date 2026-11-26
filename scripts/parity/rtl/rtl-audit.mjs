@@ -197,7 +197,10 @@ function serve(root) {
           res.writeHead(404);
           return res.end('Not found');
         }
-        res.writeHead(200, {'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream'});
+        res.writeHead(200, {
+          'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream',
+          ...(pathname.startsWith('/assets/') && {'Cache-Control': 'public, max-age=86400'}),
+        });
         res.end(data);
       });
     });
@@ -206,12 +209,21 @@ function serve(root) {
   });
 }
 
+const localCanvases = new Map();
 const storyUrl = (port, id, rtl, args = {}) => {
+  const direction = rtl ? 'rtl' : 'ltr';
+  const canvas = localCanvases.get(id);
+  if (canvas) {
+    const url = new URL(`http://127.0.0.1:${port}/?globals=direction:${direction}`);
+    const settings = new URLSearchParams({dir: direction, viewportFrame: '1'});
+    url.hash = `${canvas}?${settings}`;
+    return url.href;
+  }
   const argQuery = Object.entries(args)
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
   const argsParam = argQuery ? `&args=${encodeURIComponent(argQuery)}` : '';
-  return `http://127.0.0.1:${port}/iframe.html?id=${id}&viewMode=story&globals=direction:${rtl ? 'rtl' : 'ltr'}${argsParam}`;
+  return `http://127.0.0.1:${port}/iframe.html?id=${id}&viewMode=story&globals=direction:${direction}${argsParam}`;
 };
 
 async function settle(page) {
@@ -221,10 +233,10 @@ async function settle(page) {
   // a short fixed settle for fonts, direction globals, and layout to apply.
   await page.waitForLoadState('load').catch(() => {});
   const direction = new URL(page.url()).searchParams.get('globals')?.split(':')[1];
-  const rootSelector = `#storybook-root[dir="${direction}"]`;
+  const rootSelector = `#storybook-root[dir="${direction}"][data-storybook-fixture]`;
   await page.waitForFunction(selector => {
     const root = document.querySelector(selector);
-    return root?.firstElementChild && !root.querySelector('[data-storybook-play-state="pending"]');
+    return root?.firstChild && !root.querySelector('[data-storybook-play-state="pending"]');
   }, rootSelector, {timeout: 10000});
   const errors = page.locator(rootSelector).locator('[data-storybook-render-error], [data-storybook-play-state="error"]');
   if (await errors.count()) throw new Error((await errors.first().textContent()) || 'Vue story failed to render');
@@ -270,6 +282,10 @@ async function doSetup(page, t) {
       await page.locator(sel).first().click({timeout: 2500}).catch(() => {});
       await page.waitForTimeout(300);
     }
+  }
+  if (t?.setup?.hover) {
+    await page.locator(t.setup.hover).first().hover({timeout: 2500});
+    await page.waitForTimeout(350);
   }
 }
 
@@ -720,24 +736,27 @@ function positionalCard(component, storyId, ltrMeasure, rtlMeasure) {
 async function measureAutoStory(page, port, storyId, rtl, {positioned, decorations}) {
   await page.goto(storyUrl(port, storyId, rtl), {waitUntil: 'domcontentloaded'});
   await settle(page);
-  const measure = {positioned: [], decorations: [], revealed: false};
   // A story may declare a plot whose overlays stay physical (rtlAudit.D5);
   // D5 still scans it. Malformed metadata throws (INV13).
   const physical = positioned
     ? (await readStoryRtlAuditParameters(page, storyId)).D5 ?? null
     : null;
+  return measureSettledStory(page, physical, {positioned, decorations});
+}
+
+async function measureSettledStory(page, physical, {positioned, decorations}) {
+  const measure = {positioned: [], decorations: [], revealed: false, physical};
   if (positioned && !PM_REVEAL) measure.positioned = await detectPositioned(page, physical);
   if (decorations || (positioned && PM_REVEAL)) {
     measure.revealed = await revealInteractionGated(page);
   }
   if (positioned && PM_REVEAL) measure.positioned = await detectPositioned(page, physical);
   if (decorations) measure.decorations = await detectDirectionalDecorations(page);
-  measure.physical = physical;
   return measure;
 }
 
-async function autoPositionalAndDecorations(page, port, storyId, component) {
-  const ltr = await measureAutoStory(page, port, storyId, false, {positioned: true, decorations: true});
+async function autoPositionalAndDecorations(page, port, storyId, component, measuredLtr) {
+  const ltr = measuredLtr ?? await measureAutoStory(page, port, storyId, false, {positioned: true, decorations: true});
   const needPositioned = ltr.positioned.length > 0;
   const needDecorations = ltr.decorations.length > 0;
   const rtl = needPositioned || needDecorations
@@ -856,7 +875,7 @@ async function autoD1(
   return card;
 }
 
-async function autoD1ForComponent(page, port, candidates, component) {
+async function autoD1ForComponent(page, port, candidates, component, ltrMeasurements) {
   const orderedCandidates = orderD1StoryCandidates(candidates);
   const parametersByStoryId = new Map();
   let selectedLtr = null;
@@ -864,16 +883,33 @@ async function autoD1ForComponent(page, port, candidates, component) {
     await page.goto(storyUrl(port, candidate.id, false), {
       waitUntil: 'domcontentloaded',
     });
-    await settle(page);
+    await settle(page).catch(error => {
+      throw new Error(`${candidate.id}: ${error.message}`, {cause: error});
+    });
     const parameters = await readStoryRtlAuditParameters(page, candidate.id);
     parametersByStoryId.set(candidate.id, parameters);
-    if (
-      selectedLtr == null &&
-      parameters.D1?.applicable !== false
-    ) {
+    const measuresD1 = selectedLtr == null && parameters.D1?.applicable !== false;
+    let sharedMeasurement;
+    if (ltrMeasurements.has(candidate.id)) {
+      try {
+        sharedMeasurement = await measureSettledStory(page, parameters.D5 ?? null, {
+          positioned: true,
+          decorations: true,
+        });
+        ltrMeasurements.set(candidate.id, sharedMeasurement);
+      } catch {
+        // D5 and D6 can retry independently. Restore a clean D1 canvas if
+        // their measurement did not complete after opening a surface.
+        if (measuresD1) {
+          await page.goto(storyUrl(port, candidate.id, false), {waitUntil: 'domcontentloaded'});
+          await settle(page);
+        }
+      }
+    }
+    if (measuresD1) {
       selectedLtr = {
         storyId: candidate.id,
-        revealed: await revealInteractionGated(page),
+        revealed: sharedMeasurement?.revealed ?? await revealInteractionGated(page),
         icons: await detectDirectionalIcons(page),
       };
     }
@@ -1264,6 +1300,17 @@ async function cleanupRuntime() {
 
   const targets = JSON.parse(fs.readFileSync(TARGETS_PATH, 'utf8'));
   if (!Array.isArray(targets)) throw new Error('targets registry must be a JSON array');
+  for (const target of targets) {
+    if (!target.canvas) continue;
+    const {component, storyId, canvas} = target;
+    if (!Object.hasOwn(syntrofic.components, component) || entries[storyId] ||
+        typeof storyId !== 'string' || !AUDITED_STORY_PREFIX.test(storyId) ||
+        typeof canvas !== 'string' || !/^\/storybook\/[\w-]+\/[\w-]+\/canvas$/.test(canvas) ||
+        (localCanvases.has(storyId) && localCanvases.get(storyId) !== canvas)) {
+      throw new Error(`Invalid local RTL story canvas for ${storyId}`);
+    }
+    localCanvases.set(storyId, canvas);
+  }
 
   const storyIds = Object.keys(entries).filter(
     id =>
@@ -1271,6 +1318,7 @@ async function cleanupRuntime() {
       AUDITED_STORY_PREFIX.test(id) &&
       !/--docs$/.test(id),
   );
+  storyIds.push(...localCanvases.keys());
   if (storyIds.length === 0) {
     throw new Error('index.json contains no runnable audited stories');
   }
@@ -1287,7 +1335,7 @@ async function cleanupRuntime() {
     return component ? {component, folder: path.posix.dirname(syntrofic.components[component])} : null;
   }
   const storyRoutes = buildStoryComponentRoutes({
-    stories: storyIds.map(id => ({id, title: entries[id].title})),
+    stories: storyIds.map(id => ({id, title: entries[id]?.title})),
     targets,
     publicComponentsByPackage,
   }).filter(belongsToActivePackage);
@@ -1356,7 +1404,7 @@ async function cleanupRuntime() {
   const perComponent = new Map();
   for (const {component, id} of scopedStoryRoutes) {
     if (!perComponent.has(component)) perComponent.set(component, []);
-    const {importPath, exportName} = entries[id];
+    const {importPath = localCanvases.get(id), exportName} = entries[id] ?? {};
     const sourceOrder = syntrofic.files[importPath]?.exports.indexOf(exportName) ?? -1;
     perComponent.get(component).push({
       id,
@@ -1375,7 +1423,7 @@ async function cleanupRuntime() {
       componentFromTarget(t, AUDITED_PACKAGE_NAMES, publicComponentsByPackage);
     if (!belongsToActivePackage({component, id: t.storyId})) continue;
     if (!matchesFilter(component)) continue;
-    if (!entries[t.storyId]) {
+    if (!entries[t.storyId] && !localCanvases.has(t.storyId)) {
       curatedTargets.push({t, component, missing: true});
       continue;
     }
@@ -1448,6 +1496,8 @@ async function cleanupRuntime() {
     // ---- (A) auto-discovery over every audited-package story ----
     if (!CURATED_ONLY) {
       const d1Positions = mine(d1Targets);
+      const storyPositions = mine(storyTargets);
+      const ltrMeasurements = new Map(storyPositions.map(position => [storyTargets[position].id, null]));
       const d1Cards = await mapPool(d1Positions.map(position => d1Targets[position]), pool, {
         scan: async ({comp, id, candidates}, workerPage) => {
           const card = await autoD1ForComponent(
@@ -1455,6 +1505,7 @@ async function cleanupRuntime() {
             port,
             candidates,
             comp,
+            ltrMeasurements,
           );
           if (card.verdict !== 'N-A') {
             console.error(`AUTO ${card.verdict.toUpperCase().padEnd(4)} ${comp.padEnd(24)} icons=${card.icons}`);
@@ -1474,12 +1525,14 @@ async function cleanupRuntime() {
       });
       autoResults.push(...d1Cards);
       d1Positions.forEach((position, i) => shardCards.d1.set(position, d1Cards[i]));
-      // D5 positional-mirror and D6 contextual decorations over every audited
-      // story, sharing one LTR load per story (see measureAutoStory).
-      const storyPositions = mine(storyTargets);
+      // Use the same LTR replay as D1 when this shard already visited the story.
+      // A story on a different D1 shard still gets its own LTR replay here.
       const storyCards = await mapPool(storyPositions.map(position => storyTargets[position]), pool, {
         scan: async ({id, comp}, workerPage) => {
-          const cards = await autoPositionalAndDecorations(workerPage, port, id, comp);
+          const measuredLtr = ltrMeasurements.get(id);
+          ltrMeasurements.delete(id);
+          const cards = await autoPositionalAndDecorations(workerPage, port, id, comp,
+            measuredLtr);
           if (cards.positional.verdict !== 'N-A') {
             console.error(`PM   ${cards.positional.verdict.toUpperCase().padEnd(4)} ${comp.padEnd(24)} ${id.padEnd(40)} cand=${cards.positional.candidates}`);
           }

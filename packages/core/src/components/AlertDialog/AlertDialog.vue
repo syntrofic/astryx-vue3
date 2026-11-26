@@ -1,6 +1,7 @@
 <template>
   <Dialog
     ref="dialog"
+    :element-ref="elementRef"
     v-bind="forwardedAttrs"
     :is-open="isPresented"
     :is-inline="isInline"

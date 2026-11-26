@@ -196,7 +196,7 @@
 /**
  * @file TopNavHeading.vue
  * @input logo / logoLabel / heading / headingHref / superheading(+Href) /
- *   subheading(+Href) / headerEndContent / menu / as / dialogLabel
+ *   subheading(+Href) / headerEndContent / menu / as
  * @output TopNav heading 槽：产品/套件/账号标题，智能交互边界（整标题链接 /
  *   整标题 trigger / 独立链接 + chevron trigger / 静态），menu 提供时组合
  *   浮层（复用 `Layer`）并显示 chevron
@@ -240,7 +240,6 @@ registerEnglishFallback(english);
 
 const props = withDefaults(defineProps<TopNavHeadingProps>(), {
   heading: undefined,
-  dialogLabel: undefined,
 });
 
 const attrs = useAttrs();

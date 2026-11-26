@@ -193,7 +193,7 @@ export function usePopoverInternal(input: MaybeRefOrGetter<InternalUsePopoverOpt
     render,
     get triggerProps() {
       return {
-        'aria-haspopup': options.value.role === 'none' ? 'true' : 'dialog',
+        'aria-haspopup': options.value.role === 'none' ? ('true' as const) : ('dialog' as const),
         'aria-expanded': isOpen.value,
         'aria-controls': layerId,
       };

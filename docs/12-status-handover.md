@@ -1,6 +1,6 @@
 # 状态交接（Status Handover）
 
-> 停工交接 · 2026-11-26（北京时间）。后续接手者从「接手入口」开始。
+> 工作树交接 · 2026-11-26（北京时间）。从「接手入口」查看当前范围和验收状态。
 > 「最新源码交接」按时间倒序保留实现记录。编号章节是 2026-11-25 的原始快照，其中的验收结果对应当时的工作树。
 
 ---
@@ -9,8 +9,10 @@
 
 - **目标**是把桌面新版接入当前 Syntrofic 仓库，继续对齐固定版 Astryx 的 Vue 实现。范围包括 Core、Lab、Charts、Rich Text、Vega、主题及官网工具、Storybook、CLI 和模板。旧 UI 与 Native 移植已退出本次范围。
 - **工作树**已有大批未提交的替换、新增和删除，当前源码在工作树里。接手时先读 `AGENTS.md`、[移植契约](02-porting-conventions.md) 和下方差异清单，用 `git status --short` 查清状态。换会话或工作树时需确保同时带上未跟踪的 Vue 源码和文档。只从当前 `HEAD` 新建检出会遗漏这些文件。
-- **停点**已经复跑五包的静态 API 审计，结果与最后一次源码汇报一致。停止时排队的 Markdown parser、Table 分组及行插件、FileInput／CodeBlock／FieldLabel 三路复核已中断，这些批次仍需从源码重新取证。
-- **本轮验证**是只读静态声明审计。按用户要求，源码对齐阶段暂缓类型检查、构建、单测、DOM／CSS／视觉对比和浏览器验收。源码补齐后按[验证文档](06-verification.md#全量回归)重跑当期门禁。
+- **验收**按[完整范围通过条件](06-verification.md#完整范围的通过条件)逐项执行。五个包及官网的构建已有通过记录。180 个声明入口的 4,048 个公开导出位通过名称和类别核对。严格签名审计以退出码 0 完成，覆盖 1,221 个调用签名，包含 384 个同形及 837 个 Vue 适配签名，差异和未解析项均为 0。
+- **组件验证**本轮全量单测 244 个文件、3,445 条通过，Badge 的水合回归和 Lightbox 手势另有定向通过记录。全量 SSR DOM 通过 2,429 条。Core 契约审计覆盖 109 个目录，阻塞为 0。CSS 全量 105/105 无错误，Layer 的四项动态 offset 已登记。
+- **浏览器**本轮全量首帧视觉直接通过 2,370 条，51 条不适用。OverflowList 的 8 条截图复跑均为零差异。代表交互态对比本轮通过 623 条，352 条不适用。58 个模板入口和 7 个主题已有浏览器通过记录。RTL 定向复测覆盖 PageControl 圆点、NavigationStack、Layer、Pagination 和表格展开箭头。ChartTooltip 的默认和弹窗场景在 LTR 与 RTL 均可交互。禁用 ClickableCard 的正式故事通过 axe。
+- **其余门禁**全量 Storybook 无障碍、RTL 和 CLI 独立消费仍在验收。生产构建的 AppShell、Selector 等 11 个定向无障碍场景均通过。上一轮完整 RTL 扫描覆盖 2,658 个故事，发现 2 项 ResizeHandle 定位断言失败和 122 个组件覆盖缺口。已将 93 个经源码核对的不适用理由加入登记，其余组件仍需收齐浏览器结果。CLI 的 182 个源码复制计划及落盘文件已有核对记录，16:11 的正式独立消费回执覆盖 94 个目标。
 
 ### 固定版与复跑方法
 
@@ -23,12 +25,12 @@ SYN_AUDIT_JSON=/tmp/syntrofic-api-handover-2026-11-26.json
 node scripts/audit-api-parity.mjs \
   --entries /tmp/syntrofic-astryx.uhsUlU \
   --tree /tmp/syntrofic-pinned-astryx-tree.json \
-  --literals --records --signatures > "$SYN_AUDIT_JSON"
+  --literals --records --signatures --strict-signatures > "$SYN_AUDIT_JSON"
 ```
 
 换机器或临时目录已清理时，按原版本重建 npm 参考包，并从 `https://github.com/meta/astryx.git` 取得上述提交。把 `--entries` 指向该提交的 Git 检出目录即可省略 `--tree`。若使用源码归档，仍需同一提交的 Git blob 清单。参考包缺失时使用 `pnpm setup:reference`，仓库依赖缺失时使用 `pnpm install --frozen-lockfile`。
 
-审计输出的 `reports[]` 按包记录结果。退出码只检查导出名和类别的 `gaps`，调用签名仍要读 `callSignatures` 下的三个待核对列表。以下命令从现有 JSON 提取单包的工作清单。末尾参数可换成 `unresolved` 或 `unresolvedUpstream`，并按公开入口与本地文件定位。
+审计输出的 `reports[]` 按包记录结果。默认退出码检查导出名和类别的 `gaps`，加 `--strict-signatures` 同时检查 `callSignatures` 下的三个待核对列表。以下命令从现有 JSON 提取单包的工作清单。末尾参数可换成 `unresolved` 或 `unresolvedUpstream`，并按公开入口与本地文件定位。
 
 ```bash
 node --input-type=module - "$SYN_AUDIT_JSON" core differences <<'NODE'
@@ -44,7 +46,7 @@ for (const {key, name, upstream, local} of entries) {
 NODE
 ```
 
-### 签名差异清单
+### 源码交接时的签名差异清单
 
 统计单位是公开入口内的单个导出位。例如 Core 根入口和组件子路径公开同一个钩子时，会分别计数。已确认含 350 个原始签名等形和 230 个已核对的 Vue 映射。此百分比只覆盖调用签名，组件属性、运行时、DOM 和视觉各有自己的验收范围。
 

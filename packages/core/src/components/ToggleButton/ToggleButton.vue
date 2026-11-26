@@ -81,6 +81,7 @@ const props = withDefaults(defineProps<ToggleButtonProps>(), {
   isDisabled: false,
   isLoading: false,
   isIconOnly: false,
+  children: undefined,
   icon: undefined,
   pressedIcon: undefined,
 });

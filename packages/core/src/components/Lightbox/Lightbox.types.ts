@@ -10,6 +10,7 @@
  */
 
 import type {CSSProperties, Component, ComputedRef, HTMLAttributes, Ref, VNode, VNodeChild} from 'vue';
+import type {VueRef} from '../../composables/useMergedRefs';
 import type {XStyle} from '../../utils';
 
 /**
@@ -48,7 +49,7 @@ export interface LightboxMedia {
  *   `@open-change` 事件（同时 emit `update:isOpen`，支持 `v-model:is-open`）；
  * - `index` / `defaultIndex` / `onIndexChange`：受控/非受控画廊索引，
  *   `onIndexChange` → `@index-change`（同时 emit `update:index`）；
- * - `ref`（官方转发到根 `<dialog>`）→ `defineExpose({el})`；
+ * - `ref`（官方转发到根 `<dialog>`）→ `elementRef` 或组件模板引用的 `.el`；
  * - 其余原生属性（`aria-*` / `data-*` / `id` / 事件）走 attrs 透传。
  */
 export interface LightboxProps {
@@ -81,6 +82,8 @@ export interface LightboxProps {
    * @default false
    */
   hasAutoPlay?: boolean;
+  /** Native dialog ref for direct rendering and the useLightbox composable. */
+  elementRef?: VueRef<HTMLDialogElement>;
   /** 官方 xstyle（普通 CSS 对象/数组，合并进根元素内联样式）。 */
   xstyle?: XStyle;
   /** 官方 className（合并到根元素 class）。 */

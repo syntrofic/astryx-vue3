@@ -68,3 +68,17 @@ footer 无 padding（64→32），整体少 16px。
 我们的 Layout 组件尚未输出（已在 §未覆盖 登记为上游待补）。
 
 **修复后**：9/9 ✅、最大差异率 0.000%；`parity:dom` 9/9 ✅。
+
+## props API 差异（审计残留说明）
+
+- **`useImperativeAlertDialog` 调用签名差异 = 审计归一化盲区（非真实偏差）**：
+  审计 `callSignatures` 报告它与官方不同，但逐项 probe（`vueTypeEquivalent`）
+  证实差异片段全部类型等价：返回值 `isOpen: ComputedRef<boolean>` /
+  `element: ComputedRef<VNode | null>` 是上游 React 渲染值在 Vue 响应式体系下的
+  既定投影（审计不展开 `ComputedRef`）；`show(options)` 的 options 与官方逐字段一致，
+  调用方 `ref` 经 options 透传合并（与官方 `useMergedRefs` 行为相同）。
+  审计脚本不可改，差异在此登记为已核实适配。
+- **`onOpenChange` 必填→可选**：官方为必填回调；Vue 版放宽为可选 prop
+  （监听器/`v-model` 是 Vue 惯用路径），审计规则允许「必填→可选」单向放宽。
+- `title` / `description` / `footer` 等内容字段为 `VNodeChild`（官方 `ReactNode`）；
+  事件回调参数为原生 DOM 事件（官方 React 合成事件）——渲染器适配，不可消除。

@@ -164,6 +164,7 @@ function pointer(
     pointerId: id,
     pointerType,
     isPrimary: id === 1,
+    buttons: type === 'pointerup' || type === 'pointercancel' ? 0 : 1,
     clientX: x,
     clientY: y,
   });
@@ -215,14 +216,17 @@ describe('Lightbox pager (jsdom)', () => {
     await flush();
     const wrapperEl = imageWrapper();
     wrapperEl.dispatchEvent(pointer('pointerdown', {x: 320, y: 150}));
-    document.dispatchEvent(pointer('pointermove', {x: 200, y: 150}));
-    document.dispatchEvent(pointer('pointermove', {x: 60, y: 150}));
-    document.dispatchEvent(pointer('pointerup', {x: 60, y: 150}));
-    await flush();
-    // 拖拽翻页立即上报 index。
-    const emitted = wrapper.emitted('update:index') ?? [];
-    expect(emitted.length).toBeGreaterThan(0);
-    expect(emitted[emitted.length - 1]?.[0]).toBe(1);
+    await new Promise(resolve => setTimeout(resolve, 16));
+    wrapperEl.dispatchEvent(pointer('pointermove', {x: 300, y: 150}));
+    await new Promise(resolve => setTimeout(resolve, 16));
+    wrapperEl.dispatchEvent(pointer('pointermove', {x: 180, y: 150}));
+    await new Promise(resolve => setTimeout(resolve, 16));
+    wrapperEl.dispatchEvent(pointer('pointermove', {x: 60, y: 150}));
+    wrapperEl.dispatchEvent(pointer('pointerup', {x: 60, y: 150}));
+    // 翻页动画启动并经过两个绘制帧后上报 index。
+    await vi.waitFor(() => {
+      expect(wrapper.emitted('update:index')?.at(-1)).toEqual([1]);
+    });
     // 落定后轨道停在页 1 的偏移：translate = -(1 × 440)px。
     await vi.waitFor(() => {
       expect(track().style.translate).toContain('-440px');

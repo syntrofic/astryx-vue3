@@ -8,7 +8,7 @@
     :on-cancel="onCancel"
     :save-button-label="saveButtonLabel"
     :is-read-only="isReadOnly"
-    :timezone-id="timezoneID" />
+    :timezone-i-d="timezoneID" />
 </template>
 
 <script setup lang="ts">

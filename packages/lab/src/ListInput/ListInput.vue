@@ -23,9 +23,12 @@ const announce = useAnnounce();
 const t = useTranslator();
 const reveal = useContainerReveal();
 const revealControls = reveal.getContentRevealProps({isLayoutPreserved: true});
-const records = computed(() => props.value.map((item, index) => ({
-  item, index, key: props.getItemKey(item), status: props.getItemStatus?.(item, index),
-})));
+type ItemKey = ReturnType<ListInputProps<T>['getItemKey']>;
+const records = computed(() => props.value.map((item, index) => {
+  const key = props.getItemKey(item);
+  const renderKey = typeof key === 'bigint' ? String(key) : key;
+  return {item, index, key, renderKey, status: props.getItemStatus?.(item, index)};
+}));
 const id = useId();
 const groupId = id + '-group';
 const labelId = id + '-label';
@@ -64,7 +67,7 @@ function renderCell(item: T, index: number, column: ListInputColumn<T>) {
     },
   });
 }
-function record(key: string | number) {
+function record(key: ItemKey) {
   return Array.from(root.value?.querySelectorAll<HTMLElement>('[data-list-input-row]') ?? [])
     .find(element => element.dataset.listInputRow === String(key));
 }
@@ -100,7 +103,7 @@ async function add(event: MouseEvent) {
   row.querySelector<HTMLElement>('[data-list-input-cell] input:not([disabled]), [data-list-input-cell] button:not([disabled]), [data-list-input-cell] select:not([disabled]), [data-list-input-cell] textarea:not([disabled]), [data-list-input-cell] [tabindex="0"]')?.focus({preventScroll: previousTop != null});
   announce(t('@astryx.listInput.announceAdded', {itemName: props.itemName, position: index + 1}));
 }
-async function remove(key: string | number) {
+async function remove(key: ItemKey) {
   if (locked.value) return;
   const index = props.value.findIndex(item => props.getItemKey(item) === key);
   if (index < 0) return;
@@ -128,7 +131,7 @@ async function remove(key: string | number) {
       <li v-if="!value.length">
         <EmptyState :title="t('@astryx.listInput.emptyTitle', {itemName})" :description="t('@astryx.listInput.emptyDescription', {itemName})" is-compact />
       </li>
-      <ListItem v-for="{item, index, key, status: itemStatus} in records" :key="key" :item-key="key"
+      <ListItem v-for="{item, index, key, renderKey, status: itemStatus} in records" :key="renderKey" :item-key="renderKey"
         v-bind="reveal.getContainerProps()" :data-list-input-row="String(key)" :aria-label="t('@astryx.listInput.itemName', {itemName, position: index + 1})"
         :aria-posinset="index + 1" :aria-setsize="value.length" :is-disabled="locked"
         :aria-describedby="itemStatus?.message ? id + '-record-' + index : undefined"

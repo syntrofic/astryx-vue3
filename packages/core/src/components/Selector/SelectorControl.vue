@@ -229,6 +229,7 @@ import {
 import {
   filterOptionsByQuery,
   followHighlight,
+  optionMatchesQuery,
   optionSignature,
   useCombobox,
   useTypeahead,
@@ -239,7 +240,8 @@ import {
   type SelectorControlEmits,
   type SelectorControlProps,
 } from './SelectorControl.types';
-import {isDivider, isOptionData, isSection} from './optionShape';
+import {isDivider, isOptionData, isSection, normalizeOption} from './optionShape';
+import {getSelectableOptionEntries} from './selectableOptionEntries';
 import type {
   SelectorOptionData,
   SelectorOptionType,
@@ -742,10 +744,15 @@ interface PanelSection {
 }
 type PanelRow = PanelOption | PanelDivider | PanelSection;
 
+// 官方 `normalizedOf`：以**调用方给定的原始选项**（字符串或对象同一性）为键，
+// 不是 value——同 value 不同 label 的两个对象在官方各渲染各的规范化结果。
 const normalizedOf = computed(() => {
-  const map = new Map<string, SelectorOptionData>();
-  for (const item of props.selectableItems) map.set(item.value, item);
-  return map;
+  const entries = getSelectableOptionEntries(
+    props.options as readonly SelectorOptionType[],
+  );
+  return new Map<string | SelectorOptionData, SelectorOptionData>(
+    entries.map(entry => [entry.source, entry.item]),
+  );
 });
 
 function buildRows(): PanelRow[] {
@@ -753,8 +760,7 @@ function buildRows(): PanelRow[] {
   const isSearching = props.hasSearch && query !== '';
   const rows: PanelRow[] = [];
   const matches = (item: SelectorOptionData) =>
-    !isSearching ||
-    (item.label ?? item.value).toLowerCase().includes(query.toLowerCase());
+    !isSearching || optionMatchesQuery(item, query);
   let flatIndex = 0;
   for (let i = 0; i < props.options.length; i++) {
     const option = props.options[i] as SelectorOptionType;
@@ -764,9 +770,7 @@ function buildRows(): PanelRow[] {
     } else if (isSection(option)) {
       const sectionRows: PanelOption[] = [];
       for (const opt of option.options) {
-        const normalized =
-          normalizedOf.value.get(opt.value) ??
-          ({...opt, label: opt.label ?? opt.value} as SelectorOptionData);
+        const normalized = normalizedOf.value.get(opt) ?? normalizeOption(opt);
         if (!matches(normalized)) continue;
         sectionRows.push({kind: 'option', item: normalized, index: flatIndex});
         flatIndex++;
@@ -780,10 +784,7 @@ function buildRows(): PanelRow[] {
       });
     } else if (isOptionData(option)) {
       const normalized =
-        typeof option === 'string'
-          ? (normalizedOf.value.get(option) ?? {value: option, label: option})
-          : (normalizedOf.value.get(option.value) ??
-            ({...option, label: option.label ?? option.value} as SelectorOptionData));
+        normalizedOf.value.get(option) ?? normalizeOption(option);
       if (!matches(normalized)) continue;
       rows.push({kind: 'option', item: normalized, index: flatIndex});
       flatIndex++;

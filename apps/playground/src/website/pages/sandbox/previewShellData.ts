@@ -9,7 +9,7 @@ import {sandboxTemplatePreviewId, sandboxTemplatePreviewPath} from '../../router
 import catalog from './catalog.generated.json';
 import {getSandboxBlock, officialSandboxBlockUrl, sandboxBlocks} from './sandboxBlocks';
 
-const themeNames = ['neutral', 'matcha', 'stone', 'gothic', 'chocolate', 'y2k'] as const;
+const themeNames = ['neutral', 'butter', 'matcha', 'stone', 'gothic', 'chocolate', 'y2k'] as const;
 export type PreviewThemeName = typeof themeNames[number];
 export type PreviewMode = 'light' | 'dark';
 export const previewThemes = themeNames.map(name => ({

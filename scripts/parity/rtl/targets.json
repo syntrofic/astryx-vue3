@@ -621,6 +621,15 @@
     }
   },
   {
+    "component": "PageControl",
+    "storyId": "lab-pagecontrol--default",
+    "dims": ["D2"],
+    "selectors": {
+      "prev": ".astryx-page-control__dot[data-page=\"0\"]",
+      "next": ".astryx-page-control__dot[data-page=\"4\"]"
+    }
+  },
+  {
     "component": "Popover",
     "storyId": "core-popover--default",
     "dims": ["D4"],

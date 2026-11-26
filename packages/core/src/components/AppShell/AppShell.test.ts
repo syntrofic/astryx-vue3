@@ -162,6 +162,32 @@ describe('AppShell', () => {
     wrapper.unmount();
   });
 
+  it('默认在实际移动断点启用自动导航，并尊重显式 false', async () => {
+    const matchMedia = vi.fn((media: string) => ({
+      media,
+      matches: media.startsWith('(width < '),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    vi.stubGlobal('matchMedia', matchMedia);
+    try {
+      const topNav = () => h(TopNav, {heading: 'App'}, {default: () => 'Home'});
+      const wrapper = mountShell({}, {topNav});
+      try {
+        await nextTick();
+        await nextTick();
+        expect(wrapper.get('nav').attributes('data-mode')).toBe('mobile-bar');
+        expect(wrapper.get('[data-testid="mobile-nav-toggle"]').attributes('aria-expanded')).toBe('false');
+        await wrapper.setProps({mobileNav: false});
+        expect(wrapper.find('[data-testid="mobile-nav-toggle"]').exists()).toBe(false);
+      } finally {
+        wrapper.unmount();
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('移动布局：点击自动 toggle 打开抽屉，关闭按钮关闭并恢复 aria-expanded', async () => {
     const wrapper = mountShell(
       {mobileNav: {defaultIsMobile: true}},

@@ -1,0 +1,24 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+/* Preferences for callers applying the layerAnimations object as inline style. */
+@layer astryx-base {
+  :where(:root, [dir='ltr']) {
+    --_astryx-layer-animation-start: astryx-layer-enter-start;
+    --_astryx-layer-animation-end: astryx-layer-enter-end;
+  }
+
+  :where([dir='rtl']) {
+    --_astryx-layer-animation-start: astryx-layer-enter-start-rtl;
+    --_astryx-layer-animation-end: astryx-layer-enter-end-rtl;
+  }
+
+  @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
+    :root { --_astryx-layer-reduced-animation: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
+    :root {
+      --_astryx-layer-reduced-animation: astryx-layer-enter-fade;
+      --_astryx-layer-reduced-duration: 200ms;
+    }
+  }
+}

@@ -35,7 +35,7 @@
     :style="props.style"
     :aria-describedby="describedBy"
     is-icon-only
-    @click.capture="internalClickCapture?.($event)"
+    :onClickCapture="internalClickCapture"
     @pointerdown="handlePointerDown"
     @mousedown.prevent
     @click="handleClick">

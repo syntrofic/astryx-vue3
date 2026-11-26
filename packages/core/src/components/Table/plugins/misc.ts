@@ -157,7 +157,7 @@ export interface UseTableRowStatusConfig<
   T extends Record<string, unknown> = Record<string, unknown>,
 > {
   /** Derive the status indicator for a row. Return `null` for no indicator. */
-  getStatus: (item: T) => RowStatusMarker | SemanticRowStatus | null;
+  getStatus: (item: T) => (RowStatusMarker & {status?: never}) | SemanticRowStatus | null;
 }
 
 const NAMED_COLORS: Record<string, string> = {
@@ -616,9 +616,11 @@ export function useTableRowExpansion<
           config.onToggle(config.getRowKey(item));
         },
       }, [h('span', {class: 'astryx-table__disclosure-chevron'}, [
-        h(ComponentIcon, {
-          slot: 'table-row-expand', state: {expanded}, fallback: {icon: 'chevronRight', size: 'xsm'},
-        }),
+        h('span', {class: 'astryx-table__detail-glyph'}, [
+          h(ComponentIcon, {
+            slot: 'table-row-expand', state: {expanded}, fallback: {icon: 'chevronRight', size: 'xsm'},
+          }),
+        ]),
       ])]);
     },
   };

@@ -31,6 +31,7 @@ import english from '../../i18n/generated-english/List/ListReorderHandle.generat
 import type {ReorderKey} from '../../reorderable/createReorderable';
 import type {ListReorder} from './useListReorder';
 import type {ItemAlign} from './ListItem.types';
+import './listReorderHandle.css';
 
 registerEnglishFallback(english);
 
@@ -40,12 +41,13 @@ const props = defineProps<{
   label: string;
   isDisabled: boolean;
   rowAlign?: ItemAlign;
+  row?: HTMLElement | null;
 }>();
 const button = shallowRef<HTMLButtonElement | null>(null);
 const t = useComponentTranslator();
 const ariaLabel = computed(() => {
   if (props.label) return t('@astryx.list.reorderHandle', {label: props.label});
-  const position = props.reorder.positionOf(button.value?.closest('li') ?? null);
+  const position = props.reorder.positionOf(props.row ?? button.value?.closest('li') ?? null);
   return position > 0 ? t('@astryx.list.reorderHandleAt', {position}) : t('@astryx.list.reorderHandleVerb');
 });
 
