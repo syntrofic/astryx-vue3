@@ -9,6 +9,7 @@
  *   为官方内部子系统（未移植）的不透明类型别名，见 README 的 TEMP-PENDING。
  */
 
+import type {VNode} from 'vue';
 import type {AnimatedLayout} from '../../motion/animatedLayout';
 import type {Reorderable} from '../../reorderable/createReorderable';
 import type {XStyle} from '../../utils';
@@ -27,6 +28,9 @@ export type ListEdge = 'padded' | 'flush' | 'outset' | 'bleed';
 export type ListStyle = 'none' | 'disc' | 'decimal' | 'circle';
 
 export type {AnimatedLayout, Reorderable};
+
+/** 内容型 prop（官方 `ReactNode` 的 Vue 映射，与 `TreeListContent` 同形）。 */
+export type ListContent = string | number | VNode | VNode[] | null | undefined;
 
 export interface ItemSwipeAction {
   id?: string;
@@ -66,8 +70,8 @@ export interface ListProps {
   /** @deprecated 用 `edge="outset"`；`edge` 同时给出时以 `edge` 为准。 */
   edgeCompensation?: 'inline';
   /** 列表上方的标题内容（与列表通过 aria-labelledby 关联）。 */
-  // 说明：Vue 同时支持 header prop（字符串）与 #header 插槽。
-  header?: string;
+  // 说明：官方 `header: ReactNode` → Vue 同时支持 header prop（内容）与 #header 插槽。
+  header?: ListContent;
   /** marker 样式；`decimal` 渲染 `<ol>`。@default 'none' */
   listStyle?: ListStyle;
   /** 有序列表起始编号（`listStyle="decimal"`）。@default 1 */

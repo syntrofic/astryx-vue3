@@ -37,6 +37,39 @@ ListItem 的 `<style>`（284 行）保持为官方 `ListItem.tsx` 的 `stylex.cr
 parity:dom 40 条 fixture 的归一化 DOM（tag / 稳定 class / data-* / aria / id 关系）逐节点一致，
 证明「组合 Item」与改造前的手写结构在官方 parity 口径下等价。
 
+## 2026-11-26 签名核对修正
+
+- `List` 的 `header` prop 由 `string` 放宽为 `ListContent`（`string | number | VNode | VNode[] | null`，
+  官方 `header: ReactNode` 的 Vue 映射），prop 经内容渲染组件输出（`#header` 插槽仍优先）。
+- 根元素属性顺序对齐官方 `{...props}` 最先展开：调用方 attrs 先写入，`data-testid` /
+  `aria-labelledby` / `start` / `role` / `data-container-corner` / theme `data-*` / class / style
+  等契约属性一律覆盖调用方（此前调用方可覆盖 `role`、`aria-labelledby` 等，与官方相反）。
+- `ListReorderScope`：官方 `useListReorderScope` 无会话时返回 `null`、组件只渲染 children；
+  Vue 会话对象始终存在，改由 `reorder.enabled`（无 reorderable/options 时为 `false`）作等价判据，
+  无会话时不再 provide `ListContext`、不渲染 hint。
+
+## 2026-11-27 签名审计证据（useListReorderScope / ListReorderScope 仍 unresolved）
+
+审计对照：`dist/List/ListReorderScope.d.ts` vs `packages/core/src/components/List/ListReorderScope.ts`。
+结论：**解析器限制 + 真实架构差异并存**，本轮保留为 unresolved 并记录证据，不削类型迁就解析器。
+
+1. **解析器层面**：本地返回类型标注为 `ListReorderContextValue`，其定义为
+   `ListReorder = ReturnType<typeof useListReorder>`——`ReturnType<typeof …>` 工具类型链
+   审计解析器无法展开，形状抽取失败 → unresolved。即使改写为显式接口也无法进入
+   matched/vueAdaptations，因为存在下面的结构性差异，故不做只为解析器的类型 churn。
+2. **真实架构差异**：官方 `useListReorderScope(reorderable)` 返回
+   `{session: {commit, ownsCommit, Host, Handle, RowName, rowStyle, listStyle}, options} | null`
+   （见官方 `List/listReorderContext.ts`：会话即引擎，`Host`/`Handle`/`RowName` 是渲染时
+   组件，`rowStyle`/`listStyle` 是拖动位移样式）；本地会话是扁平对象
+   `{instructionsId, instructions, enabled, activeKey, activeHandle, hints, register, positionOf,
+   canReorder, toggle, move, finish, onKey, onFocusOut, pointerDown, isDragging}`，
+   无可空分支、无会话组件/样式成员。这是重排引擎简化移植的既定架构适配（引擎差异见下文
+   「重排与动画接线」），不是可以在类型层对齐的偏差；消费方（lab ListInput 等）按
+   `reorder.enabled` 判据接线。
+3. 严格模式修复（本轮）：`reorderModel.ts` / `useListReorder.ts` 的 26 个
+   `noUncheckedIndexedAccess` 报错全部以非空断言消除（索引上界均由同一循环/常量表保证，
+   断言在编译后零开销、行为逐字节一致），vue-tsc 本目录 0 错。
+
 ## 覆盖
 
 fixtures List 22 条、ListItem 18 条；density(3) × dividers(2) × edge(4) × edgeCompensation × header ×

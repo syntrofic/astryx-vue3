@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {computed, ref, toValue, watch, type MaybeRefOrGetter, type Ref} from 'vue';
+import {computed, ref, toValue, watch, type ComputedRef, type MaybeRefOrGetter, type Ref} from 'vue';
 import {isRtlElement} from '../../composables/isRtlElement';
 import {isImeKeyEvent} from '../../composables/platform';
 import {useHighlightedOptionScroll} from '../../composables/useHighlightedOptionScroll';
@@ -16,21 +16,41 @@ export interface UseMultiComboboxOptions {
   hasSearch?: MaybeRefOrGetter<boolean>;
   onOpen: () => unknown;
   onClose: () => void;
-  onToggle: (itemValue: string, index: number) => void;
+  onToggle: (itemValue: string) => void;
   onClear?: () => void;
   hasValue?: MaybeRefOrGetter<boolean>;
   listboxId: string;
   isGrid?: MaybeRefOrGetter<boolean>;
   rowHasAction?: (index: number) => boolean;
   onActivateAction?: (index: number) => void;
-  /** The element that owns the option rows, when available. */
-  listboxRef?: Readonly<Ref<HTMLElement | null>>;
 }
 
-export function useMultiCombobox(options: UseMultiComboboxOptions) {
+/**
+ * 官方 UseMultiComboboxResult 的 Vue 形态：静态值以 Ref/ComputedRef 承载，
+ * 成员与官方一致。
+ */
+export interface UseMultiComboboxResult {
+  highlightedIndex: Ref<number>;
+  setHighlightedIndex: (index: number) => void;
+  /** `'action'` only in a grid, while the highlight is on the action cell. */
+  highlightedCell: Ref<MultiComboboxCell>;
+  getItemId: (index: number) => string;
+  /** Id of the action cell of the row at `index` (the active descendant there). */
+  getActionCellId: (index: number) => string;
+  /** The element `aria-activedescendant` names, or undefined. */
+  activeDescendantId: ComputedRef<string | undefined>;
+  onTriggerClick: () => void;
+  onKeyDown: (event: KeyboardEvent) => void;
+  onItemMouseEnter: (
+    item: MultiSelectorOptionData,
+    index: number,
+    cell?: MultiComboboxCell,
+  ) => void;
+}
+
+export function useMultiCombobox(options: UseMultiComboboxOptions): UseMultiComboboxResult {
   const highlightedIndex = ref(-1);
   const highlightedCell = ref<MultiComboboxCell>('option');
-  const keyboardHighlight = ref(false);
   const isOpen = () => toValue(options.isOpen);
   const items = () => toValue(options.selectableItems);
   const getItemId = (index: number) => `${options.listboxId}-item-${index}`;
@@ -53,12 +73,11 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
     getOptionId: getItemId,
     highlightedIndex,
     setHighlightedIndex,
-    listboxRef: options.listboxRef,
-    allowDocumentFallback: options.listboxRef == null,
+    allowDocumentFallback: true,
   });
 
   const typeahead = useTypeahead({
-    getItemLabels: () => items().map(item => item.label ?? item.value),
+    getItemLabels: () => items().map(item => item.label),
     isDisabled: index => items()[index]?.disabled === true,
     getCurrentIndex: () => isOpen() ? highlightedIndex.value : -1,
     onMatch: index => {
@@ -76,7 +95,6 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
     if (!open) {
       typeahead.reset();
       setHighlightedIndex(-1);
-      keyboardHighlight.value = false;
     }
   });
 
@@ -91,7 +109,6 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
 
   function onTriggerClick(): void {
     if (toValue(options.isDisabled)) return;
-    keyboardHighlight.value = false;
     if (isOpen()) closeAndReset();
     else if (toValue(options.hasSearch)) options.onOpen();
     else openAtEdge(false);
@@ -100,7 +117,6 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
   function onItemMouseEnter(item: MultiSelectorOptionData, index: number, cell: MultiComboboxCell = 'option'): void {
     if (cell === 'option' && item.disabled) return;
     highlightFromHover(index, () => {
-      keyboardHighlight.value = false;
       highlightedCell.value = cell;
     }, () => {
       const current = items()[index];
@@ -110,7 +126,6 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
 
   function onKeyDown(event: KeyboardEvent): void {
     if (toValue(options.isDisabled) || isImeKeyEvent(event)) return;
-    keyboardHighlight.value = true;
     const hasSearch = toValue(options.hasSearch);
     const current = highlightedIndex.value;
     if (!hasSearch && event.key !== ' ' && typeahead.onKeyDown(event)) {
@@ -158,7 +173,7 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
           if (highlightedCell.value === 'action' && toValue(options.isGrid)) options.onActivateAction?.(current);
           else {
             const item = items()[current];
-            if (item && !item.disabled) options.onToggle(item.value, current);
+            if (item && !item.disabled) options.onToggle(item.value);
           }
         }
         break;
@@ -194,7 +209,6 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
   return {
     highlightedIndex,
     highlightedCell,
-    keyboardHighlight,
     setHighlightedIndex,
     getItemId,
     getActionCellId,
@@ -204,5 +218,3 @@ export function useMultiCombobox(options: UseMultiComboboxOptions) {
     onItemMouseEnter,
   };
 }
-
-export type UseMultiComboboxResult = ReturnType<typeof useMultiCombobox>;

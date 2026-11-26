@@ -110,7 +110,7 @@ export function useListReorder(
     const from = before.findIndex(row => row.key === key);
     const currentOptions = options.value;
     if (from < 0 || from === to || committing || !currentOptions || !canReorder(key)) return;
-    const origin = before[from].element;
+    const origin = before[from]!.element;
     const restoreFocus = origin.contains(origin.ownerDocument.activeElement);
     committing = true;
     try {
@@ -121,7 +121,7 @@ export function useListReorder(
       if (position < 0 || position === from) return;
       const handle = findHandle(key);
       if (restoreFocus && handle) {
-        if (!after[position].element.contains(handle.ownerDocument.activeElement)) handle.focus();
+        if (!after[position]!.element.contains(handle.ownerDocument.activeElement)) handle.focus();
         handle.scrollIntoView?.({block: 'nearest'});
       }
       const values = {
@@ -145,7 +145,7 @@ export function useListReorder(
       const rect = row.element.getBoundingClientRect();
       return {top: rect.top, height: rect.height, isFixed: row.disabled() || !canReorder(row.key)};
     });
-    const gap = sizes.length > 1 ? Math.max(0, sizes[1].top - sizes[0].top - sizes[0].height) : 0;
+    const gap = sizes.length > 1 ? Math.max(0, sizes[1]!.top - sizes[0]!.top - sizes[0]!.height) : 0;
     return {itemRows, sizes, gap};
   }
 
@@ -156,7 +156,7 @@ export function useListReorder(
     if (from < 0) return;
     const range = movableRange(sizes, from);
     let to = from + direction;
-    while (to >= range.start && to <= range.end && sizes[to].isFixed) to += direction;
+    while (to >= range.start && to <= range.end && sizes[to]!.isFixed) to += direction;
     if (to < range.start || to > range.end) {
       const boundary = Math.max(0, Math.min(itemRows.length - 1, from + direction));
       announce(t('@astryx.list.reorderRefused', {label: label(itemRows[boundary], boundary)}));
@@ -232,11 +232,11 @@ export function useListReorder(
       const lastIndex = sizes.length - 1;
       const top = clampTop(session.pointerY - session.grab, session.height, {
         scrollTop: edges.top, scrollBottom: edges.bottom,
-        listTop: sizes[0].top, listBottom: sizes[lastIndex].top + sizes[lastIndex].height,
+        listTop: sizes[0]!.top, listBottom: sizes[lastIndex]!.top + sizes[lastIndex]!.height,
       });
       session.preview.style.top = `${top}px`;
       session.destination = dropPosition({rows: sizes, gap}, index, top + session.height / 2);
-      const next = sizes[session.destination];
+      const next = sizes[session.destination]!;
       const lineY = session.destination > index ? next.top + next.height : next.top;
       session.line.style.top = `${lineY}px`;
       session.line.hidden = session.destination === index;
