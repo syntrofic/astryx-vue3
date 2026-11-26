@@ -94,3 +94,28 @@ orientation 取反轴、`aria-valuenow` 夹在 min/max 内、折叠时 `aria-val
 - `parity:dom` / `parity:css`：本模块无 SFC，不新增条目；`Item` / `List` 见
   对应 parity 文档（0 ❌ 目标）。
 - `audit:contract`：目录记为「共享模块」，0 阻塞项。
+
+## API 签名审计（2026-11-26 交接复跑）逐符号证据
+
+- **`ResizeHandle`（`.` 与 `./Resizable` 两个导出位）**：审计列为 `unresolved`（待展开本地）。
+  结论：**解析器限制**。本组件是 `.ts` 内的 `defineComponent`（非 `.vue` SFC，
+  见上方「SFC 形态」登记），审计的 Vue 组件适配器未登记此形态。逐项核对
+  `src/Resizable/ResizeHandle.tsx`（784 行）：props 面（direction/position/isReversed/
+  isDisabled/hasDivider/isAlwaysVisible/pillPlacement/label/resizable/children/xstyle）
+  与默认值一致；DOM（role=separator、separator ARIA、抓取区+pill/自定义插槽）、
+  键盘（方向键 ±10/±50、snaps 邻点、Home/End、Enter 折叠切换）、双击、
+  pointer capture 拖拽、body 光标、RTL 乘数均已对齐；`ref` → 模板 ref/`el`（ADR-5）。
+- **`useResizable`（`.` 与 `./Resizable`，审计列 `differences`）**：
+  - **已修复的真实类型差异**：`SingleResizableArgument`/`MultiResizableArgument`/
+    `RejectRemovedPixelBounds` 现在逐字镜像官方条件类型结构
+    （`Config extends unknown ?` 分发 + `'regions' extends keyof Config` 判别），
+    修复前丢失了联合分发语义（`useResizable.ts`）。
+  - **登记的 Vue 适配（保留，非缺陷）**：① `containerRef` 类型为
+    `ContainerRefLike = {readonly current: HTMLElement|null} | Ref<HTMLElement|null>`，
+    运行时 `readContainer` 同时接受 `.current` 与 `.value`（官方仅 React `RefObject`）；
+    ② 返回的 `size`/`isCollapsed` 标 `readonly`——Vue 版是 getter 支撑的响应式属性，
+    赋值在严格模式抛 TypeError，readonly 如实反映运行时（官方 React 快照对象可赋值但无意义；
+    不削弱消费者可读用法）。
+  - 运行时核对：受控 `isCollapsed`、collapse/expand/resize 报告、持久化、
+    手势 start/move/end/cancel 语义逐行对齐 `createResizable.ts` 的等价物；
+    面板动效差异已在上文「已登记偏差」登记。

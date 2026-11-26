@@ -30,13 +30,15 @@ export function useImperativeDialog(defaultOptions?: DialogOptions): ImperativeD
 
   const element = computed(() => {
     const body = content.value;
+    // 官方顺序：isOpen/onOpenChange 在前，defaultOptions/options 展开在后
+    // （JSX 后写的属性覆盖先写的；类型上 DialogOptions 已 Omit 这两个键）。
     return h(Dialog, {
-      ...defaultOptions,
-      ...options.value,
       isOpen: open.value,
       onOpenChange: (value: boolean) => {
         if (!value) hide();
       },
+      ...defaultOptions,
+      ...options.value,
     }, {default: () => body});
   });
 

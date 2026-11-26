@@ -155,8 +155,41 @@ const rootClass = computed(() =>
   cx(themeProps('layout-header', {container}).class, props.className, callerClass.value),
 );
 
+/**
+ * `style` / attrs style 在 Vue 里可以是字符串。对象经 `toStyle` 合并，字符串
+ * 保持原样并入数组（Vue 的 style 绑定按数组顺序应用，后者覆盖前者）。
+ */
+function mergeStyleValues(
+  ...inputs: (XStyle | string | undefined)[]
+): string | CSSProperties | (string | CSSProperties)[] | undefined {
+  const out: (string | CSSProperties)[] = [];
+  let buffer: Record<string, unknown> | null = null;
+  const flush = (): void => {
+    if (buffer != null && Object.keys(buffer).length > 0) {
+      out.push(buffer as CSSProperties);
+    }
+    buffer = null;
+  };
+  for (const input of inputs) {
+    if (input == null) continue;
+    if (typeof input === 'string') {
+      flush();
+      out.push(input);
+      continue;
+    }
+    const merged = toStyle(input);
+    if (merged != null) {
+      buffer = {...(buffer ?? {}), ...merged};
+    }
+  }
+  flush();
+  if (out.length === 0) return undefined;
+  if (out.length === 1) return out[0];
+  return out;
+}
+
 const rootStyle = computed(() =>
-  toStyle(props.xstyle as XStyle, props.style, callerStyle.value),
+  mergeStyleValues(props.xstyle as XStyle, props.style, callerStyle.value as string | CSSProperties | undefined),
 );
 
 const rootAttrs = computed<Record<string, unknown>>(() => {
