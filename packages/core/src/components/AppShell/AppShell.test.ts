@@ -178,12 +178,18 @@ describe('AppShell', () => {
     // jsdom 无 showModal：MobileNav 回退到 open 属性（真实浏览器走 showModal 顶层）
     expect(dialog.attributes('open')).toBeDefined();
     expect(wrapper.find('[data-testid="mobile-nav-toggle"]').attributes('aria-expanded')).toBe('true');
-    // 抽屉 header 的关闭按钮 → appShellMobile.closeMobileNav()
+    // 抽屉 header 的关闭按钮 → appShellMobile.closeMobileNav()。上游注释明确：
+    // 关闭状态立即翻转，但 dialog 会保留到 MobileNav 退场结束后再 close。
+    vi.useFakeTimers();
     await dialog.find('button').trigger('click');
     await nextTick();
     await nextTick();
-    expect(wrapper.find('dialog').attributes('open')).toBeUndefined();
     expect(wrapper.find('[data-testid="mobile-nav-toggle"]').attributes('aria-expanded')).toBe('false');
+    // dialog 可能在退场期间短暂保留 open；推进过上上游最大关闭延迟后必须关闭。
+    await vi.advanceTimersByTimeAsync(600);
+    await nextTick();
+    expect(wrapper.find('dialog').attributes('open')).toBeUndefined();
+    vi.useRealTimers();
     wrapper.unmount();
   });
 
