@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {computed, getCurrentInstance, inject, onBeforeUpdate, provide, shallowRef, type ComputedRef, type InjectionKey} from 'vue';
+import {computed, getCurrentInstance, inject, onBeforeUpdate, provide, shallowRef, type ComputedRef, type InjectionKey, type ShallowRef} from 'vue';
 import type {DateInputProps, ISODateString} from './DateInput.types';
 
 type Value = ISODateString | undefined;
@@ -20,7 +20,7 @@ export function provideDateInputState(props: DateInputProps, notify: (value: Val
 
   const internalValue = shallowRef<Value>(props.defaultValue);
   const currentValue = computed(() => controlled.value ? props.value : internalValue.value);
-  const pending = shallowRef<{value: Value} | null>(null);
+  const pending: ShallowRef<{value: Value} | null> = shallowRef(null);
   const shownValue = computed(() => pending.value === null ? currentValue.value : pending.value.value);
   const isBusy = computed(() => props.isLoading || shownValue.value !== currentValue.value);
 

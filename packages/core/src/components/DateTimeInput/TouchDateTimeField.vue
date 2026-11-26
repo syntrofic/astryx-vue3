@@ -345,7 +345,7 @@
  *   下的 `adaptive-bottom-sheet` 时由 DateTimeInput.vue 选择。
  */
 
-import {computed, ref, useId, watch} from 'vue';
+import {computed, onBeforeUnmount, ref, useId, watch} from 'vue';
 import {clampTime, themeProps, toStyle} from '../../utils';
 import {Tooltip} from '../Tooltip';
 import {Button} from '../Button';
@@ -367,7 +367,7 @@ import {
   dateInMonth,
   monthLabels,
 } from '../DateInput';
-import {TOUCH_QUERY, useMediaQuery} from '../../composables';
+import {TOUCH_QUERY, useBusyAnnouncement, useMediaQuery} from '../../composables';
 import {
   calendarDayOfMonth,
   formatCalendarMonthLabel,

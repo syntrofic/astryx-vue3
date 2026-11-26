@@ -532,11 +532,11 @@ const isSheetOpen = ref(false);
 const sheetFinalFocusRef = {get current() { return inputEl.value; }};
 const sheetInputAttrs = computed(() => ({
   role: 'combobox',
-  inputmode: 'none',
+  inputmode: 'none' as const,
   autocomplete: 'off',
   'aria-expanded': isSheetOpen.value,
-  'aria-haspopup': 'dialog',
-  'aria-autocomplete': 'none',
+  'aria-haspopup': 'dialog' as const,
+  'aria-autocomplete': 'none' as const,
 }));
 
 useBusyAnnouncement(

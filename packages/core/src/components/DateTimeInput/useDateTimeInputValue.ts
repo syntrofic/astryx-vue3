@@ -1,4 +1,4 @@
-import {computed, getCurrentInstance, inject, onBeforeUpdate, provide, shallowRef, type ComputedRef, type InjectionKey} from 'vue';
+import {computed, getCurrentInstance, inject, onBeforeUpdate, provide, shallowRef, type ComputedRef, type InjectionKey, type ShallowRef} from 'vue';
 import type {DateTimeInputProps, ISODateTimeString} from './DateTimeInput.types';
 
 type Value = ISODateTimeString | undefined;
@@ -21,7 +21,7 @@ export function provideDateTimeInputValue(
   const isControlled = shallowRef(hasSuppliedValue());
   onBeforeUpdate(() => { isControlled.value = hasSuppliedValue(); });
   const committedValue = computed<Value>(() => isControlled.value ? props.value : internal.value);
-  const pending = shallowRef<{value: Value} | null>(null);
+  const pending: ShallowRef<{value: Value} | null> = shallowRef(null);
   const currentValue = computed(() => pending.value ? pending.value.value : committedValue.value);
   const isPendingChange = computed(() => pending.value !== null && currentValue.value !== committedValue.value);
   const isBusy = computed(() => props.isLoading === true || isPendingChange.value);
