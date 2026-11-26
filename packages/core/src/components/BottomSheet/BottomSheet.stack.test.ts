@@ -61,11 +61,14 @@ describe('BottomSheet stack', () => {
     await flush();
     const dialog = dialogByLabel('One');
     expect(dialog.getAttribute('data-sheet-stack')).toBeNull();
-    expect(dialog.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('');
+    // 官方 BottomSheetStacking.test.tsx「a sheet on its own carries no stack
+    // state」：`scrim(dialog)` 为 '1'——非堆叠时 scrimOpacityForView 恒为 '1'，
+    // show 与 rest 的 layout effect 都会写入。
+    expect(dialog.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('1');
     wrapper.unmount();
   });
 
-  it('叠放：后打开的置顶，先打开的 covered + 后退类 + inert，scrim 只归顶层', async () => {
+  it('叠放：后打开的置顶，先打开的 covered + 后退类 + inert，单一 scrim 归栈底', async () => {
     const firstOpen = ref(false);
     const secondOpen = ref(false);
     const Host = defineComponent({
@@ -115,16 +118,21 @@ describe('BottomSheet stack', () => {
     // 后退：第一层 receded-1 + stack-motion。
     expect(first.className).toContain('astryx-bottom-sheet__positioner--receded-1');
     expect(first.className).toContain('astryx-bottom-sheet__positioner--stack-motion');
-    // 单一 scrim：被覆盖的 backdrop 透明，顶层不透明。
-    expect(first.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('0');
-    expect(second.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('1');
+    // 单一 scrim 归栈底（最早打开）的 sheet：底层 backdrop 是唯一可见的 scrim，
+    // 上层透明（官方 BottomSheetStacking.test.tsx：A='1'、B='0'、C='0'，
+    // scrimOwner = order.find(isOpen) 即 rank 最低者）。
+    expect(first.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('1');
+    expect(second.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('0');
 
-    // 关闭顶层：下层重新成为 top，scrim 交接，让位类移除。
+    // 关闭顶层：jsdom 无 CSS 过渡，退出立即完成（官方 transitionMs<=0 同样同步
+    // finish），栈塌缩回单层。官方 R12「a standalone sheet presented alone keeps
+    // its full contract after a stack has come and gone」：data-sheet-stack 移除、
+    // inert 移除、scrim 回 '1'、让位类移除。
     secondOpen.value = false;
     await flush();
     const below = dialogByLabel('First');
     await flush();
-    expect(below.getAttribute('data-sheet-stack')).toBe('top');
+    expect(below.getAttribute('data-sheet-stack')).toBeNull();
     expect(below.className).not.toContain('astryx-bottom-sheet__positioner--receded-1');
     expect(below.hasAttribute('inert')).toBe(false);
     expect(below.style.getPropertyValue('--_sheet-scrim-opacity')).toBe('1');

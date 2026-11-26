@@ -166,8 +166,14 @@ describe('Layer (client)', () => {
     await nextTick();
     expect(host.state.value).toBe(true);
 
+    // 官方 outside-press 语义：按下与抬起都在外部才关闭（native light dismiss）。
     document.body.dispatchEvent(
       new MouseEvent('pointerdown', {bubbles: true}) as unknown as PointerEvent,
+    );
+    await nextTick();
+    expect(host.state.value).toBe(true);
+    document.body.dispatchEvent(
+      new MouseEvent('pointerup', {bubbles: true}) as unknown as PointerEvent,
     );
     await nextTick();
     expect(host.state.value).toBe(false);

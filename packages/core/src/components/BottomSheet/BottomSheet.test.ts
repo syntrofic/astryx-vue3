@@ -59,6 +59,43 @@ function pointerEvent(type: string, clientY: number): Event {
   return event;
 }
 
+/**
+ * tall sheet 的 jsdom 布局 mock：滚动区底边 = 布局视口底边 800；输入位于
+ * 700-740。输入的 rect 跟随滚动区 scrollTop 与内容盒的骑乘 translate（真实
+ * 浏览器里 getBoundingClientRect 同时反映滚动与 transform）。静态 mock 会让
+ * 键盘 reveal 的第二次幂等扫描重复滚动同一段距离——官方实现依赖 rect 反映
+ * 滚动后的位置（focusin / resize 都会再调度一次 reveal）。
+ * 返回恢复函数。
+ */
+function stubScrollAwareSheetLayout(): () => void {
+  const prototype = HTMLElement.prototype;
+  const originalRect = prototype.getBoundingClientRect;
+  prototype.getBoundingClientRect = function (this: HTMLElement): DOMRect {
+    if (this.classList.contains('astryx-bottom-sheet__body')) {
+      return {
+        x: 0, y: 200, top: 200, bottom: 800, left: 0, right: 480,
+        width: 480, height: 600, toJSON: () => ({}),
+      } as DOMRect;
+    }
+    if (this.classList.contains('keyboard-test-input')) {
+      const body = this.closest('.astryx-bottom-sheet__body');
+      const scroll = body?.scrollTop ?? 0;
+      const content = body?.firstElementChild as HTMLElement | null;
+      const ride =
+        Number.parseFloat((content?.style.translate ?? '').split(' ')[1] ?? '0') || 0;
+      const top = 700 - scroll + ride;
+      return {
+        x: 0, y: top, top, bottom: top + 40, left: 0, right: 300,
+        width: 300, height: 40, toJSON: () => ({}),
+      } as DOMRect;
+    }
+    return originalRect.call(this);
+  };
+  return () => {
+    prototype.getBoundingClientRect = originalRect;
+  };
+}
+
 let keyboardStub: VisualViewportStub | null = null;
 let restoreRect: (() => void) | null = null;
 
@@ -253,7 +290,11 @@ describe('BottomSheet (client)', () => {
     handle.dispatchEvent(pointerEvent('pointermove', 180));
     expect(panel.style.transform).toBe('translateY(80px)');
     handle.dispatchEvent(pointerEvent('pointerup', 180));
-    // jsdom 中 offsetHeight 为 0：回落到 offset 0（保留 transform 清空）。
+    // jsdom 中 offsetHeight 为 0：拖拽越过 dismiss line → 请求关闭；受控父级
+    // 保持 isOpen（拒绝关闭）→ 回落到 offset 0（transform 清空）。
+    // 官方 React 在同一任务内同步重渲染读出拒绝；Vue 的 prop 回写必经一次
+    // microtask flush（平台差异，见 parity 文档），故先 await flush 再断言。
+    await flush();
     expect(panel.style.transform).toBe('');
     wrapper.unmount();
   });
@@ -347,26 +388,9 @@ describe('BottomSheetPanel — software keyboard inset', () => {
   it('tall sheet 在键盘弹起时写 inset 变量并给内容盒加 keyboard-inset 类', async () => {
     keyboardStub = installVisualViewportStub({innerHeight: 800, height: 800});
     // jsdom 不做布局：滚动区底边 = 布局视口底边 800；内容输入位于 700-740。
-    const prototype = HTMLElement.prototype;
-    const originalRect = prototype.getBoundingClientRect;
-    prototype.getBoundingClientRect = function (this: HTMLElement): DOMRect {
-      if (this.classList.contains('astryx-bottom-sheet__body')) {
-        return {
-          x: 0, y: 200, top: 200, bottom: 800, left: 0, right: 480,
-          width: 480, height: 600, toJSON: () => ({}),
-        } as DOMRect;
-      }
-      if (this.classList.contains('keyboard-test-input')) {
-        return {
-          x: 0, y: 700, top: 700, bottom: 740, left: 0, right: 300,
-          width: 300, height: 40, toJSON: () => ({}),
-        } as DOMRect;
-      }
-      return originalRect.call(this);
-    };
-    restoreRect = () => {
-      prototype.getBoundingClientRect = originalRect;
-    };
+    // 输入的 rect 必须跟随滚动与骑乘位移（真实浏览器行为）：静态 mock 会让
+    // 第二次幂等 reveal 重复滚动（官方实现依赖 rect 反映滚动后的位置）。
+    restoreRect = stubScrollAwareSheetLayout();
 
     const wrapper = mount(BottomSheetPanel, {
       attachTo: document.body,
@@ -457,26 +481,7 @@ describe('BottomSheetPanel — keyboard ride（Gboard slide / UIKit 弹簧）', 
   }
 
   function stubTallSheetLayout(): void {
-    const prototype = HTMLElement.prototype;
-    const originalRect = prototype.getBoundingClientRect;
-    prototype.getBoundingClientRect = function (this: HTMLElement): DOMRect {
-      if (this.classList.contains('astryx-bottom-sheet__body')) {
-        return {
-          x: 0, y: 200, top: 200, bottom: 800, left: 0, right: 480,
-          width: 480, height: 600, toJSON: () => ({}),
-        } as DOMRect;
-      }
-      if (this.classList.contains('keyboard-test-input')) {
-        return {
-          x: 0, y: 700, top: 700, bottom: 740, left: 0, right: 300,
-          width: 300, height: 40, toJSON: () => ({}),
-        } as DOMRect;
-      }
-      return originalRect.call(this);
-    };
-    restoreRect = () => {
-      prototype.getBoundingClientRect = originalRect;
-    };
+    restoreRect = stubScrollAwareSheetLayout();
   }
 
   it('Chrome + 粗指针：内容骑 Gboard 的滑上曲线，slide 结束后落回 0', async () => {
