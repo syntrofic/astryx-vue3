@@ -190,11 +190,22 @@ afterEach(() => {
   }
   document.body.innerHTML = '';
   delete (window as {matchMedia?: unknown}).matchMedia;
+  delete (HTMLElement.prototype as {clientWidth?: unknown}).clientWidth;
 });
 
 describe('Lightbox pager (jsdom)', () => {
   beforeEach(() => {
     stubMatchMedia({'(pointer: coarse)': true});
+    // jsdom 无布局也无 ResizeObserver：pager 只在 attach 时测量一次，彼时
+    // setStageWidth 尚未执行（元素还不存在）→ stride 只剩 40px 间距。
+    // 在挂载前经原型让 image-wrapper 的 clientWidth 恒为 400（其余元素保持
+    // jsdom 的 0），attach 测量即得 stride 440；实例级 setStageWidth 覆写同值。
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+      configurable: true,
+      get(this: HTMLElement) {
+        return this.classList?.contains('astryx-lightbox__image-wrapper') ? 400 : 0;
+      },
+    });
   });
 
   it('触摸向左拖过半页：翻到下一页并滑到该页偏移', async () => {

@@ -207,7 +207,6 @@ import {
 } from '../../utils/focusReturn';
 import {useInteractionModalityTracking} from '../../utils/interactionModality';
 import {
-  activeElementFor,
   isHTMLElement,
   TOUCH_QUERY,
   useFocusRegionContainment,
@@ -215,6 +214,7 @@ import {
   useScrollLock,
   useTouchHitArea,
 } from '../../composables';
+import {activeElementFor} from '../../composables/nodeType';
 import {TapGestureRecognizer, useGestureRecognizer} from '../../composables/gestures';
 import {usePressTracker} from '../../composables/gestures/usePressTracker';
 import {provideLayerDepth, resolveAnchor, useLayerDepth, useLayerDismissal, useLayerId} from '../Layer';
