@@ -16,6 +16,7 @@
  */
 
 import type {SizeValue} from '../../utils';
+import type {ISODateString} from '../DateInput';
 import type {CalendarSystem, DayOfWeek, DayOfWeekName} from '../Calendar';
 import type {
   AutoCapitalize,
@@ -121,12 +122,12 @@ export interface DateRangeInputProps extends FieldInputBaseProps {
   /**
    * Minimum selectable date in ISO format.
    */
-  min?: string;
+  min?: ISODateString;
 
   /**
    * Maximum selectable date in ISO format.
    */
-  max?: string;
+  max?: ISODateString;
 
   /**
    * Custom date constraint functions. A date is disabled if ANY returns false.

@@ -29,9 +29,9 @@ defineOptions({name: 'AstryxDateInputClearButton', inheritAttrs: false});
 withDefaults(
   defineProps<{
     label: string;
-    onClick?: (e: MouseEvent) => void;
+    onClick: (e: MouseEvent) => void;
     iconClassName?: string;
   }>(),
-  {onClick: undefined, iconClassName: undefined},
+  {iconClassName: undefined},
 );
 </script>
