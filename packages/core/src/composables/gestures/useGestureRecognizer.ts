@@ -13,9 +13,11 @@
  * component, so relationships set up at creation (`requireToFail`,
  * `recognizeSimultaneouslyWith`) hold. The listener runs inside the input
  * event and writes to the DOM itself, so a gesture costs no Vue re-render. The
- * recognizer attaches after mount (its `touch-action` in place before the
- * browser can see a finger) and re-attaches when the element changes. After
- * unmount the listener never calls the consumer back.
+ * recognizer attaches as soon as the element ref is assigned during the
+ * mount patch (Vue's closest equivalent of React's layout Effect, so its
+ * `touch-action` is in place before the browser can see a finger) and
+ * re-attaches when the element changes. After unmount the listener never
+ * calls the consumer back.
  *
  * SYNC: When modified, update the gestures README and tests.
  */
@@ -119,7 +121,7 @@ export function useGestureRecognizer<R extends GestureRecognizer>(
         attach();
       }
     },
-    {immediate: true, flush: 'post'},
+    {immediate: true, flush: 'sync'},
   );
 
   function detach(): void {
@@ -164,7 +166,7 @@ export function useGestureRecognizer<R extends GestureRecognizer>(
         attach();
       }
     },
-    {immediate: true, flush: 'post'},
+    {immediate: true, flush: 'sync'},
   );
 
   onScopeDispose(() => {

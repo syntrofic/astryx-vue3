@@ -303,6 +303,37 @@ function pointer(
   return event as unknown as PointerEvent;
 }
 
+function nativeTouch(
+  type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel',
+  target: Element,
+  {
+    x = 0,
+    y = 0,
+    identifier = 1,
+    time = 0,
+    lifts = false,
+  }: {
+    x?: number;
+    y?: number;
+    identifier?: number;
+    time?: number;
+    lifts?: boolean;
+  } = {},
+): TouchEvent {
+  const event = new Event(type, {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+  });
+  const touch = {identifier, clientX: x, clientY: y, target};
+  Object.defineProperty(event, 'changedTouches', {value: [touch]});
+  Object.defineProperty(event, 'touches', {value: lifts ? [] : [touch]});
+  Object.defineProperty(event, 'targetTouches', {value: lifts ? [] : [touch]});
+  stamp(event, time as number);
+  target.dispatchEvent(event);
+  return event as unknown as TouchEvent;
+}
+
 describe('GestureHost', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
@@ -323,6 +354,44 @@ describe('GestureHost', () => {
     );
     detach();
     expect(element.hasAttribute('data-astryx-touch-action')).toBe(false);
+  });
+
+  it('keeps native Touch Events authoritative where the implementation is complete', () => {
+    const element = document.createElement('div');
+    document.body.append(element);
+    const key = 'Touch';
+    const hadTouch = key in window;
+    const originalTouch = (window as unknown as {Touch?: unknown}).Touch;
+    Object.defineProperty(window, key, {
+      configurable: true,
+      writable: true,
+      value: class Touch {},
+    });
+    try {
+      const host = new GestureHost(document, {clock: hostClock});
+      const pan = new PanGestureRecognizer({direction: 'horizontal'});
+      host.attach(element, pan);
+      element.dispatchEvent(pointer('pointerdown', element, {x: 10, y: 10, time: 0}));
+      // A native lifetime owns the finger here: the paired pointer alone only
+      // waits for its touchstart, so it must not begin a second contact.
+      expect(pan.state).toBe('possible');
+      nativeTouch('touchstart', element, {x: 10, y: 10, time: 0});
+      element.dispatchEvent(pointer('pointermove', element, {x: 40, y: 10, time: 20}));
+      expect(pan.state).toBe('began');
+      element.dispatchEvent(pointer('pointerup', element, {x: 40, y: 10, time: 40, buttons: 0}));
+      nativeTouch('touchend', element, {x: 40, y: 10, time: 40, lifts: true});
+    } finally {
+      if (hadTouch) {
+        Object.defineProperty(window, key, {
+          configurable: true,
+          writable: true,
+          value: originalTouch,
+        });
+      } else {
+        delete (window as unknown as {Touch?: unknown}).Touch;
+      }
+      element.remove();
+    }
   });
 
   it('feeds pointer events to the arena and reports the drag', () => {

@@ -175,7 +175,7 @@ function scheduleHandoff(doc: Document): void {
       if (members.length > 1 && !current.some(entry => entry.host.isModal() && entry.host.isOpenRequested())) {
         const group: ClosingGroup = {
           pending: new Set(members),
-          target: members[0].host.getReturnTarget?.() ?? null,
+          target: members[0]!.host.getReturnTarget?.() ?? null,
           cancelled: false,
         };
         for (const member of members) closingTogether.set(member, group);

@@ -123,6 +123,21 @@ function isPan(recognizer: GestureRecognizer): recognizer is PanGestureRecognize
   return internals(recognizer).family === 'pan';
 }
 
+/**
+ * Whether the window has a complete native Touch Events implementation.
+ * jsdom exposes `ontouchstart` as an event-handler property although it has
+ * no `Touch` objects and therefore cannot produce the native finger stream
+ * the property advertises. Treat that incomplete implementation as
+ * pointer-events input; engines that send Touch Events expose the `Touch`
+ * interface their events carry.
+ */
+function sendsTouchEvents(view: Window | null): boolean {
+  if (view == null || !('ontouchstart' in view)) {
+    return false;
+  }
+  return typeof (view as Window & {Touch?: unknown}).Touch === 'function';
+}
+
 function asScreenEdgePan(recognizer: GestureRecognizer): ScreenEdgePanGestureRecognizer | null {
   return recognizer.kind === 'screenEdgePan' ? recognizer as ScreenEdgePanGestureRecognizer : null;
 }
@@ -318,7 +333,7 @@ export class GestureHost {
 
   private get touchInput(): GestureTouchInput | null {
     const view = this.document.defaultView;
-    const available = this.installed ? this.usesTouchEvents : view != null && 'ontouchstart' in view;
+    const available = this.installed ? this.usesTouchEvents : sendsTouchEvents(view);
     return available ? this.nativeTouchInput : null;
   }
 
@@ -924,7 +939,7 @@ export class GestureHost {
       doc.removeEventListener(type, listener);
     const view = doc.defaultView;
     if (wanted) {
-      this.usesTouchEvents = this.nativeTouchInput != null && view != null && 'ontouchstart' in view;
+      this.usesTouchEvents = this.nativeTouchInput != null && sendsTouchEvents(view);
       add('pointerdown', this.preflightPointer as EventListener, {capture: true, passive: false});
       add('pointerdown', this.onPointerDown as EventListener, {passive: true});
       add('visibilitychange', this.onVisibilityChange as EventListener);

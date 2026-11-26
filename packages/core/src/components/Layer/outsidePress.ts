@@ -198,7 +198,7 @@ export function watchOutsidePress(
     shadow,
     host,
     handleRootUp: judgeUpUnlessBelow(
-      index === 0 ? null : shadows[index - 1].host,
+      index === 0 ? null : shadows[index - 1]?.host ?? null,
     ) as EventListener,
     handleHostUp: judgeUpUnlessBelow(null) as EventListener,
   }));

@@ -196,10 +196,7 @@ export interface UseLayerReturn {
 }
 
 /** 是否支持 Popover API（SSR / jsdom 安全）。 */
-function supportsPopover(el: HTMLElement): el is HTMLElement & {
-  showPopover: () => void;
-  hidePopover: () => void;
-} {
+function supportsPopover(el: HTMLElement): boolean {
   return (
     typeof (el as unknown as {showPopover?: unknown}).showPopover === 'function'
   );

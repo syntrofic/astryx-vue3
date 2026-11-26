@@ -30,7 +30,7 @@
 | 17 | `haptics.ts`(204) | `haptics.ts` | 原生 switch 触觉、振动、支持探测 |
 | 18 | `utils/selectionLock.ts`(710) | `selectionLock.ts` | 长按锁、拖拽选区保留、Shadow DOM 光标位置 |
 | 19 | `gestureSync.ts`(63) | `gestureSync.ts` | ✅ Vue 等价（scope dispose） |
-| 20 | `useGestureRecognizer.ts`(166) | `useGestureRecognizer.ts` | ✅ Vue 等价（`MaybeRefOrGetter` element/isEnabled） |
+| 20 | `useGestureRecognizer.ts`(166) | `useGestureRecognizer.ts` | ✅ Vue 等价（`MaybeRefOrGetter` element/isEnabled；模板 ref 同步接线，等价 layout effect） |
 | 21 | `GestureHost.ts`(4,482) | `useGestureHost.ts` | ⚠️ 主路径子集（见下） |
 | 22 | `createPanGesture.ts`(180) | `createPanGesture.ts` | ✅ 逐行 |
 | 23 | `GestureHost.scrollTypeOf/wheelPixels` | `wheelInput.ts` | ✅ 逐行 |
@@ -68,7 +68,9 @@ import {
 ## 与官方的偏差（逐条）
 
 1. **GestureHost** 接收 Pointer Events、原生 Touch Events 和 wheel。在支持原生触摸的窗口，
-   手指起落使用 Touch Events，已配对的指针提供移动样本和释放时刻。宿主按认领结果取消
+   手指起落使用 Touch Events，已配对的指针提供移动样本和释放时刻。能力判定要求
+   `ontouchstart` 与 `Touch` 接口同时存在：jsdom 只暴露事件处理器属性而没有
+   `Touch` 实现，因此退回 Pointer Events 主路径。宿主按认领结果取消
    `touchmove` 或 `touchend`，通过共享 click guard 处理延迟重放与呈现位置重定向。
    屏幕边缘布局变化触发重新测量，ctrl-wheel 按捏合手势投喂两个虚拟触点。
    触控板平移按时间和速度读取手指移动、待判衰减和松手后的惯性。真实设备事件时序仍待核验。
