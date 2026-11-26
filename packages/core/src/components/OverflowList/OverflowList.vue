@@ -110,7 +110,7 @@ function measurementCopy(child: VNode): VNode {
   const copy = cloneVNode(child);
   copy.ref = null;
   // A text node participates in flex layout but is absent from .children.
-  return child.type === Text ? h('span', {key: child.key}, [copy]) : copy;
+  return child.type === Text ? h('span', {key: child.key ?? undefined}, [copy]) : copy;
 }
 
 function RenderList() {

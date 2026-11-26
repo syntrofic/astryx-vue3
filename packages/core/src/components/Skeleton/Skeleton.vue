@@ -67,7 +67,7 @@ function rootProps() {
   const {class: callerClass, style: callerStyle, ...rest} = attrs;
   const theme = themeProps('skeleton');
   return {
-    'aria-hidden': 'true',
+    'aria-hidden': 'true' as const,
     ...theme,
     ...rest,
     class: cx(theme.class, radiusClass.value, props.className, callerClass as ClassInput),

@@ -66,7 +66,7 @@ export interface DrawerProps {
   /** 官方 className。 */
   className?: string;
   /** 官方 style。 */
-  style?: CSSProperties | string;
+  style?: CSSProperties;
   /** 透传 `data-testid`（官方显式读取并放到根元素）。 */
   'data-testid'?: string;
 }
@@ -95,5 +95,5 @@ export interface DrawerHeaderProps {
   /** 官方 className。 */
   className?: string;
   /** 官方 style。 */
-  style?: CSSProperties | string;
+  style?: CSSProperties;
 }

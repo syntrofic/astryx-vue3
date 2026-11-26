@@ -72,7 +72,9 @@ export type SelectorStatusPlacement = 'attached' | 'detached' | 'tooltip';
  *
  * 官方继承 `FieldInputBaseProps`（containerXstyle/…）并 Omit 掉 onChange/defaultValue。
  */
-export interface SelectorPropsBase
+export interface SelectorPropsBase<
+  T extends SelectorOptionType = SelectorOptionType,
+>
   extends FieldContainerStyleProps,
     FieldControlStyleProps {
   /**
@@ -122,7 +124,7 @@ export interface SelectorPropsBase
    * The options to display in the selector.
    * Can be strings, objects, dividers, or sections.
    */
-  options: SelectorOptionType[];
+  options: T[];
 
   /** Whether the selector is in a loading state. @default false */
   isLoading?: boolean;
@@ -204,7 +206,9 @@ export interface SelectorPropsBase
 }
 
 /** 官方 SelectorPropsNonClearable。 */
-export type SelectorPropsNonClearable = SelectorPropsBase & {
+export type SelectorPropsNonClearable<
+  T extends SelectorOptionType = SelectorOptionType,
+> = SelectorPropsBase<T> & {
   hasClear?: false;
   value?: string;
   onChange?: (value: string) => void;
@@ -212,7 +216,9 @@ export type SelectorPropsNonClearable = SelectorPropsBase & {
 };
 
 /** 官方 SelectorPropsClearable。 */
-export type SelectorPropsClearable = SelectorPropsBase & {
+export type SelectorPropsClearable<
+  T extends SelectorOptionType = SelectorOptionType,
+> = SelectorPropsBase<T> & {
   /**
    * Whether to show a clear button when a value is selected.
    * When clicked, resets the value to `null` and returns focus to the trigger.
@@ -224,14 +230,17 @@ export type SelectorPropsClearable = SelectorPropsBase & {
 };
 
 /** 官方 SelectorProps。 */
-export type SelectorProps = SelectorPropsNonClearable | SelectorPropsClearable;
+export type SelectorProps<T extends SelectorOptionType = SelectorOptionType> =
+  SelectorPropsNonClearable<T> | SelectorPropsClearable<T>;
 
 /**
  * `defineProps` 用的扁平 props 形态（官方 SelectorProps 是 union；Vue 编译器
  * 不支持 union 形式的 withDefaults，这里展开 hasClear/value 的可选性，
  * 对外仍导出官方同形的 SelectorProps union）。
  */
-export type SelectorResolvedProps = SelectorPropsBase & {
+export type SelectorResolvedProps<
+  T extends SelectorOptionType = SelectorOptionType,
+> = SelectorPropsBase<T> & {
   hasClear?: boolean;
   value?: string | null;
   changeAction?: (value: string | null) => void | Promise<void>;

@@ -16,7 +16,7 @@ import TopNav from '../TopNav/TopNav.vue';
 import SideNav from '../SideNav/SideNav.vue';
 
 async function ssr(props: Record<string, unknown> = {}, slots: Record<string, unknown> = {}) {
-  const app = createSSRApp({render: () => h(AppShell, props, slots)});
+  const app = createSSRApp({render: () => h(AppShell, props as never, slots)});
   return renderToString(app);
 }
 
@@ -26,7 +26,7 @@ function mountShell(
   slots: Record<string, unknown> = {},
 ) {
   return mount(AppShell, {
-    props,
+    props: props as never,
     slots: {default: () => 'Main', ...slots},
     attachTo: document.body,
   });

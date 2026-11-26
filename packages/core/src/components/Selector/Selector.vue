@@ -37,7 +37,7 @@
     @clear="handleClear" />
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends SelectorOptionType">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Selector/Selector.tsx（2558 行）
 
@@ -64,7 +64,7 @@
  */
 
 import {useSize} from '../SizeContext';
-import {computed, inject, ref, shallowRef, toValue, useAttrs} from 'vue';
+import {computed, inject, ref, shallowRef, toValue, useAttrs, type ShallowRef} from 'vue';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Selector/Selector.generated';
 import {Field, useFieldInputStyling, useResolvedOptionality} from '../Field';
@@ -87,7 +87,7 @@ registerEnglishFallback(english);
 
 defineOptions({name: 'AstryxSelector', inheritAttrs: false});
 
-const props = withDefaults(defineProps<SelectorResolvedProps>(), {
+const props = withDefaults(defineProps<SelectorResolvedProps<T>>(), {
   isLabelHidden: false,
   isOptional: false,
   isRequired: false,
@@ -109,7 +109,7 @@ const props = withDefaults(defineProps<SelectorResolvedProps>(), {
 const size = useSize(() => props.size, 'md');
 
 const emit = defineEmits<SelectorEmits>();
-const pendingValue = shallowRef<{value: string | null} | null>(null);
+const pendingValue: ShallowRef<{value: string | null} | null> = shallowRef(null);
 const currentValue = computed(() => pendingValue.value ? pendingValue.value.value : props.value);
 
 
