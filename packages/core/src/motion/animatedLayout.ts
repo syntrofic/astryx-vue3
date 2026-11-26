@@ -1129,8 +1129,9 @@ export function playLayoutSwap(swap: LayoutSwap, how: LayoutSwapMotion): () => v
       ...(how.incoming ?? []),
     ];
     animations.push(...animateParts(parts, motion, started, duration, rideAt));
-    if (animations.length === 0) end();
-    else void animations[0].finished.then(end, end);
+    const first = animations[0];
+    if (!first) end();
+    else void first.finished.then(end, end);
   }
   if (ride && motion.kind === 'glide') queueMicrotask(play);
   else play();
@@ -1225,6 +1226,8 @@ export function playLayoutEdge(
     hold.swap?.copy.remove();
     return SETTLED_EDGE;
   }
+  const durationMs = motion.durationMs;
+  const glideProgress = motion.kind === 'glide' ? motion.remaining : undefined;
   const isConceal = to < from;
   const rtl = isInline && isRtl(element);
   const isEnd = edge.endsWith('end');
@@ -1282,8 +1285,8 @@ export function playLayoutEdge(
     cleanup = playLayoutFrames(handle, incoming);
   }
   function at(elapsed: number): {extent: number; progress: number} {
-    const time = Math.min(motion.durationMs, Math.max(0, elapsed));
-    const progress = motion.kind === 'glide' ? 1 - motion.remaining(time) : time / motion.durationMs;
+    const time = Math.min(durationMs, Math.max(0, elapsed));
+    const progress = glideProgress ? 1 - glideProgress(time) : time / durationMs;
     const glide = ride ? glides.get(ride.element) : undefined;
     if (!ride || !glide) return {extent: from + (to - from) * progress, progress};
     const offset = glide.offsetAt(glide.start + time);
@@ -1293,7 +1296,7 @@ export function playLayoutEdge(
     }), progress};
   }
   return {
-    durationMs: motion.durationMs,
+    durationMs,
     end() {
       done = true;
       cleanup();
@@ -1306,7 +1309,7 @@ export function playLayoutEdge(
       const now = Number(element.ownerDocument.timeline?.currentTime ?? motionNow());
       const glide = ride ? glides.get(ride.element) : undefined;
       const elapsed = Math.max(0, now - (glide?.start ?? start));
-      return elapsed >= (glide?.durationMs ?? motion.durationMs) ? null : at(elapsed);
+      return elapsed >= (glide?.durationMs ?? durationMs) ? null : at(elapsed);
     },
   };
 }
