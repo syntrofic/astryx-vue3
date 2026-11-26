@@ -312,4 +312,50 @@ describe('Dialog doc examples', () => {
   });
 });
 
+describe('useImperativeDialog', () => {
+  it('shows content imperatively, replaces it on a second show, and hides', async () => {
+    const {useImperativeDialog} = await import('./useImperativeDialog');
+    type ImperativeDialogReturn = import('./useImperativeDialog').ImperativeDialogReturn;
+    let api: ImperativeDialogReturn | null = null;
+    const Host = defineComponent({
+      setup() {
+        api = useImperativeDialog({width: 320});
+        return () => h('div', [api!.element.value]);
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    await flush();
+    const dialog = api as unknown as ImperativeDialogReturn;
+    expect(dialog.isOpen.value).toBe(false);
+
+    // show() 打开并渲染内容（官方：content + options 合并进既有 options）。
+    dialog.show(h('div', {class: 'first-body'}, 'First'));
+    await flush();
+    expect(dialog.isOpen.value).toBe(true);
+    expect(dialogEl()?.textContent).toContain('First');
+    expect(dialogEl()?.style.getPropertyValue('--astryx-dialog-width')).toBe('320px');
+
+    // 打开状态下再次 show 替换内容；options 继续合并（width 保持）。
+    dialog.show(h('div', {class: 'second-body'}, 'Second'));
+    await flush();
+    expect(dialogEl()?.textContent).toContain('Second');
+    expect(dialogEl()?.textContent).not.toContain('First');
+    expect(dialogEl()?.style.getPropertyValue('--astryx-dialog-width')).toBe('320px');
+
+    // Escape → Dialog emit openChange(false) → hook 同步 isOpen=false。
+    document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+    await flush();
+    expect(dialog.isOpen.value).toBe(false);
+
+    // hide() 关闭。
+    dialog.show(h('div', 'Again'));
+    await flush();
+    expect(dialog.isOpen.value).toBe(true);
+    dialog.hide();
+    await flush();
+    expect(dialog.isOpen.value).toBe(false);
+    wrapper.unmount();
+  });
+});
+
 void vi;

@@ -124,3 +124,28 @@
 - **Caption 浏览器验证**：复杂末行、生成内容、双向排版与缩小占位复核。
 - **模态浏览器验证**覆盖本地化播报、多文档及嵌套层焦点、原生事件边界。
 - 官方 `MediaTheme mode="auto"` / `MediaDarkPage`：Lightbox 固定 `dark`，与官方一致，无需覆盖。
+
+## API 签名审计（2026-11-26 交接复跑）逐符号证据
+
+- **`useLightbox`（`.` 与 `./Lightbox` 两个导出位）**：审计列为 `unresolved`（待展开本地）。
+  逐项核对结论：**解析器限制，非源码差异**。逐行对齐 `src/Lightbox/useLightbox.tsx`（157 行）：
+  - `open(index = 0)` 置索引并打开、`close` 关闭、`triggerProps`/`getTriggerProps` 的
+    role/tabIndex/aria-haspopup/Enter/Space+preventDefault 语义逐条一致；
+  - 官方 `element` 的受控接线（`isOpen`/`onOpenChange`/`media`/`index`/`onIndexChange`）
+    与 Vue 版 `lightboxProps`/`element` 等价；类型化消费下展开顺序无观测差异
+    （hook 管理键在类型层已被 Omit）。
+  - 登记的 Vue 适配：`isOpen`/`index` 为 `Readonly<Ref>`、`element` 为 `ComputedRef<VNode>`、
+    增补 `lightboxProps`（模板 `v-bind` 推荐形式）、options 接受 `MaybeRefOrGetter`（响应式，
+    交接日志已记）。审计脚本无法展开这些 Vue 组合类型，故列 unresolved。
+  - 运行时行为由 `Lightbox.test.ts` 的 `useLightbox` 用例覆盖（开关状态、索引、
+    triggerProps、Enter 打开、lightboxProps 受控面）。
+- **`Lightbox`（SFC，2 个导出位）**：`unresolved` 属解析器限制（SFC 比对适配器未登记）。
+  本轮修复严格模式 TS 错误：图注布局 `flow.firstElementChild` 的 `Element` 类型
+  按官方语义断言为 `HTMLElement`（该元素是组件自渲染的浮动占位）。
+- **遗留（非本轮范围）**：`Lightbox.pager.test.ts`「触摸向左拖过半页」用例失败——
+  拖拽跟手正常（轨道到 -250px），但释放后分页 settle 不启动、不上报 index。
+  证据：① 基线（本轮改动前）即失败；② 用 HEAD 版手势文件复跑仍失败，
+  非其他代理在途改动所致；③ 上报依赖「settle 到达合成器」（官方同语义，
+  `hooks/usePager.ts` L553-L555），指向共享 `composables/pagerController.ts` 的
+  释放-settle 链路或其速度/时间输入（`composables/gestures/useGestureHost.ts`），
+  **两处均在本代理写入范围之外**，已上报 Lead。

@@ -614,15 +614,33 @@ export function isResizableRegion(value: unknown): value is ResizableRegion {
  * 受控 `isCollapsed`、`containerRef` 等随渲染更新。多区域的 region key 必须
  * 稳定（与官方约定一致）。
  */
-type RejectRemovedPixelBounds<Config> = Config & {minSizePx?: never; maxSizePx?: never};
+/** Removed keys must fail even when a variable bypasses excess-property checks. */
+type RejectRemovedPixelBounds<Config> = Config extends unknown
+  ? Config & {minSizePx?: never; maxSizePx?: never}
+  : never;
+
+type SingleResizableArgument<Config> = Config extends unknown
+  ? 'regions' extends keyof Config
+    ? never
+    : RejectRemovedPixelBounds<Config>
+  : never;
+
+type MultiResizableArgument<Config extends UseResizableMultiConfig> =
+  Config extends unknown
+    ? Config & {
+        regions: {
+          [Key in keyof Config['regions']]: RejectRemovedPixelBounds<
+            Config['regions'][Key]
+          >;
+        };
+      }
+    : never;
 
 export function useResizable<const Config extends UseResizableSingleConfig>(
-  config: 'regions' extends keyof Config ? never : RejectRemovedPixelBounds<Config>,
+  config: SingleResizableArgument<Config>,
 ): ResizableRegion;
 export function useResizable<const Config extends UseResizableMultiConfig>(
-  config: Config & {
-    regions: {[Key in keyof Config['regions']]: RejectRemovedPixelBounds<Config['regions'][Key]>};
-  },
+  config: MultiResizableArgument<Config>,
 ): Record<string, ResizableRegion>;
 export function useResizable(
   config: UseResizableSingleConfig | UseResizableMultiConfig,

@@ -42,3 +42,22 @@
 - 退出动画保留（官方关闭即卸载，Vue 同；Drawer/BottomSheet 另实现了退出过渡）。
 
 `useImperativeDialog` 保留初始选项和每次 `show` 的选项合并。由 composable 管理开闭状态，返回响应式 `isOpen` 和可渲染的 `element`。
+
+## API 签名审计（2026-11-26 交接复跑）逐符号证据
+
+- **`useImperativeDialog`（`.` 与 `./Dialog` 两个导出位）**：审计列为 `unresolved`（待展开本地）。
+  逐项核对结论：**解析器限制，非源码差异**。审计脚本无法展开 Vue 适配类型
+  （`isOpen: ComputedRef<boolean>` ← 官方 `boolean` 快照；`element: ComputedRef<VNode>` ←
+  官方 `ReactNode`），两者是登记的 Vue 适配（ADR-5/6）。运行时行为已逐行对齐
+  `src/Dialog/useImperativeDialog.tsx`（96 行）：`show` 替换内容并合并
+  options、`hide` 关闭、关闭只经 `onOpenChange(false)` 同步。
+  **已修复的真实差异**：`element` 的 props 展开顺序——官方 JSX 中 `isOpen`/`onOpenChange`
+  在前、`{...defaultOptions}`/`{...options}` 在后（后者覆盖前者），Vue 版原为相反顺序；
+  已按官方顺序重写（`useImperativeDialog.ts`）。类型上 `DialogOptions` Omit 了这两键，
+  类型化消费无观测差异。行为由 `Dialog.test.ts` 的 `useImperativeDialog` 用例覆盖
+  （打开/替换内容/options 合并/Escape 同步/hide）。
+- **`Dialog` / `DialogHeader`（SFC，4 个导出位）**：`unresolved` 属解析器限制
+  （SFC 比对适配器未登记本族）。props 名/必选性已由属性审计独立核对；
+  本轮修复严格模式 TS 错误：`style`/`attrs.style` 在 Vue 可为字符串，
+  原 `toStyle` 调用类型不接受且运行时会把字符串错误展开为对象——两文件新增
+  `mergeStyleValues`（对象合并、字符串按 Vue 数组语义保序拼接）。

@@ -1147,7 +1147,9 @@ function measureCaption(
     return;
   }
 
-  const place = flow.firstElementChild;
+  // 图注流的首子是组件自己渲染的浮动元素（跨文档时 instanceof 不可靠，直接按
+  // 官方语义作为 HTMLElement 使用）。
+  const place = flow.firstElementChild as HTMLElement | null;
   if (!place) return;
   const placeBox = place.getBoundingClientRect();
   // Opening starts with the float hidden, so this layout has the text's natural lines.
