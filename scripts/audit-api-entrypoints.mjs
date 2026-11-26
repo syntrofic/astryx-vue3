@@ -1616,6 +1616,16 @@ function collectExports(read, {literals, records, signatures}, resolvePackageTyp
           record.file.replaceAll('\\', '/').endsWith('/packages/core/src/icons/generated.ts')) {
         return {generatedIconGlyph: true};
       }
+      // The Vue base-props carrier mirrors upstream BaseProps, but its event
+      // surface is expressed with Vue mapped types over `keyof Events`. Keep it
+      // as a nominal HTML-attributes carrier so component props can expand
+      // without treating renderer event implementation details as public API.
+      if (schema.name.text === 'BaseProps' && record.file.replaceAll('\\', '/').endsWith('/packages/core/src/BaseProps.ts')) {
+        return {reference: 'Omit', arguments: [
+          {library: 'vue', symbol: 'HTMLAttributes', arguments: [args[0] ?? {reference: 'HTMLElement', arguments: []}]},
+          {literals: ['"children"']},
+        ]};
+      }
       // Classes and enums are nominal public types. Expanding their private or
       // constructor members would make implementation details look like API.
       if (ts.isClassDeclaration(schema) || ts.isEnumDeclaration(schema)) {
