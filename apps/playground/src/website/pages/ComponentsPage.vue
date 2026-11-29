@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue';
+import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
 import {Card} from '@syntrofic/core/Card';
 import {ClickableCard} from '@syntrofic/core/ClickableCard';
@@ -12,28 +13,48 @@ import ComponentPreview from '../ComponentPreview.vue';
 import CodeExampleBlock from '../components/component-detail/CodeExampleBlock.vue';
 import ComponentSidebar from '../components/component-detail/ComponentSidebar.vue';
 import ComponentDetailPage from './ComponentDetailPage.vue';
-import {GALLERY_CATEGORIES, findComponentEntry, galleryItems, type GalleryItem} from '../data/componentLibrary';
+import {GALLERY_CATEGORIES, componentPackages, findComponentEntry, galleryItems, type GalleryItem} from '../data/componentLibrary';
 import NotFoundPage from './NotFoundPage.vue';
+import {FlaskConical} from '../components/docs/lucideIcons';
 
 const props = defineProps<{docSlug?: string}>();
 const isDetail = computed(() => Boolean(props.docSlug));
 const isMissingDetail = computed(() => isDetail.value && !findComponentEntry(props.docSlug));
 const items = galleryItems();
-const readyItems = computed(() => items.filter(item => item.isReady));
-const canaryItems = computed(() => items.filter(item => !item.isReady));
-const categories = computed(() => GALLERY_CATEGORIES.map(category => ({
-  category,
-  items: readyItems.value.filter(item => item.category === category).sort((a, b) => a.displayName.localeCompare(b.displayName)),
-})).filter(group => group.items.length > 0));
-const canaryCategories = computed(() => {
+
+interface GalleryGroup {
+  key: string;
+  label: string;
+  canary: boolean;
+  items: GalleryItem[];
+}
+
+const packageDisplayName = new Map(componentPackages.map(pkg => [pkg.name, pkg.displayName]));
+
+const readyGroups = computed<GalleryGroup[]>(() =>
+  GALLERY_CATEGORIES.map(category => ({
+    key: `ready-${category}`,
+    label: category,
+    canary: false,
+    // Upstream keeps registry order inside a category; it does not re-sort it.
+    items: items.filter(item => item.isReady && item.category === category),
+  })).filter(group => group.items.length > 0),
+);
+
+const canaryGroups = computed<GalleryGroup[]>(() => {
   const grouped = new Map<string, GalleryItem[]>();
-  for (const item of canaryItems.value) grouped.set(item.packageName, [...(grouped.get(item.packageName) ?? []), item]);
+  for (const item of items.filter(row => !row.isReady)) {
+    grouped.set(item.packageName, [...(grouped.get(item.packageName) ?? []), item]);
+  }
   return [...grouped.entries()].map(([packageName, rows]) => ({
-    packageName,
-    label: packageName.replace('@astryxdesign/', '').replace(/^./, char => char.toUpperCase()),
+    key: `canary-${packageName}`,
+    label: packageDisplayName.get(packageName) ?? packageName.replace('@astryxdesign/', '').replace(/^./, char => char.toUpperCase()),
+    canary: true,
     items: rows.sort((a, b) => a.displayName.localeCompare(b.displayName)),
   }));
 });
+
+const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
 </script>
 
 <template>
@@ -43,7 +64,8 @@ const canaryCategories = computed(() => {
     <ComponentSidebar />
     <div class="components-main">
       <VStack :gap="4" h-align="center" class="components-hero">
-        <Heading :level="1" type="display-1">Browse the library</Heading>
+        <!-- Upstream uses display Text here, not a heading element. -->
+        <Text type="display-1" class="components-title">Browse the library</Text>
         <Text type="large" color="secondary" class="components-subtitle">
           Every component, with copy-ready examples for every variant, state, and pattern.
         </Text>
@@ -68,30 +90,24 @@ const canaryCategories = computed(() => {
       </VStack>
 
       <VStack :gap="8" class="components-sections">
-        <VStack v-for="group in categories" :key="group.category" :gap="4">
+        <VStack v-for="group in groups" :key="group.key" :gap="4">
           <Divider />
-          <Heading :level="2">{{ group.category }}</Heading>
+          <div class="components-category-heading">
+            <Heading :level="2">{{ group.label }}</Heading>
+            <span v-if="group.canary" class="components-canary-icon" role="img" aria-label="Canary">
+              <component :is="FlaskConical" aria-hidden="true" />
+            </span>
+          </div>
           <Grid :columns="{minWidth: 300}" :gap="3" :row-gap="4" class="components-grid">
-            <ClickableCard v-for="item in group.items" :key="item.name" variant="transparent" :padding="0" :href="item.href" class="component-tile">
-              <VStack :gap="2">
+            <div v-for="item in group.items" :key="item.name" class="component-tile-wrap">
+              <ClickableCard variant="transparent" :padding="0" :href="item.href" class="component-tile">
                 <div class="component-thumb"><ComponentPreview :name="item.name" /></div>
-                <Text type="body" weight="medium">{{ item.displayName }}<template v-if="item.isDeprecated"> (Deprecated)</template></Text>
-                <Text type="supporting" color="secondary" :max-lines="3">{{ item.description }}</Text>
-              </VStack>
-            </ClickableCard>
-          </Grid>
-        </VStack>
-        <VStack v-for="group in canaryCategories" :key="group.packageName" :gap="4">
-          <Divider />
-          <Heading :level="2">{{ group.label }} <Text type="supporting" color="secondary">Canary</Text></Heading>
-          <Grid :columns="{minWidth: 300}" :gap="3" :row-gap="4" class="components-grid">
-            <ClickableCard v-for="item in group.items" :key="item.name" variant="transparent" :padding="0" :href="item.href" class="component-tile">
-              <VStack :gap="2">
-                <div class="component-thumb component-thumb--empty" />
-                <Text type="body" weight="medium">{{ item.displayName }}<template v-if="item.isDeprecated"> (Deprecated)</template></Text>
-                <Text type="supporting" color="secondary" :max-lines="3">{{ item.description }}</Text>
-              </VStack>
-            </ClickableCard>
+              </ClickableCard>
+              <div class="component-tile-label">
+                <Text type="supporting">{{ item.displayName }}</Text>
+                <Badge v-if="item.isDeprecated" variant="neutral" label="Deprecated" />
+              </div>
+            </div>
           </Grid>
         </VStack>
       </VStack>
@@ -115,8 +131,32 @@ const canaryCategories = computed(() => {
 }
 .components-subtitle { max-width: 680px; }
 .components-sections { width: 100%; }
+.components-category-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-2);
+}
+.components-canary-icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+  color: var(--color-text-secondary);
+}
+.components-canary-icon svg {
+  width: 1em;
+  height: 1em;
+}
 .components-grid { width: 100%; }
-.component-tile { height: 100%; }
+.component-tile-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+.component-tile {
+  display: block;
+  width: 100%;
+}
 .component-thumb {
   aspect-ratio: 16 / 10;
   display: flex;
@@ -126,9 +166,13 @@ const canaryCategories = computed(() => {
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-container);
   background: var(--color-background-muted);
-  padding: var(--spacing-4);
 }
-.component-thumb--empty { background: var(--color-background-muted); }
+.component-tile-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-height: 20px;
+}
 @media (max-width: 900px) {
   .components-shell { flex-direction: column; padding: var(--spacing-4); }
 }

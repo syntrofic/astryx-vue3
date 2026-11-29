@@ -13,7 +13,7 @@ against `@astryxdesign/core`, this replication compiles **Vue SFCs** against
 | Shell page | `../pages/PlaygroundPage.vue` | `PlaygroundClient.tsx` |
 | Trust protocol | `previewChannel.ts` | `previewChannel.ts` (ported) |
 | Frame lifecycle | `usePreviewFrame.ts` | `usePreviewFrame.tsx` |
-| Preview document | `preview/` + `playground-preview.html` | the preview route |
+| Preview document | `preview/` + `playground-preview.html`; canonical `/playground/preview` in production | the preview route |
 | SFC compile+evaluate | `vueRunner.ts`, `previewScope.ts` | `runner.ts` (target diverges) |
 | Share URLs | `compress.ts` | `lib/compress.ts` (fflate, byte-compatible; lz-string legacy decode intentionally omitted) |
 | Editor | `MonacoEditor.vue`, `monacoSetup.ts` | Monaco 0.55.1, self-hosted workers via vite `?worker`, github-light/dark themes vendored verbatim in `codeEditorThemes/` |
@@ -29,6 +29,13 @@ means the previewed code navigated away: port+nonce discarded, fresh iframe
 generation issued. 30s startup timeout surfaces a terminal error with Rebuild.
 The iframe is `sandbox="allow-scripts"` everywhere (dev adds `allow-same-origin`
 so vite dev assets resolve).
+
+Path adaptation: development navigates the frame to the live Vite input
+`/playground-preview.html`; production uses upstream's canonical
+`/playground/preview`, emitted by the build as `dist/playground/preview/index.html`.
+The dev server also answers `/playground/preview` for machine/route-contract
+clients. Exact endpoint semantics and static-host limitations live in
+`../ARCHITECTURE-NOTES.md`.
 
 ## Verified behavior (`apps/playground/scripts/playground-smoke.mjs`, 17/17)
 

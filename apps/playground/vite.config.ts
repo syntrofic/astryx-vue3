@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {blogPublication} from './src/website/data/blog-publication';
 import {storybookPublication} from './src/website/data/storybook-publication';
+import {upstreamServerEndpoints} from './src/website/upstreamServerEndpoints';
 
 const corePackageRoot = fileURLToPath(new URL('../../packages/core/', import.meta.url));
 const coreSourceRoot = fileURLToPath(new URL('../../packages/core/src/', import.meta.url));
@@ -125,7 +126,7 @@ function syntroficCoreSourceResolution() {
 }
 
 export default defineConfig({
-  plugins: [syntroficCoreSourceResolution(), vue(), blogPublication(), storybookPublication()],
+  plugins: [syntroficCoreSourceResolution(), upstreamServerEndpoints(), vue(), blogPublication(), storybookPublication()],
   // Lightning CSS feature exclusions. DirSelector (4): language and document
   // direction differ. LightDark (1048576): the compiled var() fallback freezes
   // inherited custom properties where they are declared, so nested dark Themes

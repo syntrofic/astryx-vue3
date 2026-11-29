@@ -50,10 +50,14 @@ function isDoDontSection(section: DocsSection): boolean {
 }
 
 function guidanceItems(blocks: DocsContentBlock[]) {
-  return blocks.map(block => ({
-    guidance: block.style === 'do',
-    description: (block.items ?? [])[0] ?? '',
-  }));
+  // Upstream flattens every item in each do/don't list. The list block is a
+  // grouping construct in the authored docs data, not a one-row practice.
+  return blocks.flatMap(block =>
+    (block.items ?? []).map(description => ({
+      guidance: block.style === 'do',
+      description,
+    })),
+  );
 }
 
 interface RenderUnit {

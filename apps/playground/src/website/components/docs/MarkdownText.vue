@@ -36,7 +36,7 @@ function MarkdownLink(linkProps: {href?: string}, {slots}: {slots: {default?: ()
       href: isExternal ? href : toSiteHref(href),
       target: isExternal ? '_blank' : undefined,
       rel: isExternal ? 'noreferrer' : undefined,
-      class: 'docs-prose-link',
+      class: 'docs-prose-link docs-markdown-link',
     },
     slots.default?.(),
   );

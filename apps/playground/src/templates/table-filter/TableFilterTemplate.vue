@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import {computed, h, onBeforeUnmount, ref, shallowRef, watch} from 'vue';
+import {Avatar} from '@syntrofic/core/Avatar';
 import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
+import {StatusDot} from '@syntrofic/core/StatusDot';
 import {Icon} from '@syntrofic/core/Icon';
 import {ToggleButton} from '@syntrofic/core/ToggleButton';
 import {Dialog, DialogHeader} from '@syntrofic/core/Dialog';
@@ -179,7 +181,11 @@ const plugins = computed(() => {
   const keys = view.value.columnKeys;
   return {
     sort,
-    selection: useTableSelection({...selection.value.selectionConfig, hasRowHighlight: false}),
+    selection: useTableSelection({
+      ...selection.value.selectionConfig,
+      getRowLabel: item => `${item.id} ${item.summary}`,
+      hasRowHighlight: false,
+    }),
     sticky: useTableStickyColumns<ServiceJob>({
       startKeys: compact.value ? [] : keys.slice(0, startCount),
       endKeys: !compact.value && endCount ? keys.slice(-endCount) : [],
@@ -197,18 +203,40 @@ const renderedColumns = computed(() => view.value.columnKeys.map(key => {
     width: key === 'summary' ? proportional(2) : pixel(key === 'address' ? 200 : 140),
     renderCell: item => {
       if (!item.id) return null;
-      if (key === 'summary') return h(Text, {weight: 'semibold', maxLines: 1}, () => item.summary);
+      const isDensityCompact = view.value.density === 'compact';
+      const cellLines = isDensityCompact ? 1 : 0;
+      const bodyText = (value: unknown) => h(Text, {
+        type: 'body',
+        ...(cellLines ? {maxLines: cellLines} : {}),
+      }, () => String(value));
+      if (key === 'summary') {
+        if (isDensityCompact) return h(Text, {type: 'body', maxLines: 1}, () => item.summary);
+        return h(HStack, {gap: 3, vAlign: 'center'}, () => h(VStack, {gap: 0}, () => [
+          h(Text, {type: 'body'}, () => item.summary),
+          h(Text, {type: 'supporting', color: 'secondary'}, () => item.id),
+        ]));
+      }
+      if (key === 'customer') return bodyText(item.customer);
+      if (key === 'technician') {
+        return h(HStack, {gap: 2, vAlign: 'center'}, () => [
+          h(Avatar, {name: item.technician, size: 'sm'}),
+          bodyText(item.technician),
+        ]);
+      }
       if (key === 'status') {
         const {label, badge} = STATUS_META[item.status];
-        return h(Badge, {variant: badge}, () => label);
+        return h(Badge, {variant: badge, label});
       }
       if (key === 'priority') {
         const {label, dot} = PRIORITY_META[item.priority];
-        return h('span', {class: 'job-priority', 'data-tone': dot}, label);
+        return h(HStack, {gap: 2, vAlign: 'center'}, () => [
+          h(StatusDot, {variant: dot, label, isPulsing: item.priority === 'urgent'}),
+          bodyText(label),
+        ]);
       }
-      if (key === 'quoted') return formatMoney(item.quoted);
-      if (key === 'scheduledAt') return formatScheduled(item.scheduledAt);
-      return String(item[key]);
+      if (key === 'quoted') return bodyText(formatMoney(item.quoted));
+      if (key === 'scheduledAt') return bodyText(formatScheduled(item.scheduledAt));
+      return bodyText(item[key]);
     },
   };
   return column;

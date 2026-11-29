@@ -32,8 +32,11 @@ import {useMediaQuery} from '../shared/composables';
 import GalleryPhoto from '../shared/GalleryPhoto.vue';
 import {AGREEMENTS, CATEGORIES, CHAPTERS, CURRENCIES, FIELD_HELP, LANGUAGES, MAX_CATEGORIES, MIN_DESCRIPTION, STEPS, TERRITORIES, TOTAL_RUNTIME} from './data';
 
-const hasRail = useMediaQuery('(min-width: 1000px)', false);
-const hasGuidance = useMediaQuery('(min-width: 1320px)', false);
+// The upstream docsite's server render uses the desktop shell for these
+// previews; starting with the desktop default keeps the first client render
+// identical, and the media query still corrects narrower viewports on mount.
+const hasRail = useMediaQuery('(min-width: 1000px)', true);
+const hasGuidance = useMediaQuery('(min-width: 1320px)', true);
 const step = ref(1);
 const attempted = reactive(new Set([0]));
 const form = ref<HTMLElement | null>(null);
@@ -191,7 +194,7 @@ const review = computed(() => [
               <TextInput v-model:value="fields.authorSite" label="Website" />
             </FormLayout>
             <FormLayout v-else-if="step === 1" default-optionality="optional">
-              <div data-wizard-field="title"><TextInput v-model:value="fields.title" label="Book title" is-required :status="status('title')" /></div>
+              <div data-wizard-field="title"><TextInput v-model:value="fields.title" label="Book title" is-required description="Enter the title exactly as it should appear in the store." :status="status('title')" /></div>
               <VStack :gap="2" data-wizard-field="cover">
                 <Text type="label">Cover image</Text>
                 <Text type="supporting" color="secondary">1200 × 1800 px or larger, JPG or PNG, under 5 MB.</Text>
@@ -217,15 +220,15 @@ const review = computed(() => [
                 </HStack>
                 <FieldStatus v-if="currentErrors.cover" type="error" variant="detached" :message="currentErrors.cover" />
               </VStack>
-              <div data-wizard-field="subtitle"><TextInput v-model:value="fields.subtitle" label="Subtitle" /></div>
+              <div data-wizard-field="subtitle"><TextInput v-model:value="fields.subtitle" label="Subtitle" description="A short line that complements the title." /></div>
               <Grid :columns="{minWidth: 180}" :gap="3">
                 <div data-wizard-field="edition"><TextInput v-model:value="fields.edition" label="Edition" /></div>
                 <Selector v-model:value="fields.language" label="Language" :options="languageOptions" />
-                <div data-wizard-field="series"><TextInput v-model:value="fields.series" label="Series" /></div>
-                <div data-wizard-field="seriesNumber"><NumberInput v-model:value="fields.seriesNumber" label="Number in series" :status="status('seriesNumber')" /></div>
+                <div data-wizard-field="series"><TextInput v-model:value="fields.series" label="Series" description="We create the series if it does not exist yet." /></div>
+                <div data-wizard-field="seriesNumber"><NumberInput v-model:value="fields.seriesNumber" label="Number in series" description="Where this book falls in the reading order." :status="status('seriesNumber')" /></div>
               </Grid>
-              <div data-wizard-field="blurb"><TextArea v-model:value="fields.blurb" label="Description" is-required :status="status('blurb')" /></div>
-              <MultiSelector v-model:value="fields.categories" label="Categories" :options="categoryOptions" trigger-display="badges" :status="status('categories')" />
+              <div data-wizard-field="blurb"><TextArea v-model:value="fields.blurb" label="Description" is-required :rows="5" :max-length="2000" description="The blurb readers see. Lead with the hook, not the genre." :status="status('blurb')" /></div>
+              <MultiSelector v-model:value="fields.categories" label="Categories" is-required :options="categoryOptions" trigger-display="badges" description="Choose up to 3. The first one decides which charts the book appears in." :status="status('categories')" />
             </FormLayout>
             <FormLayout v-else-if="step === 2" default-optionality="optional">
               <RadioList v-model:value="fields.scope" label="Where the book is sold">
