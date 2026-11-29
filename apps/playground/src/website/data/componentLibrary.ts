@@ -408,6 +408,108 @@ export function exampleAnchorId(id: string): string {
   return `example-${String(id).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
 }
 
+// ── Prerendered upstream example/showcase blocks ────────────────────────────
+// The upstream docsite renders authored React example blocks live on every
+// component page. `scripts/generate-example-previews.mjs` server-renders each
+// block once with the upstream's own React runtime; the Vue pages embed the
+// static HTML, so the visible text is byte-faithful to the upstream initial
+// render. The embedded previews are not interactive.
+
+export interface PrerenderedExample {
+  name: string;
+  anchorId: string;
+  description: string;
+  registryItemPath: string | null;
+  source: string;
+  html: string | null;
+}
+
+export interface PrerenderedShowcase {
+  basename: string;
+  html: string | null;
+  registryItemPath: string | null;
+}
+
+export interface ComponentExamplePayload {
+  component: string;
+  examples: PrerenderedExample[];
+  showcase: PrerenderedShowcase | null;
+}
+
+const exampleBlockLoaders = import.meta.glob('./example-blocks/*.json', {import: 'default'}) as
+  Record<string, () => Promise<ComponentExamplePayload>>;
+
+const exampleBlockCache = new Map<string, Promise<ComponentExamplePayload | null>>();
+
+export function hasExampleBlocks(name: string): boolean {
+  return `./example-blocks/${name}.json` in exampleBlockLoaders;
+}
+
+export function loadComponentExamples(name: string): Promise<ComponentExamplePayload | null> {
+  let pending = exampleBlockCache.get(name);
+  if (!pending) {
+    const loader = exampleBlockLoaders[`./example-blocks/${name}.json`];
+    pending = loader ? loader().catch(() => null) : Promise.resolve(null);
+    exampleBlockCache.set(name, pending);
+  }
+  return pending;
+}
+
+// ── shadcn registry install commands ────────────────────────────────────────
+// Mirrors apps/docsite/src/lib/shadcnRegistry.mjs in the pinned upstream. The
+// install URL upstream generates is constant (the registry origin is the
+// production host and is not a preview).
+
+const CORE_PACKAGE = '@astryxdesign/core';
+const SHADCN_CLI_VERSION = '4.19.0';
+export const SHADCN_REGISTRY_ORIGIN = 'https://astryx.atmeta.com/shadcn';
+export const SHADCN_REGISTRY_IS_PREVIEW = false;
+
+export function slugifyRegistryName(value: string): string {
+  return String(value)
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase();
+}
+
+function packageSlug(packageName: string): string {
+  return slugifyRegistryName(packageName.replace(/^@astryxdesign\//, ''));
+}
+
+interface RegistryMeta {
+  slug?: string;
+  aliases?: string[];
+}
+
+function registrySlug(registry: RegistryMeta | string | null | undefined, fallback: string): string {
+  if (registry && typeof registry === 'object' && typeof registry.slug === 'string') {
+    return registry.slug;
+  }
+  return slugifyRegistryName(fallback);
+}
+
+/** `componentRegistryIdentity(...).path` upstream. */
+export function shadcnComponentItemPath(
+  packageName: string,
+  componentName: string,
+  isHook = false,
+  registry: RegistryMeta | string | null = null,
+): string {
+  const root = isHook ? 'hooks' : 'components';
+  const slug = registrySlug(registry, componentName);
+  const packagePart = packageName === CORE_PACKAGE ? '' : `${packageSlug(packageName)}/`;
+  return `${root}/${packagePart}${slug}`;
+}
+
+export function shadcnInstallCommand(
+  itemPath: string,
+  registryOrigin = SHADCN_REGISTRY_ORIGIN,
+): string {
+  return `npx shadcn@${SHADCN_CLI_VERSION} add ${registryOrigin}/${itemPath}.json`;
+}
+
 export function stripCodeExampleCopyrightHeader(code: string): string {
   return code.replace(/^(\uFEFF?(?:#![^\r\n]*(?:\r?\n))?)\/\/ Copyright \(c\) Meta Platforms, Inc\. and affiliates\.\r?\n(?:\r?\n)*/, '$1');
 }
