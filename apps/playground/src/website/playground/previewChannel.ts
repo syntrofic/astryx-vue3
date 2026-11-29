@@ -66,9 +66,12 @@
  * frame that just proved it loaded the URL the playground chose.
  *
  * NOTE (Vue replication): upstream serves the preview at the route
- * `/playground/preview`. This site is a hash-routed SPA, so the preview is a
- * separate vite HTML entry `/playground-preview.html` — same document
- * isolation, same protocol, different path. See docs in the playground README.
+ * `/playground/preview`. This site is a hash-routed SPA whose preview is a
+ * separate vite HTML entry. Production uses the upstream path (the build emits
+ * the same document as its directory index); development keeps the direct vite
+ * entry `/playground-preview.html` so the runner stays hot, while the dev
+ * middleware also serves the upstream path for machine clients. Same document
+ * isolation, same protocol. See docs in the playground README.
  */
 
 /** Playground -> preview, on the window: the port transfer. */
@@ -76,7 +79,7 @@ export const PREVIEW_CONNECT = 'astryx-preview-connect';
 /** Preview -> playground, on the window: "I am the document you navigated to". */
 export const PREVIEW_HELLO = 'astryx-preview-hello';
 
-const PREVIEW_PATH = '/playground-preview.html';
+const PREVIEW_PATH = import.meta.env.PROD ? '/playground/preview' : '/playground-preview.html';
 const NONCE_PARAM = 'nonce';
 
 /** A fresh, unguessable nonce for one preview document generation. */
