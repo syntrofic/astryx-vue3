@@ -1,104 +1,123 @@
+// Snapshot the pinned Astryx blog registry and public blog assets.
 // Pinned Astryx blog source and assets © Meta Platforms, Inc. and affiliates (MIT).
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
+import {copyFile, mkdir, readFile, readdir} from 'node:fs/promises';
+import {dirname, join, relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {
+  UPSTREAM_REVISION,
+  UPSTREAM_ROOT,
+  importFile,
+  writeGeneratedJson,
+} from './snapshot-upstream.mjs';
 
-const revision = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
-const raw = `https://raw.githubusercontent.com/meta/astryx/${revision}/`;
-const docsite = 'apps/docsite/';
-const postsPath = `${docsite}src/content/blog/posts/`;
-const publicPath = `${docsite}public`;
-const assetDirectory = new URL('../../../public/website/blog/', import.meta.url);
-const [localSources, localTree] = process.argv.slice(2);
+const POSTS_DIR = join(UPSTREAM_ROOT, 'apps/docsite/src/content/blog/posts');
+const FIXTURES_DIR = join(UPSTREAM_ROOT, 'apps/docsite/src/content/blog/fixtures');
+const PUBLIC_DIR = join(UPSTREAM_ROOT, 'apps/docsite/public');
+const UPSTREAM_BLOG_PUBLIC = join(PUBLIC_DIR, 'blog');
+const LOCAL_BLOG_PUBLIC = fileURLToPath(new URL('../../../public/website/blog/', import.meta.url));
 
-async function get(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${response.status} ${url}`);
-  return response;
+const postsModule = await importFile(
+  join(UPSTREAM_ROOT, 'apps/docsite/src/lib/blog/posts.mjs'),
+);
+const {collectBlogImages} = await importFile(
+  join(UPSTREAM_ROOT, 'apps/docsite/scripts/lib/blog-images.mjs'),
+);
+const {
+  collectExampleAssets,
+  collectTags,
+  collectTypes,
+  discoverPosts,
+} = postsModule;
+
+// Local development and canary upstream builds include drafts. In particular this
+// preserves meet-astryx-from-shadcn with draft:true instead of dropping it.
+const posts = discoverPosts(POSTS_DIR, {includeDrafts: true});
+const fixturePosts = discoverPosts(FIXTURES_DIR, {includeDrafts: true});
+for (const fixture of fixturePosts) {
+  if (posts.some(post => post.slug === fixture.slug)) {
+    throw new Error(`Blog fixture "${fixture.slug}" has the same slug as a post`);
+  }
 }
+const types = collectTypes(posts);
+const tags = collectTags(posts);
+const {darkImages, imageSizes} = collectBlogImages(PUBLIC_DIR);
 
-const tree = localTree ? JSON.parse(await readFile(localTree, 'utf8'))
-  : await (await get(`https://api.github.com/repos/meta/astryx/git/trees/${revision}?recursive=1`)).json();
-const files = new Set(tree.tree.filter(node => node.type === 'blob').map(node => node.path));
-
-function scalar(raw) {
-  const text = raw.trim();
-  if (text.startsWith('"') && text.endsWith('"')) return JSON.parse(text);
-  if (text.startsWith("'") && text.endsWith("'")) return text.slice(1, -1);
-  return text;
-}
-
-function frontmatter(rawMarkdown) {
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(rawMarkdown);
-  if (!match) throw new Error('Missing blog frontmatter');
-  const metadata = {};
-  const lines = match[1].split(/\r?\n/);
-  let field;
-  for (const line of lines) {
-    const key = /^([\w-]+):\s*(.*)$/.exec(line);
-    if (key) {
-      field = key[1];
-      metadata[field] = !key[2] ? [] : key[2].startsWith('[')
-        ? key[2].slice(1, -1).split(',').map(scalar)
-        : scalar(key[2]);
-    } else {
-      const item = /^\s+- (.+)$/.exec(line);
-      const href = /^\s+href:\s*(.+)$/.exec(line);
-      if (item && Array.isArray(metadata[field])) {
-        metadata[field].push(field === 'relatedDocs' ? {title: scalar(item[1].replace(/^title:\s*/, ''))} : scalar(item[1]));
-      } else if (href && Array.isArray(metadata[field]) && field === 'relatedDocs') {
-        metadata[field].at(-1).href = scalar(href[1]);
-      } else if (line.trim() && !line.trim().startsWith('#')) {
-        throw new Error(`Unsupported blog frontmatter line: ${line}`);
-      }
+async function walkFiles(dir) {
+  const entries = await readdir(dir, {withFileTypes: true});
+  const files = [];
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...await walkFiles(full));
+    } else if (entry.isFile()) {
+      files.push(full);
     }
   }
-  return {metadata, body: match[2].trim()};
+  return files;
 }
 
-const posts = (await Promise.all([...files]
-  .filter(path => path.startsWith(postsPath) && path.endsWith('.md'))
-  .map(async path => {
-    const sourceText = localSources ? await readFile(join(localSources, path.replaceAll('/', '_')), 'utf8')
-      : await (await get(raw + path)).text();
-    const {metadata, body} = frontmatter(sourceText);
-    if (metadata.draft === 'true') return null;
-    const {draft: _draft, ...post} = metadata;
-    const slug = path.slice(postsPath.length, -3);
-    const words = body.replace(/```[\s\S]*?```/g, ' ').replace(/[#>*_`~\-]/g, ' ').split(/\s+/).filter(Boolean).length;
-    return {...post, slug, body, readingTimeMinutes: Math.max(1, Math.round(words / 200))};
-  }))).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+function posix(pathname) {
+  return pathname.split('\\').join('/');
+}
 
-const existing = {
-  '/blog/authors/astryx-team.png': 'astryx-team.png',
-  '/blog/astryx-is-now-available-in-v0/cover.png': 'v0-cover.png',
-  '/blog/astryx-meetup-are-design-systems-still-valuable/cover.jpg': 'meetup-cover.jpg',
-  '/blog/building-for-people-and-agents/cover.png': 'people-agents-cover.png',
-};
-const imagePaths = new Set(posts.flatMap(post => [
-  post.coverImage,
-  ...Array.from(post.body.matchAll(/!\[[^\]]*\]\((\/[^\s)]+)/g), match => match[1]),
-].filter(Boolean)));
-const assets = {...existing};
+// Copy the upstream public/blog tree byte-for-byte into the Vue site's public
+// directory, preserving upstream's <slug>/<asset> layout. Legacy root-level
+// author/cover files already in the Vue tree are left untouched for its chrome.
+await mkdir(LOCAL_BLOG_PUBLIC, {recursive: true});
+const upstreamFiles = (await walkFiles(UPSTREAM_BLOG_PUBLIC)).sort();
+const assets = {};
+for (const file of upstreamFiles) {
+  const local = posix(relative(UPSTREAM_BLOG_PUBLIC, file));
+  const target = join(LOCAL_BLOG_PUBLIC, local);
+  await mkdir(dirname(target), {recursive: true});
+  await copyFile(file, target);
+  assets[`/blog/${local}`] = local;
+}
+
+// Compatibility map for the current Vue renderer: light image URL → local dark file.
+// The upstream-faithful list is retained separately as darkImages.
 const darkAssets = {};
-const downloads = new Map();
-function registerAsset(path) {
-  if (assets[path]) return true;
-  if (!files.has(publicPath + path)) return false;
-  const local = path.replace(/^\/blog\//, '').replace(/^\//, '');
-  assets[path] = local;
-  downloads.set(path, local);
-  return true;
+for (const darkPath of darkImages) {
+  const lightPath = darkPath.replace(/\.dark(\.[^./]+)$/, '$1');
+  if (assets[lightPath] && assets[darkPath]) {
+    darkAssets[lightPath] = assets[darkPath];
+  }
 }
-for (const path of imagePaths) {
-  if (!registerAsset(path)) continue;
-  const dark = path.replace(/(\.[a-z0-9]+)$/i, '.dark$1');
-  if (dark !== path && registerAsset(dark)) darkAssets[path] = assets[dark];
+
+// Post-local live-example modules. JSON cannot carry upstream's dynamic import
+// loaders, so the registry carries each specifier's upstream-relative path and
+// exact source text for the Vue playground bridge.
+const exampleAssets = {};
+for (const {slug, dir} of [
+  ...posts.map(post => ({slug: post.slug, dir: POSTS_DIR})),
+  ...fixturePosts.map(post => ({slug: post.slug, dir: FIXTURES_DIR})),
+]) {
+  const modules = collectExampleAssets(dir, slug);
+  if (modules.length === 0) continue;
+  exampleAssets[slug] = {};
+  for (const item of modules) {
+    exampleAssets[slug][item.specifier] = {
+      path: posix(relative(UPSTREAM_ROOT, item.file)),
+      source: await readFile(item.file, 'utf-8'),
+    };
+  }
 }
-await Promise.all([...downloads].map(async ([path, local]) => {
-  const target = new URL(local, assetDirectory);
-  await mkdir(new URL('./', target), {recursive: true});
-  const response = await get(raw + publicPath + path);
-  await writeFile(target, Buffer.from(await response.arrayBuffer()));
-}));
-await writeFile(new URL('blog.generated.json', import.meta.url),
-  JSON.stringify({posts, assets, darkAssets}, null, 2) + '\n');
+
+await writeGeneratedJson('blog.generated.json', {
+  target: 'canary',
+  upstreamRevision: UPSTREAM_REVISION,
+  posts,
+  types,
+  tags,
+  blogPostCount: posts.length,
+  fixturePosts,
+  assets,
+  darkAssets,
+  darkImages,
+  imageSizes,
+  exampleAssets,
+});
+
+console.log(`blog registry: ${posts.length} posts (${posts.filter(post => post.draft).length} draft), ${fixturePosts.length} fixtures`);
+console.log(`  assets: ${upstreamFiles.length} files copied; dark variants: ${darkImages.length}; posts with example assets: ${Object.keys(exampleAssets).length}`);
+console.log(`  draft slugs: ${posts.filter(post => post.draft).map(post => post.slug).join(', ') || 'none'}`);

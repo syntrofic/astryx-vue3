@@ -1,46 +1,128 @@
+// Snapshot pinned upstream package changelogs using the docsite's pagination contract.
 // Release notes © Meta Platforms, Inc. and affiliates, MIT (LICENSES/Astryx-MIT.txt).
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, readdir, unlink, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {
+  UPSTREAM_REVISION,
+  UPSTREAM_ROOT,
+  writeGeneratedJson,
+} from './snapshot-upstream.mjs';
 
-const revision = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
 const repository = 'https://github.com/meta/astryx';
-const source = `https://raw.githubusercontent.com/meta/astryx/${revision}/packages`;
-const input = process.argv[2];
-const output = new URL('./changelog/', import.meta.url);
-const releasesPerPage = 5;
-const releaseHeading = /^#\s+(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)[ \t]*$/gm;
+const output = fileURLToPath(new URL('./changelog/', import.meta.url));
+const RELEASES_PER_PAGE = 5;
+const DEFAULT_PACKAGE = '@astryxdesign/core';
+const CLI_PACKAGE = '@astryxdesign/cli';
+const RELEASE_SEPARATOR = '\n\n---\n\n';
+const RELEASE_HEADING = /^#\s+\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
-async function readChangelog(pkg) {
-  if (input) return readFile(join(input, `packages_${pkg}_CHANGELOG.md`), 'utf8');
-  const response = await fetch(`${source}/${pkg}/CHANGELOG.md`);
-  if (!response.ok) throw new Error(`Unable to read ${pkg} changelog (${response.status})`);
-  return response.text();
+// Canary changelog packages. Themes are deliberately excluded by upstream.
+// Input order is the upstream packageText order (alphabetical); upstream then
+// pins core first and cli second with a stable sort.
+const PACKAGE_SLUGS = ['charts', 'cli', 'core', 'lab', 'richtext'];
+
+function stripTitle(markdown) {
+  return markdown.replace(/^#\s+.+\n+/, '');
 }
 
+/** Exact upstream changelogPages.ts splitReleases(). */
+function splitReleases(content) {
+  const releases = [];
+  for (const line of stripTitle(content).split('\n')) {
+    if (RELEASE_HEADING.test(line.trimEnd()) || releases.length === 0) {
+      releases.push([]);
+    }
+    releases[releases.length - 1]?.push(line);
+  }
+  return releases
+    .map(lines =>
+      lines
+        .join('\n')
+        .replace(/\n+---\s*$/, '')
+        .trim(),
+    )
+    .filter(release => release !== '');
+}
+
+function packagePriority(pkg) {
+  if (pkg === DEFAULT_PACKAGE) return 0;
+  if (pkg === CLI_PACKAGE) return 1;
+  return 2;
+}
+
+function packageSlug(name) {
+  return name.replace(/^@[^/]+\//, '');
+}
+
+function changelogPagePath(slug, page, defaultSlug) {
+  if (page > 1) return `/changelog/${slug}/${page}`;
+  return slug === defaultSlug ? '/changelog' : `/changelog/${slug}`;
+}
+
+const entries = [];
+for (const slug of PACKAGE_SLUGS) {
+  const packagePath = `packages/${slug}`;
+  const changelogPath = join(UPSTREAM_ROOT, packagePath, 'CHANGELOG.md');
+  const content = (await readFile(changelogPath, 'utf-8')).replace(/\r\n?/g, '\n');
+  entries.push({
+    slug,
+    pkg: `@astryxdesign/${slug}`,
+    packagePath,
+    content,
+  });
+}
+
+const displayed = entries
+  .filter(entry => !entry.pkg.startsWith('@astryxdesign/theme-'))
+  .sort((a, b) => packagePriority(a.pkg) - packagePriority(b.pkg));
+const defaultSlug = packageSlug(
+  (displayed.find(entry => entry.pkg === DEFAULT_PACKAGE) ?? displayed[0])?.pkg ?? '',
+);
+
 await mkdir(output, {recursive: true});
-const packages = await Promise.all(['core', 'cli', 'richtext'].map(async slug => {
-  const authored = (await readChangelog(slug)).replace(/\r\n/g, '\n');
-  const headings = Array.from(authored.matchAll(releaseHeading));
-  if (!headings.length) throw new Error(`No releases in the ${slug} changelog`);
-  const releases = headings.map((heading, index) => ({
-    version: heading[1],
-    body: authored.slice(heading.index + heading[0].length, headings[index + 1]?.index)
-      .replace(/\n+---\s*$/, '').trim(),
-  }));
-  const pageCount = Math.ceil(releases.length / releasesPerPage);
-  await Promise.all(Array.from({length: pageCount}, (_, index) =>
-    writeFile(new URL(`${slug}-${index + 1}.json`, output), JSON.stringify(
-      releases.slice(index * releasesPerPage, (index + 1) * releasesPerPage),
-    ) + '\n'),
-  ));
-  return {
-    slug, name: `@astryxdesign/${slug}`, pageCount,
-    source: `${repository}/blob/${revision}/packages/${slug}/CHANGELOG.md`,
-    releases: releases.map(({version, body}, index) => ({
-      version, page: Math.floor(index / releasesPerPage) + 1,
-      categories: [...new Set(Array.from(body.matchAll(/^#### (.+)$/gm), match => match[1]))],
-    })),
-  };
-}));
-await writeFile(new URL('./changelog.generated.json', import.meta.url),
-  JSON.stringify(packages, null, 2) + '\n');
+for (const file of await readdir(output)) {
+  if (/^[a-z]+-\d+\.json$/.test(file)) await unlink(join(output, file));
+}
+
+const packages = [];
+for (const entry of displayed) {
+  const slug = packageSlug(entry.pkg);
+  const releaseTexts = splitReleases(entry.content);
+  if (releaseTexts.length === 0) throw new Error(`No releases in the ${slug} changelog`);
+  const pageCount = Math.max(1, Math.ceil(releaseTexts.length / RELEASES_PER_PAGE));
+  const releases = releaseTexts.map((text, index) => {
+    const version = /^#\s+(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\s*$/.exec(text.split('\n', 1)[0])?.[1];
+    if (!version) throw new Error(`Release ${index + 1} in ${slug} does not start with a version heading`);
+    return {
+      version,
+      page: Math.floor(index / RELEASES_PER_PAGE) + 1,
+      // `body` is the exact upstream release string, including its level-one
+      // version heading. Pages join five of these with upstream's separator.
+      body: text,
+      categories: [...new Set(Array.from(text.matchAll(/^#### (.+)$/gm), match => match[1]))],
+    };
+  });
+
+  for (let page = 1; page <= pageCount; page += 1) {
+    const pageReleases = releases.slice((page - 1) * RELEASES_PER_PAGE, page * RELEASES_PER_PAGE);
+    await writeFile(join(output, `${slug}-${page}.json`), `${JSON.stringify(pageReleases)}\n`);
+  }
+
+  packages.push({
+    slug,
+    name: entry.pkg,
+    href: changelogPagePath(slug, 1, defaultSlug),
+    pageCount,
+    releaseCount: releases.length,
+    source: `${repository}/blob/${UPSTREAM_REVISION}/${entry.packagePath}/CHANGELOG.md`,
+    releases: releases.map(({version, page, categories}) => ({version, page, categories})),
+  });
+}
+
+await writeGeneratedJson('changelog.generated.json', packages);
+
+console.log(`changelog registry: ${packages.length} packages (${packages.map(pkg => pkg.slug).join(', ')})`);
+for (const pkg of packages) {
+  console.log(`  ${pkg.slug}: ${pkg.releaseCount} releases, ${pkg.pageCount} pages of ${RELEASES_PER_PAGE}`);
+}

@@ -1,91 +1,132 @@
 <script setup lang="ts">
-/**
- * 官网 Components 页：复刻官方「Browse the library」布局
- * —— 左侧组件索引（sticky）+ 右侧按分类分组的 live preview 卡片网格。
- *
- * 组件清单来自 docs/specs/components（官方 174 个公开名、11 个分类，
- * 分类顺序与官方站点一致）；预览用已移植组件实时渲染。
- */
-import {COMPONENTS, COMPONENT_COUNT} from '../data/components';
-import ComponentPreview from '../ComponentPreview.vue';
+import {computed} from 'vue';
 import {Button} from '@syntrofic/core/Button';
-import {componentSection, useSiteSection} from '../router';
+import {Card} from '@syntrofic/core/Card';
+import {ClickableCard} from '@syntrofic/core/ClickableCard';
+import {Divider} from '@syntrofic/core/Divider';
+import {Grid} from '@syntrofic/core/Grid';
+import {Popover} from '@syntrofic/core/Popover';
+import {HStack, VStack} from '@syntrofic/core/Stack';
+import {Heading, Text} from '@syntrofic/core/Text';
+import ComponentPreview from '../ComponentPreview.vue';
+import CodeExampleBlock from '../components/component-detail/CodeExampleBlock.vue';
+import ComponentSidebar from '../components/component-detail/ComponentSidebar.vue';
+import ComponentDetailPage from './ComponentDetailPage.vue';
+import {GALLERY_CATEGORIES, galleryItems, type GalleryItem} from '../data/componentLibrary';
 
-useSiteSection('components');
-
-const openExternal = (url: string) => {
-  window.open(url, '_blank', 'noopener');
-};
-
-const scrollToCategory = (category: string) => {
-  const el = document.getElementById(`category-${category.replace(/\s+/g, '-').toLowerCase()}`);
-  el?.scrollIntoView({behavior: 'smooth', block: 'start'});
-};
+const props = defineProps<{docSlug?: string}>();
+const isDetail = computed(() => Boolean(props.docSlug));
+const items = galleryItems();
+const readyItems = computed(() => items.filter(item => item.isReady));
+const canaryItems = computed(() => items.filter(item => !item.isReady));
+const categories = computed(() => GALLERY_CATEGORIES.map(category => ({
+  category,
+  items: readyItems.value.filter(item => item.category === category).sort((a, b) => a.displayName.localeCompare(b.displayName)),
+})).filter(group => group.items.length > 0));
+const canaryCategories = computed(() => {
+  const grouped = new Map<string, GalleryItem[]>();
+  for (const item of canaryItems.value) grouped.set(item.packageName, [...(grouped.get(item.packageName) ?? []), item]);
+  return [...grouped.entries()].map(([packageName, rows]) => ({
+    packageName,
+    label: packageName.replace('@astryxdesign/', '').replace(/^./, char => char.toUpperCase()),
+    items: rows.sort((a, b) => a.displayName.localeCompare(b.displayName)),
+  }));
+});
 </script>
 
 <template>
-  <div class="s-page">
-    <div class="site-container">
-      <div class="s-page__head">
-        <h1 class="s-page__title">Browse the library</h1>
-        <p class="s-page__subtitle">
-          Every component, from layout primitives to AI surfaces.
-        </p>
-        <div class="s-discover__actions">
-          <Button
-            label="Fix a typo"
-            variant="primary"
-            size="lg"
-            :xstyle="{height: '36px', borderRadius: '9999px', paddingInline: '24px'}"
-            @click="openExternal('https://github.com/meta/astryx')" />
-          <Button
-            label="View Figma"
-            variant="secondary"
-            size="lg"
-            :xstyle="{height: '36px', borderRadius: '9999px', paddingInline: '24px'}" />
-        </div>
-      </div>
+  <ComponentDetailPage v-if="isDetail" :doc-slug="docSlug" />
+  <div v-else class="components-shell">
+    <ComponentSidebar />
+    <div class="components-main">
+      <VStack :gap="4" h-align="center" class="components-hero">
+        <Heading :level="1" type="display-1">Browse the library</Heading>
+        <Text type="large" color="secondary" class="components-subtitle">
+          Every component, with copy-ready examples for every variant, state, and pattern.
+        </Text>
+        <HStack :gap="3" wrap="wrap" h-align="center">
+          <Popover label="Install core library" :padding="3" :width="360">
+            <Button variant="primary" size="lg" label="Install core library" />
+            <template #content>
+              <VStack :gap="3">
+                <VStack :gap="1">
+                  <Text type="supporting" weight="semibold">1. Install the package</Text>
+                  <Card variant="default" :padding="0"><CodeExampleBlock code="npm install @astryxdesign/core" language="bash" has-copy-button /></Card>
+                </VStack>
+                <VStack :gap="1">
+                  <Text type="supporting" weight="semibold">2. Import a component</Text>
+                  <Card variant="default" :padding="0"><CodeExampleBlock code="import {Button} from '@astryxdesign/core/Button';" language="typescript" has-copy-button /></Card>
+                </VStack>
+              </VStack>
+            </template>
+          </Popover>
+          <Button variant="secondary" size="lg" label="View Figma" href="https://www.figma.com/community/file/1659998707120781098/astryx-library-community" target="_blank" />
+        </HStack>
+      </VStack>
 
-      <div class="s-components-layout">
-        <aside class="s-components-sidebar" aria-label="Components">
-          <span class="s-components-sidebar__head">
-            Overview · {{ COMPONENT_COUNT }} components
-          </span>
-          <button
-            v-for="group in COMPONENTS"
-            :key="group.category"
-            class="s-components-sidebar__link"
-            type="button"
-            @click="scrollToCategory(group.category)">
-            <span class="s-components-sidebar__icon" aria-hidden="true">◆</span>
-            {{ group.category }}
-            <span class="s-components-sidebar__count">{{ group.components.length }}</span>
-          </button>
-        </aside>
-
-        <div class="s-components-main">
-          <section
-            v-for="group in COMPONENTS"
-            :id="`category-${group.category.replace(/\s+/g, '-').toLowerCase()}`"
-            :key="group.category"
-            class="s-component-group">
-            <h2 class="s-component-group__title">{{ group.category }}</h2>
-            <div class="s-component-grid">
-              <div
-                v-for="component in group.components"
-                :key="component.name"
-                class="s-component-tile s-site-section"
-                :id="componentSection(component.name)"
-                tabindex="-1">
-                <div class="s-component-tile__preview">
-                  <ComponentPreview :name="component.name" />
-                </div>
-                <span class="s-component-tile__name">{{ component.displayName }}</span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
+      <VStack :gap="8" class="components-sections">
+        <VStack v-for="group in categories" :key="group.category" :gap="4">
+          <Divider />
+          <Heading :level="2">{{ group.category }}</Heading>
+          <Grid :columns="{minWidth: 300}" :gap="3" :row-gap="4" class="components-grid">
+            <ClickableCard v-for="item in group.items" :key="item.name" variant="transparent" :padding="0" :href="item.href" class="component-tile">
+              <VStack :gap="2">
+                <div class="component-thumb"><ComponentPreview :name="item.name" /></div>
+                <Text type="body" weight="medium">{{ item.displayName }}<template v-if="item.isDeprecated"> (Deprecated)</template></Text>
+                <Text type="supporting" color="secondary" :max-lines="3">{{ item.description }}</Text>
+              </VStack>
+            </ClickableCard>
+          </Grid>
+        </VStack>
+        <VStack v-for="group in canaryCategories" :key="group.packageName" :gap="4">
+          <Divider />
+          <Heading :level="2">{{ group.label }} <Text type="supporting" color="secondary">Canary</Text></Heading>
+          <Grid :columns="{minWidth: 300}" :gap="3" :row-gap="4" class="components-grid">
+            <ClickableCard v-for="item in group.items" :key="item.name" variant="transparent" :padding="0" :href="item.href" class="component-tile">
+              <VStack :gap="2">
+                <div class="component-thumb component-thumb--empty" />
+                <Text type="body" weight="medium">{{ item.displayName }}<template v-if="item.isDeprecated"> (Deprecated)</template></Text>
+                <Text type="supporting" color="secondary" :max-lines="3">{{ item.description }}</Text>
+              </VStack>
+            </ClickableCard>
+          </Grid>
+        </VStack>
+      </VStack>
     </div>
   </div>
 </template>
+
+<style scoped>
+.components-shell {
+  display: flex;
+  gap: var(--spacing-8);
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding: var(--spacing-6);
+}
+.components-main { flex: 1; min-width: 0; }
+.components-hero {
+  align-items: center;
+  text-align: center;
+  padding-block: var(--spacing-10, 80px) var(--spacing-8);
+}
+.components-subtitle { max-width: 680px; }
+.components-sections { width: 100%; }
+.components-grid { width: 100%; }
+.component-tile { height: 100%; }
+.component-thumb {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-container);
+  background: var(--color-background-muted);
+  padding: var(--spacing-4);
+}
+.component-thumb--empty { background: var(--color-background-muted); }
+@media (max-width: 900px) {
+  .components-shell { flex-direction: column; padding: var(--spacing-4); }
+}
+</style>

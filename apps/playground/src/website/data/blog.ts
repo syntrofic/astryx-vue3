@@ -7,16 +7,17 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  dek?: string;
+  dek: string | null;
   date: string;
-  updatedAt?: string;
+  updatedAt: string | null;
   type: string;
   authors: string[];
   tags: string[];
-  coverImage?: string;
-  coverAlt?: string;
-  releasePackage?: string;
-  relatedDocs?: Array<{title: string; href: string}>;
+  draft: boolean;
+  coverImage: string | null;
+  coverAlt: string | null;
+  releasePackage: string | null;
+  relatedDocs: Array<{title: string; href: string}> | null;
   readingTimeMinutes: number;
   body: string;
 }

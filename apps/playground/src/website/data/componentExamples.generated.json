@@ -1,0 +1,954 @@
+{
+  "target": "canary",
+  "upstreamRevision": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "exampleOrder": {
+    "Chart": [
+      "Bar and trend line",
+      "Stable numeric window"
+    ],
+    "ChartAxis": [
+      "Bottom and left axes",
+      "Dense category labels"
+    ],
+    "ChartGrid": [
+      "Horizontal guides",
+      "Horizontal and vertical guides"
+    ],
+    "ChartLegend": [
+      "Generated chart legend",
+      "Standalone legend"
+    ],
+    "ChartSwatch": [
+      "Bar series swatch",
+      "Series-driven swatch"
+    ],
+    "ChartTooltip": [
+      "Generated chart tooltip",
+      "Direct composition"
+    ],
+    "AvatarGroupOverflow": [
+      "Default overflow count",
+      "Custom count text"
+    ],
+    "Banner": [
+      "Announce an async outcome from its transition handler"
+    ],
+    "BottomSheet": [
+      "Basic",
+      "Tall sheet (a list)",
+      "Collapsible to half the screen",
+      "A peek, a working height, and full",
+      "Hug height (fits content)",
+      "Long scrolling content",
+      "Multi-step flow (one sheet at a time, each step replaces the last)",
+      "Stacked sheets (drill-in: list, order, edit)",
+      "Detail sheet inside the list sheet that opens it",
+      "Deep link into a stack (several sheets open in one update)",
+      "Mobile keyboard",
+      "No scrim",
+      "Protect form input"
+    ],
+    "BottomSheetSwitcher": [
+      "Replacement: the same three-step flow as standalone sheets"
+    ],
+    "Button": [
+      "Actions in narrow rows"
+    ],
+    "Calendar": [
+      "A custom month view in the Persian calendar"
+    ],
+    "Card": [
+      "Cards sharing a row on a phone, with long IDs"
+    ],
+    "CheckboxListItem": [
+      "Rich label with an overriding aria-label"
+    ],
+    "DialogHeader": [
+      "Basic",
+      "With close button",
+      "With a link in the subtitle",
+      "With start and end content"
+    ],
+    "Drawer": [
+      "Basic",
+      "Modal or non-modal (hasScrim)",
+      "Edit form with footer actions",
+      "Slide in from the start edge",
+      "Width budget: pixels or any CSS length"
+    ],
+    "DrawerHeader": [
+      "With close button",
+      "With subtitle and end content"
+    ],
+    "Field": [
+      "Filter bar",
+      "Wrap a custom control"
+    ],
+    "Indicator": [
+      "Restyle an indicator (the common path)",
+      "Replace an indicator with your own component",
+      "Use radio visuals for single selection"
+    ],
+    "Layout": [
+      "Page with a details panel inside AppShell"
+    ],
+    "Markdown": [
+      "Inline display",
+      "GFM autolinks",
+      "Linkable headings",
+      "First-party soft breaks",
+      "Source-line stamps",
+      "Text transform helper",
+      "Semantic fence helper",
+      "Source decoration helper",
+      "Native frontmatter",
+      "Compatible Remark plugin",
+      "Entity links",
+      "Math renderer"
+    ],
+    "Outline": [
+      "Basic",
+      "Compact (density=\"compact\")",
+      "Controlled active section",
+      "Generate items from markdown",
+      "Scoped scroll container (split pane, modal, panel)",
+      "Navigate callbacks (flash the heading on arrival)"
+    ],
+    "Popover": [
+      "Flush surface for a list of rows",
+      "Roomier surface for a form"
+    ],
+    "PowerSearch": [
+      "Keep the popover on every device"
+    ],
+    "useResizable": [
+      "Structured fixed pixels",
+      "One-time structured default",
+      "Any element, sized by the hook",
+      "Live percentage floor",
+      "Live percentage ceiling"
+    ],
+    "Section": [
+      "Center a Section with a maximum width"
+    ],
+    "SegmentedControl": [
+      "In a narrow card"
+    ],
+    "Tab": [
+      "Underline the whole tab in one strip",
+      "Describe a tab with help text"
+    ],
+    "Table": [
+      "Open a row from a link in its main cell",
+      "Open a row in a side panel"
+    ],
+    "TableSelectionToolbar": [
+      "Select every matching row across server pages"
+    ],
+    "useTableFiltering": [
+      "Filtered table with an empty state for no matches"
+    ],
+    "useTablePagination": [
+      "Typed rows, one page at a time"
+    ],
+    "useTableRowExpansion": [
+      "Master-detail order rows",
+      "Migrating from tree rows to the tree plugin"
+    ],
+    "useTableSelection": [
+      "Rows without a checkbox and rows with a disabled checkbox",
+      "Accessible per-row checkbox names",
+      "Opt out of the checked-row wash"
+    ],
+    "useTableSelectionState": [
+      "Bulk action with the selection state"
+    ],
+    "useTableSortable": [
+      "Let useTableSortableState sort the rows",
+      "Sort the rows yourself from the sort state",
+      "Custom order: a status rank and a tags array"
+    ],
+    "useTableTreeData": [
+      "File tree with expandable folders"
+    ],
+    "Timer": [
+      "Elapsed duration",
+      "Stopwatch clock",
+      "Operation that started before mount",
+      "Match surrounding text",
+      "Prominent elapsed time"
+    ],
+    "InternationalizationProvider": [
+      "Load a shipped Astryx locale catalog",
+      "Mirror the layout for right-to-left text",
+      "Change one Astryx string across your app",
+      "Provide a local fallback catalog",
+      "Show Calendar in the Persian calendar",
+      "Show Calendar and DateInput in another calendar"
+    ],
+    "CircularProgress": [
+      "Determinate with value label",
+      "Indeterminate",
+      "Custom value format",
+      "Disabled"
+    ],
+    "CommentPin": [
+      "Single thread",
+      "Grouped threads",
+      "Unread threads with participant overflow",
+      "Sizes",
+      "Host-owned placement"
+    ],
+    "CommentComposer": [
+      "New comment"
+    ],
+    "CommentThread": [
+      "Margin comment",
+      "In a popover that keeps unsaved drafts"
+    ],
+    "Comments": [
+      "Comments panel",
+      "Inside a card",
+      "Inline comments",
+      "Live collaboration state",
+      "Resolved threads"
+    ],
+    "DialogHeroHeader": [
+      "Onboarding dialog",
+      "Hidden title (media carries the message)"
+    ],
+    "DiffViewer": [
+      "Unified diff from a patch",
+      "Split view",
+      "Diff two versions of a text",
+      "Bars, character highlighting, no row tint",
+      "Review comments"
+    ],
+    "EmojiPicker": [
+      "Inline picker",
+      "In a popover"
+    ],
+    "ListInput": [
+      "Tag options",
+      "Controlled guest list",
+      "Mailing list",
+      "Budget allocation",
+      "Family member declaration"
+    ],
+    "MediaPlayer": [
+      "Video player",
+      "Muted autoplay loop",
+      "Video with captions",
+      "Podcast episode",
+      "Voice memo",
+      "Inline voice note",
+      "Custom layout"
+    ],
+    "TransferListSelector": [
+      "Default immediate selector",
+      "Staged commit",
+      "Independent transfer and reorder constraints",
+      "Migrating from isReorderable to reorderable",
+      "Saved views in a custom ComplexSelector"
+    ]
+  },
+  "setupExamples": {},
+  "examples": {
+    "Chart": [
+      {
+        "label": "Bar and trend line",
+        "code": "import {Chart, ChartAxis, ChartGrid, bar, line} from '@astryxdesign/charts';\n\nconst series = [\n  bar('revenue', {label: 'Revenue'}),\n  line('trend', {label: 'Trend'}),\n];\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={series}\n  title=\"Monthly revenue\"\n  grid={<ChartGrid horizontal />}\n  axes={\n    <>\n      <ChartAxis position=\"bottom\" />\n      <ChartAxis position=\"left\" />\n    </>\n  }\n  legend\n  tooltip\n/>;"
+      },
+      {
+        "label": "Stable numeric window",
+        "code": "<Chart\n  data={streamedValues}\n  xKey=\"timestamp\"\n  series={[line('value')]}\n  xDomain={[windowStart, windowEnd]}\n  yDomain={[0, 100]}\n  title=\"Live utilization\"\n/>;"
+      }
+    ],
+    "ChartAxis": [
+      {
+        "label": "Bottom and left axes",
+        "code": "import {Chart, ChartAxis, ChartGrid, bar} from '@astryxdesign/charts';\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[bar('revenue')]}\n  grid={<ChartGrid horizontal />}\n  axes={\n    <>\n      <ChartAxis position=\"bottom\" />\n      <ChartAxis position=\"left\" tickFormat={value => String(value)} />\n    </>\n  }\n/>;"
+      },
+      {
+        "label": "Dense category labels",
+        "code": "<ChartAxis\n  position=\"bottom\"\n  truncate={12}\n  showTicks\n/>;"
+      }
+    ],
+    "ChartGrid": [
+      {
+        "label": "Horizontal guides",
+        "code": "import {Chart, ChartGrid, bar} from '@astryxdesign/charts';\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[bar('revenue')]}\n  grid={<ChartGrid />}\n/>;"
+      },
+      {
+        "label": "Horizontal and vertical guides",
+        "code": "<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[bar('revenue')]}\n  grid={<ChartGrid horizontal vertical tickCount={6} />}\n/>;"
+      }
+    ],
+    "ChartLegend": [
+      {
+        "label": "Generated chart legend",
+        "code": "import {Chart, bar, line} from '@astryxdesign/charts';\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[\n    bar('revenue', {label: 'Revenue'}),\n    line('forecast', {label: 'Forecast'}),\n  ]}\n  legend={{position: 'top', alignment: 'start'}}\n/>;"
+      },
+      {
+        "label": "Standalone legend",
+        "code": "import {ChartLegend} from '@astryxdesign/charts';\n\n<ChartLegend\n  items={[\n    {label: 'Revenue', color: '#3b82f6', type: 'bar'},\n    {label: 'Forecast', color: '#f59e0b', type: 'line'},\n  ]}\n  position=\"start\"\n  alignment=\"center\"\n/>;"
+      }
+    ],
+    "ChartSwatch": [
+      {
+        "label": "Bar series swatch",
+        "code": "import {ChartSwatch} from '@astryxdesign/charts';\n\n<ChartSwatch color=\"#3b82f6\" variant=\"square\" />;"
+      },
+      {
+        "label": "Series-driven swatch",
+        "code": "import {\n  ChartSwatch,\n  swatchVariantForType,\n} from '@astryxdesign/charts';\n\n<ChartSwatch\n  color={series.color}\n  variant={swatchVariantForType(series.type)}\n/>;"
+      }
+    ],
+    "ChartTooltip": [
+      {
+        "label": "Generated chart tooltip",
+        "code": "import {Chart, bar, line} from '@astryxdesign/charts';\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[\n    bar('revenue', {label: 'Revenue'}),\n    line('forecast', {label: 'Forecast'}),\n  ]}\n  tooltip\n/>;"
+      },
+      {
+        "label": "Direct composition",
+        "code": "import {Chart, ChartTooltip, line} from '@astryxdesign/charts';\n\nconst series = [line('revenue', {label: 'Revenue'})];\n\n<Chart data={monthlyRevenue} xKey=\"month\" series={series}>\n  <ChartTooltip\n    series={series}\n    placement=\"top\"\n    showHoverDots={false}\n  />\n</Chart>;"
+      }
+    ],
+    "AvatarGroupOverflow": [
+      {
+        "label": "Default overflow count",
+        "code": "\n<AvatarGroup size=\"lg\">\n  {users.slice(0, 3).map(user => (\n    <Avatar key={user.id} src={user.src} name={user.name} />\n  ))}\n  <AvatarGroupOverflow count={users.length - 3} />\n</AvatarGroup>\n"
+      },
+      {
+        "label": "Custom count text",
+        "code": "\n<AvatarGroup size=\"lg\">\n  {users.slice(0, 3).map(user => (\n    <Avatar key={user.id} src={user.src} name={user.name} />\n  ))}\n  <AvatarGroupOverflow count={12}>12+</AvatarGroupOverflow>\n</AvatarGroup>\n"
+      }
+    ],
+    "Banner": [
+      {
+        "label": "Announce an async outcome from its transition handler",
+        "code": "import {useState} from 'react';\nimport {Banner} from '@astryxdesign/core/Banner';\nimport {Button} from '@astryxdesign/core/Button';\nimport {useAnnounce} from '@astryxdesign/core/hooks';\n\nfunction SaveSettings() {\n  const announce = useAnnounce();\n  const [result, setResult] = useState<'success' | 'error' | null>(null);\n\n  async function handleSave() {\n    try {\n      await saveSettings();\n      setResult('success');\n      announce('Settings saved');\n    } catch {\n      setResult('error');\n      announce('Settings could not be saved');\n    }\n  }\n\n  return (\n    <>\n      <Button label=\"Save settings\" onClick={handleSave} />\n      {result != null ? (\n        <Banner\n          status={result}\n          title={result === 'success' ? 'Settings saved' : 'Save failed'}\n        />\n      ) : null}\n    </>\n  );\n}"
+      }
+    ],
+    "BottomSheet": [
+      {
+        "label": "Basic",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Filters\">\n  <FilterControls />\n</BottomSheet>"
+      },
+      {
+        "label": "Tall sheet (a list)",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Nearby places\"\n  height=\"tall\">\n  <PlaceList />\n</BottomSheet>"
+      },
+      {
+        "label": "Collapsible to half the screen",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Nearby places\"\n  height=\"tall\"\n  snapPoints={[0.5]}>\n  <PlaceList />\n</BottomSheet>"
+      },
+      {
+        "label": "A peek, a working height, and full",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Route\"\n  height=\"tall\"\n  snapPoints={['96px', '50%']}>\n  <RouteDetails />\n</BottomSheet>"
+      },
+      {
+        "label": "Hug height (fits content)",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Share\"\n  height=\"hug\">\n  <ShareActions />\n</BottomSheet>"
+      },
+      {
+        "label": "Long scrolling content",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Release notes\"\n  height=\"hug\">\n  <ReleaseNotes />\n</BottomSheet>"
+      },
+      {
+        "label": "Multi-step flow (one sheet at a time, each step replaces the last)",
+        "code": "// One value names the open step. Moving on closes one sheet and opens the\n// next in the same update: the next step rises above the current one, which\n// fades once it has arrived. A dismissed step closes the flow.\nconst [step, setStep] = useState(null);\nconst stepProps = own => ({\n  isOpen: step === own,\n  onOpenChange: isOpen => !isOpen && setStep(current => (current === own ? null : current)),\n});\n<>\n  <Button label=\"Start\" onClick={() => setStep('details')} />\n  <BottomSheet {...stepProps('details')} label=\"Details\">\n    <Button label=\"Continue\" onClick={() => setStep('confirm')} />\n  </BottomSheet>\n  <BottomSheet {...stepProps('confirm')} label=\"Confirm\">\n    <Button label=\"Back\" onClick={() => setStep('details')} />\n    <Button label=\"Done\" onClick={() => setStep(null)} />\n  </BottomSheet>\n</>"
+      },
+      {
+        "label": "Stacked sheets (drill-in: list, order, edit)",
+        "code": "const [isListOpen, setIsListOpen] = useState(false);\nconst [orderId, setOrderId] = useState(null);\nconst [isEditing, setIsEditing] = useState(false);\nconst closeAll = () => {\n  setIsListOpen(false);\n  setOrderId(null);\n  setIsEditing(false);\n};\n<>\n  <Button label=\"Orders\" onClick={() => setIsListOpen(true)} />\n  <BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Orders\">\n    {orders.map(order => (\n      <Button key={order.id} label={order.title} onClick={() => setOrderId(order.id)} />\n    ))}\n  </BottomSheet>\n  {/* Opens over the list; the list recedes and stays mounted. */}\n  <BottomSheet\n    isOpen={orderId != null}\n    onOpenChange={open => !open && setOrderId(null)}\n    label=\"Order\">\n    <Button label=\"Edit\" onClick={() => setIsEditing(true)} />\n    <Button label=\"Close all\" onClick={closeAll} />\n  </BottomSheet>\n  <BottomSheet isOpen={isEditing} onOpenChange={setIsEditing} label=\"Edit order\">\n    <Button label=\"Save\" onClick={() => setIsEditing(false)} />\n  </BottomSheet>\n</>"
+      },
+      {
+        "label": "Detail sheet inside the list sheet that opens it",
+        "code": "function PlaceRow({place}) {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button label={place.name} onClick={() => setIsOpen(true)} />\n      {/* Rendered in the list sheet's content: stacks above it, leaves with it, and comes back with it while still open. */}\n      <BottomSheet isOpen={isOpen} onOpenChange={setIsOpen} label={place.name}>\n        <PlaceDetail place={place} />\n      </BottomSheet>\n    </>\n  );\n}\n\n<BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Places\">\n  {places.map(place => <PlaceRow key={place.id} place={place} />)}\n</BottomSheet>"
+      },
+      {
+        "label": "Deep link into a stack (several sheets open in one update)",
+        "code": "// From a URL: list, order and editor open together. With no open order\n// between them, tree order decides: the list is at the bottom, the editor on top.\nconst [isListOpen, setIsListOpen] = useState(() => route.list);\nconst [orderId, setOrderId] = useState(() => route.orderId);\nconst [isEditing, setIsEditing] = useState(() => route.edit);\n<>\n  <BottomSheet isOpen={isListOpen} onOpenChange={setIsListOpen} label=\"Orders\">…</BottomSheet>\n  <BottomSheet isOpen={orderId != null} onOpenChange={open => !open && setOrderId(null)} label=\"Order\">…</BottomSheet>\n  <BottomSheet isOpen={isEditing} onOpenChange={setIsEditing} label=\"Edit order\">…</BottomSheet>\n</>"
+      },
+      {
+        "label": "Mobile keyboard",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Add a comment\"\n  height=\"tall\">\n  <LongCommentForm />\n</BottomSheet>"
+      },
+      {
+        "label": "No scrim",
+        "code": "const [isOpen, setIsOpen] = useState(true);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Nearby places\"\n  hasScrim={false}>\n  <PlaceList />\n</BottomSheet>"
+      },
+      {
+        "label": "Protect form input",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<BottomSheet\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  purpose=\"form\"\n  label=\"Edit profile\">\n  <ProfileForm onSave={() => setIsOpen(false)} />\n</BottomSheet>"
+      }
+    ],
+    "BottomSheetSwitcher": [
+      {
+        "label": "Replacement: the same three-step flow as standalone sheets",
+        "code": "const [step, setStep] = useState(null);\n\n<>\n  <Button label=\"Start\" onClick={() => setStep('details')} />\n  <BottomSheet isOpen={step === 'details'} onOpenChange={o => !o && setStep(c => (c === 'details' ? null : c))} label=\"Details\" height=\"hug\">\n    <SetupDetails />\n    <Button label=\"Continue\" onClick={() => setStep('preferences')} />\n  </BottomSheet>\n  <BottomSheet isOpen={step === 'preferences'} onOpenChange={o => !o && setStep(c => (c === 'preferences' ? null : c))} label=\"Preferences\" height=\"hug\">\n    <Preferences />\n    <Button label=\"Back\" onClick={() => setStep('details')} />\n    <Button label=\"Continue\" onClick={() => setStep('confirm')} />\n  </BottomSheet>\n  <BottomSheet isOpen={step === 'confirm'} onOpenChange={o => !o && setStep(c => (c === 'confirm' ? null : c))} label=\"Confirm\" height=\"hug\">\n    <Confirmation />\n    <Button label=\"Back\" onClick={() => setStep('preferences')} />\n    <Button label=\"Done\" onClick={() => setStep(null)} />\n  </BottomSheet>\n</>"
+      }
+    ],
+    "Button": [
+      {
+        "label": "Actions in narrow rows",
+        "code": "\nimport {useState} from 'react';\nimport {Button} from '@astryxdesign/core/Button';\nimport {Card} from '@astryxdesign/core/Card';\nimport {Heading} from '@astryxdesign/core/Heading';\nimport {HStack} from '@astryxdesign/core/HStack';\nimport {Icon} from '@astryxdesign/core/Icon';\nimport {IconButton} from '@astryxdesign/core/IconButton';\nimport {StackItem} from '@astryxdesign/core/Stack';\nimport {TextInput} from '@astryxdesign/core/TextInput';\nimport {VStack} from '@astryxdesign/core/VStack';\n\n// On a phone (or any card narrower than its actions), a labelled Button\n// shrinks with its row and truncates its label with an ellipsis instead of\n// overflowing or being clipped by the card. The full label stays the\n// accessible name. Icon-only buttons keep their square size.\nfunction ReviewersCard() {\n  const [emails, setEmails] = useState('');\n  return (\n    <Card maxWidth={560}>\n      <VStack gap={4}>\n        <HStack gap={2} vAlign=\"center\">\n          <StackItem size=\"fill\">\n            <Heading level={3} maxLines={1}>\n              Design review\n            </Heading>\n          </StackItem>\n          <Button label=\"Request review from the design team\" size=\"sm\" />\n          <IconButton\n            label=\"More review options\"\n            icon={<Icon icon=\"moreHorizontal\" />}\n            variant=\"ghost\"\n            size=\"sm\"\n          />\n        </HStack>\n        <TextInput\n          label=\"Reviewer emails\"\n          placeholder=\"name@example.com\"\n          value={emails}\n          onChange={setEmails}\n        />\n        {/* In a 320px form footer the long primary action truncates.\n            StackItem size=\"static\" keeps the short Cancel label whole. */}\n        <HStack gap={2} hAlign=\"end\">\n          <StackItem size=\"static\">\n            <Button label=\"Cancel\" variant=\"secondary\" />\n          </StackItem>\n          <Button label=\"Send invitations to all 12 reviewers\" variant=\"primary\" />\n        </HStack>\n      </VStack>\n    </Card>\n  );\n}\n"
+      }
+    ],
+    "Calendar": [
+      {
+        "label": "A custom month view in the Persian calendar",
+        "code": "import {Button} from '@astryxdesign/core/Button';\nimport {\n  useCalendarDays,\n  useCalendarNavigation,\n} from '@astryxdesign/core/Calendar';\n\nfunction PersianMonth() {\n  const {monthYearLabel, visibleCalendarMonths, navigateMonth} =\n    useCalendarNavigation({initialValue: '2026-10-30', calendar: 'persian'});\n  // visibleCalendarMonths[0] is {year: 1405, month: 8}: Aban 1405.\n  const {weeks} = useCalendarDays({\n    ...visibleCalendarMonths[0],\n    calendar: 'persian',\n  });\n  return (\n    <section aria-label={monthYearLabel}>\n      <Button label=\"Previous month\" onClick={() => navigateMonth(-1)} />\n      <Button label=\"Next month\" onClick={() => navigateMonth(1)} />\n      {weeks.map(week => (\n        <div key={week[0].iso}>\n          {week.map(day => (\n            <span key={day.iso} data-date={day.iso}>\n              {day.isOutside ? '' : day.dayNumber}\n            </span>\n          ))}\n        </div>\n      ))}\n    </section>\n  );\n}"
+      }
+    ],
+    "Card": [
+      {
+        "label": "Cards sharing a row on a phone, with long IDs",
+        "code": "\nimport {Card} from '@astryxdesign/core/Card';\nimport {Grid} from '@astryxdesign/core/Grid';\nimport {VStack} from '@astryxdesign/core/VStack';\nimport {Heading} from '@astryxdesign/core/Heading';\nimport {Text} from '@astryxdesign/core/Text';\n\nconst payouts = [\n  {label: 'Payout', amount: '$1,240.00', id: 'po_1Q8ZK4X7M2N5P3R6T9V1W4YB'},\n  {label: 'Refund', amount: '-$86.50', id: 're_3NfK9Lm2Qx7Vb4Tz8Rw1Hy6C'},\n  {label: 'Adjustment', amount: '$12.00', id: 'adj_7Hq2Wm9Kx4Lz8Vn3Rb6Tf1PD'},\n];\n\n// Each card takes one grid track and shrinks with it, so three cards fit a\n// 390px phone without widening the page. The ID cannot wrap, so it truncates\n// with maxLines={1} (the full value shows in a tooltip) instead of running\n// past the card edge.\nfunction PayoutCards() {\n  return (\n    <Grid columns={3} gap={3}>\n      {payouts.map(payout => (\n        <Card key={payout.id}>\n          <VStack gap={1}>\n            <Heading level={3}>{payout.label}</Heading>\n            <Text hasTabularNumbers>{payout.amount}</Text>\n            <Text type=\"supporting\" maxLines={1}>\n              {payout.id}\n            </Text>\n          </VStack>\n        </Card>\n      ))}\n    </Grid>\n  );\n}\n"
+      }
+    ],
+    "CheckboxListItem": [
+      {
+        "label": "Rich label with an overriding aria-label",
+        "code": "<CheckboxListItem\n  label={<span>Pro plan <Badge label=\"Recommended\" /></span>}\n  aria-label=\"Pro plan Recommended option\"\n  value=\"pro\"\n/>"
+      }
+    ],
+    "DialogHeader": [
+      {
+        "label": "Basic",
+        "code": "\nimport {DialogHeader} from '@astryxdesign/core/Dialog';\n\n<DialogHeader title=\"Delete file?\" subtitle=\"This action cannot be undone.\" />;\n"
+      },
+      {
+        "label": "With close button",
+        "code": "\nimport {useState} from 'react';\nimport {DialogHeader} from '@astryxdesign/core/Dialog';\n\nfunction Header() {\n  const [, setIsOpen] = useState(true);\n\n  // Passing onOpenChange renders a close button that calls it with false.\n  return <DialogHeader title=\"Settings\" onOpenChange={setIsOpen} />;\n}\n"
+      },
+      {
+        "label": "With a link in the subtitle",
+        "code": "\nimport {DialogHeader} from '@astryxdesign/core/Dialog';\nimport {Link} from '@astryxdesign/core/Link';\n\n<DialogHeader\n  title=\"Share conversation\"\n  subtitle={\n    <>\n      Anyone with the link can view it. Review the{' '}\n      <Link href=\"#sharing-policy\">sharing policy</Link> first.\n    </>\n  }\n/>;\n"
+      },
+      {
+        "label": "With start and end content",
+        "code": "\nimport {DialogHeader} from '@astryxdesign/core/Dialog';\nimport {Icon} from '@astryxdesign/core/Icon';\nimport {Badge} from '@astryxdesign/core/Badge';\n\n<DialogHeader\n  title=\"Notifications\"\n  startContent={<Icon icon=\"chevronLeft\" size=\"sm\" />}\n  endContent={<Badge label=\"3\" />}\n/>;\n"
+      }
+    ],
+    "Drawer": [
+      {
+        "label": "Basic",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<>\n  <Button label=\"Open drawer\" onClick={() => setIsOpen(true)} />\n  <Drawer\n    isOpen={isOpen}\n    onOpenChange={setIsOpen}\n    label=\"Details\"\n    width={360}>\n    <Layout\n      header={<DrawerHeader title=\"Details\" onOpenChange={setIsOpen} />}\n      content={\n        <LayoutContent>\n          <Text type=\"body\">Close with Escape, the scrim, or the close button.</Text>\n        </LayoutContent>\n      }\n    />\n  </Drawer>\n</>\n// Modal by default: the scrim dims the page and focus is trapped. Escape, a\n// scrim click, or the header's close button closes it, and focus returns to\n// the trigger."
+      },
+      {
+        "label": "Modal or non-modal (hasScrim)",
+        "code": "const [openModal, setOpenModal] = useState(false);\nconst [openPanel, setOpenPanel] = useState(false);\n<>\n  {/* Modal (default): the scrim dims the page, focus is trapped, and a\n      scrim click closes. */}\n  <Drawer isOpen={openModal} onOpenChange={setOpenModal} label=\"Edit details\">\n    <EditForm />\n  </Drawer>\n  {/* Non-modal: no scrim, no focus trap; the page behind stays interactive.\n      With no scrim to click, the header's close button is the visible exit. */}\n  <Drawer\n    isOpen={openPanel}\n    onOpenChange={setOpenPanel}\n    label=\"Details\"\n    hasScrim={false}>\n    <Layout\n      header={<DrawerHeader title=\"Details\" onOpenChange={setOpenPanel} />}\n      content={<LayoutContent><DetailsPanel /></LayoutContent>}\n    />\n  </Drawer>\n</>"
+      },
+      {
+        "label": "Edit form with footer actions",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<Drawer\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Edit host\"\n  purpose=\"form\">\n  <Layout\n    header={<DrawerHeader title=\"Edit host\" onOpenChange={setIsOpen} />}\n    content={<LayoutContent><HostFields /></LayoutContent>}\n    footer={\n      <LayoutFooter>\n        <HStack gap={2} hAlign=\"end\">\n          <Button label=\"Cancel\" variant=\"secondary\" onClick={() => setIsOpen(false)} />\n          <Button label=\"Save\" variant=\"primary\" onClick={save} />\n        </HStack>\n      </LayoutFooter>\n    }\n  />\n</Drawer>\n// purpose=\"form\" keeps Escape but ignores scrim clicks, so a stray click\n// outside does not discard edits. The footer stays pinned while the fields\n// scroll."
+      },
+      {
+        "label": "Slide in from the start edge",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<Drawer\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Navigation\"\n  side=\"start\">\n  <NavPanel />\n</Drawer>\n// 'start' is left in LTR and mirrors under RTL; 'end' (the default) is the\n// inspector convention."
+      },
+      {
+        "label": "Width budget: pixels or any CSS length",
+        "code": "const [isOpen, setIsOpen] = useState(false);\n<Drawer\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  label=\"Details\"\n  width=\"50%\">\n  <DetailsPanel />\n</Drawer>\n// A number is pixels (width={320}); a string is any CSS length ('32rem',\n// '50%'). The budget also caps the drawer on mobile."
+      }
+    ],
+    "DrawerHeader": [
+      {
+        "label": "With close button",
+        "code": "\nimport {useState} from 'react';\nimport {Drawer, DrawerHeader} from '@astryxdesign/core/Drawer';\nimport {Layout, LayoutContent} from '@astryxdesign/core/Layout';\n\nfunction Inspector() {\n  const [isOpen, setIsOpen] = useState(true);\n\n  // Passing onOpenChange renders a close button that calls it with false.\n  return (\n    <Drawer isOpen={isOpen} onOpenChange={setIsOpen} label=\"Details\">\n      <Layout\n        header={<DrawerHeader title=\"Details\" onOpenChange={setIsOpen} />}\n        content={<LayoutContent>Content</LayoutContent>}\n      />\n    </Drawer>\n  );\n}\n"
+      },
+      {
+        "label": "With subtitle and end content",
+        "code": "\nimport {DrawerHeader} from '@astryxdesign/core/Drawer';\nimport {Badge} from '@astryxdesign/core/Badge';\n\n<DrawerHeader\n  title=\"web-prod-04\"\n  subtitle=\"us-east-1\"\n  endContent={<Badge label=\"Healthy\" />}\n/>;\n"
+      }
+    ],
+    "Field": [
+      {
+        "label": "Filter bar",
+        "code": "\nimport {useState} from 'react';\nimport {HStack} from '@astryxdesign/core/HStack';\nimport {Icon} from '@astryxdesign/core/Icon';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {StackItem} from '@astryxdesign/core/Stack';\nimport {TextInput} from '@astryxdesign/core/TextInput';\n\n// Every Field-based input (TextInput, Selector, DateInput, ...) can be shrunk\n// by its row, so a filter bar never pushes the page sideways. Let the row wrap\n// so that on a phone the search box keeps a full line and the selectors move\n// below it; on wider screens everything stays on one line, with the search box\n// taking the free space.\nfunction OrdersFilterBar() {\n  const [query, setQuery] = useState('');\n  const [status, setStatus] = useState('Awaiting fulfillment');\n  const [region, setRegion] = useState('All regions');\n  const [sort, setSort] = useState('Newest first');\n  return (\n    <HStack gap={2} wrap=\"wrap\" vAlign=\"center\">\n      <StackItem size=\"fill\">\n        <TextInput\n          label=\"Search orders\"\n          isLabelHidden\n          placeholder=\"Search by order or customer\"\n          startIcon={<Icon icon=\"search\" />}\n          value={query}\n          onChange={setQuery}\n        />\n      </StackItem>\n      <Selector\n        label=\"Status\"\n        isLabelHidden\n        options={['All statuses', 'Awaiting fulfillment', 'Shipped', 'Delivered', 'Returned']}\n        value={status}\n        onChange={setStatus}\n      />\n      <Selector\n        label=\"Region\"\n        isLabelHidden\n        options={['All regions', 'North America', 'Europe', 'Asia Pacific']}\n        value={region}\n        onChange={setRegion}\n      />\n      <Selector\n        label=\"Sort\"\n        isLabelHidden\n        options={['Newest first', 'Oldest first', 'Highest total']}\n        value={sort}\n        onChange={setSort}\n      />\n    </HStack>\n  );\n}\n"
+      },
+      {
+        "label": "Wrap a custom control",
+        "code": "\nfunction CustomSliderField() {\n  return (\n    <Field\n      label=\"Confidence\"\n      inputID=\"confidence-slider\"\n      description=\"Choose how strict the review should be.\"\n      descriptionID=\"confidence-help\"\n      status={{type: 'success', message: 'Recommended default'}}\n      statusVariant=\"detached\">\n      <input\n        id=\"confidence-slider\"\n        type=\"range\"\n        min={0}\n        max={100}\n        defaultValue={60}\n        aria-describedby=\"confidence-help\"\n      />\n    </Field>\n  );\n}\n"
+      }
+    ],
+    "Indicator": [
+      {
+        "label": "Restyle an indicator (the common path)",
+        "code": "// Indicators render the same stable class targets wherever they appear, so\n// one component override reaches the form control, the menu row, and any\n// selection slot themed to use it. No indicator-specific API needed.\ndefineTheme({\n  name: 'brand',\n  components: {\n    'checkbox-indicator': {\n      base: {borderRadius: 'var(--radius-full)', borderWidth: '2px'},\n      checked: {\n        backgroundColor: 'var(--color-accent)',\n        borderColor: 'var(--color-accent)',\n      },\n      'checked+disabled': {backgroundColor: 'var(--color-background-muted)'},\n    },\n    'radio-indicator': {base: {borderWidth: '2px'}},\n    'radio-indicator-dot': {base: {borderRadius: '2px'}},\n  },\n});"
+      },
+      {
+        "label": "Replace an indicator with your own component",
+        "code": "// When the shape itself is wrong, hand the theme a component. It receives\n// {state, size, isDisabled, children} and nothing else.\n//\n// Use theme tokens, never raw values — run `astryx docs tokens` for the\n// full set. Color: --color-accent, --color-on-accent, --color-border,\n// --color-border-emphasized, --color-background-surface,\n// --color-background-muted. Radius: --radius-inner, --radius-full.\n// Border width: --border-width.\nimport {isRenderable} from '@astryxdesign/core/utils';\n\nfunction BrandCheckbox({state, size = 'md', isDisabled, children}) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      style={{\n        width: size === 'sm' ? 20 : 24,\n        height: size === 'sm' ? 20 : 24,\n        borderRadius: 'var(--radius-inner)',\n        border: 'var(--border-width) solid var(--color-border-emphasized)',\n        color: 'var(--color-accent)',\n        opacity: isDisabled ? 0.5 : 1,\n      }}>\n      {/* children first: the owner passes a loading Spinner through it.\n          isRenderable, NOT `children ??` — a host writes\n          children={isBusy && <Spinner/>}, and `false` is neither null nor\n          caught by ??, so a nullish check takes the children branch, renders\n          nothing in it, and deletes your mark on every chosen row. */}\n      {isRenderable(children)\n        ? children\n        : state === 'checked' && <StarGlyph />}\n    </span>\n  );\n}\n\ndefineTheme({name: 'brand', indicators: {checkbox: BrandCheckbox}});"
+      },
+      {
+        "label": "Use radio visuals for single selection",
+        "code": "// Replacement is by NAME, so one entry reaches every component that draws\n// that indicator. Here every option in a Selector listbox draws a radio —\n// including the unselected ones, which a check mark cannot do.\nimport {RadioIndicator} from '@astryxdesign/core/Indicator';\n\ndefineTheme({name: 'brand', indicators: {check: RadioIndicator}});"
+      }
+    ],
+    "Layout": [
+      {
+        "label": "Page with a details panel inside AppShell",
+        "code": "\nfunction OrdersPage() {\n  return (\n    <AppShell\n      sideNav={\n        <SideNav>\n          <SideNavItem label=\"Orders\" isSelected />\n          <SideNavItem label=\"Customers\" />\n          <SideNavItem label=\"Settings\" />\n        </SideNav>\n      }>\n      {/* No padding props needed: the page Layout's regions keep their\n          default inset inside AppShell's full-bleed content area. */}\n      <Layout\n        header={\n          <LayoutHeader hasDivider>\n            <Heading level={1}>Orders</Heading>\n          </LayoutHeader>\n        }\n        end={\n          <LayoutPanel\n            hasDivider\n            width={320}\n            role=\"complementary\"\n            label=\"Order details\">\n            <VStack gap={2}>\n              <Heading level={2}>Order #1042</Heading>\n              <Text type=\"body\" color=\"secondary\">\n                Shipped · 3 items · $184.00\n              </Text>\n            </VStack>\n          </LayoutPanel>\n        }\n        content={\n          <LayoutContent>\n            <Text type=\"body\">\n              Select an order to see its shipping and payment details.\n            </Text>\n          </LayoutContent>\n        }\n      />\n    </AppShell>\n  );\n}\n"
+      }
+    ],
+    "Markdown": [
+      {
+        "label": "Inline display",
+        "code": "\nimport {Text} from '@astryxdesign/core/Text';\n\n<Text>\n  This description includes{' '}\n  <Markdown display=\"inline\">{'`inline code` and **bold text**'}</Markdown>\n  .\n</Text>;\n"
+      },
+      {
+        "label": "GFM autolinks",
+        "code": "\n<Markdown autolink=\"gfm\">\n  {'Visit https://example.com or email contact@example.com. ' +\n    'You can also bracket links: <https://docs.example.com>.'}\n</Markdown>;\n"
+      },
+      {
+        "label": "Linkable headings",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins';\nimport {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline';\n\nconst documentId = 'guide';\nconst headingLinks = createMarkdownHeadingLinks({\n  headingIdPrefix: documentId,\n});\nconst plugins = [headingLinks];\n\nfunction Guide({source}) {\n  const items = useOutlineFromMarkdown(source, {plugins});\n  return (\n    <>\n      <Markdown id={documentId} plugins={plugins}>{source}</Markdown>\n      <Outline items={items} />\n    </>\n  );\n}\n"
+      },
+      {
+        "label": "First-party soft breaks",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {markdownSoftBreaksPlugin} from '@astryxdesign/core/Markdown/plugins';\n\n<Markdown plugins={[markdownSoftBreaksPlugin]}>\n  {'First line\\nSecond line'}\n</Markdown>;\n"
+      },
+      {
+        "label": "Source-line stamps",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {markdownSourceLinesPlugin} from '@astryxdesign/core/Markdown/plugins';\n\n// Each rendered block carries data-source-line / data-source-line-end.\n<Markdown plugins={[markdownSourceLinesPlugin]}>\n  {'# Title\\n\\n- one\\n- two'}\n</Markdown>;\n"
+      },
+      {
+        "label": "Text transform helper",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {\n  createMarkdownPlugin,\n  createMarkdownTextTransform,\n} from '@astryxdesign/core/Markdown/plugins';\n\nconst finalLabels = createMarkdownPlugin({\n  name: 'final-labels',\n  apiVersion: 1,\n  transform: createMarkdownTextTransform({\n    pattern: /\\bDraft\\b/g,\n    requiredSubstrings: ['Draft'],\n    replace: () => ({type: 'text', value: 'Final'}),\n  }),\n});\n\n<Markdown plugins={[finalLabels]}># Draft</Markdown>;\n"
+      },
+      {
+        "label": "Semantic fence helper",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {\n  createMarkdownFenceTransform,\n  createMarkdownPlugin,\n  type MarkdownExtensionNode,\n} from '@astryxdesign/core/Markdown/plugins';\n\ntype DiagramNode = MarkdownExtensionNode<\n  'diagrams',\n  'diagram',\n  {readonly code: string; readonly label?: string},\n  'block'\n>;\n\nconst diagrams = createMarkdownPlugin<'diagrams', DiagramNode>({\n  name: 'diagrams',\n  apiVersion: 1,\n  transform: createMarkdownFenceTransform({\n    languages: ['mermaid'],\n    createNode: ({code, meta}) => ({\n      type: 'extension',\n      plugin: 'diagrams',\n      name: 'diagram',\n      display: 'block',\n      data: {code, ...(meta == null ? {} : {label: meta})},\n    }),\n  }),\n  renderers: {\n    diagram: {\n      render: ({node}) => (\n        <Diagram source={node.data.code} label={node.data.label} />\n      ),\n      toText: node => node.data.code,\n    },\n  },\n});\n\n<Markdown plugins={[diagrams]}>\n  {'```mermaid Checkout flow\\ngraph LR; A-->B\\n```'}\n</Markdown>;\n"
+      },
+      {
+        "label": "Source decoration helper",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {\n  createMarkdownPlugin,\n  createMarkdownSourceDecoration,\n  getMarkdownSourceDecorations,\n} from '@astryxdesign/core/Markdown/plugins';\n\n// Ranges are UTF-16 offsets into the same string Markdown renders. Every\n// block a range touches is annotated; rendering, copyable text, and ids\n// never change.\nconst searchHits = createMarkdownPlugin({\n  name: 'search-hits',\n  apiVersion: 1,\n  transform: createMarkdownSourceDecoration({\n    name: 'search-hit',\n    ranges: [{start: 0, end: 15, data: {query: 'release'}}],\n  }),\n});\n\nconst readDecorations = createMarkdownPlugin({\n  name: 'read-decorations',\n  apiVersion: 1,\n  transform: root => {\n    report(root.children.map(getMarkdownSourceDecorations));\n    return root;\n  },\n});\n\n<Markdown plugins={[searchHits, readDecorations]}>{source}</Markdown>;\n"
+      },
+      {
+        "label": "Native frontmatter",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownFrontmatter} from '@astryxdesign/core/Markdown/plugins';\n\nconst frontmatter = createMarkdownFrontmatter({\n  name: 'document-metadata',\n  parse: fields => ({\n    title: fields.title ?? 'Untitled',\n    draft: fields.draft === 'true',\n  }),\n});\n\nconst source = '---\\ntitle: Release notes\\ndraft: true\\n---\\n# Shipped';\nconst result = frontmatter.parse(source);\n\n<Markdown plugins={[frontmatter.plugin]}>{source}</Markdown>;\n"
+      },
+      {
+        "label": "Compatible Remark plugin",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownPlugin} from '@astryxdesign/core/Markdown/plugins';\nimport {createMarkdownRemarkTransform} from '@astryxdesign/core/Markdown/remark';\n\n// A synchronous transform-only Remark plugin in the usual attacher shape.\nconst remarkRename =\n  ({from, to}) =>\n  tree => {\n    const rename = node => {\n      if (node.type === 'text') {\n        node.value = node.value.split(from).join(to);\n      }\n      node.children?.forEach(rename);\n    };\n    rename(tree);\n  };\n\nconst productName = createMarkdownPlugin({\n  name: 'product-name',\n  apiVersion: 1,\n  transform: createMarkdownRemarkTransform(remarkRename, {\n    from: 'Astryx',\n    to: 'Astryx Design',\n  }),\n});\n\n<Markdown plugins={[productName]}># Astryx release notes</Markdown>;\n"
+      },
+      {
+        "label": "Entity links",
+        "code": "\nimport {Link} from '@astryxdesign/core/Link';\n\nconst entityPlugins = [\n  {\n    pattern: /\\b([A-Z][A-Z0-9]+-\\d+)\\b/g,\n    render: (match, key) => (\n      <Link key={key} href={`/entities/${match[1]}`}>\n        {match[0]}\n      </Link>\n    ),\n  },\n];\n\n<Markdown inlinePlugins={entityPlugins}>\n  {'See DOC-2048. Inline code stays plain: `DOC-9999`.'}\n</Markdown>;\n"
+      },
+      {
+        "label": "Math renderer",
+        "code": "\nimport {BlockMath, InlineMath} from 'react-katex';\n\nfunction MathExpression({value, display}) {\n  const Component = display === 'block' ? BlockMath : InlineMath;\n  return <Component math={value} />;\n}\n\n<Markdown components={{math: MathExpression}}>\n  {'Inline $x_1 + y$ and display math:\\n\\n$$\\n\\\\sum_i x_i\\n$$'}\n</Markdown>;\n"
+      }
+    ],
+    "Outline": [
+      {
+        "label": "Basic",
+        "code": "\nimport {Outline} from '@astryxdesign/core/Outline';\n\nconst items = [\n  {id: 'overview', label: 'Overview', level: 2},\n  {id: 'installation', label: 'Installation', level: 2},\n  {id: 'theming', label: 'Theming', level: 2},\n  {id: 'tokens', label: 'Tokens', level: 3},\n  {id: 'accessibility', label: 'Accessibility', level: 2},\n];\n\n// Uncontrolled: built-in scroll-spy tracks the topmost visible heading.\n<Outline items={items} />;\n"
+      },
+      {
+        "label": "Compact (density=\"compact\")",
+        "code": "\nimport {Outline} from '@astryxdesign/core/Outline';\n\n// Dense sidebars use the compact variant; the sliding indicator\n// automatically matches the shorter item height.\n<Outline items={items} density=\"compact\" />;\n"
+      },
+      {
+        "label": "Controlled active section",
+        "code": "\nimport {useState} from 'react';\nimport {Outline} from '@astryxdesign/core/Outline';\n\nfunction ControlledOutline() {\n  const [activeId, setActiveId] = useState('overview');\n\n  // Providing activeId disables built-in scroll-spy; you own the active state.\n  return (\n    <Outline\n      items={items}\n      activeId={activeId}\n      onActiveIdChange={setActiveId}\n    />\n  );\n}\n"
+      },
+      {
+        "label": "Generate items from markdown",
+        "code": "\nimport {Markdown} from '@astryxdesign/core/Markdown';\nimport {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins';\nimport {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline';\n\nconst markdownRootId = 'guide';\nconst plugins = [\n  createMarkdownHeadingLinks({headingIdPrefix: markdownRootId}),\n];\n\nfunction MarkdownOutline({markdown, isStreaming}) {\n  // Pass the same plugin entry and finality to Markdown and Outline. Nested\n  // headings consume the shared depth-first sequence, while Outline continues\n  // to return root headings only.\n  const items = useOutlineFromMarkdown(markdown, {\n    plugins,\n    isFinal: !isStreaming,\n  });\n  return (\n    <>\n      <Markdown id={markdownRootId} plugins={plugins}>{markdown}</Markdown>\n      <Outline items={items} />\n    </>\n  );\n}\n"
+      },
+      {
+        "label": "Scoped scroll container (split pane, modal, panel)",
+        "code": "\nimport {useRef} from 'react';\nimport {Outline} from '@astryxdesign/core/Outline';\n\nfunction PanelDocs() {\n  const scrollContainerRef = useRef(null);\n\n  // Without scrollContainerRef the outline auto-detects the nearest scrollable\n  // ancestor, which is the viewport here - so the highlight would never move.\n  return (\n    <div style={{display: 'flex'}}>\n      <div ref={scrollContainerRef} style={{overflowY: 'auto', height: 480}}>\n        <h2 id=\"overview\">Overview</h2>\n        {/* ...content... */}\n      </div>\n      <Outline items={items} scrollContainerRef={scrollContainerRef} offset={64} />\n    </div>\n  );\n}\n"
+      },
+      {
+        "label": "Navigate callbacks (flash the heading on arrival)",
+        "code": "\nimport {useState} from 'react';\nimport {Outline} from '@astryxdesign/core/Outline';\n\nfunction FlashOnArrival() {\n  const [flashId, setFlashId] = useState(null);\n\n  // onNavigateEnd fires once the smooth scroll settles - and once per\n  // onNavigateStart even if the user scrolls away mid-jump, so this never\n  // gets stuck.\n  return (\n    <Outline\n      items={items}\n      onNavigateStart={() => setFlashId(null)}\n      onNavigateEnd={id => setFlashId(id)}\n    />\n  );\n}\n"
+      }
+    ],
+    "Popover": [
+      {
+        "label": "Flush surface for a list of rows",
+        "code": "<Popover\n  label=\"Recent files\"\n  padding={0}\n  content={\n    <List>\n      <ListItem label=\"Quarterly report.pdf\" />\n      <ListItem label=\"Roadmap.key\" />\n    </List>\n  }>\n  <Button label=\"Recent\" variant=\"secondary\" />\n</Popover>"
+      },
+      {
+        "label": "Roomier surface for a form",
+        "code": "<Popover\n  label=\"Save search\"\n  padding={4}\n  content={<SaveSearchForm />}>\n  <Button label=\"Save search\" variant=\"secondary\" />\n</Popover>"
+      }
+    ],
+    "PowerSearch": [
+      {
+        "label": "Keep the popover on every device",
+        "code": "const [filters, setFilters] = useState([]);\n<PowerSearch\n  config={config}\n  filters={filters}\n  onChange={next => setFilters(next)}\n  presentation=\"popover\"\n/>"
+      }
+    ],
+    "useResizable": [
+      {
+        "label": "Structured fixed pixels",
+        "code": "const resizable = useResizable({\n  defaultSize: pixel(333),\n  containerRef,\n});"
+      },
+      {
+        "label": "One-time structured default",
+        "code": "import {useRef} from 'react';\nimport {ResizeHandle, useResizable} from '@astryxdesign/core/Resizable';\nimport {percent, pixel} from '@astryxdesign/core/Resizable/utils';\n\nconst containerRef = useRef<HTMLDivElement>(null);\n\nconst resizable = useResizable({\n  defaultSize: percent(40, {min: pixel(333)}),\n  containerRef,\n});\n\n<ResizeHandle direction=\"horizontal\" resizable={resizable} />;"
+      },
+      {
+        "label": "Any element, sized by the hook",
+        "code": "'use client';\n\nimport * as stylex from '@stylexjs/stylex';\nimport {Card} from '@astryxdesign/core/Card';\nimport {ResizeHandle, useResizable} from '@astryxdesign/core/Resizable';\nimport {Stack} from '@astryxdesign/core/Stack';\nimport {Text} from '@astryxdesign/core/Text';\n\nconst styles = stylex.create({\n  // The hook's size as a dynamic style; the card keeps it in the row.\n  preview: (width: number) => ({width, flexShrink: 0}),\n});\n\nexport default function InvoicePreviewSplit() {\n  const resizable = useResizable({defaultSize: 320, minSize: 240, maxSize: 480});\n  return (\n    <Stack direction=\"horizontal\">\n      <Card xstyle={styles.preview(resizable.size)}>\n        <Text>Invoice INV-2041, $1,280.00, due Nov 18</Text>\n      </Card>\n      <ResizeHandle resizable={resizable} label=\"Resize invoice preview\" />\n      <Text>Line items, payments and notes for the selected invoice.</Text>\n    </Stack>\n  );\n}"
+      },
+      {
+        "label": "Live percentage floor",
+        "code": "const resizable = useResizable({\n  defaultSize: 0,\n  minSize: percent(40, {min: pixel(333)}),\n  containerRef,\n});"
+      },
+      {
+        "label": "Live percentage ceiling",
+        "code": "const resizable = useResizable({\n  defaultSize: 500,\n  maxSize: percent(10, {max: pixel(400)}),\n  containerRef,\n});"
+      }
+    ],
+    "Section": [
+      {
+        "label": "Center a Section with a maximum width",
+        "code": "import * as stylex from '@stylexjs/stylex';\nimport {Section} from '@astryxdesign/core/Section';\n\nconst styles = stylex.create({\n  centered: {marginInlineStart: 'auto', marginInlineEnd: 'auto'},\n});\n\nfunction Page({children}: {children: React.ReactNode}) {\n  return (\n    <Section maxWidth={1280} xstyle={styles.centered}>\n      {children}\n    </Section>\n  );\n}"
+      }
+    ],
+    "SegmentedControl": [
+      {
+        "label": "In a narrow card",
+        "code": "\nimport {useState} from 'react';\nimport {Card} from '@astryxdesign/core/Card';\nimport {Heading} from '@astryxdesign/core/Heading';\nimport {\n  SegmentedControl,\n  SegmentedControlItem,\n} from '@astryxdesign/core/SegmentedControl';\nimport {Text} from '@astryxdesign/core/Text';\nimport {VStack} from '@astryxdesign/core/VStack';\n\nconst SUMMARY = {\n  overview: '4 projects, 2 due this week.',\n  activity: '18 updates since Monday.',\n  members: '12 members, 3 pending invites.',\n  billing: 'Next invoice on October 1.',\n};\n\n// Inside a VStack the default hug layout keeps its content width; it does not\n// stretch to the card. When the card is narrower than the control (a 320px\n// phone column), the control caps at the card width and each label truncates\n// with an ellipsis instead of running past the card edge. The full label stays\n// each segment's accessible name. Keep labels short for phone widths.\nfunction WorkspaceCard() {\n  const [view, setView] = useState('overview');\n  return (\n    <Card maxWidth={480}>\n      <VStack gap={3}>\n        <Heading level={3}>Team workspace</Heading>\n        <SegmentedControl label=\"Workspace view\" value={view} onChange={setView}>\n          <SegmentedControlItem value=\"overview\" label=\"Overview\" />\n          <SegmentedControlItem value=\"activity\" label=\"Activity\" />\n          <SegmentedControlItem value=\"members\" label=\"Members\" />\n          <SegmentedControlItem value=\"billing\" label=\"Billing\" />\n        </SegmentedControl>\n        <Text color=\"secondary\">{SUMMARY[view]}</Text>\n      </VStack>\n    </Card>\n  );\n}\n"
+      }
+    ],
+    "Tab": [
+      {
+        "label": "Underline the whole tab in one strip",
+        "code": "import {Tab, TabList} from '@astryxdesign/core/TabList';\nimport {Theme, defineTheme, useTheme} from '@astryxdesign/core/theme';\nimport {appTheme} from './theme';\n\n// Without a nested Theme, the selected indicator spans the tab's content and\n// stops at its inline padding. An editor-style strip can run it edge to edge by restyling\n// the tab-indicator target in a nested Theme. Only this strip changes: every\n// other TabList keeps the app theme's indicator. insetInline is not a\n// guaranteed property of the tab-indicator target, so treat this override as\n// best effort across releases.\nconst fullWidthIndicatorTheme = defineTheme({\n  name: 'full-width-tab-indicator',\n  extends: appTheme,\n  components: {\n    'tab-indicator': {\n      base: {insetInline: '0'},\n    },\n  },\n});\n\n// An open-files bar switches views, so it uses TabList's navigation pattern\n// (no role=\"tablist\"). The nested Theme takes the app's color mode.\nfunction EditorTabs() {\n  const {mode} = useTheme();\n  return (\n    <Theme theme={fullWidthIndicatorTheme} mode={mode}>\n      <TabList value=\"app\" onChange={() => {}} aria-label=\"Open files\" size=\"sm\" hasDivider>\n        <Tab value=\"app\" label=\"App.tsx\" />\n        <Tab value=\"styles\" label=\"styles.css\" />\n      </TabList>\n    </Theme>\n  );\n}"
+      },
+      {
+        "label": "Describe a tab with help text",
+        "code": "import {useRef, useState} from 'react';\nimport {Icon} from '@astryxdesign/core/Icon';\nimport {Tab, TabList} from '@astryxdesign/core/TabList';\nimport {Tooltip} from '@astryxdesign/core/Tooltip';\n\n// The tab is one button, so its help text is a Tooltip anchored on the Tab\n// through its ref, not a second button inside it. The tooltip describes the\n// tab itself. Render it after the TabList: the strip holds only tabs. The\n// info glyph in endContent is decorative.\nfunction SettingsTabs() {\n  const [value, setValue] = useState('general');\n  const generalRef = useRef(null);\n  return (\n    <>\n      <TabList value={value} onChange={setValue} role=\"tablist\" aria-label=\"Settings\">\n        <Tab\n          ref={generalRef}\n          value=\"general\"\n          label=\"General\"\n          panelId=\"panel-general\"\n          endContent={<Icon icon=\"info\" size=\"sm\" />}\n        />\n        <Tab value=\"advanced\" label=\"Advanced\" panelId=\"panel-advanced\" />\n      </TabList>\n      <Tooltip\n        content=\"Name, language, and time zone for this workspace.\"\n        anchorRef={generalRef}\n      />\n      <div id=\"panel-general\" role=\"tabpanel\" hidden={value !== 'general'}>\n        …\n      </div>\n      <div id=\"panel-advanced\" role=\"tabpanel\" hidden={value !== 'advanced'}>\n        …\n      </div>\n    </>\n  );\n}"
+      }
+    ],
+    "Table": [
+      {
+        "label": "Open a row from a link in its main cell",
+        "code": "const columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    // A real link: keyboard, screen reader, and open-in-new-tab all work.\n    renderCell: user => <Link href={`/users/${user.id}`}>{user.name}</Link>,\n  },\n  {key: 'role', header: 'Role'},\n];\n\n<Table data={users} columns={columns} idKey=\"id\" hasHover />;"
+      },
+      {
+        "label": "Open a row in a side panel",
+        "code": "const [openId, setOpenId] = useState(null);\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    renderCell: user => (\n      <Button label={user.name} variant=\"ghost\" onClick={() => setOpenId(user.id)} />\n    ),\n  },\n  {key: 'role', header: 'Role'},\n];\n\n<Table\n  data={users}\n  columns={columns}\n  idKey=\"id\"\n/>;"
+      }
+    ],
+    "TableSelectionToolbar": [
+      {
+        "label": "Select every matching row across server pages",
+        "code": "\n// The rows load one server page at a time. The app keeps the selection as\n// \"every matching row, minus the ones the person unticked\", so rows on pages\n// that never loaded are selected too. Table and the toolbar only show it.\nconst [isAllMatching, setIsAllMatching] = useState(false);\nconst [picked, setPicked] = useState(new Set()); // chosen one by one\nconst [excluded, setExcluded] = useState(new Set()); // unticked in all mode\n\nconst isSelected = row =>\n  isAllMatching ? !excluded.has(row.id) : picked.has(row.id);\nconst isPageSelected = pageRows.every(isSelected);\nconst selectedCount = isAllMatching ? total - excluded.size : picked.size;\n\nconst selectionPlugin = useTableSelection({\n  getIsItemSelected: isSelected,\n  // setRows adds to or removes from excluded in all mode, picked otherwise.\n  onSelectItem: ({item, isSelected}) => setRows([item], isSelected),\n  onSelectAll: ({isAllSelected}) => setRows(pageRows, isAllSelected),\n  getIsAllSelected: () => isPageSelected,\n});\n\n<TableSelectionToolbar\n  selection={{\n    // Only the loaded rows: the full set is not on the client.\n    selectedKeys: new Set(pageRows.filter(isSelected).map(row => row.id)),\n    selectedCount, // the app's own count\n    hasSelection: selectedCount > 0,\n    clearSelection: () => {\n      setIsAllMatching(false);\n      setPicked(new Set());\n      setExcluded(new Set());\n    },\n  }}\n  renderSelectionLabel={count =>\n    !isAllMatching\n      ? count + ' selected'\n      : excluded.size === 0\n        ? 'All ' + total + ' matching selected'\n        : count + ' of ' + total + ' matching selected'\n  }\n  startContent={\n    <>\n      <Button label=\"Archive\" variant=\"ghost\" onClick={archive} />\n      {/* Beside the action, not in its place. Once used, the offer stays as\n          the command that undoes it, so focus stays on it and a second\n          press can never run Archive. */}\n      {isAllMatching || isPageSelected ? (\n        <Button\n          label={\n            isAllMatching\n              ? 'Select only this page'\n              : 'Select all ' + total + ' matching'\n          }\n          variant=\"ghost\"\n          onClick={() => {\n            if (isAllMatching) {\n              // Every row on this page, so the label stays true and the\n              // focused button stays mounted.\n              setPicked(new Set(pageRows.map(row => row.id)));\n              setExcluded(new Set());\n            }\n            setIsAllMatching(!isAllMatching);\n          }}\n        />\n      ) : null}\n    </>\n  }\n/>;\n// In this mode the toolbar's selectedKeys holds only the loaded rows, and\n// the count comes from the app. For a bulk action, send the server the\n// query and the excluded ids, not a list of selected ids.\n"
+      }
+    ],
+    "useTableFiltering": [
+      {
+        "label": "Filtered table with an empty state for no matches",
+        "code": "const fields = [\n  {key: 'name', type: 'string', label: 'Name'},\n  {key: 'status', type: 'enum', label: 'Status', enumValues: [\n    {value: 'active', label: 'Active'},\n    {value: 'inactive', label: 'Inactive'},\n  ]},\n] as const;\n\ninterface User extends Record<string, unknown> {\n  id: string;\n  name: string;\n  status: 'active' | 'inactive';\n}\n\nconst columns: TableColumn<User>[] = [\n  {key: 'name', header: 'Name', filter: 'name'},\n  {key: 'status', header: 'Status', filter: 'status'},\n];\n\nfunction UsersTable({users}: {users: User[]}) {\n  const {config, applyFilters} = usePowerSearchConfig(fields);\n  const {filters, onFilterChange, clearAll} = useTableFilterState();\n  const filterPlugin = useTableFiltering<User>({filters, onFilterChange, searchConfig: config});\n  // The plugin draws the controls. You remove the rows that do not match.\n  const visibleUsers = applyFilters(toSearchFilters(filters, columns, config), users);\n\n  return (\n    <Table\n      data={visibleUsers}\n      columns={columns}\n      idKey=\"id\"\n      plugins={{filter: filterPlugin}}\n      emptyState={\n        <EmptyState\n          title=\"No matching users\"\n          description=\"Change or clear the filters.\"\n          actions={<Button label=\"Clear filters\" onClick={clearAll} />}\n        />\n      }\n    />\n  );\n}"
+      }
+    ],
+    "useTablePagination": [
+      {
+        "label": "Typed rows, one page at a time",
+        "code": "interface Walk extends Record<string, unknown> { id: string; name: string; km: number }\nconst columns: TableColumn<Walk>[] = [{key: 'name', header: 'Name'}, {key: 'km', header: 'Km'}];\n\nconst pageSize = 20;\nconst [page, setPage] = useState(1);\n// Pass the row type: TypeScript cannot infer it from the config.\nconst paginationPlugin = useTablePagination<Walk>({\n  page,\n  onPageChange: setPage,\n  totalItems: walks.length,\n  pageSize,\n});\n// The plugin draws the page controls; pass only the current page's rows.\nconst pageRows = walks.slice((page - 1) * pageSize, page * pageSize);\n\n<Table data={pageRows} columns={columns} idKey=\"id\" plugins={{pagination: paginationPlugin}} />;"
+      }
+    ],
+    "useTableRowExpansion": [
+      {
+        "label": "Master-detail order rows",
+        "code": "const [expandedKeys, setExpandedKeys] = useState(new Set());\nconst expansion = useTableRowExpansion({\n  expandedKeys,\n  onToggle: key =>\n    setExpandedKeys(prev => {\n      const next = new Set(prev);\n      next.has(key) ? next.delete(key) : next.add(key);\n      return next;\n    }),\n  getRowKey: item => item.id,\n  getRowLabel: item => item.name,\n  renderExpanded: item => <OrderDetails order={item} />,\n});\n\n<Table data={orders} columns={columns} idKey=\"id\" plugins={{expansion}} />;"
+      },
+      {
+        "label": "Migrating from tree rows to the tree plugin",
+        "code": "// useTableRowExpansion is now for DETAIL PANELS, not tree rows. If you used\n// it to render nested child rows that reuse the parent columns, move to\n// useTableTreeData + useTableTreeState.\n\n// BEFORE (tree rows via useTableRowExpansion + useTableRowExpansionState):\nconst {data, expansionConfig} = useTableRowExpansionState({\n  baseData: tree,\n  getChildren: item => item.children ?? [],\n  getRowKey: item => item.id,\n  expandedKeys,\n  setExpandedKeys,\n});\nconst expansion = useTableRowExpansion(expansionConfig);\n<Table data={data} columns={columns} idKey=\"id\" plugins={{expansion}} />;\n\n// AFTER (tree rows via the tree plugin):\nconst {visibleData, treeConfig} = useTableTreeState({\n  data: tree,                   // nested data\n  idKey: 'id',                  // or a function: idKey={item => item.id}\n  childrenKey: 'children',      // replaces getChildren\n  defaultExpandedIds: ['root'], // or controlled: expandedIds + onExpandedIdsChange\n});\nconst tree = useTableTreeData({\n  ...treeConfig,\n  hasExpandAllControl: true,    // was isAllExpanded + onToggleExpandAll\n  hasRowClickExpansion: true,   // same prop name\n});\n<Table data={visibleData} columns={columns} idKey=\"id\" plugins={{tree}} />;"
+      }
+    ],
+    "useTableSelection": [
+      {
+        "label": "Rows without a checkbox and rows with a disabled checkbox",
+        "code": "// useTableSelectionState excludes both kinds of row from select-all.\nconst {selectionConfig} = useTableSelectionState({\n  data: visibleUsers,\n  idKey: 'id',\n  selectedKeys,\n  setSelectedKeys,\n  // System accounts can never be selected: no checkbox.\n  getIsItemSelectable: user => !user.isSystem,\n  // Locked accounts show a disabled checkbox that keeps its state.\n  getIsItemEnabled: user => !user.isLocked,\n});\nconst selectionPlugin = useTableSelection(selectionConfig);\n\n<Table\n  data={visibleUsers}\n  columns={columns}\n  idKey=\"id\"\n  plugins={{selection: selectionPlugin}}\n/>;\n"
+      },
+      {
+        "label": "Accessible per-row checkbox names",
+        "code": "\nconst selectionPlugin = useTableSelection({\n  getIsItemSelected: item => selectedIds.has(item.id),\n  onSelectItem: ({item, isSelected}) => toggle(item.id, isSelected),\n  onSelectAll: ({isAllSelected}) => selectAll(isAllSelected),\n  getIsAllSelected: () => selectedIds.size === users.length,\n  // Screen readers announce \"Select Alice\", \"Select Bob\", ...\n  // instead of an undifferentiated \"Select row\" for every checkbox.\n  getRowLabel: item => item.name,\n});\n\n<Table\n  data={users}\n  columns={columns}\n  idKey=\"id\"\n  plugins={{selection: selectionPlugin}}\n/>;\n"
+      },
+      {
+        "label": "Opt out of the checked-row wash",
+        "code": "\n// This table already uses row background to mean \"open in the detail\n// panel\". Turning the selection wash off keeps that meaning unambiguous;\n// the checkbox and aria-selected still carry the selection.\nconst selectionPlugin = useTableSelection({\n  getIsItemSelected: item => selectedIds.has(item.id),\n  onSelectItem: ({item, isSelected}) => toggle(item.id, isSelected),\n  onSelectAll: ({isAllSelected}) => selectAll(isAllSelected),\n  getIsAllSelected: () => selectedIds.size === users.length,\n  hasRowHighlight: false,\n});\n"
+      }
+    ],
+    "useTableSelectionState": [
+      {
+        "label": "Bulk action with the selection state",
+        "code": "const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());\nconst {selectionConfig, selectionState} = useTableSelectionState({\n  data: users,\n  idKey: 'id',\n  selectedKeys,\n  setSelectedKeys,\n});\nconst selectionPlugin = useTableSelection(selectionConfig);\n\nconst exportSelected = () => {\n  exportUsers([...selectionState.selectedKeys]);\n  selectionState.clearSelection();\n};\n\n<>\n  {selectionState.hasSelection && (\n    <Button\n      label={`Export ${selectionState.selectedCount} users`}\n      onClick={exportSelected}\n    />\n  )}\n  <Table data={users} columns={columns} idKey=\"id\" plugins={{selection: selectionPlugin}} />\n</>;"
+      }
+    ],
+    "useTableSortable": [
+      {
+        "label": "Let useTableSortableState sort the rows",
+        "code": "interface User extends Record<string, unknown> {\n  id: string;\n  name: string;\n  age: number;\n}\nconst columns: TableColumn<User>[] = [\n  {key: 'name', header: 'Name', sortable: true},\n  {key: 'age', header: 'Age', sortable: true},\n];\n// <User> keeps the sort keys as string, so useTableSortable<User> accepts sortConfig.\nconst {sortedData, sortConfig} = useTableSortableState<User>({\n  data: users,\n  defaultSort: [{sortKey: 'name', direction: 'ascending'}],\n});\nconst sortPlugin = useTableSortable<User>(sortConfig);\n\n<Table data={sortedData} columns={columns} idKey=\"id\" plugins={{sort: sortPlugin}} />;"
+      },
+      {
+        "label": "Sort the rows yourself from the sort state",
+        "code": "// User and columns as in the example above.\nconst [sort, setSort] = useState<TableSortState>([{sortKey: 'name', direction: 'ascending'}]);\n// Pass the row type: TypeScript cannot infer it from the config.\nconst sortPlugin = useTableSortable<User>({sort, onSortChange: setSort});\n\n// The plugin does not reorder rows: sort a copy of the data from `sort`.\nconst sortedUsers = useMemo(() => {\n  const [entry] = sort;\n  if (entry == null) return users;\n  const sign = entry.direction === 'ascending' ? 1 : -1;\n  return [...users].sort(\n    (a, b) =>\n      sign *\n      String(a[entry.sortKey]).localeCompare(String(b[entry.sortKey]), undefined, {numeric: true}),\n  );\n}, [users, sort]);\n\n<Table data={sortedUsers} columns={columns} idKey=\"id\" plugins={{sort: sortPlugin}} />;"
+      },
+      {
+        "label": "Custom order: a status rank and a tags array",
+        "code": "interface Task extends Record<string, unknown> {\n  id: string;\n  title: string;\n  status: 'blocked' | 'active' | 'done';\n  tags: string[];\n}\nconst columns: TableColumn<Task>[] = [\n  {key: 'title', header: 'Title'},\n  {key: 'status', header: 'Status', sortable: true},\n  {key: 'tags', header: 'Tags', sortable: true, renderCell: task => task.tags.join(', ')},\n];\nconst statusRank = {blocked: 0, active: 1, done: 2};\nconst collator = useCollator({numeric: true});\n\nconst {sortedData, sortConfig} = useTableSortableState<Task>({\n  data: tasks,\n  defaultSort: [{sortKey: 'status', direction: 'ascending'}],\n  // Comparators sort ascending; the hook flips them for descending.\n  comparators: {\n    status: (a, b) => statusRank[a.status] - statusRank[b.status],\n    // Arrays compare as equal without a comparator.\n    tags: (a, b) => collator.compare(a.tags.join(', '), b.tags.join(', ')),\n  },\n});\nconst sortPlugin = useTableSortable<Task>(sortConfig);\n\n<Table data={sortedData} columns={columns} idKey=\"id\" plugins={{sort: sortPlugin}} />;"
+      }
+    ],
+    "useTableTreeData": [
+      {
+        "label": "File tree with expandable folders",
+        "code": "const {visibleData, treeConfig} = useTableTreeState({\n  data: files,          // rows may nest under 'children'\n  idKey: 'id',\n  defaultExpandedIds: ['src'],\n});\nconst tree = useTableTreeData({\n  ...treeConfig,\n  getRowLabel: item => item.name,\n});\n\n<Table data={visibleData} columns={columns} idKey=\"id\" plugins={{tree}} />;"
+      }
+    ],
+    "Timer": [
+      {
+        "label": "Elapsed duration",
+        "code": "<Timer />"
+      },
+      {
+        "label": "Stopwatch clock",
+        "code": "<Timer format=\"clock\" />"
+      },
+      {
+        "label": "Operation that started before mount",
+        "code": "<Timer startTime={operationStartedAt} />"
+      },
+      {
+        "label": "Match surrounding text",
+        "code": "<Text>\n  Processing for <Timer type=\"inherit\" color=\"inherit\" />\n</Text>"
+      },
+      {
+        "label": "Prominent elapsed time",
+        "code": "<Timer type=\"body\" size=\"lg\" color=\"primary\" weight=\"semibold\" />"
+      }
+    ],
+    "InternationalizationProvider": [
+      {
+        "label": "Load a shipped Astryx locale catalog",
+        "code": "import type {ReactNode} from 'react';\nimport {InternationalizationProvider} from '@astryxdesign/core/i18n';\nimport frFR from '@astryxdesign/core/locales/fr-FR.generated.js';\n\nexport function AppI18n({children}: {children: ReactNode}) {\n  return (\n    <InternationalizationProvider locale=\"fr-FR\" messages={{'fr-FR': frFR}}>\n      {children}\n    </InternationalizationProvider>\n  );\n}"
+      },
+      {
+        "label": "Mirror the layout for right-to-left text",
+        "code": "import type {ReactNode} from 'react';\nimport {\n  InternationalizationProvider,\n  getLocaleDirection,\n} from '@astryxdesign/core/i18n';\n\n// Pass the same direction to the provider and to the element that holds the\n// content, so Astryx components and the page mirror together.\nexport function AppI18n({children}: {children: ReactNode}) {\n  const locale = 'ar-SA';\n  const dir = getLocaleDirection(locale);\n  return (\n    <InternationalizationProvider locale={locale} dir={dir}>\n      <div dir={dir}>{children}</div>\n    </InternationalizationProvider>\n  );\n}"
+      },
+      {
+        "label": "Change one Astryx string across your app",
+        "code": "import type {ReactNode} from 'react';\nimport {InternationalizationProvider} from '@astryxdesign/core/i18n';\n\nexport function AppI18n({children}: {children: ReactNode}) {\n  return (\n    <InternationalizationProvider\n      locale=\"en\"\n      overrides={{\n        en: {'@astryx.selector.placeholder': 'Choose...'},\n      }}\n    >\n      {children}\n    </InternationalizationProvider>\n  );\n}"
+      },
+      {
+        "label": "Provide a local fallback catalog",
+        "code": "import type {ReactNode} from 'react';\nimport {\n  InternationalizationProvider,\n  type MessagesByLocale,\n} from '@astryxdesign/core/i18n';\nimport ptBR from './locales/pt-BR.json';\n\nconst messages: MessagesByLocale = {'pt-BR': ptBR};\n\nexport function AppI18n({children}: {children: ReactNode}) {\n  return (\n    <InternationalizationProvider locale=\"pt-BR\" messages={messages}>\n      {children}\n    </InternationalizationProvider>\n  );\n}"
+      },
+      {
+        "label": "Show Calendar in the Persian calendar",
+        "code": "import type {ReactNode} from 'react';\nimport {InternationalizationProvider} from '@astryxdesign/core/i18n';\n\n// Values stay Gregorian ISO dates, for example '2026-10-30'.\nexport function AppI18n({children}: {children: ReactNode}) {\n  return (\n    <InternationalizationProvider locale=\"fa-IR\" calendar=\"persian\">\n      {children}\n    </InternationalizationProvider>\n  );\n}"
+      },
+      {
+        "label": "Show Calendar and DateInput in another calendar",
+        "code": "import {useState} from 'react';\nimport {InternationalizationProvider} from '@astryxdesign/core/i18n';\nimport {Calendar, type ISODateString} from '@astryxdesign/core/Calendar';\nimport {DateInput} from '@astryxdesign/core/DateInput';\nimport {VStack} from '@astryxdesign/core/Layout';\n\n// Japanese, Buddhist, and Minguo calendar dates need no Temporal, so they work\n// in every browser. The value stays a Gregorian ISO date.\nexport function StartDate() {\n  const [value, setValue] = useState<ISODateString | undefined>('2026-10-30');\n  return (\n    <InternationalizationProvider locale=\"en\" calendar=\"japanese\">\n      <VStack gap={4}>\n        <DateInput label=\"Start date\" value={value} onChange={setValue} />\n        <Calendar value={value ?? null} onChange={next => setValue(next)} />\n      </VStack>\n    </InternationalizationProvider>\n  );\n}"
+      }
+    ],
+    "CircularProgress": [
+      {
+        "label": "Determinate with value label",
+        "code": "<CircularProgress value={75} label=\"Upload progress\" hasValueLabel />"
+      },
+      {
+        "label": "Indeterminate",
+        "code": "<CircularProgress isIndeterminate label=\"Loading...\" />"
+      },
+      {
+        "label": "Custom value format",
+        "code": "<CircularProgress value={3.2} max={5} label=\"Disk usage\" hasValueLabel formatValueLabel={(v, m) => `${v} GB / ${m} GB`} />"
+      },
+      {
+        "label": "Disabled",
+        "code": "<CircularProgress value={30} label=\"Canceled\" isDisabled hasValueLabel />"
+      }
+    ],
+    "CommentPin": [
+      {
+        "label": "Single thread",
+        "code": "<CommentPin\n  label=\"Open annotation from Ada\"\n  participants={[{id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.jpg'}]}\n  onClick={() => openThread('thread-1')}\n/>"
+      },
+      {
+        "label": "Grouped threads",
+        "code": "<CommentPin\n  label=\"Open 4 grouped annotations from Ada and Lin\"\n  participants={[\n    {id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.jpg'},\n    {id: 'lin', name: 'Lin Chen', avatarSrc: '/lin.jpg'},\n  ]}\n  threadCount={4}\n  isSelected={selectedCluster === 'cluster-1'}\n  onClick={() => setSelectedCluster('cluster-1')}\n/>"
+      },
+      {
+        "label": "Unread threads with participant overflow",
+        "code": "// Five distinct people: two Avatars plus an ellipsis circle.\n// Two unread threads: an accent dot after the total.\n<CommentPin\n  label=\"Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread\"\n  participants={[ada, lin, mira, noah, sam]}\n  threadCount={6}\n  unreadCount={2}\n  onClick={() => setSelectedCluster('cluster-2')}\n/>"
+      },
+      {
+        "label": "Sizes",
+        "code": "<HStack gap={3}>\n  <CommentPin size=\"sm\" label=\"Open annotation from Ada\" participants={[ada]} />\n  <CommentPin size=\"md\" label=\"Open annotation from Ada\" participants={[ada]} />\n  <CommentPin size=\"lg\" label=\"Open annotation from Ada\" participants={[ada]} />\n</HStack>"
+      },
+      {
+        "label": "Host-owned placement",
+        "code": "const positions = stylex.create({\n  marker: {\n    position: 'absolute',\n    insetInlineStart: '42%',\n    insetBlockStart: '28%',\n    transform: 'translateY(-100%)',\n  },\n});\n\n<div className=\"annotated-content\">\n  <img src=\"/diagram.png\" alt=\"System diagram\" />\n  <CommentPin\n    label=\"Open annotation from Mira\"\n    participants={[{id: 'mira', name: 'Mira Patel'}]}\n    xstyle={positions.marker}\n    onClick={openAnnotation}\n  />\n</div>"
+      }
+    ],
+    "CommentComposer": [
+      {
+        "label": "New comment",
+        "code": "import {useState} from 'react';\nimport {CommentComposer} from '@astryxdesign/lab';\n\nexport default function Example() {\n  const [draft, setDraft] = useState('');\n  return (\n    <CommentComposer\n      value={draft}\n      onChange={setDraft}\n      onSubmit={body => {\n        post(body);\n        setDraft('');\n      }}\n    />\n  );\n}"
+      }
+    ],
+    "CommentThread": [
+      {
+        "label": "Margin comment",
+        "code": "import {Card} from '@astryxdesign/core/Card';\nimport {CommentThread} from '@astryxdesign/lab';\n\n<Card padding={0} width={320}>\n  <CommentThread\n    comment={{\n      id: 'margin',\n      author: {id: 'maya', name: 'Maya Chen'},\n      body: 'Should this say three days? The dry run adds one.',\n      createdAt: '2026-09-30T19:00:00Z',\n      anchor: {quote: 'The final cohort completes rollout in two days.'},\n    }}\n    currentUser={{id: 'avery', name: 'Avery Kim'}}\n    container=\"card\"\n    onSubmit={(body, parentId) => postReply(parentId, body)}\n  />\n</Card>"
+      },
+      {
+        "label": "In a popover that keeps unsaved drafts",
+        "code": "import {useState} from 'react';\nimport {Button} from '@astryxdesign/core/Button';\nimport {Popover} from '@astryxdesign/core/Popover';\nimport {CommentThread} from '@astryxdesign/lab';\n\nfunction CommentPopover({thread, viewer}) {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <Popover\n      isOpen={isOpen}\n      onOpenChange={setIsOpen}\n      hasLightDismiss={false}\n      hasEscapeDismiss={false}\n      label=\"Comment\"\n      padding={0}\n      width={340}\n      content={\n        <CommentThread\n          comment={thread}\n          currentUser={viewer}\n          container=\"card\"\n          isSelected\n          onSubmit={(body, parentId) => postReply(parentId, body)}\n          onDismiss={() => setIsOpen(false)}\n        />\n      }>\n      <Button label=\"1 comment\" variant=\"secondary\" />\n    </Popover>\n  );\n}"
+      }
+    ],
+    "Comments": [
+      {
+        "label": "Comments panel",
+        "code": "import {useState} from 'react';\nimport {VStack} from '@astryxdesign/core/Layout';\nimport {Comments} from '@astryxdesign/lab';\n\nconst viewer = {id: 'avery', name: 'Avery Kim'};\n\nexport default function Example() {\n  const [comments, setComments] = useState([\n    {\n      id: 'root',\n      author: {id: 'maya', name: 'Maya Chen'},\n      body: 'Can you review the rollout plan before Friday?',\n      createdAt: '2026-09-30T19:00:00Z',\n    },\n  ]);\n  const post = (body, parentId) => {\n    const comment = {\n      id: 'comment-' + Date.now(),\n      author: viewer,\n      body,\n      createdAt: new Date().toISOString(),\n    };\n    setComments(current =>\n      parentId == null\n        ? [...current, comment]\n        : current.map(root =>\n            root.id === parentId\n              ? {...root, replies: [...(root.replies ?? []), comment]}\n              : root,\n          ),\n    );\n  };\n  return (\n    <VStack width={560} height={420}>\n      <Comments\n        comments={comments}\n        currentUser={viewer}\n        density=\"compact\"\n        onSubmit={post}\n      />\n    </VStack>\n  );\n}"
+      },
+      {
+        "label": "Inside a card",
+        "code": "import {Card} from '@astryxdesign/core/Card';\nimport {Comments} from '@astryxdesign/lab';\n\n<Card padding={0} width={360} height={440}>\n  <Comments\n    comments={comments}\n    currentUser={viewer}\n    container=\"card\"\n    density=\"compact\"\n    onSubmit={post}\n  />\n</Card>"
+      },
+      {
+        "label": "Inline comments",
+        "code": "import {Comments} from '@astryxdesign/lab';\n\n<Comments\n  comments={[\n    {\n      id: 'inline',\n      author: {id: 'maya', name: 'Maya Chen'},\n      body: 'Should this say three days?',\n      createdAt: '2026-09-30T19:00:00Z',\n      anchor: {quote: 'The final cohort completes rollout in two days.'},\n    },\n  ]}\n  currentUser={viewer}\n  selectedThreadId={selectedThreadId}\n  onSelectedThreadChange={setSelectedThreadId}\n  composerAnchor={selection}\n  onComposerAnchorDismiss={() => setSelection(undefined)}\n  onSubmit={post}\n/>"
+      },
+      {
+        "label": "Live collaboration state",
+        "code": "import {Comments} from '@astryxdesign/lab';\n\n<Comments\n  comments={comments.map(thread => ({\n    ...thread,\n    typingUsers: typingUsersByThread[thread.id] ?? [],\n    seenBy: seenByComment[thread.id] ?? [],\n    replies: thread.replies?.map(reply => ({\n      ...reply,\n      seenBy: seenByComment[reply.id] ?? [],\n    })),\n  }))}\n  currentUser={viewer}\n  onSubmit={post}\n  onComposerDraftChange={(value, context) =>\n    publishTyping({context, isTyping: value.trim() !== ''})\n  }\n/>"
+      },
+      {
+        "label": "Resolved threads",
+        "code": "import {Comments} from '@astryxdesign/lab';\n\n<Comments\n  comments={showResolved ? comments : comments.filter(c => !c.isResolved)}\n  currentUser={viewer}\n  onSubmit={post}\n  onResolveThread={id => setResolved(id, true)}\n  onReopenThread={id => setResolved(id, false)}\n/>"
+      }
+    ],
+    "DialogHeroHeader": [
+      {
+        "label": "Onboarding dialog",
+        "code": "import {DialogHeroHeader} from '@astryxdesign/lab';\nimport '@astryxdesign/core/astryx.css';\nimport '@astryxdesign/lab/lab.css';\n\nconst [isOpen, setIsOpen] = useState(true);\n<Dialog isOpen={isOpen} onOpenChange={setIsOpen}>\n  <Layout\n    header={\n      <DialogHeroHeader\n        title=\"Welcome aboard\"\n        media={<img src={heroImage} alt=\"\" width=\"100%\" />}\n        mediaMode=\"dark\"\n        onOpenChange={setIsOpen}\n      />\n    }\n    content={<LayoutContent>Get started in three steps.</LayoutContent>}\n    footer={\n      <LayoutFooter hasDivider>\n        <Button label=\"Get started\" variant=\"primary\" />\n      </LayoutFooter>\n    }\n  />\n</Dialog>"
+      },
+      {
+        "label": "Hidden title (media carries the message)",
+        "code": "<DialogHeroHeader\n  title=\"Product tour\"\n  media={<AnnouncementIllustration />}\n  isTitleHidden\n  onOpenChange={setIsOpen}\n/>"
+      }
+    ],
+    "DiffViewer": [
+      {
+        "label": "Unified diff from a patch",
+        "code": "const [file] = parseUnifiedDiff(patch);\n\n<DiffViewer file={file} />"
+      },
+      {
+        "label": "Split view",
+        "code": "<DiffViewer file={file} viewMode=\"split\" />"
+      },
+      {
+        "label": "Diff two versions of a text",
+        "code": "const file = createDiffFile({oldValue: before, newValue: after, path: 'src/app.ts'});\n\n<DiffViewer file={file} />"
+      },
+      {
+        "label": "Bars, character highlighting, no row tint",
+        "code": "<DiffViewer\n  file={file}\n  viewMode=\"split\"\n  changeIndicator=\"bars\"\n  inlineHighlight=\"char\"\n  hasChangeBackground={false}\n/>"
+      },
+      {
+        "label": "Review comments",
+        "code": "<DiffViewer\n  file={file}\n  onLineNumberClick={(ref) => startComment(ref.side, ref.lineNumber)}\n  renderLineAnnotation={(ref) => {\n    const thread = threads.get(`${ref.side}:${ref.lineNumber}`);\n    return thread ? <CommentThread thread={thread} /> : null;\n  }}\n/>"
+      }
+    ],
+    "EmojiPicker": [
+      {
+        "label": "Inline picker",
+        "code": "import {Card} from '@astryxdesign/core/Card';\nimport {EmojiPicker} from '@astryxdesign/lab';\n\n<Card padding={0} width={352}>\n  <EmojiPicker onSelect={(emoji, option) => insert(emoji)} />\n</Card>"
+      },
+      {
+        "label": "In a popover",
+        "code": "import {useState} from 'react';\nimport {IconButton} from '@astryxdesign/core/IconButton';\nimport {Popover} from '@astryxdesign/core/Popover';\nimport {EmojiPicker} from '@astryxdesign/lab';\n\nexport default function Example() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <Popover\n      isOpen={isOpen}\n      onOpenChange={setIsOpen}\n      label=\"Add emoji\"\n      padding={0}\n      width={352}\n      content={\n        <EmojiPicker\n          onSelect={emoji => {\n            insert(emoji);\n            setIsOpen(false);\n          }}\n        />\n      }>\n      <IconButton label=\"Add emoji\" icon={<span aria-hidden>🙂</span>} />\n    </Popover>\n  );\n}"
+      }
+    ],
+    "ListInput": [
+      {
+        "label": "Tag options",
+        "code": "import {createReorderable} from '@astryxdesign/core';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {proportional} from '@astryxdesign/core/Table';\nimport {TextInput} from '@astryxdesign/core/TextInput';\n\ntype TagOption = {id: string; color: string; label: string};\n\nconst columns = [\n  {\n    key: 'color',\n    header: 'Color',\n    width: proportional(1, {minWidth: 120}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={colorOptions}\n        value={item.color}\n        onChange={color => updateItem({...item, color}, 'color')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'label',\n    header: 'Label',\n    width: proportional(2, {minWidth: 200}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.label}\n        onChange={nextLabel => updateItem({...item, label: nextLabel}, 'label')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n] satisfies ListInputColumn<TagOption>[];\n\n// Each move lands where ListInput reports it: the record's key and index.\nconst reorderable = useMemo(\n  () =>\n    createReorderable({\n      onReorder: ({key, to}) =>\n        setTags(tags => {\n          const rest = tags.filter(tag => tag.id !== key);\n          return [...rest.slice(0, to), ...tags.filter(tag => tag.id === key), ...rest.slice(to)];\n        }),\n    }),\n  [],\n);\n\n<ListInput\n  label=\"Tag options\"\n  itemName=\"tag\"\n  value={tags}\n  onChange={setTags}\n  getItemKey={tag => tag.id}\n  createItem={() => ({id: crypto.randomUUID(), color: 'blue', label: ''})}\n  columns={columns}\n  reorderable={reorderable}\n  status={\n    tags.length < 5\n      ? {type: 'error', message: 'Add at least five tag options.'}\n      : undefined\n  }\n  getItemStatus={tag =>\n    tag.color === 'green' && tag.label === 'Blocked'\n      ? {type: 'error', message: '\"Blocked\" cannot use green.'}\n      : undefined\n  }\n/>"
+      },
+      {
+        "label": "Controlled guest list",
+        "code": "import {createReorderable} from '@astryxdesign/core';\nimport {proportional} from '@astryxdesign/core/Table';\n\ntype Guest = {id: string; name: string; email: string};\n\nconst columns = [\n  {\n    key: 'name',\n    header: 'Name',\n    width: proportional(1),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, isLoading, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.name}\n        onChange={name => updateItem({...item, name}, 'name')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        isLoading={isLoading}\n      />\n    ),\n  },\n  {\n    key: 'email',\n    header: 'Email',\n    width: proportional(2),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, isLoading, updateItem}) => (\n      <TextInput\n        type=\"email\"\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.email}\n        onChange={email => updateItem({...item, email}, 'email')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        isLoading={isLoading}\n      />\n    ),\n  },\n] satisfies ListInputColumn<Guest>[];\n\n// Each move lands where ListInput reports it: the record's key and index.\nconst reorderable = useMemo(\n  () =>\n    createReorderable({\n      onReorder: ({key, to}) =>\n        setGuests(guests => {\n          const rest = guests.filter(guest => guest.id !== key);\n          return [...rest.slice(0, to), ...guests.filter(guest => guest.id === key), ...rest.slice(to)];\n        }),\n    }),\n  [],\n);\n\n<ListInput\n  label=\"Guests\"\n  itemName=\"guest\"\n  value={guests}\n  onChange={setGuests}\n  getItemKey={guest => guest.id}\n  createItem={() => ({id: crypto.randomUUID(), name: '', email: ''})}\n  columns={columns}\n  reorderable={reorderable}\n  maxItems={6}\n  getFieldStatus={(guest, key) =>\n    key === 'email' && guest.email === ''\n      ? {type: 'error', message: 'Enter an email address'}\n      : undefined\n  }\n  status={\n    guests.length === 0\n      ? {type: 'error', message: 'Add at least one guest'}\n      : undefined\n  }\n/>"
+      },
+      {
+        "label": "Mailing list",
+        "code": "import {TextInput} from '@astryxdesign/core/TextInput';\n\ntype Subscriber = {id: string; email: string};\n\n<ListInput\n  label=\"Mailing list\"\n  itemName=\"subscriber\"\n  value={subscribers}\n  onChange={setSubscribers}\n  getItemKey={subscriber => subscriber.id}\n  createItem={() => ({id: crypto.randomUUID(), email: ''})}\n  columns={[\n    {\n      key: 'email',\n      header: 'Email address',\n      renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n        <TextInput\n          type=\"email\"\n          label={label}\n          isLabelHidden={isLabelHidden}\n          value={item.email}\n          onChange={email => updateItem({...item, email}, 'email')}\n          status={status}\n          statusVariant={statusVariant}\n          isDisabled={isDisabled}\n        />\n      ),\n    },\n  ] satisfies ListInputColumn<Subscriber>[]}\n  isRequired\n  maxItems={6}\n  getItemStatus={subscriber =>\n    isDuplicateAddress(subscriber)\n      ? {type: 'error', message: 'This address is already in the list.'}\n      : undefined\n  }\n/>"
+      },
+      {
+        "label": "Budget allocation",
+        "code": "import {NumberInput} from '@astryxdesign/core/NumberInput';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {pixel, proportional} from '@astryxdesign/core/Table';\n\ntype Allocation = {id: string; team: string; percent: number | null};\n\nconst columns = [\n  {\n    key: 'team',\n    header: 'Team',\n    width: proportional(2, {minWidth: 180}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={teamOptions}\n        value={item.team}\n        placeholder=\"Choose a team\"\n        onChange={team => updateItem({...item, team}, 'team')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'percent',\n    header: 'Allocation',\n    width: pixel(132),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <NumberInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.percent}\n        onChange={percent => updateItem({...item, percent}, 'percent')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n        min={0}\n        max={100}\n        units=\"%\"\n        isIntegerOnly\n      />\n    ),\n  },\n] satisfies ListInputColumn<Allocation>[];\n\n<ListInput\n  label=\"Quarterly budget allocation\"\n  itemName=\"allocation\"\n  value={allocations}\n  onChange={setAllocations}\n  getItemKey={allocation => allocation.id}\n  createItem={() => ({id: crypto.randomUUID(), team: '', percent: null})}\n  columns={columns}\n  maxItems={4}\n  status={\n    total === 100\n      ? undefined\n      : {type: 'error', message: 'Allocations must total 100%.'}\n  }\n/>"
+      },
+      {
+        "label": "Family member declaration",
+        "code": "import {DateInput} from '@astryxdesign/core/DateInput';\nimport {Selector} from '@astryxdesign/core/Selector';\nimport {pixel, proportional} from '@astryxdesign/core/Table';\nimport {TextInput} from '@astryxdesign/core/TextInput';\n\nconst columns = [\n  {\n    key: 'fullName',\n    header: 'Full legal name',\n    width: proportional(2, {minWidth: 200}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <TextInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.fullName}\n        onChange={fullName => updateItem({...item, fullName}, 'fullName')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'relationship',\n    header: 'Relationship',\n    width: proportional(1.25, {minWidth: 160}),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <Selector\n        label={label}\n        isLabelHidden={isLabelHidden}\n        options={relationshipOptions}\n        value={item.relationship}\n        onChange={relationship => updateItem({...item, relationship}, 'relationship')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n  {\n    key: 'dateOfBirth',\n    header: 'Date of birth',\n    width: pixel(176),\n    renderInput: ({item, label, isLabelHidden, status, statusVariant, isDisabled, updateItem}) => (\n      <DateInput\n        label={label}\n        isLabelHidden={isLabelHidden}\n        value={item.dateOfBirth}\n        onChange={dateOfBirth => updateItem({...item, dateOfBirth}, 'dateOfBirth')}\n        status={status}\n        statusVariant={statusVariant}\n        isDisabled={isDisabled}\n      />\n    ),\n  },\n] satisfies ListInputColumn<FamilyMember>[];\n\n<ListInput\n  label=\"Family member declaration\"\n  itemName=\"family member\"\n  value={members}\n  onChange={setMembers}\n  getItemKey={member => member.id}\n  createItem={() => ({\n    id: crypto.randomUUID(),\n    fullName: '',\n    relationship: '',\n    dateOfBirth: undefined,\n  })}\n  columns={columns}\n  isRequired\n/>"
+      }
+    ],
+    "MediaPlayer": [
+      {
+        "label": "Video player",
+        "code": "<VideoPlayer\n  src=\"/media/flower.webm\"\n  label=\"Bee on a flower\"\n/>"
+      },
+      {
+        "label": "Muted autoplay loop",
+        "code": "<VideoPlayer\n  src=\"/media/flower.webm\"\n  label=\"Bee on a flower\"\n  hasAutoPlay\n  isLooping\n/>"
+      },
+      {
+        "label": "Video with captions",
+        "code": "<VideoPlayer\n  src=\"/media/product-tour.mp4\"\n  poster=\"/media/product-tour.jpg\"\n  label=\"Product tour\"\n  captions={[\n    {src: '/media/product-tour.en.vtt', label: 'English', language: 'en', isDefault: true},\n  ]}\n/>"
+      },
+      {
+        "label": "Podcast episode",
+        "code": "<AudioPlayer\n  src=\"/media/episode-12.mp3\"\n  title=\"Designing for every screen\"\n  subtitle=\"The Interface Show · Episode 12\"\n  artworkSrc=\"/media/show-cover.jpg\"\n/>"
+      },
+      {
+        "label": "Voice memo",
+        "code": "<AudioPlayer\n  src=\"/media/memo.mp3\"\n  title=\"Voice memo\"\n  skipBackSeconds={5}\n  skipForwardSeconds={10}\n/>"
+      },
+      {
+        "label": "Inline voice note",
+        "code": "<MediaPlayer label=\"Voice note\">\n  <MediaPlayerElement kind=\"audio\" src=\"/media/note.mp3\" />\n  <HStack gap={1} vAlign=\"center\">\n    <MediaPlayButton size=\"sm\" />\n    <MediaTime display=\"remaining\" />\n  </HStack>\n</MediaPlayer>"
+      },
+      {
+        "label": "Custom layout",
+        "code": "function CompactPlayer({src}: {src: string}) {\n  return (\n    <MediaPlayer label=\"Voice memo\">\n      <MediaPlayerElement kind=\"audio\" src={src} />\n      <HStack gap={2} vAlign=\"center\">\n        <MediaPlayButton />\n        <MediaTimeSlider />\n        <MediaTime display=\"remaining\" />\n        <ElapsedPercent />\n        <MediaPlaybackRate variant=\"menu\" />\n        <MediaVolume />\n      </HStack>\n    </MediaPlayer>\n  );\n}\n\nfunction ElapsedPercent() {\n  const {state} = useMediaPlayer();\n  const percent = state.duration > 0 ? state.currentTime / state.duration : 0;\n  return <Text type=\"supporting\">{Math.round(percent * 100)}%</Text>;\n}"
+      }
+    ],
+    "TransferListSelector": [
+      {
+        "label": "Default immediate selector",
+        "code": "const [fields, setFields] = useState(['name', 'status']);\n\n<TransferListSelector\n  label=\"Visible fields\"\n  description=\"Choose which fields appear. Changes take effect immediately.\"\n  triggerLabel={fields.length + ' visible fields'}\n  options={[\n    {value: 'name', label: 'Name'},\n    {value: 'status', label: 'Status'},\n    {value: 'owner', label: 'Owner'},\n  ]}\n  value={fields}\n  onChange={setFields}\n  selectedLabel=\"Visible fields\"\n  availableLabel=\"Available fields\"\n  hasSelectAll\n  hasClear\n/>"
+      },
+      {
+        "label": "Staged commit",
+        "code": "const [fields, setFields] = useState(['name', 'status']);\n\n<TransferListSelector\n  label=\"Visible fields\"\n  description=\"Review the complete selection before applying it.\"\n  options={fieldOptions}\n  value={fields}\n  onChange={setFields}\n  commitBehavior=\"staged\"\n  selectedLabel=\"Visible fields\"\n  availableLabel=\"Available fields\"\n  hasSelectAll\n  hasClear\n/>"
+      },
+      {
+        "label": "Independent transfer and reorder constraints",
+        "code": "const reorderable = useMemo(\n  () =>\n    createReorderable<string>({\n      onReorder: ({key, to}) => setFields(fields => moveTo(fields, key, to)),\n      // Status keeps its place, but can be removed.\n      isReorderable: value => value !== 'status',\n    }),\n  [],\n);\n\n<TransferListSelector\n  label=\"Visible fields\"\n  options={[\n    {\n      value: 'name',\n      label: 'Name',\n      isTransferDisabled: true,\n      disabledMessage: 'Name must remain visible.',\n    },\n    {value: 'status', label: 'Status'},\n    {value: 'owner', label: 'Owner'},\n  ]}\n  reorderable={reorderable}\n  value={fields}\n  onChange={setFields}\n/>"
+      },
+      {
+        "label": "Migrating from isReorderable to reorderable",
+        "code": "// BEFORE: isReorderable turned reordering on, and an option opted out.\n<TransferList\n  options={[{value: 'name', label: 'Name', isReorderDisabled: true}, ...rest]}\n  isReorderable\n  value={fields}\n  onChange={setFields}\n/>;\n\n// AFTER: reordering is opt-in through the object createReorderable makes.\nconst reorderable = useMemo(\n  () =>\n    createReorderable<string>({\n      onReorder: ({key, to}) => setFields(fields => moveTo(fields, key, to)),\n      isReorderable: value => value !== 'name',\n    }),\n  [],\n);\n\n<TransferList\n  options={[{value: 'name', label: 'Name'}, ...rest]}\n  reorderable={reorderable}\n  value={fields}\n  onChange={setFields}\n/>;"
+      },
+      {
+        "label": "Saved views in a custom ComplexSelector",
+        "code": "const savedViews = {\n  standard: ['name', 'status', 'owner'],\n  ownership: ['name', 'owner', 'team'],\n};\nconst [applied, setApplied] = useState(savedViews.standard);\nconst [draft, setDraft] = useState(applied);\nconst activeSavedView =\n  Object.entries(savedViews).find(\n    ([, columns]) =>\n      columns.length === draft.length &&\n      columns.every((column, index) => column === draft[index]),\n  )?.[0] ?? 'custom';\n\nfunction ResetDraftOnOpen({isOpen, value, onReset}) {\n  const wasOpenRef = useRef(false);\n\n  useEffect(() => {\n    if (isOpen && !wasOpenRef.current) {\n      onReset([...value]);\n    }\n    wasOpenRef.current = isOpen;\n  }, [isOpen, onReset, value]);\n\n  return null;\n}\n\n<ComplexSelector\n  label=\"View options\"\n  isLabelHidden\n  triggerLabel=\"View options\"\n  value={applied}\n  onChange={setApplied}>\n  {(_appliedValue, commit, close, state) => (\n    <>\n      <ResetDraftOnOpen\n        isOpen={state.isOpen}\n        value={applied}\n        onReset={setDraft}\n      />\n      <Selector\n        label=\"Saved view\"\n        options={savedViewOptions}\n        value={activeSavedView}\n        onChange={nextSavedView => {\n          setDraft(savedViews[nextSavedView]);\n        }}\n      />\n      <TransferList\n        label=\"Visible fields\"\n        isLabelHidden\n        options={fieldOptions}\n        value={draft}\n        onChange={setDraft}\n        selectedLabel=\"Visible fields\"\n        availableLabel=\"Available fields\"\n        hasSelectAll\n        hasClear\n      />\n      <Button label=\"Cancel\" variant=\"ghost\" onClick={close} />\n      <Button\n        label=\"Apply\"\n        variant=\"primary\"\n        onClick={() => {\n          commit(draft);\n          close();\n        }}\n      />\n    </>\n  )}\n</ComplexSelector>"
+      }
+    ]
+  }
+}

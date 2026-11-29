@@ -1,0 +1,196 @@
+{
+  "target": "canary",
+  "upstreamRevision": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "packages": [
+    {
+      "name": "@astryxdesign/charts",
+      "displayName": "Charts",
+      "version": "0.1.9",
+      "description": "Astryx charts — a config-model data visualization library (d3-based). Published to npm only under the @canary dist-tag for early testing; never released as a stable (latest) version.",
+      "packagePath": "packages/charts",
+      "canaryOnly": true,
+      "peerDependencies": {
+        "@stylexjs/stylex": ">=0.10.0",
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19.0.0",
+        "react-dom": ">=19.0.0"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/cli",
+      "displayName": "CLI",
+      "version": "0.7.17",
+      "description": "The Astryx CLI: scaffold projects, browse templates, generate themes, and get agent-ready docs from the command line.",
+      "packagePath": "packages/cli",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "*"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/core",
+      "displayName": "Astryx Core",
+      "version": "0.7.17",
+      "description": "The Astryx component library: accessible, themeable React components with built-in spacing, dark mode, and StyleX styling.",
+      "packagePath": "packages/core",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@stylexjs/stylex": "^0.19.0",
+        "react": ">=19.0.0",
+        "react-dom": ">=19.0.0"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/lab",
+      "displayName": "Lab",
+      "version": "0.1.9",
+      "description": "Experimental Astryx components — published to npm only under the @canary dist-tag for early testing; never released as a stable (latest) version.",
+      "packagePath": "packages/lab",
+      "canaryOnly": true,
+      "peerDependencies": {
+        "@stylexjs/stylex": ">=0.10.0",
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19.0.0",
+        "react-dom": ">=19.0.0"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/richtext",
+      "displayName": "Rich Text",
+      "version": "0.7.17",
+      "description": "Astryx rich text — a Lexical-based rich text editor and viewer, styled with Astryx design tokens.",
+      "packagePath": "packages/richtext",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@stylexjs/stylex": ">=0.10.0",
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19.0.0",
+        "react-dom": ">=19.0.0",
+        "lexical": "^0.52.0",
+        "@lexical/react": "^0.52.0",
+        "@lexical/markdown": "^0.52.0",
+        "@lexical/headless": "^0.52.0",
+        "@lexical/html": "^0.52.0",
+        "@lexical/link": "^0.52.0",
+        "@lexical/list": "^0.52.0",
+        "@lexical/rich-text": "^0.52.0",
+        "@lexical/selection": "^0.52.0",
+        "@lexical/code": "^0.52.0",
+        "@lexical/extension": "^0.52.0",
+        "@lexical/table": "^0.52.0",
+        "@lexical/utils": "^0.52.0"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/theme-butter",
+      "displayName": "Butter Theme",
+      "version": "0.7.17",
+      "description": "Warm, creamy yellows with a friendly blue accent. Playful enough for consumer surfaces, soft enough to stay readable.",
+      "packagePath": "packages/themes/butter",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/theme-gothic",
+      "displayName": "Gothic Theme",
+      "version": "0.7.17",
+      "description": "Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered.",
+      "packagePath": "packages/themes/gothic",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/theme-matcha",
+      "displayName": "Theme: matcha",
+      "version": "0.7.17",
+      "description": "Earthy greens with a calm, organic feel. Naturalistic and grounded, great for wellness or content-first apps.",
+      "packagePath": "packages/themes/matcha",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/theme-neutral",
+      "displayName": "Neutral Theme",
+      "version": "0.7.17",
+      "description": "Restrained warm grays. Minimal and quiet, so the content stays the focus.",
+      "packagePath": "packages/themes/neutral",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/theme-stone",
+      "displayName": "Stone Theme",
+      "version": "0.7.17",
+      "description": "Warm stone and slate, earthy and understated, with just enough character to feel handcrafted.",
+      "packagePath": "packages/themes/stone",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/theme-y2k",
+      "displayName": "Y2K Theme",
+      "version": "0.7.17",
+      "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
+      "packagePath": "packages/themes/y2k",
+      "canaryOnly": false,
+      "peerDependencies": {
+        "@astryxdesign/core": "0.7.17",
+        "react": ">=19"
+      },
+      "hasReadme": true,
+      "hasChangelog": true
+    },
+    {
+      "name": "@astryxdesign/vega",
+      "displayName": "Vega",
+      "version": "0.1.3",
+      "description": "Astryx Vega wrapper — chart and data visualization components. Published to npm only under the @canary dist-tag for early testing; never released as a stable (latest) version.",
+      "packagePath": "packages/vega",
+      "canaryOnly": true,
+      "peerDependencies": {
+        "react": ">=19.2.0",
+        "react-dom": ">=19.2.0",
+        "vega": ">=6.0.0",
+        "vega-lite": ">=6.0.0",
+        "vega-util": ">=2.0.0"
+      },
+      "hasReadme": true,
+      "hasChangelog": false
+    }
+  ]
+}

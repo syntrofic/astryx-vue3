@@ -18,7 +18,8 @@ export type SitePage =
   | 'sandbox'
   | 'blog'
   | 'changelog'
-  | 'community';
+  | 'community'
+  | 'not-found';
 
 function readHash(): string {
   if (typeof window === 'undefined') return '/';
@@ -37,12 +38,40 @@ function readHash(): string {
   return raw.startsWith('/') ? raw : `/${raw}`;
 }
 
+/**
+ * Upstream redirect parity: `/templates/<slug>` → `/templates?preview=<slug>`
+ * (upstream `apps/docsite/src/app/(site)/templates/[slug]/page.tsx` redirects
+ * every slug, known or not — the gallery itself strips invalid `preview`
+ * params). Hash-routed form of the same contract. Returns null when no
+ * redirect applies.
+ */
+function templatesSlugRedirect(path: string): string | null {
+  const withoutFragment = path.split('#', 1)[0] ?? '';
+  const pathname = (withoutFragment.split('?', 1)[0] ?? '').replace(/\/+$/, '');
+  const match = /^\/templates\/([A-Za-z0-9-]+)$/.exec(pathname);
+  const slug = match?.[1];
+  return slug != null ? `/templates?preview=${encodeURIComponent(slug)}` : null;
+}
+
+function applyHashRedirects(): void {
+  if (typeof window === 'undefined') return;
+  const target = templatesSlugRedirect(readHash());
+  if (target == null) return;
+  const url = new URL(window.location.href);
+  url.hash = `#${target}`;
+  // replaceState does not fire hashchange; callers re-read explicitly.
+  window.history.replaceState(window.history.state, '', url);
+}
+
+applyHashRedirects();
+
 /** 当前路径（`/`、`/docs/getting-started` …）。 */
 export const currentPath = ref(readHash());
 const repeatedNavigation = ref(0);
 
 if (typeof window !== 'undefined') {
   window.addEventListener('hashchange', () => {
+    applyHashRedirects();
     currentPath.value = readHash();
   });
 }
@@ -63,6 +92,10 @@ export function navigate(path: string, {replace = false} = {}): void {
 export interface ResolvedRoute {
   page: SitePage;
   docSlug: string;
+  /** Component detail entry name for `/components/<Name>` routes. */
+  componentName?: string;
+  /** Raw query string (without `?`) preserved inside the hash route. */
+  query?: string;
   section?: string;
   storyCanvas?: {settings?: string};
   storyLink?: string;
@@ -112,7 +145,10 @@ function decodeSection(value: string | undefined): string | undefined {
 }
 
 export function resolveRoute(path: string): ResolvedRoute {
-  const [pathname = '/', fragment] = path.split('#', 2);
+  const [rawPathname = '/', fragment] = path.split('#', 2);
+  const queryStart = rawPathname.indexOf('?');
+  const pathname = queryStart < 0 ? rawPathname : rawPathname.slice(0, queryStart);
+  const query = queryStart < 0 ? undefined : rawPathname.slice(queryStart + 1);
   const [area = '', slug = ''] = pathname.slice(1).split('/');
   const section = decodeSection(fragment);
   switch (area) {
@@ -137,13 +173,19 @@ export function resolveRoute(path: string): ResolvedRoute {
       return {page: 'playground', docSlug: slug, section};
     case 'theme-preview':
       return {page: 'theme-preview', docSlug: slug, section};
-    case 'components':
+    case 'components': {
+      const componentName = decodeSection(slug) || undefined;
+      return {page: 'components', docSlug: componentName ?? '', componentName, query, section};
+    }
     case 'templates':
     case 'themes':
     case 'community':
-      return {page: area, docSlug: '', section};
+      return {page: area, docSlug: '', query, section};
     default:
-      return {page: 'home', docSlug: ''};
+      // Upstream parity: only `/` itself is home. Any other unmatched path is
+      // the branded 404 (upstream `not-found.tsx` is the global fallback), it
+      // must never silently render the landing page.
+      return area === '' ? {page: 'home', docSlug: ''} : {page: 'not-found', docSlug: '', query, section};
   }
 }
 

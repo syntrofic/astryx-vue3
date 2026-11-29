@@ -1,4 +1,8 @@
-// Guidance from Astryx v0.7.17 /llms.txt, © Meta Platforms, Inc. and affiliates (MIT).
+// Verbatim from Astryx v0.7.17 /llms.txt, © Meta Platforms, Inc. and affiliates (MIT).
+// Byte-identical to the upstream route body in
+// apps/docsite/src/app/llms.txt/route.ts — machine-consumed surfaces carry no
+// migration addendum; the hash-routed adaptation applies only to interactive
+// pages, never to agent-facing plaintext.
 export const LLMS_GUIDANCE = `# Astryx
 
 An open source design system that's fully customizable and agent ready. Astryx
@@ -19,7 +23,4 @@ learn about Astryx directly. Some examples:
 
 Use the scoped name @astryxdesign/cli. Bare "npx astryx" resolves to an
 unrelated package until the CLI is installed as a dependency.
-
-This is the upstream Astryx v0.7.17 guidance. The Playground hosts the Vue
-migration. These CLI commands describe upstream React and StyleX packages.
 `;

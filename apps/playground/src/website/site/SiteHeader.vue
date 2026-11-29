@@ -5,15 +5,17 @@
  * 复刻要点：48px 高、home 透明 / 子页面 surface + 底边线、居中导航胶囊、
  * 右侧 search / GitHub / community / 主题切换 / 黑色 Get started 胶囊。
  */
-import {computed, defineAsyncComponent, onMounted, onUnmounted, ref} from 'vue';
+import {computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch} from 'vue';
 import type {SitePage} from '../router';
 import {navigate} from '../router';
 import {BRAND_MARK} from './brandMarks';
 import {ICON_GITHUB, ICON_HEART, ICON_MENU, ICON_MOON, ICON_SEARCH, ICON_SUN} from './icons';
+import {scheduleSearchWarmup, startSearchWarmup} from '../search/warmup';
 
 const props = defineProps<{
   page: SitePage;
   mode: 'light' | 'dark';
+  themeMode: 'system' | 'light' | 'dark';
 }>();
 
 const emit = defineEmits<{(e: 'toggle-theme'): void}>();
@@ -57,13 +59,21 @@ onMounted(() => {
   onScroll();
   window.addEventListener('scroll', onScroll, {passive: true});
   window.addEventListener('keydown', onShortcut);
+  scheduleSearchWarmup();
 });
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll);
   window.removeEventListener('keydown', onShortcut);
 });
 
-const isSurface = computed(() => !isHome.value || scrolled.value);
+const isSurface = computed(() => !isHome.value);
+watch(isSurface, surface => {
+  if (typeof document === 'undefined') return;
+  if (surface) document.body.setAttribute('data-nav-mode', 'surface');
+  else document.body.removeAttribute('data-nav-mode');
+}, {immediate: true});
+onUnmounted(() => document.body.removeAttribute('data-nav-mode'));
+
 
 const go = (path: string) => {
   mobileOpen.value = false;
@@ -71,7 +81,7 @@ const go = (path: string) => {
 };
 
 const isActive = (page: string) =>
-  props.page === page || (page === 'themes' && props.page === 'themes');
+  props.page === page || (page === 'docs' && props.page === 'changelog');
 </script>
 
 <template>
@@ -108,9 +118,34 @@ const isActive = (page: string) =>
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+K Meta+K"
           title="Search (Ctrl/⌘ K)"
-          @click="openSearch">
+          @click="openSearch"
+          @pointerenter="void startSearchWarmup()"
+          @focus="void startSearchWarmup()">
           <span v-html="ICON_SEARCH" />
         </button>
+        <button
+          class="site-icon-button site-theme-toggle"
+          type="button"
+          :aria-label="mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+          :title="mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+          @click="emit('toggle-theme')">
+          <span
+            class="site-theme-icon site-theme-icon--moon"
+            :class="themeMode === 'system' ? 'site-theme-icon--system' : mode === 'light' ? 'site-theme-icon--shown' : 'site-theme-icon--hidden'"
+            v-html="ICON_MOON" />
+          <span
+            class="site-theme-icon site-theme-icon--sun"
+            :class="themeMode === 'system' ? 'site-theme-icon--system' : mode === 'dark' ? 'site-theme-icon--shown' : 'site-theme-icon--hidden'"
+            v-html="ICON_SUN" />
+        </button>
+        <a
+          class="site-icon-button"
+          href="#/community"
+          aria-label="Community"
+          title="Community"
+          @click.prevent="go('/community')">
+          <span v-html="ICON_HEART" />
+        </a>
         <a
           class="site-icon-button"
           href="https://github.com/meta/astryx"
@@ -120,22 +155,6 @@ const isActive = (page: string) =>
           title="GitHub">
           <span v-html="ICON_GITHUB" />
         </a>
-        <a
-          class="site-icon-button"
-          href="#/community"
-          aria-label="Community"
-          title="Community"
-          @click.prevent="go('/community')">
-          <span v-html="ICON_HEART" />
-        </a>
-        <button
-          class="site-icon-button"
-          type="button"
-          :aria-label="mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-          :title="mode === 'dark' ? 'Light mode' : 'Dark mode'"
-          @click="emit('toggle-theme')">
-          <span v-html="mode === 'dark' ? ICON_SUN : ICON_MOON" />
-        </button>
         <a
           class="site-header__cta"
           href="#/docs/getting-started"

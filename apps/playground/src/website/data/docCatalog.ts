@@ -1,6 +1,6 @@
-import {DOC_DESCRIPTION, DOC_SECTIONS, DOC_TITLE} from './docs';
 import type {DocContentBlock, DocSection} from './docs';
 import guides from './guides.generated.json';
+import docRedirects from './docRedirects.generated.json';
 import packageDocs from './packageDocs.generated.json';
 
 export interface SiteDocBlock extends DocContentBlock {
@@ -11,11 +11,22 @@ export interface SiteDocBlock extends DocContentBlock {
 
 interface SiteDocSection extends Omit<DocSection, 'content'> {
   content: SiteDocBlock[];
+  /** Upstream docsite outline anchor, derived from the section title. */
+  anchor?: string;
+  package?: string;
+  previewType?: string;
+  category?: string;
 }
 
 export interface SiteDocument {
   slug: string;
   route?: string;
+  /** Canonical upstream docsite page slug. */
+  topic?: string;
+  /** Upstream sidebar category: usually 'guide' or 'foundations'. */
+  category?: string | null;
+  /** Canonical page under which the upstream sidebar nests this page. */
+  parent?: string;
   kind?: string;
   referenceName?: string;
   upstream?: {name: string; version: string; source: string};
@@ -27,8 +38,8 @@ export interface SiteDocument {
 
 export const START_DOC = 'getting-started';
 export const PACKAGE_DOCS: SiteDocument[] = packageDocs;
+export const DOC_REDIRECTS: Record<string, string> = docRedirects;
 export const SITE_DOCS: SiteDocument[] = [
-  {slug: START_DOC, title: DOC_TITLE, description: DOC_DESCRIPTION, keywords: [], sections: DOC_SECTIONS},
   ...guides,
   ...PACKAGE_DOCS,
 ];
@@ -44,24 +55,20 @@ const websiteAliases: ReadonlyMap<string, string> = new Map([
   ['cli-writing-docs', 'authoring-building-blocks-docs'],
   ['cli-integrations-docs-add-a-topic', 'authoring-building-blocks-docs-add-a-topic'],
 ]);
+
+function redirectedPageSlug(slug: string): string | undefined {
+  const target = DOC_REDIRECTS[slug];
+  if (target == null) return undefined;
+  return /^\/docs\/([^#]+)/.exec(target)?.[1];
+}
+
 export function getSiteDocument(slug: string): SiteDocument | undefined {
-  const target = websiteAliases.get(slug) ?? slug.replace(/^cli-integrations-/, 'authoring-');
+  const redirected = redirectedPageSlug(slug);
+  const target = redirected ?? websiteAliases.get(slug) ?? slug.replace(/^cli-integrations-/, 'authoring-');
   return bySlug.get(slug) ?? byRoute.get(slug) ?? bySlug.get(target) ?? byWebsiteSlug.get(target);
 }
-const byReference = new Map(SITE_DOCS.flatMap(doc =>
-  doc.kind && doc.referenceName ? [[`${doc.kind}:${doc.referenceName}`, doc] as const] : [],
-));
 const iconDefinitionIndex = 'cli/experimental/icon-definitions';
 const referenceIndexPaths = ['cli/commands', 'cli/api/functions', 'cli/api/schemas', 'cli/api/enums', 'authoring/schemas', iconDefinitionIndex];
-const iconDefinitions = new Map(
-  (getSiteDocument(iconDefinitionIndex)?.sections ?? []).flatMap(section =>
-    section.content.flatMap(block => (block.rowIds ?? []).flatMap((id, index) => {
-      const name = block.rows?.[index]?.[0]?.replace(/^`|`$/g, '');
-      if (!name) return [];
-      return [[name, {name, id}] as const, [id.slice('icon-'.length), {name, id}] as const];
-    })),
-  ),
-);
 export const REFERENCE_INDEXES = referenceIndexPaths.flatMap(route => {
   const doc = getSiteDocument(route);
   return doc ? [doc] : [];
@@ -73,7 +80,7 @@ export function referenceIndexFor(doc: SiteDocument | undefined): SiteDocument |
 }
 
 const featuredSlugs = [
-  START_DOC, 'author-a-theme', 'color', 'elevation', 'icons', 'illustrations',
+  START_DOC, 'theme', 'color', 'elevation', 'icons', 'illustrations',
   'motion', 'browser-support', 'is-my-code-good',
 ];
 const featuredSet = new Set(featuredSlugs);
@@ -93,6 +100,12 @@ export function tokenDocument(title: string | undefined): SiteDocument | undefin
 }
 
 export function docPath(slug: string, section?: string): string {
+  const redirect = DOC_REDIRECTS[slug];
+  if (redirect != null) {
+    const [path, redirectedSection] = redirect.split('#', 2);
+    const targetSection = section ?? redirectedSection;
+    return targetSection == null ? path : `${path}#${encodeURIComponent(targetSection)}`;
+  }
   const path = `/docs/${slug}`;
   return section == null ? path : `${path}#${encodeURIComponent(section)}`;
 }
@@ -100,7 +113,7 @@ export function docPath(slug: string, section?: string): string {
 export function docSectionId(section: SiteDocSection, index: number): string {
   const slug = section.title.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-  return section.id ?? `section-${index + 1}-${slug}`;
+  return section.anchor ?? section.id ?? `section-${index + 1}-${slug}`;
 }
 
 // Preserve published Playground ids and resolve the upstream docsite slugs too.
@@ -139,23 +152,15 @@ export function docHeadingAnchors(doc: SiteDocument | undefined) {
 }
 
 export function formatDocCommands(text: string): string {
-  return text
-    .replace(/\{@command ([^}]+)\}/g, 'astryx $1')
-    .replace(/\{@pm ([^}]+)\}/g, 'npm $1');
+  // snapshot-docs compiles real `{@command}` and `{@pm}` directives through
+  // the upstream CLI and then applies the docsite invocation stem. Directives
+  // still visible here are escaped examples in the authoring documentation
+  // (`{@@command}` in source) and must render literally.
+  return text;
 }
 
 export function formatDocProse(text: string, slug: string): string {
-  return formatDocCommands(text)
-    .replace(/\{@link (?:@astryxdesign\/cli:)?(?:(\w+(?:-\w+)*):)?([^}]+)\}/g, (_match, type: string | undefined, target: string) => {
-      const [targetSlug = '', section] = target.split('#', 2);
-      if (type === 'icon-definition') {
-        const icon = iconDefinitions.get(targetSlug);
-        if (icon) return `[${icon.name}](#${docPath(iconDefinitionIndex, icon.id)})`;
-      }
-      const knownKind = type === 'command' || type === 'function' || type === 'schema' || type === 'enum';
-      const doc = knownKind ? byReference.get(`${type}:${targetSlug}`) : getSiteDocument(targetSlug);
-      if (doc != null) return `[${doc.title}](#${docPath(doc.slug, section)})`;
-      return type === 'command' ? `\`astryx ${target}\`` : target;
-    })
-    .replace(/\]\(#(?!\/)([^)]+)\)/g, (_match, section: string) => `](#${docPath(slug, section)})`);
+  // Real `{@link}` directives are likewise compiled before snapshotting. Only
+  // ordinary Markdown fragment links still need the hash-routed docs path.
+  return text.replace(/\]\(#(?!\/)([^)]+)\)/g, (_match, section: string) => `](#${docPath(slug, section)})`);
 }
