@@ -8,10 +8,10 @@ defineProps<{label: string; width?: number | string; side?: 'start' | 'end'; pur
 </script>
 
 <template>
-  <Drawer :is-open="open" :on-open-change="value => open = value" :label="label" :width="width" :side="side"
+  <Drawer :is-open="open" :onOpenChange="value => open = value" :label="label" :width="width" :side="side"
     :purpose="purpose" :has-scrim="hasScrim ?? true">
     <Layout>
-      <template #header><DrawerHeader :title="label" :on-open-change="value => open = value" /></template>
+      <template #header><DrawerHeader :title="label" :onOpenChange="value => open = value" /></template>
       <template #content><LayoutContent><slot /></LayoutContent></template>
       <template v-if="$slots.footer" #footer><LayoutFooter><slot name="footer" /></LayoutFooter></template>
     </Layout>

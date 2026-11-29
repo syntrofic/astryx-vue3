@@ -884,12 +884,12 @@ defineExpose({
     .astryx-button:where(:not(:disabled, [aria-disabled='true'])):hover {
       background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
     }
-    .astryx-button:where(:not(:disabled, [aria-disabled='true'])):hover:active {
+    .astryx-button:where(:not(:disabled, [aria-disabled='true'])):active {
       background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed));
     }
   }
   @media (hover: hover) and (pointer: coarse) {
-    .astryx-button:where(:not(:disabled, [aria-disabled='true'])):hover:active {
+    .astryx-button:where(:not(:disabled, [aria-disabled='true'])):active {
       background-image: none;
     }
   }
@@ -1059,15 +1059,15 @@ defineExpose({
     border-start-end-radius: 0;
     border-end-start-radius: 0;
     border-end-end-radius: 0;
-    border-block-start-width: var(--border-width);
-    border-block-start-style: solid;
-    border-block-start-color: var(--color-border);
+    border-top-width: var(--border-width);
+    border-top-style: solid;
+    border-top-color: var(--color-border);
   }
   .astryx-button--group-vertical:first-child {
     border-start-start-radius: var(--radius-element);
     border-start-end-radius: var(--radius-element);
-    border-block-start-width: 0;
-    border-block-start-style: none;
+    border-top-width: 0;
+    border-top-style: none;
   }
   .astryx-button--group-vertical:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
     border-end-start-radius: var(--radius-element);
@@ -1080,7 +1080,7 @@ defineExpose({
   }
   .astryx-button--group-vertical[data-variant='primary'],
   .astryx-button--group-vertical[data-variant='destructive'] {
-    border-block-start-color: var(--color-on-accent);
+    border-top-color: var(--color-on-accent);
   }
 
   /* ==========================================================================
@@ -1099,10 +1099,10 @@ defineExpose({
     .astryx-button--group-horizontal[data-variant='primary'],
     .astryx-button--group-horizontal[data-variant='secondary'],
     .astryx-button--group-horizontal[data-variant='destructive'] {
-      border-block-start-width: 1px;
-      border-block-start-style: solid;
-      border-block-end-width: 1px;
-      border-block-end-style: solid;
+      border-top-width: 1px;
+      border-top-style: solid;
+      border-bottom-width: 1px;
+      border-bottom-style: solid;
     }
     .astryx-button--group-horizontal[data-variant='primary']:first-child,
     .astryx-button--group-horizontal[data-variant='secondary']:first-child,
@@ -1128,27 +1128,27 @@ defineExpose({
     .astryx-button--group-vertical[data-variant='primary']:first-child,
     .astryx-button--group-vertical[data-variant='secondary']:first-child,
     .astryx-button--group-vertical[data-variant='destructive']:first-child {
-      border-block-start-width: 1px;
-      border-block-start-style: solid;
+      border-top-width: 1px;
+      border-top-style: solid;
     }
     .astryx-button--group-vertical[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
     .astryx-button--group-vertical[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
     .astryx-button--group-vertical[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
-      border-block-end-width: 1px;
-      border-block-end-style: solid;
+      border-bottom-width: 1px;
+      border-bottom-style: solid;
     }
     /* 组内边色：destructive → CanvasText，其余 ButtonText。 */
     .astryx-button--group-horizontal[data-variant='destructive'] {
-      border-block-start-color: CanvasText;
-      border-block-end-color: CanvasText;
+      border-top-color: CanvasText;
+      border-bottom-color: CanvasText;
     }
     .astryx-button--group-horizontal[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
       border-inline-end-color: CanvasText;
     }
     .astryx-button--group-horizontal[data-variant='primary'],
     .astryx-button--group-horizontal[data-variant='secondary'] {
-      border-block-start-color: ButtonText;
-      border-block-end-color: ButtonText;
+      border-top-color: ButtonText;
+      border-bottom-color: ButtonText;
     }
     .astryx-button--group-horizontal[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
     .astryx-button--group-horizontal[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
@@ -1159,7 +1159,7 @@ defineExpose({
       border-inline-end-color: CanvasText;
     }
     .astryx-button--group-vertical[data-variant='destructive']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
-      border-block-end-color: CanvasText;
+      border-bottom-color: CanvasText;
     }
     .astryx-button--group-vertical[data-variant='primary'],
     .astryx-button--group-vertical[data-variant='secondary'] {
@@ -1168,7 +1168,7 @@ defineExpose({
     }
     .astryx-button--group-vertical[data-variant='primary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)),
     .astryx-button--group-vertical[data-variant='secondary']:nth-last-child(1 of :not([popover]):not(template):not(dialog)) {
-      border-block-end-color: ButtonText;
+      border-bottom-color: ButtonText;
     }
   }
 

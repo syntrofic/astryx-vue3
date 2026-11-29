@@ -18,7 +18,7 @@ import type {VisuallyHiddenProps} from './VisuallyHidden.types';
  * 关键行为（逐条照抄官方）：
  * - clip 方案：`position:absolute; width/height:1px; margin:-1px; padding:0;
  *   overflow:hidden; clip:rect(0, 0, 0, 0); white-space:nowrap;
- *   border-style:none; inset-block-start:0; inset-inline-start:0;
+ *   border-style:none; top:0（官方 insetBlockStart，StyleX 编译为 top）; inset-inline-start:0;
  *   pointer-events:none; user-select:none`（用 `clip` 而非 `clip-path`，兼容最广）。
  * - 调用方的 `class` / `style` **被丢弃**（官方接口直接从 BaseProps 移除两者，
  *   运行期也把它们摘掉），`xstyle` 声明但忽略——保证节点不能被「取消隐藏」。
@@ -61,7 +61,7 @@ defineExpose({el: rootEl});
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-style: none;
-    inset-block-start: 0;
+    top: 0;
     inset-inline-start: 0;
     pointer-events: none;
     user-select: none;

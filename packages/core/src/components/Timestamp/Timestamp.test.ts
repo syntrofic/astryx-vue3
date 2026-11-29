@@ -13,11 +13,25 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import Timestamp from './Timestamp.vue';
+import {InternationalizationProvider} from '../InternationalizationProvider';
 
 const ISO = '2026-02-19T17:00:00.000Z';
 
 async function renderSsr(props: Record<string, unknown>): Promise<string> {
   const app = createSSRApp({render: () => h(Timestamp, props as never)});
+  return renderToString(app);
+}
+
+/** 在 InternationalizationProvider 的 persian 历法上下文中 SSR Timestamp。 */
+async function renderPersianSsr(props: Record<string, unknown>): Promise<string> {
+  const app = createSSRApp({
+    render: () =>
+      h(
+        InternationalizationProvider,
+        {locale: 'en', calendar: 'persian'},
+        {default: () => h(Timestamp, props as never)},
+      ),
+  });
   return renderToString(app);
 }
 
@@ -39,6 +53,24 @@ describe('Timestamp — SSR', () => {
     expect(html).toContain('UTC');
     // 占位阶段不是相对格式 → 不带 tab 停止位（官方同样如此）
     expect(html).not.toContain('tabindex');
+  });
+
+  it('Provider calendar=persian 时，date-bearing 可见文本按 persian 历法渲染', async () => {
+    const html = await renderPersianSsr({
+      value: ISO,
+      format: 'date',
+      timezoneID: 'UTC',
+    });
+    expect(html).toContain('Bahman 30, 1404 AP');
+    expect(html).not.toContain('Feb 19, 2026');
+  });
+
+  it('Provider calendar=persian 时，相对格式的 SSR 占位仍固定 Gregorian/UTC', async () => {
+    const html = await renderPersianSsr({value: ISO, format: 'relative'});
+    expect(html).toContain('data-format="date_time"');
+    expect(html).toContain('Feb 19, 2026');
+    expect(html).toContain('UTC');
+    expect(html).not.toContain('1404 AP');
   });
 
   it.each<[string, unknown]>([
@@ -149,6 +181,22 @@ describe('Timestamp — 客户端时钟行为', () => {
     withLabel.unmount();
   });
 
+  it('Provider calendar=persian 时，相对格式 aria-label 的 full date 用 persian', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-02-19T18:00:00.000Z'));
+    const wrapper = await mountPersianClient({value: ISO, format: 'relative'});
+    const expectedFullDate = formatInstant(new Date(ISO), 'full', 'en', {
+      timeZoneNameStyle: 'long',
+      calendar: 'persian',
+    });
+    expect(expectedFullDate).toContain('1404');
+    expect(wrapper.find('time').text()).toBe('1 hour ago');
+    expect(wrapper.find('time').attributes('aria-label')).toBe(
+      `1 hour ago, ${expectedFullDate}`,
+    );
+    wrapper.unmount();
+  });
+
   it('hasTooltip=false 时没有 tab 停止位', async () => {
     const wrapper = mount(Timestamp, {
       props: {value: Date.now() - 3600 * 1000, format: 'relative', hasTooltip: false},
@@ -201,6 +249,19 @@ function cardEl(): HTMLElement | null {
 async function mountClient(props: Record<string, unknown>) {
   const wrapper = mount(Timestamp, {props: props as never, attachTo: document.body});
   // 官方 lazy 卡片在客户端挂载后才渲染：等 onMounted → isCardMounted → 子组件。
+  await wrapper.vm.$nextTick();
+  await wrapper.vm.$nextTick();
+  return wrapper;
+}
+
+/** 在 InternationalizationProvider 的 persian 历法上下文中挂载 Timestamp。 */
+async function mountPersianClient(props: Record<string, unknown>) {
+  const wrapper = mount(InternationalizationProvider, {
+    props: {locale: 'en', calendar: 'persian'},
+    slots: {default: () => h(Timestamp, props as never)},
+    attachTo: document.body,
+  });
+  // 与 mountClient 相同：等 Timestamp 的 onMounted → isCardMounted → 子组件。
   await wrapper.vm.$nextTick();
   await wrapper.vm.$nextTick();
   return wrapper;
@@ -276,6 +337,25 @@ describe('Timestamp — hover 卡片', () => {
     wrapper.unmount();
   });
 
+  it('Provider calendar=persian 时，默认 hover 行的 full date 用 persian', async () => {
+    vi.useFakeTimers();
+    const wrapper = await mountPersianClient({value: ISO, format: 'relative'});
+    const time = wrapper.find('time').element;
+    await hoverOpen(time);
+
+    const expectedFullDate = formatInstant(new Date(ISO), 'full', 'en', {
+      calendar: 'persian',
+    });
+    const valueText =
+      cardEl()?.querySelector('.astryx-timestamp__hover-card-value')?.textContent ?? '';
+    expect(expectedFullDate).toContain('1404');
+    expect(valueText).toContain(expectedFullDate);
+    expect(valueText).not.toContain(
+      formatInstant(new Date(ISO), 'full', 'en', {calendar: 'gregory'}),
+    );
+    wrapper.unmount();
+  });
+
   it('键盘焦点立即打开卡片（focusTrigger=always）', async () => {
     vi.useFakeTimers();
     const wrapper = await mountClient({value: ISO, format: 'relative'});
@@ -323,6 +403,30 @@ describe('Timestamp — hover 卡片', () => {
     // 只有 ISO 行可复制；其余行保留动作列单元格但不含按钮。
     expect(card?.querySelectorAll('.astryx-timestamp-copy-button').length).toBe(1);
     expect(card?.querySelectorAll('.astryx-timestamp__hover-card-action').length).toBe(3);
+    wrapper.unmount();
+  });
+
+  it('Provider calendar=persian 时，tooltipEntries 的 date-bearing 行用 persian，system 行保持机器形状', async () => {
+    vi.useFakeTimers();
+    const wrapper = await mountPersianClient({
+      value: ISO,
+      format: 'system_date',
+      timezoneID: 'UTC',
+      tooltipEntries: [
+        {timezoneID: 'UTC', format: 'date', label: 'UTC date'},
+        {timezoneID: 'UTC', format: 'system_date_time', label: 'ISO', isCopyable: true},
+      ],
+    });
+    // system_* 可见文本不随历法变化（官方 formatInstant 的固定机器形状）。
+    expect(wrapper.find('time').text()).toBe('2026-02-19');
+
+    const time = wrapper.find('time').element;
+    await hoverOpen(time);
+    const rows = cardEl()?.querySelectorAll('.astryx-timestamp__hover-card-row');
+    expect(rows).toHaveLength(2);
+    expect(rows?.[0]?.textContent).toContain('Bahman 30, 1404 AP');
+    expect(rows?.[1]?.textContent).toContain('2026-02-19 17:00:00');
+    expect(rows?.[1]?.textContent).not.toContain('1404 AP');
     wrapper.unmount();
   });
 
@@ -421,6 +525,24 @@ describe('Timestamp — formatTooltipLines', () => {
     expect(lines[0]!.value).toBe('2026-02-19 17:00:00');
     expect(lines[1]!.value).toBe('17:00:00');
     expect(lines[1]!.isCopyable).toBe(false);
+  });
+
+  it('非 gregory 历法不改变 time / system_* / unix_seconds 的官方输出形状', () => {
+    const lines = formatTooltipLines(
+      date,
+      [
+        {timezoneID: 'UTC', format: 'time'},
+        {timezoneID: 'UTC', format: 'system_date'},
+        {timezoneID: 'UTC', format: 'unix_seconds'},
+      ],
+      'en',
+      'persian',
+    );
+    expect(lines.map(line => line.value)).toEqual([
+      '5:00 PM UTC',
+      '2026-02-19',
+      '1771520400',
+    ]);
   });
 
   it('date_time / time 在多时区或显式命名时区时带缩写', () => {

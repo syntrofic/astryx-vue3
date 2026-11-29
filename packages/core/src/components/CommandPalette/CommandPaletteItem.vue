@@ -1,6 +1,6 @@
 <template>
   <div ref="itemEl" v-bind="rootAttrs">
-    <slot>{{ fallbackText }}</slot>
+    <slot><ItemContent /></slot>
   </div>
 </template>
 
@@ -32,12 +32,14 @@ import {
   onMounted,
   ref,
   useAttrs,
-  useSlots,
   watch,
   type CSSProperties,
+  defineComponent,
+  type VNodeChild,
 } from 'vue';
 import {composeEventHandlers, usePressFeedback} from '../../composables';
 import {cx, themeProps, toStyle} from '../../utils';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {
   useCommandPaletteContext,
   useCommandPaletteSurface,
@@ -55,7 +57,6 @@ const props = withDefaults(defineProps<CommandPaletteItemProps>(), {
 });
 
 const attrs = useAttrs();
-const slots = useSlots();
 
 const ctx = useCommandPaletteContext();
 const surface = useCommandPaletteSurface();
@@ -101,13 +102,9 @@ const resolvedId = computed(() => {
   return props.id ?? (restAttrs.value.id as string | undefined);
 });
 
-const fallbackText = computed(() => {
-  if (slots.default != null) return '';
-  const children = props.children;
-  if (typeof children === 'string' || typeof children === 'number') {
-    return String(children);
-  }
-  return '';
+/** 官方 `{children}` 的 Vue 投影：渲染位直出；字符串/数字/VNode/数组按 ReactNode 语义渲染。 */
+const ItemContent = defineComponent({
+  setup: () => () => props.children as VNodeChild,
 });
 
 // ---- 独立使用时的高亮滚动（官方 useEffect；面板内交给 useCombobox） ----
@@ -168,7 +165,13 @@ const rootAttrs = computed<Record<string, unknown>>(() => {
     ...pressable,
     onClick: clickHandler.value,
     ...theme,
-    class: cx(theme.class, props.className, callerClass.value),
+    class: cx(
+      theme.class,
+      // 官方 `!isDisabled && interactionOverlayStyles.backgroundColor`。
+      !props.isDisabled && interactionOverlayStyles.backgroundColor,
+      props.className,
+      callerClass.value,
+    ),
     style: toStyle(props.xstyle, props.style, callerStyle.value),
   };
 });

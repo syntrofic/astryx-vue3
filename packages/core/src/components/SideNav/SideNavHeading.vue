@@ -47,9 +47,10 @@
       :trap-focus="false"
       :autofocus="false"
       :scroll-lock="false"
-      role="none"
+      :has-entrance-animation="false"
       @dismiss="panel.handleLayerDismiss"
       @update:open="panel.handleLayerOpenChange">
+      <PopoverSurfaceBox :open="panel.isOpen.value" role="none" :has-close-button="false" @close="panel.close()">
       <div
         :ref="panel.setPanelEl"
         :class="popoverContentClass"
@@ -84,6 +85,7 @@
           </NavHeadingMenuHost>
         </div>
       </div>
+      </PopoverSurfaceBox>
     </Layer>
   </template>
 
@@ -257,9 +259,10 @@
     :trap-focus="false"
     :autofocus="false"
     :scroll-lock="false"
-    role="none"
+    :has-entrance-animation="false"
     @dismiss="panel.handleLayerDismiss"
     @update:open="panel.handleLayerOpenChange">
+      <PopoverSurfaceBox :open="panel.isOpen.value" role="none" :has-close-button="false" @close="panel.close()">
     <div
       :ref="panel.setPanelEl"
       :class="popoverContentClass"
@@ -283,7 +286,8 @@
         </NavHeadingMenuHost>
       </div>
     </div>
-  </Layer>
+      </PopoverSurfaceBox>
+    </Layer>
 
   <!-- 折叠模式：图标按钮的 tooltip（官方 Tooltip placement=end） -->
   <Tooltip
@@ -325,10 +329,11 @@ import {usePressFeedback} from '../../composables/usePressFeedback';
 import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import NavHeadingMenuHost from '../NavMenu/NavHeadingMenuHost.vue';
 import {headingPopoverOverlap, headingPopoverBelow} from '../NavMenu/navHeadingPopoverStyles';
-import {computed, createTextVNode, defineComponent, h, isVNode, mergeProps, useAttrs, useId, useSlots, type Component, type ComponentPublicInstance, type CSSProperties, type VNode, type VNodeChild} from 'vue';
+import {computed, createTextVNode, defineComponent, Fragment, h, isVNode, mergeProps, useAttrs, useId, useSlots, type Component, type ComponentPublicInstance, type CSSProperties, type VNode, type VNodeChild} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import {Icon} from '../Icon';
 import {Layer, resolveAnchor} from '../Layer';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {Link, useLinkComponent} from '../Link';
 import {Tooltip} from '../Tooltip';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
@@ -578,6 +583,9 @@ function toRenderable(node: unknown): VNode | string | null {
   if (typeof node === 'string' || typeof node === 'number') {
     return createTextVNode(String(node));
   }
+  if (Array.isArray(node)) {
+    return h(Fragment, null, node as VNodeChild[]);
+  }
   if (typeof node === 'function') return h(node as never);
   if (typeof node === 'object' && node !== null && ('render' in node || 'setup' in node)) {
     return h(node as never);
@@ -804,8 +812,8 @@ defineExpose({el: panel.anchorEl, close: () => panel.close()});
     padding-inline-start: var(--spacing-2);
     padding-inline-end: var(--spacing-2);
     padding-block: 0;
-    margin-block-start: var(--spacing-1);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-1);
+    margin-bottom: var(--spacing-2);
     margin-inline: var(--spacing-1);
     cursor: pointer;
   }

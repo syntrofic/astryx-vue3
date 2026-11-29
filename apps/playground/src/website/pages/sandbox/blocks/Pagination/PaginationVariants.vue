@@ -17,26 +17,26 @@ const dotsPage = ref(3);
   <Stack direction="vertical" :gap="5" h-align="center" style="width: 100%">
     <Pagination
       label="Dots pagination"
-      :page="dotsPage" :on-change="next => dotsPage = next"
+      :page="dotsPage" :onChange="next => dotsPage = next"
       :total-pages="8"
       variant="dots"
     />
     <Pagination
       label="Compact pagination"
-      :page="compactPage" :on-change="next => compactPage = next"
+      :page="compactPage" :onChange="next => compactPage = next"
       :total-pages="10"
       variant="compact"
     />
     <Pagination
       label="Count pagination"
-      :page="countPage" :on-change="next => countPage = next"
+      :page="countPage" :onChange="next => countPage = next"
       :total-items="200"
       :page-size="20"
       variant="count"
     />
     <Pagination
       label="Pages pagination"
-      :page="pagesPage" :on-change="next => pagesPage = next"
+      :page="pagesPage" :onChange="next => pagesPage = next"
       :total-items="200"
       :page-size="10"
       variant="pages"

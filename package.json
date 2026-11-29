@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "syntrofic": "./scripts/syntrofic.mjs"
+  },
   "scripts": {
     "dev": "pnpm --filter @syntrofic/playground dev",
     "build": "pnpm -r --filter @syntrofic/core --filter @syntrofic/lab --filter @syntrofic/charts --filter @syntrofic/richtext --filter @syntrofic/vega build",
@@ -27,6 +30,7 @@
     "version-packages": "node scripts/release/active-release.mjs version-packages",
     "theme:compile": "node scripts/compile-theme-family.mjs",
     "audit:contract": "node scripts/audit-contract.mjs",
+    "audit:events": "node scripts/audit-event-bindings.mjs --docs",
     "perf:scenes": "node --experimental-strip-types scripts/perf/run.mjs",
     "a11y:audit": "node scripts/parity/a11y-storybook.mjs --baseline .github/a11y-baseline.json --fail-on-new",
     "a11y:baseline": "node scripts/parity/a11y-storybook.mjs --baseline .github/a11y-baseline.json --update-baseline",
@@ -38,10 +42,12 @@
   "devDependencies": {
     "@axe-core/playwright": "4.12.1",
     "@changesets/cli": "2.31.0",
+    "@csstools/css-syntax-patches-for-csstree": "1.1.6",
     "@types/node": "^26.6.6",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/server-renderer": "^3.5.46",
     "@vue/test-utils": "^2.6.0",
+    "css-tree": "3.2.1",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
     "playwright-core": "1.65.1",

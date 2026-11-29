@@ -16,6 +16,8 @@ import {renderToString} from '@vue/server-renderer';
 import {flushPromises, mount} from '@vue/test-utils';
 
 import CommandPalette from './CommandPalette.vue';
+import CommandPaletteGroup from './CommandPaletteGroup.vue';
+import CommandPaletteItem from './CommandPaletteItem.vue';
 import {createStaticSource} from '../Typeahead';
 import type {SearchableItem} from '../Typeahead';
 
@@ -67,6 +69,34 @@ describe('CommandPalette — SSR', () => {
     expect(html).toContain('--astryx-dialog-max-height:480px');
     // 无障碍名
     expect(html).toContain('aria-label="Command palette"');
+  });
+
+  it('严格按上游忽略调用方默认 children，仍渲染面板自己的 Layout 外壳', async () => {
+    const app = createSSRApp({
+      render: () =>
+        h(
+          CommandPalette,
+          {isOpen: true, isInline: true, searchSource: {}} as never,
+          {
+            default: () =>
+              h(CommandPaletteGroup, {heading: 'Navigation'}, {
+                default: () => [
+                  h(CommandPaletteItem, {value: 'home'}, {default: () => 'Go Home'}),
+                  h(CommandPaletteItem, {value: 'settings'}, {default: () => 'Open Settings'}),
+                ],
+              }),
+          },
+        ),
+    });
+    const html = stripComments(await renderToString(app));
+    // 上游 `<Dialog {...rest}>…</Dialog>` 的显式 JSX children 覆盖 rest.children：
+    // 组合内容只能放进 CommandPaletteList，不能放进 CommandPalette 根。
+    expect(html).not.toContain('class="astryx-command-palette-group"');
+    expect(html).not.toContain('Go Home');
+    expect(html).not.toContain('Open Settings');
+    expect(html).toContain('astryx-command-palette-input');
+    expect(html).toContain('astryx-command-palette-list');
+    expect(html).toContain('astryx-command-palette-footer');
   });
 
   it('模态打开/关闭：渲染原生 <dialog>（服务端关闭态）', async () => {

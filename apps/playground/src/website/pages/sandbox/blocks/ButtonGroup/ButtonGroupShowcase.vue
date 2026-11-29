@@ -15,17 +15,17 @@ const showToast = useToast();
 <template>
   <Stack direction="horizontal" :gap="6" v-align="center">
     <ButtonGroup label="Clipboard actions">
-      <Button label="Copy" :on-click="() => showToast({body: 'Demo: the selection would be copied here'})">
+      <Button label="Copy" :onClick="() => showToast({body: 'Demo: the selection would be copied here'})">
         <template #icon>
           <Icon :icon="CopyTextIcon" />
         </template>
       </Button>
-      <Button label="Cut" :on-click="() => showToast({body: 'Demo: the selection would be cut here'})">
+      <Button label="Cut" :onClick="() => showToast({body: 'Demo: the selection would be cut here'})">
         <template #icon>
           <Icon :icon="CutIcon" />
         </template>
       </Button>
-      <Button label="Paste" :on-click="() => showToast({body: 'Demo: the clipboard would be pasted here'})">
+      <Button label="Paste" :onClick="() => showToast({body: 'Demo: the clipboard would be pasted here'})">
         <template #icon>
           <Icon :icon="PasteIcon" />
         </template>
@@ -33,9 +33,9 @@ const showToast = useToast();
     </ButtonGroup>
     <ButtonGroup label="Save options">
       <Button label="Save" variant="primary"
-        :on-click="() => showToast({body: 'Demo: your changes would be saved here'})" />
+        :onClick="() => showToast({body: 'Demo: your changes would be saved here'})" />
       <IconButton label="Save options" variant="primary"
-        :on-click="() => showToast({body: 'Demo: more ways to save would open here'})" :icon="null">
+        :onClick="() => showToast({body: 'Demo: more ways to save would open here'})" :icon="null">
         <template #icon>
           <Icon :icon="ChevronDownIcon" />
         </template>

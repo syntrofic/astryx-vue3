@@ -227,7 +227,7 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
   </Layout>
   <AlertDialog :is-open="removeItem !== null" :title="`Remove ${removeItem?.name ?? 'item'} from your cart?`"
     description="This demo won't change your cart." action-label="Remove"
-    :on-open-change="open => { if (!open) removeItem = null; }" :on-action="confirmRemove" />
+    :onOpenChange="open => { if (!open) removeItem = null; }" :onAction="confirmRemove" />
 </template>
 
 <style scoped>

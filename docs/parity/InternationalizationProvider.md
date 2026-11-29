@@ -17,8 +17,8 @@
   - 31 份 `generated-locales/` + 122 份 `generated-english/` **逐字节 vendor**（15924 行，与官方同）
 - 结论：**DOM ✅ / 行为 ✅ / 样式 n/a（非视觉组件）** —— Provider 渲染面、上下文注入、
   locale/方向/日历解析、英文回退、区域 locale 链、overrides、ICU 格式化、31 份 catalog 加载路径全部就位。
-- 覆盖：**118 用例**（本任务范围：`messageFormat.test.ts` 22 / `resolve.test.ts` 12 /
-  `i18n.test.ts` 33 / `runtime.test.ts` 23 / `rtlWiring.test.ts` 12 /
+- 覆盖：**208 用例**（本任务范围：`messageFormat.test.ts` 30 / `resolve.test.ts` 12 /
+  `i18n.test.ts` 34 / `runtime.test.ts` 23 / `rtlWiring.test.ts` 12 /
   `InternationalizationProvider.test.ts` 16；Wave 9 另有并行任务的 `calendarMath.test.ts` 81）；
   （Wave 8 基线为 79 用例，Wave 9 补齐 runtime/RTL 后见 §「Wave 9」§6）
   parity:dom **6 fixtures ✅ 0 ❌**；parity:css 需 Lead 侧 spec 文件（见 §5，已验证可转 ✅ n/a）。
@@ -67,7 +67,7 @@ Vue 版额外公开（官方为内部或不存在，均有注释标明）：
 | 无 Provider：locale='en'、direction='ltr'、translate→shipped en | 同（默认 `ComputedRef` 上下文 + `defaultTranslator` 槽） | ✅ |
 | `useCollator` 按 locale+options memo；`useListFormatter` 用 `Intl.ListFormat(conjunction, narrow)` | 同（按 locale 缓存） | ✅ |
 | `firstStrongDirection`（Unicode P2/P3 近似，含组合标记/弱字符/RTL 补充平面） | 逐字移植 | ✅（32 例中 4 组方向用例） |
-| 非 Gregorian-aligned 日历缺 Temporal → 回退 gregory + warnOnce | 同（`isCalendarSystemAvailable` Temporal 探测） | ✅ |
+| 非 Gregorian-aligned 日历的可用性与格式化 | 本仓库使用纯 TS 历法引擎；`isCalendarSystemAvailable` 对已知历法返回 true | ✅（机制差异，见偏差 5） |
 
 ## 3. 31 份 shipped catalog 与加载路径
 
@@ -86,9 +86,9 @@ Vue 版额外公开（官方为内部或不存在，均有注释标明）：
 
 | # | 项 | 类型 | 原因 / 影响 |
 | --- | --- | --- | --- |
-| 1 | ICU 格式化 | **已登记偏差（核心）** | `i18n/messageFormat.ts` 支持普通插值、数字、plural、select、ICU 单引号转义，以及 FileInput 目录的 `::group-off` 和 `:: .0 group-off`。`selectordinal`、日期、时间及其他数字样式会抛出明确错误。 |
+| 1 | ICU 格式化 | **已登记偏差（核心）** | `i18n/messageFormat.ts` 支持普通插值、数字、plural、select、ICU 单引号转义，以及 FileInput 目录的 `::group-off` 和 `:: .0 group-off`。日期、时间及 FileInput 目录之外的数字样式会抛出明确错误；`selectordinal` 已按 ICU oracle 对齐。 |
 | 2 | composables 返回 `ComputedRef` | Vue 语义差异 | `useLocale`/`useDirection`/`useCollator`/`useCalendarSystem` 返回 ref，Provider props 变化时响应式更新（React 靠 context 重渲染）；`useTranslator`/`useListFormatter` 返回稳定函数、调用时读当前上下文。组件模板中自动解包。 |
-| 3 | Provider 组件位置 | 结构差异 | 官方在 `src/i18n/InternationalizationProvider.tsx`；Vue 按「组件=目录」放 `components/InternationalizationProvider/`。为避免循环依赖，`i18n/index.ts` **不**重复导出组件（官方 i18n barrel 会导出）。从根 barrel `@syntrofic/core` 看公开 API 与官方一致（需 Lead 更新 `gen-index.mjs` 的 `MODULE_DIRS` 加入 `i18n`，见 §6）。 |
+| 3 | Provider 组件位置 | 结构差异 | 官方在 `src/i18n/InternationalizationProvider.tsx`；Vue 按「组件=目录」放 `components/InternationalizationProvider/`。`i18n/index.ts` 与根 barrel 已形成一致公开面；从根 barrel `@syntrofic/core` 看公开 API 与官方一致。 |
 | 4 | 跨副本共享上下文/英文表 | ✅ 已对齐（Wave 9） | 官方用 `utils/sharedRealm.ts` + `sharedContext.ts` 的 realm 级 `Symbol.for` 槽；Vue 版新增 `i18n/realm.ts`（`sharedKey`/`realmValue`/`sharedState`/`sharedMap`，命名空间 `@syntrofic/core/...`），InjectionKey / `englishFallback` / `defaultTranslator` / catalog 懒加载缓存全部走 realm 槽：同一页面多份 `@syntrofic/core` 副本共享这些状态（`i18n/runtime.test.ts` 用 `vi.resetModules()` 双副本验证）。 |
 | 5 | `calendarSystem`：16 历法全量实现，机制改为纯 TS（已实现） | ✅ 已对齐（机制偏差） | 官方 `utils/calendarSystem.ts` 依赖运行时 `Temporal`；本仓库无 Temporal，因此在 `i18n/` 落地：`calendarTypes.ts`（16 值元数据）、`calendarMath.ts`（Gregorian ISO ↔ 历法年月日、月长/年长/monthCode、reject/constrain）、`calendarData.lunar.ts` / `calendarData.umalqura.ts`（chinese/dangi 与 Umm al-Qura 数据表）、`calendarSystem.ts`（官方 API 全量等价物，含标签/数字格式化）、`calendarDateParser.ts`（官方 1385 行键入解析器逐行移植）。`isCalendarSystemAvailable` 对所有已知历法返回 true（不再有 Temporal 探测）。交叉验证：`i18n/calendarMath.test.ts` 81 例以宿主 `Intl`（ICU）逐日对照。 |
 | 6 | `getLocaleDirection` 旧引擎 `.textInfo` 分支 | 已知限制 | 与官方同样保留 accessor 兜底；TS 5.9 的 `Intl` lib 未声明 `getTextInfo`，用局部结构类型读取（等价官方 `@ts-expect-error`）。JS 引擎支持 CLDR `textInfo` 时结果与官方一致，否则回退 `'ltr'`（与官方相同）。 |
@@ -127,13 +127,13 @@ Vue 版额外公开（官方为内部或不存在，均有注释标明）：
 
 | 项 | 说明 |
 | --- | --- |
-| `gen-index.mjs` 增加 i18n 模块 | `MODULE_DIRS` 目前为 `utils/composables/theme`；需加 `{dir: 'i18n', note: '国际化'}`，否则 `@syntrofic/core` 顶层没有 `useTranslator/useLocale/useDirection/useCollator/getLocaleDirection`（组件 `InternationalizationProvider` 会被自动扫描到）。加在 components 之前可避免同名消歧。 |
-| `packages/core/package.json` exports | 建议加 `"./i18n": {"types": "./src/i18n/index.ts", "default": "./src/i18n/index.ts"}` 与 `"./locales/*.generated": {"types": "./src/i18n/generated-locales/*.generated.ts", "default": "./src/i18n/generated-locales/*.generated.ts"}`，对齐官方 `@astryxdesign/core/i18n` + `/locales/*.generated.js`。 |
-| `docs/specs/css/InternationalizationProvider.json` | 见 §5，使全量 `parity:css` 对该组件为 ✅ n/a。 |
+| `gen-index.mjs` 增加 i18n 模块 | 已完成：根 barrel 现导出 i18n composables 与 locale loaders。 |
+| `packages/core/package.json` exports | 已完成：`./i18n` 与 `./locales/*.generated` 子路径已公开。 |
+| `docs/specs/css/InternationalizationProvider.json` | 已存在，使组件级 parity:css 为 n/a。 |
 | `docs/specs/css/i18n.json` | 已存在（目录级 spec，`component: "i18n"`），可保留；不影响组件级比对。 |
-| 全量 ICU 语义 | `selectordinal`、日期、时间和 FileInput 目录之外的数字样式待移植。 |
+| 全量 ICU 语义 | 日期、时间和 FileInput 目录之外的数字样式待移植；`selectordinal` 已完成并用 oracle 对照。 |
 | 组件接线 | 见 §7；属其它组件目录，本任务按写入范围限制未改动。 |
-| `sharedRealm` 多副本共享 | 未移植（Vue 单实例假设）。 |
+| `sharedRealm` 多副本共享 | 已移植（见偏差 4），不再作为缺口。 |
 | Playground 演示 | 未新增（Lead 统一维护 apps/playground）。 |
 
 ## 7. 组件接线现状与建议替换点
@@ -342,4 +342,4 @@ node scripts/audit-contract.mjs   # 0 阻塞项
 | Table sortable 的 Provider locale 排序 | `useTableSortableState` 需改为 setup 内 composable（或增加 locale/collator 入参） |
 | Table rowExpansion 内联 chevron RTL | 最小实现未移植官方 transform 状态类 |
 | 剩余英文 shim（**TEMP-PENDING，W10-A02**） | `FileInput` / `PowerSearch` / `Selector` / `CommandPalette` / `Carousel` / `Chat` / `Citation` / `Tokenizer` / `Calendar` / `TreeList` 等（文本接线，非方向） |
-| 根 barrel / package exports | 新增 i18n 导出（`resolveDefaultLocale` 等）需 Lead 跑 `gen:index`；`packages/core/package.json` 的 `./i18n` 子路径导出仍是 Lead 待办 |
+| 根 barrel / package exports | 已完成：i18n composables 在根 barrel 可导入，`./i18n` 与 `./locales/*.generated` 子路径已公开 |

@@ -9,7 +9,7 @@
   `Lightbox.fixtures.ts` / `Lightbox.test.ts` / `Lightbox.zoom.test.ts` /
   `Lightbox.pager.test.ts` / `index.ts`）
 - 一致性：DOM ✅（20 fixtures）/ 样式 ✅（keys 43 · ✅ 39 · ⚠️ 4 动态值 · ❌ 0）/ 行为 ✅
-  （pinch / ctrl-wheel / 双击 / 惯性回弹 / 拖拽关闭 / UIKit 分页 / Reduce Motion 交叉淡化）
+  （pinch / ctrl-wheel / 双击 / 惯性 coast·decay / 拖拽关闭（含无缩放）/ UIKit 分页 / Reduce Motion 交叉淡化）
 - 详见 `docs/parity/Lightbox.md`。
 
 ## 文件
@@ -23,10 +23,10 @@
 | `zoomStage.ts` | 官方 `zoomStage.ts` 逐行移植：缩放限制、静止位置、越界让位、双击/平移、拖拽关闭、rubber band/动量/释放判定的纯几何 |
 | `useZoomCore.ts` | 缩放舞台 core：测量、呈现值、settle、键盘 API、`aria-pressed` 回调、resize 保持 |
 | `useZoomStage.ts` | 手势状态机：pinch、ctrl+wheel、双击/单击、触摸 pan 惯性、拖拽关闭（Photos）、`data-zoom-dragging` / `data-zoom-dismissing` |
-| `motionEngine.ts` | 本目录私有最小动画内核（spring 闭式解 + rAF 呈现 + 伪元素 CSS 变量 + Reduce Motion 交叉淡化） |
+| `motionEngine.ts` | 共享 `motion/animator` 的兼容适配层（W10 起无私有内核：WAAPI 合成器 + 主题 tempo + Reduce Motion 政策；含 `decay` 动量入口） |
 | `usePager.ts` | 官方 `hooks/usePager` 的 UIKit 分页最小等价（分页常量 / 积分器 / 释放规则 / 橡皮筋 / 轨道 translate / 缩放态边缘交接 / `onSettle`） |
 | `Lightbox.test.ts` | 契约/行为 29 用例（SSR、dialog、a11y、关闭栈、焦点、画廊、caption、视频） |
-| `Lightbox.zoom.test.ts` | 缩放 18 用例（zoomStage 纯几何 12 + jsdom 手势 6） |
+| `Lightbox.zoom.test.ts` | 缩放 19 用例（zoomStage 纯几何 12 + jsdom 手势 7，含 hasZoom=false 拖拽关闭回归） |
 | `Lightbox.pager.test.ts` | 分页 12 用例（纯函数 7 + jsdom 拖拽翻页/受控滑动/Reduce Motion/单张 5） |
 
 ## 用法
@@ -136,7 +136,8 @@ const lightbox = useLightbox({media: photos});
 - `components/IconButton` + `Icon`：查看器控件（ghost + sm 图标），DOM 与官方 `control()` 同形。
 - `components/Text`：counter / caption（`maxLines` → 内联 `-webkit-line-clamp`）。
 - `components/Link`：caption 的 more/less 开关（无 href → `<button>`）。
-- `composables`：`useScrollLock`、`useFocusRegionContainment`、`useAnnounce`、`useMediaQuery`。
+- `composables`：`useScrollLock`、`useFocusRegionContainment`、`useAnnounce`、`useMediaQuery`、
+  `useTouchHitArea`（caption 开关的 coarse-only 44px 命中带测量）。
 - `components/VisuallyHidden`：官方 Lightbox **不直接**渲染它；它经 `Button`/`Link` 内部参与
   （按钮的 `role="status"` 播报区等）。为保持 DOM parity，本组件不额外插入 VisuallyHidden。
 - **不**使用 `<Layer>` 组件本身：官方与 Dialog/Drawer 一样用原生 `<dialog>` 顶层渲染，
@@ -147,14 +148,16 @@ const lightbox = useLightbox({media: photos});
 - **缩放/手势内核已移植**（`zoomStage` + `useZoomCore` + `useZoomStage`，纯几何逐行对齐）：
   pinch、ctrl-wheel、UIKit 双击、触摸 pan 惯性/回弹、拖拽关闭（分层淡出 + 属性）、
   换页复位、键盘缩放/平移。已登记偏差：
-  - 动画走本目录 `motionEngine`（rAF + 内联样式），官方是 WAAPI 合成器烘焙关键帧；
-    `::backdrop` 不透明度用对话框 CSS 变量 + 注入回退规则（SFC 样式未改）。
-  - gesture recognizers 以本地 pointer-events 状态机最小等价实现（无 gesture arena /
-    recognizer 竞争 / 双指 tap 细节）。
-  - pinch 越界回弹已从释放时的 scale 速度起弹（约 100ms 窗口采样；取消为 0）。
-  - 非 ctrl 触控板平移最小实现（结束回弹、无惯性）；鼠标滚轮分档不接（与官方同）。
-  - Reduce Motion 已实现官方策略子集：触摸释放/粗指针下位移在透明度 0 时落值，
-    只播 200ms 的 opacity 交叉淡化；主题 motion tempo 未应用。
+  - 动画内核即共享 `motion/animator`（WAAPI 合成器 + 主题 tempo + Reduce Motion 政策），
+    本目录 `motionEngine.ts` 只是旧调用形状的适配层；`::backdrop` 不透明度用对话框
+    CSS 变量 + 注入回退规则（SFC 样式未改）。
+  - 手势全部走共享 GestureHost/recognizers（arena 仲裁、pinch/pan/tap/long-press）；
+    惯性 coast 经共享 `motion/coast` + `animator.decay` 播放（Reduce Motion 下动量
+    保持运动，越界弹回标记 `isTransition` 走交叉淡化）。
+  - pinch 越界回弹从释放时的 scale 速度起弹（`raw·1e-4` 步进求导；取消为 0）。
+  - 拖拽关闭与缩放开关解耦（官方只读 `dismiss.isEnabled`）：hasZoom=false 的触摸
+    查看器同样下滑关闭；照片元素绑定不随缩放开关门控。
+  - 非 ctrl 触控板平移由共享 pan 识别器接入（连续滚轮 + 释放速度）；分档滚轮不接（与官方同）。
   - 无布局引擎（SSR/jsdom）时 measure 用 1×1 兜底几何，使键盘/双击仍能切换 `aria-pressed`。
 - **Pager**（`pagerController.ts`、`usePager.ts`）：沿用官方分页控制器，复用共享手势宿主与动画器。覆盖 40px 页间距、85ms 停住落定中的轨道、连贯触控板滑动、尺寸变化接续、受控换页及拒绝回弹。换页时修复因原页设为 inert 而丢失的焦点。
 - **Caption**：复用共享双行截断、尺寸及内容观察，显示和隐藏现有原生切换按钮。按钮
@@ -164,5 +167,7 @@ const lightbox = useLightbox({media: photos});
 - **焦点**：在对话框所属文档记录 opener，关闭时恢复，卸载丢失焦点时由共享函数修复。
   翻页离开的内容变为 inert 后，只有原来在这页内的焦点会移到新一页或关闭按钮。
 - **点击边界**：Vue 根元素输出层标记并保留原生事件传播。固定版在 React 合成事件层阻止外层接收。
-- **触摸命中区**（`useTouchHitArea` 的 44px 扩展）未移植。
-- Pager 在共享 arena 中运行。ZoomStage 仍由本地指针状态机驱动，两者通过缩放边缘规则交接。
+- **触摸命中区已接线**：caption 开关复用共享 `useTouchHitArea`/`watchHitArea`
+  （coarse 主指针、44px、邻居间隙一半、动画静止后测量），并在组件 CSS 中复刻
+  `touchHitAreaStyles.layer` 的 `::after` 带；fine 指针不写 insets。
+- Pager 与 ZoomStage 均在共享 arena/手势宿主中运行，两者通过缩放边缘规则交接（官方同构）。

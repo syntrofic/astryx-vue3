@@ -47,7 +47,11 @@ const WRITE_MD = !flag('--no-md');
 const MD_OUT = path.resolve(ROOT, opt('--md', 'docs/api-parity.md'));
 const JSON_ONLY = flag('--json');
 const SHOW_ALL = flag('--verbose');
-const STRICT_SIGNATURES = flag('--strict-signatures');
+const STRICT_SIGNATURES = flag('--strict-signatures') || flag('--strict');
+const KNOWN_FLAGS = new Set(['--json','--no-md','--verbose','--literals','--records','--signatures','--strict-signatures','--strict']);
+const KNOWN_OPTIONS = new Set(['--md','--entries','--tree']);
+const unknown = argv.filter((arg, index) => arg.startsWith('--') && !KNOWN_FLAGS.has(arg) && !KNOWN_OPTIONS.has(arg) && argv[index - 1] !== '--entries' && argv[index - 1] !== '--tree' && argv[index - 1] !== '--md');
+if (unknown.length) throw new Error(`Unknown audit-api-parity option(s): ${unknown.join(', ')}`);
 
 if (STRICT_SIGNATURES && (!flag('--entries') || !flag('--signatures'))) {
   throw new Error('--strict-signatures requires --entries and --signatures');
@@ -437,9 +441,10 @@ const OUR_MODULE_MAP = {
   naming: [`${OUR_SRC}/utils/index.ts`],
   BaseProps: [`${OUR_SRC}/utils/types.ts`, `${OUR_SRC}/utils/index.ts`],
   InteractiveRoleContext: [`${OUR_SRC}/composables/index.ts`],
-  NavMenu: [`${OUR_SRC}/components/TopNav/index.ts`, `${OUR_SRC}/components/SideNav/index.ts`],
   SnapPaging: [`${OUR_SRC}/components/Carousel/index.ts`],
-  palette: [`${OUR_SRC}/theme/index.ts`],
+  // 官方 `dist/palette`（`./palette` 子路径）↔ 我方 `theme/palette/index.ts`
+  // （`packages/core/package.json` 的 `./palette` 导出即指向它，逐符号 1:1）。
+  palette: [`${OUR_SRC}/theme/palette/index.ts`],
   // 官方根 barrel 直接引用的单文件模块：它们本身就是「根 barrel 符号」，
   // 因此与我方根 barrel 比对（不是内部 motion/composables barrel）。
   'animator/createAnimator': [`${OUR_SRC}/index.ts`],
@@ -467,11 +472,12 @@ const OUR_MODULE_MAP = {
 };
 
 const OUR_MODULE_ALIAS_NOTE = {
-  SizeContext: '官方独立 SizeContext 模块（Selector/SideNav/ButtonGroup/Table 等 20+ 组件消费）；我方**未移植**，InputGroup 的 useSize 语义不同，不算匹配（G11）',
+  SizeContext:
+    '官方独立 SizeContext 模块；我方已按官方语义移植到 components/SizeContext（Layer 作用域尺寸级联：显式 prop > 上下文 > 默认值）。根 barrel 的 useSize 现在由 SizeContext 入口 canonical 导出，与官方一致',
   InteractiveRoleContext: '官方独立模块；我方由 composables/useInteractiveRole 承载',
-  NavMenu: '官方 NavHeadingMenu 家族；我方内联进 TopNavMenu / SideNavHeading',
   SnapPaging: '官方独立模块；我方由 Carousel 的 useSnapPaging 承载',
-  palette: '官方 palette 子路径；我方主题引擎内部生成色板，未公开 generateTonalPalette 一族',
+  palette:
+    '官方 palette 子路径（`@astryxdesign/core/palette`，不进官方根 barrel）；我方已逐符号移植到 theme/palette/index.ts，包导出 `@syntrofic/core/palette` 与之对齐',
   BaseProps: '官方 React HTMLAttributes 基类；Vue 版由 attrs 透传，无等价类型',
 };
 
@@ -493,17 +499,6 @@ function ourBarrelFor(id) {
  * 只登记「能力在、名字不同」的确定项；不确定的宁可不登记（会落在缺失里）。
  */
 const EQUIVALENTS = {
-  // 官方独立 NavMenu 模块 → 我方内联进 TopNav/SideNav（见 docs/parity/SideNav.md）
-  NavHeadingMenu: {our: ['TopNavMenu', 'SideNavHeading'], note: '内联进 TopNavMenu / SideNavHeading'},
-  NavHeadingMenuItem: {our: ['TopNavMenuItem', 'TopNavMegaMenuItem'], note: '内联进 TopNav 菜单项'},
-  NavHeadingMenuContext: {our: ['SideNavHeading'], note: '内联（provide/inject）'},
-  NavHeadingCloseContext: {our: ['SideNavHeading'], note: '内联（provide/inject）'},
-  useNavHeadingMenuContext: {our: ['SideNavHeading'], note: '内联（provide/inject）'},
-  useNavHeadingCloseContext: {our: ['SideNavHeading'], note: '内联（provide/inject）'},
-  useNavHeadingMenuSize: {our: ['SideNavHeading'], note: '内联（provide/inject）'},
-  NavHeadingMenuContextValue: {our: ['SideNavHeadingProps'], note: '内联（provide/inject）'},
-  NavHeadingCloseContextValue: {our: ['SideNavHeadingProps'], note: '内联（provide/inject）'},
-  NavHeadingMenuSize: {our: ['SideNavHeadingProps'], note: '内联（provide/inject）'},
   // context 对象：React 的 Context 对象 ↔ Vue 的 injection key 常量
   InteractiveRoleContext: {our: ['INTERACTIVE_ROLE_CONTEXT'], note: 'Vue 侧为 injection key 常量'},
   DropdownMenuContext: {our: ['DropdownMenuContextKey'], note: 'Vue 侧为 injection key 常量'},
@@ -517,13 +512,13 @@ const EQUIVALENTS = {
 /**
  * 同名不同义（false friends）：名字能对上，但语义不同 → 不能算匹配/漂移，按缺失处理。
  * 键为官方符号名，module 限定官方模块。
+ *
+ * 当前为空。历史登记项 `SizeContext.useSize` 已解除：SizeContext 已按官方语义
+ * 移植（components/SizeContext），根 barrel 也从该 canonical 入口导出 useSize。
+ * 语义对齐由严格入口审计
+ * （`--entries … --signatures`）逐签名复核；再发现撞名不同义时在此登记。
  */
-const FALSE_FRIENDS = {
-  useSize: {
-    module: 'SizeContext',
-    note: '官方 SizeContext.useSize（读 Layer 作用域尺寸级联）↔ 我方 InputGroup.useSize（读 inputGroup 上下文），同名不同义',
-  },
-};
+const FALSE_FRIENDS = {};
 
 /** 官方符号所在模块如果是「资源型子路径」（StyleX），整体不审计。 */
 const OUT_OF_SCOPE_MODULE_IDS = new Set([
@@ -1264,7 +1259,9 @@ function renderMarkdown(s, reports, sugg, extra) {
     `| **模块级匹配率** | **${t.moduleMatchRate}%** | ${t.matchedInstances} / ${t.officialInstances}（对 ${t.auditedModules} 个公开模块逐模块求和） |`,
   );
   p(
-    `| **符号级覆盖率（去重）** | **${t.coverageRate}%** | ${t.coveredUnique} / ${t.officialUniqueSymbols} 官方公开符号可从某个我方 barrel 或根 barrel 取到（含位置漂移与结构性重命名）；分母含官方「仅子路径」模块，故低于全局 barrel 口径 |`,
+    `| **符号级覆盖率（去重）** | **${t.coverageRate}%** | ${t.coveredUnique} / ${t.officialUniqueSymbols} 官方公开符号可从某个我方 barrel 或根 barrel 取到（含位置漂移与结构性重命名）；分母含官方「仅子路径」模块${
+      t.coverageRate < t.rootMatchRate ? '，故低于全局 barrel 口径' : ''
+    } |`,
   );
   p(
     `| **全局 barrel 匹配率** | **${t.rootMatchRate}%** | ${t.rootMatched} / ${t.officialRootSymbols}：决定 \`import {X} from '@syntrofic/core'\` 的真实可用面 |`,
@@ -1334,8 +1331,12 @@ function renderMarkdown(s, reports, sugg, extra) {
   p(
     '| **名字匹配 ≠ 语义匹配** | 本审计只校验「官方导出的名字我方也有」，**不校验签名/默认值/行为**。同名 symbol 的 props/参数差异由 `vue-tsc` 与 `docs/parity/*` 负责。 |',
   );
+  const falseFriendEntries = Object.entries(FALSE_FRIENDS);
+  const falseFriendState = falseFriendEntries.length
+    ? `确定撞车的 ${falseFriendEntries.map(([n, f]) => `\`${f.module}.${n}\``).join('、')} 已进 \`FALSE_FRIENDS\``
+    : '当前无确定撞车登记（`FALSE_FRIENDS` 为空；历史项 `SizeContext.useSize` 已随 SizeContext 正式移植解除，根 barrel 已由 SizeContext canonical 导出）';
   p(
-    '| **同名不同义未全面检测** | 只校验名字，不校验形状：如官方 `ThemeContext` 与我方 `ThemeContext` 的 value 形状、`CodeLanguage` 的字段差异，需要类型层 diff（本轮不做）；确定撞车的 `useSize` 已进 `FALSE_FRIENDS`。 |',
+    `| **同名不同义未全面检测** | 只校验名字，不校验形状：如官方 \`ThemeContext\` 与我方 \`ThemeContext\` 的 value 形状、\`CodeLanguage\` 的字段差异，需要类型层 diff（本轮不做）；${falseFriendState}。签名级语义对齐由严格入口审计（\`--entries … --signatures\`）复核。 |`,
   );
   p(
     '| **d.ts vs src 漂移** | 本审计以 **d.ts 为准**（消费者看到的契约）。官方若 `src/index.ts` 与 `dist/index.d.ts` 不一致，我方按 d.ts 对齐；`--verbose` 的来源列可交叉核对。 |',
@@ -1350,7 +1351,7 @@ function renderMarkdown(s, reports, sugg, extra) {
     '| **value/type-only 只能逐 barrel 判定** | 我方根 barrel 由 `scripts/gen-index.mjs` 分「值导出/类型导出」生成；本审计用 `export {}` vs `export type {}` 区分，但 `export {X} from` 的 X 若是 `interface`，需解析目标文件才能判定（脚本已做递归 kind 解析）。 |',
   );
   p(
-    '| **结构性重命名靠人工登记** | 官方 `NavHeadingMenu` 家族 ↔ 我方内联进 `TopNavMenu`/`SideNavHeading` 这类映射在 §8 人工维护；未登记的正确等价会被误报为缺失（目前严重项已逐条核对）。 |',
+    '| **结构性重命名靠人工登记** | 少数结构差异符号的映射在 §8 人工维护；未登记的正确等价会被误报为缺失（目前严重项已逐条核对）。 |',
   );
   p(
     '| **Vue 增补的登记范围** | §6 只列「相对官方根 barrel 多出」的符号（去重）；按模块重复的增补（同一 hook 在多个 barrel）由 `--json` 输出。 |',
@@ -1359,7 +1360,11 @@ function renderMarkdown(s, reports, sugg, extra) {
     '| **子路径模块的映射是语义近似** | 官方 `Markdown/parser`、`Calendar/utils`、`theme/tokens` 等我方没有同名目录，脚本按语义映射到对应实现文件/barrel；因此逐模块表里子路径模块的「多出」列恒为 0（无意义），匹配以「我方源码任意位置有同名导出」判定。 |',
   );
   p(
-    '| **同名不同义只登记了确定项** | 脚本内置 `FALSE_FRIENDS` 表（目前登记官方 `SizeContext.useSize` ↔ 我方 `InputGroup.useSize`）。其它「名字撞车但语义不同」的符号无法自动识别，需人工复核 §7 漂移清单。 |',
+    `| **同名不同义只登记了确定项** | 脚本内置 \`FALSE_FRIENDS\` 表（${
+      falseFriendEntries.length
+        ? `目前登记 ${falseFriendEntries.map(([n, f]) => `官方 \`${f.module}.${n}\`——${f.note}`).join('；')}`
+        : '当前无登记'
+    }）。其它「名字撞车但语义不同」的符号无法自动识别，需人工复核 §7 漂移清单。 |`,
   );
   p();
   p('---');
@@ -1529,7 +1534,9 @@ function renderMarkdown(s, reports, sugg, extra) {
   p();
   p(
     '这类符号**名字在、值导不出来**（`import {X}` 会拿到 undefined / TS1362），属于真实缺陷；检测方式是官方 `export {}` 的 value 在我方 barrel 里只出现在 `export type {}`。' +
-      '本轮的 3 项**全部是根 barrel 的 value/type 分类错误**（模块 barrel 里是 value，根 `packages/core/src/index.ts` 却写成 `export type`）——修根 barrel 的导出语句即可（1 行级），与实现无关；属 G21 类回归，建议在 `gen-index --check` 里加 value/type 分类断言。',
+      (extra.uniqueKindMismatch.length
+        ? '历史病例**全部是根 barrel 的 value/type 分类错误**（模块 barrel 里是 value，根 `packages/core/src/index.ts` 却写成 `export type`）——修根 barrel 的导出语句即可（1 行级），与实现无关；属 G21 类回归，建议在 `gen-index --check` 里加 value/type 分类断言。'
+        : '本轮无错位项；历史病例全部是根 barrel 的 value/type 分类错误（属 G21 类回归），`gen-index --check` 的 value/type 分类断言用于防复发。'),
   );
   p();
   if (!extra.uniqueKindMismatch.length) p('（无）');
@@ -1586,35 +1593,42 @@ function renderMarkdown(s, reports, sugg, extra) {
       '这是纯代码量，不含视觉回归（`parity:visual`）、手势真机验证与文档成本。',
   );
   p();
-  p('| 官方源文件（按有效行降序，前 12） | 有效行 | 涉及缺失符号 |');
-  p('| --- | ---: | --- |');
-  for (const f of s.absent.topFiles)
-    p(`| \`${f.file}\` | ${f.loc} | ${f.symbols.map((n) => '`' + n + '`').join(', ')}${f.symbolCount > f.symbols.length ? ` …+${f.symbolCount - f.symbols.length}` : ''} |`);
-  p();
-  p('**按子系统归堆**（关联 `docs/09-known-gaps.md` 的缺口编号）：');
-  p();
-  p('| 子系统 | 关联缺口 | 缺失 | 严/中/低 |');
-  p('| --- | --- | ---: | :---: |');
-  {
-    const groups = new Map();
-    for (const x of [...s.missing.severe, ...s.missing.medium, ...s.missing.low]) {
-      const moduleId = (x.modules && x.modules[0]) || x.module || '';
-      const sub = subsystemOf(moduleId);
-      if (!groups.has(sub.name)) groups.set(sub.name, {sub, items: []});
-      groups.get(sub.name).items.push(x);
+  const hasMissing = s.missing.severe.length + s.missing.medium.length + s.missing.low.length > 0;
+  if (!hasMissing) {
+    p('**当前无缺失符号**：官方公开符号全集（去重）均可从我方某个 barrel 或根 barrel 取到，本节的工作量表与子系统归堆为空。' +
+      '剩余差异是 §6 的多出登记、§7 位置漂移与 §8 结构性重命名——它们不影响「官方 API 可用」，但仍是逐子路径严格对齐时的已知差异。');
+    p();
+  } else {
+    p('| 官方源文件（按有效行降序，前 12） | 有效行 | 涉及缺失符号 |');
+    p('| --- | ---: | --- |');
+    for (const f of s.absent.topFiles)
+      p(`| \`${f.file}\` | ${f.loc} | ${f.symbols.map((n) => '`' + n + '`').join(', ')}${f.symbolCount > f.symbols.length ? ` …+${f.symbolCount - f.symbols.length}` : ''} |`);
+    p();
+    p('**按子系统归堆**（关联 `docs/09-known-gaps.md` 的缺口编号）：');
+    p();
+    p('| 子系统 | 关联缺口 | 缺失 | 严/中/低 |');
+    p('| --- | --- | ---: | :---: |');
+    {
+      const groups = new Map();
+      for (const x of [...s.missing.severe, ...s.missing.medium, ...s.missing.low]) {
+        const moduleId = (x.modules && x.modules[0]) || x.module || '';
+        const sub = subsystemOf(moduleId);
+        if (!groups.has(sub.name)) groups.set(sub.name, {sub, items: []});
+        groups.get(sub.name).items.push(x);
+      }
+      for (const {sub, items} of [...groups.values()].sort((a, b) => b.items.length - a.items.length)) {
+        const sev = (k) => items.filter((x) => x.severity === k).length;
+        p(`| ${sub.name} | ${sub.gap} | ${items.length} | ${sev('severe')} / ${sev('medium')} / ${sev('low')} |`);
+      }
     }
-    for (const {sub, items} of [...groups.values()].sort((a, b) => b.items.length - a.items.length)) {
-      const sev = (k) => items.filter((x) => x.severity === k).length;
-      p(`| ${sub.name} | ${sub.gap} | ${items.length} | ${sev('severe')} / ${sev('medium')} / ${sev('low')} |`);
-    }
+    p();
+    p(
+      '按子系统归堆的建议收口顺序（人工维护，随缺口 landscape 更新）：① `utils` 共享函数（多数只差导出/抽共享，1–2 人日）→ ② `hooks` 共享 hooks（useListFocus/useGridFocus/useTypeahead/useMenuPress 等，G1/G15，2–3 人日）→ ' +
+        '③ token/theme adaptations 与 syntax theme（≈1 人日）→ ④ CodeBlock Highlight API（G26，1–2 人日）→ ⑤ Markdown plugins/remark/parser 全量（G14，3–4 人日）→ ' +
+        '⑥ Layer/Popover/HoverCard 低层 API（G15，1–2 人日）→ ⑦ animator/dragToSnapPoints/reorderable 工厂（随 motion 帧级语义，1–2 人日）。',
+    );
+    p();
   }
-  p();
-  p(
-    '按子系统归堆的建议收口顺序：① `utils` 共享函数（多数只差导出/抽共享，1–2 人日）→ ② `hooks` 共享 hooks（useListFocus/useGridFocus/useTypeahead/useMenuPress 等，G1/G15，2–3 人日）→ ' +
-      '③ token/theme adaptations 与 syntax theme（≈1 人日）→ ④ palette 生成器（≈1 人日）→ ⑤ CodeBlock Highlight API（G26，1–2 人日）→ ⑥ Markdown plugins/remark/parser 全量（G14，3–4 人日）→ ' +
-      '⑦ Layer/Popover/HoverCard 低层 API（G15，1–2 人日）→ ⑧ animator/dragToSnapPoints/reorderable 工厂（随 motion 帧级语义，1–2 人日）。',
-  );
-  p();
   p('### 9.2 严重项逐条');
   p();
   if (!sugg.length) p('（无严重缺失）');
@@ -1657,14 +1671,16 @@ function renderMarkdown(s, reports, sugg, extra) {
     );
   }
   p(
-    '| 包导出 | `@astryxdesign/core/{Button,theme,utils,i18n,hooks,CodeBlock/languages/*,Markdown/plugins,…}` | `@syntrofic/core`、`@syntrofic/core/theme`、`@syntrofic/core/i18n`、`@syntrofic/core/*`（`*` → `components/*/index.ts`） | 我方**未**暴露 `./utils`、`./hooks`、`./CodeBlock/languages/*` 等子路径；这些符号只能从根 barrel 取。见 `packages/core/package.json`。 |',
+    '| 包导出 | `@astryxdesign/core/{Button,theme,utils,i18n,hooks,palette,CodeBlock/languages/*,Markdown/plugins,…}` | `@syntrofic/core` + `./*` 通配（`*` → `components/*/index.ts`，覆盖全部组件子路径含 `CodeBlock/languages/*`）+ 显式子路径 `./theme`、`./theme/syntax`、`./theme/tokens`、`./utils`、`./hooks`（→ composables）、`./composables`、`./i18n`、`./motion`、`./palette`（→ `theme/palette`）、`./Markdown/{parser,utils,plugins,plugin-renderer,remark}`、各 `./Xxx/utils` | 官方 `package.json#exports` 的具体子路径在我方均可解析（严格入口审计逐 key 验证），但文件布局不同：共享模块在 `theme/`、`composables/` 等目录下。见 `packages/core/package.json`。 |',
   );
   p();
 
   p('## 11. 附注：本轮审计的已知取舍');
   p();
   p(
-    `1. **严重项已逐条人工核对**：${t.severe} 个严重项全部确认是「官方独立模块 + 我方内联/改名」或「真缺组件」，没有把内联实现误报为缺口（见 §8）。`,
+    t.severe
+      ? `1. **严重项已逐条人工核对**：${t.severe} 个严重项全部确认是「官方独立模块 + 我方内联/改名」或「真缺组件」，没有把内联实现误报为缺口（见 §8）。`
+      : '1. **严重项为零**：本轮没有组件 value 缺失；历史上的严重项曾逐条人工核对（「官方独立模块 + 我方内联/改名」或「真缺组件」），没有把内联实现误报为缺口（见 §8）。',
   );
   p(
     '2. **子路径 ≠ 缺失**：官方 `CodeBlock/languages/*`（9 个语言值）、`Markdown/parser`、`Calendar/utils` 等只通过子路径公开；' +

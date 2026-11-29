@@ -5,5 +5,5 @@ const {copy, isCopied, isFailed} = useClipboardCopy({resetAfterMs: 1600, announc
 </script>
 <template>
   <Button variant="secondary" size="sm" :label="isCopied ? 'Copied' : isFailed ? 'Copy failed' : label"
-    :on-click="() => { void copy(props.text); }" />
+    :onClick="() => { void copy(props.text); }" />
 </template>

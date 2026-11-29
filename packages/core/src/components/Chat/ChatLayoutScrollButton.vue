@@ -18,7 +18,7 @@
         variant="ghost"
         size="md"
         :is-icon-only="!label"
-        :on-click="onClick"
+        :onClick="onClick"
         :class="[
           'astryx-chat-layout-scroll-button__button',
           {'astryx-chat-layout-scroll-button__button--with-label': label},
@@ -81,7 +81,7 @@ const buttonLabel = computed(
   .astryx-chat-layout-scroll-button__wrapper {
     display: flex;
     justify-content: center;
-    padding-block-end: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-chat-layout-scroll-button {
     pointer-events: auto;

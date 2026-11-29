@@ -6,6 +6,8 @@ import {createSSRApp, h, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Token from './Token.vue';
+import {TokenNamingContext} from './TokenNamingContext';
+import {defineComponent, provide} from 'vue';
 
 async function render(props: Record<string, unknown> = {}): Promise<string> {
   const app = createSSRApp({render: () => h(Token as Component, props)});
@@ -89,5 +91,46 @@ describe('Token', () => {
     const html = await render({label: 'x', endContent: 'E', description: 'desc'});
     expect(html).toContain('E');
     expect(html).toContain('aria-description="desc"');
+  });
+
+  it('TokenNamingContext：action/remove 以提供的全部可见文本命名（官方 use(TokenNamingContext)）', async () => {
+    // 官方 PowerSearch renderFilterToken 的组合方式：provider 以 fullText
+    // 同时命名主动作与 remove；remove 措辞仍走 catalog（label 参数换成
+    // removeName）。
+    const Host = defineComponent({
+      setup() {
+        provide(TokenNamingContext, {
+          actionName: 'Status: is Open',
+          removeName: 'Status: is Open',
+        });
+        return () => h(Token as Component, {
+          label: 'Status: is',
+          onClick: () => {},
+          onRemove: () => {},
+        });
+      },
+    });
+    const wrapper = mount(Host);
+    // 内层隐形 button 以 actionName 命名。
+    const actionButton = wrapper.find('.astryx-token__control');
+    expect(actionButton.exists()).toBe(true);
+    expect(actionButton.attributes('aria-label')).toBe('Status: is Open');
+    // remove 按钮以 removeName 替代 label 走 catalog key。
+    const removeButton = wrapper.find('[data-astryx-token-remove]');
+    expect(removeButton.attributes('aria-label')).toBe('Remove Status: is Open');
+    wrapper.unmount();
+  });
+
+  it('无 TokenNamingContext 时回退 label 命名（既有行为保持）', () => {
+    const wrapper = mount(Token as Component, {
+      props: {label: 'design', onClick: () => {}, onRemove: () => {}},
+    });
+    const actionButton = wrapper.find('.astryx-token__control');
+    // 无命名 context 时内层 button 不输出 aria-label（label 文本即可见名）。
+    expect(actionButton.attributes('aria-label')).toBeUndefined();
+    expect(
+      wrapper.find('[data-astryx-token-remove]').attributes('aria-label'),
+    ).toBe('Remove design');
+    wrapper.unmount();
   });
 });

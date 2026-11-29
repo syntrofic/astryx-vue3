@@ -5,13 +5,14 @@
  * @position 契约 §7。
  */
 
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount, flushPromises} from '@vue/test-utils';
 
 import TimeInput from './TimeInput.vue';
 import type {ISOTimeString} from './TimeInput.timeParser';
+import type {TimeInputEntryError} from './TimeInput.types';
 
 async function renderSsr(props: Record<string, unknown>): Promise<string> {
   const app = createSSRApp({render: () => h(TimeInput, props as never)});
@@ -84,9 +85,56 @@ describe('TimeInput — SSR', () => {
     });
     expect(html).toMatch(/<input[^>]*type="text"/);
   });
+
+  it('presentation="native" SSR 渲染 <input type="time"> 且带初始 value', async () => {
+    const html = await renderSsr({
+      label: 'S',
+      value: '14:30',
+      presentation: 'native',
+    });
+    expect(html).toMatch(/<input[^>]*type="time"/);
+    expect(html).toContain('value="14:30"');
+    expect(html).toContain('2:30 PM');
+  });
 });
 
 describe('TimeInput — 交互', () => {
+  it('Enter：disabled/sheet disabled 阻止表单提交，enabled 不阻止默认提交', async () => {
+    const enabled = mount(TimeInput, {props: {label: 'S', hourFormat: '24h'}});
+    const enabledInput = enabled.find('input').element as HTMLInputElement;
+    const enabledEnter = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
+    enabledInput.dispatchEvent(enabledEnter);
+    expect(enabledEnter.defaultPrevented).toBe(false);
+    enabled.unmount();
+
+    const disabled = mount(TimeInput, {
+      props: {label: 'S', isDisabled: true, hourFormat: '24h'},
+    });
+    const disabledInput = disabled.find('input').element as HTMLInputElement;
+    const disabledEnter = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
+    disabledInput.dispatchEvent(disabledEnter);
+    expect(disabledEnter.defaultPrevented).toBe(true);
+    disabled.unmount();
+
+    const sheet = mount(TimeInput, {
+      props: {label: 'S', isDisabled: true, presentation: 'bottom-sheet'},
+    });
+    const sheetInput = sheet.find('input').element as HTMLInputElement;
+    const sheetEnter = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
+    sheetInput.dispatchEvent(sheetEnter);
+    expect(sheetEnter.defaultPrevented).toBe(true);
+    sheet.unmount();
+
+    const native = mount(TimeInput, {
+      props: {label: 'S', isDisabled: true, presentation: 'native'},
+    });
+    const nativeInput = native.find('input[type="time"]').element as HTMLInputElement;
+    const nativeEnter = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
+    nativeInput.dispatchEvent(nativeEnter);
+    expect(nativeEnter.defaultPrevented).toBe(true);
+    native.unmount();
+  });
+
   it('ArrowUp/ArrowDown 按 increment 分钟步进', async () => {
     const wrapper = mount(TimeInput, {
       props: {label: 'S', value: '14:30' as ISOTimeString, increment: 15, hourFormat: '24h'},
@@ -121,13 +169,21 @@ describe('TimeInput — 交互', () => {
     wrapper.unmount();
   });
 
-  it('不可读文本在 blur 后保留并显示拒绝', async () => {
-    const wrapper = mount(TimeInput, {props: {label: 'S', hourFormat: '24h'}});
+  it('不可读文本在 blur 后保留并显示拒绝，entry error 恰好报告一次', async () => {
+    const onEntryErrorChange = vi.fn<(error: TimeInputEntryError | null) => void>();
+    const wrapper = mount(TimeInput, {
+      props: {label: 'S', hourFormat: '24h', onEntryErrorChange},
+    });
     const input = wrapper.find('input');
     await input.setValue('99:99');
     await input.trigger('blur');
     expect(input.attributes('aria-invalid')).toBe('true');
     expect(wrapper.text()).toContain('Invalid time');
+    expect(onEntryErrorChange).toHaveBeenCalledTimes(1);
+    expect(onEntryErrorChange).toHaveBeenCalledWith(
+      expect.objectContaining({kind: 'unreadable', text: '99:99'}),
+    );
+    expect(wrapper.emitted('entry-error-change')).toHaveLength(1);
     wrapper.unmount();
   });
 
@@ -159,6 +215,35 @@ describe('TimeInput — 交互', () => {
     expect((input.element as HTMLInputElement).value).toBe('10:00');
     await input.trigger('blur');
     expect((input.element as HTMLInputElement).value).toBe('09:00');
+    wrapper.unmount();
+  });
+
+  it('native 表面保持 uncontrolled：重渲染与聚焦中的外部 value 都不覆盖 DOM 编辑', async () => {
+    const wrapper = mount(TimeInput, {
+      attachTo: document.body,
+      props: {
+        label: 'S',
+        value: '09:00' as ISOTimeString,
+        presentation: 'native',
+        hourFormat: '24h',
+      },
+    });
+    const input = wrapper.element.querySelector('input[type="time"]') as HTMLInputElement;
+    expect(input.value).toBe('09:00');
+    input.value = '10:00';
+    await wrapper.setProps({description: 'force a rerender'});
+    expect(input.value).toBe('10:00');
+
+    input.dispatchEvent(new Event('focus', {bubbles: true}));
+    await wrapper.setProps({value: '11:00' as ISOTimeString});
+    expect(input.value).toBe('10:00');
+
+    input.dispatchEvent(new Event('blur', {bubbles: true}));
+    await wrapper.vm.$nextTick();
+    await wrapper.vm.$nextTick();
+    // focused 期间接受的新值让 NativeTimeSegment 不回放旧编辑；blur 后同步到新值。
+    expect(wrapper.emitted('update:value')).toBeUndefined();
+    expect(input.value).toBe('11:00');
     wrapper.unmount();
   });
 });

@@ -6,7 +6,7 @@
     aria-live="polite"
     :aria-busy="isStreaming || undefined"
     :tabindex="0"
-    :class="props.className"
+    :class="[focusOutlineStyles.focusVisible, props.className]"
     :style="[toStyle(props.xstyle), props.style]">
     <div ref="innerEl" :class="['astryx-chat-message-list__inner', densityClass, gapClass]">
       <!-- Sentinel for infinite scroll -->
@@ -58,6 +58,7 @@
  */
 
 import {computed, onBeforeUnmount, onMounted, provide, ref, useSlots, watch} from 'vue';
+import {focusOutlineStyles} from '../../utils/focusOutline';
 import {themeProps, toStyle} from '../../utils';
 import {useMergedRootProps} from './chatInternals';
 import {Spinner} from '../Spinner';

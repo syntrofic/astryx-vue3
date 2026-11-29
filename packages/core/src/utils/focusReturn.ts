@@ -376,6 +376,61 @@ function isPageRoot(element: Element): boolean {
   return element === doc.body || element === doc.documentElement;
 }
 
+// ---------------------------------------------------------------------------
+// Pre-blur opener capture（WebKit 按压落焦偏差修复）
+//
+// WebKit 从不用鼠标聚焦 button：mousedown 的默认动作把焦点移往最近的
+// 可点击聚焦祖先，button 不在其列——于是一个已聚焦的触发器在按压瞬间
+// 先被 blur 到 body，而打开表面的 click 还没派发。等到 showModal()/show()
+// 时再读 document.activeElement（官方 BottomSheet/Lightbox 的 opener
+// 捕获点）拿到的已是 body，焦点归还无处落地（实测官方 React 在 webkit
+// 同样把焦点留在 body——官方 a11y 契约 FocusReturn 因此在其平台上同样
+// 失守）。捕获期的 pointerdown 监听先于默认动作运行，快照按压发生时的
+// 真实焦点；show 时若 activeElement 已搁浅在页面根，按契约回补这个
+// 快照。Chromium/Firefox 不存在该模糊化，快照永不启用，行为与官方逐字一致。
+// ---------------------------------------------------------------------------
+
+interface PressFocusState {
+  opener: HTMLElement | null;
+}
+
+const pressFocusStates = sharedWeakMap<Document, PressFocusState>(
+  'utils/focus-return/press-focus',
+  1,
+);
+
+/**
+ * Installs the pre-blur opener capture for `doc` (once per document). Call it
+ * from any surface that returns focus to its opener on close.
+ */
+export function capturePressFocus(doc: Document): void {
+  if (pressFocusStates.has(doc)) return;
+  const state: PressFocusState = {opener: null};
+  pressFocusStates.set(doc, state);
+  const note = () => {
+    const active = doc.activeElement;
+    state.opener =
+      active != null && isHTMLElement(active) && !isPageRoot(active)
+        ? active
+        : null;
+  };
+  // 捕获阶段：先于 mousedown 的默认移焦。pointerdown 覆盖鼠标/触摸/笔；
+  // mousedown 兜底无 pointer 事件的老引擎（同一按压两个事件快照同一焦点，幂等）。
+  doc.addEventListener('pointerdown', note, true);
+  doc.addEventListener('mousedown', note, true);
+}
+
+/**
+ * The focus snapshot taken when the current press started, if it is still a
+ * connected element of `doc`. Null when no press happened or focus was nowhere.
+ */
+export function prePressOpener(doc: Document): HTMLElement | null {
+  const opener = pressFocusStates.get(doc)?.opener ?? null;
+  return opener != null && opener.isConnected && opener.ownerDocument === doc
+    ? opener
+    : null;
+}
+
 /** The open layer record whose layer holds `element`, innermost first. */
 function recordHolding(element: Element | null): LayerFocusRecord | null {
   if (element == null) {

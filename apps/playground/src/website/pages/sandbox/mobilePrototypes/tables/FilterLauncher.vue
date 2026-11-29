@@ -14,11 +14,11 @@ const emit = defineEmits<{open: []}>();
 <template>
   <div class="prototype-filter-launcher">
     <div class="prototype-filter-launcher__search">
-      <TextInput label="Search" is-label-hidden placeholder="Search services" start-icon="search" value="" :on-change="() => {}" />
+      <TextInput label="Search" is-label-hidden placeholder="Search services" start-icon="search" value="" :onChange="() => {}" />
     </div>
     <Button label="Filter" variant="secondary" :icon="FilterIcon({width: 16, height: 16})"
       :end-content="count ? h(Badge, {label: String(count), variant: 'info'}) : undefined"
-      :on-click="() => emit('open')" />
+      :onClick="() => emit('open')" />
   </div>
 </template>
 

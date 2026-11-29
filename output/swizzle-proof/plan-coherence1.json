@@ -1,0 +1,127 @@
+{
+  "renderer": "vue",
+  "mode": "affected",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": [
+        {
+          "name": "BottomSheet",
+          "pkg": "@syntrofic/core",
+          "key": "core__BottomSheet",
+          "sourceImport": "@syntrofic/core/BottomSheet"
+        }
+      ]
+    },
+    {
+      "slice": "2/8",
+      "targets": [
+        {
+          "name": "DropdownMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__DropdownMenu",
+          "sourceImport": "@syntrofic/core/DropdownMenu"
+        },
+        {
+          "name": "ChatReactionBar",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatReactionBar",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "3/8",
+      "targets": [
+        {
+          "name": "ContextMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__ContextMenu",
+          "sourceImport": "@syntrofic/core/ContextMenu"
+        },
+        {
+          "name": "MediaTime",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaTime",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Schedule",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Schedule",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "4/8",
+      "targets": [
+        {
+          "name": "MoreMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__MoreMenu",
+          "sourceImport": "@syntrofic/core/MoreMenu"
+        },
+        {
+          "name": "Comments",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Comments",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "5/8",
+      "targets": [
+        {
+          "name": "MediaFullscreenButton",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaFullscreenButton",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "6/8",
+      "targets": [
+        {
+          "name": "Popover",
+          "pkg": "@syntrofic/core",
+          "key": "core__Popover",
+          "sourceImport": "@syntrofic/core/Popover"
+        }
+      ]
+    },
+    {
+      "slice": "7/8",
+      "targets": [
+        {
+          "name": "Tokenizer",
+          "pkg": "@syntrofic/core",
+          "key": "core__Tokenizer",
+          "sourceImport": "@syntrofic/core/Tokenizer"
+        }
+      ]
+    },
+    {
+      "slice": "8/8",
+      "targets": [
+        {
+          "name": "SideNav",
+          "pkg": "@syntrofic/core",
+          "key": "core__SideNav",
+          "sourceImport": "@syntrofic/core/SideNav"
+        },
+        {
+          "name": "MediaPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlayer",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

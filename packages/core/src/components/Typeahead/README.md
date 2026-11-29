@@ -36,6 +36,9 @@
   `aria-autocomplete=list` + `aria-activedescendant`（打开时）；listbox `role=listbox`，
   option `role=option`/`aria-selected`。Typeahead 的 token 按钮以
   `aria-labelledby="fieldLabelId tokenValueId"` 命名，输入框 `tabindex=-1` 成为 overlay。
+- **`item.action`（spec:AST-058）**：类型面保留官方字段，但固定官方 0.7.17 的
+  typeahead 面板尚未 adopt grid，也不渲染该控件；Vue 版与官方完全一致——条目仍按
+  普通 `role=option` 行渲染，并在开发期警告一次 “does not render yet”。
 
 ## 已登记偏差 / 缺口（GAP 编号见 docs/09）
 

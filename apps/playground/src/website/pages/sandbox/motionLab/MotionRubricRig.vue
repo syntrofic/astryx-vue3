@@ -81,7 +81,7 @@ function setDuration(event: Event) {
     <template v-else-if="criterion === 'presence' || criterion === 'origin'">
       <div class="rubric-rig__portal" @pointerenter="hovering = true" @pointerleave="hovering = false"
         @focusin="hovering = true" @focusout="hovering = false" :data-layer-open="hovering || active" :data-kind="criterion">
-        <Button :label="criterion === 'presence' ? 'Hover me' : 'Open'" variant="secondary" :on-click="play" />
+        <Button :label="criterion === 'presence' ? 'Hover me' : 'Open'" variant="secondary" :onClick="play" />
         <span class="rubric-rig__layer">{{ criterion === 'presence' ? side === 'before' ? 'No exit at all' : 'Exits on --duration-exit' : 'Trigger-anchored surface' }}</span>
       </div>
     </template>
@@ -89,7 +89,7 @@ function setDuration(event: Event) {
       <button class="rubric-rig__press" type="button">Press me</button>
     </template>
     <template v-else>
-      <Button :label="criterion === 'interruptible' ? 'Retarget' : 'Play'" variant="secondary" :on-click="play" />
+      <Button :label="criterion === 'interruptible' ? 'Retarget' : 'Play'" variant="secondary" :onClick="play" />
       <div class="rubric-rig__track" :data-restart="criterion === 'interruptible' && side === 'before'">
         <span v-if="isRunner" ref="runner" />
         <span v-else :key="criterion === 'interruptible' && side === 'before' ? animationID + ':' + replayNonce : replayNonce" />

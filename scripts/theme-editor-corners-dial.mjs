@@ -8,39 +8,80 @@ function lengthPx(value) {
   return Number.isFinite(result) ? result : null;
 }
 
-export function cornersDial(value, base) {
-  const radius = Object.hasOwn(corners, value) ? corners[value]
-    : /^\d+(?:\.\d+)?px$/.test(value) ? Number.parseFloat(value) : NaN;
-  if (!Number.isFinite(radius)) return null;
-  const pill = radius >= 1000;
-  const round = corners.round;
-  const element = lengthPx(base['--radius-element']);
-  function ratio(token, fallback) {
-    const original = lengthPx(base[token]);
+/**
+ * The corners value the fixed editor saves: a rung in any case, or a
+ * nonnegative px/rem length canonicalized to px. Lengths at or past
+ * 1000px are the pill rung. Null for anything else.
+ * Astryx 0.7.17 _settings.mjs cornersPlain.
+ */
+export function cornersPlain(value) {
+  const lower = String(value).trim().toLowerCase();
+  if (Object.hasOwn(corners, lower)) return lower;
+  const px = /\d(?:px|rem)$/.test(lower) ? lengthPx(lower) : null;
+  if (px == null || px < 0) return null;
+  return px >= 1000 ? 'pill' : `${Math.round(px * 10000) / 10000}px`;
+}
+
+function cornerPx(value) {
+  const plain = cornersPlain(value);
+  return plain == null ? NaN : corners[plain] ?? Number.parseFloat(plain);
+}
+
+/**
+ * The radius, in px, the fixed build writes for one radius token at a
+ * corners value. Container, page and inner radii keep the base theme's
+ * proportions to its element radius; pill never makes them smaller.
+ * Astryx 0.7.17 _settings.mjs radiusAt.
+ */
+export function cornerRadiusAt(base, value, token) {
+  const raw = cornerPx(value);
+  const px = raw >= 1000 ? 9999 : raw;
+  if (!Number.isFinite(px) || px < 0) return null;
+  const pill = px >= 9999;
+  const element = lengthPx(base['--radius-element'] ?? '');
+  function ratio(radiusToken, fallback) {
+    const original = lengthPx(base[radiusToken] ?? '');
     return element && original != null ? original / element : fallback;
   }
-  function containerRadius(token, fallback, minimumAtPill) {
-    const scale = ratio(token, fallback);
-    const atPill = Math.max(minimumAtPill, 1.5 * round * scale);
-    return Math.round(pill ? atPill : Math.min(atPill, radius * scale));
+  const round = corners.round;
+  if (token === '--radius-inner') {
+    const inner = x => Math.round(x * Math.min(1, ratio(token, 0.6)));
+    return Math.min(inner(round), inner(pill ? round : px));
   }
-  const inner = Math.round(Math.min(round, radius) * Math.min(1, ratio('--radius-inner', 0.6)));
-  return {
-    '--radius-element': `${pill ? corners.pill : radius}px`,
-    '--radius-inner': `${inner}px`,
-    '--radius-container': `${containerRadius('--radius-container', 1.25, 24)}px`,
-    '--radius-page': `${containerRadius('--radius-page', 2.5, 32)}px`,
-    '--radius-chat': 'var(--radius-container)',
-  };
+  if (token === '--radius-container') {
+    const atPill = Math.max(24, 1.5 * round * ratio(token, 1.25));
+    return Math.round(pill ? atPill : Math.min(atPill, px * ratio(token, 1.25)));
+  }
+  if (token === '--radius-page') {
+    const atPill = Math.max(32, 1.5 * round * ratio(token, 2.5));
+    return Math.round(pill ? atPill : Math.min(atPill, px * ratio(token, 2.5)));
+  }
+  if (token === '--radius-chat') return cornerRadiusAt(base, value, '--radius-container');
+  return pill ? 9999 : px;
+}
+
+export function cornersDial(value, base) {
+  const plain = cornersPlain(value);
+  if (plain == null) return null;
+  const radii = {};
+  for (const token of ['--radius-element', '--radius-inner', '--radius-container', '--radius-page']) {
+    const radius = cornerRadiusAt(base, plain, token);
+    if (radius == null) return null;
+    radii[token] = `${radius}px`;
+  }
+  radii['--radius-chat'] = 'var(--radius-container)';
+  return radii;
 }
 
 export function componentCornerValue(value, base, token) {
-  const radii = cornersDial(value, base);
+  const plain = cornersPlain(value);
+  if (plain == null) return null;
+  const radii = cornersDial(plain, base);
   if (!radii) return null;
   // Named rungs use the part's resting radius ratio. An explicit length
   // applies as written to the part, unless it reaches the pill threshold.
-  if (Object.hasOwn(corners, value) || Number.parseFloat(value) >= 1000) {
+  if (Object.hasOwn(corners, plain) || Number.parseFloat(plain) >= 1000) {
     return radii[token] ?? radii['--radius-element'];
   }
-  return `${Number.parseFloat(value)}px`;
+  return `${Number.parseFloat(plain)}px`;
 }

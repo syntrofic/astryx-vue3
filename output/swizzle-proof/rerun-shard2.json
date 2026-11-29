@@ -1,0 +1,364 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "e1104018c96e6b81a1f9e9f4723c47285a2d8a3297502a0c562718a6882cf46a",
+  "slice": null,
+  "chromium": true,
+  "status": "failed",
+  "passed": 11,
+  "failed": 1,
+  "results": [
+    {
+      "key": "core__Markdown",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Markdown",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Swipe",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Swipe",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Tooltip",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Tooltip",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "failed",
+          "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(451,55): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'.\n../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(467,60): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'."
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__CommentComposer",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CommentComposer",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ListInput",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ListInput",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaSeekButton",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaSeekButton",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__SankeyChart",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "SankeyChart",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "richtext__RichTextEditor",
+      "slice": "2/8",
+      "packageName": "@syntrofic/richtext",
+      "component": "RichTextEditor",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__CheckboxList",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "CheckboxList",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ChartDot",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartDot",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ThreeDScatterGL",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDScatterGL",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__TabBarItem",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TabBarItem",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

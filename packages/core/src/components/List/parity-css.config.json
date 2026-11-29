@@ -5,14 +5,8 @@
     "重排子系统（reorderable）在 Vue 版仅接受 prop，不渲染 handle/line/hint"
   ],
   "n/aKeys": {
-    "noInlineClip": "官方 noInlineClip（非动画布局分支）对应的 `--static` 类未产出（animatedLayout 未移植，等价实现）",
-    "taskMarkerStyles.container": "ListMarkerScope 的 task marker（任务列表标记）未移植；声明镜像保留",
     "handle": "List 重排子系统（reorderable：拖拽/键盘重排/播报/handle/hint）未移植；声明镜像保留，规则待重排落地后接回",
     "inRow": "List 重排子系统（reorderable：拖拽/键盘重排/播报/handle/hint）未移植；声明镜像保留，规则待重排落地后接回",
-    "inRowStart": "List 重排子系统（reorderable：拖拽/键盘重排/播报/handle/hint）未移植；声明镜像保留，规则待重排落地后接回",
-    "inRowFirstLine": "List 重排子系统（reorderable：拖拽/键盘重排/播报/handle/hint）未移植；声明镜像保留，规则待重排落地后接回",
-    "listStyles.list": "List 重排子系统（reorderable：拖拽/键盘重排/播报/handle/hint）未移植；声明镜像保留，规则待重排落地后接回",
-    "button": "重排提示按钮（reorder hint button）未移植；声明镜像保留",
-    "done": "重排提示完成态未移植；声明镜像保留"
+    "inRowFirstLine": "List 重排子系统（reorderable：拖拽/键盘重排/播报/handle/hint）未移植；声明镜像保留，规则待重排落地后接回"
   }
 }

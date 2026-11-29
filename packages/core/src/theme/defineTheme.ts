@@ -504,6 +504,8 @@ function assertCompleteMotionScale(
 const sourceParents = new WeakMap<DefinedTheme, DefinedTheme>();
 const sourceTokens = new WeakMap<DefinedTheme, NonNullable<DefineThemeInput['tokens']>>();
 const sourceComponentStyles = new WeakMap<DefinedTheme, NonNullable<DefineThemeInput['components']>>();
+const sourceOnMedia = new WeakMap<DefinedTheme, {onDark?: OnMediaOverrides; onLight?: OnMediaOverrides}>();
+const sourceAdaptations = new WeakMap<DefinedTheme, NonNullable<DefineThemeInput['adaptations']>>();
 
 /** Immediate source parent, including families without local tokens. @internal */
 export function definedThemeParent(theme: DefinedTheme): DefinedTheme | undefined {
@@ -518,6 +520,30 @@ export function definedThemeOwnTokens(theme: DefinedTheme): Readonly<NonNullable
 /** Explicit component rules before inheritance or generated overrides. @internal */
 export function definedThemeOwnComponents(theme: DefinedTheme): Readonly<NonNullable<DefineThemeInput['components']>> | undefined {
   return sourceComponentStyles.get(theme);
+}
+
+/**
+ * Explicit on-dark/on-light surface overrides as authored, before the
+ * defaults, the base surface and resolution are merged in. A theme that
+ * sets neither surface has no entry, so a caller can tell "authored
+ * nothing" apart from the resolved surface every theme carries.
+ * @internal
+ */
+export function definedThemeOwnOnMedia(
+  theme: DefinedTheme,
+): Readonly<{onDark?: OnMediaOverrides; onLight?: OnMediaOverrides}> | undefined {
+  return sourceOnMedia.get(theme);
+}
+
+/**
+ * Explicit adaptation input as authored — width point overrides and rules
+ * whose values are still the author's own shapes — before inheritance
+ * prepends the base's rules and resolution lowers the values to concrete
+ * CSS writes.
+ * @internal
+ */
+export function definedThemeOwnAdaptations(theme: DefinedTheme): Readonly<NonNullable<DefineThemeInput['adaptations']>> | undefined {
+  return sourceAdaptations.get(theme);
 }
 
 export function defineTheme<
@@ -659,8 +685,33 @@ export function defineTheme<
   if (base) sourceParents.set(theme, base);
   if (input.tokens) sourceTokens.set(theme, {...input.tokens});
   if (input.components) sourceComponentStyles.set(theme, {...input.components});
+  if (input.onDark || input.onLight) {
+    sourceOnMedia.set(theme, {
+      ...(input.onDark ? {onDark: copyOnMediaOverrides(input.onDark)} : {}),
+      ...(input.onLight ? {onLight: copyOnMediaOverrides(input.onLight)} : {}),
+    });
+  }
+  if (input.adaptations) {
+    sourceAdaptations.set(theme, {
+      ...(input.adaptations.widthBreakpoints ? {widthBreakpoints: {...input.adaptations.widthBreakpoints}} : {}),
+      ...(input.adaptations.rules ? {rules: [...input.adaptations.rules]} : {}),
+    });
+  }
   registerTheme(theme);
   return theme;
+}
+
+/**
+ * A copy of a surface override's containers. The authored shape is what a
+ * theme source check scans, so the capture keeps the maps the input held
+ * rather than the resolved surface they merge into.
+ */
+function copyOnMediaOverrides(overrides: OnMediaOverrides): OnMediaOverrides {
+  return {
+    ...overrides,
+    ...(overrides.tokens ? {tokens: {...overrides.tokens}} : {}),
+    ...(overrides.components ? {components: {...overrides.components}} : {}),
+  };
 }
 
 function withoutUndefined<T>(entries: Record<string, T | undefined>): Record<string, T> {

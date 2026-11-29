@@ -46,9 +46,9 @@ export interface StackItemProps {
    * `min-width: 0` 重置，因此 `<StackItem size="fill" isScrollable>` 就是完整
    * 的滚动区。
    *
-   * 官方在 `div` / `span` 内容溢出时会给该元素补 `role="group"` 与名称
-   * （`useScrollRegionProps` 客户端测量）；Vue 版本批次**未移植该客户端测量**，
-   * 见 README / docs/parity/StackItem.md 的已登记偏差。
+   * 与官方一致：`div` / `span` 元素内容溢出时补 `role="group"` 与名称
+   * （`useScrollRegionProps` 客户端测量；caller 的 `aria-label` 优先，否则为
+   * 译文 "Content"）。其它元素类型保留自身 role，不参与测量。
    * @default false
    */
   isScrollable?: boolean;

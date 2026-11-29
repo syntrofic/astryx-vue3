@@ -10,7 +10,8 @@
 import AvatarGroup from './AvatarGroup.vue';
 import AvatarGroupOverflow from './AvatarGroupOverflow.vue';
 
-const AvatarGroupWithStatics = Object.assign(AvatarGroup, {
+type AvatarGroupStatics = typeof AvatarGroup & {Overflow: typeof AvatarGroupOverflow};
+const AvatarGroupWithStatics: AvatarGroupStatics = Object.assign(AvatarGroup, {
   Overflow: AvatarGroupOverflow,
 });
 

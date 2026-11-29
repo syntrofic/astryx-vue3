@@ -97,7 +97,7 @@
       <FileInputClearButton
         v-if="showClear"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
     </div>
 
     <VisuallyHidden v-if="conveysRequired" :id="requiredID">

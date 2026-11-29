@@ -15,7 +15,7 @@ const navigation = useNavigationStack<string>();
 
 <template>
   <List>
-    <ListItem v-for="row in rows" :key="row" :label="row" :on-click="() => navigation.push(row)" />
-    <ListItem v-if="rows.length === 0" label="Done" :on-click="navigation.popToRoot" />
+    <ListItem v-for="row in rows" :key="row" :label="row" :onClick="() => navigation.push(row)" />
+    <ListItem v-if="rows.length === 0" label="Done" :onClick="navigation.popToRoot" />
   </List>
 </template>

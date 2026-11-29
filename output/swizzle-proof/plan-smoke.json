@@ -1,0 +1,96 @@
+{
+  "renderer": "vue",
+  "mode": "affected",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": [
+        {
+          "name": "TabBarMoreList",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TabBarMoreList",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "2/8",
+      "targets": [
+        {
+          "name": "RichTextEditor",
+          "pkg": "@syntrofic/richtext",
+          "key": "richtext__RichTextEditor",
+          "sourceImport": "@syntrofic/richtext"
+        }
+      ]
+    },
+    {
+      "slice": "3/8",
+      "targets": [
+        {
+          "name": "Button",
+          "pkg": "@syntrofic/core",
+          "key": "core__Button",
+          "sourceImport": "@syntrofic/core/Button"
+        }
+      ]
+    },
+    {
+      "slice": "4/8",
+      "targets": [
+        {
+          "name": "Chart",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__Chart",
+          "sourceImport": "@syntrofic/charts"
+        }
+      ]
+    },
+    {
+      "slice": "5/8",
+      "targets": []
+    },
+    {
+      "slice": "6/8",
+      "targets": [
+        {
+          "name": "VegaChart",
+          "pkg": "@syntrofic/vega",
+          "key": "vega__VegaChart",
+          "sourceImport": "@syntrofic/vega"
+        }
+      ]
+    },
+    {
+      "slice": "7/8",
+      "targets": [
+        {
+          "name": "CodeBlock",
+          "pkg": "@syntrofic/core",
+          "key": "core__CodeBlock",
+          "sourceImport": "@syntrofic/core/CodeBlock"
+        }
+      ]
+    },
+    {
+      "slice": "8/8",
+      "targets": [
+        {
+          "name": "ProgressBar",
+          "pkg": "@syntrofic/core",
+          "key": "core__ProgressBar",
+          "sourceImport": "@syntrofic/core/ProgressBar"
+        },
+        {
+          "name": "MediaPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlayer",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

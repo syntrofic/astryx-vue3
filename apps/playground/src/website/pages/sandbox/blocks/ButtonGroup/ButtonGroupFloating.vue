@@ -16,9 +16,9 @@ const showToast = useToast();
       The whole group shares one raised surface — a floating action bar
     </Text>
     <ButtonGroup label="Zoom controls" elevation="med">
-      <Button label="Zoom out" :on-click="() => showToast({body: 'Demo: the view would zoom out here'})" />
-      <Button label="Reset" :on-click="() => showToast({body: 'Demo: the zoom would reset here'})" />
-      <Button label="Zoom in" :on-click="() => showToast({body: 'Demo: the view would zoom in here'})" />
+      <Button label="Zoom out" :onClick="() => showToast({body: 'Demo: the view would zoom out here'})" />
+      <Button label="Reset" :onClick="() => showToast({body: 'Demo: the zoom would reset here'})" />
+      <Button label="Zoom in" :onClick="() => showToast({body: 'Demo: the view would zoom in here'})" />
     </ButtonGroup>
   </Stack>
 </template>

@@ -9,7 +9,48 @@
  * Adapted from Astryx 0.7.17 foundation/color/css-color.mjs.
  */
 
+import {createRequire} from 'node:module';
 import {namedColors} from './theme-editor-named-colors.mjs';
+import {
+  editorCssProperties,
+  editorCssTypeMatches,
+  editorIsSafeValue,
+  editorOwnLabel,
+  editorRepairReads,
+  editorValueLabel,
+  editorValueMeant,
+  withoutCopyDebris,
+} from './theme-editor-value-validation.mjs';
+
+/**
+ * Whether css-tree loads: css-tree 3.2.1, the version the fixed Astryx
+ * 0.7.17 CLI pins, from this repository's own dependencies. Used only for
+ * the `<color>` type verdict the reference editor asks css-tree for when
+ * math or a variable sits inside a color function; the fixed-color reader
+ * below stays the handwritten port.
+ */
+let cssTreeLoads;
+function cssTreeAvailable() {
+  if (cssTreeLoads !== undefined) return cssTreeLoads;
+  try {
+    createRequire(import.meta.url)('css-tree');
+    cssTreeLoads = true;
+  } catch {
+    cssTreeLoads = false;
+  }
+  return cssTreeLoads;
+}
+
+/**
+ * Whether css-tree's `<color>` type matches one value, as Astryx 0.7.17
+ * matchType('color', value) reads it (api/theme-edit/_css.mjs): CSS Values
+ * 4 math typing and each var() tried as ordinary values. Null when
+ * css-tree is unavailable.
+ */
+function matchCssColorType(value) {
+  if (!cssTreeAvailable()) return null;
+  return editorCssTypeMatches('color', value);
+}
 
 // This reader only needs own-key lookups in its two flat string tables.
 const wordTable = table => Object.assign(Object.create(null), table);
@@ -333,6 +374,32 @@ const polar = (c, h) => [
  * @param {unknown} value
  * @returns {number}
  */
+/**
+ * Two bare color words as the fixed 0.7.17 editor reads a light/dark pair:
+ * exactly two words joined by one comma, slash, or the words `light` and
+ * `dark` as labels. This is deliberately narrower than a comma-splitting
+ * input rule: functions, spaces inside either half, extra commas, and
+ * unlabeled words that are not a pair stay part of the value.
+ * Astryx 0.7.17 api/theme-edit/_normal.mjs colorPair.
+ * @param {string} value
+ * @returns {{light: string, dark: string} | null}
+ */
+export function editorColorPair(value) {
+  const pair = /^\s*([a-z0-9#]+)\s*(?:,|\/)\s*([a-z0-9#]+)\s*$/i.exec(value) ??
+    /^\s*light\s*:\s*([a-z0-9#]+)\s*;?\s*dark\s*:\s*([a-z0-9#]+)\s*;?\s*$/i.exec(value) ??
+    (m => m && [m[0], m[2], m[1]])(/^\s*dark\s*:\s*([a-z0-9#]+)\s*;?\s*light\s*:\s*([a-z0-9#]+)\s*;?\s*$/i.exec(value));
+  if (!pair) return null;
+  const light = pair[1];
+  const dark = pair[2];
+  return light === dark ? null : {light, dark};
+}
+
+/** A fixed opaque color as palette generation can read one, or null. */
+export function editorFixedOpaqueColor(value) {
+  const color = readColor(String(value ?? '').trim());
+  return color && color.alpha >= 1 ? color : null;
+}
+
 export function alphaOf(value) {
   const s = String(value ?? '').trim();
   if (/^transparent$/i.test(s)) return 0;
@@ -706,56 +773,276 @@ const SYSTEM = [
 const FUNCTIONS =
   /^(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark)\(.+\)$/i;
 
-export function paletteSeedProblem(value) {
-  const text = value.trim();
-  const name = text.toLowerCase();
-  const color = readColor(text);
-  if (color && color.alpha >= 1) return null;
-  if (color || name === 'transparent') {
-    const opacity = Math.round((color?.alpha ?? 0) * 1000) / 1000;
-    const reason = opacity < 1 ? `has opacity ${opacity}` : 'is not fully opaque';
-    return `${reason}. Palette seeds must be opaque.${color ? ` Use ${hex(color.rgb)} for the opaque color.` : ''}`;
-  }
-  if (SYSTEM.includes(name)) return 'is a system color that follows the device. Choose a fixed color to generate shades.';
+/**
+ * The modern CSS reading of a legacy color whose commas CSS does not take
+ * as written: `hsl(0, 100, 50)` — its percents missing their `%`, which only
+ * the space syntax reads — is `hsl(0 100 50)`. The reading is exact (the two
+ * spellings are one run of tokens), so the reference CLI offers it as a
+ * do-this-instead repair. Ported from the reference CLI 0.7.17
+ * `colorAsCssReads` (api/theme-edit/_color.mjs).
+ * @param {string} value
+ * @returns {string | null}
+ */
+export function colorAsCssReads(value) {
+  const s = String(value ?? '').trim();
+  const fn = /^(rgba?|hsla?)\((.*)\)$/i.exec(s);
+  if (!fn || !fn[2].includes(',') || readColor(s)) return null;
+  const parts = fn[2].split(',').map(x => x.trim());
+  if (parts.length !== 3 && parts.length !== 4) return null;
+  const name = fn[1].toLowerCase().replace(/a$/, '');
+  const modern = `${name}(${parts.slice(0, 3).join(' ')}${parts[3] ? ` / ${parts[3]}` : ''})`;
+  return readColor(modern) ? modern : null;
+}
 
-  const fn = /^([a-z-]+)\((.*)\)$/i.exec(text);
-  const body = fn?.[2] ?? '';
-  const colorFn = fn?.[1].toLowerCase();
-  const dynamic = /(?:var|env|calc)\(|\bfrom\b/i.test(body);
-  if (colorFn === 'color' && !dynamic) {
-    const space = /^\s*([a-z0-9-]+)\s/i.exec(body)?.[1].toLowerCase();
-    if (space && !COLOR_SPACES.includes(space)) {
-      return `uses the unsupported ${space} color space. Use ${COLOR_SPACES.join(', ')} or a fixed hex color.`;
-    }
-  }
-  if (colorFn === 'color-mix' && !/(?:var|env)\(/i.test(body)) {
-    const [space, ...sides] = splitTop(body, ',').map(side => side.trim());
-    const colors = sides.map(mixSide);
-    if (colors.some(({pct}) => pct != null && (pct < 0 || pct > 100))) {
-      const limited = colors.map(({color, pct}) => pct == null ? color : `${color} ${Math.max(0, Math.min(100, pct))}%`);
-      const near = mixColor([space, ...limited].join(', '));
-      return `has a color-mix() share outside 0% to 100%.${near ? ` Use ${hex(near.rgb)} for a fixed, opaque seed.` : ''}`;
-    }
-    const near = mixColor(body, true);
-    return `uses a color mix the editor cannot resolve. Give a fixed color.${near ? ` Mixed in oklab it is about ${hex(near.rgb)}.` : ''}`;
-  }
-  if (colorFn && FIXED.test(colorFn) && !dynamic) {
-    if (/^(?:rgba?|hsla?)$/.test(colorFn) && body.includes(',')) {
-      const [first, second, third, alpha, ...extra] = body.split(',').map(channel => channel.trim());
-      if (first && second && third && !extra.length) {
-        const modern = `${colorFn.replace(/a$/, '')}(${first} ${second} ${third}${alpha ? ` / ${alpha}` : ''})`;
-        const suggestion = readColor(modern);
-        if (suggestion?.alpha >= 1) return `is malformed. Use ${modern}.`;
+/**
+ * The edit distance between `a` and `b` when it is at most `max`, or
+ * `max + 1` when it is more, two adjacent letters swapped costing one edit
+ * (`grsy` is one edit from `gray`). Banded after the reference CLI's
+ * levenshtein distanceWithin (foundation/text/levenshtein.mjs).
+ * @param {string} a @param {string} b @param {number} max
+ * @returns {number}
+ */
+export function typoDistance(a, b, max) {
+  const over = max + 1;
+  if (Math.abs(a.length - b.length) > max) return over;
+  let before = new Array(b.length + 1).fill(over);
+  let previous = new Array(b.length + 1).fill(over);
+  let current = new Array(b.length + 1).fill(over);
+  for (let j = 0; j <= Math.min(b.length, max); j++) previous[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    current.fill(over);
+    const from = Math.max(1, i - max);
+    const to = Math.min(b.length, i + max);
+    if (i <= max) current[0] = i;
+    let rowMin = current[0];
+    for (let j = from; j <= to; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let value = Math.min(
+        previous[j - 1] + cost,
+        previous[j] + 1,
+        current[j - 1] + 1,
+      );
+      if (
+        i > 1 &&
+        j > 1 &&
+        a[i - 1] === b[j - 2] &&
+        a[i - 2] === b[j - 1]
+      ) {
+        value = Math.min(value, before[j - 2] + 1);
       }
+      current[j] = value;
+      if (value < rowMin) rowMin = value;
     }
-    return 'is not a valid CSS color.';
+    if (rowMin >= over) return over;
+    [before, previous, current] = [previous, current, before];
   }
-  if (/^from\s/i.test(body) && !/(?:var|env)\(/i.test(body)) {
-    return 'is a relative color whose channels the editor cannot resolve. Give the resulting color directly.';
+  return Math.min(previous[b.length], over);
+}
+
+/**
+ * The comma-color conversion the reference CLI's repair vetting keeps, as
+ * it keeps only exact readings of the typed value: a conversion of rgb() or
+ * hsl() reads back token for token, while rgba() and hsla() convert to a
+ * differently named function whose first token is no longer the typed one —
+ * so `hsl(0, 100, 50)` is offered `hsl(0 100 50)` but `hsla(0, 100, 50, 0.5)`
+ * is offered nothing.
+ * @param {string} value
+ * @returns {string | null}
+ */
+function exactColorRepair(value) {
+  const read = colorAsCssReads(value);
+  if (!read) return null;
+  return /^\s*(?:rgb|hsl)\(/i.test(String(value)) ? read : null;
+}
+
+/**
+ * The edits a typo of a typed word may hold: none for a word under four
+ * letters, one for a word of five letters or fewer, two for a longer one.
+ * Ported from the reference CLI's typoLimit.
+ * @param {string} word
+ * @returns {number}
+ */
+export const typoLimit = word => {
+  const n = String(word).trim().replace(/^-+/, '').length;
+  return n < 4 ? 0 : n <= 5 ? 1 : 2;
+};
+
+/**
+ * Whether `word` is within the typo limit of `typed` (two letters swapped
+ * count as one edit, as typed: flxe is flex). Ported from the reference
+ * CLI's typoNear (api/theme-edit/_normal.mjs).
+ * @param {string} typed
+ * @param {string} word
+ */
+export function typoNear(typed, word) {
+  const t = String(typed).trim().toLowerCase();
+  const limit = typoLimit(t);
+  return typoDistance(t, String(word).trim().toLowerCase(), limit) <= limit;
+}
+
+/**
+ * Whether a typed word is a typo of a word: both words of four letters or
+ * more, within one edit for a typed word of five letters or fewer and two
+ * for a longer one (`nnone` is none, `normall` normal; `line` is no none).
+ * Ported from the reference CLI's typoOf (api/theme-edit/_normal.mjs).
+ * @param {string} typed
+ * @param {string} word
+ */
+export function typoOf(typed, word) {
+  const t = String(typed).trim().toLowerCase();
+  const w = String(word).trim().toLowerCase();
+  return (
+    /^[a-z][a-z-]{3,}$/.test(t) && /^[a-z][a-z-]{3,}$/.test(w) && typoNear(t, w)
+  );
+}
+
+/**
+ * The color a value typed as one most likely meant: a comma rgb() or hsl()
+ * CSS does not take as written, in the syntax CSS reads its channels in,
+ * else the CSS color name nearest a word; null when none is near. Ported
+ * from the reference CLI 0.7.17 `nearestColorName` (api/theme-edit/_check.mjs),
+ * bounded by what its own repair vetting offers end to end: the typo reading
+ * the vetting applies requires both the typed word and the color to be at
+ * least four letters (`typoOf` in api/theme-edit/_normal.mjs), so `reed` is
+ * not offered `red` while `gren` is offered `green`.
+ * @param {string} value
+ * @returns {string | null}
+ */
+export function nearestColorName(value) {
+  const text = String(value ?? '').trim().toLowerCase();
+  const asRead = exactColorRepair(text);
+  if (asRead) return asRead;
+  if (!/^[a-z]+$/.test(text) || text.length > 64) return null;
+  const limit = typoLimit(text);
+  const found = Object.keys(NAMED)
+    .filter(name => name.length > 2)
+    .map(name => [name, typoDistance(text, name, limit)])
+    .filter(([, distance]) => distance <= limit && distance > 0)
+    .sort((a, b) => a[1] - b[1]);
+  const best = found[0]?.[0] ?? null;
+  // The vetting reads a typo back to the typed word only when both words
+  // are four letters or more, so a shorter color is never offered.
+  return best && /^[a-z][a-z-]{3,}$/.test(best) && /^[a-z][a-z-]{3,}$/.test(text) ? best : null;
+}
+
+function paletteSeedIssue(value) {
+  const s = String(value ?? '').trim();
+  const read = readColor(s);
+  if (read && read.alpha >= 1) return null;
+  if (read) {
+    return {
+      kind: 'translucent',
+      message: `is ${Math.round(read.alpha * 1000) / 1000 >= 1 ? 'not fully opaque' : `see-through (opacity ${Math.round(read.alpha * 1000) / 1000})`}, and a color needs to be opaque to generate shades from`,
+      opaque: hex(read.rgb),
+    };
   }
-  return isColorValue(text) || dynamic
-    ? 'does not resolve to a fixed, opaque color. Give the resulting color directly.'
-    : 'is not a CSS color.';
+  const lower = s.toLowerCase();
+  if (SYSTEM.includes(lower)) {
+    return {
+      kind: 'system',
+      message: "is a system color: it follows the user's device, so no shades can be generated from it. Give a fixed color",
+    };
+  }
+  const fn = /^([a-z-]+)\((.*)\)$/i.exec(s);
+  if (fn && fn[1].toLowerCase() === 'color') {
+    const space = /^\s*([a-z0-9-]+)\s/i.exec(fn[2])?.[1].toLowerCase();
+    if (space && !COLOR_SPACES.includes(space) && !/var\(|calc\(|\bfrom\b/i.test(fn[2])) {
+      return {
+        kind: 'space',
+        message: `uses the ${space} color space, and color() is read in ${COLOR_SPACES.join(', ')} only`,
+      };
+    }
+  }
+  if (fn && FIXED.test(fn[1]) && !/var\(|calc\(|env\(|\bfrom\b/i.test(fn[2])) {
+    return {kind: 'malformed', message: 'is not a valid CSS color'};
+  }
+  if (fn && fn[1].toLowerCase() === 'color-mix' && !/var\(|env\(/i.test(fn[2])) {
+    const [space, ...sides] = splitTop(fn[2], ',').map(x => x.trim());
+    const parts = sides.map(mixSide);
+    if (parts.some(x => x.pct != null && (x.pct < 0 || x.pct > 100))) {
+      const near = mixColor([
+        space,
+        ...parts.map(x => x.pct == null ? x.color : `${x.color} ${Math.max(0, Math.min(100, x.pct))}%`),
+      ].join(', '));
+      return {
+        kind: 'malformed',
+        message: 'has a color-mix() share outside 0% to 100%, which CSS does not take',
+        ...(near ? {opaque: hex(near.rgb)} : {}),
+      };
+    }
+    const near = mixColor(fn[2], true);
+    return {
+      kind: 'unfixed',
+      message: `is a color-mix() this editor does not work out (it mixes in ${MIX_SPACES.join(', ')}, from colors with fixed values)${near ? `; mixed in oklab it is about ${hex(near.rgb)}` : ''}: give the mixed color itself`,
+      ...(near ? {opaque: hex(near.rgb)} : {}),
+    };
+  }
+  const rel = fn && /^from\s+(.+?)\s+\S+\s+\S+\s+\S+(\s*\/.*)?$/i.exec(fn[2].trim());
+  if (rel && !/var\(|env\(/i.test(fn?.[2] ?? '')) {
+    const origin = readColor(rel[1]);
+    return {
+      kind: 'unfixed',
+      message: `is a relative color that changes its channels, which this editor does not work out${origin ? ` (it starts from ${hex(origin.rgb)})` : ''}: give the color itself`,
+      ...(origin ? {opaque: hex(origin.rgb)} : {}),
+    };
+  }
+  if (isColorValue(s)) {
+    return {
+      kind: 'unfixed',
+      message: 'has no fixed color, so no shades can be generated from it',
+    };
+  }
+  return {kind: 'unknown', message: 'is not a CSS color'};
+}
+
+/** The seed color the fixed editor would offer for a refused value, if any. */
+export function paletteSeedRepair(value) {
+  const v = String(value ?? '').trim();
+  const problem = paletteSeedIssue(v);
+  if (!problem) return null;
+  const cleaned = v
+    .replace(/^var\(\s*--[a-z0-9-]+\s*,\s*(.+)\)$/i, '$1')
+    .replace(/^(["'])(.*)\1$/, '$2')
+    .replace(/\s*!important\s*$/i, '')
+    .replace(/;+\s*$/, '')
+    .trim()
+    .replace(/^0x([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i, '#$1')
+    .replace(/^([0-9a-f]{3}|[0-9a-f]{6})$/i, '#$1');
+  const words = v.toLowerCase().split(/[\s,-]+/).filter(Boolean);
+  const joined = words.join('');
+  const scaled = words.some(w => /\d/.test(w)) || /^[{]/.test(v);
+  const named = scaled || /^(?:not|no|none|false|never)\b/i.test(v)
+    ? []
+    : words.length > 1 && Object.hasOwn(NAMED, joined)
+      ? [joined]
+      : words.flatMap(w => Object.hasOwn(NAMED, w)
+          ? [w]
+          : Object.keys(NAMED).filter(n => n.length >= 3 && w.startsWith(n) && Object.hasOwn(NAMED, w.slice(n.length))).slice(0, 1));
+  const near = problem.kind === 'unknown'
+    ? /^#?[0-9a-f]{4,8}$/i.test(v)
+      ? []
+      : named.length
+        ? named.slice(0, 1)
+        : scaled
+          ? []
+          : [nearestColorName(v.toLowerCase())].filter(Boolean)
+    : [];
+  const lightHalf = /^light-dark\(\s*([^,]+?)\s*,/i.exec(cleaned)?.[1] ?? null;
+  return problem.opaque ??
+    (cleaned !== v && !paletteSeedIssue(cleaned) ? cleaned
+      : lightHalf && !paletteSeedIssue(lightHalf) ? lightHalf
+        : near[0]) ??
+    null;
+}
+
+/**
+ * Why a palette seed is refused, in the fixed editor's words, including the
+ * fixed color form guidance the refusal adds for unknown or malformed input.
+ */
+export function paletteSeedProblem(value) {
+  const problem = paletteSeedIssue(value);
+  if (!problem) return null;
+  return `${problem.message}.${problem.kind === 'unknown' || problem.kind === 'malformed' ? ' Give a hex, a color name, or an rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch() or color() color.' : ''}`;
 }
 
 /**
@@ -800,11 +1087,16 @@ export const isColorValue = v => {
   );
 };
 
-function directColorProblem(text, allowWide) {
+function directColorProblem(text, allowWide, {deferVarFallbacks = false} = {}) {
   const value = text.trim();
   const name = value.toLowerCase();
   if (CSS_WIDE.includes(name)) return allowWide ? null : 'a CSS-wide keyword cannot be used as a color';
-  if (/^(?:linear|radial|conic|repeating-linear|repeating-radial|repeating-conic)-gradient\(/i.test(value)) {
+  // Astryx 0.7.17 reads the substring `gradient` anywhere in the value —
+  // lowercase only, an exact /gradient/ test — so a gradient layer deep in
+  // a list (`url(x.png), linear-gradient(...)`), a var() fallback or a
+  // prefixed `-webkit-linear-gradient` all read as one, while `Gradient(`
+  // capitalized does not.
+  if (/gradient/.test(value)) {
     return 'gradients go in background';
   }
   const fn = /^([a-z-]+)\((.*)\)$/i.exec(value);
@@ -814,15 +1106,15 @@ function directColorProblem(text, allowWide) {
     const parts = splitTop(body, ',').map(part => part.trim());
     if (colorFn === 'var') {
       if (!/^--[-\w\u0080-\uFFFF]+$/.test(parts[0])) return 'var() needs a custom property name';
-      if (parts.length === 1) return null;
+      if (parts.length === 1 || deferVarFallbacks) return null;
       const fallback = parts.slice(1).join(', ').trim();
       if (!fallback) return 'var() has an empty color fallback';
-      const problem = directColorProblem(fallback, false);
+      const problem = directColorProblem(fallback, false, {deferVarFallbacks});
       return problem ? `the var() fallback ${JSON.stringify(fallback)} is not a color (${problem})` : null;
     }
     if (colorFn === 'light-dark') {
       if (parts.length !== 2) return 'light-dark() needs a light and a dark color';
-      return parts.map(part => directColorProblem(part, false)).find(Boolean) ?? null;
+      return parts.map(part => directColorProblem(part, false, {deferVarFallbacks})).find(Boolean) ?? null;
     }
     const [space, ...args] = parts;
     if (!/^in\s+[a-z][\w-]*(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?$/i.test(space) || args.length !== 2) {
@@ -831,17 +1123,433 @@ function directColorProblem(text, allowWide) {
     const colors = args.map(mixSide);
     if (colors.some(({pct}) => pct != null && (pct < 0 || pct > 100))) return 'color-mix() shares must be from 0% to 100%';
     if (colors.every(({pct}) => pct === 0)) return 'color-mix() needs a nonzero share';
-    return colors.map(({color}) => directColorProblem(color, false)).find(Boolean) ?? null;
+    return colors.map(({color}) => directColorProblem(color, false, {deferVarFallbacks})).find(Boolean) ?? null;
   }
   if (colorFn === 'color' && !/(?:var|env|calc)\(|\bfrom\b/i.test(body)) {
     const space = /^\s*([a-z0-9-]+)\s/i.exec(body)?.[1].toLowerCase();
     if (space && !COLOR_SPACES.includes(space)) return `color() does not recognize ${space}`;
   }
+  // Astryx 0.7.17 isFixedColor: a plain fixed color is read by the color
+  // reader, while one whose channels hold calc/math or a variable must
+  // still match css-tree's <color> type. This catches a length used as a
+  // channel (rgb(calc(255px) 0 0)) without rejecting var() channels, which
+  // css-tree deliberately cannot disprove.
+  if (
+    colorFn && FIXED.test(colorFn) && !/\bfrom\b/i.test(body) &&
+    /\b(?:var|env|calc|min|max|clamp|round|mod|rem|abs|sign|pow|sqrt|hypot|log|exp|sin|cos|tan|asin|acos|atan|atan2)\(/i.test(body) &&
+    matchCssColorType(value) === false
+  ) {
+    return 'it is not a CSS color';
+  }
   return isColorValue(value) ? null : 'it is not a CSS color';
 }
 
-export function editorColorValueProblem(property, value, {token = false} = {}) {
-  const problem = directColorProblem(value, !token);
-  return problem ? `${property} takes a color. Received ${JSON.stringify(value)} (${problem}).` : null;
+const WHOLE_VAR_FALLBACK = /^var\(\s*(--(?:[\w-]|[^\x00-\x7F])+)\s*(,[\s\S]*)?\)$/i;
+
+/**
+ * The bad-fallback problem of a color token value that is one var() with
+ * a fallback, as Astryx 0.7.17 checkTypedValue's recursion reports it:
+ * the fallback is checked as a color value of the token itself, a nested
+ * whole var() of another kind by its kind. Bounded: color functions and
+ * var() uses inside larger fallback text are accepted unchecked.
+ */
+function colorVarFallbackProblem(property, wholeText, fallbackPart, tokenTypes, depth = 0) {
+  if (depth >= 8) return null;
+  const fallback = fallbackPart.slice(1).trim();
+  if (!fallback) {
+    return `${property} is a color; "${wholeText}" has an empty fallback, which leaves it with no value when the variable is unset.`;
+  }
+  const nested = WHOLE_VAR_FALLBACK.exec(fallback);
+  if (nested) {
+    const nestedType = tokenTypes?.[nested[1]];
+    if (nestedType && nestedType !== 'color') {
+      return `${property} is a color; ${nested[1]} is a ${nestedType}.`;
+    }
+    return nested[2] != null
+      ? colorVarFallbackProblem(property, fallback, nested[2], tokenTypes, depth + 1)
+      : null;
+  }
+  if (/\bvar\(/i.test(fallback)) return null;
+  if (!isColorValue(fallback) && !/^light-dark\(/i.test(fallback)) {
+    return `${property} is a color; "${fallback}" is not one.`;
+  }
+  return null;
+}
+
+
+/** The index of the parenthesis that closes the one at `open`, or -1. */
+function matchingParen(text, open) {
+  let depth = 0;
+  for (let index = open; index < text.length; index++) {
+    if (text[index] === '(') depth++;
+    else if (text[index] === ')') {
+      depth--;
+      if (depth === 0) return index;
+    }
+  }
+  return -1;
+}
+
+/** The functions open at `at`, innermost first. */
+function colorEnclosingFunctions(text, at) {
+  const open = [];
+  for (let index = 0; index < at; index++) {
+    if (text[index] === '(') open.push(/([a-z-]*)$/i.exec(text.slice(0, index))?.[1] ?? '');
+    else if (text[index] === ')') open.pop();
+  }
+  return open.reverse();
+}
+
+/** Top-level var() references in a color value, with exact offsets. */
+function colorVarReferences(value) {
+  const out = [];
+  for (const match of String(value).matchAll(/\bvar\(/gi)) {
+    const open = match.index + match[0].length - 1;
+    const close = matchingParen(String(value), open);
+    if (close >= 0) out.push({text: String(value).slice(match.index, close + 1), at: match.index, end: close + 1});
+  }
+  return out.filter((reference, index) => !out.some((other, otherIndex) =>
+    otherIndex < index && other.at < reference.at && other.end >= reference.end,
+  ));
+}
+
+/**
+ * Fallbacks of var() calls inside a color value that is not one var()
+ * alone, with the functions around each call (Astryx 0.7.17
+ * innerVarFallbacks). A whole-value var() is outside this check: the fixed
+ * property editor cannot disprove what its variable holds.
+ */
+function innerColorVarFallbacks(value) {
+  const text = String(value).trim();
+  if (/^var\(/i.test(text) && matchingParen(text, 3) === text.length - 1) return [];
+  const out = [];
+  for (const match of text.matchAll(/\bvar\(/gi)) {
+    const open = match.index + match[0].length - 1;
+    const close = matchingParen(text, open);
+    if (close < 0) break;
+    const inner = text.slice(open + 1, close);
+    let depth = 0;
+    for (let index = 0; index < inner.length; index++) {
+      const character = inner[index];
+      if (character === '(') depth++;
+      else if (character === ')') depth--;
+      else if (character === ',' && depth === 0) {
+        out.push({
+          fallback: inner.slice(index + 1).trim(),
+          within: colorEnclosingFunctions(text, match.index),
+        });
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+
+/** Set-input copy debris normalization shared with value validation. */
+function normalizeColorInput(value) {
+  let out = String(value).trim();
+  let declarationQuote = null;
+  for (let index = 0; index < out.length; index++) {
+    const character = out[index];
+    if (declarationQuote) {
+      if (character === '\\') index++;
+      else if (character === declarationQuote) declarationQuote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") declarationQuote = character;
+    else if (character === ';' &&
+        /^\s*[a-z-]+\s*:/i.test(out.slice(index + 1)) &&
+        !/^\s*(?:light|dark)\s*:/i.test(out.slice(index + 1))) {
+      out = out.slice(0, index);
+      break;
+    }
+  }
+  out = out.replace(/^[=:]\s*/, '').replace(/\s*,+\s*$/, '');
+  const scan = text => {
+    const quotes = {'"': 0, "'": 0};
+    let open = 0;
+    let close = 0;
+    let quote = null;
+    for (let index = 0; index < text.length; index++) {
+      const character = text[index];
+      if (character === '\\') {
+        index++;
+        continue;
+      }
+      if (quote) {
+        if (character === quote) {
+          quote = null;
+          quotes[character]++;
+        }
+        continue;
+      }
+      if (character === '"' || character === "'") {
+        quote = character;
+        quotes[character]++;
+      } else if (character === '(') open++;
+      else if (character === ')') close++;
+    }
+    return {quotes, open, close};
+  };
+  for (const mark of ['"', "'"]) {
+    if (scan(out).quotes[mark] % 2 === 1) {
+      if (out.endsWith(mark) && !out.endsWith(`\\${mark}`)) out = out.slice(0, -1);
+      else if (out.startsWith(mark)) out = out.slice(1);
+    }
+  }
+  const counts = scan(out);
+  if (counts.close > counts.open && out.endsWith(')')) out = out.slice(0, -1);
+  return out.trim();
+}
+
+const colorKindExamples = {
+  color: '#1f2937', size: '6px', number: '1.4', time: '150ms',
+  easing: 'cubic-bezier(0.2, 0, 0, 1)', font: 'Inter, sans-serif',
+  shadow: '0 2px 4px rgb(0 0 0 / 0.2)',
+};
+
+/**
+ * The repair Astryx 0.7.17's meant() cascade finds for a color token's
+ * refused typed value: the first value the input may have meant (copy
+ * debris off, quotes off, a var() fallback, the comma syntax as CSS reads
+ * it) that the color verdict itself takes, kept only when it is an exact
+ * reading of what was typed — the vetting the fixed editor's do-this-
+ * instead lines survive (api/theme-edit/_check.mjs checkTypedValue).
+ */
+function colorTokenMeantRepair(token, value, tokenTypes, meantDepth) {
+  if (meantDepth >= 4) return null;
+  const typed = String(value).trim();
+  let meant = null;
+  for (const candidate of editorValueMeant('color', value)) {
+    if (editorColorValueProblem(token, candidate, {token: true, tokenTypes, meantDepth: meantDepth + 1}) == null) {
+      meant = candidate;
+      break;
+    }
+  }
+  if (meant == null) return null;
+  return editorRepairReads({offered: meant, typed, thing: token}) ? meant : null;
+}
+
+/**
+ * The repair a part's color property refusal carries for an unsafe typed
+ * value: the value with its copy debris off, when what is left is a safe
+ * value the color verdict takes and an exact reading of what was typed —
+ * the one suggestion the fixed editor's unsafe-value refusal offers, as
+ * its vetting keeps it (api/theme-edit/_check.mjs checkOne).
+ */
+function colorPropertyDebrisRepair(property, value, tokenTypes, meantDepth) {
+  if (meantDepth >= 4) return null;
+  const typed = String(value).trim();
+  const stripped = withoutCopyDebris(typed);
+  if (stripped === typed || !editorIsSafeValue(stripped)) return null;
+  if (editorColorValueProblem(property, stripped, {token: false, tokenTypes, meantDepth: meantDepth + 1}) != null) return null;
+  return editorRepairReads({offered: stripped, typed, thing: property}) ? stripped : null;
+}
+
+export function editorColorValueProblem(property, value, {token = false, tokenTypes, normalizeInput = true, meantDepth = 0} = {}) {
+  if (normalizeInput) value = normalizeColorInput(value);
+  // Astryx 0.7.17 checkSetting, one path for tokens and part properties: a
+  // light-dark() written with a slash or a semicolon between its colors is
+  // the pair meant, with a comma.
+  if (normalizeInput && meantDepth < 8) {
+    const near = /^\s*light-dark\(\s*([^,;/()]+?)\s*(?:\s\/\s|\/|;)\s*([^,;/()]+?)\s*\)\s*$/i.exec(value);
+    if (near) {
+      const fixed = `light-dark(${near[1]}, ${near[2]})`;
+      return `"${String(value).trim()}" separates its two colors with something other than a comma; light-dark() takes "light-dark(light, dark)". Use ${JSON.stringify(fixed)}.`;
+    }
+  }
+  // Astryx 0.7.17 checkSetting's label reading: a value labeled with
+  // another CSS property's name is that property's, never this setting's;
+  // the setting's own name before its value is dropped and the rest is
+  // the value checked below.
+  if (normalizeInput && meantDepth < 8 && !/content/.test(property)) {
+    const label = editorValueLabel(value);
+    if (
+      label &&
+      label.word !== property &&
+      !editorOwnLabel(property, label.word) &&
+      editorCssProperties().has(label.word) &&
+      label.rest.trim()
+    ) {
+      return `"${value}" is labeled ${label.word}, another property than ${property}; nothing is set from it.`;
+    }
+    if (
+      label &&
+      editorOwnLabel(property, label.word) &&
+      (label.word !== 'font' || !/\d/.test(label.rest)) &&
+      label.rest.replace(/;+\s*$/, '').trim()
+    ) {
+      value = label.rest.replace(/;+\s*$/, '');
+    }
+  }
+  // Astryx 0.7.17 refuses an unsafe value before any kind or type verdict:
+  // on a token checkTypedValue carries the !important note and the meant()
+  // cascade's repair; on a part's property checkOne carries neither note
+  // nor cascade, only the debris-stripped value when that is one.
+  const unsafeTyped = String(value).trim();
+  if (!editorIsSafeValue(unsafeTyped) && (normalizeInput || token) && meantDepth < 8) {
+    const important = token && /!\s*important/i.test(value)
+      ? ' !important is not used: the theme places its own rules.'
+      : '';
+    const unsafeRepair = token
+      ? colorTokenMeantRepair(property, value, tokenTypes, meantDepth)
+      : colorPropertyDebrisRepair(property, value, tokenTypes, meantDepth);
+    const useUnsafeRepair = unsafeRepair ? ` Use ${JSON.stringify(unsafeRepair)}.` : '';
+    return `"${unsafeTyped}" cannot be a CSS value: it has a ; { } < > or a newline, a comment, !important, an unclosed bracket or quote, or an old browser hack (\\9, \\0) at its end.${important}${useUnsafeRepair}`;
+  }
+  if (token && new RegExp(String.raw`var\(\s*${property.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\s*[,)]`, 'i').test(value)) {
+    return `${property} would read itself, so it would have no value at all.`;
+  }
+  const lone = WHOLE_VAR_FALLBACK.exec(value.trim());
+  if (token && !lone && /\bvar\(/i.test(value)) {
+    for (const reference of colorVarReferences(value)) {
+      const body = reference.text.slice(4, -1);
+      let comma = -1;
+      let depth = 0;
+      for (let index = 0; index < body.length; index++) {
+        if (body[index] === '(') depth++;
+        else if (body[index] === ')') depth--;
+        else if (body[index] === ',' && depth === 0) { comma = index; break; }
+      }
+      if (comma >= 0) {
+        const fallback = body.slice(comma + 1).trim();
+        const within = colorEnclosingFunctions(value, reference.at);
+        const channel = within.some(fn => /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)$/i.test(fn));
+        if (!channel && fallback === '') {
+          return `${property} is a color; the var() in "${value}" has an empty fallback, which leaves it with no value when the variable is unset.`;
+        }
+        if (!channel && fallback && !/\bvar\(/i.test(fallback) && !/^[a-z-]+\(/i.test(fallback) &&
+            !isColorValue(fallback) && !/^light-dark\(/i.test(fallback)) {
+          return `${property} is a color; "${fallback}" is not one.`;
+        }
+      }
+      const inner = WHOLE_VAR_FALLBACK.exec(reference.text);
+      if (!inner) continue;
+      const referenced = inner[1];
+      const kind = tokenTypes?.[referenced];
+      if (!kind || kind === 'other' || kind === 'color') continue;
+      const example = colorKindExamples[kind];
+      const colorExample = colorKindExamples.color;
+      if (!example) continue;
+      const actual = value.slice(0, reference.at) + example + value.slice(reference.end);
+      const possible = value.slice(0, reference.at) + colorExample + value.slice(reference.end);
+      if (directColorProblem(actual, false) && !directColorProblem(possible, false)) {
+        return `${property} is a color; in "${value}", ${referenced} sits where a color goes, and ${referenced} is a ${kind}, so the browser would drop the value.`;
+      }
+    }
+  }
+  const referencedType = lone && tokenTypes?.[lone[1]];
+  // Astryx 0.7.17: a whole var() of another kind is refused even with a
+  // valid fallback. On a color token any other kind is named (`is a
+  // color`); on a part's color property a token of type 'other' carries
+  // no kind verdict and passes, as tokenKindMismatch skips it.
+  if (referencedType && referencedType !== 'color' && (token || referencedType !== 'other')) {
+    return token
+      ? `${property} is a color; ${lone[1]} is a ${referencedType}.`
+      : `${property} takes a color; ${lone[1]} is a ${referencedType}, so the browser would drop it.`;
+  }
+  if (token && lone?.[2] != null) {
+    const problem = colorVarFallbackProblem(property, value.trim(), lone[2], tokenTypes);
+    if (problem) return problem;
+  }
+  // The authored-source compile path uses Astryx 0.7.17
+  // propertyValueProblem: for a color property it cannot disprove a var()
+  // or a color function's inner well-formedness, only whether the outer
+  // value is a color at all. The interactive/settings path uses the
+  // stricter isFixedColor shape check, plus the inner-fallback check below.
+  const compileProperty = !token && normalizeInput === false;
+  let problem = compileProperty
+    ? (CSS_WIDE.includes(String(value).trim().toLowerCase()) || /\bvar\(/i.test(value) || isColorValue(value)
+      ? null
+      : 'it is not a CSS color')
+    : directColorProblem(value, !token, {deferVarFallbacks: !token});
+  // Astryx 0.7.17's color-property verdict is isColorValue itself: a value
+  // that is one whole var() with a fallback is a color only when its
+  // fallback is one, recursively — the fallback is what shows when the
+  // variable is unset. The deferral above holds the var() arm back so this
+  // test decides; a var() inside a larger value stays the inner-fallback
+  // check's below.
+  if (!token && !compileProperty && !problem) {
+    const wholeVar = WHOLE_VAR_FALLBACK.exec(String(value).trim());
+    if (wholeVar && wholeVar[2] != null && !isColorValue(String(value).trim())) {
+      problem = 'it is not a CSS color';
+    }
+  }
+  // Astryx 0.7.17 checkSetting: inside a larger color value, each var()
+  // fallback is the color shown when its variable is unset. A whole-value
+  // var() is exempt, as are channels of a color function.
+  if (!token && !compileProperty && !problem) {
+    for (const {fallback, within} of innerColorVarFallbacks(value)) {
+      if (
+        within.some(fn => /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)$/i.test(fn)) ||
+        /\bvar\(/i.test(fallback)
+      ) continue;
+      if (fallback === '') {
+        return `${property} takes a color; the var() in "${String(value).trim()}" has an empty fallback, which leaves it with no color when the variable is unset.`;
+      }
+      if (!isColorValue(fallback)) {
+        return `${property} takes a color; "${fallback}", a var() fallback in "${String(value).trim()}", is not one, so the ${property} is lost when the variable is unset.`;
+      }
+    }
+  }
+  // Astryx 0.7.17 keeps the verdict compact: a token is a color and the
+  // value is not one, while a part's property takes a color. Its one
+  // property-specific explanation is the gradient destination, which its
+  // /gradient/ substring test reaches wherever in the value the layer sits
+  // — a list of layers, a var() fallback, a color-mix() side.
+  const gradientGuidance = !token && problem === 'gradients go in background'
+    ? ' Gradients go in background.'
+    : '';
+  // Astryx 0.7.17 offers the nearest color repair as a do-this-instead
+  // command: the modern syntax of a comma color CSS does not take as
+  // written (exact token-for-token, so its vetting keeps it), or the color
+  // name a mistyped word is nearest. On a token it offers the syntax repair
+  // alone — its typed-value corrections never guess a word. The editor
+  // helper shows the repair inline, the same shape its property-grammar
+  // helpers already use.
+  const repair = problem
+    ? token
+      ? colorTokenMeantRepair(property, value, tokenTypes, meantDepth)
+      : nearestColorName(value)
+    : null;
+  const useRepair = repair ? ` Use ${JSON.stringify(repair)}.` : '';
+  return problem
+    ? token
+      ? `${property} is a color; "${String(value).trim()}" is not one.${useRepair}`
+      : `${property} takes a color; "${String(value).trim()}" is not one.${gradientGuidance}${useRepair}`
+    : null;
+}
+
+/**
+ * The reference CLI's do-this-instead command for a refused color value, as
+ * Astryx 0.7.17 shapes it (api/theme-edit/_check.mjs checkPropertyRefusal):
+ * a value with `gradient` anywhere in it is offered as a background on the
+ * same part; any other repairable value is offered as the same property
+ * setting, with the scope flags the original command carried. Returns the
+ * command text without the editor's command prefix (`syntrofic theme editor`), or
+ * null when the value has no repair. The gradient line carries no mode or
+ * state flags, as the reference CLI's does not.
+ * @param {string} property the part's property the value was typed for
+ * @param {string} value the typed value
+ * @param {{slug: string, on?: string, when?: string, state?: string, mode?: string}} scope
+ * @returns {string | null}
+ */
+export function editorColorValueRepair(property, value, {slug, on, when, state, mode} = {}) {
+  const v = String(value ?? '').trim();
+  const quote = argument =>
+    /^[A-Za-z0-9@/._-]+$/u.test(argument) ? argument : `'${argument.replace(/'/gu, `'\\''`)}'`;
+  const flags = [
+    on ? `--on ${quote(on)}` : '',
+    when ? `--when ${quote(when)}` : '',
+    state ? `--state ${quote(state)}` : '',
+    mode ? `--mode ${quote(mode)}` : '',
+  ].filter(Boolean);
+  if (/gradient/.test(v)) {
+    return `set ${quote(slug)} background ${quote(v)}${on ? ` --on ${quote(on)}` : ''}`;
+  }
+  const repair = nearestColorName(v);
+  if (!repair) return null;
+  return `set ${quote(slug)} ${quote(property)} ${quote(repair)}${flags.length ? ` ${flags.join(' ')}` : ''}`;
 }
 

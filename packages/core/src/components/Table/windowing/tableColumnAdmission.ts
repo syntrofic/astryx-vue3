@@ -123,7 +123,11 @@ export function resolvePinnedKeysRuns(
   if (lastStartIndex >= 0) {
     startCount = lastStartIndex + 1;
   }
+  // 与官方 countPinnedRuns 一致：同列/重叠区间归 start，end 段只能从
+  // start 段之后开始计数；否则 start+end 会重复覆盖同一批列。
   const endCount =
-    firstEndIndex >= 0 ? Math.max(0, columns.length - firstEndIndex) : 0;
+    firstEndIndex >= 0
+      ? Math.max(0, columns.length - Math.max(firstEndIndex, startCount))
+      : 0;
   return {startCount, endCount};
 }

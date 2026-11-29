@@ -483,16 +483,16 @@ void emit;
     font-family: var(--font-family-body);
   }
   .astryx-chat-composer__status--top {
-    padding-block-start: var(--_chat-composer-padding);
-    padding-block-end: calc(var(--_chat-composer-padding) + var(--_chat-composer-radius));
-    margin-block-end: calc(-1 * var(--_chat-composer-radius));
+    padding-top: var(--_chat-composer-padding);
+    padding-bottom: calc(var(--_chat-composer-padding) + var(--_chat-composer-radius));
+    margin-bottom: calc(-1 * var(--_chat-composer-radius));
     border-start-start-radius: var(--_chat-composer-radius);
     border-start-end-radius: var(--_chat-composer-radius);
   }
   .astryx-chat-composer__status--bottom {
-    padding-block-start: calc(var(--_chat-composer-padding) + var(--_chat-composer-radius));
-    padding-block-end: var(--_chat-composer-padding);
-    margin-block-start: calc(-1 * var(--_chat-composer-radius));
+    padding-top: calc(var(--_chat-composer-padding) + var(--_chat-composer-radius));
+    padding-bottom: var(--_chat-composer-padding);
+    margin-top: calc(-1 * var(--_chat-composer-radius));
     border-end-start-radius: var(--_chat-composer-radius);
     border-end-end-radius: var(--_chat-composer-radius);
   }

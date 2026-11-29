@@ -48,6 +48,7 @@
 
 import {computed, type PropType} from 'vue';
 import {themeProps} from '../../utils';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {usePressFeedback} from '../../composables';
 import type {
   CalendarDay,
@@ -249,8 +250,14 @@ const dayAttrs = computed(() =>
     marker: markerState.value,
   }),
 );
+// 官方组合 interactionOverlayStyles.backgroundImage，之后 dayDisabled 的
+// backgroundImage 整体替换覆盖层的 background-image（StyleX 按属性后者覆盖），
+// 强度、释放动画与按压画变量仍保留：禁用日因此只组合 pressedAlpha。
 const dayClasses = computed(() => [
   'astryx-calendar__day',
+  state.value.effectivelyDisabled
+    ? interactionOverlayStyles.pressedAlpha
+    : interactionOverlayStyles.backgroundImage,
   props.day.isOutside && 'astryx-calendar__day--outside',
   showsTodayRing.value && 'astryx-calendar__day--today',
   showsTodayInRangeRing.value && 'astryx-calendar__day--today-in-range',
@@ -380,8 +387,6 @@ defineExpose({state, dayLabel});
     transition-timing-function: var(--ease-standard);
     color: var(--color-text-primary);
     background-color: transparent;
-    /* 官方 interactionOverlayStyles.backgroundImage 的默认态；按压/悬停见下。 */
-    background-image: none;
   }
   /* 官方 ::before 命中扩展（相邻日之间无缝隙） */
   .astryx-calendar__day::before {
@@ -446,23 +451,6 @@ defineExpose({state, dayLabel});
       ) {
       background-image: none;
     }
-  }
-
-  /* 官方 interactionOverlayStyles.backgroundImage（共享模块）的悬停/按压覆盖 */
-  @media (hover: hover) {
-    .astryx-calendar__day:where(:not(:disabled, [aria-disabled='true'])):hover {
-      background-image: linear-gradient(
-        var(--color-overlay-hover),
-        var(--color-overlay-hover)
-      );
-    }
-  }
-  .astryx-calendar__day[data-astryx-press='on'],
-  .astryx-calendar__day[data-astryx-press='fading'] {
-    background-image: linear-gradient(
-      var(--color-overlay-pressed),
-      var(--color-overlay-pressed)
-    );
   }
 }
 </style>

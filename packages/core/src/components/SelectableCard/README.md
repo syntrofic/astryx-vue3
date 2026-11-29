@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | `label: string`（必填） | `label` | 隐藏 input 的 `aria-label` |
 | `isSelected: boolean`（受控，必填） | `isSelected` | 反射为 `data-selected="true"\|"false"`（**始终输出**） |
-| `onChange: (isSelected) => void`（必填） | `@change` / `:on-change` | `emit('change', isSelected)`；另提供 `update:isSelected` 支持 `v-model:is-selected` |
+| `onChange: (isSelected) => void`（必填） | `@change` / `:onChange` | `emit('change', isSelected)`；另提供 `update:isSelected` 支持 `v-model:is-selected` |
 | `onClick?` / `onMouseUp?` / `onPointerDown?` | 同名 prop | 与内部处理器链式调用（官方顺序）；嵌套交互元素上的点击同样会调用调用方 `onClick`（官方 `composedOnClick` 语义） |
 | `onClickCapture?` | 同名 prop | 捕获阶段兼容路径（见 §交互语义） |
 | `isDisabled?: boolean`（默认 false） | `isDisabled` | 保留 tab 停点 + `aria-disabled`，阻止切换 |
@@ -39,7 +39,7 @@
 
 > **事件 prop 命名（Vue ↔ React）**：官方原生回调 `onClick` / `onMouseUp` / `onPointerDown`
 > 在 Vue 版声明为**同名 prop**（官方组件消费后组合调用）。推荐写法：`@click`、
-> `:on-mouse-up`、`:on-pointer-down`（React 迁移写法 `:onMouseUp` 亦可）；`onClickCapture`
+> `:onMouseUp`、`:onPointerDown`（React 迁移写法 `:onMouseUp` 亦可）；`onClickCapture`
 > 用 `@click.capture`（编译为同名 prop）。直接写原生 `@mouseup` / `@pointerdown` 会作为
 > 原生监听透传，不与内部处理器组合。
 
@@ -47,7 +47,7 @@
 
 ```vue
 <!-- 受控：官方风格（onChange 属性在 Vue 中即 change 事件监听） -->
-<SelectableCard label="Option A" :is-selected="selected" :on-change="fn" />
+<SelectableCard label="Option A" :is-selected="selected" :onChange="fn" />
 
 <!-- 受控：Vue 惯用 v-model -->
 <SelectableCard label="Option A" v-model:is-selected="selected" />
@@ -103,7 +103,7 @@ const selected = ref(false);
   <SelectableCard
     label="Option B"
     :is-selected="picked.has('b')"
-    :on-change="(next) => toggle('b', next)" />
+    :onChange="(next) => toggle('b', next)" />
 </template>
 ```
 

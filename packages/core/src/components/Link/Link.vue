@@ -347,6 +347,12 @@ defineExpose({el: rootEl});
     position: relative;
   }
 
+  /* 官方 Link 自身不画触摸命中带：Link.tsx 不引入 touchHitAreaStyles，SSR 类表
+     无命中带原子类（byte-level 验证）。普查 oracle 里 link 部分的 content/inset/
+     clip-path 来自 Lightbox 的 caption toggle——它经 xstyle 把
+     touchHitAreaStyles.layer 加在自己的 Link 上（Lightbox.tsx L2584 附近），
+     那是 Lightbox 的内部扩展，不属于 Link。 */
+
   /* ---- linkColorStyles（data-color 由 themeProps 反射） -------------------- */
   .astryx-link[data-color='primary'] {
     color: var(--color-text-primary);

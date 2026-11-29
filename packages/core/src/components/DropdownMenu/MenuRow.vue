@@ -18,7 +18,7 @@
     :label="label"
     :description="description"
     :end-content="endContent"
-    :on-click="handleClick"
+    :onClick="handleClick"
     @auxclick="onAuxClick"
     @mousedown="onMouseDown"
     @pointermove="onPointerMove">

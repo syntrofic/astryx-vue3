@@ -8,11 +8,11 @@
 ## 接手入口
 
 - **目标**是把桌面新版接入当前 Syntrofic 仓库，继续对齐固定版 Astryx 的 Vue 实现。范围包括 Core、Lab、Charts、Rich Text、Vega、主题及官网工具、Storybook、CLI 和模板。旧 UI 与 Native 移植已退出本次范围。
-- **工作树**已有大批未提交的替换、新增和删除，当前源码在工作树里。接手时先读 `AGENTS.md`、[移植契约](02-porting-conventions.md) 和下方差异清单，用 `git status --short` 查清状态。换会话或工作树时需确保同时带上未跟踪的 Vue 源码和文档。只从当前 `HEAD` 新建检出会遗漏这些文件。
-- **验收**按[完整范围通过条件](06-verification.md#完整范围的通过条件)逐项执行。五个包及官网的构建已有通过记录。180 个声明入口的 4,048 个公开导出位通过名称和类别核对。严格签名审计以退出码 0 完成，覆盖 1,221 个调用签名，包含 384 个同形及 837 个 Vue 适配签名，差异和未解析项均为 0。
+- **工作树**源码进度快照已推送到 `origin/syntrofic-ui`（`bf04f32`）。接手时先读 `AGENTS.md`、[移植契约](02-porting-conventions.md)，再用 `git status --short` 核对本地改动。
+- **验收**按[当前支持范围](../README.md#当前支持范围)接入。五个包及官网的构建已有通过记录。180 个声明入口的 4,048 个公开导出位通过名称和类别核对。严格签名审计以退出码 0 完成，覆盖 1,221 个调用签名，包含 384 个同形及 837 个 Vue 适配签名，差异和未解析项均为 0。
 - **组件验证**本轮全量单测 244 个文件、3,445 条通过，Badge 的水合回归和 Lightbox 手势另有定向通过记录。全量 SSR DOM 通过 2,429 条。Core 契约审计覆盖 109 个目录，阻塞为 0。CSS 全量 105/105 无错误，Layer 的四项动态 offset 已登记。
 - **浏览器**本轮全量首帧视觉直接通过 2,370 条，51 条不适用。OverflowList 的 8 条截图复跑均为零差异。代表交互态对比本轮通过 623 条，352 条不适用。58 个模板入口和 7 个主题已有浏览器通过记录。RTL 定向复测覆盖 PageControl 圆点、NavigationStack、Layer、Pagination 和表格展开箭头。ChartTooltip 的默认和弹窗场景在 LTR 与 RTL 均可交互。禁用 ClickableCard 的正式故事通过 axe。
-- **其余门禁**全量 Storybook 无障碍、RTL 和 CLI 独立消费仍在验收。生产构建的 AppShell、Selector 等 11 个定向无障碍场景均通过。上一轮完整 RTL 扫描覆盖 2,658 个故事，发现 2 项 ResizeHandle 定位断言失败和 122 个组件覆盖缺口。已将 93 个经源码核对的不适用理由加入登记，其余组件仍需收齐浏览器结果。CLI 的 182 个源码复制计划及落盘文件已有核对记录，16:11 的正式独立消费回执覆盖 94 个目标。
+- **暂不支持**全库无障碍合规保证、全库 RTL 布局与交互，以及通过 CLI 复制 `CodeBlock` 源码。全量 Storybook axe 扫描覆盖 3,029 个故事，发现 18 项基线外问题。RTL 仍有组件覆盖缺口，部分媒体控件的方向断言未通过。CLI 独立消费已通过 181 / 182 个目标，`CodeBlock` 的 SSR 样例缺少必填的 `code` 参数。网站可从 `@syntrofic/core/CodeBlock` 直接导入。
 
 ### 固定版与复跑方法
 
@@ -433,7 +433,7 @@ NODE
 - RichTextEditor 的四个 Markdown Parity 故事提供 390 × 844 和 1440 × 900 的实际 iframe 视口。全屏链接保留当前视口、主题、方向和故事参数。
 - Storybook 采用固定版的 16px 默认边距，AppShell、ChatVirtualizer 和 MobileNav 的指定整页场景铺满视口。标准手机预设使用 320 × 568 和 414 × 896，固定视口在故事页内直接渲染。带主题的画布有独立 LayerProvider，None 画布使用基础令牌。
 - TableSelection 的三条回放补齐工具栏语义、浮动栏 16px 偏移、Enter 焦点和跨页选择。Chat 与 Combobox 回放补了拖放原生事件、焦点环数值、可访问名称及选项高亮断言。
-- `pnpm a11y:audit` 从本地目录解析固定版故事并扫描 Vue 画布。扫描等待渲染、`play` 和布局就绪，按上游的 axe 规则与基线算法生成报告。支持用 `--changed-story-files` 按 Storybook 源码及帮助模块选场景，使用 `--shard` 和 `--shard-output` 输出分片，再通过 `--merge-shards` 校验并合并。首次 Vue 基线仍待采集。
+- `pnpm a11y:audit` 从本地目录解析固定版故事并扫描 Vue 画布的不可变静态构建；没有预构建产物时按工作树摘要闸门自动构建快照。扫描等待渲染、`play` 和布局就绪，每条故事使用独立浏览器目标，避免前一条浮层故事影响后一条交互，再按上游的 axe 规则与基线算法生成报告。支持用 `--changed-story-files` 按 Storybook 源码及帮助模块选场景，使用 `--shard` 和 `--shard-output` 输出带产物身份的分片，再通过 `--merge-shards` 校验并合并。首次 Vue 基线仍待采集。
 - Canvas Editor 对齐 X/Y/W/H 字形和属性栏、标签及底部工具栏。Inbox 对齐批量栏、行内操作和响应式阅读窗。Filterable Table 采用 OverflowList、响应式视图菜单、前置可键盘操作的排序把手及会话保存。Analytics Dashboard 按固定版测量双轴文字并处理触摸。Vue 折线通过 CSS 绘制，入场期间调整宽度时的进度仍待核对。
 - 模板评分 CLI 使用固定版 rubric，支持队列、统计、校验、记录和 dry-run。Sandbox 优先加载本地生成的账本，25 条上游历史记录作为共享种子，复制的审计提示指向实际 Vue 源码。Wiki 发布需要明确配置 Syntrofic 目标。
 - 组件评分 CLI 支持按包和组件校验、排队、统计、记录及 dry-run。Sandbox 优先显示本地账本的 Vue 证据，中央账本用于回退。

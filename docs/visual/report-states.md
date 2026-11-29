@@ -6,7 +6,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 生成时间 | 2026-11-24T18:50:28.467Z |
+| 生成时间 | 2026-11-27T20:44:44.063Z |
 | Node | v24.21.0 |
 | Playwright | 1.65.1 |
 | Chromium | 159.0.8154.6 |
@@ -17,14 +17,14 @@
 | 状态矩阵 | `hover` / `focus-visible` / `active` / `disabled` / `open` |
 | 命令 | `node scripts/parity/parity-visual-states.mjs` |
 | 覆盖 | 10 个组件 / 975 条「fixture × 状态」记录（fixtures 共 247 条） |
-| 客户端 bundle（交互态） | React 3799KB / Vue 1409KB（组件：Badge, Button, Card, CheckboxInput, Dialog, DropdownMenu, Switch, Table, TextInput, Tooltip） |
+| 客户端 bundle（交互态） | React 3799KB / Vue 2478KB（组件：Badge, Button, Card, CheckboxInput, Dialog, DropdownMenu, Switch, Table, TextInput, Tooltip） |
 
 ### CSS 装配（与首帧 L5 完全对称，两侧同一主题）
 
 | 侧 | 样式表 | 字节 |
 | --- | --- | --- |
 | 官方 React | reset.css + astryx.css（全部编译后 StyleX）+ theme-neutral/theme.css + fonts.css | 364693 |
-| Vue | reset.css + tokens.css + 全部组件 SFC <style> + **同一份** theme-neutral/theme.css + fonts.css | 1101502 |
+| Vue | reset.css + tokens.css + 全部组件 SFC <style> + **同一份** theme-neutral/theme.css + fonts.css | 1154346 |
 
 ## 2. 状态矩阵方法（两侧如何保证可比）
 
@@ -227,17 +227,17 @@
 | children-differs-from-label | ✅ | 100×32 | 100×32 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
 | children-text-equals-label | ✅ | 60×32 | 60×32 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
 | icon-and-end-content | ✅ | 111×32 | 111×32 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-differs-from-label | ✅ | 123×59 | 123×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-equals-label | ✅ | 61×59 | 61×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-icon-only | ✅ | 116×59 | 116×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-icon-only-equals-label | ✅ | 82×59 | 82×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-with-icon-string | ✅ | 124×59 | 124×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-with-end-content | ✅ | 129×59 | 128×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-with-caller-describedby | ✅ | 123×59 | 123×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-with-caller-aria-label | ✅ | 126×59 | 125×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-link | ✅ | 113×59 | 113×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · a.astryx-button | — |
-| tooltip-disabled | ✅ | 110×59 | 110×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
-| tooltip-loading | ✅ | 123×59 | 123×55 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-differs-from-label | ✅ | 123×59 | 123×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-equals-label | ✅ | 61×59 | 61×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-icon-only | ✅ | 116×59 | 116×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-icon-only-equals-label | ✅ | 82×59 | 82×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-with-icon-string | ✅ | 124×59 | 124×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-with-end-content | ✅ | 129×59 | 129×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-with-caller-describedby | ✅ | 123×59 | 123×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-with-caller-aria-label | ✅ | 126×59 | 126×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-link | ✅ | 113×59 | 113×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · a.astryx-button | — |
+| tooltip-disabled | ✅ | 110×59 | 110×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
+| tooltip-loading | ✅ | 123×59 | 123×59 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
 | tooltip-empty-string | ✅ | 55×32 | 55×32 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button.astryx-button[type=button] | — |
 
 #### `active` — ✅ 37/37 · ❌ 0 · ➖ 0 · 最大差异率 0.000%
@@ -963,13 +963,13 @@
 
 | fixture | 结果 | 官方尺寸 | Vue 尺寸 | 差异率 | 差异像素（强/软） | 最大差异区域 | 交互计划 / 可比性 | 证据 |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| default-text | ✅ | 145×44 | 145×40 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
-| below | ✅ | 96×44 | 95×48 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
-| start-aligned | ✅ | 106×42 | 102×42 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
-| end-aligned | ✅ | 100×42 | 104×42 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
-| no-hover-indication | ✅ | 61×44 | 61×40 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
+| default-text | ✅ | 145×44 | 145×44 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
+| below | ✅ | 96×44 | 96×44 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
+| start-aligned | ✅ | 106×42 | 106×42 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
+| end-aligned | ✅ | 100×42 | 100×42 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
+| no-hover-indication | ✅ | 61×44 | 61×44 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
 | element-child | ✅ | 107×27 | 107×27 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · button[type=button] | — |
-| delay-custom | ✅ | 61×44 | 61×40 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
+| delay-custom | ✅ | 61×44 | 61×44 | 0.000% | 0 / 0 | — | keyboard.tab · Tab 1/1 · span | — |
 
 #### `active` — ✅ 6/7 · ❌ 0 · ➖ 1 · 最大差异率 0.000%
 
@@ -991,13 +991,13 @@
 
 | fixture | 结果 | 官方尺寸 | Vue 尺寸 | 差异率 | 差异像素（强/软） | 最大差异区域 | 交互计划 / 可比性 | 证据 |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| default-text | ✅ | 145×44 | 145×40 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
-| below | ✅ | 96×44 | 95×48 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
-| start-aligned | ✅ | 106×42 | 102×42 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
-| end-aligned | ✅ | 100×42 | 104×42 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
-| no-hover-indication | ✅ | 61×44 | 61×40 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
+| default-text | ✅ | 145×44 | 145×44 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
+| below | ✅ | 96×44 | 96×44 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
+| start-aligned | ✅ | 106×42 | 106×42 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
+| end-aligned | ✅ | 100×42 | 100×42 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
+| no-hover-indication | ✅ | 61×48 | 61×44 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
 | element-child | ➖ | — | — | — | — | — | 打开触发器尺寸为 0×0（fixtures 元素无可见内容），无法施加打开动作 | — |
-| delay-custom | ✅ | 61×44 | 61×40 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
+| delay-custom | ✅ | 62×46 | 61×44 | 0.000% | 0 / 0 | — | hover @(30,10) · span | — |
 
 ## 5. 真差异、修复与登记
 
@@ -1008,7 +1008,7 @@
 - ✅ 已修复 **Dialog / `open`** — 打开态 `display:none` + 缺共享焦点环 — 已修复（2 处 CSS + 1 处状态前提）：① 基础规则 `.astryx-dialog:not(.astryx-dialog__inline)`（特异性 0,2,0）的 `display:none` / `opacity:0` 压过单类 `.astryx-dialog--open`（0,1,0），`showModal()` 后弹窗实际不可见（L2/L3/首帧 L5 都看不出来）→ 打开态选择器改为 `.astryx-dialog.astryx-dialog--open`（与基础规则同级且在后）。② 官方 dialog 根元素的 `focusOutlineProps.focusVisible` 共享焦点环在 Vue 版完全缺失（`docs/specs/css/Dialog.json` 未登记该共享模块，写进 SFC 会被 L3 判「多余属性」）→ 按 Tooltip `tooltipFocusStyles.ts` 同模式新增 `Dialog/dialog-extra.css`（`index.ts` import，L3 扫描范围外、随构建产物分发）。③ `auto` 打开无触发器，焦点环取决于最后输入模态；harness 在两侧执行同一中性按键，把模态固定为键盘。
 - 📌 登记缺口 **DropdownMenu / `open`** — 点击打开后立即关闭（G27：指针按压模型未移植）：真实鼠标按下会打开菜单，但随后的 click 被原生 `popover=auto` light-dismiss / 焦点转移关闭，用户视角是「闪一下就没了」。官方 `useMenuPress` 的按压保持（抑制那次 click）未移植（既有 TEMP-PENDING 偏差的具体表现，docs/09 G27），因此 `open/pointer` 在 Vue 侧始终「浮层仅在一侧出现」。
 - 📌 登记缺口 **DropdownMenu / `open`** — 菜单未锚定到触发器（G28：triggerEl 未接线）：`<Button :ref="setTriggerEl">` 拿到的是组件实例而非 HTMLElement，`setTriggerEl` 的 `instanceof HTMLElement` 判定把它丢弃 → `triggerEl=null` → Layer 拿不到 anchor、trigger 上没有 `anchor-name`，菜单落在 popover 默认位置（视口右下）。键盘打开路径（`open/keyboard`）的差异即此（0.13–0.75%），需用 Button 的 `expose.el` / `$el` 取真实元素。
-- 📌 登记缺口 **CheckboxInput / `active`** — fine-pointer 按压漆未移植（G29）：官方 press box 表面在鼠标按住时由 `pressFeedback` 控制器补画 `linear-gradient(on-surface 10%)`；Vue 版 `paintsFinePointerPress` 恒 false，只靠 `:active` → 按住时 indicator 少一层按压漆（软差异 0.14–9.48%，maxΔ≈26）。对应 docs/09 G29 / `docs/parity/composables.md` 已登记差异。
+- ✅ 已修复 **CheckboxInput / `active`** — fine-pointer 按压漆（G29，✅ 已修 2026-11-25）：官方 press box 表面在鼠标按住时由 `pressFeedback` 控制器补画 `linear-gradient(on-surface 10%)`；Vue 版此前 `paintsFinePointerPress` 恒 false。已在 CheckboxInput 内做最小 press-paint 接线（pointerdown 写 `data-astryx-press="on"`、释放 `fading` 后按 `--duration-exit` 淡出 + 三层漆变量），交互态 `active` 19/19 全部 0.000%。完整 `boxHold`（pressClaim/selectionLock/clickGuard）随 G1。
 - 📌 登记缺口 **TextInput / `hover / focus-visible / active`** — 客户端丢失 `.astryx-field` 根稳定类（G31：className: undefined 经 Vue DOM alias 清空 class）：`useFieldInputStyling` 返回的 container 对象总是带 `className: undefined`，经 `v-bind="fieldProps"` 落到 Field 根；Vue 的 DOM prop alias 把 `className` 当 `class` DOM property 写回（`el.className = undefined`），在客户端把已经合并好的根类（`astryx-field` / `astryx-field--with-gap`）整体清空 → 客户端字段布局/焦点态与 SSR 不一致（本矩阵 hover/active 因根类不同直接「交互计划不可比」，focus-visible 差 14–29%）。SSR 不受影响（server-renderer 把 className 映射成 class 并跳过 undefined），所以首帧 L5 全绿。修法：container 只输出有值的键，或 Field 显式接管 `class`。**受影响的是一整类 Field 组合输入**（Selector / TimeInput / DateInput / ComplexSelector 等），见 docs/09 G31。
 - 📌 登记缺口 **（打包元数据） / `open`** — 客户端构建摇掉 i18n 副作用（G30：package.json sideEffects 缺 .ts）：`packages/core/package.json` 的 `sideEffects: ["**/*.css","**/*.vue"]` 让仅靠副作用生效的 `.ts` 模块可被摇掉：客户端构建里 `i18n/translatingContext.ts` 的 `defaultTranslator.translate ??=` 被删除 → 组件内英文渲染成原始 key（CheckboxInput 的 `required` 标记曾显示 `@astryx.field.required`）。SSR 不摇树、首帧 L5 不可见。harness 的客户端 bundle 因此显式 `treeshake:false`（避免把打包问题混进逐像素判定），问题本身登记 docs/09 G30，修法：`sideEffects` 增加 `**/*.ts` 或删除该字段。
 

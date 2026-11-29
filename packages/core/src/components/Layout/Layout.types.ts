@@ -7,6 +7,7 @@
  * @position Layout 的公共类型，与官方 `.d.ts` 逐条对齐。
  */
 
+import type {VNodeChild} from 'vue';
 import type {SizeValue, SpacingStep, XStyle} from '../../utils';
 
 export type {SizeValue};
@@ -31,15 +32,15 @@ export interface LayoutProps {
   className?: string;
 
   /** 主内容区（居中）。默认插槽的显式别名，同时提供时 `content` 优先。 */
-  content?: unknown;
+  content?: VNodeChild;
   /** 头部槽位。Vue 推荐 `<template #header>`。 */
-  header?: unknown;
+  header?: VNodeChild;
   /** 起始侧面板槽位（LTR 左侧）。Vue 推荐 `<template #start>`。 */
-  start?: unknown;
+  start?: VNodeChild;
   /** 结束侧面板槽位（LTR 右侧）。Vue 推荐 `<template #end>`。 */
-  end?: unknown;
+  end?: VNodeChild;
   /** 底部槽位。Vue 推荐 `<template #footer>`。 */
-  footer?: unknown;
+  footer?: VNodeChild;
   /** 各槽位对齐内容的最大宽度；数字按 px，字符串原样。 */
   contentWidth?: SizeValue;
   /** 高度行为，默认 `fill`。 */

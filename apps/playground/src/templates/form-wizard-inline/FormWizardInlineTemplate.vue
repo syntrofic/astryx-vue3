@@ -130,7 +130,7 @@ function phase(index: number): 'error' | 'success' | undefined {
               active === 5 ? 'All checks passed. Ready to review and enable.' : '' }}
           </VisuallyHidden>
           <Stepper :active-step="active" orientation="vertical" density="compact"
-            label="Continuous integration setup progress" :on-step-click="goTo">
+            label="Continuous integration setup progress" :onStepClick="goTo">
             <Step v-for="(meta, index) in STEP_META" :key="meta.label" :step="index" :label="meta.label"
               :status="phase(index)" :is-disabled="index > active">
               <template v-if="index === active && autoState" #indicator>

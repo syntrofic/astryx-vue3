@@ -22,8 +22,8 @@
   /* 官方 ScrollableArea 的 overflow 声明（共享模块，不在 CodeBlock spec 内）；
      值来自 viewport 的内联 CSS 变量（--x-overflowX/--x-overflowY）。 */
   .astryx-code-block__viewport {
-    overflow-x: var(--astryx-scroll-overflow-x, auto);
-    overflow-y: var(--astryx-scroll-overflow-y, auto);
+    overflow-x: var(--astryx-scroll-overflow-x);
+    overflow-y: var(--astryx-scroll-overflow-y);
   }
 
   @media (pointer: coarse) and (forced-colors: none) {

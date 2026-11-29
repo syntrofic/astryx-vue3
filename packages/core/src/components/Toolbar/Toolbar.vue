@@ -356,17 +356,17 @@ const endOnlyClass = computed(() =>
   }
 
   .astryx-toolbar__side:has(> [data-astryx-edge-comp]:first-child) {
-    flex-basis: var(--astryx-toolbar-lane-basis, 0px);
+    flex-basis: var(--astryx-toolbar-lane-basis);
   }
 
   .astryx-toolbar__side:has(> [data-astryx-edge-comp]:last-child) {
-    flex-basis: var(--astryx-toolbar-lane-basis, 0px);
+    flex-basis: var(--astryx-toolbar-lane-basis);
   }
 
   .astryx-toolbar__side:has(> [data-astryx-edge-comp]:first-child):has(
       > [data-astryx-edge-comp]:last-child
     ) {
-    flex-basis: var(--astryx-toolbar-lane-basis-double, 0px);
+    flex-basis: var(--astryx-toolbar-lane-basis-double);
   }
 
   .astryx-toolbar__end {

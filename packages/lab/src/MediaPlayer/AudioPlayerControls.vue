@@ -98,12 +98,12 @@ watch([root, () => props.title, () => props.subtitle, () => props.artworkSrc,
     <MediaPlaybackRate class="astryx-audio-player__speed" />
     <div class="astryx-audio-player__transport">
       <IconButton v-if="onPreviousTrack" :label="t('@astryx.mediaPlayer.previousTrack')" :icon="mediaIcon('previousTrack')"
-        v-bind="trackButtonTheme" size="md" variant="ghost" :on-click="onPreviousTrack" />
+        v-bind="trackButtonTheme" size="md" variant="ghost" :onClick="onPreviousTrack" />
       <MediaSeekButton :offset="-skipBackSeconds" />
       <MediaPlayButton size="lg" variant="primary" />
       <MediaSeekButton :offset="skipForwardSeconds" />
       <IconButton v-if="onNextTrack" :label="t('@astryx.mediaPlayer.nextTrack')" :icon="mediaIcon('nextTrack')"
-        v-bind="trackButtonTheme" size="md" variant="ghost" :on-click="onNextTrack" />
+        v-bind="trackButtonTheme" size="md" variant="ghost" :onClick="onNextTrack" />
     </div>
     <MediaVolume class="astryx-audio-player__volume" />
   </div>

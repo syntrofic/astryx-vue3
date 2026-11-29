@@ -93,7 +93,7 @@ function selectCommand(id: string): void {
             <StackItem size="fill" class="shell-nav__search" @click="openPalette">
               <TextInput label="Search files and commands" is-label-hidden size="sm" width="100%"
                 placeholder="Search files and commands…" :value="''"
-                :on-key-down="event => { if (event.key === 'Enter') openPalette(); }">
+                :onKeyDown="event => { if (event.key === 'Enter') openPalette(); }">
                 <template #start-icon><Icon icon="search" size="sm" /></template>
               </TextInput>
             </StackItem>

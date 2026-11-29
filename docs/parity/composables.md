@@ -30,6 +30,7 @@
 | 11 | `hooks/useFocusReturnVisibility.ts`（46） | `useFocusReturnVisibility.ts` | ✅ | 官方依赖 `utils/interactionModality` 的 `InteractionModalityTracking`（未移植）；Vue 版参数收窄为 `{readModality: () => 'pointer' \| 'keyboard'}` 最小结构，调用方可传未移植 tracking 或自实现；`isFocusRingSuppressed` 为只读 `Ref` |
 | 12 | `hooks/useHotkeys.ts`（188）、`utils/isApplePlatform.ts`（37）、`utils/ime.ts`（41） | `useHotkeys.ts` + `platform.ts` | ✅ | `hotkeys` 支持 `MaybeRefOrGetter`（实时读取，无需重订阅）；`onMounted` 挂 window 监听、卸载移除；`mod`/别名/typing target/IME/`defaultPrevented`/`isDisabled` 逐行一致 |
 | 13 | `hooks/useInteractiveRole.ts`（95）、`InteractiveRoleContext/InteractiveRoleContext.ts`（58） | `useInteractiveRole.ts` | ✅ | React `createSharedContext` → `InjectionKey` + `provide`/`inject`；提供 `INTERACTIVE_ROLE_CONTEXT`、`useInteractiveRoleContext`、`provideInteractiveRoleContext`（Popover/DropdownMenu 移植时直接 provide）；返回 `ComputedRef<InteractiveRole>`，`href`/`onClick`/`isDisabled` 响应式 |
+| 15 | `hooks/useScrollRegionProps.ts`（76）+ `hooks/StackItemScrollRegion.tsx`（57）+ `AppShell/observeMainOverflow.ts`（146） | `useScrollRegionProps.ts` | ✅ | 只有可滚动、无 caller role 且内容实际溢出时区域才是命名 `group`；caller role/label 恒优先；复用 `observeMainOverflow` 与 i18n 译文。已接 StackItem、LayoutContent、LayoutPanel。Vue 侧返回 shallowRef 模板 ref，观察器重挂由 watcher 等价实现 |
 | 14 | `hooks/usePressFeedback.ts`（56）、`utils/pressGesture.ts`（307）、`utils/pressFeedback.ts`（1036，核心子集） | `usePressFeedback.ts` + `pressGesture.ts` + `pressFeedback.ts` | ⚠️ | **逐行保留**：状态机全部阶段/事件/计时器契约（`PRESS_ONSET_MS=150`、`PRESS_SLOP_PX=10`、`PRESS_FLASH_MS=100`、`PRESS_SCROLL_BRAKE_MS=150`）、委托控制器、`data-astryx-pressable`/`data-astryx-press` 属性名、容器外立即绘制 / 滚动容器内延迟 / 刹车不绘制、滚动手势取消、pointercancel/dragstart/visibilitychange、淡出（读 `--duration-exit` + Reduce Motion 上限）、holder 计数安装/移除。**差异**：① `PRESS_FADE_MS` 取官方默认解析值 175（官方由主题令牌函数解析）；运行时仍读元素 `--duration-exit`，主题覆盖生效；② 未移植 `utils/boxHold`（press box：check/radio 行等「拥有控件盒」表面）→ fine pointer 下鼠标按压完全交给 `:active`；③ 未移植 `privateAttributes/pressHeld`（swipe 行）、`pressGroupItem`（tracker 分组）、`menuPressMarker`（菜单高亮独占）判定；④ `utils/scrollView.ts`/`inputAge.ts` 以本地等价实现替代；⑤ `sharedRealm` → 模块单例。控制器代码约 750 行（官方 1036 + 状态机 307 的实体部分） |
 | 15 | `hooks/useClipboard.ts`（291） | `useClipboard.ts` | ✅ | 异步 Clipboard API → copy 命令回退（permissions policy / `NotAllowedError`）、无焦点/选区改动、`isCopied` 计时重启、失败静默 + `isFailed`/`announceFailure`/`onError`、announce 走 `useAnnounce`；Vue 版 options 支持响应式、scope dispose 清理计时器 |
 | 16 | `utils/composeEventHandlers.ts`（44） | `composeEventHandlers.ts` | ✅ | `SyntheticEvent` → 原生 `Event`，`defaultPrevented` 短路语义一致 |
@@ -69,6 +70,20 @@ nodeType 等）按任务约束**统一放在 `packages/core/src/composables/`**�
 
 ### 2.3 焦点 / 列表导航（菜单、工具栏、表格）
 
+> **2026-11-27 收尾审计更新（覆盖下行旧快照）**：`useClickableContainer` 已不再是未移植项；
+> 共享实现位于 `packages/core/src/composables/useClickableContainer.ts`，包含官方
+> `INTERACTIVE_SELECTORS` / `innermostInteractive` / `hasInteractiveAncestor` /
+> `hasTextSelection` / `cancelNestedPress` / `useClickableContainerProxy` 的点击、
+> 中键与嵌套按压规则。本次把其中的 press-box 判定改为复用 `utils/pressBox.ts` 的
+> `ownsPressBox`，并新增 `useClickableContainer.test.ts`（7 例）与 `utils/safeUrl.test.ts`（4 例）。
+> 仍未收口的是**组件内同源副本的去重**，不是共享实现缺失：
+> `components/ClickableCard/clickableContainer.ts`、`components/SelectableCard/selectableContainer.ts`
+> 仍复制 clickable-container 规则；`components/Link/safeUrl.ts`、`components/Markdown/Markdown.url.ts`
+> 仍复制 safeUrl 的导航规则。它们跨组件写入范围，需 Lead 按组件批次替换为共享导入。
+> 共享层当前唯一登记的语义近似仍是 `isLayerSurface`：官方用 Tooltip/HoverCard 注册的 WeakSet，
+> Vue 版暂以 `data-astryx-layer-root` 判定，接线注册表也属于跨组件工作。
+
+
 | 未移植 | 次数 | 需要它的组件 |
 | --- | --- | --- |
 | `useListFocus` | 14 | AvatarGroup、Breadcrumbs、ButtonGroup、ContextMenu、DropdownMenu、NavMenu、Pagination、PowerSearch、SegmentedControl、TabList、Toolbar、TopNav |
@@ -96,7 +111,6 @@ nodeType 等）按任务约束**统一放在 `packages/core/src/composables/`**�
 | --- | --- | --- |
 | `useScrollableArea` | 7 | BottomSheet、CodeBlock、ScrollableArea、Table、Tokenizer |
 | `useScrollOverflow` / `scrollEdgeFade` | 2 / 4 | Carousel、TabList、CodeBlock、Table、Tokenizer |
-| `useScrollRegionProps` | 2 | Layout |
 | `useAnimatedLayout` | 3 | AppShell、List、TreeList |
 | `useEntryAnimation` | 1 | FieldStatus |
 | `useOverflow` | 1 | OverflowList |

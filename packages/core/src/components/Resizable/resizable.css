@@ -44,7 +44,7 @@
   }
 
   .astryx-resize-handle--overlay-vertical {
-    inset-block-end: 0;
+    bottom: 0;
     inset-inline-start: 0;
     inset-inline-end: 0;
     height: var(--resize-handle-hit-area, 16px);
@@ -137,7 +137,7 @@
   }
 
   .astryx-resize-handle__hit-area--center-block {
-    inset-block-start: 50%;
+    top: 50%;
     transform: translateY(-50%);
   }
 
@@ -279,13 +279,13 @@
   }
 
   .astryx-resize-handle__pill--bridge-down::before {
-    inset-block-start: 0;
-    inset-block-end: calc(-1 * var(--spacing-1) - 1px);
+    top: 0;
+    bottom: calc(-1 * var(--spacing-1) - 1px);
   }
 
   .astryx-resize-handle__pill--bridge-up::before {
-    inset-block-start: calc(-1 * var(--spacing-1) - 1px);
-    inset-block-end: 0;
+    top: calc(-1 * var(--spacing-1) - 1px);
+    bottom: 0;
   }
 
   /* RTL：把朝手柄的物理侧镜像（官方 :is([dir="rtl"] *) 分支）。 */

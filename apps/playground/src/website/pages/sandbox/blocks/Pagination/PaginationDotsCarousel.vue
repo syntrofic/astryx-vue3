@@ -57,7 +57,7 @@ const review = computed(() => REVIEWS[page.value - 1] ?? REVIEWS[0]!);
         </Stack>
       </Stack>
     </Card>
-    <Pagination :page="page" :on-change="next => page = next" :total-pages="REVIEWS.length" variant="dots"
+    <Pagination :page="page" :onChange="next => page = next" :total-pages="REVIEWS.length" variant="dots"
       style="justify-content: center; padding-top: 4px" />
   </Stack>
 </template>

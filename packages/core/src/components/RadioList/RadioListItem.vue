@@ -2,6 +2,7 @@
   <Item
     ref="itemEl"
     v-bind="itemAttrs"
+    :class="!isDisabled && 'astryx-indicator__scope'"
     :interactive-el="rowControl"
     :is-disabled="isDisabled"
     :align="props.align"

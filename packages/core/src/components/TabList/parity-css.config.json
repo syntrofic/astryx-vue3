@@ -5,11 +5,6 @@
     "当前只保留 TabMenu 关闭态；菜单展开态未移植"
   ],
   "n/aKeys": {
-    "dropdown": "TabMenu 下拉菜单本体未移植；声明镜像保留",
-    "menuItem": "TabMenu 菜单项本体未移植；声明镜像保留",
-    "menuItemSelected": "TabMenu 选中态未移植；声明镜像保留",
-    "menuItemContent": "TabMenu 菜单项内容布局未移植；声明镜像保留",
-    "itemCheckmark": "TabMenu 勾选标记未移植；声明镜像保留",
-    "menuHeading": "TabMenu 菜单标题未移植；声明镜像保留"
+    "itemCheckmark": "TabMenu 勾选标记未移植；声明镜像保留"
   }
 }

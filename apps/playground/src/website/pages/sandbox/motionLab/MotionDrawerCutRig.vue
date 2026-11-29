@@ -105,10 +105,10 @@ onUnmounted(clear);
     <Text style="font-family: var(--font-family-code); font-size: 13px">
       {{ completed >= 100 ? 'The panel survives its whole exit — 100% of the slide runs.' : `The panel is removed at ${Math.round(completed)}% of its travel. ${Math.round(100 - completed)}% of the exit never runs.` }}
     </Text>
-    <Slider label="Slide duration" :value="slide" :min="150" :max="800" :step="10" value-display="text" :format-value="value => value + 'ms'" :on-change="value => slide = value" />
-    <Slider label="Unmount timer" :value="timer" :min="50" :max="800" :step="10" value-display="text" :format-value="value => value + 'ms'" :on-change="value => timer = value" />
+    <Slider label="Slide duration" :value="slide" :min="150" :max="800" :step="10" value-display="text" :format-value="value => value + 'ms'" :onChange="value => slide = value" />
+    <Slider label="Unmount timer" :value="timer" :min="50" :max="800" :step="10" value-display="text" :format-value="value => value + 'ms'" :onChange="value => timer = value" />
     <Switch label="Derive the timer from the transition" description="What the fix does: the panel unmounts when its own animation finishes, so the two numbers cannot drift apart."
-      :value="derived" :on-change="value => derived = value" />
-    <Button v-if="!isLooping" label="Replay" size="sm" variant="secondary" :on-click="play" />
+      :value="derived" :onChange="value => derived = value" />
+    <Button v-if="!isLooping" label="Replay" size="sm" variant="secondary" :onClick="play" />
   </VStack>
 </template>

@@ -12,7 +12,8 @@ import AvatarStatusDot from './AvatarStatusDot.vue';
 
 // 官方组件本身没有静态子组件属性；Vue 版按契约提供复合挂载，便于
 // `<Avatar.StatusDot />` 写法与 React 侧的迁移直觉一致。
-const AvatarWithStatics = Object.assign(Avatar, {StatusDot: AvatarStatusDot});
+type AvatarStatics = typeof Avatar & {StatusDot: typeof AvatarStatusDot};
+const AvatarWithStatics: AvatarStatics = Object.assign(Avatar, {StatusDot: AvatarStatusDot});
 
 export {AvatarWithStatics as Avatar};
 export type {

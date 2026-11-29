@@ -148,6 +148,17 @@ describe('Calendar SSR', () => {
     expect(html).toContain('data-disabled="disabled"');
   });
 
+  it('日格组合共享 interaction overlay：可用日 backgroundImage，禁用日只保留 pressedAlpha', async () => {
+    const html = await ssr({focusDate: '2026-03-10', min: '2026-03-05', max: '2026-03-25'});
+    const classOf = (date: string) =>
+      new RegExp(`<button[^>]*data-date="2026-03-${date}"[^>]*>`).exec(html)?.[0].match(/class="([^"]*)"/)?.[1] ?? '';
+    expect(classOf('10')).toContain('astryx-interaction-overlay--background-image');
+    expect(classOf('10')).not.toContain('astryx-interaction-overlay--pressed-alpha');
+    expect(classOf('02')).toContain('astryx-calendar__day--disabled');
+    expect(classOf('02')).toContain('astryx-interaction-overlay--pressed-alpha');
+    expect(classOf('02')).not.toContain('astryx-interaction-overlay--background-image');
+  });
+
   it('weekStartsOn=mon → 表头从 Mon 开始', async () => {
     const html = await ssr({focusDate: '2026-03-10', weekStartsOn: 'mon'});
     const headers = Array.from(html.matchAll(/role="columnheader"[^>]*>([^<]+)</g)).map(

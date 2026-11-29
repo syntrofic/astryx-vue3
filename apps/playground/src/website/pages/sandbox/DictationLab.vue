@@ -58,7 +58,7 @@ function submit(value: string): void {
           <Text v-for="(message, index) in messages" :key="index" type="body">{{ message }}</Text>
         </VStack>
       </Card>
-      <ChatComposer :on-submit="submit">
+      <ChatComposer :onSubmit="submit">
         <template #input><ChatComposerInput ref="inputRef" /></template>
         <template #send-actions><ChatDictationButton :dictation="dictation" /></template>
       </ChatComposer>
@@ -96,7 +96,7 @@ function submit(value: string): void {
                 backgroundColor: dictation.volume >= 0.1 ? hotColor : 'var(--color-accent, hsl(210 80% 50%))'}" />
           </span>
           <Button :label="dictation.isListening ? 'Stop dictation' : 'Start dictation'"
-            variant="ghost" size="md" is-icon-only :is-disabled="!dictation.isSupported" :on-click="dictation.toggle">
+            variant="ghost" size="md" is-icon-only :is-disabled="!dictation.isSupported" :onClick="dictation.toggle">
             <template #icon><Icon v-if="!dictation.isListening" icon="microphone" size="md" /></template>
           </Button>
         </span>
@@ -117,7 +117,7 @@ function submit(value: string): void {
         <HStack :gap="1" wrap="wrap">
           <Button v-for="item in attackStyles" :key="item.id" :label="item.label" size="sm"
             :variant="selectedAttack === item.id ? 'primary' : 'ghost'"
-            :aria-pressed="selectedAttack === item.id" :on-click="() => { selectedAttack = item.id; }" />
+            :aria-pressed="selectedAttack === item.id" :onClick="() => { selectedAttack = item.id; }" />
         </HStack>
       </VStack>
       <VStack :gap="1">
@@ -125,13 +125,13 @@ function submit(value: string): void {
         <HStack :gap="1" wrap="wrap">
           <Button v-for="item in notePatterns" :key="item.id" :label="item.label" size="sm"
             :variant="selectedPattern === item.id ? 'primary' : 'ghost'"
-            :aria-pressed="selectedPattern === item.id" :on-click="() => { selectedPattern = item.id; }" />
+            :aria-pressed="selectedPattern === item.id" :onClick="() => { selectedPattern = item.id; }" />
         </HStack>
       </VStack>
       <HStack :gap="3" v-align="center" wrap="wrap">
         <Text type="body" weight="medium">{{ attack?.label }} × {{ pattern?.label }}</Text>
-        <Button label="Preview Start" variant="secondary" size="sm" :on-click="() => preview('startNotes')" />
-        <Button label="Preview Stop" variant="ghost" size="sm" :on-click="() => preview('stopNotes')" />
+        <Button label="Preview Start" variant="secondary" size="sm" :onClick="() => preview('startNotes')" />
+        <Button label="Preview Stop" variant="ghost" size="sm" :onClick="() => preview('stopNotes')" />
       </HStack>
       <Text v-if="audioError" role="status" type="supporting">{{ audioError }}</Text>
       <Text type="supporting" color="secondary">{{ pattern?.desc }}</Text>

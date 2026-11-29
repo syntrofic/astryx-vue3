@@ -557,9 +557,16 @@ describe('Slider — 值 tooltip（Layer 浮层）', () => {
  * - 外部按下 / Escape：立即关闭。
  */
 describe('Slider — 值 tooltip 状态机（delay / hold / 关闭）', () => {
+  // 官方 useTooltip 不传 lazyMount：层常驻 DOM（keepsMounted），开/关由
+  // Popover API（jsdom 无 API，由 display 回退）承担。状态机断言关心的是
+  // 「可见的值 tooltip」，因此这里只数可见层——隐藏层仍在 DOM 但 display:none。
   function valueTooltipLayers(): HTMLElement[] {
     return Array.from(
       document.querySelectorAll<HTMLElement>('[role="tooltip"]'),
+    ).filter(el =>
+      typeof el.showPopover === 'function'
+        ? el.matches(':popover-open')
+        : el.style.display !== 'none',
     );
   }
 

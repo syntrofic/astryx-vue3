@@ -3,8 +3,8 @@
     v-bind="pickDataAttributes($attrs)"
     :label="tokenLabel"
     :is-disabled="isDisabled"
-    :on-click="clickHandler"
-    :on-remove="removeHandler">
+    :onClick="clickHandler"
+    :onRemove="removeHandler">
     <template #end>
       <span v-if="valueStr" class="astryx-power-search__token-value">{{
         valueStr

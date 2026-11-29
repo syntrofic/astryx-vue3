@@ -30,3 +30,12 @@
 - 修法在共享层完成：`Field/fieldParts.ts` 的 `container` 只输出有值的键 + Field 显式接管
   `className` prop 合并（见 `docs/parity/Field.md`）。本组件的 Field 组合点无需单独改动。
 - **验证**：见 `docs/visual/report-states.md`（受影响控件全部 ✅）。
+
+## 运行时行为核对（2026-11-27，runtime parity）
+
+- 本轮 NumberInput 未发现需要改写的组件逻辑；中断工作树中的 `useSize` 正确改从
+  `SizeContext` 导入，已保留。entry-error 的「同一拒绝恰好报告一次」既有测试保持通过。
+- 共享 `useEntryErrorReport` 修正 `isSameEntryError` 为官方 union-keys 比较（不再只遍历
+  左侧 keys），防止非标准 extra-key 错误对象被误判相同而漏报；标准 `{kind,text}` 行为不变。
+- `NumberInput.test.ts` 当前 21 例通过。验证：`parity:dom NumberInput` 31/31 ✅；
+  `parity:css NumberInput` 14/14 ✅ / 0 ❌。

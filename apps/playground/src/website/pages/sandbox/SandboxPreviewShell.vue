@@ -114,26 +114,26 @@ function toggleMode() {
         <div class="preview-shell" data-preview-shell>
           <header v-if="!toolbarHidden" class="preview-shell__toolbar">
             <Button variant="ghost" size="sm" :label="sidebarOpen ? 'Hide sidebar' : 'Show sidebar'" :icon="previewIcon('sidebar')"
-              is-icon-only :aria-expanded="sidebarOpen" :on-click="() => sidebarOpen = !sidebarOpen" />
+              is-icon-only :aria-expanded="sidebarOpen" :onClick="() => sidebarOpen = !sidebarOpen" />
             <div class="preview-shell__page">
               <button type="button" class="preview-shell__page-button" aria-haspopup="dialog" :aria-expanded="searchOpen" @click="searchOpen = true">
                 <span>{{ pageName }}</span><component :is="previewIcon('chevron')" />
               </button>
             </div>
-            <SegmentedControl :value="view" label="Toggle preview or code view" size="sm" :on-change="value => view = value === 'code' ? 'code' : 'preview'">
+            <SegmentedControl :value="view" label="Toggle preview or code view" size="sm" :onChange="value => view = value === 'code' ? 'code' : 'preview'">
               <SegmentedControlItem value="preview" label="Preview" is-label-hidden :icon="previewIcon('eye')" />
               <SegmentedControlItem value="code" label="Code" is-label-hidden :icon="previewIcon('code')" />
             </SegmentedControl>
-            <SegmentedControl v-if="view === 'preview' && !inline" :value="viewport" label="Viewport size" size="sm" :on-change="value => viewport = value as Viewport">
+            <SegmentedControl v-if="view === 'preview' && !inline" :value="viewport" label="Viewport size" size="sm" :onChange="value => viewport = value as Viewport">
               <SegmentedControlItem value="desktop" label="Desktop" is-label-hidden :icon="previewIcon('desktop')" />
               <SegmentedControlItem value="tablet" label="Tablet" is-label-hidden :icon="previewIcon('tablet')" />
               <SegmentedControlItem value="mobile" label="Mobile" is-label-hidden :icon="previewIcon('phone')" />
             </SegmentedControl>
             <DropdownMenu :button="{label: themeEntry.label, variant: 'ghost', size: 'sm'}" has-chevron :items="themeItems" />
             <Button variant="ghost" size="sm" :label="mode === 'light' ? 'Light mode' : 'Dark mode'"
-              :icon="previewIcon(mode === 'light' ? 'sun' : 'moon')" is-icon-only :on-click="toggleMode" />
+              :icon="previewIcon(mode === 'light' ? 'sun' : 'moon')" is-icon-only :onClick="toggleMode" />
             <Button variant="ghost" size="sm" :label="isCopied ? 'Copied' : isFailed ? 'Copy failed' : 'Copy source'"
-              :icon="previewIcon(isCopied ? 'check' : 'copy')" :is-disabled="!source" is-icon-only :on-click="copySource" />
+              :icon="previewIcon(isCopied ? 'check' : 'copy')" :is-disabled="!source" is-icon-only :onClick="copySource" />
           </header>
           <CommandPalette :is-open="searchOpen" :search-source="searchSource" label="Navigate to page"
             :width="480" :render-item="renderSearchItem" @open-change="value => searchOpen = value" @value-change="selectSearch" />

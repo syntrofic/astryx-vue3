@@ -5,9 +5,14 @@
  * @position 归一化规则是 parity:dom 的判定基础，规则错误会同时造成误报与漏报，故单独测试。
  */
 
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
 import {describe, expect, it} from 'vitest';
 
 import {
+  STYLEX_PROPERTY_ALIASES,
+  stylexCompiledPropertyName,
   diffTrees,
   isGeneratedId,
   normalizeClassList,
@@ -87,6 +92,57 @@ describe('normalizeCssValue', () => {
     expect(normalizeCssValue('font-family', "'Inter',  sans-serif")).toBe(
       'Inter, sans-serif',
     );
+  });
+});
+
+// vitest runs from the repository root; the jsdom environment gives import.meta.url no file scheme.
+const REFERENCE = join(process.cwd(), '.reference/node_modules/');
+const kebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+
+/** The single-target aliases of the style resolution the compiler uses by default. */
+function compilerAliases() {
+  const source = readFileSync(
+    `${REFERENCE}.pnpm/@stylexjs+babel-plugin@0.19.2/node_modules/@stylexjs/babel-plugin/lib/index.js`,
+    'utf8',
+  );
+  const fallback = /options\.styleResolution \?\? '([a-z-]+)'\]\[key\]/.exec(source)[1];
+  const table = new RegExp(`'${fallback}': (expansions\\$?\\d*),`).exec(source)[1];
+  const tableBody = new RegExp(`const ${table.replace('$', '\\$')} = \\{([^}]*)\\};`).exec(source)[1];
+  const aliasVar = /\.\.\.(aliases\$?\d*)/.exec(tableBody)[1];
+  const start = source.indexOf(`const ${aliasVar} = {`);
+  const body = source.slice(start, source.indexOf('\n};', start));
+  const aliases = {};
+  for (const match of body.matchAll(/^ {2}(\w+): (\w+) => \[\['(\w+)', \2\]\],?$/gm)) {
+    aliases[kebab(match[1])] = kebab(match[3]);
+  }
+  return {fallback, aliases};
+}
+
+describe('StyleX 编译期属性别名', () => {
+  it('与 @stylexjs/babel-plugin 默认 styleResolution 的别名表逐条一致', () => {
+    const {fallback, aliases} = compilerAliases();
+    expect(fallback).toBe('property-specificity');
+    expect(STYLEX_PROPERTY_ALIASES).toEqual(aliases);
+  });
+
+  it('astryx.css 不含任何别名源名的声明', () => {
+    const css = readFileSync(`${REFERENCE}@astryxdesign/core/dist/astryx.css`, 'utf8');
+    const declared = new Set([...css.matchAll(/[{;]([a-z-]+):/g)].map(match => match[1]));
+    for (const [source, compiled] of Object.entries(STYLEX_PROPERTY_ALIASES)) {
+      expect(declared.has(source), source).toBe(false);
+      if (['padding-top', 'margin-top', 'height', 'width', 'top', 'overflow-x'].includes(compiled)) {
+        expect(declared.has(compiled), compiled).toBe(true);
+      }
+    }
+  });
+
+  it('camelCase 源名编译为物理名，自定义属性与非别名原样', () => {
+    expect(stylexCompiledPropertyName('paddingBlockStart')).toBe('padding-top');
+    expect(stylexCompiledPropertyName('maxInlineSize')).toBe('max-width');
+    expect(stylexCompiledPropertyName('overflowInline')).toBe('overflow-x');
+    expect(stylexCompiledPropertyName('paddingBlock')).toBe('padding-block');
+    expect(stylexCompiledPropertyName('insetInlineStart')).toBe('inset-inline-start');
+    expect(stylexCompiledPropertyName('--block-size')).toBe('--block-size');
   });
 });
 

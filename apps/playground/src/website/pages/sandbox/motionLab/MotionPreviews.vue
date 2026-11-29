@@ -195,7 +195,7 @@ const progress = pair('Today — real ProgressBar, width', 'Proposed — transfo
       <MotionLabDemoCard title="Outline marker"
         question="The marker follows the reading position, so on a scroll-linked page it moves on every scroll frame. Switch to the scroll rate: top and height re-lay-out the list each frame; transform never does.">
         <template #badges><Badge variant="warning" label="PARTIAL" /></template>
-        <SegmentedControl label="How fast the marker moves on" size="sm" :value="pace" :on-change="value => pace = value">
+        <SegmentedControl label="How fast the marker moves on" size="sm" :value="pace" :onChange="value => pace = value">
           <SegmentedControlItem value="reading" label="Reading pace" />
           <SegmentedControlItem value="scroll" label="Scroll rate" />
         </SegmentedControl>

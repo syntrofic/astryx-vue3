@@ -41,6 +41,6 @@ function toggle() {
     is-icon-only
     :is-pressed="isPressed"
     :size="props.size"
-    :on-click="props.onClick"
+    :onClick="props.onClick"
     @pressed-change="toggle" />
 </template>

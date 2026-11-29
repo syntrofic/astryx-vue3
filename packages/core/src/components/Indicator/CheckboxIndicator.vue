@@ -184,32 +184,28 @@ function hasChildren(): boolean {
   }
 
   /* 官方 stylex.when.ancestor(':hover', indicatorScope)：宿主打
-     data-astryx-indicator-scope 时才生效，且只在启用时打标记。 */
+     data-astryx-indicator-scope 时才生效，且只在启用时打标记。
+     选择器形状与 StyleX 编译输出一致：祖先条件收进元素自身复合选择器的
+     `:where()`（`.xA:where(.xMarker:hover *)`），而不是后代组合器——两者选中
+     同一批元素，但 `:where()` 零特异性，条件规则与静止规则同特异性、靠
+     源码序决胜负。 */
   @media (hover: hover) {
-    [data-astryx-indicator-scope]:hover
-      .astryx-checkbox-indicator:not([data-checked]) {
+    .astryx-checkbox-indicator:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       border-color: color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%);
       background-color: color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%);
     }
-    [data-astryx-indicator-scope]:hover
-      .astryx-checkbox-indicator[data-checked='checked'],
-    [data-astryx-indicator-scope]:hover
-      .astryx-checkbox-indicator[data-checked='indeterminate'] {
+    .astryx-checkbox-indicator[data-checked='checked']:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *),
+    .astryx-checkbox-indicator[data-checked='indeterminate']:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       border-color: color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%);
       background-color: color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%);
     }
     /* disabled 的 hover 是「不变化」：用同一令牌覆盖上面两类规则。
        选择器刻意各多一个 data 属性/:not()，保证特异性高于普通 hover 规则。 */
-    [data-astryx-indicator-scope]:hover
-      .astryx-checkbox-indicator[data-disabled='disabled'][data-checked],
-    [data-astryx-indicator-scope]:hover
-      .astryx-checkbox-indicator[data-disabled='disabled']:not([data-checked]) {
+    .astryx-checkbox-indicator[data-disabled='disabled'][data-checked]:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *),
+    .astryx-checkbox-indicator[data-disabled='disabled']:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       border-color: var(--color-border);
     }
-    [data-astryx-indicator-scope]:hover
-      .astryx-checkbox-indicator[data-disabled='disabled']:not(
-        [data-checked]
-      ) {
+    .astryx-checkbox-indicator[data-disabled='disabled']:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       background-color: var(--color-background-muted);
     }
   }

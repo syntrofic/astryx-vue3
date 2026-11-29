@@ -185,8 +185,8 @@ defineExpose({el: rootEl});
 
   /* fullBleedStyles.vertical：负边距 + 高度补偿容器 padding */
   .astryx-divider__full-bleed-vertical {
-    margin-block-start: calc(-1 * var(--container-padding-block-start, 0px));
-    margin-block-end: calc(-1 * var(--container-padding-block-end, 0px));
+    margin-top: calc(-1 * var(--container-padding-block-start, 0px));
+    margin-bottom: calc(-1 * var(--container-padding-block-end, 0px));
     height: calc(100% + var(--container-padding-block-start, 0px) + var(--container-padding-block-end, 0px));
   }
 }

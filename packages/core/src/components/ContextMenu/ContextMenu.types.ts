@@ -23,7 +23,7 @@ export type ContextMenuOption = DropdownMenuOption;
 /** 官方 `AdaptivePresentation` 在 ContextMenu 里的呈现策略。 */
 export type ContextMenuPresentation = 'popover' | 'bottom-sheet' | 'adaptive';
 
-interface ContextMenuBaseProps {
+export interface ContextMenuBaseProps {
   /** trigger 包裹元素渲染成什么：div（块）或 span（行内）。 @default 'div' */
   triggerAs?: 'div' | 'span';
   /** trigger 包裹元素的样式（右键目标）；默认是紧贴内容的小盒子。 */

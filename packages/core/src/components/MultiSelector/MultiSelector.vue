@@ -68,7 +68,7 @@
         :aria-busy="isBusy ? 'true' : undefined"
         :aria-disabled="isDisabled ? 'true' : undefined"
         :aria-readonly="isEffectivelyReadOnly ? 'true' : undefined"
-        @focus="props.onFocus?.($event)"
+        @focus="handleTriggerFocus"
         tabindex="0"
         class="astryx-multi-selector__trigger"
         @click="handleTriggerClick"
@@ -164,10 +164,16 @@
       :trap-focus="false"
       :autofocus="false"
       :return-focus="false"
-      v-bind="themeProps('multi-selector-popup')"
+      :has-entrance-animation="false"
       class="astryx-multi-selector__popup"
       @update:open="handleLayerOpenChange">
-      <Panel />
+      <PopoverSurfaceBox
+        :open="isOpen"
+        surface-target="multi-selector-popup"
+        role="none"
+        :has-close-button="false">
+        <Panel />
+      </PopoverSurfaceBox>
     </Layer>
     <Tooltip
       v-if="!renderTrigger && showsStatusTooltip"
@@ -233,6 +239,8 @@ import {
   type VNodeChild,
 } from 'vue';
 import {isImeKeyEvent, themeProps, toStyle} from '../../utils';
+import {focusOutlineStyles} from '../../utils/focusOutline';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {getInputARIA, joinAriaIDs} from '../../utils/inputAria';
 import {isHTMLElement, useAnnounce, useDevWarning, usePressFeedback} from '../../composables';
@@ -240,6 +248,8 @@ import {activeElementFor, isDocument, isShadowRoot} from '../../composables/node
 import {useAnnounceAt} from '../../composables/useAnnounce';
 import {useAnnounceRenderedText} from '../../composables/useAnnounceRenderedText';
 import {useImperativeHandle} from '../../composables/useMergedRefs';
+import {useFocusReturnVisibility} from '../../composables/useFocusReturnVisibility';
+import {useInteractionModalityTracking} from '../../utils/interactionModality';
 import {returnFocusForLastInput} from '../../utils/focusReturn';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/MultiSelector/MultiSelector.generated';
@@ -247,7 +257,7 @@ import {Badge} from '../Badge';
 import {CheckboxInput} from '../CheckboxInput';
 import {Tooltip} from '../Tooltip';
 import {Divider} from '../Divider';
-import {Field, InputClearButton, inputWrapperClasses, PanelSearchInput, useFieldInputStyling, useResolvedOptionality} from '../Field';
+import {Field, InputClearButton, inputPointerRestoredFocusClass, inputWrapperClasses, PanelSearchInput, useFieldInputStyling, useResolvedOptionality} from '../Field';
 import {
   Icon,
   renderIconSlot,
@@ -256,6 +266,8 @@ import {
 } from '../Icon';
 import {useClearButtonLayerInvoker} from '../../composables/useClearButtonLayerInvoker';
 import {Layer, resolveAnchor, useLayerId} from '../Layer';
+import {isReleaseInFlight} from '../Layer/gestureCounter';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {groupStyles, InputGroupInternalContext, inputGroupItemProps, useInputGroupContext} from '../InputGroup';
 import SelectorBottomSheet from '../Selector/SelectorBottomSheet.vue';
 import {usePresentationHold} from '../Popover/usePresentationHold';
@@ -295,6 +307,12 @@ const props = withDefaults(defineProps<MultiSelectorProps<T>>(), {
   isDefaultOpen: false,
   value: () => [],
   options: () => [],
+  // VNodeChild 联合类型会让 Vue 把缺省 prop 布尔转型为 false；显式 undefined
+  // 默认保持官方 nullish 语义（`emptyText ?? t(...)` 等链式回退不受影响）。
+  startIcon: undefined,
+  emptyText: undefined,
+  emptySearchText: undefined,
+  renderOption: undefined,
 });
 
 const size = useSize(() => props.size, 'md');
@@ -602,6 +620,21 @@ const describedBy = computed(() => joinAriaIDs(
 // ---- 打开 / 关闭 -----------------------------------------------------------
 const anchorEl = shallowRef<HTMLElement | null>(null);
 const triggerEl = shallowRef<HTMLElement | null>(null);
+// 官方 `triggerModality = useInteractionModalityTracking()`（其 ref 并入
+// triggerButtonRef / 自定义 trigger 的 mergeRefs）+ `useSelectorPresentation`
+// 内部 `useFocusReturnVisibility(triggerModality)`：指针输入下关闭面板、焦点
+// 返回 trigger 时 `isTriggerFocusRingSuppressed` 为 true——输入变体不再合成
+// `inputDisabledFocusStyles.ring`，改合成 `pointerRestoredFocus` 抑制焦点环；
+// 键盘输入下焦点落回 trigger 时解除抑制（MultiSelector.tsx:1254/1520/2578/2635
+// 与 useSelectorPresentation.ts:114-119/166-167/231/281）。
+const triggerModality = useInteractionModalityTracking();
+const {
+  isFocusRingSuppressed,
+  onFocusReturnTargetFocus,
+  prepareFocusReturn,
+  resetFocusReturn,
+} = useFocusReturnVisibility(triggerModality);
+watch(triggerEl, element => { triggerModality.ref(element); }, {flush: 'sync'});
 const searchEl = shallowRef<HTMLInputElement | null>(null);
 const listboxEl = shallowRef<HTMLDivElement | null>(null);
 const sheetFinalFocus = {get current() { return triggerEl.value; }};
@@ -669,7 +702,10 @@ function CustomTrigger() {
       ? callerClick && ((event: MouseEvent) => callerClick(event))
       : handleTriggerClick,
     onKeyDown: readOnly ? callerKeyDown : handleTriggerKeyDown,
-    onFocus: event => props.onFocus?.(event),
+    onFocus: (event: FocusEvent) => {
+      props.onFocus?.(event);
+      onFocusReturnTargetFocus();
+    },
     'aria-describedby': callerAriaDescribedBy,
     ...(callerAriaLabelledBy != null ? {'aria-labelledby': callerAriaLabelledBy} : {}),
     'aria-haspopup': triggerAriaHaspopup.value,
@@ -681,20 +717,29 @@ function CustomTrigger() {
   });
 }
 
+/**
+ * Opens the surface and reports whether it showed now (upstream
+ * useSelectorPresentation.show()): the light-dismiss popover asked to show while
+ * a press's release is handled shows only after that release, so the call
+ * reports false and the combobox skips the opening highlight. A bottom sheet
+ * shows at once; an open surface does not show again.
+ */
 function showSurface(): boolean {
   if (isDisabled.value || isEffectivelyReadOnly.value) return false;
-  if (!isOpen.value) {
-    isOpen.value = true;
-    emit('openChange', true);
-    if (!usesSheet.value) {
-      if (props.hasSearch && searchQuery.value === '') {
-        void nextTick(() => searchEl.value?.focus());
-      } else if (props.renderTrigger) {
-        void nextTick(() => listboxEl.value?.focus({preventScroll: true}));
-      }
+  if (isOpen.value) return false;
+  const showsNow = usesSheet.value || !isReleaseInFlight();
+  // 官方 handlePopoverShow / show() 的 bottom-sheet 分支：打开即复位焦点返回抑制。
+  resetFocusReturn();
+  isOpen.value = true;
+  emit('openChange', true);
+  if (!usesSheet.value) {
+    if (props.hasSearch && searchQuery.value === '') {
+      void nextTick(() => searchEl.value?.focus());
+    } else if (props.renderTrigger) {
+      void nextTick(() => listboxEl.value?.focus({preventScroll: true}));
     }
   }
-  return true;
+  return showsNow;
 }
 
 function hideSurface(): void {
@@ -704,7 +749,12 @@ function hideSurface(): void {
   keyboardHighlight.value = false;
   combobox.setHighlightedIndex(-1);
   emit('openChange', false);
-  if (usesSheet.value) return;
+  if (usesSheet.value) {
+    // 官方 hide() 的 bottom-sheet 分支：sheet 关闭必把焦点交还 finalFocusRef，
+    // 关闭前记录抑制（指针输入 → 抑制焦点环）。
+    prepareFocusReturn();
+    return;
+  }
   const trigger = triggerEl.value;
   if (!trigger?.isConnected) return;
   const active = activeElementFor(trigger);
@@ -713,7 +763,13 @@ function hideSurface(): void {
     active !== trigger.ownerDocument.body && active !== trigger &&
     !popup?.contains(active) &&
     (active.tabIndex >= 0 || popup == null || !active.contains(popup));
-  if (props.renderTrigger || !focusLandedElsewhere) returnFocusForLastInput(trigger);
+  // 官方 handlePopoverHide：焦点未旁落（或 renderTrigger 强制返回）时
+  // `prepareFocusReturn()` 再把焦点交还 trigger——抑制判定读取返回前的
+  // 最后输入方式，必须先于焦点移动记录。
+  if (props.renderTrigger || !focusLandedElsewhere) {
+    prepareFocusReturn();
+    returnFocusForLastInput(trigger);
+  }
 }
 
 function handleLayerOpenChange(open: boolean): void {
@@ -798,10 +854,31 @@ function handleClear(event?: MouseEvent): void {
   if (isDisabled.value || isEffectivelyReadOnly.value) return;
   commitValue([]);
   announce(t('@astryx.multiSelector.selectionCleared'));
-  if (!event || event.detail === 0) triggerEl.value?.focus();
+  // 官方契约（hasClear JSDoc）："resets the value to an empty array and returns
+  //  focus to the trigger"。官方实现的 detail===0 分支覆盖键盘激活——焦点留在
+  //  随清除卸载的 clear 按钮上，不移交会跌回 <body>；指针按压则靠
+  //  pointerdown/mousedown preventDefault 从不移焦，故搜索输入内的焦点不动。
+  //  除此之外还有一种焦点无处安放的情形：清除前焦点就在 <body>（或落在
+  //  clear 按钮自身，如触摸命中）——官方在 React 下同样会搁浅，但文档契约
+  //  仍要求回到 trigger。这里按契约统一修复三种搁浅形态，且绝不把焦点从
+  //  开场面板的搜索输入里拽出（官方注释明确禁止）。
+  const active = document.activeElement as HTMLElement | null;
+  const onClearButton =
+    active instanceof HTMLElement &&
+    active.closest('.astryx-input-clear-button') != null;
+  const stranded = active == null || active === document.body || onClearButton;
+  if (!event || event.detail === 0 || stranded) triggerEl.value?.focus();
 }
 
 // ---- 事件 ------------------------------------------------------------------
+// 官方 triggerSharedProps.onFocus / renderTrigger props.onFocus：
+// `onFocus?.(event); surface.onTriggerFocus(event)`——调用方在前，
+// 焦点返回可见性在后（键盘输入下焦点落回 trigger 时解除抑制）。
+function handleTriggerFocus(event: FocusEvent): void {
+  props.onFocus?.(event);
+  onFocusReturnTargetFocus();
+}
+
 function handleTriggerClick(event?: MouseEvent): void {
   if (isDisabled.value) {
     event?.preventDefault();
@@ -992,6 +1069,7 @@ function renderOptionRow(row: PanelOption): VNode {
       'astryx-multi-selector__option',
       isHighlighted ? 'astryx-multi-selector__option--highlighted' : null,
       item.disabled ? 'astryx-multi-selector__option--disabled' : null,
+      isGrid.value && 'astryx-multi-selector__grid-row',
     ],
   }, isGrid.value ? [
     h('div', {
@@ -1145,12 +1223,30 @@ const rootClasses = computed(() => [
     isDisabled: isDisabled.value,
     status: props.variant === 'input' ? (props.status?.type ?? null) : null,
     hasStatusHoverShadow: props.variant === 'input',
+    // 官方：`variant === 'input' && isDisabled &&
+    // !surface.isTriggerFocusRingSuppressed && inputDisabledFocusStyles.ring`
+    // （MultiSelector.tsx:2707-2710）——焦点随指针输入返回 trigger 的抑制期内
+    // 不合成禁用焦点环恢复（此时 pointerRestoredFocus 整对象替换边框与阴影）。
+    disabledFocusRing:
+      props.variant === 'input' && !isFocusRingSuppressed.value ? 'ring' : null,
   }),
   'astryx-multi-selector',
   currentValue.value.length === 0 ? 'astryx-multi-selector--placeholder' : null,
   isEffectivelyReadOnly.value ? 'astryx-multi-selector--readonly' : null,
   props.variant === 'secondary' ? 'astryx-multi-selector--secondary' : null,
   props.variant === 'ghost' ? 'astryx-multi-selector--ghost' : null,
+  // 官方 `variant !== 'input' && interactionOverlayStyles.backgroundImage` 与
+  // `focusOutlineStyles.focusWithin`；禁用 / 只读时 triggerGhostDisabled /
+  // triggerGhostReadOnly 整体替换 background-image，只余强度与释放动画（pressedAlpha）。
+  props.variant === 'input'
+    ? null
+    : isDisabled.value || isEffectivelyReadOnly.value
+      ? interactionOverlayStyles.pressedAlpha
+      : interactionOverlayStyles.backgroundImage,
+  props.variant === 'input' ? null : focusOutlineStyles.focusWithin,
+  // 官方 `surface.isTriggerFocusRingSuppressed &&
+  // selectorPresentationStyles.pointerRestoredFocus`（MultiSelector.tsx:2702-2703）。
+  isFocusRingSuppressed.value ? inputPointerRestoredFocusClass : null,
   isGroupedControl.value ? groupStyles.inGroup : null,
   props.controlClassName,
 ]);
@@ -1170,29 +1266,7 @@ defineExpose({el: triggerEl, ...handle});
 
 <style>
 @layer astryx-base {
-  .astryx-multi-selector__option-cell {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-width: 0;
-    align-self: stretch;
-  }
-
-  .astryx-multi-selector__action-cell {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    border-radius: var(--radius-element);
-  }
-
-  .astryx-multi-selector__action-cell--active {
-    outline-width: var(--focus-outline-width);
-    outline-style: var(--focus-outline-style);
-    outline-color: var(--focus-outline-color);
-    outline-offset: var(--focus-outline-offset);
-  }
+  /* 网格行 / option-cell / action-cell 规则集中在下方 AST-058 区块（避免重复定义）。 */
 
   /* 官方 MultiSelector.tsx styles / sizeStyles / itemSizeStyles /
      selectAllSizeStyles 逐条翻译（43 个 style key）。 */
@@ -1317,8 +1391,10 @@ defineExpose({el: triggerEl, ...handle});
     box-shadow: none;
     font-weight: var(--font-weight-medium);
     transition-property: background-image, background-color, color, opacity, transform;
-    transition-property: background-image, background-color, color, opacity;
     transform: scale(1);
+  }
+  .astryx-multi-selector--ghost:has([aria-expanded='true']) {
+    transition-property: background-image, background-color, color, opacity;
   }
   .astryx-multi-selector--ghost[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
     transform: scale(0.98);
@@ -1329,8 +1405,10 @@ defineExpose({el: triggerEl, ...handle});
     box-shadow: none;
     font-weight: var(--font-weight-medium);
     transition-property: background-image, background-color, color, opacity, transform;
-    transition-property: background-image, background-color, color, opacity;
     transform: scale(1);
+  }
+  .astryx-multi-selector--secondary:has([aria-expanded='true']) {
+    transition-property: background-image, background-color, color, opacity;
   }
   .astryx-multi-selector--secondary[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
     transform: scale(0.98);
@@ -1498,7 +1576,7 @@ defineExpose({el: triggerEl, ...handle});
     white-space: nowrap;
   }
 
-  /* ---- 网格行 / action cell（官方 AST-058，Vue 版暂未渲染 action） -------- */
+  /* ---- 网格行 / action cell（官方 AST-058） ------------------------------- */
   .astryx-multi-selector__grid-row {
     display: flex;
     align-items: center;
@@ -1562,9 +1640,19 @@ defineExpose({el: triggerEl, ...handle});
   }
 
   /* ---- InputGroup 与触发器聚焦 ---- */
-  .astryx-multi-selector[data-variant='ghost']:focus-within,
-  .astryx-multi-selector--secondary:focus-within {
+  /* 官方 triggerGhost / triggerSecondary 的 boxShadow 是逐状态对象
+     （default/hover/focus-within 全为 none），整对象替换 base 的阴影——
+     复合选择器复刻覆盖方向（契约 §3.15），不依赖样式表拼接顺序。 */
+  .astryx-multi-selector--ghost.astryx-field-input__box:focus-within,
+  .astryx-multi-selector--secondary.astryx-field-input__box:focus-within {
     box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .astryx-multi-selector--ghost.astryx-field-input__box:hover:not(:focus-within),
+    .astryx-multi-selector--secondary.astryx-field-input__box:hover:not(:focus-within) {
+      box-shadow: none;
+    }
   }
 }
 </style>

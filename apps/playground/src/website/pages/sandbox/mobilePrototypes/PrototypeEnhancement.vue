@@ -113,11 +113,11 @@ const current = computed(() => slides[slide.value - 1]);
 
     <template v-if="id === 'popover'">
       <div ref="anchor" class="prototype-enhancement__start">
-        <Button label="Small popover" variant="secondary" :on-click="openAnchored" />
+        <Button label="Small popover" variant="secondary" :onClick="openAnchored" />
       </div>
-      <Button label="Large content → sheet" variant="secondary" width="100%" :on-click="() => { sheet = true; }" />
+      <Button label="Large content → sheet" variant="secondary" width="100%" :onClick="() => { sheet = true; }" />
     </template>
-    <Button v-else-if="id === 'dropdownmenu'" label="Actions" variant="secondary" :on-click="openMenu">
+    <Button v-else-if="id === 'dropdownmenu'" label="Actions" variant="secondary" :onClick="openMenu">
       <template #icon>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
@@ -129,7 +129,7 @@ const current = computed(() => slides[slide.value - 1]);
           <Text type="body" weight="semibold">Design Review</Text>
           <div><Text type="supporting">Shared folder</Text></div>
         </div>
-        <IconButton label="More options" variant="ghost" size="sm" :icon="null" :on-click="openMenu">
+        <IconButton label="More options" variant="ghost" size="sm" :icon="null" :onClick="openMenu">
           <template #icon>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" />
@@ -152,7 +152,7 @@ const current = computed(() => slides[slide.value - 1]);
     <div v-else-if="id === 'infotip'" class="prototype-enhancement__field">
       <Text type="label">API rate limit</Text>
       <span ref="anchor" class="prototype-enhancement__anchor">
-        <IconButton label="More info" variant="ghost" size="sm" :icon="null" :on-click="openAnchored">
+        <IconButton label="More info" variant="ghost" size="sm" :icon="null" :onClick="openAnchored">
           <template #icon>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" /><path d="M12 16v-4m0-4h.01" />
@@ -166,7 +166,7 @@ const current = computed(() => slides[slide.value - 1]);
         <Card v-for="index in 4" :key="index"><Text type="body">Result {{ (page - 1) * 4 + index }}</Text></Card>
       </div>
       <div class="prototype-enhancement__pager">
-        <Pagination :page="page" :on-change="value => { page = value; }" :total-pages="12" variant="pages" size="sm" />
+        <Pagination :page="page" :onChange="value => { page = value; }" :total-pages="12" variant="pages" size="sm" />
       </div>
       <Text type="label">Carousel · dots</Text>
       <Card v-if="current">
@@ -176,11 +176,11 @@ const current = computed(() => slides[slide.value - 1]);
         </div>
       </Card>
       <div class="prototype-enhancement__pager">
-        <Pagination :page="slide" :on-change="value => { slide = value; }" :total-pages="slides.length" variant="dots" />
+        <Pagination :page="slide" :onChange="value => { slide = value; }" :total-pages="slides.length" variant="dots" />
       </div>
     </template>
     <span v-else-if="id === 'tooltip'" ref="anchor" class="prototype-enhancement__anchor prototype-enhancement__start">
-      <IconButton label="Sync now" variant="secondary" :icon="null" :on-click="openAnchored">
+      <IconButton label="Sync now" variant="secondary" :icon="null" :onClick="openAnchored">
         <template #icon>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
@@ -202,8 +202,8 @@ const current = computed(() => slides[slide.value - 1]);
     <template v-if="id === 'popover'">
       <Text type="label" color="secondary">Quick actions</Text>
       <VStack class="prototype-enhancement__menu">
-        <Item label="Copy link" :on-click="() => { popover = false; }" />
-        <Item label="Share" :on-click="() => { popover = false; }" />
+        <Item label="Copy link" :onClick="() => { popover = false; }" />
+        <Item label="Share" :onClick="() => { popover = false; }" />
       </VStack>
     </template>
     <template v-else-if="id === 'hovercard'">
@@ -211,7 +211,7 @@ const current = computed(() => slides[slide.value - 1]);
         <template #startContent><Avatar name="Grace Hopper" size="xl" /></template>
       </Item>
       <div class="prototype-enhancement__profile">
-        <Button label="View profile" variant="secondary" size="sm" width="100%" :on-click="() => { popover = false; }" />
+        <Button label="View profile" variant="secondary" size="sm" width="100%" :onClick="() => { popover = false; }" />
       </div>
     </template>
     <Text v-else-if="id === 'infotip'" type="supporting">Requests are capped at 5,000/hour per API key. Contact support to raise the limit.</Text>

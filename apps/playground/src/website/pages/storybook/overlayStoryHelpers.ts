@@ -49,7 +49,13 @@ export function openStoryOverlay(
     await waitForStoryElement(canvas, signal, () => {
       if (presentation !== 'bottom-sheet') {
         const id = trigger.getAttribute('aria-controls');
-        const surface = id ? doc.getElementById(id) : null;
+        const controlled = id ? doc.getElementById(id) : null;
+        // Upstream two-layer popover: aria-controls points at the outer
+        // positioning layer (carries the id); the inner .astryx-popover
+        // surface carries role="dialog" without an id (usePopover.tsx:805,
+        // useLayer.tsx). Same inside-lookup pattern as calendarStoryReplay.ts.
+        const surface = controlled?.matches('[role="dialog"]') ? controlled
+          : controlled?.querySelector('[role="dialog"]') ?? null;
         const host = surface?.closest('[popover]');
         if (surface?.matches('[role="dialog"]') && surface.getAttribute('aria-label') === label &&
             surface.getClientRects().length > 0 &&

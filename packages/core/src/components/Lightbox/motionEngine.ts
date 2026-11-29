@@ -94,10 +94,17 @@ export interface MotionEngineOptions {
 
 export interface MotionEngine {
   readonly element: HTMLElement | null;
+  /** 底层共享 animator：共享数学（motion/coast 读呈现值与元素）需要它。 */
+  readonly shared: Animator;
   attach(element: HTMLElement | null): void;
   animate(values: MotionValues, options: AnimateOptions): MotionHandle;
   play(
     curves: Partial<Record<MotionProperty | 'scale', MotionCurve>>,
+    options?: PlayOptions,
+  ): MotionHandle;
+  /** 动量曲线（官方 Animator.decay：动量在 Reduce Motion 下保持运动）。 */
+  decay(
+    curves: Partial<Record<'x' | 'y', MotionCurve>>,
     options?: PlayOptions,
   ): MotionHandle;
   set(values: MotionValues, options?: {promote?: boolean}): void;
@@ -160,6 +167,7 @@ export function createMotionEngine(
     get element() {
       return animator.element;
     },
+    shared: animator,
     attach(next) {
       animator.attach(next);
     },
@@ -177,6 +185,11 @@ export function createMotionEngine(
     play(curves, playOptions) {
       return adaptHandle(
         track(animator.play(curves, {touchRelease: playOptions?.touchRelease})),
+      );
+    },
+    decay(curves, decayOptions) {
+      return adaptHandle(
+        track(animator.decay(curves, {touchRelease: decayOptions?.touchRelease})),
       );
     },
     set(values, setOptions) {

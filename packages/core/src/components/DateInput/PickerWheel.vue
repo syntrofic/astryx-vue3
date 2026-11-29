@@ -376,8 +376,8 @@ defineExpose({spinTo});
   .astryx-date-input__picker-column {
     position: relative;
     flex: 1 1 0;
-    min-inline-size: 0;
-    block-size: calc(6 * 44px);
+    min-width: 0;
+    height: calc(6 * 44px);
     overflow: hidden;
     outline: none;
     -webkit-tap-highlight-color: transparent;
@@ -402,8 +402,8 @@ defineExpose({spinTo});
   .astryx-date-input__picker-band {
     position: absolute;
     inset-inline: 0;
-    inset-block-start: calc(50% - (28px / 2));
-    block-size: 28px;
+    top: calc(50% - (28px / 2));
+    height: 28px;
     border-radius: var(--radius-element);
     background-color: var(--color-neutral);
     pointer-events: none;
@@ -413,7 +413,7 @@ defineExpose({spinTo});
   .astryx-date-input__picker-strip {
     position: absolute;
     inset-inline: 0;
-    inset-block-start: calc(50% - (28px / 2));
+    top: calc(50% - (28px / 2));
     pointer-events: none;
   }
 
@@ -421,7 +421,7 @@ defineExpose({spinTo});
   .astryx-date-input__picker-row {
     position: absolute;
     inset-inline: 0;
-    block-size: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -435,7 +435,7 @@ defineExpose({spinTo});
     overflow: hidden;
     text-overflow: ellipsis;
     user-select: none;
-    inset-block-start: var(--astryx-date-input-picker-row-top);
+    top: var(--astryx-date-input-picker-row-top);
     pointer-events: auto;
     cursor: pointer;
   }

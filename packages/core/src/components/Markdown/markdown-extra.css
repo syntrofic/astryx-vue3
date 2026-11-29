@@ -97,12 +97,12 @@
 
   .astryx-markdown__heading-links-row:first-child,
   .astryx-markdown__extension:first-child {
-    margin-block-start: 0;
+    margin-top: 0;
   }
 
   .astryx-markdown__heading-links-row:last-child,
   .astryx-markdown__extension:last-child {
-    margin-block-end: 0;
+    margin-bottom: 0;
   }
 
   .astryx-markdown__heading-links-level-1 {

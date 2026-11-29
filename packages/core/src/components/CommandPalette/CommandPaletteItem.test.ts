@@ -45,7 +45,7 @@ async function renderSsr(
 describe('CommandPaletteItem — SSR', () => {
   it('渲染 role=option + aria-selected=false + data-value + 按压属性', async () => {
     const html = await renderSsr({value: 'settings'}, 'Settings');
-    expect(html).toContain('class="astryx-command-palette-item"');
+    expect(html).toContain('class="astryx-command-palette-item astryx-interaction-overlay--background-color"');
     expect(html).toContain('role="option"');
     expect(html).toContain('aria-selected="false"');
     expect(html).toContain('data-value="settings"');

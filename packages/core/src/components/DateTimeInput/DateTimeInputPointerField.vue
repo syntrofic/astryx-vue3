@@ -84,7 +84,7 @@
         <InputClearButton
           v-if="hasClear && currentValue !== undefined && !isEffectivelyDisabled"
           :label="clearLabel"
-          :on-click="handleClear" />
+          :onClick="handleClear" />
         <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       </div>
 
@@ -154,7 +154,10 @@
         @change="handleCalendarChange" />
     </DateCalendarPopover>
 
-    <!-- 预设时间列表（timeOptionInterval 开启时；关闭态只有 template 哨兵） -->
+    <!-- 预设时间列表（timeOptionInterval 开启时；关闭态只有 template 哨兵）。
+         官方结构：外层定位 Layer（timePopover.render 第二参无 xstyle/offset——
+         零 clearance、无角色）+ 内层 astryx-popover 表面（背景/shadow-low 由
+         表面绘制，listbox 只有布局/max-height/overflow/padding/min-width）。 -->
     <Layer
       v-if="hasTimeOptions"
       :id="timeListboxLayerId"
@@ -162,41 +165,41 @@
       :anchor="timeSegmentEl"
       placement="below"
       alignment="start"
-      offset="var(--spacing-1)"
       :light-dismiss="false"
       :dismiss-on-outside-press="false"
       :dismiss-on-escape="true"
       :return-focus="false"
-      role="none"
+      :has-entrance-animation="false"
       @update:open="handleTimeLayerToggle">
-      <div
-        v-if="isTimeOpen"
-        ref="timeListboxEl"
-        v-bind="timeListboxTheme"
-        :id="timeListboxId"
-        role="listbox"
-        class="astryx-date-time-input__time-listbox"
-        :aria-label="timeOptionsLabel"
-        :style="timeListboxStyle">
+      <PopoverSurfaceBox :open="isTimeOpen" role="none" :has-close-button="false">
         <div
-          v-for="(option, index) in timeOptions"
-          :id="timeOptionId(index)"
-          :key="option.time"
-            v-bind="timeOptionTheme"
-          role="option"
-          class="astryx-date-time-input__time-option"
-          :class="[
-            index === activeTimeIndex ? 'astryx-date-time-input__time-option--highlighted' : null,
-            option.time === selectedOptionTime ? 'astryx-date-time-input__time-option--selected' : null,
-          ]"
-          :aria-selected="option.time === selectedOptionTime"
-          tabindex="-1"
-          @pointerdown.prevent
-          @click="commitTimeOption(option.time)"
-          @mouseenter="setHighlighted(index)">
-          {{ option.label }}
+          v-if="isTimeOpen"
+          ref="timeListboxEl"
+          v-bind="timeListboxTheme"
+          :id="timeListboxId"
+          role="listbox"
+          class="astryx-date-time-input__time-listbox"
+          :aria-label="timeOptionsLabel">
+          <div
+            v-for="(option, index) in timeOptions"
+            :id="timeOptionId(index)"
+            :key="option.time"
+              v-bind="timeOptionTheme"
+            role="option"
+            class="astryx-date-time-input__time-option"
+            :class="[
+              index === activeTimeIndex ? 'astryx-date-time-input__time-option--highlighted' : null,
+              option.time === selectedOptionTime ? 'astryx-date-time-input__time-option--selected' : null,
+            ]"
+            :aria-selected="option.time === selectedOptionTime"
+            tabindex="-1"
+            @pointerdown.prevent
+            @click="commitTimeOption(option.time)"
+            @mouseenter="setHighlighted(index)">
+            {{ option.label }}
+          </div>
         </div>
-      </div>
+      </PopoverSurfaceBox>
     </Layer>
     <Tooltip
       v-if="showsDisabledMessage"
@@ -259,6 +262,7 @@ import {Icon} from '../Icon';
 import {Spinner} from '../Spinner';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {Layer} from '../Layer';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {noteOutsideDismissal, watchOutsidePress} from '../Layer/outsidePress';
 import {usePopover} from '../Popover';
 import {useDateTimeInputValue} from './useDateTimeInputValue';
@@ -1107,11 +1111,6 @@ const controlStyle = computed<CSSProperties | undefined>(
   () => toStyle(props.controlXstyle, props.controlStyle),
 );
 
-const timeListboxStyle: CSSProperties = {
-  background: 'var(--color-background-surface)',
-  borderRadius: 'var(--radius-container)',
-  boxShadow: 'var(--shadow-high)',
-};
 const timeListboxTheme = themeProps('date-time-input-time-listbox');
 const timeOptionTheme = themeProps('date-time-input-time-option');
 
@@ -1166,7 +1165,7 @@ onBeforeUnmount(() => {
   }
   /* 官方 nativeRow */
   .astryx-date-time-input__row--native {
-    min-inline-size: 180px;
+    min-width: 180px;
   }
   /* 官方 DateTimeInput.styles.iconButton */
   .astryx-date-time-input__icon-button {
@@ -1207,6 +1206,9 @@ onBeforeUnmount(() => {
     outline: none;
     font-size: var(--text-body-size);
     color: var(--color-text-primary);
+  }
+  .astryx-date-time-input__input::placeholder {
+    color: var(--color-text-secondary);
   }
   @media (pointer: coarse) {
     @supports (-webkit-touch-callout: none) {

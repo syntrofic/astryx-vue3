@@ -18,68 +18,68 @@
   .astryx-layout__padding-0 {
     padding-inline-start: var(--spacing-0);
     padding-inline-end: var(--spacing-0);
-    padding-block-start: var(--spacing-0);
-    padding-block-end: var(--spacing-0);
+    padding-top: var(--spacing-0);
+    padding-bottom: var(--spacing-0);
   }
   .astryx-layout__padding-0-5 {
     padding-inline-start: var(--spacing-0-5);
     padding-inline-end: var(--spacing-0-5);
-    padding-block-start: var(--spacing-0-5);
-    padding-block-end: var(--spacing-0-5);
+    padding-top: var(--spacing-0-5);
+    padding-bottom: var(--spacing-0-5);
   }
   .astryx-layout__padding-1 {
     padding-inline-start: var(--spacing-1);
     padding-inline-end: var(--spacing-1);
-    padding-block-start: var(--spacing-1);
-    padding-block-end: var(--spacing-1);
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
   }
   .astryx-layout__padding-1-5 {
     padding-inline-start: var(--spacing-1-5);
     padding-inline-end: var(--spacing-1-5);
-    padding-block-start: var(--spacing-1-5);
-    padding-block-end: var(--spacing-1-5);
+    padding-top: var(--spacing-1-5);
+    padding-bottom: var(--spacing-1-5);
   }
   .astryx-layout__padding-2 {
     padding-inline-start: var(--spacing-2);
     padding-inline-end: var(--spacing-2);
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-2);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
   .astryx-layout__padding-3 {
     padding-inline-start: var(--spacing-3);
     padding-inline-end: var(--spacing-3);
-    padding-block-start: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
+    padding-top: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-layout__padding-4 {
     padding-inline-start: var(--spacing-4);
     padding-inline-end: var(--spacing-4);
-    padding-block-start: var(--spacing-4);
-    padding-block-end: var(--spacing-4);
+    padding-top: var(--spacing-4);
+    padding-bottom: var(--spacing-4);
   }
   .astryx-layout__padding-5 {
     padding-inline-start: var(--spacing-5);
     padding-inline-end: var(--spacing-5);
-    padding-block-start: var(--spacing-5);
-    padding-block-end: var(--spacing-5);
+    padding-top: var(--spacing-5);
+    padding-bottom: var(--spacing-5);
   }
   .astryx-layout__padding-6 {
     padding-inline-start: var(--spacing-6);
     padding-inline-end: var(--spacing-6);
-    padding-block-start: var(--spacing-6);
-    padding-block-end: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    padding-bottom: var(--spacing-6);
   }
   .astryx-layout__padding-8 {
     padding-inline-start: var(--spacing-8);
     padding-inline-end: var(--spacing-8);
-    padding-block-start: var(--spacing-8);
-    padding-block-end: var(--spacing-8);
+    padding-top: var(--spacing-8);
+    padding-bottom: var(--spacing-8);
   }
   .astryx-layout__padding-10 {
     padding-inline-start: var(--spacing-10);
     padding-inline-end: var(--spacing-10);
-    padding-block-start: var(--spacing-10);
-    padding-block-end: var(--spacing-10);
+    padding-top: var(--spacing-10);
+    padding-bottom: var(--spacing-10);
   }
 
   /* padding.stylex.ts paddingInlineStyles → .astryx-layout__padding-inline-<step> */
@@ -130,48 +130,48 @@
 
   /* padding.stylex.ts paddingBlockStyles → .astryx-layout__padding-block-<step> */
   .astryx-layout__padding-block-0 {
-    padding-block-start: var(--spacing-0);
-    padding-block-end: var(--spacing-0);
+    padding-top: var(--spacing-0);
+    padding-bottom: var(--spacing-0);
   }
   .astryx-layout__padding-block-0-5 {
-    padding-block-start: var(--spacing-0-5);
-    padding-block-end: var(--spacing-0-5);
+    padding-top: var(--spacing-0-5);
+    padding-bottom: var(--spacing-0-5);
   }
   .astryx-layout__padding-block-1 {
-    padding-block-start: var(--spacing-1);
-    padding-block-end: var(--spacing-1);
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
   }
   .astryx-layout__padding-block-1-5 {
-    padding-block-start: var(--spacing-1-5);
-    padding-block-end: var(--spacing-1-5);
+    padding-top: var(--spacing-1-5);
+    padding-bottom: var(--spacing-1-5);
   }
   .astryx-layout__padding-block-2 {
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-2);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
   .astryx-layout__padding-block-3 {
-    padding-block-start: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
+    padding-top: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-layout__padding-block-4 {
-    padding-block-start: var(--spacing-4);
-    padding-block-end: var(--spacing-4);
+    padding-top: var(--spacing-4);
+    padding-bottom: var(--spacing-4);
   }
   .astryx-layout__padding-block-5 {
-    padding-block-start: var(--spacing-5);
-    padding-block-end: var(--spacing-5);
+    padding-top: var(--spacing-5);
+    padding-bottom: var(--spacing-5);
   }
   .astryx-layout__padding-block-6 {
-    padding-block-start: var(--spacing-6);
-    padding-block-end: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    padding-bottom: var(--spacing-6);
   }
   .astryx-layout__padding-block-8 {
-    padding-block-start: var(--spacing-8);
-    padding-block-end: var(--spacing-8);
+    padding-top: var(--spacing-8);
+    padding-bottom: var(--spacing-8);
   }
   .astryx-layout__padding-block-10 {
-    padding-block-start: var(--spacing-10);
-    padding-block-end: var(--spacing-10);
+    padding-top: var(--spacing-10);
+    padding-bottom: var(--spacing-10);
   }
 
   /* padding.stylex.ts paddingInlineStartStyles → .astryx-layout__padding-inline-start-<step> */
@@ -201,30 +201,30 @@
   .astryx-layout__padding-inline-end-10 { padding-inline-end: var(--spacing-10); }
 
   /* padding.stylex.ts paddingBlockStartStyles → .astryx-layout__padding-block-start-<step> */
-  .astryx-layout__padding-block-start-0 { padding-block-start: var(--spacing-0); }
-  .astryx-layout__padding-block-start-0-5 { padding-block-start: var(--spacing-0-5); }
-  .astryx-layout__padding-block-start-1 { padding-block-start: var(--spacing-1); }
-  .astryx-layout__padding-block-start-1-5 { padding-block-start: var(--spacing-1-5); }
-  .astryx-layout__padding-block-start-2 { padding-block-start: var(--spacing-2); }
-  .astryx-layout__padding-block-start-3 { padding-block-start: var(--spacing-3); }
-  .astryx-layout__padding-block-start-4 { padding-block-start: var(--spacing-4); }
-  .astryx-layout__padding-block-start-5 { padding-block-start: var(--spacing-5); }
-  .astryx-layout__padding-block-start-6 { padding-block-start: var(--spacing-6); }
-  .astryx-layout__padding-block-start-8 { padding-block-start: var(--spacing-8); }
-  .astryx-layout__padding-block-start-10 { padding-block-start: var(--spacing-10); }
+  .astryx-layout__padding-block-start-0 { padding-top: var(--spacing-0); }
+  .astryx-layout__padding-block-start-0-5 { padding-top: var(--spacing-0-5); }
+  .astryx-layout__padding-block-start-1 { padding-top: var(--spacing-1); }
+  .astryx-layout__padding-block-start-1-5 { padding-top: var(--spacing-1-5); }
+  .astryx-layout__padding-block-start-2 { padding-top: var(--spacing-2); }
+  .astryx-layout__padding-block-start-3 { padding-top: var(--spacing-3); }
+  .astryx-layout__padding-block-start-4 { padding-top: var(--spacing-4); }
+  .astryx-layout__padding-block-start-5 { padding-top: var(--spacing-5); }
+  .astryx-layout__padding-block-start-6 { padding-top: var(--spacing-6); }
+  .astryx-layout__padding-block-start-8 { padding-top: var(--spacing-8); }
+  .astryx-layout__padding-block-start-10 { padding-top: var(--spacing-10); }
 
   /* padding.stylex.ts paddingBlockEndStyles → .astryx-layout__padding-block-end-<step> */
-  .astryx-layout__padding-block-end-0 { padding-block-end: var(--spacing-0); }
-  .astryx-layout__padding-block-end-0-5 { padding-block-end: var(--spacing-0-5); }
-  .astryx-layout__padding-block-end-1 { padding-block-end: var(--spacing-1); }
-  .astryx-layout__padding-block-end-1-5 { padding-block-end: var(--spacing-1-5); }
-  .astryx-layout__padding-block-end-2 { padding-block-end: var(--spacing-2); }
-  .astryx-layout__padding-block-end-3 { padding-block-end: var(--spacing-3); }
-  .astryx-layout__padding-block-end-4 { padding-block-end: var(--spacing-4); }
-  .astryx-layout__padding-block-end-5 { padding-block-end: var(--spacing-5); }
-  .astryx-layout__padding-block-end-6 { padding-block-end: var(--spacing-6); }
-  .astryx-layout__padding-block-end-8 { padding-block-end: var(--spacing-8); }
-  .astryx-layout__padding-block-end-10 { padding-block-end: var(--spacing-10); }
+  .astryx-layout__padding-block-end-0 { padding-bottom: var(--spacing-0); }
+  .astryx-layout__padding-block-end-0-5 { padding-bottom: var(--spacing-0-5); }
+  .astryx-layout__padding-block-end-1 { padding-bottom: var(--spacing-1); }
+  .astryx-layout__padding-block-end-1-5 { padding-bottom: var(--spacing-1-5); }
+  .astryx-layout__padding-block-end-2 { padding-bottom: var(--spacing-2); }
+  .astryx-layout__padding-block-end-3 { padding-bottom: var(--spacing-3); }
+  .astryx-layout__padding-block-end-4 { padding-bottom: var(--spacing-4); }
+  .astryx-layout__padding-block-end-5 { padding-bottom: var(--spacing-5); }
+  .astryx-layout__padding-block-end-6 { padding-bottom: var(--spacing-6); }
+  .astryx-layout__padding-block-end-8 { padding-bottom: var(--spacing-8); }
+  .astryx-layout__padding-block-end-10 { padding-bottom: var(--spacing-10); }
 
   /* padding.stylex.ts containerPaddingInlineVarStyles → .astryx-layout__container-padding-inline-<step> */
   .astryx-layout__container-padding-inline-0 {

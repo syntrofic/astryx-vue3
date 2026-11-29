@@ -21,7 +21,8 @@ import {mount} from '@vue/test-utils';
 import InputGroup from './InputGroup.vue';
 import InputGroupText from './InputGroupText.vue';
 import type {InputGroupProps} from './InputGroup.types';
-import {useInputGroup, useSize} from './InputGroupContext';
+import {useInputGroup} from './InputGroupContext';
+import {useSize} from '../SizeContext';
 import {groupStyles, inputGroupItemProps} from './groupStyles';
 
 const SFC_SOURCE = readFileSync(

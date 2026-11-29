@@ -6,17 +6,8 @@ import {describe, expect, it, vi, beforeEach} from 'vitest';
 import {createSSRApp, h, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
-// TEMP-WORKAROUND（共享层循环依赖，超出本组件写入范围）：
-// 环路 useComponentTranslator → translatingContext → i18n/resolve →
-// composables barrel → useKeyboardHint → useComponentTranslator（半初始化）时，
-// useKeyboardHint 模块体调 registerEnglishFallback 拿到半初始化的 re-export
-// 绑定（undefined）。从本测试先进入 composables barrel 则以安全顺序求值：
-// useKeyboardHint → useComponentTranslator → … → barrel（mid-eval，跳过）→
-// useComponentTranslator 完成 → useKeyboardHint 模块体正常注册。
-// 正规修复（Lead 范围）：resolve.ts 从 ../composables/devWarning 叶模块导入
-// warnOnce/__resetDevWarnings，或 useKeyboardHint 直接从 i18n/englishFallback
-// 导入 registerEnglishFallback——任一侧断环即可根治。
-import '../../composables/useKeyboardHint';
+// 循环依赖已修复：i18n/Kbd 现在都从 composables 叶模块导入，
+// 不再经过 composables barrel → useKeyboardHint → i18n 的半初始化环路。
 import CodeBlock from './CodeBlock.vue';
 import {
   createCodeLanguage,

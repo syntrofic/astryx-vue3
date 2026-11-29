@@ -26,7 +26,9 @@ import type {TableBodyProps} from './TableBody.types';
 
 defineOptions({name: 'TableBody', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TableBodyProps>(), {});
+const props = withDefaults(defineProps<TableBodyProps>(), {  // VNodeChild prop 缺省会被 Vue 布尔转型为 false；显式 undefined 保持 != null 判空语义。
+  children: undefined,
+});
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLTableSectionElement>('rootEl');
 

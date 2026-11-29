@@ -151,6 +151,7 @@
 
 <script setup lang="ts">
 import {getDataTestId} from '../../utils/getDataTestId';
+import {focusOutlineStyles} from '../../utils/focusOutline';
 import {computed, h, nextTick, onBeforeUnmount, ref, useTemplateRef, watch} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import {useAnnounce} from '../../composables/useAnnounce';
@@ -375,6 +376,8 @@ function dotTheme(isActive: boolean) {
 }
 function dotClasses(isActive: boolean) {
   return [
+    // 官方 focusOutlineProps.focusVisible(styles.dot, …)。
+    focusOutlineStyles.focusVisible,
     paginationStyleKey('dot'),
     isSm.value && paginationStyleKey('dotSm'),
     isActive && paginationStyleKey('dotActive'),

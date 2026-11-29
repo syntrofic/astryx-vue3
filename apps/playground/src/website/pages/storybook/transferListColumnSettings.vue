@@ -74,15 +74,15 @@ function apply(commit: (value: readonly ProjectColumnKey[]) => void, close: () =
           <div class="transfer-columns__surface">
             <header class="transfer-columns__header">
               <Heading :level="3">View Options</Heading>
-              <IconButton label="Close view options" :icon="null" variant="ghost" size="sm" :on-click="close">
+              <IconButton label="Close view options" :icon="null" variant="ghost" size="sm" :onClick="close">
                 <template #icon><Icon icon="close" size="sm" color="inherit" /></template>
               </IconButton>
             </header>
             <Divider />
             <div class="transfer-columns__presets">
               <Text type="label" weight="semibold">Presets</Text>
-              <Selector label="Column preset" is-label-hidden :options="presetOptions" :value="preset" :on-change="selectPreset" width="100%" />
-              <IconButton label="Save current columns as a preset" :icon="null" variant="secondary" size="sm" :on-click="savePreset">
+              <Selector label="Column preset" is-label-hidden :options="presetOptions" :value="preset" :onChange="selectPreset" width="100%" />
+              <IconButton label="Save current columns as a preset" :icon="null" variant="secondary" size="sm" :onClick="savePreset">
                 <template #icon>
                   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10" /></svg>
                 </template>
@@ -95,10 +95,10 @@ function apply(commit: (value: readonly ProjectColumnKey[]) => void, close: () =
             </div>
             <Divider />
             <footer class="transfer-columns__footer">
-              <Button label="Restore columns to default" variant="ghost" :on-click="() => changeDraft(DEFAULT_PROJECT_COLUMNS)">Restore to default</Button>
+              <Button label="Restore columns to default" variant="ghost" :onClick="() => changeDraft(DEFAULT_PROJECT_COLUMNS)">Restore to default</Button>
               <HStack :gap="2">
-                <Button label="Cancel column changes" variant="ghost" :on-click="() => cancel(close)">Cancel</Button>
-                <Button label="Apply column changes" variant="primary" :on-click="() => apply(onChange, close)">Apply</Button>
+                <Button label="Cancel column changes" variant="ghost" :onClick="() => cancel(close)">Cancel</Button>
+                <Button label="Apply column changes" variant="primary" :onClick="() => apply(onChange, close)">Apply</Button>
               </HStack>
             </footer>
           </div>

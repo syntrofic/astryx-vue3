@@ -1,0 +1,5307 @@
+{
+ "version": "0.7.17",
+ "generated": "2026-11-27",
+ "provenance": "Extracted from .reference @astryxdesign/core+cli 0.7.17 by scripts/snapshot-theme-editor-targets.mjs",
+ "targets": [
+  {
+   "key": "alert-dialog",
+   "className": "astryx-alert-dialog",
+   "component": "AlertDialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "alert-dialog-description",
+   "className": "astryx-alert-dialog-description",
+   "component": "AlertDialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "alert-dialog-title",
+   "className": "astryx-alert-dialog-title",
+   "component": "AlertDialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "app-shell",
+   "className": "astryx-app-shell",
+   "component": "AppShell",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "wash",
+     "surface",
+     "section",
+     "elevated"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "app-shell-header",
+   "className": "astryx-app-shell-header",
+   "component": "AppShell",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "wash",
+     "surface",
+     "section",
+     "elevated"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "app-shell-sidenav",
+   "className": "astryx-app-shell-sidenav",
+   "component": "AppShell",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "wash",
+     "surface",
+     "section",
+     "elevated"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "aspect-ratio",
+   "className": "astryx-aspect-ratio",
+   "component": "AspectRatio",
+   "props": [
+    "shape"
+   ],
+   "states": [],
+   "values": {
+    "shape": [
+     "rectangle",
+     "ellipse"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "avatar",
+   "className": "astryx-avatar",
+   "component": "Avatar",
+   "props": [
+    "size",
+    "shape"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "xsm",
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ],
+    "shape": [
+     "circle",
+     "rounded",
+     "square"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "avatar-fallback",
+   "className": "astryx-avatar-fallback",
+   "component": "Avatar",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "xsm",
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "avatar-group",
+   "className": "astryx-avatar-group",
+   "component": "AvatarGroup",
+   "props": [
+    "size",
+    "shape"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "xsm",
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ],
+    "shape": [
+     "circle",
+     "rounded",
+     "square"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "avatar-group-overflow",
+   "className": "astryx-avatar-group-overflow",
+   "component": "AvatarGroup",
+   "props": [
+    "size",
+    "shape"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "xsm",
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ],
+    "shape": [
+     "circle",
+     "rounded",
+     "square"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "avatar-status-dot",
+   "className": "astryx-avatar-status-dot",
+   "component": "Avatar",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "avatar-status-dot-glyph",
+   "className": "astryx-avatar-status-dot-glyph",
+   "component": "Avatar",
+   "props": [
+    "shape"
+   ],
+   "states": [],
+   "values": {
+    "shape": [
+     "circle",
+     "rounded",
+     "square"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "badge",
+   "className": "astryx-badge",
+   "component": "Badge",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "neutral",
+     "info",
+     "success",
+     "warning",
+     "error",
+     "blue",
+     "cyan",
+     "green",
+     "orange",
+     "pink",
+     "purple",
+     "red",
+     "teal",
+     "yellow"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "banner",
+   "className": "astryx-banner",
+   "component": "Banner",
+   "props": [
+    "container",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "container": [
+     "card",
+     "section"
+    ],
+    "status": [
+     "info",
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "banner-close",
+   "className": "astryx-banner-close",
+   "component": "Banner",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "banner-content",
+   "className": "astryx-banner-content",
+   "component": "Banner",
+   "props": [
+    "container",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "container": [
+     "card",
+     "section"
+    ],
+    "status": [
+     "info",
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "banner-description",
+   "className": "astryx-banner-description",
+   "component": "Banner",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "banner-frame",
+   "className": "astryx-banner-frame",
+   "component": "Banner",
+   "props": [
+    "container",
+    "elevation"
+   ],
+   "states": [],
+   "values": {
+    "container": [
+     "card",
+     "section"
+    ],
+    "elevation": [
+     "none",
+     "low",
+     "med",
+     "high"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "banner-icon",
+   "className": "astryx-banner-icon",
+   "component": "Banner",
+   "props": [
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "status": [
+     "info",
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "banner-message",
+   "className": "astryx-banner-message",
+   "component": "Banner",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "banner-title",
+   "className": "astryx-banner-title",
+   "component": "Banner",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "blockquote",
+   "className": "astryx-blockquote",
+   "component": "Blockquote",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "bottom-sheet",
+   "className": "astryx-bottom-sheet",
+   "component": "BottomSheet",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "bottom-sheet-handle",
+   "className": "astryx-bottom-sheet-handle",
+   "component": "BottomSheet",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "breadcrumb-item",
+   "className": "astryx-breadcrumb-item",
+   "component": "Breadcrumbs",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "default",
+     "supporting"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "breadcrumb-item-menu-trigger",
+   "className": "astryx-breadcrumb-item-menu-trigger",
+   "component": "Breadcrumbs",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "default",
+     "supporting"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "breadcrumb-menu",
+   "className": "astryx-breadcrumb-menu",
+   "component": "Breadcrumbs",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "breadcrumbs",
+   "className": "astryx-breadcrumbs",
+   "component": "Breadcrumbs",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "default",
+     "supporting"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "button",
+   "className": "astryx-button",
+   "component": "Button",
+   "props": [
+    "size",
+    "variant",
+    "elevation"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "variant": [
+     "primary",
+     "secondary",
+     "ghost",
+     "destructive"
+    ],
+    "elevation": [
+     "none",
+     "low",
+     "med",
+     "high"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "button-group",
+   "className": "astryx-button-group",
+   "component": "ButtonGroup",
+   "props": [
+    "size",
+    "orientation",
+    "elevation"
+   ],
+   "states": [],
+   "values": {
+    "size": [],
+    "orientation": [],
+    "elevation": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "calendar",
+   "className": "astryx-calendar",
+   "component": "Calendar",
+   "props": [
+    "mode"
+   ],
+   "states": [],
+   "values": {
+    "mode": [
+     "single",
+     "range"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "calendar-day",
+   "className": "astryx-calendar-day",
+   "component": "Calendar",
+   "props": [],
+   "states": [
+    "selected",
+    "today",
+    "disabled",
+    "in-range",
+    "marker"
+   ],
+   "values": {},
+   "stateValues": {
+    "selected": "selected",
+    "today": "today",
+    "disabled": "disabled",
+    "in-range": "in-range",
+    "marker": "marker"
+   }
+  },
+  {
+   "key": "calendar-nav",
+   "className": "astryx-calendar-nav",
+   "component": "Calendar",
+   "props": [
+    "nav"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "nav": []
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "calendar-range",
+   "className": "astryx-calendar-range",
+   "component": "Calendar",
+   "props": [],
+   "states": [
+    "start",
+    "end"
+   ],
+   "values": {},
+   "stateValues": {
+    "start": "start",
+    "end": "end"
+   }
+  },
+  {
+   "key": "calendar-range-preview",
+   "className": "astryx-calendar-range-preview",
+   "component": "Calendar",
+   "props": [],
+   "states": [
+    "start",
+    "end"
+   ],
+   "values": {},
+   "stateValues": {
+    "start": "start",
+    "end": "end"
+   }
+  },
+  {
+   "key": "card",
+   "className": "astryx-card",
+   "component": "Card",
+   "props": [
+    "variant",
+    "elevation"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "default",
+     "transparent",
+     "muted",
+     "blue",
+     "cyan",
+     "gray",
+     "green",
+     "orange",
+     "pink",
+     "purple",
+     "red",
+     "teal",
+     "yellow"
+    ],
+    "elevation": [
+     "none",
+     "low",
+     "med",
+     "high"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "carousel",
+   "className": "astryx-carousel",
+   "component": "Carousel",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "carousel-scroller",
+   "className": "astryx-carousel-scroller",
+   "component": "Carousel",
+   "props": [
+    "gap",
+    "padding",
+    "snap",
+    "edgeFade"
+   ],
+   "states": [],
+   "values": {
+    "gap": [],
+    "padding": [],
+    "snap": [],
+    "edgeFade": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "center",
+   "className": "astryx-center",
+   "component": "Center",
+   "props": [
+    "axis"
+   ],
+   "states": [],
+   "values": {
+    "axis": [
+     "both",
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-composer",
+   "className": "astryx-chat-composer",
+   "component": "Chat",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-composer-drawer",
+   "className": "astryx-chat-composer-drawer",
+   "component": "Chat",
+   "props": [
+    "collapsed"
+   ],
+   "states": [],
+   "values": {
+    "collapsed": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-composer-input",
+   "className": "astryx-chat-composer-input",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "chat-dictation-button",
+   "className": "astryx-chat-dictation-button",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "chat-layout",
+   "className": "astryx-chat-layout",
+   "component": "Chat",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-layout-scroll-button",
+   "className": "astryx-chat-layout-scroll-button",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "chat-message",
+   "className": "astryx-chat-message",
+   "component": "Chat",
+   "props": [
+    "sender",
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "sender": [],
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-message-bubble",
+   "className": "astryx-chat-message-bubble",
+   "component": "Chat",
+   "props": [
+    "sender",
+    "variant",
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "sender": [],
+    "variant": [],
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-message-list",
+   "className": "astryx-chat-message-list",
+   "component": "Chat",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-message-metadata",
+   "className": "astryx-chat-message-metadata",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "chat-send-button",
+   "className": "astryx-chat-send-button",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "chat-system-message",
+   "className": "astryx-chat-system-message",
+   "component": "Chat",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "chat-tokenized-text",
+   "className": "astryx-chat-tokenized-text",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "chat-tool-calls",
+   "className": "astryx-chat-tool-calls",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "checkbox-indicator",
+   "className": "astryx-checkbox-indicator",
+   "component": "CheckboxInput",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked",
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {
+    "checked": "checked",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "checkbox-indicator",
+   "className": "astryx-checkbox-indicator",
+   "component": "Indicator",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked",
+    "disabled"
+   ],
+   "values": {
+    "size": []
+   },
+   "stateValues": {
+    "checked": "checked",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "checkbox-indicator-check",
+   "className": "astryx-checkbox-indicator-check",
+   "component": "Indicator",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "checkbox-indicator-dash",
+   "className": "astryx-checkbox-indicator-dash",
+   "component": "Indicator",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "checkbox-input",
+   "className": "astryx-checkbox-input",
+   "component": "CheckboxInput",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "checkbox-label",
+   "className": "astryx-checkbox-label",
+   "component": "CheckboxInput",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "checkbox-list",
+   "className": "astryx-checkbox-list",
+   "component": "CheckboxList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "citation",
+   "className": "astryx-citation",
+   "component": "Citation",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "label",
+     "number"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "clickable-card",
+   "className": "astryx-clickable-card",
+   "component": "ClickableCard",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "default",
+     "transparent",
+     "muted",
+     "blue",
+     "cyan",
+     "gray",
+     "green",
+     "orange",
+     "pink",
+     "purple",
+     "red",
+     "teal",
+     "yellow"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "code",
+   "className": "astryx-code",
+   "component": "Code",
+   "props": [
+    "color",
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "color": [
+     "primary",
+     "secondary",
+     "inherit"
+    ],
+    "size": [
+     "inherit"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "code-block",
+   "className": "astryx-code-block",
+   "component": "CodeBlock",
+   "props": [
+    "size",
+    "language",
+    "container"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ],
+    "language": [],
+    "container": [
+     "card",
+     "section"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "code-block-copy-button",
+   "className": "astryx-code-block-copy-button",
+   "component": "CodeBlock",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "code-block-header",
+   "className": "astryx-code-block-header",
+   "component": "CodeBlock",
+   "props": [
+    "size",
+    "language",
+    "container"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ],
+    "language": [],
+    "container": [
+     "card",
+     "section"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "code-block-title",
+   "className": "astryx-code-block-title",
+   "component": "CodeBlock",
+   "props": [
+    "size",
+    "language"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ],
+    "language": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "collapsible",
+   "className": "astryx-collapsible",
+   "component": "Collapsible",
+   "props": [
+    "density"
+   ],
+   "states": [
+    "divided"
+   ],
+   "values": {
+    "density": []
+   },
+   "stateValues": {
+    "divided": "divided"
+   }
+  },
+  {
+   "key": "collapsible-content",
+   "className": "astryx-collapsible-content",
+   "component": "Collapsible",
+   "props": [
+    "density"
+   ],
+   "states": [
+    "open"
+   ],
+   "values": {
+    "density": []
+   },
+   "stateValues": {
+    "open": "open"
+   }
+  },
+  {
+   "key": "collapsible-group",
+   "className": "astryx-collapsible-group",
+   "component": "Collapsible",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "collapsible-trigger",
+   "className": "astryx-collapsible-trigger",
+   "component": "Collapsible",
+   "props": [
+    "density",
+    "chevronPosition"
+   ],
+   "states": [
+    "open",
+    "disabled"
+   ],
+   "values": {
+    "density": [],
+    "chevronPosition": [
+     "start",
+     "end"
+    ]
+   },
+   "stateValues": {
+    "open": "open",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "command-palette-empty",
+   "className": "astryx-command-palette-empty",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "command-palette-footer",
+   "className": "astryx-command-palette-footer",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "command-palette-group",
+   "className": "astryx-command-palette-group",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "command-palette-group-heading",
+   "className": "astryx-command-palette-group-heading",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "command-palette-input",
+   "className": "astryx-command-palette-input",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "command-palette-item",
+   "className": "astryx-command-palette-item",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [
+    "highlighted",
+    "selected",
+    "disabled"
+   ],
+   "values": {},
+   "stateValues": {
+    "highlighted": "highlighted",
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "command-palette-list",
+   "className": "astryx-command-palette-list",
+   "component": "CommandPalette",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "complex-selector",
+   "className": "astryx-complex-selector",
+   "component": "ComplexSelector",
+   "props": [
+    "variant",
+    "size",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "variant": [],
+    "size": [],
+    "status": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "complex-selector-indicator-icon",
+   "className": "astryx-complex-selector-indicator-icon",
+   "component": "ComplexSelector",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "complex-selector-popup",
+   "className": "astryx-complex-selector-popup",
+   "component": "ComplexSelector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "context-menu",
+   "className": "astryx-context-menu",
+   "component": "ContextMenu",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "date-input",
+   "className": "astryx-date-input",
+   "component": "DateInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "date-input-toggle-icon",
+   "className": "astryx-date-input-toggle-icon",
+   "component": "DateInput",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "date-range-input",
+   "className": "astryx-date-range-input",
+   "component": "DateRangeInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "date-range-input-preset",
+   "className": "astryx-date-range-input-preset",
+   "component": "DateRangeInput",
+   "props": [],
+   "states": [
+    "selected",
+    "disabled"
+   ],
+   "values": {},
+   "stateValues": {
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "date-range-input-presets",
+   "className": "astryx-date-range-input-presets",
+   "component": "DateRangeInput",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "date-range-input-toggle-icon",
+   "className": "astryx-date-range-input-toggle-icon",
+   "component": "DateRangeInput",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "date-time-input",
+   "className": "astryx-date-time-input",
+   "component": "DateTimeInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "date-time-input-clock-icon",
+   "className": "astryx-date-time-input-clock-icon",
+   "component": "DateTimeInput",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "date-time-input-date-segment",
+   "className": "astryx-date-time-input-date-segment",
+   "component": "DateTimeInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "date-time-input-time-listbox",
+   "className": "astryx-date-time-input-time-listbox",
+   "component": "DateTimeInput",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "date-time-input-time-option",
+   "className": "astryx-date-time-input-time-option",
+   "component": "DateTimeInput",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "date-time-input-time-segment",
+   "className": "astryx-date-time-input-time-segment",
+   "component": "DateTimeInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "date-time-input-toggle-icon",
+   "className": "astryx-date-time-input-toggle-icon",
+   "component": "DateTimeInput",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "dialog",
+   "className": "astryx-dialog",
+   "component": "Dialog",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "standard",
+     "fullscreen"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "dialog-header",
+   "className": "astryx-dialog-header",
+   "component": "Dialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dialog-header-close-icon",
+   "className": "astryx-dialog-header-close-icon",
+   "component": "Dialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dialog-header-end-content",
+   "className": "astryx-dialog-header-end-content",
+   "component": "Dialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dialog-header-start-content",
+   "className": "astryx-dialog-header-start-content",
+   "component": "Dialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dialog-header-title-block",
+   "className": "astryx-dialog-header-title-block",
+   "component": "Dialog",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "divider",
+   "className": "astryx-divider",
+   "component": "Divider",
+   "props": [
+    "orientation",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "orientation": [
+     "horizontal",
+     "vertical"
+    ],
+    "variant": [
+     "subtle",
+     "strong"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "drawer",
+   "className": "astryx-drawer",
+   "component": "Drawer",
+   "props": [
+    "side"
+   ],
+   "states": [],
+   "values": {
+    "side": [
+     "start",
+     "end"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "drawer-header",
+   "className": "astryx-drawer-header",
+   "component": "Drawer",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "drawer-header-close-icon",
+   "className": "astryx-drawer-header-close-icon",
+   "component": "Drawer",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "drawer-header-end-content",
+   "className": "astryx-drawer-header-end-content",
+   "component": "Drawer",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "drawer-header-start-content",
+   "className": "astryx-drawer-header-start-content",
+   "component": "Drawer",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "drawer-header-title-block",
+   "className": "astryx-drawer-header-title-block",
+   "component": "Drawer",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dropdown-menu",
+   "className": "astryx-dropdown-menu",
+   "component": "DropdownMenu",
+   "props": [
+    "presentation"
+   ],
+   "states": [],
+   "values": {
+    "presentation": [
+     "popover",
+     "bottom-sheet",
+     "adaptive"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "dropdown-menu-divider",
+   "className": "astryx-dropdown-menu-divider",
+   "component": "DropdownMenu",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dropdown-menu-indicator-icon",
+   "className": "astryx-dropdown-menu-indicator-icon",
+   "component": "DropdownMenu",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "dropdown-menu-item",
+   "className": "astryx-dropdown-menu-item",
+   "component": "DropdownMenu",
+   "props": [
+    "size",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "size": [],
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "dropdown-menu-radio",
+   "className": "astryx-dropdown-menu-radio",
+   "component": "DropdownMenu",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked",
+    "disabled"
+   ],
+   "values": {
+    "size": []
+   },
+   "stateValues": {
+    "checked": "checked",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "dropdown-menu-section-heading",
+   "className": "astryx-dropdown-menu-section-heading",
+   "component": "DropdownMenu",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "empty-state",
+   "className": "astryx-empty-state",
+   "component": "EmptyState",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "empty-state-description",
+   "className": "astryx-empty-state-description",
+   "component": "EmptyState",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "empty-state-title",
+   "className": "astryx-empty-state-title",
+   "component": "EmptyState",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "field",
+   "className": "astryx-field",
+   "component": "Field",
+   "props": [
+    "layout"
+   ],
+   "states": [],
+   "values": {
+    "layout": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "field-label",
+   "className": "astryx-field-label",
+   "component": "Field",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "field-status",
+   "className": "astryx-field-status",
+   "component": "Field",
+   "props": [
+    "type",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "type": [],
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "field-status",
+   "className": "astryx-field-status",
+   "component": "FieldStatus",
+   "props": [
+    "type",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "type": [
+     "error",
+     "warning",
+     "success"
+    ],
+    "variant": [
+     "attached",
+     "detached"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "field-status-icon",
+   "className": "astryx-field-status-icon",
+   "component": "FieldStatus",
+   "props": [
+    "type"
+   ],
+   "states": [],
+   "values": {
+    "type": [
+     "error",
+     "warning",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "file-input",
+   "className": "astryx-file-input",
+   "component": "FileInput",
+   "props": [
+    "mode",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "mode": [
+     "input",
+     "dropzone"
+    ],
+    "status": [
+     "error",
+     "warning",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "file-input-icon",
+   "className": "astryx-file-input-icon",
+   "component": "FileInput",
+   "props": [
+    "mode"
+   ],
+   "states": [],
+   "values": {
+    "mode": [
+     "input",
+     "dropzone"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "form-layout",
+   "className": "astryx-form-layout",
+   "component": "FormLayout",
+   "props": [
+    "direction"
+   ],
+   "states": [],
+   "values": {
+    "direction": [
+     "vertical",
+     "horizontal",
+     "horizontal-labels"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "grid",
+   "className": "astryx-grid",
+   "component": "Grid",
+   "props": [
+    "align",
+    "columns",
+    "gap",
+    "justify"
+   ],
+   "states": [],
+   "values": {
+    "align": [
+     "start",
+     "center",
+     "end",
+     "stretch"
+    ],
+    "columns": [
+     "fill",
+     "fit"
+    ],
+    "gap": [],
+    "justify": [
+     "start",
+     "center",
+     "end",
+     "stretch"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "grid-span",
+   "className": "astryx-grid-span",
+   "component": "Grid",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "heading",
+   "className": "astryx-heading",
+   "component": "Text",
+   "props": [
+    "level",
+    "color",
+    "type",
+    "weight"
+   ],
+   "states": [],
+   "values": {
+    "level": [],
+    "color": [
+     "primary",
+     "secondary",
+     "disabled",
+     "placeholder",
+     "accent",
+     "inherit"
+    ],
+    "type": [
+     "body",
+     "large",
+     "label",
+     "supporting",
+     "code",
+     "display-1",
+     "display-2",
+     "display-3",
+     "inherit"
+    ],
+    "weight": [
+     "normal",
+     "medium",
+     "semibold",
+     "bold"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "hover-card",
+   "className": "astryx-hover-card",
+   "component": "HoverCard",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "icon",
+   "className": "astryx-icon",
+   "component": "Icon",
+   "props": [
+    "color",
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "color": [
+     "primary",
+     "secondary",
+     "tertiary",
+     "disabled",
+     "accent",
+     "info",
+     "success",
+     "error",
+     "warning",
+     "inherit",
+     "blue",
+     "red",
+     "green",
+     "gray",
+     "cyan",
+     "teal",
+     "yellow",
+     "orange",
+     "pink",
+     "purple"
+    ],
+    "size": [
+     "xsm",
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "input-clear-button",
+   "className": "astryx-input-clear-button",
+   "component": "Field",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "input-clear-icon",
+   "className": "astryx-input-clear-icon",
+   "component": "Field",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "input-group",
+   "className": "astryx-input-group",
+   "component": "InputGroup",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "input-group-text",
+   "className": "astryx-input-group-text",
+   "component": "InputGroup",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "input-status-icon",
+   "className": "astryx-input-status-icon",
+   "component": "Field",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "size": [],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "item",
+   "className": "astryx-item",
+   "component": "Item",
+   "props": [
+    "density",
+    "align"
+   ],
+   "states": [
+    "highlighted",
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "density": [],
+    "align": []
+   },
+   "stateValues": {
+    "highlighted": "highlighted",
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "item-swipe-action",
+   "className": "astryx-item-swipe-action",
+   "component": "Item",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "item-swipe-panel",
+   "className": "astryx-item-swipe-panel",
+   "component": "Item",
+   "props": [
+    "side"
+   ],
+   "states": [],
+   "values": {
+    "side": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "kbd",
+   "className": "astryx-kbd",
+   "component": "Kbd",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "kbd-key",
+   "className": "astryx-kbd-key",
+   "component": "Kbd",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "layout",
+   "className": "astryx-layout",
+   "component": "Layout",
+   "props": [
+    "height"
+   ],
+   "states": [],
+   "values": {
+    "height": [
+     "fill",
+     "auto"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "layout-content",
+   "className": "astryx-layout-content",
+   "component": "Layout",
+   "props": [
+    "container"
+   ],
+   "states": [],
+   "values": {
+    "container": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "layout-footer",
+   "className": "astryx-layout-footer",
+   "component": "Layout",
+   "props": [
+    "container"
+   ],
+   "states": [],
+   "values": {
+    "container": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "layout-header",
+   "className": "astryx-layout-header",
+   "component": "Layout",
+   "props": [
+    "container"
+   ],
+   "states": [],
+   "values": {
+    "container": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "layout-panel",
+   "className": "astryx-layout-panel",
+   "component": "Layout",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "lightbox",
+   "className": "astryx-lightbox",
+   "component": "Lightbox",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "link",
+   "className": "astryx-link",
+   "component": "Link",
+   "props": [
+    "color"
+   ],
+   "states": [],
+   "values": {
+    "color": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "list",
+   "className": "astryx-list",
+   "component": "List",
+   "props": [
+    "density",
+    "listStyle"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "compact",
+     "balanced",
+     "spacious"
+    ],
+    "listStyle": [
+     "none",
+     "disc",
+     "decimal",
+     "circle"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "list-item",
+   "className": "astryx-list-item",
+   "component": "List",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "markdown",
+   "className": "astryx-markdown",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-blockquote",
+   "className": "astryx-markdown-blockquote",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-codeblock",
+   "className": "astryx-markdown-codeblock",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-heading",
+   "className": "astryx-markdown-heading",
+   "component": "Markdown",
+   "props": [
+    "density",
+    "level"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ],
+    "level": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-hr",
+   "className": "astryx-markdown-hr",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-image",
+   "className": "astryx-markdown-image",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-list",
+   "className": "astryx-markdown-list",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-paragraph",
+   "className": "astryx-markdown-paragraph",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "markdown-table",
+   "className": "astryx-markdown-table",
+   "component": "Markdown",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "default",
+     "compact"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "metadata-list",
+   "className": "astryx-metadata-list",
+   "component": "MetadataList",
+   "props": [
+    "columns",
+    "orientation"
+   ],
+   "states": [],
+   "values": {
+    "columns": [
+     "multi",
+     "single"
+    ],
+    "orientation": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "metadata-list-item",
+   "className": "astryx-metadata-list-item",
+   "component": "MetadataList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "mobile-nav",
+   "className": "astryx-mobile-nav",
+   "component": "MobileNav",
+   "props": [
+    "side"
+   ],
+   "states": [],
+   "values": {
+    "side": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "mobile-nav-drawer",
+   "className": "astryx-mobile-nav-drawer",
+   "component": "MobileNav",
+   "props": [
+    "side"
+   ],
+   "states": [],
+   "values": {
+    "side": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "more-menu",
+   "className": "astryx-more-menu",
+   "component": "MoreMenu",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "multi-selector",
+   "className": "astryx-multi-selector",
+   "component": "MultiSelector",
+   "props": [
+    "variant",
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled",
+    "readonly"
+   ],
+   "values": {
+    "variant": [],
+    "size": [],
+    "status": []
+   },
+   "stateValues": {
+    "disabled": "disabled",
+    "readonly": "readonly"
+   }
+  },
+  {
+   "key": "multi-selector-empty-state",
+   "className": "astryx-multi-selector-empty-state",
+   "component": "MultiSelector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "multi-selector-indicator-icon",
+   "className": "astryx-multi-selector-indicator-icon",
+   "component": "MultiSelector",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "multi-selector-option",
+   "className": "astryx-multi-selector-option",
+   "component": "MultiSelector",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "select-all",
+    "highlighted",
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "size": []
+   },
+   "stateValues": {
+    "select-all": "select-all",
+    "highlighted": "highlighted",
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "multi-selector-popup",
+   "className": "astryx-multi-selector-popup",
+   "component": "MultiSelector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "multi-selector-search",
+   "className": "astryx-multi-selector-search",
+   "component": "MultiSelector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "multi-selector-section-heading",
+   "className": "astryx-multi-selector-section-heading",
+   "component": "MultiSelector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "nav-heading-menu",
+   "className": "astryx-nav-heading-menu",
+   "component": "NavHeadingMenu",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "nav-heading-menu-item",
+   "className": "astryx-nav-heading-menu-item",
+   "component": "NavHeadingMenu",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "nav-icon",
+   "className": "astryx-nav-icon",
+   "component": "NavIcon",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "number-input",
+   "className": "astryx-number-input",
+   "component": "NumberInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled",
+    "readonly"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "error",
+     "warning",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled",
+    "readonly": "readonly"
+   }
+  },
+  {
+   "key": "number-input-stepper",
+   "className": "astryx-number-input-stepper",
+   "component": "NumberInput",
+   "props": [],
+   "states": [
+    "direction"
+   ],
+   "values": {},
+   "stateValues": {
+    "direction": "direction"
+   }
+  },
+  {
+   "key": "outline",
+   "className": "astryx-outline",
+   "component": "Outline",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "outline-indicator",
+   "className": "astryx-outline-indicator",
+   "component": "Outline",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "outline-item",
+   "className": "astryx-outline-item",
+   "component": "Outline",
+   "props": [
+    "level"
+   ],
+   "states": [
+    "active"
+   ],
+   "values": {
+    "level": []
+   },
+   "stateValues": {
+    "active": "active"
+   }
+  },
+  {
+   "key": "overflow-list",
+   "className": "astryx-overflow-list",
+   "component": "OverflowList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "overlay",
+   "className": "astryx-overlay",
+   "component": "Overlay",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "overlay-scrim",
+   "className": "astryx-overlay-scrim",
+   "component": "Overlay",
+   "props": [
+    "position"
+   ],
+   "states": [],
+   "values": {
+    "position": [
+     "fill",
+     "bottom",
+     "top"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "pagination",
+   "className": "astryx-pagination",
+   "component": "Pagination",
+   "props": [
+    "size",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ],
+    "variant": [
+     "pages",
+     "count",
+     "compact",
+     "dots",
+     "input",
+     "none"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "pagination-dot",
+   "className": "astryx-pagination-dot",
+   "component": "Pagination",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "active"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {
+    "active": "active"
+   }
+  },
+  {
+   "key": "pagination-ellipsis",
+   "className": "astryx-pagination-ellipsis",
+   "component": "Pagination",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "pagination-input-label",
+   "className": "astryx-pagination-input-label",
+   "component": "Pagination",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "pagination-input-total",
+   "className": "astryx-pagination-input-total",
+   "component": "Pagination",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "pagination-item",
+   "className": "astryx-pagination-item",
+   "component": "Pagination",
+   "props": [],
+   "states": [
+    "selected",
+    "first",
+    "last"
+   ],
+   "values": {},
+   "stateValues": {
+    "selected": "selected",
+    "first": "first",
+    "last": "last"
+   }
+  },
+  {
+   "key": "pagination-list",
+   "className": "astryx-pagination-list",
+   "component": "Pagination",
+   "props": [
+    "size",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ],
+    "variant": [
+     "pages",
+     "count",
+     "compact",
+     "dots",
+     "input",
+     "none"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "popover",
+   "className": "astryx-popover",
+   "component": "Popover",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "power-search",
+   "className": "astryx-power-search",
+   "component": "PowerSearch",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "progress-bar",
+   "className": "astryx-progress-bar",
+   "component": "ProgressBar",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "accent",
+     "success",
+     "warning",
+     "error",
+     "neutral"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "progress-bar-fill",
+   "className": "astryx-progress-bar-fill",
+   "component": "ProgressBar",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "accent",
+     "success",
+     "warning",
+     "error",
+     "neutral"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "progress-bar-mark",
+   "className": "astryx-progress-bar-mark",
+   "component": "ProgressBar",
+   "props": [
+    "variant",
+    "placement"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "accent",
+     "success",
+     "warning",
+     "error",
+     "neutral"
+    ],
+    "placement": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "progress-bar-track",
+   "className": "astryx-progress-bar-track",
+   "component": "ProgressBar",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "radio-indicator",
+   "className": "astryx-radio-indicator",
+   "component": "Indicator",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked",
+    "disabled"
+   ],
+   "values": {
+    "size": []
+   },
+   "stateValues": {
+    "checked": "checked",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "radio-indicator",
+   "className": "astryx-radio-indicator",
+   "component": "RadioList",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked",
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {
+    "checked": "checked",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "radio-indicator-dot",
+   "className": "astryx-radio-indicator-dot",
+   "component": "Indicator",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "radio-indicator-dot",
+   "className": "astryx-radio-indicator-dot",
+   "component": "RadioList",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "radio-list",
+   "className": "astryx-radio-list",
+   "component": "RadioList",
+   "props": [
+    "orientation",
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "orientation": [
+     "vertical",
+     "horizontal"
+    ],
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "radio-list-item",
+   "className": "astryx-radio-list-item",
+   "component": "RadioList",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "resize-handle",
+   "className": "astryx-resize-handle",
+   "component": "Resizable",
+   "props": [
+    "direction"
+   ],
+   "states": [],
+   "values": {
+    "direction": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "resize-handle-pill",
+   "className": "astryx-resize-handle-pill",
+   "component": "Resizable",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "scrollable-area",
+   "className": "astryx-scrollable-area",
+   "component": "ScrollableArea",
+   "props": [
+    "axis"
+   ],
+   "states": [],
+   "values": {
+    "axis": [
+     "inline",
+     "block",
+     "both"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "section",
+   "className": "astryx-section",
+   "component": "Section",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "section",
+     "transparent",
+     "muted"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "segmented-control",
+   "className": "astryx-segmented-control",
+   "component": "SegmentedControl",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "segmented-control-item",
+   "className": "astryx-segmented-control-item",
+   "component": "SegmentedControl",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "selectable-card",
+   "className": "astryx-selectable-card",
+   "component": "SelectableCard",
+   "props": [
+    "selected",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "selected": [],
+    "variant": [
+     "default",
+     "transparent",
+     "muted",
+     "blue",
+     "cyan",
+     "gray",
+     "green",
+     "orange",
+     "pink",
+     "purple",
+     "red",
+     "teal",
+     "yellow"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "selector",
+   "className": "astryx-selector",
+   "component": "Selector",
+   "props": [
+    "variant",
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled",
+    "readonly"
+   ],
+   "values": {
+    "variant": [
+     "input",
+     "secondary",
+     "ghost"
+    ],
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "error",
+     "warning",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled",
+    "readonly": "readonly"
+   }
+  },
+  {
+   "key": "selector-check",
+   "className": "astryx-selector-check",
+   "component": "Selector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "selector-empty-state",
+   "className": "astryx-selector-empty-state",
+   "component": "Selector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "selector-indicator-icon",
+   "className": "astryx-selector-indicator-icon",
+   "component": "Selector",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "selector-option",
+   "className": "astryx-selector-option",
+   "component": "Selector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "selector-option-row",
+   "className": "astryx-selector-option-row",
+   "component": "Selector",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "highlighted",
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {
+    "highlighted": "highlighted",
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "selector-popup",
+   "className": "astryx-selector-popup",
+   "component": "Selector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "selector-search",
+   "className": "astryx-selector-search",
+   "component": "Selector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "selector-section-heading",
+   "className": "astryx-selector-section-heading",
+   "component": "Selector",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "side-nav",
+   "className": "astryx-side-nav",
+   "component": "SideNav",
+   "props": [
+    "mode"
+   ],
+   "states": [],
+   "values": {
+    "mode": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "side-nav-heading",
+   "className": "astryx-side-nav-heading",
+   "component": "SideNav",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "side-nav-item",
+   "className": "astryx-side-nav-item",
+   "component": "SideNav",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "size": []
+   },
+   "stateValues": {
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "side-nav-section",
+   "className": "astryx-side-nav-section",
+   "component": "SideNav",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "skeleton",
+   "className": "astryx-skeleton",
+   "component": "Skeleton",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "slider",
+   "className": "astryx-slider",
+   "component": "Slider",
+   "props": [
+    "orientation"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "orientation": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "slider-control",
+   "className": "astryx-slider-control",
+   "component": "Slider",
+   "props": [
+    "orientation"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "orientation": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "slider-thumb",
+   "className": "astryx-slider-thumb",
+   "component": "Slider",
+   "props": [
+    "orientation"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "orientation": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "slider-track",
+   "className": "astryx-slider-track",
+   "component": "Slider",
+   "props": [
+    "orientation"
+   ],
+   "states": [],
+   "values": {
+    "orientation": [
+     "horizontal",
+     "vertical"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "spinner",
+   "className": "astryx-spinner",
+   "component": "Spinner",
+   "props": [
+    "size",
+    "shade"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ],
+    "shade": [
+     "default",
+     "onMedia",
+     "subtle",
+     "inherit"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "stack",
+   "className": "astryx-stack",
+   "component": "Stack",
+   "props": [
+    "direction",
+    "gap",
+    "wrap"
+   ],
+   "states": [],
+   "values": {
+    "direction": [],
+    "gap": [],
+    "wrap": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "stack-item",
+   "className": "astryx-stack-item",
+   "component": "Stack",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "status-dot",
+   "className": "astryx-status-dot",
+   "component": "StatusDot",
+   "props": [
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "variant": [
+     "success",
+     "warning",
+     "error",
+     "accent",
+     "neutral"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "step",
+   "className": "astryx-step",
+   "component": "Stepper",
+   "props": [
+    "progress",
+    "status"
+   ],
+   "states": [
+    "selected"
+   ],
+   "values": {
+    "progress": [],
+    "status": []
+   },
+   "stateValues": {
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "step-bar",
+   "className": "astryx-step-bar",
+   "component": "Stepper",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "step-connector",
+   "className": "astryx-step-connector",
+   "component": "Stepper",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "step-description",
+   "className": "astryx-step-description",
+   "component": "Stepper",
+   "props": [
+    "progress",
+    "status"
+   ],
+   "states": [],
+   "values": {
+    "progress": [],
+    "status": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "step-indicator",
+   "className": "astryx-step-indicator",
+   "component": "Stepper",
+   "props": [
+    "progress",
+    "status",
+    "disabled"
+   ],
+   "states": [
+    "selected"
+   ],
+   "values": {
+    "progress": [],
+    "status": [],
+    "disabled": []
+   },
+   "stateValues": {
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "step-label",
+   "className": "astryx-step-label",
+   "component": "Stepper",
+   "props": [
+    "progress",
+    "status",
+    "disabled"
+   ],
+   "states": [
+    "selected"
+   ],
+   "values": {
+    "progress": [],
+    "status": [],
+    "disabled": []
+   },
+   "stateValues": {
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "stepper",
+   "className": "astryx-stepper",
+   "component": "Stepper",
+   "props": [
+    "orientation",
+    "indicatorPosition"
+   ],
+   "states": [],
+   "values": {
+    "orientation": [],
+    "indicatorPosition": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "stepper-frame",
+   "className": "astryx-stepper-frame",
+   "component": "Stepper",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "stepper-summary",
+   "className": "astryx-stepper-summary",
+   "component": "Stepper",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "switch",
+   "className": "astryx-switch",
+   "component": "Switch",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked",
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {
+    "checked": "checked",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "switch-field",
+   "className": "astryx-switch-field",
+   "component": "Switch",
+   "props": [
+    "labelPosition",
+    "labelSpacing"
+   ],
+   "states": [],
+   "values": {
+    "labelPosition": [
+     "start",
+     "end"
+    ],
+    "labelSpacing": [
+     "hug",
+     "spread"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "switch-label",
+   "className": "astryx-switch-label",
+   "component": "Switch",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "switch-thumb",
+   "className": "astryx-switch-thumb",
+   "component": "Switch",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "checked"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md"
+    ]
+   },
+   "stateValues": {
+    "checked": "checked"
+   }
+  },
+  {
+   "key": "tab",
+   "className": "astryx-tab",
+   "component": "TabList",
+   "props": [],
+   "states": [
+    "selected"
+   ],
+   "values": {},
+   "stateValues": {
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "tab-indicator",
+   "className": "astryx-tab-indicator",
+   "component": "TabList",
+   "props": [],
+   "states": [
+    "selected"
+   ],
+   "values": {},
+   "stateValues": {
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "tab-list",
+   "className": "astryx-tab-list",
+   "component": "TabList",
+   "props": [
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "tab-menu",
+   "className": "astryx-tab-menu",
+   "component": "TabList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "tab-menu-dropdown",
+   "className": "astryx-tab-menu-dropdown",
+   "component": "TabList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "tab-menu-item",
+   "className": "astryx-tab-menu-item",
+   "component": "TabList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "tab-scroll-button",
+   "className": "astryx-tab-scroll-button",
+   "component": "TabList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "tab-strip",
+   "className": "astryx-tab-strip",
+   "component": "TabList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "table",
+   "className": "astryx-table",
+   "component": "Table",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "table-body",
+   "className": "astryx-table-body",
+   "component": "Table",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "table-cell",
+   "className": "astryx-table-cell",
+   "component": "Table",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "compact",
+     "balanced",
+     "spacious"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "table-footer",
+   "className": "astryx-table-footer",
+   "component": "Table",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "table-header",
+   "className": "astryx-table-header",
+   "component": "Table",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "table-header-cell",
+   "className": "astryx-table-header-cell",
+   "component": "Table",
+   "props": [
+    "density"
+   ],
+   "states": [],
+   "values": {
+    "density": [
+     "compact",
+     "balanced",
+     "spacious"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "table-row",
+   "className": "astryx-table-row",
+   "component": "Table",
+   "props": [
+    "parity"
+   ],
+   "states": [
+    "selected",
+    "striped"
+   ],
+   "values": {
+    "parity": []
+   },
+   "stateValues": {
+    "selected": "selected",
+    "striped": "striped"
+   }
+  },
+  {
+   "key": "table-scroll-wrapper",
+   "className": "astryx-table-scroll-wrapper",
+   "component": "Table",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "text",
+   "className": "astryx-text",
+   "component": "Text",
+   "props": [
+    "type",
+    "size",
+    "color"
+   ],
+   "states": [],
+   "values": {
+    "type": [
+     "body",
+     "large",
+     "label",
+     "supporting",
+     "code",
+     "display-1",
+     "display-2",
+     "display-3",
+     "inherit"
+    ],
+    "size": [
+     "4xs",
+     "3xs",
+     "2xs",
+     "xsm",
+     "sm",
+     "base",
+     "lg",
+     "xl",
+     "2xl",
+     "3xl",
+     "4xl"
+    ],
+    "color": [
+     "primary",
+     "secondary",
+     "disabled",
+     "placeholder",
+     "accent",
+     "inherit"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "text-area",
+   "className": "astryx-text-area",
+   "component": "TextArea",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled",
+    "readonly"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled",
+    "readonly": "readonly"
+   }
+  },
+  {
+   "key": "text-area-control",
+   "className": "astryx-text-area-control",
+   "component": "TextArea",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "text-area-counter",
+   "className": "astryx-text-area-counter",
+   "component": "TextArea",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "text-input",
+   "className": "astryx-text-input",
+   "component": "TextInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled",
+    "readonly"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "error",
+     "warning",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled",
+    "readonly": "readonly"
+   }
+  },
+  {
+   "key": "thumbnail",
+   "className": "astryx-thumbnail",
+   "component": "Thumbnail",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "time-input",
+   "className": "astryx-time-input",
+   "component": "TimeInput",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "timer",
+   "className": "astryx-timer",
+   "component": "Timer",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "timestamp",
+   "className": "astryx-timestamp",
+   "component": "Timestamp",
+   "props": [
+    "type",
+    "color",
+    "format"
+   ],
+   "states": [],
+   "values": {
+    "type": [
+     "body",
+     "large",
+     "label",
+     "supporting",
+     "code",
+     "display-1",
+     "display-2",
+     "display-3",
+     "inherit"
+    ],
+    "color": [
+     "primary",
+     "secondary",
+     "disabled",
+     "placeholder",
+     "accent",
+     "inherit"
+    ],
+    "format": [
+     "relative",
+     "relative_short",
+     "auto",
+     "date",
+     "date_long",
+     "date_weekday",
+     "date_time",
+     "time",
+     "system_date",
+     "system_date_time",
+     "system_time",
+     "unix_seconds"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "timestamp-copy-button",
+   "className": "astryx-timestamp-copy-button",
+   "component": "Timestamp",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "toast",
+   "className": "astryx-toast",
+   "component": "Toast",
+   "props": [
+    "type"
+   ],
+   "states": [],
+   "values": {
+    "type": [
+     "info",
+     "error"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "toast-close",
+   "className": "astryx-toast-close",
+   "component": "Toast",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "toggle-button",
+   "className": "astryx-toggle-button",
+   "component": "ToggleButton",
+   "props": [
+    "elevation"
+   ],
+   "states": [
+    "isPressed",
+    "grouped"
+   ],
+   "values": {
+    "elevation": [
+     "none",
+     "low",
+     "med",
+     "high"
+    ]
+   },
+   "stateValues": {
+    "isPressed": "true",
+    "grouped": "grouped"
+   }
+  },
+  {
+   "key": "toggle-button-group",
+   "className": "astryx-toggle-button-group",
+   "component": "ToggleButton",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "token",
+   "className": "astryx-token",
+   "component": "Token",
+   "props": [
+    "color",
+    "size"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "color": [
+     "default",
+     "red",
+     "orange",
+     "yellow",
+     "green",
+     "teal",
+     "cyan",
+     "blue",
+     "purple",
+     "pink",
+     "gray"
+    ],
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "tokenizer",
+   "className": "astryx-tokenizer",
+   "component": "Tokenizer",
+   "props": [
+    "size",
+    "status"
+   ],
+   "states": [
+    "disabled"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ],
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ]
+   },
+   "stateValues": {
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "toolbar",
+   "className": "astryx-toolbar",
+   "component": "Toolbar",
+   "props": [],
+   "states": [
+    "size"
+   ],
+   "values": {},
+   "stateValues": {
+    "size": "size"
+   }
+  },
+  {
+   "key": "tooltip",
+   "className": "astryx-tooltip",
+   "component": "Tooltip",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "top-nav",
+   "className": "astryx-top-nav",
+   "component": "TopNav",
+   "props": [],
+   "states": [
+    "mode"
+   ],
+   "values": {},
+   "stateValues": {
+    "mode": "mode"
+   }
+  },
+  {
+   "key": "top-nav-heading",
+   "className": "astryx-top-nav-heading",
+   "component": "TopNav",
+   "props": [],
+   "states": [
+    "mode"
+   ],
+   "values": {},
+   "stateValues": {
+    "mode": "mode"
+   }
+  },
+  {
+   "key": "top-nav-item",
+   "className": "astryx-top-nav-item",
+   "component": "TopNav",
+   "props": [],
+   "states": [
+    "mode",
+    "selected"
+   ],
+   "values": {},
+   "stateValues": {
+    "mode": "mode",
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "top-nav-mega-menu",
+   "className": "astryx-top-nav-mega-menu",
+   "component": "TopNav",
+   "props": [],
+   "states": [
+    "mode"
+   ],
+   "values": {},
+   "stateValues": {
+    "mode": "mode"
+   }
+  },
+  {
+   "key": "top-nav-mega-menu-featured-card",
+   "className": "astryx-top-nav-mega-menu-featured-card",
+   "component": "TopNav",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "top-nav-mega-menu-item",
+   "className": "astryx-top-nav-mega-menu-item",
+   "component": "TopNav",
+   "props": [],
+   "states": [
+    "mode"
+   ],
+   "values": {},
+   "stateValues": {
+    "mode": "mode"
+   }
+  },
+  {
+   "key": "top-nav-menu",
+   "className": "astryx-top-nav-menu",
+   "component": "TopNav",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "tree-list",
+   "className": "astryx-tree-list",
+   "component": "TreeList",
+   "props": [
+    "density",
+    "variant"
+   ],
+   "states": [],
+   "values": {
+    "density": [],
+    "variant": []
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "tree-list-chevron",
+   "className": "astryx-tree-list-chevron",
+   "component": "TreeList",
+   "props": [],
+   "states": [
+    "state"
+   ],
+   "values": {},
+   "stateValues": {
+    "state": "state"
+   }
+  },
+  {
+   "key": "tree-list-guide",
+   "className": "astryx-tree-list-guide",
+   "component": "TreeList",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "tree-list-item",
+   "className": "astryx-tree-list-item",
+   "component": "TreeList",
+   "props": [
+    "density"
+   ],
+   "states": [
+    "selected",
+    "disabled"
+   ],
+   "values": {
+    "density": []
+   },
+   "stateValues": {
+    "selected": "selected",
+    "disabled": "disabled"
+   }
+  },
+  {
+   "key": "tree-list-item-label",
+   "className": "astryx-tree-list-item-label",
+   "component": "TreeList",
+   "props": [],
+   "states": [
+    "selected"
+   ],
+   "values": {},
+   "stateValues": {
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "trigger-menu",
+   "className": "astryx-trigger-menu",
+   "component": "Chat",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "typeahead",
+   "className": "astryx-typeahead",
+   "component": "Typeahead",
+   "props": [
+    "status",
+    "size"
+   ],
+   "states": [],
+   "values": {
+    "status": [
+     "warning",
+     "error",
+     "success"
+    ],
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {}
+  },
+  {
+   "key": "typeahead-dropdown",
+   "className": "astryx-typeahead-dropdown",
+   "component": "Typeahead",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "typeahead-empty-state",
+   "className": "astryx-typeahead-empty-state",
+   "component": "Typeahead",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "typeahead-item",
+   "className": "astryx-typeahead-item",
+   "component": "Typeahead",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  },
+  {
+   "key": "typeahead-option",
+   "className": "astryx-typeahead-option",
+   "component": "Typeahead",
+   "props": [
+    "size"
+   ],
+   "states": [
+    "highlighted",
+    "selected"
+   ],
+   "values": {
+    "size": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "stateValues": {
+    "highlighted": "highlighted",
+    "selected": "selected"
+   }
+  },
+  {
+   "key": "typeahead-popup",
+   "className": "astryx-typeahead-popup",
+   "component": "Typeahead",
+   "props": [],
+   "states": [],
+   "values": {},
+   "stateValues": {}
+  }
+ ],
+ "vars": [
+  {
+   "name": "--button-focus-offset",
+   "component": "Button",
+   "default": "var(--focus-outline-offset)",
+   "elementSet": true
+  },
+  {
+   "name": "--button-icon-only-aspect",
+   "component": "Button",
+   "default": "1 / 1",
+   "elementSet": true
+  },
+  {
+   "name": "--link-hover-color",
+   "component": "Link",
+   "default": "color-mix(in srgb, var(--color-text-accent), var(--color-tint-hover) 15%)",
+   "elementSet": false
+  },
+  {
+   "name": "--selectable-card-ring-color",
+   "component": "SelectableCard",
+   "default": "var(--color-accent)",
+   "elementSet": true
+  },
+  {
+   "name": "--spinner-arc-fraction",
+   "component": "Spinner",
+   "default": "0.375 (135deg), same for every size",
+   "elementSet": true
+  },
+  {
+   "name": "--spinner-color",
+   "component": "Spinner",
+   "default": "var(--color-accent) (default), var(--color-text-secondary) (subtle), var(--color-on-dark) (onMedia), currentColor (inherit)",
+   "elementSet": true
+  },
+  {
+   "name": "--spinner-diameter",
+   "component": "Spinner",
+   "default": "10px (sm), 14px (md), 18px (lg), 28px (xl)",
+   "elementSet": true
+  },
+  {
+   "name": "--spinner-stroke-width",
+   "component": "Spinner",
+   "default": "2px (sm), 3px (md), 3px (lg), 4px (xl)",
+   "elementSet": true
+  },
+  {
+   "name": "--spinner-track-color",
+   "component": "Spinner",
+   "default": "var(--color-track) (default, subtle), var(--color-on-dark) (onMedia), currentColor (inherit)",
+   "elementSet": true
+  },
+  {
+   "name": "--step-connector-gap",
+   "component": "Stepper",
+   "default": "0px",
+   "elementSet": true
+  },
+  {
+   "name": "--tree-list-indent",
+   "component": "TreeList",
+   "default": "var(--spacing-4)",
+   "elementSet": true
+  },
+  {
+   "name": "--tree-list-row-gap",
+   "component": "TreeList",
+   "default": "var(--spacing-0-5)",
+   "elementSet": true
+  }
+ ],
+ "ariaStates": {
+  "banner-close": [
+   "expanded"
+  ],
+  "button": [
+   "pressed",
+   "expanded"
+  ],
+  "calendar-nav": [
+   "expanded"
+  ],
+  "code-block-copy-button": [
+   "expanded"
+  ],
+  "input-clear-button": [
+   "expanded"
+  ],
+  "item": [
+   "current"
+  ],
+  "list-item": [
+   "current"
+  ],
+  "multi-selector": [
+   "expanded"
+  ],
+  "pagination-item": [
+   "expanded"
+  ],
+  "selector": [
+   "expanded"
+  ],
+  "toast-close": [
+   "expanded"
+  ],
+  "toggle-button": [
+   "pressed",
+   "expanded"
+  ]
+ },
+ "cssProperties": [
+  "accent-color",
+  "align-content",
+  "align-items",
+  "align-self",
+  "align-tracks",
+  "alignment-baseline",
+  "all",
+  "anchor-name",
+  "anchor-scope",
+  "animation",
+  "animation-composition",
+  "animation-delay",
+  "animation-direction",
+  "animation-duration",
+  "animation-fill-mode",
+  "animation-iteration-count",
+  "animation-name",
+  "animation-play-state",
+  "animation-range",
+  "animation-range-end",
+  "animation-range-start",
+  "animation-timeline",
+  "animation-timing-function",
+  "animation-trigger",
+  "appearance",
+  "aspect-ratio",
+  "backdrop-filter",
+  "backface-visibility",
+  "background",
+  "background-attachment",
+  "background-blend-mode",
+  "background-clip",
+  "background-color",
+  "background-image",
+  "background-origin",
+  "background-position",
+  "background-position-x",
+  "background-position-y",
+  "background-repeat",
+  "background-size",
+  "baseline-shift",
+  "baseline-source",
+  "block-size",
+  "border",
+  "border-block",
+  "border-block-color",
+  "border-block-end",
+  "border-block-end-color",
+  "border-block-end-style",
+  "border-block-end-width",
+  "border-block-start",
+  "border-block-start-color",
+  "border-block-start-style",
+  "border-block-start-width",
+  "border-block-style",
+  "border-block-width",
+  "border-bottom",
+  "border-bottom-color",
+  "border-bottom-left-radius",
+  "border-bottom-right-radius",
+  "border-bottom-style",
+  "border-bottom-width",
+  "border-collapse",
+  "border-color",
+  "border-end-end-radius",
+  "border-end-start-radius",
+  "border-image",
+  "border-image-outset",
+  "border-image-repeat",
+  "border-image-slice",
+  "border-image-source",
+  "border-image-width",
+  "border-inline",
+  "border-inline-color",
+  "border-inline-end",
+  "border-inline-end-color",
+  "border-inline-end-style",
+  "border-inline-end-width",
+  "border-inline-start",
+  "border-inline-start-color",
+  "border-inline-start-style",
+  "border-inline-start-width",
+  "border-inline-style",
+  "border-inline-width",
+  "border-left",
+  "border-left-color",
+  "border-left-style",
+  "border-left-width",
+  "border-radius",
+  "border-right",
+  "border-right-color",
+  "border-right-style",
+  "border-right-width",
+  "border-shape",
+  "border-spacing",
+  "border-start-end-radius",
+  "border-start-start-radius",
+  "border-style",
+  "border-top",
+  "border-top-color",
+  "border-top-left-radius",
+  "border-top-right-radius",
+  "border-top-style",
+  "border-top-width",
+  "border-width",
+  "bottom",
+  "box-align",
+  "box-decoration-break",
+  "box-direction",
+  "box-flex",
+  "box-flex-group",
+  "box-lines",
+  "box-ordinal-group",
+  "box-orient",
+  "box-pack",
+  "box-shadow",
+  "box-sizing",
+  "break-after",
+  "break-before",
+  "break-inside",
+  "caption-side",
+  "caret",
+  "caret-animation",
+  "caret-color",
+  "caret-shape",
+  "clear",
+  "clip",
+  "clip-path",
+  "clip-rule",
+  "color",
+  "color-interpolation-filters",
+  "color-scheme",
+  "column-count",
+  "column-fill",
+  "column-gap",
+  "column-height",
+  "column-rule",
+  "column-rule-color",
+  "column-rule-style",
+  "column-rule-width",
+  "column-span",
+  "column-width",
+  "column-wrap",
+  "columns",
+  "contain",
+  "contain-intrinsic-block-size",
+  "contain-intrinsic-height",
+  "contain-intrinsic-inline-size",
+  "contain-intrinsic-size",
+  "contain-intrinsic-width",
+  "container",
+  "container-name",
+  "container-type",
+  "content",
+  "content-visibility",
+  "corner-block-end-shape",
+  "corner-block-start-shape",
+  "corner-bottom-left-shape",
+  "corner-bottom-right-shape",
+  "corner-bottom-shape",
+  "corner-end-end-shape",
+  "corner-end-start-shape",
+  "corner-inline-end-shape",
+  "corner-inline-start-shape",
+  "corner-left-shape",
+  "corner-right-shape",
+  "corner-shape",
+  "corner-start-end-shape",
+  "corner-start-start-shape",
+  "corner-top-left-shape",
+  "corner-top-right-shape",
+  "corner-top-shape",
+  "counter-increment",
+  "counter-reset",
+  "counter-set",
+  "cursor",
+  "cx",
+  "cy",
+  "d",
+  "direction",
+  "display",
+  "dominant-baseline",
+  "dynamic-range-limit",
+  "empty-cells",
+  "field-sizing",
+  "fill",
+  "fill-opacity",
+  "fill-rule",
+  "filter",
+  "flex",
+  "flex-basis",
+  "flex-direction",
+  "flex-flow",
+  "flex-grow",
+  "flex-line-count",
+  "flex-shrink",
+  "flex-wrap",
+  "float",
+  "flood-color",
+  "flood-opacity",
+  "font",
+  "font-family",
+  "font-feature-settings",
+  "font-kerning",
+  "font-language-override",
+  "font-optical-sizing",
+  "font-palette",
+  "font-size",
+  "font-size-adjust",
+  "font-smooth",
+  "font-stretch",
+  "font-style",
+  "font-synthesis",
+  "font-synthesis-position",
+  "font-synthesis-small-caps",
+  "font-synthesis-style",
+  "font-synthesis-weight",
+  "font-variant",
+  "font-variant-alternates",
+  "font-variant-caps",
+  "font-variant-east-asian",
+  "font-variant-emoji",
+  "font-variant-ligatures",
+  "font-variant-numeric",
+  "font-variant-position",
+  "font-variation-settings",
+  "font-weight",
+  "font-width",
+  "forced-color-adjust",
+  "frame-sizing",
+  "gap",
+  "grid",
+  "grid-area",
+  "grid-auto-columns",
+  "grid-auto-flow",
+  "grid-auto-rows",
+  "grid-column",
+  "grid-column-end",
+  "grid-column-gap",
+  "grid-column-start",
+  "grid-gap",
+  "grid-row",
+  "grid-row-end",
+  "grid-row-gap",
+  "grid-row-start",
+  "grid-template",
+  "grid-template-areas",
+  "grid-template-columns",
+  "grid-template-rows",
+  "hanging-punctuation",
+  "height",
+  "hyphenate-character",
+  "hyphenate-limit-chars",
+  "hyphens",
+  "image-orientation",
+  "image-rendering",
+  "image-resolution",
+  "initial-letter",
+  "initial-letter-align",
+  "inline-size",
+  "inset",
+  "inset-block",
+  "inset-block-end",
+  "inset-block-start",
+  "inset-inline",
+  "inset-inline-end",
+  "inset-inline-start",
+  "interactivity",
+  "interest-delay",
+  "interest-delay-end",
+  "interest-delay-start",
+  "interpolate-size",
+  "isolation",
+  "justify-content",
+  "justify-items",
+  "justify-self",
+  "justify-tracks",
+  "left",
+  "letter-spacing",
+  "lighting-color",
+  "line-break",
+  "line-clamp",
+  "line-height",
+  "line-height-step",
+  "link-parameters",
+  "list-style",
+  "list-style-image",
+  "list-style-position",
+  "list-style-type",
+  "margin",
+  "margin-block",
+  "margin-block-end",
+  "margin-block-start",
+  "margin-bottom",
+  "margin-inline",
+  "margin-inline-end",
+  "margin-inline-start",
+  "margin-left",
+  "margin-right",
+  "margin-top",
+  "margin-trim",
+  "marker",
+  "marker-end",
+  "marker-mid",
+  "marker-start",
+  "mask",
+  "mask-border",
+  "mask-border-mode",
+  "mask-border-outset",
+  "mask-border-repeat",
+  "mask-border-slice",
+  "mask-border-source",
+  "mask-border-width",
+  "mask-clip",
+  "mask-composite",
+  "mask-image",
+  "mask-mode",
+  "mask-origin",
+  "mask-position",
+  "mask-repeat",
+  "mask-size",
+  "mask-type",
+  "masonry-auto-flow",
+  "math-depth",
+  "math-shift",
+  "math-style",
+  "max-block-size",
+  "max-height",
+  "max-inline-size",
+  "max-lines",
+  "max-width",
+  "min-block-size",
+  "min-height",
+  "min-inline-size",
+  "min-width",
+  "mix-blend-mode",
+  "object-fit",
+  "object-position",
+  "object-view-box",
+  "offset",
+  "offset-anchor",
+  "offset-distance",
+  "offset-path",
+  "offset-position",
+  "offset-rotate",
+  "opacity",
+  "order",
+  "orphans",
+  "outline",
+  "outline-color",
+  "outline-offset",
+  "outline-style",
+  "outline-width",
+  "overflow",
+  "overflow-anchor",
+  "overflow-block",
+  "overflow-clip-box",
+  "overflow-clip-margin",
+  "overflow-inline",
+  "overflow-wrap",
+  "overflow-x",
+  "overflow-y",
+  "overlay",
+  "overscroll-behavior",
+  "overscroll-behavior-block",
+  "overscroll-behavior-inline",
+  "overscroll-behavior-x",
+  "overscroll-behavior-y",
+  "padding",
+  "padding-block",
+  "padding-block-end",
+  "padding-block-start",
+  "padding-bottom",
+  "padding-inline",
+  "padding-inline-end",
+  "padding-inline-start",
+  "padding-left",
+  "padding-right",
+  "padding-top",
+  "page",
+  "paint-order",
+  "path-length",
+  "perspective",
+  "perspective-origin",
+  "place-content",
+  "place-items",
+  "place-self",
+  "pointer-events",
+  "position",
+  "position-anchor",
+  "position-area",
+  "position-try",
+  "position-try-fallbacks",
+  "position-try-order",
+  "position-visibility",
+  "print-color-adjust",
+  "quotes",
+  "r",
+  "reading-flow",
+  "reading-order",
+  "resize",
+  "right",
+  "rotate",
+  "row-gap",
+  "ruby-align",
+  "ruby-merge",
+  "ruby-overhang",
+  "ruby-position",
+  "rx",
+  "ry",
+  "scale",
+  "scroll-axis-lock",
+  "scroll-behavior",
+  "scroll-initial-target",
+  "scroll-margin",
+  "scroll-margin-block",
+  "scroll-margin-block-end",
+  "scroll-margin-block-start",
+  "scroll-margin-bottom",
+  "scroll-margin-inline",
+  "scroll-margin-inline-end",
+  "scroll-margin-inline-start",
+  "scroll-margin-left",
+  "scroll-margin-right",
+  "scroll-margin-top",
+  "scroll-marker-group",
+  "scroll-padding",
+  "scroll-padding-block",
+  "scroll-padding-block-end",
+  "scroll-padding-block-start",
+  "scroll-padding-bottom",
+  "scroll-padding-inline",
+  "scroll-padding-inline-end",
+  "scroll-padding-inline-start",
+  "scroll-padding-left",
+  "scroll-padding-right",
+  "scroll-padding-top",
+  "scroll-snap-align",
+  "scroll-snap-stop",
+  "scroll-snap-type",
+  "scroll-target-group",
+  "scroll-timeline",
+  "scroll-timeline-axis",
+  "scroll-timeline-name",
+  "scrollbar-color",
+  "scrollbar-gutter",
+  "scrollbar-width",
+  "shape-image-threshold",
+  "shape-margin",
+  "shape-outside",
+  "shape-rendering",
+  "speak-as",
+  "stop-color",
+  "stop-opacity",
+  "stroke",
+  "stroke-color",
+  "stroke-dasharray",
+  "stroke-dashoffset",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "stroke-miterlimit",
+  "stroke-opacity",
+  "stroke-width",
+  "tab-size",
+  "table-layout",
+  "text-align",
+  "text-align-last",
+  "text-anchor",
+  "text-autospace",
+  "text-box",
+  "text-box-edge",
+  "text-box-trim",
+  "text-combine-upright",
+  "text-decoration",
+  "text-decoration-color",
+  "text-decoration-inset",
+  "text-decoration-line",
+  "text-decoration-skip",
+  "text-decoration-skip-ink",
+  "text-decoration-style",
+  "text-decoration-thickness",
+  "text-emphasis",
+  "text-emphasis-color",
+  "text-emphasis-position",
+  "text-emphasis-style",
+  "text-fit",
+  "text-indent",
+  "text-justify",
+  "text-orientation",
+  "text-overflow",
+  "text-rendering",
+  "text-shadow",
+  "text-size-adjust",
+  "text-spacing-trim",
+  "text-transform",
+  "text-underline-offset",
+  "text-underline-position",
+  "text-wrap",
+  "text-wrap-mode",
+  "text-wrap-style",
+  "timeline-scope",
+  "timeline-trigger",
+  "timeline-trigger-activation-range",
+  "timeline-trigger-activation-range-end",
+  "timeline-trigger-activation-range-start",
+  "timeline-trigger-active-range",
+  "timeline-trigger-active-range-end",
+  "timeline-trigger-active-range-start",
+  "timeline-trigger-exit-range",
+  "timeline-trigger-exit-range-end",
+  "timeline-trigger-exit-range-start",
+  "timeline-trigger-name",
+  "timeline-trigger-range",
+  "timeline-trigger-range-end",
+  "timeline-trigger-range-start",
+  "timeline-trigger-source",
+  "top",
+  "touch-action",
+  "transform",
+  "transform-box",
+  "transform-origin",
+  "transform-style",
+  "transition",
+  "transition-behavior",
+  "transition-delay",
+  "transition-duration",
+  "transition-property",
+  "transition-timing-function",
+  "translate",
+  "trigger-scope",
+  "unicode-bidi",
+  "user-select",
+  "vector-effect",
+  "vertical-align",
+  "view-timeline",
+  "view-timeline-axis",
+  "view-timeline-inset",
+  "view-timeline-name",
+  "view-transition-class",
+  "view-transition-name",
+  "view-transition-scope",
+  "visibility",
+  "white-space",
+  "white-space-collapse",
+  "widows",
+  "width",
+  "will-change",
+  "window-drag",
+  "word-break",
+  "word-spacing",
+  "word-wrap",
+  "writing-mode",
+  "x",
+  "y",
+  "z-index",
+  "zoom"
+ ],
+ "vendorProperties": [
+  "-moz-appearance",
+  "-moz-background-clip",
+  "-moz-binding",
+  "-moz-border-bottom-colors",
+  "-moz-border-left-colors",
+  "-moz-border-radius-bottomleft",
+  "-moz-border-radius-bottomright",
+  "-moz-border-radius-topleft",
+  "-moz-border-radius-topright",
+  "-moz-border-right-colors",
+  "-moz-border-top-colors",
+  "-moz-context-properties",
+  "-moz-control-character-visibility",
+  "-moz-float-edge",
+  "-moz-force-broken-image-icon",
+  "-moz-orient",
+  "-moz-osx-font-smoothing",
+  "-moz-outline-radius",
+  "-moz-outline-radius-bottomleft",
+  "-moz-outline-radius-bottomright",
+  "-moz-outline-radius-topleft",
+  "-moz-outline-radius-topright",
+  "-moz-stack-sizing",
+  "-moz-text-blink",
+  "-moz-user-focus",
+  "-moz-user-input",
+  "-moz-user-modify",
+  "-moz-user-select",
+  "-moz-window-dragging",
+  "-moz-window-shadow",
+  "-ms-accelerator",
+  "-ms-block-progression",
+  "-ms-content-zoom-chaining",
+  "-ms-content-zoom-limit",
+  "-ms-content-zoom-limit-max",
+  "-ms-content-zoom-limit-min",
+  "-ms-content-zoom-snap",
+  "-ms-content-zoom-snap-points",
+  "-ms-content-zoom-snap-type",
+  "-ms-content-zooming",
+  "-ms-filter",
+  "-ms-flex-align",
+  "-ms-flex-item-align",
+  "-ms-flex-line-pack",
+  "-ms-flex-negative",
+  "-ms-flex-order",
+  "-ms-flex-pack",
+  "-ms-flex-positive",
+  "-ms-flex-preferred-size",
+  "-ms-flow-from",
+  "-ms-flow-into",
+  "-ms-grid-column-align",
+  "-ms-grid-columns",
+  "-ms-grid-row-align",
+  "-ms-grid-rows",
+  "-ms-high-contrast-adjust",
+  "-ms-hyphenate-limit-chars",
+  "-ms-hyphenate-limit-last",
+  "-ms-hyphenate-limit-lines",
+  "-ms-hyphenate-limit-zone",
+  "-ms-ime-align",
+  "-ms-interpolation-mode",
+  "-ms-overflow-style",
+  "-ms-scroll-chaining",
+  "-ms-scroll-limit",
+  "-ms-scroll-limit-x-max",
+  "-ms-scroll-limit-x-min",
+  "-ms-scroll-limit-y-max",
+  "-ms-scroll-limit-y-min",
+  "-ms-scroll-rails",
+  "-ms-scroll-snap-points-x",
+  "-ms-scroll-snap-points-y",
+  "-ms-scroll-snap-type",
+  "-ms-scroll-snap-x",
+  "-ms-scroll-snap-y",
+  "-ms-scroll-translation",
+  "-ms-scrollbar-3dlight-color",
+  "-ms-scrollbar-arrow-color",
+  "-ms-scrollbar-base-color",
+  "-ms-scrollbar-darkshadow-color",
+  "-ms-scrollbar-face-color",
+  "-ms-scrollbar-highlight-color",
+  "-ms-scrollbar-shadow-color",
+  "-ms-scrollbar-track-color",
+  "-ms-text-autospace",
+  "-ms-touch-select",
+  "-ms-user-select",
+  "-ms-wrap-flow",
+  "-ms-wrap-margin",
+  "-ms-wrap-through",
+  "-webkit-appearance",
+  "-webkit-background-clip",
+  "-webkit-border-before",
+  "-webkit-border-before-color",
+  "-webkit-border-before-style",
+  "-webkit-border-before-width",
+  "-webkit-box-reflect",
+  "-webkit-column-break-after",
+  "-webkit-column-break-before",
+  "-webkit-column-break-inside",
+  "-webkit-font-smoothing",
+  "-webkit-line-clamp",
+  "-webkit-mask",
+  "-webkit-mask-attachment",
+  "-webkit-mask-box-image",
+  "-webkit-mask-clip",
+  "-webkit-mask-composite",
+  "-webkit-mask-image",
+  "-webkit-mask-origin",
+  "-webkit-mask-position",
+  "-webkit-mask-position-x",
+  "-webkit-mask-position-y",
+  "-webkit-mask-repeat",
+  "-webkit-mask-repeat-x",
+  "-webkit-mask-repeat-y",
+  "-webkit-mask-size",
+  "-webkit-overflow-scrolling",
+  "-webkit-print-color-adjust",
+  "-webkit-tap-highlight-color",
+  "-webkit-text-fill-color",
+  "-webkit-text-security",
+  "-webkit-text-stroke",
+  "-webkit-text-stroke-color",
+  "-webkit-text-stroke-width",
+  "-webkit-touch-callout",
+  "-webkit-user-drag",
+  "-webkit-user-modify",
+  "-webkit-user-select"
+ ]
+}

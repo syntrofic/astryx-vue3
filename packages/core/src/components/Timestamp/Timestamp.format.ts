@@ -4,7 +4,7 @@
 //   src/Timestamp/formatRelativeTime.ts（96 行）
 //   src/Timestamp/tooltipEntries.ts（resolveTimezoneID / formatTooltipLines 全部）
 //   src/utils/plainDate.ts（getWallClock / SHARED_DATE_FORMAT_OPTIONS 部分）
-//   src/utils/calendarSystem.ts（formatCalendarInstant 的 gregory 路径）
+//   src/utils/calendarSystem.ts（formatCalendarInstant 委托共享 i18n/calendarSystem）
 
 /**
  * @file Timestamp.format.ts
@@ -15,37 +15,21 @@
  *   formatRelativeTime.ts / tooltipEntries.ts；Vue 版合并为本目录私有模块，
  *   对外 API 与官方一致：这些函数只有 Timestamp 自己消费）。
  *
- * 语义差异：官方 `formatCalendarInstant` 在非 gregory 历法上优先用 Temporal，
- * 运行时无 Temporal 时回退 Intl。Vue 版直接把 calendar 交给 Intl（无 Temporal），
- * 在 gregory 默认路径上与官方逐字节一致；非 gregory 历法的可用性取决于运行时
- * 的 Intl 数据（见 README 偏差表）。
+ * 历法：`formatCalendarInstant` 复用共享 i18n/calendarSystem 的实现（官方
+ * Temporal 语义的纯 TS 移植：Intl 月份/时间格式 + 历法引擎修正日/月边界），
+ * 因此 Timestamp 与 Calendar/DateInput 消费同一套非 gregory 历法行为。
  */
 
+import {
+  formatCalendarInstant as formatCalendarInstantInSystem,
+  type CalendarSystem,
+} from '../../i18n/calendarSystem';
 import type {TimestampTooltipEntry, TimestampTooltipLine} from './Timestamp.types';
+
+export type {CalendarSystem} from '../../i18n/calendarSystem';
 
 /** BCP 47 locale 标签（官方 i18n/types.ts 的 `Locale`）。 */
 export type Locale = string;
-
-/** 官方 utils/calendarSystem.ts 的 `CalendarSystem`。 */
-export type CalendarSystem =
-  | 'gregory'
-  | 'iso8601'
-  | 'buddhist'
-  | 'chinese'
-  | 'coptic'
-  | 'dangi'
-  | 'ethioaa'
-  | 'ethiopic'
-  | 'hebrew'
-  | 'indian'
-  | 'islamic'
-  | 'islamic-civil'
-  | 'islamic-rgsa'
-  | 'islamic-tbla'
-  | 'islamic-umalqura'
-  | 'japanese'
-  | 'persian'
-  | 'roc';
 
 /** 所有命名固定时刻的格式，外加仅 tooltip 使用的 `'full'`。 */
 export type InstantFormat =
@@ -168,28 +152,11 @@ function pad(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-/** 官方 calendarSystem.ts `labelCalendar`：iso8601 的标签历法是 gregory。 */
-function labelCalendar(calendar: CalendarSystem): string {
-  return calendar === 'iso8601' ? 'gregory' : calendar;
-}
-
 /**
- * 官方 calendarSystem.ts `formatCalendarInstant` 的 Intl 路径
- * （Temporal 不存在时官方同样回退 Intl）。
+ * 官方 calendarSystem.ts `formatCalendarInstant`：由共享 i18n/calendarSystem
+ * 提供（iso8601 的标签历法映射、非 gregory 的历法引擎修正都在其中）。
  */
-function formatCalendarInstant(
-  calendar: CalendarSystem,
-  date: Date,
-  options: Intl.DateTimeFormatOptions,
-  locale: Locale,
-  timeZone?: string,
-): string {
-  return new Intl.DateTimeFormat(locale, {
-    ...options,
-    ...(timeZone === undefined ? {} : {timeZone}),
-    calendar: labelCalendar(calendar),
-  }).format(date);
-}
+const formatCalendarInstant = formatCalendarInstantInSystem;
 
 /** 官方 `formatZoneName`：某一时刻所在时区的长名称。 */
 export function formatZoneName(

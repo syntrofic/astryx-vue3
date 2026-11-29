@@ -9,6 +9,15 @@
  * 全部按官方包版本 0.7.17 **逐字节复制**（不加任何头注释，sha256 与官方完全一致），
  * 来源/版本/许可记录在生成的 README 与 `packages/core/src/styles/VENDORED.json` 中。
  *
+ * 本脚本只拥有两类主题包文件：
+ *   1. 逐字节 master：`src/theme.css`、`src/fonts.css`、`src/fonts/*`（sha256 跟踪）；
+ *   2. 生成文件：`package.json`（0.7.17 发布包装：built/CJS/fonts 布局）、
+ *      `src/index.ts`（`.` 入口 shim）、`README.md`。
+ * 以下文件**不**由本脚本生成或覆盖：`src/source.js` / `src/source.d.ts`（
+ * scripts/release/gen-theme-source.mjs 从官方 dist/source.mjs 机械生成）、
+ * `src/built.js` / `src/built.d.ts` / `src/icons.mjs` / `build.mjs`（Vue 迁移版
+ * 发布层，机械或手工派生）、`src/*.css.d.ts` 与包根的 `palette.config.json`。
+ *
  * 主题清单以官方 CLI `astryx theme list` 为准（见 .reference/node_modules/@astryxdesign/cli）。
  * 若某主题包未安装，脚本会**报错并列出缺失包名**，而不是静默跳过。
  *
@@ -311,115 +320,121 @@ function emitGenerated(destAbs, content, label) {
   return state;
 }
 
-function renderThemeIndex(theme, colorModes) {
-  const cssPath = `@syntrofic/theme-${theme.slug}/theme.css`;
-  const fontsCssPath = `@syntrofic/theme-${theme.slug}/fonts.css`;
+/**
+ * `src/index.ts` 是 `.` 入口的 TypeScript 源 shim：运行时代码全部在
+ * `src/source.js`（由 scripts/release/gen-theme-source.mjs 从官方 dist/source.mjs
+ * 机械生成，本脚本不重新生成），本文件只做 re-export，逐主题仅第 2 行包名不同。
+ */
+function renderThemeIndex(theme) {
   return [
-    '/**',
-    ` * @syntrofic/theme-${theme.slug} — 官方 ${theme.ownerPackage}@${OFFICIAL_VERSION} 的逐字节 vendor（MIT）。`,
-    ' *',
-    ' * 由 `scripts/vendor-theme.mjs` 自动生成，请勿手工编辑。',
-    ' * CSS 资产与官方 `dist/theme.css`、`fonts.css`、`fonts/*.woff2` 完全一致',
-    ' * （sha256 见同目录 README.md 与 `packages/core/src/styles/VENDORED.json`）。',
-    ' *',
-    ' * 为什么只导出元信息：官方 `dist/<slug>.js`（`/built` 入口）的主题对象内嵌 React 图标注册表',
-    ' * （lucide-react JSX）与 StyleX 令牌表，Vue 版无法直接复用；令牌与组件主题覆盖全部已在',
-    ' * theme.css 中，这里只导出主题名 / 显示名 / 颜色模式 / CSS 入口，供 Theme 组件与主题切换器使用。',
-    ' */',
+    '// Copyright (c) Meta Platforms, Inc. and affiliates.',
+    `// Vue packaging port of @astryxdesign/theme-${theme.slug}@${OFFICIAL_VERSION} (MIT).`,
+    '// Runtime metadata lives in source.js so the package can ship a JavaScript dist entry.',
     '',
-    '/** 官方主题名（等同官方 defineTheme({name}) 的 name、theme.css 的 data-astryx-theme）。 */',
-    `export const themeName = ${JSON.stringify(theme.slug)};`,
-    '',
-    '/** 官方 displayName（来自 `astryx theme list`）。 */',
-    `export const themeDisplayName = ${JSON.stringify(theme.displayName)};`,
-    '',
-    '/** 官方主题描述（来自 `astryx theme list`）。 */',
-    `export const themeDescription = ${JSON.stringify(theme.description)};`,
-    '',
-    '/** 官方支持的颜色模式（来自 `dist/source.mjs` 的 colorModes 导出）。 */',
-    `export const themeColorModes = ${JSON.stringify(colorModes)} as const;`,
-    '',
-    '/** 主题 CSS 入口。导入顺序：reset → astryx-base → astryx-theme（各表自己注册层顺序）。 */',
-    `export const themeCssPath = ${JSON.stringify(cssPath)};`,
-    '',
-    '/** 主题字体入口（@font-face 定义，字体文件在包内 src/fonts/）。 */',
-    `export const themeFontsCssPath = ${JSON.stringify(fontsCssPath)};`,
-    '',
-    '/** 官方来源与许可。 */',
-    'export const themeSource = {',
-    `  package: ${JSON.stringify(theme.ownerPackage)},`,
-    `  version: ${JSON.stringify(OFFICIAL_VERSION)},`,
-    "  license: 'MIT' as const,",
-    '};',
-    '',
-    '/** 主题元信息（供 Theme 组件 / 主题切换器使用）。 */',
-    'export interface ThemeVendorMeta {',
-    '  readonly name: string;',
-    '  readonly displayName: string;',
-    '  readonly description: string;',
-    '  readonly colorModes: readonly string[];',
-    '  readonly css: string;',
-    '  readonly fontsCss: string;',
-    '  readonly source: {readonly package: string; readonly version: string; readonly license: string};',
-    '}',
-    '',
-    'export const themeMeta: ThemeVendorMeta = {',
-    '  name: themeName,',
-    '  displayName: themeDisplayName,',
-    '  description: themeDescription,',
-    '  colorModes: themeColorModes,',
-    '  css: themeCssPath,',
-    '  fontsCss: themeFontsCssPath,',
-    '  source: themeSource,',
-    '};',
-    '',
-    'export default themeMeta;',
+    "export * from './source.js';",
+    "export {default} from './source.js';",
     '',
   ].join('\n');
 }
 
-function renderThemePackageJson(theme) {
+/**
+ * 主题包的发布包装（0.7.17、非 private、built/CJS/fonts 布局）。
+ * displayName / description 逐字取自**官方主题包的 package.json**（不是 CLI 的
+ * 短格式；官方 matcha 没有 displayName 字段，本生成器同样省略）。键序与磁盘上的
+ * 发布包装逐字节一致——改动布局时先改生成器，再重新 vendor。
+ */
+function renderThemePackageJson(theme, upstreamPackageJson) {
+  const slug = theme.slug;
   const payload = {
-    name: `@syntrofic/theme-${theme.slug}`,
-    version: '0.1.0',
-    private: true,
-    displayName: theme.displayName,
-    description: `官方 ${theme.ownerPackage}@${OFFICIAL_VERSION} 主题 CSS 的逐字节 vendor（MIT）。`,
+    name: `@syntrofic/theme-${slug}`,
+    version: OFFICIAL_VERSION,
+    ...(typeof upstreamPackageJson.displayName === 'string' ? {displayName: upstreamPackageJson.displayName} : {}),
+    ...(typeof upstreamPackageJson.description === 'string' ? {description: upstreamPackageJson.description} : {}),
     license: 'MIT',
     type: 'module',
+    main: './dist/source.cjs',
+    module: './dist/source.mjs',
+    types: './dist/source.d.ts',
     sideEffects: ['**/*.css'],
     exports: {
       '.': {
-        types: './src/index.ts',
-        default: './src/index.ts',
+        types: './src/source.d.ts',
+        development: './src/source.js',
+        import: './dist/source.mjs',
+        require: './dist/source.cjs',
+        default: './dist/source.mjs',
       },
-      './theme.css': './src/theme.css',
-      './fonts.css': './src/fonts.css',
+      './built': {
+        types: './src/built.d.ts',
+        development: './src/built.js',
+        import: `./dist/${slug}.js`,
+        require: `./dist/${slug}.js`,
+        default: `./dist/${slug}.js`,
+      },
+      './theme.css': {
+        types: './theme.css.d.ts',
+        development: './src/theme.css',
+        default: './dist/theme.css',
+      },
+      './fonts.css': {
+        types: './fonts.css.d.ts',
+        default: './fonts.css',
+      },
     },
-    files: ['src'],
+    files: [
+      'src',
+      '!src/fonts',
+      '!src/fonts.css',
+      '!src/fonts.css.d.ts',
+      'dist',
+      'fonts.css',
+      'fonts.css.d.ts',
+      'fonts',
+      'theme.css.d.ts',
+      'README.md',
+      'palette.config.json',
+    ],
+    scripts: {build: 'node ./build.mjs'},
+    peerDependencies: {'@syntrofic/core': 'workspace:*'},
+    publishConfig: {
+      exports: {
+        '.': {
+          import: {types: './dist/source.d.ts', default: './dist/source.mjs'},
+          require: {types: './dist/source.d.cts', default: './dist/source.cjs'},
+        },
+        './built': {
+          types: `./dist/${slug}.d.ts`,
+          import: `./dist/${slug}.js`,
+          require: `./dist/${slug}.js`,
+        },
+        './theme.css': {types: './theme.css.d.ts', default: './dist/theme.css'},
+        './fonts.css': {types: './fonts.css.d.ts', default: './fonts.css'},
+      },
+    },
   };
   return `${JSON.stringify(payload, null, 2)}\n`;
 }
 
 function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries) {
+  const slug = theme.slug;
   const themeCss = cssEntries.find(entry => entry.path.endsWith('/theme.css'));
   const fontsCss = cssEntries.find(entry => entry.path.endsWith('/fonts.css'));
   const fontBytes = fontEntries.reduce((total, entry) => total + entry.bytes, 0);
   const lines = [
-    `# @syntrofic/theme-${theme.slug}`,
+    `# @syntrofic/theme-${slug}`,
     '',
     `官方 [\`${theme.ownerPackage}@${OFFICIAL_VERSION}\`](https://www.npmjs.com/package/${theme.ownerPackage}) 主题资产的**逐字节 vendor**（MIT 许可）。`,
-    '由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成，**请勿手工编辑**；重建命令见文末。',
+    'CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。',
     '',
     '| 项 | 值 |',
     '| --- | --- |',
-    `| 主题名 | \`${theme.slug}\` |`,
+    `| 主题名 | \`${slug}\` |`,
     `| 显示名 | ${theme.displayName} |`,
     `| 官方描述 | ${theme.description.replaceAll('|', '\\|')} |`,
     `| 来源包 | \`${theme.ownerPackage}@${OFFICIAL_VERSION}\` |`,
     '| 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |',
     `| 颜色模式 | ${colorModes.map(mode => `\`${mode}\``).join(' / ')} |`,
-    '| 官方入口 | `./built`（React 主题对象，不搬运）、`./theme.css`、`./fonts.css` |',
+    '| 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |',
     '',
     '## 文件（sha256 与官方完全一致）',
     '',
@@ -432,7 +447,8 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
   }
   lines.push(
     `| \`src/fonts/\` | ${fontEntries.length} 个文件 / ${fontBytes} 字节 | 见 \`packages/core/src/styles/VENDORED.json\` |`,
-    `| \`src/index.ts\` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |`,
+    '| `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |',
+    '| `src/built.js` / `src/icons.mjs` | 生成 | Vue 兼容 built 主题描述符与纯数据图标注册表 |',
     '',
     '> vendor 采用**逐字节复制**（不添加任何头注释），因此上表 sha256 可直接与官方包对比；',
     '> 重新运行 `node scripts/vendor-theme.mjs` 会逐文件复核 sha256。',
@@ -440,17 +456,28 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     '## theme.css 概况',
     '',
     `- 层顺序：\`@layer reset, astryx-base, astryx-theme;\`（${analysis.layerBlocks} 个 layer 块，与官方一致）`,
-    `- 主题作用域：\`@scope ([data-astryx-theme="${theme.slug}"])\` → 容器需输出 \`data-astryx-theme="${theme.slug}"\``,
+    `- 主题作用域：\`@scope ([data-astryx-theme="${slug}"])\` → 容器需输出 \`data-astryx-theme="${slug}"\``,
     `- CSS 变量定义：${analysis.variableDefinitions} 处（去重 ${analysis.uniqueVariables} 个）`,
     '- 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）',
+    '',
+    '## built 主题用法',
+    '',
+    '```ts',
+    "import {Theme} from '@syntrofic/core/theme';",
+    `import {${slug}Theme} from '@syntrofic/theme-${slug}/built';`,
+    `import '@syntrofic/theme-${slug}/theme.css';`,
+    '```',
+    '',
+    `\`<Theme :theme="${slug}Theme">\` 可直接消费该描述符；\`__built\` 会跳过运行时主题 CSS 注入，`,
+    '主题视觉效果由上面的 `theme.css` 提供。',
     '',
     '## 导入顺序',
     '',
     '```bash',
     "import '@syntrofic/core/reset.css';          // @layer reset",
-    "import '@syntrofic/core/styles.css';         // @layer astryx-base（组件样式）",
-    `import '@syntrofic/theme-${theme.slug}/fonts.css';   // @font-face（需要官方字体时）`,
-    `import '@syntrofic/theme-${theme.slug}/theme.css';   // @layer astryx-theme（令牌 + 主题覆盖）`,
+    "import '@syntrofic/core/astryx.css';         // @layer astryx-base（基础令牌 + 组件样式）",
+    `import '@syntrofic/theme-${slug}/fonts.css';   // @font-face（需要官方字体时）`,
+    `import '@syntrofic/theme-${slug}/theme.css';   // @layer astryx-theme（令牌 + 主题覆盖）`,
     '```',
     '',
     '每个官方样式表自身注册 `@layer reset, astryx-base, astryx-theme;`，因此导入顺序不影响优先级；',
@@ -461,8 +488,14 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     '- `src/theme.css`：官方 `dist/theme.css` 逐字节副本（令牌定义 + 组件主题覆盖）。',
     '- `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url(\'./fonts/...\')` 指向本包字体。',
     '- `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。',
-    '- `src/index.ts`：只导出主题元信息。官方 built 主题对象内嵌 React 图标注册表（lucide-react JSX）与',
-    '  StyleX 令牌表，Vue 版不搬运；所有视觉令牌与覆盖都在 `theme.css` 中。',
+    '- `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。',
+    `- \`src/built.js\`：官方 \`dist/${slug}.js\` 的 Vue 等价物。它携带完整 \`__built\` 主题描述符`,
+    '  （tokens、components、onDark/onLight、adaptations、axes），并通过 `src/icons.mjs` 的纯数据',
+    '  IconGlyph 注册表替代官方 React/lucide JSX；视觉令牌与覆盖仍由同名 `theme.css` 提供。',
+    '- `src/built.d.ts`： built 入口类型；上游有组件 variant augmentation 的主题也在此声明',
+    '  （例如 neutral 的 Badge `gray`、ProgressBar `disabled`）。',
+    '- `build.mjs`：把上述运行时代码、d.ts 与 `theme.css` 复制到 `dist/`；发布包是 0.7.17、非 private，',
+    `  \`./built\` 解析到 \`dist/${slug}.js\`，\`./theme.css\` 解析到 \`dist/theme.css\`。`,
     '',
     '## 幂等重建',
     '',
@@ -733,8 +766,13 @@ function main() {
     }
 
     // 3.3 主题包结构：package.json / src/index.ts / README.md。
-    emitGenerated(path.join(PACKAGES_DIR, `theme-${slug}/package.json`), renderThemePackageJson(theme), theme.slug);
-    emitGenerated(path.join(srcDir, 'index.ts'), renderThemeIndex(theme, colorModes), theme.slug);
+    // package.json 的 displayName/description 逐字取自官方主题包（不是 CLI 短格式）。
+    emitGenerated(
+      path.join(PACKAGES_DIR, `theme-${slug}/package.json`),
+      renderThemePackageJson(theme, info.packageJson),
+      theme.slug,
+    );
+    emitGenerated(path.join(srcDir, 'index.ts'), renderThemeIndex(theme), theme.slug);
     emitGenerated(
       path.join(PACKAGES_DIR, `theme-${slug}/README.md`),
       renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries),

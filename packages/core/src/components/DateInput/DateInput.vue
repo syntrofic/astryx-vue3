@@ -3,16 +3,20 @@
     v-if="surface === 'desktop'"
     ref="surfaceField"
     v-bind="(surfaceBindings() as any)"
-    :on-entry-error-change="props.onEntryErrorChange ? forwardEntryError : undefined" />
+    :calendar="calendar"
+    :entryErrorBehavior="props.entryErrorBehavior"
+    :onEntryErrorChange="props.onEntryErrorChange ? forwardEntryError : undefined" />
   <NativeDateField
     v-else-if="surface === 'native'"
     ref="surfaceField"
     v-bind="(surfaceBindings() as any)"
-    :on-entry-error-change="props.onEntryErrorChange" />
+    :onEntryErrorChange="props.onEntryErrorChange" />
   <TouchDateField
     v-else
     ref="surfaceField"
-    v-bind="(surfaceBindings() as any)" />
+    :key="calendar"
+    v-bind="(surfaceBindings() as any)"
+    :calendar="calendar" />
 </template>
 
 <script setup lang="ts">
@@ -42,11 +46,12 @@
  * 其余 props 与 attrs 原样下传。`entryErrorChange` 只在有 typed 文本的表面出现。
  */
 
-import {computed, onMounted, useAttrs, useTemplateRef} from 'vue';
+import {computed, onMounted, useAttrs, useTemplateRef, watch} from 'vue';
 import {
   TOUCH_QUERY,
   useDevWarning,
   useMediaQuery,
+  warnOnce,
 } from '../../composables';
 import {
   resolveShownCalendar,
@@ -137,6 +142,26 @@ const presentation = computed(() =>
   ),
 );
 
+/** 官方 useCalendarPresentation：显式 native 被非 Gregorian 否决时开发期 warnOnce。 */
+const isNativeOverridden = computed(
+  () => props.presentation === 'native' && !isGregorianCalendar(calendar.value),
+);
+watch(
+  [isNativeOverridden, calendar],
+  ([overridden, currentCalendar]) => {
+    if (!overridden) return;
+    warnOnce(
+      `presentation-native-calendar:DateInput:${currentCalendar}`,
+      'DateInput',
+      `presentation="native" shows the Astryx picker in the "${currentCalendar}" ` +
+        'calendar, because the native date control shows only Gregorian ' +
+        'dates: the popover on a fine pointer and the bottom sheet on a ' +
+        'coarse pointer.',
+    );
+  },
+  {immediate: true, flush: 'post'},
+);
+
 /** 官方 `resolvePickerPresentation(presentation, isTouch)`。 */
 const surface = computed(() =>
   resolvePickerPresentation(presentation.value, isTouch.value),
@@ -157,9 +182,12 @@ function surfaceBindings(): Record<string, unknown> {
   const out: Record<string, unknown> = {...props, ...attrs};
   delete out.presentation;
   delete out.nativePicker;
+  delete out.calendar;
   delete out.onChange;
   delete out.onEntryErrorChange;
-  out.calendar = calendar.value;
+  // 只有 typed pointer 表面接收 entryErrorBehavior；native/sheet 既不用它，
+  // 也不能让它经 attrs 落到 DOM（官方 switch 的解构语义）。
+  delete out.entryErrorBehavior;
   return out;
 }
 

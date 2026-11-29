@@ -18,10 +18,10 @@ const setOpen = (value: boolean) => { open.value = value; };
       </VStack>
       <Button label="Open documentation" variant="secondary" @click="setOpen(true)" />
     </VStack>
-    <Dialog :is-open="open" :on-open-change="setOpen" variant="fullscreen">
+    <Dialog :is-open="open" :onOpenChange="setOpen" variant="fullscreen">
       <Layout>
         <template #header>
-          <DialogHeader title="Documentation" subtitle="Everything you need to get started" :on-open-change="setOpen" />
+          <DialogHeader title="Documentation" subtitle="Everything you need to get started" :onOpenChange="setOpen" />
         </template>
         <template #content>
           <LayoutContent>

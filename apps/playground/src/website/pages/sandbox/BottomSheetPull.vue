@@ -20,7 +20,7 @@ const lastTapped = ref('');
     <VStack :gap="2">
       <Text v-for="row in 40" :key="row" color="secondary">Row {{ row }}</Text>
     </VStack>
-    <BottomSheet :is-open="open" :on-open-change="value => open = value" label="Items" height="capped">
+    <BottomSheet :is-open="open" :onOpenChange="value => open = value" label="Items" height="capped">
       <VStack :gap="2">
         <Text color="secondary" aria-live="polite">{{ lastTapped ? `Tapped ${lastTapped}` : 'Tap a row' }}</Text>
         <List has-dividers>

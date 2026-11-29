@@ -26,7 +26,8 @@
 
 import {computed, getCurrentInstance, inject, normalizeStyle, onMounted, ref, ssrContextKey, useAttrs, useTemplateRef, type CSSProperties} from 'vue';
 import {cx, themeProps, toStyle, type ClassInput} from '../../utils';
-import {devPropError, isApplePlatform} from '../../composables';
+import {devPropError} from '../../composables/devWarning';
+import {isApplePlatform} from '../../composables/platform';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {
   registerEnglishFallback,

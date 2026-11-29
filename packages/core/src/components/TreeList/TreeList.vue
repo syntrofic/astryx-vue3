@@ -27,7 +27,7 @@
         :ancestors-is-last="EMPTY_ANCESTORS"
         :pos-in-set="index + 1"
         :set-size="items.length"
-        :on-toggle="handleToggle" />
+        :onToggle="handleToggle" />
     </ul>
   </div>
 </template>
@@ -394,7 +394,7 @@ defineExpose({el: rootEl});
    * ========================================================================== */
   .astryx-tree-list__branch {
     height: 100%;
-    inset-block-start: 0;
+    top: 0;
     position: absolute;
     width: var(--spacing-5);
     z-index: 1;
@@ -471,6 +471,13 @@ defineExpose({el: rootEl});
     /* 共享焦点环（focusOutline.stylex.ts 的 published 形态，见 treeList.css）。 */
     outline: var(--_focus-outline, none);
     outline-offset: var(--_focus-outline-offset, 0);
+  }
+
+  /* 官方 focusWithinOrPublished：行内 treeitem（或其后代控件）键盘聚焦时
+     直接以公开令牌画环（published 变量只覆盖非聚焦行/后代控件场景）。 */
+  .astryx-tree-list-item:has(:focus-visible) {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
   }
 
   .astryx-tree-list__item:focus-visible > .astryx-tree-list__row > .astryx-tree-list-item {

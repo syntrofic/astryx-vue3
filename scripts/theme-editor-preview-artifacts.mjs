@@ -32,16 +32,22 @@ async function bundlePreview(config, pageModule, renderDocument) {
       assetsInlineLimit: Number.MAX_SAFE_INTEGER,
       cssCodeSplit: false,
       modulePreload: false,
-      rolldownOptions: {input: pageModule, output: {format: 'es', codeSplitting: false}},
+      rollupOptions: {input: pageModule, output: {format: 'es', inlineDynamicImports: true}},
     },
   });
   const output = [buildResult].flat().flatMap(result => result.output);
   const chunks = output.filter(file => file.type === 'chunk');
   const assets = output.filter(file => file.type === 'asset');
   const entry = chunks[0];
-  if (chunks.length !== 1 || !entry.isEntry || entry.imports.length || entry.dynamicImports.length ||
-      assets.some(file => !file.fileName.endsWith('.css'))) {
-    throw new Error('The preview has assets that could not be included in its HTML file.');
+  const unpackable = [
+    ...chunks.length !== 1 ? [`${chunks.length} JavaScript chunks`] : [],
+    ...entry && !entry.isEntry ? ['the JavaScript entry is not an entry chunk'] : [],
+    ...entry ? entry.imports.map(file => `static import ${file}`) : [],
+    ...entry?.code.includes('import(') ? entry.dynamicImports.map(file => `dynamic import ${file}`) : [],
+    ...assets.filter(file => !file.fileName.endsWith('.css')).map(file => `asset ${file.fileName}`),
+  ];
+  if (unpackable.length) {
+    throw new Error(`The preview has assets that could not be included in its HTML file: ${unpackable.join(', ')}.`);
   }
   const css = assets.map(file => typeof file.source === 'string' ? file.source : Buffer.from(file.source).toString('utf8')).join('\n');
   const style = `<style>${css.replace(/<\/style/gi, match => match.replace('/', '\\/'))}</style>`;

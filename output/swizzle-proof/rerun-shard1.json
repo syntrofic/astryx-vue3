@@ -1,0 +1,366 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "3e84256ad743aef2fa73e26e6e8a748f1dae534989668294901edd4c4f8ff19f",
+  "slice": null,
+  "chromium": true,
+  "status": "failed",
+  "passed": 9,
+  "failed": 3,
+  "results": [
+    {
+      "key": "core__TimeInput",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "TimeInput",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__LineClamp",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "LineClamp",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ChartCandlestick",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartCandlestick",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "failed",
+          "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(451,55): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'.\n../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(467,60): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'."
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__WeightedSVGIcon",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "WeightedSVGIcon",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Layer",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Layer",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__SnapPaging",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "SnapPaging",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ThreeDScatter",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDScatter",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaVolume",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaVolume",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "failed",
+          "error": "[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-volume\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch.\nHydration completed but contains mismatches."
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaPlaybackRate",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlaybackRate",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "failed",
+          "error": "[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-playback-rate\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch.\nHydration completed but contains mismatches."
+        }
+      ]
+    },
+    {
+      "key": "charts__ChartGrid",
+      "slice": "6/8",
+      "packageName": "@syntrofic/charts",
+      "component": "ChartGrid",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__CircleCheckIndicator",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CircleCheckIndicator",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__TabBar",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TabBar",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

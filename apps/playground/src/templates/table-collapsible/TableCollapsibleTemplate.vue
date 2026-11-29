@@ -198,7 +198,7 @@ function toggleEverything(): void {
             </VStack>
           </StackItem>
           <Button :label="allOpen ? 'Collapse all' : 'Expand all'" variant="ghost" @click="toggleEverything" />
-          <SegmentedControl :value="range" :on-change="setRange" label="Time range">
+          <SegmentedControl :value="range" :onChange="setRange" label="Time range">
             <SegmentedControlItem v-for="id in RANGE_IDS" :key="id" :value="id" :label="id" />
           </SegmentedControl>
         </HStack>

@@ -2,7 +2,7 @@
 // bottomSheetStack 的核心契约（Wave 9 batch B）：
 // 叠放顺序 / 让位（recede + inert）/ 单一 scrim 交接 / 顶层 Escape 只关自身。
 
-import {afterEach, beforeEach, describe, expect, it} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {defineComponent, h, nextTick, ref, type Component} from 'vue';
 import {mount} from '@vue/test-utils';
 import BottomSheet from './BottomSheet.vue';
@@ -30,6 +30,38 @@ async function flush(): Promise<void> {
   await nextTick();
   await nextTick();
   await nextTick();
+}
+
+
+const nativeGetComputedStyle = window.getComputedStyle;
+
+function useOneSecondSheetTransitions(): () => void {
+  const original = nativeGetComputedStyle.bind(window);
+  const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation((element: Element, pseudo?: string | null) => {
+    const base = original(element, pseudo);
+    if (!(element instanceof HTMLElement) || !element.classList.contains('astryx-bottom-sheet') || pseudo != null) {
+      return base;
+    }
+    return {
+      ...base,
+      transition: '',
+      transitionProperty: 'transform, opacity',
+      transitionDuration: '1s, 1s',
+      transitionDelay: '0s, 0s',
+      getPropertyValue: base.getPropertyValue.bind(base),
+    } as CSSStyleDeclaration;
+  });
+  return () => spy.mockRestore();
+}
+
+function panelIn(dialog: HTMLDialogElement): HTMLElement {
+  const panel = dialog.querySelector<HTMLElement>('.astryx-bottom-sheet');
+  if (panel == null) throw new Error('panel missing');
+  return panel;
+}
+
+function transitionEnd(panel: HTMLElement, propertyName: 'transform' | 'opacity'): void {
+  panel.dispatchEvent(new TransitionEvent('transitionend', {propertyName, bubbles: false}));
 }
 
 function dialogs(): HTMLDialogElement[] {
@@ -171,6 +203,7 @@ describe('BottomSheet stack', () => {
           ]);
       },
     });
+    const restoreStyle = useOneSecondSheetTransitions();
     const wrapper = mount(Host, {attachTo: document.body});
     await flush();
     firstOpen.value = true;
@@ -184,6 +217,101 @@ describe('BottomSheet stack', () => {
     const first = dialogByLabel('First');
     expect(first.getAttribute('data-sheet-stack')).toBe('top');
     expect(first.hasAttribute('open')).toBe(true);
+    wrapper.unmount();
+    restoreStyle();
+  });
+
+
+  it('同一提交的一对 close+open 且按压来自旧 sheet：识别为 replace，旧 host 先标记 replaced', async () => {
+    const restoreStyle = useOneSecondSheetTransitions();
+    const firstOpen = ref(true);
+    const secondOpen = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () => h('div', [
+          h(BottomSheet as Component, {
+            isOpen: firstOpen.value,
+            label: 'Old',
+            onOpenChange: (open: boolean) => { firstOpen.value = open; },
+          }, {default: () => h('button', {class: 'old-press'}, 'replace')}),
+          h(BottomSheet as Component, {
+            isOpen: secondOpen.value,
+            label: 'New',
+            onOpenChange: (open: boolean) => { secondOpen.value = open; },
+          }, {default: () => 'new'}),
+        ]);
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    await flush();
+    const oldDialog = dialogByLabel('Old');
+    const press = oldDialog.querySelector<HTMLElement>('.old-press');
+    expect(press).not.toBeNull();
+    press!.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}));
+
+    firstOpen.value = false;
+    secondOpen.value = true;
+    await flush();
+
+    expect(oldDialog.getAttribute('data-sheet-stack')).toBe('replaced');
+    expect(oldDialog.hasAttribute('inert')).toBe(true);
+    expect(dialogByLabel('New').hasAttribute('open')).toBe(true);
+
+    transitionEnd(panelIn(dialogByLabel('New')), 'transform');
+    await flush();
+    transitionEnd(panelIn(oldDialog), 'transform');
+    await flush();
+    transitionEnd(panelIn(oldDialog), 'opacity');
+    await flush();
+    expect(panelIn(oldDialog).className).toContain('astryx-bottom-sheet--hidden');
+    restoreStyle();
+    wrapper.unmount();
+  });
+
+  it('同一提交关闭整个栈：closing group 只在最后一张退出后归还一次焦点', async () => {
+    const restoreStyle = useOneSecondSheetTransitions();
+    const firstOpen = ref(false);
+    const secondOpen = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () => h('div', [
+          h('button', {class: 'opener'}, 'open'),
+          h(BottomSheet as Component, {
+            isOpen: firstOpen.value,
+            label: 'Bottom',
+            onOpenChange: (open: boolean) => { firstOpen.value = open; },
+          }, {default: () => 'bottom'}),
+          h(BottomSheet as Component, {
+            isOpen: secondOpen.value,
+            label: 'Top',
+            onOpenChange: (open: boolean) => { secondOpen.value = open; },
+          }, {default: () => 'top'}),
+        ]);
+      },
+    });
+    const wrapper = mount(Host, {attachTo: document.body});
+    const opener = document.body.querySelector<HTMLElement>('.opener')!;
+    opener.focus();
+    firstOpen.value = true;
+    await flush();
+    secondOpen.value = true;
+    await flush();
+
+    firstOpen.value = false;
+    secondOpen.value = false;
+    await flush();
+    const bottom = dialogByLabel('Bottom');
+    const top = dialogByLabel('Top');
+    expect(bottom.getAttribute('data-sheet-stack')).toBe('exiting');
+    expect(top.getAttribute('data-sheet-stack')).toBe('exiting');
+
+    transitionEnd(panelIn(top), 'transform');
+    await flush();
+    expect(document.activeElement).not.toBe(opener);
+    transitionEnd(panelIn(bottom), 'transform');
+    await flush();
+    expect(document.activeElement).toBe(opener);
+    restoreStyle();
     wrapper.unmount();
   });
 });

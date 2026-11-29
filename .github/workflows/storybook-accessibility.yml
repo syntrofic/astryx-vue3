@@ -112,6 +112,10 @@ jobs:
           node scripts/parity/a11y-storybook.mjs "${scope[@]}" --concurrency 4 \
             --shard "$SHARD_INDEX/$SHARD_COUNT" --shard-output "$RUNNER_TEMP/vue-axe-shard-$SHARD_INDEX.json"
       - name: Upload shard
+        # The scanner writes diagnostic shard evidence even when scan or
+        # resolution errors make the scan step nonzero. Keep that evidence
+        # instead of losing the whole shard before merge/report diagnosis.
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: vue-axe-shard-${{ matrix.shard }}

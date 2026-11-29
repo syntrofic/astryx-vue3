@@ -8,10 +8,6 @@
  */
 
 @layer astryx-base {
-  .astryx-citation:focus-visible {
-    outline-width: var(--focus-outline-width);
-    outline-style: var(--focus-outline-style);
-    outline-color: var(--focus-outline-color);
-    outline-offset: var(--focus-outline-offset);
-  }
+  /* 官方 Citation.tsx 不组合 focusOutlineProps（无焦点环声明；oracle citation
+     无 outline-*）。本文件仅保留为索引入口。 */
 }

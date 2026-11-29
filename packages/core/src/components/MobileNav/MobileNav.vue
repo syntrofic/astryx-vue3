@@ -100,7 +100,7 @@ import {trackInteractionModalityIn} from '../../utils/interactionModality';
 import {isCoarsePointer} from '../../composables/mediaQuery';
 import {ModalAnnounceProvider} from '../../composables/ModalAnnounceProvider';
 import {LayerContentBoundary, LayerDepthProvider} from '../Layer/layerScopedContext';
-import {computed, mergeProps, onBeforeUnmount, onMounted, ref, useAttrs, useId, watch} from 'vue';
+import {computed, mergeProps, onBeforeUnmount, onMounted, ref, useAttrs, useId, watch, type Component, type VNodeChild} from 'vue';
 import {themeProps} from '../../utils';
 import {useAppShellMobile} from '../AppShell';
 import {Button} from '../Button';
@@ -117,7 +117,7 @@ registerEnglishFallback(english);
 const props = withDefaults(defineProps<{
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
-  header?: unknown;
+  header?: VNodeChild | Component;
   width?: number;
   side?: 'start' | 'end' | 'auto';
   label?: string;
@@ -248,9 +248,12 @@ function clearPendingExit() {
 }
 
 function setOpen(next: boolean): void {
-  if (props.onOpenChange != null) props.onOpenChange(next);
-  else if (next) appShellMobile.openMobileNav();
-  else appShellMobile.closeMobileNav();
+  // 有调用方回调时，`emit('openChange')` 本身就是这一次回调；没有回调时
+  // 才回退到 AppShell 上下文。手动先调 prop 会让同一个打开/关闭动作通知两遍。
+  if (props.onOpenChange == null) {
+    if (next) appShellMobile.openMobileNav();
+    else appShellMobile.closeMobileNav();
+  }
   emit('openChange', next);
   emit('update:open', next);
 }
@@ -393,8 +396,27 @@ defineExpose({
 
 <style>
 @layer astryx-base {
-  /* src/MobileNav/MobileNav.tsx :: dialog */
+  /* src/MobileNav/MobileNav.tsx :: layerTextReset.reset + layerStructureReset.reset + dialog
+     （官方 dialog 先组合两个共享 reset，再组合 styles.dialog） */
   .astryx-mobile-nav__dialog {
+    font-family: var(--font-family-body);
+    font-size: var(--text-body-size);
+    font-weight: var(--text-body-weight);
+    line-height: var(--text-body-leading);
+    font-style: normal;
+    text-align: start;
+    text-align-last: auto;
+    text-indent: 0;
+    text-transform: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-shadow: none;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: manual;
+    --step-connector-gap: initial;
+    --_astryx-text-overflow-wrap: initial;
     position: fixed;
     margin: 0;
     padding: 0;
@@ -501,9 +523,9 @@ defineExpose({
     min-height: var(--spacing-12);
     padding-inline: var(--spacing-2);
     flex-shrink: 0;
-    border-block-end-width: var(--border-width);
-    border-block-end-style: solid;
-    border-block-end-color: var(--color-border);
+    border-bottom-width: var(--border-width);
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-border);
   }
 
   /* src/MobileNav/MobileNav.tsx :: headerNoTitle */

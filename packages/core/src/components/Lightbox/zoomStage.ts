@@ -1,6 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Lightbox/zoomStage.ts（472 行，逐行对齐）
-// 以及 src/motion/{rubberBand,resolveSnapPoint,projection}.ts 的最小依赖子集。
+// 以及 src/motion/{rubberBand,resolveSnapPoint,projection}.ts 的依赖子集。
+// 惯性 coast/decay 本体在共享内核（motion/coast.ts、motion/decay.ts），
+// 由 useZoomStage 经 animator.decay 播放，此处不再保留副本。
 
 /**
  * @file zoomStage.ts
@@ -13,8 +15,8 @@
  * （iOS 26.2 实测，逐值保留）。
  */
 
-import {toSpring, solveSpring, type SpringDescription} from './motionEngine';
-import type {MotionCurve} from './motionEngine';
+import {type SpringDescription} from './motionEngine';
+import {resolveSnapPoint} from '../../motion/resolveSnapPoint';
 
 /** 官方 `zoomMedia` 的数值子集。 */
 export const ZOOM_MEDIA = {
@@ -32,14 +34,8 @@ export const ZOOM_MEDIA = {
   },
 } as const;
 
-/** UIScrollView 的减速率（每毫秒速度因子，官方 scroll.decelerationRate.normal）。 */
-export const SCROLL_DECELERATION_RATE = 0.998;
-
 /** 官方 springs.settle（SwiftUI `.smooth`：duration 0.5, bounce 0）。 */
 export const SETTLE_SPRING: SpringDescription = {duration: 0.5, bounce: 0};
-
-/** 官方 scroll.bounce（UIScrollView 回弹，与 settle 同值）。 */
-export const SCROLL_BOUNCE_SPRING: SpringDescription = {duration: 0.5, bounce: 0};
 
 // ---------------------------------------------------------------------------
 // rubber band（官方 motion/rubberBand.ts）
@@ -98,170 +94,6 @@ export function rubberBandUnclamp(
     return max + rubberBandInverse(displayed - max, dimension, coefficient);
   }
   return displayed;
-}
-
-// ---------------------------------------------------------------------------
-// 动量：官方 motion/decay.ts + projection.ts 的最小实现
-// ---------------------------------------------------------------------------
-
-function decayConstant(rate: number): number {
-  return -1000 * Math.log(rate);
-}
-
-/** 某速度的滑行距离（UIScrollView 的衰减）。 */
-export function decayRestDistance(
-  velocity: number,
-  rate: number = SCROLL_DECELERATION_RATE,
-): number {
-  return velocity / decayConstant(rate);
-}
-
-/** 一条指数衰减曲线（官方 solveDecay）。 */
-export interface DecayCurve {
-  readonly from: number;
-  readonly rest: number;
-  value(t: number): number;
-  velocity(t: number): number;
-  settleTime(threshold: number): number;
-  timeToReach(target: number): number | null;
-}
-
-export function solveDecay({
-  from,
-  velocity,
-  rate = SCROLL_DECELERATION_RATE,
-}: {
-  from: number;
-  velocity: number;
-  rate?: number;
-}): DecayCurve {
-  const lambda = decayConstant(rate);
-  const rest = from + velocity / lambda;
-  const speed0 = Math.abs(velocity);
-  return {
-    from,
-    rest,
-    value: t => from + (velocity * -Math.expm1(-lambda * t)) / lambda,
-    velocity: t => velocity * Math.exp(-lambda * t),
-    settleTime: threshold => {
-      const remaining = speed0 / lambda;
-      if (!(threshold > 0)) return Infinity;
-      return remaining <= threshold ? 0 : Math.log(remaining / threshold) / lambda;
-    },
-    timeToReach: target => {
-      if (velocity === 0) return target === from ? 0 : null;
-      const fraction = (lambda * (target - from)) / velocity;
-      if (fraction < 0 || fraction >= 1) return null;
-      return -Math.log1p(-fraction) / lambda;
-    },
-  };
-}
-
-/** 释放投影距离（WWDC18）。 */
-export function projectDistance(
-  velocity: number,
-  rate: number = SCROLL_DECELERATION_RATE,
-): number {
-  return ((velocity / 1000) * rate) / (1 - rate);
-}
-
-/** 把一条弹簧曲线延长到 duration 之后保持终点。 */
-function settlingCurve(
-  duration: number,
-  end: number,
-  at: (t: number) => number,
-  velocity: (t: number) => number,
-): MotionCurve {
-  return {
-    duration,
-    at: t => (t >= duration ? end : at(t)),
-    velocity: t => (t >= duration ? 0 : velocity(t)),
-  };
-}
-
-/**
- * 一次释放的 x/y 动量曲线（官方 motion/coast.ts 的最小实现）：在界内按
- * UIScrollView 的减速率滑行、到边交接给回弹弹簧；越界释放直接弹回。
- */
-export function coastCurves(
-  from: {x: number; y: number},
-  velocity: {x?: number; y?: number},
-  bounds?: Partial<Record<'x' | 'y', {min: number; max: number}>>,
-): Partial<Record<'x' | 'y', MotionCurve>> {
-  const bounce = toSpring(SCROLL_BOUNCE_SPRING);
-  const curves: Partial<Record<'x' | 'y', MotionCurve>> = {};
-  for (const key of ['x', 'y'] as const) {
-    const v0 = velocity[key];
-    if (v0 == null || !Number.isFinite(v0)) continue;
-    const start = from[key];
-    const threshold = 0.05;
-    const range = bounds?.[key];
-    if (range != null && (start < range.min || start > range.max)) {
-      const edge = start < range.min ? range.min : range.max;
-      const back = solveSpring(bounce, {from: start, to: edge, velocity: v0});
-      curves[key] = settlingCurve(
-        back.settleTime(threshold),
-        edge,
-        t => back.value(t),
-        t => back.velocity(t),
-      );
-      continue;
-    }
-    const glide = solveDecay({from: start, velocity: v0});
-    const edge =
-      range == null
-        ? null
-        : glide.rest < range.min
-          ? range.min
-          : glide.rest > range.max
-            ? range.max
-            : null;
-    const hit = edge == null ? null : glide.timeToReach(edge);
-    if (edge != null && hit != null) {
-      const spring = solveSpring(bounce, {
-        from: edge,
-        to: edge,
-        velocity: glide.velocity(hit),
-      });
-      curves[key] = settlingCurve(
-        hit + spring.settleTime(threshold),
-        edge,
-        t => (t < hit ? glide.value(t) : spring.value(t - hit)),
-        t => (t < hit ? glide.velocity(t) : spring.velocity(t - hit)),
-      );
-    } else if (v0 === 0) {
-      curves[key] = settlingCurve(0, start, () => start, () => 0);
-    } else {
-      curves[key] = settlingCurve(
-        glide.settleTime(threshold * 2),
-        edge ?? glide.rest,
-        t => glide.value(t),
-        t => glide.velocity(t),
-      );
-    }
-  }
-  return curves;
-}
-
-/** 官方 resolveSnapPoint 的最小两点版本（拖拽关闭的提交判定用）。 */
-export function nearestSnapIndex(
-  points: readonly number[],
-  projected: number,
-  velocity: number,
-): number {
-  let best = 0;
-  let bestDistance = Infinity;
-  for (let i = 0; i < points.length; i++) {
-    const point = points[i]!;
-    const distance = Math.abs(point - projected);
-    const isTie = Math.abs(distance - bestDistance) < 1e-9;
-    const isAhead = Math.sign(point - (points[best] ?? point)) === Math.sign(velocity);
-    if (distance < bestDistance - 1e-9 || (isTie && isAhead)) {
-      best = i;
-      bestDistance = distance;
-    }
-  }
-  return best;
 }
 
 // ---------------------------------------------------------------------------
@@ -611,17 +443,20 @@ export function dismissChromeAlpha(travel: number): number {
 
 /**
  * 释放的拖拽关闭是否提交：由 Core 的释放规则决定（投射滑行 + 向回释放取消）。
- * 两点 [0, 2·cancelTravel] 的中点是 cancelTravel。
+ * 两点 [0, 2·cancelTravel] 的中点是 cancelTravel。逐字对齐官方（共享
+ * resolveSnapPoint：无 flick 规则，投影独自决定；向回释放取消到 start=0）。
  */
 export function dismissCommits(travel: number, velocityY: number): boolean {
-  const {cancelTravel} = ZOOM_MEDIA.dismiss;
-  const projected = travel + projectDistance(velocityY, dismissProjectionRate());
-  const index = nearestSnapIndex([0, 2 * cancelTravel], projected, velocityY);
-  // 向回释放（速度朝起点）取消。
-  if (velocityY !== 0 && Math.sign(velocityY) === Math.sign(0 - travel)) {
-    return false;
-  }
-  return index === 1;
+  const {cancelTravel, projectionRate} = ZOOM_MEDIA.dismiss;
+  const release = resolveSnapPoint({
+    points: [0, 2 * cancelTravel],
+    position: travel,
+    velocity: velocityY,
+    flickThreshold: Number.POSITIVE_INFINITY,
+    projection: {seconds: projectionRate / (1 - projectionRate) / 1000},
+    start: 0,
+  });
+  return release.index === 1;
 }
 
 /** 已关闭照片无缩略图可回时直落下去：顶边越过 bottom（舞台 px）。 */
@@ -633,11 +468,4 @@ export function dismissExitY(
   return (
     Math.max(shown.y, Math.max(bottom, geometry.height) - geometry.fit.y) + 1
   );
-}
-
-/** 计算 dismissCommits 的投射率（官方 rateForProjection 的等价）。 */
-export function dismissProjectionRate(): number {
-  const seconds = ZOOM_MEDIA.dismiss.projectionRate / (1 - ZOOM_MEDIA.dismiss.projectionRate) / 1000;
-  const ms = seconds * 1000;
-  return ms / (1 + ms);
 }

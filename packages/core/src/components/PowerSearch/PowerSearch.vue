@@ -90,6 +90,7 @@
         :is-open="isSheetOpen"
         :final-focus-ref="triggerFinalFocusRef"
         :config="internalConfig"
+        :config-prop="props.config"
         :filters="props.filters"
         :is-read-only="isReadOnly"
         :is-disabled="isDisabled"
@@ -99,8 +100,9 @@
         :max-search-results="props.maxSearchResults"
         :max-operator-menu-items="maxOperatorMenuItems"
         :timezone-i-d="timezoneID"
-        :save-button-label="popoverSaveButtonLabel"
+        :save-button-label="props.popoverSaveButtonLabel"
         :result-count-text="resultCountText"
+        :components="props.components"
         @open-change="handleSheetOpenChange"
         @save="handleSheetSave" />
     </template>
@@ -134,8 +136,8 @@
         :status-variant="statusVariant"
         :container-class-name="callerClass"
         :container-style="callerStyle"
-        :on-focus="handleFocusIn"
-        :on-blur="handleFocusOut"
+        :onFocus="handleFocusIn"
+        :onBlur="handleFocusOut"
         presentation="popover"
         @change="handleTokenizerChange" />
     </PowerSearchTokenizerScope>
@@ -155,36 +157,43 @@
     :trap-focus="false"
     :autofocus="false"
     :return-focus="false"
-    :role="popoverRole"
-    :aria-label="popoverDialogLabel"
+    :has-entrance-animation="false"
     class="astryx-power-search__popover"
     @update:open="handleLayerOpenChange">
-    <template v-if="isPopoverOpen">
-      <component
-        :is="editorOverride"
-        v-if="editorOverride != null"
-        :key="editorKey"
-        :config="config"
-        :filter="popoverPartialFilter"
-        :mode="popoverMode"
-        :on-save="handlePopoverSave"
-        :on-cancel="handlePopoverCancel"
-        :save-button-label="popoverSaveButtonLabel"
-        :is-read-only="isReadOnly"
-        :timezone-i-d="timezoneID" />
-      <PowerSearchEditPopover
-        v-else
-        :key="editorKey"
-        :config="internalConfig"
-        :filter="popoverPartialFilter"
-        :mode="popoverMode"
-        :on-save="handlePopoverSave"
-        :on-cancel="handlePopoverCancel"
-        :save-button-label="popoverSaveButtonLabel"
-        :max-menu-items="maxOperatorMenuItems"
-        :is-read-only="isReadOnly"
-        :timezone-i-d="timezoneID" />
-    </template>
+    <PopoverSurfaceBox
+      :open="isPopoverOpen"
+      :role="popoverRole ?? 'none'"
+      :is-modal="false"
+      :label="popoverDialogLabel"
+      :has-close-button="false"
+      :xstyle="popoverEntranceStyle">
+      <template v-if="isPopoverOpen">
+        <component
+          :is="editorOverride"
+          v-if="editorOverride != null"
+          :key="editorKey"
+          :config="config"
+          :filter="popoverPartialFilter"
+          :mode="popoverMode"
+          :onSave="handlePopoverSave"
+          :onCancel="handlePopoverCancel"
+          :save-button-label="popoverSaveButtonLabel"
+          :is-read-only="isReadOnly"
+          :timezone-i-d="timezoneID" />
+        <PowerSearchEditPopover
+          v-else
+          :key="editorKey"
+          :config="internalConfig"
+          :filter="popoverPartialFilter"
+          :mode="popoverMode"
+          :onSave="handlePopoverSave"
+          :onCancel="handlePopoverCancel"
+          :save-button-label="popoverSaveButtonLabel"
+          :max-menu-items="maxOperatorMenuItems"
+          :is-read-only="isReadOnly"
+          :timezone-i-d="timezoneID" />
+      </template>
+    </PopoverSurfaceBox>
   </Layer>
 </template>
 
@@ -247,6 +256,8 @@ import {
 import {Icon} from '../Icon';
 import type {IconName} from '../Icon';
 import {Layer} from '../Layer';
+import {layerAnimations} from '../Layer/layerAnimations.stylex';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {TypeaheadItem} from '../Typeahead';
 import {
   Tokenizer,
@@ -915,6 +926,7 @@ const editedBuiltInFilter = computed<PowerSearchFilter | undefined>(() => {
   return hasTokenOverride ? undefined : filter;
 });
 
+const popoverEntranceStyle = layerAnimations.below as CSSProperties;
 const popoverRole = computed(() =>
   editedBuiltInFilter.value != null ? 'dialog' : undefined,
 );
@@ -1341,18 +1353,18 @@ if (import.meta.env.DEV) {
   }
   .astryx-power-search__bs-header {
     position: sticky;
-    inset-block-start: 0;
+    top: 0;
     z-index: 1;
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
     padding-inline: var(--spacing-4);
     background-color: var(--color-background-surface);
   }
   .astryx-power-search__bs-header-scrolls-to-top {
-    margin-block-start: calc(-1 * var(--spacing-6));
-    padding-block-start: var(--spacing-6);
+    margin-top: calc(-1 * var(--spacing-6));
+    padding-top: var(--spacing-6);
   }
   .astryx-power-search__bs-header-row {
     display: flex;
@@ -1371,7 +1383,7 @@ if (import.meta.env.DEV) {
     flex-direction: column;
     gap: var(--spacing-4);
     padding-inline: var(--spacing-4);
-    padding-block-end: var(--spacing-4);
+    padding-bottom: var(--spacing-4);
   }
   .astryx-power-search__bs-scroll-viewport {
     flex-grow: 1;
@@ -1385,11 +1397,11 @@ if (import.meta.env.DEV) {
     flex-direction: column;
     gap: var(--spacing-4);
     padding-inline: var(--spacing-4);
-    padding-block-end: var(--spacing-4);
+    padding-bottom: var(--spacing-4);
   }
   .astryx-power-search__bs-footer {
     position: sticky;
-    inset-block-end: 0;
+    bottom: 0;
     z-index: 1;
     display: flex;
     align-items: center;
@@ -1401,7 +1413,7 @@ if (import.meta.env.DEV) {
   }
   .astryx-power-search__bs-fixed-footer {
     position: relative;
-    inset-block-end: auto;
+    bottom: auto;
     flex-shrink: 0;
   }
   .astryx-power-search__bs-footer-equal-action {
@@ -1436,7 +1448,7 @@ if (import.meta.env.DEV) {
     font-weight: var(--font-weight-bold);
   }
   .astryx-power-search__bs-editor-input {
-    padding-block-start: var(--spacing-1);
+    padding-top: var(--spacing-1);
   }
   .astryx-power-search__sheet-touch-hit-area::after {
     content: var(--_power-search-sheet-hit-content);

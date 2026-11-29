@@ -3,16 +3,19 @@
     v-if="surface === 'desktop' || usesTypedTimeWithNativeDate"
     ref="surfaceField"
     v-bind="(surfaceBindings() as any)"
+    :entryErrorBehavior="props.entryErrorBehavior"
     :uses-native-date="usesTypedTimeWithNativeDate"
-    :on-entry-error-change="props.onEntryErrorChange ? forwardEntryError : undefined" />
+    :onEntryErrorChange="props.onEntryErrorChange ? forwardEntryError : undefined" />
   <DateTimeInputNativeField
     v-else-if="surface === 'native'"
     ref="surfaceField"
     v-bind="(surfaceBindings() as any)"
-    :on-entry-error-change="props.onEntryErrorChange" />
+    :entryErrorBehavior="props.entryErrorBehavior"
+    :onEntryErrorChange="props.onEntryErrorChange" />
   <TouchDateTimeField
     v-else
     ref="surfaceField"
+    :key="resolvedCalendar"
     v-bind="(surfaceBindings() as any)" />
 </template>
 
@@ -43,11 +46,12 @@
  */
 
 import {useSize} from '../SizeContext';
-import {computed, useAttrs, useTemplateRef} from 'vue';
+import {computed, useAttrs, useTemplateRef, watch} from 'vue';
 import {
   TOUCH_QUERY,
   useDevWarning,
   useMediaQuery,
+  warnOnce,
 } from '../../composables';
 import DateTimeInputPointerField from './DateTimeInputPointerField.vue';
 import DateTimeInputNativeField from './DateTimeInputNativeField.vue';
@@ -130,6 +134,28 @@ const presentation = computed(() =>
   ),
 );
 
+/** 官方 useCalendarPresentation：显式 native 被非 Gregorian 否决时开发期 warnOnce。 */
+const isNativeOverridden = computed(
+  () =>
+    props.presentation === 'native' &&
+    !isGregorianCalendar(resolvedCalendar.value),
+);
+watch(
+  [isNativeOverridden, resolvedCalendar],
+  ([overridden, currentCalendar]) => {
+    if (!overridden) return;
+    warnOnce(
+      `presentation-native-calendar:DateTimeInput:${currentCalendar}`,
+      'DateTimeInput',
+      `presentation="native" shows the Astryx picker in the "${currentCalendar}" ` +
+        'calendar, because the native date control shows only Gregorian ' +
+        'dates: the popover on a fine pointer and the bottom sheet on a ' +
+        'coarse pointer.',
+    );
+  },
+  {immediate: true, flush: 'post'},
+);
+
 const surface = computed(() =>
   resolvePickerPresentation(presentation.value, isTouch.value),
 );
@@ -153,6 +179,9 @@ function surfaceBindings(): Record<string, unknown> {
   delete out.nativePicker;
   delete out.onChange;
   delete out.onEntryErrorChange;
+  // Touch 表面不接收 typed entry-error 配置（官方 sheetProps 解构掉它）；
+  // typed/native wrapper 在模板里显式补回，避免经 attrs 落 DOM。
+  delete out.entryErrorBehavior;
   // Surfaces receive the RESOLVED calendar (official DateTimeInput.tsx).
   out.calendar = resolvedCalendar.value;
   out.size = size.value;

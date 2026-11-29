@@ -177,9 +177,9 @@
  *   焦点还给打开查看器的控件，焦点环跟随最近输入方式。
  * - 动态页面位置沿用官方「内联 CSS 变量」形态：
  *   `--astryx-lightbox-page-offset: calc(i * (100% + 40px))`（zoomMedia.viewer.pageGap = 40）。
- * - 缩放/手势按 docs/08 允许「最小等价实现」并登记 TEMP-PENDING（见 README 与
- *   docs/parity/Lightbox.md）：pinch / wheel / 惯性 / 拖拽关闭 / 滑动翻页 /
- *   spring 动画的其余差异见对照文档。
+ * - 缩放/手势已移植到共享手势与 motion 内核之上：pinch（含 ctrl+wheel）/
+ *   惯性 coast（animator.decay，Reduce Motion 下保持动量）/ 拖拽关闭 /
+ *   滑动翻页 / spring 连续性均逐字对齐官方；剩余偏差见 docs/parity/Lightbox.md。
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
@@ -199,9 +199,11 @@ import {
 } from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {
+  capturePressFocus,
   focusForLastInput,
   moveFocusLeftBehind,
   noteFocusWithin,
+  prePressOpener,
   prepareFocusReturnOnRemoval,
   returnFocusForLastInput,
 } from '../../utils/focusReturn';
@@ -439,8 +441,16 @@ function syncDialogState(): void {
 
   if (isOpen.value) {
     if (!isNativeDialogOpen(dialog)) {
+      const doc = dialog.ownerDocument;
+      capturePressFocus(doc);
       const active = activeElementFor(dialog);
-      triggerElement = isHTMLElement(active) ? active : null;
+      // WebKit 在按压瞬间把已聚焦的 button blur 到 body（mousedown 默认动作），
+      // 此时读 activeElement 只能拿到页面根；按官方焦点归还契约回补按压前的
+      // 焦点快照。其它引擎快照永不启用（activeElement 仍正确）。
+      triggerElement =
+        isHTMLElement(active) && active !== doc.body && active !== doc.documentElement
+          ? active
+          : (prePressOpener(doc) ?? (isHTMLElement(active) ? active : null));
       showHost(dialog);
       focusFirstControl(dialog);
     }
@@ -580,9 +590,14 @@ function setBackdropMoving(moving: boolean): void {
   else dialog.style.removeProperty('--_lightbox-backdrop-filter');
 }
 
+// 遮罩移动一次计一次数：释放的动画落定只在之后没有再次移动遮罩时才恢复模糊
+// （官方 backdropMovesRef）。
+let backdropMoves = 0;
+
 /** 打开 / 关闭 / 换页后把照片、遮罩与控件恢复到静止。 */
 function restoreAfterDismissal(): void {
   zoomStage.reset();
+  backdropMoves += 1;
   setBackdropMoving(false);
   const faded = fadedEngines;
   fadedEngines = [];
@@ -617,6 +632,7 @@ const zoomStage = useZoomStage(zoom, {
     onDrag: travel => {
       const {backdrop, chrome} = dismissFades();
       fadedEngines = [...(backdrop == null ? [] : [backdrop]), ...chrome];
+      backdropMoves += 1;
       setBackdropMoving(true);
       backdrop?.set({opacity: dismissBackdropAlpha(travel)});
       const opacity = dismissChromeAlpha(travel);
@@ -630,20 +646,21 @@ const zoomStage = useZoomStage(zoom, {
         ? ZOOM_MEDIA.dismiss.dismissSizeSpring
         : (toSpring(SETTLE_SPRING) as unknown as SpringDescription);
       const opacity = dismisses ? 0 : 1;
+      const move = (backdropMoves += 1);
       setBackdropMoving(true);
       const backdropMotion = backdrop?.animate(
         {opacity},
         {spring, touchRelease: touch},
       );
-      const chromeMotions = chrome.map(animator =>
-        animator.animate({opacity}, {spring, touchRelease: touch}),
-      );
-      if (!dismisses) {
-        void Promise.all([
-          ...(backdropMotion == null ? [] : [backdropMotion.finished]),
-          ...chromeMotions.map(motion => motion.finished),
-        ]).then(() => setBackdropMoving(false));
+      for (const animator of chrome) {
+        animator.animate({opacity}, {spring, touchRelease: touch});
       }
+      // 回到静止：模糊恢复，除非遮罩在此期间又移动过（官方 backdropMovesRef）。
+      void backdropMotion?.finished.then(() => {
+        if (!dismisses && backdropMoves === move) {
+          setBackdropMoving(false);
+        }
+      });
     },
     onDismissed: () => {
       handleClose();
@@ -742,6 +759,10 @@ watch(
   {flush: 'post'},
 );
 onMounted(() => {
+  // WebKit 按压落焦偏差：捕获监听必须早于任何按压就位——syncDialogState 里再装
+  // 时打开 viewer 的那次按压已经把焦点 blur 走了。挂载即装（幂等，每文档一次）。
+  const doc = dialogEl.value?.ownerDocument ?? null;
+  if (doc) capturePressFocus(doc);
   void nextTick(() => {
     if (isOpen.value) restoreAfterDismissal();
   });
@@ -1036,7 +1057,9 @@ const captionTextStyle = computed(() => ({
   '--astryx-lightbox-caption-beside-toggle': `${captionToggleWidth.value}px`,
 }));
 const captionToggleEl = shallowRef<HTMLElement | null>(null);
-const captionTouchHitArea = useTouchHitArea(() => isOpen.value && hasCaptionToggle.value);
+// 官方 `useTouchHitArea(hasCaptionToggle)`：开关一需要就拿 44px 粗指针命中带；
+// 不再额外按 isOpen 关门（官方 hook 不看 isOpen）。
+const captionTouchHitArea = useTouchHitArea(hasCaptionToggle);
 function bindCaptionToggle(node: unknown): void {
   const element = resolveAnchor(node);
   captionToggleEl.value = element;
@@ -1627,8 +1650,8 @@ useModalOutlet(dialogEl, () => isOpen.value);
     /* caption Text 的 type（SYNC：本文件 Text 的 type="body"） */
     font-size: var(--text-body-size);
     line-height: var(--text-body-leading);
-    block-size: calc(var(--spacing-2) + 2lh);
-    padding-block-end: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
+    height: calc(var(--spacing-2) + 2lh);
+    padding-bottom: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
     background-color: color-mix(in srgb, var(--color-on-light) 90%, transparent);
   }
 
@@ -1692,7 +1715,7 @@ useModalOutlet(dialogEl, () => isOpen.value);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: var(--astryx-lightbox-caption-lines);
-    inline-size: var(--astryx-lightbox-caption-width);
+    width: var(--astryx-lightbox-caption-width);
     shape-outside: inset(calc(100% - 1lh + 0.5px) 0 0 0);
   }
 
@@ -1700,12 +1723,25 @@ useModalOutlet(dialogEl, () => isOpen.value);
   .astryx-lightbox__caption-toggle {
     position: absolute;
     inset-inline-end: var(--spacing-3);
-    inset-block-end: 0;
+    bottom: 0;
+  }
+
+  /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
+     粗指针下 caption toggle 的 `::after` 是不可见命中带；insets 由共享
+     useTouchHitArea/watchHitArea 测量并写到同一元素上。宿主本身 absolute，
+     已经是命中带的 containing block。 */
+  @media (pointer: coarse) {
+    .astryx-lightbox__caption-toggle::after {
+      content: '';
+      position: absolute;
+      inset: calc((var(--astryx-hit-inset-top, 0px) + var(--_hit-border-top, 0px)) * -1) calc((var(--astryx-hit-inset-right, 0px) + var(--_hit-border-right, 0px)) * -1) calc((var(--astryx-hit-inset-bottom, 0px) + var(--_hit-border-bottom, 0px)) * -1) calc((var(--astryx-hit-inset-left, 0px) + var(--_hit-border-left, 0px)) * -1);
+      clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) var(--astryx-hit-inset-top, 0px), calc(100% - var(--astryx-hit-inset-right, 0px)) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) calc(100% - var(--astryx-hit-inset-bottom, 0px)), var(--astryx-hit-inset-left, 0px) var(--astryx-hit-inset-top, 0px));
+    }
   }
 
   /* ---- styles.captionTextToggleOwnLine ---- */
   .astryx-lightbox__caption.astryx-lightbox__caption-text--own-toggle-line {
-    padding-block-end: 1lh;
+    padding-bottom: 1lh;
   }
 
   /* ---- styles.captionToggleHidden ---- */
@@ -1717,16 +1753,16 @@ useModalOutlet(dialogEl, () => isOpen.value);
   .astryx-lightbox__caption-open {
     position: absolute;
     inset-inline: 0;
-    inset-block-end: 0;
+    bottom: 0;
     justify-content: center;
     max-width: none;
-    padding-block-end: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
     background-color: color-mix(in srgb, var(--color-on-light) 90%, transparent);
   }
 
   /* ---- styles.captionTextOpen ---- */
   .astryx-lightbox__caption-text--open {
-    max-block-size: calc(60dvh - var(--spacing-3) - env(safe-area-inset-bottom, 0px));
+    max-height: calc(60dvh - var(--spacing-3) - env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     touch-action: pan-y pinch-zoom;
   }
@@ -1782,8 +1818,8 @@ useModalOutlet(dialogEl, () => isOpen.value);
 
   /* ---- styles.caption ---- */
   .astryx-lightbox__caption {
-    padding-block-start: var(--spacing-2);
-    padding-block-end: 0;
+    padding-top: var(--spacing-2);
+    padding-bottom: 0;
     padding-inline: var(--spacing-3);
     max-width: 600px;
     flex-shrink: 0;

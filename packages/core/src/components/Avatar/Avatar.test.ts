@@ -24,6 +24,20 @@ function attr(html: string, name: string): string | undefined {
   return html.match(new RegExp(`${name}="([^"]*)"`))?.[1];
 }
 
+// 官方 useTooltip 不传 lazyMount：层从挂载起常驻 DOM（keepsMounted），开/关
+// 可见性由 Popover API（jsdom 无 API，由 display 回退）承担。因此
+// querySelector 命中的是「存在」，可见性要另行判断。
+function tooltipShown(el: HTMLElement | null | undefined): boolean {
+  if (!el) return false;
+  if (typeof el.showPopover === 'function') return el.matches(':popover-open');
+  return el.style.display !== 'none';
+}
+
+function visibleTooltip(): HTMLElement | null {
+  const all = document.body.querySelectorAll<HTMLElement>('[role="tooltip"]');
+  return Array.from(all).find(el => tooltipShown(el)) ?? null;
+}
+
 describe('Avatar', () => {
   it('SSR：默认渲染装饰性 div + 稳定类 + 默认 data-* + 默认人形图标', async () => {
     const html = await renderSsr();
@@ -276,16 +290,21 @@ describe('Avatar', () => {
     const wrapper = mount(Avatar, {props: {name: 'John Doe'}, attachTo: document.body});
     await nextTick();
     await nextTick();
-    expect(document.body.querySelector('[role="tooltip"]')).toBeNull();
+    // 常驻层：挂载起就在 DOM 但隐藏，无可见 tooltip。
+    expect(visibleTooltip()).toBeNull();
 
     const root = wrapper.find('.astryx-avatar').element;
     root.dispatchEvent(new MouseEvent('mouseenter'));
     await vi.waitFor(() => {
-      expect(document.body.querySelector('[role="tooltip"]')?.textContent).toBe('John Doe');
+      expect(visibleTooltip()?.textContent).toBe('John Doe');
     });
 
     root.dispatchEvent(new MouseEvent('mouseleave'));
-    await vi.waitFor(() => expect(document.body.querySelector('[role="tooltip"]')).toBeNull());
+    await vi.waitFor(() => expect(visibleTooltip()).toBeNull());
+    // 关闭后元素仍常驻（display:none / popover 关闭态），引用不悬空。
+    const resting = document.body.querySelector<HTMLElement>('[role="tooltip"]');
+    expect(resting).not.toBeNull();
+    expect(tooltipShown(resting)).toBe(false);
     wrapper.unmount();
   });
 
@@ -299,7 +318,7 @@ describe('Avatar', () => {
     const root = wrapper.find('.astryx-avatar');
     (root.element as HTMLElement).focus();
     await nextTick();
-    const tooltip = document.body.querySelector('[role="tooltip"]');
+    const tooltip = visibleTooltip();
     expect(tooltip?.textContent).toBe('Staff Engineer');
     expect(tooltip?.id).toBe(root.attributes('aria-describedby'));
     wrapper.unmount();

@@ -74,7 +74,7 @@
       <DateInputClearButton
         v-if="showClear"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       <DateInputStatusIcon
         :status="fieldStatus"
@@ -197,8 +197,8 @@ import {
   inputGroupItemProps,
   useInputGroup,
   useInputGroupInternal,
-  useSize,
 } from '../InputGroup';
+import {useSize} from '../SizeContext';
 import {
   FOCUSABLE_SELECTOR,
   isDisabledWithin,
@@ -823,9 +823,11 @@ defineExpose({
    * 表面视觉（背景/圆角/阴影）由 DateInput.popoverStyles.ts 运行时注入，
    * 对应官方 Popover 的 StyleX 模块（不在 DateInput spec 内，避免 L3 假失败）。
    */
+  /* 官方 usePopover 的 contentWrapper 只有 position: relative；焦点轮廓抑制
+     由 `.astryx-popover` 基础规则的 longhand（focusOutlineProps）承担，本元素
+     不另写 `outline` 简写（官方无此声明）。 */
   .astryx-date-input__popover {
     position: relative;
-    outline: none;
   }
 }
 </style>

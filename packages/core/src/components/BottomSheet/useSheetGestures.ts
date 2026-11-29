@@ -57,6 +57,14 @@ interface GestureOptions {
 interface Drag {
   id: number;
   touch: boolean;
+  /**
+   * Driven by the non-passive touch listeners rather than by real pointer
+   * events (official `syntheticTouch`). On iOS the finger's `Touch.identifier`
+   * names a live pointer, so the pointerup/pointercancel/pointermove that
+   * finger also raises carry the drag's own id; they must not drive or end
+   * this drag — touchend owns the release.
+   */
+  synthetic: boolean;
   start: number;
   base: number;
   baseLayout: number;
@@ -66,6 +74,28 @@ interface Drag {
   reserve: number;
   tracker: VelocityTracker;
   naturalEndGap: number;
+  captureTarget: HTMLElement | null;
+}
+
+/**
+ * Mouse/pen contact armed on the scrolling body. Unlike the grab handle, the
+ * body does not claim the gesture on pointerdown: a downward pull is promoted
+ * only after the official 8px slop while every scroller in the chain remains
+ * at its top. This keeps ordinary clicks and upward content scrolling intact.
+ */
+interface ArmedBody {
+  id: number;
+  start: number;
+  chain: HTMLElement[];
+  tracker: VelocityTracker;
+}
+
+interface BeginOptions {
+  tracker?: VelocityTracker;
+  captureTarget?: HTMLElement | null;
+  sampleY?: number;
+  /** The drag belongs to the non-passive touch path (official syntheticTouch). */
+  synthetic?: boolean;
 }
 
 interface BodyTouch {
@@ -116,6 +146,7 @@ export function useSheetGestures(options: GestureOptions) {
   const reserve = shallowRef(MIN_SHEET_RESERVE);
   let animator: Animator | null = null;
   let drag: Drag | null = null;
+  let armedBody: ArmedBody | null = null;
   let bodyTouch: BodyTouch | null = null;
   let settledOffset = 0;
   let settledLayout = 0;
@@ -193,9 +224,19 @@ export function useSheetGestures(options: GestureOptions) {
     }
   }
 
-  function begin(id: number, y: number, time: number, touch: boolean, tracker = new VelocityTracker()): void {
+  function begin(
+    id: number,
+    y: number,
+    time: number,
+    touch: boolean,
+    beginOptions: BeginOptions = {},
+  ): void {
     const element = options.panel.value;
     if (!element || drag || !options.isOpen()) return;
+    const tracker = beginOptions.tracker ?? new VelocityTracker();
+    const captureTarget = beginOptions.captureTarget ?? null;
+    const sampleY = beginOptions.sampleY ?? y;
+    const synthetic = beginOptions.synthetic ?? false;
     const base = settledOffset;
     const shown = base + (settling ? animator?.get('y') ?? 0 : 0);
     settling = false;
@@ -206,11 +247,19 @@ export function useSheetGestures(options: GestureOptions) {
     const naturalEndGap = body ? Math.max(0, body.scrollHeight - body.clientHeight - currentInset - body.scrollTop) : 0;
     const currentReserve = reserve.value;
     drag = {
-      id, touch, start: y, base, baseLayout: settledLayout, origin: shown, offset: shown,
+      id, touch, synthetic, start: y, base, baseLayout: settledLayout, origin: shown, offset: shown,
       height: element.offsetHeight + settledLayout, reserve: currentReserve, tracker, naturalEndGap,
+      captureTarget,
     };
     element.style.transition = 'none';
-    tracker.add(0, y, time);
+    // Never capture for a synthetic touch drag. The id came from
+    // `Touch.identifier`, which on iOS names a live pointer: the capture
+    // succeeds, WebKit takes it straight back for its own gesture handling,
+    // and the `lostpointercapture` a millisecond later cancels the drag that
+    // just started. Touch drags need no capture — the listener is on the
+    // scroller itself.
+    if (!synthetic) captureTarget?.setPointerCapture?.(id);
+    tracker.add(0, sampleY, time);
     options.dismissKeyboard(element);
   }
 
@@ -234,18 +283,40 @@ export function useSheetGestures(options: GestureOptions) {
   function release(id: number, y: number, time: number, cancelled = false): void {
     const state = drag;
     if (!state || state.id !== id) return;
+    // Clear first: releasing capture can synchronously dispatch
+    // lostpointercapture, which must observe that this drag is already done.
+    // Official endDrag: the release velocity, measured up to the lift. A lift
+    // at a new position is the last sample; a finger that held still for
+    // longer than the stillness interval before the lift releases nothing in
+    // motion.
+    if (state.tracker.lastSample?.y !== y) {
+      state.tracker.add(0, y, time);
+    }
+    const velocity = state.tracker.velocity(time).y;
     drag = null;
+    if (!state.synthetic && state.captureTarget?.hasPointerCapture?.(id)) {
+      state.captureTarget.releasePointerCapture?.(id);
+    }
     const points = detents(state.height, state.reserve);
     const travel = Math.abs(y - state.start);
-    const velocity = state.tracker.velocity(time).y;
+    // Official endDrag: a release is judged from the raw drag travel
+    // (baseOffset + delta, clamped at fully open), never the rendered offset —
+    // magnetize() and the rubber band distort that one away from the finger,
+    // so near a detent the nearest snap point would never be the dismissed
+    // position.
+    const rawPosition = Math.max(0, state.base + (y - state.start));
     let target = state.base;
-    if (!cancelled && travel > 0) {
+    if (!cancelled) {
       if (state.touch) {
+        // Official touch release: UIKit's sheet values, with closed counted as
+        // one position. A flick lands on the first position at or past its
+        // projection. A release that moves back toward where the drag began
+        // cancels to that detent.
         const releases = [...points.offsets, points.dismissed];
         const config = sheet.release;
         const {index} = resolveSnapPoint({
           points: releases,
-          position: state.offset,
+          position: rawPosition,
           velocity,
           flickThreshold: travel > DRAG_SLOP ? config.fastSpeed : Infinity,
           tolerance: config.detentTolerance,
@@ -256,8 +327,8 @@ export function useSheetGestures(options: GestureOptions) {
         target = releases[index] ?? state.base;
       } else {
         const projected = travel > PROJECTION_MIN_TRAVEL
-          ? state.offset + (velocity / 1000) * PROJECTION_FACTOR
-          : state.offset;
+          ? rawPosition + (velocity / 1000) * PROJECTION_FACTOR
+          : rawPosition;
         const direction = Math.sign(y - state.start);
         target = direction > 0 && projected > points.dismissLine ? points.dismissed : resolveSettleOffset(
           Math.min(Math.max(projected, 0), points.floor), points.offsets, direction, state.base,
@@ -281,20 +352,105 @@ export function useSheetGestures(options: GestureOptions) {
   }
 
   function pointerDown(event: PointerEvent): void {
-    if ((event.button != null && event.button !== 0) || event.isPrimary === false && event.pointerType === 'touch') return;
-    begin(event.pointerId, event.clientY, event.timeStamp, event.pointerType === 'touch');
-    if (drag?.id === event.pointerId) (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    if ((event.button != null && event.button !== 0) ||
+      (event.isPrimary === false && event.pointerType === 'touch')) return;
+    // The handle has no native focus action. Keep a tap from moving focus off
+    // a form control; real travel dismisses the keyboard in begin().
+    event.preventDefault();
+    begin(
+      event.pointerId,
+      event.clientY,
+      event.timeStamp,
+      event.pointerType === 'touch',
+      {captureTarget: event.currentTarget as HTMLElement},
+    );
   }
 
   function pointerMove(event: PointerEvent): void {
+    // Same finger, real pointer event: the touch path already drives this
+    // drag. Let it own the drag rather than driving it twice (official
+    // handlePointerMove).
+    if (drag?.synthetic) return;
     move(event.pointerId, event.clientY, event.timeStamp);
   }
 
   function pointerEnd(event: PointerEvent): void {
+    // `pointercancel` fires for the finger the moment WebKit claims the
+    // gesture; ending a touch drag on it settles the sheet mid-pull, and a
+    // pointerup would end it a frame before the touchend that owns the
+    // release. Real pointer events never end a touch-path drag (official
+    // endDrag / handleBodyEnd).
+    if (drag?.synthetic) return;
     release(event.pointerId, event.clientY, event.timeStamp, event.type === 'pointercancel' || event.type === 'lostpointercapture');
   }
 
+  /**
+   * Official mouse/pen body path: a downward pull at the top of every nested
+   * scroller is first armed, then promoted past DRAG_SLOP. Touch contacts are
+   * disarmed again by touchStart below, whose non-passive listener owns the
+   * scroll↔sheet handoff for fingers.
+   */
+  function bodyPointerDown(event: PointerEvent): void {
+    if ((event.button != null && event.button !== 0) ||
+      (event.isPrimary === false && event.pointerType === 'touch')) return;
+    const body = options.body.value;
+    if (!body || drag || !options.isOpen()) return;
+    const chain = scrollChain(event.composedPath()[0] ?? event.target, body);
+    if (!chain || !atTop(chain)) {
+      armedBody = null;
+      return;
+    }
+    const tracker = new VelocityTracker();
+    tracker.add(0, event.clientY, event.timeStamp);
+    armedBody = {
+      id: event.pointerId,
+      start: event.clientY,
+      chain,
+      tracker,
+    };
+  }
+
+  function bodyPointerMove(event: PointerEvent): void {
+    if (drag) {
+      // A touch-path drag is driven by the non-passive touchmove listener;
+      // the finger's real pointermove must not drive it a second time.
+      if (!drag.synthetic) move(event.pointerId, event.clientY, event.timeStamp);
+      return;
+    }
+    const armed = armedBody;
+    if (!armed || armed.id !== event.pointerId) return;
+    const delta = event.clientY - armed.start;
+    armed.tracker.add(0, event.clientY, event.timeStamp);
+    if (delta > DRAG_SLOP && atTop(armed.chain)) {
+      armedBody = null;
+      begin(
+        event.pointerId,
+        armed.start,
+        event.timeStamp,
+        event.pointerType === 'touch',
+        {
+          tracker: armed.tracker,
+          captureTarget: event.currentTarget as HTMLElement,
+          sampleY: event.clientY,
+        },
+      );
+      move(event.pointerId, event.clientY, event.timeStamp);
+    } else if (delta < 0) {
+      // Upward movement is content scrolling, not a sheet pull.
+      armedBody = null;
+    }
+  }
+
+  function bodyPointerEnd(event: PointerEvent): void {
+    armedBody = null;
+    if (drag) pointerEnd(event);
+  }
+
   function touchStart(event: TouchEvent): void {
+    // A contact that produces TouchEvents belongs to the non-passive touch
+    // path. It may already have armed the pointer path before touchstart
+    // arrived; that arm must not compete for the same finger.
+    armedBody = null;
     const body = options.body.value;
     const touch = event.changedTouches[0];
     if (!body || !touch || !options.isOpen() || event.touches.length !== 1) return;
@@ -338,7 +494,7 @@ export function useSheetGestures(options: GestureOptions) {
       armed.bottom && dy < 0 && atBottom(armed.chain);
     if (hitsEdge && vertical && Math.abs(dy) >= TAP_WOBBLE && event.cancelable) event.preventDefault();
     if (hitsEdge && vertical && Math.abs(dy) > DRAG_SLOP) {
-      begin(armed.id, armed.y, event.timeStamp, true, armed.tracker);
+      begin(armed.id, armed.y, event.timeStamp, true, {tracker: armed.tracker, synthetic: true});
       move(armed.id, touch.clientY, event.timeStamp);
       return;
     }
@@ -354,7 +510,7 @@ export function useSheetGestures(options: GestureOptions) {
       armed.endY ??= touch.clientY;
       if (touch.clientY < armed.endY - CONTENT_END_HANDOFF_SLOP) {
         armed.originAtContentEnd = true;
-        begin(armed.id, armed.endY, event.timeStamp, true, armed.tracker);
+        begin(armed.id, armed.endY, event.timeStamp, true, {tracker: armed.tracker, synthetic: true});
         move(armed.id, touch.clientY, event.timeStamp);
       }
     } else {
@@ -363,12 +519,20 @@ export function useSheetGestures(options: GestureOptions) {
   }
 
   function touchEnd(event: TouchEvent): void {
-    const armed = bodyTouch;
-    if (!armed) return;
-    const touch = Array.from(event.changedTouches).find(entry => entry.identifier === armed.id);
-    if (!touch) return;
+    // Official onTouchEnd: touchend owns the release of a touch-path drag,
+    // keyed on the drag's own id so the lift still lands when the armed
+    // hand-off state was spent mid-gesture.
     bodyTouch = null;
-    release(armed.id, touch.clientY, event.timeStamp, event.type === 'touchcancel');
+    const state = drag;
+    if (!state?.synthetic) return;
+    const touch = Array.from(event.changedTouches).find(entry => entry.identifier === state.id);
+    if (touch) {
+      release(state.id, touch.clientY, event.timeStamp, event.type === 'touchcancel');
+    } else if (event.touches.length === 0) {
+      // Some interrupted multi-touch sequences omit the active touch from
+      // changedTouches. If no fingers remain, the drag cannot finish later.
+      release(state.id, state.start, event.timeStamp, true);
+    }
   }
 
   function reanchor(): void {
@@ -410,6 +574,7 @@ export function useSheetGestures(options: GestureOptions) {
     }
     const releaseMotion = pendingDismissal;
     drag = null;
+    armedBody = null;
     bodyTouch = null;
     settledOffset = settledLayout = settledIndex = 0;
     options.onExpandedChange(true);
@@ -441,7 +606,13 @@ export function useSheetGestures(options: GestureOptions) {
         velocity: {y: initialVelocity},
       }, {touchRelease: true});
       void handle.finished.then(finished => {
-        if (finished && isSwipeExiting.value) options.onSwipeExitSettled();
+        if (!finished || !isSwipeExiting.value) return;
+        // The swipe exit has landed on the closed position. Clearing the flag
+        // is what lets the panel report the exit motion complete, so the host
+        // can finish the dismissal (unpresent, restore focus); the settle
+        // notification mirrors it for hosts that track the gesture itself.
+        isSwipeExiting.value = false;
+        options.onSwipeExitSettled();
       });
     } else {
       panel.style.transition = '';
@@ -461,5 +632,18 @@ export function useSheetGestures(options: GestureOptions) {
     if (options.panel.value) options.panel.value.style.transition = '';
   }
 
-  return {reserve, isSwipeExiting, interruptSwipeExit, pointerDown, pointerMove, pointerEnd, touchStart, touchMove, touchEnd};
+  return {
+    reserve,
+    isSwipeExiting,
+    interruptSwipeExit,
+    pointerDown,
+    pointerMove,
+    pointerEnd,
+    bodyPointerDown,
+    bodyPointerMove,
+    bodyPointerEnd,
+    touchStart,
+    touchMove,
+    touchEnd,
+  };
 }

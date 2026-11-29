@@ -72,7 +72,9 @@ describe('ChatComposerDrawer — 行为', () => {
       slots: {default: () => 'Chip'},
     });
     await wrapper.get('[role="button"]').trigger('click');
+    expect(onCollapsedChange).toHaveBeenCalledTimes(1);
     expect(onCollapsedChange).toHaveBeenCalledWith(true);
+    expect(wrapper.emitted('collapsedChange')).toEqual([[true]]);
   });
 
   it('Enter / Space 切换', async () => {

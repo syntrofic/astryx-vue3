@@ -32,7 +32,7 @@ const hasHeading = computed(() => props.config.topNavHeadingStyle !== 'none');
           <Icon v-else :icon="LogoIcon" size="md" />
         </template>
         <template v-if="menu" #menu>
-          <NavHeadingMenuItem v-for="index in 3" :key="index" :label="`Sibling Product ${index}`" :on-click="() => {}" />
+          <NavHeadingMenuItem v-for="index in 3" :key="index" :label="`Sibling Product ${index}`" :onClick="() => {}" />
         </template>
       </TopNavHeading>
     </template>
@@ -41,7 +41,7 @@ const hasHeading = computed(() => props.config.topNavHeadingStyle !== 'none');
     <template v-if="config.topNavAlignment === 'end' || (config.isCollapsible && config.collapseToggleLocation === 'topnav')" #endContent>
       <ShellLabTopItems v-if="config.topNavAlignment === 'end'" :mode="config.topNavStyle" :self-href="selfHref" />
       <Button v-if="config.isCollapsible && config.collapseToggleLocation === 'topnav'" label="Toggle sidebar"
-        variant="ghost" is-icon-only :on-click="onToggle"><template #icon><Icon icon="menu" /></template></Button>
+        variant="ghost" is-icon-only :onClick="onToggle"><template #icon><Icon icon="menu" /></template></Button>
     </template>
   </TopNav>
 </template>

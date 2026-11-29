@@ -17,19 +17,19 @@ const showToast = useToast();
     </Text>
     <Stack direction="horizontal" :gap="3" v-align="center">
       <Button label="Messages" variant="primary"
-        :on-click="() => showToast({body: 'Demo: your messages would open here'})">
+        :onClick="() => showToast({body: 'Demo: your messages would open here'})">
         <template #end-content>
           <Badge variant="info" :label="3" />
         </template>
       </Button>
       <Button label="Notifications" variant="secondary"
-        :on-click="() => showToast({body: 'Demo: your notifications would open here'})">
+        :onClick="() => showToast({body: 'Demo: your notifications would open here'})">
         <template #end-content>
           <Badge variant="warning" :label="12" />
         </template>
       </Button>
       <Button label="Updates" variant="ghost"
-        :on-click="() => showToast({body: 'Demo: the updates would open here'})">
+        :onClick="() => showToast({body: 'Demo: the updates would open here'})">
         <template #end-content>
           <Badge variant="neutral" label="New" />
         </template>

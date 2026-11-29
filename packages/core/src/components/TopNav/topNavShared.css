@@ -42,6 +42,10 @@
   /* ---- navItemStyles.selected ---- */
   .astryx-top-nav__nav-item-selected {
     background-color: var(--color-neutral);
+    /* 官方 navItemStyles.selected 的 `color: {default: null, …}`：StyleX 的 null
+       撤销 navItemStyles.item 的 text-primary（官方选中行没有 color 原子类，
+       文字继承容器颜色）；CSS 无法删除已匹配声明，`inherit` 是同一计算值。 */
+    color: inherit;
     font-weight: var(--font-weight-medium);
   }
   @media (forced-colors: active) {

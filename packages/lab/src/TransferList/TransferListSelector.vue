@@ -112,9 +112,9 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
           </TransferList>
         </fieldset>
         <HStack v-if="staged" :gap="2" h-align="end" :padding="3" class="transfer-selector__footer">
-          <Button :label="cancelLabel ?? t('@astryx.transferListSelector.cancel')" variant="ghost" size="sm" :on-click="() => cancel(close)" />
+          <Button :label="cancelLabel ?? t('@astryx.transferListSelector.cancel')" variant="ghost" size="sm" :onClick="() => cancel(close)" />
           <Button :label="applyLabel ?? t('@astryx.transferListSelector.apply')" variant="primary" size="sm"
-            :is-disabled="isDisabled || state.isBusy" :is-loading="state.isBusy" :on-click="() => apply(onChange, close, state.isBusy)" />
+            :is-disabled="isDisabled || state.isBusy" :is-loading="state.isBusy" :onClick="() => apply(onChange, close, state.isBusy)" />
         </HStack>
       </div>
     </template>

@@ -8,13 +8,13 @@
     :role="props.role"
     :aria-label="props.label">
     <div :class="innerClasses">
-      <slot />
+      <slot><FooterContentFallback /></slot>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import {computed, useTemplateRef} from 'vue';
+import {computed, useTemplateRef, defineComponent, type VNodeChild} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import type {LayoutFooterProps} from './LayoutFooter.types';
 import {useLayoutContainer, useLayoutDivider} from './contexts';
@@ -32,6 +32,11 @@ defineOptions({name: 'LayoutFooter', inheritAttrs: true});
 // hasDivider 官方默认是「未提供」（回退到父 Layout 的 defaultHasDividers）；
 // Vue 的 Boolean prop 缺失时会 cast 成 false，故显式 default: undefined 保留官方语义。
 const props = withDefaults(defineProps<LayoutFooterProps>(), {hasDivider: undefined});
+
+/** 默认插槽缺省时的 `children` prop 回退：渲染位直出（与 ButtonGroup 同一模式）。 */
+const FooterContentFallback = defineComponent({
+  setup: () => () => props.children as VNodeChild,
+});
 
 const rootEl = useTemplateRef<HTMLDivElement>('rootEl');
 const dividerCtx = useLayoutDivider();

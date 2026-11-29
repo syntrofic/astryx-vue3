@@ -68,6 +68,15 @@ describe('Tooltip (client)', () => {
     vi.useFakeTimers();
   });
 
+  // 官方 useTooltip 不传 lazyMount：层从挂载起常驻 DOM，开/关可见性由
+  // Popover API（无 API 的引擎由 display 回退）承担。jsdom 无 Popover API，
+  // 因此「可见」↔ style.display 'block'，「隐藏」↔ 'none'。
+  function layerShown(el: HTMLElement | null): boolean {
+    if (!el) return false;
+    if (typeof el.showPopover === 'function') return el.matches(':popover-open');
+    return el.style.display !== 'none';
+  }
+
   it('shows after the hover delay and hides after the bridge delay', async () => {
     const wrapper = mount(Tooltip as Component, {
       attachTo: document.body,
@@ -79,7 +88,9 @@ describe('Tooltip (client)', () => {
     const trigger = document.body.querySelector<HTMLElement>('span') ?? null;
     expect(trigger).not.toBeNull();
     trigger?.dispatchEvent(new MouseEvent('mouseenter' as never));
-    expect(layerEl()).toBeNull();
+    // 层常驻但尚未到 hover 延迟：仍在 DOM 且隐藏。
+    expect(layerEl()).not.toBeNull();
+    expect(layerShown(layerEl())).toBe(false);
 
     await vi.advanceTimersByTimeAsync(200);
     await nextTick();
@@ -88,14 +99,21 @@ describe('Tooltip (client)', () => {
     expect(layer?.getAttribute('role')).toBe('tooltip');
     expect(layer?.getAttribute('popover')).toBe('manual');
     expect(layer?.textContent).toContain('Helpful text');
+    expect(layerShown(layer)).toBe(true);
 
     trigger?.dispatchEvent(new MouseEvent('mouseleave' as never));
     await vi.advanceTimersByTimeAsync(99);
     await nextTick();
-    expect(layerEl()).not.toBeNull();
+    expect(layerShown(layerEl())).toBe(true);
     await vi.advanceTimersByTimeAsync(2);
     await nextTick();
-    expect(layerEl()).toBeNull();
+    // 关闭后元素仍常驻（aria-describedby 引用不悬空），可见性隐藏。
+    const closed = layerEl();
+    expect(closed).not.toBeNull();
+    expect(layerShown(closed)).toBe(false);
+    if (typeof closed?.showPopover !== 'function') {
+      expect(closed?.style.display).toBe('none');
+    }
     wrapper.unmount();
   });
 
@@ -119,7 +137,14 @@ describe('Tooltip (client)', () => {
     await wrapper.setProps({isOpen: false});
     await nextTick();
     await nextTick();
-    expect(layerEl()).toBeNull();
+    // 常驻层：受控关闭后元素仍在 DOM（display:none / popover 关闭态），
+    // aria-describedby 的引用不悬空——官方同一语义。
+    const closed = layerEl();
+    expect(closed).not.toBeNull();
+    expect(layerShown(closed)).toBe(false);
+    if (typeof closed?.showPopover !== 'function') {
+      expect(closed?.style.display).toBe('none');
+    }
     wrapper.unmount();
   });
 

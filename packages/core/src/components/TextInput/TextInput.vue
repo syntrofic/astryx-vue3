@@ -41,7 +41,7 @@
       <TextInputClearButton
         v-if="showClear"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <template v-if="hasStatusTooltip">
         <button
           ref="statusButtonEl"

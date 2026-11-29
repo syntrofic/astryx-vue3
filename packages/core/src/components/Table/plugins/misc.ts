@@ -1,25 +1,24 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Table/plugins/{rowIndex,rowStatus,groupedRows,
-// infiniteScroll,rowExpansion,tree}/*（合计约 3500 行的最小实现）
+// infiniteScroll,rowExpansion,tree}/*（合计约 3500 行）
 
 /**
  * @file plugins/misc.ts
  * @input 行索引 / 行状态 / 分组 / 无限滚动 / 行展开 / 树数据
  * @output useTableRowIndex、useTableRowStatus、useTableGroupedRows、useTableInfiniteScroll、
  *   useTableRowExpansion、useTableTreeData、useTableTreeState
- * @position Table 其余插件的**最小实现**集合。
+ * @position Table 其余插件集合。
  *
- * 共同限制（逐条登记于 docs/parity/Table.md 的 TEMP-PENDING）：
- * - 官方这些插件依赖 `TableRowContext` 内部通道、`registerFixedHeightColumn`、
- *   外部 store 逐行订阅、动画布局（useAnimatedLayout）等私有机制；Vue 版用
- *   Table 的 transform 管线 + Vue 扩展的 `content` 覆盖实现**数据与语义**层面，
- *   视觉细节（分组表头、树连接线、哨兵行样式）仍有差异。
+ * 2026-11-27 源码复核：本文件不再是「最小实现」。行号/行状态/分组/无限滚动/
+ * 行展开/树的 DOM、可访问名、主要样式与交互已按官方源码接线；仍不能由
+ * jsdom 证明的仅限真实浏览器布局、Layer 焦点迁移与动画过程帧。
  */
 
 import {computed, defineComponent, getCurrentInstance, h, nextTick, shallowRef, useId, watch, watchPostEffect, withDirectives, type ComputedRef, type ObjectDirective, type Ref, type VNodeChild} from 'vue';
 import {createDevWarnings} from '../../../composables/devWarning';
 import {Button} from '../../Button';
 import {ComponentIcon, Icon} from '../../Icon';
+import {Tooltip} from '../../Tooltip';
 import {VisuallyHidden} from '../../VisuallyHidden';
 import {hasInteractiveAncestor, hasTextSelection} from '../../../composables/useClickableContainer';
 import {isElement} from '../../../composables/nodeType';
@@ -29,6 +28,7 @@ import {registerEnglishFallback} from '../../../i18n';
 import groupedRowsEnglish from '../../../i18n/generated-english/Table/plugins/groupedRows/useTableGroupedRows.generated';
 import infiniteScrollEnglish from '../../../i18n/generated-english/Table/plugins/infiniteScroll/useTableInfiniteScroll.generated';
 import rowExpansionEnglish from '../../../i18n/generated-english/Table/plugins/rowExpansion/useTableRowExpansion.generated';
+import rowStatusEnglish from '../../../i18n/generated-english/Table/plugins/rowStatus/useTableRowStatus.generated';
 import treeEnglish from '../../../i18n/generated-english/Table/plugins/tree/useTableTreeData.generated';
 import {defaultCellRenderer, pixel} from '../columnUtils';
 import type {AnimatedLayout} from '../../../motion/animatedLayout';
@@ -50,6 +50,7 @@ import type {
 registerEnglishFallback(groupedRowsEnglish);
 registerEnglishFallback(infiniteScrollEnglish);
 registerEnglishFallback(rowExpansionEnglish);
+registerEnglishFallback(rowStatusEnglish);
 registerEnglishFallback(treeEnglish);
 
 // =============================================================================
@@ -78,29 +79,48 @@ export function useTableRowIndex<
   T extends Record<string, unknown> = Record<string, unknown>,
 >(config: UseTableRowIndexConfig<T> = {}): TablePlugin<T> {
   const startFrom = config.startFrom ?? 1;
+  // 无 `data` 时按 Table 给出的逻辑位置编号：transformBodyCell 先记录、renderCell 后读，
+  // 与官方 `positions` WeakMap 的写入/读取顺序一致。
   const positions = new WeakMap<object, number>();
-  const keyPositions = new Map<unknown, number>();
-  if (config.data != null) {
-    config.data.forEach((item, index) => {
-      positions.set(item, index);
-      keyPositions.set(config.getRowKey?.(item) ?? item, index);
-    });
+  // 官方 `createRowIndexLookup`：第一次读取时构建一次 key/item → data 位置映射。
+  let lookupMap: Map<unknown, number> | undefined;
+  const lookup =
+    config.data == null
+      ? null
+      : (item: T): number | undefined => {
+          if (lookupMap == null) {
+            lookupMap = new Map();
+            const data = config.data as T[];
+            for (let index = 0; index < data.length; index++) {
+              lookupMap.set(config.getRowKey ? config.getRowKey(data[index] as T) : data[index], index);
+            }
+          }
+          return lookupMap.get(config.getRowKey ? config.getRowKey(item) : item);
+        };
+
+  function renderPosition(position: number, offset: number) {
+    return h('span', {class: 'astryx-table__row-index'}, String(position + offset));
   }
 
   const indexColumn: TableColumn<T> = {
     key: INDEX_COLUMN_KEY,
     header: (config.label ?? '#') as never,
     width: INDEX_COLUMN_WIDTH,
+    align: 'end',
     resizable: false,
-    renderCell: () => '',
+    renderCell: item => {
+      const index = lookup == null ? positions.get(item) : lookup(item);
+      return index == null ? null : renderPosition(index, startFrom);
+    },
   };
 
   // 行号列由本插件按逻辑位置渲染，是固定高度的结构性列：
   // 允许行窗口化（官方 `registerFixedHeightColumn(indexColumn, startFrom === 1, …)`）。
-  function renderLogicalPosition(logicalIndex: number) {
-    return h('span', {class: 'astryx-table__row-index'}, String(logicalIndex + startFrom));
-  }
-  registerFixedHeightColumn(indexColumn, startFrom === 1, renderLogicalPosition);
+  // 窗口化行忽略 data lookup，始终渲染 Table 逻辑位置 + 1（`startFrom !== 1` 时
+  // 不准入窗口化，因此逻辑渲染器里不需要 startFrom）。
+  registerFixedHeightColumn(indexColumn, startFrom === 1, logicalIndex =>
+    renderPosition(logicalIndex, 1),
+  );
   return {
     rowModel: 'flat',
     transformColumns(columns: TableColumn<T>[]) {
@@ -114,17 +134,10 @@ export function useTableRowIndex<
       _columns?: ReadonlyArray<TableColumn<T>>,
       context?: {logicalIndex: number},
     ) {
-      if (column.key !== INDEX_COLUMN_KEY) return props;
-      const position =
-        positions.get(item) ??
-        keyPositions.get(config.getRowKey?.(item) ?? item) ??
-        context?.logicalIndex;
-      return {
-        ...props,
-        content: position == null
-          ? h('span', {class: 'astryx-table__row-index'})
-          : renderLogicalPosition(position),
-      } as BodyCellRenderProps;
+      if (lookup == null && column.key === INDEX_COLUMN_KEY && context) {
+        positions.set(item, context.logicalIndex);
+      }
+      return props;
     },
   };
 }
@@ -176,39 +189,80 @@ const NAMED_COLORS: Record<string, string> = {
 const STATUS_COLUMN_KEY = '__rowStatus';
 const STATUS_COLUMN_WIDTH = pixel(28);
 
-/** 行状态列插件：语义状态渲染 Icon，自定义颜色渲染圆点。 */
+/** 官方命名色到 Icon 语义色的兼容映射。 */
+const ICON_COLOR_BY_NAMED_COLOR: Record<string, string> = {
+  accent: 'accent',
+  success: 'success',
+  error: 'error',
+  warning: 'warning',
+  red: 'red',
+  orange: 'warning',
+  green: 'green',
+  yellow: 'warning',
+  blue: 'blue',
+  gray: 'gray',
+};
+
+type ResolvedRowStatus =
+  | {variant: 'dot'; color: string}
+  | {variant: 'icon'; icon: string; iconColor?: string; customColor?: string};
+
+function resolveTableRowStatus(
+  value: (RowStatusMarker & {status?: never}) | SemanticRowStatus,
+): ResolvedRowStatus | null {
+  const raw = value as {status?: unknown; color?: unknown; icon?: unknown};
+  if (raw.status === 'success' || raw.status === 'warning' || raw.status === 'error') {
+    // 语义状态优先；官方同时在 dev 下警告 color/icon 冲突（语义字段类型已排除）。
+    return {variant: 'icon', icon: raw.status, iconColor: raw.status};
+  }
+  if (typeof raw.color !== 'string') return null;
+  if (typeof raw.icon === 'string') {
+    const iconColor = ICON_COLOR_BY_NAMED_COLOR[raw.color];
+    return iconColor == null
+      ? {variant: 'icon', icon: raw.icon, customColor: raw.color}
+      : {variant: 'icon', icon: raw.icon, iconColor};
+  }
+  return {variant: 'dot', color: NAMED_COLORS[raw.color] ?? raw.color};
+}
+
+/** 行状态列插件：语义状态渲染主题 Icon，自定义颜色渲染圆点或上色 Icon。 */
 export function useTableRowStatus<
   T extends Record<string, unknown> = Record<string, unknown>,
 >(config: UseTableRowStatusConfig<T>): TablePlugin<T> {
+  const t = usePluginTranslator();
   const statusColumn: TableColumn<T> = {
     key: STATUS_COLUMN_KEY,
-    header: '',
+    // 视觉空白但表头必须有可访问名（官方 axe 修复）。
+    header: h(VisuallyHidden, null, {
+      default: () => t('@astryx.table.rowStatus.columnHeader'),
+    }),
     width: STATUS_COLUMN_WIDTH,
     resizable: false,
     renderCell: item => {
       const value = config.getStatus(item);
       if (value == null) return null;
-      if ('status' in value && value.status != null) {
-        return h(Icon, {
-          icon: value.status,
-          size: 'sm',
-          label: value.label,
-        } as never);
-      }
-      const marker = value as RowStatusMarker;
-      if (marker.icon != null) {
-        return h(Icon, {
-          icon: marker.icon,
-          size: 'sm',
-          label: marker.label,
-          color: 'inherit',
-        } as never);
-      }
-      return h('span', {
-        class: 'astryx-table__row-status-dot',
-        role: 'img',
-        'aria-label': marker.label,
-        style: {backgroundColor: NAMED_COLORS[marker.color] ?? marker.color},
+      const resolved = resolveTableRowStatus(value);
+      if (resolved == null) return null;
+      const signifier = resolved.variant === 'dot'
+        ? h('span', {
+            class: 'astryx-table__row-status-dot',
+            style: {backgroundColor: resolved.color},
+          })
+        : h(Icon, {
+            icon: resolved.icon,
+            size: 'xsm',
+            color: resolved.iconColor ?? 'inherit',
+            'aria-hidden': true,
+          } as never);
+      return h(Tooltip, {content: value.label}, {
+        default: () => h('span', {
+          class: 'astryx-table__row-status',
+          role: 'img',
+          'aria-label': value.label,
+          ...('customColor' in resolved && resolved.customColor != null
+            ? {style: {color: resolved.customColor}}
+            : {}),
+        }, [signifier]),
       });
     },
   };
@@ -548,6 +602,7 @@ export interface UseTableRowExpansionConfig<
 function withRowExpansionClick(
   props: BodyRowRenderProps,
   toggle: () => void,
+  callPrevious = true,
 ): BodyRowRenderProps {
   const previous = props.htmlProps.onClick as ((event: MouseEvent) => void) | undefined;
   return {
@@ -561,8 +616,10 @@ function withRowExpansionClick(
         if (!isElement(target) || hasTextSelection(row) ||
           (target !== row && (hasInteractiveAncestor(target, row) ||
             target.closest('[contenteditable]:not([contenteditable="false"])')))) return;
-        previous?.(event);
-        if (!event.defaultPrevented) toggle();
+        // 官方 rowExpansion 先调用既有行处理器再切换；tree 的整行点击直接覆盖。
+        // 两者都不读取 defaultPrevented。
+        if (callPrevious) previous?.(event);
+        toggle();
       },
     },
   };
@@ -811,7 +868,9 @@ export function useTableTreeData<
   };
 
   return {
-    get rowModel() { return config.hasExpandableRows ? 'tree' : undefined; },
+    // 官方插件对象恒为 tree 行模型；flat 数据只让各 transform 变成 no-op，
+    // 不因暂时无 expandable row 而放行行窗口化。
+    rowModel: 'tree',
     transformColumns(columns) {
       treeKey = resolveTreeKey(columns);
       return columns;
@@ -836,7 +895,7 @@ export function useTableTreeData<
         'data-astryx-tree-depth': meta.level,
       }};
       return config.hasRowClickExpansion && meta.hasChildren
-        ? withRowExpansionClick(row, () => config.onToggleItem(item))
+        ? withRowExpansionClick(row, () => config.onToggleItem(item), false)
         : row;
     },
     transformBodyCell(props, column, item, _index, columns) {

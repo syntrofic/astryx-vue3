@@ -27,6 +27,8 @@ const keys = computed(() => new Set(chart.resolved.keys()));
 const rows = computed(() => deriveTooltipSeriesValues(props.series, datum.value, keys.value));
 const content = computed(() => datum.value && props.render ? props.render(xValue.value, rows.value) : null);
 const showCard = computed(() => datum.value != null && (!props.render || content.value != null));
+// 官方 cardContent 条件：仅有悬停 datum 时填充内容；render 返回 null 时内容为空（与官方一致）。
+const hasContent = computed(() => hoveredIndex.value != null && datum.value != null);
 const renderContent = () => content.value;
 
 function positionCard() {
@@ -99,22 +101,25 @@ const dots = computed(() => {
     fill="var(--color-background-surface)" :stroke="dot.color" stroke-width="2" pointer-events="none" />
   <!-- A Teleport retains its source namespace. The native popover needs HTML. -->
   <foreignObject v-if="portal" width="0" height="0" aria-hidden="true">
-    <Layer :open="showCard" mode="fixed" :teleport-to="portal"
+    <Layer :open="showCard" mode="fixed" :teleport-to="portal" keeps-mounted
       :x="coordinates.x" :y="coordinates.y" :dismiss-on-outside-press="false" :return-focus="false"
       class-name="astryx-charts__tooltip">
-      <div v-if="showCard" ref="content" role="tooltip">
-        <component :is="renderContent" v-if="render" />
-        <VStack v-else :gap="1">
-          <Text type="body" weight="semibold">{{ String(xValue) }}</Text>
-          <Text v-if="rows.length === 1" type="supporting">{{ String(rows[0]?.value) }}</Text>
+      <!-- 官方契约：role="tooltip" 卡片常驻 DOM（隐藏在 layer 内），只有内容随悬停出现/消失。 -->
+      <div ref="content" role="tooltip">
+        <template v-if="hasContent">
+          <component :is="renderContent" v-if="render" />
           <VStack v-else :gap="1">
-            <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
-              <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
-              <Text type="supporting">{{ row.label }}</Text>
-              <Text type="supporting" weight="semibold">{{ String(row.value) }}</Text>
-            </HStack>
+            <Text type="body" weight="semibold">{{ String(xValue) }}</Text>
+            <Text v-if="rows.length === 1" type="supporting">{{ String(rows[0]?.value) }}</Text>
+            <VStack v-else :gap="1">
+              <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
+                <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
+                <Text type="supporting">{{ row.label }}</Text>
+                <Text type="supporting" weight="semibold">{{ String(row.value) }}</Text>
+              </HStack>
+            </VStack>
           </VStack>
-        </VStack>
+        </template>
       </div>
     </Layer>
   </foreignObject>

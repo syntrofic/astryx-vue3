@@ -59,7 +59,7 @@
  * - 移除按钮使用组件翻译器，链接通过 LinkProvider 解析组件。
  */
 
-import {computed, defineComponent, useAttrs, useTemplateRef} from 'vue';
+import {computed, defineComponent, inject, useAttrs, useTemplateRef} from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {useInteractiveRole, usePressFeedback} from '../../composables';
 import {cancelNestedPress, useClickableContainer} from '../../composables/useClickableContainer';
@@ -70,6 +70,7 @@ import {Icon} from '../Icon';
 import {textDirectionProps} from '../InputGroup/textDirection';
 import {resolveAnchor} from '../Layer/resolveAnchor';
 import {useLinkComponent} from '../Link';
+import {TokenNamingContext} from './TokenNamingContext';
 import type {TokenProps} from './Token.types';
 
 registerEnglishFallback(english);
@@ -99,6 +100,9 @@ const role = useInteractiveRole({
   onClick: () => props.onClick,
   isDisabled: () => props.isDisabled,
 });
+// 官方 `use(TokenNamingContext)`：可见文本超出 label 的 token（PowerSearch
+// 把值渲染在 endContent）由调用方提供 action/remove 按钮的命名。
+const naming = inject(TokenNamingContext, null);
 
 const hasClick = computed(() => props.onClick != null || role.value === 'button');
 const isDisabledLink = computed(() => props.href != null && props.isDisabled && !hasClick.value);
@@ -114,7 +118,11 @@ const innerTag = computed(() => hasInnerLink.value
   ? isDisabledLink.value ? 'a' : linkComponent.value
   : 'button');
 
-const removeLabel = computed(() => t('@astryx.token.remove', {label: props.label}));
+// 官方：remove 按钮以 `naming?.removeName ?? label` 命名（remove 措辞仍随
+// catalog，各 locale 保持自己的语序）。
+const removeLabel = computed(() =>
+  t('@astryx.token.remove', {label: naming?.removeName ?? props.label}),
+);
 const labelDir = computed(() => textDirectionProps(props.label).dir);
 const IconContent = defineComponent({setup: () => () => props.icon});
 const EndContent = defineComponent({setup: () => () => props.endContent});
@@ -228,9 +236,23 @@ const splitAttrs = computed(() => {
 });
 
 const disabledLinkAttrs = {role: 'link', 'aria-disabled': true, tabindex: 0} as const;
-const actionAttrs = computed(() => hasInnerLink.value
-  ? isDisabledLink.value ? disabledLinkAttrs : {href: props.href}
-  : {type: 'button', ...splitAttrs.value.naming, 'aria-disabled': props.isDisabled || undefined});
+const actionAttrs = computed(() => {
+  if (hasInnerLink.value) {
+    return isDisabledLink.value ? disabledLinkAttrs : {href: props.href};
+  }
+  // 官方内层 button：`aria-label={ariaLabelledBy == null ? naming?.actionName
+  // : undefined}`——只有调用方没有给 aria-labelledby 时才用命名 context 的
+  // actionName 命名主动作。
+  const labelledBy = splitAttrs.value.naming['aria-labelledby'];
+  const actionName =
+    labelledBy == null ? naming?.actionName : undefined;
+  return {
+    type: 'button',
+    ...(actionName != null ? {'aria-label': actionName} : null),
+    ...splitAttrs.value.naming,
+    'aria-disabled': props.isDisabled || undefined,
+  };
+});
 
 const rootAttrs = computed(() => {
   const {class: _themedClass, ...themedAttrs} = themedData.value;
@@ -256,6 +278,10 @@ const rootClass = computed(() =>
     themedData.value.class,
     props.isDisabled && 'astryx-token--disabled',
     (isLink.value || hasClick.value) && 'astryx-token--interactive',
+    // 容器分支（内部渲染 owner 控件 = 官方 focusWithinOwner 臂）：Token.tsx
+    // L505-516 / L560-571 —— 只有带内层 button/link 的 token 才组合 owner 环；
+    // 纯展示 token 无任何环类，链接根 token 用 focusVisible 自环。
+    hasInnerAction.value && 'astryx-token--inner-action',
     props.isLabelHidden && 'astryx-token--label-hidden',
   ),
 );

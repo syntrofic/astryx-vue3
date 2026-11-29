@@ -136,6 +136,7 @@ const rootClasses = computed(() => {
   return [
     'astryx-top-nav-item__base',
     props.isSelected && 'astryx-top-nav-item__selected',
+    props.isDisabled && 'astryx-top-nav-item__disabled',
     props.isIconOnly && 'astryx-top-nav-item__icon-only',
     'astryx-top-nav__focus-visible',
   ]
@@ -260,7 +261,7 @@ defineExpose({el: rootEl});
      stylex.props(styles.base, ..., isSelected && styles.selected,
      isDisabled && navItemStyles.disabled)）。放在样式块末尾，保证禁用项
      压过 selected 的 color，并停止接收指针事件。 */
-  .astryx-top-nav-item__base:is(:disabled, [aria-disabled='true']) {
+  .astryx-top-nav-item__base.astryx-top-nav-item__disabled {
     color: var(--color-text-disabled);
     pointer-events: none;
   }

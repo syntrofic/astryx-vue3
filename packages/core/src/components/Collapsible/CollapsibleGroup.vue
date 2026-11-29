@@ -98,7 +98,7 @@ const toggle = (itemValue: string): void => {
 
   // 与官方一致：single 回传 string（空态 ''），multiple 回传 string[]。
   const payload: string | string[] = props.type === 'single' ? (nextValues[0] ?? '') : nextValues;
-  props.onChange?.(payload);
+  // `emit('change')` 会调用 vnode props 上的 `onChange`；不再手动重复调用。
   emit('change', payload);
 };
 

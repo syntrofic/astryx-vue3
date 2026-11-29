@@ -92,3 +92,10 @@ AppShell.vue 已删除占位 Button，按官方形状接线：
 - AppShell 的 React `Activity` 隐藏/重开路径（官方专门修复过 reopen 问题）；
 - SideNav 的 `drawer` 形态（移动 sideNav-only 布局的抽屉本体）——见
   `docs/parity/AppShell.md` 与 `docs/parity/SideNav.md`。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- `.astryx-mobile-nav__dialog` 补上官方 `layerTextReset.reset` + `layerStructureReset.reset`（MobileNav.tsx 在 `styles.dialog` 之前组合）。
+- 已登记偏差（P1-M4）：抽屉不声明 `transition-property/duration`，census 门禁以 `intentional` 列入 allowlist。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

@@ -1,7 +1,7 @@
 <template>
   <div ref="rootEl" v-bind="rootAttrs">
     <slot>
-      <template v-if="hasPropChildren">{{ props.children }}</template>
+      <template v-if="hasPropChildren"><FooterPropContent /></template>
       <template v-else>
         <span class="astryx-command-palette-footer__hint">
           <Kbd keys="up" /><Kbd keys="down" />{{ t('@astryx.commandPalette.footer.navigate') }}
@@ -32,9 +32,13 @@
  * Kbd 键帽 + 文案；自定义 children 直接替换默认提示（继承 footer 字体）。
  */
 
-import {computed, ref, useAttrs, useSlots, type CSSProperties} from 'vue';
+import {computed, ref, useAttrs, useSlots, type CSSProperties,
+  defineComponent,
+  type VNodeChild,
+} from 'vue';
 import {Kbd} from '../Kbd';
 import {cx, themeProps, toStyle} from '../../utils';
+import {isRenderableValue} from '../../utils/isRenderable';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/CommandPalette/CommandPaletteFooter.generated';
 import type {CommandPaletteFooterProps} from './CommandPalette.types';
@@ -68,10 +72,16 @@ const rootAttrs = computed<Record<string, unknown>>(() => {
   };
 });
 
-/** 自定义 footer 内容优先：`children` prop 作为字符串回退（插槽在前）。 */
+/**
+ * 自定义 footer 内容优先：`children` prop 回退（插槽在前）。
+ * 官方 `{children ?? <hints/>}`：prop 非 nullish 即替换默认快捷键提示。
+ */
+const FooterPropContent = defineComponent({
+  setup: () => () => props.children as VNodeChild,
+});
 const hasSlot = computed(() => slots.default != null);
 const hasPropChildren = computed(
-  () => !hasSlot.value && typeof props.children === 'string',
+  () => !hasSlot.value && isRenderableValue(props.children),
 );
 </script>
 

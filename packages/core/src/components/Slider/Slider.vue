@@ -1564,12 +1564,12 @@ defineExpose({
   }
 
   .astryx-slider__row--mark-labels {
-    padding-block-end: calc(4px + var(--text-supporting-size) * var(--text-supporting-leading));
+    padding-bottom: calc(4px + var(--text-supporting-size) * var(--text-supporting-leading));
   }
 
   @media (pointer: coarse) {
     .astryx-slider__row--mark-labels {
-      padding-block-end: calc(2px + var(--text-supporting-size) * var(--text-supporting-leading));
+      padding-bottom: calc(2px + var(--text-supporting-size) * var(--text-supporting-leading));
     }
   }
 
@@ -1598,7 +1598,7 @@ defineExpose({
 
   @media (pointer: coarse) {
     .astryx-slider__control--horizontal {
-      min-block-size: 24px;
+      min-height: 24px;
     }
   }
 
@@ -1612,7 +1612,7 @@ defineExpose({
 
   @media (pointer: coarse) {
     .astryx-slider__control--vertical {
-      min-inline-size: 24px;
+      min-width: 24px;
     }
   }
 

@@ -33,6 +33,28 @@ function rect(top: number, height: number): DOMRect {
   } as DOMRect;
 }
 
+/**
+ * jsdom 的 rect mock 默认不含 CSS individual transform；真实浏览器的
+ * getBoundingClientRect 包含 `translate`。animatedLayout 依赖这个视觉位置
+ * 减去进行中的 glide，才能在旧动画未播完时连续重定向。
+ */
+function withTranslate(element: HTMLElement, base: DOMRect): DOMRect {
+  const parts = element.style.translate.trim().split(/\s+/);
+  const x = Number.parseFloat(parts[0] ?? '0') || 0;
+  const y = Number.parseFloat(parts[1] ?? '0') || 0;
+  if (x === 0 && y === 0) return base;
+  return {
+    ...base,
+    x: base.x + x,
+    y: base.y + y,
+    top: base.top + y,
+    bottom: base.bottom + y,
+    left: base.left + x,
+    right: base.right + x,
+    toJSON: () => ({}),
+  } as DOMRect;
+}
+
 /** 关闭后的布局：内容隐藏，或离场 hold 用负 end margin 让出了空间。 */
 function isCollapsed(): boolean {
   const content = document.querySelector<HTMLElement>(
@@ -52,26 +74,25 @@ beforeEach(() => {
   HTMLElement.prototype.getBoundingClientRect = function (
     this: HTMLElement,
   ): DOMRect {
+    let base: DOMRect;
     if (this.classList.contains('container')) {
-      return rect(0, 1000);
-    }
-    if (this.classList.contains('astryx-collapsible-content')) {
+      base = rect(0, 1000);
+    } else if (this.classList.contains('astryx-collapsible-content')) {
       // 内容元素在离场 hold 期间仍在原地、仍有高度（负 end margin 只让之后的
       // 内容上移），关闭后（无 data-open）高度为 0。
-      return this.getAttribute('data-open') === 'open'
+      base = this.getAttribute('data-open') === 'open'
         ? rect(closedHeight, contentHeight)
         : rect(closedHeight, 0);
+    } else if (this.classList.contains('astryx-collapsible-trigger')) {
+      base = rect(0, closedHeight);
+    } else if (this.classList.contains('astryx-collapsible')) {
+      base = rect(0, isCollapsed() ? closedHeight : openedHeight);
+    } else if (this.classList.contains('after')) {
+      base = rect(isCollapsed() ? closedHeight : openedHeight, 30);
+    } else {
+      base = originalRect.call(this);
     }
-    if (this.classList.contains('astryx-collapsible-trigger')) {
-      return rect(0, closedHeight);
-    }
-    if (this.classList.contains('astryx-collapsible')) {
-      return rect(0, isCollapsed() ? closedHeight : openedHeight);
-    }
-    if (this.classList.contains('after')) {
-      return rect(isCollapsed() ? closedHeight : openedHeight, 30);
-    }
-    return originalRect.call(this);
+    return withTranslate(this, base);
   };
 });
 
@@ -168,6 +189,12 @@ describe('Collapsible — animatedLayout', () => {
     await vi.waitFor(
       () => expect(content()?.getAttribute('data-open')).toBeNull(),
       {timeout: 2500},
+    );
+    // 本用例验普通打开，不验打断重定向；先等关闭 glide 落定，避免初始位移
+    // 与未播完的关闭曲线相消（是否相消取决于真实时钟）。
+    await vi.waitFor(
+      () => expect(afterOf().style.translate).toBe(''),
+      {timeout: 2500, interval: 40},
     );
 
     triggerOf().click(); // 开

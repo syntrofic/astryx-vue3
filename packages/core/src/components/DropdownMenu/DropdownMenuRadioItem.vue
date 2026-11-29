@@ -11,7 +11,7 @@
     :size="menuSize"
     :aria-checked="isChecked"
     :xstyle="xstyle"
-    :on-select="handleSelect">
+    :onSelect="handleSelect">
     <template #marker>
       <MenuIndicator
         kind="radio"

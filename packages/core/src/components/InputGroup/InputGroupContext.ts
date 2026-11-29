@@ -7,7 +7,7 @@
  * @file InputGroupContext.ts
  * @input Vue provide/inject
  * @output InputGroupContext / useInputGroup / InputGroupContextValue /
- *   InputGroupInternalContext / useInputGroupInternal / useSize / InputGroupSize
+ *   InputGroupInternalContext / useInputGroupInternal / InputGroupSize
  * @position 组上下文；输入控件读取它做「组内几何」与 aria 关联，Button 加号读取它
  *   做同形接合；内部禁用状态沿组继承。
  *
@@ -23,7 +23,6 @@ import {
 } from 'vue';
 import {createLayerScopedContext} from '../Layer/layerScopedContext';
 
-export {useSize} from '../SizeContext';
 
 /** 组尺寸（官方 InputGroupSize / SizeContext 的尺寸枚举）。 */
 export type InputGroupSize = 'sm' | 'md' | 'lg';

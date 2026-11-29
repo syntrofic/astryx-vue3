@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/MobileNav/MobileNav.tsx（类型部分）
 
+import type {Component, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 /**
@@ -20,7 +21,7 @@ export interface MobileNavProps {
    */
   onOpenChange?: (isOpen: boolean) => void;
   /** 抽屉头部内容：字符串渲染为标题，其它节点原样渲染。Vue 推荐 `#header` 插槽。 */
-  header?: unknown;
+  header?: VNodeChild | Component;
   /**
    * 抽屉宽度（px）。
    * @default 320

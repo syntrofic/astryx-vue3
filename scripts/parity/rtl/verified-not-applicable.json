@@ -178,10 +178,6 @@
     "reason": "Link is inline text in normal document flow with a logical gap for optional decoration. It owns no left/right glyph, physical inline placement, ordering algorithm, scrolling, dragging, overlay, or directional keyboard behavior."
   },
   {
-    "component": "core/List",
-    "reason": "List delegates marker placement and bidi ordering to semantic ol/ul elements and places markers, row padding, edge treatments, and the reorder handle with logical properties. Its reorder, autoscroll, and animated row changes move rows only in the block axis, with Up and Down keys, and its reorder hint is a shared anchored layer. It owns no left/right glyph, physical inline placement, inline-axis ordering or scrolling, or horizontal keyboard behavior."
-  },
-  {
     "component": "core/Markdown",
     "reason": "Markdown sets each prose block's and table cell's dir from its own text, so a Hebrew paragraph in a left-to-right document starts at the right edge; its unit tests and a mixed-direction story cover that. Semantic list markers, links, and caller-authored content follow browser semantics and shared components. Its own prose styling uses logical block/inline properties, a table's sideways scroll belongs to the nested Table, and it owns no directional icon, control order, physical placement, drag, or overlay."
   },
@@ -832,5 +828,85 @@
   {
     "component": "lab/WeightedSVGIcon",
     "reason": "WeightedSVGIcon selects paths by weight and renders a caller-supplied view box. The consuming control owns directional intent and placement."
+  },
+  {
+    "component": "core/MonthScroller",
+    "reason": "MonthScroller renders the calendar month grid inside the DateInput picker: week rows of day cells in logical inline order that mirrors through CSS direction, with block-axis month scrolling. Its horizontal arrow-key stepping intentionally remaps with the writing direction (MonthScroller.vue reads isRTL), correct directional interaction that no rendered-DOM dimension can capture; the grid itself owns no directional glyph, physical inline positioning, or side-placed overlay. The picker surface it renders into is scanned through the core/DateInput stories."
+  },
+  {
+    "component": "core/MonthYearWheels",
+    "reason": "MonthYearWheels composes the block-axis Wheel pickers for month and year inside the DateInput picker. Each wheel scrolls and selects vertically with direction-neutral up/down keys (see core/Wheel); the wheels' inline order mirrors through CSS direction without component branching, and the component owns no directional glyph, physical inline positioning, overlay, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "core/NavHeadingMenuItem",
+    "reason": "NavHeadingMenuItem renders one menuitem row — optional caller-provided decorative icon, label, and description — in logical flex order inside the NavHeadingMenu overlay. The row mirrors through CSS direction without component branching; it owns no directional glyph, physical inline positioning, overlay placement, scroll, drag, or horizontal keyboard behavior, and NavHeadingMenu owns the overlay itself."
+  },
+  {
+    "component": "core/PanelSearchInput",
+    "reason": "PanelSearchInput is a single-line search field: a non-directional magnifier glyph and logical inline padding around a native text input. Caret, text direction, and ellipsis are the browser's own bidi behavior; the component owns no directional glyph, control ordering, overlay, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "core/PowerSearchFilterEditor",
+    "reason": "PowerSearchFilterEditor is a thin state-forwarding wrapper around PowerSearchEditPopover; the popover owns the editor surface, layout, and overlay placement scanned through the core/PowerSearch stories. The wrapper itself renders no directional glyph, physical inline positioning, reordered controls, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "core/PowerSearchToken",
+    "reason": "PowerSearchToken renders one filter chip — label, operator, and formatted value in logical inline order — inside the PowerSearch bar scanned through the core/PowerSearch stories. Date values format through the locale calendar system and the chip layout mirrors through CSS direction; it owns no directional glyph, physical inline positioning, overlay, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "core/SelectorControl",
+    "reason": "SelectorControl renders the combobox trigger row — start icon, value button, spinner, clear button, and a status glyph or the direction-neutral vertical chevronDown — in logical flex order that mirrors through CSS direction. Selector owns the dropdown overlay and typeahead keyboard interaction audited under core/Selector; the trigger owns no directional glyph, physical inline positioning, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "core/SwipeActionsLayer",
+    "reason": "SwipeActionsLayer renders the hidden leading/trailing action panels inside a host row plus the drag gesture that reveals them. At rest the panels are fully covered, so nothing directional is statically rendered; the gesture is direction-aware by construction because useSwipeAction derives inlineSign from the computed writing direction, so dragging toward the inline end reveals the leading panel in both modes. No audit dimension measures pointer-drag displacement, and the layer owns no directional glyph, physical positioning, or overlay beyond that verified logical mapping."
+  },
+  {
+    "component": "core/TimeWheels",
+    "reason": "TimeWheels composes the block-axis Wheel pickers (hour, minute, period) inside the TimeInput picker. Each wheel scrolls and selects vertically with direction-neutral up/down keys (see core/Wheel); the wheels' inline order mirrors through CSS direction without component branching, and the component owns no directional glyph, physical inline positioning, overlay, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/AudioPlayer",
+    "reason": "AudioPlayer composes the media control surface — transport, volume, time slider, and playback rate — whose timeline and transport glyphs intentionally follow the physical chronological media convention in both writing modes (the same contract as lab/MediaTimeSlider, which fixes its track to LTR). Control order sits in logical flex flow mirrored by CSS direction; beyond that documented physical media behavior the surface owns no direction-dependent glyph mirroring, logical overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/ChartLegend",
+    "reason": "ChartLegend renders series swatches, labels, and the color-ramp gradient whose physical `to right` direction encodes the data scale in plot coordinates (the Cartesian convention shared with the other chart components). Legend rows flow in logical order mirrored by CSS direction; the component owns no directional glyph, logical overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/ChatReasoning",
+    "reason": "ChatReasoning renders a collapsible reasoning section whose only chevron is the vertical, horizontally symmetric expand/collapse glyph (path M3 4.5L6 7.5L9 4.5). Header content sits in logical flex order mirrored by CSS direction; the component owns no directional glyph, physical inline positioning, overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/DialogHeroHeader",
+    "reason": "DialogHeroHeader renders the dialog hero media block, title, and optional start/end content. Media bleed covers all inline edges equally, the slots flow in logical order mirrored by CSS direction, and the component owns no directional glyph, physical inline positioning, overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/LineClamp",
+    "reason": "LineClamp clamps text with -webkit-line-clamp; truncation, ellipsis placement, and bidi reordering are the browser's own inline layout behavior. The component owns no directional glyph, physical positioning, control ordering, overlay, scroll, drag, or keyboard behavior."
+  },
+  {
+    "component": "lab/MediaPlaybackRate",
+    "reason": "MediaPlaybackRate renders the playback-rate control inside the media control surface. Rate adjustment follows the physical chronological media convention shared with lab/MediaTimeSlider, its start/end placement uses logical order mirrored by CSS direction, and it owns no direction-dependent glyph mirroring, logical overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/MediaVolume",
+    "reason": "MediaVolume renders the mute button and volume slider inside the media control surface. Volume is a physical media magnitude whose slider follows the intentionally physical media convention shared with lab/MediaTimeSlider; its start/end slider placement uses logical order mirrored by CSS direction, and it owns no direction-dependent glyph mirroring, logical overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/SelectableCardGroup",
+    "reason": "SelectableCardGroup only arranges SelectableCard items in logical flow order that mirrors through CSS direction and manages their shared value state. SelectableCard owns the rendered control surface (already declared); the group itself owns no directional glyph, physical positioning, overlay, scroll, drag, or keyboard behavior."
+  },
+  {
+    "component": "lab/TabBarItem",
+    "reason": "TabBarItem is the single tab button rendered inside TabBar: icon and label in logical inline order mirrored by CSS direction, with a direction-neutral vertical layout. The parent TabBar owns capsule order, lens motion, and overflow behavior; the item owns no directional glyph, physical inline positioning, overlay, scroll, drag, or keyboard behavior of its own."
+  },
+  {
+    "component": "lab/TabBarMoreList",
+    "reason": "TabBarMoreList renders overflow rows through the shared logical row layout; its row-end chevronRight carries astryx-rtl-mirror (scaleX(-1) under rtl) verified in TabBarMoreList.vue — correct mirrored-glyph handling the decoration scan does not recognize. Beyond that verified mirror the list owns no physical inline positioning, logical overlay placement, scroll, drag, or horizontal keyboard behavior."
+  },
+  {
+    "component": "lab/VideoPlayer",
+    "reason": "VideoPlayer composes the media control surface — transport, volume, time slider, rate, fullscreen — whose timeline and transport glyphs intentionally follow the physical chronological media convention in both writing modes (the same contract as lab/MediaTimeSlider, which fixes its track to LTR). Control order sits in logical flex flow mirrored by CSS direction and the video frame itself is physical media content; beyond that documented convention the surface owns no direction-dependent glyph mirroring, logical overlay placement, scroll, drag, or horizontal keyboard behavior."
   }
 ]

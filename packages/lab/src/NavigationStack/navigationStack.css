@@ -83,8 +83,8 @@
   .astryx-navigation-stack__screen[data-covered-hidden] { content-visibility: hidden; visibility: hidden; }
   .astryx-navigation-stack__scroll {
     box-sizing: border-box;
-    overflow-y: var(--astryx-scroll-overflow-y, auto);
-    overflow-x: var(--astryx-scroll-overflow-x, hidden);
+    overflow-y: var(--astryx-scroll-overflow-y);
+    overflow-x: var(--astryx-scroll-overflow-x);
     overscroll-behavior: contain;
     padding-top: 44px;
     scroll-padding-top: 44px;

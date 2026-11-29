@@ -237,11 +237,11 @@ defineExpose({el});
               role="alert" :title="olderError" data-comments-older-error="banner">
               <template #end-content>
                 <Button ref="olderRetryButton" :label="t('@astryx.comments.retry')" size="sm"
-                  variant="ghost" :is-loading="isLoadingOlder || loadingOlder" :on-click="loadOlder" />
+                  variant="ghost" :is-loading="isLoadingOlder || loadingOlder" :onClick="loadOlder" />
               </template>
             </Banner>
             <Button v-else ref="loadOlderButton" :label="t('@astryx.comments.loadOlder')" size="sm"
-              variant="ghost" :is-loading="isLoadingOlder || loadingOlder" :is-disabled="!onLoadOlder" :on-click="loadOlder" />
+              variant="ghost" :is-loading="isLoadingOlder || loadingOlder" :is-disabled="!onLoadOlder" :onClick="loadOlder" />
           </div>
           <CommentLoading v-if="isLoading" kind="threads" :container="container" />
           <div v-else-if="!isPane && !timeline.length && !hasOlderComments && loadError == null && emptyState !== null && emptyState !== false"
@@ -250,8 +250,8 @@ defineExpose({el});
             <template v-for="(entry, index) in timeline" :key="`${entry.kind}-${entry.id}`">
               <TimelineEvent v-if="entry.kind === 'event'" :event="entry.event" />
               <CommentThread v-else v-bind="shared" :comment="entry.comment" :dividers="dividersAt(index)" :is-selected="selected === entry.id"
-                :is-panel-uploading="pendingUploads > 0" :on-reply-pending-change="reportReplyPending" :on-upload-pending-change="reportUploadPending"
-                :on-selected-change="open => select(open ? entry.id : null)" :prepare-thread-delete-focus="prepareThreadDeleteFocus" />
+                :is-panel-uploading="pendingUploads > 0" :onReplyPendingChange="reportReplyPending" :onUploadPendingChange="reportUploadPending"
+                :onSelectedChange="open => select(open ? entry.id : null)" :prepare-thread-delete-focus="prepareThreadDeleteFocus" />
             </template>
           </template>
         </div>

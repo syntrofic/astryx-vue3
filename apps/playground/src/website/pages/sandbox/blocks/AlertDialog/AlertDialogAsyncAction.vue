@@ -14,7 +14,7 @@ async function revoke() {
 </script>
 
 <template>
-  <AlertDialog is-open is-inline :on-open-change="keepOpen" title="Revoke access?"
+  <AlertDialog is-open is-inline :onOpenChange="keepOpen" title="Revoke access?"
     description="This user will immediately lose access to all shared resources."
-    action-label="Revoke" :is-action-loading="isLoading" :on-action="revoke" />
+    action-label="Revoke" :is-action-loading="isLoading" :onAction="revoke" />
 </template>

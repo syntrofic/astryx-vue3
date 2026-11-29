@@ -5,7 +5,7 @@
  * @output SSR 冒烟 + 单条/多条 + 状态图标 + aria 连线 + 展开交互
  */
 
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
@@ -91,12 +91,15 @@ describe('ChatToolCalls — SSR', () => {
 });
 
 describe('ChatToolCalls — 行为', () => {
-  it('点击摘要行切换并 emit expandedChange', async () => {
+  it('点击摘要行切换并 emit expandedChange（回调恰好一次）', async () => {
+    const onExpandedChange = vi.fn();
     const wrapper = mount(ChatToolCalls, {
-      props: {calls: [{name: 'a'}, {name: 'b'}]},
+      props: {calls: [{name: 'a'}, {name: 'b'}], onExpandedChange},
     });
     await wrapper.get('[role="button"]').trigger('click');
-    expect(wrapper.emitted('expandedChange')?.[0]).toEqual([true]);
+    expect(onExpandedChange).toHaveBeenCalledTimes(1);
+    expect(onExpandedChange).toHaveBeenCalledWith(true);
+    expect(wrapper.emitted('expandedChange')).toEqual([[true]]);
   });
 
   it('Enter / Space 切换摘要行', async () => {

@@ -231,7 +231,7 @@ const disclosureNotes: Record<string, string> = {
 <template>
   <VStack :gap="rig === 'nav' ? 1 : 2" style="width: 100%">
     <div v-if="rig === 'tabs'" ref="tabs" class="motion-coverage-tabs" :data-after="mode === 'after'" @scroll.capture="measure">
-      <TabList :value="tab" :on-change="value => tab = value">
+      <TabList :value="tab" :onChange="value => tab = value">
         <Tab v-for="label in tabNames" :key="label" :label="label" :value="label" />
       </TabList>
       <span v-if="mode === 'after'" aria-hidden="true" class="motion-coverage-tabs__marker" :style="tabStyle" />
@@ -291,7 +291,7 @@ const disclosureNotes: Record<string, string> = {
 
     <HStack v-else-if="rig === 'chips'" :gap="1.5" wrap="wrap" style="min-height: 62px">
       <span v-for="label in chips" :key="label" :class="mode === 'after' ? (leaving === label ? styles.leave : styles.enter) : undefined">
-        <Token :label="label" :on-remove="() => removeChip(label)" />
+        <Token :label="label" :onRemove="() => removeChip(label)" />
       </span>
     </HStack>
 
@@ -304,7 +304,7 @@ const disclosureNotes: Record<string, string> = {
 
     <HStack v-else-if="rig === 'check'" :gap="2" v-align="center">
       <template v-if="technique === 'hard'">
-        <CheckboxInput label="Real CheckboxInput" is-label-hidden :value="checked" :on-change="value => checked = value" />
+        <CheckboxInput label="Real CheckboxInput" is-label-hidden :value="checked" :onChange="value => checked = value" />
         <Text type="supporting" color="secondary">Real CheckboxInput — the tick appears instantly</Text>
       </template>
       <template v-else>

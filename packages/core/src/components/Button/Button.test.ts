@@ -307,7 +307,15 @@ describe('Button', () => {
       const button = wrapper.find('button');
       const describedBy = button.attributes('aria-describedby');
       expect(describedBy).toBeTruthy();
-      expect(wrapper.element.ownerDocument.getElementById(describedBy!)).toBeNull();
+      // 常驻层（官方 keepsMounted）：表面从挂载起就在 DOM，未悬停时隐藏
+      // （Popover API 关闭态 / display:none），aria-describedby 引用不悬空。
+      const resting = wrapper.element.ownerDocument.getElementById(describedBy!);
+      expect(resting).not.toBeNull();
+      if (typeof (resting as HTMLElement & {showPopover?: unknown}).showPopover === 'function') {
+        expect(resting!.matches(':popover-open')).toBe(false);
+      } else {
+        expect((resting as HTMLElement).style.display).toBe('none');
+      }
 
       await button.trigger('mouseenter');
       vi.advanceTimersByTime(250);

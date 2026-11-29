@@ -44,7 +44,7 @@
       <InputClearButton
         v-if="hasClear && currentValue !== null && !isEffectivelyDisabled"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <VisuallyHidden v-if="ariaLabelledByProp != null" :id="triggerNameID">
         {{ ariaLabelProp ?? triggerAriaLabel }}
       </VisuallyHidden>
@@ -685,11 +685,11 @@ defineExpose({
   .astryx-date-range-input__popover-scroll {
     overflow-y: auto;
     overscroll-behavior: contain;
-    max-block-size: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+    max-height: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
   }
   @supports (block-size: 1dvb) {
     .astryx-date-range-input__popover-scroll {
-      max-block-size: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+      max-height: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     }
   }
 
@@ -709,11 +709,11 @@ defineExpose({
     border-inline-end-width: var(--border-width);
     border-inline-end-style: solid;
     border-inline-end-color: var(--color-border-emphasized);
-    border-block-end-width: var(--border-width);
-    border-block-end-style: solid;
-    border-block-end-color: var(--color-border-emphasized);
+    border-bottom-width: var(--border-width);
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-border-emphasized);
     margin-inline-end: calc(-1 * var(--border-width));
-    margin-block-end: calc(-1 * var(--border-width));
+    margin-bottom: calc(-1 * var(--border-width));
     flex-grow: 1;
     min-width: 140px;
   }

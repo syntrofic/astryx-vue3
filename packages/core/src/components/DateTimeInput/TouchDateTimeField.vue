@@ -58,7 +58,7 @@
         <InputClearButton
           v-if="hasClear && currentValue !== undefined && !isEffectivelyDisabled"
           :label="clearLabel"
-          :on-click="handleClear" />
+          :onClick="handleClear" />
         <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       </div>
 
@@ -235,8 +235,8 @@
                     :today="today"
                     :is-date-disabled="isDateDisabled"
                     :week-starts-on="resolvedWeekStart"
-                    :on-select="handleDateSelect"
-                    :on-visible-month-change="handleVisibleMonthChange" />
+                    :onSelect="handleDateSelect"
+                    :onVisibleMonthChange="handleVisibleMonthChange" />
                   <div class="astryx-date-time-input__touch-footer">
                     <Button
                       variant="primary"
@@ -268,7 +268,7 @@
                     :kept-day="keptDay"
                     :min-month-index="minMonthIndex"
                     :max-month-index="maxMonthIndex"
-                    :on-change="handleWheelChange"
+                    :onChange="handleWheelChange"
                     :month-label="monthWheelLabel"
                     :year-label="yearWheelLabel"
                     :is-active="activePanel === 'date' && isWheelOpen" />
@@ -305,7 +305,7 @@
                   :min="timeBounds.min"
                   :max="timeBounds.max"
                   :is-active="activePanel === 'time'"
-                  :on-commit="commitWheelTime" />
+                  :onCommit="commitWheelTime" />
               </div>
               <div class="astryx-date-time-input__touch-footer">
                 <Button
@@ -927,8 +927,8 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
   .astryx-date-time-input__touch-row {
     display: flex;
     flex-wrap: wrap;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
     gap: var(--spacing-2);
   }
 
@@ -936,14 +936,14 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
   .astryx-date-time-input__touch-date-wrapper {
     flex: 1;
     flex-basis: 196px;
-    min-inline-size: 0;
+    min-width: 0;
   }
 
   /* 官方 TouchDateTimeField.tsx touchTimeWrapper */
   .astryx-date-time-input__touch-time-wrapper {
     flex: 1;
     flex-basis: 196px;
-    min-inline-size: 0;
+    min-width: 0;
   }
 
   /* 官方 TouchDateTimeField.tsx styles.input */
@@ -993,35 +993,35 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
   /* 官方 TouchDateTimeField.tsx touchSheetBody */
   .astryx-date-time-input__touch-sheet-body {
     box-sizing: border-box;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
     padding-inline: var(--spacing-4);
-    padding-block-start: 0;
-    padding-block-end: var(--spacing-4);
+    padding-top: 0;
+    padding-bottom: var(--spacing-4);
   }
 
   /* 官方 TouchDateTimeField.tsx touchSurface */
   .astryx-date-time-input__touch-surface {
     display: flex;
     flex-direction: column;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
     gap: var(--spacing-3);
   }
 
   /* 官方 TouchDateTimeField.tsx touchPanelStack */
   .astryx-date-time-input__touch-panel-stack {
     display: grid;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
   }
 
   /* 官方 TouchDateTimeField.tsx touchPanel */
   .astryx-date-time-input__touch-panel {
     grid-area: 1 / 1;
     display: flex;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
     flex-direction: column;
     gap: var(--spacing-2);
   }
@@ -1038,7 +1038,7 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    block-size: var(--size-element-lg);
+    height: var(--size-element-lg);
   }
 
   /* 官方 TouchDateTimeField.tsx touchTitle */
@@ -1046,7 +1046,7 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    min-inline-size: 0;
+    min-width: 0;
     padding-inline: var(--spacing-2);
     border-width: 0;
     border-style: none;
@@ -1066,7 +1066,7 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
 
   /* 官方 TouchDateTimeField.tsx touchTitleText */
   .astryx-date-time-input__touch-title-text {
-    min-inline-size: 0;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1089,8 +1089,8 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
 
   /* 官方 TouchDateTimeField.tsx touchArrow */
   .astryx-date-time-input__touch-arrow {
-    min-block-size: 44px;
-    min-inline-size: 44px;
+    min-height: 44px;
+    min-width: 44px;
   }
 
   /* 官方 TouchDateTimeField.tsx touchArrowUnavailable */
@@ -1110,22 +1110,22 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
 
   /* 官方 TouchDateTimeField.tsx touchResetButton */
   .astryx-date-time-input__touch-reset-button {
-    min-block-size: 44px;
+    min-height: 44px;
   }
 
   /* 官方 TouchDateTimeField.tsx touchDateSurfaceStack */
   .astryx-date-time-input__touch-date-surface-stack {
     display: grid;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
   }
 
   /* 官方 TouchDateTimeField.tsx touchDateSurface */
   .astryx-date-time-input__touch-date-surface {
     grid-area: 1 / 1;
     display: flex;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
     flex-direction: column;
     gap: var(--spacing-2);
   }
@@ -1141,7 +1141,7 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
   .astryx-date-time-input__touch-weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    block-size: var(--size-element-sm);
+    height: var(--size-element-sm);
     align-items: center;
   }
 
@@ -1156,23 +1156,23 @@ defineExpose({dateInputId, timeInputId, el: dateInputEl});
 
   /* 官方 TouchDateTimeField.tsx touchWheelSpacer */
   .astryx-date-time-input__touch-wheel-spacer {
-    block-size: var(--size-element-sm);
+    height: var(--size-element-sm);
   }
 
   /* 官方 TouchDateTimeField.tsx touchTimeWheels */
   .astryx-date-time-input__touch-time-wheels {
     display: flex;
-    inline-size: 100%;
-    min-inline-size: 0;
-    block-size: calc(6 * 44px);
+    width: 100%;
+    min-width: 0;
+    height: calc(6 * 44px);
     gap: var(--spacing-2);
   }
 
   /* 官方 TouchDateTimeField.tsx touchFooter */
   .astryx-date-time-input__touch-footer {
     display: flex;
-    margin-block-start: auto;
-    padding-block-start: var(--spacing-1);
+    margin-top: auto;
+    padding-top: var(--spacing-1);
   }
 }
 </style>

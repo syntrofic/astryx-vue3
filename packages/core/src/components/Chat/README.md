@@ -83,7 +83,7 @@ node scripts/audit-contract.mjs                                    # Chat ✅ 0 
 ```vue
 <ChatLayout :composer="undefined">
   <template #composer>
-    <ChatComposer :on-submit="send" placeholder="Type a message…" />
+    <ChatComposer :onSubmit="send" placeholder="Type a message…" />
   </template>
   <ChatMessageList>
     <ChatMessage sender="assistant" name="Navi" avatar="N">

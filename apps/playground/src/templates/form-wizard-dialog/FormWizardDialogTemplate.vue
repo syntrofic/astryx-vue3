@@ -90,11 +90,11 @@ function next(): void {
 <template>
   <Center role="region" aria-label="Report scheduler" class="dialog-wizard">
     <VisuallyHidden as="h1">Report scheduler</VisuallyHidden>
-    <Dialog is-inline is-open :width="620" purpose="form" :on-open-change="onOpenChange">
+    <Dialog is-inline is-open :width="620" purpose="form" :onOpenChange="onOpenChange">
       <Layout height="fill" :padding="4" default-has-dividers>
         <template #header>
           <div>
-            <DialogHeader title="Schedule a report" :on-open-change="onOpenChange" :has-divider="false" />
+            <DialogHeader title="Schedule a report" :onOpenChange="onOpenChange" :has-divider="false" />
             <LayoutHeader :has-divider="false">
               <Stepper :active-step="step" density="compact" label="Report setup progress">
                 <Step v-for="(label, index) in STEPS" :key="label" :step="index" :label="label"

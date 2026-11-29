@@ -35,7 +35,7 @@ const defaultCurrency = ref('USD — United States Dollar');
             <Heading :level="3">Recent Transactions</Heading>
             <Text type="supporting" color="secondary">Your latest account activity.</Text>
           </VStack>
-          <Link href="#/sandbox/pages/example-cards" :on-click="event => event.preventDefault()">View All</Link>
+          <Link href="#/sandbox/pages/example-cards" :onClick="event => event.preventDefault()">View All</Link>
         </div>
         <Divider />
         <div v-for="(txn, i) in [ { name: 'Blue Bottle Coffee', cat: 'Food &amp; Drink', date: 'Today, 10:24 AM', amt: '-$6.50', initials: 'BB', }, { name: 'Whole Foods Market', cat: 'Groceries', date: 'Yesterday', amt: '-$142.30', initials: 'WF', }, { name: 'Stripe Payout', cat: 'Income', date: 'Oct 12', amt: '+$4,200.00', initials: 'SP', }, { name: 'Uber Technologies', cat: 'Transport', date: 'Oct 11', amt: '-$24.10', initials: 'UT', }, { name: 'Netflix Subscription', cat: 'Entertainment', date: 'Oct 10', amt: '-$19.99', initials: 'NS', }, ]" :key="i">
@@ -71,7 +71,7 @@ const defaultCurrency = ref('USD — United States Dollar');
           <VStack :gap="0" style="align-items: flex-end">
             <Text type="supporting" color="secondary">Payment Due</Text>
             <Heading :level="3">1 Apr</Heading>
-            <Link href="#/sandbox/pages/example-cards" :on-click="event => event.preventDefault()">Pay Early</Link>
+            <Link href="#/sandbox/pages/example-cards" :onClick="event => event.preventDefault()">Pay Early</Link>
           </VStack>
         </div>
         <Text type="supporting" color="secondary">Yearly Activity</Text>

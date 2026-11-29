@@ -19,6 +19,7 @@ import {
 } from './plugins/virtualization';
 import {useTableStickyColumns} from './plugins/stickyColumns';
 import {useTableSelection} from './plugins/selection';
+import {useTableRowIndex} from './plugins/misc';
 
 const ROW_HEIGHT = 40;
 const HEADER_HEIGHT = 40;
@@ -228,21 +229,28 @@ describe('Table 行窗口化', () => {
     expect(wrapper.find('thead tr').attributes('aria-rowindex')).toBe('1');
     expect(wrapper.find('table').attributes('aria-rowcount')).toBe('101');
 
-    // 固定行高 + 逻辑位置标记（官方窗口化行契约）。
-    expect(styleOf(dataRows[0] as never)).toContain('height:40px');
+    // 固定行高 + 逻辑位置标记（官方窗口化行契约）。官方 fixedRow 是动态 StyleX：
+    // height 走「修饰类 + 内联 CSS 变量」（ADR-4），内联 style 只有这一条变量声明。
+    expect(styleOf(dataRows[0] as never).split(';').filter(Boolean)).toEqual([
+      '--astryx-table-fixed-row-height:40px',
+    ]);
+    expect(dataRows[0]?.attributes('class')).toContain('astryx-table-row--fixed-height');
     expect(dataRows[0]?.attributes('data-table-logical-index')).toBe('0');
     expect(dataRows[0]?.attributes('data-table-final-row')).toBe('false');
 
     // gap 行：aria-hidden + 单 cell colspan 覆盖全列 + spacer 高度。
+    // 官方 BaseTable.styles.spacer 是动态 StyleX：内联只有 --x-height 变量，
+    // padding/border-width/line-height 静态件在类规则里（ADR-4），不落内联。
     const gap = gapRows[0];
     expect(gap?.attributes('aria-hidden')).toBe('true');
     const spacerCell = gap?.find('td');
     expect(spacerCell?.attributes('colspan')).toBe('2');
+    expect(spacerCell?.attributes('class')).toContain('astryx-table__row-spacer');
     const spacerStyle = styleOf(spacerCell as never);
-    expect(spacerStyle).toContain('height:3680px');
-    expect(spacerStyle).toContain('padding:0');
-    expect(spacerStyle).toContain('border-width:0');
-    expect(spacerStyle).toContain('line-height:0');
+    expect(spacerStyle).toContain('--astryx-table-row-spacer-height:3680px');
+    expect(spacerStyle).not.toContain('padding');
+    expect(spacerStyle).not.toContain('border-width');
+    expect(spacerStyle).not.toContain('line-height');
   });
 
   it('滚动同步：scrollTop 改变后窗口跟随，滚动回顶部恢复首窗口', async () => {
@@ -272,7 +280,11 @@ describe('Table 行窗口化', () => {
     expect(gapRowsOf(wrapper).length).toBe(2);
     // 挂载行 + gap 行的高度合计 = 全表 100 行。
     const spacerHeights = gapRowsOf(wrapper).map(gap =>
-      Number(/height:\s*(\d+(?:\.\d+)?)px/.exec(styleOf(gap.find('td') as never))?.[1] ?? NaN),
+      Number(
+        /--astryx-table-row-spacer-height:\s*(\d+(?:\.\d+)?)px/.exec(
+          styleOf(gap.find('td') as never),
+        )?.[1] ?? NaN,
+      ),
     );
     const mountedHeight = scrolled.length * ROW_HEIGHT;
     expect(mountedHeight + spacerHeights.reduce((sum, value) => sum + value, 0)).toBe(
@@ -414,10 +426,15 @@ describe('Table 列窗口化', () => {
     expect(headerCells.length).toBe(6);
     const spacers = wrapper.findAll('thead tr:first-child > [aria-hidden="true"]');
     expect(spacers.length).toBe(1);
+    // 官方 TableColumnWindow.styles.spacer 是动态 StyleX：width/min/max-width 三条
+    // 都走内联 CSS 变量（ADR-4），padding/border-width 静态件在类规则里。
+    expect(spacers[0]?.attributes('class')).toContain('astryx-table__column-spacer');
     const spacerStyle = styleOf(spacers[0] as never);
-    expect(spacerStyle).toContain('width:700px');
-    expect(spacerStyle).toContain('min-width:700px');
-    expect(spacerStyle).toContain('max-width:700px');
+    expect(spacerStyle).toContain('--astryx-table-column-spacer-width:700px');
+    expect(spacerStyle).toContain('--astryx-table-column-spacer-min-width:700px');
+    expect(spacerStyle).toContain('--astryx-table-column-spacer-max-width:700px');
+    expect(spacerStyle).not.toContain('padding');
+    expect(spacerStyle).not.toContain('border-width');
 
     // 已挂载表头 cell 携带 full-table aria-colindex（1 基）。
     const mountedHeaders = wrapper.findAll('thead th');
@@ -459,7 +476,11 @@ describe('Table 列窗口化', () => {
     expect(Number(mountedHeaders[0]?.attributes('aria-colindex'))).toBeGreaterThan(1);
     // spacer 宽度合计 + 已挂载列宽 = 全表 1200px。
     const spacerWidths = spacers.map(spacer =>
-      Number(/width:\s*(\d+(?:\.\d+)?)px/.exec(styleOf(spacer as never))?.[1] ?? NaN),
+      Number(
+        /--astryx-table-column-spacer-width:\s*(\d+(?:\.\d+)?)px/.exec(
+          styleOf(spacer as never),
+        )?.[1] ?? NaN,
+      ),
     );
     const total =
       spacerWidths.reduce((sum, value) => sum + value, 0) + mountedHeaders.length * 100;
@@ -504,6 +525,218 @@ describe('Table 列窗口化', () => {
     await measureInline(wrapper);
     expect(wrapper.findAll('thead th').length).toBe(12);
     expect(wrapper.find('table').attributes('aria-colcount')).toBeUndefined();
+  });
+});
+
+describe('Table 窗口化行号（逻辑位置渲染器）', () => {
+  it('窗口化行忽略 data lookup，按 Table 逻辑位置 +1 渲染行号', async () => {
+    // lookup 里 id=1 在末位（位置 99）：非窗口化渲染 100，窗口化渲染逻辑位置 1。
+    const reversed = [...rows].reverse();
+    const wrapper = await mountWindowed({
+      data: rows,
+      columns,
+      idKey: 'id',
+      plugins: {rowIndex: useTableRowIndex({data: reversed})},
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    const firstRow = dataRowsOf(wrapper)[0];
+    expect(firstRow?.attributes('data-table-logical-index')).toBe('0');
+    const indexCell = firstRow?.find('.astryx-table__row-index');
+    expect(indexCell?.exists()).toBe(true);
+    // 官方 `getLogicalPositionRenderer`：窗口化行渲染 logicalIndex + 1，而非 lookup 的 100。
+    expect(indexCell?.text()).toBe('1');
+  });
+
+  it('非窗口化行按 data lookup 位置渲染；lookup 未命中渲染空', async () => {
+    stubComputedStyle();
+    const reversed = [...rows].reverse();
+    const wrapper = mountTable({
+      data: rows.slice(0, 3),
+      columns,
+      idKey: 'id',
+      plugins: {rowIndex: useTableRowIndex({data: reversed})},
+    });
+    await flush();
+    const indexCells = wrapper.findAll('tbody .astryx-table__row-index');
+    // reversed 里 id 1/2/3 的位置是 99/98/97 → +1。
+    expect(indexCells.map(cell => cell.text())).toEqual(['100', '99', '98']);
+
+    const partial = mountTable({
+      data: rows.slice(0, 3),
+      columns,
+      idKey: 'id',
+      plugins: {rowIndex: useTableRowIndex({data: [rows[0] as never]})},
+    });
+    await flush();
+    const partialCells = partial.findAll('tbody .astryx-table__row-index');
+    // 只有第一行命中 lookup（位置 0 → 1）；其余 renderCell 返回 null，无行号节点。
+    expect(partialCells.length).toBe(1);
+    expect(partialCells[0]?.text()).toBe('1');
+  });
+
+  it('无 data 时按 Table 给出的逻辑位置编号（positions WeakMap）', async () => {
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: rows.slice(0, 3),
+      columns,
+      idKey: 'id',
+      plugins: {rowIndex: useTableRowIndex()},
+    });
+    await flush();
+    const indexCells = wrapper.findAll('tbody .astryx-table__row-index');
+    expect(indexCells.map(cell => cell.text())).toEqual(['1', '2', '3']);
+  });
+
+  it('startFrom !== 1 时行号列不准入窗口化 → 全量渲染', async () => {
+    // 官方 `registerFixedHeightColumn(indexColumn, startFrom === 1, …)`：
+    // 非 1 起始的行号列不是固定高度准入列，行窗口化整体降级。
+    const wrapper = await mountWindowed({
+      data: rows,
+      columns,
+      idKey: 'id',
+      plugins: {rowIndex: useTableRowIndex({startFrom: 0})},
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    expect(dataRowsOf(wrapper).length).toBe(100);
+    expect(gapRowsOf(wrapper).length).toBe(0);
+    // 行号仍按 startFrom 渲染（0 起）。
+    expect(wrapper.find('tbody tr:first-child .astryx-table__row-index').text()).toBe('0');
+  });
+});
+
+describe('Table 窗口化焦点岛', () => {
+  // 让 cell 可编程聚焦（tabindex htmlProp 不影响窗口化准入；body transform
+  // 必须声明 rowModel: 'flat' 才准入窗口化）。
+  const focusableCells = {
+    rowModel: 'flat' as const,
+    transformBodyCell(props: {htmlProps: Record<string, unknown>}) {
+      return {...props, htmlProps: {...props.htmlProps, tabindex: '-1'}};
+    },
+  };
+
+  function cellAt(wrapper: VueWrapper, rowLogicalIndex: number, columnIndex: number): HTMLElement | null {
+    const row = wrapper.find(`tbody tr[data-table-logical-index="${rowLogicalIndex}"]`);
+    return (row?.findAll('td')[columnIndex]?.element as HTMLElement | undefined) ?? null;
+  }
+
+  it('聚焦行滚出窗口后仍作为焦点岛保留挂载', async () => {
+    const wrapper = await mountWindowed({
+      data: rows,
+      columns,
+      idKey: 'id',
+      plugins: {focusable: focusableCells as never},
+      virtualization: useTableRowsVirtualization({
+        rowHeight: ROW_HEIGHT,
+        initialViewportHeight: 200,
+      }),
+    });
+    const viewport = wrapper.element as HTMLElement;
+    const cell = cellAt(wrapper, 2, 0);
+    expect(cell).not.toBeNull();
+    cell?.focus();
+    await flush();
+
+    // 滚到深处：第 2 行（0 基）远离窗口，但作为焦点岛保留。
+    Object.defineProperty(viewport, 'scrollTop', {value: 2000, configurable: true});
+    stubGeometry(wrapper, {scrollTop: 2000});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+
+    expect(wrapper.find('tbody tr[data-table-logical-index="2"]').exists()).toBe(true);
+    // 岛行在正常窗口之外 → 独立小 segment，行数多于纯窗口行。
+    const logicalIndices = dataRowsOf(wrapper).map(row => Number(row.attributes('data-table-logical-index')));
+    expect(logicalIndices).toContain(2);
+    expect(logicalIndices.some(index => index >= 40)).toBe(true);
+
+    // 焦点离开表格（到 body）后岛清除，行随窗口卸载。
+    (document.body as HTMLElement).focus?.();
+    cell?.blur();
+    await flush();
+    expect(wrapper.find('tbody tr[data-table-logical-index="2"]').exists()).toBe(false);
+  });
+
+  it('列焦点岛：聚焦列滚出窗口仍挂载，焦点进入其他列后释放', async () => {
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: wideRows,
+      columns: manyColumns,
+      idKey: 'id',
+      plugins: {focusable: focusableCells as never},
+      virtualization: useTableColumnsVirtualization({initialViewportWidth: 300}),
+    });
+    await flush();
+    const viewport = stubGeometry(wrapper, {width: 300, height: 400, contentWidth: 1200});
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+
+    // 初始窗口列 0..4；聚焦列 c2 的 body cell。
+    const target = wrapper.find('tbody td[aria-colindex="3"]').element as HTMLElement;
+    target.focus();
+    await flush();
+
+    // 横向滚动到 600：c2 离开可视窗口，但作为焦点岛保留。
+    Object.defineProperty(viewport, 'scrollLeft', {value: 600, configurable: true});
+    stubGeometry(wrapper, {width: 300, height: 400, contentWidth: 1200, scrollLeft: 600});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+    expect(wrapper.find('thead th[data-column-key="c2"]').exists()).toBe(true);
+    // 正常窗口列（c4..c10 一带）也在。
+    expect(wrapper.find('thead th[data-column-key="c6"]').exists()).toBe(true);
+
+    // 焦点移到另一列 c6 → 岛跟随，c2 卸载。
+    const other = wrapper.find('tbody td[aria-colindex="7"]').element as HTMLElement;
+    other.focus();
+    await flush();
+    expect(wrapper.find('thead th[data-column-key="c2"]').exists()).toBe(false);
+    expect(wrapper.find('thead th[data-column-key="c6"]').exists()).toBe(true);
+  });
+
+  it('列 opener：pointerdown 后焦点进入无关联 Layer 仍保留 opener 列', async () => {
+    stubComputedStyle();
+    const wrapper = mountTable({
+      data: wideRows,
+      columns: manyColumns,
+      idKey: 'id',
+      plugins: {focusable: focusableCells as never},
+      virtualization: useTableColumnsVirtualization({initialViewportWidth: 300}),
+    });
+    await flush();
+    const viewport = stubGeometry(wrapper, {width: 300, height: 400, contentWidth: 1200});
+    window.dispatchEvent(new Event('resize'));
+    await flush();
+
+    // pointerdown 在 c3 的 cell 上（不移动焦点），模拟菜单触发器按下。
+    const cell = wrapper.find('tbody td[aria-colindex="4"]').element as HTMLElement;
+    cell.dispatchEvent(new MouseEvent('pointerdown', {bubbles: true}));
+    await flush();
+
+    // 焦点进入一个没有任何 aria/anchor 关联的 Layer（如 cell 菜单）。
+    const layer = document.createElement('div');
+    layer.setAttribute('data-astryx-layer-root', '');
+    const button = document.createElement('button');
+    layer.appendChild(button);
+    document.body.appendChild(layer);
+    button.focus();
+    await flush();
+
+    // 滚动使 c3 离开窗口：opener 列作为焦点岛保留。
+    Object.defineProperty(viewport, 'scrollLeft', {value: 600, configurable: true});
+    stubGeometry(wrapper, {width: 300, height: 400, contentWidth: 1200, scrollLeft: 600});
+    viewport.dispatchEvent(new Event('scroll'));
+    await flush();
+    expect(wrapper.find('thead th[data-column-key="c3"]').exists()).toBe(true);
+
+    // 焦点离开 Layer 到无关节点 → 岛清除，c3 卸载。
+    button.blur();
+    layer.remove();
+    await flush();
+    expect(wrapper.find('thead th[data-column-key="c3"]').exists()).toBe(false);
   });
 });
 

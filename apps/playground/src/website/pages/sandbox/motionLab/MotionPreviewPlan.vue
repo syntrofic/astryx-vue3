@@ -60,17 +60,17 @@ const summary = [
     </Banner>
     <VStack :gap="3">
       <HStack :gap="3" wrap="wrap" v-align="end">
-        <SegmentedControl label="Filter by verdict" :value="verdict" size="sm" :on-change="value => verdict = String(value)">
+        <SegmentedControl label="Filter by verdict" :value="verdict" size="sm" :onChange="value => verdict = String(value)">
           <SegmentedControlItem value="all" label="All" />
           <SegmentedControlItem v-for="option in ['GOOD', 'PARTIAL', 'ADD', 'NONE']" :key="option" :value="option" :label="option" />
         </SegmentedControl>
-        <SegmentedControl label="Filter by status" :value="status" size="sm" :on-change="value => status = String(value)">
+        <SegmentedControl label="Filter by status" :value="status" size="sm" :onChange="value => status = String(value)">
           <SegmentedControlItem value="all" label="All" />
           <SegmentedControlItem value="built" label="Built" />
           <SegmentedControlItem value="specified" label="Specified" />
         </SegmentedControl>
         <TextInput label="Search" is-label-hidden placeholder="Search components, gaps, hard cases" :value="query"
-          :on-change="value => query = value" has-clear :width="280" />
+          :onChange="value => query = value" has-clear :width="280" />
         <Text type="supporting" color="secondary" aria-live="polite">{{ filtered.length }} of {{ PREVIEW_PLAN.length }}</Text>
       </HStack>
       <EmptyState v-if="!filtered.length" title="Nothing matches" description="No row matches that combination of verdict, status and search." />

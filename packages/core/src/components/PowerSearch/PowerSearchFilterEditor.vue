@@ -4,8 +4,8 @@
     :config="internalConfig"
     :filter="filter"
     :mode="mode"
-    :on-save="onSave"
-    :on-cancel="onCancel"
+    :onSave="onSave"
+    :onCancel="onCancel"
     :save-button-label="saveButtonLabel"
     :is-read-only="isReadOnly"
     :timezone-i-d="timezoneID" />

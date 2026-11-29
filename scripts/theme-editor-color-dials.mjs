@@ -2,9 +2,47 @@
 import {alphaOf, readColor, splitEditorColorModes, splitTop} from './theme-editor-css-color.mjs';
 import {planEditorPalette} from './theme-editor-palette-config.mjs';
 
+
+function shadeOf(tools, stop) {
+  return typeof tools.shade === 'function' ? tools.shade(stop) : String(Math.round(stop * 100) / 100);
+}
+
+/** The stable identity of one palette contrast check (Astryx paletteCheckKey). */
+export function paletteCheckKey(check) {
+  return `palette|${check.token}|${check.mode}|${check.against}`;
+}
+
+function dialChecks(mapping, dial, modes) {
+  return mapping.contrast.filter(check =>
+    (mapping.tokens[check.token]?.family === dial || check.dials?.includes(dial)) && modes.includes(check.mode));
+}
+
+function contrastNote(check, dial, tools) {
+  return check.note ||
+    `${check.token} reads at only ${check.ratio}:1 in ${check.mode} on ${check.against} (needs ${check.needs}:1) even at shade ${shadeOf(tools, check.stop)}, the most contrasting one: pick a lighter or darker ${dial}, or set ${check.token} exactly`;
+}
+
+function exactSettingNotes(mapping, dial, modes, tools) {
+  const token = tools.paletteToken(dial);
+  const exact = mapping.exact?.[token];
+  const notes = [];
+  if (exact) {
+    const shown = modes.filter(mode => exact[mode]).map(mode => `${exact[mode]}${modes.length > 1 ? ` in ${mode}` : ''}`).join(' and ');
+    notes.push(`${token} uses your exact setting (${shown}), not the generated ${dial} shade: an exact setting wins${dial === 'neutral' ? '' : '; the text on it is picked to read on your color'}${dial === 'accent' ? ', and the focus ring keeps following it' : ''}`);
+  }
+  const unread = mapping.unread?.[token];
+  if (unread) {
+    notes.push(`${token} keeps your exact setting (${unread}), which the editor cannot read as one color${exact ? ' in every mode' : ''}: an exact setting wins, so the generated ${dial} shade does not show${dial === 'neutral' ? '' : ' there, and the text on it is not checked against your color: set a fixed color, or set the text color on it exactly'}`);
+  }
+  return notes;
+}
+
 export function readEditorColor(value) {
-  if (typeof value !== 'string') return null;
-  const text = value.trim();
+  // The fixed seed reader is value-shaped (`parseColor(value)`), not
+  // string-shaped: its color helpers coerce with String() before reading.
+  // Keep that oracle behavior here, so array-like/theme-source values and
+  // objects with a meaningful toString() read exactly as upstream seeds do.
+  const text = String(value ?? '').trim();
   if (/^transparent$/i.test(text)) return {r: 0, g: 0, b: 0, a: 0};
   const color = readColor(text);
   if (!color) return null;
@@ -34,7 +72,7 @@ export function mapEditorColors({seeds, vibrancy, exact, base, tokenDefaults, ro
     // The neutral dial stays the common source of grays even if the author sets one surface.
     const ownSeed = id === 'neutral' ? null : parsePaletteSeed(ownSide(token, 'light'), tools.hex);
     if (ownSeed && ownSeed !== seed) sourceWarnings.push(`The theme source sets ${token}; ${id} shades use ${ownSeed} as their seed.`);
-    return [{id, seed: ownSeed ?? seed}];
+    return [{id, seed: ownSeed ?? seed, source: ownSeed ? token : null, value: seed}];
   });
   function colorIn(value, mode, seen = new Set()) {
     if (read(value)) return value.trim();
@@ -71,9 +109,14 @@ export function mapEditorColors({seeds, vibrancy, exact, base, tokenDefaults, ro
     settingOf,
     colorIn,
     setExactly: token => exact.has(token),
+    setLine: paletteInput?.setLine,
   };
   const plan = planEditorPalette({dials, vibrancy, previousVibrancy: paletteInput?.previousVibrancy,
-    existing: paletteInput?.config, context, tools, fail});
+    existing: paletteInput?.config, context, tools, fail,
+    previousSeeds: paletteInput?.previousSeeds, previousMode: paletteInput?.previousMode,
+    configWrittenByEditor: paletteInput?.configWrittenByEditor,
+    file: paletteInput?.configFile ?? paletteInput?.file,
+    vibrancyCommand: paletteInput?.vibrancyCommand});
   if (!plan) return;
   const {config, candidate, warnings} = plan;
   if (!dials.length) return {config, candidate, warnings, vibrancy};
@@ -101,11 +144,25 @@ export function mapEditorColors({seeds, vibrancy, exact, base, tokenDefaults, ro
     const lift = mapping.lift?.[ground];
     if (lift?.light && lift.dark) (lifts[part] ??= {})[scope] = lift;
   }
-  const contrastWarnings = mapping.contrast.filter(check => !check.pass && modes.includes(check.mode)).map(check => {
-    const {token, mode, against, ratio, needs, stop, note} = check;
-    const family = mapping.tokens[token]?.family ?? check.dials?.[0];
-    return note || `${token} reads at only ${ratio}:1 in ${mode} on ${against} (needs ${needs}:1) even at shade ${tools.shade(stop)}, the most contrasting one${family ? `: pick a lighter or darker ${family}, or set ${token} exactly` : ''}.`;
-  });
-  return {config, candidate, vibrancy, tokens, lifts, warnings: [...sourceWarnings, ...warnings, ...contrastWarnings],
+  const contrastWarnings = [];
+  const failures = [];
+  for (const dial of dials) {
+    contrastWarnings.push(...exactSettingNotes(mapping, dial.id, modes, tools));
+    for (const check of dialChecks(mapping, dial.id, modes)) {
+      if (check.note || !check.pass) {
+        const text = contrastNote(check, dial.id, tools);
+        contrastWarnings.push(text);
+        if (!check.pass) {
+          failures.push({key: paletteCheckKey(check), text, ...(check.fix ? {fix: check.fix} : {})});
+        }
+      } else if (check.stop !== check.preferred) {
+        contrastWarnings.push(`${check.token} uses shade ${shadeOf(tools, check.stop)} in ${check.mode}, not ${shadeOf(tools, check.preferred)}, so it reads at ${check.ratio}:1 on ${check.against}`);
+      }
+    }
+  }
+  const allWarnings = [...new Set([...sourceWarnings, ...warnings, ...contrastWarnings])];
+  const uniqueFailures = [...new Map(failures.map(failure => [failure.key, failure])).values()];
+  return {config, candidate, vibrancy, tokens, lifts, warnings: allWarnings,
+    contrast: mapping.contrast, failures: uniqueFailures,
     previewColors: {palette, seeds: Object.fromEntries(dials.map(({id, seed}) => [id, seed])), uses}};
 }

@@ -427,6 +427,7 @@ const rowClass = computed(() =>
   cx(
     props.isLabelHidden && 'astryx-checkbox-input__row--label-hidden',
     hasHitArea.value && 'astryx-checkbox-input__row--hit-area',
+    !props.isDisabled && 'astryx-indicator__scope',
     !props.isDisabled &&
       (isRowPressSurface.value
         ? 'astryx-checkbox-input__row--row-press'
@@ -552,9 +553,10 @@ const DisabledMessageTooltip = defineComponent({
   /* ==========================================================================
    * CheckboxInput.tsx styles.* —— 逐条照抄官方 stylex.create
    * ======================================================================== */
-  .astryx-checkbox-input {
-    /* 官方 dynamicWidthStyles.width：动态类 + 内联 CSS 变量（ADR-4 镜像）。 */
-    width: var(--astryx-checkbox-input-width, auto);
+  .astryx-checkbox-input--sized {
+    /* 官方 dynamicWidthStyles.width：动态类 + 内联 CSS 变量（ADR-4 镜像），
+       仅在传入 width 时由 stylex.props 组合（CheckboxInput.tsx:510）。 */
+    width: var(--astryx-checkbox-input-width);
   }
   .astryx-checkbox-input__row {
     display: flex;
@@ -689,8 +691,8 @@ const DisabledMessageTooltip = defineComponent({
   }
   @media (pointer: coarse) {
     .astryx-checkbox-input__input {
-      min-inline-size: 24px;
-      min-block-size: 24px;
+      min-width: 24px;
+      min-height: 24px;
     }
   }
   .astryx-checkbox-input__input--disabled {

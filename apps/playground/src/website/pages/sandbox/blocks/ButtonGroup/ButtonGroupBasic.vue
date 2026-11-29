@@ -10,8 +10,8 @@ const showToast = useToast();
 
 <template>
   <ButtonGroup label="Text editing actions">
-    <Button label="Copy" :on-click="() => showToast({body: 'Demo: the selection would be copied here'})" />
-    <Button label="Cut" :on-click="() => showToast({body: 'Demo: the selection would be cut here'})" />
-    <Button label="Paste" :on-click="() => showToast({body: 'Demo: the clipboard would be pasted here'})" />
+    <Button label="Copy" :onClick="() => showToast({body: 'Demo: the selection would be copied here'})" />
+    <Button label="Cut" :onClick="() => showToast({body: 'Demo: the selection would be cut here'})" />
+    <Button label="Paste" :onClick="() => showToast({body: 'Demo: the clipboard would be pasted here'})" />
   </ButtonGroup>
 </template>

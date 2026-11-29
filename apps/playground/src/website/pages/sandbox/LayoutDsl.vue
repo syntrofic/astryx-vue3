@@ -91,7 +91,7 @@ onBeforeUnmount(() => clearTimeout(resetCopy));
         Astryx Core registry and updates the expanded TSX and token estimates below.
       </Text>
     </VStack>
-    <SegmentedControl label="Surface" size="sm" :value="surface" :on-change="switchSurface">
+    <SegmentedControl label="Surface" size="sm" :value="surface" :onChange="switchSurface">
       <SegmentedControlItem value="auto" label="Auto" />
       <SegmentedControlItem value="compact" label="Compact (XLE)" />
       <SegmentedControlItem value="outline" label="Outline (XLO)" />
@@ -99,7 +99,7 @@ onBeforeUnmount(() => clearTimeout(resetCopy));
     <textarea v-model="expression" class="layout-dsl__editor" aria-label="Layout expression" :spellcheck="false" />
     <HStack :gap="2" align="center" wrap="wrap">
       <Button variant="primary" size="sm" :label="copyStatus === 'Copied!' ? copyStatus : 'Copy expanded TSX'"
-        :is-disabled="!output" :on-click="copy" />
+        :is-disabled="!output" :onClick="copy" />
       <Badge :variant="valid ? 'success' : 'error'" :label="status" />
       <Badge v-if="valid && check.warnings.length" variant="warning" :label="`${check.warnings.length} warning`" />
       <Text v-if="copyStatus && copyStatus !== 'Copied!'" type="supporting" role="status">{{ copyStatus }}</Text>

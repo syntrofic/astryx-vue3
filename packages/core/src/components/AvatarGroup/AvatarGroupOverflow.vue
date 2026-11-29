@@ -28,6 +28,7 @@
 import {computed, defineComponent, normalizeStyle, useAttrs, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {usePressFeedback} from '../../composables';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {resolveSize} from '../Avatar';
@@ -122,6 +123,7 @@ function rootAttrs() {
   out.class = cx(
     themeClass,
     isButton.value && 'astryx-avatar-group-overflow--button',
+    isButton.value && interactionOverlayStyles.backgroundImageOnNeutral,
     props.className,
     consumerClass,
   );
@@ -181,9 +183,9 @@ defineExpose({el: rootEl});
     --_avatar-radius: var(--radius-none);
   }
 
-  /* 官方 styles.button + focusOutlineProps.focusVisible + interactionOverlayStyles
-     .backgroundImageOnNeutral（-N 按钮的 hover/press 覆盖层与键盘焦点环）。
-     仅渲染 button 分支时才带本 modifier。 */
+  /* 官方 styles.button + focusOutlineProps.focusVisible。hover / 鼠标 :active /
+     触摸按压（强度、释放动画、按压画）来自共享 interactionOverlayStyles
+     .backgroundImageOnNeutral（utils/interactionOverlay.css），button 分支组合该类。 */
   .astryx-avatar-group-overflow--button {
     cursor: pointer;
     padding-block: 0;
@@ -194,26 +196,6 @@ defineExpose({el: rootEl});
     [aria-disabled='true']
   ) {
     cursor: default;
-  }
-
-  .astryx-avatar-group-overflow--button:where(
-    :not(:disabled, [aria-disabled='true'])
-  ):active {
-    background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral));
-  }
-
-  @media (hover: hover) {
-    .astryx-avatar-group-overflow--button:where(
-      :not(:disabled, [aria-disabled='true'])
-    ):hover {
-      background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover)), linear-gradient(var(--color-neutral), var(--color-neutral));
-    }
-
-    .astryx-avatar-group-overflow--button:where(
-      :not(:disabled, [aria-disabled='true'])
-    ):active {
-      background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral));
-    }
   }
 
   .astryx-avatar-group-overflow--button:focus-visible {

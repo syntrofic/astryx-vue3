@@ -1,7 +1,18 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Vue Storybook adapter for the Astryx 0.7.17 accessibility audit.
+//
+// The audit scans a STATIC build of the Vue playground: vite dev-server
+// scanning (still available as `--dev-server` for story debugging) made every
+// story pay the lazy transform of the whole app module graph, so a cold or
+// concurrently-edited tree produced `page.goto` / readiness timeouts that had
+// nothing to do with axe findings. Static chunks are immutable for the whole
+// run, so the report always describes one coherent snapshot; the snapshot's
+// provenance (tree digest, build mode, dist content hash) is written into the
+// report and into shard files.
+process.env.VITE_CONFIG_NATIVE_IGNORE_WARNING ??= 'true';
 import {AxeBuilder} from '@axe-core/playwright';
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
@@ -10,11 +21,12 @@ import {createServer, preview} from 'vite';
 import baselineTools from './a11y-baseline.cjs';
 import offlineMedia from './a11y-offline-media.cjs';
 import shardTools from './a11y-shards.cjs';
+import {buildStorybookSnapshot, distContentHash, looksLikeBuiltStorybook} from './a11y-story-snapshot.mjs';
 import {mergeStoryShards, pinnedStoryIdentities, readChangedStoryFiles, selectChangedStoryRoutes, workspaceDigest} from './a11y-story-workspace.mjs';
 
 const {buildBaseline, diffAgainstBaseline, formatDiffSummary, formatResolvedWarning, storyKey} = baselineTools;
 const {isRemoteImage, routeRemoteImages, STAND_IN_IMAGE} = offlineMedia;
-const {parseShard, shardFile, shardItems} = shardTools;
+const {SHARD_FILE_VERSION, parseShard, shardFile, shardItems} = shardTools;
 const playground = fileURLToPath(new URL('../../apps/playground/', import.meta.url));
 const workspace = resolve(playground, '..', '..');
 const defaultViewport = {width: 1280, height: 720};
@@ -50,6 +62,7 @@ const {values: options} = parseArgs({
     'shard-output': {type: 'string'},
     'merge-shards': {type: 'string'},
     'require-full': {type: 'boolean'},
+    'dev-server': {type: 'boolean'},
   },
 });
 
@@ -93,6 +106,17 @@ if ((options['update-baseline'] || options['fail-on-new']) && !options.baseline)
 if (options['update-baseline'] && options['fail-on-new']) {
   throw new Error('Choose either --update-baseline or --fail-on-new.');
 }
+if (options['dev-server'] && options['storybook-dir']) {
+  throw new Error('Choose either --dev-server or --storybook-dir.');
+}
+if (options['dev-server'] && options['merge-shards']) {
+  throw new Error('--merge-shards does not scan; omit --dev-server.');
+}
+
+/** Snapshot identity helpers shared with the RTL audit (a11y-story-snapshot.mjs). */
+function buildSnapshot() {
+  return buildStorybookSnapshot({playground, workspace});
+}
 async function saveJson(file, value) {
   const destination = resolve(file);
   await mkdir(dirname(destination), {recursive: true});
@@ -112,7 +136,11 @@ async function loadStoryRoutes(context, origin, scope) {
   const page = await context.newPage();
   try {
     const identities = await pinnedStoryIdentities(workspace);
-    await page.goto(origin, {waitUntil: 'domcontentloaded'});
+    // Resolve routes from a deliberately empty same-origin shell. Navigating
+    // to the playground index here made route resolution pay for the whole
+    // application before the catalog's first dynamic import; on a cold or busy
+    // dev server that was a page.goto/readiness timeout unrelated to axe.
+    await page.goto(new URL('/__syntrofic_a11y_story_resolution__', origin).href, {waitUntil: 'domcontentloaded'});
     return await page.evaluate(async ({components, stories, identities}) => {
       // Import the same catalog and lazy Vue modules used by the actual preview.
       const modulePath = '/src/website/pages/storybook/storyCatalog.ts';
@@ -122,6 +150,12 @@ async function loadStoryRoutes(context, origin, scope) {
       const wantedStories = new Set(stories);
       const seenStories = new Set();
       const routes = new Map();
+      // A component whose fixture modules fail to load (a broken import chain
+      // anywhere upstream) must not take the whole audit down with it: its
+      // stories are recorded as resolution errors, everything else still scans,
+      // and the run fails incomplete with a partial report instead of dying
+      // with no artifact at all.
+      const resolutionErrors = [];
       const chartOwners = {
         ChartsChartAxis: 'ChartAxis', ChartsChartGrid: 'ChartGrid',
         ChartsLegend: 'ChartLegend', ChartsSwatch: 'ChartSwatch', ChartsTooltip: 'ChartTooltip',
@@ -149,7 +183,18 @@ async function loadStoryRoutes(context, origin, scope) {
           });
         });
         if (!matching.length) continue;
-        const {fixtures} = await catalog.loadStoryGroup(component);
+        let fixtures;
+        try {
+          ({fixtures} = await catalog.loadStoryGroup(component));
+        } catch (error) {
+          resolutionErrors.push({
+            component,
+            kind: 'story-resolution',
+            storyIds: [...new Set(matching.map(({storyId}) => storyId))].sort(),
+            error: String(error && error.message || error).split('\n')[0].slice(0, 300),
+          });
+          continue;
+        }
         const owned = new Set();
         for (const {group, name, storyId, upstream, owner, ownerKey, componentKey} of matching) {
           if (owned.has(storyId)) continue;
@@ -186,18 +231,31 @@ async function loadStoryRoutes(context, origin, scope) {
       }
       const unresolvedComponents = [...wantedComponents].filter(key => !seenComponents.has(key));
       const unresolvedStories = [...wantedStories].filter(id => !seenStories.has(id));
-      if (unresolvedComponents.length) throw new Error('Unknown components: ' + unresolvedComponents.join(', '));
-      if (unresolvedStories.length) throw new Error('Unknown Vue stories in the selected component scope: ' + unresolvedStories.join(', '));
-      if (!routes.size) throw new Error('The selected component scope has no Vue stories.');
+      const errorStories = new Set(resolutionErrors.flatMap(({storyIds}) => storyIds));
+      const failedKeys = new Set(resolutionErrors.flatMap(({component}) => {
+        const lower = component.toLowerCase();
+        return [lower, `core/${lower}`, `lab/${lower}`, `charts/${lower}`, `richtext/${lower}`, `vega/${lower}`];
+      }));
+      if (unresolvedComponents.length) {
+        // A filter naming a component whose fixtures never loaded is a
+        // resolution failure, not a typo; it is already recorded.
+        const genuinelyUnknown = unresolvedComponents.filter(key => !failedKeys.has(key));
+        if (genuinelyUnknown.length) throw new Error('Unknown components: ' + genuinelyUnknown.join(', '));
+      }
+      if (unresolvedStories.length) {
+        const unexplained = unresolvedStories.filter(id => !errorStories.has(id));
+        if (unexplained.length) throw new Error('Unknown Vue stories in the selected component scope: ' + unexplained.join(', '));
+      }
+      if (!routes.size && !resolutionErrors.length) throw new Error('The selected component scope has no Vue stories.');
       if (!components && !stories) {
         const expected = catalog.officialStoryGroups.flatMap(group => {
           const file = group.path.slice('apps/storybook/stories/'.length, -'.stories.tsx'.length);
           return group.stories.map(name => file + '/' + name);
         });
-        const missing = expected.filter(id => !seenStories.has(id));
+        const missing = expected.filter(id => !seenStories.has(id) && !errorStories.has(id));
         if (missing.length) throw new Error('Fixed-version stories without a runnable Vue route: ' + missing.join(', '));
       }
-      return [...routes.values()];
+      return {routes: [...routes.values()], resolutionErrors};
     }, {components: scope.components, stories: scope.stories, identities});
   } finally {
     await page.close();
@@ -251,7 +309,7 @@ function hasCrossOriginFrame(page, origin) {
   });
 }
 
-async function scanStory(page, origin, route, scanCrossOrigin = false) {
+async function scanStory(page, origin, route, scanCrossOrigin = false, scanMode = 'static') {
   const errors = [];
   const onPageError = error => errors.push(error.message);
   const onConsole = message => {
@@ -261,10 +319,15 @@ async function scanStory(page, origin, route, scanCrossOrigin = false) {
   page.on('console', onConsole);
   try {
     await page.setViewportSize(route.viewport ?? defaultViewport);
-    const target = options['storybook-dir']
+    const target = scanMode === 'static'
       ? `/storybook/iframe.html?${new URLSearchParams({id: route.publishedId, viewMode: 'story', viewportFrame: '1'})}`
       : `#${route.path}`;
-    await page.goto(new URL(target, origin).href, {waitUntil: 'domcontentloaded', timeout: 15000});
+    // The static host serves built chunks in milliseconds, so 30s of headroom
+    // only ever fires under real machine load or a genuinely stuck renderer —
+    // exactly what the retry in scanRoutes is for. The dev-server mode keeps
+    // the same budget: a lazy transform that needs longer is a sign to scan
+    // the static build instead, not to wait longer.
+    await page.goto(new URL(target, origin).href, {waitUntil: 'domcontentloaded', timeout: 30000});
     await page.waitForFunction(({selector, name}) => {
       const root = document.querySelector(selector);
       return root?.getAttribute('data-storybook-fixture') === name &&
@@ -345,6 +408,28 @@ function reportFor(routes, results, scope) {
   };
 }
 
+function shardPayload(routes, results, provenance) {
+  const selected = shardItems(routes, shard);
+  // Only completed stories receive entries. A shard with scan errors is
+  // deliberately incomplete: mergeA11yShards will refuse it, while CI can
+  // still upload the file and show exactly which stories were measured.
+  const violationsByStory = selected
+    .map(({storyId}, index) => [storyId, results[index]])
+    .filter(([, violations]) => Array.isArray(violations));
+  return {
+    ...shardFile({
+      storyIds: routes.map(route => route.storyId),
+      shard,
+      storybookSha: provenance?.artifactSha ?? null,
+      violationsByStory,
+    }),
+    // Static scans still resolve route/viewport metadata from source. This is
+    // part of the shard-to-shard scan input even though it is not part of the
+    // built artifact identity itself.
+    resolutionSha: provenance?.treeDigestAtResolution ?? null,
+  };
+}
+
 async function applyBaseline(report) {
   if (!options.baseline) return;
   const existing = await readBaseline(options.baseline);
@@ -363,48 +448,77 @@ async function applyBaseline(report) {
   if (options['fail-on-new'] && diff.newViolations.length) process.exitCode = 1;
 }
 
-async function scanRoutes(context, origin, routes) {
+/** How long to wait for a discarded page before letting browser shutdown reap it. */
+async function closePageQuietly(page, waitMs = 5000) {
+  let timer;
+  await Promise.race([
+    Promise.resolve().then(() => page.close()).catch(() => {}),
+    new Promise(resolve => {
+      timer = setTimeout(resolve, waitMs);
+    }),
+  ]);
+  clearTimeout(timer);
+}
+
+function scanFailureKind(error) {
+  const message = `${error?.message ?? ''}\n${error?.cause?.message ?? ''}`;
+  if (error?.cause?.name === 'TimeoutError' || error?.name === 'TimeoutError' || /Timeout \d+ms exceeded/i.test(message)) {
+    return 'readiness-timeout';
+  }
+  if (/failed to render or replay|failed to replay|failed to render/i.test(message)) return 'story-replay';
+  if (/Target closed|browser.*closed|net::ERR|page\.goto/i.test(message)) return 'browser-infrastructure';
+  return 'scan-error';
+}
+
+async function scanRoutes(context, origin, routes, scanMode) {
   const results = new Array(routes.length);
   const scanErrors = [];
   let next = 0;
-  async function worker() {
-    let page = await openAuditPage(context, origin);
+
+  async function scanOnFreshPage(route) {
+    // Independent stories must not inherit a browser target. Reusing one tab
+    // made Chromium carry top-layer/dialog state from compact menu stories
+    // into later popover stories; the resulting interaction timeout looked
+    // like a story defect but depended on scan order. A fresh target per
+    // story costs milliseconds next to the scan and makes ordering irrelevant.
+    const page = await openAuditPage(context, origin);
     try {
-      while (next < routes.length) {
-        const index = next++;
-        const route = routes[index];
-        try {
-          // Reload the document for every story while retaining the browser tab.
-          // Hash routes in the Vite development server also need a fresh document.
-          if (!options['storybook-dir'] && page.url() !== 'about:blank') await page.goto('about:blank');
-          results[index] = await scanStory(page, origin, route).catch(async error => {
-            if (error.cause?.name !== 'TimeoutError') throw error;
-            console.warn(`Retrying accessibility readiness for ${route.storyId} after a browser timeout.`);
-            await page.close();
-            page = await openAuditPage(context, origin);
-            return scanStory(page, origin, route);
-          });
-          if (results[index] === null) {
-            // Chromium isolates cross-origin frames in separate targets.
-            // Routes for those stories use the browser-wide image interceptor.
-            const fallback = await context.browser().newContext({viewport: defaultViewport, reducedMotion: 'reduce'});
-            try {
-              await routeRemoteImages(fallback, origin);
-              await initAuditDocument(fallback);
-              results[index] = await scanStory(await fallback.newPage(), origin, route, true);
-            } finally {
-              await fallback.close();
-            }
-          }
-        } catch (error) {
-          const failure = {storyId: route.storyId, message: error.message};
-          scanErrors.push(failure);
-          console.error(failure.message);
-          if (page.isClosed()) page = await openAuditPage(context, origin);
-        }
-      }
+      return await scanStory(page, origin, route, false, scanMode);
     } finally {
-      await page.close();
+      await closePageQuietly(page);
+    }
+  }
+
+  async function worker() {
+    while (next < routes.length) {
+      const index = next++;
+      const route = routes[index];
+      try {
+        results[index] = await scanOnFreshPage(route).catch(async error => {
+          if (error.cause?.name !== 'TimeoutError') throw error;
+          console.warn(`Retrying accessibility readiness for ${route.storyId} after a browser timeout.`);
+          return scanOnFreshPage(route);
+        });
+        if (results[index] === null) {
+          // Chromium isolates cross-origin frames in separate targets.
+          // Routes for those stories use the browser-wide image interceptor.
+          const fallback = await context.browser().newContext({viewport: defaultViewport, reducedMotion: 'reduce'});
+          let fallbackPage;
+          try {
+            await routeRemoteImages(fallback, origin);
+            await initAuditDocument(fallback);
+            fallbackPage = await fallback.newPage();
+            results[index] = await scanStory(fallbackPage, origin, route, true, scanMode);
+          } finally {
+            if (fallbackPage) await closePageQuietly(fallbackPage);
+            await fallback.close().catch(() => {});
+          }
+        }
+      } catch (error) {
+        const failure = {storyId: route.storyId, kind: scanFailureKind(error), message: error.message};
+        scanErrors.push(failure);
+        console.error(failure.message);
+      }
     }
   }
   await Promise.all(Array.from({length: Math.min(concurrency, routes.length)}, worker));
@@ -423,8 +537,53 @@ async function scanWorkspace(scope) {
   if (scope.components?.length === 0 || scope.changedFiles?.length === 0) {
     return {routes: [], results: []};
   }
+  // Scan mode. Static is the default and the only mode CI should ever use:
+  // the canvas comes from immutable built chunks. `--dev-server` keeps the
+  // legacy hash-route scan against the live dev server for story debugging,
+  // where slow transforms and file-watch invalidation are expected noise.
+  const scanMode = options['dev-server'] ? 'dev-server' : 'static';
+  const provenance = {scanMode};
+  let snapshot = null;
+  // The shard pin must name the artifact the audit actually read. In the
+  // dev-server mode that is the live tree itself, so the digest is taken
+  // before resolution touches any module; static modes pin the snapshot
+  // identity instead (see below), because post-build tree edits cannot
+  // corrupt immutable chunks.
+  if (scanMode === 'dev-server') {
+    provenance.treeDigestAtScanStart = await workspaceDigest(workspace);
+    provenance.artifactSha = 'tree:' + provenance.treeDigestAtScanStart;
+  }
+
+  // Route resolution still reads source modules even when the canvas comes
+  // from a static artifact. Pin that input separately; without it two scans
+  // of one prebuilt dist could silently use different route/viewport metadata.
+  const resolutionTreeDigestAtStart = scanMode === 'static' ? await workspaceDigest(workspace) : null;
+  // The build takes minutes; the dev-server route resolution below takes most
+  // of the same wall time, so they run concurrently. The digest comparisons
+  // below are what make that parallelism trustworthy: resolution and build
+  // must prove they read the same stable tree, otherwise the run fails
+  // honestly instead of pairing routes from one tree with chunks from another.
+  const buildJob = scanMode === 'static' && !options['storybook-dir']
+    ? buildSnapshot()
+    : null;
+  // Errors surface when the job is awaited; this handler only keeps a
+  // rejection that races an earlier failure from crashing the process.
+  if (buildJob) buildJob.catch(() => {});
+
   const server = await createServer({
     root: playground,
+    logLevel: 'warn',
+    plugins: [{
+      name: 'syntrofic-a11y-story-resolution-shell',
+      configureServer(viteServer) {
+        viteServer.middlewares.use('/__syntrofic_a11y_story_resolution__', (_request, response) => {
+          response.statusCode = 200;
+          response.setHeader('Content-Type', 'text/html;charset=utf-8');
+          response.setHeader('Cache-Control', 'no-store');
+          response.end('<!doctype html><html><head><meta charset="utf-8"><title>Vue story resolution</title></head><body></body></html>');
+        });
+      },
+    }],
     optimizeDeps: {
       // Discovering dependencies while loading lazy stories invalidates modules
       // that are already in use by the audit page.
@@ -441,32 +600,96 @@ async function scanWorkspace(scope) {
     const address = server.httpServer?.address();
     if (!address || typeof address === 'string') throw new Error('The Vue preview server has no TCP address.');
     const origin = `http://127.0.0.1:${address.port}/`;
-    if (options['storybook-dir']) {
+    browser = await chromium.launch();
+    const context = await browser.newContext({viewport: defaultViewport, reducedMotion: 'reduce'});
+    await initAuditDocument(context);
+    // Route resolution uses the dev server once — the catalog only exists as
+    // source. A transient transform race (a file edited mid-resolution, an
+    // overloaded machine) is retried once on a fresh page before failing.
+    let resolution;
+    try {
+      resolution = await loadStoryRoutes(context, origin, scope);
+    } catch (firstError) {
+      console.warn(`Retrying story route resolution: ${firstError.message.split('\n')[0]}`);
+      resolution = await loadStoryRoutes(context, origin, scope);
+    }
+    if (scanMode === 'static') {
+      const resolutionTreeDigestAtEnd = await workspaceDigest(workspace);
+      if (resolutionTreeDigestAtEnd !== resolutionTreeDigestAtStart) {
+        throw new Error('The source tree changed during accessibility story route resolution; the route metadata is not a coherent snapshot.');
+      }
+      provenance.treeDigestAtResolution = resolutionTreeDigestAtEnd;
+    }
+    const manifest = resolution.routes;
+    const resolutionErrors = resolution.resolutionErrors;
+    if (resolutionErrors.length) {
+      console.warn(`${resolutionErrors.length} component(s) failed story route resolution: ${resolutionErrors.map(({component}) => component).join(', ')}`);
+    }
+    let canvasOrigin = origin;
+    let scanDist = null;
+    if (scanMode === 'static') {
+      let dist = options['storybook-dir'] ? resolve(options['storybook-dir']) : null;
+      if (dist) {
+        if (!looksLikeBuiltStorybook(dist)) {
+          throw new Error(`${dist} is not a built Vue storybook (missing storybook/iframe.html or index.json).`);
+        }
+        provenance.buildMode = 'prebuilt';
+      } else {
+        snapshot = await buildJob;
+        if (snapshot.treeDigest !== provenance.treeDigestAtResolution) {
+          throw new Error('The source tree changed while the storybook snapshot was building; resolved routes and built chunks do not describe the same tree.');
+        }
+        dist = snapshot.directory;
+        provenance.buildMode = 'auto-build';
+        provenance.buildAttempts = snapshot.attempts;
+        provenance.treeDigestAtBuild = snapshot.treeDigest;
+      }
+      provenance.distSha = distContentHash(dist);
+      // A shard scanning an auto-built snapshot pins the digest of the tree
+      // the build and route resolution both read — every shard job building
+      // the same checkout agrees on it even when build bytes are not
+      // bit-reproducible. A foreign dist pins its own bytes; shard files also
+      // carry the independent resolution-tree digest because route metadata
+      // still comes from the checkout.
+      provenance.artifactSha = provenance.treeDigestAtBuild
+        ? 'tree:' + provenance.treeDigestAtBuild
+        : 'dist:' + provenance.distSha;
+      scanDist = dist;
       published = await preview({
         root: playground,
         configFile: resolve(playground, 'vite.config.ts'),
-        build: {outDir: resolve(options['storybook-dir'])},
+        logLevel: 'warn',
+        build: {outDir: dist},
         preview: {
           host: '127.0.0.1', port: 0, strictPort: true,
           headers: {'Cache-Control': 'public, max-age=3600'},
         },
       });
+      canvasOrigin = published.resolvedUrls?.local[0];
     }
-    const canvasOrigin = published ? published.resolvedUrls?.local[0] : origin;
     if (!canvasOrigin) throw new Error('The published Storybook server has no local URL.');
-    browser = await chromium.launch();
-    const context = await browser.newContext({viewport: defaultViewport, reducedMotion: 'reduce'});
-    await initAuditDocument(context);
-    const manifest = await loadStoryRoutes(context, origin, scope);
     const routes = scope.changedFiles ? selectChangedStoryRoutes(manifest, scope, server, workspace) : manifest;
     const selected = shard ? shardItems(routes, shard) : routes;
     if (shard) console.log(`Shard ${shard.index}/${shard.count}: ${selected.length} of ${routes.length} stories`);
-    return {routes, ...await scanRoutes(context, canvasOrigin, selected)};
+    const scanned = await scanRoutes(context, canvasOrigin, selected, scanMode);
+    if (scanDist) {
+      const distShaAfter = distContentHash(scanDist);
+      if (distShaAfter !== provenance.distSha) {
+        throw new Error('The Vue storybook dist changed while the scan read it; no coherent accessibility snapshot exists. Use a fixed artifact or let the audit build its own snapshot.');
+      }
+    }
+    return {routes, ...scanned, provenance, resolutionErrors};
   } finally {
     try {
       await browser?.close();
     } finally {
       await Promise.all([server.close(), published?.close()]);
+      if (snapshot) await rm(snapshot.directory, {recursive: true, force: true}).catch(() => {});
+      // A build that finishes after the scan already failed still needs its
+      // temporary directory removed.
+      if (buildJob && !snapshot) {
+        buildJob.then(late => rm(late.directory, {recursive: true, force: true}).catch(() => {}), () => {});
+      }
     }
   }
 }
@@ -480,25 +703,68 @@ async function run() {
     readySelector: options['ready-selector'] ?? null,
   };
   const merge = options['merge-shards'];
-  const storybookSha = shard || merge ? await workspaceDigest(workspace) : null;
-  const {routes, results, scanErrors = []} = merge
-    ? mergeStoryShards(merge, scope, storybookSha)
+  const {routes, results, scanErrors = [], provenance, resolutionErrors = []} = merge
+    ? mergeStoryShards(merge, scope)
     : await scanWorkspace(scope);
-  if (scanErrors.length) {
+  if (scanErrors.length || resolutionErrors.length) {
     const selected = shard ? shardItems(routes, shard) : routes;
     const completedRoutes = selected.filter((_, index) => Array.isArray(results[index]));
     const report = reportFor(completedRoutes, results.filter(Array.isArray), scope);
-    await saveJson(options.output, {...report, scanErrors, plannedStories: selected.length});
-    throw new Error(`Accessibility coverage is incomplete. ${scanErrors.length} story scan(s) failed. Details written to ${options.output}.`);
+    await saveJson(options.output, {
+      ...report, scanErrors, resolutionErrors, plannedStories: selected.length,
+      ...(provenance ? {provenance} : {}),
+    });
+    let details = options.output;
+    if (shard) {
+      // The artifact upload step runs even when this process exits nonzero.
+      // Preserve the partial shard there too; the merge will reject it as
+      // incomplete rather than treating missing stories as clean results.
+      await saveJson(options['shard-output'], {
+        ...shardPayload(routes, results, provenance),
+        incomplete: true,
+        scanErrors,
+        scope,
+        routes,
+        ...(provenance ? {provenance} : {}),
+        ...(resolutionErrors.length ? {resolutionErrors} : {}),
+      });
+      details = `${options.output} and ${options['shard-output']}`;
+    }
+    const broken = [
+      scanErrors.length ? `${scanErrors.length} story scan(s) failed` : '',
+      resolutionErrors.length ? `${resolutionErrors.length} component(s) failed route resolution` : '',
+    ].filter(Boolean).join(' and ');
+    throw new Error(`Accessibility coverage is incomplete. ${broken}. Details written to ${details}.`);
   }
   if (shard) {
-    if (await workspaceDigest(workspace) !== storybookSha) {
-      throw new Error('Storybook sources changed during the accessibility scan.');
+    if (provenance?.scanMode === 'dev-server') {
+      // In the dev-server mode the live tree IS the scanned artifact, so a
+      // change invalidates the shard outright.
+      const digestAfter = await workspaceDigest(workspace);
+      if (digestAfter !== provenance.treeDigestAtScanStart) {
+        throw new Error('Storybook sources changed during the accessibility scan.');
+      }
+    } else if (provenance?.scanMode === 'static' && provenance.treeDigestAtBuild) {
+      // A static scan reads only the immutable build (itself digest-gated),
+      // so a later tree edit does not corrupt the result — but the artifact
+      // no longer reflects the checkout, which the provenance record must say.
+      const digestAfter = await workspaceDigest(workspace);
+      if (digestAfter !== provenance.treeDigestAtBuild) {
+        console.warn('NOTE: the source tree changed after the audited snapshot was built; the shard describes the built snapshot, not the current checkout.');
+        provenance.treeDigestAtScanEnd = digestAfter;
+        provenance.treeChangedAfterBuild = true;
+      }
     }
-    const violationsByStory = shardItems(routes, shard).map(({storyId}, index) => [storyId, results[index]]);
-    const data = shardFile({storyIds: routes.map(route => route.storyId), shard, storybookSha, violationsByStory});
-    await saveJson(options['shard-output'], {...data, scope, routes});
+    const data = shardPayload(routes, results, provenance);
+    await saveJson(options['shard-output'], {
+      ...data, scope, routes,
+      ...(provenance ? {provenance} : {}),
+      ...(resolutionErrors.length ? {resolutionErrors} : {}),
+    });
     console.log(`Shard results written to ${options['shard-output']}`);
+    if (resolutionErrors.length) {
+      throw new Error(`Accessibility coverage is incomplete. ${resolutionErrors.length} component(s) failed route resolution: ${resolutionErrors.map(({component}) => component).join(', ')}.`);
+    }
     return;
   }
   let completion;
@@ -516,9 +782,38 @@ async function run() {
   }
   const report = reportFor(routes, results, scope);
   if (completion) report.completion = completion;
+  if (provenance) {
+    // Same contract as the shard path: a static scan is not invalidated by
+    // post-build tree edits, but the report must disclose the drift.
+    if (provenance.scanMode === 'static' && provenance.treeDigestAtBuild) {
+      const digestNow = await workspaceDigest(workspace);
+      if (digestNow !== provenance.treeDigestAtBuild) {
+        provenance.treeDigestAtScanEnd = digestNow;
+        provenance.treeChangedAfterBuild = true;
+        console.warn('NOTE: the source tree changed after the audited snapshot was built; the report describes the built snapshot, not the current checkout.');
+      }
+    }
+    report.provenance = provenance;
+  }
   await saveJson(options.output, report);
   console.log(`Audited ${routes.length} stories. Report written to ${options.output}`);
   if (routes.length) await applyBaseline(report);
 }
 
-await run();
+try {
+  await run();
+} catch (error) {
+  // A fatal build/server/browser failure otherwise leaves CI with no shard
+  // artifact at all. This file is not mergeable (`incomplete` is rejected
+  // before any result is read); it exists so the always-on artifact upload
+  // carries the reason the lane never produced measurements.
+  if (shard && options['shard-output'] && !existsSync(resolve(options['shard-output']))) {
+    await saveJson(options['shard-output'], {
+      version: SHARD_FILE_VERSION,
+      shard,
+      incomplete: true,
+      fatal: String(error?.message ?? error).split('\n')[0].slice(0, 500),
+    }).catch(() => {});
+  }
+  throw error;
+}

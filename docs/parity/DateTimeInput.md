@@ -41,6 +41,12 @@
 | `changeAction` | 三表面共用已提交值、乐观草稿和忙碌状态 | 防止较早结束的请求覆盖较新的值，原生和触摸表面等待动作期间可继续编辑 |
 | 焦点 | 保存日期后将焦点交给时间分段，清除后归还日期段，面板切换同步 `inert` / `aria-hidden` | 原生选择器和软键盘关闭的浏览器时序待对照 |
 
+## 运行修复（census 复核）
+
+- 桌面 typed 表面的 `.astryx-date-time-input__input::placeholder` 已补齐官方
+  `styles.input` 的 `color: var(--color-text-secondary)`（上游 `DateTimeInput.tsx` 的
+  `styles.input['::placeholder']`）；回归测试直接锁定该规则。弹层表面结构仍见下方未覆盖项。
+
 ## L3 说明（63/63 ✅）
 
 `parity:css` 的 63 个 style key 覆盖官方 DateTimeInput 目录下**全部** StyleX 声明：
@@ -79,3 +85,55 @@
 - **验证**：见 `docs/visual/report-states.md`（受影响控件全部 ✅）。
 
 本轮仅核对源码。
+
+## 运行时行为修复（2026-11-27，runtime parity）
+
+- **表面切换**：`<TouchDateTimeField :key="resolvedCalendar">` 对齐官方「月份 index
+  依赖 calendar，calendar 改变重建 sheet」。显式 `presentation="native"` 在非 Gregorian
+  历法下被否决时，按 `useCalendarPresentation` 的 key
+  `presentation-native-calendar:DateTimeInput:{calendar}` warnOnce。`entryErrorBehavior`
+  不再经公共 `surfaceBindings()` 传给 sheet，只在 typed/native wrapper 上显式补回。
+- **NativeDateSegment / NativeTimeSegment uncontrolled**：Vue runtime 对 `value`
+  dynamic prop 每次 patch 都写 DOM（即使值未变），原 `:value="initialNativeValue"`
+  会覆盖用户尚未提交的编辑并在 iOS picker 打开时踩官方警告的断连路径。现在只有
+  SSR vnode 输出初始 value；客户端初始/后续写值全部 imperative，focused 时不同步。
+- **clear 与拒绝**：native clear 不再直接清日期拒绝。值替换被受控调用方接受时，
+  segment 自己结束拒绝；调用方不接受 clear 时拒绝保留，与官方 `useNativeDateRejection`
+  的值替换规则一致。
+- **键盘核对**：日期段 disabled Enter preventDefault、enabled 无草稿 Enter 不阻止表单提交；
+  时间列表 Alt+ArrowDown 打开，关闭态普通 ArrowDown 仍按 `timeIncrement` 步进（官方注释的
+  明确语义）。Date 字段上官方的 `(ArrowDown || Alt+ArrowDown)` 冗余条件与源码一致，未“简化”。
+- 保留中断工作树中的 camel 事件 props 修复（`:onEntryErrorChange` 等）；entry-error
+  恰好一次语义未变。
+
+新增测试：SSR native 初始 `value`、日期/时间无关重渲染不覆盖 DOM 编辑、focused 外部值
+不写回且 blur 后调和、受控 clear 保留日期拒绝、calendar remount、warnOnce 去重、Enter
+默认行为、Alt+ArrowDown/普通 ArrowDown 分工。`DateTimeInput.test.ts` 当前 43 例通过。
+验证：`parity:dom DateTimeInput` 34/34 ✅；`parity:css DateTimeInput` 63/63 ✅ / 0 ❌。
+
+## 浮层双层结构迁移（2026 浮层所有权对齐，oracle 0b48882）
+
+官方 `usePopover` 的渲染结构是「外层定位 Layer（`layer.render` 创建，拥有定位几何
+与 render 级 xstyle/style）+ 内层 `astryx-popover` 表面（usePopover 无条件创建，
+拥有稳定契约类、表面视觉、role/aria、hook 级 xstyle）」。本次迁移把 Vue 版从
+「Layer 根节点身兼两职」迁回官方双层结构：
+
+- 新增 `Popover/PopoverSurfaceBox.vue` 共享内层表面原语（`astryx-popover` +
+  `astryx-<surfaceTarget>` 稳定类、position:relative、背景/圆角/shadow-low、
+  可选 padding、role/aria-modal/aria-label/tabIndex 按 role 配置、隐藏兜底关闭按钮）。
+- 外层 Layer 不再携带 `astryx-popover`/`astryx-<target>` 类，新增
+  `hasEntranceAnimation`（默认 true 不影响 Tooltip/HoverCard 等范围外消费方）；
+  迁移消费方传 false 后由 `astryx-layer__no-entrance` 抑制内置入场动画——官方
+  useLayer 从不给层容器加动画（`layerAnimations` 注释：anchored layer 自身动画
+  在 Chromium 每帧重排）。
+- 打开态 DOM 回归测试：`Popover/popoverSurfaceOwnership.test.ts` 断言稳定类/
+  内容/role/动画/min-width 的所有权落点（SSR 关闭态只剩哨兵，覆盖不到打开态）。
+
+DateTimeInput 迁移要点：
+- 预设时间列表：内层表面无 surfaceTarget（仅 `astryx-popover`）、`role: 'none'`、
+  无关闭按钮；外层 Layer 无 role、无 offset（官方 `timePopover.render` 第二参为空，
+  零 clearance——此前 Vue 错误地加 `offset: spacing-1`，已移除）、无动画。
+- 删除错误的视觉补偿：listbox 不再内联 `background: background-surface` /
+  `shadow-high`——表面视觉由 `.astryx-popover`（背景 popover + shadow-low）绘制；
+  listbox 只保留布局/max-height/overflow/padding/min-width。
+- 日历 popover 走 `usePopover` 组合式路径（经 PopoverSurface），结构同源。

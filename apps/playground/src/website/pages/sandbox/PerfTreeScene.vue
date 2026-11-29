@@ -27,7 +27,7 @@ const items = computed<TreeListItemData[]>(() =>
 <template>
   <VStack :gap="3">
     <HStack :gap="2">
-      <Button :label="expanded ? 'Collapse all' : 'Expand all'" variant="secondary" :on-click="() => { expanded = !expanded; }" />
+      <Button :label="expanded ? 'Collapse all' : 'Expand all'" variant="secondary" :onClick="() => { expanded = !expanded; }" />
     </HStack>
     <div ref="containerRef">
       <TreeList :items="items" :animated-layout="animatedLayout" class="perf-tree-frame">

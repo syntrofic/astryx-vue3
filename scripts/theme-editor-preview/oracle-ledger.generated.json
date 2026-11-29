@@ -1,0 +1,22 @@
+{
+ "meta": {
+  "schema": "oracle-ledger-v1",
+  "oracle": "@astryxdesign/cli 0.7.17",
+  "commit": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "generator": "scripts/theme-editor-oracle-ledger.mjs",
+  "stateWhenMode": {
+   "cases": 29897,
+   "matching": 29897,
+   "differing": 0,
+   "kinds": {}
+  },
+  "propertyCensus": {
+   "cases": 13667,
+   "matching": 13667,
+   "differing": 0,
+   "kinds": {}
+  }
+ },
+ "stateWhenMode": {},
+ "propertyCensus": {}
+}

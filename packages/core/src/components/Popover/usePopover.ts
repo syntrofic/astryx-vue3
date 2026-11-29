@@ -75,7 +75,6 @@ export function usePopover(input: MaybeRefOrGetter<UsePopoverOptions> = {}): Use
 
 export function usePopoverInternal(input: MaybeRefOrGetter<InternalUsePopoverOptions> = {}): UsePopoverReturn {
   const layerId = useLayerId();
-  const surfaceId = useLayerId();
   const anchorId = `--astryx-layer-${layerId.replace(/:/g, '')}`;
   const options = computed(() => toValue(input));
   const trigger = shallowRef<HTMLElement | null>(null);
@@ -145,7 +144,6 @@ export function usePopoverInternal(input: MaybeRefOrGetter<InternalUsePopoverOpt
         // Let the inner Layer finish returning focus before callers redirect it.
         void nextTick(() => options.value.onHide?.());
       },
-      id: surfaceId,
       layerId,
       layerAs: layer.as,
       layerRole: layer.role,

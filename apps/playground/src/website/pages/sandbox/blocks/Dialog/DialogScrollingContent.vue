@@ -14,7 +14,7 @@ function openModal() {
 </script>
 
 <template>
-  <Dialog is-open is-inline :on-open-change="keepOpen" :max-height="360">
+  <Dialog is-open is-inline :onOpenChange="keepOpen" :max-height="360">
     <DialogBlockContent scene="ScrollingContent" @close="openModal" />
   </Dialog>
   <component :is="element" />

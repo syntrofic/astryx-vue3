@@ -119,7 +119,7 @@ import {ClickableCard} from '@syntrofic/core/ClickableCard';
   </ClickableCard>
 
   <!-- 动作卡片；嵌套按钮独立工作 -->
-  <ClickableCard label="Open modal" :on-click="() => (showModal = true)">
+  <ClickableCard label="Open modal" :onClick="() => (showModal = true)">
     <p>Click anywhere to open</p>
     <button type="button" @click="handleOther">Other action</button>
   </ClickableCard>

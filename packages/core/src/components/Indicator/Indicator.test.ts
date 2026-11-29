@@ -412,8 +412,11 @@ describe('indicatorScope — 交互态通道', () => {
   });
 
   it('三个官方形状的 CSS 都从该祖先标记读取 hover（不接 hover prop）', () => {
-    expect(CHECKBOX_SRC).toContain('[data-astryx-indicator-scope]:hover');
-    expect(RADIO_SRC).toContain('[data-astryx-indicator-scope]:hover');
+    // 与 StyleX 编译输出同形：祖先条件收进元素自身复合选择器的 `:where()`
+    // （`.xA:where(.xMarker:hover *)`），SSR class 与挂载后补的私有属性都受理。
+    const where = ':where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *)';
+    expect(CHECKBOX_SRC).toContain(where);
+    expect(RADIO_SRC).toContain(where);
     expect(CHECKBOX_SRC).toContain('@media (hover: hover)');
     expect(RADIO_SRC).toContain('@media (hover: hover)');
   });

@@ -19,7 +19,7 @@ function splitTop(value, divider) {
   return parts;
 }
 
-function sizePx(v, vars = {}, seen = new Set()) {
+export function sizePx(v, vars = {}, seen = new Set()) {
   let t = String(v).trim();
   // A token the dial or the theme gives a value (var(--spacing-12)),
   // through that value; a clamp() at its preferred value held to its
@@ -95,7 +95,7 @@ const PX_PER = /** @type {Record<string, number>} */ ({
  * @param {string[]} [noRoom] filled with the steps left no room
  * @returns {Array<[string, number]>} every step's new value in px, kept ones as kept
  */
-function spacingSteps(steps, f, kept, noRoom = []) {
+export function spacingSteps(steps, f, kept, noRoom = []) {
   const px = [...steps].sort((a, b) => a[1] - b[1]);
   const n = px.map(([k, v]) => (k in kept ? kept[k] : v * f));
   const isKept = (/** @type {number} */ i) => px[i][0] in kept;
@@ -159,7 +159,7 @@ function spacingSteps(steps, f, kept, noRoom = []) {
  *   two kept ones (each then equals the one below it)
  * @returns {Array<[string, string]>} the tokens it writes, in px
  */
-function controlSizes(sizes, f, kept = {}, noRoom = []) {
+export function controlSizes(sizes, f, kept = {}, noRoom = []) {
   const px = sizes
     .filter(([, v]) => /^[\d.]+px$/.test(String(v).trim()))
     .map(([k, v]) => /** @type {[string, number]} */ ([k, parseFloat(v)]))
@@ -250,4 +250,51 @@ export function spacingDial(factor, base, explicit, scoped = {}, authored = {}, 
     ),
   ];
   return {tokens: result, notes};
+}
+
+
+/** The canonical conjunction order the fixed editor saves for visual scopes. */
+export function canonicalVisualWhen(when) {
+  return String(when ?? '').split('+').filter(Boolean).sort().join('+');
+}
+
+/**
+ * The scoped exact control-size settings that need sibling size corrections,
+ * keyed by part and canonical visual scope. State-scoped rows never apply at
+ * rest, so the fixed spacing inference does not build a resting ladder for
+ * them. Later rows win a repeated token, as the settings themselves do.
+ * `expandPart` is the host compiler's group expansion hook (inputs, menus,
+ * containers); without one the row's own part is used.
+ */
+export function sizeCorrectionScopes(rows, expandPart) {
+  const scopes = new Map();
+  for (const row of rows ?? []) {
+    if (row?.source !== 'token' || !/^--size-element-/.test(String(row.thing ?? '')) ||
+        !row.on || row.when == null || row.state != null) continue;
+    const when = canonicalVisualWhen(row.when);
+    if (!when) continue;
+    const parts = typeof expandPart === 'function' ? expandPart(row.on, row) : [row.on];
+    for (const part of parts ?? []) {
+      const key = `${part}\0${when}`;
+      const scope = scopes.get(key) ?? {part, when, exact: {}};
+      scope.exact[row.thing] = row.value;
+      scopes.set(key, scope);
+    }
+  }
+  return scopes;
+}
+
+/**
+ * Control-size corrections for one part scope. This is the fixed editor's
+ * variant-scope rule made explicit for hosts: whole-theme, authored and
+ * unscoped part sizes are anchors; exact sizes in the same scope replace the
+ * same anchor token; generated sibling corrections are never fed back in as
+ * anchors. Only size tokens are returned.
+ */
+export function controlSizeCorrections(factor, base, explicit, scoped = {}, authored = {}, location = '') {
+  const result = spacingDial(factor, base, explicit, scoped, authored, location);
+  return {
+    sizes: Object.fromEntries(Object.entries(result.tokens).filter(([token]) => token.startsWith('--size-element-'))),
+    notes: result.notes,
+  };
 }

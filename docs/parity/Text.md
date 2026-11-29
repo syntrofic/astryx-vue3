@@ -97,3 +97,9 @@ Heading.vue 因是实际使用点而重复声明——Vue 无法跨组件复用�
 - `useTruncation` 的 `isExpanded` 分支逻辑已移植，但暂未有消费者（Lightbox 未移植）。
 
 `ProseElement` 和 `TextXStyleAllowed` 已由 Text 子路径导出。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- `justify` 为 `start` 时不再输出 `astryx-text--justify-start`：官方 `justify !== 'start' && justifyStyles[justify]`，start 不设 `text-align`（继承父级）。规则保留以对齐 L3。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

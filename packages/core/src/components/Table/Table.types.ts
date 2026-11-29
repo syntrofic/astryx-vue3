@@ -8,8 +8,8 @@
  * @position Table 模块类型中心；各子组件 types 文件从本文件 re-export。
  *
  * Vue 映射（ADR-5）：
- * - React `ReactNode` → `unknown`（字符串 / 数字 / VNode / 数组均可；组件通过默认插槽或
- *   `TableSlotContent` 渲染）。函数型 children / render prop → 作用域插槽或函数 prop。
+ * - React `ReactNode` → `VNodeChild`（`TableContent` 别名；字符串 / 数字 / VNode / 数组均可，
+ *   经 `TableSlotContent` 渲染位直出）。函数型 children / render prop → 作用域插槽或函数 prop。
  * - `StyleXStyles` → `XStyle`（普通 CSS 属性对象或数组）。
  * - `React.Ref` → `defineExpose` / 模板 ref。
  * - `HTMLAttributes<...>` 保留为 DOM 属性记录类型，用于插件 transform 的 `htmlProps`。
@@ -21,8 +21,11 @@ import type {XStyle} from '../../utils';
 import type {PixelWidth} from '../../utils/pixelWidth';
 import type {TableVirtualizationCapability} from './windowing/tableVirtualization';
 
-/** 可渲染内容（React 的 `ReactNode`；Vue 侧接受 VNode / 字符串 / 数字 / 数组）。 */
-export type TableContent = unknown;
+/**
+ * 可渲染内容（官方 `ReactNode` 的 Vue 投影）：字符串 / 数字 / VNode / 数组。
+ * 渲染经 `TableSlotContent`（渲染位直出），与上游 ReactNode 语义一致。
+ */
+export type TableContent = VNodeChild;
 
 /** 行数据必须满足的对象形状（官方的 `T extends Record<string, unknown>`）。 */
 export type TableRowData = Record<string, unknown>;

@@ -18,6 +18,13 @@
  *             RTL center mirrors its LTR center about the offsetParent center.
  *           - D6 (directional-decoration): single-glyph, aria-hidden decorations
  *             in repeated-item or between-sibling contexts mirror exactly once.
+ *             Single-icon SVG decorations in the same contexts are measured the
+ *             same way: a pair is judged when it carries directional evidence —
+ *             a recognized directional path shape, or the mirror behavior itself
+ *             (the RTL composed transform is the LTR one pre-multiplied by
+ *             scaleX(-1), the behavioral signature of the shared rtl-mirror
+ *             mechanism however its class is named). Non-directional row icons
+ *             show neither evidence and stay unjudged.
  *     (B) CURATED PRECISION — targets.json entries add D2 (order-flip),
  *         D3 (behavior-flip), D4 (overlay-side), D7 (coarse native size/alignment),
  *         D8 (logical inline-edge mirroring), and D9 (logical grouped corners):
@@ -96,6 +103,8 @@ import {
   shardFile,
   shardPositions,
 } from './rtl-audit-shards.mjs';
+import {buildStorybookSnapshot, distContentHash, looksLikeBuiltStorybook} from '../a11y-story-snapshot.mjs';
+import {workspaceDigest} from '../a11y-story-workspace.mjs';
 
 const args = process.argv.slice(2);
 const getArg = name => {
@@ -124,6 +133,10 @@ if (invalidPackages.length > 0) {
 const ACTIVE_PACKAGE_NAMES = PACKAGE_FILTER.length > 0
   ? PACKAGE_FILTER
   : AUDITED_PACKAGE_NAMES;
+const AUDITED_COMPONENT_PATH = new RegExp(
+  `^packages/(?:${AUDITED_PACKAGE_NAMES.join('|')})/src/`,
+);
+const normalizeComponentPath = value => (value ?? '').replace(/^(?:\.\.\/)+/, '');
 const AUTO_ONLY = hasFlag('auto-only');
 const CURATED_ONLY = hasFlag('curated-only');
 // Story-id prefixes the auto-discovery layer sweeps come from the same
@@ -226,20 +239,58 @@ const storyUrl = (port, id, rtl, args = {}) => {
   return `http://127.0.0.1:${port}/iframe.html?id=${id}&viewMode=story&globals=direction:${direction}${argsParam}`;
 };
 
-async function settle(page) {
+async function gotoStory(page, url, options) {
+  // Reused worker pages must not let the previous document satisfy the next
+  // story's root/play readiness checks while the new hash route is still
+  // loading. Commit a blank document first; then every readiness marker can
+  // only belong to the story just requested.
+  if (page.url() !== 'about:blank') await page.goto('about:blank', {waitUntil: 'domcontentloaded'});
+  await page.goto(url, options);
+}
+
+async function settle(page, direction, {waitForReplay = true} = {}) {
   // Wait for the story to render (load event + fonts), but do NOT block on
   // `networkidle` — some stories keep long-lived connections open and would
-  // stall the whole run. Wait for Storybook to mount the story root, then use
-  // a short fixed settle for fonts, direction globals, and layout to apply.
+  // stall the whole run. The direction is passed by the caller: after the
+  // iframe's client-side redirect the query string is only a legacy transport,
+  // not a reliable source of truth for the canvas hash.
   await page.waitForLoadState('load').catch(() => {});
-  const direction = new URL(page.url()).searchParams.get('globals')?.split(':')[1];
   const rootSelector = `#storybook-root[dir="${direction}"][data-storybook-fixture]`;
-  await page.waitForFunction(selector => {
-    const root = document.querySelector(selector);
-    return root?.firstChild && !root.querySelector('[data-storybook-play-state="pending"]');
-  }, rootSelector, {timeout: 10000});
-  const errors = page.locator(rootSelector).locator('[data-storybook-render-error], [data-storybook-play-state="error"]');
-  if (await errors.count()) throw new Error((await errors.first().textContent()) || 'Vue story failed to render');
+  const replayErrors = [];
+  const onConsole = message => {
+    if (message.type() === 'error' && /^Story .+ failed to replay\b/.test(message.text())) {
+      replayErrors.push(message.text().split('\n').slice(0, 2).join('\n'));
+    }
+  };
+  page.on('console', onConsole);
+  try {
+    // The static host serves chunks in milliseconds, so this budget is almost
+    // entirely renderer scheduling plus rAF-driven play replay. Under an 8-way
+    // pool a worker can be starved well beyond 10s without anything being wrong
+    // with the story; a genuinely stuck replay still errors — just truthfully,
+    // after the retry, instead of as load noise.
+    await page.waitForFunction(({selector, waitForReplay: wait}) => {
+      const root = document.querySelector(selector);
+      return root?.firstChild && (!wait || !root.querySelector('[data-storybook-play-state="pending"]'));
+    }, {selector: rootSelector, waitForReplay}, {timeout: 20000});
+  } finally {
+    page.off('console', onConsole);
+  }
+  const renderErrors = page.locator(rootSelector).locator('[data-storybook-render-error]');
+  if (await renderErrors.count()) {
+    throw new Error((await renderErrors.first().textContent()) || 'Vue story failed to render');
+  }
+  if (waitForReplay) {
+    const playErrors = page.locator(rootSelector).locator('[data-storybook-play-state="error"]');
+    if (await playErrors.count()) {
+      throw new Error(replayErrors[0] ?? 'Vue story interaction could not be replayed');
+    }
+  } else {
+    // Metadata-only candidate loads must not pay for — or fail on — an
+    // unrelated story interaction. D1 chooses its representative after reading
+    // every candidate's static rtlAudit metadata, then replays only that one.
+    return;
+  }
   await page.evaluate(() => document.fonts?.ready).catch(() => {});
   await page
     .addStyleTag({
@@ -255,6 +306,8 @@ async function settle(page) {
     .catch(() => {});
   await page.waitForTimeout(200);
 }
+
+const directionName = rtl => (rtl ? 'rtl' : 'ltr');
 
 async function readStoryRtlAuditParameters(page, storyId) {
   const marker = page.locator('[data-astryx-rtl-audit]').first();
@@ -734,8 +787,8 @@ function positionalCard(component, storyId, ltrMeasure, rtlMeasure) {
 // RTL load runs only when either dimension found an LTR candidate, which is
 // when each of them used to load RTL on its own.
 async function measureAutoStory(page, port, storyId, rtl, {positioned, decorations}) {
-  await page.goto(storyUrl(port, storyId, rtl), {waitUntil: 'domcontentloaded'});
-  await settle(page);
+  await gotoStory(page, storyUrl(port, storyId, rtl), {waitUntil: 'domcontentloaded'});
+  await settle(page, directionName(rtl));
   // A story may declare a plot whose overlays stay physical (rtlAudit.D5);
   // D5 still scans it. Malformed metadata throws (INV13).
   const physical = positioned
@@ -779,16 +832,16 @@ async function autoD1(
   const card = {component, storyId, dim: 'D1', verdict: 'N-A', notes: [], icons: 0};
   let ltrMeasurement = premeasuredLtr;
   if (ltrMeasurement == null) {
-    await page.goto(storyUrl(port, storyId, false), {waitUntil: 'domcontentloaded'});
-    await settle(page);
+    await gotoStory(page, storyUrl(port, storyId, false), {waitUntil: 'domcontentloaded'});
+    await settle(page, 'ltr');
     ltrMeasurement = {
       revealed: await revealInteractionGated(page),
       icons: await detectDirectionalIcons(page),
     };
   }
   const {revealed: revealedL, icons: ltr} = ltrMeasurement;
-  await page.goto(storyUrl(port, storyId, true), {waitUntil: 'domcontentloaded'});
-  await settle(page);
+  await gotoStory(page, storyUrl(port, storyId, true), {waitUntil: 'domcontentloaded'});
+  await settle(page, 'rtl');
   const revealedR = await revealInteractionGated(page);
   const rtl = await detectDirectionalIcons(page);
   if (revealedL || revealedR) card.notes.push('opened an interaction-gated surface before scanning');
@@ -878,41 +931,18 @@ async function autoD1(
 async function autoD1ForComponent(page, port, candidates, component, ltrMeasurements) {
   const orderedCandidates = orderD1StoryCandidates(candidates);
   const parametersByStoryId = new Map();
-  let selectedLtr = null;
   for (const candidate of orderedCandidates) {
-    await page.goto(storyUrl(port, candidate.id, false), {
+    await gotoStory(page, storyUrl(port, candidate.id, false), {
       waitUntil: 'domcontentloaded',
     });
-    await settle(page).catch(error => {
+    // Candidate discovery only reads static rtlAudit metadata. Replaying every
+    // interaction here made one unrelated viewport/menu story fail the whole
+    // component's D1 card before the representative story was even chosen.
+    await settle(page, 'ltr', {waitForReplay: false}).catch(error => {
       throw new Error(`${candidate.id}: ${error.message}`, {cause: error});
     });
     const parameters = await readStoryRtlAuditParameters(page, candidate.id);
     parametersByStoryId.set(candidate.id, parameters);
-    const measuresD1 = selectedLtr == null && parameters.D1?.applicable !== false;
-    let sharedMeasurement;
-    if (ltrMeasurements.has(candidate.id)) {
-      try {
-        sharedMeasurement = await measureSettledStory(page, parameters.D5 ?? null, {
-          positioned: true,
-          decorations: true,
-        });
-        ltrMeasurements.set(candidate.id, sharedMeasurement);
-      } catch {
-        // D5 and D6 can retry independently. Restore a clean D1 canvas if
-        // their measurement did not complete after opening a surface.
-        if (measuresD1) {
-          await page.goto(storyUrl(port, candidate.id, false), {waitUntil: 'domcontentloaded'});
-          await settle(page);
-        }
-      }
-    }
-    if (measuresD1) {
-      selectedLtr = {
-        storyId: candidate.id,
-        revealed: sharedMeasurement?.revealed ?? await revealInteractionGated(page),
-        icons: await detectDirectionalIcons(page),
-      };
-    }
   }
 
   const {selectedCandidate, declaredExclusions} = resolveD1Applicability(
@@ -925,11 +955,30 @@ async function autoD1ForComponent(page, port, candidates, component, ltrMeasurem
     reason,
   }));
   if (selectedCandidate != null) {
-    if (selectedLtr?.storyId !== selectedCandidate.id) {
-      throw new Error(
-        `${component} D1 selected story did not retain its LTR measurement`,
-      );
+    await gotoStory(page, storyUrl(port, selectedCandidate.id, false), {waitUntil: 'domcontentloaded'});
+    await settle(page, 'ltr').catch(error => {
+      throw new Error(`${selectedCandidate.id}: ${error.message}`, {cause: error});
+    });
+    const parameters = parametersByStoryId.get(selectedCandidate.id);
+    let sharedMeasurement;
+    if (ltrMeasurements.has(selectedCandidate.id)) {
+      try {
+        sharedMeasurement = await measureSettledStory(page, parameters.D5 ?? null, {
+          positioned: true,
+          decorations: true,
+        });
+        ltrMeasurements.set(selectedCandidate.id, sharedMeasurement);
+      } catch {
+        // D5 and D6 retry independently; D1 still gets its own canvas below.
+        await gotoStory(page, storyUrl(port, selectedCandidate.id, false), {waitUntil: 'domcontentloaded'});
+        await settle(page, 'ltr');
+      }
     }
+    const selectedLtr = {
+      storyId: selectedCandidate.id,
+      revealed: sharedMeasurement?.revealed ?? await revealInteractionGated(page),
+      icons: await detectDirectionalIcons(page),
+    };
     const card = await autoD1(page, port, selectedCandidate.id, component, {
       ltrMeasurement: {
         revealed: selectedLtr.revealed,
@@ -962,11 +1011,11 @@ async function autoD1ForComponent(page, port, candidates, component, ltrMeasurem
 // ===========================================================================
 async function checkD2(page, port, t, card) {
   const {prev, next} = t.selectors;
-  await page.goto(storyUrl(port, t.storyId, false, t.setup?.args), {waitUntil: 'domcontentloaded'});
-  await settle(page); await doSetup(page, t);
+  await gotoStory(page, storyUrl(port, t.storyId, false, t.setup?.args), {waitUntil: 'domcontentloaded'});
+  await settle(page, 'ltr'); await doSetup(page, t);
   const pL = await boxOf(page, prev), nL = await boxOf(page, next);
-  await page.goto(storyUrl(port, t.storyId, true, t.setup?.args), {waitUntil: 'domcontentloaded'});
-  await settle(page); await doSetup(page, t);
+  await gotoStory(page, storyUrl(port, t.storyId, true, t.setup?.args), {waitUntil: 'domcontentloaded'});
+  await settle(page, 'rtl'); await doSetup(page, t);
   const pR = await boxOf(page, prev), nR = await boxOf(page, next);
   if (!pL || !nL || !pR || !nR) { card.dims.D2 = 'N-A'; card.notes.push('D2: prev/next not found'); return; }
   const ltrOk = pL.cx < nL.cx, rtlOk = pR.cx > nR.cx;
@@ -976,8 +1025,8 @@ async function checkD2(page, port, t, card) {
 async function checkD3Scroll(page, port, t, card) {
   const {scroller, nextButton} = t.selectors;
   const run = async rtl => {
-    await page.goto(storyUrl(port, t.storyId, rtl, t.setup?.args), {waitUntil: 'domcontentloaded'});
-    await settle(page); await doSetup(page, t);
+    await gotoStory(page, storyUrl(port, t.storyId, rtl, t.setup?.args), {waitUntil: 'domcontentloaded'});
+    await settle(page, directionName(rtl)); await doSetup(page, t);
     const before = await page.locator(scroller).first().evaluate(el => el.scrollLeft).catch(() => null);
     await page.locator(nextButton).first().click({timeout: 2500}).catch(() => {});
     await page.waitForTimeout(500);
@@ -992,11 +1041,11 @@ async function checkD3Scroll(page, port, t, card) {
 }
 async function checkD4(page, port, t, card) {
   const {overlay, overlayRoot} = t.selectors;
-  await page.goto(storyUrl(port, t.storyId, false, t.setup?.args), {waitUntil: 'domcontentloaded'});
-  await settle(page); await doSetup(page, t);
+  await gotoStory(page, storyUrl(port, t.storyId, false, t.setup?.args), {waitUntil: 'domcontentloaded'});
+  await settle(page, 'ltr'); await doSetup(page, t);
   const oL = await boxOf(page, overlay), rL = await boxOf(page, overlayRoot || 'body');
-  await page.goto(storyUrl(port, t.storyId, true, t.setup?.args), {waitUntil: 'domcontentloaded'});
-  await settle(page); await doSetup(page, t);
+  await gotoStory(page, storyUrl(port, t.storyId, true, t.setup?.args), {waitUntil: 'domcontentloaded'});
+  await settle(page, 'rtl'); await doSetup(page, t);
   const oR = await boxOf(page, overlay), rR = await boxOf(page, overlayRoot || 'body');
   if (!oL || !rL || !oR || !rR) { card.dims.D4 = 'N-A'; card.notes.push('D4: overlay/root not found'); return; }
   const sideL = (oL.cx - rL.x) / rL.width, sideR = (oR.cx - rR.x) / rR.width;
@@ -1018,8 +1067,8 @@ async function checkD7CoarseHit(page, port, t, card) {
   const testDir = async (rtl, size) => {
     const inputSel = t.selectors?.inputSelectorBySize?.[size] ||
       t.selectors?.inputSelector || 'input[type="checkbox"], input[type="radio"]';
-    await page.goto(storyUrl(port, t.storyId, rtl, {...t.setup?.args, size}), {waitUntil: 'domcontentloaded'});
-    await settle(page);
+    await gotoStory(page, storyUrl(port, t.storyId, rtl, {...t.setup?.args, size}), {waitUntil: 'domcontentloaded'});
+    await settle(page, directionName(rtl));
     await doSetup(page, t);
 
     return page.evaluate(({inputSel, wrapperSel, size, rtl, minimumTargetSize}) => {
@@ -1142,8 +1191,8 @@ async function checkD8LogicalInline(page, port, t, card) {
   const subject = t.selectors?.subject;
   if (!subject) { card.dims.D8 = 'N-A'; card.notes.push('D8: no subject selector configured'); return; }
   const run = async rtl => {
-    await page.goto(storyUrl(port, t.storyId, rtl, t.setup?.args), {waitUntil: 'domcontentloaded'});
-    await settle(page); await doSetup(page, t);
+    await gotoStory(page, storyUrl(port, t.storyId, rtl, t.setup?.args), {waitUntil: 'domcontentloaded'});
+    await settle(page, directionName(rtl)); await doSetup(page, t);
     return measureLogicalInlineSubject(page, subject);
   };
   const ltr = await run(false), rtl = await run(true);
@@ -1199,8 +1248,8 @@ async function checkD9GroupedCorners(page, port, t, card) {
     return;
   }
   const run = async rtl => {
-    await page.goto(storyUrl(port, t.storyId, rtl, t.setup?.args), {waitUntil: 'domcontentloaded'});
-    await settle(page); await doSetup(page, t);
+    await gotoStory(page, storyUrl(port, t.storyId, rtl, t.setup?.args), {waitUntil: 'domcontentloaded'});
+    await settle(page, directionName(rtl)); await doSetup(page, t);
     return Promise.all(groups.map(group => measureGroupedCorners(page, group)));
   };
   const ltr = await run(false), rtl = await run(true);
@@ -1285,9 +1334,44 @@ async function cleanupRuntime() {
   fs.rmSync(output, {force: true});
   fs.mkdirSync(path.dirname(path.resolve(output)), {recursive: true});
 
+  // The audit scans immutable built chunks. CI always passes a prebuilt
+  // storybook; a local run without one builds a digest-gated snapshot of the
+  // current tree (the same contract the accessibility audit uses), so the
+  // artifact never silently describes a mixed or stale tree.
+  const provenance = {};
+  let dist = DIST;
+  let snapshotCleanup = null;
+  if (!looksLikeBuiltStorybook(dist)) {
+    if (getArg('storybook-dir') !== null) {
+      throw new Error(`${dist} is not a built Vue storybook (missing storybook/iframe.html or index.json).`);
+    }
+    const playground = path.resolve(HERE, '../../../apps/playground');
+    const workspace = path.resolve(HERE, '../../..');
+    const snapshot = await buildStorybookSnapshot({playground, workspace, log: message => console.error(message)});
+    dist = snapshot.directory;
+    snapshotCleanup = snapshot.directory;
+    provenance.buildMode = 'auto-build';
+    provenance.buildAttempts = snapshot.attempts;
+    provenance.treeDigestAtBuild = snapshot.treeDigest;
+  } else {
+    provenance.buildMode = 'prebuilt';
+  }
+  provenance.scanMode = 'static';
+  provenance.distSha = distContentHash(dist);
+  provenance.artifactSha = provenance.buildMode === 'auto-build'
+    ? `tree:${provenance.treeDigestAtBuild}`
+    : `dist:${provenance.distSha}`;
+  if (snapshotCleanup) {
+    process.once('exit', () => {
+      try {
+        fs.rmSync(snapshotCleanup, {recursive: true, force: true});
+      } catch {}
+    });
+  }
+
   let index;
   try {
-    index = JSON.parse(fs.readFileSync(path.join(DIST, 'index.json'), 'utf8'));
+    index = JSON.parse(fs.readFileSync(path.join(dist, 'index.json'), 'utf8'));
   } catch (error) {
     throw new Error(`cannot read index.json: ${String(error).slice(0, 120)}`, {
       cause: error,
@@ -1315,7 +1399,8 @@ async function cleanupRuntime() {
   const storyIds = Object.keys(entries).filter(
     id =>
       entries[id].type === 'story' &&
-      AUDITED_STORY_PREFIX.test(id) &&
+      (AUDITED_STORY_PREFIX.test(id) ||
+        AUDITED_COMPONENT_PATH.test(normalizeComponentPath(entries[id]?.componentPath))) &&
       !/--docs$/.test(id),
   );
   storyIds.push(...localCanvases.keys());
@@ -1334,10 +1419,25 @@ async function cleanupRuntime() {
     const component = qualified.map(key => entriesByName.get(key)).find(Boolean);
     return component ? {component, folder: path.posix.dirname(syntrofic.components[component])} : null;
   }
+  function componentOwnerFromPath(componentPath) {
+    const normalized = normalizeComponentPath(componentPath);
+    if (!AUDITED_COMPONENT_PATH.test(normalized)) return null;
+    const parts = normalized.split('/');
+    const file = parts.at(-1) ?? '';
+    const stem = file.replace(/\.(?:vue|tsx?|jsx?)$/, '');
+    const componentName = stem === 'index' ? parts.at(-2) : stem;
+    if (!componentName) return null;
+    const packageName = normalized.match(/^packages\/([^/]+)\/src\//)?.[1];
+    return entriesByName.get(`${packageName}/${componentName}`.toLowerCase()) ?? null;
+  }
   const storyRoutes = buildStoryComponentRoutes({
     stories: storyIds.map(id => ({id, title: entries[id]?.title})),
     targets,
     publicComponentsByPackage,
+  }).map(route => {
+    if (!route.component.startsWith('unknown/')) return route;
+    const component = componentOwnerFromPath(entries[route.id]?.componentPath);
+    return component == null ? route : {...route, component};
   }).filter(belongsToActivePackage);
   // Filters resolve through the index: a sub-component whose stories carry
   // its parent folder's non-component title (ResizeHandle under
@@ -1439,7 +1539,7 @@ async function cleanupRuntime() {
       ? []
       : curatedTargets.map(({t, component}) => `${component}::${t.storyId}`),
   };
-  const storybookSha = readStorybookSha(DIST, [TARGETS_PATH, VERIFIED_NA_PATH]);
+  const storybookSha = readStorybookSha(dist, [TARGETS_PATH, VERIFIED_NA_PATH]);
   /** Positions of `items` this run audits. */
   const mine = items =>
     SHARD === null
@@ -1465,7 +1565,7 @@ async function cleanupRuntime() {
     storyRetries = merged.storyRetries;
     console.error(`MERGED ${MERGE_SHARDS}: ${autoResults.length} D1, ${pmResults.length} story, ${curatedResults.length} curated cards`);
   } else {
-    const {server, port} = await serve(path.resolve(DIST));
+    const {server, port} = await serve(path.resolve(dist));
     runtime.server = server;
     const browser = await chromium.launch();
     runtime.browser = browser;
@@ -1499,6 +1599,7 @@ async function cleanupRuntime() {
       const storyPositions = mine(storyTargets);
       const ltrMeasurements = new Map(storyPositions.map(position => [storyTargets[position].id, null]));
       const d1Cards = await mapPool(d1Positions.map(position => d1Targets[position]), pool, {
+        isolate: true,
         scan: async ({comp, id, candidates}, workerPage) => {
           const card = await autoD1ForComponent(
             workerPage,
@@ -1528,6 +1629,7 @@ async function cleanupRuntime() {
       // Use the same LTR replay as D1 when this shard already visited the story.
       // A story on a different D1 shard still gets its own LTR replay here.
       const storyCards = await mapPool(storyPositions.map(position => storyTargets[position]), pool, {
+        isolate: true,
         scan: async ({id, comp}, workerPage) => {
           const measuredLtr = ltrMeasurements.get(id);
           ltrMeasurements.delete(id);
@@ -1563,11 +1665,21 @@ async function cleanupRuntime() {
     }
 
     // ---- (B) curated precision dims ----
-    // Deliberately serial on one page: only a handful of targets, and these do
-    // multi-step interactions (setup clicks, scroll assertions) where a shared
-    // machine under load is more likely to change behaviour than to save time.
+    // Deliberately serial: only a handful of targets, and these do multi-step
+    // interactions (setup clicks, scroll assertions) where a shared machine
+    // under load is more likely to change behaviour than to save time. Each
+    // target still receives fresh main/coarse targets so overlay state cannot
+    // leak into the next independent story.
     if (!AUTO_ONLY) {
+      let curatedStarted = false;
       for (const position of mine(curatedTargets)) {
+        if (curatedStarted) {
+          await Promise.all([
+            curatedPages.isolate('main'),
+            curatedPages.isolate('coarse'),
+          ]);
+        }
+        curatedStarted = true;
         const {t, component, dims, missing} = curatedTargets[position];
         if (missing) {
           const card = {component, storyId: t.storyId, rollup: 'MISSING-STORY', dims: {}, notes: ['story not in index.json']};
@@ -1585,6 +1697,9 @@ async function cleanupRuntime() {
     }
     pageRecoveries = pool.recoveries;
     storyRetries = pool.retries;
+    if (distContentHash(dist) !== provenance.distSha) {
+      throw new Error('The Vue storybook dist changed while the RTL scan read it; no coherent measurement snapshot exists. Use a fixed artifact or let the audit build its own snapshot.');
+    }
 
     if (SHARD !== null) {
       fs.writeFileSync(
@@ -1645,6 +1760,19 @@ async function cleanupRuntime() {
         left.storyId.localeCompare(right.storyId) ||
         left.dimension.localeCompare(right.dimension),
     );
+  // Same disclosure contract as the accessibility audit: an auto-built
+  // snapshot is immutable, so post-build tree edits cannot corrupt the
+  // measurements — but the report then describes the built snapshot, not the
+  // checkout, and the provenance must say so.
+  if (provenance.buildMode === 'auto-build' && provenance.treeDigestAtBuild) {
+    const workspace = path.resolve(HERE, '../../..');
+    const digestNow = await workspaceDigest(workspace);
+    if (digestNow !== provenance.treeDigestAtBuild) {
+      provenance.treeDigestAtScanEnd = digestNow;
+      provenance.treeChangedAfterBuild = true;
+      console.error('NOTE: the source tree changed after the audited snapshot was built; the report describes the built snapshot, not the current checkout.');
+    }
+  }
   const report = {
     generatedAt: new Date().toISOString(),
     scope: {
@@ -1675,7 +1803,8 @@ async function cleanupRuntime() {
         .map(result => `${result.component}::${result.storyId}`)
         .sort(),
     },
-    dist: DIST,
+    dist,
+    provenance,
     selfChecks: {d8LogicalInline: d8BrowserContract},
     // Worker pages replaced after a story failed on them. The failed story
     // keeps its ERROR result; the record shows the stories after it ran on a
@@ -1727,8 +1856,9 @@ async function cleanupRuntime() {
   console.error(`COV : ${coverage.measured} measured / ${coverage.verifiedNa} verified N-A / ${coverage.gaps} gap / ${coverage.staleVerifiedNa} stale`);
   if (coverage.ignoredStoryIdentities.length > 0) console.error(`IGN : ${coverage.ignoredStoryIdentities.length} story identities name no public component (not roster entries): ${coverage.ignoredStoryIdentities.map(entry => entry.component).join(', ')}`);
   if (declaredD5PhysicalRegions.length > 0) console.error(`D5P : ${declaredD5PhysicalRegions.length} declared physical region(s): ${declaredD5PhysicalRegions.map(r => `${r.storyId} (${r.physical} within ${r.within})`).join('; ')}`);
-  // Non-zero exit only signals CI (which is soft/continue-on-error). Surface a
-  // signal but never let it hard-block during the stability window.
+  // Exit 1 means the scan completed and found RTL/coverage signals; CI still
+  // uploads and merges the shard, then reports those findings as warnings only
+  // after validating completeness. Fatal harness failures use exit 2 instead.
   const anySignal =
     autoFails.length > 0 ||
     pmFails.length > 0 ||

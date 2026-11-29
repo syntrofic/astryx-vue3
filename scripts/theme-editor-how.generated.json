@@ -1,0 +1,6907 @@
+{
+ "version": "0.7.17",
+ "provenance": "Fixed @astryxdesign/cli 0.7.17 (0b48882df9c0bf8e49c8f7306737b6972c8dcd15) api/theme-edit tables and the component docs openProject reads, by scripts/snapshot-theme-editor-how.mjs",
+ "tables": {
+  "P": "astryx experimental theme editor",
+  "HOW": "astryx experimental theme editor how",
+  "LIKE": [
+   "neutral",
+   "butter",
+   "chocolate",
+   "gothic",
+   "matcha",
+   "stone",
+   "y2k"
+  ],
+  "FAMILIES": {
+   "inputs": [
+    "text-input",
+    "text-area",
+    "number-input",
+    "date-input",
+    "time-input",
+    "date-time-input",
+    "date-range-input",
+    "selector",
+    "multi-selector",
+    "complex-selector",
+    "typeahead",
+    "tokenizer"
+   ],
+   "containers": [
+    "card",
+    "dialog",
+    "drawer",
+    "popover",
+    "hover-card",
+    "bottom-sheet",
+    "selectable-card",
+    "clickable-card"
+   ],
+   "checks": [
+    "checkbox-indicator",
+    "radio-indicator"
+   ],
+   "menus": [
+    "dropdown-menu",
+    "selector-popup",
+    "multi-selector-popup",
+    "typeahead-dropdown",
+    "context-menu"
+   ]
+  },
+  "AUTO_SPREAD": [
+   "inputs",
+   "checks"
+  ],
+  "GROUPS": {
+   "text": [
+    "color",
+    "fill",
+    "-webkit-text-fill-color",
+    "caret-color"
+   ],
+   "background": [
+    "background-color",
+    "background-image",
+    "background"
+   ],
+   "border": [
+    "border-color",
+    "border-top-color",
+    "border-bottom-color",
+    "border-left-color",
+    "border-right-color",
+    "border-block-color",
+    "border-inline-color",
+    "border-width",
+    "border-style",
+    "outline-color"
+   ],
+   "corners": [
+    "border-radius",
+    "border-start-start-radius",
+    "border-start-end-radius",
+    "border-end-start-radius",
+    "border-end-end-radius",
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-left-radius",
+    "border-bottom-right-radius"
+   ],
+   "shadow": [
+    "box-shadow"
+   ],
+   "spacing": [
+    "padding",
+    "padding-block",
+    "padding-inline",
+    "padding-top",
+    "padding-bottom",
+    "padding-inline-start",
+    "padding-inline-end",
+    "padding-left",
+    "padding-right",
+    "gap",
+    "row-gap",
+    "column-gap",
+    "margin",
+    "margin-block",
+    "margin-inline",
+    "margin-top",
+    "margin-bottom",
+    "margin-left",
+    "margin-right",
+    "margin-block-start",
+    "margin-block-end",
+    "margin-inline-start",
+    "margin-inline-end"
+   ],
+   "font": [
+    "font-family",
+    "font-size",
+    "font-weight",
+    "line-height",
+    "letter-spacing",
+    "text-transform"
+   ],
+   "size": [
+    "height",
+    "min-height",
+    "width",
+    "min-width",
+    "block-size",
+    "inline-size"
+   ]
+  },
+  "DIALS": {
+   "corners": {
+    "help": "How round corners are. Rungs: square (0px), small (8px), medium (10px), large (12px), round (16px), 24px (the step between round and pill), pill (fully round), or a size like 6px. more and less step through them in that order, 24px included. Whole theme: sets the 4 corner tokens in the base theme's proportions (containers and pages at most as round as at pill; inner corners at most as round as at round), and gives the chat radius (--radius-chat: a composer, its drawer, message bubbles) back to the container radius, so it follows it. With --on <part or group>: that part's border-radius. Corners are a size, so they are the same in light and dark.",
+    "values": "square|small|medium|large|round|pill|more|less|<size like 6px>",
+    "examples": [
+     "set my corners pill",
+     "set my corners more",
+     "set my corners square --on button",
+     "set my corners large --on containers"
+    ],
+    "words": "round rounded radius corner corners curve curved circle circular pill sharp square border-radius bubbly soft"
+   },
+   "spacing": {
+    "help": "How much room there is: padding, gaps and control heights together. Rungs: tight (x0.75), compact (x0.875), medium (x1), roomy (x1.125), spacious (x1.25). Whole theme: scales every spacing token and control height (a denser theme has shorter controls; the small, medium and large sizes stay apart and in order, none under 24px). With --on <part or group>: only inside it.",
+    "values": "tight|compact|medium|roomy|spacious|more|less",
+    "examples": [
+     "set my spacing compact",
+     "set my spacing more",
+     "set my spacing roomy --on card"
+    ],
+    "words": "spacing space room density padding gap gaps margin breathing spread airy airier spacious roomy roomier loose looser relaxed comfortable sparse padded generous spread out dense denser compact tight tighter condensed cramped crowded packed"
+   },
+   "accent": {
+    "help": "The main brand color: primary buttons, links, selection and the focus ring. From the one color the editor generates its shades, light and dark, and points the accent tokens at them: --color-accent, --color-on-accent, --color-text-accent, --color-icon-accent, --color-accent-muted and --focus-outline-color. The fill keeps the exact color you gave in light, and in dark too when text on it reads at 4.5:1 and it stands out from the dark page at 3:1; otherwise dark mode uses shade 70, where the official themes put a dark fill, or the shade nearest it that passes both, and the result says so. Text on the fill is the neutral color's white or near-black (pure white or black without a neutral color), whichever reads on it. The fill never moves: when no text reads on it, or a pale fill does not stand out from the light page, the result says so. Other tokens move to a nearby shade when they must read: text at 4.5:1, the focus ring at 3:1. `how colors` explains it; the Colors preview page (`preview add`) shows every shade. For an exact color, set the token itself (set my --color-accent \"#7c3aed\"): an exact token always wins over the generated colors.",
+    "values": "<color>",
+    "examples": [
+     "set my accent \"#7c3aed\"",
+     "set my accent rebeccapurple"
+    ],
+    "words": "accent brand primary main color colour key highlight link selection seed"
+   },
+   "neutral": {
+    "help": "The gray of the theme: surfaces (cards, panels, popovers, muted fills), text, icons, borders, skeletons and hover tints. The page background follows it too, at the official theme's page shade of the gray; a colored gray's pale shades fade toward white as a gray scale's do, so the page and the cards on it carry only a faint tint of it. For a clearly tinted page (cream, a pale blue) or a white one, set --color-background-body to that color (with --mode light in a theme with both modes), which then keeps its color. From the one color the editor generates light and dark shades; your exact color sits at its own shade in both modes, and the shades around it follow it. The surface, text, icon, border, skeleton and overlay tokens point at those shades. Secondary text and icons move to a shade that reads on the surfaces. Give a gray with a little color (\"#64748b\") for a cool or warm neutral; a strong color makes colored surfaces. `how colors` explains it.",
+    "values": "<color>",
+    "examples": [
+     "set my neutral \"#64748b\"",
+     "set my neutral \"#78716c\""
+    ],
+    "words": "neutral gray grey surface surfaces background text border tint warm cool slate stone"
+   },
+   "success": {
+    "help": "The success color (done, valid, positive). From it the editor generates light and dark shades, and --color-success, --color-on-success, --color-text-success, --color-icon-success, --color-success-muted, --color-on-success-muted and --color-border-success point at them. `how colors` explains it.",
+    "values": "<color>",
+    "examples": [
+     "set my success \"#16a34a\""
+    ],
+    "words": "success green ok valid positive done status"
+   },
+   "warning": {
+    "help": "The warning color (caution). From it the editor generates light and dark shades, and the --color-warning tokens (fill, on, text, icon, muted, on-muted, border) point at them. `how colors` explains it.",
+    "values": "<color>",
+    "examples": [
+     "set my warning \"#f59e0b\""
+    ],
+    "words": "warning caution yellow amber status"
+   },
+   "danger": {
+    "help": "The danger color (errors, destructive actions). From it the editor generates light and dark shades, and the --color-error tokens (fill, on, text, icon, muted, on-muted, border) point at them. `how colors` explains it.",
+    "values": "<color>",
+    "examples": [
+     "set my danger \"#dc2626\""
+    ],
+    "words": "danger error destructive red invalid negative status"
+   },
+   "info": {
+    "help": "The info color (notices, help). From it the editor generates light and dark shades, and the --color-info tokens (fill, on, text, icon, muted, on-muted, border) point at them. `how colors` explains it.",
+    "values": "<color>",
+    "examples": [
+     "set my info \"#0284c7\""
+    ],
+    "words": "info information notice help blue status"
+   },
+   "vibrancy": {
+    "help": "How saturated the generated colors are: 0 is gray, 100 the most vivid, 50 the default; more and less step by 10. Every color the theme sets (accent, neutral, success, warning, danger, info) is generated again; each exact color you gave stays as given at its own shade, and the shades around it get more or less color. more at 100 and less at 0 change nothing, so they are refused. The whole theme only, and only once the theme sets a color; undoing the last color removes vibrancy too.",
+    "values": "<0-100>|more|less",
+    "examples": [
+     "set my vibrancy 70",
+     "set my vibrancy less"
+    ],
+    "words": "vibrancy vibrant saturation saturated colorful colourful vivid muted dull washed pastel intense"
+   },
+   "font": {
+    "help": "The typeface. System presets (fonts systems ship, so no package loads them; a system with none of a stack shows its own font of that kind, and a picture says when this machine draws a serif, monospace or cursive stack in a font of another kind): system, tahoma, verdana, segoe, helvetica, georgia, serif, mono, courier, comic. Open fonts with a loading package: inter, roboto, poppins, figtree, dm-sans, manrope, space-grotesk, ibm-plex-sans, ibm-plex-mono, jetbrains-mono, nunito, source-serif, mona-sans, geist, geist-mono (previews show them when the package is installed; the result names the import line for the app). Also: rounded (Nunito, an open font: it loads once its package is installed, and until then shows Varela Round or the system font), any family name in quotes, or a whole stack with commas (\"Inter, Helvetica, sans-serif\"). Whole theme: body and headings. With --on heading|body|code: only that role. An open font loads only once its package is installed (the result of set names the install line for your package manager, and the closest font that needs no install); any other font must be loaded by the app.",
+    "values": "system|tahoma|verdana|segoe|helvetica|georgia|serif|mono|courier|rounded|comic|inter|roboto|poppins|figtree|dm-sans|manrope|space-grotesk|ibm-plex-sans|ibm-plex-mono|jetbrains-mono|nunito|source-serif|mona-sans|geist|geist-mono|\"<family or stack>\"",
+    "examples": [
+     "set my font mono",
+     "set my font serif --on heading",
+     "set my font \"Inter\""
+    ],
+    "words": "font typeface type family letters serif sans mono monospace typography"
+   },
+   "headings": {
+    "help": "How headings look, all levels and display sizes together. Weight: light (300), regular (400), medium (500), semibold (600), bold (700), heavy (800). Tracking (letter spacing): tight (-0.02em), tighter (-0.04em), normal (0), wide (0.02em). Set one word at a time: weight words and tracking words are separate settings. headings always wins over type for weight and tracking, whatever the order. Whole theme only; for one heading level use font-weight --on heading --when level:<1-6>.",
+    "values": "light|regular|medium|semibold|bold|heavy|tight|tighter|normal|wide",
+    "examples": [
+     "set my headings bold",
+     "set my headings tight"
+    ],
+    "words": "heading headings title titles display headline bold heavy weight tracking letter spacing tight"
+   },
+   "surfaces": {
+    "help": "How panels (cards, dialogs, popovers, menus, the banner) sit on the page. flat: no border, no shadow, a tinted fill (menus, popovers and dialogs, which float over the page, keep their own fill and a hairline border instead). outlined: a 1px border, no shadow. raised: no border, a soft shadow. glass: see-through fill with a blur and a faint light edge. Moves every container at once.",
+    "values": "flat|outlined|raised|glass",
+    "examples": [
+     "set my surfaces outlined",
+     "set my surfaces raised"
+    ],
+    "words": "surface surfaces panel panels flat outlined raised elevated glass frosted blur depth"
+   },
+   "buttons": {
+    "help": "The button style, all variants together. solid: filled primary (the default). outline: primary is an accent outline with accent text. soft: primary is a light accent tint with accent text. caps: solid with uppercase, bold, spaced labels that never shrink. Corners come from the corners dial (corners pill --on button).",
+    "values": "solid|outline|soft|caps",
+    "examples": [
+     "set my buttons outline",
+     "set my buttons caps"
+    ],
+    "words": "cta solid outline outlined soft tint caps uppercase filled"
+   },
+   "type": {
+    "help": "The type personality: how far headings step up from body text and how they are set. compact: small steps (x1.15), semibold. standard: the default (x1.2). editorial: bigger steps (x1.3), tight tracking, semibold. display: big steps (x1.4), heavy weight, tighter tracking (a marketing feel). Text below the base size keeps its standard sizes, so small text stays readable. Works with text-size; a headings setting keeps its weight or tracking whatever the order. Phones (touch screens below 1024px wide) keep the base theme reading sizes.",
+    "values": "compact|standard|editorial|display",
+    "examples": [
+     "set my type display",
+     "set my type editorial"
+    ],
+    "words": "typography personality editorial display marketing scale hierarchy hero"
+   },
+   "text-size": {
+    "help": "Base text size; every heading size scales from it. Rungs: small (13px), medium (14px), large (15px), larger (16px), or a number of pixels from 10 to 32. Phones (touch screens below 1024px wide) keep the base theme reading sizes.",
+    "values": "small|medium|large|larger|more|less|<number>",
+    "examples": [
+     "set my text-size small",
+     "set my text-size more"
+    ],
+    "words": "text size font size small big large scale",
+    "unit": "px"
+   },
+   "base": {
+    "help": "The built-in theme this theme builds on: neutral, butter, chocolate, gothic, matcha, stone, y2k, or none. Changing it keeps all your settings.",
+    "values": "neutral|butter|chocolate|gothic|matcha|stone|y2k|none",
+    "examples": [
+     "set my base neutral",
+     "set my base none"
+    ],
+    "words": "base start starting built-in extends foundation"
+   },
+   "mode": {
+    "help": "Which color modes the theme supports. light-only / dark-only: the colors the theme sets get one value, its mode's shade; settings saved for the other mode stay saved but do not apply (the result names them); the in-app preview starts in that mode with no switch. both (default): colors without --mode apply to both; --mode light|dark sets one side, and the other side keeps the base theme's value.",
+    "values": "both|light-only|dark-only",
+    "examples": [
+     "set my mode dark-only"
+    ],
+    "words": "mode light dark only night day scheme"
+   }
+  },
+  "COMMON_PROPERTIES": [
+   "background",
+   "background-color",
+   "color",
+   "border",
+   "border-color",
+   "border-width",
+   "border-style",
+   "border-radius",
+   "box-shadow",
+   "padding",
+   "gap",
+   "min-height",
+   "font-family",
+   "font-size",
+   "font-weight",
+   "letter-spacing",
+   "text-transform",
+   "opacity",
+   "outline"
+  ],
+  "COMMON_STATES": [
+   "hover",
+   "active",
+   "focus",
+   "focus-visible",
+   "focus-within",
+   "disabled"
+  ],
+  "COLOR_PROPS": "^(color|background-color|border(-(top|right|bottom|left|block|inline))?-color|outline-color|fill|stroke|caret-color|text-decoration-color)$",
+  "ASPECTS": [
+   "text",
+   "background",
+   "border",
+   "corners",
+   "shadow",
+   "spacing",
+   "font",
+   "size",
+   "colors"
+  ],
+  "MODAL": [
+   "color",
+   "shadow"
+  ],
+  "PALETTE_DIALS": [
+   "accent",
+   "neutral",
+   "success",
+   "warning",
+   "danger",
+   "info"
+  ],
+  "MAPPING_ROWS": {
+   "accent": [
+    "--color-accent: the color you gave, exactly, in light, and in dark when text on it reads at 4.5:1 and it stands out from the dark page at 3:1; otherwise dark mode uses shade 70, or the shade nearest it that passes both, and the result says so. A light fill that stands out from the page at under 3:1 keeps your color, and the result says so",
+    "--color-on-accent: the neutral color's white or near-black (white first in light, near-black first in dark; pure white or black without a neutral color), whichever reads at 4.5:1 on the fill the theme uses",
+    "--color-text-accent and --color-icon-accent: light shade 45, dark shade 80 (moves to the nearest shade, darker or lighter, that reads at 4.5:1 on the surfaces and the muted tint)",
+    "--color-accent-muted: light shade 85, dark shade 30, as the official neutral theme maps it, never the fill's own shade; secondary text on the parts that sit on it (selected items and rows, a dropzone, numbered citations) is lifted instead, to the gray nearest it that reads at 4.5:1 on the tint and under a hover: the neutral color's shades, else grays grown from the base theme's own secondary text",
+    "--focus-outline-color (the focus ring): the fill's shade, moved until it reads at 3:1 on the surfaces; with an exact --color-accent it follows that",
+    "links and selection read --color-text-accent and --color-accent; Core has no separate accent hover or pressed tokens (buttons tint with the overlay tokens, which the neutral dial sets)",
+    "an exact --color-accent setting wins: the text on it is picked to read on your color, and the other tokens keep the generated shades"
+   ],
+   "neutral": [
+    "your exact color sits at its own shade, light and dark, and the shades around it follow it (white and black are already the ends of every ramp)",
+    "--color-background-body: light shade 95, dark shade 10",
+    "--color-background-surface: light shade 100, dark shade 15",
+    "--color-background-card: light shade 100, dark shade 10",
+    "--color-background-popover: light shade 100, dark shade 10",
+    "--color-background-muted: light shade 95, dark shade 10",
+    "--color-text-primary: light shade 0, dark shade 100",
+    "--color-text-secondary: light shade 30, dark shade 65 (moves to a shade that reads at 4.5:1 on the surfaces)",
+    "--color-text-disabled: light shade 60, dark shade 35",
+    "--color-icon-primary: light shade 0, dark shade 100",
+    "--color-icon-secondary: light shade 45, dark shade 65 (moves to a shade that reads at 3:1 on the surfaces)",
+    "--color-icon-disabled: light shade 60, dark shade 35",
+    "--color-border-emphasized: light shade 85, dark shade 35",
+    "--color-skeleton: light shade 85, dark shade 35",
+    "--color-on-dark: light shade 100, dark shade 100",
+    "--color-on-light: light shade 5, dark shade 5",
+    "--color-background-inverted: light shade 10, dark shade 100 (the card surface of the other mode, for tooltips and toasts, at the nearest shade inside the ramp so it carries your color)",
+    "--color-border: light shade 0 at opacity 14, dark shade 100 at opacity 1a",
+    "--color-overlay-hover: light shade 0 at opacity 0d, dark shade 100 at opacity 0d",
+    "--color-overlay-pressed: light shade 0 at opacity 1a, dark shade 100 at opacity 1a",
+    "--color-text-secondary on selected items and rows, a dropzone, numbered citations: the shade nearest the secondary text's that reads at 4.5:1 on the accent tint and under a hover, as the official theme lifts it",
+    "--color-text-secondary on segmented-control labels: the shade nearest the secondary text's that reads at 4.5:1 on the neutral track and under a hover, as the official theme lifts it",
+    "--color-text-secondary on coloured cards: the shade nearest the secondary text's that reads at 4.5:1 on each card's fill, as the official theme lifts it"
+   ],
+   "success": [
+    "--color-success: the color you gave, exactly, in light, and in dark when text on it reads at 4.5:1 and it stands out from the dark page at 3:1; otherwise dark mode uses shade 70, or the shade nearest it that passes both, and the result says so. A light fill that stands out from the page at under 3:1 keeps your color, and the result says so",
+    "--color-on-success: the neutral color's white or near-black (white first in light, near-black first in dark; pure white or black without a neutral color), whichever reads at 4.5:1 on the fill the theme uses",
+    "--color-text-success and --color-icon-success: light shade 45, dark shade 80 (moves to the nearest shade, darker or lighter, that reads at 4.5:1 on the surfaces and the muted tint)",
+    "--color-success-muted: light shade 85, dark shade 75 at opacity 3d over the surface, never the fill's own shade",
+    "--color-on-success-muted: light shade 25, dark shade 80 (moves until it reads at 4.5:1 on the muted tint)",
+    "--color-border-success: light shade 80, dark shade 65",
+    "an exact --color-success setting wins: the text on it is picked to read on your color, and the other tokens keep the generated shades"
+   ],
+   "warning": [
+    "--color-warning: the color you gave, exactly, in light, and in dark when text on it reads at 4.5:1 and it stands out from the dark page at 3:1; otherwise dark mode uses shade 70, or the shade nearest it that passes both, and the result says so. A light fill that stands out from the page at under 3:1 keeps your color, and the result says so",
+    "--color-on-warning: the neutral color's white or near-black (near-black first in both modes; pure white or black without a neutral color), whichever reads at 4.5:1 on the fill the theme uses",
+    "--color-text-warning and --color-icon-warning: light shade 45, dark shade 80 (moves to the nearest shade, darker or lighter, that reads at 4.5:1 on the surfaces and the muted tint)",
+    "--color-warning-muted: light shade 85, dark shade 75 at opacity 3d over the surface, never the fill's own shade",
+    "--color-on-warning-muted: light shade 25, dark shade 80 (moves until it reads at 4.5:1 on the muted tint)",
+    "--color-border-warning: light shade 80, dark shade 65",
+    "an exact --color-warning setting wins: the text on it is picked to read on your color, and the other tokens keep the generated shades"
+   ],
+   "danger": [
+    "--color-error: the color you gave, exactly, in light, and in dark when text on it reads at 4.5:1 and it stands out from the dark page at 3:1; otherwise dark mode uses shade 70, or the shade nearest it that passes both, and the result says so. A light fill that stands out from the page at under 3:1 keeps your color, and the result says so",
+    "--color-on-error: the neutral color's white or near-black (white first in light, near-black first in dark; pure white or black without a neutral color), whichever reads at 4.5:1 on the fill the theme uses",
+    "--color-text-error and --color-icon-error: light shade 45, dark shade 80 (moves to the nearest shade, darker or lighter, that reads at 4.5:1 on the surfaces and the muted tint)",
+    "--color-error-muted: light shade 85, dark shade 75 at opacity 3d over the surface, never the fill's own shade",
+    "--color-on-error-muted: light shade 25, dark shade 80 (moves until it reads at 4.5:1 on the muted tint)",
+    "--color-border-error: light shade 80, dark shade 65",
+    "an exact --color-error setting wins: the text on it is picked to read on your color, and the other tokens keep the generated shades"
+   ],
+   "info": [
+    "--color-info: the color you gave, exactly, in light, and in dark when text on it reads at 4.5:1 and it stands out from the dark page at 3:1; otherwise dark mode uses shade 70, or the shade nearest it that passes both, and the result says so. A light fill that stands out from the page at under 3:1 keeps your color, and the result says so",
+    "--color-on-info: the neutral color's white or near-black (white first in light, near-black first in dark; pure white or black without a neutral color), whichever reads at 4.5:1 on the fill the theme uses",
+    "--color-text-info and --color-icon-info: light shade 45, dark shade 80 (moves to the nearest shade, darker or lighter, that reads at 4.5:1 on the surfaces and the muted tint)",
+    "--color-info-muted: light shade 85, dark shade 75 at opacity 3d over the surface, never the fill's own shade",
+    "--color-on-info-muted: light shade 25, dark shade 80 (moves until it reads at 4.5:1 on the muted tint)",
+    "--color-border-info: light shade 80, dark shade 65",
+    "an exact --color-info setting wins: the text on it is picked to read on your color, and the other tokens keep the generated shades"
+   ]
+  },
+  "ARIA_STATES": {
+   "current": {
+    "attr": "aria-current",
+    "selector": "[aria-current]:not([aria-current=\"false\"])"
+   },
+   "pressed": {
+    "attr": "aria-pressed",
+    "selector": "[aria-pressed=\"true\"]"
+   },
+   "expanded": {
+    "attr": "aria-expanded",
+    "selector": "[aria-expanded=\"true\"]"
+   }
+  },
+  "CSS_PROPERTIES": [
+   "accent-color",
+   "align-content",
+   "align-items",
+   "align-self",
+   "align-tracks",
+   "alignment-baseline",
+   "all",
+   "anchor-name",
+   "anchor-scope",
+   "animation",
+   "animation-composition",
+   "animation-delay",
+   "animation-direction",
+   "animation-duration",
+   "animation-fill-mode",
+   "animation-iteration-count",
+   "animation-name",
+   "animation-play-state",
+   "animation-range",
+   "animation-range-end",
+   "animation-range-start",
+   "animation-timeline",
+   "animation-timing-function",
+   "animation-trigger",
+   "appearance",
+   "aspect-ratio",
+   "backdrop-filter",
+   "backface-visibility",
+   "background",
+   "background-attachment",
+   "background-blend-mode",
+   "background-clip",
+   "background-color",
+   "background-image",
+   "background-origin",
+   "background-position",
+   "background-position-x",
+   "background-position-y",
+   "background-repeat",
+   "background-size",
+   "baseline-shift",
+   "baseline-source",
+   "block-size",
+   "border",
+   "border-block",
+   "border-block-color",
+   "border-block-end",
+   "border-block-end-color",
+   "border-block-end-style",
+   "border-block-end-width",
+   "border-block-start",
+   "border-block-start-color",
+   "border-block-start-style",
+   "border-block-start-width",
+   "border-block-style",
+   "border-block-width",
+   "border-bottom",
+   "border-bottom-color",
+   "border-bottom-left-radius",
+   "border-bottom-right-radius",
+   "border-bottom-style",
+   "border-bottom-width",
+   "border-collapse",
+   "border-color",
+   "border-end-end-radius",
+   "border-end-start-radius",
+   "border-image",
+   "border-image-outset",
+   "border-image-repeat",
+   "border-image-slice",
+   "border-image-source",
+   "border-image-width",
+   "border-inline",
+   "border-inline-color",
+   "border-inline-end",
+   "border-inline-end-color",
+   "border-inline-end-style",
+   "border-inline-end-width",
+   "border-inline-start",
+   "border-inline-start-color",
+   "border-inline-start-style",
+   "border-inline-start-width",
+   "border-inline-style",
+   "border-inline-width",
+   "border-left",
+   "border-left-color",
+   "border-left-style",
+   "border-left-width",
+   "border-radius",
+   "border-right",
+   "border-right-color",
+   "border-right-style",
+   "border-right-width",
+   "border-spacing",
+   "border-start-end-radius",
+   "border-start-start-radius",
+   "border-style",
+   "border-top",
+   "border-top-color",
+   "border-top-left-radius",
+   "border-top-right-radius",
+   "border-top-style",
+   "border-top-width",
+   "border-width",
+   "bottom",
+   "box-align",
+   "box-decoration-break",
+   "box-direction",
+   "box-flex",
+   "box-flex-group",
+   "box-lines",
+   "box-ordinal-group",
+   "box-orient",
+   "box-pack",
+   "box-shadow",
+   "box-sizing",
+   "break-after",
+   "break-before",
+   "break-inside",
+   "caption-side",
+   "caret",
+   "caret-animation",
+   "caret-color",
+   "caret-shape",
+   "clear",
+   "clip",
+   "clip-path",
+   "clip-rule",
+   "color",
+   "color-interpolation-filters",
+   "color-scheme",
+   "column-count",
+   "column-fill",
+   "column-gap",
+   "column-height",
+   "column-rule",
+   "column-rule-color",
+   "column-rule-style",
+   "column-rule-width",
+   "column-span",
+   "column-width",
+   "column-wrap",
+   "columns",
+   "contain",
+   "contain-intrinsic-block-size",
+   "contain-intrinsic-height",
+   "contain-intrinsic-inline-size",
+   "contain-intrinsic-size",
+   "contain-intrinsic-width",
+   "container",
+   "container-name",
+   "container-type",
+   "content",
+   "content-visibility",
+   "corner-block-end-shape",
+   "corner-block-start-shape",
+   "corner-bottom-shape",
+   "corner-bottom-left-shape",
+   "corner-bottom-right-shape",
+   "corner-end-end-shape",
+   "corner-end-start-shape",
+   "corner-inline-end-shape",
+   "corner-inline-start-shape",
+   "corner-left-shape",
+   "corner-right-shape",
+   "corner-shape",
+   "corner-start-start-shape",
+   "corner-start-end-shape",
+   "corner-top-shape",
+   "corner-top-left-shape",
+   "corner-top-right-shape",
+   "counter-increment",
+   "counter-reset",
+   "counter-set",
+   "cursor",
+   "cx",
+   "cy",
+   "d",
+   "direction",
+   "display",
+   "dominant-baseline",
+   "dynamic-range-limit",
+   "empty-cells",
+   "field-sizing",
+   "fill",
+   "fill-opacity",
+   "fill-rule",
+   "filter",
+   "flex",
+   "flex-basis",
+   "flex-direction",
+   "flex-flow",
+   "flex-grow",
+   "flex-shrink",
+   "flex-wrap",
+   "float",
+   "flood-color",
+   "flood-opacity",
+   "font",
+   "font-family",
+   "font-feature-settings",
+   "font-kerning",
+   "font-language-override",
+   "font-optical-sizing",
+   "font-palette",
+   "font-size",
+   "font-size-adjust",
+   "font-smooth",
+   "font-stretch",
+   "font-style",
+   "font-synthesis",
+   "font-synthesis-position",
+   "font-synthesis-small-caps",
+   "font-synthesis-style",
+   "font-synthesis-weight",
+   "font-variant",
+   "font-variant-alternates",
+   "font-variant-caps",
+   "font-variant-east-asian",
+   "font-variant-emoji",
+   "font-variant-ligatures",
+   "font-variant-numeric",
+   "font-variant-position",
+   "font-variation-settings",
+   "font-weight",
+   "font-width",
+   "forced-color-adjust",
+   "gap",
+   "grid",
+   "grid-area",
+   "grid-auto-columns",
+   "grid-auto-flow",
+   "grid-auto-rows",
+   "grid-column",
+   "grid-column-end",
+   "grid-column-gap",
+   "grid-column-start",
+   "grid-gap",
+   "grid-row",
+   "grid-row-end",
+   "grid-row-gap",
+   "grid-row-start",
+   "grid-template",
+   "grid-template-areas",
+   "grid-template-columns",
+   "grid-template-rows",
+   "hanging-punctuation",
+   "height",
+   "hyphenate-character",
+   "hyphenate-limit-chars",
+   "hyphens",
+   "image-orientation",
+   "image-rendering",
+   "image-resolution",
+   "initial-letter",
+   "initial-letter-align",
+   "inline-size",
+   "inset",
+   "inset-block",
+   "inset-block-end",
+   "inset-block-start",
+   "inset-inline",
+   "inset-inline-end",
+   "inset-inline-start",
+   "interpolate-size",
+   "isolation",
+   "interactivity",
+   "interest-delay",
+   "interest-delay-end",
+   "interest-delay-start",
+   "justify-content",
+   "justify-items",
+   "justify-self",
+   "justify-tracks",
+   "left",
+   "letter-spacing",
+   "lighting-color",
+   "line-break",
+   "line-clamp",
+   "line-height",
+   "line-height-step",
+   "list-style",
+   "list-style-image",
+   "list-style-position",
+   "list-style-type",
+   "margin",
+   "margin-block",
+   "margin-block-end",
+   "margin-block-start",
+   "margin-bottom",
+   "margin-inline",
+   "margin-inline-end",
+   "margin-inline-start",
+   "margin-left",
+   "margin-right",
+   "margin-top",
+   "margin-trim",
+   "marker",
+   "marker-end",
+   "marker-mid",
+   "marker-start",
+   "mask",
+   "mask-border",
+   "mask-border-mode",
+   "mask-border-outset",
+   "mask-border-repeat",
+   "mask-border-slice",
+   "mask-border-source",
+   "mask-border-width",
+   "mask-clip",
+   "mask-composite",
+   "mask-image",
+   "mask-mode",
+   "mask-origin",
+   "mask-position",
+   "mask-repeat",
+   "mask-size",
+   "mask-type",
+   "masonry-auto-flow",
+   "math-depth",
+   "math-shift",
+   "math-style",
+   "max-block-size",
+   "max-height",
+   "max-inline-size",
+   "max-lines",
+   "max-width",
+   "min-block-size",
+   "min-height",
+   "min-inline-size",
+   "min-width",
+   "mix-blend-mode",
+   "object-fit",
+   "object-position",
+   "object-view-box",
+   "offset",
+   "offset-anchor",
+   "offset-distance",
+   "offset-path",
+   "offset-position",
+   "offset-rotate",
+   "opacity",
+   "order",
+   "orphans",
+   "outline",
+   "outline-color",
+   "outline-offset",
+   "outline-style",
+   "outline-width",
+   "overflow",
+   "overflow-anchor",
+   "overflow-block",
+   "overflow-clip-box",
+   "overflow-clip-margin",
+   "overflow-inline",
+   "overflow-wrap",
+   "overflow-x",
+   "overflow-y",
+   "overlay",
+   "overscroll-behavior",
+   "overscroll-behavior-block",
+   "overscroll-behavior-inline",
+   "overscroll-behavior-x",
+   "overscroll-behavior-y",
+   "padding",
+   "padding-block",
+   "padding-block-end",
+   "padding-block-start",
+   "padding-bottom",
+   "padding-inline",
+   "padding-inline-end",
+   "padding-inline-start",
+   "padding-left",
+   "padding-right",
+   "padding-top",
+   "page",
+   "paint-order",
+   "perspective",
+   "perspective-origin",
+   "place-content",
+   "place-items",
+   "place-self",
+   "pointer-events",
+   "position",
+   "position-anchor",
+   "position-area",
+   "position-try",
+   "position-try-fallbacks",
+   "position-try-order",
+   "position-visibility",
+   "print-color-adjust",
+   "quotes",
+   "r",
+   "reading-flow",
+   "reading-order",
+   "resize",
+   "right",
+   "rotate",
+   "row-gap",
+   "ruby-align",
+   "ruby-merge",
+   "ruby-overhang",
+   "ruby-position",
+   "rx",
+   "ry",
+   "scale",
+   "scroll-behavior",
+   "scroll-initial-target",
+   "scroll-margin",
+   "scroll-margin-block",
+   "scroll-margin-block-end",
+   "scroll-margin-block-start",
+   "scroll-margin-bottom",
+   "scroll-margin-inline",
+   "scroll-margin-inline-end",
+   "scroll-margin-inline-start",
+   "scroll-margin-left",
+   "scroll-margin-right",
+   "scroll-margin-top",
+   "scroll-marker-group",
+   "scroll-padding",
+   "scroll-padding-block",
+   "scroll-padding-block-end",
+   "scroll-padding-block-start",
+   "scroll-padding-bottom",
+   "scroll-padding-inline",
+   "scroll-padding-inline-end",
+   "scroll-padding-inline-start",
+   "scroll-padding-left",
+   "scroll-padding-right",
+   "scroll-padding-top",
+   "scroll-snap-align",
+   "scroll-snap-stop",
+   "scroll-snap-type",
+   "scroll-target-group",
+   "scroll-timeline",
+   "scroll-timeline-axis",
+   "scroll-timeline-name",
+   "scrollbar-color",
+   "scrollbar-gutter",
+   "scrollbar-width",
+   "shape-image-threshold",
+   "shape-margin",
+   "shape-outside",
+   "shape-rendering",
+   "speak-as",
+   "stop-color",
+   "stop-opacity",
+   "stroke",
+   "stroke-color",
+   "stroke-dasharray",
+   "stroke-dashoffset",
+   "stroke-linecap",
+   "stroke-linejoin",
+   "stroke-miterlimit",
+   "stroke-opacity",
+   "stroke-width",
+   "tab-size",
+   "table-layout",
+   "text-align",
+   "text-align-last",
+   "text-anchor",
+   "text-autospace",
+   "text-box",
+   "text-box-edge",
+   "text-box-trim",
+   "text-combine-upright",
+   "text-decoration",
+   "text-decoration-color",
+   "text-decoration-inset",
+   "text-decoration-line",
+   "text-decoration-skip",
+   "text-decoration-skip-ink",
+   "text-decoration-style",
+   "text-decoration-thickness",
+   "text-emphasis",
+   "text-emphasis-color",
+   "text-emphasis-position",
+   "text-emphasis-style",
+   "text-indent",
+   "text-justify",
+   "text-orientation",
+   "text-overflow",
+   "text-rendering",
+   "text-shadow",
+   "text-size-adjust",
+   "text-spacing-trim",
+   "text-transform",
+   "text-underline-offset",
+   "text-underline-position",
+   "text-wrap",
+   "text-wrap-mode",
+   "text-wrap-style",
+   "timeline-scope",
+   "timeline-trigger",
+   "timeline-trigger-name",
+   "timeline-trigger-exit-range",
+   "timeline-trigger-exit-range-end",
+   "timeline-trigger-exit-range-start",
+   "timeline-trigger-range",
+   "timeline-trigger-range-end",
+   "timeline-trigger-range-start",
+   "timeline-trigger-source",
+   "top",
+   "touch-action",
+   "transform",
+   "transform-box",
+   "transform-origin",
+   "transform-style",
+   "transition",
+   "transition-behavior",
+   "transition-delay",
+   "transition-duration",
+   "transition-property",
+   "transition-timing-function",
+   "translate",
+   "trigger-scope",
+   "unicode-bidi",
+   "user-select",
+   "vector-effect",
+   "vertical-align",
+   "view-timeline",
+   "view-timeline-axis",
+   "view-timeline-inset",
+   "view-timeline-name",
+   "view-transition-class",
+   "view-transition-name",
+   "visibility",
+   "white-space",
+   "white-space-collapse",
+   "widows",
+   "width",
+   "will-change",
+   "word-break",
+   "word-spacing",
+   "word-wrap",
+   "writing-mode",
+   "x",
+   "y",
+   "z-index",
+   "zoom",
+   "border-shape",
+   "flex-line-count",
+   "frame-sizing",
+   "link-parameters",
+   "path-length",
+   "scroll-axis-lock",
+   "text-fit",
+   "timeline-trigger-activation-range",
+   "timeline-trigger-activation-range-end",
+   "timeline-trigger-activation-range-start",
+   "timeline-trigger-active-range",
+   "timeline-trigger-active-range-end",
+   "timeline-trigger-active-range-start",
+   "view-transition-scope",
+   "window-drag"
+  ]
+ },
+ "errorCodes": {
+  "ERR_UNKNOWN": "ERR_UNKNOWN",
+  "ERR_UNKNOWN_COMMAND": "ERR_UNKNOWN_COMMAND",
+  "ERR_UNKNOWN_SUBCOMMAND": "ERR_UNKNOWN_SUBCOMMAND",
+  "ERR_INVALID_OPTION": "ERR_INVALID_OPTION",
+  "ERR_INVALID_ARGUMENT": "ERR_INVALID_ARGUMENT",
+  "ERR_MISSING_ARGUMENT": "ERR_MISSING_ARGUMENT",
+  "ERR_INVALID_LANG": "ERR_INVALID_LANG",
+  "ERR_INVALID_DETAIL": "ERR_INVALID_DETAIL",
+  "ERR_NODE_VERSION": "ERR_NODE_VERSION",
+  "ERR_CORE_NOT_FOUND": "ERR_CORE_NOT_FOUND",
+  "ERR_CORE_INCOMPATIBLE": "ERR_CORE_INCOMPATIBLE",
+  "ERR_UNKNOWN_COMPONENT": "ERR_UNKNOWN_COMPONENT",
+  "ERR_UNKNOWN_HOOK": "ERR_UNKNOWN_HOOK",
+  "ERR_UNKNOWN_TOPIC": "ERR_UNKNOWN_TOPIC",
+  "ERR_UNKNOWN_SECTION": "ERR_UNKNOWN_SECTION",
+  "ERR_UNKNOWN_CATEGORY": "ERR_UNKNOWN_CATEGORY",
+  "ERR_UNKNOWN_TEMPLATE": "ERR_UNKNOWN_TEMPLATE",
+  "ERR_AMBIGUOUS_TEMPLATE": "ERR_AMBIGUOUS_TEMPLATE",
+  "ERR_AMBIGUOUS_COMPONENT": "ERR_AMBIGUOUS_COMPONENT",
+  "ERR_AMBIGUOUS_THEME": "ERR_AMBIGUOUS_THEME",
+  "ERR_UNKNOWN_THEME": "ERR_UNKNOWN_THEME",
+  "ERR_INTEGRATION_ROOT_CONFLICT": "ERR_INTEGRATION_ROOT_CONFLICT",
+  "ERR_INTEGRATION_EXPORT_CONFLICT": "ERR_INTEGRATION_EXPORT_CONFLICT",
+  "ERR_UNKNOWN_PACKAGE": "ERR_UNKNOWN_PACKAGE",
+  "ERR_UNKNOWN_AGENT": "ERR_UNKNOWN_AGENT",
+  "ERR_UNKNOWN_FEATURE": "ERR_UNKNOWN_FEATURE",
+  "ERR_UNKNOWN_CODEMOD": "ERR_UNKNOWN_CODEMOD",
+  "ERR_CODEMOD_FAILED": "ERR_CODEMOD_FAILED",
+  "ERR_CODEMOD_PROTECTED": "ERR_CODEMOD_PROTECTED",
+  "ERR_CODEMOD_PROTECTION_SOURCE": "ERR_CODEMOD_PROTECTION_SOURCE",
+  "ERR_NOT_FOUND": "ERR_NOT_FOUND",
+  "ERR_NO_DOC": "ERR_NO_DOC",
+  "ERR_NO_SHOWCASE": "ERR_NO_SHOWCASE",
+  "ERR_NO_SOURCE": "ERR_NO_SOURCE",
+  "ERR_INVALID_DOC": "ERR_INVALID_DOC",
+  "ERR_FILE_NOT_FOUND": "ERR_FILE_NOT_FOUND",
+  "ERR_FILE_EXISTS": "ERR_FILE_EXISTS",
+  "ERR_PATH_TRAVERSAL": "ERR_PATH_TRAVERSAL",
+  "ERR_WRITE_FAILED": "ERR_WRITE_FAILED",
+  "ERR_READ_FAILED": "ERR_READ_FAILED",
+  "ERR_THEME_INVALID": "ERR_THEME_INVALID",
+  "ERR_THEME_LOAD": "ERR_THEME_LOAD",
+  "ERR_THEME_STALE": "ERR_THEME_STALE",
+  "ERR_PALETTE_GENERATION": "ERR_PALETTE_GENERATION",
+  "ERR_VERSION_DETECT": "ERR_VERSION_DETECT",
+  "ERR_INVALID_VERSION": "ERR_INVALID_VERSION",
+  "ERR_DEP_MISSING": "ERR_DEP_MISSING",
+  "ERR_GH_CLI": "ERR_GH_CLI",
+  "ERR_UNKNOWN_POST": "ERR_UNKNOWN_POST",
+  "ERR_FETCH_FAILED": "ERR_FETCH_FAILED",
+  "ERR_LAYOUT_PARSE": "ERR_LAYOUT_PARSE",
+  "ERR_LAYOUT_INVALID": "ERR_LAYOUT_INVALID",
+  "ERR_UNCLASSIFIED_EXIT": "ERR_UNCLASSIFIED_EXIT",
+  "ERR_SIGNAL_TERMINATED": "ERR_SIGNAL_TERMINATED",
+  "ERR_VERSIONS_UNAVAILABLE": "ERR_VERSIONS_UNAVAILABLE",
+  "ERR_PROJECT_REQUIRED": "ERR_PROJECT_REQUIRED",
+  "ERR_BASE_CAPABILITY": "ERR_BASE_CAPABILITY",
+  "ERR_BASE_NOT_FOUND": "ERR_BASE_NOT_FOUND",
+  "ERR_BASE_AMBIGUOUS": "ERR_BASE_AMBIGUOUS",
+  "ERR_RENDER_COMPILE": "ERR_RENDER_COMPILE",
+  "ERR_RENDER_NO_DEFAULT_EXPORT": "ERR_RENDER_NO_DEFAULT_EXPORT",
+  "ERR_RENDER_MISSING_DEPENDENCY": "ERR_RENDER_MISSING_DEPENDENCY",
+  "ERR_RENDER_BROWSER_API": "ERR_RENDER_BROWSER_API",
+  "ERR_RENDER_ASSET_TOO_LARGE": "ERR_RENDER_ASSET_TOO_LARGE",
+  "ERR_RENDER_TIMEOUT": "ERR_RENDER_TIMEOUT",
+  "ERR_RENDER_FAILED": "ERR_RENDER_FAILED",
+  "ERR_RENDER_NOT_ASTRYX": "ERR_RENDER_NOT_ASTRYX",
+  "ERR_RENDER_SOURCE_DAMAGED": "ERR_RENDER_SOURCE_DAMAGED",
+  "ERR_RENDER_NEWER_FORMAT": "ERR_RENDER_NEWER_FORMAT",
+  "ERR_RENDER_SCRIPT": "ERR_RENDER_SCRIPT",
+  "ERR_THEME_BAD_VALUE": "ERR_THEME_BAD_VALUE",
+  "ERR_THEME_NO_MODE": "ERR_THEME_NO_MODE",
+  "ERR_THEME_UNKNOWN_PART": "ERR_THEME_UNKNOWN_PART",
+  "ERR_THEME_UNKNOWN_VARIANT": "ERR_THEME_UNKNOWN_VARIANT",
+  "ERR_THEME_UNKNOWN_STATE": "ERR_THEME_UNKNOWN_STATE",
+  "ERR_THEME_PRIVATE_TOKEN": "ERR_THEME_PRIVATE_TOKEN",
+  "ERR_THEME_UNKNOWN_TOKEN": "ERR_THEME_UNKNOWN_TOKEN",
+  "ERR_THEME_NO_EFFECT": "ERR_THEME_NO_EFFECT",
+  "ERR_THEME_NOT_CHECKED": "ERR_THEME_NOT_CHECKED",
+  "ERR_THEME_BUSY": "ERR_THEME_BUSY",
+  "ERR_THEME_UNKNOWN_THING": "ERR_THEME_UNKNOWN_THING",
+  "ERR_THEME_NOT_SET": "ERR_THEME_NOT_SET",
+  "ERR_THEME_NOTHING_TO_UNDO": "ERR_THEME_NOTHING_TO_UNDO"
+ },
+ "components": {
+  "AlertDialog": {
+   "description": "A modal dialog that asks the user to confirm a destructive action.",
+   "keywords": [
+    "alert",
+    "alertdialog",
+    "confirm",
+    "confirmation",
+    "destructive",
+    "delete",
+    "modal",
+    "dialog",
+    "imperative"
+   ],
+   "targets": [
+    {
+     "className": "astryx-alert-dialog",
+     "values": {}
+    },
+    {
+     "className": "astryx-alert-dialog-title",
+     "values": {}
+    },
+    {
+     "className": "astryx-alert-dialog-description",
+     "values": {}
+    }
+   ]
+  },
+  "AppShell": {
+   "description": "",
+   "keywords": [
+    "appshell",
+    "layout",
+    "scaffold",
+    "sidebar",
+    "sidenav",
+    "topnav",
+    "header",
+    "navigation",
+    "dashboard",
+    "shell",
+    "page",
+    "frame"
+   ],
+   "targets": [
+    {
+     "className": "astryx-app-shell",
+     "values": {
+      "variant": [
+       "wash",
+       "surface",
+       "section",
+       "elevated"
+      ]
+     }
+    },
+    {
+     "className": "astryx-app-shell-header",
+     "values": {
+      "variant": [
+       "wash",
+       "surface",
+       "section",
+       "elevated"
+      ]
+     }
+    },
+    {
+     "className": "astryx-app-shell-sidenav",
+     "values": {
+      "variant": [
+       "wash",
+       "surface",
+       "section",
+       "elevated"
+      ]
+     }
+    }
+   ]
+  },
+  "AspectRatio": {
+   "description": "",
+   "keywords": [
+    "aspect-ratio",
+    "ratio",
+    "proportion",
+    "responsive",
+    "embed",
+    "container",
+    "widescreen",
+    "thumbnail",
+    "letterbox",
+    "crop"
+   ],
+   "targets": [
+    {
+     "className": "astryx-aspect-ratio",
+     "values": {
+      "shape": [
+       "rectangle",
+       "ellipse"
+      ]
+     }
+    }
+   ]
+  },
+  "Avatar": {
+   "description": "Displays a user avatar with image, initials fallback, and optional status indicator.",
+   "keywords": [
+    "avatar",
+    "profile",
+    "user",
+    "photo",
+    "thumbnail",
+    "initials",
+    "gravatar",
+    "pfp",
+    "userpic"
+   ],
+   "targets": [
+    {
+     "className": "astryx-avatar",
+     "values": {
+      "size": [
+       "xsm",
+       "sm",
+       "md",
+       "lg",
+       "xl"
+      ],
+      "shape": [
+       "circle",
+       "rounded",
+       "square"
+      ]
+     }
+    },
+    {
+     "className": "astryx-avatar-fallback",
+     "values": {
+      "size": [
+       "xsm",
+       "sm",
+       "md",
+       "lg",
+       "xl"
+      ]
+     }
+    },
+    {
+     "className": "astryx-avatar-status-dot",
+     "values": {
+      "variant": []
+     }
+    },
+    {
+     "className": "astryx-avatar-status-dot-glyph",
+     "values": {
+      "shape": [
+       "circle",
+       "rounded",
+       "square"
+      ]
+     }
+    }
+   ]
+  },
+  "AvatarGroup": {
+   "description": "Stacked avatar display with overlapping layout and optional overflow indicator. Children are Avatar elements.",
+   "keywords": [
+    "avatar",
+    "group",
+    "facepile",
+    "stack",
+    "overlap",
+    "participants",
+    "assignees",
+    "members",
+    "team"
+   ],
+   "targets": [
+    {
+     "className": "astryx-avatar-group",
+     "values": {
+      "size": [
+       "xsm",
+       "sm",
+       "md",
+       "lg",
+       "xl"
+      ],
+      "shape": [
+       "circle",
+       "rounded",
+       "square"
+      ]
+     }
+    },
+    {
+     "className": "astryx-avatar-group-overflow",
+     "values": {
+      "size": [
+       "xsm",
+       "sm",
+       "md",
+       "lg",
+       "xl"
+      ],
+      "shape": [
+       "circle",
+       "rounded",
+       "square"
+      ]
+     }
+    }
+   ]
+  },
+  "AvatarGroupOverflow": {
+   "description": "Overflow indicator for AvatarGroup. Shows a compact count for hidden avatars and can render custom count text or act as a button.",
+   "keywords": [],
+   "targets": []
+  },
+  "AvatarStatusDot": {
+   "description": "Size-aware status indicator dot that reads avatar size from context and scales proportionally. Each variant pairs a colour with a distinct built-in shape (filled, ring, minus) so status is never conveyed by colour alone (WCAG 1.4.1).",
+   "keywords": [],
+   "targets": []
+  },
+  "Badge": {
+   "description": "",
+   "keywords": [
+    "badge",
+    "tag",
+    "chip",
+    "label",
+    "status",
+    "indicator",
+    "count",
+    "counter",
+    "pill",
+    "notification",
+    "marker"
+   ],
+   "targets": [
+    {
+     "className": "astryx-badge",
+     "values": {
+      "variant": [
+       "neutral",
+       "info",
+       "success",
+       "warning",
+       "error",
+       "blue",
+       "cyan",
+       "green",
+       "orange",
+       "pink",
+       "purple",
+       "red",
+       "teal",
+       "yellow"
+      ]
+     }
+    }
+   ]
+  },
+  "Banner": {
+   "description": "",
+   "keywords": [
+    "banner",
+    "alert",
+    "notification",
+    "callout",
+    "notice",
+    "status",
+    "message",
+    "info",
+    "warning",
+    "error",
+    "success",
+    "toast"
+   ],
+   "targets": [
+    {
+     "className": "astryx-banner-frame",
+     "values": {
+      "container": [
+       "card",
+       "section"
+      ],
+      "elevation": [
+       "none",
+       "low",
+       "med",
+       "high"
+      ]
+     }
+    },
+    {
+     "className": "astryx-banner",
+     "values": {
+      "container": [
+       "card",
+       "section"
+      ],
+      "status": [
+       "info",
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-banner-icon",
+     "values": {
+      "status": [
+       "info",
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-banner-message",
+     "values": {}
+    },
+    {
+     "className": "astryx-banner-title",
+     "values": {}
+    },
+    {
+     "className": "astryx-banner-description",
+     "values": {}
+    },
+    {
+     "className": "astryx-banner-content",
+     "values": {
+      "container": [
+       "card",
+       "section"
+      ],
+      "status": [
+       "info",
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-banner-close",
+     "values": {}
+    }
+   ]
+  },
+  "BaseTypeahead": {
+   "description": "Composable combobox engine providing a bare input, search, keyboard navigation, and a styled result dropdown. It renders no input wrapper, border, or selected-value token. Typeahead and Tokenizer compose it for standard fields.",
+   "keywords": [],
+   "targets": []
+  },
+  "Blockquote": {
+   "description": "",
+   "keywords": [
+    "blockquote",
+    "quote",
+    "citation",
+    "pullquote",
+    "quotation",
+    "cite",
+    "excerpt"
+   ],
+   "targets": [
+    {
+     "className": "astryx-blockquote",
+     "values": {}
+    }
+   ]
+  },
+  "BottomSheet": {
+   "description": "A mobile touch sheet that rises from the bottom edge, with animated entrance and exit, a grab handle, optional drag-to-resize snap points, and purpose-controlled dismissal. Like Dialog, it is a padded container: content starts at the theme's bottom-sheet padding (--spacing-4 by default), and a lone Section child or bleed children such as Table and Divider align against it. At the top the content always starts below the grab bar's 24px band, which is not padding a child escapes, so the first row never sits under the bar; scrolled content passes beneath it. A sheet always owns a native <dialog>; inside the deprecated BottomSheetSwitcher the switcher presents and closes that dialog as the flow moves between steps. In both modes, ref and shared DOM props target the visual panel <div>. Sheets stack: a sheet opened while another is open sits on top of it, the covered sheet stays mounted and recedes, and one scrim covers the page. A sheet that closes as another opens in the same update is replaced by it, with the step-to-step handoff a multi-step flow needs.",
+   "keywords": [
+    "bottom sheet",
+    "sheet",
+    "mobile",
+    "touch",
+    "drag",
+    "swipe",
+    "snap point",
+    "detent",
+    "resize",
+    "dismiss",
+    "grab handle",
+    "dialog",
+    "overlay",
+    "modal",
+    "form",
+    "mobile keyboard",
+    "visual viewport"
+   ],
+   "targets": [
+    {
+     "className": "astryx-bottom-sheet",
+     "values": {}
+    },
+    {
+     "className": "astryx-bottom-sheet-handle",
+     "values": {}
+    }
+   ]
+  },
+  "BottomSheetSwitcher": {
+   "description": "Deprecated: write each step as its own BottomSheet with isOpen, controlled by one state value that names the open step. Closing the top sheet and opening the next in the same update, from a control inside the open step, runs the same replace handoff (see BottomSheet, Replacing a sheet), with no sheetId and no switcher; a step changed from a control outside the flow (a page control, or code after focus left the step) closes and opens with ordinary push and pop motion. BottomSheetSwitcher keeps working until a future minor release removes it: a flow used on its own behaves as released (with three fixes: a toast raised from a step renders above the flow and can be pressed, under reduced motion its steps follow the reduced-motion rule, and a step with a hasAutoFocus field opens on that field in every browser), and a flow stacked with other sheets is one level of the stack (it recedes and is blocked when covered, shares the one scrim, and stands down from dismissal while covered). Modal and hasScrim={false} flows migrate the same way. Coordinates multiple BottomSheets as a mutually exclusive flow. One activeSheet ID selects the only interactive sheet; during a handoff, the new sheet enters above the inert previous sheet. If the new sheet is shorter, the previous sheet simultaneously moves down until their top edges align, then fades after both transforms complete. Each child sheet renders its own native <dialog>: a modal flow presents each sheet with showModal(), as a standalone modal sheet does, so the browser supplies modality (the page is inert and focus stays in the top-layer dialog, so both hold across a handoff) and the switcher holds the shared body scroll lock once for the whole modal flow. A no-scrim flow presents each sheet with show() inside the isolated flow wrapper of the switcher, which orders the step dialogs with local values; this differs from a standalone hasScrim={false} sheet, which is hosted in the top layer as a manual popover with no page-level z-index, and it is one reason to migrate. The switcher coordinates the rest: one scrim paints at a time, focus returns to the element that opened the flow, its ref, id, and data-testid resolve to the dialog hosting the active sheet, and its other dialog props and handlers apply to every sheet dialog.",
+   "keywords": [
+    "bottom sheet",
+    "switcher",
+    "multi-step",
+    "flow",
+    "wizard"
+   ],
+   "targets": []
+  },
+  "BreadcrumbItem": {
+   "description": "Individual breadcrumb item that renders as a link when href is provided, or as plain text for the current page.",
+   "keywords": [],
+   "targets": []
+  },
+  "Breadcrumbs": {
+   "description": "Navigation container that renders a <nav> with an ordered list of breadcrumb items.",
+   "keywords": [
+    "breadcrumbs",
+    "breadcrumb",
+    "navigation",
+    "nav",
+    "crumbs",
+    "trail",
+    "path",
+    "hierarchy",
+    "wayfinding",
+    "steps"
+   ],
+   "targets": [
+    {
+     "className": "astryx-breadcrumb-item",
+     "values": {
+      "variant": [
+       "default",
+       "supporting"
+      ]
+     }
+    },
+    {
+     "className": "astryx-breadcrumb-item-menu-trigger",
+     "values": {
+      "variant": [
+       "default",
+       "supporting"
+      ]
+     }
+    },
+    {
+     "className": "astryx-breadcrumb-menu",
+     "values": {}
+    },
+    {
+     "className": "astryx-breadcrumbs",
+     "values": {
+      "variant": [
+       "default",
+       "supporting"
+      ]
+     }
+    }
+   ]
+  },
+  "Button": {
+   "description": "",
+   "keywords": [
+    "button",
+    "btn",
+    "cta",
+    "submit",
+    "action",
+    "loading",
+    "primary",
+    "secondary",
+    "ghost",
+    "destructive",
+    "danger"
+   ],
+   "targets": [
+    {
+     "className": "astryx-button",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "variant": [
+       "primary",
+       "secondary",
+       "ghost",
+       "destructive"
+      ],
+      "elevation": [
+       "none",
+       "low",
+       "med",
+       "high"
+      ]
+     }
+    }
+   ]
+  },
+  "ButtonGroup": {
+   "description": "",
+   "keywords": [
+    "button-group",
+    "connected",
+    "split",
+    "toolbar",
+    "actions",
+    "grouped",
+    "buttons"
+   ],
+   "targets": [
+    {
+     "className": "astryx-button-group",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ],
+      "elevation": [
+       "none",
+       "low",
+       "med",
+       "high"
+      ]
+     }
+    }
+   ]
+  },
+  "Calendar": {
+   "description": "",
+   "keywords": [
+    "calendar",
+    "datepicker",
+    "date picker",
+    "rangepicker",
+    "date range",
+    "monthview",
+    "daypicker"
+   ],
+   "targets": [
+    {
+     "className": "astryx-calendar",
+     "values": {
+      "mode": [
+       "single",
+       "range"
+      ]
+     }
+    },
+    {
+     "className": "astryx-calendar-nav",
+     "values": {
+      "nav": []
+     }
+    },
+    {
+     "className": "astryx-calendar-day",
+     "values": {}
+    },
+    {
+     "className": "astryx-calendar-range",
+     "values": {}
+    },
+    {
+     "className": "astryx-calendar-range-preview",
+     "values": {}
+    }
+   ]
+  },
+  "Card": {
+   "description": "",
+   "keywords": [
+    "card",
+    "surface",
+    "panel",
+    "container",
+    "elevated",
+    "shadow",
+    "box",
+    "paper",
+    "tile",
+    "well"
+   ],
+   "targets": [
+    {
+     "className": "astryx-card",
+     "values": {
+      "variant": [
+       "default",
+       "transparent",
+       "muted",
+       "blue",
+       "cyan",
+       "gray",
+       "green",
+       "orange",
+       "pink",
+       "purple",
+       "red",
+       "teal",
+       "yellow"
+      ],
+      "elevation": [
+       "none",
+       "low",
+       "med",
+       "high"
+      ]
+     }
+    }
+   ]
+  },
+  "Carousel": {
+   "description": "",
+   "keywords": [
+    "carousel",
+    "slider",
+    "scroll",
+    "gallery",
+    "filmstrip",
+    "swiper",
+    "horizontal",
+    "overflow",
+    "snap"
+   ],
+   "targets": [
+    {
+     "className": "astryx-carousel",
+     "values": {}
+    },
+    {
+     "className": "astryx-carousel-scroller",
+     "values": {
+      "gap": [],
+      "padding": [],
+      "snap": [],
+      "edgeFade": []
+     }
+    }
+   ]
+  },
+  "Center": {
+   "description": "",
+   "keywords": [
+    "center",
+    "centered",
+    "centering",
+    "align",
+    "alignment",
+    "justify",
+    "flexbox",
+    "middle"
+   ],
+   "targets": [
+    {
+     "className": "astryx-center",
+     "values": {
+      "axis": [
+       "both",
+       "horizontal",
+       "vertical"
+      ]
+     }
+    }
+   ]
+  },
+  "Chat": {
+   "description": "",
+   "keywords": [
+    "chat",
+    "message",
+    "bubble",
+    "conversation",
+    "ai",
+    "assistant",
+    "thread",
+    "system-message",
+    "composer",
+    "mention",
+    "trigger",
+    "typeahead",
+    "token",
+    "imperative",
+    "tokenized-text"
+   ],
+   "targets": [
+    {
+     "className": "astryx-chat-layout",
+     "values": {
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-chat-composer",
+     "values": {
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-chat-composer-input",
+     "values": {}
+    },
+    {
+     "className": "astryx-chat-composer-drawer",
+     "values": {
+      "collapsed": []
+     }
+    },
+    {
+     "className": "astryx-chat-message",
+     "values": {
+      "sender": [],
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-chat-message-bubble",
+     "values": {
+      "sender": [],
+      "variant": [],
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-chat-message-list",
+     "values": {
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-chat-system-message",
+     "values": {
+      "variant": []
+     }
+    },
+    {
+     "className": "astryx-chat-message-metadata",
+     "values": {}
+    },
+    {
+     "className": "astryx-chat-send-button",
+     "values": {}
+    },
+    {
+     "className": "astryx-chat-dictation-button",
+     "values": {}
+    },
+    {
+     "className": "astryx-chat-layout-scroll-button",
+     "values": {}
+    },
+    {
+     "className": "astryx-chat-tokenized-text",
+     "values": {}
+    },
+    {
+     "className": "astryx-chat-tool-calls",
+     "values": {}
+    },
+    {
+     "className": "astryx-trigger-menu",
+     "values": {}
+    }
+   ]
+  },
+  "ChatComposer": {
+   "description": "Layout shell for a chat composer. Arranges named slots (drawer, header, input, footer, send) with chat-radius container, elevation, a keyboard-only editor focus ring, and concentric inner radius for child elements.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatComposerDrawer": {
+   "description": "Collapsible drawer panel that sits above the chat input inside ChatComposer. Pass it to the composer's `drawer` slot to show attachments, context chips, or any supplementary content. When `count` is provided the drawer gains a collapse toggle: collapsed state shows the default Badge and label or caller-provided `collapsedSummary`, while expanded state shows all children.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-chat-composer-drawer",
+     "values": {
+      "collapsed": []
+     }
+    }
+   ]
+  },
+  "ChatComposerInput": {
+   "description": "Rich text input for the chat composer. Supports trigger menus (type @ or / to open a typeahead), inline tokens rendered as badges, message history recall with ArrowUp/Down, paste/drop file handling, and a 16px iOS font-size floor to prevent input zoom. Pass it to ChatComposer's input slot when you need more than a plain textarea.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatComposerTokenElement": {
+   "description": "Renders a single token chip outside the contentEditable input. Wraps a badge config or custom render function in the correct data-astryx-token span so the token serializes properly and stays visually consistent with tokens inside the composer.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatDictationButton": {
+   "description": "",
+   "keywords": [
+    "dictation",
+    "microphone",
+    "voice",
+    "speech",
+    "recording",
+    "stt",
+    "speech-to-text",
+    "voice-input",
+    "mic"
+   ],
+   "targets": []
+  },
+  "ChatLayout": {
+   "description": "Layout shell for full chat interfaces. Messages flow in normal page flow, composer is fixed to the bottom with a frosted glass dock. Set density (compact/balanced/spacious) to control spacing, message max-width, and blur layer sizing. Includes built-in auto-scroll, a \"New messages\" scroll-to-bottom button, and a frosted glass blur layer behind the composer. By default the layout root is the scroll container; pass scrollRef to delegate scrolling to a parent element or the document body. Where the visual viewport shrinks for the software keyboard, the composer stays on top of the keyboard, and a conversation at its newest message stays there. In Chrome on Android the composer rides Gboard’s slides in step with them. In Safari on iOS (in the browser and as a home-screen app) and in Firefox for Android, it moves above the keyboard once the browser reports it. On a touch screen, in a top-level page, every way into the composer’s text (a tap, the keyboard’s previous and next buttons, Tab, the input’s focus()) focuses it without scrolling the page; under a mouse or inside an iframe the browser’s own focus applies. Where your page sets interactive-widget=resizes-content, Chrome on Android shrinks the page for the keyboard itself and the composer stays above it without moving (see the browser-support guide).",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatLayoutScrollButton": {
+   "description": "Floating scroll-to-bottom button that appears when the user scrolls away from the latest messages. It fades in as a compact icon button and expands to show a label when new messages arrive. ChatLayout renders this by default: pass a custom element to the scrollButton prop to override, or null to hide it entirely.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatMessage": {
+   "description": "Sender context wrapper: handles avatar, name, metadata, and alignment based on sender role.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatMessageBubble": {
+   "description": "Styled content container for the chat \"bubble.\" Reads sender from parent ChatMessage context to auto-style the background. Use filled for standard messages and ghost when content needs alignment without a visible boundary. Supports name/metadata slots aligned with bubble padding, and multi-bubble grouping via the group prop for consecutive messages from the same sender.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatMessageList": {
+   "description": "Presentational message container with density context and infinite scroll support. Provides role=\"log\" with aria-live=\"polite\" for accessibility. A flex spacer pushes messages to the bottom when the list isn't full; set align=\"top\" to start messages at the top instead.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatMessageMetadata": {
+   "description": "Composable metadata row for chat messages. Renders timestamp, footer content, and delivery status in a single row. Direction reverses for user sender. Omits the row when both slots are omitted or non-rendering scalars and status is omitted.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatSendButton": {
+   "description": "Circular send/stop toggle button for the chat composer. Place it inside ChatComposer where it reads context automatically: no wiring needed. When streaming starts, the button switches from a primary send icon to a secondary stop icon. Override any context value via props for standalone or custom usage.",
+   "keywords": [],
+   "targets": []
+  },
+  "ChatSystemMessage": {
+   "description": "Centered system message for non-sender content like date separators, membership changes, and status notices. It is not a chat bubble; it has no avatar, no alignment, and no sender context. Use the divider variant for temporal breaks and default for inline status updates.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-chat-system-message",
+     "values": {
+      "variant": [
+       "default",
+       "divider"
+      ]
+     }
+    }
+   ]
+  },
+  "ChatTokenizedText": {
+   "description": "Renders a text string with token patterns replaced by inline token content. Wrap any message body inside ChatMessageBubble to turn raw @mentions, #tags, or /commands into styled content. When no non-empty token matches or none are provided, the text renders as-is, so you can use ChatTokenizedText unconditionally on every message.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-chat-tokenized-text",
+     "values": {}
+    }
+   ]
+  },
+  "ChatToolCalls": {
+   "description": "",
+   "keywords": [
+    "tool",
+    "function",
+    "call",
+    "invocation",
+    "llm",
+    "agent",
+    "bash",
+    "edit",
+    "read",
+    "search",
+    "status",
+    "running",
+    "error",
+    "complete",
+    "diff",
+    "stats"
+   ],
+   "targets": []
+  },
+  "CheckboxInput": {
+   "description": "",
+   "keywords": [
+    "checkbox",
+    "check",
+    "toggle",
+    "tick",
+    "indeterminate",
+    "boolean",
+    "tristate"
+   ],
+   "targets": [
+    {
+     "className": "astryx-checkbox-input",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-checkbox-indicator",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-checkbox-label",
+     "values": {}
+    }
+   ]
+  },
+  "CheckboxList": {
+   "description": "Checkbox group container with field integration for label, description, and status.",
+   "keywords": [
+    "checkboxlist",
+    "checkbox",
+    "checkboxgroup",
+    "multichoice",
+    "multiselect",
+    "checklist"
+   ],
+   "targets": [
+    {
+     "className": "astryx-checkbox-list",
+     "values": {}
+    }
+   ]
+  },
+  "CheckboxListItem": {
+   "description": "Individual checkbox item with label, description, and end content slot. Works in collection mode (inside a CheckboxList with a value array) or standalone mode (inside List, or inside a CheckboxList without value, such as a select-all item). On a touch screen (a coarse primary pointer), a toggleable row is one press target: a touch on the label, the description or the box itself shows the pressed state on the row and its checkbox together. Where the primary pointer is fine, the box keeps its own press.",
+   "keywords": [],
+   "targets": []
+  },
+  "Citation": {
+   "description": "",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-citation",
+     "values": {
+      "variant": [
+       "label",
+       "number"
+      ]
+     }
+    }
+   ]
+  },
+  "ClickableCard": {
+   "description": "",
+   "keywords": [
+    "card",
+    "clickable",
+    "interactive",
+    "navigation",
+    "action",
+    "link"
+   ],
+   "targets": [
+    {
+     "className": "astryx-clickable-card",
+     "values": {
+      "variant": [
+       "default",
+       "transparent",
+       "muted",
+       "blue",
+       "cyan",
+       "gray",
+       "green",
+       "orange",
+       "pink",
+       "purple",
+       "red",
+       "teal",
+       "yellow"
+      ]
+     }
+    }
+   ]
+  },
+  "Code": {
+   "description": "Inline code element with a monospace font and muted background. Use it for short code references within prose.",
+   "keywords": [
+    "inlinecode",
+    "monospace"
+   ],
+   "targets": [
+    {
+     "className": "astryx-code",
+     "values": {
+      "color": [
+       "primary",
+       "secondary",
+       "inherit"
+      ],
+      "size": [
+       "inherit"
+      ]
+     }
+    }
+   ]
+  },
+  "CodeBlock": {
+   "description": "Fenced code block with syntax highlighting. Use for multi-line code snippets.",
+   "keywords": [
+    "code",
+    "syntax",
+    "highlight",
+    "snippet",
+    "prism",
+    "shiki",
+    "pre",
+    "monospace",
+    "codeblock",
+    "inline"
+   ],
+   "targets": [
+    {
+     "className": "astryx-code-block",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ],
+      "language": [],
+      "container": [
+       "card",
+       "section"
+      ]
+     }
+    },
+    {
+     "className": "astryx-code-block-header",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ],
+      "language": [],
+      "container": [
+       "card",
+       "section"
+      ]
+     }
+    },
+    {
+     "className": "astryx-code-block-title",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ],
+      "language": []
+     }
+    },
+    {
+     "className": "astryx-code-block-copy-button",
+     "values": {}
+    }
+   ]
+  },
+  "Collapsible": {
+   "description": "A primitive that makes any content collapsible: a trigger button toggles visibility of the content area, managing its own state or deferring to a parent CollapsibleGroup.",
+   "keywords": [
+    "accordion",
+    "collapse",
+    "expandable",
+    "disclosure",
+    "toggle",
+    "panel",
+    "foldable",
+    "expander",
+    "expand"
+   ],
+   "targets": [
+    {
+     "className": "astryx-collapsible",
+     "values": {
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-collapsible-trigger",
+     "values": {
+      "density": [],
+      "chevronPosition": [
+       "start",
+       "end"
+      ]
+     }
+    },
+    {
+     "className": "astryx-collapsible-content",
+     "values": {
+      "density": []
+     }
+    },
+    {
+     "className": "astryx-collapsible-group",
+     "values": {
+      "density": []
+     }
+    }
+   ]
+  },
+  "CollapsibleGroup": {
+   "description": "Coordinates multiple Collapsible instances so only one (single mode) or any number (multiple mode) can be open at a time. Renders no wrapper DOM element unless dividers are enabled.",
+   "keywords": [],
+   "targets": []
+  },
+  "CommandPalette": {
+   "description": "Root component. Manages open state, search, keyboard navigation, and composition slots.",
+   "keywords": [
+    "command",
+    "spotlight",
+    "launcher",
+    "omnibox",
+    "quicksearch",
+    "palette",
+    "finder",
+    "search",
+    "modal",
+    "dialog",
+    "navigation",
+    "commandmenu",
+    "cmdk"
+   ],
+   "targets": [
+    {
+     "className": "astryx-command-palette-empty",
+     "values": {}
+    },
+    {
+     "className": "astryx-command-palette-footer",
+     "values": {}
+    },
+    {
+     "className": "astryx-command-palette-group",
+     "values": {}
+    },
+    {
+     "className": "astryx-command-palette-group-heading",
+     "values": {}
+    },
+    {
+     "className": "astryx-command-palette-input",
+     "values": {}
+    },
+    {
+     "className": "astryx-command-palette-item",
+     "values": {}
+    },
+    {
+     "className": "astryx-command-palette-list",
+     "values": {}
+    }
+   ]
+  },
+  "CommandPaletteEmpty": {
+   "description": "Empty state display for the results area. CommandPalette renders it automatically when a search returns no results, or when there is no query and bootstrap() returns nothing.",
+   "keywords": [],
+   "targets": []
+  },
+  "CommandPaletteFooter": {
+   "description": "Footer with keyboard guidance. CommandPalette renders the default arrow, Enter, and Escape hints automatically.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-command-palette-footer",
+     "values": {}
+    }
+   ]
+  },
+  "CommandPaletteGroup": {
+   "description": "Visual grouping with a heading label. Place inside CommandPaletteList.",
+   "keywords": [],
+   "targets": []
+  },
+  "CommandPaletteInput": {
+   "description": "Search input slot. Auto-focuses on mount. Wires to command palette context when used inside CommandPalette.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-command-palette-input",
+     "values": {}
+    }
+   ]
+  },
+  "CommandPaletteItem": {
+   "description": "One option in a command palette result list. CommandPalette context supplies selection, highlight, identity, and close behavior.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-command-palette-item",
+     "values": {}
+    }
+   ]
+  },
+  "CommandPaletteList": {
+   "description": "Scrollable results container. Renders as a listbox standalone, and inside CommandPalette while selectable results exist. Contains CommandPaletteItem and CommandPaletteGroup children.",
+   "keywords": [],
+   "targets": []
+  },
+  "ComplexSelector": {
+   "description": "",
+   "keywords": [
+    "selector",
+    "picker",
+    "popover",
+    "dialog",
+    "custom",
+    "rich",
+    "matrix",
+    "grid"
+   ],
+   "targets": [
+    {
+     "className": "astryx-complex-selector",
+     "values": {
+      "variant": [
+       "input",
+       "secondary",
+       "ghost"
+      ],
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-complex-selector-indicator-icon",
+     "values": {}
+    },
+    {
+     "className": "astryx-complex-selector-popup",
+     "values": {}
+    }
+   ]
+  },
+  "ContextMenu": {
+   "description": "A context menu that appears on right-click at the cursor position. Wraps trigger content as children.",
+   "keywords": [
+    "contextmenu",
+    "right-click",
+    "menu",
+    "popover",
+    "actions",
+    "context"
+   ],
+   "targets": [
+    {
+     "className": "astryx-context-menu",
+     "values": {}
+    }
+   ]
+  },
+  "ContextMenuItem": {
+   "description": "Menu item component for compound mode. Re-exported from DropdownMenuItem for discoverability.",
+   "keywords": [],
+   "targets": []
+  },
+  "DateInput": {
+   "description": "",
+   "keywords": [
+    "dateinput",
+    "datepicker",
+    "datefield",
+    "calendar",
+    "dateselect",
+    "dateentry",
+    "datechooser"
+   ],
+   "targets": [
+    {
+     "className": "astryx-date-input",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-date-input-toggle-icon",
+     "values": {}
+    }
+   ]
+  },
+  "DateRangeInput": {
+   "description": "",
+   "keywords": [
+    "daterangepicker",
+    "daterange",
+    "range",
+    "calendar",
+    "filter",
+    "analytics",
+    "period",
+    "schedule"
+   ],
+   "targets": [
+    {
+     "className": "astryx-date-range-input",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-date-range-input-toggle-icon",
+     "values": {}
+    },
+    {
+     "className": "astryx-date-range-input-presets",
+     "values": {}
+    },
+    {
+     "className": "astryx-date-range-input-preset",
+     "values": {}
+    }
+   ]
+  },
+  "DateTimeInput": {
+   "description": "",
+   "keywords": [
+    "datetimepicker",
+    "datetime",
+    "datepicker",
+    "timepicker",
+    "calendar",
+    "schedule",
+    "event",
+    "deadline",
+    "timestamp"
+   ],
+   "targets": [
+    {
+     "className": "astryx-date-time-input",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-date-time-input-date-segment",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-date-time-input-time-segment",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-date-time-input-toggle-icon",
+     "values": {}
+    },
+    {
+     "className": "astryx-date-time-input-clock-icon",
+     "values": {}
+    },
+    {
+     "className": "astryx-date-time-input-time-listbox",
+     "values": {}
+    },
+    {
+     "className": "astryx-date-time-input-time-option",
+     "values": {}
+    }
+   ]
+  },
+  "Dialog": {
+   "description": "Modal dialog using the native <dialog> element. Modal and inline content starts with theme body text defaults. Ancestor surface/group membership ends as a whole, including group-owned state. Explicit props and unrelated contexts remain unchanged. Place intentional groups and complete required providers inside the dialog. With reduced motion the dialog never slides or scales in: on a touch screen it fades in, in 200 ms or less, and with a mouse it appears at once. On a phone or tablet (a coarse primary pointer), a tap or a drag that lands while the dialog is still entering reaches nothing, and the dialog finishes entering; keys and assistive technology stay live, and a mouse or a trackpad still clicks: at once when it was the last pointer used, otherwise once it moves.",
+   "keywords": [
+    "dialog",
+    "modal",
+    "popup",
+    "overlay",
+    "lightbox",
+    "alert",
+    "confirm",
+    "prompt",
+    "backdrop",
+    "focus trap",
+    "imperative"
+   ],
+   "targets": [
+    {
+     "className": "astryx-dialog",
+     "values": {
+      "variant": [
+       "standard",
+       "fullscreen"
+      ]
+     }
+    },
+    {
+     "className": "astryx-dialog-header",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-start-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-title-block",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-end-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-close-icon",
+     "values": {}
+    }
+   ]
+  },
+  "DialogHeader": {
+   "description": "Header for dialogs with a title, optional subtitle, close button, and start/end content slots.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-dialog-header",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-start-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-title-block",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-end-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-dialog-header-close-icon",
+     "values": {}
+    }
+   ]
+  },
+  "Divider": {
+   "description": "",
+   "keywords": [
+    "divider",
+    "separator",
+    "hr",
+    "rule",
+    "line",
+    "border",
+    "spacer",
+    "horizontal rule"
+   ],
+   "targets": [
+    {
+     "className": "astryx-divider",
+     "values": {
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ],
+      "variant": [
+       "subtle",
+       "strong"
+      ]
+     }
+    }
+   ]
+  },
+  "Drawer": {
+   "description": "Side panel that floats above page content, using the native <dialog> element. Slides in from the inline start or end edge; full height, never reflows the layout underneath. Like Dialog, it is a container: set padding (or a theme's drawer padding) and a lone Section child or bleed children such as Table and Divider align against that inset. The default inset is --spacing-4 (16px), as in Dialog.",
+   "keywords": [
+    "drawer",
+    "side panel",
+    "panel",
+    "inspector",
+    "detail view",
+    "overlay",
+    "slide",
+    "sidebar",
+    "dialog",
+    "side drawer",
+    "sidesheet"
+   ],
+   "targets": [
+    {
+     "className": "astryx-drawer",
+     "values": {
+      "side": [
+       "start",
+       "end"
+      ]
+     }
+    },
+    {
+     "className": "astryx-drawer-header",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-start-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-title-block",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-end-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-close-icon",
+     "values": {}
+    }
+   ]
+  },
+  "DrawerHeader": {
+   "description": "Header for drawers with a title, optional subtitle, close button, and start/end content slots. Same API as DialogHeader.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-drawer-header",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-start-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-title-block",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-end-content",
+     "values": {}
+    },
+    {
+     "className": "astryx-drawer-header-close-icon",
+     "values": {}
+    }
+   ]
+  },
+  "DropdownMenu": {
+   "description": "Action menu with a trigger button and anchored, bottom-sheet, or adaptive presentation.",
+   "keywords": [
+    "dropdown",
+    "menu",
+    "popover",
+    "select",
+    "actions",
+    "contextmenu",
+    "overflow",
+    "kebab",
+    "menubutton"
+   ],
+   "targets": [
+    {
+     "className": "astryx-dropdown-menu",
+     "values": {
+      "presentation": [
+       "popover",
+       "bottom-sheet",
+       "adaptive"
+      ]
+     }
+    },
+    {
+     "className": "astryx-dropdown-menu-item",
+     "values": {
+      "size": [],
+      "variant": []
+     }
+    },
+    {
+     "className": "astryx-dropdown-menu-radio",
+     "values": {
+      "size": []
+     }
+    },
+    {
+     "className": "astryx-dropdown-menu-section-heading",
+     "values": {}
+    },
+    {
+     "className": "astryx-dropdown-menu-divider",
+     "values": {}
+    },
+    {
+     "className": "astryx-dropdown-menu-indicator-icon",
+     "values": {}
+    }
+   ]
+  },
+  "DropdownMenuCheckboxItem": {
+   "description": "A checkable menu item (role=\"menuitemcheckbox\") that toggles an independent boolean. Use for on/off options inside a DropdownMenu; for a one-of-N choice use DropdownMenuRadioGroup.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-dropdown-menu-item",
+     "values": {
+      "size": []
+     }
+    }
+   ]
+  },
+  "DropdownMenuDivider": {
+   "description": "A horizontal rule separating groups of rows in a compound menu. Renders role=\"separator\", so it is never a stop in the arrow-key order. The data-driven equivalent is the `{type: \"divider\"}` entry in `items`; both modes render this component, so they look and theme identically. Host attributes and DOM handlers (id, data-*, aria-*) reach the separator; its role and orientation stay component-owned.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-dropdown-menu-divider",
+     "values": {}
+    }
+   ]
+  },
+  "DropdownMenuGroup": {
+   "description": "A group of rows in a compound menu. A visible title names role=\"group\" through aria-labelledby; an omitted title leaves the group unnamed. The heading is not a menuitem, so arrow keys and typeahead skip it. Keep title content non-interactive and place controls in DropdownMenu header or footer. The data-driven equivalent is the `{type: \"section\", title, items}` entry in `items`; both forms share the heading treatment and theme target. Host attributes and DOM handlers (id, data-*, aria-*) reach the group element; its role, and its name while it has a title, stay component-owned.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-dropdown-menu-section-heading",
+     "values": {}
+    }
+   ]
+  },
+  "DropdownMenuItem": {
+   "description": "One action or destination row in the pointer presentation of DropdownMenu. The parent menu owns keyboard navigation; the row owns activation, disabled state, destination behavior, content layout, and its theme target. Supported host attributes, DOM handlers, className, style, xstyle, and ref reach or compose on the role=\"menuitem\" root.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-dropdown-menu-item",
+     "values": {
+      "size": [],
+      "variant": [
+       "default",
+       "destructive"
+      ]
+     }
+    }
+   ]
+  },
+  "DropdownMenuRadioGroup": {
+   "description": "A controlled, named single-select group of DropdownMenuRadioItem children (role=\"group\" of menuitemradio). Owns value propagation, close policy, root composition, and the menu inter-item gap; the parent DropdownMenu owns keyboard navigation.",
+   "keywords": [],
+   "targets": []
+  },
+  "DropdownMenuRadioItem": {
+   "description": "A single option in a DropdownMenuRadioGroup (role=\"menuitemradio\"). Must be used inside a DropdownMenuRadioGroup.",
+   "keywords": [],
+   "targets": []
+  },
+  "DropdownMenuSubMenu": {
+   "description": "A single menu row that reveals a nested flyout of its own items. The row adopts DropdownMenuItem semantics (label / icon / description / isDisabled); its children become the flyout content. Opens inline-end with viewport auto-flip; Right/Enter/Space opens and focuses the first item, Left/Escape closes and returns focus to the trigger (Right/Left swap in RTL). On a phone (a coarse pointer, decided when the menu opened) the row drills in instead: its rows replace the menu's rows in the same box, led by a Back row named \"Back to <parent>\", and Back, Escape or ArrowLeft return to the row. Host attributes and DOM event handlers (aria-*, data-*, id) reach the trigger row, the element carrying role=\"menuitem\" and aria-haspopup=\"menu\"; a caller's handlers run after the row's own, except for the keys that open the flyout (the open arrow, Enter, Space) and a click on a disabled row. For data-driven menus, give a menu item a nested `items` array instead of using this component directly.",
+   "keywords": [],
+   "targets": []
+  },
+  "EmptyState": {
+   "description": "",
+   "keywords": [
+    "emptystate",
+    "empty",
+    "placeholder",
+    "nodata",
+    "blank",
+    "noresults",
+    "illustration",
+    "blankslate"
+   ],
+   "targets": [
+    {
+     "className": "astryx-empty-state",
+     "values": {
+      "variant": []
+     }
+    },
+    {
+     "className": "astryx-empty-state-title",
+     "values": {
+      "variant": []
+     }
+    },
+    {
+     "className": "astryx-empty-state-description",
+     "values": {
+      "variant": []
+     }
+    }
+   ]
+  },
+  "Field": {
+   "description": "Low-level form field wrapper for custom controls that need a label, description, and optional/required indicators.",
+   "keywords": [
+    "field",
+    "formfield",
+    "formgroup",
+    "formcontrol",
+    "label",
+    "input",
+    "required",
+    "optional",
+    "helpertext",
+    "hint"
+   ],
+   "targets": [
+    {
+     "className": "astryx-field",
+     "values": {
+      "layout": []
+     }
+    },
+    {
+     "className": "astryx-field-label",
+     "values": {}
+    },
+    {
+     "className": "astryx-field-status",
+     "values": {
+      "type": [],
+      "variant": []
+     }
+    },
+    {
+     "className": "astryx-input-status-icon",
+     "values": {
+      "size": [],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-input-clear-button",
+     "values": {}
+    },
+    {
+     "className": "astryx-input-clear-icon",
+     "values": {}
+    }
+   ]
+  },
+  "FieldLabel": {
+   "description": "Standalone label group for one control or a caller-labelled group, with optional supporting text, optionality indicators, icon, and tooltip.",
+   "keywords": [],
+   "targets": []
+  },
+  "FieldStatus": {
+   "description": "Status message component for form field validation feedback. Messages are announced to screen readers through persistent live regions (assertive for errors, polite otherwise), so conditional mounting is safe.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-field-status",
+     "values": {
+      "type": [
+       "error",
+       "warning",
+       "success"
+      ],
+      "variant": [
+       "attached",
+       "detached"
+      ]
+     }
+    },
+    {
+     "className": "astryx-field-status-icon",
+     "values": {
+      "type": [
+       "error",
+       "warning",
+       "success"
+      ]
+     }
+    }
+   ]
+  },
+  "FileInput": {
+   "description": "",
+   "keywords": [
+    "fileinput",
+    "file",
+    "upload",
+    "drag",
+    "drop",
+    "dropzone",
+    "attachment",
+    "browse"
+   ],
+   "targets": [
+    {
+     "className": "astryx-file-input",
+     "values": {
+      "mode": [
+       "input",
+       "dropzone"
+      ],
+      "status": [
+       "error",
+       "warning",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-file-input-icon",
+     "values": {
+      "mode": [
+       "input",
+       "dropzone"
+      ]
+     }
+    }
+   ]
+  },
+  "FormLayout": {
+   "description": "",
+   "keywords": [
+    "formlayout",
+    "form",
+    "fieldset",
+    "formgroup",
+    "formcontainer",
+    "fields",
+    "vertical",
+    "horizontal"
+   ],
+   "targets": [
+    {
+     "className": "astryx-form-layout",
+     "values": {
+      "direction": [
+       "vertical",
+       "horizontal",
+       "horizontal-labels"
+      ]
+     }
+    }
+   ]
+  },
+  "Grid": {
+   "description": "Grid container with fixed or responsive columns; `{minWidth, max}` reflows, a number never does.",
+   "keywords": [
+    "grid",
+    "columns",
+    "responsive",
+    "auto-fill",
+    "auto-fit",
+    "masonry",
+    "tiles",
+    "row",
+    "col",
+    "simplegrid",
+    "responsive grid",
+    "card grid"
+   ],
+   "targets": [
+    {
+     "className": "astryx-grid",
+     "values": {
+      "align": [
+       "start",
+       "center",
+       "end",
+       "stretch"
+      ],
+      "columns": [
+       "fill",
+       "fit"
+      ],
+      "gap": [],
+      "justify": [
+       "start",
+       "center",
+       "end",
+       "stretch"
+      ]
+     }
+    },
+    {
+     "className": "astryx-grid-span",
+     "values": {}
+    }
+   ]
+  },
+  "GridSpan": {
+   "description": "Grid item that spans multiple columns or rows.",
+   "keywords": [],
+   "targets": []
+  },
+  "Heading": {
+   "description": "Semantic heading component that renders h1-h6 elements with themed styling, themed sizing via type scale tokens, and line-clamp truncation.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-heading",
+     "values": {
+      "level": [],
+      "color": [
+       "primary",
+       "secondary",
+       "disabled",
+       "placeholder",
+       "accent",
+       "inherit"
+      ],
+      "type": [
+       "display-1",
+       "display-2",
+       "display-3"
+      ],
+      "weight": [
+       "normal",
+       "medium",
+       "semibold",
+       "bold"
+      ]
+     }
+    }
+   ]
+  },
+  "HoverCard": {
+   "description": "",
+   "keywords": [
+    "hovercard",
+    "hover card",
+    "popover",
+    "tooltip",
+    "preview card",
+    "flyout",
+    "overlay",
+    "hover popup"
+   ],
+   "targets": [
+    {
+     "className": "astryx-hover-card",
+     "values": {}
+    }
+   ]
+  },
+  "Icon": {
+   "description": "",
+   "keywords": [
+    "icon",
+    "svg",
+    "glyph",
+    "symbol",
+    "pictogram",
+    "graphic",
+    "vector",
+    "arrow",
+    "chevron",
+    "caret",
+    "checkmark",
+    "cross",
+    "gear",
+    "cog",
+    "broom",
+    "sparkle",
+    "sparkles",
+    "star",
+    "heart",
+    "bell",
+    "trash",
+    "pencil",
+    "magnifyingglass",
+    "paperclip",
+    "house",
+    "flame",
+    "rocket",
+    "lightning",
+    "bolt",
+    "globe",
+    "sun",
+    "moon",
+    "bookmark",
+    "thumbsup",
+    "smiley",
+    "emoji",
+    "lock",
+    "eye",
+    "cloud",
+    "hourglass",
+    "trophy",
+    "gift",
+    "camera"
+   ],
+   "targets": [
+    {
+     "className": "astryx-icon",
+     "values": {
+      "color": [
+       "primary",
+       "secondary",
+       "tertiary",
+       "disabled",
+       "accent",
+       "info",
+       "success",
+       "error",
+       "warning",
+       "inherit",
+       "blue",
+       "red",
+       "green",
+       "gray",
+       "cyan",
+       "teal",
+       "yellow",
+       "orange",
+       "pink",
+       "purple"
+      ],
+      "size": [
+       "xsm",
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    }
+   ]
+  },
+  "IconButton": {
+   "description": "",
+   "keywords": [
+    "icon-button",
+    "icon",
+    "button",
+    "toolbar",
+    "action",
+    "compact"
+   ],
+   "targets": []
+  },
+  "Indicator": {
+   "description": "Decorative control visuals: the mark on a chosen option, the box a checkbox draws, the circle a radio draws. Rendered by Selector, CheckboxInput, RadioList, and menu selection rows. Replace one by name through defineTheme({indicators}) and every component drawing it follows. Two names have no built-in: `spinner` (state `busy`) replaces the ring a Spinner turns, and `tree-disclosure` (states `collapsed` and `expanded`) replaces the chevron of a TreeList row.",
+   "keywords": [
+    "indicator",
+    "checkbox",
+    "radio",
+    "control",
+    "selection",
+    "mark",
+    "tick",
+    "themeable",
+    "swap"
+   ],
+   "targets": [
+    {
+     "className": "astryx-checkbox-indicator",
+     "values": {
+      "size": []
+     }
+    },
+    {
+     "className": "astryx-checkbox-indicator-check",
+     "values": {
+      "size": []
+     }
+    },
+    {
+     "className": "astryx-checkbox-indicator-dash",
+     "values": {
+      "size": []
+     }
+    },
+    {
+     "className": "astryx-radio-indicator",
+     "values": {
+      "size": []
+     }
+    },
+    {
+     "className": "astryx-radio-indicator-dot",
+     "values": {
+      "size": []
+     }
+    }
+   ]
+  },
+  "InfoTip": {
+   "description": "",
+   "keywords": [
+    "info",
+    "tooltip",
+    "help",
+    "hint",
+    "affordance",
+    "icon",
+    "label",
+    "field",
+    "metric",
+    "definition"
+   ],
+   "targets": []
+  },
+  "InputGroup": {
+   "description": "Groups an input with prefix and suffix addons in one connected row. A focused member stays above its neighbours, so its focus ring shows in full.",
+   "keywords": [
+    "inputgroup",
+    "addon",
+    "prefix",
+    "suffix",
+    "connected",
+    "grouped",
+    "input"
+   ],
+   "targets": [
+    {
+     "className": "astryx-input-group",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-input-group-text",
+     "values": {}
+    }
+   ]
+  },
+  "InputGroupText": {
+   "description": "A prefix or suffix text element rendered inside InputGroup. Displays text or icons.",
+   "keywords": [],
+   "targets": []
+  },
+  "InternationalizationProvider": {
+   "description": "",
+   "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "locale",
+    "translation",
+    "translations",
+    "provider",
+    "language"
+   ],
+   "targets": []
+  },
+  "Item": {
+   "description": "",
+   "keywords": [
+    "item",
+    "list-item",
+    "media-object",
+    "row",
+    "cell",
+    "entity",
+    "contact",
+    "notification",
+    "preview"
+   ],
+   "targets": [
+    {
+     "className": "astryx-item",
+     "values": {
+      "density": [
+       "compact",
+       "balanced",
+       "spacious"
+      ],
+      "align": [
+       "center",
+       "start",
+       "first-line"
+      ]
+     }
+    },
+    {
+     "className": "astryx-item-swipe-panel",
+     "values": {
+      "side": []
+     }
+    },
+    {
+     "className": "astryx-item-swipe-action",
+     "values": {
+      "variant": []
+     }
+    }
+   ]
+  },
+  "Kbd": {
+   "description": "",
+   "keywords": [
+    "kbd",
+    "keyboard",
+    "shortcut",
+    "hotkey",
+    "keybinding",
+    "keystroke",
+    "keycombo",
+    "modifier",
+    "accelerator"
+   ],
+   "targets": [
+    {
+     "className": "astryx-kbd",
+     "values": {}
+    },
+    {
+     "className": "astryx-kbd-key",
+     "values": {}
+    }
+   ]
+  },
+  "Layer": {
+   "description": "",
+   "keywords": [
+    "layer",
+    "overlay",
+    "popover",
+    "positioning",
+    "anchor",
+    "floating",
+    "dropdown",
+    "popper",
+    "popup",
+    "portal"
+   ],
+   "targets": []
+  },
+  "Layout": {
+   "description": "General five-slot layout primitive for arranging header, start, content, end, and footer regions.",
+   "keywords": [
+    "layout",
+    "container",
+    "content",
+    "flex",
+    "box",
+    "wrapper",
+    "page",
+    "regions"
+   ],
+   "targets": [
+    {
+     "className": "astryx-layout",
+     "values": {
+      "height": [
+       "fill",
+       "auto"
+      ]
+     }
+    },
+    {
+     "className": "astryx-layout-content",
+     "values": {
+      "container": []
+     }
+    },
+    {
+     "className": "astryx-layout-footer",
+     "values": {
+      "container": []
+     }
+    },
+    {
+     "className": "astryx-layout-header",
+     "values": {
+      "container": []
+     }
+    },
+    {
+     "className": "astryx-layout-panel",
+     "values": {}
+    }
+   ]
+  },
+  "LayoutContent": {
+   "description": "Scrollable main content area.",
+   "keywords": [],
+   "targets": []
+  },
+  "LayoutFooter": {
+   "description": "Bottom bar for action bars, pagination, and status bars.",
+   "keywords": [],
+   "targets": []
+  },
+  "LayoutHeader": {
+   "description": "Top bar for page titles, app bars, and toolbars.",
+   "keywords": [
+    "pageheader",
+    "appheader",
+    "header"
+   ],
+   "targets": []
+  },
+  "LayoutPanel": {
+   "description": "Sidebar for navigation, settings, or inspector panels.",
+   "keywords": [],
+   "targets": []
+  },
+  "Lightbox": {
+   "description": "",
+   "keywords": [
+    "lightbox",
+    "image",
+    "video",
+    "viewer",
+    "gallery",
+    "zoom",
+    "fullscreen",
+    "media",
+    "photo",
+    "preview"
+   ],
+   "targets": [
+    {
+     "className": "astryx-lightbox",
+     "values": {}
+    }
+   ]
+  },
+  "Link": {
+   "description": "",
+   "keywords": [
+    "link",
+    "anchor",
+    "href",
+    "hyperlink",
+    "navigation",
+    "url",
+    "external",
+    "textlink"
+   ],
+   "targets": [
+    {
+     "className": "astryx-link",
+     "values": {
+      "color": [
+       "primary",
+       "secondary",
+       "disabled",
+       "placeholder",
+       "accent",
+       "inherit"
+      ]
+     }
+    }
+   ]
+  },
+  "LinkProvider": {
+   "description": "",
+   "keywords": [
+    "link",
+    "provider",
+    "router",
+    "nextjs",
+    "client-side-routing"
+   ],
+   "targets": []
+  },
+  "List": {
+   "description": "List container with density, dividers, and header support.",
+   "keywords": [
+    "list",
+    "listitem",
+    "listbox",
+    "menu",
+    "collection",
+    "items",
+    "ul",
+    "navlist"
+   ],
+   "targets": [
+    {
+     "className": "astryx-list",
+     "values": {
+      "density": [
+       "compact",
+       "balanced",
+       "spacious"
+      ],
+      "listStyle": [
+       "none",
+       "disc",
+       "decimal",
+       "circle"
+      ]
+     }
+    },
+    {
+     "className": "astryx-list-item",
+     "values": {}
+    }
+   ]
+  },
+  "ListItem": {
+   "description": "List item with label, description, start/end content slots, and interactive patterns.",
+   "keywords": [],
+   "targets": []
+  },
+  "Markdown": {
+   "description": "",
+   "keywords": [
+    "markdown",
+    "rich text",
+    "prose",
+    "renderer",
+    "streaming",
+    "markup",
+    "formatted text",
+    "md",
+    "markdown renderer"
+   ],
+   "targets": [
+    {
+     "className": "astryx-markdown",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-heading",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ],
+      "level": []
+     }
+    },
+    {
+     "className": "astryx-markdown-paragraph",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-list",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-codeblock",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-blockquote",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-table",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-hr",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-markdown-image",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    }
+   ]
+  },
+  "MediaTheme": {
+   "description": "",
+   "keywords": [
+    "theme",
+    "dark-mode",
+    "light-mode",
+    "media",
+    "inverted",
+    "overlay",
+    "scrim",
+    "toast",
+    "tooltip"
+   ],
+   "targets": []
+  },
+  "MetadataList": {
+   "description": "Container for metadata items with column layout, orientation, and collapse support.",
+   "keywords": [
+    "metadata",
+    "description",
+    "definition",
+    "keyvalue",
+    "properties",
+    "details",
+    "attributes",
+    "summary",
+    "descriptionlist",
+    "descriptions"
+   ],
+   "targets": [
+    {
+     "className": "astryx-metadata-list",
+     "values": {
+      "columns": [
+       "multi",
+       "single"
+      ],
+      "orientation": [
+       "vertical",
+       "horizontal"
+      ]
+     }
+    },
+    {
+     "className": "astryx-metadata-list-item",
+     "values": {}
+    }
+   ]
+  },
+  "MetadataListItem": {
+   "description": "A single labeled metadata value within a MetadataList.",
+   "keywords": [],
+   "targets": []
+  },
+  "MobileNav": {
+   "description": "",
+   "keywords": [
+    "mobilenav",
+    "drawer",
+    "sidebar",
+    "navigation",
+    "hamburger",
+    "menu",
+    "offcanvas",
+    "slideout",
+    "navdrawer",
+    "toggle"
+   ],
+   "targets": [
+    {
+     "className": "astryx-mobile-nav",
+     "values": {
+      "side": [
+       "start",
+       "end",
+       "auto"
+      ]
+     }
+    },
+    {
+     "className": "astryx-mobile-nav-drawer",
+     "values": {
+      "side": [
+       "start",
+       "end",
+       "auto"
+      ]
+     }
+    }
+   ]
+  },
+  "MoreMenu": {
+   "description": "",
+   "keywords": [
+    "moremenu",
+    "overflow",
+    "kebab",
+    "dotmenu",
+    "threedot",
+    "ellipsis",
+    "dropdown",
+    "contextmenu",
+    "actionmenu"
+   ],
+   "targets": [
+    {
+     "className": "astryx-more-menu",
+     "values": {}
+    }
+   ]
+  },
+  "MultiSelector": {
+   "description": "",
+   "keywords": [
+    "multiselect",
+    "checkbox",
+    "dropdown",
+    "multi",
+    "picker",
+    "checklist",
+    "facet",
+    "filter",
+    "select"
+   ],
+   "targets": [
+    {
+     "className": "astryx-multi-selector",
+     "values": {
+      "variant": [
+       "input",
+       "secondary",
+       "ghost"
+      ],
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "error",
+       "warning",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-multi-selector-empty-state",
+     "values": {}
+    },
+    {
+     "className": "astryx-multi-selector-search",
+     "values": {}
+    },
+    {
+     "className": "astryx-multi-selector-section-heading",
+     "values": {}
+    },
+    {
+     "className": "astryx-multi-selector-indicator-icon",
+     "values": {}
+    },
+    {
+     "className": "astryx-multi-selector-option",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-multi-selector-popup",
+     "values": {}
+    }
+   ]
+  },
+  "NavHeadingMenu": {
+   "description": "",
+   "keywords": [
+    "nav",
+    "menu",
+    "navigation",
+    "heading",
+    "menu-item",
+    "popover"
+   ],
+   "targets": [
+    {
+     "className": "astryx-nav-heading-menu",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-nav-heading-menu-item",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    }
+   ]
+  },
+  "NavIcon": {
+   "description": "",
+   "keywords": [
+    "navicon",
+    "iconbutton",
+    "toolbar icon",
+    "appbar icon",
+    "nav button"
+   ],
+   "targets": [
+    {
+     "className": "astryx-nav-icon",
+     "values": {}
+    }
+   ]
+  },
+  "NumberInput": {
+   "description": "",
+   "keywords": [
+    "numberinput",
+    "numberfield",
+    "stepper",
+    "spinner",
+    "counter",
+    "increment",
+    "decrement",
+    "quantity",
+    "numberpicker"
+   ],
+   "targets": [
+    {
+     "className": "astryx-number-input",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "error",
+       "warning",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-number-input-stepper",
+     "values": {}
+    }
+   ]
+  },
+  "Outline": {
+   "description": "",
+   "keywords": [
+    "outline",
+    "table of contents",
+    "toc",
+    "heading navigation",
+    "scroll spy",
+    "documentation",
+    "anchors",
+    "sliding indicator"
+   ],
+   "targets": [
+    {
+     "className": "astryx-outline",
+     "values": {
+      "density": [
+       "default",
+       "compact"
+      ]
+     }
+    },
+    {
+     "className": "astryx-outline-indicator",
+     "values": {}
+    },
+    {
+     "className": "astryx-outline-item",
+     "values": {
+      "level": []
+     }
+    }
+   ]
+  },
+  "OverflowList": {
+   "description": "",
+   "keywords": [
+    "overflow",
+    "truncate",
+    "collapse",
+    "breadcrumb",
+    "toolbar",
+    "tag-list",
+    "pill-list",
+    "more",
+    "clamp",
+    "responsive"
+   ],
+   "targets": [
+    {
+     "className": "astryx-overflow-list",
+     "values": {}
+    }
+   ]
+  },
+  "Overlay": {
+   "description": "",
+   "keywords": [
+    "overlay",
+    "scrim",
+    "media",
+    "hover",
+    "focus",
+    "image",
+    "card"
+   ],
+   "targets": [
+    {
+     "className": "astryx-overlay",
+     "values": {}
+    },
+    {
+     "className": "astryx-overlay-scrim",
+     "values": {
+      "position": [
+       "fill",
+       "bottom",
+       "top"
+      ]
+     }
+    }
+   ]
+  },
+  "Pagination": {
+   "description": "",
+   "keywords": [
+    "pagination",
+    "pager",
+    "paginator",
+    "pagenavigation",
+    "paging",
+    "paginate",
+    "pages",
+    "pagecontrol"
+   ],
+   "targets": [
+    {
+     "className": "astryx-pagination",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ],
+      "variant": [
+       "pages",
+       "count",
+       "compact",
+       "dots",
+       "input",
+       "none"
+      ]
+     }
+    },
+    {
+     "className": "astryx-pagination-list",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ],
+      "variant": [
+       "pages",
+       "count",
+       "compact",
+       "dots",
+       "input",
+       "none"
+      ]
+     }
+    },
+    {
+     "className": "astryx-pagination-item",
+     "values": {}
+    },
+    {
+     "className": "astryx-pagination-ellipsis",
+     "values": {}
+    },
+    {
+     "className": "astryx-pagination-dot",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-pagination-input-label",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-pagination-input-total",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    }
+   ]
+  },
+  "Popover": {
+   "description": "",
+   "keywords": [
+    "popover",
+    "popup",
+    "dropdown",
+    "tooltip",
+    "overlay",
+    "flyout",
+    "callout",
+    "popper",
+    "anchor",
+    "floating",
+    "bubble"
+   ],
+   "targets": [
+    {
+     "className": "astryx-popover",
+     "values": {}
+    }
+   ]
+  },
+  "PowerSearch": {
+   "description": "",
+   "keywords": [
+    "powersearch",
+    "search",
+    "searchbar",
+    "filter",
+    "filterbar",
+    "faceted",
+    "querybuilder",
+    "structured",
+    "omnibar"
+   ],
+   "targets": [
+    {
+     "className": "astryx-power-search",
+     "values": {}
+    }
+   ]
+  },
+  "ProgressBar": {
+   "description": "",
+   "keywords": [
+    "progressbar",
+    "progress",
+    "loader",
+    "loading",
+    "linear",
+    "determinate",
+    "indeterminate",
+    "meter",
+    "linearprogress"
+   ],
+   "targets": [
+    {
+     "className": "astryx-progress-bar",
+     "values": {
+      "variant": [
+       "accent",
+       "success",
+       "warning",
+       "error",
+       "neutral"
+      ]
+     }
+    },
+    {
+     "className": "astryx-progress-bar-fill",
+     "values": {
+      "variant": [
+       "accent",
+       "success",
+       "warning",
+       "error",
+       "neutral"
+      ]
+     }
+    },
+    {
+     "className": "astryx-progress-bar-track",
+     "values": {}
+    },
+    {
+     "className": "astryx-progress-bar-mark",
+     "values": {
+      "variant": [
+       "accent",
+       "success",
+       "warning",
+       "error",
+       "neutral"
+      ],
+      "placement": []
+     }
+    }
+   ]
+  },
+  "RadioList": {
+   "description": "Radio group container with field integration for label, description, and status.",
+   "keywords": [
+    "radiolist",
+    "radio",
+    "radiogroup",
+    "radiobutton",
+    "optionlist",
+    "singlechoice",
+    "choicelist"
+   ],
+   "targets": [
+    {
+     "className": "astryx-radio-list",
+     "values": {
+      "orientation": [
+       "vertical",
+       "horizontal"
+      ],
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-radio-list-item",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-radio-indicator",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-radio-indicator-dot",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    }
+   ]
+  },
+  "RadioListItem": {
+   "description": "Individual radio item with label, description, and content slots. Under a coarse pointer an enabled option’s target grows toward 44 px through an invisible hit area. It never shrinks below the row and stops at half the gap to a closer neighbour; the row keeps its size. That hit area is the row’s `::after`, so decorate a row with a child.",
+   "keywords": [],
+   "targets": []
+  },
+  "Resizable": {
+   "description": "",
+   "keywords": [
+    "resize",
+    "resizable",
+    "split",
+    "splitter",
+    "panel",
+    "drag",
+    "separator",
+    "divider",
+    "handle",
+    "grip"
+   ],
+   "targets": [
+    {
+     "className": "astryx-resize-handle",
+     "values": {
+      "direction": []
+     }
+    },
+    {
+     "className": "astryx-resize-handle-pill",
+     "values": {}
+    }
+   ]
+  },
+  "ScrollableArea": {
+   "description": "",
+   "keywords": [
+    "scroll",
+    "overflow",
+    "viewport",
+    "logical axis",
+    "keyboard",
+    "overscroll",
+    "sticky",
+    "scrollbar",
+    "padding",
+    "full bleed",
+    "scrollarea",
+    "scrollview"
+   ],
+   "targets": [
+    {
+     "className": "astryx-scrollable-area",
+     "values": {
+      "axis": [
+       "inline",
+       "block",
+       "both"
+      ]
+     }
+    }
+   ]
+  },
+  "Section": {
+   "description": "",
+   "keywords": [
+    "section",
+    "panel",
+    "container",
+    "group",
+    "fieldset",
+    "region",
+    "block"
+   ],
+   "targets": [
+    {
+     "className": "astryx-section",
+     "values": {
+      "variant": [
+       "section",
+       "transparent",
+       "muted"
+      ]
+     }
+    }
+   ]
+  },
+  "SegmentedControl": {
+   "description": "Container wrapper providing context (value, onChange, size, isDisabled) to SegmentedControlItem children.",
+   "keywords": [
+    "radio",
+    "tabs",
+    "toggle",
+    "toggle-group",
+    "pill",
+    "button-group",
+    "switch",
+    "segment",
+    "control"
+   ],
+   "targets": [
+    {
+     "className": "astryx-segmented-control",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-segmented-control-item",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    }
+   ]
+  },
+  "SegmentedControlItem": {
+   "description": "Individual segment item rendering as a radio button within the segmented control.",
+   "keywords": [],
+   "targets": []
+  },
+  "SelectableCard": {
+   "description": "",
+   "keywords": [
+    "card",
+    "selectable",
+    "toggle",
+    "checkbox",
+    "radio",
+    "selection"
+   ],
+   "targets": [
+    {
+     "className": "astryx-selectable-card",
+     "values": {
+      "selected": [],
+      "variant": [
+       "default",
+       "transparent",
+       "muted",
+       "blue",
+       "cyan",
+       "gray",
+       "green",
+       "orange",
+       "pink",
+       "purple",
+       "red",
+       "teal",
+       "yellow"
+      ]
+     }
+    }
+   ]
+  },
+  "Selector": {
+   "description": "Dropdown selector for choosing from a list of options.",
+   "keywords": [
+    "selector",
+    "select",
+    "dropdown",
+    "combobox",
+    "picker",
+    "listbox",
+    "chooser",
+    "autocomplete",
+    "option",
+    "selectmenu"
+   ],
+   "targets": [
+    {
+     "className": "astryx-selector",
+     "values": {
+      "variant": [
+       "input",
+       "secondary",
+       "ghost"
+      ],
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "error",
+       "warning",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-selector-option",
+     "values": {}
+    },
+    {
+     "className": "astryx-selector-option-row",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-selector-search",
+     "values": {}
+    },
+    {
+     "className": "astryx-selector-section-heading",
+     "values": {}
+    },
+    {
+     "className": "astryx-selector-empty-state",
+     "values": {}
+    },
+    {
+     "className": "astryx-selector-indicator-icon",
+     "values": {}
+    },
+    {
+     "className": "astryx-selector-check",
+     "values": {}
+    },
+    {
+     "className": "astryx-selector-popup",
+     "values": {}
+    }
+   ]
+  },
+  "SelectorOption": {
+   "description": "Helper component for custom item rendering inside an Selector renderOption prop.",
+   "keywords": [],
+   "targets": []
+  },
+  "SideNav": {
+   "description": "Container with five zones: header, topContent, children (scrollable), footer, and footerIcons. Supports collapsible and resizable modes.",
+   "keywords": [
+    "sidenav",
+    "sidebar",
+    "navigation",
+    "drawer",
+    "menu",
+    "nav",
+    "aside",
+    "sidemenu",
+    "navmenu",
+    "sider",
+    "treeview"
+   ],
+   "targets": [
+    {
+     "className": "astryx-side-nav",
+     "values": {
+      "mode": []
+     }
+    },
+    {
+     "className": "astryx-side-nav-heading",
+     "values": {}
+    },
+    {
+     "className": "astryx-side-nav-item",
+     "values": {
+      "size": []
+     }
+    },
+    {
+     "className": "astryx-side-nav-section",
+     "values": {}
+    }
+   ]
+  },
+  "SideNavCollapseButton": {
+   "description": "Toggle button for sidenav collapse. Place inside SideNav (reads context automatically) or outside it (hand the same controlled collapsible config to both). Renders as an icon-only ghost button by default.",
+   "keywords": [],
+   "targets": []
+  },
+  "SideNavHeading": {
+   "description": "Product/suite/account heading with smart interaction boundary logic for links and a menu popover.",
+   "keywords": [],
+   "targets": []
+  },
+  "SideNavItem": {
+   "description": "Navigation item with icon, selected state, optional end content, and nesting support via children.",
+   "keywords": [],
+   "targets": []
+  },
+  "SideNavSection": {
+   "description": "Section grouping with an optional title, subtitle, and end content.",
+   "keywords": [],
+   "targets": []
+  },
+  "Skeleton": {
+   "description": "",
+   "keywords": [
+    "skeleton",
+    "placeholder",
+    "loading",
+    "shimmer",
+    "pulse",
+    "loader",
+    "bone",
+    "ghost",
+    "preloader"
+   ],
+   "targets": [
+    {
+     "className": "astryx-skeleton",
+     "values": {}
+    }
+   ]
+  },
+  "Slider": {
+   "description": "",
+   "keywords": [
+    "slider",
+    "range",
+    "slidebar",
+    "trackbar",
+    "scrubber",
+    "knob",
+    "thumb",
+    "rangeslider"
+   ],
+   "targets": [
+    {
+     "className": "astryx-slider",
+     "values": {
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ]
+     }
+    },
+    {
+     "className": "astryx-slider-control",
+     "values": {
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ]
+     }
+    },
+    {
+     "className": "astryx-slider-track",
+     "values": {
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ]
+     }
+    },
+    {
+     "className": "astryx-slider-thumb",
+     "values": {
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ]
+     }
+    }
+   ]
+  },
+  "Spinner": {
+   "description": "",
+   "keywords": [
+    "spinner",
+    "loader",
+    "loading",
+    "circular",
+    "progress",
+    "spin",
+    "activity",
+    "busy",
+    "indeterminate",
+    "circularprogress"
+   ],
+   "targets": [
+    {
+     "className": "astryx-spinner",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg",
+       "xl"
+      ],
+      "shade": [
+       "default",
+       "onMedia",
+       "subtle",
+       "inherit"
+      ]
+     }
+    }
+   ]
+  },
+  "Stack": {
+   "description": "",
+   "keywords": [
+    "stack",
+    "hstack",
+    "vstack",
+    "flexbox",
+    "flex",
+    "spacing",
+    "gap",
+    "horizontal",
+    "vertical",
+    "row",
+    "column"
+   ],
+   "targets": [
+    {
+     "className": "astryx-stack",
+     "values": {
+      "direction": [
+       "horizontal",
+       "vertical"
+      ],
+      "gap": [],
+      "wrap": [
+       "nowrap",
+       "wrap",
+       "wrap-reverse"
+      ]
+     }
+    },
+    {
+     "className": "astryx-stack-item",
+     "values": {
+      "size": []
+     }
+    }
+   ]
+  },
+  "StatusDot": {
+   "description": "",
+   "keywords": [
+    "statusdot",
+    "dot",
+    "indicator",
+    "status",
+    "signal",
+    "presence",
+    "availability",
+    "online",
+    "pip"
+   ],
+   "targets": [
+    {
+     "className": "astryx-status-dot",
+     "values": {
+      "variant": [
+       "success",
+       "warning",
+       "error",
+       "accent",
+       "neutral"
+      ]
+     }
+    }
+   ]
+  },
+  "Step": {
+   "description": "Individual step within a Stepper. Renders a progress-bar segment, an indicator, and a label with optional description. Progress (completed/active/not-started) is derived from the parent Stepper's activeStep and this step's step index.",
+   "keywords": [],
+   "targets": []
+  },
+  "Stepper": {
+   "description": "",
+   "keywords": [
+    "stepper",
+    "steps",
+    "wizard",
+    "workflow",
+    "progress",
+    "multi-step",
+    "form wizard",
+    "onboarding"
+   ],
+   "targets": [
+    {
+     "className": "astryx-stepper",
+     "values": {
+      "orientation": [
+       "horizontal",
+       "vertical"
+      ],
+      "indicatorPosition": [
+       "separated",
+       "on-track"
+      ]
+     }
+    },
+    {
+     "className": "astryx-stepper-frame",
+     "values": {}
+    },
+    {
+     "className": "astryx-stepper-summary",
+     "values": {}
+    },
+    {
+     "className": "astryx-step",
+     "values": {
+      "progress": [],
+      "status": []
+     }
+    },
+    {
+     "className": "astryx-step-indicator",
+     "values": {
+      "progress": [],
+      "status": [],
+      "disabled": []
+     }
+    },
+    {
+     "className": "astryx-step-label",
+     "values": {
+      "progress": [],
+      "status": [],
+      "disabled": []
+     }
+    },
+    {
+     "className": "astryx-step-description",
+     "values": {
+      "progress": [],
+      "status": []
+     }
+    },
+    {
+     "className": "astryx-step-bar",
+     "values": {}
+    },
+    {
+     "className": "astryx-step-connector",
+     "values": {}
+    }
+   ]
+  },
+  "Switch": {
+   "description": "",
+   "keywords": [
+    "switch",
+    "toggle",
+    "onoff",
+    "flipswitch",
+    "boolean",
+    "toggleswitch"
+   ],
+   "targets": [
+    {
+     "className": "astryx-switch",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-switch-thumb",
+     "values": {
+      "size": [
+       "sm",
+       "md"
+      ]
+     }
+    },
+    {
+     "className": "astryx-switch-field",
+     "values": {
+      "labelPosition": [
+       "start",
+       "end"
+      ],
+      "labelSpacing": [
+       "hug",
+       "spread"
+      ]
+     }
+    },
+    {
+     "className": "astryx-switch-label",
+     "values": {}
+    }
+   ]
+  },
+  "SyntaxTheme": {
+   "description": "",
+   "keywords": [
+    "syntax",
+    "highlighting",
+    "code",
+    "theme",
+    "codeblock",
+    "prism",
+    "shiki"
+   ],
+   "targets": []
+  },
+  "Tab": {
+   "description": "Individual tab item that renders as a button or an anchor link, with selected-state styling and optional icons.",
+   "keywords": [],
+   "targets": []
+  },
+  "TabList": {
+   "description": "Tab strip that provides TabListContext (value, onChange, size) to Tab and TabMenu children; a nav landmark, or the WAI-ARIA tabs pattern where role=\"tablist\" asks for it.",
+   "keywords": [
+    "tabs",
+    "tabbar",
+    "tabstrip",
+    "navigation",
+    "tabpanel",
+    "tabgroup",
+    "segmented",
+    "navtabs",
+    "tab"
+   ],
+   "targets": [
+    {
+     "className": "astryx-tab-list",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-tab-strip",
+     "values": {}
+    },
+    {
+     "className": "astryx-tab-scroll-button",
+     "values": {}
+    },
+    {
+     "className": "astryx-tab",
+     "values": {}
+    },
+    {
+     "className": "astryx-tab-indicator",
+     "values": {}
+    },
+    {
+     "className": "astryx-tab-menu",
+     "values": {}
+    },
+    {
+     "className": "astryx-tab-menu-dropdown",
+     "values": {}
+    },
+    {
+     "className": "astryx-tab-menu-item",
+     "values": {}
+    }
+   ]
+  },
+  "TabMenu": {
+   "description": "Overflow menu trigger that opens a dropdown of additional tab options, showing the selected option's label as the trigger text. Host attributes and DOM event handlers (id, aria-*, data-*, drag and drop) reach the trigger button, not the popup or its options. The button keeps its role, tab stop, and menu disclosure attributes.",
+   "keywords": [],
+   "targets": []
+  },
+  "Table": {
+   "description": "Styled, data-driven table with density, dividers, hover highlight, striped rows, and named plugin support. T must extend Record<string, unknown>.",
+   "keywords": [
+    "table",
+    "datatable",
+    "datagrid",
+    "spreadsheet",
+    "sorting",
+    "virtualized",
+    "columns",
+    "rows",
+    "selection",
+    "pinning"
+   ],
+   "targets": [
+    {
+     "className": "astryx-table",
+     "values": {}
+    },
+    {
+     "className": "astryx-table-scroll-wrapper",
+     "values": {}
+    },
+    {
+     "className": "astryx-table-header",
+     "values": {}
+    },
+    {
+     "className": "astryx-table-body",
+     "values": {}
+    },
+    {
+     "className": "astryx-table-footer",
+     "values": {}
+    },
+    {
+     "className": "astryx-table-row",
+     "values": {
+      "parity": []
+     }
+    },
+    {
+     "className": "astryx-table-cell",
+     "values": {
+      "density": [
+       "compact",
+       "balanced",
+       "spacious"
+      ]
+     }
+    },
+    {
+     "className": "astryx-table-header-cell",
+     "values": {
+      "density": [
+       "compact",
+       "balanced",
+       "spacious"
+      ]
+     }
+    }
+   ]
+  },
+  "TableBody": {
+   "description": "<tbody> wrapper for children mode. Holds the data rows. A row must sit inside a section: <table> cannot contain a <tr> directly, because the HTML parser inserts an implied <tbody> when it parses server-rendered markup and React does not when it renders on the client, so rows written straight into Table mismatch on hydration. The data-driven data={...} mode renders this element itself; in children mode it is yours to supply.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-table-body",
+     "values": {}
+    }
+   ]
+  },
+  "TableCell": {
+   "description": "<td> wrapper that reads TableContext to apply density padding, font size, and divider borders when used inside Table.",
+   "keywords": [],
+   "targets": []
+  },
+  "TableFooter": {
+   "description": "<tfoot> wrapper for children mode. Holds summary or total rows beneath the body. A row must sit inside a section: <table> cannot contain a <tr> directly, because the HTML parser inserts an implied <tbody> when it parses server-rendered markup and React does not when it renders on the client, so the two trees mismatch on hydration. Children mode only: the data-driven data={...} path renders a header and a body, never a footer.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-table-footer",
+     "values": {}
+    }
+   ]
+  },
+  "TableHeader": {
+   "description": "<thead> wrapper for children mode. Holds the header row, whose cells are TableHeaderCell. A row must sit inside a section: <table> cannot contain a <tr> directly, because the HTML parser inserts an implied <tbody> when it parses server-rendered markup and React does not when it renders on the client, so the two trees mismatch on hydration. The data-driven data={...} mode renders this element itself whenever columns are supplied; in children mode it is yours to supply.",
+   "keywords": [],
+   "targets": [
+    {
+     "className": "astryx-table-header",
+     "values": {}
+    }
+   ]
+  },
+  "TableHeaderCell": {
+   "description": "<th> wrapper that reads TableContext to apply density padding, semibold weight, secondary text color, and divider borders when used inside Table.",
+   "keywords": [],
+   "targets": []
+  },
+  "TableRow": {
+   "description": "<tr> wrapper that reads TableContext to apply striped, hover, and divider styles when used inside Table.",
+   "keywords": [],
+   "targets": []
+  },
+  "TableSelectionToolbar": {
+   "description": "Selection-aware bulk-action surface built on Toolbar. Pass selectionState from useTableSelectionState so count, visibility, and complete clearing stay synchronized with the Table selection plugin. When the app keeps its own selection, such as every row matching a query across server pages, it passes its own TableSelectionState instead (see the example). The component owns no table or sticky layout: place it in flow or apply caller-owned positioning through xstyle.",
+   "keywords": [],
+   "targets": []
+  },
+  "Text": {
+   "description": "Semantic body text component that renders text with type-based styling from the theme, with optional truncation, decoration, and layout props.",
+   "keywords": [
+    "text",
+    "typography",
+    "label",
+    "paragraph",
+    "heading",
+    "caption",
+    "font",
+    "body",
+    "subtitle"
+   ],
+   "targets": [
+    {
+     "className": "astryx-heading",
+     "values": {
+      "level": [],
+      "color": [
+       "primary",
+       "secondary",
+       "disabled",
+       "placeholder",
+       "accent",
+       "inherit"
+      ],
+      "type": [
+       "body",
+       "large",
+       "label",
+       "supporting",
+       "code",
+       "display-1",
+       "display-2",
+       "display-3",
+       "inherit"
+      ],
+      "weight": [
+       "normal",
+       "medium",
+       "semibold",
+       "bold"
+      ]
+     }
+    },
+    {
+     "className": "astryx-text",
+     "values": {
+      "type": [
+       "body",
+       "large",
+       "label",
+       "supporting",
+       "code",
+       "display-1",
+       "display-2",
+       "display-3",
+       "inherit"
+      ],
+      "size": [
+       "4xs",
+       "3xs",
+       "2xs",
+       "xsm",
+       "sm",
+       "base",
+       "lg",
+       "xl",
+       "2xl",
+       "3xl",
+       "4xl"
+      ],
+      "color": [
+       "primary",
+       "secondary",
+       "disabled",
+       "placeholder",
+       "accent",
+       "inherit"
+      ]
+     }
+    }
+   ]
+  },
+  "TextArea": {
+   "description": "",
+   "keywords": [
+    "textarea",
+    "textfield",
+    "multiline",
+    "comment",
+    "message",
+    "autoresize",
+    "autosize",
+    "charlimit"
+   ],
+   "targets": [
+    {
+     "className": "astryx-text-area",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    },
+    {
+     "className": "astryx-text-area-control",
+     "values": {}
+    },
+    {
+     "className": "astryx-text-area-counter",
+     "values": {}
+    }
+   ]
+  },
+  "TextInput": {
+   "description": "",
+   "keywords": [
+    "textinput",
+    "textfield",
+    "input",
+    "search",
+    "clearable",
+    "prefix",
+    "suffix",
+    "adornment",
+    "validation"
+   ],
+   "targets": [
+    {
+     "className": "astryx-text-input",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "error",
+       "warning",
+       "success"
+      ]
+     }
+    }
+   ]
+  },
+  "Theme": {
+   "description": "",
+   "keywords": [
+    "theme",
+    "theming",
+    "provider",
+    "color-scheme"
+   ],
+   "targets": []
+  },
+  "Thumbnail": {
+   "description": "",
+   "keywords": [
+    "thumbnail",
+    "attachment",
+    "preview",
+    "image",
+    "upload",
+    "dismiss",
+    "remove",
+    "loading"
+   ],
+   "targets": [
+    {
+     "className": "astryx-thumbnail",
+     "values": {}
+    }
+   ]
+  },
+  "TimeInput": {
+   "description": "",
+   "keywords": [
+    "timeinput",
+    "timepicker",
+    "time",
+    "clock",
+    "hour",
+    "minute",
+    "ampm",
+    "timeselect",
+    "timefield",
+    "schedule"
+   ],
+   "targets": [
+    {
+     "className": "astryx-time-input",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    }
+   ]
+  },
+  "Timer": {
+   "description": "",
+   "keywords": [
+    "timer",
+    "elapsed",
+    "duration",
+    "seconds",
+    "minutes",
+    "hours",
+    "stopwatch",
+    "waiting",
+    "loading",
+    "processing"
+   ],
+   "targets": [
+    {
+     "className": "astryx-timer",
+     "values": {}
+    }
+   ]
+  },
+  "Timestamp": {
+   "description": "",
+   "keywords": [
+    "date",
+    "time",
+    "datetime",
+    "relative",
+    "ago",
+    "clock",
+    "format",
+    "duration",
+    "relativetime"
+   ],
+   "targets": [
+    {
+     "className": "astryx-timestamp",
+     "values": {
+      "type": [
+       "body",
+       "large",
+       "label",
+       "supporting",
+       "code",
+       "display-1",
+       "display-2",
+       "display-3",
+       "inherit"
+      ],
+      "color": [
+       "primary",
+       "secondary",
+       "disabled",
+       "placeholder",
+       "accent",
+       "inherit"
+      ],
+      "format": [
+       "relative",
+       "relative_short",
+       "auto",
+       "date",
+       "date_long",
+       "date_weekday",
+       "date_time",
+       "time",
+       "system_date",
+       "system_date_time",
+       "system_time",
+       "unix_seconds"
+      ]
+     }
+    },
+    {
+     "className": "astryx-timestamp-copy-button",
+     "values": {}
+    }
+   ]
+  },
+  "Toast": {
+   "description": "",
+   "keywords": [
+    "toast",
+    "notification",
+    "snackbar",
+    "alert",
+    "message",
+    "feedback",
+    "status"
+   ],
+   "targets": [
+    {
+     "className": "astryx-toast",
+     "values": {
+      "type": [
+       "info",
+       "error"
+      ]
+     }
+    },
+    {
+     "className": "astryx-toast-close",
+     "values": {}
+    }
+   ]
+  },
+  "ToggleButton": {
+   "description": "A button that toggles between pressed and unpressed states. Thin wrapper over Button with controlled toggle pattern, icon swap, and font weight emphasis.",
+   "keywords": [
+    "toggle",
+    "togglebutton",
+    "pressed",
+    "toolbar",
+    "formatting",
+    "segmented",
+    "button-group",
+    "exclusive",
+    "multi-select"
+   ],
+   "targets": [
+    {
+     "className": "astryx-toggle-button-group",
+     "values": {}
+    },
+    {
+     "className": "astryx-toggle-button",
+     "values": {
+      "elevation": [
+       "none",
+       "low",
+       "med",
+       "high"
+      ]
+     }
+    }
+   ]
+  },
+  "ToggleButtonGroup": {
+   "description": "Groups toggle buttons for exclusive (single) or multi-select behavior. Uses discriminated union on type for type-safe value/onChange. Under the touch presentation a press tracks like a menu: press a toggle and slide across the others, and the highlight follows. Only the toggle you lift on toggles, and lifting outside the group toggles nothing. With a finger, each toggle's target grows toward 44 px, up to half the gap to a neighbour, without the toggles growing.",
+   "keywords": [
+    "togglegroup",
+    "buttontogglegroup"
+   ],
+   "targets": []
+  },
+  "Token": {
+   "description": "",
+   "keywords": [
+    "token",
+    "chip",
+    "tag",
+    "pill",
+    "label",
+    "removable",
+    "dismissible",
+    "filter chip",
+    "closable"
+   ],
+   "targets": [
+    {
+     "className": "astryx-token",
+     "values": {
+      "color": [
+       "default",
+       "red",
+       "orange",
+       "yellow",
+       "green",
+       "teal",
+       "cyan",
+       "blue",
+       "purple",
+       "pink",
+       "gray"
+      ],
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    }
+   ]
+  },
+  "Tokenizer": {
+   "description": "",
+   "keywords": [
+    "tokenizer",
+    "multiselect",
+    "multi-select",
+    "chips",
+    "tags",
+    "combobox",
+    "autocomplete",
+    "taginput",
+    "chipinput"
+   ],
+   "targets": [
+    {
+     "className": "astryx-tokenizer",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ],
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ]
+     }
+    }
+   ]
+  },
+  "Toolbar": {
+   "description": "",
+   "keywords": [
+    "toolbar",
+    "nav",
+    "bar",
+    "actions",
+    "buttonbar",
+    "header",
+    "footer",
+    "action-bar",
+    "control-bar"
+   ],
+   "targets": [
+    {
+     "className": "astryx-toolbar",
+     "values": {}
+    }
+   ]
+  },
+  "Tooltip": {
+   "description": "",
+   "keywords": [
+    "tooltip",
+    "hint",
+    "infotip",
+    "title",
+    "hover",
+    "flyout",
+    "balloon",
+    "helpertext"
+   ],
+   "targets": [
+    {
+     "className": "astryx-tooltip",
+     "values": {}
+    }
+   ]
+  },
+  "TopNav": {
+   "description": "Main navigation bar container with slot-based layout. Children are accepted as an alias for startContent.",
+   "keywords": [
+    "topnav",
+    "navbar",
+    "appbar",
+    "header",
+    "toolbar",
+    "navigation",
+    "menubar",
+    "topbar"
+   ],
+   "targets": [
+    {
+     "className": "astryx-top-nav",
+     "values": {}
+    },
+    {
+     "className": "astryx-top-nav-item",
+     "values": {}
+    },
+    {
+     "className": "astryx-top-nav-heading",
+     "values": {}
+    },
+    {
+     "className": "astryx-top-nav-mega-menu",
+     "values": {}
+    },
+    {
+     "className": "astryx-top-nav-mega-menu-item",
+     "values": {}
+    },
+    {
+     "className": "astryx-top-nav-mega-menu-featured-card",
+     "values": {}
+    },
+    {
+     "className": "astryx-top-nav-menu",
+     "values": {}
+    }
+   ]
+  },
+  "TopNavHeading": {
+   "description": "Product/suite/account heading for the TopNav heading slot. Supports smart interaction boundary logic: logo, heading text, superheading/subheading with independent links, and an optional menu popover with automatic chevron indicator.",
+   "keywords": [],
+   "targets": []
+  },
+  "TopNavItem": {
+   "description": "Navigation link item for use in TopNav startContent: renders as an anchor with hover and selected states.",
+   "keywords": [],
+   "targets": []
+  },
+  "TopNavMegaMenu": {
+   "description": "Navigation item that displays a full-width mega menu panel on hover. Uses a slots API with items and featured props. TopNavMegaMenuItem renders itself in both desktop and mobile drawer modes. Supports inline collapsible drawer via render mode context.",
+   "keywords": [],
+   "targets": []
+  },
+  "TopNavMegaMenuFeaturedCard": {
+   "description": "Standard featured card for the TopNavMegaMenu featured slot. Provides a consistent card with optional image, title, description, and CTA link.",
+   "keywords": [],
+   "targets": []
+  },
+  "TopNavMegaMenuItem": {
+   "description": "An individual item inside an TopNavMegaMenu. Renders itself in both desktop (popover grid) and mobile drawer modes via render mode context.",
+   "keywords": [],
+   "targets": []
+  },
+  "TopNavMenu": {
+   "description": "Navigation item that displays a hover-triggered popover menu with rich items containing an icon, title, and optional description.",
+   "keywords": [],
+   "targets": []
+  },
+  "TreeList": {
+   "description": "",
+   "keywords": [
+    "tree",
+    "hierarchy",
+    "nested",
+    "accordion",
+    "folder",
+    "expand",
+    "collapse",
+    "treeview",
+    "outline"
+   ],
+   "targets": [
+    {
+     "className": "astryx-tree-list",
+     "values": {
+      "density": [
+       "compact",
+       "balanced",
+       "spacious"
+      ],
+      "variant": [
+       "lineGuides",
+       "noGuides"
+      ]
+     }
+    },
+    {
+     "className": "astryx-tree-list-item",
+     "values": {
+      "density": [
+       "compact",
+       "balanced",
+       "spacious"
+      ]
+     }
+    },
+    {
+     "className": "astryx-tree-list-chevron",
+     "values": {}
+    },
+    {
+     "className": "astryx-tree-list-item-label",
+     "values": {}
+    },
+    {
+     "className": "astryx-tree-list-guide",
+     "values": {}
+    }
+   ]
+  },
+  "Typeahead": {
+   "description": "Styled typeahead with label, description, validation, and all field features. Wraps BaseTypeahead with Field for the primary use case.",
+   "keywords": [
+    "typeahead",
+    "autocomplete",
+    "combobox",
+    "searchbox",
+    "autosuggest",
+    "select",
+    "dropdown",
+    "lookup",
+    "searchable",
+    "suggestion",
+    "picker"
+   ],
+   "targets": [
+    {
+     "className": "astryx-typeahead",
+     "values": {
+      "status": [
+       "warning",
+       "error",
+       "success"
+      ],
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-typeahead-dropdown",
+     "values": {}
+    },
+    {
+     "className": "astryx-typeahead-popup",
+     "values": {}
+    },
+    {
+     "className": "astryx-typeahead-empty-state",
+     "values": {}
+    },
+    {
+     "className": "astryx-typeahead-option",
+     "values": {
+      "size": [
+       "sm",
+       "md",
+       "lg"
+      ]
+     }
+    },
+    {
+     "className": "astryx-typeahead-item",
+     "values": {}
+    }
+   ]
+  },
+  "TypeaheadItem": {
+   "description": "Default dropdown item renderer for typeahead results. Shows label with optional icon, description, and avatar. Exported for use in custom renderItem implementations.",
+   "keywords": [],
+   "targets": []
+  },
+  "VisuallyHidden": {
+   "description": "",
+   "keywords": [
+    "visually hidden",
+    "sr-only",
+    "screen reader",
+    "accessibility",
+    "a11y",
+    "aria-live",
+    "hidden label",
+    "assistive technology"
+   ],
+   "targets": []
+  },
+  "createAnimator": {
+   "description": "",
+   "keywords": [
+    "animate",
+    "animation",
+    "animator",
+    "spring",
+    "decay",
+    "momentum",
+    "fling",
+    "motion",
+    "transform",
+    "opacity",
+    "vanilla",
+    "factory"
+   ],
+   "targets": []
+  },
+  "createDragToSnapPoints": {
+   "description": "",
+   "keywords": [
+    "drag",
+    "snap",
+    "snap points",
+    "detents",
+    "drawer",
+    "flick",
+    "swipe",
+    "gesture",
+    "vanilla",
+    "factory"
+   ],
+   "targets": []
+  },
+  "createPanGesture": {
+   "description": "",
+   "keywords": [
+    "pan",
+    "drag",
+    "gesture",
+    "touch",
+    "swipe",
+    "translation",
+    "velocity",
+    "pointer",
+    "vanilla",
+    "factory"
+   ],
+   "targets": []
+  },
+  "createReorderable": {
+   "description": "",
+   "keywords": [
+    "reorder",
+    "reorderable",
+    "drag",
+    "sort",
+    "list",
+    "handle",
+    "grip",
+    "move",
+    "UIKit",
+    "UITableView",
+    "touch",
+    "keyboard"
+   ],
+   "targets": []
+  },
+  "createSwipe": {
+   "description": "",
+   "keywords": [
+    "swipe",
+    "swipe actions",
+    "row actions",
+    "trailing actions",
+    "leading actions",
+    "list row",
+    "archive",
+    "delete",
+    "gesture",
+    "touch"
+   ],
+   "targets": []
+  },
+  "useAnimatedLayout": {
+   "description": "",
+   "keywords": [
+    "animated layout",
+    "layout shift",
+    "glide",
+    "expand",
+    "collapse",
+    "disclosure",
+    "reflow",
+    "jump",
+    "motion",
+    "transition"
+   ],
+   "targets": []
+  },
+  "useAnimator": {
+   "description": "",
+   "keywords": [
+    "animate",
+    "animation",
+    "animator",
+    "spring",
+    "decay",
+    "momentum",
+    "fling",
+    "motion",
+    "transform",
+    "opacity",
+    "drag",
+    "card"
+   ],
+   "targets": []
+  },
+  "useAnnounce": {
+   "description": "",
+   "keywords": [
+    "announce",
+    "live region",
+    "aria-live",
+    "screen reader",
+    "accessibility",
+    "a11y",
+    "status",
+    "alert",
+    "polite",
+    "assertive",
+    "visually hidden",
+    "wcag",
+    "replace",
+    "result count"
+   ],
+   "targets": []
+  },
+  "useAppShellMobile": {
+   "description": "",
+   "keywords": [
+    "appshell",
+    "mobile nav",
+    "mobile drawer",
+    "hamburger",
+    "navigation toggle",
+    "responsive navigation",
+    "drawer state"
+   ],
+   "targets": []
+  },
+  "useCalendarConstraints": {
+   "description": "",
+   "keywords": [
+    "calendar",
+    "constraints",
+    "isDateDisabled",
+    "dateConstraints",
+    "min",
+    "max",
+    "rangeSpan",
+    "rangeAnchor",
+    "disabled dates",
+    "hotel booking"
+   ],
+   "targets": []
+  },
+  "useCalendarDays": {
+   "description": "",
+   "keywords": [
+    "calendar",
+    "month",
+    "grid",
+    "weeks",
+    "days",
+    "weekday names",
+    "week start",
+    "date picker"
+   ],
+   "targets": []
+  },
+  "useCalendarNavigation": {
+   "description": "",
+   "keywords": [
+    "calendar",
+    "navigation",
+    "month",
+    "navigateMonth",
+    "monthYearLabel",
+    "pendingFocus",
+    "clearPendingFocus",
+    "keyboard navigation",
+    "previous month",
+    "next month"
+   ],
+   "targets": []
+  },
+  "useChatDictation": {
+   "description": "",
+   "keywords": [
+    "chat",
+    "dictation",
+    "speech",
+    "voice",
+    "microphone",
+    "composer"
+   ],
+   "targets": []
+  },
+  "useChatPasteAsToken": {
+   "description": "",
+   "keywords": [
+    "chat",
+    "paste",
+    "token",
+    "composer",
+    "clipboard"
+   ],
+   "targets": []
+  },
+  "useClickableContainer": {
+   "description": "",
+   "keywords": [
+    "click",
+    "container",
+    "card",
+    "pressable",
+    "interactive",
+    "nested",
+    "link",
+    "button",
+    "delegate"
+   ],
+   "targets": []
+  },
+  "useClipboard": {
+   "description": "",
+   "keywords": [
+    "clipboard",
+    "copy",
+    "copied",
+    "paste",
+    "writeText",
+    "copy-to-clipboard",
+    "copy button",
+    "announce",
+    "a11y"
+   ],
+   "targets": []
+  },
+  "useCollapsible": {
+   "description": "",
+   "keywords": [
+    "collapsible",
+    "collapse",
+    "expand",
+    "toggle",
+    "accordion",
+    "disclosure",
+    "fold"
+   ],
+   "targets": []
+  },
+  "useCollator": {
+   "description": "",
+   "keywords": [
+    "i18n",
+    "internationalization",
+    "locale",
+    "collation",
+    "compare",
+    "sort",
+    "table",
+    "hook"
+   ],
+   "targets": []
+  },
+  "useCombobox": {
+   "description": "",
+   "keywords": [
+    "combobox",
+    "listbox",
+    "select",
+    "dropdown",
+    "highlight",
+    "active option",
+    "aria-activedescendant",
+    "keyboard",
+    "arrow keys",
+    "headless",
+    "autocomplete",
+    "apg",
+    "accessibility",
+    "a11y"
+   ],
+   "targets": []
+  },
+  "useContainerReveal": {
+   "description": "",
+   "keywords": [
+    "reveal",
+    "hover",
+    "focus",
+    "container",
+    "row",
+    "actions",
+    "overlay",
+    "conceal",
+    "hidden",
+    "show"
+   ],
+   "targets": []
+  },
+  "useDevWarning": {
+   "description": "",
+   "keywords": [
+    "warning",
+    "dev",
+    "development",
+    "console",
+    "guardrail",
+    "misuse",
+    "invariant",
+    "debug",
+    "devWarn"
+   ],
+   "targets": []
+  },
+  "useDirection": {
+   "description": "",
+   "keywords": [
+    "i18n",
+    "internationalization",
+    "direction",
+    "dir",
+    "ltr",
+    "rtl",
+    "bidirectional",
+    "text direction",
+    "canvas",
+    "sparkline"
+   ],
+   "targets": []
+  },
+  "useDragToSnapPoints": {
+   "description": "",
+   "keywords": [
+    "drag",
+    "snap",
+    "snap points",
+    "detents",
+    "drawer",
+    "flick",
+    "swipe",
+    "gesture"
+   ],
+   "targets": []
+  },
+  "useEntryAnimation": {
+   "description": "",
+   "keywords": [
+    "animation",
+    "entry",
+    "mount",
+    "transition",
+    "slide",
+    "fade",
+    "scale",
+    "motion",
+    "stylex"
+   ],
+   "targets": []
+  },
+  "useFocusTrap": {
+   "description": "",
+   "keywords": [
+    "focus",
+    "trap",
+    "modal",
+    "dialog",
+    "accessibility",
+    "a11y",
+    "keyboard",
+    "tab",
+    "escape",
+    "wai-aria"
+   ],
+   "targets": []
+  },
+  "useGridFocus": {
+   "description": "",
+   "keywords": [
+    "grid",
+    "focus",
+    "keyboard",
+    "navigation",
+    "arrow",
+    "calendar",
+    "a11y",
+    "wai-aria",
+    "cells"
+   ],
+   "targets": []
+  },
+  "useHotkeys": {
+   "description": "",
+   "keywords": [
+    "hotkey",
+    "shortcut",
+    "keyboard",
+    "keydown",
+    "command",
+    "palette",
+    "mod",
+    "cmd",
+    "ctrl",
+    "kbd"
+   ],
+   "targets": []
+  },
+  "useHoverCard": {
+   "description": "",
+   "keywords": [
+    "hovercard",
+    "hover",
+    "preview",
+    "card",
+    "tooltip",
+    "popup",
+    "floating",
+    "anchor"
+   ],
+   "targets": []
+  },
+  "useIcon": {
+   "description": "",
+   "keywords": [
+    "icon",
+    "semantic icon",
+    "theme icons",
+    "icon registry",
+    "getIcon",
+    "registerIcons",
+    "success",
+    "warning",
+    "error"
+   ],
+   "targets": []
+  },
+  "useImageMode": {
+   "description": "",
+   "keywords": [
+    "image",
+    "dark",
+    "light",
+    "mode",
+    "luminance",
+    "color",
+    "detect",
+    "theme",
+    "media",
+    "apca",
+    "contrast"
+   ],
+   "targets": []
+  },
+  "useImperativeAlertDialog": {
+   "description": "Hook for showing an alert dialog without managing open state. Call alert.show(options) to open and alert.hide() to close. Render alert.element in your JSX tree.",
+   "keywords": [],
+   "targets": []
+  },
+  "useImperativeDialog": {
+   "description": "Hook for showing a dialog without managing open state. Call dialog.show(content, options) to open and dialog.hide() to close. Render dialog.element in your JSX tree.",
+   "keywords": [],
+   "targets": []
+  },
+  "useIndicatorFocusRing": {
+   "description": "",
+   "keywords": [
+    "focus ring",
+    "focus",
+    "focus-visible",
+    "outline",
+    "indicator",
+    "checkbox",
+    "radio",
+    "visually hidden input",
+    "keyboard",
+    "accessibility",
+    "a11y",
+    "wcag"
+   ],
+   "targets": []
+  },
+  "useInputContainer": {
+   "description": "",
+   "keywords": [
+    "input",
+    "container",
+    "focus",
+    "delegate",
+    "wrapper",
+    "text",
+    "textarea",
+    "click",
+    "icon",
+    "padding"
+   ],
+   "targets": []
+  },
+  "useInputStatusIcon": {
+   "description": "",
+   "keywords": [
+    "input",
+    "status",
+    "icon",
+    "error",
+    "warning",
+    "success",
+    "validation",
+    "tooltip",
+    "info tip",
+    "field",
+    "describedby",
+    "accessibility",
+    "a11y"
+   ],
+   "targets": []
+  },
+  "useInteractiveRole": {
+   "description": "",
+   "keywords": [
+    "role",
+    "polymorphic",
+    "link",
+    "button",
+    "inert",
+    "href",
+    "onClick",
+    "element type",
+    "as",
+    "trigger",
+    "semantics",
+    "accessibility",
+    "a11y"
+   ],
+   "targets": []
+  },
+  "useKeyboardHint": {
+   "description": "",
+   "keywords": [
+    "keyboard",
+    "hint",
+    "arrow",
+    "navigation",
+    "roving",
+    "tabindex",
+    "focus",
+    "discoverability",
+    "toolbar",
+    "tabs",
+    "segmented",
+    "affordance",
+    "a11y"
+   ],
+   "targets": []
+  },
+  "useLayer": {
+   "description": "",
+   "keywords": [
+    "layer",
+    "overlay",
+    "popover",
+    "positioning",
+    "anchor",
+    "floating",
+    "dropdown",
+    "popper",
+    "popup",
+    "portal"
+   ],
+   "targets": []
+  },
+  "useLightbox": {
+   "description": "",
+   "keywords": [
+    "lightbox",
+    "gallery",
+    "viewer",
+    "image",
+    "video",
+    "media",
+    "modal",
+    "overlay",
+    "trigger"
+   ],
+   "targets": []
+  },
+  "useLinkComponent": {
+   "description": "",
+   "keywords": [
+    "link",
+    "router",
+    "client-side routing",
+    "LinkProvider",
+    "as",
+    "polymorphic",
+    "anchor",
+    "nextjs",
+    "href"
+   ],
+   "targets": []
+  },
+  "useLinkify": {
+   "description": "",
+   "keywords": [
+    "linkify",
+    "link",
+    "autolink",
+    "url",
+    "email",
+    "mailto",
+    "plain text",
+    "custom pattern",
+    "issue reference",
+    "LinkProvider",
+    "routing"
+   ],
+   "targets": []
+  },
+  "useListFocus": {
+   "description": "",
+   "keywords": [
+    "list",
+    "focus",
+    "keyboard",
+    "navigation",
+    "menu",
+    "toolbar",
+    "roving",
+    "tabindex",
+    "a11y",
+    "arrow",
+    "wai-aria"
+   ],
+   "targets": []
+  },
+  "useLocale": {
+   "description": "",
+   "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "locale",
+    "language",
+    "provider",
+    "hook"
+   ],
+   "targets": []
+  },
+  "useLongPress": {
+   "description": "",
+   "keywords": [
+    "long press",
+    "touch",
+    "press and hold",
+    "context menu",
+    "mobile",
+    "ios",
+    "safari",
+    "gesture",
+    "tap"
+   ],
+   "targets": []
+  },
+  "useMediaQuery": {
+   "description": "",
+   "keywords": [
+    "responsive",
+    "breakpoint",
+    "media",
+    "mobile",
+    "desktop",
+    "screen",
+    "matchmedia"
+   ],
+   "targets": []
+  },
+  "useMenuPress": {
+   "description": "",
+   "keywords": [
+    "menu",
+    "press",
+    "release",
+    "touch",
+    "finger",
+    "drag",
+    "highlight",
+    "pointer",
+    "gesture",
+    "listbox",
+    "macos",
+    "ios"
+   ],
+   "targets": []
+  },
+  "useMergedRefs": {
+   "description": "",
+   "keywords": [
+    "ref",
+    "refs",
+    "merge",
+    "forwardRef",
+    "callback ref",
+    "stable ref"
+   ],
+   "targets": []
+  },
+  "useMultiCombobox": {
+   "description": "",
+   "keywords": [
+    "combobox",
+    "multi-select",
+    "multiselect",
+    "listbox",
+    "grid",
+    "toggle",
+    "highlight",
+    "active option",
+    "aria-activedescendant",
+    "keyboard",
+    "headless",
+    "apg",
+    "accessibility",
+    "a11y"
+   ],
+   "targets": []
+  },
+  "useOutlineFromDOM": {
+   "description": "",
+   "keywords": [
+    "outline",
+    "table of contents",
+    "toc",
+    "headings",
+    "dom",
+    "same-page navigation"
+   ],
+   "targets": []
+  },
+  "useOutlineFromMarkdown": {
+   "description": "",
+   "keywords": [
+    "outline",
+    "table of contents",
+    "toc",
+    "markdown",
+    "headings",
+    "heading ids",
+    "same-page navigation"
+   ],
+   "targets": []
+  },
+  "useOverflow": {
+   "description": "",
+   "keywords": [
+    "overflow",
+    "truncate",
+    "responsive",
+    "collapse",
+    "resize",
+    "measure",
+    "hidden",
+    "more",
+    "breadcrumb"
+   ],
+   "targets": []
+  },
+  "useOverlay": {
+   "description": "",
+   "keywords": [
+    "overlay",
+    "scrim",
+    "hover reveal",
+    "focus-within",
+    "quick view",
+    "card actions",
+    "media overlay"
+   ],
+   "targets": []
+  },
+  "usePanGesture": {
+   "description": "",
+   "keywords": [
+    "pan",
+    "drag",
+    "gesture",
+    "touch",
+    "swipe",
+    "translation",
+    "velocity",
+    "pointer",
+    "createPanGesture",
+    "uikit"
+   ],
+   "targets": []
+  },
+  "usePopover": {
+   "description": "",
+   "keywords": [
+    "popover",
+    "popup",
+    "dropdown",
+    "floating",
+    "anchor",
+    "dialog",
+    "overlay",
+    "flyout"
+   ],
+   "targets": []
+  },
+  "usePowerSearchConfig": {
+   "description": "",
+   "keywords": [
+    "powersearch",
+    "search",
+    "filter",
+    "filters",
+    "query builder",
+    "table filter",
+    "usePowerSearchConfig",
+    "createPowerSearchConfig"
+   ],
+   "targets": []
+  },
+  "usePressFeedback": {
+   "description": "",
+   "keywords": [
+    "press",
+    "pressed",
+    "active",
+    "touch",
+    "tap",
+    "coarse pointer",
+    "pressable",
+    "interaction state"
+   ],
+   "targets": []
+  },
+  "useResizable": {
+   "description": "",
+   "keywords": [
+    "resize",
+    "resizable",
+    "drag",
+    "split",
+    "panel",
+    "sidebar",
+    "divider",
+    "splitter",
+    "splitpane",
+    "resizablepanels"
+   ],
+   "targets": []
+  },
+  "useScrollLock": {
+   "description": "",
+   "keywords": [
+    "scroll",
+    "lock",
+    "modal",
+    "dialog",
+    "page",
+    "prevent",
+    "background",
+    "ios",
+    "safari",
+    "touch",
+    "scrollbar",
+    "gutter",
+    "layout shift",
+    "reflow"
+   ],
+   "targets": []
+  },
+  "useScrollOverflow": {
+   "description": "",
+   "keywords": [
+    "scroll",
+    "overflow",
+    "carousel",
+    "fade",
+    "edge",
+    "horizontal",
+    "scrollable",
+    "resize"
+   ],
+   "targets": []
+  },
+  "useScrollableArea": {
+   "description": "",
+   "keywords": [
+    "scroll",
+    "overflow",
+    "logical axis",
+    "keyboard",
+    "overscroll",
+    "sticky",
+    "resize"
+   ],
+   "targets": []
+  },
+  "useSnapPaging": {
+   "description": "",
+   "keywords": [
+    "carousel",
+    "paging",
+    "snap",
+    "swipe",
+    "flick",
+    "onboarding"
+   ],
+   "targets": []
+  },
+  "useSpeechRecognition": {
+   "description": "",
+   "keywords": [
+    "speech",
+    "voice",
+    "recognition",
+    "microphone",
+    "transcript"
+   ],
+   "targets": []
+  },
+  "useStreamingText": {
+   "description": "",
+   "keywords": [
+    "streaming",
+    "text",
+    "typewriter",
+    "animation",
+    "ai",
+    "chat",
+    "markdown",
+    "reveal",
+    "llm",
+    "chunked"
+   ],
+   "targets": []
+  },
+  "useSyntaxTheme": {
+   "description": "",
+   "keywords": [
+    "syntax",
+    "code",
+    "theme",
+    "tokens",
+    "canvas",
+    "highlight",
+    "color"
+   ],
+   "targets": []
+  },
+  "useTableColumnResize": {
+   "description": "Hook that returns a TablePlugin adding draggable resize handles to column header borders. T is the row type; TypeScript cannot infer it from the config, so it defaults to Record<string, unknown>, which a Table with typed rows rejects: pass it, as in `useTableColumnResize<Walk>(…)` for `<Table<Walk>>`. Supports pointer + keyboard (WAI-ARIA window splitter) resizing, RTL, per-column min/max widths, and proportional-column preservation (resizes the neighbor so the table stays full-width). Commits widths on release.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableColumnSettings": {
+   "description": "Headless column visibility and ordering management for Table. T is the row type; TypeScript cannot infer it from the config, so it defaults to Record<string, unknown>, which a Table with typed rows rejects: pass it, as in `useTableColumnSettings<Walk>(…)` for `<Table<Walk>>`. When the column keys have a narrower type than string (a union, or keys that useTableColumnSettingsState infers from its columns), pass both: `useTableColumnSettings<Walk, WalkColumnKey>(…)`. Provides filtered columns, toggle helpers, and pre-built MultiSelector options for a column picker UI.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableColumnSettingsState": {
+   "description": "",
+   "keywords": [
+    "table",
+    "column",
+    "columns",
+    "column settings",
+    "column visibility",
+    "table settings",
+    "useTableColumnSettingsState",
+    "useTableColumnSettings"
+   ],
+   "targets": []
+  },
+  "useTableColumnsVirtualization": {
+   "description": "Returns an opaque capability for Table column windowing. Pass the capability to Table.virtualization and keep the complete data, columns, explicit stable idKey and plugins on Table. Columns keep their declared widths: an overflowing Table renders at its minimum width, and the window uses the width each column has there. Pinned columns from useTableStickyColumns always mount; only the columns between the pinned runs window, with a few overscan columns on each side. When the Table's scroll area is at least as wide as the Table's minimum width, every column mounts. A focused cell keeps its column mounted while it scrolls out of view, until focus leaves the Table or moves to another cell. Changing column order, widths, visibility or pinning keeps the first visible column and its scroll offset. Supported tables have one header row, flat rows, no cell that spans columns and single-line content; explicit wrapping, arbitrary custom renderers, non-flat rows, invalid identity, a caller-provided scrollWrapper or a min-width wider than the column floors render every column. To window rows and columns together, pass both capabilities as a list: Table.virtualization={[rows, columns]}. Mounted cells keep native table semantics and full-table column positions; unmounted columns are not promised screen-reader discovery. Keep the capability on the Table for its whole life: adding or removing it remounts the table, which resets focus and scroll position. Changing initialViewportWidth does not remount it.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableFilterState": {
+   "description": "Managed state hook for table filtering. Returns filters (the current filter map), onFilterChange, and clearAll (clears every filter, for example from a \"Clear filters\" button in the Table emptyState). Pass filters and onFilterChange to useTableFiltering.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableFiltering": {
+   "description": "Table plugin that adds inline column filters with popover or inline controls. T is the row type; TypeScript cannot infer it from the config, so it defaults to Record<string, unknown>, which a Table with typed rows rejects: pass it, as in `useTableFiltering<Walk>(…)` for `<Table<Walk>>`. Pairs with useTableFilterState for managed state. Supports text, select, multi-select, date, and number filter types via PowerSearch field definitions. The plugin renders the filter controls only; it does not remove rows. Filter the data yourself (toSearchFilters with applyFilters from usePowerSearchConfig) and pass the result to Table. When no row matches, Table shows its emptyState prop.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableGroupedRows": {
+   "description": "Hook that groups a flat data array into collapsible section rows. Each distinct groupBy value becomes a full-width section-header row with a chevron toggle, the group label, and a member count; collapsing hides that group's data rows while keeping the header visible. The disclosure state lives on the chevron button, not the native table row. Mirrors useTableTreeState: the consumer owns the collapsedGroups set and the hook returns {data, plugin, idKey}: pass them to Table as data, plugins, and idKey respectively. Grouping runs on the rows you hand it, so with pagination the order is filter, sort, slice, then group: sort by the group key first and the user's keys second, so a section's rows stay contiguous and each page appends to the bottom of the table instead of splicing rows in above the reader. A page that ends on a row count still cuts mid-section, and the heading then counts what has loaded rather than what exists: \"6\" quietly becoming \"10\". Where the full result set is in hand, carry the cut forward to the end of the section it lands in: every rendered section is then whole and its count is a total.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableInfiniteScroll": {
+   "description": "Incrementally load flat Table data with one shared automatic/manual request lifecycle. Returns a stable TablePlugin<T>. A localized Load more Button stays available while hasMore is true; IntersectionObserver adds automatic loading when the end sentinel is visible. The Button remains mounted and focusable while busy and owns the loading announcement.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTablePagination": {
+   "description": "Headless pagination plugin for Table. Call with a config object: `useTablePagination({ page, onPageChange, totalItems })`. Returns a TablePlugin to pass to `<Table plugins={{ pagination: paginationPlugin }} />`.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableRowExpansion": {
+   "description": "Hook that returns a TablePlugin which expands a full-width detail panel below a row, rendered by the consumer via renderExpanded(item). Adds a leading chevron column and a right-click \"Expand/Collapse row\" action; the consumer owns the expandedKeys set. The panel spans the row but starts its content at the first column, past the chevron, so detail lines up with the labels above it; the inset follows the table density. Use it for master-detail rows (order details, forms, charts, nested tables). For hierarchical data where child rows reuse the parent columns, use useTableTreeData + useTableTreeState instead.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableRowIndex": {
+   "description": "Hook that returns a TablePlugin which prepends a right-aligned, monospaced row-number column, starting at 1 by default. Without data, Table supplies row positions; with data, ordinary numbers follow that array. Windowed rows use the parent Table logical position directly; nondefault startFrom values use full rendering.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableRowStatus": {
+   "description": "Hook that returns a TablePlugin which prepends a narrow column signaling per-row status. Return {status, label} for a semantic success, warning, or error: Table resolves the matching glyph and tone through the active theme. Return {color, icon?, label} for a custom marker: every color is paint-only, an omitted icon renders the stable 8px dot, and an explicit icon renders that caller-selected glyph. Named custom icons keep their released Icon color mapping; raw CSS custom icons inherit the caller's exact paint instead of the previous primary fallback. Existing callers require no source migration. label is required and becomes the accessible image name plus supplemental hover tooltip; return null for no indicator. The column header is visually blank but carries a screen-reader-only localized name (\"Row status\", i18n key @astryx.table.rowStatus.columnHeader). Memoize getStatus with useCallback for a stable plugin identity.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableRowsVirtualization": {
+   "description": "Returns an opaque capability for fixed-height flat-row Table windowing. Pass the capability to Table.virtualization and keep the complete data, columns, explicit stable idKey and plugins on Table. Sizes are positive finite CSS pixels. The Table scrolls inside the height its parent gives it and fills all of it. Give the Table's parent a height, fixed or relative, or a flex child, so windowing can bound the rows; with no height every row renders. Make the Table the parent's only child, or a flex child with min-height: 0 beside a heading or toolbar. Supported rows use single-line content; explicit wrapping, arbitrary custom renderers, non-flat rows or invalid identity use ordinary full rendering. Windowing uses the Table-owned scroll wrapper; a caller-provided scrollWrapper takes diagnostic full-render fallback. Mounted rows retain native table semantics and full-table positions; unmounted rows are not promised screen-reader discovery.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableSelection": {
+   "description": "Hook that returns a TablePlugin implementing row selection with checkboxes, select-all, and aria-selected. Uses React Context for independent checkbox re-renders.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableSelectionState": {
+   "description": "State management companion for useTableSelection that returns {selectionConfig, selectionState}: selectionConfig (UseTableSelectionConfig<T>) goes to useTableSelection, and selectionState (TableSelectionState) has selectedKeys: ReadonlySet<string>, selectedCount: number, hasSelection: boolean, and clearSelection: () => void, for a bulk-action bar such as TableSelectionToolbar. selectedKeys holds the complete selection, also keys outside the current view, and clearSelection clears all of them. Handles disabled/selectable row filtering for select-all automatically: disabled rows are frozen (preserved across select-all/deselect-all), non-selectable rows are excluded.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableSortable": {
+   "description": "Headless sort plugin for Table: it adds the sort controls and indicators to the headers of sortable columns, but it does not reorder the rows; you sort data yourself, or use useTableSortableState, which returns sortedData. Call with a config object: `useTableSortable({ sort, onSortChange })`. Returns a TablePlugin to pass to `<Table plugins={{ sort: sortPlugin }} />`. A column gets a sort control only when it sets `sortable: true` (sort key = column key) or `sortable: {sortKey}`.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableSortableState": {
+   "description": "",
+   "keywords": [
+    "table",
+    "sort",
+    "sorting",
+    "multi-sort",
+    "sort state",
+    "comparator",
+    "useTableSortable",
+    "local sort"
+   ],
+   "targets": []
+  },
+  "useTableStickyColumns": {
+   "description": "Hook that returns a TablePlugin which pins a contiguous run of columns to the start and/or end edge of the table. T is the row type; TypeScript cannot infer it from the config, so it defaults to Record<string, unknown>, which a Table with typed rows rejects: pass it, as in `useTableStickyColumns<Walk>(…)` for `<Table<Walk>>`. Pinned columns get cumulative offsets and a soft, scroll-aware shadow over the scrolling content. An empty config ({}) is a valid no-op that pins nothing.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableTreeData": {
+   "description": "Headless tree plugin for Table: renders nested rows with per-level indentation and expand/collapse chevrons in the tree column (the first column by default), and follows the disclosure pattern: each expand/collapse button carries aria-expanded and, while expanded, aria-controls naming its child rows; indentation shows the hierarchy visually. Composable with the other Table plugins: the canonical plugin order places tree before selection, so the checkbox column lands left of the indented tree column. Feed it the treeConfig from useTableTreeState, or construct the config directly for server-driven or pre-flattened trees. When no row is expandable (flat data), every transform is a pass-through and the table renders identically to one without the plugin. Known limitation: the tree column wraps its cell content, so textOverflow=\"truncate\" tooltips do not apply within the tree column.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTableTreeState": {
+   "description": "State management companion for useTableTreeData. Owns the expanded set (controlled or uncontrolled) and flattens nested data into the visible row array; collapsed subtrees are unmounted, not hidden, so the table body contains exactly the visible rows. Returns expandAll/collapseAll helpers, the aggregate isAllExpanded state (true/false/indeterminate) for a header expand-all control, and a ready-to-use config for the tree plugin. Note: because collapsed rows unmount, cell-local React state inside collapsed subtrees is lost on collapse; lift state that must survive.",
+   "keywords": [],
+   "targets": []
+  },
+  "useTheme": {
+   "description": "",
+   "keywords": [
+    "theme",
+    "tokens",
+    "color",
+    "mode",
+    "dark",
+    "light",
+    "provider",
+    "data visualization",
+    "canvas",
+    "svg",
+    "chart"
+   ],
+   "targets": []
+  },
+  "useThemeName": {
+   "description": "",
+   "keywords": [
+    "theme",
+    "name",
+    "identity",
+    "provider",
+    "icon"
+   ],
+   "targets": []
+  },
+  "useToast": {
+   "description": "",
+   "keywords": [
+    "toast",
+    "notification",
+    "snackbar",
+    "alert",
+    "message",
+    "feedback",
+    "flash"
+   ],
+   "targets": []
+  },
+  "useTooltip": {
+   "description": "",
+   "keywords": [
+    "tooltip",
+    "hint",
+    "label",
+    "hover",
+    "info",
+    "title",
+    "floating"
+   ],
+   "targets": []
+  },
+  "useTranslator": {
+   "description": "",
+   "keywords": [
+    "i18n",
+    "internationalization",
+    "localization",
+    "translation",
+    "translate",
+    "locale",
+    "hook"
+   ],
+   "targets": []
+  },
+  "useTreeFocus": {
+   "description": "",
+   "keywords": [
+    "tree",
+    "treeview",
+    "focus",
+    "keyboard",
+    "navigation",
+    "arrow",
+    "expand",
+    "collapse",
+    "roving",
+    "tabindex",
+    "a11y",
+    "wai-aria",
+    "apg"
+   ],
+   "targets": []
+  },
+  "useTruncation": {
+   "description": "",
+   "keywords": [
+    "truncation",
+    "truncate",
+    "ellipsis",
+    "overflow",
+    "line-clamp",
+    "clamp",
+    "tooltip",
+    "full text",
+    "text cut off",
+    "table cell"
+   ],
+   "targets": []
+  },
+  "useTypeahead": {
+   "description": "",
+   "keywords": [
+    "typeahead",
+    "type to focus",
+    "first character",
+    "keyboard",
+    "search",
+    "jump",
+    "menu",
+    "listbox",
+    "select",
+    "apg",
+    "accessibility",
+    "a11y"
+   ],
+   "targets": []
+  }
+ }
+}

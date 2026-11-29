@@ -242,6 +242,6 @@ const columns: TableColumn<MemberRow>[] = [
     :title="removalTitle"
     description="They lose access to this workspace right away. You can invite them again later."
     action-label="Remove"
-    :on-open-change="onRemovalOpenChange"
-    :on-action="confirmRemoval" />
+    :onOpenChange="onRemovalOpenChange"
+    :onAction="confirmRemoval" />
 </template>

@@ -96,7 +96,6 @@ const theme = themeProps('alert-dialog');
 const fullWidth = {width: '100%'} as const;
 
 function handleOpenChange(next: boolean): void {
-  props.onOpenChange?.(next);
   emit('openChange', next);
 }
 

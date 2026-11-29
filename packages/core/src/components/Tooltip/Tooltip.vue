@@ -241,8 +241,8 @@ defineExpose({
 
   /* ---- content：内边距与换行 -------------------------------------------- */
   .astryx-tooltip__content {
-    padding-block-start: var(--spacing-1);
-    padding-block-end: var(--spacing-1);
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
     padding-inline-start: var(--spacing-2);
     padding-inline-end: var(--spacing-2);
     max-width: 300px;

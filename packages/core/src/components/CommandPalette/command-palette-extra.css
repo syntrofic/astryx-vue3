@@ -31,25 +31,6 @@
     outline-offset: var(--focus-outline-offset);
   }
 
-  /* ---- 条目：hover / 按压 overlay（官方 interactionOverlayStyles.backgroundColor） ---- */
-  .astryx-command-palette-item {
-    --_press-paint: color-mix(
-      in srgb,
-      var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),
-      transparent
-    );
-    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
-  }
-
-  .astryx-command-palette-item:not([data-disabled])[data-astryx-press='on'],
-  .astryx-command-palette-item:not([data-disabled])[data-astryx-press='fading'] {
-    --astryx-press-alpha: 1;
-    background-image: var(--_press-paint-image);
-  }
-
-  @media (hover: hover) {
-    .astryx-command-palette-item:not([data-disabled]):hover {
-      background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
-    }
-  }
+  /* 条目 hover/按压 overlay 由共享类 astryx-interaction-overlay--background-color 承担
+     （官方 interactionOverlayStyles.backgroundColor 同源，本地副本已移除）。 */
 }

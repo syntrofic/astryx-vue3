@@ -9,6 +9,7 @@
 
 /** HTML ARIA role（官方 `React.AriaRole`；Vue 无对应导出，用 string 收窄到官方常用值）。 */
 type AriaRole = string;
+import type {VNodeChild} from 'vue';
 import type {SizeValue, SpacingStep, XStyle} from '../../utils';
 
 export type {SizeValue};
@@ -19,7 +20,7 @@ export interface LayoutHeaderProps {
   className?: string;
 
   /** 头部内容（默认插槽的等价物；Vue 推荐默认插槽）。 */
-  children?: unknown;
+  children?: VNodeChild;
   /** 底部是否画主题分隔线；默认取父 Layout 的 `defaultHasDividers`，否则 false。 */
   hasDivider?: boolean;
   /** 头部高度；数字按 px，字符串原样。 */

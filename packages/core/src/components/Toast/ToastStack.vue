@@ -214,8 +214,8 @@ onBeforeUnmount(() => {
     display: flex;
     box-sizing: border-box;
     flex-direction: column;
-    padding-block-start: max(var(--spacing-4), env(safe-area-inset-top, 0px));
-    padding-block-end: calc(var(--spacing-4) + env(safe-area-inset-bottom, 0px));
+    padding-top: max(var(--spacing-4), env(safe-area-inset-top, 0px));
+    padding-bottom: calc(var(--spacing-4) + env(safe-area-inset-bottom, 0px));
     padding-inline-start: max(var(--spacing-4), env(safe-area-inset-left, 0px));
     padding-inline-end: max(var(--spacing-4), env(safe-area-inset-right, 0px));
     pointer-events: none;
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
 
   @media (pointer: coarse) {
     .astryx-toast__viewport {
-      padding-block-end: calc(var(--spacing-4) + max(env(safe-area-inset-bottom, 0px), 34px));
+      padding-bottom: calc(var(--spacing-4) + max(env(safe-area-inset-bottom, 0px), 34px));
     }
   }
 
@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
   @starting-style {
     .astryx-toast__row--entering {
       grid-template-rows: 0fr;
-      padding-block-end: 0;
+      padding-bottom: 0;
     }
   }
 
@@ -311,24 +311,24 @@ onBeforeUnmount(() => {
      grid track. The wrapper nearest the viewport edge drops that padding; the
      child flips because top stacks use column-reverse. */
   .astryx-toast__row--gap {
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
 
   .astryx-toast__row--gap-reversed {
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
 
   .astryx-toast__row--gap:last-child {
-    padding-block-end: 0;
+    padding-bottom: 0;
   }
 
   .astryx-toast__row--gap-reversed:first-child {
-    padding-block-end: 0;
+    padding-bottom: 0;
   }
 
   .astryx-toast__row--exiting {
     grid-template-rows: 0fr;
-    padding-block-end: 0;
+    padding-bottom: 0;
   }
 
   .astryx-toast__row-inner {

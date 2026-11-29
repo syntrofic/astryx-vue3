@@ -12,12 +12,15 @@
  * - `{name}`               普通插值（`values` 里取不到时抛错，与 ICU 行为一致）
  * - `{name, number}`       `Intl.NumberFormat(locale)`（含 FileInput 的 `::group-off` 和 `::.0 group-off`）
  * - `{name, plural, …}`    `=N` 精确选择器 + `zero/one/two/few/many/other`
- *                          （`Intl.PluralRules(locale).select`）+ `#` 占位
+ *                          （`Intl.PluralRules(locale, {type:'cardinal'}).select`）+ `#` 占位
+ * - `{name, selectordinal, …}`
+ *                          同 plural 的选择器/offset/# 规则，但用
+ *                          `Intl.PluralRules(locale, {type:'ordinal'}).select`
  * - `{name, select, …}`    字符串精确选择器 + `other`
  * - ICU 单引号转义         `''` → `'`；`'…'` 内文本原样输出
  *
  * 未实现（官方 `intl-messageformat` 支持、但 shipped catalog 不使用）：
- * `selectordinal`、`{x, date}` / `{x, time}`、其他 `number` skeleton（`::currency/…`）。
+ * `{x, date}` / `{x, time}`、富文本 tag、其他 `number` skeleton（`::currency/…`）。
  * `offset:N` 已实现（官方 catalog 未使用，但语法简单、为对齐 ICU 一并支持）。
  * 遇到这些语法会抛出明确错误，而不是静默产出错误文案；详见
  * docs/parity/InternationalizationProvider.md「已登记偏差」。
@@ -34,6 +37,7 @@ type FormatNode =
   | {
       readonly type: 'plural';
       readonly name: string;
+      readonly pluralType: 'cardinal' | 'ordinal';
       readonly offset: number;
       readonly cases: ReadonlyMap<string, readonly FormatNode[]>;
     }
@@ -62,11 +66,15 @@ function numberFormat(locale: string, style?: NumberStyle): Intl.NumberFormat {
   return format;
 }
 
-function pluralRules(locale: string): Intl.PluralRules {
-  let rules = pluralRulesCache.get(locale);
+function pluralRules(
+  locale: string,
+  type: 'cardinal' | 'ordinal',
+): Intl.PluralRules {
+  const key = `${locale}:${type}`;
+  let rules = pluralRulesCache.get(key);
   if (rules === undefined) {
-    rules = new Intl.PluralRules(locale);
-    pluralRulesCache.set(locale, rules);
+    rules = new Intl.PluralRules(locale, {type});
+    pluralRulesCache.set(key, rules);
   }
   return rules;
 }
@@ -174,7 +182,7 @@ class MessageParser {
       }
       if (character === '{') {
         flushText();
-        nodes.push(this.readArgument(inPlural));
+        nodes.push(this.readArgument());
         continue;
       }
       if (character === '#' && inPlural) {
@@ -190,7 +198,7 @@ class MessageParser {
     return nodes;
   }
 
-  private readArgument(inPlural: boolean): FormatNode {
+  private readArgument(): FormatNode {
     this.position += 1; // `{`
     this.skipWhitespace();
     const name = this.readIdentifier();
@@ -225,12 +233,22 @@ class MessageParser {
       this.position = end + 1;
       return {type: 'arg', name, style: 'number', numberStyle: match[1] === 'group-off' ? 'group-off' : 'fixed-tenths'};
     }
-    if (formatType === 'plural' || formatType === 'select') {
+    if (
+      formatType === 'plural' ||
+      formatType === 'selectordinal' ||
+      formatType === 'select'
+    ) {
       this.expect(',');
-      const isPlural = formatType === 'plural';
-      const {cases, offset} = this.readCases(isPlural, inPlural || isPlural);
+      const isPlural = formatType !== 'select';
+      const {cases, offset} = this.readCases(formatType, isPlural);
       if (isPlural) {
-        return {type: 'plural', name, offset, cases};
+        return {
+          type: 'plural',
+          name,
+          pluralType: formatType === 'selectordinal' ? 'ordinal' : 'cardinal',
+          offset,
+          cases,
+        };
       }
       return {type: 'select', name, cases};
     }
@@ -240,11 +258,14 @@ class MessageParser {
   }
 
   private readCases(
-    isPlural: boolean,
+    formatType: 'plural' | 'selectordinal' | 'select',
     inPlural: boolean,
   ): {cases: Map<string, readonly FormatNode[]>; offset: number} {
     const cases = new Map<string, readonly FormatNode[]>();
+    const selectors = new Set<string>();
+    const isPlural = formatType !== 'select';
     let offset = 0;
+    let allowOffset = isPlural;
     for (;;) {
       this.skipWhitespace();
       if (this.peek() === '}') {
@@ -253,29 +274,66 @@ class MessageParser {
       }
       if (this.peek() === '') {
         throw new Error(
-          `astryx-i18n: unterminated ${isPlural ? 'plural' : 'select'} in ${JSON.stringify(this.source)}`,
+          `astryx-i18n: unterminated ${formatType} in ${JSON.stringify(this.source)}`,
         );
       }
-      const selector = this.readIdentifier();
-      if (selector.length === 0) {
-        throw new Error(
-          `astryx-i18n: empty selector at index ${this.position} in ${JSON.stringify(this.source)}`,
-        );
-      }
-      if (isPlural && selector.startsWith('offset:')) {
-        const parsed = Number(selector.slice('offset:'.length));
-        if (!Number.isFinite(parsed)) {
+      let selector = this.readIdentifier();
+      if (allowOffset && selector.startsWith('offset:')) {
+        let offsetText = selector.slice('offset:'.length);
+        if (offsetText.length === 0) {
+          this.skipWhitespace();
+          offsetText = this.readIdentifier();
+        }
+        if (!/^[+-]?\d+$/.test(offsetText)) {
+          throw new Error(
+            `astryx-i18n: invalid plural offset "${selector}" in ${JSON.stringify(this.source)}`,
+          );
+        }
+        const parsed = Number(offsetText);
+        if (!Number.isSafeInteger(parsed)) {
           throw new Error(
             `astryx-i18n: invalid plural offset "${selector}" in ${JSON.stringify(this.source)}`,
           );
         }
         offset = parsed;
+        allowOffset = false;
         continue;
       }
+      if (isPlural && selector.startsWith('=')) {
+        // `=N` 是精确选择器；保留源码拼写（`=01` 与 `=1` 是两个键），
+        // 但数值部分必须像官方 parser 一样是 safe integer。小数点、空格或
+        // 其它后缀在这里就是 parse error，而不是另类的字符串键。
+        const digits = selector.slice(1);
+        if (!/^[+-]?\d+$/.test(digits) || !Number.isSafeInteger(Number(digits))) {
+          throw new Error(
+            `astryx-i18n: invalid plural selector "${selector}" in ${JSON.stringify(this.source)}`,
+          );
+        }
+      }
+      if (selector.length === 0) {
+        throw new Error(
+          `astryx-i18n: empty selector at index ${this.position} in ${JSON.stringify(this.source)}`,
+        );
+      }
+      if (selectors.has(selector)) {
+        throw new Error(
+          `astryx-i18n: duplicate selector "${selector}" in ${JSON.stringify(this.source)}`,
+        );
+      }
+      selectors.add(selector);
       this.expect('{');
+      // `#` 只在当前 plural/selectordinal 分支的消息文本中特殊；进入 select
+      // 分支后恢复字面量（intl-messageformat 的 parentArgType 语义），外层
+      // plural 的 `#` 不会穿过 select 继承。
       const branch = this.parseNodes(inPlural, true);
       this.expect('}');
       cases.set(selector, branch);
+      allowOffset = false;
+    }
+    if (!cases.has('other')) {
+      throw new Error(
+        `astryx-i18n: missing required "other" selector in ${JSON.stringify(this.source)}`,
+      );
     }
     return {cases, offset};
   }
@@ -299,11 +357,10 @@ interface RenderContext {
 }
 
 function formatNumberValue(locale: string, value: unknown, style?: NumberStyle): string {
-  const numeric = typeof value === 'number' ? value : Number(value);
-  if (Number.isNaN(numeric)) {
-    return String(value);
-  }
-  return numberFormat(locale, style).format(numeric);
+  // `Intl.NumberFormat.format` performs the same numeric coercion as the
+  // official formatter. Keep bigint intact: converting it to number first
+  // loses integer precision above 2^53.
+  return numberFormat(locale, style).format(value as number);
 }
 
 function renderNodes(nodes: readonly FormatNode[], context: RenderContext): string {
@@ -316,33 +373,51 @@ function renderNodes(nodes: readonly FormatNode[], context: RenderContext): stri
       case 'pound':
         output +=
           context.pluralNumber === undefined
-            ? '#'
+            ? ''
             : numberFormat(context.locale).format(context.pluralNumber);
         break;
       case 'arg': {
-        const value = context.values[node.name];
-        if (value === undefined) {
+        if (!(node.name in context.values)) {
           throw new Error(`astryx-i18n: missing value "${node.name}" for message argument`);
         }
-        output += node.style === 'number' ? formatNumberValue(context.locale, value, node.numberStyle) : String(value);
+        const value = context.values[node.name];
+        if (node.style === 'number') {
+          output += formatNumberValue(context.locale, value, node.numberStyle);
+        } else if (
+          !value ||
+          typeof value === 'string' ||
+          typeof value === 'number' ||
+          typeof value === 'bigint'
+        ) {
+          // intl-messageformat writes falsy non-number argument values
+          // (undefined/null/false) as empty strings.
+          output +=
+            typeof value === 'string' ||
+            typeof value === 'number' ||
+            typeof value === 'bigint'
+              ? String(value)
+              : '';
+        } else {
+          output += String(value);
+        }
         break;
       }
       case 'plural': {
-        const value = context.values[node.name];
-        if (value === undefined) {
+        if (!(node.name in context.values)) {
           throw new Error(`astryx-i18n: missing value "${node.name}" for plural argument`);
         }
-        const numeric = typeof value === 'number' ? value : Number(value);
-        if (Number.isNaN(numeric)) {
-          throw new Error(
-            `astryx-i18n: non-numeric plural value for "${node.name}": ${String(value)}`,
-          );
-        }
-        const offsetValue = numeric - node.offset;
-        let branch =
-          Number.isInteger(numeric) ? node.cases.get(`=${numeric}`) : undefined;
+        const value = context.values[node.name];
+        // intl-messageformat compares exact selectors by the value's raw key
+        // string (`=${value}`), before numeric coercion. Thus numeric 1 does
+        // not match `=01`, while the string value "01" does.
+        let branch = node.cases.get(`=${value as string}`);
+        const numericValue =
+          typeof value === 'bigint' ? Number(value) : (value as number);
+        const offsetValue = numericValue - node.offset;
         if (branch === undefined) {
-          branch = node.cases.get(pluralRules(context.locale).select(offsetValue));
+          branch = node.cases.get(
+            pluralRules(context.locale, node.pluralType).select(offsetValue),
+          );
         }
         if (branch === undefined) {
           branch = node.cases.get('other');
@@ -354,17 +429,18 @@ function renderNodes(nodes: readonly FormatNode[], context: RenderContext): stri
         break;
       }
       case 'select': {
-        const value = context.values[node.name];
-        if (value === undefined) {
+        if (!(node.name in context.values)) {
           throw new Error(`astryx-i18n: missing value "${node.name}" for select argument`);
         }
+        const value = context.values[node.name];
         const branch =
           node.cases.get(String(value)) ?? node.cases.get('other');
         if (branch === undefined) {
           throw new Error(`astryx-i18n: no select case matched "${node.name}"`);
         }
-        // select 分支继承外层 plural 的 `#`（ICU 语义）。
-        output += renderNodes(branch, context);
+        // intl-messageformat does not carry the outer plural value through a
+        // select branch: `#` there is a literal parsed in the select context.
+        output += renderNodes(branch, {...context, pluralNumber: undefined});
         break;
       }
     }

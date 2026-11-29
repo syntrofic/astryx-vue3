@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Adapted from Astryx Lab ChartTooltip v0.7.17 (MIT).
-import {computed, h, ref} from 'vue';
+import {computed, h, ref, useId} from 'vue';
 import {Layer} from '@syntrofic/core/Layer';
 import type {ChartTooltipProps, DataPoint} from './Chart.types';
 import {useChart} from './ChartContext';
@@ -13,6 +13,7 @@ const props = withDefaults(defineProps<ChartTooltipProps>(), {
 });
 interface HoverState {index: number; point: DataPoint}
 const chart = useChart();
+const tooltipId = useId();
 const hovered = ref<HoverState | null>(null);
 const coordinates = ref({x: 0, y: 0});
 let contact: number | undefined;
@@ -124,10 +125,10 @@ const cardBody = () => content.value;
       </g>
     </template>
   </g>
-  <Layer v-if="portal" mode="fixed" :open="content != null" :teleport-to="portal"
+  <Layer v-if="portal && content != null" mode="fixed" :open="true" :teleport-to="portal"
     :x="coordinates.x" :y="coordinates.y" :dismiss-on-outside-press="false" :return-focus="false"
-    role="tooltip" :xstyle="{pointerEvents: 'none'}" @update:open="open => { if (!open) clear(); }">
-    <div v-if="content != null" style="background: var(--color-background-popover); border: 1px solid var(--color-border);
+    role="tooltip" :aria-labelledby="tooltipId" :xstyle="{pointerEvents: 'none'}" @update:open="open => { if (!open) clear(); }">
+    <div v-if="content != null" :id="tooltipId" style="background: var(--color-background-popover); border: 1px solid var(--color-border);
       border-radius: 8px; padding: 8px 12px; box-shadow: var(--shadow-med); white-space: nowrap; width: fit-content; pointer-events: none">
       <component :is="cardBody" />
     </div>

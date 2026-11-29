@@ -1,0 +1,45 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "9cf64a58da7db318f08dda6aa5e37d8516c62af419bef98ae56b1b5307a8fddd",
+  "slice": null,
+  "chromium": true,
+  "status": "failed",
+  "passed": 0,
+  "failed": 1,
+  "results": [
+    {
+      "key": "lab__MediaVolume",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaVolume",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "failed",
+          "error": "[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-volume\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch.\nHydration completed but contains mismatches."
+        }
+      ]
+    }
+  ]
+}

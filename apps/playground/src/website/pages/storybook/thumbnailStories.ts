@@ -70,7 +70,7 @@ export default [
   ], 'hover', {
     title: 'Remove on hover',
     note: 'Remove button is hidden until you hover the thumbnail (or focus it with the keyboard).',
-    noteColor: '#888',
+    noteColor: '#595959',
   }),
   undoable('WithCaption', {src: warm, alt: 'Photo with metadata', label: 'screenshot.png'}),
   simple('Clickable', {src: mixed, alt: 'Clickable thumbnail', label: 'preview.jpg', onClick: () => alert('Clicked!')}),

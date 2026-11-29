@@ -90,7 +90,7 @@ import {Avatar, AvatarStatusDot} from '@syntrofic/core/Avatar';
     </template>
   </Avatar>
   <Avatar name="John Doe" href="/users/john" />
-  <Avatar name="John Doe" :on-click="openProfile" />
+  <Avatar name="John Doe" :onClick="openProfile" />
 </template>
 ```
 

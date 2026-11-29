@@ -48,15 +48,15 @@ onBeforeUnmount(() => holdLayer(id, false));
     :placement="sliderPlacement" :class="className" :style="[xstyle, style]">
     <DropdownMenu v-if="variant === 'menu'" :button="menuButton"
       @open-change="next => holdLayer(id, next)">
-      <DropdownMenuRadioGroup :label="t('@astryx.mediaPlayer.playbackSpeed')" :value="String(active)" :on-change="select">
+      <DropdownMenuRadioGroup :label="t('@astryx.mediaPlayer.playbackSpeed')" :value="String(active)" :onChange="select">
         <DropdownMenuRadioItem v-for="rate in rates" :key="rate" :value="String(rate)" :label="label(rate)" />
       </DropdownMenuRadioGroup>
     </DropdownMenu>
     <Button v-else :label="label(active)" :aria-label="ariaLabel" :size="size" variant="ghost"
-      :class="buttonClass" :on-click="toggle" />
+      :class="buttonClass" :onClick="toggle" />
     <template #slider="{gap}">
       <Slider :label="t('@astryx.mediaPlayer.playbackSpeed')" is-label-hidden :value="rateIndex" :min="0" :max="Math.max(rates.length - 1, 1)"
-        :step="1" value-display="tooltip" :format-value="index => label(rates[index] ?? 1)" :on-change="change" :width="88"
+        :step="1" value-display="tooltip" :format-value="index => label(rates[index] ?? 1)" @change="change" :width="88"
         :container-xstyle="gap" :container-class-name="themeProps('media-playback-rate-slider').class" />
     </template>
   </MediaControlGroup>

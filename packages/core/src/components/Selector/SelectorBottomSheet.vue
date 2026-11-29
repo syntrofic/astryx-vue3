@@ -70,7 +70,7 @@ watch(() => props.open, (open, _previous, onCleanup) => {
   }
 
   .astryx-selector__sheet-heading {
-    margin-block-end: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
     margin-inline: var(--spacing-3);
   }
 }

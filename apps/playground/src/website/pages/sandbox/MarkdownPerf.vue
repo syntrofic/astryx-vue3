@@ -78,25 +78,25 @@ const bursts = ['64', '256', '1024'];
           <HStack :gap="4" v-align="center" wrap="wrap">
             <SegmentedControl :value="profileId" label="Plugin profile" :is-disabled="running"
               disabled-message="Stop the active run before changing profiles." size="sm"
-              :on-change="value => { if (value === 'soft-breaks') profileId = value; }">
+              :onChange="value => { if (value === 'soft-breaks') profileId = value; }">
               <SegmentedControlItem v-for="item in MARKDOWN_BENCHMARK_PROFILES" :key="item.id" :value="item.id" :label="item.label" />
             </SegmentedControl>
             <SegmentedControl :value="pipeline" label="Pipeline" :is-disabled="running" size="sm"
               disabled-message="Stop the active run before changing pipelines."
-              :on-change="value => { if (value === 'baseline' || value === 'plugin') pipeline = value; }">
+              :onChange="value => { if (value === 'baseline' || value === 'plugin') pipeline = value; }">
               <SegmentedControlItem value="baseline" label="Empty" />
               <SegmentedControlItem value="plugin" label="Plugin" />
             </SegmentedControl>
             <SegmentedControl :value="density" label="Claim density" :is-disabled="running" size="sm"
               disabled-message="Stop the active run before changing claim density."
-              :on-change="value => { if (value === 'none' || value === 'sparse' || value === 'dense') density = value; }">
+              :onChange="value => { if (value === 'none' || value === 'sparse' || value === 'dense') density = value; }">
               <SegmentedControlItem value="none" label="No claims" />
               <SegmentedControlItem value="sparse" label="Sparse" />
               <SegmentedControlItem value="dense" label="Dense" />
             </SegmentedControl>
             <SegmentedControl :value="mode" label="Render mode" :is-disabled="running" size="sm"
               disabled-message="Stop the active run before changing render mode."
-              :on-change="value => { if (value === 'complete' || value === 'streaming') mode = value; }">
+              :onChange="value => { if (value === 'complete' || value === 'streaming') mode = value; }">
               <SegmentedControlItem value="complete" label="Complete" />
               <SegmentedControlItem value="streaming" label="Streaming" />
             </SegmentedControl>
@@ -108,8 +108,8 @@ const bursts = ['64', '256', '1024'];
               :disabled-message="running ? 'Stop the active run before changing burst size.' : 'Burst size applies only to streaming runs.'">
               <SegmentedControlItem v-for="value in bursts" :key="value" :value="value" :label="`${value} chars`" />
             </SegmentedControl>
-            <Button :label="running ? 'Restart benchmark' : 'Run benchmark'" :on-click="start" />
-            <Button label="Stop" variant="secondary" :is-disabled="!running" :on-click="stop" />
+            <Button :label="running ? 'Restart benchmark' : 'Run benchmark'" :onClick="start" />
+            <Button label="Stop" variant="secondary" :is-disabled="!running" :onClick="stop" />
           </HStack>
         </Section>
         <Grid :columns="{minWidth: 360, max: 2}" :gap="4">

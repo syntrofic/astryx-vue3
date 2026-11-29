@@ -12,7 +12,7 @@
     :end-content="endContent"
     :align="align"
     :density="density"
-    :on-click="onClick"
+    :onClick="onClick"
     :interactive-ref="interactiveRef"
     :interactive-el="interactiveEl"
     :href="href"
@@ -82,7 +82,7 @@ import {
 import type {ItemSwipeActions, ItemSwipeBehavior, Swipe} from '../Item';
 import {swipeWithItemKey} from '../Swipe';
 import {ListContext} from './ListContext';
-import {ListLayoutDetachContext} from './useListLayoutMotion';
+import {isReportedRow, keepPresentation} from './useListLayoutMotion';
 import CheckboxInput from '../CheckboxInput/CheckboxInput.vue';
 import {type ListMarker} from './ListContext';
 import ListReorderHandle from './ListReorderHandle.vue';
@@ -261,10 +261,16 @@ const rootEl = computed<HTMLElement | null>(() => {
   const exposed = itemRef.value as {el?: HTMLElement | null} | null;
   return exposed?.el ?? null;
 });
-const captureExit = inject(ListLayoutDetachContext, null);
+// 官方 `keepPresentationOnDetach`（ListItem.tsx L421-L429）：行脱离文档、但仍
+// 在文档中时，把行与其部件上 Web Animations 呈现的样子（如 swipe 在合成器上的
+// 位移）记成内联样式，行的退出写回它们。只有本次提交被列表报告过的行能退出，
+// 所以未报告的行什么都不记。onBeforeUnmount 在子组件（swipe 层等）的清理之前
+// 运行，位移此时还在行上。
 onBeforeUnmount(() => {
   const row = rootEl.value;
-  if (row) captureExit?.(row);
+  if (row != null && isReportedRow(row)) {
+    keepPresentation(row);
+  }
 });
 // 官方 `hitAreaRef = useTouchHitArea(isTouchTarget)` 合并进 Item 的 ref：粗指针
 // 下整行是不可见命中带（`::after`），insets 写到行根上（行根已 relative）。
@@ -353,14 +359,14 @@ defineExpose({el: rootEl});
 
   /* ---- withDivider ---- */
   .astryx-list-item--dividers {
-    border-block-end-width: var(--border-width);
-    border-block-end-style: solid;
-    border-block-end-color: var(--color-border);
+    border-bottom-width: var(--border-width);
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-border);
     border-radius: 0;
   }
 
   .astryx-list-item--dividers:last-child {
-    border-block-end-width: 0;
+    border-bottom-width: 0;
   }
 
   .astryx-list-item--dividers::after {
@@ -462,8 +468,8 @@ defineExpose({el: rootEl});
     position: absolute;
     top: 0;
     inset-inline-start: var(--astryx-reorder-line-start, 0px);
-    inline-size: var(--astryx-reorder-line-size, 0px);
-    block-size: 2px;
+    width: var(--astryx-reorder-line-size, 0px);
+    height: 2px;
     border-radius: 1px;
     background-color: var(--color-accent);
     forced-color-adjust: none;

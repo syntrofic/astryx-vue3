@@ -86,7 +86,7 @@ onUnmounted(() => {
 <template>
   <div ref="stage" :class="[styles.stage, styles.stageTall]" @keydown.esc.stop="close">
     <div ref="trigger">
-      <Button variant="secondary" size="sm" label="Open dialog" :aria-expanded="opened" :on-click="() => show(true)" />
+      <Button variant="secondary" size="sm" label="Open dialog" :aria-expanded="opened" :onClick="() => show(true)" />
     </div>
     <div :data-open="opened" :class="[styles.scrim, mode === 'after' ? styles.scrimAfter : styles.scrimBefore]" aria-hidden="true" @click="close" />
     <div ref="panel" role="dialog" aria-label="Delete workspace?" :data-open="opened" :inert="!opened"
@@ -96,8 +96,8 @@ onUnmounted(() => {
           <Text weight="semibold">Delete workspace?</Text>
           <Text type="supporting" color="secondary">This cannot be undone.</Text>
           <HStack :gap="1.5">
-            <Button size="sm" variant="ghost" label="Cancel" :on-click="close" />
-            <Button size="sm" variant="destructive" label="Delete" :on-click="close" />
+            <Button size="sm" variant="ghost" label="Cancel" :onClick="close" />
+            <Button size="sm" variant="destructive" label="Delete" :onClick="close" />
           </HStack>
         </VStack>
       </Card>

@@ -38,7 +38,12 @@ function sourceTargets(definition) {
 export function workspaceExports(packageRoot, manifest) {
   const publicByFile = new Map();
   const fileByPublic = new Map();
+  // `./internal/*` is executable package surface for integration packages, but it
+  // is not public component API. Keep it apart so a swizzle copy carries those
+  // modules instead of importing them as if they were public.
+  const fileByExport = new Map();
   const explicit = new Set(Object.keys(manifest.exports).filter(key => !key.includes('*')));
+  const internal = key => key === './internal' || key.startsWith('./internal/');
   function register(key, path) {
     if (!path.startsWith('./src/')) return false;
     const candidate = resolve(packageRoot, path);
@@ -46,6 +51,8 @@ export function workspaceExports(packageRoot, manifest) {
     const file = realpathSync(candidate);
     if (!isWithin(packageRoot, file)) return false;
     const specifier = key === '.' ? manifest.name : `${manifest.name}/${key.slice(2)}`;
+    fileByExport.set(specifier, file);
+    if (internal(key)) return true;
     fileByPublic.set(specifier, file);
     if (!publicByFile.has(file)) publicByFile.set(file, specifier);
     return true;
@@ -68,12 +75,12 @@ export function workspaceExports(packageRoot, manifest) {
         if (!candidate.startsWith(prefix) || !candidate.endsWith(suffix)) continue;
         const name = candidate.slice(prefix.length, suffix ? -suffix.length : undefined);
         const publicKey = key.replace('*', name);
-        if (!name || explicit.has(publicKey) || fileByPublic.has(`${manifest.name}/${publicKey.slice(2)}`)) continue;
+        if (!name || explicit.has(publicKey) || fileByExport.has(`${manifest.name}/${publicKey.slice(2)}`)) continue;
         register(publicKey, parent + candidate + (nested ?? ''));
       }
     }
   }
-  return {publicByFile, fileByPublic};
+  return {publicByFile, fileByPublic, fileByExport};
 }
 
 function exportedAliases(publicByFile) {
@@ -220,45 +227,109 @@ function packageOf(specifier) {
   return first?.startsWith('@') ? `${first}/${second}` : first;
 }
 
+const stylexFile = /\.stylex\.[cm]?[jt]sx?$/u;
+
 /** A read-only graph of the Vue family entry and the local source it needs. */
 export function planVueSwizzle(root, target) {
   const entry = realpathSync(target.source);
-  const {folder, manifest} = findOwner(realpathSync(root), entry, target.packageName);
-  const {publicByFile, fileByPublic} = workspaceExports(folder, manifest);
-  const aliasesByFile = exportedAliases(publicByFile);
+  const workspace = realpathSync(root);
+  const {folder, manifest} = findOwner(workspace, entry, target.packageName);
   const sourceRoot = join(folder, 'src');
-  const isComponentFile = dirname(entry) === sourceRoot
-    ? file => file === entry
-    : file => isWithin(dirname(entry), file);
   const files = new Map();
   const dependencies = new Map();
   const publicImports = [];
-  const versions = {...manifest.devDependencies, ...manifest.dependencies, ...manifest.peerDependencies};
 
-  function rememberDependency(specifier, ref, origin) {
+  function makeContext(packageFolder, packageManifest) {
+    return {
+      folder: packageFolder,
+      manifest: packageManifest,
+      ...workspaceExports(packageFolder, packageManifest),
+      aliasesByFile: null,
+    };
+  }
+
+  const owner = makeContext(folder, manifest);
+  const contexts = new Map([[manifest.name, owner]]);
+
+  function contextForPackage(name) {
+    if (!name?.startsWith('@syntrofic/')) return null;
+    if (contexts.has(name)) return contexts.get(name);
+    const short = name.slice('@syntrofic/'.length);
+    if (!/^[a-z][a-z0-9-]*$/u.test(short)) return null;
+    const packageFolder = join(workspace, 'packages', short);
+    const manifestFile = join(packageFolder, 'package.json');
+    if (!isFile(manifestFile)) return null;
+    const packageManifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+    if (packageManifest.name !== name) return null;
+    const realFolder = realpathSync(packageFolder);
+    const context = makeContext(realFolder, packageManifest);
+    contexts.set(name, context);
+    return context;
+  }
+
+  function contextOfFile(file) {
+    for (const context of contexts.values()) {
+      if (isWithin(context.folder, file)) return context;
+    }
+    return null;
+  }
+
+  function aliasesFor(context) {
+    if (!context.aliasesByFile) context.aliasesByFile = exportedAliases(context.publicByFile);
+    return context.aliasesByFile;
+  }
+
+  function versionsFor(context) {
+    return {...context.manifest.devDependencies, ...context.manifest.dependencies, ...context.manifest.peerDependencies};
+  }
+
+  const ownerComponentFile = dirname(entry) === sourceRoot
+    ? file => file === entry
+    : file => isWithin(dirname(entry), file);
+  const isComponentFile = file => contextOfFile(file) === owner && ownerComponentFile(file);
+
+  function outputPath(file) {
+    const context = contextOfFile(file);
+    if (!context) throw new Error(`Swizzle source escapes its workspace packages: ${file}`);
+    const path = posix(relative(context.folder, file));
+    return context === owner ? path : `${context.manifest.name.slice('@syntrofic/'.length)}/${path}`;
+  }
+
+  function rememberDependency(specifier, ref, origin, importer = owner) {
     if (specifier.startsWith('#') || isBuiltin(specifier)) return;
     const name = packageOf(specifier);
     if (!name) return;
-    if (!dependencies.has(name)) {
-      const range = versions[name];
-      let dependencyVersion = range ?? '*';
-      if (range?.startsWith('workspace:')) {
-        const short = /^@syntrofic\/([a-z-]+)$/u.exec(name)?.[1];
-        const path = short && join(root, 'packages', short, 'package.json');
-        const version = path && isFile(path) ? JSON.parse(readFileSync(path, 'utf8')).version : null;
-        const operator = range.slice('workspace:'.length);
-        dependencyVersion = operator === '*' ? version ?? '*' :
-          operator === '^' || operator === '~' ? version ? operator + version : '*' : operator;
-      }
-      dependencies.set(name, name === manifest.name ? manifest.version : dependencyVersion);
+    const versions = versionsFor(importer);
+    const range = versions[name];
+    let dependencyVersion = range ?? '*';
+    if (range?.startsWith('workspace:')) {
+      const short = /^@syntrofic\/([a-z-]+)$/u.exec(name)?.[1];
+      const path = short && join(workspace, 'packages', short, 'package.json');
+      const version = path && isFile(path) ? JSON.parse(readFileSync(path, 'utf8')).version : null;
+      const operator = range.slice('workspace:'.length);
+      dependencyVersion = operator === '*' ? version ?? '*' :
+        operator === '^' || operator === '~' ? version ? operator + version : '*' : operator;
     }
+    const next = name === importer.manifest.name ? importer.manifest.version : dependencyVersion;
+    if (!dependencies.has(name) || dependencies.get(name) === '*') dependencies.set(name, next);
     if (name.startsWith('@syntrofic/')) {
       publicImports.push({specifier, names: ref.bindings?.map(binding => binding.name), origin});
     }
   }
 
+  function internalTarget(specifier) {
+    const name = packageOf(specifier);
+    if (!name?.startsWith('@syntrofic/')) return null;
+    const subpath = specifier.slice(name.length + 1);
+    if (!/^internal(?:\/|$)/u.test(subpath)) return null;
+    const context = contextForPackage(name);
+    const target = context?.fileByExport.get(specifier);
+    return target ? {context, target} : null;
+  }
+
   function visit(file) {
-    if (!isWithin(folder, file) || file === join(folder, 'package.json')) {
+    const importer = contextOfFile(file);
+    if (!importer || file === join(importer.folder, 'package.json')) {
       throw new Error(`Swizzle source escapes its package: ${file}`);
     }
     if (files.has(file)) return;
@@ -271,32 +342,55 @@ export function planVueSwizzle(root, target) {
       const suffix = ref.specifier.slice(specifier.length);
       if (!specifier) continue;
       let dependency;
+      let carriedBareImport = false;
       if (specifier.startsWith('.') || ref.asset) {
         dependency = resolveLocal(file, specifier);
-        if (!dependency) throw new Error(`Cannot resolve ${ref.specifier} from ${posix(relative(folder, file))}.`);
+        if (!dependency) throw new Error(`Cannot resolve ${ref.specifier} from ${posix(relative(importer.folder, file))}.`);
       } else {
-        dependency = fileByPublic.get(specifier);
-        if (!dependency || !isComponentFile(dependency)) {
-          rememberDependency(specifier, ref);
+        const internal = internalTarget(specifier);
+        if (!internal || stylexFile.test(internal.target)) {
+          // Public package imports stay external. So does an exported StyleX
+          // internal module: its module path is the style identity shared with
+          // the package. Non-StyleX internal modules are carried below.
+          rememberDependency(specifier, ref, undefined, importer);
           continue;
         }
+        dependency = internal.target;
+        carriedBareImport = true;
       }
       dependency = realpathSync(dependency);
-      if (!isWithin(folder, dependency)) throw new Error(`Swizzle source escapes its package: ${dependency}`);
+      const dependencyContext = contextOfFile(dependency);
+      if (!dependencyContext || dependency === join(dependencyContext.folder, 'package.json')) {
+        throw new Error(`Swizzle source escapes its package: ${dependency}`);
+      }
+      const sharedReorder = dependencyContext.manifest.name === '@syntrofic/core' &&
+        (dependency === dependencyContext.fileByExport.get('@syntrofic/core/internal/reorder') ||
+          /^src\/reorderable\//u.test(posix(relative(dependencyContext.folder, dependency))));
+      if (!ref.asset && sharedReorder) {
+        const shared = '@syntrofic/core/internal/reorder';
+        rememberDependency(shared, ref, undefined, importer);
+        if (specifier !== shared) edits.push({...ref, replacement: shared});
+        continue;
+      }
       if (!ref.asset && !suffix && !isComponentFile(dependency)) {
-        const asPublic = publicByFile.get(dependency);
+        const asPublic = dependencyContext.publicByFile.get(dependency);
         const rewrite = asPublic ? {start: ref.start, end: ref.end, replacement: asPublic, specifier: asPublic}
-          : publicImport(aliasesByFile.get(dependency), ref);
+          : publicImport(aliasesFor(dependencyContext).get(dependency), ref);
         if (rewrite) {
-          rememberDependency(rewrite.specifier, ref, asPublic ? undefined : dependency);
+          rememberDependency(rewrite.specifier, ref, asPublic ? undefined : dependency, importer);
           edits.push(rewrite);
           continue;
         }
       }
       visit(dependency);
-      // Relative asset and module paths already work in the mirrored tree.
-      if (!ref.asset && !specifier.startsWith('.')) {
-        edits.push({...ref, replacement: relativeSpecifier(file, dependency) + suffix});
+      // Paths mirrored inside one package already work in the output tree. A
+      // carried bare internal import, or a path crossing a package boundary,
+      // needs the output-relative specifier because the other package lives
+      // under its own top-level folder in the copy.
+      if (carriedBareImport || importer !== dependencyContext) {
+        const outputSpecifier = relativeSpecifier(outputPath(file), outputPath(dependency));
+        const replacement = ref.asset ? outputSpecifier : outputSpecifier.replace(codeFile, '');
+        edits.push({...ref, replacement: replacement + suffix});
       }
     }
     if (edits.length > 0) {
@@ -313,7 +407,12 @@ export function planVueSwizzle(root, target) {
   const barrel = entry.endsWith('.vue')
     ? `export {default as ${target.component}} from '${publicEntry}';\n`
     : `export * from '${publicEntry}';\n`;
-  const sources = new Map([...files].map(([file, bytes]) => [posix(relative(folder, file)), bytes]));
+  const sources = new Map();
+  for (const [file, bytes] of files) {
+    const path = outputPath(file);
+    if (sources.has(path)) throw new Error(`Swizzle output path collision: ${path}`);
+    sources.set(path, bytes);
+  }
   sources.set('index.ts', Buffer.from(barrel));
   return {files: sources, sourceFiles: [...files.keys()], publicImports,
     dependencies: Object.fromEntries([...dependencies].sort(([a], [b]) => a.localeCompare(b))), version: manifest.version};

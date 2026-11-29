@@ -29,7 +29,7 @@ defineExpose({el: computed(() => panel.value?.el ?? null)});
     <slot><TriggerContent /></slot>
     <template #content>
       <EmojiPickerPanel ref="panel" v-bind="$attrs" :label="label" :search-label="searchLabel"
-        :chat-options="emojis ?? DEFAULT_CHAT_EMOJIS" :on-select="select" :xstyle="xstyle"
+        :chat-options="emojis ?? DEFAULT_CHAT_EMOJIS" :onSelect="select" :xstyle="xstyle"
         :class="[className, $attrs.class]" :style="style" />
     </template>
   </Popover>

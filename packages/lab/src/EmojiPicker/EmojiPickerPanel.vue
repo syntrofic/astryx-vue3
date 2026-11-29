@@ -129,7 +129,7 @@ defineExpose({el: root, reset: () => updateQuery('')});
     <div v-else class="astryx-emoji-picker__search">
       <TextInput ref="searchRef" :label="searchLabel" :placeholder="searchLabel" :value="query"
         :has-auto-focus="hasAutoFocus" :start-icon="searchIcon()"
-        is-label-hidden has-clear @update:value="updateQuery" :on-enter="handleEnter" :on-key-down="handleSearchKey" />
+        is-label-hidden has-clear @update:value="updateQuery" :onEnter="handleEnter" :onKeyDown="handleSearchKey" />
     </div>
     <template v-if="chat">
       <div v-if="!chatMatches.length" class="astryx-chat-emoji-picker__empty">No emoji match “{{ query.trim() }}”.</div>

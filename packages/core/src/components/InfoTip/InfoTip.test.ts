@@ -70,7 +70,18 @@ describe('InfoTip (client)', () => {
     button?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
     await nextTick();
     await nextTick();
-    expect(layerEl()).toBeNull();
+    // 常驻层（官方 keepsMounted）：关闭后元素仍在 DOM，可见性由
+    // Popover API / display 承担，aria-describedby 的引用不悬空。
+    const closed = layerEl();
+    expect(closed).not.toBeNull();
+    if (typeof closed?.showPopover === 'function') {
+      expect(closed.matches(':popover-open')).toBe(false);
+    } else {
+      expect(closed?.style.display).toBe('none');
+    }
+    const describedBy = button?.getAttribute('aria-describedby');
+    expect(describedBy).toMatch(/^_R_/);
+    expect(document.getElementById(describedBy!)).toBe(closed);
     expect(button?.getAttribute('aria-expanded')).toBe('false');
     wrapper.unmount();
   });

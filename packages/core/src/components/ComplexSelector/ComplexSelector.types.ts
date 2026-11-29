@@ -16,7 +16,7 @@
  * - `onOpenChange` → `emit('openChange', isOpen)`。
  */
 
-import type {CSSProperties, VNode, VNodeChild} from 'vue';
+import type {Component, CSSProperties, VNode, VNodeChild} from 'vue';
 import type {VueRef} from '../../composables/useMergedRefs';
 import type {
   FieldContainerStyleProps,
@@ -104,10 +104,10 @@ export interface ComplexSelectorProps<Value = unknown>
   children?: ComplexSelectorContent<Value>;
   /** 变更后的异步动作。运行期间内容读取乐观值并显示 busy 反馈。 */
   changeAction?: (value: Value) => void | Promise<void>;
-  /** 关闭态 trigger 内容（官方 ReactNode）。 */
-  triggerLabel?: unknown;
-  /** 无 triggerLabel 时的占位文案。 */
-  placeholder?: unknown;
+  /** 关闭态 trigger 内容（官方 `ReactNode`）；字符串、VNode 或组件。 */
+  triggerLabel?: VNodeChild | Component;
+  /** 无 triggerLabel 时的占位文案（官方 `ReactNode`）；字符串、VNode 或组件。 */
+  placeholder?: VNodeChild | Component;
   isLabelHidden?: boolean;
   description?: string;
   isOptional?: boolean;
@@ -120,7 +120,11 @@ export interface ComplexSelectorProps<Value = unknown>
   labelTooltip?: string;
   size?: ComplexSelectorSize;
   variant?: ComplexSelectorVariant;
-  startIcon?: unknown;
+  /**
+   * 起始图标（官方 `ReactNode | IconType`）：
+   * 语义名字符串、图标组件或已渲染的 VNode。
+   */
+  startIcon?: VNodeChild | IconType;
   width?: SizeValue;
   placement?: LayerPlacement;
   alignment?: LayerAlignment;

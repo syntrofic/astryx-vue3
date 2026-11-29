@@ -1,9 +1,5 @@
 {
-  "reason": "未移植子系统保留官方声明面（TEMP-PENDING）：Token 内联模式的隐藏 input",
-  "notes": [
-    "排期归属：未派工（依赖 Token 组件落地；官方 showToken 时给 BaseTypeahead input 加 inputStyles.inputHidden）"
-  ],
-  "n/aKeys": {
-    "inputHidden": "官方 Token 内联模式（showToken → inputXStyle = styles.inputHidden）未移植（Token 组件未落地）；规则保留"
-  }
+  "reason": "Typeahead 样式声明面已落地；无保留 n/a key。",
+  "notes": [],
+  "n/aKeys": {}
 }

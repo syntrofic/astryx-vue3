@@ -151,7 +151,7 @@ const review = computed(() => [
             <Button label="Cancel" variant="ghost" @click="demo('leaving the audiobook flow would return you to the app here', 'cancel-audiobook')" />
             <Button label="Save &amp; exit" variant="secondary" @click="demo('the draft would be saved here', 'save-exit')" />
           </HStack>
-          <Stepper v-if="!hasRail" :active-step="step" label="Publishing progress" :on-step-click="goTo">
+          <Stepper v-if="!hasRail" :active-step="step" label="Publishing progress" :onStepClick="goTo">
             <Step v-for="(stage, index) in stages" :key="stage.label" :step="index" :label="stage.label" indicator="number"
               :status="attempted.has(index) && Object.keys(errors[index] ?? {}).length ? 'error' : undefined" />
           </Stepper>
@@ -160,7 +160,7 @@ const review = computed(() => [
     </template>
     <template v-if="hasRail" #start>
       <LayoutPanel :width="300">
-        <Stepper :active-step="step" orientation="vertical" label="Publishing progress" :on-step-click="goTo">
+        <Stepper :active-step="step" orientation="vertical" label="Publishing progress" :onStepClick="goTo">
           <Step v-for="(stage, index) in stages" :key="stage.label" :step="index" :label="stage.label"
             :description="stage.description" indicator="number"
             :status="attempted.has(index) && Object.keys(errors[index] ?? {}).length ? 'error' : undefined" />

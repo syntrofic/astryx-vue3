@@ -6,16 +6,23 @@
  * @position 契约 §7（SSR 冒烟 + 变体 + 关键交互 + v-model/update:value）。
  */
 
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {createSSRApp, h, nextTick} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
+import {__resetDevWarnings} from '../../composables/devWarning';
 import DateTimeInput from './DateTimeInput.vue';
 import {InternationalizationProvider} from '../InternationalizationProvider';
 import type {DateInputEntryError, ISODateTimeString} from './DateTimeInput.types';
 
 const dt = (value: string): ISODateTimeString => value as ISODateTimeString;
+const POINTER_FIELD_SOURCE = readFileSync(
+  join(process.cwd(), 'packages/core/src/components/DateTimeInput/DateTimeInputPointerField.vue'),
+  'utf8',
+);
 
 async function renderSsr(props: Record<string, unknown>): Promise<string> {
   const app = createSSRApp({render: () => h(DateTimeInput, props as never)});
@@ -23,6 +30,13 @@ async function renderSsr(props: Record<string, unknown>): Promise<string> {
 }
 
 describe('DateTimeInput — SSR', () => {
+  it('桌面输入 placeholder 使用官方 secondary 文本色', () => {
+    expect(POINTER_FIELD_SOURCE).toContain('.astryx-date-time-input__input::placeholder');
+    expect(POINTER_FIELD_SOURCE).toMatch(
+      /\.astryx-date-time-input__input::placeholder\s*\{\s*color:\s*var\(--color-text-secondary\);\s*\}/,
+    );
+  });
+
   it('渲染 Field 外壳 + 日期/时间两段 + 浏览器 inactive 弹层哨兵', async () => {
     const html = await renderSsr({label: 'Meeting'});
     expect(html).toContain('class="astryx-field');
@@ -210,6 +224,28 @@ describe('DateTimeInput — 键入 / 键盘', () => {
     wrapper.unmount();
   });
 
+  it('Enter 默认行为：disabled 日期段阻止提交，enabled 无草稿不阻止', async () => {
+    const enabled = mount(DateTimeInput, {
+      props: {label: 'Meeting'},
+      attachTo: document.body,
+    });
+    const enabledDate = enabled.find('input[role="combobox"]').element as HTMLInputElement;
+    const enabledEnter = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
+    enabledDate.dispatchEvent(enabledEnter);
+    expect(enabledEnter.defaultPrevented).toBe(false);
+    enabled.unmount();
+
+    const disabled = mount(DateTimeInput, {
+      props: {label: 'Meeting', isDisabled: true},
+      attachTo: document.body,
+    });
+    const disabledDate = disabled.find('input[role="combobox"]').element as HTMLInputElement;
+    const disabledEnter = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
+    disabledDate.dispatchEvent(disabledEnter);
+    expect(disabledEnter.defaultPrevented).toBe(true);
+    disabled.unmount();
+  });
+
   it('时间字段 ArrowUp/ArrowDown 按 timeIncrement 步进', async () => {
     const wrapper = mount(DateTimeInput, {
       props: {
@@ -311,6 +347,30 @@ describe('DateTimeInput — 弹层', () => {
     expect(wrapper.emitted('change')).toBeTruthy();
     wrapper.unmount();
   });
+
+  it('timeOptionInterval：Alt+ArrowDown 打开列表，关闭态普通 ArrowDown 仍步进', async () => {
+    const wrapper = mount(DateTimeInput, {
+      props: {
+        label: 'Meeting',
+        value: dt('2026-01-15T14:30'),
+        hourFormat: '24h',
+        timeIncrement: 15,
+        timeOptionInterval: 15,
+      },
+      attachTo: document.body,
+    });
+    const timeInput = wrapper.findAll('input')[1]!;
+    await timeInput.trigger('keydown', {key: 'ArrowDown', altKey: true});
+    await nextTick();
+    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    await timeInput.trigger('keydown', {key: 'Escape'});
+    await nextTick();
+    expect(document.querySelector('[role="listbox"]')).toBeNull();
+
+    await timeInput.trigger('keydown', {key: 'ArrowDown'});
+    expect(wrapper.emitted('change')?.at(-1)).toEqual(['2026-01-15T14:15']);
+    wrapper.unmount();
+  });
 });
 
 describe('DateTimeInput — 表面切换（native / bottom-sheet）', () => {
@@ -322,6 +382,8 @@ describe('DateTimeInput — 表面切换（native / bottom-sheet）', () => {
     });
     expect(html).toMatch(/<input[^>]*type="date"/);
     expect(html).toMatch(/<input[^>]*type="time"/);
+    expect(html).toContain('value="2026-01-15"');
+    expect(html).toContain('value="14:30"');
     expect(html).not.toMatch(/role="combobox"/);
     // overlay：日期 date_long、时间 12h
     expect(html).toContain('January 15, 2026');
@@ -422,6 +484,80 @@ describe('DateTimeInput — 表面切换（native / bottom-sheet）', () => {
     wrapper.unmount();
   });
 
+  it('native clear 不直接清日期拒绝：受控 value 未接受清除时拒绝态保留', async () => {
+    const wrapper = mount(DateTimeInput, {
+      props: {
+        label: 'Meeting',
+        value: dt('2026-01-15T09:00'),
+        min: dt('2026-01-01T00:00'),
+        max: dt('2026-01-31T23:59'),
+        presentation: 'native',
+        hasClear: true,
+      } as never,
+      attachTo: document.body,
+    });
+    const dateInput = wrapper.element.querySelector('input[type="date"]') as HTMLInputElement;
+    dateInput.value = '2026-02-01';
+    dateInput.dispatchEvent(new Event('input', {bubbles: true}));
+    dateInput.dispatchEvent(new Event('blur', {bubbles: true}));
+    await nextTick();
+    await nextTick();
+    expect(dateInput.getAttribute('aria-invalid')).toBe('true');
+
+    const clear = wrapper.element.querySelector('.astryx-input-clear-button') as HTMLButtonElement;
+    clear.click();
+    await nextTick();
+    expect(wrapper.emitted('update:value')?.at(-1)).toEqual([undefined]);
+    expect(dateInput.getAttribute('aria-invalid')).toBe('true');
+    wrapper.unmount();
+  });
+
+  it('native 日期/时间控件保持 uncontrolled：重渲染不覆盖未提交 DOM 值', async () => {
+    const wrapper = mount(DateTimeInput, {
+      props: {
+        label: 'Meeting',
+        value: dt('2026-01-15T14:30'),
+        presentation: 'native',
+      } as never,
+      attachTo: document.body,
+    });
+    const dateInput = wrapper.element.querySelector('input[type="date"]') as HTMLInputElement;
+    const timeInput = wrapper.element.querySelector('input[type="time"]') as HTMLInputElement;
+    dateInput.value = '2026-01-16';
+    timeInput.value = '15:45';
+    await wrapper.setProps({description: 'force a rerender'} as never);
+    await nextTick();
+    expect(dateInput.value).toBe('2026-01-16');
+    expect(timeInput.value).toBe('15:45');
+    wrapper.unmount();
+  });
+
+  it('native 聚焦时外部 value 不写回；blur 后按官方调和', async () => {
+    const wrapper = mount(DateTimeInput, {
+      props: {
+        label: 'Meeting',
+        value: dt('2026-01-15T14:30'),
+        presentation: 'native',
+      } as never,
+      attachTo: document.body,
+    });
+    const dateInput = wrapper.element.querySelector('input[type="date"]') as HTMLInputElement;
+    dateInput.dispatchEvent(new Event('focus', {bubbles: true}));
+    dateInput.value = '2026-01-16';
+    await wrapper.setProps({value: dt('2026-01-20T14:30')} as never);
+    await nextTick();
+    expect(dateInput.value).toBe('2026-01-16');
+
+    dateInput.dispatchEvent(new Event('blur', {bubbles: true}));
+    await nextTick();
+    await nextTick();
+    // NativeDateSegment 明确保护 focused 期间接受的外部值：blur 不回放旧编辑，
+    // unfocused sync 把控件调和到新接受的值。
+    expect(wrapper.emitted('update:value')).toBeUndefined();
+    expect(dateInput.value).toBe('2026-01-20');
+    wrapper.unmount();
+  });
+
   it('bottom-sheet 关闭态输入只读、不接受键入', async () => {
     const wrapper = mount(DateTimeInput, {
       props: {
@@ -438,6 +574,60 @@ describe('DateTimeInput — 表面切换（native / bottom-sheet）', () => {
     inputs.forEach((input: HTMLInputElement) => {
       expect(input.readOnly).toBe(true);
     });
+    wrapper.unmount();
+  });
+
+  it('presentation="native" + 非 Gregorian：veto 到 Astryx 表面并 warnOnce', async () => {
+    __resetDevWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const wrappers: Array<ReturnType<typeof mount>> = [];
+    try {
+      for (const label of ['Meeting', 'Meeting 2']) {
+        wrappers.push(mount(DateTimeInput, {
+          props: {
+            label,
+            presentation: 'native',
+            calendar: 'persian',
+          } as never,
+          attachTo: document.body,
+        }));
+      }
+      await nextTick();
+      expect(wrappers[0]!.element.querySelector('input[type="date"]')).toBeNull();
+      expect(wrappers[0]!.element.querySelector('input[role="combobox"]')).not.toBeNull();
+      const nativeWarnings = warn.mock.calls.filter(([message]) =>
+        String(message).includes('native date control shows only Gregorian'),
+      );
+      expect(nativeWarnings).toHaveLength(1);
+      expect(String(nativeWarnings[0]?.[0])).toContain('DateTimeInput:');
+    } finally {
+      wrappers.forEach(wrapper => wrapper.unmount());
+      warn.mockRestore();
+      __resetDevWarnings();
+    }
+  });
+
+  it('calendar 变化通过 key remount bottom-sheet 触摸表面', async () => {
+    const wrapper = mount(DateTimeInput, {
+      props: {
+        label: 'Meeting',
+        value: dt('2026-01-15T14:30'),
+        presentation: 'bottom-sheet',
+        calendar: 'gregory',
+      } as never,
+      attachTo: document.body,
+    });
+    const before = wrapper.element.querySelector(
+      '.astryx-date-time-input__touch-input',
+    );
+    expect(before).not.toBeNull();
+    await wrapper.setProps({calendar: 'persian'} as never);
+    await nextTick();
+    const after = wrapper.element.querySelector(
+      '.astryx-date-time-input__touch-input',
+    );
+    expect(after).not.toBeNull();
+    expect(after).not.toBe(before);
     wrapper.unmount();
   });
 });

@@ -34,6 +34,19 @@ export default defineComponent({
       onBeforeUnmount(() => controller.abort());
       onMounted(async () => {
         if (!playSurface.value || failed.value) return;
+        // Start the replay one frame after mount. The story's listeners are
+        // attached during this same flush, and a Vue event invoker silently
+        // skips a click first stamped in the millisecond it was attached
+        // (`e._vts <= invoker.attached`); interactions the replay dispatches
+        // before that millisecond passes would do nothing. Real input always
+        // arrives later, so the replay waits one frame before acting — plays
+        // that poll through waitForStoryElement are likewise covered for any
+        // element that appears mid-interaction.
+        const view = playSurface.value.ownerDocument.defaultView;
+        if (view) {
+          await new Promise<void>(resolve => view.requestAnimationFrame(() => resolve()));
+        }
+        if (!playSurface.value || failed.value || controller.signal.aborted) return;
         try {
           await play(playSurface.value, controller.signal);
           if (!controller.signal.aborted) playState.value = 'ready';

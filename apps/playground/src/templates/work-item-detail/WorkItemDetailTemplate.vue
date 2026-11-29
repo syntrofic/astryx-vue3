@@ -255,7 +255,7 @@ function submitComment() {
 
   <AlertDialog :is-open="attachmentToDelete !== undefined" :title="`Delete ${attachmentToDelete?.title ?? 'attachment'}?`"
     description="This demo won't delete anything." action-label="Delete"
-    :on-open-change="open => { if (!open) attachmentToDelete = undefined; }" :on-action="deleteAttachment" />
+    :onOpenChange="open => { if (!open) attachmentToDelete = undefined; }" :onAction="deleteAttachment" />
 </template>
 
 <style scoped>

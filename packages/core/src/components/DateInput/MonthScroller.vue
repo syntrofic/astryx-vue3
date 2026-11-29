@@ -412,7 +412,7 @@ defineExpose({scrollToMonth});
   /* 官方 MonthScroller.tsx styles.scroller */
   .astryx-date-input__month-scroller {
     position: relative;
-    block-size: calc(6 * 44px);
+    height: calc(6 * 44px);
     box-sizing: border-box;
     overflow-x: auto;
     overflow-y: hidden;
@@ -425,21 +425,21 @@ defineExpose({scrollToMonth});
   /* 官方 MonthScroller.tsx styles.spacer + dynamic.spacer */
   .astryx-date-input__month-spacer {
     position: relative;
-    block-size: 100%;
-    inline-size: var(--astryx-date-input-month-spacer-size);
+    height: 100%;
+    width: var(--astryx-date-input-month-spacer-size);
   }
 
   /* 官方 MonthScroller.tsx styles.pane + dynamic.pane */
   .astryx-date-input__month-pane {
     position: absolute;
     inset-block: 0;
-    block-size: calc(6 * 44px);
+    height: calc(6 * 44px);
     scroll-snap-align: start;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     grid-template-rows: repeat(6, 1fr);
     inset-inline-start: var(--astryx-date-input-month-pane-offset);
-    inline-size: var(--astryx-date-input-month-pane-size);
+    width: var(--astryx-date-input-month-pane-size);
   }
 
   /* 官方 MonthScroller.tsx styles.row */
@@ -460,10 +460,10 @@ defineExpose({scrollToMonth});
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: 100%;
-    block-size: 100%;
-    min-inline-size: 44px;
-    min-block-size: 44px;
+    width: 100%;
+    height: 100%;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0;
     border-width: 0;
     border-style: none;
@@ -505,8 +505,8 @@ defineExpose({scrollToMonth});
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(44px - 8px);
-    block-size: calc(44px - 8px);
+    width: calc(44px - 8px);
+    height: calc(44px - 8px);
     border-radius: var(--radius-full);
     border-width: var(--border-width);
     border-style: solid;

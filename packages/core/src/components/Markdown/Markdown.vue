@@ -440,10 +440,9 @@ const MarkdownInlineNodes = defineComponent({
     font-family: var(--font-family-heading);
     color: var(--color-text-primary);
     max-width: var(--astryx-markdown-content-width, none);
-    margin-inline: var(--astryx-markdown-align-margin, 0);
     /* 官方 spacingHeadingMajorDefault（源 depth <= 3） */
-    margin-block-start: var(--spacing-6);
-    margin-block-end: var(--spacing-3);
+    margin-top: var(--spacing-6);
+    margin-bottom: var(--spacing-3);
   }
   /* 官方 getElementSpacing 按源 markdown 深度选档（depth >= 4 = minor），
    * 与投影后的 HTML 级别无关（headingLevelStart 可把 ## 投到 h4）。 */
@@ -451,20 +450,20 @@ const MarkdownInlineNodes = defineComponent({
   .astryx-markdown-heading:where(.astryx-markdown__heading-depth-5),
   .astryx-markdown-heading:where(.astryx-markdown__heading-depth-6) {
     /* 官方 spacingHeadingMinorDefault */
-    margin-block-start: var(--spacing-4);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-2);
   }
   .astryx-markdown-heading:where([data-density='compact']) {
     /* 官方 spacingHeadingMajorCompact（源 depth <= 3） */
-    margin-block-start: var(--spacing-4);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-2);
   }
   .astryx-markdown-heading:where([data-density='compact'].astryx-markdown__heading-depth-4),
   .astryx-markdown-heading:where([data-density='compact'].astryx-markdown__heading-depth-5),
   .astryx-markdown-heading:where([data-density='compact'].astryx-markdown__heading-depth-6) {
     /* 官方 spacingHeadingMinorCompact */
-    margin-block-start: var(--spacing-3);
-    margin-block-end: var(--spacing-1);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-1);
   }
 
   .astryx-markdown-heading:where([data-level='1']) {
@@ -503,15 +502,14 @@ const MarkdownInlineNodes = defineComponent({
    * ------------------------------------------------------------------- */
   .astryx-markdown-paragraph {
     max-width: var(--astryx-markdown-content-width, none);
-    margin-inline: var(--astryx-markdown-align-margin, 0);
     /* 官方 spacingParagraphDefault */
-    margin-block-start: var(--spacing-3);
-    margin-block-end: var(--spacing-3);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
   }
   .astryx-markdown-paragraph:where([data-density='compact']) {
     /* 官方 spacingParagraphCompact */
-    margin-block-start: var(--spacing-1);
-    margin-block-end: var(--spacing-1);
+    margin-top: var(--spacing-1);
+    margin-bottom: var(--spacing-1);
   }
 
   /* ---------------------------------------------------------------------
@@ -520,40 +518,35 @@ const MarkdownInlineNodes = defineComponent({
   .astryx-markdown-codeblock {
     max-width: 100%;
     /* 官方 spacingCodeblockDefault */
-    margin-block-start: var(--spacing-4);
-    margin-block-end: var(--spacing-4);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
   }
   .astryx-markdown-codeblock:where([data-density='compact']) {
-    margin-block-start: var(--spacing-2);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
   }
-  /* 官方 xstyle=[blockWidth, blockAlign] 落在 CodeBlock 根元素上的对齐边距 */
-  .astryx-markdown-codeblock .astryx-code-block {
-    margin-inline: var(--astryx-markdown-codeblock-align, 0);
-  }
-
   .astryx-markdown .astryx-markdown-blockquote {
     max-width: var(--astryx-markdown-content-width, none);
     margin-inline: var(--astryx-markdown-align-margin, 0);
     /* 官方 spacingBlockquoteDefault（覆盖 Blockquote 自身 margin:0） */
-    margin-block-start: var(--spacing-4);
-    margin-block-end: var(--spacing-4);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
   }
   .astryx-markdown .astryx-markdown-blockquote:where([data-density='compact']) {
-    margin-block-start: var(--spacing-2);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
   }
 
   .astryx-markdown-list {
     max-width: var(--astryx-markdown-content-width, none);
     margin-inline: var(--astryx-markdown-align-margin, 0);
     /* 官方 spacingListDefault */
-    margin-block-start: var(--spacing-3);
-    margin-block-end: var(--spacing-3);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
   }
   .astryx-markdown-list:where([data-density='compact']) {
-    margin-block-start: var(--spacing-1);
-    margin-block-end: var(--spacing-1);
+    margin-top: var(--spacing-1);
+    margin-bottom: var(--spacing-1);
   }
 
   .astryx-markdown-table {
@@ -566,12 +559,12 @@ const MarkdownInlineNodes = defineComponent({
     min-width: var(--astryx-markdown-block-min-width, auto);
     margin-inline: var(--astryx-markdown-align-margin, 0);
     /* 官方 spacingTableDefault */
-    margin-block-start: var(--spacing-4);
-    margin-block-end: var(--spacing-4);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
   }
   .astryx-markdown-table:where([data-density='compact']) {
-    margin-block-start: var(--spacing-2);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
   }
 
   /* 官方 markdownTableCellStyles.tableOuterEdge（静态 StyleX 类 → 此处规则） */
@@ -600,7 +593,7 @@ const MarkdownInlineNodes = defineComponent({
     padding-inline: var(--spacing-2);
     text-overflow: clip;
     white-space: normal;
-    min-width: var(--astryx-markdown-table-min-width, auto);
+    min-width: var(--astryx-markdown-table-min-width);
   }
   /* 官方 markdownTableCellStyles.code：表格单元格内的行内代码保持整词 */
   .astryx-markdown-table .astryx-code {
@@ -637,47 +630,57 @@ const MarkdownInlineNodes = defineComponent({
     border-top-style: solid;
     border-top-color: var(--color-border);
     /* 官方 spacingHrDefault */
-    margin-block-start: var(--spacing-6);
-    margin-block-end: var(--spacing-6);
+    margin-top: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
   }
   .astryx-markdown-hr:where([data-density='compact']) {
-    margin-block-start: var(--spacing-3);
-    margin-block-end: var(--spacing-3);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
   }
 
   .astryx-markdown-image {
     /* 官方 spacingImageDefault */
-    margin-block-start: var(--spacing-3);
-    margin-block-end: var(--spacing-3);
+    margin-top: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
   }
   .astryx-markdown-image:where([data-density='compact']) {
-    margin-block-start: var(--spacing-2);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
+  }
+
+  /* 官方 dynamicStyles.proseAlign/blockAlign：仅在 contentAlign 非 start 时
+     元素携带此内部类；变量本身内联写入。 */
+  .astryx-markdown__align-margin {
+    margin-inline: var(--astryx-markdown-align-margin);
   }
 
   /* ---------------------------------------------------------------------
-   * 首/末块外边距归零（官方 styles.noMarginBlockStart / noMarginBlockEnd）。
-   * 放在 spacing 规则之后；:where() 让 data-* 分支保持低特异度，保证本规则胜出。
+   * 首/末块外边距归零（官方 styles.noMarginBlockStart / noMarginBlockEnd，
+   * Markdown.tsx renderBlocks 按块下标用 JS 组合样式 —— 不是 :first-child
+   * 结构伪类）。Vue 等价物：渲染层按块下标加内部修饰类
+   * `astryx-markdown__block--first` / `--last`（Markdown.render.ts），本条
+   * 规则双类特异度压过上面的 spacing 规则，效果与官方原子替换一致：
+   * 首块 margin-top、末块 margin-bottom 归 0，其余块保持间距。
    * ------------------------------------------------------------------- */
-  .astryx-markdown-heading:first-child,
-  .astryx-markdown-paragraph:first-child,
-  .astryx-markdown-list:first-child,
-  .astryx-markdown-codeblock:first-child,
-  .astryx-markdown-table:first-child,
-  .astryx-markdown-image:first-child,
-  .astryx-markdown-hr:first-child,
-  .astryx-markdown .astryx-markdown-blockquote:first-child {
-    margin-block-start: 0;
+  .astryx-markdown-heading.astryx-markdown__block--first,
+  .astryx-markdown-paragraph.astryx-markdown__block--first,
+  .astryx-markdown-list.astryx-markdown__block--first,
+  .astryx-markdown-codeblock.astryx-markdown__block--first,
+  .astryx-markdown-table.astryx-markdown__block--first,
+  .astryx-markdown-image.astryx-markdown__block--first,
+  .astryx-markdown-hr.astryx-markdown__block--first,
+  .astryx-markdown-blockquote.astryx-markdown__block--first {
+    margin-top: 0;
   }
-  .astryx-markdown-heading:last-child,
-  .astryx-markdown-paragraph:last-child,
-  .astryx-markdown-list:last-child,
-  .astryx-markdown-codeblock:last-child,
-  .astryx-markdown-table:last-child,
-  .astryx-markdown-image:last-child,
-  .astryx-markdown-hr:last-child,
-  .astryx-markdown .astryx-markdown-blockquote:last-child {
-    margin-block-end: 0;
+  .astryx-markdown-heading.astryx-markdown__block--last,
+  .astryx-markdown-paragraph.astryx-markdown__block--last,
+  .astryx-markdown-list.astryx-markdown__block--last,
+  .astryx-markdown-codeblock.astryx-markdown__block--last,
+  .astryx-markdown-table.astryx-markdown__block--last,
+  .astryx-markdown-image.astryx-markdown__block--last,
+  .astryx-markdown-hr.astryx-markdown__block--last,
+  .astryx-markdown-blockquote.astryx-markdown__block--last {
+    margin-bottom: 0;
   }
 
   /* ---------------------------------------------------------------------
@@ -740,7 +743,7 @@ const MarkdownInlineNodes = defineComponent({
     display: inline-block;
     flex-shrink: 0;
     z-index: 1;
-    inline-size: var(--size-element-sm);
+    width: var(--size-element-sm);
     margin-inline-start: var(--spacing-1-5);
     color: var(--color-text-secondary);
     font-family: inherit;
@@ -750,7 +753,7 @@ const MarkdownInlineNodes = defineComponent({
   }
   @media (any-pointer: coarse) {
     .astryx-markdown__heading-links-control-slot {
-      inline-size: 24px;
+      width: 24px;
     }
   }
   .astryx-markdown__heading-links-baseline-probe {
@@ -758,9 +761,9 @@ const MarkdownInlineNodes = defineComponent({
   }
   .astryx-markdown__heading-links-copy-button {
     position: absolute;
-    inset-block-start: 50%;
-    inline-size: var(--size-element-sm);
-    block-size: var(--size-element-sm);
+    top: 50%;
+    width: var(--size-element-sm);
+    height: var(--size-element-sm);
     padding-block: 0;
     padding-inline: 0;
     color: inherit;
@@ -771,16 +774,16 @@ const MarkdownInlineNodes = defineComponent({
   }
   @media (any-pointer: coarse) {
     .astryx-markdown__heading-links-copy-button {
-      inline-size: 24px;
-      block-size: 24px;
+      width: 24px;
+      height: 24px;
     }
   }
   .astryx-markdown__heading-links-glyph {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 1em;
-    block-size: 1em;
+    width: 1em;
+    height: 1em;
   }
 
 }

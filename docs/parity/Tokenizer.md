@@ -22,7 +22,8 @@ fixtures 20 条（`parity:dom` 输入）：
 | token 列表 | `tokens`、`tokens-size-sm`、`tokens-size-lg`、`tokens-with-placeholder`、`html-name`、`max-entries` |
 | 折叠溢出 | `overflow-inline`（`tokenOverflowBehavior="unfocusedInline"`，SSR 折叠为 “+3 more”） |
 
-单测 32 条（`vitest run packages/core/src/components/Tokenizer`）覆盖：SSR 结构/枚举、token
+单测 48 条（`vitest run packages/core/src/components/Tokenizer`；35 主路径 + 7 呈现契约 +
+6 sheet 行为契约）覆盖：SSR 结构/枚举、token
 删除按钮 aria、三种 status、description/required 连线、`htmlName` 隐藏 input、受控 + 非受控 +
 `v-model:tokens`、Backspace 删除、禁用、聚焦 bootstrap → 点击结果追加、`hasCreate` 的
 “Create …” 行、`hasCreate` 无结果时 Enter 直接创建、已选项过滤、粘贴拆分、`hasClear` 清空、
@@ -32,14 +33,13 @@ fixtures 20 条（`parity:dom` 输入）：
 
 - `node scripts/parity/parity-dom.mjs Tokenizer`：**fixtures ✅ 20 / ❌ 0 · 组件 1/1**
   （bottom-sheet 呈现接入后无回退）
-- `node scripts/parity/parity-css.mjs Tokenizer`：**keys 57 · ✅ 52 · ⚠️ 5（声明面占位）·
-  ❌ 0 · 多余属性 0 · @layer astryx-base ✅**（5 个 ⚠️ 为 InputGroup / layerPopover 等
-  尚无消费者的占位声明面，非本次引入）
-- `node_modules/.bin/vitest run packages/core/src/components/Tokenizer`：**45/45 ✅**
-  （32 主路径 + 7 呈现契约 + 6 sheet 行为契约：渐进长列表（50 行批次 / 滚动与焦点
+- `node scripts/parity/parity-css.mjs Tokenizer`：**keys 57 · ✅ 57 · ⚠️ 0 ·
+  ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
+- `node_modules/.bin/vitest run packages/core/src/components/Tokenizer`：**48/48 ✅**
+  （35 主路径 + 7 呈现契约 + 6 sheet 行为契约：渐进长列表（50 行批次 / 滚动与焦点
   触发）、Clear all 二次确认、脏 draft 关闭二次确认、busy/结果数播报）
-- 限定范围 `vue-tsc`（仅 Tokenizer 目录 + 其依赖闭包）：**0 error**（全量 typecheck 受并行代理
-  未完成文件影响，见交付汇报）。
+- `vue-tsc --noEmit -p packages/core/tsconfig.json`：**0 error**（含 Tokenizer/Typeahead
+  及其依赖闭包）。
 - `node scripts/audit-contract.mjs`：见交付汇报（6 件套齐全）
 
 ## DOM / aria 对照结论
@@ -62,6 +62,9 @@ fixtures 20 条（`parity:dom` 输入）：
 （见 G1/G5 缺口）。本实现按官方源码复刻
 - 尾部队列：`idleSpinner` 占位（`role="img" aria-label="Loading" aria-hidden="true"`）+
   `endContent` + Clear all + 状态图标；达到 `maxEntries` 或折叠时 input 走 `inputAtMax`。
+  Clear all 是官方共享 `Field/InputClearButton`（稳定主题 target `.astryx-input-clear-button` /
+  `.astryx-input-clear-icon`、CLEAR_BUTTON_HIT_AREA 命中带、本地化 "Clear" tooltip），
+  点击 `stopPropagation` 后 `handleClearAll`（官方 Tokenizer.tsx 同款）。
 - `htmlName`：每个选中项一个 `<input type="hidden" name value=item.id>`（禁用时不提交）。
 
 ## 与官方的偏差（登记）
@@ -89,8 +92,11 @@ fixtures 20 条（`parity:dom` 输入）：
      竖直拖拽把焦点移出搜索框（交给 sheet panel），查询保留。
    仍未移植（相对官方 1129 行）：
    - `searchSource` 异步/同步混用的序列号与 cancel 仅做最小实现；
-   - 行 `action` 的控制未渲染（与 inline 呈现一致）；
    - 模态内播报路由（Vue `useAnnounce` 一律写页面级 region，见 composables 偏差）。
+
+   `SearchableItem.action` 对齐说明（非偏差）：类型字段保留，但固定官方 0.7.17 的
+   bottom-sheet 行尚未 adopt 它；控件不渲染，条目仍按普通 checkbox 行显示，开发期按
+   `tokenizer-sheet:item-action` 警告一次 “does not render yet”。Vue 版与官方一致。
 2. **L2 列表 id 特例**：官方 `BaseTypeahead` 的 `useId()` 产出列表 id `_R_39dH1_`（关闭态是
    悬空 `aria-controls` 引用，L2 逐字符比较）；Vue 版按同值映射（与 Typeahead 已登记的特例
    一致）。运行时多实例会复用同一 id（仅关闭态悬空引用，不影响可访问性）。

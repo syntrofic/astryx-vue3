@@ -9,6 +9,7 @@ import {useTranslator} from '@syntrofic/core/i18n';
 import {useTheme} from '@syntrofic/core/theme';
 import {mergeProps, themeProps} from '@syntrofic/core/utils';
 import {focusForLastInput} from '@syntrofic/core/internal/touch';
+import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import {ChatTypingIndicator} from '../ChatTypingIndicator';
 import CommentComposer from './CommentComposerBase.vue';
 import CommentRow from './CommentRow.vue';
@@ -29,6 +30,8 @@ const theme = useTheme();
 const {getContainerProps} = useContainerReveal();
 const el = useTemplateRef<HTMLElement>('el');
 const layerClass = `comment-thread-layer-${useId()}`;
+const threadLabelId = computed(() => `${commentAnchorId(props.comment.id)}-thread-label`);
+const threadLabelledBy = computed(() => `${threadLabelId.value} ${commentAnchorId(props.comment.id)}-time`);
 provide(threadLayerClass, layerClass);
 type ComposerHandle = {focus: () => void; getEditableElement: () => HTMLElement | null | undefined};
 const composer = shallowRef<ComposerHandle | null>(null);
@@ -331,10 +334,11 @@ defineExpose({el});
     'astryx-comment-thread--top-rule': container === 'card' && dividers?.includes('top'),
     'astryx-comment-thread--bottom-rule': container === 'card' && dividers?.includes('bottom'),
     'astryx-comment-thread--highlight': isOpen || comment.isHighlighted,
-  }]" :style="[xstyle, style]" :aria-label="t('@astryx.comments.threadLabel', {name: comment.author.name})"
+  }]" :style="[xstyle, style]" :aria-labelledby="threadLabelledBy"
     :data-comment-id="comment.id" :data-comment-selected="isOpen || undefined"
     @pointerdown.capture="warned = false" @keydown.enter.self.prevent="toggleThread('keyboard')"
     @keydown.space.self.prevent="toggleThread('keyboard')" @click="onThreadClick">
+    <VisuallyHidden :id="threadLabelId">{{ t('@astryx.comments.threadLabel', {name: comment.author.name}) }}</VisuallyHidden>
     <component :is="onDismiss ? LayerDepthProvider : ThreadContent">
       <div class="astryx-comment-thread__rows">
         <div v-if="hasReplies && !repliesVisible" class="astryx-comment-thread__rail"
@@ -344,8 +348,8 @@ defineExpose({el});
             :data-thread-rail-segment="showDisclosure ? 'avatar-row' : 'avatar-avatar'" aria-hidden="true" />
           <CommentRow :comment="comment" :host="props" is-root :is-open="isOpen"
             :is-editing="edit === comment.id" :are-actions-busy="rowActionsBusy"
-            :prepare-delete-focus="prepareDeleteFocus" :on-reply="editable ? () => reply(comment) : undefined"
-            :on-edit="onSaveEdit ? () => start({kind: 'edit', commentId: comment.id}, comment.body) : undefined">
+            :prepare-delete-focus="prepareDeleteFocus" :onReply="editable ? () => reply(comment) : undefined"
+            :onEdit="onSaveEdit ? () => start({kind: 'edit', commentId: comment.id}, comment.body) : undefined">
             <template v-if="edit === comment.id" #default><CommentComposer :ref="setComposer" v-bind="composerProps" /></template>
           </CommentRow>
         </div>
@@ -357,7 +361,7 @@ defineExpose({el});
               :is-disabled="rowActionsBusy" data-reply-disclosure="true"
               :aria-controls="`${replyComposerId(comment.id)}-entries`"
               :label="isOpen ? t('@astryx.comments.hideReplies') : t('@astryx.comments.viewReplies', {count: comment.replies?.length ?? 0})"
-              :on-click="event => toggleThread(event.detail ? 'pointer' : 'keyboard')" />
+              :onClick="event => toggleThread(event.detail ? 'pointer' : 'keyboard')" />
           </div>
           <div v-show="repliesVisible" :id="`${replyComposerId(comment.id)}-entries`" class="astryx-comment-thread__replies">
             <template v-if="repliesVisible">
@@ -366,8 +370,8 @@ defineExpose({el});
                   data-thread-rail-segment="avatar-avatar" aria-hidden="true" />
                 <CommentRow :comment="entry" :host="props" :is-open="isOpen" :is-editing="edit === entry.id"
                   :is-parent-resolved="comment.isResolved" :are-actions-busy="rowActionsBusy"
-                  :prepare-delete-focus="prepareDeleteFocus" :on-reply="editable ? () => reply(entry) : undefined"
-                  :on-edit="onSaveEdit ? () => start({kind: 'edit', commentId: entry.id}, entry.body) : undefined">
+                  :prepare-delete-focus="prepareDeleteFocus" :onReply="editable ? () => reply(entry) : undefined"
+                  :onEdit="onSaveEdit ? () => start({kind: 'edit', commentId: entry.id}, entry.body) : undefined">
                   <template v-if="edit === entry.id" #default><CommentComposer :ref="setComposer" v-bind="composerProps" /></template>
                 </CommentRow>
               </div>

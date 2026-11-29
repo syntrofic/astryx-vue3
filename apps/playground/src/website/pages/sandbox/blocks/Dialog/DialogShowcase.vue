@@ -7,9 +7,9 @@ const keepOpen = () => {};
 </script>
 
 <template>
-  <Dialog is-open is-inline :on-open-change="keepOpen">
+  <Dialog is-open is-inline :onOpenChange="keepOpen">
     <Layout>
-      <template #header><DialogHeader title="Modal Title" :on-open-change="keepOpen" /></template>
+      <template #header><DialogHeader title="Modal Title" :onOpenChange="keepOpen" /></template>
       <template #content><LayoutContent><Text type="body">Dialog content goes here.</Text></LayoutContent></template>
     </Layout>
   </Dialog>

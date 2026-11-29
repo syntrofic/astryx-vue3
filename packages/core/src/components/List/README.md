@@ -18,7 +18,7 @@
 | `List.types.ts` / `ListItem.types.ts` | 与官方 props 逐条对齐（含 swipe 类型占位） |
 | `ListContext.ts` | density/hasDividers/edge/listStyle 的 InjectionKey |
 | `List.fixtures.ts` / `ListItem.fixtures.ts` | parity:dom 输入（22 + 18 条） |
-| `List.test.ts` / `ListItem.test.ts` | 12 + 17 用例（SSR / 上下文 / marker 接缝 / 交互 / ARIA / ref） |
+| `List.test.ts` / `ListItem.test.ts` | 33 + 18 用例（SSR / 上下文 / marker 接缝 / 交互 / ARIA / ref / 布局更新与 keepPresentation） |
 
 > `item.css`（原 Item.tsx 布局子集，232 行）已删除：布局样式改由 `Item.vue` 的 `<style>` 提供，
 > 不再有第二份 `.astryx-item*` 声明。
@@ -80,14 +80,30 @@ ListItem(props)
 
 `createReorderable({onReorder, isReorderable})` 提供 List 的重排句柄。可重排行提供 `itemKey`。应用在 `onReorder({key, to})` 中更新列表顺序。句柄的 `start(key)` 从菜单等组件进入重排模式，方向键或浮层按钮移动一格，Escape 或 Done 退出。鼠标拖拽与触摸停留使用同一落点模型。
 
-`animatedLayout` 开启带键行的进入、退出和位置变化动画。Markdown 可通过 Layer-scoped 的 `ListStaticContext`、`ListMarkerScope` 和 `ListEdgeScope` 控制静态列表、标记及边缘。
+`animatedLayout` 开启带键行的进入、退出和位置变化动画。`useListLayoutMotion` 是官方
+`listLayoutUpdates.ts`（611 行）的逐函数移植：
+
+- **测量**：`onBeforeUpdate`（等价官方 `getSnapshotBeforeUpdate`）记录视野内（±1 视口）带键行的
+  位置、行自己的位移（swipe，经 `readTranslation`）与行进顺序；只报告视野内的行 + 最后一行。
+- **退出**：行被移除时按官方放回它在列表中的位置（`data-astryx-leaving` + inert + aria-hidden +
+  负 margin 让出空间），`holdLayoutExit` 播退场；只有被报告的行能退出，其余随提交而去。
+- **`keepPresentation`**：ListItem 在 `onBeforeUnmount`（行仍在文档、子组件清理之前）为被报告的
+  行调用——把行与部件上运行中的 Web Animations 呈现值 `commitStyles` 记成内联样式并恢复原件；
+  放回时 `showAsItLeft` 取消重播的动画、把记录写回，退场画面即离开时的画面。
+- **swipe 位移结算**：退场前把行自己的位移挪到子元素上（`settleTranslation`），行在自己的盒子
+  里、在视野内退出；裁剪保留 swipe 揭开的操作。
+- **进入 / FLIP / 交叉**：视野内新行 `playLayoutChange` 进入；位置变化的行共享批次一次滑过总位移；
+  交叉的两行按官方规则把较长 glide 上浮（`travelling`）。
+- 重排会话自己的提交不测量（`ownsCommit`，官方 `measureUnlessReordering` 等价）。
+
+Markdown 可通过 Layer-scoped 的 `ListStaticContext`、`ListMarkerScope` 和 `ListEdgeScope` 控制静态列表、标记及边缘。
 
 ## 偏差 / TEMP-PENDING
 
 | 项 | 说明 |
 | --- | --- |
 | **Item 复用已完成** | ListItem 已改为官方结构 `<Item as="li">` + 上下文接缝；行布局/交互 overlay/焦点环/截断/隐形 button/anchor 由 Item 提供。原 `item.css`（232 行 Item 布局子集）删除。 |
-| **布局动画** | `travelling` / `keepPresentation` / `raisedSwipeRow` 未移植（Item 侧同）。 |
+| **布局动画** | `travelling`、`raisedSwipeRow` 与 `keepPresentation` 已移植（交叉行按官方较长 glide 上浮；粗指针 swipe 行 z-index 规则在 `Item/pressLayer.css`；退场保留离开时的画面）。两条有界偏差：① 官方 `landLayoutGlideSideways` 用 WAAPI `setKeyframes` 把 swipe 行 glide 的横向分量单独拆出、保留纵向滑动；本移植的 motion 内核没有单轴拆分接口，退场行用 `landLayoutGlide` 整段落位——仅当同一次提交移除多行、且下方被移除的行带 swipe 位移时可观察（该行纵向直接落位而非滑上去；单行移除纵向移动为零，与官方一致）。② 官方批次靠「下一帧无人认领即丢弃」自清；本移植的 motion 内核尚无该路径，同序提交改为照常 flush 批次（陈旧测量不污染后续提交）——仅当同序提交本身改变了行布局时可观察（官方不动画，本移植会滑到位）。 |
 | **Swipe** | 已接线（ListItem `swipeWithItemKey` + Item attach/层）；输入层复用 `composables/gestures` 的 `createPan`（含触控板连续滚动），settle 动画曲线为最小等价，见 `docs/parity/Swipe.md`。 |
 | 列表边缘补偿 | 依赖容器发布 `--container-padding-*` / `--container-corner-*`；Card/Section 已移植，Layout 容器完备后自动生效。 |
 | `overflow-inline` | spec 抽取为逻辑属性，实际浏览器行为由 `overflow-x: clip` 承担（两者都写）。 |
@@ -109,7 +125,8 @@ ListItem(props)
 ## 验收
 
 ```
-vitest: List 12 + ListItem 17 用例 ✅（29 passed）
+vitest: List 33 + ListItem 18 用例 ✅（51 passed，含布局更新/keepPresentation/退场/FLIP/进入/交叉回归）
 parity:css List ✅（keys 38 · ✅32 · ⚠️6：content 引号/动态 counter，见 docs/parity/List.md）
 parity:dom List ✅22 / ListItem ✅18（40 fixtures，0 ❌）
+vue-tsc: packages/core 0 error ✅
 ```

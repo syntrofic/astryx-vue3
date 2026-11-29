@@ -3,6 +3,8 @@
 // 画廊导航 / zoom / caption 开关 / 视频暂停 / useLightbox。
 
 import {afterEach, describe, expect, it, vi} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {
   createSSRApp,
   defineComponent,
@@ -514,6 +516,20 @@ describe('Lightbox zoom (minimal)', () => {
 // Caption 开关
 // =============================================================================
 describe('Lightbox caption toggle', () => {
+  it('wires the upstream coarse-pointer hit area to the caption toggle', () => {
+    const source = readFileSync(
+      join(process.cwd(), 'packages/core/src/components/Lightbox/Lightbox.vue'),
+      'utf8',
+    );
+    // Lightbox.tsx: useTouchHitArea(hasCaptionToggle) + touchHitAreaStyles.layer。
+    expect(source).toContain('useTouchHitArea(hasCaptionToggle)');
+    expect(source).toContain('.astryx-lightbox__caption-toggle::after');
+    expect(source).toContain('@media (pointer: coarse)');
+    expect(source).toContain('content: \'\';');
+    expect(source).toContain('var(--astryx-hit-inset-top, 0px)');
+    expect(source).toContain('clip-path: polygon(evenodd');
+  });
+
   it('expands and collapses the caption (aria-expanded / hidden)', async () => {
     mountLightbox({
       isOpen: true,

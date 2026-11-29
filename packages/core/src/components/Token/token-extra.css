@@ -9,8 +9,42 @@
  */
 
 @layer astryx-base {
-  .astryx-token:focus-visible,
-  .astryx-token__control:focus-visible,
+  /* 容器分支（内部渲染 owner 控件）：官方 `focusWithinOwner`（Token.tsx
+   * L505-516 / L560-571 组合在 xstyle 第一项）。rest 默认值与
+   * focusOwner.stylex.ts 一致；环只随 wrapper 自己的标记控件 —— 直接子级
+   * [data-astryx-focus-owner] —— 的键盘焦点出现；remove 按钮自己画环。 */
+  .astryx-token--inner-action {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-token--inner-action:has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner="group"] > [data-astryx-focus-owner]:focus-visible) {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* 链接根分支（根本身就是链接，无内层控件）：官方 focusOutlineProps.focusVisible
+   * 组合在根上（Token.tsx L411 / L445 臂），根自己画环。纯展示 token 不可聚焦，
+   * 不携带任何环样式。 */
+  .astryx-token--interactive:not(.astryx-token--inner-action) {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
+  }
+
+  .astryx-token--interactive:not(.astryx-token--inner-action):focus-visible {
+    outline-width: var(--focus-outline-width);
+    outline-style: var(--focus-outline-style);
+    outline-color: var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+
+  /* remove 按钮自己画环（官方 focusOutlineProps.focusVisible(styles.removeButton)，
+   * Token.tsx L355）；内层 owner 控件始终 suppressed（官方 invisibleButton 的
+   * outline:'none'），环由 wrapper 画。 */
   .astryx-token__remove:focus-visible {
     outline-width: var(--focus-outline-width);
     outline-style: var(--focus-outline-style);
@@ -31,6 +65,21 @@
   .astryx-token[data-astryx-press='fading'] {
     --astryx-press-alpha: 1;
     background-image: var(--_press-paint-image);
+  }
+
+  /* interactionOverlayStyles 的 pressReleaseAnimation：fading 臂把按压强度 1 → 0，
+     时长/曲线取主题 exit 令牌（官方 [data-astryx-press="fading"] 的 animation-*）。 */
+  .astryx-token[data-astryx-press='fading'] {
+    animation-name: astryx-interaction-overlay-release;
+    animation-duration: var(--duration-exit);
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-token[data-astryx-press='fading'] {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
   }
 
   @media (hover: hover) {

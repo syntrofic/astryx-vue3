@@ -22,7 +22,7 @@ const close = () => emit('close');
 <template>
   <Layout>
     <template #header>
-      <DialogHeader :title="spec.title" :subtitle="spec.subtitle" :on-open-change="scene === 'WithSubtitle' ? undefined : close" />
+      <DialogHeader :title="spec.title" :subtitle="spec.subtitle" :onOpenChange="scene === 'WithSubtitle' ? undefined : close" />
     </template>
     <template #content>
       <LayoutContent>

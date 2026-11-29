@@ -16,7 +16,7 @@ import {threadLayerClass} from './threadLayer';
 import {appendDraftBlock, appendDraftInline, imagesToMarkdown} from './utils';
 import type {CommentComposerProps, CommentComposerContext, CommentComposerRenderProps} from './types';
 
-const layerClass = inject(threadLayerClass);
+const layerClass = inject(threadLayerClass, undefined);
 const props = withDefaults(defineProps<CommentComposerProps & {
   context?: CommentComposerContext;
   contextLabel?: string;
@@ -156,7 +156,7 @@ defineExpose({el, focus: () => input.value?.focus(), getEditableElement: () => i
     <div v-if="context?.kind === 'edit' && contextLabel" class="astryx-comment-composer__controls">
       {{ contextLabel }}
       <Button v-if="onCancel" :label="t('@astryx.commentComposer.cancel')" variant="ghost" size="sm"
-        :is-disabled="busy" :on-click="onCancel" />
+        :is-disabled="busy" :onClick="onCancel" />
     </div>
     <Content v-if="renderComposer" kind="composer" />
     <template v-else>
@@ -165,39 +165,39 @@ defineExpose({el, focus: () => input.value?.focus(), getEditableElement: () => i
         <template v-if="props.error != null ? onRetry : error?.retry" #end-content>
           <Button variant="ghost" size="sm"
             :label="props.error != null ? t('@astryx.comments.retry') : error?.label ?? ''"
-            :on-click="() => { input?.focus(); (props.error != null ? onRetry : error?.retry)?.(); }" />
+            :onClick="() => { input?.focus(); (props.error != null ? onRetry : error?.retry)?.(); }" />
         </template>
       </Banner>
-      <ChatComposer :value="value" :on-change="update" :on-submit="submit" :placeholder="placeholder" density="compact" elevation="none">
+      <ChatComposer :value="value" :onChange="update" :onSubmit="submit" :placeholder="placeholder" density="compact" elevation="none">
         <template #input>
           <blockquote v-if="anchor" class="astryx-comment-composer__quote" data-composer-anchor="quote"
             :style="{borderInlineStartColor: `var(--color-border-${highlightColor})`}">
             {{ anchor.quote }}
             <IconButton v-if="onAnchorDismiss" :label="t('@astryx.commentComposer.removeQuote')" variant="ghost"
-              size="sm" :icon="h(Icon, {icon: 'close'})" :on-click="onAnchorDismiss" />
+              size="sm" :icon="h(Icon, {icon: 'close'})" :onClick="onAnchorDismiss" />
           </blockquote>
-          <ChatComposerInput ref="input" :value="value" :on-change="update" :on-submit="submit" :label="label ?? placeholder"
+          <ChatComposerInput ref="input" :value="value" :onChange="update" :onSubmit="submit" :label="label ?? placeholder"
             :placeholder="placeholder" :triggers="triggers" :max-rows="6" :has-history="false" :paste-as-token="false"
-            :on-files="onUploadImages ? upload : undefined" />
+            :onFiles="onUploadImages ? upload : undefined" />
         </template>
         <template #footer-actions>
           <div class="astryx-comment-composer__controls">
             <template v-if="onUploadImages">
               <input ref="file" type="file" accept="image/*" multiple hidden @change="chooseFile" />
               <IconButton :label="t('@astryx.commentComposer.attachImages')" :tooltip="t('@astryx.commentComposer.attachImages')"
-                variant="ghost" size="sm" :icon="commentIcon('attach')" :is-disabled="busy" :on-click="chooseImages" />
+                variant="ghost" size="sm" :icon="commentIcon('attach')" :is-disabled="busy" :onClick="chooseImages" />
             </template>
             <Popover v-if="hasEmojiPicker" :is-open="picker" :class-name="layerClass" @open-change="open => { picker = open; }" placement="above" alignment="start"
               :label="t('@astryx.commentComposer.addEmoji')" :width="350" :padding="0">
               <IconButton :label="t('@astryx.commentComposer.addEmoji')" :tooltip="t('@astryx.commentComposer.addEmoji')"
                 variant="ghost" size="sm" :icon="commentIcon('emoji')" :is-disabled="busy" />
-              <template #content><EmojiPicker v-if="picker" :on-select="pickEmoji" /></template>
+              <template #content><EmojiPicker v-if="picker" :onSelect="pickEmoji" /></template>
             </Popover>
             <Content kind="controls" />
           </div>
         </template>
         <template #send-button>
-          <ChatSendButton size="sm" :is-disabled="value.trim() === ''" :on-send="() => submit()" />
+          <ChatSendButton size="sm" :is-disabled="value.trim() === ''" :onSend="() => submit()" />
         </template>
       </ChatComposer>
     </template>

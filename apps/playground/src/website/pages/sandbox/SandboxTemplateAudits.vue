@@ -173,12 +173,12 @@ const sortable = useTableSortable<AuditRow>({
             <Text type="supporting" color="secondary" aria-live="polite">{{ visible.length }} {{ visible.length === 1 ? 'result' : 'results' }}</Text>
             <template v-if="auditFilter != null || typeFilter != null || query !== ''">
               <Text type="supporting" color="secondary">·</Text>
-              <Button variant="ghost" label="Clear all" :on-click="clearFilters" />
+              <Button variant="ghost" label="Clear all" :onClick="clearFilters" />
             </template>
           </template>
           <template #end>
             <TextInput ref="filterInput" label="Search templates" is-label-hidden placeholder="Search templates…" :value="query"
-              :on-change="value => query = value" has-clear :width="240">
+              :onChange="value => query = value" has-clear :width="240">
               <template #start-icon><Icon icon="search" size="sm" /></template>
             </TextInput>
           </template>
@@ -215,7 +215,7 @@ const sortable = useTableSortable<AuditRow>({
     :has-scrim="false" :width="560" @open-change="value => open = value">
     <Layout v-if="selected">
       <template #header>
-        <DrawerHeader :title="selected.name" has-divider :on-open-change="value => open = value">
+        <DrawerHeader :title="selected.name" has-divider :onOpenChange="value => open = value">
           <template #title><span ref="heading" tabindex="-1" data-autofocus>{{ selected.name }}</span></template>
         </DrawerHeader>
       </template>

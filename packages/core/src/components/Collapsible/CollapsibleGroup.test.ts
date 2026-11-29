@@ -68,8 +68,9 @@ describe('CollapsibleGroup — 协调行为', () => {
     const onChange = vi.fn();
     const wrapper = mountGroup({type: 'single', onChange});
     await wrapper.findAll('button.astryx-collapsible-trigger')[1]?.trigger('click');
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith('b');
-    expect(wrapper.findComponent(CollapsibleGroup).emitted('change')?.[0]).toEqual(['b']);
+    expect(wrapper.findComponent(CollapsibleGroup).emitted('change')).toEqual([['b']]);
   });
 
   it('受控 value：items 跟随父级 value，点击只通知', async () => {

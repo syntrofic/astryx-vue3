@@ -1,0 +1,395 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "6e4331a7dc2a15ad26ab33091485994e34403ce1b5ccd9b43453178f1c61676d",
+  "slice": null,
+  "chromium": true,
+  "status": "failed",
+  "passed": 10,
+  "failed": 3,
+  "results": [
+    {
+      "key": "lab__MediaPlayerElement",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlayerElement",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Breadcrumbs",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Breadcrumbs",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__VideoPlayer",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "VideoPlayer",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "failed",
+          "error": "[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-volume astryx-video-player__volume\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch.\nHydration completed but contains mismatches."
+        }
+      ]
+    },
+    {
+      "key": "core__DateInput",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "DateInput",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Layer",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Layer",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Table",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Table",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaTimeSlider",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaTimeSlider",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__MultiSelector",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "MultiSelector",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__CommentThread",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CommentThread",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaPlaybackRate",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlaybackRate",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "failed",
+          "error": "[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-playback-rate\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch.\nHydration completed but contains mismatches."
+        }
+      ]
+    },
+    {
+      "key": "core__PowerSearch",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "PowerSearch",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__AudioPlayer",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "AudioPlayer",
+      "status": "failed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "failed",
+          "error": "[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-playback-rate astryx-audio-player__speed\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch.\nHydration completed but contains mismatches.\n[Vue warn]: Hydration class mismatch on JSHandle@node \n  - rendered on server: class=\"astryx-container-reveal astryx-media-control-group astryx-media-volume astryx-audio-player__volume\"\n  - expected on client: class=\"astryx-container-reveal astryx-media-control-group\"\n  Note: this mismatch is check-only. The DOM will not be rectified in production due to performance overhead.\n  You should fix the source of the mismatch."
+        }
+      ]
+    },
+    {
+      "key": "lab__CircleCheckIndicator",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CircleCheckIndicator",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

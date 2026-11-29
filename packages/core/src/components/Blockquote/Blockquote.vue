@@ -82,14 +82,14 @@ useElementRef(() => rootEl.value, () => props.elementRef);
     overflow-wrap: break-word;
     margin-inline-start: 0;
     margin-inline-end: 0;
-    margin-block-start: 0;
-    margin-block-end: 0;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   /* 官方 Blockquote.tsx styles.cite */
   .astryx-blockquote__cite {
     display: block;
-    margin-block-start: var(--spacing-2);
+    margin-top: var(--spacing-2);
     font-size: var(--text-supporting-size);
     line-height: var(--text-supporting-leading);
     font-style: normal;

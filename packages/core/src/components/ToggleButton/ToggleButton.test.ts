@@ -130,6 +130,7 @@ describe('ToggleButton', () => {
     expect(buttons[1]?.attributes('aria-pressed')).toBe('true');
     // 组内点击走 group.toggle，不触发成员自身的 onPressedChange 路径
     await buttons[0]?.trigger('click');
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith('list');
   });
 

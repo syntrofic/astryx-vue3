@@ -153,7 +153,7 @@ function focusCallout(layer: HTMLElement) {
             <HStack :gap="2" :xstyle="{alignItems: 'flex-start', justifyContent: 'space-between'}">
               <Heading :id="headingId" :level="4"><HeadingText /></Heading>
               <IconButton variant="ghost" size="sm" label="Close tour" :icon="h(Icon, {icon: 'close', size: 'sm'})"
-                :on-click="() => tour?.dismiss('close')" />
+                :onClick="() => tour?.dismiss('close')" />
             </HStack>
             <Text v-if="$slots.default" type="body"><slot /></Text>
           </VStack>
@@ -163,8 +163,8 @@ function focusCallout(layer: HTMLElement) {
             </Text>
             <span v-else />
             <HStack :gap="2">
-              <Button v-if="!isFirst" variant="ghost" size="sm" label="Back" :on-click="tour.previous" />
-              <Button variant="primary" size="sm" :label="isLast ? 'Done' : 'Next'" :on-click="tour.next" />
+              <Button v-if="!isFirst" variant="ghost" size="sm" label="Back" :onClick="tour.previous" />
+              <Button variant="primary" size="sm" :label="isLast ? 'Done' : 'Next'" :onClick="tour.next" />
             </HStack>
           </HStack>
         </div>

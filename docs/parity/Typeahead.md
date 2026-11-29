@@ -13,13 +13,13 @@
   - TypeaheadItem：label、description、isDisabled、group（no-op）
 - 自动化结果：
   - `parity:dom -- Typeahead BaseTypeahead TypeaheadItem`：**fixtures ✅ 23 / ❌ 0 · 组件 3/3**
-  - `parity:css -- Typeahead`：**keys 30 · ✅ 27 · ⚠️ 2 · n/a(登记) 1 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
+  - `parity:css -- Typeahead`：**keys 30 · ✅ 28 · ⚠️ 2 · n/a(登记) 0 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
     - ⚠️ `dropdownHeld.maxHeight`（官方动态 `{{height}}px` → `var(--astryx-typeahead-held-height)`）
     - ⚠️ `popoverCustomWidth.width`（官方动态 `width` → `var(--astryx-typeahead-menu-width)`）
       两者均为 ADR-4 已批准模式。
   - `parity:visual -- Typeahead`：**fixtures ✅ 11 / ❌ 0 · 最大差异率 0.000%**
   - `parity:visual -- TypeaheadItem`：**fixtures ✅ 4 / ❌ 0 · 最大差异率 0.000%**（修复见下节）
-  - `vitest run packages/core/src/components/Typeahead`：**33/33 ✅**
+  - `vitest run packages/core/src/components/Typeahead`：**34/34 ✅**
 - 键盘 / aria 对照结论：
   - 输入框：`role=combobox` + `aria-expanded` + `aria-controls` + `aria-autocomplete=list`
     + 搜索态 `aria-activedescendant`；disabled 的两种语义（原生 disabled / readonly +
@@ -71,9 +71,25 @@
   6. **回调兼容**：保留字符串选择值的旧用法，并继续支持完整选项对象及空值。Typeahead 透传 menu 和 imperative handle，调用方的键盘回调在字段内置处理后执行（Tokenizer 经 `TrailingKeyDownContext` 注入；BaseTypeahead 自己的 `onKeyDown` 仍是上游内部前置钩子）。
   7. **选择后的焦点归还（Vue 同步响应式适配）**：官方依靠 React 批处理，使选择后归还焦点时仍看到选择前结果，因而不会重新 bootstrap；Vue ref 同步更新，实现中显式抑制这一次由选择触发的 focus 重开。用户随后点击已聚焦输入仍会按官方重新加载 focus entries。
 - 未覆盖/后续：
-  - `item.action`（AST-058）在 typeahead 面板不渲染（官方同）。
+  - `item.action`（AST-058）类型字段保留，但固定官方 0.7.17 的 typeahead 面板尚未 adopt grid：
+    控件不渲染，条目仍按普通 `role=option` 行显示；开发期按 `base-typeahead:item-action`
+    警告一次 “does not render yet”。Vue 版与官方一致（无 grid/action-cell DOM、无水平 cell 导航）。
 
 ## 值和提示
 
 - 省略 `value` 或传入 `SearchableItem | null` 时，选中回传完整项目，清空回传 `null`。显式传入字符串时保留旧用法，选中回传项目 ID，清空回传空字符串。
 - `startIcon` 使用共享图标槽，禁用说明以及 tooltip 状态提示可通过鼠标悬停和键盘聚焦访问。
+
+## 浮层双层结构迁移（2026 浮层所有权对齐，oracle 0b48882）
+
+官方 `usePopover` 的渲染结构是「外层定位 Layer + 内层 `astryx-popover` 表面」。
+Typeahead 迁移要点：
+- 内层表面 `surfaceTarget: 'typeahead-popup'`（共享 `PopoverSurfaceBox`）；role 按
+  菜单形态：dialog menu 时表面带 role="dialog"/aria-modal/aria-label（仅打开态）+
+  tabIndex=-1，否则无 role。此前 role/aria-label 错误地落在外层 Layer 上，已迁回表面。
+- 外层 Layer 保留 `astryx-base-typeahead__popover` 的 box-sizing+min-width clamp
+  与 menuWidth 宽度变量（官方 render xstyle `[styles.popover, popoverCustomWidth]`）；
+  新增 `hasEntranceAnimation: false`（官方 Typeahead 无入场动画）。
+- 手动 outside-press 模型不变：`hasLightDismiss: false` + `shouldDismissMenu`，
+  未重新启用浏览器 light dismiss。
+- 打开态 DOM 回归：`Popover/popoverSurfaceOwnership.test.ts`。

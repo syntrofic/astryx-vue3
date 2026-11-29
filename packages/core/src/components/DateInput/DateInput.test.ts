@@ -12,6 +12,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount, type VueWrapper} from '@vue/test-utils';
 
 import {__resetLiveRegionsForTest} from '../../composables/useAnnounce';
+import {__resetDevWarnings} from '../../composables/devWarning';
 import DateInput from './DateInput.vue';
 import {InternationalizationProvider} from '../InternationalizationProvider';
 import type {DateInputEntryError} from './DateInput.types';
@@ -220,8 +221,10 @@ describe('DateInput — 输入解析与校验', () => {
     });
     await type(wrapper, '2027-01-01');
     await wrapper.vm.$nextTick();
+    expect(errors).toHaveLength(1);
     expect(errors.at(-1)?.kind).toBe('outOfRange');
     expect(errors.at(-1)?.date).toBe('2027-01-01');
+    expect(wrapper.emitted('entryErrorChange')).toHaveLength(1);
     expect(
       wrapper.element.querySelector('.astryx-field-status')?.textContent,
     ).toContain('Enter a date on or before December 31, 2026');
@@ -503,6 +506,71 @@ describe('DateInput — 表面切换（native / bottom-sheet）', () => {
     expect(nativeInput.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('native clear 不直接清拒绝：受控 value 未接受清除时拒绝态保留', async () => {
+    const wrapper = mountInput({
+      label: 'D',
+      value: '2026-03-21',
+      min: '2026-03-01',
+      max: '2026-03-31',
+      presentation: 'native',
+      hasClear: true,
+    });
+    const nativeInput = wrapper.element.querySelector(
+      '.astryx-date-input__native-input',
+    ) as HTMLInputElement;
+    nativeInput.value = '2026-04-05';
+    nativeInput.dispatchEvent(new Event('input', {bubbles: true}));
+    nativeInput.dispatchEvent(new Event('blur', {bubbles: true}));
+    await wrapper.vm.$nextTick();
+    expect(nativeInput.getAttribute('aria-invalid')).toBe('true');
+
+    const clear = wrapper.element.querySelector(
+      '.astryx-input-clear-button',
+    ) as HTMLButtonElement;
+    clear.click();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.emitted('update:value')?.at(-1)).toEqual([undefined]);
+    expect(nativeInput.getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('native 控件保持 uncontrolled：无关重渲染不覆盖用户尚未提交的 DOM 值', async () => {
+    const wrapper = mountInput({
+      label: 'D',
+      value: '2026-03-21',
+      presentation: 'native',
+    });
+    const nativeInput = wrapper.element.querySelector(
+      '.astryx-date-input__native-input',
+    ) as HTMLInputElement;
+    nativeInput.value = '2026-03-22';
+    await wrapper.setProps({description: 'force a rerender'});
+    await wrapper.vm.$nextTick();
+    expect(nativeInput.value).toBe('2026-03-22');
+  });
+
+  it('native 聚焦（picker 打开）时外部 value 不物理写回，blur 仍按官方调和', async () => {
+    const wrapper = mountInput({
+      label: 'D',
+      value: '2026-03-21',
+      presentation: 'native',
+    });
+    const nativeInput = wrapper.element.querySelector(
+      '.astryx-date-input__native-input',
+    ) as HTMLInputElement;
+    nativeInput.focus();
+    nativeInput.dispatchEvent(new Event('focus', {bubbles: true}));
+    nativeInput.value = '2026-03-22';
+
+    await wrapper.setProps({value: '2026-03-25'});
+    await wrapper.vm.$nextTick();
+    expect(nativeInput.value).toBe('2026-03-22');
+
+    nativeInput.dispatchEvent(new Event('blur', {bubbles: true}));
+    await wrapper.vm.$nextTick();
+    // blur 先把 DOM 中的用户编辑作为一次提交报告，再由 effect 同步渲染值。
+    expect(wrapper.emitted('update:value')?.at(-1)).toEqual(['2026-03-22']);
+  });
+
   it('presentation="bottom-sheet" 的关闭态输入不接受键入（readOnly）', async () => {
     const wrapper = mountInput({
       label: 'D',
@@ -514,6 +582,38 @@ describe('DateInput — 表面切换（native / bottom-sheet）', () => {
     ) as HTMLInputElement;
     expect(input.readOnly).toBe(true);
     expect(input.inputMode).toBe('none');
+  });
+
+  it('presentation="native" + 非 Gregorian：veto 到 Astryx 表面并 warnOnce', async () => {
+    __resetDevWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const first = mountInput({
+        label: 'D',
+        presentation: 'native',
+        calendar: 'persian',
+      });
+      await first.vm.$nextTick();
+      mountInput({
+        label: 'D2',
+        presentation: 'native',
+        calendar: 'persian',
+      });
+      await first.vm.$nextTick();
+
+      // 否决后 SSR/细指针客户端走 typed desktop 表面，而不是 OS date 控件。
+      expect(first.element.querySelector('input[type="date"]')).toBeNull();
+      expect(first.element.querySelector('.astryx-date-input__input')).not.toBeNull();
+      const nativeWarnings = warn.mock.calls.filter(([message]) =>
+        String(message).includes('native date control shows only Gregorian'),
+      );
+      expect(nativeWarnings).toHaveLength(1);
+      expect(String(nativeWarnings[0]?.[0])).toContain('DateInput:');
+      expect(String(nativeWarnings[0]?.[0])).toContain('presentation="native"');
+    } finally {
+      warn.mockRestore();
+      __resetDevWarnings();
+    }
   });
 });
 
@@ -528,6 +628,31 @@ describe('DateInput — sheet 表面交互（最小可用）', () => {
     restoreWidth = () => spy.mockRestore();
   });
   afterEach(() => restoreWidth?.());
+
+  function touchInputOf(wrapper: VueWrapper): HTMLInputElement {
+    return wrapper.element.querySelector('.astryx-date-input__touch-input')!;
+  }
+
+  async function openDateSheet(wrapper: VueWrapper): Promise<void> {
+    touchInputOf(wrapper).dispatchEvent(new Event('click', {bubbles: true}));
+    await wrapper.vm.$nextTick();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    await wrapper.vm.$nextTick();
+  }
+
+  function touchTitleOf(wrapper: VueWrapper): HTMLElement {
+    return wrapper.element.querySelector('.astryx-date-input__touch-title')!;
+  }
+
+  function isoLocal(date: Date): string {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+  }
+
+  function monthLabel(date: Date): string {
+    return new Intl.DateTimeFormat('en', {month: 'long', year: 'numeric'}).format(date);
+  }
 
   it('点击输入/图标打开 BottomSheet 并渲染触摸表面（月网格 + 轮盘面板）', async () => {
     const wrapper = mountInput({
@@ -576,6 +701,111 @@ describe('DateInput — sheet 表面交互（最小可用）', () => {
     target!.click();
     await wrapper.vm.$nextTick();
     expect(wrapper.emitted('update:value')?.at(-1)).toEqual(['2026-03-25']);
+  });
+
+  it('Reset 清空值并把月份导航回当前月', async () => {
+    const today = new Date();
+    const selectedDate = new Date(today.getFullYear(), today.getMonth() - 2, 15);
+    const wrapper = mountInput({
+      label: 'D',
+      defaultValue: isoLocal(selectedDate),
+      presentation: 'bottom-sheet',
+    });
+    await openDateSheet(wrapper);
+    expect(touchTitleOf(wrapper).textContent).toContain(monthLabel(selectedDate));
+
+    const reset = wrapper.element.querySelector(
+      '[data-action="reset"] button',
+    ) as HTMLButtonElement;
+    reset.click();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('update:value')?.at(-1)).toEqual([undefined]);
+    expect(touchInputOf(wrapper).value).toBe('');
+    expect(touchTitleOf(wrapper).textContent).toContain(monthLabel(today));
+  });
+
+  it('Reset 在当前月被 min/max 排除时只清空、不滚动', async () => {
+    const today = new Date();
+    const selectedDate = new Date(today.getFullYear(), today.getMonth() - 2, 15);
+    const maxDate = new Date(today.getFullYear(), today.getMonth(), 0);
+    const wrapper = mountInput({
+      label: 'D',
+      defaultValue: isoLocal(selectedDate),
+      max: isoLocal(maxDate),
+      presentation: 'bottom-sheet',
+    });
+    await openDateSheet(wrapper);
+    expect(touchTitleOf(wrapper).textContent).toContain(monthLabel(selectedDate));
+
+    const reset = wrapper.element.querySelector(
+      '[data-action="reset"] button',
+    ) as HTMLButtonElement;
+    reset.click();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('update:value')?.at(-1)).toEqual([undefined]);
+    expect(touchInputOf(wrapper).value).toBe('');
+    expect(touchTitleOf(wrapper).textContent).toContain(monthLabel(selectedDate));
+  });
+
+  it('isDisabled 后 Reset 不清空也不导航', async () => {
+    const today = new Date();
+    const selectedDate = new Date(today.getFullYear(), today.getMonth() - 2, 15);
+    const wrapper = mountInput({
+      label: 'D',
+      defaultValue: isoLocal(selectedDate),
+      presentation: 'bottom-sheet',
+    });
+    await openDateSheet(wrapper);
+    await wrapper.setProps({isDisabled: true});
+
+    const beforeTitle = touchTitleOf(wrapper).textContent;
+    const reset = wrapper.element.querySelector(
+      '[data-action="reset"] button',
+    ) as HTMLButtonElement;
+    reset.click();
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.emitted('update:value')).toBeUndefined();
+    expect(touchInputOf(wrapper).value).not.toBe('');
+    expect(touchTitleOf(wrapper).textContent).toBe(beforeTitle);
+  });
+
+  it('触摸表面 clear 清空并在下一任务把焦点还给输入框', async () => {
+    const wrapper = mountInput({
+      label: 'D',
+      defaultValue: '2026-03-21',
+      hasClear: true,
+      presentation: 'bottom-sheet',
+    });
+    const input = touchInputOf(wrapper);
+    const clear = wrapper.element.querySelector(
+      '.astryx-input-clear-button',
+    ) as HTMLButtonElement;
+    clear.focus();
+    expect(document.activeElement).toBe(clear);
+
+    clear.click();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.emitted('update:value')?.at(-1)).toEqual([undefined]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    await wrapper.vm.$nextTick();
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('calendar 变化通过 key remount 触摸表面', async () => {
+    const wrapper = mountInput({
+      label: 'D',
+      value: '2026-03-21',
+      presentation: 'bottom-sheet',
+      calendar: 'gregory',
+    });
+    const before = touchInputOf(wrapper);
+    await wrapper.setProps({calendar: 'persian'});
+    await wrapper.vm.$nextTick();
+    const after = touchInputOf(wrapper);
+    expect(after).not.toBe(before);
   });
 });
 
@@ -710,10 +940,24 @@ describe('DateInput — statusVariant=tooltip / disabledMessage（Tooltip 表面
       button.click();
       await wrapper.vm.$nextTick();
       // 钉住后 tooltip 层渲染为可见表面（role=tooltip）。
-      expect(document.body.innerHTML).toContain('role="tooltip"');
+      const shown = document.body.querySelector<HTMLElement>('[role="tooltip"]');
+      expect(shown).not.toBeNull();
+      if (typeof shown?.showPopover === 'function') {
+        expect(shown.matches(':popover-open')).toBe(true);
+      } else {
+        expect(shown?.style.display).not.toBe('none');
+      }
       button.click();
       await wrapper.vm.$nextTick();
-      expect(document.body.innerHTML).not.toContain('role="tooltip"');
+      // 常驻层（官方 keepsMounted）：关闭后元素仍在 DOM 但隐藏，
+      // aria-describedby 的引用不悬空。
+      const closed = document.body.querySelector<HTMLElement>('[role="tooltip"]');
+      expect(closed).not.toBeNull();
+      if (typeof closed?.showPopover === 'function') {
+        expect(closed.matches(':popover-open')).toBe(false);
+      } else {
+        expect(closed?.style.display).toBe('none');
+      }
     } finally {
       (window as unknown as {matchMedia: typeof window.matchMedia}).matchMedia =
         original;

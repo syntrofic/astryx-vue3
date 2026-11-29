@@ -113,6 +113,22 @@ Item 的行结构（自建 `__start` / `__content` / `__label` / `__end` 与行�
 列表所在文档滚动，悬停高亮不会触发滚动。Vue 返回原生事件绑定名，
 `highlightedIndex` 保持响应式 ref，getter 形式的既有调用可以继续使用。
 
+## 打开高亮跟随同步显示（theme census 对齐）
+
+官方 `useSelectorPresentation.show()` 返回 popover 是否**在这次调用里**显示
+（`onShow` 置 `didShowPopoverRef`）：光关闭层在按压释放处理期间（`isReleaseInFlight()`）
+被要求显示时，`useLayer.openNow` 把显示推迟到 `afterRelease`，`show()` 返回 `false`，
+`useCombobox` 的 `onOpen() !== false` 检查随之跳过打开高亮；已打开时也返回 `false`；
+底部抽屉立即显示返回 `true`。Vue `SelectorControl.showSurface()` 按同一语义返回
+`usesSheet || !isReleaseInFlight()`（打开态返回 `false`），层本身仍由 `useLayer` 的
+释放期推迟显示。回归：`Selector.test.ts`「the opening highlight follows a synchronous show」
+（普通点击高亮首项；释放期内页面派发的 click（detail 0）打开后无高亮）。
+
+theme census 的 openLayers 遍历同时按固定版事件模型执行（linkedom 无捕获阶段：
+捕获监听器按冒泡顺序最后触发；一次按压的事件之间不跑宏任务），oracle 中
+selector-option-row / multi-selector-option 的「无打开高亮」记录因此一致，
+原 census-environment 白名单条目已删除。
+
 ## 未覆盖 / 后续
 - `renderValue` 在 InputGroup 内的 clamp / RowLayout `inline` 强制（context 已提供，
   fixtures 未覆盖 InputGroup 组合，InputGroup 由并行代理移植）；
@@ -188,3 +204,31 @@ node scripts/parity/parity-visual-states.mjs Selector   # ✅ 105 / ❌ 0 / ➖ 
 
 - 删除 `Selector.i18n.ts`；Selector 家族 29 例（含 MultiSelector 20 例）通过。
 - `MultiSelector` 目录内的内联 `t` 文案对象不在本批 .i18n.ts shim 范围内（未改）。
+
+## 浮层双层结构迁移（2026 浮层所有权对齐，oracle 0b48882）
+
+官方 `usePopover` 的渲染结构是「外层定位 Layer（`layer.render` 创建，拥有定位几何
+与 render 级 xstyle/style）+ 内层 `astryx-popover` 表面（usePopover 无条件创建，
+拥有稳定契约类、表面视觉、role/aria、hook 级 xstyle）」。本次迁移把 Vue 版从
+「Layer 根节点身兼两职」迁回官方双层结构：
+
+- 新增 `Popover/PopoverSurfaceBox.vue` 共享内层表面原语（`astryx-popover` +
+  `astryx-<surfaceTarget>` 稳定类、position:relative、背景/圆角/shadow-low、
+  可选 padding、role/aria-modal/aria-label/tabIndex 按 role 配置、隐藏兜底关闭按钮）。
+- 外层 Layer 不再携带 `astryx-popover`/`astryx-<target>` 类，新增
+  `hasEntranceAnimation`（默认 true 不影响 Tooltip/HoverCard 等范围外消费方）；
+  迁移消费方传 false 后由 `astryx-layer__no-entrance` 抑制内置入场动画——官方
+  useLayer 从不给层容器加动画（`layerAnimations` 注释：anchored layer 自身动画
+  在 Chromium 每帧重排）。
+- 打开态 DOM 回归测试：`Popover/popoverSurfaceOwnership.test.ts` 断言稳定类/
+  内容/role/动画/min-width 的所有权落点（SSR 关闭态只剩哨兵，覆盖不到打开态）。
+
+Selector 迁移要点：
+- 内层表面 `surfaceTarget: 'selector-popup'`、`role: 'none'`、无关闭按钮；
+  入场动画（官方 hook xstyle `layerAnimations[placement ?? 'below']`）以内联
+  样式落在内层表面——不再由外层 Layer 播放。
+- 外层 Layer 保留 render 级所有权：`astryx-selector__popup` 的
+  min-width anchor-size(width) clamp 级联 + `popoverOffsetStyle` 覆盖 margin。
+- 删除 `Selector.popoverStyles.ts` 运行时注入（背景/圆角/shadow-low 补偿）——
+  表面视觉现由共享 `.astryx-popover` 规则绘制（Popover spec 的 contentWrapper/
+  surface key，parity:css 46/46 ✅、多余属性 0）。

@@ -12,11 +12,11 @@
  *   几何在 zoomStage.ts。
  *
  * 语义差异（登记在 docs/parity/Lightbox.md）：
- * - 官方 `createMotionEngine`（WAAPI 合成器 + 烘焙关键帧）→ 本目录
- *   `motionEngine`（rAF + 内联 translate/scale/opacity）。
  * - 无布局引擎（SSR/jsdom）时 measure 用 1×1 兜底几何，使键盘/双击仍能切换
  *   `aria-pressed`；真实浏览器始终用实测盒。
- * - 主题的 motion tempo（resolveMotion 的角色变速）未应用，直接用实测 spring。
+ *
+ * motion 内核即共享 animator（WAAPI 合成器 + 主题 tempo + Reduce Motion 政策），
+ * 经本目录 motionEngine.ts 的旧接口适配层使用。
  */
 
 import {onBeforeUnmount, onMounted, watch} from 'vue';
@@ -323,11 +323,13 @@ export function useZoomCore(options: UseZoomCoreOptions): ZoomCore {
     const surface = options.surface?.() ?? options.stage();
     observer?.disconnect();
     observer = null;
-    if (!options.isEnabled() || surface == null) return;
     // 当前页的照片元素：页面换页后元素会变，由调用方在换页/打开后重新调用。
+    // 绑定与缩放开关无关（官方 contentRef 始终挂在当前页 img 上）：无缩放的
+    // 触摸查看器同样拖拽关闭，照片跟手需要 animator 已绑定。
     const stage = options.stage();
     const image = stage?.querySelector('img') ?? null;
     contentRef(image);
+    if (surface == null) return;
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(() => onResize());
       observer.observe(surface);

@@ -2,16 +2,10 @@
   "reason": "未移植子系统保留官方声明面（TEMP-PENDING）：bottom-sheet/adaptive 呈现与菜单溢出测量",
   "notes": [
     "排期归属：随 MenuBottomSheet/useAdaptivePresentation 子系统（w8-adaptive 范围）落地后复核；组件本身未在其任务清单",
-    "touchPanYPinchZoom 归属 useMenuOverflow 测量；popover/popoverCustomWidth 归属官方 popover 容器类"
+    "touchPanYPinchZoom 归属 useMenuOverflow 测量"
   ],
   "n/aKeys": {
-    "touchPanYPinchZoom": "菜单溢出测量（useMenuOverflow）未移植，`.astryx-context-menu__scrolls` 不产出；等价实现为始终 tabindex=-1 + touch-action: pinch-zoom",
-    "popover": "官方 popover 容器类/自定义宽度测量未移植；当前为 anchored popover 等价实现",
-    "popoverCustomWidth": "官方 popover 自定义宽度（customWidth）测量未移植；当前为等价实现",
-    "sheetMenu": "bottom-sheet / adaptive 呈现未移植（MenuBottomSheet）；sheet 样式已翻译待接回",
-    "sheetMenuInset": "bottom-sheet / adaptive 呈现未移植；sheet inset 样式已翻译待接回",
     "sheetHeader": "bottom-sheet / adaptive 呈现未移植；sheet header 样式已翻译待接回",
-    "sheetRootHeading": "bottom-sheet / adaptive 呈现未移植；sheet 根标题样式已翻译待接回",
-    "sheetViewHeading": "bottom-sheet / adaptive 呈现未移植；sheet 视图标题样式已翻译待接回"
+    "sheetRootHeading": "bottom-sheet / adaptive 呈现未移植；sheet 根标题样式已翻译待接回"
   }
 }

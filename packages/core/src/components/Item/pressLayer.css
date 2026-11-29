@@ -22,14 +22,38 @@
  */
 
 @layer astryx-base {
+  /* 触摸按压的强度与主线程释放动画（官方 interactionOverlayStyles 每个变体
+     都携带的 pressStrength + pressReleaseAnimation：x11z29ks/xli5ek3/
+     x14e4jsf/xem8lmn/xogcwkh/x1t1ddl7/xziyay6）。属性选择器不带 ENABLED 守卫，
+     与官方一致；粗指针下动画关闭（x6su2wr），由 ::before 层的 opacity 动画接管。 */
+  .astryx-item--interactive[data-astryx-press='on'],
+  .astryx-item--interactive[data-astryx-press='fading'] {
+    --astryx-press-alpha: 1;
+  }
+
+  .astryx-item--interactive[data-astryx-press='fading'] {
+    animation-name: astryx-item-press-release;
+    animation-duration: var(--duration-exit);
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-item--interactive[data-astryx-press='fading'] {
+      animation-duration: min(var(--duration-exit), 200ms);
+    }
+  }
+
   @media (pointer: coarse) {
-    /* 行的 image 臂让位：按压由 ::before 层绘制。 */
+    .astryx-item--interactive[data-astryx-press='fading'] {
+      animation-name: none;
+    }
+    /* 层的 z-index: -1 需要的局部层叠上下文，仅按压期间存在（官方 cell 的
+       isolation 臂；image 臂的 coarse 让位在 Item.vue 内与臂同守卫声明）。 */
     .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):is(
         [data-astryx-press='on'],
         [data-astryx-press='fading']
       ) {
-      background-image: none;
-      /* 层的 z-index: -1 需要的局部层叠上下文，仅按压期间存在。 */
       isolation: isolate;
     }
 
@@ -58,6 +82,80 @@
     }
   }
 
+  /* travellingStyles.row（官方 privateAttributes/travelling.stylex.ts）：
+   * 滑动越过邻行的列表行垫一层 surface；选中行保留自己的填充。 */
+  .astryx-list-item {
+    --_travelling-surface: initial;
+  }
+  .astryx-list-item[data-astryx-travelling] {
+    z-index: 2;
+  }
+  .astryx-list-item[data-astryx-travelling]:not(
+      [aria-selected='true'], [aria-current='true'], [data-selected]
+    ) {
+    --_travelling-surface: inset 0 0 0 100vmax var(--color-background-surface);
+    box-shadow: inset 0 0 0 100vmax var(--color-background-surface);
+  }
+
+  /* travellingStyles.raisedSwipeRow：可滑动行在粗指针下本身升到后续行
+     之上（它的命中带才能越过邻行），滑动穿越时仍取 travelling 的 2。 */
+  @media (pointer: coarse) {
+    .astryx-list-item.astryx-item--interactive.astryx-item--swipe-host {
+      z-index: 1;
+    }
+    .astryx-list-item.astryx-item--interactive.astryx-item--swipe-host[data-astryx-travelling] {
+      z-index: 2;
+    }
+  }
+
+  /* rowPressLayerStyles.overDividers（官方 privateAttributes/press.stylex.ts）：
+   * 分隔列表的行 tint 向上越过前一条 divider；travelling surface 始终作为
+   * 阴影列表的最后一层保留。 */
+  .astryx-list-item--dividers.astryx-item--interactive {
+    box-shadow: var(--_travelling-surface, none);
+  }
+  .astryx-list-item--dividers.astryx-item--interactive:where(
+      :not(:disabled, [aria-disabled='true'])
+    ):not(:first-child):active {
+    box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--color-overlay-pressed), var(--_travelling-surface, 0 0 transparent);
+  }
+  @media (hover: hover) {
+    .astryx-list-item--dividers.astryx-item--interactive:where(
+        :not(:disabled, [aria-disabled='true'])
+      ):not(:first-child):hover {
+      box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--color-overlay-hover), var(--_travelling-surface, 0 0 transparent);
+    }
+    .astryx-list-item--dividers.astryx-item--interactive:where(
+        :not(:disabled, [aria-disabled='true'])
+      ):not(:first-child):active {
+      box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--color-overlay-pressed), var(--_travelling-surface, 0 0 transparent);
+    }
+  }
+  .astryx-list-item--dividers.astryx-item--interactive:where(
+      :not(:disabled, [aria-disabled='true'])
+    ):not(:first-child):is([data-astryx-press='on'], [data-astryx-press='fading']) {
+    box-shadow: 0 calc(-1 * var(--border-width)) 0 0 var(--_press-paint), var(--_travelling-surface, 0 0 transparent);
+  }
+  @media (pointer: coarse) {
+    .astryx-list-item--dividers.astryx-item--interactive:where(
+        :not(:disabled, [aria-disabled='true'])
+      ):not(:first-child):is(:active, [data-astryx-press='on'], [data-astryx-press='fading']) {
+      box-shadow: var(--_travelling-surface, none);
+    }
+
+    /* 按压层越过上下 divider；末行没有自己的 divider（官方 PAST_DIVIDER）。 */
+    .astryx-list-item--dividers.astryx-item--interactive:not(:first-child):is(
+        [data-astryx-press='on'], [data-astryx-press='fading']
+      )::before {
+      top: calc(-1 * var(--border-width));
+    }
+    .astryx-list-item--dividers.astryx-item--interactive:not(:last-child):is(
+        [data-astryx-press='on'], [data-astryx-press='fading']
+      )::before {
+      bottom: calc(-1 * var(--border-width));
+    }
+  }
+
   /* Reduce Motion：释放不慢于 Reduced Motion 的交叉淡入上限。 */
   @media (prefers-reduced-motion: reduce) {
     .astryx-item--interactive[data-astryx-press='fading']::before {
@@ -72,6 +170,17 @@
 
     to {
       opacity: 0;
+    }
+  }
+
+  /* 官方 pressRelease keyframes：强度 1 → 0，细指针下 fading 臂在主线程跑动。 */
+  @keyframes astryx-item-press-release {
+    from {
+      --astryx-press-alpha: 1;
+    }
+
+    to {
+      --astryx-press-alpha: 0;
     }
   }
 }

@@ -12,8 +12,14 @@ interface EntryError {
 export function isSameEntryError<E extends EntryError>(a: E | null, b: E | null): boolean {
   if (a === b) return true;
   if (a === null || b === null) return false;
-  const keys = Object.keys(a) as Array<keyof E>;
-  return keys.length === Object.keys(b).length && keys.every(key => Object.is(a[key], b[key]));
+  const keys = new Set([
+    ...(Object.keys(a) as Array<keyof E>),
+    ...(Object.keys(b) as Array<keyof E>),
+  ]);
+  for (const key of keys) {
+    if (!Object.is(a[key], b[key])) return false;
+  }
+  return true;
 }
 
 interface EntryErrorReportOptions<E extends EntryError> {

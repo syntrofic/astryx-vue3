@@ -9,7 +9,9 @@
  * @position NumberInput 公共类型面；与官方 index.ts 导出集合一致。
  */
 
+import type {VNodeChild} from 'vue';
 import type {FieldProps} from '../Field';
+import type {IconType} from '../Icon';
 import type {
   FieldInputBaseProps,
   FieldStatusPlacement,
@@ -57,8 +59,11 @@ export interface NumberInputRuntimeProps extends FieldInputBaseProps {
   isReadOnly?: boolean;
   /** 禁用原因 tooltip 文本。 */
   disabledMessage?: string;
-  /** 起始图标。 */
-  startIcon?: unknown;
+  /**
+   * 起始图标（官方 `ReactNode | IconType`）：
+   * 语义名字符串、图标组件或已渲染的 VNode；也可用 `start-icon` 插槽。
+   */
+  startIcon?: VNodeChild | IconType;
   /** label 前置图标。 */
   labelIcon?: FieldProps['labelIcon'];
   /** 输入状态。 */

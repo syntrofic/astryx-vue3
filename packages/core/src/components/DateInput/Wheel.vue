@@ -7,7 +7,7 @@
     :value="value"
     :is-active="isActive"
     :is-looping="isLooping"
-    :on-change="commitValue" />
+    :onChange="commitValue" />
   <div v-else class="astryx-date-input__wheel-column">
     <div aria-hidden="true" class="astryx-date-input__wheel-band" />
     <div
@@ -394,7 +394,7 @@ defineExpose({scrollToIndex, spinTo});
 
   /* 官方 Wheel.tsx styles.scroller */
   .astryx-date-input__wheel-scroller {
-    block-size: calc(6 * 44px);
+    height: calc(6 * 44px);
     box-sizing: border-box;
     overflow-y: auto;
     overflow-x: hidden;
@@ -420,7 +420,7 @@ defineExpose({scrollToIndex, spinTo});
     display: flex;
     align-items: center;
     justify-content: center;
-    block-size: 28px;
+    height: 28px;
     padding-inline: var(--spacing-2);
     scroll-snap-align: center;
     border-width: 0;
@@ -446,8 +446,8 @@ defineExpose({scrollToIndex, spinTo});
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: 100%;
-    block-size: 100%;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     animation-timeline: view(y);
@@ -483,8 +483,8 @@ defineExpose({scrollToIndex, spinTo});
   .astryx-date-input__wheel-band {
     position: absolute;
     inset-inline: 0;
-    inset-block-start: calc(50% - (28px / 2));
-    block-size: 28px;
+    top: calc(50% - (28px / 2));
+    height: 28px;
     border-radius: var(--radius-element);
     background-color: var(--color-neutral);
     pointer-events: none;

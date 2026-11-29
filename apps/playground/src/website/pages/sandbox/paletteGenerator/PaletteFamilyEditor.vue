@@ -30,7 +30,7 @@ function addAnchor(): void {
       <div class="palette-family__input">
         <TextInput :label="`${family.name} family name`" is-label-hidden size="sm" v-model:value="family.name" />
       </div>
-      <IconButton :label="`Remove ${family.name}`" variant="ghost" size="sm" :icon="null" :on-click="() => emit('remove')">
+      <IconButton :label="`Remove ${family.name}`" variant="ghost" size="sm" :icon="null" :onClick="() => emit('remove')">
         <template #icon><span aria-hidden="true">×</span></template>
       </IconButton>
     </HStack>
@@ -45,7 +45,7 @@ function addAnchor(): void {
     </HStack>
     <HStack :gap="2" v-align="center" h-align="between">
       <Text type="supporting" color="secondary">Anchors ({{ family.anchors.length }})</Text>
-      <IconButton :label="`Add ${family.name} anchor`" variant="ghost" size="sm" :icon="null" :on-click="addAnchor">
+      <IconButton :label="`Add ${family.name} anchor`" variant="ghost" size="sm" :icon="null" :onClick="addAnchor">
         <template #icon><span aria-hidden="true">+</span></template>
       </IconButton>
     </HStack>
@@ -54,20 +54,20 @@ function addAnchor(): void {
         <Selector label="Anchor policy" size="sm" :value="anchor.policy" :options="policies"
           @change="value => { if (value === 'exact' || value === 'bounded' || value === 'preferred') anchor.policy = value; }" />
         <IconButton :label="`Remove ${family.name} anchor ${index + 1}`" variant="ghost" size="sm" :icon="null"
-          :on-click="() => family.anchors.splice(index, 1)">
+          :onClick="() => family.anchors.splice(index, 1)">
           <template #icon><span aria-hidden="true">×</span></template>
         </IconButton>
       </HStack>
       <HStack :gap="2" v-align="center">
         <TextInput label="Anchor color" size="sm" v-model:value="anchor.color" />
         <NumberInput label="Stop" size="sm" :min="0" :max="100" :step="5" :value="anchor.stop"
-          :on-change="value => { if (value !== null) anchor.stop = value; }" />
+          :onChange="value => { if (value !== null) anchor.stop = value; }" />
       </HStack>
       <HStack :gap="2" v-align="center">
         <Selector label="Anchor mode" size="sm" :value="anchor.mode" :options="modes"
           @change="value => { if (value === 'light' || value === 'dark') anchor.mode = value; }" />
         <NumberInput v-if="anchor.policy === 'bounded'" label="Max ΔE" size="sm" :min="0" :max="20" :step="0.5"
-          :value="anchor.maxDeltaE" :on-change="value => { if (value !== null) anchor.maxDeltaE = Math.max(0, value); }" />
+          :value="anchor.maxDeltaE" :onChange="value => { if (value !== null) anchor.maxDeltaE = Math.max(0, value); }" />
       </HStack>
     </VStack>
   </VStack>

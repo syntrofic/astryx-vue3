@@ -395,7 +395,7 @@ const output = computed(() => {
             :is-optional="options.optional" :has-auto-focus="options.autofocus" :status="status"
             :status-variant="statusVariant" :max-length="options.limit ? 500 : undefined"
             :has-markdown-shortcuts="options.markdownShortcuts" :transformers="transformers"
-            :markdown-extensions="currentExtensions" :nodes="nodes" :on-change="updateState">
+            :markdown-extensions="currentExtensions" :nodes="nodes" :onChange="updateState">
             <template v-if="options.toolbar" #toolbar>
               <RichTextEditorToolbar :size="toolbarSize" :has-link="options.link" :has-new-tab-links="options.newTabLinks">
                 <template v-if="options.insertControls" #end>
@@ -435,7 +435,7 @@ const output = computed(() => {
         </div>
 
         <div class="panel">
-          <TabList :value="tab" :on-change="pickTab" role="tablist" size="sm" has-divider aria-label="Editor output">
+          <TabList :value="tab" :onChange="pickTab" role="tablist" size="sm" has-divider aria-label="Editor output">
             <Tab v-for="entry in OUTPUT_TABS" :id="`${outputId}-tab-${entry.value}`" :key="entry.value"
               :value="entry.value" :label="entry.label" :panel-id="`${outputId}-${entry.value}`" />
           </TabList>
@@ -469,8 +469,8 @@ const output = computed(() => {
         <Switch size="sm" label="Autolink" description="RichTextEditorAutoLinkPlugin: typed and pasted URLs" v-model:value="options.autolink" />
         <Switch size="sm" label="Markdown shortcuts" description="Typing '# ', '- ', '> ' and '```'" v-model:value="options.markdownShortcuts" />
         <Switch size="sm" label="Markdown plugins" description="The demo mention and callout plugins, adopted with createRichTextExtension. Switching re-imports the document from Markdown, where images do not survive."
-          :value="options.markdownPlugins" :on-change="togglePlugins" />
-        <Switch size="sm" label="Images" :value="options.images" :on-change="toggleImages"
+          :value="options.markdownPlugins" :onChange="togglePlugins" />
+        <Switch size="sm" label="Images" :value="options.images" :onChange="toggleImages"
           description="A custom ImageNode through the nodes prop: insert from the toolbar, drop or paste an image file, drag the handle to resize" />
         <Switch size="sm" label="Restricted transformers" description="Only bold, italic, inline code and bullets — in shortcuts AND in the Markdown export" v-model:value="options.restricted" />
         <Text v-if="refused.length" type="supporting">
@@ -479,29 +479,29 @@ const output = computed(() => {
 
         <Divider />
         <Heading :level="3">Field</Heading>
-        <Selector size="sm" label="Editor size" :value="size" :options="sizes" :on-change="value => size = value as RichTextEditorSize" />
+        <Selector size="sm" label="Editor size" :value="size" :options="sizes" :onChange="value => size = value as RichTextEditorSize" />
         <Selector size="sm" label="Toolbar size" :value="toolbarSize" :options="sizes" :is-disabled="!options.toolbar"
-          :on-change="value => toolbarSize = value as RichTextEditorSize" />
+          :onChange="value => toolbarSize = value as RichTextEditorSize" />
         <Selector size="sm" label="Status" :value="statusType" :options="statuses"
-          :on-change="value => statusType = value as StatusChoice" />
+          :onChange="value => statusType = value as StatusChoice" />
         <Selector size="sm" label="Status placement" :value="statusVariant" :options="placements" :is-disabled="statusType === 'none'"
-          :on-change="value => statusVariant = value as PlacementChoice" />
+          :onChange="value => statusVariant = value as PlacementChoice" />
         <Switch size="sm" label="Read-only" description="Not editable, full opacity, still focusable" v-model:value="options.readOnly" />
         <Switch size="sm" label="Disabled" description="Wins over read-only" v-model:value="options.disabled" />
         <Switch size="sm" label="Required" :value="options.required"
-          :on-change="value => {options.required = value; if (value) options.optional = false;}" />
+          :onChange="value => {options.required = value; if (value) options.optional = false;}" />
         <Switch size="sm" label="Optional" description="Mutually exclusive with required" :value="options.optional"
-          :on-change="value => {options.optional = value; if (value) options.required = false;}" />
-        <Switch size="sm" label="Autofocus" :value="options.autofocus" :on-change="toggleAutofocus" />
+          :onChange="value => {options.optional = value; if (value) options.required = false;}" />
+        <Switch size="sm" label="Autofocus" :value="options.autofocus" :onChange="toggleAutofocus" />
         <Switch size="sm" label="Hide label" v-model:value="options.hideLabel" />
         <Switch size="sm" label="Description" v-model:value="options.description" />
         <Switch size="sm" label="Character limit (500)" v-model:value="options.limit" />
 
         <Divider />
         <Heading :level="3">Document</Heading>
-        <Selector size="sm" label="Load a document" :value="documentKey" :options="documents" :on-change="load" />
+        <Selector size="sm" label="Load a document" :value="documentKey" :options="documents" :onChange="load" />
         <TextArea size="sm" label="Markdown in" description="markdownToEditorStateJSON(…) seeds the editor"
-          :rows="8" :value="draft" :on-change="value => draft = value" />
+          :rows="8" :value="draft" :onChange="value => draft = value" />
         <Button size="sm" variant="primary" label="Load into the editor" @click="reload()" />
 
         <Divider />

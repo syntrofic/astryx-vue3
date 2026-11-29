@@ -71,12 +71,12 @@ const mobileNav = computed<MobileNavConfig | false>(() => {
         <Banner status="info" title="Shell Lab — System announcement banner" container="section" is-dismissable />
       </template>
       <template v-if="config.topNavMode !== 'hide'" #topNav>
-        <ShellLabTopNav v-if="config.topNavMode === 'show'" :config="config" :on-toggle="() => setCollapsed(!collapsed)" />
+        <ShellLabTopNav v-if="config.topNavMode === 'show'" :config="config" :onToggle="() => setCollapsed(!collapsed)" />
         <component :is="emptySlot" v-else />
       </template>
       <template v-if="config.sideNavMode !== 'hide'" #sideNav>
         <ShellLabSideNav v-if="config.sideNavMode === 'show'" :config="config" :collapsed="collapsed"
-          :on-collapsed-change="setCollapsed" />
+          :onCollapsedChange="setCollapsed" />
         <component :is="emptySlot" v-else />
       </template>
       <VStack :gap="6">
@@ -122,7 +122,7 @@ const mobileNav = computed<MobileNavConfig | false>(() => {
                     :value="String(config[control.key])" size="sm"
                     @update:value="value => setConfig(control.key, value)" />
                   <Switch v-else :label="control.label" :value="Boolean(config[control.key])"
-                    :on-change="value => setConfig(control.key, value)" />
+                    :onChange="value => setConfig(control.key, value)" />
                 </template>
               </template>
             </VStack>
@@ -132,7 +132,7 @@ const mobileNav = computed<MobileNavConfig | false>(() => {
     </div>
     <div class="sandbox-shell-lab__toggle">
       <Button :label="showConfig ? '✕ Hide Config' : '⚙ Config'" aria-controls="sandbox-shell-lab-config"
-        :aria-expanded="showConfig" :on-click="() => { showConfig = !showConfig; }" />
+        :aria-expanded="showConfig" :onClick="() => { showConfig = !showConfig; }" />
     </div>
   </div>
 </template>

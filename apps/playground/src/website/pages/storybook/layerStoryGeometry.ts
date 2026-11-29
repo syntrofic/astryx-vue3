@@ -105,6 +105,7 @@ async function assertLayerOpened(trigger: HTMLElement): Promise<void> {
  */
 export async function open(canvasElement: HTMLElement): Promise<Rects> {
   const trigger = getViewportTrigger(canvasElement);
+  await trigger.ownerDocument.fonts?.ready;
   trigger.click();
   await assertLayerOpened(trigger);
   const first = rects(canvasElement);

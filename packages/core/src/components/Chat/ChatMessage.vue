@@ -144,7 +144,7 @@ const rootStyle = computed(() => toStyle(props.xstyle));
   }
   .astryx-chat-message__avatar {
     flex-shrink: 0;
-    margin-block-start: var(--_chat-avatar-offset);
+    margin-top: var(--_chat-avatar-offset);
   }
   .astryx-chat-message__avatar:empty {
     display: none;
@@ -170,7 +170,7 @@ const rootStyle = computed(() => toStyle(props.xstyle));
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-secondary);
     line-height: var(--text-supporting-leading);
-    margin-block-end: var(--spacing-1);
+    margin-bottom: var(--spacing-1);
   }
   .astryx-chat-message__name:empty {
     display: none;

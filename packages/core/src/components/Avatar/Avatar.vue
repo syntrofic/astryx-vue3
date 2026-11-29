@@ -63,7 +63,6 @@ import {
   h,
   isVNode,
   normalizeStyle,
-  onBeforeUnmount,
   provide,
   ref,
   shallowReactive,
@@ -75,6 +74,7 @@ import {
 } from 'vue';
 import type {CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
+import {focusOutlineStyles} from '../../utils/focusOutline';
 import {useDevWarning} from '../../composables';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {useTooltip} from '../Tooltip';
@@ -312,6 +312,8 @@ function rootAttrs() {
   // 6. 稳定类 + 内部 modifier + 调用方 class
   out.class = cx(
     themeClass,
+    // 官方 focusOutlineProps.focusVisible(styles.wrapper, …) 无条件组合。
+    focusOutlineStyles.focusVisible,
     avatarGroup.value != null && 'astryx-avatar--group',
     isInteractive.value && 'astryx-avatar--interactive',
     props.className,
@@ -394,72 +396,12 @@ const StatusContent = defineComponent({
 });
 
 // ---------------------------------------------------------------------------
-// 根元素 ref + 键盘焦点环
-// 官方 focusOutlineProps.focusVisible 的声明来自共享 utils 模块；当前 Avatar 的
-// css-spec 未收录该模块（提取器在 Avatar→AvatarGroup 环形依赖处停止记录导入），
-// 写进 SFC 的 outline-* 会被 parity:css 记为多余属性。因此这里用等值内联
-// outline 在客户端复刻 `:focus-visible` 环（见 docs/parity/Avatar.md 偏差）。
+// 根元素 ref。键盘焦点环由根类组合共享 focusOutlineStyles.focusVisible 承担
+//（官方 focusOutlineProps.focusVisible 同源，替代早期的内联 outline 复刻）。
 // ---------------------------------------------------------------------------
-const focusOutlineSaved = new WeakMap<HTMLElement, Record<string, string>>();
-let detachFocusOutline: (() => void) | null = null;
-
-function paintFocusOutline(element: HTMLElement): void {
-  if (focusOutlineSaved.has(element)) return;
-  focusOutlineSaved.set(element, {
-    outlineWidth: element.style.outlineWidth,
-    outlineStyle: element.style.outlineStyle,
-    outlineColor: element.style.outlineColor,
-    outlineOffset: element.style.outlineOffset,
-  });
-  element.style.outlineWidth = 'var(--focus-outline-width)';
-  element.style.outlineStyle = 'var(--focus-outline-style)';
-  element.style.outlineColor = 'var(--focus-outline-color)';
-  element.style.outlineOffset = 'var(--focus-outline-offset)';
-}
-
-function clearFocusOutline(element: HTMLElement): void {
-  const saved = focusOutlineSaved.get(element);
-  if (saved == null) return;
-  focusOutlineSaved.delete(element);
-  element.style.outlineWidth = saved.outlineWidth ?? '';
-  element.style.outlineStyle = saved.outlineStyle ?? '';
-  element.style.outlineColor = saved.outlineColor ?? '';
-  element.style.outlineOffset = saved.outlineOffset ?? '';
-}
-
-function attachFocusOutline(element: HTMLElement): void {
-  detachFocusOutline?.();
-  detachFocusOutline = null;
-  if (!isInteractive.value) {
-    clearFocusOutline(element);
-    return;
-  }
-  const onFocusIn = (): void => {
-    if (element.matches(':focus-visible')) paintFocusOutline(element);
-  };
-  const onFocusOut = (): void => clearFocusOutline(element);
-  element.addEventListener('focusin', onFocusIn);
-  element.addEventListener('focusout', onFocusOut);
-  detachFocusOutline = () => {
-    element.removeEventListener('focusin', onFocusIn);
-    element.removeEventListener('focusout', onFocusOut);
-    clearFocusOutline(element);
-  };
-}
-
 function setRootEl(value: unknown): void {
-  const element = resolveAnchor(value);
-  if (element === rootEl.value) return;
-  detachFocusOutline?.();
-  detachFocusOutline = null;
-  rootEl.value = element;
-  if (element) attachFocusOutline(element);
+  rootEl.value = resolveAnchor(value);
 }
-
-onBeforeUnmount(() => {
-  detachFocusOutline?.();
-  detachFocusOutline = null;
-});
 
 /** 官方 `ref` 转发到根元素；Vue 版暴露为 `el`。 */
 defineExpose({el: rootEl});

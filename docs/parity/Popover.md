@@ -44,7 +44,7 @@ TabMenu 使用内部 `ownsOutsidePan` 选项。打开菜单时，Popover 仍负�
 - 输入罩及退场副本复用 Layer 的共享实现，跨层叠放、手势与合成器时序待核验。
 - 本次未运行验收命令。
 
-锚定表面的 ResizeObserver 和溢出测量帧由所属窗口提供，焦点环按文档或 ShadowRoot 注入。底部表面使用独立 ID，触发器的 `aria-controls` 指向当前表面。打开底部表面后，焦点优先进入已有自动聚焦目标或内容控件，最后落到具名滚动区。跨文档几何、真机焦点和读屏待验收。
+锚定表面的 ResizeObserver 和溢出测量帧由所属窗口提供；焦点环与入场动画现在都是 `PopoverSurfaceBox.vue` 的静态 `<style>` 规则（官方 StyleX/focusOutline 落点），不再运行时注入，因此同层样式会进入主题 census。底部表面使用独立 ID，触发器的 `aria-controls` 指向当前表面。打开底部表面后，焦点优先进入已有自动聚焦目标或内容控件，最后落到具名滚动区。跨文档几何、真机焦点和读屏待验收。
 
 底部表面在固定或自适应呈现选中时加载，等待水合完成后挂载。关闭后保留内容，布局变化时留出完整退场时间。通过 `content` 传入的 VNode 与插槽内容使用相同的渲染路径。分包、首次打开和水合待运行时验收。
 
@@ -65,3 +65,36 @@ TabMenu 使用内部 `ownsOutsidePan` 选项。打开菜单时，Popover 仍负�
 - **内容/ref 类型为渲染器适配（2026-11-26 核实登记）**：`content`/`children` 为
   `VNodeChild` 联合（官方 `ReactNode`）；`anchorRef` 为含 `ComponentPublicInstance`
   的 `VueRef` 联合（官方 `RefObject<HTMLElement>`）——框架 ref 语义差异，不可消除。
+
+## 浮层双层结构迁移（2026 浮层所有权对齐，oracle 0b48882）
+
+官方 `usePopover` 的渲染结构是「外层定位 Layer（`layer.render` 创建，拥有定位几何
+与 render 级 xstyle/style）+ 内层 `astryx-popover` 表面（usePopover 无条件创建，
+拥有稳定契约类、表面视觉、role/aria、hook 级 xstyle）」。本次迁移把 Vue 版从
+「Layer 根节点身兼两职」迁回官方双层结构：
+
+- 新增 `Popover/PopoverSurfaceBox.vue` 共享内层表面原语（`astryx-popover` +
+  `astryx-<surfaceTarget>` 稳定类、position:relative、背景/圆角/shadow-low、
+  可选 padding、role/aria-modal/aria-label/tabIndex 按 role 配置、隐藏兜底关闭按钮）。
+- 外层 Layer 不再携带 `astryx-popover`/`astryx-<target>` 类，新增
+  `hasEntranceAnimation`（默认 true 不影响 Tooltip/HoverCard 等范围外消费方）；
+  迁移消费方传 false 后由 `astryx-layer__no-entrance` 抑制内置入场动画——官方
+  useLayer 从不给层容器加动画（`layerAnimations` 注释：anchored layer 自身动画
+  在 Chromium 每帧重排）。
+- 打开态 DOM 回归测试：`Popover/popoverSurfaceOwnership.test.ts` 断言稳定类/
+  内容/role/动画/min-width 的所有权落点（SSR 关闭态只剩哨兵，覆盖不到打开态）。
+
+Popover 模块自身重构要点：
+- `PopoverSurface.vue` 现组合 `PopoverSurfaceBox`：bare 表面（target/padding/role/
+  关闭按钮）与公共 Popover 呈现附加（viewport-fit 收敛/scrollable 溢出滚动/
+  match-trigger 或 custom width/表面入场动画）分离。公共附加经新增 `viewportFit`
+  prop opt-in，仅 `Popover.vue` 传入——组合式 `usePopover` 路径（日历等）不再
+  获得 bare 上游没有的视口cap/滚动/动画行为（此前误加）。
+- 公共 Popover 行为不变： viewport-fit/match-trigger/入场动画照旧生效，只是
+  落点从「Layer 容器内置动画 + 无条件 viewport-fit CSS」迁到官方所有权
+  （表面内联 `layerAnimations[placement]` + opt-in 修饰类）。
+- PopoverSurface 的 Layer 恒传 `hasEntranceAnimation: false`。
+- 宽度约束（`popoverSizeXstyle`：显式 width 优先、否则 matchTrigger 的 min-width）
+  是官方 render 级 xstyle，落在 **Layer 根**而非表面盒（表面盒作为块级子元素自动
+  填满层根）；`--astryx-popover-width` 变量随之写在层根。此前误落在表面盒
+  （人口普查 `popover own-extra min-width` 偏差的根因）。

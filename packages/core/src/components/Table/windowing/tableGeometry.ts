@@ -21,6 +21,7 @@
 
 import {onBeforeUnmount, shallowRef, watch, type ComputedRef, type Ref} from 'vue';
 import {subscribeScrollGeometry} from '../../../composables/scrollGeometrySubscriptions';
+import {releaseTemporaryFocus} from '../../../utils/focusReturn';
 
 export interface TableGeometrySnapshot {
   readonly viewportHeight: number;
@@ -91,6 +92,18 @@ export function useTableGeometry({
   const snapshot = shallowRef<TableGeometrySnapshot>(EMPTY_TABLE_GEOMETRY);
 
   let teardown: (() => void) | null = null;
+  let trackedViewport: HTMLElement | null = null;
+
+  // 官方 `tableRuntime.setViewport`：viewport 更换/断开时，若焦点岛曾把临时
+  // tab stop 交给它（`focusForLastInputTemporarily`），断开后释放该临时 tab stop。
+  function releaseViewportIfDisconnected(el: HTMLElement | null): void {
+    if (el == null) return;
+    queueMicrotask(() => {
+      if (!el.isConnected) {
+        releaseTemporaryFocus(el);
+      }
+    });
+  }
 
   function publish(next: TableGeometrySnapshot): void {
     if (!geometryEqual(snapshot.value, next)) {
@@ -101,14 +114,19 @@ export function useTableGeometry({
   function setup(): void {
     teardown?.();
     teardown = null;
+    const el = viewport.value;
+    if (trackedViewport != null && trackedViewport !== el) {
+      releaseViewportIfDisconnected(trackedViewport);
+    }
+    trackedViewport = null;
     if (typeof window === 'undefined') {
       return;
     }
-    const el = viewport.value;
     const section = body.value;
     if (!enabled.value || el == null || section == null) {
       return;
     }
+    trackedViewport = el;
 
     let measuredViewport: HTMLElement | null = null;
 
@@ -177,6 +195,8 @@ export function useTableGeometry({
   onBeforeUnmount(() => {
     teardown?.();
     teardown = null;
+    releaseViewportIfDisconnected(trackedViewport);
+    trackedViewport = null;
   });
 
   return snapshot;

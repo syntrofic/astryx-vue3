@@ -54,7 +54,7 @@
       <NumberInputClearButton
         v-if="hasClear && value != null && !isDisabled && !isReadOnly"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <template v-if="hasStatusTooltip">
         <button
           ref="statusButtonEl"
@@ -89,7 +89,7 @@
           tabindex="-1"
           :aria-disabled="isDisabled || isReadOnly || !canIncrement || undefined"
           :aria-label="incrementLabel"
-          :class="['astryx-number-input-stepper', 'astryx-number-input__stepper-button', interactionOverlayStyles.backgroundImage]"
+          :class="['astryx-number-input-stepper', 'astryx-number-input__stepper-button', (isDisabled || isReadOnly || !canIncrement) && 'astryx-number-input__stepper-button--disabled', interactionOverlayStyles.backgroundImage]"
           v-bind="stepperPressable"
           data-direction="increment"
           @pointerdown.prevent="startStepperHold(1, canIncrement, $event)"
@@ -109,7 +109,7 @@
           tabindex="-1"
           :aria-disabled="isDisabled || isReadOnly || !canDecrement || undefined"
           :aria-label="decrementLabel"
-          :class="['astryx-number-input-stepper', 'astryx-number-input__stepper-button', 'astryx-number-input__stepper-button--decrement', interactionOverlayStyles.backgroundImage]"
+          :class="['astryx-number-input-stepper', 'astryx-number-input__stepper-button', 'astryx-number-input__stepper-button--decrement', (isDisabled || isReadOnly || !canDecrement) && 'astryx-number-input__stepper-button--disabled', interactionOverlayStyles.backgroundImage]"
           v-bind="stepperPressable"
           data-direction="decrement"
           @pointerdown.prevent="startStepperHold(-1, canDecrement, $event)"
@@ -907,8 +907,8 @@ onBeforeUnmount(() => {
   /* 官方 NumberInput.tsx styles.wrapper（padding 走公开主题变量链） */
   .astryx-number-input__wrapper {
     z-index: 1;
-    padding-block-start: var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1)));
-    padding-block-end: var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1)));
+    padding-top: var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1)));
+    padding-bottom: var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1)));
     padding-inline-start: var(--astryx-number-input-padding-inline-start, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))));
     padding-inline-end: var(--astryx-number-input-padding-inline-end, var(--astryx-number-input-padding-inline, var(--astryx-number-input-padding, var(--spacing-2))));
   }
@@ -980,8 +980,8 @@ onBeforeUnmount(() => {
     flex-direction: column;
     flex-shrink: 0;
     width: var(--spacing-4);
-    margin-block-start: calc(-1 * var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1))));
-    margin-block-end: calc(-1 * var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1))));
+    margin-top: calc(-1 * var(--astryx-number-input-padding-block-start, var(--astryx-number-input-padding, var(--spacing-1))));
+    margin-bottom: calc(-1 * var(--astryx-number-input-padding-block-end, var(--astryx-number-input-padding, var(--spacing-1))));
     border-inline-start-width: var(--border-width);
     border-inline-start-style: solid;
     border-inline-start-color: var(--color-border-emphasized);
@@ -1012,15 +1012,15 @@ onBeforeUnmount(() => {
     cursor: pointer;
     outline: none;
   }
-  .astryx-number-input__stepper-button:is(:disabled, [aria-disabled='true']) {
+  .astryx-number-input__stepper-button--disabled {
     color: var(--color-icon-disabled);
     cursor: default;
     background-image: none;
   }
   .astryx-number-input__stepper-button--decrement {
-    border-block-start-width: var(--border-width);
-    border-block-start-style: solid;
-    border-block-start-color: var(--color-border-emphasized);
+    border-top-width: var(--border-width);
+    border-top-style: solid;
+    border-top-color: var(--color-border-emphasized);
   }
   .astryx-number-input__increment-icon {
     transform: rotate(180deg);

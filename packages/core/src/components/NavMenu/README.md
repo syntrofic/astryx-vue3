@@ -7,7 +7,7 @@ Use `NavHeadingMenu` to group navigation choices and `NavHeadingMenuItem` for ea
   <template #menu>
     <NavHeadingMenu size="md">
       <NavHeadingMenuItem label="Dashboard" href="/dashboard" />
-      <NavHeadingMenuItem label="Settings" :on-click="openSettings" />
+      <NavHeadingMenuItem label="Settings" :onClick="openSettings" />
     </NavHeadingMenu>
   </template>
 </TopNavHeading>

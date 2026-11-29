@@ -12,7 +12,7 @@
 | Badge | 6 | 8 |  | ✅ |
 | Banner | 6 | 21 |  | ✅ |
 | Blockquote | 6 | 4 |  | ⚠️ 1 |
-| BottomSheet | 19 | 12 | 4 | ✅ |
+| BottomSheet | 19 | 12 | 3 | ✅ |
 | Breadcrumbs | 12 | 9 |  | ✅ |
 | Button | 7 | 37 |  | ✅ |
 | ButtonGroup | 8 | 6 |  | ✅ |
@@ -55,11 +55,11 @@
 | InternationalizationProvider | 6 | 6 |  | ⚠️ 4 |
 | Item | 8 | 39 | 1 | ✅ |
 | Kbd | 6 | 13 |  | ⚠️ 1 |
-| Layer | 40 | 7 |  | ⚠️ 1 |
-| Layout | 26 | 16 | 1 | ✅ |
-| Lightbox | 17 | 20 | 1 | ✅ |
+| Layer | 41 | 7 |  | ⚠️ 1 |
+| Layout | 26 | 16 |  | ✅ |
+| Lightbox | 17 | 20 |  | ✅ |
 | Link | 14 | 30 |  | ✅ |
-| List | 19 | 22 |  | ✅ |
+| List | 20 | 22 |  | ✅ |
 | Markdown | 34 | 34 |  | ✅ |
 | MetadataList | 11 | 20 |  | ✅ |
 | MobileNav | 11 | 7 | 1 | ✅ |
@@ -74,7 +74,7 @@
 | Overlay | 9 | 9 |  | ✅ |
 | Pagination | 8 | 11 |  | ✅ |
 | Popover | 15 | 7 |  | ✅ |
-| PowerSearch | 29 | 15 | 5 | ✅ |
+| PowerSearch | 33 | 15 | 4 | ✅ |
 | ProgressBar | 7 | 19 |  | ✅ |
 | RadioList | 9 | 16 |  | ✅ |
 | Resizable | 11 | 0 |  | — 共享模块 |
@@ -104,7 +104,7 @@
 | Timestamp | 9 | 27 |  | ✅ |
 | Toast | 19 | 6 |  | ✅ |
 | ToggleButton | 11 | 9 |  | ✅ |
-| Token | 7 | 12 |  | ✅ |
+| Token | 8 | 12 |  | ✅ |
 | Tokenizer | 12 | 20 | 2 | ✅ |
 | Toolbar | 6 | 16 |  | ⚠️ 1 |
 | Tooltip | 11 | 7 |  | ⚠️ 1 |

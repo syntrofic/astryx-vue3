@@ -13,7 +13,7 @@
   （滚动区域默认名）与 `@astryx.table.noData`（默认空状态标题）；选择插件 3 key；
   其余插件 8 key。`TableSelectionToolbar` 见其独立报告。
 - 覆盖：Table 29 fixtures（data 模式 24 + children 模式 4 + 无数据 1）；
-  全家桶合计 75 fixtures；单测 71 例（含 12 例窗口化）；8/8 组件 parity-dom 通过。
+  全家桶合计 75 fixtures；Table 目录单测 74 例（含 18 例窗口化）；8/8 组件 parity-dom 通过。
 
 ## 1. DOM / ARIA 对照
 
@@ -28,8 +28,8 @@
 | 窗口化表头 | 表头行 `aria-rowindex=1`；列窗口化时 cell 带 `aria-colindex`（1 基）、列宽用像素 pitch | 同 | ✅ |
 | 数据行 | `tr.astryx-table-row[data-parity=odd\|even]`（striped 时 + `data-striped="striped"`） | 同（children 模式不输出 parity） | ✅ |
 | 窗口化数据行 | 固定 `height`、`data-table-logical-index`、`data-table-final-row`、`aria-rowindex = headerRowCount + rowIndex + 1` | 同 | ✅ |
-| 窗口化 gap 行 | `<tr aria-hidden="true"><td colspan=N style="height:…;padding:0;border-width:0;line-height:0"/></tr>` | 同（spacer 高度 = 未挂载行数 × pitch） | ✅ |
-| 未挂载列 spacer | `<td aria-hidden="true">`：`width/min-width/max-width` = 段宽、`padding:0`、`border-width:0` | 同（表头与每个 body 行列布局一致） | ✅ |
+| 窗口化 gap 行 | `<tr aria-hidden="true"><td colspan=N style="height:…;padding:0;border-width:0;line-height:0"/></tr>` | 形态同（spacer 高度 = 未挂载行数 × pitch）；落点为 ADR-4：`astryx-table__row-spacer` 类规则携带 padding/border-width/line-height，高度经内联 `--astryx-table-row-spacer-height` 变量 | ✅ |
+| 未挂载列 spacer | `<td aria-hidden="true">`：`width/min-width/max-width` = 段宽、`padding:0`、`border-width:0` | 形态同（表头与每个 body 行列布局一致）；落点为 ADR-4：`astryx-table__column-spacer` 类 + 内联三变量 `--astryx-table-column-spacer-width/-min-width/-max-width`（计数与上游动态 stylex 一致） | ✅ |
 | 空状态行 | `<tr><td colspan="N">…EmptyState…</td></tr>` | 同（列窗口化时 N = 窗口化后 cell 数） | ✅ |
 | `aria-rowindex` | body 行 1-based（`rowIndexStart` 起） | 同 | ✅ |
 | `aria-sort` | 排序插件在已排序 `<th>` 上输出 `ascending`/`descending` | 同（`useTableSortable`） | ✅（插件级单测） |
@@ -44,7 +44,7 @@
 | 横向滚动 | 滚动区域可滚动时 Tab 进入，方向键滚动原生行为 | 同（原生 scroll 容器 + tabindex） | ✅ |
 | 排序控件 | Button 语义（Enter/Space 触发） | 同（Button 组件） | ✅ |
 | 选择复选框 | 原生 checkbox（Space 切换） | 同（CheckboxInput） | ✅ |
-| 窗口化焦点保留 | 保留窗口之外的聚焦项，删除聚焦项后将丢失的焦点交还视口 | 行列共用焦点保留和归还，跟踪实际控件和迁移到浮层的焦点 | 源码已接，浏览器待验收 |
+| 窗口化焦点保留 | 保留窗口之外的聚焦项，删除聚焦项后将丢失的焦点交还视口 | 行列共用焦点保留和归还，跟踪实际控件和迁移到浮层的焦点；列 opener 经 pointerdown/contextmenu 记录，无关联 Layer 焦点回落 opener 列 | ✅（jsdom 回归）；真实浏览器 Layer 联动待验收 |
 
 ## 2. 样式（L3）
 
@@ -94,14 +94,33 @@
    快照（无第二个 scroll 监听器）。滚动只更新 offset；尺寸/字体/外层变化重读全部几何。
 5. **锚定**：数据、实测行高、列重排或列宽变化后，使用首可见行列的 key 和条目内比例重算 `scrollTop` 和逻辑 `scrollLeft`。列锚定使用变更前后的固定列区间，RTL 写入对应的物理方向。普通滚动保持原生位置。
 6. **焦点保留**：聚焦行 / 聚焦列在窗口外时作为独立保留区间挂载（官方 focus island 语义）。
+   2026-11-28 对齐明细：
+   - 行岛：焦点离开文档（`relatedTarget == null` 且文档失焦）不清岛；在表内行间/表外迁移按
+     官方 row blur 语义清除或跟随。jsdom 回归覆盖「聚焦行滚出窗口仍挂载、blur 后卸载」。
+   - 列岛：焦点落在表格内但非任何 cell（或 aria-hidden spacer cell）时**保留**现状；
+     焦点进入固定列时清岛（固定列恒挂载）；焦点进入 cell 打开的 Layer 时归属 opener 列，
+     opener 由 focus / `pointerdown` / `contextmenu` 三者记录（官方 `onOpenerInput`），
+     无 aria/anchor 关联可解析时回落最后 opener key。jsdom 回归覆盖「聚焦列滚出保留、
+     焦点进入他列释放、pointerdown 后无关联 Layer 仍保留 opener 列」。
+   - viewport 更换/断开时在 microtask 里 `releaseTemporaryFocus`（官方 `tableRuntime.setViewport`），
+     防止焦点岛交还焦点留下的临时 `tabindex=-1` 泄漏成永久 tab stop。
 7. **实测与降级诊断**：共同行高与声明值不同时按实测行高重新规划。挂载行高度不一致、单元格内容溢出、行号裁切或浏览器无法承载预估总高度时，全量渲染。跨列单元格触发列窗口化降级。各路径输出对应开发期诊断并缓存已核对的挂载行。
+8. **逻辑位置渲染器**（2026-11-28 对齐）：行窗口化时注册过 `registerFixedHeightColumn` 逻辑渲染器的
+   列（行号列）忽略 `renderCell` / data lookup，直接按 Table 逻辑行位置渲染
+   （官方 `TableBodyCell` 的 `hasLogicalPosition` 分支）。rowIndex 插件架构随之对齐官方：
+   `renderCell` 负责非窗口化的 lookup/positions 渲染，`transformBodyCell` 只记录 positions，
+   不再使用 Vue `content` 扩展覆盖。lookup 未命中渲染 `null`（空 cell）。
+9. **逻辑位置列宽按列索引键控**（2026-11-28 对齐）：官方 `logicalPositionWidths` 是
+   `ReadonlyMap<number, number>`——重列序后宽度留在原位置而不是跟随列 key；
+   字体/ padding 指标缓存同样按索引。测量失败（无 canvas）时该位置本轮无宽度条目，
+   不回落旧值（此前 Vue 按列 key 键控并保留旧值）。
 
 SSR 和 hydration 首帧按 `initialViewportHeight` / `initialViewportWidth` 规划行列窗口。挂载后接管实测几何，无布局时回退全量渲染。
 
 键盘通过原生滚动区域及单元格内控件访问表格。焦点岛按数据 key 保留行列，焦点进入有可识别锚点或显式触发关系的 Layer 时保留打开者。
 
 窗口化时依据已渲染行号的字形、字距与边框，从 canvas 测量最后一行号码并扩展列宽。
-固定列偏移包含行号列额外宽度。上述新接线已落盘，尚无本轮验证结果。
+固定列偏移包含行号列额外宽度。
 
 ## 4. 已登记偏差
 
@@ -173,12 +192,53 @@ config 字段与官方 `.d.ts` 逐字段一致。
 （官方经私有 `TableRuntimeContext` 传递同义信息，Vue 侧挂在 render context 上）、
 `viewport` 为 Vue Ref（官方 `React.RefObject`）、`transformTableContext` 的内容类型。
 
+## 5.2 2026-11-28 窗口化 / 焦点 / 逻辑位置对齐
+
+本轮对照官方 `useTableWindow`（593 行）、`useTableColumnWindow`（284 行）、`useListWindow` /
+`useInlineListWindow` / `useListFocusIsland` / `tableRuntime` / `useTableRowIndex` 逐行复核，
+实修四处真实缺口：
+
+1. **rowIndex 逻辑位置渲染器真正生效**：此前 Vue 行号列只靠插件 `content` 扩展渲染，
+   窗口化行仍按 data lookup 编号；官方窗口化行由 `getLogicalPositionRenderer` 接管，
+   忽略 lookup 直接渲染 `logicalIndex + 1`（`startFrom !== 1` 本来就不准入窗口化）。
+   现在 `renderBodyCell` 在行窗口化时优先使用逻辑位置渲染器，rowIndex 插件架构与官方逐行对应
+   （`renderCell` lookup + positions WeakMap 记录，lookup 未命中返回 `null`）。
+   回归：窗口化行号忽略反转 lookup 渲染 1；非窗口化按 lookup 渲染 100/99/98；未命中无行号节点。
+2. **逻辑位置宽度按列索引键控**：`measureLogicalPositionWidths` / `withLogicalPositionWidths` /
+   验证管线从列 key 改为列索引（官方 `ReadonlyMap<number, number>`），重列序后宽度留在原位置；
+   指标缓存只在 cell 在场时写入，测量失败不保留旧值。
+3. **viewport 断开释放临时焦点**：`useTableGeometry` 在 viewport 更换/卸载时按官方
+   `tableRuntime.setViewport` 语义于 microtask 里 `releaseTemporaryFocus`（仅当元素已断开）。
+4. **列焦点岛 opener 语义**：新增 `pointerdown` / `contextmenu` opener 记录（官方 `onOpenerInput`）；
+   焦点落在表格内非 cell 目标时保留现状而不是清岛；焦点进入固定列时清岛；
+   Layer 焦点所有权无法解析时回落最后 opener key。`useWindowFocusIsland` 重构为
+   位置感知的 resolver（`PRESERVE_WINDOW_FOCUS` / inside / owner / inLayer），
+   行岛行为保持不变（容器内非行目标清岛，与官方 row blur 的 containment 语义一致）。
+
+核对后确认**无偏差**的窗口化语义（此前已实现，本轮逐行复验）：`calculateListWindow` /
+`createListWindowSegments` / `reconcileListAnchor` 数学层逐行一致；行锚定的负 offset
+（表头内距离）不按 pitch 缩放、列锚定按变更前后 pinned inset 换算；spacer 行/列 DOM 与
+aria 契约；`countPinnedRuns` 重叠归 start；验证状态机（checkedRows WeakSet、layoutRevision
+重置、pitch 实测接管、违规降级）；列宽 pixel pitch 与 `widthStyle` 被插件 style 覆盖的合并顺序。
+行焦点的「容器内非行目标清岛」与官方 row blur containment 一致；列焦点改用 document 级
+focusin/focusout 捕获是 React 合成事件（portal 冒泡）的 Vue 等价适配，已登记。
+
+仍为浏览器验证项：真实 Layer（Menu/Dialog）打开时行列岛保留的端到端联动、RTL 列锚定写入、
+canvas 行号测宽在真实字体下的像素精度、focus 交还视口后的滚动位置（preventScroll）。
+
 ## 6. 验收命令
 
 ```bash
 export PATH="$PWD/.tools/node/bin:$PATH"  # 仓库自带 Node（scripts/setup-node.sh 安装）
-node_modules/.bin/vitest run packages/core/src/components/Table packages/core/src/components/ScrollableArea  # 71 tests ✅
+node_modules/.bin/vitest run packages/core/src/components/Table packages/core/src/components/ScrollableArea  # 88 tests ✅（Table 目录 74）
 node scripts/parity/parity-css.mjs Table TableBody TableCell TableFooter TableHeader TableHeaderCell TableRow TableSelectionToolbar  # 0 ❌
 node scripts/parity/parity-dom.mjs  Table TableBody TableCell TableFooter TableHeader TableHeaderCell TableRow TableSelectionToolbar  # 75/75 ✅
 node scripts/audit-contract.mjs
 ```
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 条带：去掉 `[data-parity='even']` 无条件规则；非窗口化行只用官方 `:nth-child(even of :not([data-expansion-panel]))`（且 `:not([data-table-logical-index])`），窗口化行按官方 `logicalStripedRowStyles` 由 TableRow 计算 `astryx-table-row--logical-striped`（logicalIndex % 2 === 1）。
+- 滑行分隔线：`[data-astryx-row-gliding]` / `[data-astryx-cell-gliding='line']::after` 规则挂到 `.astryx-table-row` / `.astryx-table-cell` 自身（官方 `glidingDividerStyles.row/.cell` 是 TableRow/TableCell 的 StyleX 条件类）。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

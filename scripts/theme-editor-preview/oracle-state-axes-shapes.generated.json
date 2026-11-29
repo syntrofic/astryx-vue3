@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "schema": "oracle-state-axes-shapes-v1",
+    "oracle": "@astryxdesign/cli 0.7.17",
+    "commit": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+    "generated": "2026-11-28T14:43:07.725Z",
+    "cases": 36,
+    "semantics": "Whole components write-shape digest (normalizeShape/shapeDigest) of the oracle compile of each accepted pure hover/active powerset row of the parts whose state-axis probe is box-shadow: the cases whose write shape holds the ring-state focus blocks beside the keyed one."
+  },
+  "digests": {
+    "text-input": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "text-area": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "number-input": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "date-input": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "time-input": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "date-range-input": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "date-time-input-date-segment": {
+      "hover": "5ee2422505c4b95c"
+    },
+    "date-time-input-time-segment": {
+      "hover": "d57f90afe84c60e8"
+    },
+    "file-input": {
+      "hover": "936df4f5be5d5dd5"
+    },
+    "selector": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "multi-selector": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "complex-selector": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "typeahead": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "tokenizer": {
+      "hover": "9cf8a6419f2091b0",
+      "active": "614f842a6c52c597"
+    },
+    "slider-thumb": {
+      "hover": "4bdbcf61bd824412"
+    },
+    "button": {
+      "hover": "44a728f543ac4c05",
+      "active": "2fdf2ec16d1818ae"
+    },
+    "clickable-card": {
+      "hover": "f0c465659e3ff61b"
+    },
+    "selectable-card": {
+      "hover": "2ee02f9ecfadd42d"
+    },
+    "chat-composer-drawer": {
+      "hover": "87506e3f3a78181b"
+    },
+    "toggle-button": {
+      "hover": "bbc91e92b7861b8a",
+      "active": "e54406a2628cfbfa"
+    },
+    "segmented-control-item": {
+      "hover": "91b7f7dcd9170739",
+      "active": "67bcc3a2d2a82f54"
+    },
+    "switch-thumb": {
+      "hover": "a8121e80a29cb202"
+    }
+  }
+}

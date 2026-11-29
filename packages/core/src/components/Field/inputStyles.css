@@ -29,6 +29,16 @@
 @layer astryx-base {
   /* ==========================================================================
    * 官方 inputWrapperStyles.base
+   *
+   * 合成排他性（StyleX 整对象替换，spec:AST-085 FR6 家族）：官方组件按
+   * `stylex.props(base, …, disabled, inputDisabledFocusStyles.*)` 合成时，
+   * 后出现的 `borderColor` / `boxShadow` 对象**整体替换** base 的同名属性——
+   * base 的 `:focus-within` accent 边框/焦点环与 `:hover` 悬停阴影随之消失，
+   * 只剩各 ring 对象自己的恢复条件（`:has(…)` / `:focus-visible` /
+   * `:focus-within` / `:has(input:focus)`）。`pointerRestoredFocus`（焦点随
+   * 指针输入返回 trigger）同理整对象替换。扁平 CSS 无法表达整对象替换，
+   * 因此 base 的三条状态规则用 `:where(:not(…))` 排除这些替换标记类
+   * （`:where()` 零特异度，规则特异度与官方原子类保持一致）。
    * ========================================================================== */
   .astryx-field-input__box {
     box-sizing: border-box;
@@ -52,13 +62,31 @@
     outline: none;
   }
 
-  .astryx-field-input__box:focus-within {
+  .astryx-field-input__box:focus-within:where(
+      :not(
+        .astryx-field-input__ring,
+        .astryx-field-input__ring--nested,
+        .astryx-field-input__ring--self,
+        .astryx-field-input__ring--within,
+        .astryx-field-input__ring--input-focus,
+        .astryx-field-input__box--pointer-restored-focus
+      )
+    ) {
     border-color: var(--color-accent);
     box-shadow: inset 0px 0px 0px 2px var(--color-accent-muted);
   }
 
   @media (forced-colors: active) {
-    .astryx-field-input__box:focus-within {
+    .astryx-field-input__box:focus-within:where(
+        :not(
+          .astryx-field-input__ring,
+          .astryx-field-input__ring--nested,
+          .astryx-field-input__ring--self,
+          .astryx-field-input__ring--within,
+          .astryx-field-input__ring--input-focus,
+          .astryx-field-input__box--pointer-restored-focus
+        )
+      ) {
       border-color: Highlight;
     }
   }
@@ -70,8 +98,24 @@
   }
 
   @media (hover: hover) {
+    /* 排除列表同样覆盖 inputStatusHoverShadowStyles 的三个类：官方该对象
+     * 整对象替换 base 的 boxShadow（inputStyles.stylex.ts:180-183 注释：
+     * "This boxShadow replaces the base one whole"），base 的悬停阴影在
+     * 状态悬停变体下同样不存在（换成 --shadow-inset-* 版本）。 */
     .astryx-field-input__box:hover:not(:focus-within):where(
         :not(:disabled, [aria-disabled='true'])
+      ):where(
+        :not(
+          .astryx-field-input__ring,
+          .astryx-field-input__ring--nested,
+          .astryx-field-input__ring--self,
+          .astryx-field-input__ring--within,
+          .astryx-field-input__ring--input-focus,
+          .astryx-field-input__box--pointer-restored-focus,
+          .astryx-field-input__box--status-hover-warning,
+          .astryx-field-input__box--status-hover-error,
+          .astryx-field-input__box--status-hover-success
+        )
       ) {
       box-shadow: inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent);
     }
@@ -100,6 +144,22 @@
     .astryx-field-input__box--text-field {
       transition-duration: 0;
     }
+  }
+
+  /* ==========================================================================
+   * 官方 selectorPresentationStyles.pointerRestoredFocus（Selector /
+   * MultiSelector 共用，上游 src/Selector/selectorPresentation.stylex.ts）：
+   * 指针输入下关闭面板、焦点返回 trigger 时整对象替换 base 的
+   * borderColor / boxShadow / outline——静态值没有任何状态键，
+   * 焦点环与悬停阴影一并消失。上面的 base 状态规则已用 `:where(:not(…))`
+   * 排除本类；此处声明排在状态规则之前（官方合成序中 status 对象在
+   * pointerRestoredFocus 之后，平级并列时 status 获胜）。
+   * ========================================================================== */
+  .astryx-field-input__box--pointer-restored-focus {
+    border-color: var(--color-border-emphasized);
+    box-shadow: none;
+    outline-width: 0;
+    outline-style: none;
   }
 
   /* ==========================================================================

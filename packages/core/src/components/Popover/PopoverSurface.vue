@@ -6,7 +6,7 @@
     :as="layerAs"
     :role="layerRole"
     :aria-label="layerAriaLabel"
-    :class="layerClass"
+    :class="[widthLayerClass, layerClass]"
     :style="positionedLayerStyle"
     :xstyle="layerXstyle ?? undefined"
     @mouseenter="onLayerMouseEnter"
@@ -24,35 +24,32 @@
     :passes-escape-through="!canEscapeDismiss"
     :dismiss-on-outside-press="hasLightDismiss"
     :trap-focus="!isAnchorMissing"
+    :has-entrance-animation="false"
     keeps-mounted
     @beforetoggle="handleLayerToggle"
     @presented="handlePresented"
     @placed-afresh="emit('placedAfresh')"
     @update:open="onLayerOpenChange">
-    <div
+    <PopoverSurfaceBox
       v-bind="attrs"
-      :id="id"
-      ref="surfaceEl"
-      class="astryx-popover"
-      :class="surfaceClass"
-      :style="surfaceStyle"
-      :role="dialogShown ? 'dialog' : undefined"
-      :aria-modal="dialogShown && isModal ? 'true' : undefined"
-      :aria-label="dialogShown ? label : undefined"
-      :tabindex="role === 'dialog' ? -1 : undefined"
+      :ref="setSurfaceEl"
+      :open="open"
+      :surface-target="surfaceTarget"
+      :has-surface="hasSurface"
+      :padding="padding"
+      :role="role"
+      :is-modal="isModal"
+      :label="label"
+      :has-close-button="hasCloseButton"
+      :close-button-label="closeButtonLabel ?? t('@astryx.popover.close')"
+      :xstyle="boxXstyle"
+      :class-name="surfaceClass"
+      :style="boxStyle"
       :data-testid="dataTestid"
-      @keydown="handleKeyDown">
+      @keydown="handleKeyDown"
+      @close="requestClose">
       <slot />
-      <div
-        v-if="hasCloseButton"
-        data-astryx-popover-fallback-close=""
-        class="astryx-popover__fallback-close-wrapper">
-        <Button
-          variant="secondary"
-          :label="closeButtonLabel ?? t('@astryx.popover.close')"
-          @click="requestClose" />
-      </div>
-    </div>
+    </PopoverSurfaceBox>
   </Layer>
 </template>
 
@@ -82,16 +79,16 @@ import {activeElementFor} from '../../composables/nodeType';
 import {isFocusDetached} from '../../utils/isFocusDetached';
 import {observeContent} from '../../composables/sharedMutationObserver';
 import {usePopoverSurfaceMotion} from './PopoverTouch';
-import {Button} from '../Button';
-import {cx, themeProps, toStyle, type XStyle} from '../../utils';
+import {cx, toStyle, type XStyle} from '../../utils';
 import {Layer} from '../Layer';
+import {layerAnimations} from '../Layer/layerAnimations.stylex';
+import PopoverSurfaceBox from './PopoverSurfaceBox.vue';
 import {
   registerEnglishFallback,
   useComponentTranslator,
 } from '../../i18n';
 import english from '../../i18n/generated-english/Popover/usePopover.generated';
 import {watchOutsidePans} from '../Layer/outsidePanClaim';
-import {ensurePopoverFocusStyles} from './popoverFocusStyles';
 import type {LayerContextRenderProps} from '../Layer/Layer.types';
 import type {SpacingStep} from './Popover.types';
 
@@ -105,7 +102,6 @@ const props = withDefaults(
     anchor: HTMLElement | SVGSVGElement | null;
     waitsForAnchor?: boolean;
     getTrigger?: () => HTMLElement | null;
-    id: string;
     placement: 'above' | 'below' | 'start' | 'end';
     alignment: 'start' | 'center' | 'end';
     role: 'dialog' | 'none';
@@ -126,6 +122,11 @@ const props = withDefaults(
     hasSurface?: boolean;
     hasTouchMotion?: boolean;
     matchesTrigger?: boolean;
+    /**
+     * 公共 Popover 呈现附加（官方 Popover.tsx 经 hook xstyle 追加、bare
+     * usePopover 没有）：viewport-fit 收敛 + 溢出滚动测量 + 表面入场动画。
+     */
+    viewportFit?: boolean;
     surfaceTarget?: string;
     layerId?: string;
     layerAs?: LayerContextRenderProps['as'];
@@ -226,7 +227,9 @@ function handleLayerToggle(event: Event): void {
 
 watchPostEffect(onCleanup => {
   const surface = surfaceEl.value;
-  if (!props.open || !surface) return;
+  // 溢出滚动测量是公共 Popover 的呈现附加（官方 Popover.tsx 的 hasOverflow）；
+  // bare usePopover 表面不测量、不滚动（上游无此行为）。
+  if (!props.viewportFit || !props.open || !surface) return;
   const view = surface.ownerDocument.defaultView;
   const measure = () => {
     overflow.value = surface.scrollHeight > surface.clientHeight + 1 ||
@@ -262,7 +265,6 @@ watchPostEffect(onCleanup => {
   });
 });
 watch(surfaceEl, surface => {
-  if (surface) ensurePopoverFocusStyles(surface);
   emit('surfaceChange', surface);
 }, {flush: 'post'});
 
@@ -277,13 +279,14 @@ const positionedLayerStyle = computed(() =>
         alignSelf: 'auto',
         'position-try-fallbacks': 'none',
     } as CSSProperties : undefined,
+    // 宽度变量随宽度类一起落在 Layer 根（官方 StyleX 动态样式的私有变量
+    // 也在层元素上）；自定义属性不向上继承，不能留在表面盒。
+    widthValue.value != null
+      ? ({'--astryx-popover-width': widthValue.value} as CSSProperties)
+      : undefined,
     props.layerStyle,
     isAnchorMissing.value ? {visibility: 'hidden'} : undefined,
   ),
-);
-
-const paddingClass = computed(
-  () => props.padding === undefined ? undefined : `astryx-popover--padding-${String(props.padding).replace('.', '-')}`,
 );
 
 const widthValue = computed<string | null>(() => {
@@ -291,29 +294,44 @@ const widthValue = computed<string | null>(() => {
   return typeof props.width === 'number' ? `${props.width}px` : props.width;
 });
 
+// 传给盒的 className 只携带公共呈现附加与调用方类：bare/target/padding 由
+// PopoverSurfaceBox 自己按 props 生成（与官方 usePopover 的所有权一致）。
 const surfaceClass = computed(() => {
   const classes: (string | undefined)[] = [
-    props.hasSurface ? undefined : 'astryx-popover--bare',
-    overflow.value ? 'astryx-popover--scrollable' : undefined,
-    props.surfaceTarget ? themeProps(props.surfaceTarget).class : undefined,
-    paddingClass.value,
+    props.viewportFit ? 'astryx-popover--viewport-fit' : undefined,
+    props.viewportFit && overflow.value ? 'astryx-popover--scrollable' : undefined,
   ];
-  if (widthValue.value != null) {
-    classes.push('astryx-popover--custom-width');
-  } else if (props.matchesTrigger) {
-    classes.push('astryx-popover--match-trigger');
-  }
   classes.push(props.className);
   return cx(...classes);
 });
 
-const surfaceStyle = computed(() => {
-  const widthVar = widthValue.value;
-  const sizeStyle = widthVar == null
-    ? undefined
-    : ({'--astryx-popover-width': widthVar} as CSSProperties);
-  return toStyle(sizeStyle, props.xstyle, props.style);
+// 宽度约束（官方 `popoverSizeXstyle`）是 render 级 xstyle，落在 **Layer 根**
+// 而非表面盒：显式宽度优先，否则按触发器宽度（spec:AST-059 FR2/FR7）。表面盒
+// 是块级子元素，自动填满层根宽度。
+const widthLayerClass = computed(() => {
+  if (widthValue.value != null) return 'astryx-popover--custom-width';
+  if (props.matchesTrigger) return 'astryx-popover--match-trigger';
+  return undefined;
 });
+
+// hook 级 xstyle 落点（官方 `xstyle: […, layerAnimations[placement], xstyle]`）：
+// 公共呈现在表面上播入场动画，调用方 xstyle 在其后可覆盖。bare 路径（组合式
+// usePopover）无动画——与官方一致。
+const boxXstyle = computed<XStyle>(() => {
+  const entrance = props.viewportFit
+    ? layerAnimations[props.placement] as CSSProperties
+    : undefined;
+  if (entrance == null) return props.xstyle;
+  if (props.xstyle == null) return entrance;
+  return [entrance, ...(Array.isArray(props.xstyle) ? props.xstyle : [props.xstyle])];
+});
+
+const boxStyle = computed(() => toStyle(props.style));
+
+function setSurfaceEl(instance: unknown): void {
+  const box = instance as {el?: HTMLDivElement | null; $el?: HTMLDivElement} | null;
+  surfaceEl.value = box?.el ?? box?.$el ?? null;
+}
 
 function onLayerOpenChange(next: boolean): void {
   emit('update:open', next);
@@ -363,163 +381,3 @@ defineExpose({
   focusFirstContentControl,
 });
 </script>
-
-<style>
-@layer astryx-base {
-  /* ---- contentWrapper + surface（官方 usePopover.stylex.ts） -------------- */
-  .astryx-popover {
-    position: relative;
-    background-color: var(--color-background-popover);
-    --_popover-radius: var(--radius-container);
-    border-radius: var(--_popover-radius);
-    box-shadow: var(--shadow-low);
-  }
-  @media (forced-colors: active) {
-    .astryx-popover:where(:not(.astryx-popover--bare)) {
-      border-width: 1px;
-      border-style: solid;
-      border-color: CanvasText;
-    }
-  }
-
-  /* ---- surfaceViewportFit（官方 Popover.stylex.ts） ---------------------- */
-  .astryx-popover {
-    box-sizing: border-box;
-    max-inline-size: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
-    max-inline-size: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
-    max-block-size: calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
-    max-block-size: calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
-    overflow: var(--_layer-keyboard-overflow, visible);
-  }
-
-  /* ---- unanchored：锚点解析不到时先不显示（官方 isAnchorMissing） -------- */
-  .astryx-popover--unanchored {
-    visibility: hidden;
-  }
-
-  /* ---- surfaceScrollable -------------------------------------------------- */
-  .astryx-popover--scrollable {
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-
-  /* ---- 宽度：显式宽度优先；否则按触发器宽度（官方 matchTrigger） -------- */
-  .astryx-popover--custom-width {
-    width: var(--astryx-popover-width);
-  }
-  .astryx-popover--match-trigger {
-    min-width: anchor-size(width);
-    min-width: min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
-    min-width: min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
-  }
-
-  /* ---- 内边距（官方 Layout/paddingStyles.stylex.ts） --------------------- */
-  .astryx-popover--padding-0 {
-    padding-block-start: var(--spacing-0);
-    padding-block-end: var(--spacing-0);
-    padding-inline-start: var(--spacing-0);
-    padding-inline-end: var(--spacing-0);
-  }
-  .astryx-popover--padding-0-5 {
-    padding-block-start: var(--spacing-0-5);
-    padding-block-end: var(--spacing-0-5);
-    padding-inline-start: var(--spacing-0-5);
-    padding-inline-end: var(--spacing-0-5);
-  }
-  .astryx-popover--padding-1 {
-    padding-block-start: var(--spacing-1);
-    padding-block-end: var(--spacing-1);
-    padding-inline-start: var(--spacing-1);
-    padding-inline-end: var(--spacing-1);
-  }
-  .astryx-popover--padding-1-5 {
-    padding-block-start: var(--spacing-1-5);
-    padding-block-end: var(--spacing-1-5);
-    padding-inline-start: var(--spacing-1-5);
-    padding-inline-end: var(--spacing-1-5);
-  }
-  .astryx-popover--padding-2 {
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-2);
-    padding-inline-start: var(--spacing-2);
-    padding-inline-end: var(--spacing-2);
-  }
-  .astryx-popover--padding-3 {
-    padding-block-start: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
-    padding-inline-start: var(--spacing-3);
-    padding-inline-end: var(--spacing-3);
-  }
-  .astryx-popover--padding-4 {
-    padding-block-start: var(--spacing-4);
-    padding-block-end: var(--spacing-4);
-    padding-inline-start: var(--spacing-4);
-    padding-inline-end: var(--spacing-4);
-  }
-  .astryx-popover--padding-5 {
-    padding-block-start: var(--spacing-5);
-    padding-block-end: var(--spacing-5);
-    padding-inline-start: var(--spacing-5);
-    padding-inline-end: var(--spacing-5);
-  }
-  .astryx-popover--padding-6 {
-    padding-block-start: var(--spacing-6);
-    padding-block-end: var(--spacing-6);
-    padding-inline-start: var(--spacing-6);
-    padding-inline-end: var(--spacing-6);
-  }
-  .astryx-popover--padding-8 {
-    padding-block-start: var(--spacing-8);
-    padding-block-end: var(--spacing-8);
-    padding-inline-start: var(--spacing-8);
-    padding-inline-end: var(--spacing-8);
-  }
-  .astryx-popover--padding-10 {
-    padding-block-start: var(--spacing-10);
-    padding-block-end: var(--spacing-10);
-    padding-inline-start: var(--spacing-10);
-    padding-inline-end: var(--spacing-10);
-  }
-
-  /* ---- closeButtonWrapper（官方 usePopover.stylex.ts） ------------------- */
-  .astryx-popover__fallback-close-wrapper {
-    position: absolute;
-    bottom: 0;
-    z-index: 1;
-    inset-inline-start: 50%;
-    transform: translateX(-50%) translateY(100%);
-    pointer-events: none;
-    padding-block-start: 0;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .astryx-popover__fallback-close-wrapper:focus-within {
-    pointer-events: auto;
-    padding-block-start: var(--spacing-1);
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-  }
-  [dir='rtl'] .astryx-popover__fallback-close-wrapper {
-    transform: translateX(50%) translateY(100%);
-  }
-
-  /* ---- sheetFallbackClose（官方 Popover.stylex.ts） -------------------- */
-  .astryx-popover__sheet-fallback-close {
-    position: absolute;
-    clip-path: inset(50%);
-    margin-block-start: 0;
-  }
-  .astryx-popover__sheet-fallback-close:focus {
-    position: relative;
-    clip-path: none;
-    margin-block-start: var(--spacing-3);
-    display: flex;
-    width: fit-content;
-  }
-
-}
-</style>

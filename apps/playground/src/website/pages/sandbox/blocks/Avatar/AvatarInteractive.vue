@@ -22,7 +22,7 @@ const showToast = useToast();
     </Stack>
     <Stack direction="vertical" :gap="2" h-align="center">
       <Avatar :src="margotSchroderImage" name="Margot Schroder" size="xl"
-        :on-click="() => showToast({body: 'Demo: Margot Schroder’s profile would open here'})" />
+        :onClick="() => showToast({body: 'Demo: Margot Schroder’s profile would open here'})" />
       <Text type="supporting" color="secondary">
         Button (onClick)
       </Text>

@@ -5,7 +5,8 @@
   layerEntranceSide / layerHost / anchorName / LayerContext / LayerProvider 等 30+ 文件）
 - Vue 实现：`packages/core/src/components/Layer/`
 - 结论：样式通过，4 项动态 offset 说明见下。DOM **n/a**（官方只提供 hook 和 provider）。
-- 覆盖：fixtures 7 条（context/fixed、四种 placement、role、light dismiss）
+  fixed 模式渲染时机与无 Popover API 回退已按官方修复（见下）。
+- 覆盖：fixtures 7 条（context/fixed、四种 placement、role、light dismiss）；`Layer.test.ts` 14 例
 
 ## parity:css
 
@@ -31,6 +32,68 @@ Layer 在首次呈现时检查实际高度。大于上下可用空间且达到�
 闭合的 context Layer 用静态 VNode 水合 `<template>` 哨兵。Vue 的普通元素水合
 会把空哨兵当成过渡模板并尝试取出子节点。保留同一个 DOM 节点的回归用例通过，
 独立复制的 Tooltip、DropdownMenu 和 HoverCard 也通过了 Chromium 水合。
+
+## fixed 渲染与 Popover 可见性回退
+
+### 差异矩阵
+
+| 行为点 | 官方 0.7.17 | 修复前 Vue | 修复后 Vue |
+| --- | --- | --- | --- |
+| fixed 容器何时渲染 | `renderFixed` 被调用就无条件返回 popover 容器（`useLayer.tsx` 2758-2803）；`isOpen` 只控制 Popover 可见性，不参与元素是否存在 | `shouldRender = isOpen \|\| retainsElement`；关闭态不渲染，`keepsMounted` 对 fixed 也无效 | `Layer.vue` 264-270：fixed 模式 `shouldRender = true`。不想让容器常驻时，调用方按官方同一方式条件调用 render，即条件渲染 `<Layer>` 本身 |
+| fixed 关闭态 SSR | 官方 hook 的 SSR 探针输出 fixed 容器和 children；没有内联 `display:none`（关闭态由 Popover 语义承担） | 关闭态 SSR 没有容器，也没有 children | SSR 输出容器和 children，同样不写 `display:none`（`Layer.test.ts` 131-137） |
+| 可见性归属 | 支持 Popover API 的浏览器：原生 `[popover]` / top layer；不支持的浏览器：`showPopoverElement` 写 `display:block`（`useLayer.tsx` 1525-1569），hide 写 `display:none`（2056-2067） | 根元素另有 `v-show`。Vue 在挂载时捕获原始 display，打开时 directive 的 post 更新又把它恢复为空字符串，清掉 fallback 刚写入的 `block`；曾复现为 `expected '' to be 'block'` | `Layer.vue` 根模板不再使用 `v-show`；可见性只由 `useLayer.ts` 的原生 Popover 调用或 display fallback 拥有 |
+| 无 API 环境的初始关闭态 | 官方只在 show/hide 两处写 fallback，未显式初始化；官方 fixed 依赖 Popover 的关闭语义 | 旧实现通常直接卸载关闭层，问题被掩盖 | fixed 常驻后必须补上等价语义：层首次以关闭态绑定时写 `display:none`（`useLayer.ts` 628-633）。这是 Popover 关闭态语义在无 API 引擎中的投影，不是额外视觉行为；支持 Popover 的浏览器路径不变 |
+| context 模式 | SSR/初始关闭态只保留惰性 marker；打开时渲染 popover | 已一致 | 不变 |
+
+### 实现点
+
+- `Layer.vue` 5-13：根元素没有 `v-show`。Vue 的 `v-show` 会在 `beforeMount` 捕获
+  原始 display，并在 truthy 更新时恢复该捕获值；它和命令式 fallback 同时写同一个
+  内联属性，无法作为官方 Popover 语义的替代。
+- `Layer.vue` 259-270：fixed 模式渲染等同于「调用 `renderFixed`」，恒为 true；
+  context 模式仍使用 `mounted && (isOpen || retainsElement || keepsMounted ||
+  (keepsMountAfterShow && hasPresented))`。
+- `useLayer.ts` 206-233：无 Popover API 时 show/hide 分别写
+  `display:block` / `display:none`；有 API 时仍调用 `showPopover` / `hidePopover`。
+- `useLayer.ts` 574-637：post watcher 仍是唯一的显示/隐藏落点。关闭态新绑定层在无 API
+  环境补写 `none`，打开时写 `block`，再关闭写回 `none`。
+
+### 验证证据
+
+- 单元回归：`Layer.test.ts` 165-213。
+  - keeps-mounted context 层：关闭挂载 `display:none` → 打开 `block` → 关闭 `none` →
+    再打开仍为 `block`。
+  - fixed keeps-mounted 层：同一 DOM 节点常驻，关闭/打开只切换 `none/block`。
+  - fixed 关闭态 SSR：输出 `astryx-layer__mode-fixed`、children，且无内联
+    `display:none`。
+- 定向验收：`Layer.test.ts` 14/14；core `vue-tsc` 0 error；`parity:css Layer`
+  33 keys / 0 ❌ / 4 ⚠️；`parity:dom Layer` 按既有结论 n/a。
+- 相邻回归：Popover、Tooltip、HoverCard 合计 26/26；`packages/charts/src/Chart.test.ts`
+  17/17。
+- 真实 Chromium 临时探针（Playwright + vite，harness 在 `/tmp/syntrofic-layer-probe`，
+  未提交、未改 `scripts/`）：
+
+  | 环境 | 初始关闭 | 打开 | 再次关闭 |
+  | --- | --- | --- | --- |
+  | 原生 Popover API | inline display `''`、computed `none`、`:popover-open` false、无盒 | `:popover-open` true、computed `block`、有盒 | `:popover-open` false、computed `none`、无盒 |
+  | 删除 `showPopover/hidePopover` 后的 fallback | inline/computed `none` | inline/computed `block` | inline/computed `none` |
+
+  context Popover 与 fixed Layer 在两种路径下结果一致。探针同时确认：原生关闭态的
+  内联 display 本应为空，SSR 不写 `display:none` 是正确的；无 API fallback 才需要
+  命令式 `none`。
+
+### 对现有消费方的影响
+
+- `packages/charts/src/ChartTooltip.vue` 104-108 已使用 fixed + `keeps-mounted`，并期望
+  `role="tooltip"` 卡片常驻 DOM、隐藏在关闭 layer 内。修复后该契约真正成立；由于 fixed
+  模式现在总是渲染，`keeps-mounted` 对它是兼容的冗余 no-op。卡片内容仍由
+  `hasContent` 条件控制，关闭态不会泄漏文本。
+- `packages/lab/src/Chart/ChartTooltip.vue` 127-133 和
+  `packages/lab/src/Radial/RadialTooltip.vue` 118-132 已是「portal 存在即调用 fixed
+  Layer」的官方式写法。修复后它们也会保留一个隐藏的空 fixed 容器；内部卡片仍由
+  `content != null` / `hover` 条件控制，无视觉或辅助技术暴露变化。若未来确实要求关闭态
+  连空容器都不存在，官方语义对应的做法是条件渲染 `<Layer>` 本身，而不是恢复 Layer 内部
+  的 open-gated render。两者均为消费方代码，本次未越权修改。
 
 ## 软键盘 clearance（W9-softkb）
 
@@ -87,6 +150,87 @@ Layer 在首次呈现时检查实际高度。大于上下可用空间且达到�
 - Toast 视口、模态出口与播报已接入，仍需核对叠层中的顺序与焦点。
 - 等待锚点、重定位、原生退出和软键盘限高已有源码接线。需对照实体浏览器上的滚动、点击和关闭时序。
 - Vue 层事件沿真实 DOM 冒泡。仍需核对内联表面与可点击祖先组合时的事件边界。
+- fixed/Popover 可见性的基础矩阵已在 Chromium 用「原生 API / 删除 API 的模拟 fallback」
+  验证；jsdom 不实现 top layer。真实 Safari <17 / Firefox <125、auto light-dismiss 的
+  顶层叠放、嵌套父子层、`source` 焦点顺序、`beforetoggle` 重放、退出动画与
+  `transition-behavior: allow-discrete` 仍需浏览器故事或手动 QA。
+- fixed 关闭态 SSR 现在按官方输出容器。SSR HTML → 客户端 hydration → 移入异步
+  Teleport 宿主的完整路径仍需浏览器故事覆盖；本轮只验证 SSR 字符串与客户端渲染结果。
+- 浏览器探针的一次中间运行曾出现 context Popover 第二次点击后仍 `:popover-open`；
+  后续干净复跑未复现，且 Popover 的「第二次点击关闭」单元测试通过。暂记录为
+  browser-only 观察项；若可复现，应先核对点击是否落在 light-dismiss/触发器边界，
+  再决定是否超出 Layer 范围。
 - parity:dom 对 Layer 永久 n/a：官方 `@astryxdesign/core/Layer` 导出的是 hook + provider，
   没有 React 组件；`Layer.fixtures.ts` 仅用于 SSR/单元测试。建议 harness 增加 n/a 映射表
   （脚本属 Lead 维护范围）。
+
+## hasEntranceAnimation prop（2026 浮层所有权对齐）
+
+新增 `hasEntranceAnimation`（默认 true）：false 时层容器加
+`astryx-layer__no-entrance` 类，抑制 Vue 版内置的 placement 入场动画。
+背景：Vue 版早期把入场动画烘进 Layer 容器是折叠实现的便捷行为；官方 useLayer
+从不自带动画（`layerAnimations` 是消费方 opt-in，落在填充层的元素上）。
+usePopover 系浮层（Selector/Public Popover/各 nav 浮层）迁回官方双层结构时传 false。
+Tooltip/HoverCard/DropdownMenu 等范围外消费方维持默认 true，行为不变。
+
+## 对齐轴几何与 held 放置核验（2026 第二轮）
+
+对照官方编译产物 `dist/astryx.css` 与 `useLayer.tsx` 逐条核验后修复三处真实偏差，
+`parity-css.config.json` 的 4 条 held n/a 登记全部失效（子系统其实已移植），文件已删除。
+
+### 修复的偏差
+
+| # | 位置 | 偏差 | 影响 |
+| --- | --- | --- | --- |
+| 1 | `Layer.vue` align*/center* 规则 | firstThatWorks 回退对顺序颠倒：先完整值后回退值，官方编译产物恒为**先回退值、后完整值**（实测 `.xjlsgp1` 等：同一类内两条同名声明，env() 版在后） | 修复前所有支持 env() 的现代浏览器落到无 safe-area 的回退值，对齐轴 gutter 在刘海屏/安全区内失效 |
+| 2 | `Layer.vue` held 规则 | heldInline*/heldBlock* 选择器越界：inline 的 held 落在了 start/end 放置上 | 官方按对齐轴选 key（above/below→heldInline*、start/end→heldBlock*）；修复前 start/end 放置的对齐层在锚点离屏时 inline 放置轴被 `anchor(inside)` 覆盖，层横向偏移一个锚点宽度（子菜单几何） |
+| 3 | `Layer.vue` 几何规则 | positioning-custom 的层仍携带 placement/align 类，静态 CSS 把 side/align/center/viewportFit 几何全部漏进 custom 定位 | 官方 `viewportStyles`/`offsetStyle` 对 custom 为 null（零派生几何）；修复前三条几何规则加 viewportFit 全部加了 `:not(.astryx-layer__positioning-custom)`。PopoverSurface 既有的 inline `auto` 中和写法变成无害冗余，未改动 |
+
+### Chromium 端到端探针（`/tmp/layer-geometry-probe.mjs`，未提交、未改 scripts/）
+
+真实 Chromium + vite 挂载真 `Layer.vue`：锚点坐标受控，测量层盒与锚点盒。
+19/19 通过：below+start 精确贴合、gutter=16px 约束、flip-block 翻转与保持、
+离屏后 `.astryx-layer__held` 类与 `unsafe self-start` 内联出现、held 对齐轴跟随锚点
+脱离 gutter（left 16→2）、放置轴跟随离屏（top=-260）、回视口后恢复、custom 定位
+inset 保持 UA 默认 0 且无 margin/max-size 泄漏、center 居中、end+start 子菜单几何、
+held 下 end 放置 inline 轴不被覆盖（left 仍 = anchor.right）而 block 轴跟随离屏。
+
+### 其他核验结论
+
+- `side*`/`placement*`/`far*` 的 margin 边距与 inset 数学逐条与官方一致（编译后块轴
+  属性 StyleX 落为物理 `top/bottom/margin-top/margin-bottom`，inline 轴保持逻辑属性；
+  本实现同形，非偏差）。
+- 动态 offset 经 `--_astryx-layer-clearance` 间接（ADR-4 批准模式），与 slide 规则
+  读取的变量同值；parity:css 的 4 条 ⚠️ 即此，属已批准偏差。
+- `layerViewportBlockFit` 是 Vue 侧独有机制（官方 0.7.17 无对应物）：层高达视口上限时
+  替换 position-try-fallbacks 为钉住视口的 single try。官方依赖浏览器 overflow shift。
+  已有文档记录（见上文 Chrome 视口上限段），属已登记 deliberate deviation，未改动。
+- 官方注释「slide fallback 在锚点离屏时被撤回」在 0.7.17 实现中并无对应代码
+  （`positionTryFallbacks` 不依赖 isAnchorInView）；撤回效果由 held inset + unsafe
+  对齐组合达成。本实现与**实现**一致。
+
+### 施工教训：CSS 注释内的 `*/` 终止符（本轮最关键的一次调试）
+
+修复 positioning-custom 泄漏时，施工注释里写了「`placement*/far*` 的 margin」——
+`far*` 后的 `*/` 提前终止了整块 CSS 注释，导致注释后的 placement-above/below/start/end
+四个规则块被 CSS 解析器整体吞掉（它们变成了「注释外孤儿文本」的一部分，不再产生规则）。
+症状：探针中 below 放置的几何完全消失、`cssRules` 里找不到 placement 规则。
+隔离方法：最小独立 CSS 复现（同样注释同样吞规则）→ 逐行二分注释文本定位。
+教训写进施工约定：**在 Vue SFC `<style>` 的块注释里引用带通配符的 key 名时，
+`xxx*` 后面严禁紧跟 `/` 或相邻 `*` 形成 `*/`**；本轮已把该注释改写为不含星号邻接的措辞。
+这不是上游偏差，是自伤 bug；记录在案防止重演。
+
+### 回归证据汇总（本轮收尾）
+
+- `vitest run packages/core/src/components/Layer`：14/14 ✅。
+- `parity:css Layer`：keys 33 · ✅ 29 · ⚠️ 4 · ❌ 0（4 条 ⚠️ 为 ADR-4 批准的
+  `--_astryx-layer-clearance` 动态间接）；4 条 held n/a 登记失效后 config 已删除。
+- `parity:css Popover/Tooltip/DropdownMenu/Selector`：无 ❌（仅既有 ⚠️）。
+- popover 家族 vitest：114/114（9 文件）+ 87/87（11 文件）✅。
+- 浏览器验收（Chromium desktop，`scripts/parity/browser-acceptance.mjs`）：
+  selector.open-filter-select-close、selector.keyboard-navigation-typeahead、
+  multi-selector.multi-select-and-deselect、multi-selector.clearable-reset、
+  dropdown-menu.submenu-open-close、tooltip.hover-and-focus-intent、
+  typeahead.popup-filter-commit、typeahead.keyboard-commit **8/8 PASS**——
+  几何/held/custom 修复对全部浮层消费方无回归。
+- typecheck（packages/core）：Layer 相关 0 错误。

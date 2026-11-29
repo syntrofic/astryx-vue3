@@ -64,3 +64,10 @@ transform/opacity 亚像素抖动，harness `animations:'disabled'` 落定后消
   原 `Toast.vue` 实现整体移入新 `ToastSurface.vue`（含 `ToastSurfaceProps`），
   `Toast.vue` 改为薄包装（固定 `gestureDirection=1`），`ToastRow.vue` 直接消费
   `ToastSurface`。公开 `ToastProps` 不再含内部 props，与官方逐字一致。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 根的 `font-size` / `line-height` 与动作行 `block-size` 改用编译产物的 `var(--text-body-size)` / `var(--text-body-leading)`（spec JSON 把 `typeScaleDefaults` 解析为 `--font-size-base` / `1.4286`，与 astryx.css 不同，L3 只报 ⚠️）。
+- 关闭按钮 `.astryx-button.astryx-toast-close { color: inherit }`：官方 close 样式在 Button xstyle 末位胜过 ghost color；单类选择器会输给 `[data-variant='ghost']`。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

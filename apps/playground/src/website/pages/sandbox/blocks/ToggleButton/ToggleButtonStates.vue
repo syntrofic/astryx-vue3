@@ -20,14 +20,14 @@ const keepState = () => {};
           :icon="h(Icon, {icon: StarOutline})"
           :pressed-icon="h(Icon, {icon: StarSolid})"
           :is-pressed="false"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
         />
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
           :pressed-icon="h(Icon, {icon: StarSolid})"
           :is-pressed="false"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
           is-icon-only
         />
       </Stack>
@@ -42,14 +42,14 @@ const keepState = () => {};
           :icon="h(Icon, {icon: StarOutline})"
           :pressed-icon="h(Icon, {icon: StarSolid})"
           :is-pressed="true"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
         />
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
           :pressed-icon="h(Icon, {icon: StarSolid})"
           :is-pressed="true"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
           is-icon-only
         />
       </Stack>
@@ -63,14 +63,14 @@ const keepState = () => {};
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
           :is-pressed="false"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
           is-disabled
         />
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
           :is-pressed="false"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
           is-icon-only
           is-disabled
         />
@@ -85,14 +85,14 @@ const keepState = () => {};
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
           :is-pressed="false"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
           is-loading
         />
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
           :is-pressed="false"
-          :on-pressed-change="keepState"
+          :onPressedChange="keepState"
           is-icon-only
           is-loading
         />

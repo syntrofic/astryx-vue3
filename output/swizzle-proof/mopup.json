@@ -1,0 +1,73 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "35b1713946b1e45f6ecca54c71ff87b252b70d1b78418fb69bec2e51e35a0bcd",
+  "slice": null,
+  "chromium": true,
+  "status": "passed",
+  "passed": 2,
+  "failed": 0,
+  "results": [
+    {
+      "key": "core__Tooltip",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Tooltip",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ChartCandlestick",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartCandlestick",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

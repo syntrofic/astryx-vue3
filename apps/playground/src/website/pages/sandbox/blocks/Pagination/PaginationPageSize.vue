@@ -43,10 +43,10 @@ const pagination = {paddingTop: '8px', flexDirection: 'row-reverse'} as const;
       :data="DATA"
     />
     <Pagination
-      :page="page" :on-change="next => page = next"
+      :page="page" :onChange="next => page = next"
       :total-items="350"
       :page-size="pageSize"
-      :on-page-size-change="next => pageSize = next"
+      :onPageSizeChange="next => pageSize = next"
       :page-size-options="[10, 25, 50, 100]"
       variant="count"
       :style="pagination"

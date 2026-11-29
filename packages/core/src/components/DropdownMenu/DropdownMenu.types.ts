@@ -121,7 +121,7 @@ export interface DropdownMenuTriggerProps {
   'aria-controls': string;
 }
 
-interface DropdownMenuBaseProps {
+export interface DropdownMenuBaseProps {
   /**
    * 作为 trigger 的设计系统按钮。与 `#trigger` 作用域插槽（官方 renderTrigger）
    * 互斥。

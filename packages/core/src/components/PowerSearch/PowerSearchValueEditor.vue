@@ -89,8 +89,8 @@
       :is-integer-only="operatorValue.type === 'integer'"
       :placeholder="strings.valueEditor.enterNumberPlaceholder"
       :width="editorWidth"
-      :on-enter="handleNumberEnter"
-      :on-key-down="handleInnerEnter"
+      :onEnter="handleNumberEnter"
+      :onKeyDown="handleInnerEnter"
       @change="handleNumberChange"
       @focus="pendingNumber = null"
       @input="handleNumberInput" />
@@ -211,7 +211,7 @@
     <component
       :is="operatorValue.Editor"
       :is-disabled="isDisabled"
-      :on-change="handleCustomChange"
+      :onChange="handleCustomChange"
       :placeholder="strings.valueEditor.enterValuePlaceholder"
       :value="customCurrentValue" />
   </template>

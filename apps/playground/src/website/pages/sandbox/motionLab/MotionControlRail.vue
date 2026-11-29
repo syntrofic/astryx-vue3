@@ -30,12 +30,12 @@ function changeComparison(value: string): void {
       <Text type="supporting" class="motion-control-rail__value">{{ speed }}×</Text>
       <HStack :gap="0.5">
         <Button v-for="preset in speeds" :key="preset" size="sm" :variant="speed === preset ? 'secondary' : 'ghost'"
-          :label="`${preset}×`" :on-click="() => setSpeed(preset)" />
+          :label="`${preset}×`" :onClick="() => setSpeed(preset)" />
       </HStack>
     </HStack>
     <HStack :gap="1.5" v-align="center">
       <Text type="supporting" color="secondary">Reduced motion</Text>
-      <SegmentedControl label="Reduced motion policy" :value="reducedMotion" :on-change="changeReduction" size="sm">
+      <SegmentedControl label="Reduced motion policy" :value="reducedMotion" :onChange="changeReduction" size="sm">
         <SegmentedControlItem value="off" label="Off" />
         <SegmentedControlItem value="degrade" label="Degrade" />
         <SegmentedControlItem value="delete" label="Delete" />
@@ -43,7 +43,7 @@ function changeComparison(value: string): void {
     </HStack>
     <HStack :gap="1.5" v-align="center">
       <Text type="supporting" color="secondary">Show</Text>
-      <SegmentedControl label="Which side of each comparison to show" :value="compare" :on-change="changeComparison" size="sm">
+      <SegmentedControl label="Which side of each comparison to show" :value="compare" :onChange="changeComparison" size="sm">
         <SegmentedControlItem value="both" label="Both" />
         <SegmentedControlItem value="before" label="Today" />
         <SegmentedControlItem value="after" label="Proposed" />
@@ -55,9 +55,9 @@ function changeComparison(value: string): void {
         <Text type="supporting" color="secondary">{{ dirtyTokens.length }} tuned</Text>
       </Tooltip>
       <Button size="sm" :variant="isLooping ? 'secondary' : 'ghost'" :label="isLooping ? 'Looping' : 'Loop off'"
-        :on-click="() => setLooping(!isLooping)" />
-      <Button size="sm" variant="ghost" label="Replay" :on-click="replay" />
-      <Button size="sm" variant="ghost" label="Reset" :on-click="reset" />
+        :onClick="() => setLooping(!isLooping)" />
+      <Button size="sm" variant="ghost" label="Replay" :onClick="replay" />
+      <Button size="sm" variant="ghost" label="Reset" :onClick="reset" />
     </HStack>
   </HStack>
 </template>

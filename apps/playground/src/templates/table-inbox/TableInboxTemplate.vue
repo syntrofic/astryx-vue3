@@ -270,7 +270,7 @@ const plugins = computed(() => (compactRows.value ? {rowStatus, rows} : {
               </Section>
             </VStack>
             <VStack v-else :padding-inline="1">
-              <TabList has-divider :value="category" :on-change="value => {category = value as Category}">
+              <TabList has-divider :value="category" :onChange="value => {category = value as Category}">
                 <Tab v-for="option in CATEGORIES" :key="option.value" v-bind="option">
                   <template v-if="unread[option.value]" #end-content>
                     <Badge variant="neutral">

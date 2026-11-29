@@ -74,9 +74,14 @@
       :autofocus="false"
       :scroll-lock="false"
       :class="layerFrameClasses"
-      role="none"
       @dismiss="panel.handleLayerDismiss"
       @update:open="panel.handleLayerOpenChange">
+      <PopoverSurfaceBox
+        :open="panel.isOpen.value"
+        role="none"
+        :has-surface="false"
+        :has-close-button="true"
+        @close="closePanel">
       <div
         :ref="setPanelEl"
         role="group"
@@ -95,6 +100,7 @@
           </div>
         </TopNavCloseProvider>
       </div>
+      </PopoverSurfaceBox>
     </Layer>
   </template>
 </template>
@@ -126,6 +132,7 @@ import {themeProps, toStyle} from '../../utils';
 import {Grid} from '../Grid';
 import {Icon} from '../Icon';
 import {Layer} from '../Layer';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import RenderNode, {isRenderableValue} from './renderNode';
 import TopNavCloseProvider from './TopNavCloseProvider.vue';
 import {reactHookId} from './reactId';
@@ -452,7 +459,7 @@ defineExpose({el: panel.triggerEl, close: closePanel, isOpen: panel.isOpen});
 
   /* src/TopNav/TopNavMegaMenu.tsx :: drawerFeatured */
   .astryx-top-nav-mega-menu__drawer-featured {
-    margin-block-start: var(--spacing-2);
+    margin-top: var(--spacing-2);
     margin-inline-start: var(--spacing-6);
     border-radius: var(--radius-container);
     background-color: var(--color-background-muted);

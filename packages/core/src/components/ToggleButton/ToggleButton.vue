@@ -15,7 +15,7 @@
     :xstyle="xstyle"
     :class="className"
     :aria-pressed="isPressed"
-    :on-click="handleClick"
+    :onClick="handleClick"
     :click-action="clickAction">
     <template v-if="slots.icon" #icon>
       <slot name="icon" />
@@ -215,6 +215,10 @@ const clickAction = computed<((event: MouseEvent) => void | Promise<void>) | und
   .astryx-button.astryx-toggle-button[data-is-pressed='true'] {
     forced-color-adjust: none;
     background-color: var(--color-overlay-pressed);
+    /* 官方 `color: {default: null, …}`：StyleX 的 null 撤销此前合并的 ghost
+       `color`（官方按下态按钮上没有 color 原子类，文字继承父级颜色）；
+       CSS 无法删除已匹配的声明，`inherit` 是同一计算值。 */
+    color: inherit;
   }
   @media (forced-colors: active) {
     .astryx-button.astryx-toggle-button[data-is-pressed='true'] {

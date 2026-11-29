@@ -4,11 +4,11 @@
     v-bind="theme"
     :class="[rootClasses, props.className]"
     :style="[sizingStyle, toStyle(props.xstyle)]"
-    :role="region.role"
-    :aria-label="region.ariaLabel"
+    :role="regionRole"
+    :aria-label="regionAriaLabel"
     :inert="isConcealed ? true : undefined"
     :aria-hidden="isConcealed ? 'true' : undefined">
-    <slot />
+    <slot><PanelContentFallback /></slot>
   </div>
 </template>
 
@@ -16,11 +16,9 @@
 import {
   computed,
   onBeforeUnmount,
-  onMounted,
   ref,
-  useTemplateRef,
-  watch,
-} from 'vue';
+  watch, defineComponent, type VNodeChild} from 'vue';
+import {useScrollRegionProps} from '../../composables/useScrollRegionProps';
 import {themeProps, toStyle} from '../../utils';
 import {resizablePropsOf} from '../Resizable';
 import {getCollapseControls} from '../Resizable/Resizable.model';
@@ -54,27 +52,13 @@ const props = withDefaults(defineProps<LayoutPanelProps>(), {
   isScrollable: true,
 });
 
-const rootEl = useTemplateRef<HTMLDivElement>('rootEl');
+/** 默认插槽缺省时的 `children` prop 回退：渲染位直出（与 ButtonGroup 同一模式）。 */
+const PanelContentFallback = defineComponent({
+  setup: () => () => props.children as VNodeChild,
+});
+
 const area = useLayoutArea();
 const slots = useLayoutSlots();
-const overflows = ref(false);
-
-let observer: ResizeObserver | null = null;
-onMounted(() => {
-  const el = rootEl.value;
-  if (el == null || !props.isScrollable || props.role != null) return;
-  if (typeof ResizeObserver === 'undefined') return;
-  const update = () => {
-    overflows.value = el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
-  };
-  observer = new ResizeObserver(update);
-  observer.observe(el);
-  update();
-});
-onBeforeUnmount(() => {
-  observer?.disconnect();
-  observer = null;
-});
 
 /** `resizable` 的 props（官方 `resizablePropsOf`；region 与 props 两种形态）。 */
 const resizableProps = computed(() =>
@@ -87,6 +71,15 @@ const effectiveWidth = computed(() =>
   resizableProps.value != null ? resizableProps.value._size : props.width,
 );
 const isZeroWidth = computed(() => effectiveWidth.value === 0);
+// 官方：At width 0 the panel clips its content, so it does not scroll.
+// composable 的 elementRef 同时承担面板根 ref（供 resize/collapse 动画读取）。
+const {elementRef: rootEl, role: regionRole, ariaLabel: regionAriaLabel} =
+  useScrollRegionProps({
+    isScrollable: () => props.isScrollable && !isZeroWidth.value,
+    role: () => props.role,
+    label: () => props.label,
+  });
+
 const adjacentHandle = computed(() => resizeHandleBeside(rootEl.value, area.value));
 const paneRegion = computed(() => {
   const current = resizableProps.value ?? adjacentHandle.value?.region;
@@ -205,15 +198,6 @@ onBeforeUnmount(() => {
   edgeMotion?.end();
   edgeMotion = null;
 });
-
-const hasRole = computed(() => props.role != null);
-const isGroup = computed(
-  () => !hasRole.value && props.isScrollable && !isZeroWidth.value && overflows.value,
-);
-const region = computed(() => ({
-  role: props.role ?? (isGroup.value ? ('group' as const) : undefined),
-  ariaLabel: props.label ?? (isGroup.value ? 'Content' : undefined),
-}));
 
 const isStartPanel = computed(() => area.value === 'start');
 const isEndPanel = computed(() => area.value === 'end');

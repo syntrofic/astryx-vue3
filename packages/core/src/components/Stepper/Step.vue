@@ -921,7 +921,7 @@ const summaryVisible = computed(
     height: var(--spacing-1);
     border-radius: var(--radius-full);
     flex-shrink: 0;
-    margin-block-end: var(--spacing-0-5);
+    margin-bottom: var(--spacing-0-5);
   }
 
   /* 官方 styles.verticalBody */
@@ -957,8 +957,8 @@ const summaryVisible = computed(
 
   /* 官方 styles.connectorTiming：每段的时长/延迟切片经内联变量传入（ADR-4）。 */
   .astryx-step__connector-timing::before {
-    transition-duration: var(--astryx-step-fill-duration, var(--duration-medium));
-    transition-delay: var(--astryx-step-fill-delay, 0s);
+    transition-duration: var(--astryx-step-fill-duration);
+    transition-delay: var(--astryx-step-fill-delay);
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-step__connector-timing::before {
@@ -1014,7 +1014,7 @@ const summaryVisible = computed(
   /* 官方 styles.stepContent / otContent。 */
   .astryx-step__content,
   .astryx-step__ot-content {
-    padding-block-start: var(--spacing-2);
+    padding-top: var(--spacing-2);
   }
 
   /* 官方 styles.contentIndent：内联变量 + 类规则（ADR-4）。 */
@@ -1237,7 +1237,7 @@ const summaryVisible = computed(
     padding-block: var(--astryx-step-density-space);
   }
   .astryx-step__ot-margin-top {
-    margin-block-start: var(--astryx-step-density-space);
+    margin-top: var(--astryx-step-density-space);
   }
 
   /* 官方 styles.summaryRoot（紧凑摘要里当前步骤的根）。 */

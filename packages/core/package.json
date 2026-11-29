@@ -1,8 +1,18 @@
 {
   "name": "@syntrofic/core",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.7.17",
+  "description": "Astryx-compatible design system components for Vue.",
+  "license": "MIT",
   "type": "module",
+  "files": [
+    "src",
+    "dist",
+    "dist-types",
+    "locales",
+    "docs.mjs",
+    "groups.doc.mjs",
+    "README.md"
+  ],
   "sideEffects": [
     "**/*.css",
     "**/*.vue",
@@ -11,191 +21,237 @@
   "exports": {
     ".": {
       "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
     },
     "./reset.css": "./src/styles/reset.css",
     "./styles.css": "./dist/core.css",
     "./theme": {
       "types": "./src/theme/index.ts",
-      "default": "./src/theme/index.ts"
+      "development": "./src/theme/index.ts",
+      "default": "./dist/theme/index.js"
     },
     "./*": {
       "types": "./src/components/*/index.ts",
-      "default": "./src/components/*/index.ts"
+      "development": "./src/components/*/index.ts",
+      "default": "./dist/*/index.js"
     },
     "./tokens.css": "./src/styles/tokens.css",
     "./i18n": {
       "types": "./src/i18n/index.ts",
-      "default": "./src/i18n/index.ts"
+      "development": "./src/i18n/index.ts",
+      "default": "./dist/i18n/index.js"
     },
     "./locales/*.generated": "./src/i18n/generated-locales/*.generated.ts",
     "./utils": {
       "types": "./src/utils/index.ts",
-      "default": "./src/utils/index.ts"
+      "development": "./src/utils/index.ts",
+      "default": "./dist/utils/index.js"
     },
     "./composables": {
       "types": "./src/composables/index.ts",
-      "default": "./src/composables/index.ts"
+      "development": "./src/composables/index.ts",
+      "default": "./dist/composables/index.js"
     },
     "./InteractiveRoleContext": {
       "types": "./src/composables/interactiveRoleContext.ts",
-      "default": "./src/composables/interactiveRoleContext.ts"
+      "development": "./src/composables/interactiveRoleContext.ts",
+      "default": "./dist/InteractiveRoleContext.js"
     },
     "./SnapPaging": {
       "types": "./src/components/Carousel/useSnapPaging.ts",
-      "default": "./src/components/Carousel/useSnapPaging.ts"
+      "development": "./src/components/Carousel/useSnapPaging.ts",
+      "default": "./dist/SnapPaging.js"
     },
     "./motion": {
       "types": "./src/motion/index.ts",
-      "default": "./src/motion/index.ts"
+      "development": "./src/motion/index.ts",
+      "default": "./dist/motion/index.js"
     },
     "./hooks": {
       "types": "./src/composables/index.ts",
-      "default": "./src/composables/index.ts"
+      "development": "./src/composables/index.ts",
+      "default": "./dist/hooks/index.js"
     },
     "./theme/syntax": {
       "types": "./src/theme/syntax/index.ts",
-      "default": "./src/theme/syntax/index.ts"
+      "development": "./src/theme/syntax/index.ts",
+      "default": "./dist/theme/syntax/index.js"
     },
     "./internal/touch": {
       "types": "./src/internal/touch.ts",
-      "default": "./src/internal/touch.ts"
+      "development": "./src/internal/touch.ts",
+      "default": "./dist/internal/touch.js"
     },
     "./internal/gestures": {
       "types": "./src/composables/gestures/index.ts",
-      "default": "./src/composables/gestures/index.ts"
+      "development": "./src/composables/gestures/index.ts",
+      "default": "./dist/internal/gestures/index.js"
     },
     "./internal/chartScales": {
       "types": "./src/internal/chartScales.ts",
-      "default": "./src/internal/chartScales.ts"
+      "development": "./src/internal/chartScales.ts",
+      "default": "./dist/internal/chartScales.js"
     },
     "./internal/touchHitArea.stylex": {
       "types": "./src/internal/touchHitArea.stylex.ts",
-      "default": "./src/internal/touchHitArea.stylex.ts"
+      "development": "./src/internal/touchHitArea.stylex.ts",
+      "default": "./dist/internal/touchHitArea.stylex.js"
     },
     "./internal/indicatorPress.stylex": {
       "types": "./src/internal/indicatorPress.stylex.ts",
-      "default": "./src/internal/indicatorPress.stylex.ts"
+      "development": "./src/internal/indicatorPress.stylex.ts",
+      "default": "./dist/internal/indicatorPress.stylex.js"
     },
     "./internal/clipboard-copy": {
       "types": "./src/internal/clipboard-copy.ts",
-      "default": "./src/internal/clipboard-copy.ts"
+      "development": "./src/internal/clipboard-copy.ts",
+      "default": "./dist/internal/clipboard-copy.js"
     },
     "./internal/calendar-system": {
       "types": "./src/internal/calendar-system.ts",
-      "default": "./src/internal/calendar-system.ts"
+      "development": "./src/internal/calendar-system.ts",
+      "default": "./dist/internal/calendar-system.js"
     },
     "./internal/line-clamp": {
       "types": "./src/internal/line-clamp.ts",
-      "default": "./src/internal/line-clamp.ts"
+      "development": "./src/internal/line-clamp.ts",
+      "default": "./dist/internal/line-clamp.js"
     },
     "./internal/dialog-context": {
       "types": "./src/internal/dialog-context.ts",
-      "default": "./src/internal/dialog-context.ts"
+      "development": "./src/internal/dialog-context.ts",
+      "default": "./dist/internal/dialog-context.js"
     },
     "./internal/page-scroller": {
       "types": "./src/internal/page-scroller.ts",
-      "default": "./src/internal/page-scroller.ts"
+      "development": "./src/internal/page-scroller.ts",
+      "default": "./dist/internal/page-scroller.js"
     },
     "./internal/scroll-anchoring": {
       "types": "./src/internal/scroll-anchoring.ts",
-      "default": "./src/internal/scroll-anchoring.ts"
+      "development": "./src/internal/scroll-anchoring.ts",
+      "default": "./dist/internal/scroll-anchoring.js"
     },
     "./internal/selectable-card": {
       "types": "./src/internal/selectable-card.ts",
-      "default": "./src/internal/selectable-card.ts"
+      "development": "./src/internal/selectable-card.ts",
+      "default": "./dist/internal/selectable-card.js"
     },
     "./internal/committed-ref": {
       "types": "./src/internal/committed-ref.ts",
-      "default": "./src/internal/committed-ref.ts"
+      "development": "./src/internal/committed-ref.ts",
+      "default": "./dist/internal/committed-ref.js"
     },
     "./internal/shared-context": {
       "types": "./src/internal/shared-context.ts",
-      "default": "./src/internal/shared-context.ts"
+      "development": "./src/internal/shared-context.ts",
+      "default": "./dist/internal/shared-context.js"
     },
     "./internal/reorder": {
       "types": "./src/internal/reorder.ts",
-      "default": "./src/internal/reorder.ts"
+      "development": "./src/internal/reorder.ts",
+      "default": "./dist/internal/reorder.js"
     },
     "./internal/spinner-rotor": {
       "types": "./src/internal/spinner-rotor.ts",
-      "default": "./src/internal/spinner-rotor.ts"
+      "development": "./src/internal/spinner-rotor.ts",
+      "default": "./dist/internal/spinner-rotor.js"
     },
     "./internal/virtualization": {
       "types": "./src/internal/virtualization.ts",
-      "default": "./src/internal/virtualization.ts"
+      "development": "./src/internal/virtualization.ts",
+      "default": "./dist/internal/virtualization.js"
     },
     "./palette": {
       "types": "./src/theme/palette/index.ts",
-      "default": "./src/theme/palette/index.ts"
+      "development": "./src/theme/palette/index.ts",
+      "default": "./dist/palette/index.js"
     },
     "./Markdown/parser": {
       "types": "./src/components/Markdown/Markdown.parserEntry.ts",
-      "default": "./src/components/Markdown/Markdown.parserEntry.ts"
+      "development": "./src/components/Markdown/Markdown.parserEntry.ts",
+      "default": "./dist/Markdown/parser.js"
     },
     "./Markdown/utils": {
       "types": "./src/components/Markdown/Markdown.utils.ts",
-      "default": "./src/components/Markdown/Markdown.utils.ts"
+      "development": "./src/components/Markdown/Markdown.utils.ts",
+      "default": "./dist/Markdown/utils.js"
     },
     "./Markdown/plugins": {
       "types": "./src/components/Markdown/Markdown.plugins.ts",
-      "default": "./src/components/Markdown/Markdown.plugins.ts"
+      "development": "./src/components/Markdown/Markdown.plugins.ts",
+      "default": "./dist/Markdown/plugins.js"
     },
     "./Markdown/plugin-renderer": {
       "types": "./src/components/Markdown/Markdown.pluginRendererEntry.ts",
-      "default": "./src/components/Markdown/Markdown.pluginRendererEntry.ts"
+      "development": "./src/components/Markdown/Markdown.pluginRendererEntry.ts",
+      "default": "./dist/Markdown/plugin-renderer.js"
     },
     "./Markdown/remark": {
       "types": "./src/components/Markdown/Markdown.remark.ts",
-      "default": "./src/components/Markdown/Markdown.remark.ts"
+      "development": "./src/components/Markdown/Markdown.remark.ts",
+      "default": "./dist/Markdown/remark.js"
     },
     "./theme/tokens": {
       "types": "./src/theme/tokens.ts",
-      "default": "./src/theme/tokens.ts"
+      "development": "./src/theme/tokens.ts",
+      "default": "./dist/theme/tokens.js"
     },
     "./theme/tokens.stylex": {
       "types": "./src/theme/tokens.stylex.ts",
-      "default": "./src/theme/tokens.stylex.ts"
+      "development": "./src/theme/tokens.stylex.ts",
+      "default": "./dist/theme/tokens.stylex.js"
     },
     "./Calendar/utils": {
       "types": "./src/components/Calendar/utils.ts",
-      "default": "./src/components/Calendar/utils.ts"
+      "development": "./src/components/Calendar/utils.ts",
+      "default": "./dist/Calendar/utils.js"
     },
     "./PowerSearch/utils": {
       "types": "./src/components/PowerSearch/utils.ts",
-      "default": "./src/components/PowerSearch/utils.ts"
+      "development": "./src/components/PowerSearch/utils.ts",
+      "default": "./dist/PowerSearch/utils.js"
     },
     "./Selector/utils": {
       "types": "./src/components/Selector/utils.ts",
-      "default": "./src/components/Selector/utils.ts"
+      "development": "./src/components/Selector/utils.ts",
+      "default": "./dist/Selector/utils.js"
     },
     "./Table/utils": {
       "types": "./src/components/Table/utils.ts",
-      "default": "./src/components/Table/utils.ts"
+      "development": "./src/components/Table/utils.ts",
+      "default": "./dist/Table/utils.js"
     },
     "./Typeahead/utils": {
       "types": "./src/components/Typeahead/utils.ts",
-      "default": "./src/components/Typeahead/utils.ts"
+      "development": "./src/components/Typeahead/utils.ts",
+      "default": "./dist/Typeahead/utils.js"
     },
     "./Resizable/utils": {
       "types": "./src/components/Resizable/Resizable.utils.ts",
-      "default": "./src/components/Resizable/Resizable.utils.ts"
+      "development": "./src/components/Resizable/Resizable.utils.ts",
+      "default": "./dist/Resizable/utils.js"
     },
     "./theme/dataTokens.stylex": {
       "types": "./src/theme/dataTokens.stylex.ts",
-      "default": "./src/theme/dataTokens.stylex.ts"
+      "development": "./src/theme/dataTokens.stylex.ts",
+      "default": "./dist/theme/dataTokens.stylex.js"
     },
     "./Layer/layerAnimations.stylex": {
       "types": "./src/components/Layer/layerAnimations.stylex.ts",
-      "default": "./src/components/Layer/layerAnimations.stylex.ts"
+      "development": "./src/components/Layer/layerAnimations.stylex.ts",
+      "default": "./dist/Layer/layerAnimations.stylex.js"
     },
     "./Layer/layerTextReset.stylex": {
       "types": "./src/components/Layer/layerTextReset.stylex.ts",
-      "default": "./src/components/Layer/layerTextReset.stylex.ts"
+      "development": "./src/components/Layer/layerTextReset.stylex.ts",
+      "default": "./dist/Layer/layerTextReset.stylex.js"
     },
     "./Layer/layerViewportInset.stylex": {
       "types": "./src/components/Layer/layerViewportInset.stylex.ts",
-      "default": "./src/components/Layer/layerViewportInset.stylex.ts"
+      "development": "./src/components/Layer/layerViewportInset.stylex.ts",
+      "default": "./dist/Layer/layerViewportInset.stylex.js"
     },
     "./astryx.css": "./dist/core.css",
     "./tailwind-theme.css": {
@@ -204,55 +260,68 @@
     },
     "./DateInput/tokens.stylex": {
       "types": "./src/components/DateInput/tokens.stylex.ts",
-      "default": "./src/components/DateInput/tokens.stylex.ts"
+      "development": "./src/components/DateInput/tokens.stylex.ts",
+      "default": "./dist/DateInput/tokens.stylex.js"
     },
     "./Icon/IconSize.stylex": {
       "types": "./src/components/Icon/IconSize.stylex.ts",
-      "default": "./src/components/Icon/IconSize.stylex.ts"
+      "development": "./src/components/Icon/IconSize.stylex.ts",
+      "default": "./dist/Icon/IconSize.stylex.js"
     },
     "./Indicator/indicator.markers.stylex": {
       "types": "./src/components/Indicator/indicator.markers.stylex.ts",
-      "default": "./src/components/Indicator/indicator.markers.stylex.ts"
+      "development": "./src/components/Indicator/indicator.markers.stylex.ts",
+      "default": "./dist/Indicator/indicator.markers.stylex.js"
     },
     "./Layout/container.stylex": {
       "types": "./src/components/Layout/container.stylex.ts",
-      "default": "./src/components/Layout/container.stylex.ts"
+      "development": "./src/components/Layout/container.stylex.ts",
+      "default": "./dist/Layout/container.stylex.js"
     },
     "./Layout/edgeCompensation.stylex": {
       "types": "./src/components/Layout/edgeCompensation.stylex.ts",
-      "default": "./src/components/Layout/edgeCompensation.stylex.ts"
+      "development": "./src/components/Layout/edgeCompensation.stylex.ts",
+      "default": "./dist/Layout/edgeCompensation.stylex.js"
     },
     "./Layout/padding.stylex": {
       "types": "./src/components/Layout/padding.stylex.ts",
-      "default": "./src/components/Layout/padding.stylex.ts"
+      "development": "./src/components/Layout/padding.stylex.ts",
+      "default": "./dist/Layout/padding.stylex.js"
     },
     "./NavItem/navItemStyles.stylex": {
       "types": "./src/components/NavItem/navItemStyles.stylex.ts",
-      "default": "./src/components/NavItem/navItemStyles.stylex.ts"
+      "development": "./src/components/NavItem/navItemStyles.stylex.ts",
+      "default": "./dist/NavItem/navItemStyles.stylex.js"
     },
     "./Selector/selectorPresentation.stylex": {
       "types": "./src/components/Selector/selectorPresentation.stylex.ts",
-      "default": "./src/components/Selector/selectorPresentation.stylex.ts"
+      "development": "./src/components/Selector/selectorPresentation.stylex.ts",
+      "default": "./dist/Selector/selectorPresentation.stylex.js"
     },
     "./Stack/stack.stylex": {
       "types": "./src/components/Stack/stack.stylex.ts",
-      "default": "./src/components/Stack/stack.stylex.ts"
+      "development": "./src/components/Stack/stack.stylex.ts",
+      "default": "./dist/Stack/stack.stylex.js"
     },
     "./Stack/stackItem.stylex": {
       "types": "./src/components/Stack/stackItem.stylex.ts",
-      "default": "./src/components/Stack/stackItem.stylex.ts"
+      "development": "./src/components/Stack/stackItem.stylex.ts",
+      "default": "./dist/Stack/stackItem.stylex.js"
     },
     "./Text/text.stylex": {
       "types": "./src/components/Text/text.stylex.ts",
-      "default": "./src/components/Text/text.stylex.ts"
+      "development": "./src/components/Text/text.stylex.ts",
+      "default": "./dist/Text/text.stylex.js"
     },
     "./utils/focusOutline.stylex": {
       "types": "./src/utils/focusOutline.stylex.ts",
-      "default": "./src/utils/focusOutline.stylex.ts"
+      "development": "./src/utils/focusOutline.stylex.ts",
+      "default": "./dist/utils/focusOutline.stylex.js"
     },
     "./utils/interactionOverlay.stylex": {
       "types": "./src/utils/interactionOverlay.stylex.ts",
-      "default": "./src/utils/interactionOverlay.stylex.ts"
+      "development": "./src/utils/interactionOverlay.stylex.ts",
+      "default": "./dist/utils/interactionOverlay.stylex.js"
     },
     "./docs.mjs": "./docs.mjs",
     "./groups.doc.mjs": "./groups.doc.mjs",
@@ -263,25 +332,290 @@
     },
     "./BaseProps": {
       "types": "./src/BaseProps.ts",
-      "default": "./src/BaseProps.ts"
+      "development": "./src/BaseProps.ts",
+      "default": "./dist/BaseProps.js"
     },
     "./naming": {
       "types": "./src/utils/naming.ts",
-      "default": "./src/utils/naming.ts"
+      "development": "./src/utils/naming.ts",
+      "default": "./dist/naming.js"
     }
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {
+    "@types/d3-scale": "4.0.9",
     "d3-scale": "4.0.2"
   },
-  "devDependencies": {
-    "@types/d3-scale": "4.0.9"
-  },
+  "devDependencies": {},
   "peerDependencies": {
     "vue": "^3.5.0"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist-types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./reset.css": "./src/styles/reset.css",
+      "./styles.css": "./dist/core.css",
+      "./theme": {
+        "types": "./dist-types/theme/index.d.ts",
+        "default": "./dist/theme/index.js"
+      },
+      "./*": {
+        "types": "./dist-types/components/*/index.d.ts",
+        "default": "./dist/*/index.js"
+      },
+      "./tokens.css": "./src/styles/tokens.css",
+      "./i18n": {
+        "types": "./dist-types/i18n/index.d.ts",
+        "default": "./dist/i18n/index.js"
+      },
+      "./locales/*.generated": "./src/i18n/generated-locales/*.generated.ts",
+      "./utils": {
+        "types": "./dist-types/utils/index.d.ts",
+        "default": "./dist/utils/index.js"
+      },
+      "./composables": {
+        "types": "./dist-types/composables/index.d.ts",
+        "default": "./dist/composables/index.js"
+      },
+      "./InteractiveRoleContext": {
+        "types": "./dist-types/composables/interactiveRoleContext.d.ts",
+        "default": "./dist/InteractiveRoleContext.js"
+      },
+      "./SnapPaging": {
+        "types": "./dist-types/components/Carousel/useSnapPaging.d.ts",
+        "default": "./dist/SnapPaging.js"
+      },
+      "./motion": {
+        "types": "./dist-types/motion/index.d.ts",
+        "default": "./dist/motion/index.js"
+      },
+      "./hooks": {
+        "types": "./dist-types/composables/index.d.ts",
+        "default": "./dist/hooks/index.js"
+      },
+      "./theme/syntax": {
+        "types": "./dist-types/theme/syntax/index.d.ts",
+        "default": "./dist/theme/syntax/index.js"
+      },
+      "./internal/touch": {
+        "types": "./dist-types/internal/touch.d.ts",
+        "default": "./dist/internal/touch.js"
+      },
+      "./internal/gestures": {
+        "types": "./dist-types/composables/gestures/index.d.ts",
+        "default": "./dist/internal/gestures/index.js"
+      },
+      "./internal/chartScales": {
+        "types": "./dist-types/internal/chartScales.d.ts",
+        "default": "./dist/internal/chartScales.js"
+      },
+      "./internal/touchHitArea.stylex": {
+        "types": "./dist-types/internal/touchHitArea.stylex.d.ts",
+        "default": "./dist/internal/touchHitArea.stylex.js"
+      },
+      "./internal/indicatorPress.stylex": {
+        "types": "./dist-types/internal/indicatorPress.stylex.d.ts",
+        "default": "./dist/internal/indicatorPress.stylex.js"
+      },
+      "./internal/clipboard-copy": {
+        "types": "./dist-types/internal/clipboard-copy.d.ts",
+        "default": "./dist/internal/clipboard-copy.js"
+      },
+      "./internal/calendar-system": {
+        "types": "./dist-types/internal/calendar-system.d.ts",
+        "default": "./dist/internal/calendar-system.js"
+      },
+      "./internal/line-clamp": {
+        "types": "./dist-types/internal/line-clamp.d.ts",
+        "default": "./dist/internal/line-clamp.js"
+      },
+      "./internal/dialog-context": {
+        "types": "./dist-types/internal/dialog-context.d.ts",
+        "default": "./dist/internal/dialog-context.js"
+      },
+      "./internal/page-scroller": {
+        "types": "./dist-types/internal/page-scroller.d.ts",
+        "default": "./dist/internal/page-scroller.js"
+      },
+      "./internal/scroll-anchoring": {
+        "types": "./dist-types/internal/scroll-anchoring.d.ts",
+        "default": "./dist/internal/scroll-anchoring.js"
+      },
+      "./internal/selectable-card": {
+        "types": "./dist-types/internal/selectable-card.d.ts",
+        "default": "./dist/internal/selectable-card.js"
+      },
+      "./internal/committed-ref": {
+        "types": "./dist-types/internal/committed-ref.d.ts",
+        "default": "./dist/internal/committed-ref.js"
+      },
+      "./internal/shared-context": {
+        "types": "./dist-types/internal/shared-context.d.ts",
+        "default": "./dist/internal/shared-context.js"
+      },
+      "./internal/reorder": {
+        "types": "./dist-types/internal/reorder.d.ts",
+        "default": "./dist/internal/reorder.js"
+      },
+      "./internal/spinner-rotor": {
+        "types": "./dist-types/internal/spinner-rotor.d.ts",
+        "default": "./dist/internal/spinner-rotor.js"
+      },
+      "./internal/virtualization": {
+        "types": "./dist-types/internal/virtualization.d.ts",
+        "default": "./dist/internal/virtualization.js"
+      },
+      "./palette": {
+        "types": "./dist-types/theme/palette/index.d.ts",
+        "default": "./dist/palette/index.js"
+      },
+      "./Markdown/parser": {
+        "types": "./dist-types/components/Markdown/Markdown.parserEntry.d.ts",
+        "default": "./dist/Markdown/parser.js"
+      },
+      "./Markdown/utils": {
+        "types": "./dist-types/components/Markdown/Markdown.utils.d.ts",
+        "default": "./dist/Markdown/utils.js"
+      },
+      "./Markdown/plugins": {
+        "types": "./dist-types/components/Markdown/Markdown.plugins.d.ts",
+        "default": "./dist/Markdown/plugins.js"
+      },
+      "./Markdown/plugin-renderer": {
+        "types": "./dist-types/components/Markdown/Markdown.pluginRendererEntry.d.ts",
+        "default": "./dist/Markdown/plugin-renderer.js"
+      },
+      "./Markdown/remark": {
+        "types": "./dist-types/components/Markdown/Markdown.remark.d.ts",
+        "default": "./dist/Markdown/remark.js"
+      },
+      "./theme/tokens": {
+        "types": "./dist-types/theme/tokens.d.ts",
+        "default": "./dist/theme/tokens.js"
+      },
+      "./theme/tokens.stylex": {
+        "types": "./dist-types/theme/tokens.stylex.d.ts",
+        "default": "./dist/theme/tokens.stylex.js"
+      },
+      "./Calendar/utils": {
+        "types": "./dist-types/components/Calendar/utils.d.ts",
+        "default": "./dist/Calendar/utils.js"
+      },
+      "./PowerSearch/utils": {
+        "types": "./dist-types/components/PowerSearch/utils.d.ts",
+        "default": "./dist/PowerSearch/utils.js"
+      },
+      "./Selector/utils": {
+        "types": "./dist-types/components/Selector/utils.d.ts",
+        "default": "./dist/Selector/utils.js"
+      },
+      "./Table/utils": {
+        "types": "./dist-types/components/Table/utils.d.ts",
+        "default": "./dist/Table/utils.js"
+      },
+      "./Typeahead/utils": {
+        "types": "./dist-types/components/Typeahead/utils.d.ts",
+        "default": "./dist/Typeahead/utils.js"
+      },
+      "./Resizable/utils": {
+        "types": "./dist-types/components/Resizable/Resizable.utils.d.ts",
+        "default": "./dist/Resizable/utils.js"
+      },
+      "./theme/dataTokens.stylex": {
+        "types": "./dist-types/theme/dataTokens.stylex.d.ts",
+        "default": "./dist/theme/dataTokens.stylex.js"
+      },
+      "./Layer/layerAnimations.stylex": {
+        "types": "./dist-types/components/Layer/layerAnimations.stylex.d.ts",
+        "default": "./dist/Layer/layerAnimations.stylex.js"
+      },
+      "./Layer/layerTextReset.stylex": {
+        "types": "./dist-types/components/Layer/layerTextReset.stylex.d.ts",
+        "default": "./dist/Layer/layerTextReset.stylex.js"
+      },
+      "./Layer/layerViewportInset.stylex": {
+        "types": "./dist-types/components/Layer/layerViewportInset.stylex.d.ts",
+        "default": "./dist/Layer/layerViewportInset.stylex.js"
+      },
+      "./astryx.css": "./dist/core.css",
+      "./tailwind-theme.css": {
+        "types": "./src/styles/tailwind-theme.css.d.ts",
+        "default": "./src/styles/tailwind-theme.css"
+      },
+      "./DateInput/tokens.stylex": {
+        "types": "./dist-types/components/DateInput/tokens.stylex.d.ts",
+        "default": "./dist/DateInput/tokens.stylex.js"
+      },
+      "./Icon/IconSize.stylex": {
+        "types": "./dist-types/components/Icon/IconSize.stylex.d.ts",
+        "default": "./dist/Icon/IconSize.stylex.js"
+      },
+      "./Indicator/indicator.markers.stylex": {
+        "types": "./dist-types/components/Indicator/indicator.markers.stylex.d.ts",
+        "default": "./dist/Indicator/indicator.markers.stylex.js"
+      },
+      "./Layout/container.stylex": {
+        "types": "./dist-types/components/Layout/container.stylex.d.ts",
+        "default": "./dist/Layout/container.stylex.js"
+      },
+      "./Layout/edgeCompensation.stylex": {
+        "types": "./dist-types/components/Layout/edgeCompensation.stylex.d.ts",
+        "default": "./dist/Layout/edgeCompensation.stylex.js"
+      },
+      "./Layout/padding.stylex": {
+        "types": "./dist-types/components/Layout/padding.stylex.d.ts",
+        "default": "./dist/Layout/padding.stylex.js"
+      },
+      "./NavItem/navItemStyles.stylex": {
+        "types": "./dist-types/components/NavItem/navItemStyles.stylex.d.ts",
+        "default": "./dist/NavItem/navItemStyles.stylex.js"
+      },
+      "./Selector/selectorPresentation.stylex": {
+        "types": "./dist-types/components/Selector/selectorPresentation.stylex.d.ts",
+        "default": "./dist/Selector/selectorPresentation.stylex.js"
+      },
+      "./Stack/stack.stylex": {
+        "types": "./dist-types/components/Stack/stack.stylex.d.ts",
+        "default": "./dist/Stack/stack.stylex.js"
+      },
+      "./Stack/stackItem.stylex": {
+        "types": "./dist-types/components/Stack/stackItem.stylex.d.ts",
+        "default": "./dist/Stack/stackItem.stylex.js"
+      },
+      "./Text/text.stylex": {
+        "types": "./dist-types/components/Text/text.stylex.d.ts",
+        "default": "./dist/Text/text.stylex.js"
+      },
+      "./utils/focusOutline.stylex": {
+        "types": "./dist-types/utils/focusOutline.stylex.d.ts",
+        "default": "./dist/utils/focusOutline.stylex.js"
+      },
+      "./utils/interactionOverlay.stylex": {
+        "types": "./dist-types/utils/interactionOverlay.stylex.d.ts",
+        "default": "./dist/utils/interactionOverlay.stylex.js"
+      },
+      "./docs.mjs": "./docs.mjs",
+      "./groups.doc.mjs": "./groups.doc.mjs",
+      "./locales/*.json": "./locales/*.json",
+      "./locales/*.generated.js": {
+        "types": "./src/i18n/generated-locales/*.generated.ts",
+        "default": "./src/i18n/generated-locales/*.generated.ts"
+      },
+      "./BaseProps": {
+        "types": "./dist-types/BaseProps.d.ts",
+        "default": "./dist/BaseProps.js"
+      },
+      "./naming": {
+        "types": "./dist-types/utils/naming.d.ts",
+        "default": "./dist/naming.js"
+      }
+    }
   }
 }

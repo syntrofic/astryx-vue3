@@ -370,7 +370,7 @@ defineExpose({el: wrapperEl});
     border-bottom-width: var(--border-width);
     border-bottom-style: solid;
     border-bottom-color: var(--color-border);
-    padding-block-end: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
     --_tab-indicator-bottom: calc(-1 * (var(--spacing-1) + var(--border-width)));
   }
 
@@ -402,10 +402,10 @@ defineExpose({el: wrapperEl});
     scrollbar-width: none;
     scroll-behavior: smooth;
     --_tab-strip-bleed: 0px;
-    padding-block-start: var(--_tab-strip-bleed);
-    margin-block-start: calc(-1 * (var(--_tab-strip-bleed)));
-    padding-block-end: max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)));
-    margin-block-end: calc(-1 * (max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)))));
+    padding-top: var(--_tab-strip-bleed);
+    margin-top: calc(-1 * (var(--_tab-strip-bleed)));
+    padding-bottom: max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)));
+    margin-bottom: calc(-1 * (max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)))));
     padding-inline: var(--_tab-strip-bleed);
     margin-inline: calc(-1 * (var(--_tab-strip-bleed)));
     mask-image: none;
@@ -460,7 +460,7 @@ defineExpose({el: wrapperEl});
 
   .astryx-tab-scroll-button {
     position: absolute;
-    inset-block-start: 0;
+    top: 0;
     display: none;
     align-items: center;
     justify-content: center;

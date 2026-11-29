@@ -1,6 +1,6 @@
 <template>
   <div ref="rootEl" v-bind="rootAttrs">
-    <slot>{{ fallbackText }}</slot>
+    <slot><ListContent /></slot>
   </div>
 </template>
 
@@ -25,7 +25,10 @@
  * 用普通 div，不额外套 ScrollableArea。
  */
 
-import {computed, ref, useAttrs, useSlots, watch, type CSSProperties} from 'vue';
+import {computed, ref, useAttrs, watch, type CSSProperties,
+  defineComponent,
+  type VNodeChild,
+} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {useScrollableArea} from '../../composables';
 import {useCommandPaletteContext} from './CommandPalette.context';
@@ -40,7 +43,6 @@ defineOptions({name: 'CommandPaletteList', inheritAttrs: false});
 const t = useComponentTranslator();
 const props = defineProps<CommandPaletteListProps>();
 const attrs = useAttrs();
-const slots = useSlots();
 
 const ctx = useCommandPaletteContext();
 const rootEl = ref<HTMLDivElement | null>(null);
@@ -68,13 +70,9 @@ const hasListbox = computed(() =>
   ctx ? ctx.selectableItems.length > 0 : true,
 );
 
-const fallbackText = computed(() => {
-  if (slots.default != null) return '';
-  const children = props.children;
-  if (typeof children === 'string' || typeof children === 'number') {
-    return String(children);
-  }
-  return '';
+/** 官方 `{children}` 的 Vue 投影：渲染位直出；字符串/数字/VNode/数组按 ReactNode 语义渲染。 */
+const ListContent = defineComponent({
+  setup: () => () => props.children as VNodeChild,
 });
 
 const rootAttrs = computed<Record<string, unknown>>(() => {

@@ -72,6 +72,8 @@ const props = withDefaults(defineProps<TableSelectionToolbarProps>(), {
   variant: 'muted',
   gap: 1,
   orientation: 'horizontal',
+  startContent: undefined,
+  centerContent: undefined,
 });
 const attrs = useAttrs();
 const slots = useSlots();

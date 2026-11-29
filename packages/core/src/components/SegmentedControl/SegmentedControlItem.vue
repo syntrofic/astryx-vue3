@@ -51,6 +51,8 @@
 import {computed, defineComponent, h, isVNode, shallowRef, useAttrs, useSlots} from 'vue';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
+import {focusOutlineStyles} from '../../utils/focusOutline';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {usePressFeedback} from '../../composables';
 import {joinAriaIDs} from './aria';
 import {useSegmentedControlContext} from './SegmentedControlContext';
@@ -153,9 +155,13 @@ const rootAttrs = computed(() => {
   return out;
 });
 
+// 官方 focusOutlineProps.focusVisible(...) 包住段的样式，并只在按压能改变的段
+// （未选中、未禁用）组合 interactionOverlayStyles.backgroundColor。
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
+    focusOutlineStyles.focusVisible,
+    !isSelected.value && !isItemDisabled.value && interactionOverlayStyles.backgroundColor,
     isSelected.value && 'astryx-segmented-control-item--selected',
     isFill.value && 'astryx-segmented-control-item--fill',
     props.isLabelHidden && 'astryx-segmented-control-item--icon-only',

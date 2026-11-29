@@ -29,7 +29,7 @@
         <Spinner size="sm" aria-hidden="true" />
       </span>
       <slot v-if="hasEndSlot" name="endContent" />
-      <template v-else-if="hasEndContent">{{ props.endContent }}</template>
+      <EndContentNode v-else-if="hasEndContent" />
     </span>
   </div>
 </template>
@@ -75,6 +75,8 @@ import {
   useAttrs,
   useSlots,
   type CSSProperties,
+  defineComponent,
+  type VNodeChild,
 } from 'vue';
 import {useAnnounce, isImeKeyEvent, useMobileKeyboard} from '../../composables';
 import {Icon} from '../Icon';
@@ -239,6 +241,11 @@ const effectiveAutoFocus = computed(
 function isRenderable(node: unknown): boolean {
   return node != null && typeof node !== 'boolean' && node !== '';
 }
+
+/** 官方 `{endContent}` 的 Vue 投影：渲染位直出。 */
+const EndContentNode = defineComponent({
+  setup: () => () => props.endContent as VNodeChild,
+});
 
 const hasEndSlot = computed(() => slots.endContent != null);
 const hasEndContent = computed(

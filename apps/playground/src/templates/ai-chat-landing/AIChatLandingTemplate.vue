@@ -147,9 +147,9 @@ const settingsButton = {
             <Text type="display-2" as="h1">Where should we start?</Text>
           </VStack>
 
-          <ChatComposer placeholder="Ask anything" :on-submit="() => demo('Demo: the message would be sent here', 'send')">
+          <ChatComposer placeholder="Ask anything" :onSubmit="() => demo('Demo: the message would be sent here', 'send')">
             <template #input>
-              <ChatComposerInput ref="composer" :triggers="triggers" :on-files="addFiles" :style="{minHeight: '84px'}" />
+              <ChatComposerInput ref="composer" :triggers="triggers" :onFiles="addFiles" :style="{minHeight: '84px'}" />
             </template>
             <template v-if="attachments.length > 0" #drawer>
               <ChatComposerDrawer :count="attachments.length">
@@ -176,7 +176,7 @@ const settingsButton = {
           </ChatComposer>
 
           <VStack :gap="6" style="padding-inline: var(--spacing-3)">
-            <ToggleButtonGroup label="Category" :value="category" size="lg" :on-change="setCategory">
+            <ToggleButtonGroup label="Category" :value="category" size="lg" :onChange="setCategory">
               <ToggleButton v-for="option in CATEGORIES" :key="option.key" :value="option.key" :label="option.label">
                 <template #icon><Icon :icon="shellIcon(option.icon)" size="sm" /></template>
               </ToggleButton>

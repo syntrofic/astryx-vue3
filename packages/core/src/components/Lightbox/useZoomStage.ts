@@ -4,12 +4,12 @@
 /** Shared GestureHost adapter for the zoom stage. */
 import {onBeforeUnmount, watch} from 'vue';
 import {LongPressGestureRecognizer, PanGestureRecognizer, PinchGestureRecognizer, TapGestureRecognizer, UIKIT_PAN, useGestureRecognizer} from '../../composables/gestures';
+import {coast as sharedCoast} from '../../motion/coast';
+import {decayRestDistance} from '../../motion/decay';
 import {
   IDENTITY,
   SETTLE_SPRING,
   ZOOM_MEDIA,
-  coastCurves,
-  decayRestDistance,
   dismissCommits,
   dismissExitY,
   dismissTransform,
@@ -119,13 +119,11 @@ export function useZoomStage(
   /** 缩放的动量滑行（触摸表现）：UIScrollView 的减速 + 到边回弹。 */
   const coast = (geometry: ZoomGeometry, speed: {x: number; y: number}): void => {
     const from = current();
+    // Reduce Motion 下 coast 也保持动量与边缘落定：那是用户自己的运动，iOS 在
+    // Reduce Motion 下同样让滚动减速。animator 的政策不动 `decay`（DR2/DEC-2）。
     const range = restRange(geometry, from.scale);
     const vx = range.x.min === range.x.max ? 0 : speed.x;
     const vy = range.y.min === range.y.max ? 0 : speed.y;
-    const curves = coastCurves({x: from.x, y: from.y}, {x: vx, y: vy}, {
-      x: range.x,
-      y: range.y,
-    });
     const rest = (value: number, v: number, r: {min: number; max: number}): number =>
       Math.min(r.max, Math.max(r.min, value + decayRestDistance(v)));
     setTarget({
@@ -134,7 +132,9 @@ export function useZoomStage(
       scale: from.scale,
     });
     setZoomed(isZoomed(geometry, from));
-    animator.play(curves);
+    animator.decay(
+      sharedCoast(animator.shared, {x: vx, y: vy}, {bounds: {x: range.x, y: range.y}}),
+    );
   };
 
   const endDismiss = (cancelled: boolean, travel: number, speed: StagePoint): void => {
@@ -218,19 +218,15 @@ export function useZoomStage(
     onTapOutside(point);
   };
 
+  // 官方 reset：只把一张已关闭离开的照片放回适配尺寸；不在离开中时无操作。
   const reset = (): void => {
-    pinch = null;
-    pan = null;
-    dismiss = null;
-    caught = false;
-    draggedSinceCatch = false;
-    options.stage()?.removeAttribute(ZOOM_DRAGGING_ATTRIBUTE);
-    options.stage()?.removeAttribute(ZOOM_DISMISSING_ATTRIBUTE);
     if (!leaving) return;
     leaving = false;
+    dismiss = null;
     animator.stop();
     animator.set({x: 0, y: 0, scale: 1, opacity: 1});
     setTarget(IDENTITY);
+    options.stage()?.removeAttribute(ZOOM_DISMISSING_ATTRIBUTE);
   };
 
   function isStageTarget(target: unknown): boolean {
@@ -238,7 +234,9 @@ export function useZoomStage(
   }
   const pinchGesture = new PinchGestureRecognizer({
     name: 'Lightbox.zoomPinch',
-    allowedPointerTypes: ['touch', 'mouse'],
+    // 仅手指：笔不 pinch；ctrl+wheel 的 pinch 是滚动输入，不受指针类型过滤
+    // （官方 PINCH_POINTERS = ['touch']）。
+    allowedPointerTypes: ['touch'],
     allowedScrollTypes: ['continuous', 'discrete'],
     shouldReceiveTouch: (_recognizer, touch) => isStageTarget(touch.target),
     shouldBegin: recognizer => !leaving &&
@@ -317,7 +315,7 @@ export function useZoomStage(
     const target = releaseTarget(geometry, shown, session.centroid);
     if (target.x !== shown.x || target.y !== shown.y || target.scale !== shown.scale) {
       pan = null;
-      const step = Math.max(raw * 1e-4, 1e-6);
+      const step = raw * 1e-4;
       const give = (overshootScale(geometry, raw + step) - overshootScale(geometry, raw - step)) / (2 * step);
       settleTo(geometry, target, {
         touchRelease: session.touch,
@@ -411,7 +409,9 @@ export function useZoomStage(
     } else {
       endDismiss(recognizer.state !== 'ended', translation.y, recognizer.velocity());
     }
-  }, {...recognizerOptions, isEnabled: () => options.isEnabled() && options.dismiss?.isEnabled() === true});
+  // 拖拽关闭独立于缩放自己的开关：无缩放（hasZoom=false）的触摸查看器同样
+  // 下滑关闭（官方 useZoomStage.ts:722 只读 dismiss.isEnabled）。
+  }, {isEnabled: () => options.dismiss?.isEnabled() === true, manageStyle: false});
 
   const canTap = (tap: TapGestureRecognizer): boolean => {
     const target = tap.trackedTouches[0]?.target;
@@ -445,11 +445,12 @@ export function useZoomStage(
     if (tap.state === 'ended') handleSingleTap(tap.location());
   }, recognizerOptions);
 
+  // 换项：进行中的拖拽关闭结束，舞台重新裁剪照片；core 自己把照片放回适配
+  // 尺寸（官方 useZoomStage.ts:727 的 itemKey effect，不取消识别器）。
   watch(options.itemKey, () => {
-    reset();
-    for (const recognizer of [pinchGesture, panGesture, touchDown, dismissPan, doubleTap, singleTap]) {
-      recognizer.cancel();
-    }
+    dismiss = null;
+    leaving = false;
+    options.stage()?.removeAttribute(ZOOM_DISMISSING_ATTRIBUTE);
   }, {flush: 'post'});
 
   const api: ZoomStageWithTouch = {

@@ -32,8 +32,8 @@
     box-sizing: border-box;
     padding-inline-start: var(--container-padding-inline-start);
     padding-inline-end: var(--container-padding-inline-end);
-    padding-block-start: var(--container-padding-block-start);
-    padding-block-end: var(--container-padding-block-end);
+    padding-top: var(--container-padding-block-start);
+    padding-bottom: var(--container-padding-block-end);
     /* 本容器的 --layout-padding-outer-* 现在描述内部 Layout 的 inset；
        清掉外层 Layout 自己的 padding，避免其区域先读到它。 */
     --layout-padding-own-outer-x: initial;

@@ -237,3 +237,17 @@ Vue 侧原先把 `itemSizeStyles` 翻译成挂在四类行共享主题类 `.astr
   键名一致，`parity:dom` 17/17 ✅ 且 0 条 prop 警告。
 - **菜单根 class 去重**（2026-11-26）：`themeProps('dropdown-menu')` 已输出稳定契约类
   `astryx-dropdown-menu`，删除手拼的重复类名（契约 §坑2：不得重复拼接主题类）。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 菜单行在 Item 的 `:has(... :focus-visible)` 条件下覆盖回菜单行焦点值（outline 宽/样式归零、offset `calc(-1 * var(--focus-outline-width))`）：官方行 xstyle 的 focusVisible / outlineOffset 在 StyleX 合并中整条替换 Item 的 focusWithin。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。
+
+## drill-in 结构移植与所有权折中（2026-11-28 最终批次）
+
+**动态尺寸机制**：custom/intrinsic width、max-height（root menu / submenu flyout / drill view）全部按上游动态 StyleX 形式——条件类 + 内联 CSS 变量（`--astryx-dropdown-menu-menu-max-height` 等），消费规则无 fallback。drill-view 动态上限消费规则使用复合选择器 `.drill-view.view-max-height`，不依赖跨 SFC 级联顺序。
+
+**drill-in 结构**：plain drill-in 把 `role="menu"` 列表直接 portal 进 drill host（无 frame 包装，`drillInStyles.list`：flex column / 0.5 gap / 无 outline / 无 touch callout / 禁选）；regioned drill-in portal `role="dialog"` frame（flex 布局、radius、300px/viewport 上限、动态 cap），内部 menu 承载 `regionStyles.menu`（flex 增长收缩、`min-block-size:0`、padding、overflow/touch-action/键盘焦点环状态组合）。非顶层视图 `hidden`+`inert`，hidden 类强制 `display:none`（UA 规则会输给 author flex）。plain drill-in 不做独立 overflow 测量（随 root menu 滚动）。drill-in 无滑动动画——上游为即时 hidden/inert 视图切换。Back 行 chevron 改用 submenu 作用域类 + RTL 镜像。
+
+**所有权折中（已裁决，有意保留）**：上游源码结构中 dropdown 菜单表面 bg/shadow 声明所有权在 source 层面存在歧义（menu 层 vs surface 层），但 oracle census（上游真实渲染的字节级行为证据）将其归因到 menu 层。裁决：**以 oracle census 为验收事实**，现状保留在 menu 表面层声明。视觉输出两种形式等价，census oracle parity gate 2/2 通过。

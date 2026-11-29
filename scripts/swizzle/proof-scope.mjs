@@ -49,7 +49,10 @@ function sourceReader(root) {
     if (!manifests.has(short)) {
       const directory = join(root, 'packages', short);
       const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
-      manifests.set(short, workspaceExports(directory, manifest).fileByPublic);
+      const exports = workspaceExports(directory, manifest);
+      // Swizzle copies non-StyleX internal modules and keeps exported StyleX
+      // modules external; either way their source participates in impact tracing.
+      manifests.set(short, exports.fileByExport ?? exports.fileByPublic);
     }
     return manifests.get(short).get(specifier);
   }

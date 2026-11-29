@@ -166,7 +166,7 @@ function optionAction(option: TransferListOption<T>, side: Side, index: number) 
     <div v-if="hasSearch" class="transfer-list__controls">
       <TextInput ref="searchInput" role="searchbox" :label="searchLabel ?? t('@astryx.transferList.searchLabel', {label})"
         is-label-hidden :value="query" :placeholder="searchPlaceholder ?? t('@astryx.transferList.searchPlaceholder')"
-        has-clear width="100%" :control-xstyle="{flex: 1, minWidth: 0}" :is-disabled="isDisabled" :on-change="search">
+        has-clear width="100%" :control-xstyle="{flex: 1, minWidth: 0}" :is-disabled="isDisabled" :onChange="search">
         <template #start-icon><Icon icon="search" size="sm" color="secondary" /></template>
       </TextInput>
     </div>
@@ -175,7 +175,7 @@ function optionAction(option: TransferListOption<T>, side: Side, index: number) 
         <div class="transfer-list__panel-header">
           <Text :id="selectedHeadingId" type="label" color="secondary">{{ selectedLabel }}</Text>
           <Button v-if="hasClear" :label="t('@astryx.transferList.clear')" size="sm" variant="ghost" class="transfer-list__header-action"
-            data-transfer-list-header-action="true" :is-disabled="!canClear" :on-click="clearSelected" />
+            data-transfer-list-header-action="true" :is-disabled="!canClear" :onClick="clearSelected" />
         </div>
         <div data-transfer-list-panel-body="selected" class="transfer-list__panel-body">
           <List v-if="selected.length" density="compact" :reorderable="reorderable">
@@ -200,7 +200,7 @@ function optionAction(option: TransferListOption<T>, side: Side, index: number) 
         <div class="transfer-list__panel-header">
           <Text :id="availableHeadingId" type="label" color="secondary">{{ availableLabel }}</Text>
           <Button v-if="hasSelectAll" :label="t('@astryx.transferList.addAll')" size="sm" variant="ghost" class="transfer-list__header-action"
-            data-transfer-list-header-action="true" :is-disabled="!canAdd" :on-click="addAll" />
+            data-transfer-list-header-action="true" :is-disabled="!canAdd" :onClick="addAll" />
         </div>
         <div data-transfer-list-panel-body="available" class="transfer-list__panel-body">
           <List v-if="available.length" density="compact">

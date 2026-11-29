@@ -153,7 +153,7 @@ const fontStack = computed(() => fonts.find(font => font.value === settings.font
             type="search" has-clear size="sm" role="combobox" aria-autocomplete="list"
             :aria-expanded="Boolean(results.length)" :aria-controls="results.length ? resultsId : undefined"
             :aria-activedescendant="results.length ? `${resultsId}-${highlighted}` : undefined"
-            @update:value="query = $event; highlighted = 0" :on-key-down="searchKey" />
+            @update:value="query = $event; highlighted = 0" :onKeyDown="searchKey" />
           <div v-if="query.trim()" class="settings-dialog__results">
             <List v-if="results.length" :id="resultsId" role="listbox" aria-label="Search results">
               <ListItem
@@ -245,7 +245,7 @@ const fontStack = computed(() => fonts.find(font => font.value === settings.font
                   @click="delete overrides[shortcut.id]" />
                 <TextInput v-if="recording === shortcut.id" label="Press keys" is-label-hidden
                   placeholder="Press keys" has-auto-focus :width="96" size="sm" :value="''"
-                  :on-key-down="event => capture(event, shortcut.id)" @blur="recording = undefined" />
+                  :onKeyDown="event => capture(event, shortcut.id)" @blur="recording = undefined" />
                 <Button v-else :label="`Rebind ${shortcut.label}`" variant="ghost" size="sm"
                   :is-disabled="overrides[shortcut.id] === false" @click="recording = shortcut.id">
                   <Kbd v-if="overrides[shortcut.id] !== false" :keys="chordKeys(overrides[shortcut.id] ?? shortcut.binding)" />
@@ -264,7 +264,7 @@ const fontStack = computed(() => fonts.find(font => font.value === settings.font
     </Dialog>
     <AlertDialog :is-open="deleteOpen" title="Delete your account?"
       description="This demo won't delete anything. In your app, this would permanently delete your account and the workspace with it."
-      action-label="Delete account" @open-change="deleteOpen = $event" :on-action="deleteAccount" />
+      action-label="Delete account" @open-change="deleteOpen = $event" :onAction="deleteAccount" />
   </div>
 </template>
 

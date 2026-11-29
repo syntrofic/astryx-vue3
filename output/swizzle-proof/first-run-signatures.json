@@ -1,0 +1,186 @@
+{
+  "charts__ChartGrid": {
+    "failedStep": "vite-build",
+    "signature": "Build failed with 1 error:"
+  },
+  "core__CheckboxList": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__DateInput": {
+    "failedStep": "typecheck",
+    "signature": "components/syntrofic/DateInput/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Drawer": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Layer": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Markdown": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Outline": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__RadioList": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__SnapPaging": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Swipe": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Table": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__TabList": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__TimeInput": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "core__Tooltip": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__AudioPlayer": {
+    "failedStep": "chromium",
+    "signature": "[Vue warn]: Hydration class mismatch on JSHandle@node "
+  },
+  "lab__ChartBar": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ChartCandlestick": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ChartDot": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ChartDotGL": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ChatUnreadDivider": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/BottomSheet/useSheetGestures.ts(L): error TS2741: Property 'captureTarget' is missing in type '{"
+  },
+  "lab__CircleCheckIndicator": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/BottomSheet/useSheetGestures.ts(L): error TS2741: Property 'captureTarget' is missing in type '{"
+  },
+  "lab__CommentComposer": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__CommentPin": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__Comments": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__LineClamp": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ListInput": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__LogStream": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__MediaCaptionsButton": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__MediaPlaybackRate": {
+    "failedStep": "chromium",
+    "signature": "[Vue warn]: Hydration class mismatch on JSHandle@node "
+  },
+  "lab__MediaSeekButton": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__MediaTime": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__MediaTimeSlider": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__MediaVolume": {
+    "failedStep": "chromium",
+    "signature": "[Vue warn]: Hydration class mismatch on JSHandle@node "
+  },
+  "lab__SankeyChart": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__Schedule": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__SelectableCardGroup": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__TabBar": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/NativeDateField.vue(L): error TS2304: Cannot find name 'initialNativeValue'."
+  },
+  "lab__TabBarItem": {
+    "failedStep": "vite-build",
+    "signature": "Build failed with 1 error:"
+  },
+  "lab__ThreeDBar": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ThreeDChart": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ThreeDScatter": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "lab__ThreeDScatterGL": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/NativeDateField.vue(L): error TS2339: Property 'serverInitialValueAttrs' does not exis"
+  },
+  "lab__TransferList": {
+    "failedStep": "typecheck",
+    "signature": "components/syntrofic/TransferList/core/src/components/List/ListReorderScope.ts(L): error TS2322: Type 'import(\"pkg/core/src/reorderable/crea"
+  },
+  "lab__VideoPlayer": {
+    "failedStep": "chromium",
+    "signature": "[Vue warn]: Hydration class mismatch on JSHandle@node "
+  },
+  "lab__WeightedSVGIcon": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  },
+  "richtext__RichTextEditor": {
+    "failedStep": "typecheck",
+    "signature": "../../../../../../..pkg/core/src/components/DateInput/TouchDateField.vue(L): error TS2304: Cannot find name 'nearestAcceptedDate'."
+  }
+}

@@ -182,6 +182,11 @@ function proseStyle(
   return Object.keys(style).length > 0 ? (style as CSSProperties) : undefined;
 }
 
+/** Class that turns the inline alignment variable into margin-inline only when alignment requests it. */
+function proseAlignClass(ctx: MarkdownRenderContext): string | false {
+  return ctx.contentAlign !== 'start' && 'astryx-markdown__align-margin';
+}
+
 /** 官方 blockWidth：`min-width: min(<contentWidth>, 100%)`（表格外层块）。 */
 function blockWidthStyle(
   ctx: MarkdownRenderContext,
@@ -203,7 +208,7 @@ function codeBlockStyle(ctx: MarkdownRenderContext): XStyle {
     style['--astryx-code-block-min-width'] = `min(${ctx.contentWidthValue}, 100%)`;
   }
   if (ctx.contentAlign !== 'start') {
-    style['--astryx-markdown-codeblock-align'] = ALIGN_MARGIN[ctx.contentAlign];
+    style['--astryx-markdown-align-margin'] = ALIGN_MARGIN[ctx.contentAlign];
   }
   return Object.keys(style).length > 0 ? style : undefined;
 }
@@ -562,8 +567,12 @@ function renderBlock(
   const direction = blockDirection(node, ctx.direction);
   const isFirst = index === 0;
   const isLast = index === blockCount - 1;
-  void isFirst;
-  void isLast; // first/last 外边距由 CSS `:first-child` / `:last-child` 承担
+  // 官方 styles.noMarginBlockStart/noMarginBlockEnd 由 JS 按块下标组合（Markdown.tsx
+  // renderBlocks）：Vue 用内部修饰类承载，CSS 不用 :first-child/:last-child 结构伪类。
+  const blockEdgeClass = cx(
+    isFirst && 'astryx-markdown__block--first',
+    isLast && 'astryx-markdown__block--last',
+  );
 
   const sourceLines = readSourceLines(node, ctx.plugins);
   const lineStamps = sourceLineAttributes(sourceLines);
@@ -601,6 +610,8 @@ function renderBlock(
           class: cx(
             themed.class,
             `astryx-markdown__heading-depth-${node.depth}`,
+            proseAlignClass(ctx),
+            blockEdgeClass,
             hasPermalink && 'astryx-markdown__heading-links-heading',
           ),
           style: hasPermalink ? undefined : proseStyle(ctx),
@@ -640,6 +651,11 @@ function renderBlock(
           ...lineStamps,
           dir: direction,
           ...themeProps('markdown-paragraph', {density: ctx.density}),
+          class: cx(
+            themeProps('markdown-paragraph', {density: ctx.density}).class,
+            proseAlignClass(ctx),
+            blockEdgeClass,
+          ),
           style: proseStyle(ctx),
         },
         children,
@@ -675,6 +691,10 @@ function renderBlock(
               key: index,
               ...themeProps('markdown-codeblock', {density: ctx.density}),
               ...lineStamps,
+              class: cx(
+                themeProps('markdown-codeblock', {density: ctx.density}).class,
+                blockEdgeClass,
+              ),
             },
             [
               h(
@@ -686,6 +706,7 @@ function renderBlock(
                   isDiff,
                   isCollapsible: true,
                   isWrapped: true,
+                  className: proseAlignClass(ctx) || undefined,
                   xstyle: codeBlockStyle(ctx),
                 },
               ),
@@ -721,6 +742,10 @@ function renderBlock(
           dir: direction,
           ...themeProps('markdown-blockquote', {density: ctx.density}),
           ...lineStamps,
+          class: cx(
+            themeProps('markdown-blockquote', {density: ctx.density}).class,
+            blockEdgeClass,
+          ),
           xstyle: proseStyle(ctx),
         },
         () => children,
@@ -737,6 +762,7 @@ function renderBlock(
         class: cx(
           themed.class,
           `astryx-markdown__list-depth-${listDepth % 3}`,
+          blockEdgeClass,
           // 官方任务列表包在 `<ListEdgeScope edge="flush">` 里；Vue CheckboxList
           // 还未消费 List 的 edge 上下文，用内部修饰类在 Markdown 侧复刻 flush
           // （见 markdown-extra.css 里 `--_item-inset-inline: 0px` 的规则）。
@@ -788,7 +814,7 @@ function renderBlock(
       ]);
     }
     case 'table': {
-      return renderTable(node, index, ctx, cursor, lineStamps);
+      return renderTable(node, index, ctx, cursor, lineStamps, blockEdgeClass);
     }
     case 'thematicBreak': {
       const HrComp = ctx.components?.hr;
@@ -799,6 +825,10 @@ function renderBlock(
         key: index,
         ...themeProps('markdown-hr', {density: ctx.density}),
         ...lineStamps,
+        class: cx(
+          themeProps('markdown-hr', {density: ctx.density}).class,
+          blockEdgeClass,
+        ),
       });
     }
     case 'image': {
@@ -810,6 +840,10 @@ function renderBlock(
             key: index,
             ...themeProps('markdown-image', {density: ctx.density}),
             ...lineStamps,
+            class: cx(
+              themeProps('markdown-image', {density: ctx.density}).class,
+              blockEdgeClass,
+            ),
           },
           `[${node.alt}]`,
         );
@@ -823,6 +857,10 @@ function renderBlock(
           key: index,
           ...themeProps('markdown-image', {density: ctx.density}),
             ...lineStamps,
+          class: cx(
+            themeProps('markdown-image', {density: ctx.density}).class,
+            blockEdgeClass,
+          ),
         },
         [h('img', {key: 0, src: node.url, alt: node.alt, class: 'astryx-markdown__image'})],
       );
@@ -929,6 +967,7 @@ function renderTable(
   ctx: MarkdownRenderContext,
   cursor: StreamingCursor,
   lineStamps?: Record<string, string>,
+  blockEdgeClass?: string,
 ): VNode {
   const colMinWidths = computeTableColumnMinWidths(node);
   const [header, ...rows] = node.children;
@@ -1017,6 +1056,10 @@ function renderTable(
       key: index,
       ...themeProps('markdown-table', {density: ctx.density}),
       ...lineStamps,
+      class: cx(
+        themeProps('markdown-table', {density: ctx.density}).class,
+        blockEdgeClass,
+      ),
       style: blockWidthStyle(ctx),
     },
     [

@@ -30,16 +30,17 @@
     v-else
     v-bind="attrs"
     has-touch-motion
+    viewport-fit
     :open="open"
     :anchor="surfaceAnchor"
     :get-trigger="() => sheetFinalFocus.current"
     :waits-for-anchor="mode !== 'sibling' || anchor !== undefined || anchorRef !== undefined"
-    :id="id"
+    :layer-id="id"
     :placement="placement"
     :alignment="alignment"
     :role="role"
     :is-modal="isModal"
-    :label="label"
+    :label="label ?? triggerText"
     :width="width"
     :padding="padding"
     :has-close-button="hasCloseButton"

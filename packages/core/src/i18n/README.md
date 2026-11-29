@@ -16,7 +16,7 @@ Provider 组件按本仓库「组件=目录」约定位于
 | `types.ts` / `translator.ts` | `Locale` / `Catalog` / `MessageEntry` / `RuntimeCatalog` / `MessagesByLocale` / `ProviderMessagesByLocale` / `Overrides`；`Translator` 注入接口 |
 | `realm.ts` | **realm 级共享槽**（`sharedKey`/`realmValue`/`sharedState`/`sharedMap`），官方 `utils/sharedRealm.ts` 在 i18n 侧的最小等价物：多份 `@syntrofic/core` 副本共享同一份 context key / 英文表 / translator 槽 / 懒加载缓存 |
 | `defaultLocale.ts` | SSR 安全的默认 locale 推断：`navigator.languages[0]` → `navigator.language` → `'en'`（`resolveDefaultLocale` / `getNavigatorLocale`） |
-| `messageFormat.ts` | **ICU MessageFormat 子集**（number / plural 含 `=N`·`offset`·`#`·嵌套 / select / 引号转义）；替代官方 `intl-messageformat` 依赖（禁止新增依赖） |
+| `messageFormat.ts` | **ICU MessageFormat 子集**（number / plural 与 selectordinal 含 `=N`·`offset`·`#`·嵌套 / select / 引号转义）；替代官方 `intl-messageformat` 依赖（禁止新增依赖） |
 | `resolve.ts` | 查找顺序（override → catalog → 区域链 → shipped en → key）+ `getResolve` / `resolveLocaleChain` |
 | `englishFallback.ts` / `fullEnglishFallback.ts` | shipped 英文回退注册表；`registerFullEnglishFallback()` 注册整份 `en` catalog |
 | `defaultTranslator.ts` | 无 Provider 上下文的 translator 槽（由 `translatingContext` 填充） |
@@ -118,8 +118,8 @@ function useButtonText() {
 
 ```bash
 node_modules/.bin/vitest run packages/core/src/i18n packages/core/src/components/InternationalizationProvider
-# 118 passed（本任务范围：messageFormat 22 / resolve 12 / i18n composables 33 /
-#   runtime 运行时行为 23 / rtlWiring 12 / Provider 16；另有并行任务的 calendarMath 81）
+# 208 passed（2026-11-27 复跑：i18n 目录 192 = messageFormat 30 / resolve 12 /
+#   i18n composables 34 / runtime 23 / rtlWiring 12 / calendarMath 81；Provider 16）
 node scripts/parity/parity-dom.mjs InternationalizationProvider   # ✅ 6/6
 ```
 

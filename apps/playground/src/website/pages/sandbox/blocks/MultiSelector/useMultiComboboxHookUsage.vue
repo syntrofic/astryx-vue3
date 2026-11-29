@@ -61,7 +61,7 @@ function close() {
     <VStack :gap="2">
       <HStack :gap="1" wrap="wrap">
         <Token v-for="item in labels.filter(item => selected.includes(item.value))" :key="item.value"
-          :label="item.label" :on-remove="() => remove(item.value)" />
+          :label="item.label" :onRemove="() => remove(item.value)" />
       </HStack>
       <TextInput ref="input" label="Labels" placeholder="Filter labels" role="combobox" aria-autocomplete="list"
         :aria-expanded="isOpen" :aria-controls="isOpen ? listboxId : undefined" :aria-activedescendant="activeDescendantId"

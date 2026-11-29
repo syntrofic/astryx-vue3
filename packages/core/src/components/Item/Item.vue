@@ -9,7 +9,7 @@
     />
     <DeprecatedSwipeLayer
       v-else-if="hasDeprecatedSwipe && isMounted"
-      :on-bridge="setSwipeBridge"
+      :onBridge="setSwipeBridge"
       :leading="deprecatedLeading"
       :trailing="deprecatedTrailing"
       :behavior="swipeBehavior ?? 'reveal'"
@@ -947,8 +947,14 @@ defineExpose({el: rootEl});
   }
 
   /* ---- styles.interactive（含 interactionOverlayStyles 的等价 hover/press） ---- */
+  /* background-color 静止值对应官方 interactionOverlayStyles.backgroundColor
+     的 default（xjbqb8w）。不加 :not 守卫：填充规则在后面，同 specificity 由
+     源序决定覆写——正是官方 stylex.props 里 overlay 在前、fill 在后的合成序。
+     （若改用 :not 守卫提高 specificity，普查提取的层叠判赢会反过来吞掉
+     选中填充的 --color-accent-muted 令牌。） */
   .astryx-item--interactive {
     cursor: pointer;
+    background-color: transparent;
     transition-property: background-color;
     transition-duration: var(--duration-fast-min);
     transition-timing-function: var(--ease-standard);
@@ -977,12 +983,17 @@ defineExpose({el: rootEl});
   }
 
   /* 无状态填充的行：hover/active 走 background-color（官方
-     interactionOverlayStyles.backgroundColor）。 */
+     interactionOverlayStyles.backgroundColor，编译类 xjbqb8w/xoevpu5/x1anq1lc/
+     xprvw0a/x1s5nr2v/x13ugjdw/xl8sb5e）。静态填充行的填充规则在上面，
+     同层同优先级靠后，覆盖这里的 transparent 静止值。 */
+
   @media (hover: hover) {
     .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):hover {
       background-color: var(--color-overlay-hover);
     }
-    /* 有状态填充的行：填充保留，hover 作为 image 层叠加（backgroundImage 臂）。 */
+    /* 选中行：填充保留，hover 作为 image 层叠加（官方 cellOnImage 的
+       hover 臂；highlighted 行按 cellOnImagePressOnly 不画 hover——其填充
+       已是 hover 色调，再画会与按压无异）。 */
     .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])).astryx-item--selected:hover {
       background-image: linear-gradient(
         var(--color-overlay-hover),
@@ -991,37 +1002,60 @@ defineExpose({el: rootEl});
     }
   }
 
-  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'], [data-astryx-press-held])):not(.astryx-item--highlighted):not(.astryx-item--selected):active {
+  /* 官方 ENABLED 守卫只有 :disabled/[aria-disabled]；data-astryx-press-held
+     （swipe 行保持）从不出现在官方 CSS 里——控制器不为被保持的行写按压属性，
+     粗指针下 :active 本来就是 transparent。 */
+  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):active {
     background-color: var(--color-overlay-pressed);
   }
 
-  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'], [data-astryx-press-held])):is(.astryx-item--highlighted, .astryx-item--selected):active {
+  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):is(.astryx-item--highlighted, .astryx-item--selected):active {
     background-image: linear-gradient(
       var(--color-overlay-pressed),
       var(--color-overlay-pressed)
     );
   }
 
-  /* coarse pointer：控制器写 data-astryx-press 绘制按压，:active 交给它。 */
+  /* coarse pointer：:active 无条件让位（官方 x1s5nr2v/x3f84ok 不带按压属性
+     排除）——按压期间真正作画的是 ::before 合成层，颜色臂若不在此时透明，
+     按压色会与合成层双份叠加。 */
   @media (pointer: coarse) {
-    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not([data-astryx-press='on']):not([data-astryx-press='fading']):not(.astryx-item--highlighted):not(.astryx-item--selected):active {
+    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):active {
       background-color: transparent;
     }
-    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not([data-astryx-press='on']):not([data-astryx-press='fading']):is(.astryx-item--highlighted, .astryx-item--selected):active {
+    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):is(.astryx-item--highlighted, .astryx-item--selected):active {
       background-image: none;
     }
   }
 
+  /* 控制器作画期间颜色臂让位给 image（官方 x13ugjdw/xl8sb5e：hybrid 设备上
+     仿真 :hover 与 :active 也可能命中，否则按压会画两份）。此规则必须排在
+     hover/active 颜色臂之后： specificity 相同时由源序决定胜负。 */
+  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):is([data-astryx-press='on'], [data-astryx-press='fading']) {
+    background-color: transparent;
+  }
+
   /* 触摸按压：控制器在根上写 data-astryx-press，强度变量由 tokens.css 的
-     @property --astryx-press-alpha 驱动；按压以 image 层叠加（选中行保留填充）。 */
-  .astryx-item--interactive:not(.astryx-item--highlighted):not(.astryx-item--selected)[data-astryx-press='on'],
-  .astryx-item--interactive:not(.astryx-item--highlighted):not(.astryx-item--selected)[data-astryx-press='fading'] {
+     @property --astryx-press-alpha 驱动；按压以 image 层叠加（选中行保留填充）。
+     官方臂在 ENABLED 守卫内（x7ngsy6/xubczrd）。 */
+  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):is([data-astryx-press='on'], [data-astryx-press='fading']) {
     background-image: var(--_press-paint-image);
   }
 
-  .astryx-item--interactive:is(.astryx-item--highlighted, .astryx-item--selected)[data-astryx-press='on'],
-  .astryx-item--interactive:is(.astryx-item--highlighted, .astryx-item--selected)[data-astryx-press='fading'] {
+  .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):is(.astryx-item--highlighted, .astryx-item--selected):is([data-astryx-press='on'], [data-astryx-press='fading']) {
     background-image: var(--_press-paint-image);
+  }
+
+  /* 粗指针下 image 臂让位给 ::before 合成层（官方 cell 的覆盖：按压 image 在
+     coarse 下为 none）。必须与上面的 image 臂同守卫、同 specificity 并排在
+     其后，否则细指针臂会压过它，按压色与合成层双份叠加。 */
+  @media (pointer: coarse) {
+    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):is([data-astryx-press='on'], [data-astryx-press='fading']) {
+      background-image: none;
+    }
+    .astryx-item--interactive:where(:not(:disabled, [aria-disabled='true'])):is(.astryx-item--highlighted, .astryx-item--selected):is([data-astryx-press='on'], [data-astryx-press='fading']) {
+      background-image: none;
+    }
   }
 
   /* ---- styles.disabled / linkRoot / disabledContent ---- */
@@ -1041,11 +1075,15 @@ defineExpose({el: rootEl});
   }
 
   /* ---- 焦点环（官方 focusWithinOwner / focusOutlineStyles.focusWithin） ---- */
-  .astryx-item:has(> [data-astryx-focus-owner]:focus-visible),
-  .astryx-item:has(
-      > [data-astryx-focus-owner='group']
-        > [data-astryx-focus-owner]:focus-visible
-    ) {
+  /* 官方 Item.tsx L1076 按行选择环 flavor：`isDelegate ? focusWithin :
+     focusWithinOwner` —— 委托行根本不携带 owner 环的原子类（StyleX 合并逐行
+     定案），而不是两条规则同时存在由浏览器竞赛。菜单行（MenuRow 家族，官方
+     DropdownMenuItem.tsx L312 等在 xstyle 里放 focusOutlineStyles.focusVisible）
+     在合并中整条替换 owner 环，同样不携带这些原子类。两处 `:not()` 类否定复刻
+     同一 per-instance 定案；运行时为中性变化（委托行与菜单行的内容都是无
+     owner 标记控件的纯 span —— hasParentRole / isDelegate 分支，owner `:has`
+     本来就不可能命中）。 */
+  .astryx-item:not(.astryx-item--delegate):not(.astryx-dropdown-menu-item):has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner="group"] > [data-astryx-focus-owner]:focus-visible) {
     outline-width: var(--focus-outline-width);
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);
@@ -1095,7 +1133,7 @@ defineExpose({el: rootEl});
      落在标签首行上（纯 CSS，无测量）。 */
   .astryx-item__slot--first-line::before {
     content: '\200B' / '';
-    inline-size: 0;
+    width: 0;
     overflow: hidden;
     font-size: var(--text-body-size);
     line-height: var(--text-body-leading);

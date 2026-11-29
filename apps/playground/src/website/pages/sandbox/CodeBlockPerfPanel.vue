@@ -101,7 +101,7 @@ onUnmounted(() => {
         <HStack v-for="metric in metrics" :key="metric.label" :gap="1" v-align="center">
           <Badge :variant="metric.tone" :label="metric.label" /><Text type="code">{{ metric.text }}</Text>
         </HStack>
-        <Button size="sm" variant="secondary" label="Scroll test" :is-disabled="scrolling" :on-click="runScroll" />
+        <Button size="sm" variant="secondary" label="Scroll test" :is-disabled="scrolling" :onClick="runScroll" />
       </HStack>
     </Card>
     <div ref="viewport" class="codeblock-perf-panel__viewport">

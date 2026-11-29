@@ -1,0 +1,15 @@
+html, body, #root { min-height: 100%; }
+body { margin: 0; }
+.center { min-height: 100dvh; display: grid; place-items: center; padding: var(--spacing-4); background: var(--color-background-body); }
+.login { display: grid; gap: var(--spacing-3); width: min(100%, 27rem); padding: var(--spacing-6); }
+.login form, .workspace { display: grid; gap: var(--spacing-4); }
+.workspace { max-width: 84rem; margin-inline: auto; }
+.nav-title { font-weight: 650; padding: var(--spacing-3); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); }
+.metrics, .reviews, .photos { display: grid; gap: var(--spacing-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.metric, .review, .photo { display: grid; gap: var(--spacing-2); align-content: start; }
+.preview-button { border: 0; cursor: zoom-in; padding: 0; background: var(--color-background-muted); border-radius: var(--radius-element); }
+.preview-button img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: inherit; }
+.photo-caption { display: flex; flex-wrap: wrap; gap: var(--spacing-1); }
+.table-scroll { overflow-x: auto; }

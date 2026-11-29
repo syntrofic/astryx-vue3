@@ -25,7 +25,8 @@ export function registerTabFocusEscape(editor: LexicalEditor) {
     editor.registerCommand(
       KEY_ESCAPE_COMMAND,
       () => {
-        if (!editor.isEditable()) return false;
+        // 官方不检查 editable：只读编辑器中 Escape 同样武装并消费，
+        // 以压制 lexical 默认的 Escape-blur 行为。
         armed = true;
         return true;
       },

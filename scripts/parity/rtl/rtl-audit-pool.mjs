@@ -7,7 +7,8 @@
  *   coarse-pointer page opener and each target's steps.
  * @output createPagePool, a fixed set of worker slots that each hold one page
  *   at a time, and mapPool, which runs items over those slots. A slot whose
- *   scan throws gets a fresh page before it takes another item.
+ *   scan throws gets a fresh page before it takes another item; with
+ *   `isolate`, every work item starts on a fresh target even after success.
  *   createCuratedPages and runSteps do the same for the serial curated pass:
  *   a step that throws gets the page it ran on replaced before the next step.
  * @position Used by rtl-audit.mjs for the D1, D5, and D6 auto-discovery passes
@@ -105,6 +106,17 @@ export async function createPagePool({
       recoveries.push({worker: slot.id, ...reason});
       await closePage(discarded);
     },
+    /**
+     * Gives `slot` a fresh target without recording an error recovery. Stories
+     * are independent measurements; replacing the target between work items
+     * prevents an open dialog/top-layer surface in one story from changing the
+     * next story's interaction behavior in Chromium.
+     */
+    async isolate(slot) {
+      const discarded = slot.page;
+      slot.page = await openPage();
+      await closePage(discarded);
+    },
     async close() {
       await Promise.all(slots.map(slot => closePage(slot.page)));
     },
@@ -132,6 +144,7 @@ export async function mapPool(
     describe = () => ({}),
     retry = false,
     onRetried = result => result,
+    isolate = false,
   },
 ) {
   const out = new Array(items.length);
@@ -142,7 +155,10 @@ export async function mapPool(
   );
   await Promise.all(
     workers.map(async slot => {
+      let scanned = 0;
       for (let i = next++; i < items.length; i = next++) {
+        if (isolate && scanned > 0) await pool.isolate(slot);
+        scanned += 1;
         try {
           out[i] = await scan(items[i], slot.page);
           continue;
@@ -206,6 +222,16 @@ export function createCuratedPages({
       const discarded = coarse;
       coarse = await openCoarsePage();
       pool.recoveries.push({worker: 'coarse', ...reason});
+      await closePage(discarded);
+    },
+    /** Fresh target between independent curated stories; not an error recovery. */
+    async isolate(kind) {
+      if (kind === 'main') {
+        await pool.isolate(pool.slots[0]);
+        return;
+      }
+      const discarded = coarse;
+      coarse = await openCoarsePage();
       await closePage(discarded);
     },
   };

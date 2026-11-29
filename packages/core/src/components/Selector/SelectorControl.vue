@@ -139,11 +139,18 @@
         :trap-focus="false"
         :autofocus="false"
         :return-focus="false"
+        :has-entrance-animation="false"
         :style="overlayMarginStyle"
-        v-bind="themeProps('selector-popup')"
         class="astryx-selector__popup"
         @update:open="handleLayerOpenChange">
-        <Panel />
+        <PopoverSurfaceBox
+          :open="isOpen"
+          surface-target="selector-popup"
+          role="none"
+          :has-close-button="false"
+          :xstyle="entranceXstyle">
+          <Panel />
+        </PopoverSurfaceBox>
       </Layer>
   <Tooltip
     v-if="showsStatusTooltip"
@@ -200,6 +207,7 @@ import {
   type VNodeChild,
 } from 'vue';
 import {isImeKeyEvent, themeProps, toStyle} from '../../utils';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {InputClearButton, inputWrapperClasses, PanelSearchInput} from '../Field';
 import {useMenuPress, usePressFeedback} from '../../composables';
 import {useAnnounceAt} from '../../composables/useAnnounce';
@@ -212,13 +220,15 @@ import {getIndicator} from '../Indicator';
 import {useThemeDefinition} from '../../theme';
 import {useClearButtonLayerInvoker} from '../../composables/useClearButtonLayerInvoker';
 import {Layer, useLayerId} from '../Layer';
+import {isReleaseInFlight} from '../Layer/gestureCounter';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
+import {layerAnimations} from '../Layer/layerAnimations.stylex';
 import {Tooltip} from '../Tooltip';
 import SelectorBottomSheet from './SelectorBottomSheet.vue';
 import {usePresentationHold} from '../Popover/usePresentationHold';
 import {Spinner} from '../Spinner';
 import {VisuallyHidden} from '../VisuallyHidden';
 import SelectorOption from './SelectorOption.vue';
-import {ensureSelectorPopoverStyles} from './Selector.popoverStyles';
 import {useSelectedItemOverlayMargin} from './useSelectedItemOffset';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Selector/Selector.generated';
@@ -410,13 +420,20 @@ const typeahead = useTypeahead({
 });
 
 // ---- 打开 / 关闭 ------------------------------------------------------------
+/**
+ * Opens the surface and reports whether it showed now. As upstream
+ * useSelectorPresentation.show(): a bottom sheet shows at once; the light-dismiss
+ * popover asked to show while a press's release is handled shows only after that
+ * release (useLayer defers it through afterRelease), so the call reports false and
+ * useCombobox skips the opening highlight. An open surface does not show again.
+ */
 function showSurface(): boolean {
   if (props.isDisabled || props.isEffectivelyReadOnly) return false;
-  if (!isOpen.value) {
-    isOpen.value = true;
-    emit('openChange', true);
-  }
-  return true;
+  if (isOpen.value) return false;
+  const showsNow = usesSheet.value || !isReleaseInFlight();
+  isOpen.value = true;
+  emit('openChange', true);
+  return showsNow;
 }
 
 function hideSurface(): void {
@@ -464,6 +481,9 @@ const {marginBlockStart, isPositioned, remeasure} = useSelectedItemOverlayMargin
   listboxRef: listboxEl,
   anchorRef: anchorEl,
 });
+// 官方 hook 级 xstyle：layerAnimations[placement ?? 'below'] —— 入场动画所有权
+// 在内层表面（官方注释：anchored layer 自身动画每帧重排）。
+const entranceXstyle = computed(() => layerAnimations[props.placement ?? 'below']);
 const overlayMarginStyle = computed<Record<string, string> | undefined>(() =>
   marginBlockStart.value == null
     ? undefined
@@ -474,9 +494,6 @@ const overlayMarginStyle = computed<Record<string, string> | undefined>(() =>
 );
 
 onMounted(() => {
-  if (typeof document !== 'undefined') {
-    ensureSelectorPopoverStyles(document);
-  }
   if (props.isDefaultOpen && !props.isDisabled && !props.isEffectivelyReadOnly) {
     showSurface();
   }
@@ -986,6 +1003,14 @@ const rootClasses = computed(() => [
     : props.variant === 'secondary'
       ? 'astryx-selector__variant-secondary'
       : 'astryx-selector__variant-ghost',
+  // 官方 `variant !== 'input' && interactionOverlayStyles.backgroundImage`；禁用 /
+  // 只读时 triggerGhostDisabled / triggerGhostReadOnly 的 backgroundImage 整体替换
+  // 覆盖层的 background-image，强度与释放动画仍在，所以只组合 pressedAlpha。
+  props.variant === 'input'
+    ? null
+    : props.isDisabled || props.isEffectivelyReadOnly
+      ? interactionOverlayStyles.pressedAlpha
+      : interactionOverlayStyles.backgroundImage,
 ]);
 
 provideSelectorRowLayout(
@@ -1180,45 +1205,21 @@ defineExpose({
     transition-property: background-image, background-color, color, opacity;
   }
 
-  /* 共享 interaction overlay（官方 `interactionOverlayStyles.backgroundImage`：
-     向 secondary/ghost 叠 hover / pressed 底色；这里用等价 background-image
-     线性渐变实现，属性都在 utils.json 的声明并集内）。
-     状态顺序与官方一致：hover（仅 `@media (hover: hover)`）< `:active`（鼠标
-     按住）< `[data-astryx-press]`（触摸按压控制器写入）。 */
-  @media (hover: hover) {
-    .astryx-selector[data-variant='ghost']:hover:where(
-        :not([data-disabled='disabled'], [aria-disabled='true'])
-      ),
-    .astryx-selector[data-variant='secondary']:hover:where(
-        :not([data-disabled='disabled'], [aria-disabled='true'])
-      ) {
-      background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
-    }
+  /* hover / 鼠标 :active / 触摸按压：根组合共享 interactionOverlayStyles.backgroundImage
+     （utils/interactionOverlay.css，见 controlBoxClasses）。 */
+  /* 官方 `focusWithinOwner`（Selector.tsx L2358-2361：仅非 input 变体组合；
+     focusOwner.stylex.ts 的 rest 默认 + OWNER_FOCUSED 条件）：环画在 wrapper
+     外侧（`--focus-outline-offset` 为正值），只随 wrapper 自己的标记控件
+     （trigger 按钮 = 直接子级 data-astryx-focus-owner）的键盘焦点出现；
+     clear / status 按钮各自画自己的环。 */
+  .astryx-selector[data-variant='ghost'],
+  .astryx-selector[data-variant='secondary'] {
+    outline-width: 0;
+    outline-style: none;
+    outline-offset: 0;
   }
-  /* 鼠标按住：官方 `backgroundImage[':active']`。粗指针下交给
-     `data-astryx-press`（与官方 `@media (pointer: coarse)` 的 `none` 一致）。 */
-  .astryx-selector[data-variant='ghost']:active:where(
-      :not([data-disabled='disabled'], [aria-disabled='true'])
-    ),
-  .astryx-selector[data-variant='secondary']:active:where(
-      :not([data-disabled='disabled'], [aria-disabled='true'])
-    ) {
-    background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed));
-  }
-  @media (pointer: coarse) {
-    .astryx-selector[data-variant='ghost']:active,
-    .astryx-selector[data-variant='secondary']:active {
-      background-image: none;
-    }
-  }
-  .astryx-selector[data-variant='ghost'][data-astryx-press='on'],
-  .astryx-selector[data-variant='secondary'][data-astryx-press='on'] {
-    background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed));
-  }
-  /* 官方 `focusWithinOwner`：环画在 wrapper 外侧（`--focus-outline-offset` 为
-     正值），不是内缩环。环由 trigger 的键盘焦点触发（`:focus-within`）。 */
-  .astryx-selector[data-variant='ghost']:focus-within,
-  .astryx-selector[data-variant='secondary']:focus-within {
+  .astryx-selector[data-variant='ghost']:has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner="group"] > [data-astryx-focus-owner]:focus-visible),
+  .astryx-selector[data-variant='secondary']:has(> [data-astryx-focus-owner]:focus-visible, > [data-astryx-focus-owner="group"] > [data-astryx-focus-owner]:focus-visible) {
     outline-width: var(--focus-outline-width);
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);
@@ -1460,7 +1461,7 @@ defineExpose({
     width: 100%;
   }
   .astryx-selector__sheet-heading {
-    margin-block-end: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
     margin-inline: var(--spacing-3);
   }
 
