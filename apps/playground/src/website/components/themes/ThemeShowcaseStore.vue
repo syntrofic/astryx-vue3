@@ -70,7 +70,7 @@ function openSignIn(open: boolean) {
         <TopNavItem label="Help" href="#" @click.prevent />
       </template>
       <template #endContent>
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <HStack :gap="0.5">
             <Button label="Search" tooltip="Search" variant="ghost" is-icon-only href="#" @click.prevent><template #icon><Icon icon="search" size="md" /></template></Button>
             <Button label="Account" tooltip="Account" variant="ghost" is-icon-only href="#" @click.prevent>
@@ -102,7 +102,7 @@ function openSignIn(open: boolean) {
                 <Badge :label="product.badge" :variant="product.badgeVariant" />
                 <Heading :level="2" justify="center">{{ product.name }}</Heading>
                 <Text type="supporting" color="secondary" justify="center" display="block" class="theme-showcase-store__product-description">{{ product.description }}</Text>
-                <HStack :gap="2" v-align="center" h-align="center" wrap="wrap" width="100%">
+                <HStack :gap="2" vAlign="center" h-align="center" wrap="wrap" width="100%">
                   <NumberInput label="Quantity" is-label-hidden :value="quantities[index]" :min="1" :max="99" size="sm" :width="72"
                     @update:value="setQuantity(index, $event)" />
                   <Button :label="added[index] ? 'Added to cart' : 'Add to cart'" variant="secondary" size="sm" @click="added[index] = true" />

@@ -38,6 +38,13 @@ const selectorWrapRef = useTemplateRef<HTMLElement>('selectorWrap');
 let observer: ResizeObserver | null = null;
 
 onMounted(() => {
+  // Direct-anchor landings: seed the scroll-spy selection before the
+  // IntersectionObserver first reports, so the outline/mobile selector never
+  // flashes or retains the first section instead of the requested fragment.
+  const fragment = window.location.hash.split('#')[2];
+  if (fragment && props.outline?.some(item => item.id === fragment)) {
+    activeId.value = fragment;
+  }
   const row = rowRef.value;
   const wrap = selectorWrapRef.value;
   if (!row || !wrap || typeof ResizeObserver === 'undefined') return;

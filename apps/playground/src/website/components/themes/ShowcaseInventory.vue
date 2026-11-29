@@ -84,7 +84,7 @@ function amount(value: number) { return `${value < 0 ? '−' : '+'}$${Math.abs(v
   <div class="showcase-inventory">
     <Card :padding="0" class="showcase-inventory__table-card">
       <VStack :gap="0">
-        <HStack h-align="between" v-align="center" class="showcase-inventory__heading">
+        <HStack h-align="between" vAlign="center" class="showcase-inventory__heading">
           <Heading :level="2">Inventory</Heading>
           <Button label="Add item" variant="primary" size="sm" @click="demo('a new item form would open here', 'add-item')">
             <template #icon><Icon :icon="shellIcon('AddIcon')" size="sm" /></template>
@@ -92,14 +92,14 @@ function amount(value: number) { return `${value < 0 ? '−' : '+'}$${Math.abs(v
         </HStack>
         <Divider variant="subtle" />
         <ScrollableArea label="Inventory filters" axis="inline" class="showcase-inventory__filters">
-          <HStack :gap="3" v-align="center" h-align="between">
-            <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="3" vAlign="center" h-align="between">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <TextInput v-model:value="query" label="Search inventory" is-label-hidden placeholder="Type and hit enter…" start-icon="search" :width="240" />
               <Selector v-model:value="category" label="Categories" is-label-hidden placeholder="Categories" size="sm" has-clear :options="categories" :is-disabled="categories.length === 0" />
               <Selector v-model:value="location" label="Locations" is-label-hidden placeholder="Locations" size="sm" has-clear :options="locations" />
               <Selector v-model:value="tag" label="Tags" is-label-hidden placeholder="Tags" size="sm" has-clear :options="tagOptions" />
             </HStack>
-            <HStack :gap="1" v-align="center">
+            <HStack :gap="1" vAlign="center">
               <Button label="List view" tooltip="List view" variant="ghost" size="sm" is-icon-only icon="menu" @click="demo('the list view would show here', 'list-view')" />
               <Button label="Grid view" tooltip="Grid view" variant="ghost" size="sm" is-icon-only icon="viewColumns" @click="demo('the grid view would show here', 'grid-view')" />
             </HStack>
@@ -120,7 +120,7 @@ function amount(value: number) { return `${value < 0 ? '−' : '+'}$${Math.abs(v
           <VStack :gap="0"><Text type="large" weight="bold" has-tabular-numbers>+12%</Text><Text type="supporting" color="secondary">Order growth</Text></VStack>
         </div>
         <Divider variant="subtle" />
-        <HStack h-align="between" v-align="center"><Heading :level="3">Activity</Heading><Link href="#" @click.prevent>See all</Link></HStack>
+        <HStack h-align="between" vAlign="center"><Heading :level="3">Activity</Heading><Link href="#" @click.prevent>See all</Link></HStack>
         <VStack :gap="1" class="showcase-inventory__activity-list">
           <Item v-for="entry in ACTIVITY" :key="entry.id" :label="entry.label" :description="entry.detail" href="#" @click.prevent>
             <template #start-content>

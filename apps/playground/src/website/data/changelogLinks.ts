@@ -1,30 +1,48 @@
 // Adapted from Astryx docsite changelogLinkify.ts, © Meta Platforms, Inc. and affiliates (MIT).
-import {componentSection} from '../router';
-import {COMPONENTS} from './components';
+import {allComponentEntries} from './componentLibrary';
 
 const repo = 'https://github.com/meta/astryx';
-const names = COMPONENTS.flatMap(group => group.components.flatMap(component =>
-  [component.name, 'XDS' + component.name],
-));
-const components = new RegExp(
-  '\\b(' + names.sort((a, b) => b.length - a.length)
-    .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b',
+const host = new URL(repo).origin;
+const RELEASE_HEADING = /^#\s+\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+const OPAQUE_SPAN = /```[\s\S]*?```|`[^`]+`|\[[^\]]*\]\([^)]*\)/g;
+
+const nameToHref = new Map<string, string>();
+for (const {name} of allComponentEntries) {
+  nameToHref.set(name, `#/components/${name}`);
+  nameToHref.set('XDS' + name, `#/components/${name}`);
+}
+const sortedNames = [...nameToHref.keys()].sort((a, b) => b.length - a.length);
+const componentPattern = sortedNames.length === 0 ? null : new RegExp(
+  '(?<!`|\\[)\\b(' + sortedNames.map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b(?!`|\\])',
   'g',
 );
-const authoredSpan = /```[\s\S]*?```|`[^`]+`|!?\[[^\]]*\]\([^)]*\)|https?:\/\/[^\s<)]+/g;
 
-export function linkifyReleaseNotes(markdown: string): string {
-  const linkify = (text: string) => text
-    .replace(/^([ \t]*-[ \t]+)@([A-Za-z\d](?:[A-Za-z\d-]{0,37}[A-Za-z\d])?)[ \t]*$/gm,
-      '$1[@$2](https://github.com/$2)')
-    .replace(/(?<!\[)#(\d+)/g, `[#$1](${repo}/pull/$1)`)
-    .replace(components, name => `[${name}](#/components#${componentSection(name.replace(/^XDS/, ''))})`);
-
-  let result = '';
-  let cursor = 0;
-  for (const match of markdown.matchAll(authoredSpan)) {
-    result += linkify(markdown.slice(cursor, match.index)) + match[0];
-    cursor = match.index + match[0].length;
+function linkifyComponents(markdown: string): string {
+  if (componentPattern == null) return markdown;
+  const linkify = (text: string) => text.replace(componentPattern, match => `[${match}](${nameToHref.get(match)})`);
+  let out = '';
+  let lastIndex = 0;
+  for (const span of markdown.matchAll(OPAQUE_SPAN)) {
+    out += linkify(markdown.slice(lastIndex, span.index)) + span[0];
+    lastIndex = span.index + span[0].length;
   }
-  return result + linkify(markdown.slice(cursor));
+  return out + linkify(markdown.slice(lastIndex));
+}
+
+function addEmptyReleasePlaceholders(markdown: string): string {
+  return markdown.split(/\n+---\n+/).map(section => {
+    const trimmed = section.trim();
+    return RELEASE_HEADING.test(trimmed) ? `${trimmed}\n\n_No changes in this release._` : trimmed;
+  }).join('\n\n---\n\n');
+}
+
+/** Exact upstream changelog post-processing order: PRs → contributors → components. */
+export function linkifyReleaseNotes(markdown: string): string {
+  const withPlaceholders = addEmptyReleasePlaceholders(markdown);
+  const prs = withPlaceholders.replace(/(?<!\[)#(\d+)/g, `[#$1](${repo}/pull/$1)`);
+  const contributors = prs.replace(
+    /^(\s*-\s+)@([A-Za-z\d](?:[A-Za-z\d-]{0,37}[A-Za-z\d])?)[ \t]*$/gm,
+    `$1[@$2](${host}/$2)`,
+  );
+  return linkifyComponents(contributors);
 }

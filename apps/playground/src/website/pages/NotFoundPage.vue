@@ -19,7 +19,7 @@ import {useSiteSection} from '../router';
 useSiteSection('not-found');
 
 const pages = shallowRef<readonly PageCandidate[]>([]);
-const chromeHeight = shallowRef(48);
+const chromeHeight = shallowRef(96);
 
 // The sitemap page index is a build/dev-published static file (see
 // data/blog-publication.ts), deliberately kept out of the JS bundle: it is
@@ -51,7 +51,7 @@ onMounted(async () => {
 let observer: ResizeObserver | undefined;
 const measure = () => {
   const footer = document.querySelector('.s-footer')?.getBoundingClientRect().height ?? 0;
-  chromeHeight.value = Math.round(48 + footer);
+  chromeHeight.value = Math.round(96 + footer);
 };
 onMounted(() => {
   measure();
@@ -89,8 +89,6 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   width: 100%;
-  /* The fixed site header, cleared the same way `.s-page` does. */
-  padding-block-start: 48px;
 }
 
 .not-found__content {

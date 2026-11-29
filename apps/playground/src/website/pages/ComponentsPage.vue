@@ -12,10 +12,12 @@ import ComponentPreview from '../ComponentPreview.vue';
 import CodeExampleBlock from '../components/component-detail/CodeExampleBlock.vue';
 import ComponentSidebar from '../components/component-detail/ComponentSidebar.vue';
 import ComponentDetailPage from './ComponentDetailPage.vue';
-import {GALLERY_CATEGORIES, galleryItems, type GalleryItem} from '../data/componentLibrary';
+import {GALLERY_CATEGORIES, findComponentEntry, galleryItems, type GalleryItem} from '../data/componentLibrary';
+import NotFoundPage from './NotFoundPage.vue';
 
 const props = defineProps<{docSlug?: string}>();
 const isDetail = computed(() => Boolean(props.docSlug));
+const isMissingDetail = computed(() => isDetail.value && !findComponentEntry(props.docSlug));
 const items = galleryItems();
 const readyItems = computed(() => items.filter(item => item.isReady));
 const canaryItems = computed(() => items.filter(item => !item.isReady));
@@ -35,7 +37,8 @@ const canaryCategories = computed(() => {
 </script>
 
 <template>
-  <ComponentDetailPage v-if="isDetail" :doc-slug="docSlug" />
+  <NotFoundPage v-if="isMissingDetail" />
+  <ComponentDetailPage v-else-if="isDetail" :doc-slug="docSlug" />
   <div v-else class="components-shell">
     <ComponentSidebar />
     <div class="components-main">
@@ -108,7 +111,7 @@ const canaryCategories = computed(() => {
 .components-hero {
   align-items: center;
   text-align: center;
-  padding-block: var(--spacing-10, 80px) var(--spacing-8);
+  padding-block: 0 var(--spacing-10);
 }
 .components-subtitle { max-width: 680px; }
 .components-sections { width: 100%; }
