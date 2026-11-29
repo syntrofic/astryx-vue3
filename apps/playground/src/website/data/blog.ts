@@ -43,16 +43,12 @@ const authorProfiles: Readonly<Record<string, {name: string; github: string; rol
   nynexman4464: {name: 'Alex', github: 'nynexman4464', role: 'Engineering'},
   potatowagon: {name: 'Sherry', github: 'potatowagon'},
 };
-const localAvatars: Readonly<Record<string, string>> = {
-  cvkxx: blogPublicPath('website/blog/author-catherine.png'),
-  liya: blogPublicPath('website/blog/author-liya.png'),
-};
 export function blogAuthor(key: string) {
   if (key === 'team') return {name: 'Astryx team', avatar: blogPublicPath('website/blog/astryx-team.png'), href: 'https://github.com/meta/astryx', role: undefined};
   const profile: {name: string; github: string; role?: string} =
     authorProfiles[key] ?? {name: key, github: key};
   const href = `https://github.com/${profile.github}`;
-  return {...profile, href, avatar: localAvatars[key] ?? `${href}.png?size=128`};
+  return {...profile, href, avatar: `${href}.png?size=128`};
 }
 
 const dateFormat = new Intl.DateTimeFormat('en-US', {dateStyle: 'medium', timeZone: 'UTC'});

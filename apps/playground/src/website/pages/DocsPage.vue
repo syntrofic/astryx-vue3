@@ -18,6 +18,7 @@ import DocPageLayout from '../components/docs/DocPageLayout.vue';
 import ReferenceDocView from '../components/docs/ReferenceDocView.vue';
 import TokensDocView from '../components/docs/TokensDocView.vue';
 import PackageStubPage from '../components/docs/PackageStubPage.vue';
+import NotFoundPage from './NotFoundPage.vue';
 import {buildOutline} from '../components/docs/docOutline';
 import {COMPONENT_NAMES} from '../components/docs/linkify';
 import '../components/docs/docs.css';
@@ -114,7 +115,8 @@ watch(
 </script>
 
 <template>
-  <div class="docs-page">
+  <NotFoundPage v-if="!doc && !packageDoc && !DOC_REDIRECTS[docSlug]" />
+  <div v-else class="docs-page">
     <div class="docs-page__sidebar">
       <DocsSidebar :current-slug="sidebarSlug" />
     </div>

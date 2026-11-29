@@ -32,9 +32,9 @@ async function submitMessage() {
 <template>
   <Card :padding="0" height="100%" class="showcase-chat-card">
     <VStack :gap="0" height="100%">
-      <HStack :gap="3" h-align="between" v-align="center" class="showcase-chat-card__header">
+      <HStack :gap="3" h-align="between" vAlign="center" class="showcase-chat-card__header">
         <Heading :level="2">Studio AI</Heading>
-        <HStack :gap="1" v-align="center">
+        <HStack :gap="1" vAlign="center">
           <Button label="Export conversation" tooltip="Export conversation" variant="ghost" size="sm" is-icon-only
             @click="demo('the conversation would export here', 'export-chat')">
             <template #icon><Icon :icon="shellIcon('DownloadIcon')" size="sm" /></template>

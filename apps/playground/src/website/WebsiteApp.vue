@@ -109,7 +109,7 @@ onUnmounted(() => {
     <ToastViewport>
       <div class="site">
         <SiteHeader :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme" />
-        <main>
+        <main class="site-main" :class="`site-main--${route.page}`">
           <component :is="currentPage" :doc-slug="route.docSlug"
             v-bind="route.page === 'blog' || route.page === 'playground' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
         </main>

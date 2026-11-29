@@ -1,96 +1,97 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// Adapted from the Astryx v0.7.17 MIT-licensed docsite Community page.
-import {onMounted, shallowRef} from 'vue';
+// Strict Vue replication of the pinned Astryx docsite community page (MIT).
 import {Button} from '@syntrofic/core/Button';
+import {Theme} from '@syntrofic/core/theme';
 import {BRAND_WORDMARK} from '../site/brandMarks';
 import {ICON_FIGMA, SOCIAL_ICONS} from '../site/icons';
+import TemplateThumbnail from '../TemplateThumbnail.vue';
+import ThemeShowcaseStore from '../components/themes/ThemeShowcaseStore.vue';
+import {getThemeShowcaseContent} from '../components/themes/themeShowcaseContent';
+import {useSiteMode} from '../components/templates/useSiteMode';
+import {COMMUNITY_CONTRIBUTORS, communityAvatarImage} from '../data/communityContributors';
+import '../../../../../packages/theme-butter/src/theme.css';
+import '../../../../../packages/theme-butter/src/fonts.css';
 
 const repo = 'https://github.com/meta/astryx';
 const wiki = `${repo}/wiki`;
-const upstreamAssets = 'https://raw.githubusercontent.com/meta/astryx/v0.7.17/apps/docsite/public';
-const assetBase = `${import.meta.env.BASE_URL}website`;
+const mode = useSiteMode();
+const butterTheme = {name: 'butter', __built: true, tokens: {}};
+const butterShowcase = getThemeShowcaseContent('butter');
 
-type Resource = {title: string; description: string; href: string; icon?: string};
-const communicationsDescriptions: Record<string, string> = {
-  GitHub: 'Report bugs and request features.',
-  Discord: 'Ask questions, share your work, and trade ideas with the community.',
-  Facebook: 'Follow announcements, milestones, and community highlights.',
-  Instagram: 'See design work and behind-the-scenes updates.',
-  Threads: 'Join the conversation and follow updates.',
-  X: 'Follow release notes and design updates from the team.',
+const ICON_FILE =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>';
+const ICON_SCALE =
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>';
+
+type Resource = {title: string; description: string; href: string; icon: string};
+const channelDescriptions: Record<string, string> = {
+  GitHub: 'File bugs and feature requests. Triaged weekly with response within a few days.',
+  Discord: 'Hang out with the community in real time. Ask questions, share work, and trade ideas.',
+  Facebook: 'Follow the page for announcements, milestones, and community highlights.',
+  Instagram: 'See design work, behind-the-scenes, and visual inspiration from the team.',
+  Threads: 'Join the conversation and keep up with updates as they happen.',
+  X: 'Follow along for release notes, design notes, and behind-the-scenes from the team.',
 };
-const communications: Resource[] = SOCIAL_ICONS.map(({label, html, href}) => ({
+const channels: Resource[] = SOCIAL_ICONS.map(({label, html, href}) => ({
   title: label === 'GitHub' ? 'GitHub Issues' : label,
-  description: communicationsDescriptions[label] ?? '',
+  description: channelDescriptions[label] ?? '',
   href: label === 'GitHub' ? `${href}/issues` : href,
   icon: html,
 }));
 const resources: {label: string; items: Resource[]}[] = [
   {label: 'Contributing', items: [
-    {title: 'Contributing Guide', description: 'Learn what Astryx accepts and how proposals are reviewed.', href: `${wiki}/Contributing`},
-    {title: 'Contributing with AI', description: 'Use AI assistants within Astryx conventions.', href: `${wiki}/Contributing-with-AI-Assistants`},
-    {title: 'Dev Setup', description: 'Set up and run a local development environment.', href: '#/docs/getting-started'},
-    {title: 'API Conventions', description: 'Learn how Astryx components are named and composed.', href: `${wiki}/API-Conventions`},
-    {title: 'API Arbitration', description: 'See how Astryx resolves API design disagreements.', href: `${wiki}/API-Arbitration`},
+    {title: 'Contributing Guide', description: 'The full process, what we accept, and how proposals get reviewed.', href: `${wiki}/Contributing`, icon: ICON_FILE},
+    {title: 'Contributing with AI', description: 'How to use AI assistants effectively within Astryx conventions.', href: `${wiki}/Contributing-with-AI-Assistants`, icon: ICON_FILE},
+    {title: 'Dev Setup', description: 'Clone, install, build, and run Storybook locally.', href: '#/docs/getting-started', icon: ICON_FILE},
+    {title: 'API Conventions', description: 'How components in Astryx are named, shaped, and composed.', href: `${wiki}/API-Conventions`, icon: ICON_FILE},
+    {title: 'API Arbitration', description: 'How we settle design disagreements using vibe testing.', href: `${wiki}/API-Arbitration`, icon: ICON_FILE},
   ]},
   {label: 'Design', items: [
-    {title: 'Astryx Library', description: 'Official Figma library from Meta.', href: 'https://www.figma.com/community/file/1659998707120781098', icon: ICON_FIGMA},
-    {title: 'Astryx for Figma', description: 'Community library from AItoPeople.', href: 'https://www.figma.com/community/file/1655939158795671259/astryx-for-figma', icon: ICON_FIGMA},
-    {title: 'Astryx Design System for Figma v0.1', description: 'Community library from Adrian Stefan.', href: 'https://www.figma.com/community/file/1661363854016665156/astryx-design-system-for-figma-v0-1', icon: ICON_FIGMA},
+    {title: 'Astryx Library', description: 'Official Figma library, by Meta (@meta).', href: 'https://www.figma.com/community/file/1659998707120781098', icon: ICON_FIGMA},
+    {title: 'Astryx for Figma', description: 'Community-built by AItoPeople (@aitopeople).', href: 'https://www.figma.com/community/file/1655939158795671259/astryx-for-figma', icon: ICON_FIGMA},
+    {title: 'Astryx Design System for Figma v0.1', description: 'Community-built by Adrian Stefan (@stefdrian).', href: 'https://www.figma.com/community/file/1661363854016665156/astryx-design-system-for-figma-v0-1', icon: ICON_FIGMA},
   ]},
-  {label: 'Communications', items: communications},
+  {label: 'Communications', items: channels},
   {label: 'Legal', items: [
-    {title: 'Code of Conduct', description: 'Collaboration standards and how to report concerns.', href: `${repo}/blob/main/CODE_OF_CONDUCT.md`},
-    {title: 'MIT License', description: 'The open-source license for Astryx.', href: `${repo}/blob/main/LICENSE`},
+    {title: 'Code of Conduct', description: 'Our standards for respectful collaboration and how we handle reports.', href: `${repo}/blob/main/CODE_OF_CONDUCT.md`, icon: ICON_SCALE},
+    {title: 'MIT License', description: 'Astryx is open source under the MIT License. Free to use.', href: `${repo}/blob/main/LICENSE`, icon: ICON_SCALE},
   ]},
 ];
 
 const steps = [
-  {title: 'Share a proposal', description: 'Describe the problem and the change you propose.'},
-  {title: 'Shape it together', description: 'Work with the team to explore research, use cases, and design options.'},
-  {title: 'Ship it experimentally', description: 'Try new components in @astryxdesign/lab with real users.'},
-  {title: 'Make it official', description: 'Refined components graduate from the lab into @astryxdesign/core.'},
+  {number: '01', title: 'Share a proposal', description: 'Describe the problem you ran into and what you think should change. We respond within a week.'},
+  {number: '02', title: 'Shape it together', description: 'We co-explore research, use cases, and design options until the right shape becomes obvious.'},
+  {number: '03', title: 'Ship it experimentally', description: 'New components ship in @astryxdesign/lab first, where the team and real users put them through their paces.'},
+  {number: '04', title: 'Make it official', description: 'Once battle-tested and refined, the work graduates from @astryxdesign/lab into @astryxdesign/core for everyone to use.'},
 ];
-const contributionPaths = [
-  {title: 'Fix a bug', description: 'Open an issue with a reproduction, then submit a fix.', effort: '~2 hours', href: `${repo}/issues/new?template=bug.yml`, preview: `${upstreamAssets}/feature-bug.png`, alt: 'Bug report illustration'},
-  {title: 'Improve the docs', description: 'Fix typos, clarify examples, and fill gaps in the documentation.', effort: '~30 min', href: `${repo}/issues/new/choose`, preview: `${upstreamAssets}/feature-docs.png`, alt: 'Astryx documentation preview'},
-  {title: 'Add a template', description: 'Show how to use Astryx components together in a realistic example.', effort: '~half day', href: `${wiki}/Contributing-Templates`, preview: `${assetBase}/templates/dashboard.png`, alt: 'Astryx dashboard template'},
-  {title: 'Build a theme', description: 'Use defineTheme() to customize tokens, component styles, and color modes.', effort: '~1 day', href: '#/docs/theme', preview: `${assetBase}/themes/Neutral-Watch.jpg`, alt: 'Astryx storefront theme preview'},
+const paths = [
+  {key: 'bug', title: 'Fix a bug', description: 'Spot something broken? File an issue to confirm it, then submit a change with a clear reproduction.', effort: '~2 hours', href: `${repo}/issues/new?template=bug.yml`, image: `${import.meta.env.BASE_URL}website/community/feature-bug.png`, alt: 'Bug report illustration with issue tracker and code snippet'},
+  {key: 'docs', title: 'Improve the docs', description: 'Fix typos, improve examples, and fill gaps. Reviewed for correctness and clarity.', effort: '~30 min', href: `${repo}/issues/new/choose`, image: `${import.meta.env.BASE_URL}website/community/feature-docs.png`, alt: 'Docs page preview showing the Astryx documentation site'},
+  {key: 'template', title: 'Add a template', description: 'Show components in realistic context. Templates are training signal for both humans and LLMs.', effort: '~half day', href: `${wiki}/Contributing-Templates`},
+  {key: 'theme', title: 'Build a theme', description: 'Full visual control through defineTheme(). Tokens, component overrides, and mode switching.', effort: '~1 day', href: '#/docs/theme'},
 ];
-
+const templateRows = [
+  ['product-gallery', 'ide'],
+  ['payment-form', 'login-split', 'settings-sidebar'],
+];
 const avatarSlots = [
   [10, 8, -5], [6, 24, 3], [12, 40, -4], [8, 60, 5], [11, 76, -3], [6, 92, 6],
   [88, 8, 4], [92, 24, -6], [86, 40, 3], [90, 60, -4], [88, 76, 5], [94, 92, -3],
-];
-const fallbackAvatars = [
-  '1494790108377-be9c29b29330', '1507003211169-0a1dd7228f2d', '1438761681033-6461ffad8d80',
-  '1500648767791-00dcc994a43e', '1534528741775-53994a69daeb', '1531427186611-ecfd6d936c79',
-  '1517841905240-472988babdf9', '1573496359142-b8d87734a5a2', '1463453091185-61582044d556',
-  '1544005313-94ddf0286df2', '1502685104226-ee32379fefbe', '1487412720507-e7ab37603c6f',
-].map(id => `https://images.unsplash.com/photo-${id}?w=80&h=80&fit=crop&crop=faces`);
-const avatarSources = shallowRef<string[]>([]);
-
-onMounted(async () => {
-  try {
-    // The v0.7.17 page uses StyleX contributors for its decorative wall.
-    const response = await fetch('https://api.github.com/repos/facebook/stylex/contributors?per_page=50');
-    if (!response.ok) return;
-    const contributors: {avatar_url: string}[] = await response.json();
-    avatarSources.value = contributors.slice(0, avatarSlots.length).map(({avatar_url}) => avatar_url);
-  } catch {
-    // Decorative portraits remain available when the public endpoint fails.
-  }
-});
+] as const;
+const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
+  key: `${contributor.login}-${index}`,
+  ...communityAvatarImage(contributor.avatarUrl),
+}));
 </script>
 
 <template>
   <div class="site-container community">
     <div class="community__intro">
       <div class="community__hero">
-        <div>
+        <div class="community__hero-text">
           <h1>Build with us</h1>
-          <p>Designers and engineers are shaping Astryx together.</p>
+          <p>A friendly community of designers and engineers shaping the system together.</p>
         </div>
         <div class="community__actions">
           <Button variant="secondary" size="md" label="Browse Issues" :href="`${repo}/issues`" />
@@ -99,55 +100,73 @@ onMounted(async () => {
       </div>
       <div class="community__wall">
         <div class="community__avatars" aria-hidden="true">
-          <img
-            v-for="([top, left, rotation], index) in avatarSlots"
-            :key="index"
-            :src="avatarSources[index] || fallbackAvatars[index]"
-            :style="{top: `${top}%`, left: `${left}%`, transform: `translate(-50%, -50%) rotate(${rotation}deg)`}"
-            width="48"
-            height="48"
-            alt="" />
+          <img v-for="(avatar, index) in avatars" :key="avatar.key"
+            :src="avatar.src" :srcset="avatar.srcset" width="48" height="48" alt=""
+            :style="{top: `${avatarSlots[index][0]}%`, left: `${avatarSlots[index][1]}%`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
         </div>
         <div class="community__wall-content">
-          <span class="community__wordmark" v-html="BRAND_WORDMARK" />
-          <p>A growing community of designers and engineers ships Astryx together.<br />Your name could be next.</p>
+          <span class="community__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />
+          <p>A growing community of designers and engineers ship Astryx together.<br />Your name could be next.</p>
           <a :href="`${repo}/graphs/contributors`" target="_blank" rel="noopener noreferrer">See contributors</a>
         </div>
       </div>
     </div>
 
     <section class="community__contributions" aria-labelledby="community-process">
-      <div>
-        <h2 id="community-process">How we build together</h2>
-        <p>Each step takes a proposed contribution closer to becoming part of Astryx.</p>
-        <ol class="community__steps">
-          <li v-for="(step, index) in steps" :key="step.title">
-            <span aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
-            <div><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div>
-          </li>
-        </ol>
+      <div class="community__process">
+        <div>
+          <h2 id="community-process">How we build together</h2>
+          <p>Contributing to Astryx means contributing to the system, not to a single component. Each step has a clear gate, so you always know what comes next.</p>
+        </div>
+        <div v-for="step in steps" :key="step.number" class="community__step">
+          <span>{{ step.number }}</span>
+          <div><h3>{{ step.title }}</h3><p>{{ step.description }}</p></div>
+        </div>
       </div>
       <div class="community__paths">
-        <a v-for="path in contributionPaths" :key="path.title" class="community__path" :href="path.href">
+        <a v-for="path in paths" :key="path.title" class="community__path" :href="path.href">
           <h3>{{ path.title }}</h3>
           <p>{{ path.description }}</p>
           <small>{{ path.effort }}</small>
-          <img :src="path.preview" :alt="path.alt" loading="lazy" />
+          <img v-if="path.image" :src="path.image" :alt="path.alt" loading="lazy" />
+          <div v-else-if="path.key === 'template'" class="community__template-preview" inert>
+            <div v-for="(row, rowIndex) in templateRows" :key="rowIndex" class="community__template-row" :class="row.length === 3 ? 'community__template-row--three' : 'community__template-row--two'">
+              <div v-for="slug in row" :key="slug" class="community__template-tile">
+                <TemplateThumbnail :slug="slug" aspect-ratio="16/11.5" :render-width="1100" border-radius="0" />
+              </div>
+            </div>
+          </div>
+          <div v-else class="community__theme-preview" inert>
+            <div class="community__theme-store-frame">
+              <Theme :theme="butterTheme" :mode="mode">
+                <div class="community__theme-store-viewport">
+                  <div class="community__theme-store-scale">
+                    <ThemeShowcaseStore v-bind="butterShowcase ?? {}" />
+                  </div>
+                </div>
+              </Theme>
+            </div>
+            <Theme :theme="butterTheme" :mode="mode">
+              <div class="community__theme-rail" aria-hidden="true">
+                <i class="community__swatch community__swatch--blue" />
+                <i class="community__swatch community__swatch--yellow" />
+                <i class="community__swatch community__swatch--cream" />
+                <b>Aa</b>
+              </div>
+            </Theme>
+          </div>
         </a>
       </div>
     </section>
 
     <section class="community__resources" aria-labelledby="community-resources">
       <h2 id="community-resources">Resources</h2>
-      <div v-for="category in resources" :key="category.label">
+      <div v-for="category in resources" :key="category.label" class="community__resource-category">
         <h3>{{ category.label }}</h3>
         <ul>
           <li v-for="resource in category.items" :key="resource.title">
-            <a
-              :href="resource.href"
-              :target="resource.href.startsWith('https:') ? '_blank' : undefined"
-              :rel="resource.href.startsWith('https:') ? 'noopener noreferrer' : undefined">
-              <span v-if="resource.icon" class="community__resource-icon" v-html="resource.icon" />
+            <a :href="resource.href" :target="resource.href.startsWith('https:') ? '_blank' : undefined" :rel="resource.href.startsWith('https:') ? 'noopener noreferrer' : undefined">
+              <span class="community__resource-icon" v-html="resource.icon" />
               <span><strong>{{ resource.title }}</strong><span>{{ resource.description }}</span></span>
             </a>
           </li>
@@ -160,41 +179,72 @@ onMounted(async () => {
 <style scoped>
 .community { display: flex; flex-direction: column; gap: calc(var(--spacing-12) * 2); padding-block: var(--spacing-6); }
 .community h1, .community h2, .community h3, .community p { margin: 0; }
-.community h1, .community h2, .community h3 { font-family: var(--font-family-heading); }
-.community h1 { font-size: var(--text-display-1-size, 3rem); }
-.community h2 { font-size: var(--text-display-3-size, 2rem); }
-.community h3 { font-size: var(--text-heading-3-size, 1rem); }
-.community p, .community small { color: var(--color-text-secondary); }
+.community h1, .community h2, .community h3 { font-family: var(--font-family-heading); color: var(--color-text-primary); }
+.community h1 { font-size: var(--text-display-1-size, 42px); line-height: var(--text-display-1-leading, 1.24); font-weight: var(--text-display-1-weight, 600); }
+.community__resources > h2 { font-size: var(--text-display-2-size, 35px); line-height: var(--text-display-2-leading, 1.2); font-weight: var(--text-display-2-weight, 600); }
+.community__process h2 { font-size: var(--text-display-3-size, 29px); line-height: var(--text-display-3-leading, 1.25); font-weight: var(--text-display-3-weight, 600); }
+.community h3 { font-size: var(--text-heading-3-size, 16px); line-height: var(--text-heading-3-leading, 1.35); font-weight: var(--text-heading-3-weight, 600); }
+.community p, .community small { color: var(--color-text-secondary); line-height: var(--text-body-leading, 1.5); }
 .community__intro { display: grid; gap: var(--spacing-4); }
-.community__hero, .community__actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
-.community__hero { justify-content: space-between; align-items: end; gap: var(--spacing-6); }
-.community__wall { position: relative; isolation: isolate; min-block-size: 280px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); }
-.community__avatars { position: absolute; inset: 0; pointer-events: none; }
+.community__hero { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--spacing-6); }
+.community__hero-text { max-width: 480px; display: grid; gap: var(--spacing-1); }
+.community__actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
+.community__wall { position: relative; isolation: isolate; min-block-size: 280px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); }
+.community__avatars { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .community__avatars img { position: absolute; border-radius: var(--radius-element); object-fit: cover; }
-.community__wall-content { position: relative; min-block-size: inherit; display: grid; place-content: center; justify-items: center; gap: var(--spacing-3); padding-inline: var(--spacing-6); text-align: center; }
-.community__wordmark { color: var(--color-brand, var(--color-accent)); }
+.community__wall-content { position: relative; z-index: 1; min-height: 184px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
+.community__wordmark { color: var(--color-brand); }
 .community__wordmark :deep(svg) { width: auto; height: 56px; display: block; }
-.community__wall-content a { color: var(--color-text-secondary); text-decoration: underline; }
+.community__wall-content p { max-width: 480px; color: var(--color-text-primary); }
+.community__wall-content a { color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 2px; }
 .community__contributions { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: var(--spacing-6); }
-.community__steps { display: grid; gap: var(--spacing-5); padding: 0; margin-block: var(--spacing-5) 0; list-style: none; }
-.community__steps li { display: grid; grid-template-columns: 28px 1fr; align-items: start; gap: var(--spacing-3); }
-.community__steps li > span { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-.community__paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); }
-.community__path { display: flex; flex-direction: column; gap: var(--spacing-1); padding: var(--spacing-5); border-radius: var(--radius-container); color: var(--color-text-primary); background: var(--astryx-marketing-feature-card-bg, var(--color-background-muted)); text-decoration: none; overflow: hidden; }
+.community__process { display: flex; flex-direction: column; gap: var(--spacing-5); min-width: 0; }
+.community__process > div:first-child { display: grid; gap: var(--spacing-1); }
+.community__step { display: flex; align-items: flex-start; gap: var(--spacing-3); }
+.community__step > span { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; font-weight: 600; min-width: 28px; flex: none; }
+.community__step > div { display: grid; gap: var(--spacing-1); }
+.community__step p, .community__path small { font-size: var(--text-supporting-size, 12px); line-height: var(--text-supporting-leading, 16px); }
+.community__paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-4); min-width: 0; }
+.community__path { display: flex; flex-direction: column; gap: var(--spacing-1); min-height: 100%; padding: var(--spacing-5); border-radius: var(--radius-container); color: var(--color-text-primary); background: var(--astryx-marketing-feature-card-bg, var(--color-background-muted)); text-decoration: none; overflow: hidden; }
 .community__path:hover h3 { text-decoration: underline; }
-.community__path img { display: block; inline-size: calc(100% + 2 * var(--spacing-5)); block-size: clamp(110px, 14vw, 180px); object-fit: cover; object-position: center top; margin-block: auto calc(-1 * var(--spacing-5)); margin-inline: calc(-1 * var(--spacing-5)); padding-block-start: var(--spacing-4); }
+.community__path > p { color: var(--color-text-primary); }
+.community__path > img, .community__template-preview, .community__theme-preview { margin-block: auto calc(-1 * var(--spacing-5)); margin-inline: calc(-1 * var(--spacing-5)); padding-block-start: var(--spacing-4); }
+.community__path > img { display: block; width: calc(100% + 2 * var(--spacing-5)); height: auto; }
+.community__template-preview { container-type: inline-size; container-name: templatesPreview; pointer-events: none; width: calc(100% + 2 * var(--spacing-5)); }
+.community__template-row { display: grid; gap: var(--spacing-5); margin-block-end: var(--spacing-5); }
+.community__template-row--two { grid-template-columns: 1fr 1fr; width: 150%; margin-inline: -25%; }
+.community__template-row--three { grid-template-columns: repeat(3, 1fr); width: 225%; margin-inline: -62.5%; }
+.community__template-tile { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-inner); background: var(--color-background-surface); box-shadow: var(--shadow-med); }
+.community__theme-preview { display: flex; align-items: flex-start; justify-content: center; gap: var(--spacing-4); pointer-events: none; width: calc(100% + 2 * var(--spacing-5)); }
+.community__theme-store-frame { width: min(364px, calc(100% - 68px)); flex: none; overflow: hidden; border-radius: var(--radius-inner); box-shadow: var(--shadow-med); background: var(--color-background-body); }
+.community__theme-store-viewport { width: 100%; aspect-ratio: 1000 / 768; overflow: hidden; }
+.community__theme-store-scale { width: 1000px; transform-origin: top left; transform: scale(calc(min(364px, 100cqw - 68px) / 1004px)); }
+.community__theme-preview { container-type: inline-size; }
+.community__theme-rail { display: flex; flex-direction: column; gap: var(--spacing-2); align-items: flex-start; padding-block-start: 2px; }
+.community__swatch { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(29, 28, 17, .12); }
+.community__swatch--blue { background: var(--color-accent); }
+.community__swatch--yellow { background: var(--color-background-yellow); }
+.community__swatch--cream { background: var(--color-background-body); }
+.community__theme-rail b { font-family: Sarina, 'Brush Script MT', 'Snell Roundhand', cursive; font-size: 24px; line-height: 1; font-weight: 400; color: var(--color-accent); }
 .community__resources { display: grid; gap: var(--spacing-8); }
-.community__resources ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2) var(--spacing-6); padding: 0; margin-block: var(--spacing-3) 0; list-style: none; }
+.community__resource-category { display: grid; gap: var(--spacing-3); }
+.community__resources ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2) var(--spacing-6); padding: 0; margin: 0 0 0 calc(-1 * var(--spacing-3)); width: calc(100% + var(--spacing-3)); list-style: none; }
 .community__resources li a { display: flex; align-items: center; gap: var(--spacing-3); color: var(--color-text-primary); text-decoration: none; border-radius: var(--radius-element); padding: var(--spacing-2); }
 .community__resources li a:hover { background: var(--color-background-muted); }
-.community__resources li a > span:last-child { display: grid; gap: var(--spacing-1); }
-.community__resources li a > span:last-child span { color: var(--color-text-secondary); }
-.community__resource-icon { display: grid; place-items: center; inline-size: 36px; block-size: 36px; flex: none; border-radius: var(--radius-element); background: var(--color-background-muted); }
+.community__resources li a > span:last-child { display: grid; gap: var(--spacing-1); min-width: 0; }
+.community__resources li a > span:last-child span { color: var(--color-text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.community__resource-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--radius-element); background: var(--color-background-muted); }
 @media (max-width: 900px) {
   .community__contributions { grid-template-columns: 1fr; }
   .community__resources ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 760px) {
+  .community__hero { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 720px) {
+  .community__paths { grid-template-columns: 1fr; }
+}
 @media (max-width: 600px) {
-  .community__paths, .community__resources ul { grid-template-columns: 1fr; }
+  .community__resources ul { grid-template-columns: 1fr; }
 }
 </style>

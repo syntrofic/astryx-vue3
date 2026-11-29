@@ -19,9 +19,14 @@
   overflow-x: clip;
 }
 
-.site :where(a) {
-  color: inherit;
-  text-decoration: none;
+/* Site-wide anchor reset. This must live in the reset layer: unlayered
+   consumer rules beat the core components' astryx-base layer, and an anchor-
+   rendered Button would lose its variant color (black-on-black primary). */
+@layer reset {
+  .site :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 .site-container {
@@ -1466,8 +1471,18 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 /* -------------------------------------------------------- page templates */
+/* The fixed 48px header is not in flow. Non-home pages reserve both that
+   header and upstream AppShell's 48px layout-content padding at shell level;
+   page surfaces then add only their own Section padding (usually 24px). */
+.site-main {
+  padding-block-start: 96px;
+}
+.site-main--home,
+.site-main--playground {
+  padding-block-start: 0;
+}
+
 .s-page {
-  padding-block-start: 48px;
   min-height: 100vh;
 }
 

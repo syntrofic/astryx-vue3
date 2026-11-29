@@ -88,7 +88,7 @@ onBeforeUnmount(() => observer?.disconnect());
             <VStack :gap="4">
               <VStack :gap="5">
                 <VStack :gap="2">
-                  <HStack :gap="2" v-align="center" class="themes-title-row">
+                  <HStack :gap="2" vAlign="center" class="themes-title-row">
                     <Heading :level="1" type="display-3" class="themes-title">Themes</Heading>
                     <Button variant="ghost" size="lg" is-icon-only :label="modeToggleLabel" :tooltip="modeToggleLabel" @click="toggleMode">
                       <template #icon><span class="themes-mode-icon" v-html="modeIcon" /></template>
@@ -133,7 +133,7 @@ onBeforeUnmount(() => observer?.disconnect());
         <div class="themes-right">
           <div class="themes-mobile-context">
             <VStack :gap="2" h-align="center">
-              <HStack :gap="2" v-align="center" class="themes-title-row">
+              <HStack :gap="2" vAlign="center" class="themes-title-row">
                 <Heading :level="1" type="display-2" justify="center" class="themes-title">Themes</Heading>
                 <Button variant="ghost" size="lg" is-icon-only :label="modeToggleLabel" :tooltip="modeToggleLabel" @click="toggleMode">
                   <template #icon><span class="themes-mode-icon" v-html="modeIcon" /></template>

@@ -2,7 +2,12 @@
 import {computed, nextTick, shallowRef, watch} from 'vue';
 import {Markdown} from '@syntrofic/core/Markdown';
 import {Pagination} from '@syntrofic/core/Pagination';
-import {CHANGELOG_PACKAGES, DEFAULT_CHANGELOG, changelogPath, releaseSection} from '../data/changelog';
+import {Section} from '@syntrofic/core/Section';
+import {VStack} from '@syntrofic/core/Layout';
+import {Heading, Text} from '@syntrofic/core/Text';
+import {Tab, TabList} from '@syntrofic/core/TabList';
+import {Carousel} from '@syntrofic/core/Carousel';
+import {CHANGELOG_PACKAGES, DEFAULT_CHANGELOG, changelogPath} from '../data/changelog';
 import {linkifyReleaseNotes} from '../data/changelogLinks';
 import {currentPath, resolveRoute, revealSiteSection, useSiteSection} from '../router';
 
@@ -21,9 +26,8 @@ const selection = computed(() => {
 });
 const releases = shallowRef<Release[] | null>(null);
 const loadFailed = shallowRef(false);
-const href = (page: number, section?: string) =>
-  `#${changelogPath(selection.value?.pkg.slug, page, section)}`;
-const pageHref = (page: number) => href(page);
+const pageHref = (page: number) => `#${changelogPath(selection.value?.pkg.slug, page)}`;
+const ignoreChange = () => undefined;
 
 watch(selection, async (current, _previous, onCleanup) => {
   releases.value = null;
@@ -36,13 +40,7 @@ watch(selection, async (current, _previous, onCleanup) => {
     if (!load) throw new Error('Release page unavailable');
     const data = await load();
     if (!active) return;
-    releases.value = data.map(release => ({
-      ...release,
-      // Registry bodies byte-preserve the upstream release, including its
-      // `# x.y.z` heading. This page already renders that version as the
-      // section heading/anchor, so remove only the duplicate heading here.
-      body: linkifyReleaseNotes(release.body.replace(/^#\s+[^\n]+\n?/, '').trim()),
-    }));
+    releases.value = data;
     await nextTick();
     if (active) revealSiteSection(resolveRoute(currentPath.value).section);
   } catch {
@@ -50,76 +48,53 @@ watch(selection, async (current, _previous, onCleanup) => {
   }
 }, {immediate: true});
 
+/** Upstream joins five raw releases with horizontal-rule separators before Markdown. */
+const markdown = computed(() => {
+  if (!releases.value) return '';
+  return linkifyReleaseNotes(releases.value.map(release => release.body.trim()).join('\n\n---\n\n'));
+});
+
 useSiteSection('changelog');
 </script>
 
 <template>
-  <div class="s-page s-page--changelog">
-    <article class="s-changelog s-docs-content site-container">
-      <h1>Changelog</h1>
-      <p>Release notes for upstream Astryx packages.</p>
-      <nav aria-label="Packages" class="s-changelog__packages">
-        <a v-for="pkg in CHANGELOG_PACKAGES" :key="pkg.slug"
-          class="s-text-link" :href="`#${changelogPath(pkg.slug)}`"
-          :aria-current="pkg.slug === selection?.pkg.slug ? 'page' : undefined">
-          {{ pkg.name }}
-        </a>
-      </nav>
+  <Section :max-width="800" :padding="6" class="changelog-frame">
+    <VStack :gap="8">
+      <VStack :gap="4">
+        <Heading :level="1" type="display-1">What's New</Heading>
+        <Text type="large" weight="normal" color="secondary">Release notes and changelog for all packages.</Text>
+      </VStack>
 
       <template v-if="selection">
-        <p><a class="s-text-link" :href="selection.pkg.source">Source changelog</a></p>
-        <template v-if="releases">
-          <section v-for="release in releases" :id="releaseSection(release.version)" :key="release.version"
-            class="s-site-section s-changelog__release" tabindex="-1">
-            <h2>
-              <a :href="href(selection.page, releaseSection(release.version))">{{ release.version }}</a>
-            </h2>
-            <Markdown class="s-docs-markdown" :heading-level-start="2"
-              :children="release.body || '_No changes in this release._'" />
-          </section>
+        <TabList :value="selection.pkg.name" :on-change="ignoreChange" has-divider>
+          <Carousel :gap="0.5" :has-snap="false">
+            <Tab v-for="pkg in CHANGELOG_PACKAGES" :key="pkg.name"
+              :value="pkg.name" :label="pkg.name" :href="`#${changelogPath(pkg.slug)}`" />
+          </Carousel>
+        </TabList>
+
+        <VStack v-if="releases" :gap="8">
+          <Markdown :heading-level-start="2" :children="markdown" />
           <Pagination v-if="selection.pkg.pageCount > 1" :page="selection.page"
             :total-pages="selection.pkg.pageCount" :get-page-href="pageHref"
-            label="Older and newer releases" />
-        </template>
-        <p v-else role="status">{{ loadFailed ? 'Release notes could not be loaded. The source changelog contains the full history.' : 'Loading release notes…' }}</p>
+            :on-change="ignoreChange" label="Older and newer releases" class="changelog-frame__pages" />
+        </VStack>
+        <Text v-else type="body" color="secondary" role="status">
+          {{ loadFailed ? 'Changelogs could not be loaded.' : 'Loading release notes…' }}
+        </Text>
       </template>
-      <p v-else>Release page not found. Choose a package to see its latest releases.</p>
-    </article>
-  </div>
+      <Text v-else type="body" color="secondary">Changelogs could not be loaded.</Text>
+    </VStack>
+  </Section>
 </template>
 
 <style scoped>
-.s-page--changelog {
-  background: var(--color-background-surface);
+.changelog-frame {
+  margin-inline: auto;
+  --text-body-size: 1rem;
+  --text-body-leading: 1.75;
 }
-
-.s-page--changelog .s-changelog {
-  max-width: 800px;
-  padding-block: 40px 100px;
-}
-
-.s-changelog__packages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-block: 24px;
-}
-
-.s-changelog__packages [aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.s-changelog__release + .s-changelog__release {
-  margin-block-start: 32px;
-  border-block-start: 1px solid var(--color-border);
-}
-
-.s-changelog__release h2 a {
-  color: inherit;
-}
-
-.s-changelog__release:last-of-type {
-  margin-block-end: 32px;
+.changelog-frame__pages {
+  align-self: center;
 }
 </style>

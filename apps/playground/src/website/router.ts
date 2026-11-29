@@ -53,9 +53,22 @@ function templatesSlugRedirect(path: string): string | null {
   return slug != null ? `/templates?preview=${encodeURIComponent(slug)}` : null;
 }
 
+/**
+ * Upstream redirect parity: `/themes/<name>` → `/themes?theme=<name>`.
+ * The explorer itself canonicalizes an unknown theme to neutral.
+ */
+function themesSlugRedirect(path: string): string | null {
+  const withoutFragment = path.split('#', 1)[0] ?? '';
+  const pathname = (withoutFragment.split('?', 1)[0] ?? '').replace(/\/+$/, '');
+  const match = /^\/themes\/([A-Za-z0-9-]+)$/.exec(pathname);
+  const slug = match?.[1];
+  return slug != null ? `/themes?theme=${encodeURIComponent(slug)}` : null;
+}
+
 function applyHashRedirects(): void {
   if (typeof window === 'undefined') return;
-  const target = templatesSlugRedirect(readHash());
+  const path = readHash();
+  const target = templatesSlugRedirect(path) ?? themesSlugRedirect(path);
   if (target == null) return;
   const url = new URL(window.location.href);
   url.hash = `#${target}`;
