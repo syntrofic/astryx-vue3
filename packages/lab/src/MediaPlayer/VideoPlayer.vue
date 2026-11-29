@@ -14,10 +14,10 @@ defineExpose({el: computed(() => root.value?.el ?? null)});
 </script>
 
 <template>
-  <MediaPlayer ref="root" class="astryx-video-player" :label="label" :on-play="onPlay" :on-pause="onPause"
-    :on-ended="onEnded" :on-error="onError" :class-name="className" :xstyle="surfaceStyle" :style="style"
-    :on-key-down="onKeyDown" :on-pointer-move="onPointerMove" :on-pointer-down="onPointerDown"
-    :on-pointer-leave="onPointerLeave" :on-focus="onFocus" :on-blur="onBlur">
+  <MediaPlayer ref="root" class="astryx-video-player" :label="label" :onPlay="onPlay" :onPause="onPause"
+    :onEnded="onEnded" :onError="onError" :class-name="className" :xstyle="surfaceStyle" :style="style"
+    :onKeyDown="onKeyDown" :onPointerMove="onPointerMove" :onPointerDown="onPointerDown"
+    :onPointerLeave="onPointerLeave" :onFocus="onFocus" :onBlur="onBlur">
     <MediaPlayerElement kind="video" :src="src" :poster="poster" :preload="preload" :cross-origin="crossOrigin"
       :auto-play="hasAutoPlay" :muted="hasAutoPlay" :loop="isLooping">
       <track v-for="track in captions" :key="track.src" :kind="track.kind ?? 'captions'" :src="track.src"

@@ -170,7 +170,7 @@ const rootClass = computed(() =>
     props.maxLines === 0 && `astryx-heading--display-${resolvedDisplay.value}`,
     props.maxLines > 0 && `astryx-heading--${resolvedWordBreak.value}`,
     props.textWrap && `astryx-heading--text-wrap-${props.textWrap}`,
-    `astryx-heading--justify-${props.justify}`,
+    props.justify !== 'start' && `astryx-heading--justify-${props.justify}`,
     props.hasCapsize && 'astryx-heading--capsize',
     props.hasStrikethrough && 'astryx-heading--strikethrough',
     props.className,
@@ -386,7 +386,8 @@ defineExpose({el: rootEl});
   .astryx-heading.astryx-heading--justify-end {
     text-align: end;
   }
-  /* 官方 justifyStyles.start（默认值）：始终输出修饰类，显式声明满足 L3。 */
+  /* 官方 justifyStyles.start：声明保留满足 L3；官方 start 不加类（text-align 继承），
+   * Heading 只在非 start 时输出 justify 修饰类，本规则不命中。 */
   .astryx-heading.astryx-heading--justify-start {
     text-align: start;
   }

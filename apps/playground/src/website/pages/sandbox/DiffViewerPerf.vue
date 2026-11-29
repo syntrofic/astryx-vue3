@@ -105,43 +105,43 @@ function changeCollapsed(path: string, next: boolean): void {
         <Section variant="muted" :padding="3" :dividers="['bottom']">
           <HStack :gap="4" v-align="center" wrap="wrap">
             <SegmentedControl label="Workload" :value="scenario" :is-disabled="controlsDisabled" size="sm"
-              :on-change="value => { if (value === 'multi' || value === 'single') scenario = value; }">
+              :onChange="value => { if (value === 'multi' || value === 'single') scenario = value; }">
               <SegmentedControlItem value="multi" label="Many files" />
               <SegmentedControlItem value="single" label="One file" />
             </SegmentedControl>
             <SegmentedControl v-if="scenario === 'multi'" label="Size" :value="preset" :is-disabled="controlsDisabled" size="sm"
-              :on-change="value => { preset = value as MultiFileWorkloadId; }">
+              :onChange="value => { preset = value as MultiFileWorkloadId; }">
               <SegmentedControlItem v-for="entry in MULTI_FILE_WORKLOADS" :key="entry.id" :value="entry.id" :label="entry.label" />
             </SegmentedControl>
             <template v-else>
               <SegmentedControl label="Lines" :value="lineCount" :is-disabled="controlsDisabled" size="sm"
-                :on-change="value => { lineCount = value; }">
+                :onChange="value => { lineCount = value; }">
                 <SegmentedControlItem v-for="lines in SINGLE_FILE_LINES" :key="lines" :value="String(lines)" :label="lines.toLocaleString()" />
               </SegmentedControl>
               <SegmentedControl label="Change" :value="change" :is-disabled="controlsDisabled" size="sm"
-                :on-change="value => { if (value === 'sparse' || value === 'rewrite') change = value; }">
+                :onChange="value => { if (value === 'sparse' || value === 'rewrite') change = value; }">
                 <SegmentedControlItem value="sparse" label="Sparse edits" />
                 <SegmentedControlItem value="rewrite" label="Full rewrite" />
               </SegmentedControl>
             </template>
-            <SegmentedControl label="View" :value="viewMode" :is-disabled="controlsDisabled" size="sm" :on-change="changeViewMode">
+            <SegmentedControl label="View" :value="viewMode" :is-disabled="controlsDisabled" size="sm" :onChange="changeViewMode">
               <SegmentedControlItem value="unified" label="Unified" />
               <SegmentedControlItem value="split" label="Split" />
             </SegmentedControl>
-            <SegmentedControl label="Syntax" :value="syntax" :is-disabled="controlsDisabled" size="sm" :on-change="changeSyntax">
+            <SegmentedControl label="Syntax" :value="syntax" :is-disabled="controlsDisabled" size="sm" :onChange="changeSyntax">
               <SegmentedControlItem value="on" label="Highlighted" />
               <SegmentedControlItem value="off" label="Plain" />
             </SegmentedControl>
             <SegmentedControl label="Mount" :value="mount" :is-disabled="controlsDisabled" size="sm"
-              :on-change="value => { if (value === 'visible' || value === 'all') mount = value; }">
+              :onChange="value => { if (value === 'visible' || value === 'all') mount = value; }">
               <SegmentedControlItem value="visible" label="On screen" />
               <SegmentedControlItem value="all" label="All" />
             </SegmentedControl>
-            <Button label="Run benchmark" :is-disabled="controlsDisabled" :on-click="() => runBenchmark(workload, subject)" />
+            <Button label="Run benchmark" :is-disabled="controlsDisabled" :onClick="() => runBenchmark(workload, subject)" />
             <Button label="Scroll test" variant="secondary" :is-disabled="!files.length || controlsDisabled"
-              :on-click="() => scrollBenchmark(currentView)" />
-            <Button label="Collapse all" variant="secondary" :is-disabled="!files.length || controlsDisabled" :on-click="collapseAll" />
-            <Button label="Expand all" variant="secondary" :is-disabled="!files.length || controlsDisabled" :on-click="expandAll" />
+              :onClick="() => scrollBenchmark(currentView)" />
+            <Button label="Collapse all" variant="secondary" :is-disabled="!files.length || controlsDisabled" :onClick="collapseAll" />
+            <Button label="Expand all" variant="secondary" :is-disabled="!files.length || controlsDisabled" :onClick="expandAll" />
           </HStack>
         </Section>
         <Text v-if="error" role="alert" class="diffviewer-perf__error">{{ error }}</Text>

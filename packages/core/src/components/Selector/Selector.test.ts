@@ -389,3 +389,55 @@ describe('Selector', () => {
     wrapper.unmount();
   });
 });
+
+describe('Selector: the opening highlight follows a synchronous show', () => {
+  async function settle() {
+    await nextTick();
+    await nextTick();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    await nextTick();
+  }
+
+  it('a click opens on the first enabled option', async () => {
+    const wrapper = await mountSelector({label: 'Fruit', options: ['Apple', 'Banana']});
+    const trigger = triggerOf(wrapper).element as HTMLElement;
+    await triggerOf(wrapper).trigger('click');
+    await settle();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    const active = trigger.getAttribute('aria-activedescendant');
+    expect(active).not.toBeNull();
+    expect(document.getElementById(active!)?.textContent).toContain('Apple');
+  });
+
+  it('an open asked for during a press release shows after it, with no highlight', async () => {
+    const {currentGesture} = await import('../Layer/gestureCounter');
+    currentGesture();
+    const wrapper = await mountSelector({label: 'Fruit', options: ['Apple', 'Banana']});
+    const trigger = triggerOf(wrapper).element as HTMLElement;
+    // A click the page dispatches while the release is dispatched (detail 0)
+    // keeps the release in flight, so the light-dismiss popover defers its show.
+    trigger.addEventListener('pointerup', () => trigger.click(), {once: true});
+    trigger.dispatchEvent(new MouseEvent('pointerdown', {bubbles: true, cancelable: true}));
+    trigger.dispatchEvent(new MouseEvent('pointerup', {bubbles: true, cancelable: true}));
+    await settle();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(listbox()).not.toBeNull();
+    expect(trigger.getAttribute('aria-activedescendant')).toBeNull();
+    expect(document.querySelector('[role="option"][data-highlighted]')).toBeNull();
+  });
+});
+
+describe('Selector: the trigger composes the shared interaction overlay', () => {
+  it('secondary/ghost paint it, disabled keeps only the press strength, input has none', async () => {
+    const classOf = async (props: Record<string, unknown>) =>
+      /class="([^"]*\bastryx-field-input__box\b[^"]*)"/.exec(
+        await render({label: 'Fruit', options: ['Apple'], ...props}),
+      )?.[1] ?? '';
+    expect(await classOf({variant: 'secondary'})).toContain('astryx-interaction-overlay--background-image');
+    expect(await classOf({variant: 'ghost'})).toContain('astryx-interaction-overlay--background-image');
+    const disabled = await classOf({variant: 'ghost', isDisabled: true});
+    expect(disabled).toContain('astryx-interaction-overlay--pressed-alpha');
+    expect(disabled).not.toContain('astryx-interaction-overlay--background-image');
+    expect(await classOf({variant: 'input'})).not.toContain('astryx-interaction-overlay--');
+  });
+});

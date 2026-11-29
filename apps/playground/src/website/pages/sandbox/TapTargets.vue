@@ -47,7 +47,7 @@ const modes = ['current', 'recommended'] as const;
         The recommended overlay floors each axis to 24 independently.
       </Text>
     </VStack>
-    <CheckboxInput label="Show hit-area overlay" :value="show" :on-change="value => { show = value; }" />
+    <CheckboxInput label="Show hit-area overlay" :value="show" :onChange="value => { show = value; }" />
     <Divider />
     <VStack :gap="3">
       <Text type="label" color="secondary">NEEDS HARDENING (UPSTREAM NOTES)</Text>
@@ -63,28 +63,28 @@ const modes = ['current', 'recommended'] as const;
               <Text type="label" color="secondary">{{ mode === 'current' ? 'Measured (current)' : 'Recommended (≥24 each axis)' }}</Text>
               <TapTargetOverlay :selector="item.selector" :use-parent="item.useParent" :show="show" :recommended="mode === 'recommended'">
                 <Tokenizer v-if="item.id === 'tokenizer'" label="Team members" :search-source="userSource"
-                  :value="tokens[mode]" has-clear presentation="popover" :on-change="value => { tokens[mode] = value; }" />
+                  :value="tokens[mode]" has-clear presentation="popover" :onChange="value => { tokens[mode] = value; }" />
                 <TextInput v-else-if="item.id === 'text'" label="Full name" :value="name" has-clear
-                  :on-change="value => { name = value; }" />
+                  :onChange="value => { name = value; }" />
                 <NumberInput v-else-if="item.id === 'number'" label="Amount" :value="amount" has-clear
-                  :on-change="value => { amount = value; }" />
+                  :onChange="value => { amount = value; }" />
                 <DateInput v-else-if="item.id === 'date'" label="Appointment" :value="date" has-clear
-                  :on-change="value => { date = value; }" />
+                  :onChange="value => { date = value; }" />
                 <DateInput v-else-if="item.id === 'calendar'" label="Due date" :value="date"
-                  :on-change="value => { date = value; }" />
+                  :onChange="value => { date = value; }" />
                 <TimeInput v-else-if="item.id === 'time'" label="Start time" :value="time" has-clear
-                  :on-change="value => { time = value; }" />
+                  :onChange="value => { time = value; }" />
                 <Slider v-else-if="item.id === 'slider'" label="Volume" is-label-hidden :value="slider"
                   @update:value="value => { if (typeof value === 'number') slider = value; }" />
                 <CheckboxInput v-else-if="item.id === 'checkbox'" label="Accept terms" is-label-hidden size="sm"
-                  :value="checked" :on-change="value => { checked = value; }" />
+                  :value="checked" :onChange="value => { checked = value; }" />
                 <RadioList v-else-if="item.id === 'radio'" label="Notify me via" is-label-hidden size="sm"
-                  :value="radio" :on-change="value => { radio = value; }">
+                  :value="radio" :onChange="value => { radio = value; }">
                   <RadioListItem label="Email" value="email" />
                   <RadioListItem label="SMS" value="sms" />
                 </RadioList>
                 <Switch v-else label="Dark mode" is-label-hidden size="sm" :value="toggle"
-                  :on-change="value => { toggle = value; }" />
+                  :onChange="value => { toggle = value; }" />
               </TapTargetOverlay>
             </VStack>
           </div>

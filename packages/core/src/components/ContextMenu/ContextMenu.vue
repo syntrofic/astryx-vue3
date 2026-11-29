@@ -62,6 +62,7 @@
     keeps-mount-after-show
     :dismiss-on-escape="true"
     :dismiss-on-outside-press="false"
+    :class="popoverWidthClass"
     :xstyle="popoverWidthStyle"
     @presented="focusFirstAfterOpen"
     @update:open="handleLayerOpenChange">
@@ -388,15 +389,20 @@ const menuClass = computed(() =>
   ),
 );
 
-/** 官方 popover / popoverCustomWidth：自定义宽度走 min-width。 */
-const popoverWidthStyle = computed<CSSProperties>(() =>
+/**
+ * 官方 `styles.popover` / `styles.popoverCustomWidth` 编译为类 + 内联私有变量：
+ * 宽度只写 CSS 变量，`min-width` 由消费类读取（ADR-4）。
+ */
+const popoverWidthClass = computed(() =>
   props.menuWidth
-    ? {
-        minWidth:
-          typeof props.menuWidth === 'number' ? `${props.menuWidth}px` : props.menuWidth,
-      }
-    : {minWidth: '160px'},
+    ? 'astryx-context-menu__custom-width'
+    : 'astryx-context-menu__popover',
 );
+const popoverWidthStyle = computed<CSSProperties | undefined>(() => {
+  if (!props.menuWidth) return undefined;
+  const width = typeof props.menuWidth === 'number' ? `${props.menuWidth}px` : props.menuWidth;
+  return {'--astryx-context-menu-custom-width': String(width)} as CSSProperties;
+});
 
 const sheetClass = computed(() => [
   'astryx-context-menu--sheet',
@@ -494,7 +500,7 @@ defineExpose({
 
   /* ---- bottom-sheet 呈现（官方 sheet* 样式） ------------------------------ */
   .astryx-context-menu.astryx-context-menu--sheet {
-    max-inline-size: none;
+    max-width: none;
     max-height: none;
     box-shadow: none;
     touch-action: auto;
@@ -520,8 +526,8 @@ defineExpose({
     user-select: none;
   }
   .astryx-context-menu--sheet.astryx-context-menu__sheet-inset {
-    padding-block-start: var(--spacing-1);
-    padding-block-end: var(--spacing-1);
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
     padding-inline: calc(var(--spacing-1) + var(--spacing-1));
     --container-padding-block-start: var(--spacing-1);
     --container-padding-block-end: var(--spacing-1);

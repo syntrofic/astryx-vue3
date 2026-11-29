@@ -51,7 +51,7 @@
 
 1. **内置 Tooltip（行为）**：官方 `useTooltip({placement:'above'})` 基于 Layer（portal + CSS anchor positioning + 触摸/焦点触发 + hoverable）；Tooltip/Layer 尚未移植。Vue 版 `AvatarTooltip.vue` 是最小投影：hover/focus 显示、Escape/滚动/缩放隐藏、above 定位、`role="tooltip"`；**表面样式为内联占位**（不写 SFC 样式块，避免污染 Avatar 的 L3 spec）。官方 tooltip 的触摸长按、aria-describedby 之外的可访问性细节、视觉主题未覆盖。
 2. **i18n runtime（文案）**：`useComponentTranslator` 未移植，`@astryx.avatar.nameWithStatus` 内联官方英文目录默认值 `"{name}, {status}"`；自定义 locale 不生效。
-3. **键盘焦点环（样式实现位置）**：官方 `focusOutlineProps.focusVisible(...)` 的声明来自共享 `utils/focusOutline.stylex.ts`，但当前 `docs/specs/css/Avatar.json` 的 `importedStyleModules` 只含 `theme.json`（提取器在 Avatar→AvatarGroup 环形依赖处停止记录导入），若在 SFC 写 `outline-*` 会被 L3 记为「多余属性」。Vue 版改为客户端在 `:focus-visible` 时写入等值内联 outline（tokens 不变、blur 恢复原值），视觉与可访问性等价；spec 修复后可改回纯 CSS。
+3. **键盘焦点环**：官方 `focusOutlineProps.focusVisible(...)` 已按共享类 `astryx-focus-outline--focus-visible` 组合在根元素（见 `utils/focusOutline.css`），census/oracle 已对齐，早期的内联 outline 复刻已移除。
 4. **`Avatar.StatusDot` 复合挂载**：官方组件无静态子组件属性；Vue 版按 docs/02 契约额外挂载（不改动具名导出）。
 5. **`status`/`icon` 的 ReactNode prop**：Vue 版分别为 `#status` 具名插槽 / 默认插槽（ADR-5）。
 

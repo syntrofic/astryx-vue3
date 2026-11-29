@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
       <div class="color-studio__panel">
         <div class="color-studio__header">
           <Heading :level="4">Color Studio</Heading>
-          <Button :label="copyStatus === 'Copied!' ? copyStatus : 'Export'" variant="ghost" size="sm" :on-click="copyTheme" />
+          <Button :label="copyStatus === 'Copied!' ? copyStatus : 'Export'" variant="ghost" size="sm" :onClick="copyTheme" />
         </div>
         <div class="color-studio__controls">
           <VStack :gap="5">
@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
             <HStack v-align="center" h-align="between">
               <Text type="supporting" color="secondary">Steps</Text>
               <NumberInput label="Steps" is-label-hidden :value="stepCount" :min="2" :max="41" :step="1" size="sm"
-                :on-change="changeStepCount" />
+                :onChange="changeStepCount" />
             </HStack>
             <HStack v-align="center" h-align="between" :gap="3">
               <Text type="supporting" color="secondary" class="color-studio__fixed">Vibrancy</Text>
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
             </HStack>
             <HStack v-align="center" h-align="between">
               <Text type="supporting" color="secondary">Gray</Text>
-              <SegmentedControl label="Gray tone" :value="grayTone" :on-change="changeGrayTone" size="sm">
+              <SegmentedControl label="Gray tone" :value="grayTone" :onChange="changeGrayTone" size="sm">
                 <SegmentedControlItem value="warm" label="Warm" />
                 <SegmentedControlItem value="neutral" label="Neutral" />
                 <SegmentedControlItem value="cool" label="Cool" />
@@ -158,7 +158,7 @@ onBeforeUnmount(() => {
             <VStack :gap="2">
               <HStack v-align="center" h-align="between">
                 <Text type="label" weight="semibold">Brand Colors</Text>
-                <IconButton label="Add color" variant="ghost" size="sm" :icon="null" :on-click="addColor">
+                <IconButton label="Add color" variant="ghost" size="sm" :icon="null" :onClick="addColor">
                   <template #icon><span class="color-studio__add" aria-hidden="true">+</span></template>
                 </IconButton>
               </HStack>
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
                 <Selector label="Role" is-label-hidden :options="availableRoles(color)" :value="color.role ?? ''"
                   size="sm" @change="changeRole(color, $event)" />
                 <IconButton v-if="palette.length > 1" label="Remove" variant="ghost" size="sm" :icon="null"
-                  :on-click="() => { palette = palette.filter(entry => entry.id !== color.id); }">
+                  :onClick="() => { palette = palette.filter(entry => entry.id !== color.id); }">
                   <template #icon><span class="color-studio__remove" aria-hidden="true">✕</span></template>
                 </IconButton>
               </HStack>
@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
             <VStack :gap="2">
               <HStack v-align="center" h-align="between">
                 <Text type="label" weight="semibold">Color Sets</Text>
-                <IconButton label="Add custom color" variant="ghost" size="sm" :icon="null" :on-click="addCustomColor">
+                <IconButton label="Add custom color" variant="ghost" size="sm" :icon="null" :onClick="addCustomColor">
                   <template #icon><span class="color-studio__add" aria-hidden="true">+</span></template>
                 </IconButton>
               </HStack>
@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
                   <TextInput label="Name" is-label-hidden v-model:value="color.name" size="sm" />
                 </div>
                 <IconButton label="Remove" variant="ghost" size="sm" :icon="null"
-                  :on-click="() => { customChannels = customChannels.filter(entry => entry.id !== color.id); }">
+                  :onClick="() => { customChannels = customChannels.filter(entry => entry.id !== color.id); }">
                   <template #icon><span class="color-studio__remove" aria-hidden="true">✕</span></template>
                 </IconButton>
               </HStack>

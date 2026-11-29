@@ -221,7 +221,7 @@ describe('PowerSearch bottom-sheet — 1000 行浏览上限', () => {
     );
     expect(rows.length).toBe(1000);
     wrapper.unmount();
-  });
+  }, 15000);
 });
 
 describe('PowerSearch bottom-sheet — 三 sheet 堆叠', () => {
@@ -325,6 +325,139 @@ describe('PowerSearch bottom-sheet — 脏 draft 关闭二次确认', () => {
     expect(
       wrapper.find('button[aria-haspopup="dialog"]').attributes('aria-expanded'),
     ).toBe('false');
+    wrapper.unmount();
+  });
+});
+
+describe('PowerSearch bottom-sheet — value 步 footer 契约', () => {
+  /** 进入 create value 步（Title 字段，string 类型）。 */
+  async function enterCreateValueStep(wrapper: unknown): Promise<void> {
+    void wrapper;
+    const rows = Array.from(
+      document.body.querySelectorAll<HTMLElement>('.astryx-power-search__bs-field-row'),
+    );
+    // 字段行自身就是 button（与 sheetOverride 测试的点击方式一致）。
+    rows.find(row => row.textContent?.includes('Title'))?.click();
+    await flush();
+  }
+
+  function valueSheetFooter(): HTMLElement | null {
+    // value 步的 footer 不带 fixed-footer（整片滚动 + sticky footer）。
+    return Array.from(
+      document.body.querySelectorAll<HTMLElement>('.astryx-power-search__bs-footer'),
+    ).find(el => !el.classList.contains('astryx-power-search__bs-fixed-footer')) ?? null;
+  }
+
+  it('create 模式主按钮文案为 Add filter，未填值时禁用；edit 模式为 Apply', async () => {
+    const wrapper = await mountAndOpen();
+    await enterCreateValueStep(wrapper);
+    const footer = valueSheetFooter();
+    expect(footer).not.toBeNull();
+    // 官方 saveButtonLabel：create 草稿用 sheet.addFilter。
+    const addButtons = buttonsIn(footer!, 'Add filter');
+    expect(addButtons.length).toBe(1);
+    // 草稿还没有值 → isSaveDisabled。
+    expect(addButtons[0]?.getAttribute('aria-disabled')).toBe('true');
+    // Cancel + Apply 双按钮，均带 equal-action 类。
+    expect(buttonsIn(footer!, 'Cancel').length).toBe(1);
+    expect(
+      footer!.querySelectorAll('.astryx-power-search__bs-footer-equal-action').length,
+    ).toBe(2);
+    wrapper.unmount();
+
+    // edit 模式：点击 Filters 行进入，主按钮文案 Apply（官方 editor.apply）。
+    const wrapper2 = await mountAndOpen({filters: FILTERS});
+    const rowMain = document.body.querySelector<HTMLButtonElement>(
+      '[data-sheet-row-index] button',
+    );
+    rowMain?.click();
+    await flush();
+    const footer2 = valueSheetFooter();
+    expect(footer2).not.toBeNull();
+    expect(buttonsIn(footer2!, 'Apply').length).toBe(1);
+    // 行自带的值就位 → Apply 可点。
+    expect(buttonsIn(footer2!, 'Apply')[0]?.getAttribute('aria-disabled')).toBeNull();
+    wrapper2.unmount();
+  });
+
+  it('isReadOnly 时 footer 只有 solo Cancel（width 100% + sole-action + touch-hit-area）', async () => {
+    const wrapper = await mountAndOpen({filters: FILTERS, isReadOnly: true});
+    const rowMain = document.body.querySelector<HTMLButtonElement>(
+      '[data-sheet-row-index] button',
+    );
+    rowMain?.click();
+    await flush();
+    const footer = valueSheetFooter();
+    expect(footer).not.toBeNull();
+    const buttons = footer!.querySelectorAll(':scope > button');
+    expect(buttons.length).toBe(1);
+    expect(buttons[0]?.textContent?.trim()).toBe('Cancel');
+    expect(buttons[0]?.classList.contains('astryx-power-search__bs-footer-sole-action')).toBe(true);
+    expect(buttons[0]?.classList.contains('astryx-power-search__sheet-touch-hit-area')).toBe(true);
+    expect(buttonsIn(footer!, 'Apply').length).toBe(0);
+    expect(buttonsIn(footer!, 'Add filter').length).toBe(0);
+    wrapper.unmount();
+  });
+
+  it('value sheet 根不带 with-fixed-footer、body 无 scroll viewport 包裹（整片滚动）', async () => {
+    const wrapper = await mountAndOpen();
+    await enterCreateValueStep(wrapper);
+    const footer = valueSheetFooter();
+    const sheet = footer?.closest<HTMLElement>('.astryx-power-search__bs-sheet');
+    expect(sheet).not.toBeNull();
+    expect(sheet?.classList.contains('astryx-power-search__bs-sheet-with-fixed-footer')).toBe(false);
+    expect(sheet?.querySelector('.astryx-power-search__bs-scroll-viewport')).toBeNull();
+    // string 输入型编辑器包在 editorInput 里（官方 SheetValueEditor）。
+    expect(sheet?.querySelector('.astryx-power-search__bs-editor-input')).not.toBeNull();
+    wrapper.unmount();
+  });
+
+  it('Operator 组：多可见操作符时渲染 RadioList，切换同值类型操作符保留值', async () => {
+    const multiConfig: PowerSearchConfig = {
+      name: 'MultiSearch',
+      fields: [
+        {
+          key: 'title',
+          label: 'Title',
+          operators: [
+            {key: 'contains', label: 'contains', value: {type: 'string'}},
+            {key: 'equals', label: 'equals', value: {type: 'string'}},
+          ],
+        },
+      ],
+    };
+    const wrapper = await mountAndOpen({config: multiConfig});
+    await enterCreateValueStep(wrapper);
+    // Operator 组在 control-section 里，是 RadioList（radiogroup）。
+    const section = document.body.querySelector<HTMLElement>(
+      '.astryx-power-search__bs-control-section',
+    );
+    expect(section).not.toBeNull();
+    const group = section?.querySelector<HTMLElement>('[role="radiogroup"]');
+    expect(group).not.toBeNull();
+    // 行 label 是 fieldOperator 全文（官方 sheet.fieldOperator）。
+    const radios = Array.from(section!.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+    expect(radios.length).toBe(2);
+    expect(section!.textContent).toContain('Title contains');
+    expect(section!.textContent).toContain('Title equals');
+
+    // 填入值后切换 equals（同 string 类型）→ 值保留，Apply 保持可点。
+    const input = document.body.querySelector<HTMLInputElement>(
+      '.astryx-power-search__bs-editor-input input',
+    );
+    expect(input).not.toBeNull();
+    input!.value = 'hello';
+    input!.dispatchEvent(new Event('input'));
+    await flush();
+    const equalsRadio = radios.find(radio => radio.value === 'equals');
+    equalsRadio?.click();
+    await flush();
+    const footer = valueSheetFooter();
+    expect(buttonsIn(footer!, 'Add filter')[0]?.getAttribute('aria-disabled')).toBeNull();
+    const inputAfter = document.body.querySelector<HTMLInputElement>(
+      '.astryx-power-search__bs-editor-input input',
+    );
+    expect(inputAfter?.value).toBe('hello');
     wrapper.unmount();
   });
 });

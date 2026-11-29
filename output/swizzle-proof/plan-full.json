@@ -1,0 +1,1141 @@
+{
+  "renderer": "vue",
+  "mode": "all",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": [
+        {
+          "name": "AlertDialog",
+          "pkg": "@syntrofic/core",
+          "key": "core__AlertDialog",
+          "sourceImport": "@syntrofic/core/AlertDialog"
+        },
+        {
+          "name": "BottomSheet",
+          "pkg": "@syntrofic/core",
+          "key": "core__BottomSheet",
+          "sourceImport": "@syntrofic/core/BottomSheet"
+        },
+        {
+          "name": "Chat",
+          "pkg": "@syntrofic/core",
+          "key": "core__Chat",
+          "sourceImport": "@syntrofic/core/Chat"
+        },
+        {
+          "name": "CommandPalette",
+          "pkg": "@syntrofic/core",
+          "key": "core__CommandPalette",
+          "sourceImport": "@syntrofic/core/CommandPalette"
+        },
+        {
+          "name": "Drawer",
+          "pkg": "@syntrofic/core",
+          "key": "core__Drawer",
+          "sourceImport": "@syntrofic/core/Drawer"
+        },
+        {
+          "name": "HStack",
+          "pkg": "@syntrofic/core",
+          "key": "core__HStack",
+          "sourceImport": "@syntrofic/core/HStack"
+        },
+        {
+          "name": "InteractiveRoleContext",
+          "pkg": "@syntrofic/core",
+          "key": "core__InteractiveRoleContext",
+          "sourceImport": "@syntrofic/core/InteractiveRoleContext"
+        },
+        {
+          "name": "Markdown",
+          "pkg": "@syntrofic/core",
+          "key": "core__Markdown",
+          "sourceImport": "@syntrofic/core/Markdown"
+        },
+        {
+          "name": "NumberInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__NumberInput",
+          "sourceImport": "@syntrofic/core/NumberInput"
+        },
+        {
+          "name": "RadioList",
+          "pkg": "@syntrofic/core",
+          "key": "core__RadioList",
+          "sourceImport": "@syntrofic/core/RadioList"
+        },
+        {
+          "name": "SizeContext",
+          "pkg": "@syntrofic/core",
+          "key": "core__SizeContext",
+          "sourceImport": "@syntrofic/core/SizeContext"
+        },
+        {
+          "name": "Swipe",
+          "pkg": "@syntrofic/core",
+          "key": "core__Swipe",
+          "sourceImport": "@syntrofic/core/Swipe"
+        },
+        {
+          "name": "TimeInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__TimeInput",
+          "sourceImport": "@syntrofic/core/TimeInput"
+        },
+        {
+          "name": "Tooltip",
+          "pkg": "@syntrofic/core",
+          "key": "core__Tooltip",
+          "sourceImport": "@syntrofic/core/Tooltip"
+        },
+        {
+          "name": "ChartBar",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartBar",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChatEmojiPicker",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatEmojiPicker",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CodeEditor",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CodeEditor",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "LineClamp",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__LineClamp",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaPlayerElement",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlayerElement",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "RadialChart",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__RadialChart",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "TabBarMoreList",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TabBarMoreList",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "TransferList",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TransferList",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartTooltip",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__ChartTooltip",
+          "sourceImport": "@syntrofic/charts"
+        }
+      ]
+    },
+    {
+      "slice": "2/8",
+      "targets": [
+        {
+          "name": "AppShell",
+          "pkg": "@syntrofic/core",
+          "key": "core__AppShell",
+          "sourceImport": "@syntrofic/core/AppShell"
+        },
+        {
+          "name": "Breadcrumbs",
+          "pkg": "@syntrofic/core",
+          "key": "core__Breadcrumbs",
+          "sourceImport": "@syntrofic/core/Breadcrumbs"
+        },
+        {
+          "name": "CheckboxInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__CheckboxInput",
+          "sourceImport": "@syntrofic/core/CheckboxInput"
+        },
+        {
+          "name": "ComplexSelector",
+          "pkg": "@syntrofic/core",
+          "key": "core__ComplexSelector",
+          "sourceImport": "@syntrofic/core/ComplexSelector"
+        },
+        {
+          "name": "DropdownMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__DropdownMenu",
+          "sourceImport": "@syntrofic/core/DropdownMenu"
+        },
+        {
+          "name": "Heading",
+          "pkg": "@syntrofic/core",
+          "key": "core__Heading",
+          "sourceImport": "@syntrofic/core/Heading"
+        },
+        {
+          "name": "Item",
+          "pkg": "@syntrofic/core",
+          "key": "core__Item",
+          "sourceImport": "@syntrofic/core/Item"
+        },
+        {
+          "name": "MetadataList",
+          "pkg": "@syntrofic/core",
+          "key": "core__MetadataList",
+          "sourceImport": "@syntrofic/core/MetadataList"
+        },
+        {
+          "name": "Outline",
+          "pkg": "@syntrofic/core",
+          "key": "core__Outline",
+          "sourceImport": "@syntrofic/core/Outline"
+        },
+        {
+          "name": "Resizable",
+          "pkg": "@syntrofic/core",
+          "key": "core__Resizable",
+          "sourceImport": "@syntrofic/core/Resizable"
+        },
+        {
+          "name": "Skeleton",
+          "pkg": "@syntrofic/core",
+          "key": "core__Skeleton",
+          "sourceImport": "@syntrofic/core/Skeleton"
+        },
+        {
+          "name": "Switch",
+          "pkg": "@syntrofic/core",
+          "key": "core__Switch",
+          "sourceImport": "@syntrofic/core/Switch"
+        },
+        {
+          "name": "Timer",
+          "pkg": "@syntrofic/core",
+          "key": "core__Timer",
+          "sourceImport": "@syntrofic/core/Timer"
+        },
+        {
+          "name": "TopNav",
+          "pkg": "@syntrofic/core",
+          "key": "core__TopNav",
+          "sourceImport": "@syntrofic/core/TopNav"
+        },
+        {
+          "name": "ChartCandlestick",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartCandlestick",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChatReactionBar",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatReactionBar",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CommentComposer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CommentComposer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ListInput",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ListInput",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaSeekButton",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaSeekButton",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "SankeyChart",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__SankeyChart",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ThreeDBar",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDBar",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "VideoPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__VideoPlayer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "RichTextEditor",
+          "pkg": "@syntrofic/richtext",
+          "key": "richtext__RichTextEditor",
+          "sourceImport": "@syntrofic/richtext"
+        }
+      ]
+    },
+    {
+      "slice": "3/8",
+      "targets": [
+        {
+          "name": "AspectRatio",
+          "pkg": "@syntrofic/core",
+          "key": "core__AspectRatio",
+          "sourceImport": "@syntrofic/core/AspectRatio"
+        },
+        {
+          "name": "Button",
+          "pkg": "@syntrofic/core",
+          "key": "core__Button",
+          "sourceImport": "@syntrofic/core/Button"
+        },
+        {
+          "name": "CheckboxList",
+          "pkg": "@syntrofic/core",
+          "key": "core__CheckboxList",
+          "sourceImport": "@syntrofic/core/CheckboxList"
+        },
+        {
+          "name": "ContextMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__ContextMenu",
+          "sourceImport": "@syntrofic/core/ContextMenu"
+        },
+        {
+          "name": "EmptyState",
+          "pkg": "@syntrofic/core",
+          "key": "core__EmptyState",
+          "sourceImport": "@syntrofic/core/EmptyState"
+        },
+        {
+          "name": "HoverCard",
+          "pkg": "@syntrofic/core",
+          "key": "core__HoverCard",
+          "sourceImport": "@syntrofic/core/HoverCard"
+        },
+        {
+          "name": "Kbd",
+          "pkg": "@syntrofic/core",
+          "key": "core__Kbd",
+          "sourceImport": "@syntrofic/core/Kbd"
+        },
+        {
+          "name": "MobileNav",
+          "pkg": "@syntrofic/core",
+          "key": "core__MobileNav",
+          "sourceImport": "@syntrofic/core/MobileNav"
+        },
+        {
+          "name": "OverflowList",
+          "pkg": "@syntrofic/core",
+          "key": "core__OverflowList",
+          "sourceImport": "@syntrofic/core/OverflowList"
+        },
+        {
+          "name": "ScrollableArea",
+          "pkg": "@syntrofic/core",
+          "key": "core__ScrollableArea",
+          "sourceImport": "@syntrofic/core/ScrollableArea"
+        },
+        {
+          "name": "Slider",
+          "pkg": "@syntrofic/core",
+          "key": "core__Slider",
+          "sourceImport": "@syntrofic/core/Slider"
+        },
+        {
+          "name": "TabList",
+          "pkg": "@syntrofic/core",
+          "key": "core__TabList",
+          "sourceImport": "@syntrofic/core/TabList"
+        },
+        {
+          "name": "Timestamp",
+          "pkg": "@syntrofic/core",
+          "key": "core__Timestamp",
+          "sourceImport": "@syntrofic/core/Timestamp"
+        },
+        {
+          "name": "TreeList",
+          "pkg": "@syntrofic/core",
+          "key": "core__TreeList",
+          "sourceImport": "@syntrofic/core/TreeList"
+        },
+        {
+          "name": "ChartDot",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartDot",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChatReasoning",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatReasoning",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CommentPin",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CommentPin",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "LogStream",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__LogStream",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaTime",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaTime",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Schedule",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Schedule",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ThreeDChart",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDChart",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "WeightedSVGIcon",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__WeightedSVGIcon",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "RichTextEditorAutoLinkPlugin",
+          "pkg": "@syntrofic/richtext",
+          "key": "richtext__RichTextEditorAutoLinkPlugin",
+          "sourceImport": "@syntrofic/richtext"
+        }
+      ]
+    },
+    {
+      "slice": "4/8",
+      "targets": [
+        {
+          "name": "Avatar",
+          "pkg": "@syntrofic/core",
+          "key": "core__Avatar",
+          "sourceImport": "@syntrofic/core/Avatar"
+        },
+        {
+          "name": "ButtonGroup",
+          "pkg": "@syntrofic/core",
+          "key": "core__ButtonGroup",
+          "sourceImport": "@syntrofic/core/ButtonGroup"
+        },
+        {
+          "name": "Citation",
+          "pkg": "@syntrofic/core",
+          "key": "core__Citation",
+          "sourceImport": "@syntrofic/core/Citation"
+        },
+        {
+          "name": "DateInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__DateInput",
+          "sourceImport": "@syntrofic/core/DateInput"
+        },
+        {
+          "name": "Field",
+          "pkg": "@syntrofic/core",
+          "key": "core__Field",
+          "sourceImport": "@syntrofic/core/Field"
+        },
+        {
+          "name": "Icon",
+          "pkg": "@syntrofic/core",
+          "key": "core__Icon",
+          "sourceImport": "@syntrofic/core/Icon"
+        },
+        {
+          "name": "Layer",
+          "pkg": "@syntrofic/core",
+          "key": "core__Layer",
+          "sourceImport": "@syntrofic/core/Layer"
+        },
+        {
+          "name": "MoreMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__MoreMenu",
+          "sourceImport": "@syntrofic/core/MoreMenu"
+        },
+        {
+          "name": "Overlay",
+          "pkg": "@syntrofic/core",
+          "key": "core__Overlay",
+          "sourceImport": "@syntrofic/core/Overlay"
+        },
+        {
+          "name": "Section",
+          "pkg": "@syntrofic/core",
+          "key": "core__Section",
+          "sourceImport": "@syntrofic/core/Section"
+        },
+        {
+          "name": "SnapPaging",
+          "pkg": "@syntrofic/core",
+          "key": "core__SnapPaging",
+          "sourceImport": "@syntrofic/core/SnapPaging"
+        },
+        {
+          "name": "Table",
+          "pkg": "@syntrofic/core",
+          "key": "core__Table",
+          "sourceImport": "@syntrofic/core/Table"
+        },
+        {
+          "name": "Toast",
+          "pkg": "@syntrofic/core",
+          "key": "core__Toast",
+          "sourceImport": "@syntrofic/core/Toast"
+        },
+        {
+          "name": "Typeahead",
+          "pkg": "@syntrofic/core",
+          "key": "core__Typeahead",
+          "sourceImport": "@syntrofic/core/Typeahead"
+        },
+        {
+          "name": "ChartDotGL",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartDotGL",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChatTypingIndicator",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatTypingIndicator",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Comments",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Comments",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaCaptionsButton",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaCaptionsButton",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaTimeSlider",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaTimeSlider",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "SelectableCardGroup",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__SelectableCardGroup",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ThreeDScatter",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDScatter",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Chart",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__Chart",
+          "sourceImport": "@syntrofic/charts"
+        },
+        {
+          "name": "RichTextEditorToolbar",
+          "pkg": "@syntrofic/richtext",
+          "key": "richtext__RichTextEditorToolbar",
+          "sourceImport": "@syntrofic/richtext"
+        }
+      ]
+    },
+    {
+      "slice": "5/8",
+      "targets": [
+        {
+          "name": "AvatarGroup",
+          "pkg": "@syntrofic/core",
+          "key": "core__AvatarGroup",
+          "sourceImport": "@syntrofic/core/AvatarGroup"
+        },
+        {
+          "name": "Calendar",
+          "pkg": "@syntrofic/core",
+          "key": "core__Calendar",
+          "sourceImport": "@syntrofic/core/Calendar"
+        },
+        {
+          "name": "ClickableCard",
+          "pkg": "@syntrofic/core",
+          "key": "core__ClickableCard",
+          "sourceImport": "@syntrofic/core/ClickableCard"
+        },
+        {
+          "name": "DateRangeInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__DateRangeInput",
+          "sourceImport": "@syntrofic/core/DateRangeInput"
+        },
+        {
+          "name": "FieldStatus",
+          "pkg": "@syntrofic/core",
+          "key": "core__FieldStatus",
+          "sourceImport": "@syntrofic/core/FieldStatus"
+        },
+        {
+          "name": "IconButton",
+          "pkg": "@syntrofic/core",
+          "key": "core__IconButton",
+          "sourceImport": "@syntrofic/core/IconButton"
+        },
+        {
+          "name": "Layout",
+          "pkg": "@syntrofic/core",
+          "key": "core__Layout",
+          "sourceImport": "@syntrofic/core/Layout"
+        },
+        {
+          "name": "MultiSelector",
+          "pkg": "@syntrofic/core",
+          "key": "core__MultiSelector",
+          "sourceImport": "@syntrofic/core/MultiSelector"
+        },
+        {
+          "name": "Pagination",
+          "pkg": "@syntrofic/core",
+          "key": "core__Pagination",
+          "sourceImport": "@syntrofic/core/Pagination"
+        },
+        {
+          "name": "SegmentedControl",
+          "pkg": "@syntrofic/core",
+          "key": "core__SegmentedControl",
+          "sourceImport": "@syntrofic/core/SegmentedControl"
+        },
+        {
+          "name": "Spinner",
+          "pkg": "@syntrofic/core",
+          "key": "core__Spinner",
+          "sourceImport": "@syntrofic/core/Spinner"
+        },
+        {
+          "name": "Text",
+          "pkg": "@syntrofic/core",
+          "key": "core__Text",
+          "sourceImport": "@syntrofic/core/Text"
+        },
+        {
+          "name": "ToggleButton",
+          "pkg": "@syntrofic/core",
+          "key": "core__ToggleButton",
+          "sourceImport": "@syntrofic/core/ToggleButton"
+        },
+        {
+          "name": "VStack",
+          "pkg": "@syntrofic/core",
+          "key": "core__VStack",
+          "sourceImport": "@syntrofic/core/VStack"
+        },
+        {
+          "name": "ChartDotGLInteractive",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartDotGLInteractive",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChatUnreadDivider",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatUnreadDivider",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CommentThread",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CommentThread",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaFullscreenButton",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaFullscreenButton",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaVolume",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaVolume",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Stat",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Stat",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ThreeDScatterGL",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDScatterGL",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartAxis",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__ChartAxis",
+          "sourceImport": "@syntrofic/charts"
+        },
+        {
+          "name": "RichTextView",
+          "pkg": "@syntrofic/richtext",
+          "key": "richtext__RichTextView",
+          "sourceImport": "@syntrofic/richtext"
+        }
+      ]
+    },
+    {
+      "slice": "6/8",
+      "targets": [
+        {
+          "name": "Badge",
+          "pkg": "@syntrofic/core",
+          "key": "core__Badge",
+          "sourceImport": "@syntrofic/core/Badge"
+        },
+        {
+          "name": "Card",
+          "pkg": "@syntrofic/core",
+          "key": "core__Card",
+          "sourceImport": "@syntrofic/core/Card"
+        },
+        {
+          "name": "Code",
+          "pkg": "@syntrofic/core",
+          "key": "core__Code",
+          "sourceImport": "@syntrofic/core/Code"
+        },
+        {
+          "name": "DateTimeInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__DateTimeInput",
+          "sourceImport": "@syntrofic/core/DateTimeInput"
+        },
+        {
+          "name": "FileInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__FileInput",
+          "sourceImport": "@syntrofic/core/FileInput"
+        },
+        {
+          "name": "Indicator",
+          "pkg": "@syntrofic/core",
+          "key": "core__Indicator",
+          "sourceImport": "@syntrofic/core/Indicator"
+        },
+        {
+          "name": "Lightbox",
+          "pkg": "@syntrofic/core",
+          "key": "core__Lightbox",
+          "sourceImport": "@syntrofic/core/Lightbox"
+        },
+        {
+          "name": "NavIcon",
+          "pkg": "@syntrofic/core",
+          "key": "core__NavIcon",
+          "sourceImport": "@syntrofic/core/NavIcon"
+        },
+        {
+          "name": "Popover",
+          "pkg": "@syntrofic/core",
+          "key": "core__Popover",
+          "sourceImport": "@syntrofic/core/Popover"
+        },
+        {
+          "name": "SelectableCard",
+          "pkg": "@syntrofic/core",
+          "key": "core__SelectableCard",
+          "sourceImport": "@syntrofic/core/SelectableCard"
+        },
+        {
+          "name": "Stack",
+          "pkg": "@syntrofic/core",
+          "key": "core__Stack",
+          "sourceImport": "@syntrofic/core/Stack"
+        },
+        {
+          "name": "TextArea",
+          "pkg": "@syntrofic/core",
+          "key": "core__TextArea",
+          "sourceImport": "@syntrofic/core/TextArea"
+        },
+        {
+          "name": "Token",
+          "pkg": "@syntrofic/core",
+          "key": "core__Token",
+          "sourceImport": "@syntrofic/core/Token"
+        },
+        {
+          "name": "VisuallyHidden",
+          "pkg": "@syntrofic/core",
+          "key": "core__VisuallyHidden",
+          "sourceImport": "@syntrofic/core/VisuallyHidden"
+        },
+        {
+          "name": "ChartHeatmapGL",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartHeatmapGL",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChatVirtualizer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChatVirtualizer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "DialogHeroHeader",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__DialogHeroHeader",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaPlaybackRate",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlaybackRate",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "NavigationScreen",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__NavigationScreen",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "SVGIcon",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__SVGIcon",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ThreeDSurface",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDSurface",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartGrid",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__ChartGrid",
+          "sourceImport": "@syntrofic/charts"
+        },
+        {
+          "name": "VegaChart",
+          "pkg": "@syntrofic/vega",
+          "key": "vega__VegaChart",
+          "sourceImport": "@syntrofic/vega"
+        }
+      ]
+    },
+    {
+      "slice": "7/8",
+      "targets": [
+        {
+          "name": "Banner",
+          "pkg": "@syntrofic/core",
+          "key": "core__Banner",
+          "sourceImport": "@syntrofic/core/Banner"
+        },
+        {
+          "name": "Carousel",
+          "pkg": "@syntrofic/core",
+          "key": "core__Carousel",
+          "sourceImport": "@syntrofic/core/Carousel"
+        },
+        {
+          "name": "CodeBlock",
+          "pkg": "@syntrofic/core",
+          "key": "core__CodeBlock",
+          "sourceImport": "@syntrofic/core/CodeBlock"
+        },
+        {
+          "name": "Dialog",
+          "pkg": "@syntrofic/core",
+          "key": "core__Dialog",
+          "sourceImport": "@syntrofic/core/Dialog"
+        },
+        {
+          "name": "FormLayout",
+          "pkg": "@syntrofic/core",
+          "key": "core__FormLayout",
+          "sourceImport": "@syntrofic/core/FormLayout"
+        },
+        {
+          "name": "InfoTip",
+          "pkg": "@syntrofic/core",
+          "key": "core__InfoTip",
+          "sourceImport": "@syntrofic/core/InfoTip"
+        },
+        {
+          "name": "Link",
+          "pkg": "@syntrofic/core",
+          "key": "core__Link",
+          "sourceImport": "@syntrofic/core/Link"
+        },
+        {
+          "name": "NavItem",
+          "pkg": "@syntrofic/core",
+          "key": "core__NavItem",
+          "sourceImport": "@syntrofic/core/NavItem/navItemStyles.stylex"
+        },
+        {
+          "name": "PowerSearch",
+          "pkg": "@syntrofic/core",
+          "key": "core__PowerSearch",
+          "sourceImport": "@syntrofic/core/PowerSearch"
+        },
+        {
+          "name": "Selector",
+          "pkg": "@syntrofic/core",
+          "key": "core__Selector",
+          "sourceImport": "@syntrofic/core/Selector"
+        },
+        {
+          "name": "StatusDot",
+          "pkg": "@syntrofic/core",
+          "key": "core__StatusDot",
+          "sourceImport": "@syntrofic/core/StatusDot"
+        },
+        {
+          "name": "TextInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__TextInput",
+          "sourceImport": "@syntrofic/core/TextInput"
+        },
+        {
+          "name": "Tokenizer",
+          "pkg": "@syntrofic/core",
+          "key": "core__Tokenizer",
+          "sourceImport": "@syntrofic/core/Tokenizer"
+        },
+        {
+          "name": "AudioPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__AudioPlayer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartLine",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartLine",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CircleCheckIndicator",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CircleCheckIndicator",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "DiffViewer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__DiffViewer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaPlayButton",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlayButton",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "NavigationStack",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__NavigationStack",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "TabBar",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TabBar",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Tour",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Tour",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartLegend",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__ChartLegend",
+          "sourceImport": "@syntrofic/charts"
+        }
+      ]
+    },
+    {
+      "slice": "8/8",
+      "targets": [
+        {
+          "name": "Blockquote",
+          "pkg": "@syntrofic/core",
+          "key": "core__Blockquote",
+          "sourceImport": "@syntrofic/core/Blockquote"
+        },
+        {
+          "name": "Center",
+          "pkg": "@syntrofic/core",
+          "key": "core__Center",
+          "sourceImport": "@syntrofic/core/Center"
+        },
+        {
+          "name": "Collapsible",
+          "pkg": "@syntrofic/core",
+          "key": "core__Collapsible",
+          "sourceImport": "@syntrofic/core/Collapsible"
+        },
+        {
+          "name": "Divider",
+          "pkg": "@syntrofic/core",
+          "key": "core__Divider",
+          "sourceImport": "@syntrofic/core/Divider"
+        },
+        {
+          "name": "Grid",
+          "pkg": "@syntrofic/core",
+          "key": "core__Grid",
+          "sourceImport": "@syntrofic/core/Grid"
+        },
+        {
+          "name": "InputGroup",
+          "pkg": "@syntrofic/core",
+          "key": "core__InputGroup",
+          "sourceImport": "@syntrofic/core/InputGroup"
+        },
+        {
+          "name": "List",
+          "pkg": "@syntrofic/core",
+          "key": "core__List",
+          "sourceImport": "@syntrofic/core/List"
+        },
+        {
+          "name": "NavMenu",
+          "pkg": "@syntrofic/core",
+          "key": "core__NavMenu",
+          "sourceImport": "@syntrofic/core/NavMenu"
+        },
+        {
+          "name": "ProgressBar",
+          "pkg": "@syntrofic/core",
+          "key": "core__ProgressBar",
+          "sourceImport": "@syntrofic/core/ProgressBar"
+        },
+        {
+          "name": "SideNav",
+          "pkg": "@syntrofic/core",
+          "key": "core__SideNav",
+          "sourceImport": "@syntrofic/core/SideNav"
+        },
+        {
+          "name": "Stepper",
+          "pkg": "@syntrofic/core",
+          "key": "core__Stepper",
+          "sourceImport": "@syntrofic/core/Stepper"
+        },
+        {
+          "name": "Thumbnail",
+          "pkg": "@syntrofic/core",
+          "key": "core__Thumbnail",
+          "sourceImport": "@syntrofic/core/Thumbnail"
+        },
+        {
+          "name": "Toolbar",
+          "pkg": "@syntrofic/core",
+          "key": "core__Toolbar",
+          "sourceImport": "@syntrofic/core/Toolbar"
+        },
+        {
+          "name": "ChartArea",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartArea",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartStreamGL",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartStreamGL",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CircularProgress",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CircularProgress",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "EmojiPicker",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__EmojiPicker",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlayer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "PageControl",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__PageControl",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "TabBarItem",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TabBarItem",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "TourStep",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TourStep",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ChartSwatch",
+          "pkg": "@syntrofic/charts",
+          "key": "charts__ChartSwatch",
+          "sourceImport": "@syntrofic/charts"
+        }
+      ]
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

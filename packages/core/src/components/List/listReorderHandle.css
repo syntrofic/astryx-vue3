@@ -80,6 +80,6 @@
 
   .astryx-list-item__reorder-handle--in-row-first-line {
     align-self: flex-start;
-    margin-block-start: calc((var(--text-body-leading) - 28px) / 2);
+    margin-top: calc((var(--text-body-leading) - 28px) / 2);
   }
 }

@@ -1,0 +1,48 @@
+{
+  "renderer": "vue",
+  "mode": "affected",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": []
+    },
+    {
+      "slice": "2/8",
+      "targets": []
+    },
+    {
+      "slice": "3/8",
+      "targets": []
+    },
+    {
+      "slice": "4/8",
+      "targets": []
+    },
+    {
+      "slice": "5/8",
+      "targets": [
+        {
+          "name": "MediaVolume",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaVolume",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "6/8",
+      "targets": []
+    },
+    {
+      "slice": "7/8",
+      "targets": []
+    },
+    {
+      "slice": "8/8",
+      "targets": []
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

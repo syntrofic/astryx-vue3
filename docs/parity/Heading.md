@@ -76,3 +76,9 @@ node_modules/.bin/vitest run packages/core/src/components/Heading/Heading.test.t
 
 - 截断 tooltip 的 L5 视觉（定位翻转/碰撞检测）未做像素回归；L2 只比较 SSR 首帧，交互由 Text 单测覆盖。
 - 非法 `level` 的「每实例只警告一次」在生产构建下的行为（依赖 bundler 替换 `process.env.NODE_ENV`）。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 同 Text：`justify` 为 `start` 时不输出 `astryx-heading--justify-start`（官方不设 `text-align`）。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

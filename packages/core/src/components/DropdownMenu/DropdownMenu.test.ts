@@ -9,6 +9,8 @@ import {mount} from '@vue/test-utils';
 import DropdownMenu from './DropdownMenu.vue';
 import DropdownMenuItem from './DropdownMenuItem.vue';
 import DropdownMenuDivider from './DropdownMenuDivider.vue';
+import {LAYER_VIEWPORT_INSET} from '../Layer/layerPositioning';
+import {resolveMenuWidth} from './menuWidth';
 import type {DropdownMenuOption} from './DropdownMenu.types';
 
 const items: DropdownMenuOption[] = [
@@ -87,6 +89,10 @@ describe('DropdownMenu (SSR)', () => {
     expect(menu?.querySelectorAll('[role="menuitem"]').length).toBe(3);
     expect(menu?.querySelector('[role="separator"]')).not.toBeNull();
     expect(triggerEl()?.getAttribute('aria-expanded')).toBe('true');
+    const layer = menu?.closest<HTMLElement>('[data-astryx-layer-root]');
+    expect(layer?.classList.contains('astryx-dropdown-menu__match-trigger')).toBe(true);
+    expect(layer?.style.minWidth).toBe('');
+    expect(layer?.style.getPropertyValue('--astryx-dropdown-menu-custom-width')).toBe('');
     wrapper.unmount();
   });
 
@@ -341,5 +347,81 @@ describe('DropdownMenu (SSR)', () => {
     expect(document.body.textContent).toContain('Header');
     expect(document.body.textContent).toContain('Footer');
     wrapper.unmount();
+  });
+
+  it('applies menuWidth and menuMaxHeight as CSS variables consumed by classes', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {
+        button: {label: 'Filter'},
+        items,
+        header: 'Header',
+        footer: 'Footer',
+        menuWidth: 240,
+        menuMaxHeight: 480,
+      },
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.click();
+    await flush();
+
+    const menu = menuEl();
+    const layer = menu?.closest<HTMLElement>('[data-astryx-layer-root]');
+    const widthExpression = `min(240px, ${LAYER_VIEWPORT_INSET.maxInlineSizeFallback})`;
+    const maxHeightExpression = `min(480px, ${LAYER_VIEWPORT_INSET.maxBlockSize})`;
+
+    expect(layer?.classList.contains('astryx-dropdown-menu__custom-width')).toBe(true);
+    expect(layer?.classList.contains('astryx-dropdown-menu__viewport-max-block-size')).toBe(true);
+    expect(layer?.classList.contains('astryx-dropdown-menu__match-trigger')).toBe(false);
+    expect(layer?.style.getPropertyValue('--astryx-dropdown-menu-custom-width')).toBe(widthExpression);
+    expect(layer?.style.getPropertyValue('--astryx-dropdown-menu-viewport-max-block-size')).toBe(maxHeightExpression);
+    expect(layer?.style.minWidth).toBe('');
+    expect(layer?.style.inlineSize).toBe('');
+    expect(layer?.style.maxBlockSize).toBe('');
+
+    const frame = document.body.querySelector<HTMLElement>('.astryx-dropdown-menu__regions-frame');
+    expect(frame?.classList.contains('astryx-dropdown-menu__max-height')).toBe(true);
+    expect(frame?.style.getPropertyValue('--astryx-dropdown-menu-max-height')).toBe(maxHeightExpression);
+    expect(frame?.style.maxHeight).toBe('');
+    expect(menu?.classList.contains('astryx-dropdown-menu__max-height')).toBe(true);
+    expect(menu?.style.getPropertyValue('--astryx-dropdown-menu-max-height')).toBe(maxHeightExpression);
+    expect(menu?.style.maxHeight).toBe('');
+    expect(menu?.style.minWidth).toBe('');
+    expect(menu?.style.inlineSize).toBe('');
+    wrapper.unmount();
+  });
+
+  it('uses the intrinsic-width variable channel for keyword menuWidth values', async () => {
+    const wrapper = mount(DropdownMenu, {
+      props: {button: {label: 'Actions'}, items, menuWidth: 'fit-content'},
+      attachTo: document.body,
+    });
+    await flush();
+    triggerEl()?.click();
+    await flush();
+    const layer = menuEl()?.closest<HTMLElement>('[data-astryx-layer-root]');
+    expect(layer?.classList.contains('astryx-dropdown-menu__custom-intrinsic-width')).toBe(true);
+    expect(layer?.classList.contains('astryx-dropdown-menu__custom-width')).toBe(false);
+    expect(layer?.style.getPropertyValue('--astryx-dropdown-menu-custom-intrinsic-width')).toBe('fit-content');
+    expect(layer?.style.inlineSize).toBe('');
+    expect(layer?.style.width).toBe('');
+    wrapper.unmount();
+  });
+});
+
+describe('resolveMenuWidth', () => {
+  it('matches the upstream intrinsic-keyword vs clamped-length split', () => {
+    expect(resolveMenuWidth('fit-content')).toEqual({property: 'inlineSize', value: 'fit-content'});
+    expect(resolveMenuWidth(' max-content ')).toEqual({property: 'inlineSize', value: 'max-content'});
+    // `available` is not in the upstream intrinsic/CSS-wide keyword set; it is
+    // treated as a length-authored value and clamped like any other unknown token.
+    expect(resolveMenuWidth('available')).toEqual({
+      property: 'minWidth',
+      value: `min(available, ${LAYER_VIEWPORT_INSET.maxInlineSizeFallback})`,
+    });
+    expect(resolveMenuWidth(240)).toEqual({
+      property: 'minWidth',
+      value: `min(240px, ${LAYER_VIEWPORT_INSET.maxInlineSizeFallback})`,
+    });
   });
 });

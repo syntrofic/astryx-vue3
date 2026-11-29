@@ -15,7 +15,22 @@
 import {filterSignature} from './powerSearchSheetDraft';
 import type {SearchSource} from '../Typeahead';
 import type {InternalConfig} from './internalConfig';
-import type {PowerSearchField, PowerSearchFilter, PowerSearchItem} from './PowerSearch.types';
+import type {
+  PowerSearchField,
+  PowerSearchFilter,
+  PowerSearchItem,
+  PowerSearchOperator,
+} from './PowerSearch.types';
+
+/**
+ * 官方 `isSupportedOperator`：value 步是否用 sheet 自带控件（选择行或
+ * popover 编辑器的 sheet 呈现）编辑该操作符的值。`nested` 是唯一例外：
+ * 它由 popover 的内建 NestedEditor 在 value 步正文中渲染，因此每个操作符
+ * 都能打开可编辑的 value 步，没有任何字段被落下。
+ */
+export function isSupportedOperator(operator: PowerSearchOperator): boolean {
+  return operator.value.type !== 'nested';
+}
 
 /** 官方 `fieldMatchesQuery`：label 或 `typeaheadAliases` 包含查询（小写）。 */
 export function fieldMatchesQuery(
@@ -107,4 +122,42 @@ export function resolveFilterIdentityIndex(
   if (preferred && filterSignature(preferred) === signature) return preferredIndex;
   const matches = filters.flatMap((filter, index) => filterSignature(filter) === signature ? [index] : []);
   return matches.length === 1 ? matches[0] : undefined;
+}
+
+/**
+ * 官方 `nearestEditableIndex`（逐条照抄）：删除 `removedIndex` 处的 filter
+ * 后，焦点应落在**剩余行中最近的可编辑行**，距离相同时偏好被删位置**之后**
+ * 的行。`isRowButton` 是 Filters sheet 自己判定「行是不是按钮」的规则：
+ * 字段可交互且 filter 非只读（`nested` 或过期 filter 的行也是按钮）。
+ *
+ * 距离在被删后的新数组下标空间中度量（与官方一致：`nextFilters` 是删除后
+ * 的列表，`removedIndex` 是删除前的下标）。
+ */
+export function nearestEditableIndex(
+  nextFilters: ReadonlyArray<PowerSearchFilter>,
+  removedIndex: number,
+  isRowButton: (filter: PowerSearchFilter) => boolean = filter =>
+    !filter.isReadOnly,
+): number | undefined {
+  const editableIndices = nextFilters.flatMap((candidate, candidateIndex) =>
+    isRowButton(candidate) ? [candidateIndex] : [],
+  );
+  return editableIndices.reduce<number | undefined>((nearest, candidate) => {
+    if (nearest == null) {
+      return candidate;
+    }
+    const candidateDistance = Math.abs(candidate - removedIndex);
+    const nearestDistance = Math.abs(nearest - removedIndex);
+    if (candidateDistance < nearestDistance) {
+      return candidate;
+    }
+    if (
+      candidateDistance === nearestDistance &&
+      candidate >= removedIndex &&
+      nearest < removedIndex
+    ) {
+      return candidate;
+    }
+    return nearest;
+  }, undefined);
 }

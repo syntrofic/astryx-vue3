@@ -94,3 +94,31 @@
 - **验证**：L5 交互态 TextInput 104 ❌ → 0 ❌（141 条：105 ✅ / 36 ➖）；新增单测
   「客户端挂载保留 `.astryx-field`」与「containerClassName 与稳定类合并」（TextInput.test.ts），
   Field 侧另有 className 合并用例。
+
+## 2026-11-28 合成排他性修复（StyleX 整对象替换 ↔ 扁平 CSS）
+
+官方 `stylex.props(inputWrapperStyles.base, …, disabled, inputDisabledFocusStyles.*)` 中，
+后出现的 `borderColor` / `boxShadow` 对象**整体替换** base 同名属性（inputStyles.stylex.ts
+`:focus-within` 键随之消失；inputDisabledFocus.ts:14-104 各 ring 对象只保留自己的恢复条件）。
+扁平 CSS 无法表达整对象替换，修复前共享 `.astryx-field-input__box:focus-within` / base 悬停
+阴影规则在禁用态仍命中，census 里 multi-selector 禁用实例多出 `:focus-within` accent 边框、
+`:focus-within` 焦点环、`:hover` 悬停阴影三行（oracle 只读 `:has(…)` 恢复行）。
+
+修复（`inputStyles.css` + `Field.vue` 内联同步副本，保持一致）：
+
+1. base 的两条 `:focus-within` 规则（含 forced-colors 变体）与 base 悬停阴影规则加
+   `:where(:not(.astryx-field-input__ring[--nested|--self|--within|--input-focus],
+   .astryx-field-input__box--pointer-restored-focus))` 排除（`:where()` 零特异度，
+   级联行为不变）；悬停规则的排除列表同时覆盖
+   `inputStatusHoverShadowStyles` 三个类（官方注释 "This boxShadow replaces the base one
+   whole"）。
+2. 新增共享类 `astryx-field-input__box--pointer-restored-focus`（官方
+   `selectorPresentationStyles.pointerRestoredFocus`，Selector/MultiSelector 共用），
+   声明排在状态规则之前（官方合成序 status 在其后，平级并列 status 获胜）；
+   `inputStyles.ts` 导出 `inputPointerRestoredFocusClass`。
+
+验证：census oracle 对比 multi-selector 全部件状态行 **0 差异**（修复前禁用态多 3 行、
+status/ghost/secondary 悬停多 8 行）；input 家族（multi-selector/selector/text-input/
+number-input/time-input）禁用态 `:focus-within`/`:hover` 行与 oracle 完全一致
+（time-input 2 行 = 官方 withinRing 的 `:focus-within` 恢复，正确保留）；
+`theme-editor-census-oracle-parity` 门禁维持 2/2。Field/MultiSelector vitest 96/96。

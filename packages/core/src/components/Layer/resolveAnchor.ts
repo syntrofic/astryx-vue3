@@ -18,7 +18,7 @@
  * 3. 组件 `defineExpose({el})` 约定暴露的元素 ref（本项目浮动层消费方广泛使用）。
  */
 
-import {isElement, isHTMLElement} from '../../composables';
+import {isElement, isHTMLElement} from '../../composables/nodeType';
 
 /** 把模板 ref 的值解析成真实 HTMLElement。 */
 export function resolveAnchor(value: unknown): HTMLElement | null {

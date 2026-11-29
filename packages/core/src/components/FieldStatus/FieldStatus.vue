@@ -121,8 +121,8 @@ useFieldStatusAnnouncement(
   .astryx-field-status[data-variant='attached'] {
     /* 官方 ATTACHED_OVERLAP = var(--_field-status-overlap, var(--spacing-1-5))。 */
     margin-top: calc(-1 * var(--_field-status-overlap, var(--spacing-1-5)));
-    padding-block-start: calc(var(--_field-status-overlap, var(--spacing-1-5)) + var(--spacing-2));
-    padding-block-end: var(--spacing-2);
+    padding-top: calc(var(--_field-status-overlap, var(--spacing-1-5)) + var(--spacing-2));
+    padding-bottom: var(--spacing-2);
     padding-inline: var(--spacing-2);
     border-end-start-radius: var(--radius-element);
     border-end-end-radius: var(--radius-element);

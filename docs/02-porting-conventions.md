@@ -2,6 +2,8 @@
 
 > 先读 [01-architecture.md](01-architecture.md)。本文是**施工规范 + 验收标准**，与官方源码冲突时以官方为准，并在 `docs/parity/<Name>.md` 登记。
 
+> 事件绑定铁律：Vue 事件绑定禁止写 `:on-change` 这类 kebab event-prop：emit 只查找 `onChange`；内部模板统一写 `@change` 或 React 兼容的精确 camel `:onChange`。
+
 ## 0. 环境
 
 ```bash

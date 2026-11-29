@@ -110,16 +110,16 @@ const compactItems = [{label: 'Overview', onClick: () => select()}, ...PROTOTYPE
       <div class="mobile-prototypes">
         <SideNav class="mobile-prototypes__nav">
           <template #header><SideNavHeading heading="Mobile Prototypes" /></template>
-          <SideNavItem label="Overview" :icon="homeIcon" :is-selected="!selected" :on-click="() => select()" />
+          <SideNavItem label="Overview" :icon="homeIcon" :is-selected="!selected" :onClick="() => select()" />
           <SideNavSection v-for="group in categories" :key="group.category" :title="group.category" is-header-hidden>
             <SideNavItem v-for="item in group.entries" :key="item.id" :label="item.name" :is-selected="selected?.id === item.id"
-              :on-click="() => select(item.id)" />
+              :onClick="() => select(item.id)" />
           </SideNavSection>
           <template #footer>
             <div class="mobile-prototypes__theme-controls">
               <div><DropdownMenu :button="{label: themeLabel, variant: 'ghost', size: 'sm'}" :items="themeItems" has-chevron /></div>
               <Button variant="ghost" size="sm" is-icon-only :label="mode === 'light' ? 'Switch to dark' : 'Switch to light'"
-                :on-click="() => { mode = mode === 'light' ? 'dark' : 'light'; }">
+                :onClick="() => { mode = mode === 'light' ? 'dark' : 'light'; }">
                 <template #icon>
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -140,7 +140,7 @@ const compactItems = [{label: 'Overview', onClick: () => select()}, ...PROTOTYPE
             :items="compactItems" has-chevron />
           <DropdownMenu :button="{label: themeLabel, variant: 'ghost', size: 'sm'}" :items="themeItems" has-chevron />
           <Button variant="ghost" size="sm" :label="mode === 'light' ? 'Switch to dark' : 'Switch to light'"
-            :on-click="() => { mode = mode === 'light' ? 'dark' : 'light'; }" />
+            :onClick="() => { mode = mode === 'light' ? 'dark' : 'light'; }" />
         </div>
 
         <main v-if="!selected" class="mobile-prototypes__gallery">
@@ -156,7 +156,7 @@ const compactItems = [{label: 'Overview', onClick: () => select()}, ...PROTOTYPE
                 <Text type="supporting">{{ group.entries.length }} components</Text>
               </div>
               <div class="mobile-prototypes__cards">
-                <ClickableCard v-for="item in group.entries" :key="item.id" :label="item.name" :on-click="() => select(item.id)">
+                <ClickableCard v-for="item in group.entries" :key="item.id" :label="item.name" :onClick="() => select(item.id)">
                   <div class="mobile-prototypes__card-content">
                     <div class="mobile-prototypes__card-title">
                       <Text type="body" weight="semibold">{{ item.name }}</Text>

@@ -129,11 +129,11 @@ onBeforeUnmount(() => {
         <VStack :gap="2" class="palette-generator__header">
           <HStack v-align="center" h-align="between">
             <Heading :level="3">Palette Generator</Heading>
-            <Button :label="copyStatus === 'Copied' ? copyStatus : 'Copy JSON'" variant="ghost" size="sm" :on-click="copyResults" />
+            <Button :label="copyStatus === 'Copied' ? copyStatus : 'Copy JSON'" variant="ghost" size="sm" :onClick="copyResults" />
           </HStack>
           <Text type="supporting" color="secondary">Experimental AST-008 decision tool. Outputs are candidates, not adopted theme colors.</Text>
           <Text v-if="copyStatus === 'Clipboard unavailable'" type="supporting" role="status">{{ copyStatus }}</Text>
-          <SegmentedControl label="Lab view" :value="labView" :on-change="changeLabView" size="sm">
+          <SegmentedControl label="Lab view" :value="labView" :onChange="changeLabView" size="sm">
             <SegmentedControlItem value="generator" label="Generator" />
             <SegmentedControlItem value="themes" label="Themes" />
           </SegmentedControl>
@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
           <VStack :gap="5">
             <VStack :gap="2">
               <Text type="label" weight="semibold">Algorithm</Text>
-              <SegmentedControl label="Algorithm" :value="algorithmView" :on-change="changeAlgorithm" size="sm">
+              <SegmentedControl label="Algorithm" :value="algorithmView" :onChange="changeAlgorithm" size="sm">
                 <SegmentedControlItem value="oklch" label="OKLCH" />
                 <SegmentedControlItem value="hct" label="HCT-like" />
                 <SegmentedControlItem value="compare" label="Compare" />
@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
             <VStack :gap="2">
               <Text type="label" weight="semibold">Vibrancy presets</Text>
               <SegmentedControl label="Vibrancy preset" :value="vibrancyPreset" size="sm"
-                :on-change="value => { vibrancy = value === 'muted' ? 25 : value === 'vibrant' ? 75 : 50; }">
+                :onChange="value => { vibrancy = value === 'muted' ? 25 : value === 'vibrant' ? 75 : 50; }">
                 <SegmentedControlItem value="muted" label="Muted" />
                 <SegmentedControlItem value="balanced" label="Balanced" />
                 <SegmentedControlItem value="vibrant" label="Vibrant" />
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
               </HStack>
               <VStack :gap="2">
                 <Text type="label" weight="semibold">Stops</Text>
-                <SegmentedControl label="Stop layout" :value="stopPreset" :on-change="value => { stopPreset = value as StopPreset; }" size="sm">
+                <SegmentedControl label="Stop layout" :value="stopPreset" :onChange="value => { stopPreset = value as StopPreset; }" size="sm">
                   <SegmentedControlItem value="full-21" label="21" />
                   <SegmentedControlItem value="compact-11" label="11" />
                   <SegmentedControlItem value="custom" label="Custom" />
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
               <VStack :gap="3">
                 <HStack v-align="center" h-align="between">
                   <Text type="label" weight="semibold">Color families</Text>
-                  <IconButton label="Add family" variant="ghost" size="sm" :icon="null" :on-click="addFamily">
+                  <IconButton label="Add family" variant="ghost" size="sm" :icon="null" :onClick="addFamily">
                     <template #icon><span class="palette-generator__add" aria-hidden="true">+</span></template>
                   </IconButton>
                 </HStack>

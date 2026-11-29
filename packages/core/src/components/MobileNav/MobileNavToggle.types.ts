@@ -1,12 +1,13 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/MobileNav/MobileNavToggle.tsx（类型部分）
 
+import type {VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 /** 官方 `MobileNavToggleProps` 的 Vue 映射。 */
 export interface MobileNavToggleProps {
   /** 自定义内容替代默认汉堡图标。Vue 推荐默认插槽。 */
-  children?: unknown;
+  children?: VNodeChild;
   /**
    * 按钮的可访问名称。
    * @default catalog `@astryx.mobileNav.toggle.open`（'Open navigation'）

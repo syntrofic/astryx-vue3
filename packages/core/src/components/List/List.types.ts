@@ -9,7 +9,7 @@
  *   为官方内部子系统（未移植）的不透明类型别名，见 README 的 TEMP-PENDING。
  */
 
-import type {VNode} from 'vue';
+import type {VNode, VNodeChild} from 'vue';
 import type {AnimatedLayout} from '../../motion/animatedLayout';
 import type {Reorderable} from '../../reorderable/createReorderable';
 import type {XStyle} from '../../utils';
@@ -35,7 +35,7 @@ export type ListContent = string | number | VNode | VNode[] | null | undefined;
 export interface ItemSwipeAction {
   id?: string;
   label: string;
-  icon?: unknown;
+  icon?: VNodeChild;
   onActivate: () => void | Promise<void>;
   isDisabled?: boolean;
   variant?: ItemSwipeActionVariant;

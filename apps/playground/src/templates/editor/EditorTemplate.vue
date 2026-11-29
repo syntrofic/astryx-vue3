@@ -141,10 +141,10 @@ function setCustomize(open: boolean): void {
       </LayoutContent>
     </template>
   </Layout>
-  <Dialog :is-open="mobile && customize" :on-open-change="setCustomize" variant="fullscreen" purpose="info" :padding="0">
+  <Dialog :is-open="mobile && customize" :onOpenChange="setCustomize" variant="fullscreen" purpose="info" :padding="0">
     <Layout height="fill">
       <template #header>
-        <DialogHeader title="Customize" has-divider :on-open-change="setCustomize" />
+        <DialogHeader title="Customize" has-divider :onOpenChange="setCustomize" />
       </template>
       <template #content>
         <LayoutContent :padding="0">

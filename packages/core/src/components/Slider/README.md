@@ -18,7 +18,7 @@ const price = ref<[number, number]>([20, 80]);
 
 <template>
   <!-- 单值（受控；v-model:value 等价于 :value + @update:value） -->
-  <Slider label="Volume" v-model:value="volume" :on-change="v => console.log(v)" />
+  <Slider label="Volume" v-model:value="volume" :onChange="v => console.log(v)" />
 
   <!-- 范围值 -->
   <Slider label="Price range" v-model:value="price" :min="0" :max="100" />

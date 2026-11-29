@@ -86,7 +86,7 @@ const columns: TableColumn<TokenRow>[] = [
           <Heading :level="3">Customize mobile token values</Heading>
           <Text type="body" color="secondary">Overrides apply to the selected spacing preset when Mobile proposal is enabled.</Text>
         </VStack>
-        <Button label="Reset custom values" size="sm" :is-disabled="!Object.keys(overrides).length" :on-click="() => emit('reset')" />
+        <Button label="Reset custom values" size="sm" :is-disabled="!Object.keys(overrides).length" :onClick="() => emit('reset')" />
       </HStack>
       <div class="spacing-tokens__scroll">
         <Table :data="rows" :columns="overrideColumns" id-key="id" density="spacious" dividers="rows" />

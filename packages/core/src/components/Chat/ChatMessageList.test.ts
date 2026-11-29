@@ -27,7 +27,7 @@ describe('ChatMessageList — SSR', () => {
     expect(html).toContain('role="log"');
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain('tabindex="0"');
-    expect(html).toContain('class="astryx-chat-message-list"');
+    expect(html).toContain('class="astryx-chat-message-list astryx-focus-outline--focus-visible"');
     expect(html).toContain('data-density="balanced"');
     expect(html).not.toContain('aria-busy');
   });

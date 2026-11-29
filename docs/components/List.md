@@ -110,7 +110,7 @@ ListItem(props)
 | **reorderable 未移植** | 拖拽/键盘重排/播报/handle/hint 全部未实现；仅接受 prop。`ItemTrailingContext` / `ItemLabelNeededContext` 按官方渲染树提供 `null`/`false`，handle 与 ListReorderHandle 样式（`astryx-list-item__reorder-handle*`）已按官方转写（当前不可达）。 |
 | **animatedLayout 未移植** | 仅保留 isolation 样式分支。 |
 | **内部 ListMarkerScope / ListEdgeScope / ListStaticContext 未移植** | 供 Markdown 等使用；对应 CSS 声明已转写（不可达）。`ctx.task` 的 checkbox marker 与 `hasMarkerGutter` 同理（`astryx-list-item__task-marker` / `--gutter` 规则保留）。 |
-| **布局动画** | `travelling` / `keepPresentation` / `raisedSwipeRow` 未移植（Item 侧同）。 |
+| **布局动画** | `travelling` / `keepPresentation` / `raisedSwipeRow` 已移植（`useListLayoutMotion` = 官方 `listLayoutUpdates.ts` 逐函数移植：僵尸行退场、退场画面保留、swipe 位移结算、进入/FLIP/交叉上浮；两条有界偏差见 `docs/parity/List.md`「重排与动画接线」）。 |
 | **Swipe** | 已接线（ListItem `swipeWithItemKey` + Item attach/层）；输入层复用 `composables/gestures` 的 `createPan`（含触控板连续滚动），settle 动画曲线为最小等价，见 `docs/parity/Swipe.md`。 |
 | 列表边缘补偿 | 依赖容器发布 `--container-padding-*` / `--container-corner-*`；Card/Section 已移植，Layout 容器完备后自动生效。 |
 | `overflow-inline` | spec 抽取为逻辑属性，实际浏览器行为由 `overflow-x: clip` 承担（两者都写）。 |
@@ -132,7 +132,7 @@ ListItem(props)
 ## 验收
 
 ```
-vitest: List 12 + ListItem 17 用例 ✅（29 passed）
+vitest: List 33 + ListItem 18 用例 ✅（51 passed，含布局更新/keepPresentation 回归）
 parity:css List ✅（keys 38 · ✅32 · ⚠️6：content 引号/动态 counter，见 docs/parity/List.md）
 parity:dom List ✅22 / ListItem ✅18（40 fixtures，0 ❌）
 ```
@@ -201,11 +201,12 @@ itemKey/class/id。新增单测：ListItem 重渲染后编号共享列仍为两�
 - `ListMarkerScope` 的 task marker（CheckboxInput）与 `hasMarkerGutter` 未移植（`ctx.task` 不在
   `ListContext` 公开子集内）；`astryx-list-item__task-marker` / `--gutter` 规则保留。
 - ListItem 的触摸命中带已接线（`useHitAreaWatch` + `astryx-list-item--hit-area::after`，
-  见 `docs/parity/composables.md` §5）；布局动画（travelling / keepPresentation）未移植。
+  见 `docs/parity/composables.md` §5）；布局动画（travelling / keepPresentation）已移植，
+  见 `docs/parity/List.md`「重排与动画接线」。
 - Swipe：`List` 的 `overflow-inline: clip`（官方「行滑出时裁剪」）已存在；`ListItem` 的
   `swipe` 经 `swipeWithItemKey(swipe, itemKey)` 交给 `Item`，面板与手势已接线（手势/动画曲线
   为最小等价，见 `docs/parity/Swipe.md`）。`travellingStyles.raisedSwipeRow`（触摸下抬起
-  正在滑动的行）依赖布局动画子系统，未移植。
+  正在滑动的行）的 z-index 规则在 `Item/pressLayer.css`，随 travelling 标记生效。
 - 官方 `Item` 的 `layout="inline"` / `labelLines` / `interactiveRef` 完整委托语义（Vue 用 `interactiveEl`）
   未在 ListItem 对外暴露（ListItem 的 props 面不变）。
 - 依赖 Item 的其它消费方（CheckboxList / RadioList / DropdownMenu / Selector）尚未改为复用 Item；

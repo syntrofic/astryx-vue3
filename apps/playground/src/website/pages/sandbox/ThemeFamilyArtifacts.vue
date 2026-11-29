@@ -48,7 +48,7 @@ const orders = ['before', 'after'] as const;
             label="Active family member"
             layout="fill"
             :value="activeTheme"
-            :on-change="value => { activeTheme = value; }"
+            :onChange="value => { activeTheme = value; }"
           >
             <SegmentedControlItem
               v-for="{label, theme} in familyMembers"

@@ -45,7 +45,7 @@ onBeforeUnmount(cancelDrag);
       <span ref="target" class="motion-press-rig__control" :class="technique === 'transform' ? styles.pressTransform : technique === 'scale' ? styles.pressScale : undefined">
         <Button variant="secondary" :label="labels[technique]" />
       </span>
-      <Button size="sm" variant="ghost" label="Simulate a library drag" :on-click="simulateDrag" />
+      <Button size="sm" variant="ghost" label="Simulate a library drag" :onClick="simulateDrag" />
     </HStack>
     <Text type="supporting" color="secondary">{{ hints[technique] }}</Text>
   </VStack>

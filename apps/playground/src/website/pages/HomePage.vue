@@ -260,7 +260,7 @@ watchEffect(onCleanup => {
 
       <div class="s-hero__dots">
         <Pagination variant="dots" label="Preview Astryx themes"
-          :page="current + 1" :total-pages="HOME_THEMES.length" :on-change="page => goTo(page - 1)" />
+          :page="current + 1" :total-pages="HOME_THEMES.length" :onChange="page => goTo(page - 1)" />
         <VisuallyHidden aria-live="polite">{{ slide.label }} theme</VisuallyHidden>
       </div>
 

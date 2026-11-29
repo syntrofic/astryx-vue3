@@ -153,7 +153,7 @@ import {
                                 @change="archived = $event" />
     </DropdownMenuGroup>
     <DropdownMenuDivider />
-    <DropdownMenuRadioGroup :value="sort" label="Sort by" :on-change="v => (sort = v)">
+    <DropdownMenuRadioGroup :value="sort" label="Sort by" :onChange="v => (sort = v)">
       <DropdownMenuRadioItem value="newest" label="Newest" />
       <DropdownMenuRadioItem value="oldest" label="Oldest" />
     </DropdownMenuRadioGroup>

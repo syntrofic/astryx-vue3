@@ -30,7 +30,7 @@ import {threadLayerClass} from './threadLayer';
 import {commentAnchorId, timelineTime} from './utils';
 import {DEFAULT_COMMENT_REACTIONS, type CommentData, type CommentReaction, type CommentThreadData, type CommentThreadSharedProps, type CommentVersion} from './types';
 
-const layerClass = inject(threadLayerClass);
+const layerClass = inject(threadLayerClass, undefined);
 const props = defineProps<{
   comment: CommentData; host: CommentThreadSharedProps; isOpen?: boolean; isRoot?: boolean; isEditing?: boolean; isParentResolved?: boolean; areActionsBusy?: boolean;
   onReply?: () => void; onEdit?: () => void;
@@ -85,6 +85,7 @@ watch(() => props.comment.isUnread === true, unread => {
 onBeforeUnmount(() => { historyRequest += 1; });
 
 const authorId = computed(() => `${commentAnchorId(props.comment.id)}-author`);
+const timeId = computed(() => `${commentAnchorId(props.comment.id)}-time`);
 const defaultAnchor = () => thread.value?.anchor ? h('blockquote', {
   class: 'astryx-comment-row__quote', style: {borderInlineStartColor: `var(--color-border-${props.host.highlightColor ?? 'yellow'})`},
 }, [thread.value.anchor.quote, thread.value.anchor.status === 'orphaned' ? h(Badge, {label: t('@astryx.comments.outdated')}) : null]) : null;
@@ -146,8 +147,8 @@ function retryDelivery() {
   root.value?.focus();
   void run(() => retry(props.comment.id), t('@astryx.comments.retryFailed'));
 }
-function react(option: typeof options.value[number]) {
-  if (reactable.value && !actionsBusy.value) void run(() => props.host.onReact?.(props.comment.id, option.key, option), t('@astryx.comments.reactionFailed'));
+function react(option: typeof options.value[number], includeOption = true) {
+  if (reactable.value && !actionsBusy.value) void run(() => props.host.onReact?.(props.comment.id, option.key, includeOption ? option : undefined), t('@astryx.comments.reactionFailed'));
 }
 function reactionCountLabel(reaction: CommentReaction) {
   return t('@astryx.comments.reactionCount', {reaction: reactionDescription(t, reaction), count: reaction.count});
@@ -305,7 +306,7 @@ function pickReaction(option: typeof options.value[number]) {
           </Text>
           <Badge v-if="comment.author.kind === 'agent'" variant="neutral" :label="t('@astryx.comments.agentBadge')" />
           <span aria-hidden="true">·</span>
-          <Timestamp :value="timelineTime(comment.createdAt)" format="relative_short" type="body" color="secondary" is-live />
+          <Timestamp :id="timeId" :value="timelineTime(comment.createdAt)" format="relative_short" type="body" color="secondary" is-live />
           <span v-if="comment.isEdited" aria-hidden="true">·</span>
           <Link v-if="comment.isEdited && (host.loadVersions || comment.previousVersions?.length)" ref="historyTrigger"
             :label="t('@astryx.comments.viewHistory')" type="body" color="secondary"
@@ -324,21 +325,21 @@ function pickReaction(option: typeof options.value[number]) {
           v-bind="getContentRevealProps({isLayoutPreserved: true, forceVisibility: menuOpen || pickerOpen ? 'shown' : undefined})" @click.stop>
           <OverflowList v-if="quickActions.length || reactable || (canCopyLink && !linkInMenu)"
             :gap="0.5" collapse-from="end" class-name="astryx-comment-row__direct" data-comment-actions-list="true"
-            :on-overflow-change="changeOverflow">
+            :onOverflowChange="changeOverflow">
             <template v-for="action in quickActions.filter(item => item.id !== 'reply')" :key="action.id">
               <Button v-if="action.id === 'reopen'" :label="action.label" size="sm" variant="ghost"
-                :data-comment-action="action.id" :is-disabled="actionsBusy" :on-click="action.run" />
+                :data-comment-action="action.id" :is-disabled="actionsBusy" :onClick="action.run" />
               <IconButton v-else :label="action.label" :tooltip="action.label" size="sm" variant="ghost"
-                :data-comment-action="action.id" :icon="commentIcon(action.icon)" :is-disabled="actionsBusy" :on-click="action.run" />
+                :data-comment-action="action.id" :icon="commentIcon(action.icon)" :is-disabled="actionsBusy" :onClick="action.run" />
             </template>
             <IconButton v-if="reactable" key="react" :label="t('@astryx.comments.addReaction')" size="sm" variant="ghost" data-comment-action="react"
               aria-haspopup="dialog" :aria-expanded="pickerOpen" :tooltip="pickerOpen ? undefined : t('@astryx.comments.addReaction')"
-              :is-disabled="actionsBusy" :icon="commentIcon('addReaction')" :on-click="togglePicker" />
+              :is-disabled="actionsBusy" :icon="commentIcon('addReaction')" :onClick="togglePicker" />
             <IconButton v-for="action in quickActions.filter(item => item.id === 'reply')" :key="action.id"
               :label="action.label" :tooltip="action.label" size="sm" variant="ghost"
-              :data-comment-action="action.id" :icon="commentIcon(action.icon)" :is-disabled="actionsBusy" :on-click="action.run" />
+              :data-comment-action="action.id" :icon="commentIcon(action.icon)" :is-disabled="actionsBusy" :onClick="action.run" />
             <IconButton v-if="canCopyLink && !linkInMenu" key="link" :label="linkLabel" :tooltip="linkLabel" size="sm" variant="ghost"
-              :icon="copyIcon" data-comment-action="link" :data-link-copied="isCopied || undefined" :on-click="copyLink" />
+              :icon="copyIcon" data-comment-action="link" :data-link-copied="isCopied || undefined" :onClick="copyLink" />
           </OverflowList>
           <Popover v-if="reactable && actionsCluster" :anchor="actionsCluster" :is-open="pickerOpen" :class-name="layerClass"
             @open-change="open => { pickerOpen = open; }" width="fit-content"
@@ -348,14 +349,14 @@ function pickReaction(option: typeof options.value[number]) {
                 <IconButton v-for="option in options" :key="option.key" :label="reactionDescription(t, option)"
                   :tooltip="reactionDescription(t, option)" variant="ghost" :data-reaction-option="option.key"
                   :icon="h(Text, {as: 'span', type: 'large'}, () => option.label)" :is-disabled="actionsBusy"
-                  :on-click="() => pickReaction(option)" />
+                  :onClick="() => pickReaction(option)" />
               </HStack>
             </template>
           </Popover>
           <Custom kind="actions" />
           <div v-if="allMenuItems.length" class="astryx-comment-row__more" data-comment-more-menu="true">
             <DropdownMenu :items="allMenuItems" :button="menuButton" :has-chevron="false" :class-name="layerClass" alignment="end" presentation="adaptive" menu-width="calc(var(--spacing-8) * 5)"
-              :on-open-change="open => { menuOpen = open; }" />
+              :onOpenChange="open => { menuOpen = open; }" />
           </div>
         </div>
         <HStack v-if="comment.isUnread === true && !hasUnreadBadgeFaded" align="center"
@@ -379,7 +380,7 @@ function pickReaction(option: typeof options.value[number]) {
           <ToggleButton :label="reactionCountLabel(reaction)" :aria-label="reactionCountLabel(reaction)"
             size="sm" :is-pressed="reaction.reactedByViewer === true" :is-disabled="!reactable"
             :data-comment-reaction="reaction.key" class-name="astryx-comment-row__reaction-toggle"
-            :on-pressed-change="() => react(reaction)">
+            :onPressedChange="() => react(reaction, false)">
             <HStack :gap="1" align="center">
               <Text as="span" type="body" color="primary" weight="normal">{{ reaction.label }}</Text>
               <Text as="span" type="body" color="primary" weight="normal">{{ reaction.count }}</Text>
@@ -392,25 +393,25 @@ function pickReaction(option: typeof options.value[number]) {
         :title="deliveryTitle" :description="deliveryDescription" data-comment-delivery-error="banner">
         <template v-if="host.onRetryComment && !readOnly" #end-content>
           <Button :label="t('@astryx.comments.retry')" size="sm" variant="ghost"
-            :is-disabled="actionsBusy" :on-click="retryDelivery" />
+            :is-disabled="actionsBusy" :onClick="retryDelivery" />
         </template>
       </Banner>
       <div v-if="status && (comment.status !== 'error' || deleteFailureStored)" :role="deleteFailureStored ? undefined : 'status'">
         {{ status }}
         <Button v-if="deleteFailureStored && !deleting" :label="t('@astryx.comments.retry')" size="sm" variant="ghost"
-          :on-click="() => { deleting = true; }" />
+          :onClick="() => { deleting = true; }" />
       </div>
     </div>
-    <AlertDialog v-if="deleting" :is-open="deleting" :on-open-change="cancelDelete" :class-name="layerClass"
+    <AlertDialog v-if="deleting" :is-open="deleting" :onOpenChange="cancelDelete" :class-name="layerClass"
       :title="t('@astryx.comments.deleteTitle')" :description="deleteError ?? t('@astryx.comments.deleteDescription', {name: comment.author.name})"
-      :action-label="t('@astryx.comments.delete')" :is-action-loading="busy" :on-action="remove">
+      :action-label="t('@astryx.comments.delete')" :is-action-loading="busy" :onAction="remove">
       <template #description>
         <AnnounceDeleteFailure />
         {{ deleteError ?? t('@astryx.comments.deleteDescription', {name: comment.author.name}) }}
       </template>
     </AlertDialog>
     <CommentHistoryDialog v-if="historyOpen" :comment="comment" :host="host" :versions="versions"
-      :is-loading="historyBusy" :error="historyError" :on-close="closeHistory" />
+      :is-loading="historyBusy" :error="historyError" :onClose="closeHistory" />
   </article>
 </template>
 

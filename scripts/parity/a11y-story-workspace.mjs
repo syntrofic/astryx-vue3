@@ -100,7 +100,7 @@ export async function workspaceDigest(workspace) {
   return hash.digest('hex');
 }
 
-export function mergeStoryShards(directory, scope, storybookSha) {
+export function mergeStoryShards(directory, scope) {
   const files = shardTools.readShardFiles(directory);
   if (!files.length) throw new Error('No accessibility shard files to merge.');
   const {routes} = files[0].content;
@@ -117,6 +117,26 @@ export function mergeStoryShards(directory, scope, storybookSha) {
   if (new Set(storyIds).size !== storyIds.length || storyIds.some(id => typeof id !== 'string')) {
     throw new Error('Accessibility shard routes contain invalid or duplicate story IDs.');
   }
-  const results = shardTools.mergeA11yShards(files, {storyIds, storybookSha});
-  return {routes, results: storyIds.map(id => results.get(id))};
+  // The audited-artifact pin is validated across the shards themselves: every
+  // shard must have scanned the same snapshot identity. Comparing against a
+  // fresh digest of this checkout would be wrong — a static scan's artifact
+  // is the immutable build it pinned, not whatever the tree holds at merge
+  // time (the merge job may not even run where the scan ran).
+  const results = shardTools.mergeA11yShards(files, {storyIds});
+  const merged = {routes, results: storyIds.map(id => results.get(id))};
+  const shardProvenance = files.map(({content}) => content.provenance ?? {});
+  const pins = [...new Set(files.map(({content}) => content.provenance?.artifactSha ?? content.storybookSha ?? null))];
+  if (pins.length === 1 && pins[0]) {
+    // Preserve the identity fields that agree across every shard. In
+    // particular, a merged prebuilt-artifact report must still say it was a
+    // static scan of that dist, not merely carry an opaque pin.
+    const provenance = {artifactSha: pins[0]};
+    for (const key of ['scanMode', 'buildMode', 'treeDigestAtBuild', 'treeDigestAtResolution', 'distSha']) {
+      const values = [...new Set(shardProvenance.map(item => item[key]).filter(value => value != null))];
+      if (values.length === 1 && values[0] != null) provenance[key] = values[0];
+    }
+    if (shardProvenance.some(item => item.treeChangedAfterBuild)) provenance.treeChangedAfterBuild = true;
+    merged.provenance = provenance;
+  }
+  return merged;
 }

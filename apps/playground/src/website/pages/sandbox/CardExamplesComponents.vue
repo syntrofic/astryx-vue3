@@ -144,15 +144,15 @@ const inputOption = ref('Option A');
       <VStack :gap="4">
         <Heading :level="3">Notifications</Heading>
         <Text type="supporting" color="secondary">Choose what you want to be notified about.</Text>
-        <CheckboxInput label="Select all" :value="selectAll" :on-change="value => { selectAll = value; }" />
+        <CheckboxInput label="Select all" :value="selectAll" :onChange="value => { selectAll = value; }" />
         <Divider />
-        <CheckboxInput label="Transaction alerts" :value="txnAlerts" :on-change="value => { txnAlerts = value; }" />
+        <CheckboxInput label="Transaction alerts" :value="txnAlerts" :onChange="value => { txnAlerts = value; }" />
         <Text type="supporting" color="secondary">Deposits, withdrawals, and transfers.</Text>
-        <CheckboxInput label="Security alerts" :value="secAlerts" :on-change="value => { secAlerts = value; }" />
+        <CheckboxInput label="Security alerts" :value="secAlerts" :onChange="value => { secAlerts = value; }" />
         <Text type="supporting" color="secondary">Login attempts and account changes.</Text>
-        <CheckboxInput label="Goal milestones" :value="goalMilestones" :on-change="value => { goalMilestones = value; }" />
+        <CheckboxInput label="Goal milestones" :value="goalMilestones" :onChange="value => { goalMilestones = value; }" />
         <Text type="supporting" color="secondary">Updates at 25%, 50%, 75%, and 100%.</Text>
-        <CheckboxInput label="Market updates" :value="marketUpdates" :on-change="value => { marketUpdates = value; }" />
+        <CheckboxInput label="Market updates" :value="marketUpdates" :onChange="value => { marketUpdates = value; }" />
         <Text type="supporting" color="secondary">Daily portfolio summary and price alerts.</Text>
         <Button label="Save Preferences" variant="primary" class="card-examples__full-width" />
       </VStack>
@@ -205,8 +205,8 @@ const inputOption = ref('Option A');
             <Token label="Gray" color="gray" />
           </HStack>
           <HStack :gap="2" v-align="center" wrap="wrap">
-            <Token v-if="showRemovable" label="Removable" :on-remove="() => { showRemovable = false; }" />
-            <Token label="Clickable" :on-click="() => {}" />
+            <Token v-if="showRemovable" label="Removable" :onRemove="() => { showRemovable = false; }" />
+            <Token label="Clickable" :onClick="() => {}" />
             <Token label="Disabled" is-disabled />
           </HStack>
         </VStack>

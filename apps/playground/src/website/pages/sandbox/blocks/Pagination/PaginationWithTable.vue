@@ -38,7 +38,7 @@ const pageData = computed(() => ALL_DATA.slice(start.value, start.value + PAGE_S
       :data="pageData"
     />
     <Pagination
-      :page="page" :on-change="next => page = next"
+      :page="page" :onChange="next => page = next"
       :total-items="ALL_DATA.length"
       :page-size="PAGE_SIZE"
       variant="count"

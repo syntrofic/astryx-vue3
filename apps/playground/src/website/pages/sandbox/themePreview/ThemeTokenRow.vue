@@ -71,10 +71,10 @@ function snapToMatch() {
             :ramp-seeds="rampSeeds" :initial-ramp="pick?.rampName" :initial-tone="pick?.tone" @choose="choose" />
         </template>
       </Popover>
-      <Button v-if="override" label="reset" variant="ghost" size="sm" :on-click="() => emit('reset')" />
+      <Button v-if="override" label="reset" variant="ghost" size="sm" :onClick="() => emit('reset')" />
       <Button v-else-if="match && !snapsCleanly" label="snap" variant="ghost" size="sm"
         :tooltip="`Snap to ${match.rampName} T${match.tone}${activeAlpha < 1 ? ` · ${Math.round(activeAlpha * 100)}%` : ''} (ΔE ${match.deltaE.toFixed(1)})`"
-        :on-click="snapToMatch" />
+        :onClick="snapToMatch" />
     </div>
   </div>
 </template>

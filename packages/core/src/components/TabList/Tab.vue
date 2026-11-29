@@ -46,6 +46,8 @@
 
 import {computed, h, isVNode, shallowRef, toRef, useAttrs, useSlots, type Component, type FunctionalComponent, type VNodeChild} from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
+import {focusOutlineStyles} from '../../utils/focusOutline';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {useDevWarning} from '../../composables/useDevWarning';
 import {usePressFeedback} from '../../composables/usePressFeedback';
@@ -184,6 +186,11 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
+    // 官方 focusOutlineProps.focusVisible(styles.base, …, !isDisabled && tabScope,
+    // !isDisabled && interactionOverlayStyles.pressedAlpha)：按压强度与释放动画
+    // 写在 tab 自身，hover 层继承强度变量涂装（见 tab-extra.css 与下方 hover 规则）。
+    focusOutlineStyles.focusVisible,
+    !isDisabled.value && interactionOverlayStyles.pressedAlpha,
     isSelected.value && 'astryx-tab--selected',
     isFill.value ? 'astryx-tab--fill' : 'astryx-tab--hug',
     `astryx-tab--size-${ctx.size}`,
@@ -270,21 +277,9 @@ defineExpose({el: rootEl});
     }
   }
 
-  /* 触摸按压：控制器写 data-astryx-press，强度变量驱动 image 层。 */
-  .astryx-tab {
-    --_press-paint: color-mix(
-      in srgb,
-      var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),
-      transparent
-    );
-    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
-  }
-
-  .astryx-tab[data-astryx-press='on'],
-  .astryx-tab[data-astryx-press='fading'] {
-    --astryx-press-alpha: 1;
-  }
-
+  /* 触摸按压：interactionOverlayStyles.pressedAlpha 共享类在 tab 自身声明
+     --_press-paint / --astryx-press-alpha 强度与释放动画（官方同）；hover 层
+     继承强度变量涂装 image 层。 */
   @media (pointer: coarse) {
     .astryx-tab[data-astryx-press='on'] .astryx-tab__hover,
     .astryx-tab[data-astryx-press='fading'] .astryx-tab__hover {

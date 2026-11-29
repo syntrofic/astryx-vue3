@@ -121,7 +121,7 @@ export {CheckboxIndicator, CheckIndicator, defaultIndicators, getIndicator, getT
 export type {CheckboxIndicatorProps, CheckIndicatorProps, CoreIndicatorName, IndicatorPosition, IndicatorRegistrySource, IndicatorStateProps, IndicatorType, RadioIndicatorProps} from './components/Indicator';
 export {InfoTip} from './components/InfoTip';
 export type {InfoTipContent, InfoTipProps, InfoTipSize} from './components/InfoTip';
-export {groupStyles, InputGroup, InputGroupContext, InputGroupInternalContext, inputGroupItemProps, InputGroupText, useInputGroup, useInputGroupContext, useInputGroupInternal, useSize} from './components/InputGroup';
+export {groupStyles, InputGroup, InputGroupContext, InputGroupInternalContext, inputGroupItemProps, InputGroupText, useInputGroup, useInputGroupContext, useInputGroupInternal} from './components/InputGroup';
 export type {InputGroupContextValue, InputGroupInternalContextValue, InputGroupProps, InputGroupSize, InputGroupTextProps} from './components/InputGroup';
 export {Item, ItemDescriptionContext, ItemLabelContext, ItemLabelNeededContext, ItemListRowContext, ItemMarkerColumnsContext, ItemTrailingContext, provideItemDescription, provideItemLabel, provideItemLabelNeeded, provideItemListRow, provideItemMarkerColumns, provideItemTrailing, useItemDescription, useItemLabel, useItemLabelNeeded, useItemListRow, useItemMarkerColumns, useItemTrailing} from './components/Item';
 export type {ItemAlign, ItemContent, ItemContextValue, ItemDensity, ItemProps, ItemSwipeAction, ItemSwipeActions, ItemSwipeActionVariant, ItemSwipeBehavior, Swipe} from './components/Item';
@@ -182,7 +182,7 @@ export {getSelectableOptionEntries, getSelectableOptions, isDivider, isOptionDat
 export type {ComboboxFieldHandlers, ComboboxFieldProps, ComboboxListboxProps, ComboboxOptionProps, SelectableOptionEntry, SelectorContent, SelectorDivider, SelectorEmits, SelectorHandle, SelectorIcon, SelectorIdSet, SelectorOptionData, SelectorOptionProps, SelectorOptionType, SelectorPresentation, SelectorProps, SelectorPropsBase, SelectorPropsClearable, SelectorPropsNonClearable, SelectorResolvedProps, SelectorSection, SelectorSize, SelectorStatus, SelectorStatusPlacement, SelectorStatusType, SelectorVariant, UseComboboxFieldOptions, UseComboboxOptions, UseComboboxResult, UseSelectedItemOffsetOptions, UseSelectedItemOffsetResult} from './components/Selector';
 export {SideNav, SideNavCollapseButton, SideNavCollapseContext, SideNavHeading, SideNavItem, SideNavItemDepthContext, SideNavRenderContext, SideNavSection, useSideNavCollapse, useSideNavRenderMode} from './components/SideNav';
 export type {NavItemSize, SideNavCollapseButtonProps, SideNavCollapseState, SideNavCollapsibleConfig, SideNavControlledCollapsible, SideNavHeadingProps, SideNavImperativeCollapseHandle, SideNavItemProps, SideNavProps, SideNavRenderMode, SideNavSectionProps} from './components/SideNav';
-export {provideSize, SizeContext, SizeProvider} from './components/SizeContext';
+export {provideSize, SizeContext, SizeProvider, useSize} from './components/SizeContext';
 export type {ElementSize, SizeContextValue} from './components/SizeContext';
 export {Skeleton} from './components/Skeleton';
 export type {SkeletonProps, SkeletonRadius} from './components/Skeleton';
@@ -237,7 +237,7 @@ export type {BaseTypeaheadDialogMenuInfo, BaseTypeaheadHandle, BaseTypeaheadList
 export {VisuallyHidden} from './components/VisuallyHidden';
 export type {VisuallyHiddenProps} from './components/VisuallyHidden';
 
-// 同名导出消歧（保留首个来源）：176 项
+// 同名导出消歧（保留首个来源）：175 项
 //   composeEventHandlers: ./utils（跳过 ./composables）
 //   devError: ./utils（跳过 ./composables）
 //   devWarn: ./utils（跳过 ./composables）
@@ -340,7 +340,6 @@ export type {VisuallyHiddenProps} from './components/VisuallyHidden';
 //   useTypeahead: ./composables（跳过 ./components/Selector）
 //   UseTypeaheadOptions: ./composables（跳过 ./components/Selector）
 //   UseTypeaheadReturn: ./composables（跳过 ./components/Selector）
-//   useSize: ./components/InputGroup（跳过 ./components/SizeContext）
 //   HStack: ./components/HStack（跳过 ./components/Stack）
 //   HStackProps: ./components/HStack（跳过 ./components/Stack）
 //   Stack: ./components/Layout（跳过 ./components/Stack）

@@ -21,8 +21,8 @@
         :is-read-only="effectiveReadOnly"
         :is-loading="isBusy"
         :size="checkboxSize"
-        :on-toggle="handleToggle"
-        :on-control-click="handleControlClick" />
+        :onToggle="handleToggle"
+        :onControlClick="handleControlClick" />
     </template>
     <template v-if="isRichLabel" #label>
       <span v-if="namesFromVisibleLabel" :id="labelId">

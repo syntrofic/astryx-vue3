@@ -22,7 +22,7 @@ const showToast = useToast();
       </Text>
       <Stack direction="horizontal" :gap="3" v-align="center">
         <Button v-for="{size, label} in SIZES" :key="size" :label="label" variant="primary" :size="size"
-          :on-click="() => showToast({ body: `Demo: the ${label.toLowerCase()} button’s action would run here`, })" />
+          :onClick="() => showToast({ body: `Demo: the ${label.toLowerCase()} button’s action would run here`, })" />
       </Stack>
     </Stack>
     <Stack direction="vertical" :gap="1">
@@ -31,7 +31,7 @@ const showToast = useToast();
       </Text>
       <Stack direction="horizontal" :gap="3" v-align="center">
         <Button v-for="{size, label} in SIZES" :key="size" :label="label" variant="secondary" :size="size"
-          :on-click="() => showToast({ body: `Demo: the ${label.toLowerCase()} button’s action would run here`, })" />
+          :onClick="() => showToast({ body: `Demo: the ${label.toLowerCase()} button’s action would run here`, })" />
       </Stack>
     </Stack>
   </Stack>

@@ -87,7 +87,7 @@ const accessibleLabel = computed(() => props.title ?? (primary.value.length > 0
 const coloredSeries = computed(() => {
   const needsColor = primary.value.filter(series => series.color == null);
   const palette = colors.categorical(Math.max(needsColor.length, 1));
-  needsColor.forEach((series, index) => { toRaw(series)._resolvedColor = palette[index]; });
+  needsColor.forEach((series, index) => { toRaw(series)._resolvedColor = palette[index % palette.length]; });
   return props.series.slice();
 });
 const chartLegend = computed(() => {
@@ -195,7 +195,7 @@ provideChart({
             <g :clip-path="`url(#${clipId})`"><component :is="renderSeries" /></g>
             <slot name="axes"><component :is="renderAxes" v-if="axes" /></slot>
             <rect x="0" y="0" :width="width" :height="height" fill="transparent"
-              @pointermove="pointerMove" @pointerleave="pointerLeave" @pointercancel="pointerLeave" />
+              @pointermove="pointerMove" @pointerleave="pointerLeave" />
             <slot name="interactions"><component :is="renderInteractions" v-if="interactions" /></slot>
             <ChartTooltip v-if="tooltip" v-bind="tooltipConfig" :series="coloredSeries" />
             <slot><component :is="renderChildren" v-if="children" /></slot>

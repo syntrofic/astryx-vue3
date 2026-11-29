@@ -103,7 +103,7 @@ const visibilities: Record<string, string> = {invite: 'Invite only', domain: 'Sa
           <Heading :level="1">Create workspace</Heading>
           <Button label="Cancel" variant="ghost" @click="toast({body: 'Demo: workspace creation would be cancelled here', uniqueID: 'cancel-workspace'})" />
         </HStack>
-        <Stepper :active-step="step" :on-step-click="goTo" label="Create workspace progress">
+        <Stepper :active-step="step" :onStepClick="goTo" label="Create workspace progress">
           <Step v-for="(stage, index) in STEPS" :key="stage.label" :step="index" v-bind="stage"
             :status="attempted.has(index) && Object.keys(errors[index] ?? {}).length ? 'error' : undefined" />
         </Stepper>

@@ -32,7 +32,7 @@
         <InputClearButton
           v-if="hasClear && currentValue !== undefined && !isEffectivelyDisabled"
           :label="clearLabel"
-          :on-click="handleClear" />
+          :onClick="handleClear" />
         <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       </div>
 
@@ -357,7 +357,8 @@ function handleNativeTimeChange(newTime: string | undefined): void {
 
 function handleClear(): void {
   nativeTimeDraft.value = undefined;
-  dateRejectionMessage.value = null;
+  // 官方 handleClear 不直接清 native date rejection：值被调用方接受并替换时，
+  // NativeDateSegment 自己结束拒绝；受控调用方拒绝 clear 时拒绝态保留。
   fireChange(undefined);
 }
 

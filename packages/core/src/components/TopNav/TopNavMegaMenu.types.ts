@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavMegaMenu.tsx（类型部分）
 
+import type {Component, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 /**
@@ -11,9 +12,9 @@ export interface TopNavMegaMenuProps {
   /** trigger 的可见文案。 */
   label: string;
   /** 菜单条目区（通常是若干 TopNavMegaMenuItem）。Vue 推荐 `#items` 插槽。 */
-  items?: unknown;
+  items?: VNodeChild | Component;
   /** 右侧推荐区（桌面）/ 抽屉底部（移动）。Vue 推荐 `#featured` 插槽。 */
-  featured?: unknown;
+  featured?: VNodeChild | Component;
   /**
    * hover 打开延迟（ms）。
    * @default 150

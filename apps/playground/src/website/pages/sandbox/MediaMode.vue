@@ -72,7 +72,7 @@ onUnmounted(() => controller.abort());
     </div>
     <HStack :gap="2" wrap="wrap">
       <Button v-for="id in algorithms" :key="id" :label="ALGO_INFO[id].label" :variant="algo === id ? 'primary' : 'secondary'"
-        size="sm" :aria-pressed="algo === id" :on-click="() => { algo = id; }" />
+        size="sm" :aria-pressed="algo === id" :onClick="() => { algo = id; }" />
     </HStack>
     <Text type="supporting" color="secondary">{{ ALGO_INFO[algo].description }}</Text>
     <template v-for="kind in ['Solid Colors', 'Real Images']" :key="kind">

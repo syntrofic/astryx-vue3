@@ -60,35 +60,35 @@ function insert() {
 </script>
 
 <template>
-  <Dialog :is-open="isOpen" :on-open-change="open => {if (!open) close();}" purpose="form" :width="460">
+  <Dialog :is-open="isOpen" :onOpenChange="open => {if (!open) close();}" purpose="form" :width="460">
     <Layout>
       <template #header>
-        <DialogHeader title="Insert image" subtitle="A sample, a URL, or a file from this machine." :on-open-change="close" />
+        <DialogHeader title="Insert image" subtitle="A sample, a URL, or a file from this machine." :onOpenChange="close" />
       </template>
       <template #content>
         <LayoutContent>
           <VStack :gap="3">
-            <SegmentedControl size="sm" label="Image source" :value="source" :on-change="changeSource">
+            <SegmentedControl size="sm" label="Image source" :value="source" :onChange="changeSource">
               <SegmentedControlItem value="sample" label="Sample" />
               <SegmentedControlItem value="url" label="URL" />
               <SegmentedControlItem value="file" label="File" />
             </SegmentedControl>
             <VStack v-if="source === 'sample'" :gap="2">
               <SegmentedControl size="sm" label="Sample image" layout="fill" :value="sampleKey"
-                :on-change="value => sampleKey = value">
+                :onChange="value => sampleKey = value">
                 <SegmentedControlItem v-for="image in IMAGE_SAMPLES" :key="image.key" :value="image.key" :label="image.label" />
               </SegmentedControl>
               <img :alt="sample.altText" :src="sample.src" class="image-preview" />
             </VStack>
             <TextInput v-if="source === 'url'" size="sm" label="Image URL"
               description="Any URL the page can load, including a data URL."
-              placeholder="https://example.com/photo.jpg" :value="url" :on-change="value => url = value" has-auto-focus />
+              placeholder="https://example.com/photo.jpg" :value="url" :onChange="value => url = value" has-auto-focus />
             <FileInput v-if="source === 'file'" label="Image file"
               description="Read in the browser as a data URL. Nothing is uploaded."
-              accept="image/*" mode="dropzone" :value="file" :on-change="changeFile" />
+              accept="image/*" mode="dropzone" :value="file" :onChange="changeFile" />
             <TextInput size="sm" label="Alt text" description="What the image says, for people who cannot see it."
               :placeholder="source === 'sample' ? sample.altText : 'Describe the image'"
-              :value="altText" :on-change="value => altText = value" />
+              :value="altText" :onChange="value => altText = value" />
           </VStack>
         </LayoutContent>
       </template>

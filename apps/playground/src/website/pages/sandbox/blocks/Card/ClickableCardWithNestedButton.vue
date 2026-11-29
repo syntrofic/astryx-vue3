@@ -17,7 +17,7 @@ const toast = useToast();
         <Text type="body" color="secondary">$79.99</Text>
       </VStack>
       <Button label="Add to cart" variant="primary"
-        :on-click="() => toast({body: 'Demo: Wireless Headphones would be added to your cart here'})" />
+        :onClick="() => toast({body: 'Demo: Wireless Headphones would be added to your cart here'})" />
     </VStack>
   </ClickableCard>
 </template>

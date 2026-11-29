@@ -78,8 +78,8 @@ function renderAnchor(option: SelectorOptionData) {
         <Divider />
         <VStack :gap="3">
           <Switch label="Mobile adaptation" description="Adjust the scale on touch devices. Off = mobile matches desktop exactly."
-            :value="adapt" :on-change="value => { adapt = value; }" label-position="start" label-spacing="spread" />
-          <SegmentedControl v-if="adapt" label="Adaptation strategy" size="sm" layout="fill" :value="mode" :on-change="changeMode">
+            :value="adapt" :onChange="value => { adapt = value; }" label-position="start" label-spacing="spread" />
+          <SegmentedControl v-if="adapt" label="Adaptation strategy" size="sm" layout="fill" :value="mode" :onChange="changeMode">
             <SegmentedControlItem value="lift" label="Lift" />
             <SegmentedControlItem value="pin" label="Pin" />
             <SegmentedControlItem value="custom" label="Custom" />
@@ -101,19 +101,19 @@ function renderAnchor(option: SelectorOptionData) {
             @update:value="value => { if (value !== null) pinStep = Number(value); }" />
           <HStack v-if="pinStep !== recommended" :gap="1" v-align="center">
             <Text type="supporting" color="secondary">Recommended for this scale: {{ recommendedLabel }}</Text>
-            <Button variant="ghost" size="sm" label="Use" :on-click="() => { pinStep = recommended; }" />
+            <Button variant="ghost" size="sm" label="Use" :onClick="() => { pinStep = recommended; }" />
           </HStack>
         </VStack>
         <VStack v-if="adapt && mode === 'custom'" :gap="2">
           <HStack justify="between" v-align="center">
             <Text type="label" color="secondary">Mobile sizes</Text>
-            <Button size="sm" variant="secondary" label="Reset" :on-click="() => { overrides = {}; }" />
+            <Button size="sm" variant="secondary" label="Reset" :onClick="() => { overrides = {}; }" />
           </HStack>
           <HStack v-for="role in ROLES" :key="role.name" :gap="3" v-align="center" justify="between">
             <StackItem size="fill" class="mobile-type__role"><Text :max-lines="1">{{ readableName(role.name) }}</Text></StackItem>
             <NumberInput :label="readableName(role.name)" is-label-hidden size="sm" units="px"
               :min="8" :max="200" :step="1" :value="mobile[role.name]"
-              :on-change="value => setOverride(role.name, value)" />
+              :onChange="value => setOverride(role.name, value)" />
           </HStack>
         </VStack>
         <template v-if="adapt">

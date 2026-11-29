@@ -54,7 +54,7 @@ defineExpose({el: root});
       </Tooltip>
       <ReactionPill v-else :reaction="reaction" />
     </template>
-    <ChatEmojiPicker v-if="onAdd" :label="addLabel" :emojis="emojis" :on-select="onAdd">
+    <ChatEmojiPicker v-if="onAdd" :label="addLabel" :emojis="emojis" :onSelect="onAdd">
       <Tooltip :content="addLabel">
         <button type="button" class="astryx-chat-reaction-bar__add" :aria-label="addLabel">+</button>
       </Tooltip>

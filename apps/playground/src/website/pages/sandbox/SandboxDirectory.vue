@@ -54,7 +54,7 @@ function selectCategory(value: string | string[] | null) {
             <TextInput v-model:value="search" label="Search" is-label-hidden placeholder="Search..." size="lg">
               <template #start-icon><Icon icon="search" size="md" /></template>
             </TextInput>
-            <ToggleButtonGroup v-if="isHome" :value="category" :on-change="selectCategory" label="Filter by category">
+            <ToggleButtonGroup v-if="isHome" :value="category" :onChange="selectCategory" label="Filter by category">
               <ToggleButton v-for="item in categories" :key="item" :value="item" :label="item" size="lg" />
             </ToggleButtonGroup>
           </VStack>

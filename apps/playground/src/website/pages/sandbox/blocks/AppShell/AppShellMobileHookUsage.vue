@@ -26,7 +26,7 @@ const mobileNav = useAppShellMobile();
   <VStack v-else :gap="2">
     <HStack :gap="2" v-align="center">
       <Button :label="mobileNav.isMobileNavOpen ? 'Close navigation' : 'Open navigation'" variant="secondary"
-        :on-click="mobileNav.isMobileNavOpen ? mobileNav.closeMobileNav : mobileNav.openMobileNav" />
+        :onClick="mobileNav.isMobileNavOpen ? mobileNav.closeMobileNav : mobileNav.openMobileNav" />
       <Text type="body" color="secondary">{{ mobileNav.isMobileNavOpen ? 'Mobile nav is open' : 'Mobile nav is closed' }}</Text>
     </HStack>
     <Text type="body" color="secondary">

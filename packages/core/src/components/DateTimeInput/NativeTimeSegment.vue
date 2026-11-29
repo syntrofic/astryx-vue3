@@ -18,7 +18,6 @@
       v-bind="inputProps"
       :id="id"
       type="time"
-      :value="initialNativeValue"
       :min="min"
       :max="max"
       step="60"
@@ -71,12 +70,11 @@
  *
  */
 
-import {computed, nextTick, onMounted, ref, watch} from 'vue';
+import {computed, inject, nextTick, onMounted, ref, ssrContextKey, watch} from 'vue';
 import {Icon} from '../Icon';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {hasEditableDateSegments} from '../DateInput';
 import {isCoarsePointer} from '../../composables/mediaQuery';
-import {isImeKeyEvent} from '../../composables/platform';
 import {useLocale} from '../../i18n';
 import {formatLocaleTime, type HourFormat} from '../../utils/timeFormat';
 import {
@@ -144,13 +142,15 @@ const emit = defineEmits<{
 
 
 const inputEl = ref<HTMLInputElement | null>(null);
+// 同 NativeDateSegment：value 只在 SSR vnode 输出；客户端初始/后续写值都
+// imperative，避免 Vue 对 value prop 的每次 patch 在 picker 打开时写 DOM。
+const isSSR = inject(ssrContextKey, null) != null;
 const isFocused = ref(false);
 const isSegmentEditable = ref(false);
 const locale = useLocale();
 let valueAtFocus: string | null = null;
 
 const nativeValue = computed(() => normalizeNativeTime(props.value));
-const initialNativeValue = ref(nativeValue.value);
 const overlayText = computed(() =>
   nativeValue.value
     ? formatLocaleTime(nativeValue.value as ISOTimeString, locale.value, props.hourFormat, false)
@@ -235,9 +235,11 @@ function handleBlur(event: FocusEvent): void {
 }
 
 function handleKeyDown(event: KeyboardEvent): void {
-  if (event.key === 'Enter' && !isImeKeyEvent(event)) {
-    if (props.isEffectivelyDisabled) event.preventDefault();
-    else emit('commit');
+  // 官方 NativeTimeSegment：Enter 总是走 onCommit；disabled 的表单提交拦截
+  // 由使用方经 controlProps 链入（TimeInput 的 preventDisabledEnter），不是
+  // segment 自己的分支。commitSurface/useTypedTime 内部会按 disabled 拦截。
+  if (event.key === 'Enter') {
+    emit('commit');
   }
   const onKeyDown = props.controlProps?.onKeydown ?? props.controlProps?.onKeyDown;
   if (typeof onKeyDown === 'function') onKeyDown(event);
@@ -271,7 +273,6 @@ function openPicker(): void {
 }
 
 onMounted(() => {
-  initialNativeValue.value = nativeValue.value;
   syncNativeValue();
   if (props.hasAutoFocus) inputEl.value?.focus();
 });
@@ -322,6 +323,7 @@ const inputProps = computed(() => {
     'onKeyDown',
   ]);
   for (const key of skip) delete raw[key];
+  if (isSSR) raw.value = nativeValue.value;
   return raw;
 });
 

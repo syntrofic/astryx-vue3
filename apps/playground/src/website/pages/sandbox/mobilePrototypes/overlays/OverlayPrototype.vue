@@ -52,17 +52,17 @@ const item = computed(() => documents.find(document => document.id === selected.
       </OverlayNote>
       <VStack :gap="2">
         <Text type="body" color="secondary">Three fixed height behaviors — the developer picks one per use case:</Text>
-        <Button label="Hug content" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeSheet = 'hug'" />
-        <Button label="Capped (scrolls)" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeSheet = 'capped'" />
-        <Button label="Pinned tall" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeSheet = 'tall'" />
+        <Button label="Hug content" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeSheet = 'hug'" />
+        <Button label="Capped (scrolls)" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeSheet = 'capped'" />
+        <Button label="Pinned tall" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeSheet = 'tall'" />
       </VStack>
       <VStack :gap="2">
         <Text type="body" color="secondary">Opt-in draggable detents — for browse-style content only:</Text>
-        <Button label="Detents (medium ↔ full)" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeSheet = 'detents'" />
+        <Button label="Detents (medium ↔ full)" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeSheet = 'detents'" />
       </VStack>
       <VStack :gap="2">
         <Text type="body" color="secondary">Min-height peek — the Apple Maps / Music sheet (non-modal):</Text>
-        <Button label="Peek (min-height, non-modal)" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeSheet = 'peek'" />
+        <Button label="Peek (min-height, non-modal)" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeSheet = 'peek'" />
       </VStack>
     </PrototypeScreen>
 
@@ -117,14 +117,14 @@ const item = computed(() => documents.find(document => document.id === selected.
         end-side for contextual panels like filters. Swipe the panel toward its edge to dismiss.
       </OverlayNote>
       <Text type="body" color="secondary">Navigation lives on the start edge:</Text>
-      <Button label="Open navigation (start)" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeDrawer = 'start'" />
+      <Button label="Open navigation (start)" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeDrawer = 'start'" />
       <Text type="supporting" color="secondary">
         …or swipe in from the left edge (the grip). A navigation drawer has <b> no close (×)</b> — it's paired with the menu button
         and dismissed by swiping the panel, tapping the scrim, or pressing Back.
       </Text>
       <div style="height: 8px" />
       <Text type="body" color="secondary">Contextual panels open from the end edge:</Text>
-      <Button label="Open filters (end)" variant="secondary" class="prototype-overlay__full-button" :on-click="() => activeDrawer = 'end'" />
+      <Button label="Open filters (end)" variant="secondary" class="prototype-overlay__full-button" :onClick="() => activeDrawer = 'end'" />
       <Text type="supporting" color="secondary">
         A contextual side sheet <b>does</b> get a header close (×) — it isn't tied to one launcher — alongside swipe, scrim-tap, and Back.
       </Text>
@@ -134,7 +134,7 @@ const item = computed(() => documents.find(document => document.id === selected.
 
     <PrototypeDrawer :open="activeDrawer === 'start'" side="start" title="Menu" @close="closeDrawer">
       <SideNavSection title="Navigation" is-header-hidden>
-        <SideNavItem v-for="(label, i) in destinations" :key="label" :label="label" :is-selected="i === 0" :on-click="closeDrawer" />
+        <SideNavItem v-for="(label, i) in destinations" :key="label" :label="label" :is-selected="i === 0" :onClick="closeDrawer" />
       </SideNavSection>
     </PrototypeDrawer>
 
@@ -143,7 +143,7 @@ const item = computed(() => documents.find(document => document.id === selected.
         <VStack :gap="3">
           <Switch v-for="label in filterLabels" :key="label" :label="label" :value="false" label-position="start" label-spacing="spread" />
         </VStack>
-        <Button label="Apply filters" variant="primary" class="prototype-overlay__full-button" :on-click="closeDrawer" />
+        <Button label="Apply filters" variant="primary" class="prototype-overlay__full-button" :onClick="closeDrawer" />
       </VStack>
     </PrototypeDrawer>
   </template>
@@ -160,11 +160,11 @@ const item = computed(() => documents.find(document => document.id === selected.
       <div class="prototype-overlay__toolbar prototype-overlay__toolbar--spread">
         <div class="prototype-overlay__toolbar-title">
           <IconButton :label="nav ? 'Collapse navigation' : 'Expand navigation'" variant="ghost" size="sm"
-            :icon="MenuIcon()" :on-click="() => nav = !nav" />
+            :icon="MenuIcon()" :onClick="() => nav = !nav" />
           <Text type="large" weight="semibold">Projects</Text>
         </div>
         <Button :label="filters ? 'Hide filters' : 'Show filters'" variant="secondary" size="sm"
-          :icon="FilterIcon({width: 16, height: 16})" :on-click="() => filters = !filters" />
+          :icon="FilterIcon({width: 16, height: 16})" :onClick="() => filters = !filters" />
       </div>
       <div class="prototype-overlay__projects">
         <OverlayNote>
@@ -193,17 +193,17 @@ const item = computed(() => documents.find(document => document.id === selected.
         Standard dialogs become bottom sheets on mobile. Alert dialogs stay centered modals —
         they demand a decision and shouldn't be swipe-dismissible.
       </OverlayNote>
-      <Button label="Edit profile (dialog → sheet)" variant="secondary" class="prototype-overlay__full-button" :on-click="() => showProfile = true" />
-      <Button label="Delete account (alert dialog)" variant="destructive" class="prototype-overlay__full-button" :on-click="() => showDelete = true" />
+      <Button label="Edit profile (dialog → sheet)" variant="secondary" class="prototype-overlay__full-button" :onClick="() => showProfile = true" />
+      <Button label="Delete account (alert dialog)" variant="destructive" class="prototype-overlay__full-button" :onClick="() => showDelete = true" />
     </PrototypeScreen>
 
     <PrototypeSheet :open="showProfile" title="Edit profile" height="hug" @close="showProfile = false">
       <template #footer>
-        <Button label="Save changes" variant="primary" class="prototype-overlay__full-button" :on-click="() => showProfile = false" />
+        <Button label="Save changes" variant="primary" class="prototype-overlay__full-button" :onClick="() => showProfile = false" />
       </template>
       <div class="prototype-overlay__form">
-        <TextInput label="Display name" :value="name" :on-change="value => name = value" />
-        <TextInput label="Email" type="email" value="ada@analytical.co" :on-change="() => {}" />
+        <TextInput label="Display name" :value="name" :onChange="value => name = value" />
+        <TextInput label="Email" type="email" value="ada@analytical.co" :onChange="() => {}" />
       </div>
     </PrototypeSheet>
 
@@ -213,8 +213,8 @@ const item = computed(() => documents.find(document => document.id === selected.
         <Heading :level="3">Delete account?</Heading>
         <Text type="body" color="secondary">This permanently removes your account and all data. This can't be undone.</Text>
         <div class="prototype-overlay__dialog-actions">
-          <Button label="Cancel" variant="ghost" :on-click="() => showDelete = false" />
-          <Button label="Delete" variant="destructive" :on-click="() => showDelete = false" />
+          <Button label="Cancel" variant="ghost" :onClick="() => showDelete = false" />
+          <Button label="Delete" variant="destructive" :onClick="() => showDelete = false" />
         </div>
       </div>
     </template>
@@ -229,13 +229,13 @@ const item = computed(() => documents.find(document => document.id === selected.
       <div class="prototype-overlay__list">
         <Item v-for="doc in documents" :key="doc.id" :label="doc.name" :description="doc.meta" density="spacious"
           class="prototype-overlay__row" :end-content="ChevronRight({style: {color: 'var(--color-icon-secondary)'}})"
-          :on-click="() => selected = doc.id" />
+          :onClick="() => selected = doc.id" />
       </div>
     </PrototypeScreen>
 
     <div class="prototype-overlay__pushed-panel" :data-open="!!item" :inert="!item">
       <div class="prototype-overlay__toolbar">
-        <IconButton label="Back" variant="ghost" size="sm" :icon="BackIcon()" :on-click="() => selected = null" />
+        <IconButton label="Back" variant="ghost" size="sm" :icon="BackIcon()" :onClick="() => selected = null" />
         <Text type="large" weight="semibold">{{ item?.name ?? '' }}</Text>
       </div>
       <div class="prototype-overlay__detail">
@@ -253,7 +253,7 @@ const item = computed(() => documents.find(document => document.id === selected.
       <div class="prototype-overlay__panel-title"><Text type="large" weight="semibold">Documents</Text></div>
       <div class="prototype-overlay__documents-list">
         <Item v-for="doc in documents" :key="doc.id" :label="doc.name" :description="doc.meta" density="spacious"
-          :is-selected="doc.id === selected" class="prototype-overlay__row" :on-click="() => selected = doc.id" />
+          :is-selected="doc.id === selected" class="prototype-overlay__row" :onClick="() => selected = doc.id" />
       </div>
     </div>
     <div class="prototype-overlay__column">

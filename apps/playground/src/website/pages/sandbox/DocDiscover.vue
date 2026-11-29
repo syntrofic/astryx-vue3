@@ -38,7 +38,7 @@ const filtered = computed(() => {
         </div>
       </div>
       <div class="doc-discover__filter">
-        <SegmentedControl :value="category" :on-change="value => category = value" label="Filter by category">
+        <SegmentedControl :value="category" :onChange="value => category = value" label="Filter by category">
           <SegmentedControlItem v-for="item in CATEGORIES" :key="item" :value="item" :label="item" />
         </SegmentedControl>
       </div>

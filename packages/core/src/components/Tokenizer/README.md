@@ -98,8 +98,8 @@ const members = ref<SearchableItem[]>([]);
 
 ```bash
 export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-node_modules/.bin/vitest run packages/core/src/components/Tokenizer     # 45/45 ✅
-node scripts/parity/parity-css.mjs Tokenizer                          # keys 57 · ✅52 · ⚠️5 占位 · ❌0
+node_modules/.bin/vitest run packages/core/src/components/Tokenizer     # 48/48 ✅
+node scripts/parity/parity-css.mjs Tokenizer                          # keys 57 · ✅57 · ⚠️0 · ❌0
 node scripts/parity/parity-dom.mjs Tokenizer                          # fixtures 20 / ❌ 0
 node scripts/audit-contract.mjs                                       # 6 件套 ✅
 ```
@@ -109,8 +109,11 @@ node scripts/audit-contract.mjs                                       # 6 件套
 1. **bottom-sheet 呈现**：trigger 字段、sheet 搜索/checkbox 行/create 行/
    Clear all / Save、draft 一次性提交与焦点 handoff、Clear all / discard 二次确认、
    渐进长列表（每批 50 行）、busy/结果数播报、触摸拖拽收起搜索键盘均已实现；
-   剩余：`searchSource` 串行/取消的最小实现、行 `action` 控制、模态内播报路由
+   剩余：`searchSource` 串行/取消的最小实现、模态内播报路由
    （见 docs/parity/Tokenizer.md）。
+   - **行 `action` 控制按官方不渲染**：`SearchableItem.action` 类型字段存在，但固定
+     官方 0.7.17 的 bottom-sheet 行尚未 adopt 它；Vue 版与官方一致，只渲染条目本身，
+     并在开发期警告一次 “does not render yet”。
 2. **尾部队列宽度测量**使用共享 `observeResize` 更新字段的 CSS 留白。
 3. **焦点重定向**覆盖 inline 删除按钮与触摸收起键盘路径。自定义弹出菜单归还焦点仍待移植。
 4. **禁用原因与状态 tooltip**使用共享 tooltip 和 `aria-describedby`。

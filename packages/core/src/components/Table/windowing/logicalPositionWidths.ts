@@ -2,7 +2,6 @@
 // Vue port of Astryx Table's logical-position measurement and width projection.
 
 import {measureText, readPixels} from '../../../utils/virtualizationMeasure';
-import {resolveColumnFloorWidths} from '../columnUtils';
 import type {TableColumn} from '../Table.types';
 import {getLogicalPositionRenderer} from './tableColumnAdmission';
 
@@ -38,42 +37,43 @@ function readLogicalPositionMetrics(cell: HTMLTableCellElement): LogicalPosition
   return {font, spacing: readPixels(style.letterSpacing), chrome};
 }
 
+// 宽度和字体指标都按**列索引**键控（官方 `ReadonlyMap<number, number>`）：
+// 重列序后宽度留在原位置，与官方一致。
 export function measureLogicalPositionWidths(
   body: HTMLTableSectionElement,
   columns: ReadonlyArray<TableColumn>,
   rowCount: number,
-  previousWidths: ReadonlyMap<string, number>,
-  cachedMetrics: Map<string, LogicalPositionMetrics>,
-): ReadonlyMap<string, number> {
+  previousWidths: ReadonlyMap<number, number>,
+  cachedMetrics: Map<number, LogicalPositionMetrics>,
+): ReadonlyMap<number, number> {
   if (!rowCount) {
     cachedMetrics.clear();
     return new Map();
   }
   const row = Array.from(body.rows).find(candidate => candidate.getAttribute('aria-hidden') !== 'true');
   if (!row) return previousWidths;
-  const widths = new Map<string, number>();
+  const widths = new Map<number, number>();
   const cells = Array.from(row.cells);
   const columnsWindowed = cells.some(cell => cell.hasAttribute('aria-colindex'));
   const finalPosition = String(rowCount);
 
   columns.forEach((column, index) => {
     if (!getLogicalPositionRenderer(column)) return;
+    // 被列窗口化裁掉的列保留上次读到的字体/ padding，宽度仍适配当前行数。
     const cell = columnsWindowed
       ? cells.find(candidate => candidate.getAttribute('aria-colindex') === String(index + 1))
       : cells[index];
-    const metrics = cell ? readLogicalPositionMetrics(cell) : cachedMetrics.get(column.key);
+    const metrics = cell ? readLogicalPositionMetrics(cell) : cachedMetrics.get(index);
     if (!metrics) {
-      const previous = previousWidths.get(column.key);
-      if (previous !== undefined) widths.set(column.key, previous);
+      const previous = previousWidths.get(index);
+      if (previous !== undefined) widths.set(index, previous);
       return;
     }
-    cachedMetrics.set(column.key, metrics);
+    if (cell) cachedMetrics.set(index, metrics);
+    // 官方 `getLogicalPositionWidth`：测量失败不保留旧值，该位置本轮无宽度条目。
     const textWidth = measureText(metrics.font, finalPosition);
-    if (textWidth === undefined) {
-      const previous = previousWidths.get(column.key);
-      if (previous !== undefined) widths.set(column.key, previous);
-    } else if (textWidth > 0) {
-      widths.set(column.key, Math.ceil(textWidth + metrics.spacing * finalPosition.length + metrics.chrome + 1));
+    if (textWidth !== undefined && textWidth > 0) {
+      widths.set(index, Math.ceil(textWidth + metrics.spacing * finalPosition.length + metrics.chrome + 1));
     }
   });
   return widths;
@@ -81,14 +81,19 @@ export function measureLogicalPositionWidths(
 
 export function withLogicalPositionWidths(
   columns: TableColumn[],
-  widths: ReadonlyMap<string, number>,
+  widths: ReadonlyMap<number, number>,
 ): TableColumn[] {
   if (widths.size === 0) return columns;
-  const floors = resolveColumnFloorWidths(columns);
   let changed = false;
-  const next = columns.map(column => {
-    const width = widths.get(column.key);
-    if (width === undefined || !getLogicalPositionRenderer(column) || width <= (floors.get(column.key) ?? 0)) {
+  const next = columns.map((column, index) => {
+    const width = widths.get(index);
+    // 官方只保留「声明 pixel 宽度已经装得下」的列；proportional / 缺省宽度
+    // 在窗口化时同样改为测量出的 pixel 宽度，而不是与 60px 地板比较。
+    if (
+      width === undefined ||
+      !getLogicalPositionRenderer(column) ||
+      (column.width?.type === 'pixel' && width <= column.width.value)
+    ) {
       return column;
     }
     changed = true;

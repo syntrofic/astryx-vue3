@@ -37,7 +37,7 @@
       <ChatPastedTextToken
         v-if="isLongPastedText(portal.token)"
         :text="portal.token.value"
-        :on-expand="() => handle.expandToken(portal.id)" />
+        :onExpand="() => handle.expandToken(portal.id)" />
       <ChatTokenNode v-else :token="portal.token" />
     </Teleport>
   </div>
@@ -677,8 +677,8 @@ const rootProps = computed(() =>
   }
   .astryx-chat-composer-input__menu-group-heading {
     padding-inline: var(--spacing-2);
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-1);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-1);
     font-size: var(--text-supporting-size);
     line-height: var(--text-supporting-leading);
     color: var(--color-text-secondary);

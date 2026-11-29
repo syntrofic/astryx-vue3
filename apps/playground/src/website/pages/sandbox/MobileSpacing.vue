@@ -54,24 +54,24 @@ function resetOverrides(): void {
         <div class="mobile-spacing__group">
           <Heading :level="1">Mobile spacing</Heading>
           <Selector label="View" is-label-hidden size="sm" :width="180" :options="VIEW_OPTIONS" :value="mode" @update:value="changeMode" />
-          <SegmentedControl label="Viewport" size="sm" :value="viewport" :on-change="changeViewport">
+          <SegmentedControl label="Viewport" size="sm" :value="viewport" :onChange="changeViewport">
             <SegmentedControlItem v-for="device in devices" :key="device" :value="device" :label="VIEWPORTS[device].label" is-label-hidden>
               <template #icon><Icon :icon="icons[device]" size="sm" /></template>
             </SegmentedControlItem>
           </SegmentedControl>
           <div class="mobile-spacing__divider" aria-hidden="true" />
           <div class="mobile-spacing__spacing-control">
-            <SegmentedControl label="Source spacing preset" size="sm" :value="preset" :on-change="value => changeBase(Number(value))">
+            <SegmentedControl label="Source spacing preset" size="sm" :value="preset" :onChange="value => changeBase(Number(value))">
               <SegmentedControlItem v-for="item in SPACING_PRESETS" :key="item.value" :label="item.label" :value="String(item.value)" />
             </SegmentedControl>
             <NumberInput label="Custom spacing base" is-label-hidden :value="spacingBase" :min="0" :max="16" :step="2"
-              units="px" size="sm" :width="96" :is-wheel-enabled="false" :on-change="changeBase" />
+              units="px" size="sm" :width="96" :is-wheel-enabled="false" :onChange="changeBase" />
           </div>
         </div>
         <div v-if="viewport === 'mobile'" class="mobile-spacing__group">
           <div class="mobile-spacing__divider" aria-hidden="true" />
           <Switch label="Mobile proposal" :value="behavior === 'proposal'"
-            :on-change="checked => { behavior = checked ? 'proposal' : 'current'; }" />
+            :onChange="checked => { behavior = checked ? 'proposal' : 'current'; }" />
           <div v-if="behavior === 'proposal'" class="mobile-spacing__intensity">
             <div class="mobile-spacing__slider">
               <Slider label="Mobile spacing intensity" is-label-hidden :value="multiplier"

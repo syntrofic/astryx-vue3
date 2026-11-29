@@ -63,6 +63,7 @@
 import {getDataTestId} from '../../utils/getDataTestId';
 import {computed, defineComponent, inject, nextTick, onBeforeUnmount, provide, ref, useAttrs, useId, useTemplateRef, watch} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
+import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import type {ClassInput, XStyle} from '../../utils';
 import {usePressFeedback} from '../../composables';
 import {moveFocusLeftBehind, noteFocusWithin, type FocusWithin} from '../../utils/focusReturn';
@@ -111,7 +112,8 @@ watch(triggerEl, (trigger, _previous, onCleanup) => onCleanup(trackTrigger(trigg
 // ---------------------------------------------------------------------------
 
 function notifyOpenChange(next: boolean): void {
-  props.onOpenChange?.(next);
+  // `emit` 会在 vnode props 上找到调用方的 `onOpenChange`；再手动调用会把
+  // 同一次切换通知两遍。
   emit('openChange', next);
 }
 
@@ -306,7 +308,9 @@ const triggerProps = computed<Record<string, unknown>>(() => {
     'aria-controls': contentId,
     tabindex: props.isDisabled ? -1 : undefined,
     ...(props.isDisabled ? {} : pressable),
-    class: themeClass,
+    // 官方 `!isDisabled && interactionOverlayStyles.pressedBackgroundColor`：
+    // 触发器唯一的背景是按压层（鼠标 :active、触摸强度与释放动画）。
+    class: cx(themeClass, !props.isDisabled && interactionOverlayStyles.pressedBackgroundColor),
     onClick: handleToggle,
   };
 });
@@ -352,7 +356,8 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
 @layer astryx-base {
   /*
    * 官方 Collapsible.tsx 的 stylex.create({...}) + densityStyles + focusOutlineProps
-   * + interactionOverlayStyles.pressedBackgroundColor —— 逐条翻译。
+   * —— 逐条翻译。interactionOverlayStyles.pressedBackgroundColor 由触发器组合
+   * 共享类（utils/interactionOverlay.css）提供。
    */
 
   /* ---- styles.root（width: 100%）---------------------------------------- */
@@ -379,13 +384,6 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
     outline-width: 0;
     outline-style: none;
     outline-offset: 0;
-    /* interactionOverlayStyles.pressedBackgroundColor：按压层变量。 */
-    --_press-paint: color-mix(
-      in srgb,
-      var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%),
-      transparent
-    );
-    --_press-paint-image: linear-gradient(var(--_press-paint), var(--_press-paint));
   }
 
   .astryx-collapsible-trigger:is(:disabled, [aria-disabled='true']) {
@@ -398,24 +396,6 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);
     outline-offset: var(--focus-outline-offset);
-  }
-
-  /* pressedBackgroundColor 的鼠标按压分支（coarse pointer 交给控制器）。 */
-  .astryx-collapsible-trigger:where(:not(:disabled, [aria-disabled='true'])):active {
-    background-color: var(--color-overlay-pressed);
-  }
-
-  @media (pointer: coarse) {
-    .astryx-collapsible-trigger:where(:not(:disabled, [aria-disabled='true'])):active {
-      background-color: transparent;
-    }
-  }
-
-  /* 触摸按压：控制器写 data-astryx-press，强度变量驱动 image 层。 */
-  .astryx-collapsible-trigger:where(:not(:disabled, [aria-disabled='true']))[data-astryx-press='on'],
-  .astryx-collapsible-trigger:where(:not(:disabled, [aria-disabled='true']))[data-astryx-press='fading'] {
-    background-color: transparent;
-    background-image: var(--_press-paint-image);
   }
 
   /* ---- styles.triggerLabel ---------------------------------------------- */
@@ -485,7 +465,7 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
 
   /* ---- styles.content ---------------------------------------------------- */
   .astryx-collapsible-content {
-    padding-block-start: var(--spacing-1);
+    padding-top: var(--spacing-1);
     font-family: var(--font-family-body);
     font-size: var(--text-body-size);
     font-weight: var(--text-body-weight);
@@ -495,13 +475,13 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
 
   /* ---- styles.divided（group 行 chrome；:first-child 抑制首行） ---------- */
   .astryx-collapsible[data-divided='divided'] {
-    border-block-start-width: var(--border-width);
-    border-block-start-style: solid;
-    border-block-start-color: var(--color-border);
+    border-top-width: var(--border-width);
+    border-top-style: solid;
+    border-top-color: var(--color-border);
   }
 
   .astryx-collapsible[data-divided='divided']:first-child {
-    border-block-start-width: 0;
+    border-top-width: 0;
   }
 
   /* ---- densityStyles（trigger） ----------------------------------------- */
@@ -517,13 +497,13 @@ defineExpose({el: rootEl, isOpen, triggerEl, contentEl});
 
   /* ---- densityStyles（content） ----------------------------------------- */
   .astryx-collapsible-content[data-density='compact'] {
-    padding-block-end: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
   }
   .astryx-collapsible-content[data-density='balanced'] {
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
   .astryx-collapsible-content[data-density='spacious'] {
-    padding-block-end: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
 }
 </style>

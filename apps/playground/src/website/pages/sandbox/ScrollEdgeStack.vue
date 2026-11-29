@@ -33,8 +33,8 @@ function updatePath(next: string[]) {
 
 <template>
   <Card height="60dvh" :padding="0">
-    <NavigationStack label="Settings" :root="root" :path="path" :on-path-change="updatePath"
+    <NavigationStack label="Settings" :root="root" :path="path" :onPathChange="updatePath"
       :get-key="keyFor" :render-screen="renderScreen" />
   </Card>
-  <Button label="Reset" :on-click="() => updatePath(initialPath())" />
+  <Button label="Reset" :onClick="() => updatePath(initialPath())" />
 </template>

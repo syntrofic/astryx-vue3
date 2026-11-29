@@ -22,7 +22,9 @@ import type {TableFooterProps} from './TableFooter.types';
 
 defineOptions({name: 'TableFooter', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TableFooterProps>(), {});
+const props = withDefaults(defineProps<TableFooterProps>(), {  // VNodeChild prop 缺省会被 Vue 布尔转型为 false；显式 undefined 保持 != null 判空语义。
+  children: undefined,
+});
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLTableSectionElement>('rootEl');
 

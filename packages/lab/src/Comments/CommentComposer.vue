@@ -8,7 +8,10 @@ import CommentComposerBase from './CommentComposerBase.vue';
 import type {CommentComposerProps} from './types';
 
 defineOptions({inheritAttrs: false});
-const props = defineProps<CommentComposerProps>();
+const props = withDefaults(defineProps<CommentComposerProps>(), {
+  highlightColor: 'yellow',
+  hasEmojiPicker: true,
+});
 const base = useTemplateRef<{
   el: HTMLElement | null;
   focus?: () => void;

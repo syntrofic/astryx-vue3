@@ -141,3 +141,18 @@ Vue 版：
 - `components/Indicator` 源码本次**未改**：菜单 CheckboxItem 行的 4px 高度差根因不在
   indicator 尺寸令牌（`boxSizeStyles.md = 24×24` 与官方一致），而在菜单行 size padding
   的选择器作用域（见 `docs/parity/DropdownMenuCheckboxItem.md` 的 L5 修复记录）。
+
+## 补记：hover 通道选择器改形（StyleX `when.ancestor` 编译同形）
+
+- Radio/Checkbox indicator 的祖先 hover 规则从「后代选择器」
+  （`.astryx-indicator__scope:hover .astryx-radio-indicator…`）改为 StyleX 编译输出的
+  同形结构——祖先条件收进元素**自身复合选择器**的 `:where()`：
+  `.astryx-radio-indicator:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *)`。
+- 浏览器行为不变：仍需悬停的 scope 祖先；`:where()` 零权重，特异性与官方原子类输出一致
+  （`:not()` 计入与 `:where()` 不计入的相对关系与官方 `:not(#\#)` 填充同效）。
+- 同时受理两种宿主标记：SSR 直挂的 `astryx-indicator__scope` 类与挂载后同步的
+  `data-astryx-indicator-scope` 私有属性，宿主侧任一机制落地 hover 都生效。
+- 动机：fixed oracle 提取（`declarations()`）把原子类 `:where(...)` 整壳剥掉、不按结构性
+  祖先条件约束计入；Vue 侧 extraction 同步在 `conditionFromCompound` 对带组合器的
+  `:is`/`:where` 体做同样处理（`dropStructural`），`stateSignature` 仍保留祖先态以维持
+  级联分组。menu 行不携带 scope 标记是官方有意设计，未改动。

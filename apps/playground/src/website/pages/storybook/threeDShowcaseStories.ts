@@ -9,7 +9,7 @@ import type {Fixture} from './storyCatalog';
 
 const bright: readonly {bg: string; mode: 'dark' | 'light'}[] = [
   {bg: '#0064E0', mode: 'dark'}, {bg: '#E3193B', mode: 'dark'}, {bg: '#FBCE03', mode: 'light'},
-  {bg: '#6B1EFD', mode: 'dark'}, {bg: '#0B991F', mode: 'dark'}, {bg: '#EB6E00', mode: 'dark'},
+  {bg: '#6B1EFD', mode: 'dark'}, {bg: '#0B991F', mode: 'light'}, {bg: '#EB6E00', mode: 'light'},
 ];
 const dark = ['#1a1a2e', '#16213e', '#0f3460', '#1b1b2f', '#162447', '#1f1f38'];
 const labelStyle: CSSProperties = {
@@ -69,7 +69,7 @@ const stories: readonly Fixture[] = [
     }));
   }),
   threeDStory('DebugProjection', () => () => h('div', {style: comparisonStyle}, [
-    {label: 'SVG', color: 'red', mark: () => svg(6, 1)},
+    {label: 'SVG', color: '#d00000', mark: () => svg(6, 1)},
     {label: 'WebGL', color: 'blue', mark: () => gl(12, 1)},
   ].map(({label, color, mark}) => h('div', {key: label, style: {border: `1px solid ${color}`, borderRadius: '8px', overflow: 'hidden'}}, [
     h('div', {style: {padding: '4px 8px', fontSize: '11px', fontWeight: 600, color}}, label),
@@ -82,7 +82,7 @@ const stories: readonly Fixture[] = [
   threeDStory('DebugSizeOpacity', () => {
     function cell(label: string, marks: () => VNode[]) {
       return h('div', {key: label, style: {border: '1px solid #eee', borderRadius: '6px', width: '120px', textAlign: 'center'}}, [
-        h('div', {style: {fontSize: '9px', color: '#ccc'}}, label),
+        h('div', {style: {fontSize: '9px', color: 'var(--color-text-secondary)'}}, label),
         threeDChart(singlePoint, marks, {height: 120, azimuth: 0, elevation: 0}),
       ]);
     }

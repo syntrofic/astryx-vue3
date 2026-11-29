@@ -15,7 +15,7 @@
           :min="min"
           :max="max"
           :is-active="isOpen && !isDisabled"
-          :on-commit="commitTime" />
+          :onCommit="commitTime" />
       </div>
       <div class="astryx-time-input__sheet-footer">
         <Button

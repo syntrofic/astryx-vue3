@@ -22,7 +22,16 @@ export function inheritedPackagedTheme(theme, parentOf) {
 }
 
 export async function packagedThemeFonts(slug) {
-  const source = join(workspace, 'packages', `theme-${slug}`, 'src');
+  // The packages follow the upstream layout: fonts.css + fonts/ at the
+  // package root (byte-identical derived copies of the vendored masters in
+  // src/, which are the pre-build fallback).
+  const packageRoot = join(workspace, 'packages', `theme-${slug}`);
+  let source = packageRoot;
+  try {
+    await readFile(join(packageRoot, 'fonts.css'), 'utf8');
+  } catch {
+    source = join(packageRoot, 'src');
+  }
   const fontsDirectory = join(source, 'fonts');
   const css = await readFile(join(source, 'fonts.css'), 'utf8');
   const pathPattern = /url\((['"]?)\.\/fonts\/([a-z0-9][a-z0-9._-]*\.woff2)\1\)/gi;

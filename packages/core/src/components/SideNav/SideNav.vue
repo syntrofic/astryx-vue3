@@ -7,12 +7,12 @@
     :class="[topbarClass, className, attrs.class]"
     :style="[toStyle(props.xstyle), props.style]">
     <slot name="header">
-      <template v-if="isTextNode(header)">{{ header }}</template>
+      <SideNavNode :node="header" />
     </slot>
     <div :class="topbarIconsClass">
       <SizeProvider value="sm">
         <slot name="footerIcons">
-          <template v-if="isTextNode(footerIcons)">{{ footerIcons }}</template>
+          <SideNavNode :node="footerIcons" />
         </slot>
       </SizeProvider>
     </div>
@@ -26,23 +26,23 @@
     :header="header"
     :class-name="className"
     :style="[toStyle(props.xstyle), props.style]">
-    <template v-if="slots.header != null || isTextNode(header)" #header>
+    <template v-if="slots.header != null || isRenderableValue(header)" #header>
       <slot name="header">
-        <template v-if="isTextNode(header)">{{ header }}</template>
+        <SideNavNode :node="header" />
       </slot>
     </template>
     <slot name="topContent">
-      <template v-if="isTextNode(topContent)">{{ topContent }}</template>
+      <SideNavNode :node="topContent" />
     </slot>
-    <slot />
+    <slot><SideNavNode :node="children" /></slot>
     <div v-if="hasDrawerFooter" :class="drawerFooterClass">
       <slot name="footer">
-        <template v-if="isTextNode(footer)">{{ footer }}</template>
+        <SideNavNode :node="footer" />
       </slot>
       <div v-if="hasFooterIcons" :class="drawerFooterIconsClass">
         <SizeProvider value="sm">
           <slot name="footerIcons">
-            <template v-if="isTextNode(footerIcons)">{{ footerIcons }}</template>
+            <SideNavNode :node="footerIcons" />
           </slot>
         </SizeProvider>
       </div>
@@ -53,17 +53,17 @@
        不带 MobileNav 外壳；TopNav 拥有抽屉时 SideNav 条目嵌在抽屉里。 -->
   <template v-else-if="renderMode === 'drawer-content'">
     <slot name="topContent">
-      <template v-if="isTextNode(topContent)">{{ topContent }}</template>
+      <SideNavNode :node="topContent" />
     </slot>
-    <slot />
+    <slot><SideNavNode :node="children" /></slot>
     <div v-if="hasDrawerFooter" :class="drawerFooterClass">
       <slot name="footer">
-        <template v-if="isTextNode(footer)">{{ footer }}</template>
+        <SideNavNode :node="footer" />
       </slot>
       <div v-if="hasFooterIcons" :class="drawerFooterIconsClass">
         <SizeProvider value="sm">
           <slot name="footerIcons">
-            <template v-if="isTextNode(footerIcons)">{{ footerIcons }}</template>
+            <SideNavNode :node="footerIcons" />
           </slot>
         </SizeProvider>
       </div>
@@ -84,26 +84,26 @@
         :id="navId">
         <div v-if="hasStickyTop" :class="stickyTopClasses">
           <slot name="header">
-            <template v-if="isTextNode(header)">{{ header }}</template>
+            <SideNavNode :node="header" />
           </slot>
           <div v-if="hasTopContent" :class="topContentClass">
             <slot name="topContent">
-              <template v-if="isTextNode(topContent)">{{ topContent }}</template>
+              <SideNavNode :node="topContent" />
             </slot>
           </div>
         </div>
         <div :class="scrollableClasses">
-          <slot />
+          <slot><SideNavNode :node="children" /></slot>
         </div>
         <div v-if="hasStickyBottom || showCollapseButton" :class="stickyBottomClasses">
           <slot name="footer">
-            <template v-if="isTextNode(footer)">{{ footer }}</template>
+            <SideNavNode :node="footer" />
           </slot>
           <div v-if="showCollapseButton || hasFooterIcons" :class="footerRowClasses">
             <SideNavCollapseButton v-if="showCollapseButton" />
             <SizeProvider value="sm">
               <slot name="footerIcons">
-                <template v-if="isTextNode(footerIcons)">{{ footerIcons }}</template>
+                <SideNavNode :node="footerIcons" />
               </slot>
             </SizeProvider>
           </div>
@@ -133,26 +133,26 @@
       :id="navId">
       <div v-if="hasStickyTop" :class="stickyTopClasses">
         <slot name="header">
-          <template v-if="isTextNode(header)">{{ header }}</template>
+          <SideNavNode :node="header" />
         </slot>
         <div v-if="hasTopContent" :class="topContentClass">
           <slot name="topContent">
-            <template v-if="isTextNode(topContent)">{{ topContent }}</template>
+            <SideNavNode :node="topContent" />
           </slot>
         </div>
       </div>
       <div :class="scrollableClasses">
-        <slot />
+        <slot><SideNavNode :node="children" /></slot>
       </div>
       <div v-if="hasStickyBottom || showCollapseButton" :class="stickyBottomClasses">
         <slot name="footer">
-          <template v-if="isTextNode(footer)">{{ footer }}</template>
+          <SideNavNode :node="footer" />
         </slot>
         <div v-if="showCollapseButton || hasFooterIcons" :class="footerRowClasses">
           <SideNavCollapseButton v-if="showCollapseButton" />
           <SizeProvider value="sm">
             <slot name="footerIcons">
-              <template v-if="isTextNode(footerIcons)">{{ footerIcons }}</template>
+              <SideNavNode :node="footerIcons" />
             </slot>
           </SizeProvider>
         </div>
@@ -164,7 +164,8 @@
 <script setup lang="ts">
 import {getDataTestId} from '../../utils/getDataTestId';
 import {SizeProvider} from '../SizeContext';
-import {computed, mergeProps, nextTick, onBeforeUnmount, provide, useAttrs, useId, useSlots, useTemplateRef, watch} from 'vue';
+import {computed, defineComponent, mergeProps, nextTick, onBeforeUnmount, provide, useAttrs, useId, useSlots, useTemplateRef, watch, type VNodeChild} from 'vue';
+import {isRenderableValue} from '../../utils/isRenderable';
 import {themeProps, toStyle} from '../../utils';
 import {getFocusableElements, useDevWarning} from '../../composables';
 import {moveFocusLeftBehind, noteFocusWithin} from '../../utils/focusReturn';
@@ -205,6 +206,13 @@ defineOptions({name: 'SideNav', inheritAttrs: true});
 
 const props = withDefaults(defineProps<SideNavProps>(), {
   collapsible: false,
+  // VNodeChild prop 缺省会被 Vue 布尔转型为 false；显式 undefined 默认保持
+  // 官方 `header != null` 等 nullish 判空语义。
+  header: undefined,
+  topContent: undefined,
+  children: undefined,
+  footer: undefined,
+  footerIcons: undefined,
 });
 
 const attrs = useAttrs();
@@ -232,9 +240,15 @@ const navRestAttrs = computed(() => {
 const t = useComponentTranslator();
 const navLabel = computed(() => t('@astryx.sideNav.label'));
 
-function isTextNode(node: unknown): node is string | number {
-  return typeof node === 'string' || typeof node === 'number';
-}
+/**
+ * 官方 `{header}` / `{children}` 等 ReactNode 位置的 Vue 投影：
+ * 渲染位直出，字符串/数字/VNode/数组都按 ReactNode 语义渲染；缺省（nullish）不渲染。
+ */
+const SideNavNode = defineComponent({
+  name: 'SideNavNode',
+  props: {node: {type: null, default: undefined}},
+  setup: nodeProps => () => nodeProps.node as VNodeChild,
+});
 const hasHeader = computed(() => props.header != null || slots.header != null);
 const hasTopContent = computed(() => props.topContent != null || slots.topContent != null);
 const hasFooter = computed(() => props.footer != null || slots.footer != null);
@@ -665,8 +679,8 @@ defineExpose({el: navEl});
     top: 0;
     z-index: 1;
     background-color: inherit;
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-2);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
     padding-inline: var(--spacing-2);
     gap: var(--spacing-2);
   }
@@ -698,22 +712,22 @@ defineExpose({el: navEl});
 
   /* src/SideNav/SideNav.tsx :: scrollableNoTop */
   .astryx-side-nav__scrollable-no-top {
-    padding-block-start: var(--spacing-2);
+    padding-top: var(--spacing-2);
   }
 
   /* src/SideNav/SideNav.tsx :: scrollableWithTop */
   .astryx-side-nav__scrollable-with-top {
-    padding-block-start: var(--spacing-1);
+    padding-top: var(--spacing-1);
   }
 
   /* src/SideNav/SideNav.tsx :: scrollableNoBottom */
   .astryx-side-nav__scrollable-no-bottom {
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
 
   /* src/SideNav/SideNav.tsx :: scrollableWithBottom */
   .astryx-side-nav__scrollable-with-bottom {
-    padding-block-end: var(--spacing-1);
+    padding-bottom: var(--spacing-1);
   }
 
   /* src/SideNav/SideNav.tsx :: stickyBottom */
@@ -727,8 +741,8 @@ defineExpose({el: navEl});
     background-color: inherit;
     gap: var(--spacing-2);
     padding-inline: var(--spacing-2);
-    padding-block-start: var(--spacing-1);
-    padding-block-end: var(--spacing-2);
+    padding-top: var(--spacing-1);
+    padding-bottom: var(--spacing-2);
   }
 
   /* src/SideNav/SideNav.tsx :: footerRow */
@@ -758,7 +772,7 @@ defineExpose({el: navEl});
 
   /* src/SideNav/SideNav.tsx :: stickyBottomCollapsed */
   .astryx-side-nav__sticky-bottom-collapsed {
-    padding-block-start: 0;
+    padding-top: 0;
     align-items: center;
   }
 
@@ -766,9 +780,9 @@ defineExpose({el: navEl});
   .astryx-side-nav__drawer-footer {
     display: flex;
     flex-direction: column;
-    margin-block-start: auto;
+    margin-top: auto;
     gap: var(--spacing-2);
-    padding-block-start: var(--spacing-2);
+    padding-top: var(--spacing-2);
   }
 
   /* src/SideNav/SideNav.tsx :: drawerFooterIcons */
@@ -1030,8 +1044,8 @@ defineExpose({el: navEl});
     padding-inline-start: var(--spacing-2);
     padding-inline-end: var(--spacing-2);
     padding-block: 0;
-    margin-block-start: var(--spacing-1);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-1);
+    margin-bottom: var(--spacing-2);
     margin-inline: var(--spacing-1);
     cursor: pointer;
   }
@@ -1057,13 +1071,13 @@ defineExpose({el: navEl});
   /* src/SideNav/SideNavHeading.tsx :: popover */
   .astryx-side-nav__popover {
     min-width: anchor-size(width);
-    margin-block-start: var(--spacing-1);
+    margin-top: var(--spacing-1);
   }
 
   /* src/SideNav/SideNavHeading.tsx :: popoverOverlap */
   .astryx-side-nav__popover-overlap {
     min-width: calc(anchor-size(width) + 16px);
-    margin-block-start: calc(-1 * anchor-size(height) - 8px);
+    margin-top: calc(-1 * anchor-size(height) - 8px);
     margin-inline-start: -8px;
   }
 
@@ -1143,8 +1157,9 @@ defineExpose({el: navEl});
     min-height: 0;
   }
 
-  /* src/SideNav/SideNavItem.tsx :: expandChevron */
-  .astryx-side-nav__expand-chevron {
+  /* src/SideNav/SideNavItem.tsx :: expandChevron。官方 xstyle 组合在 Icon
+   * 尺寸原子之后生效；重复类只补足 Vue 属性选择器的 specificity，匹配集不变。 */
+  .astryx-side-nav__expand-chevron.astryx-side-nav__expand-chevron.astryx-side-nav__expand-chevron {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1232,19 +1247,11 @@ defineExpose({el: navEl});
     line-height: var(--text-supporting-leading);
   }
 
-  /* src/SideNav/SideNavItem.tsx :: sm */
-  .astryx-side-nav__sm {
-    /* unresolved padding-inline-start: calc(var(--spacing-1) + {{depth}} * var(--spacing-6)) */
-  }
-
-  /* src/SideNav/SideNavItem.tsx :: md */
-  .astryx-side-nav__md {
-    /* unresolved padding-inline-start: calc(var(--spacing-2) + {{depth}} * var(--spacing-6)) */
-  }
-
-  /* src/SideNav/SideNavItem.tsx :: primary */
-  .astryx-side-nav__primary {
-    /* unresolved padding-inline-start: calc({{depth}} * var(--spacing-6)) */
+  /* src/SideNav/SideNavItem.tsx :: indentStyles（sm / md / primary）——三个动态
+     样式函数编译为同一条原子规则 `padding-inline-start: var(--x-paddingInlineStart)`；
+     各元素内联自己的 `--x-paddingInlineStart` 计算式（depth>0 时才组合该类）。 */
+  .astryx-side-nav__indent {
+    padding-inline-start: var(--x-paddingInlineStart);
   }
 
   /* src/SideNav/SideNavSection.tsx :: SideNavSection.styles.root */

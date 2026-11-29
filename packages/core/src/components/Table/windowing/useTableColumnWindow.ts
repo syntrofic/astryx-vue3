@@ -38,7 +38,7 @@ import {
   reconcileListAnchor,
 } from './listWindow';
 import type {TableColumnsCapabilityValue} from './tableVirtualization';
-import {useWindowFocusIsland} from './windowFocus';
+import {PRESERVE_WINDOW_FOCUS, useWindowFocusIsland} from './windowFocus';
 import type {TableGeometrySnapshot} from './tableGeometry';
 import {useDevWarningPerMessage} from '../../../composables/useDevWarning';
 import {isRtlElement} from '../../../composables/isRtlElement';
@@ -169,19 +169,71 @@ export function useTableColumnWindow({
       widths.value.every(width => Number.isFinite(width) && width >= 0),
   );
 
+  // 官方 useTableColumnWindow 的 opener 语义：cell 渲染的 Layer（如列菜单）以
+  // Teleport 挂在表格外，焦点进入 Layer 时归属「最后一个获得焦点 / 指针按下 /
+  // 上下文菜单的 cell」。固定列恒挂载无需保留，但 opener 仍按官方记录任意 cell。
+  const openerKey = shallowRef<string | undefined>(undefined);
+
+  /** 目标所在的 cell 及其 full-table 列索引（aria-hidden spacer / 嵌套表格除外）。 */
+  function cellAt(
+    target: Element,
+    element: HTMLElement,
+  ): {index: number} | undefined {
+    const cell = closestAlongFlatTree(target, 'td, th') as HTMLTableCellElement | null;
+    if (!cell || cell.closest('table') !== element || cell.getAttribute('aria-hidden') === 'true') {
+      return undefined;
+    }
+    const position = cell.getAttribute('aria-colindex');
+    const index = position == null ? cell.cellIndex : Number(position) - 1;
+    return index >= 0 && index < columnKeys.value.length ? {index} : undefined;
+  }
+
   const focusedColumnIndex = useWindowFocusIsland({
     active: canWindow,
     keys: columnKeys,
     container: table,
     viewport,
-    getKey(target, element) {
-      const cell = closestAlongFlatTree(target, 'td, th') as HTMLTableCellElement | null;
-      if (!cell || cell.closest('table') !== element || cell.getAttribute('aria-hidden') === 'true') return undefined;
-      const position = cell.getAttribute('aria-colindex');
-      const index = position == null ? cell.cellIndex : Number(position) - 1;
-      return index >= runStart.value && index < runEnd.value ? columnKeys.value[index] : undefined;
+    resolve(target, element, {inside, owner, inLayer}) {
+      if (inside) {
+        const hit = cellAt(target, element);
+        // 官方：焦点落在表格内但不是任何 cell（如 table 自身）时保留现状。
+        if (!hit) return PRESERVE_WINDOW_FOCUS;
+        const key = columnKeys.value[hit.index];
+        openerKey.value = key;
+        // 固定列恒挂载：焦点进入固定列时清除窗口列的保留（官方 onItemBlur）。
+        return hit.index >= runStart.value && hit.index < runEnd.value ? key : undefined;
+      }
+      if (owner) {
+        const hit = cellAt(owner, element);
+        if (hit) {
+          const key = columnKeys.value[hit.index];
+          openerKey.value = key;
+          return hit.index >= runStart.value && hit.index < runEnd.value ? key : undefined;
+        }
+      }
+      // 焦点在 Layer 里但所有权无法解析时回落到最后一个 opener（官方 openerKeyRef）。
+      if (inLayer || owner) return openerKey.value;
+      return undefined;
     },
   });
+
+  // 官方 `onOpenerInput`：pointerdown / contextmenu 即使不移动焦点也记录 opener cell。
+  watch([table, canWindow], ([element, enabled], _, onCleanup) => {
+    if (!element || !enabled) return;
+    const record = (event: Event) => {
+      const view = element.ownerDocument.defaultView;
+      const target = event.target;
+      if (view == null || !(target instanceof view.Element)) return;
+      const hit = cellAt(target, element);
+      if (hit) openerKey.value = columnKeys.value[hit.index];
+    };
+    element.addEventListener('pointerdown', record);
+    element.addEventListener('contextmenu', record);
+    onCleanup(() => {
+      element.removeEventListener('pointerdown', record);
+      element.removeEventListener('contextmenu', record);
+    });
+  }, {flush: 'post', immediate: true});
 
   // 窗口化只发生在固定段之间的「滚动区间」。
   const runLayout = computed(() => {

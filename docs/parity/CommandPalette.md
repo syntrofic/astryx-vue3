@@ -45,6 +45,12 @@
    （label / emptySearch / emptyBootstrap / resultCount / input.* / loading / list.label /
    footer.*）；本地英文表删除。根 barrel 历史导出的 `commandPaletteText` 改为
    `CommandPalette.text.ts`（由 generated-english + `formatMessage` 组成，无重复文案）。
+9. **根组件 children 严格按上游忽略**：官方 `CommandPalette` 未解构 `children`，
+   但 `<Dialog {...rest}>…</Dialog>` 的显式 JSX children 会覆盖 `rest.children`；
+   因此调用方放在 `<CommandPalette>` 下的内容不会渲染。组合式
+   `CommandPaletteGroup` / `CommandPaletteItem` 的官方用法是放进独立的
+   `CommandPaletteList`，不是放进根组件。Vue 默认插槽按同一替换语义忽略，
+   并由 SSR 回归测试固定；这不是功能增强。
 
 ## 验收命令与结果
 
@@ -72,7 +78,7 @@ node_modules/.bin/vue-tsc --noEmit -p <仅包含 CommandPalette 的 tsconfig>
 - 模态路径的客户端交互（`showModal()` / 焦点包含 / 滚动锁 / Escape 关闭栈 / 遮罩点击）
   由 `Dialog` 自身测试与 parity 覆盖；本组件只在其上组合，未重复测试（jsdom 对模态
   支持有限）。
-- `#input` / `#footer` 自定义插槽内容的 parity:dom（fixtures 只有 props + 默认插槽）、
+- `#input` / `#footer` 自定义插槽内容的 parity:dom（fixtures 只有 props；默认插槽按上游语义忽略）、
   `empty*Text` 传入 VNode/组件的播报内容：由单测与人工验收覆盖。
 - 视觉一致性（`parity:visual`）未运行。
 
@@ -83,3 +89,9 @@ node_modules/.bin/vue-tsc --noEmit -p <仅包含 CommandPalette 的 tsconfig>
   CommandPalette 家族 55 例通过。
 
 本轮按要求暂缓自动验收。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 条目 overlay 已迁移到共享类 `astryx-interaction-overlay--background-color`（官方 `interactionOverlayStyles.backgroundColor` 同源，可用态组合）；本地 background-image hover 副本已移除。census 门禁的 command-palette-item 差异已清零。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

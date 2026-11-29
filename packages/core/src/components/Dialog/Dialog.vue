@@ -736,8 +736,8 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
     box-sizing: border-box;
     padding-inline-start: var(--container-padding-inline-start);
     padding-inline-end: var(--container-padding-inline-end);
-    padding-block-start: var(--container-padding-block-start);
-    padding-block-end: var(--container-padding-block-end);
+    padding-top: var(--container-padding-block-start);
+    padding-bottom: var(--container-padding-block-end);
     max-height: var(--astryx-dialog-container-max-height);
     --_container-host-radius: var(--_dialog-radius);
     --_container-host-radius-top-left: var(--_dialog-radius-top-left);
@@ -772,8 +772,8 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
 
   /* 全屏 + 主题默认 padding：安全区兜底（官方 styles.fullscreenSafeArea） */
   .astryx-dialog__inner--fullscreen-safe-area {
-    padding-block-start: var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))));
-    padding-block-end: var(--astryx-dialog-padding-block-end, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-bottom, 0px))));
+    padding-top: var(--astryx-dialog-padding-block-start, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-top, 0px))));
+    padding-bottom: var(--astryx-dialog-padding-block-end, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-bottom, 0px))));
     padding-inline-start: var(--astryx-dialog-padding-inline-start, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))));
     padding-inline-end: var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-right, 0px)))));
   }
@@ -783,8 +783,27 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
     padding-inline-end: var(--astryx-dialog-padding-inline-end, var(--astryx-dialog-padding-inline, var(--astryx-dialog-padding, max(var(--spacing-4), env(safe-area-inset-left, 0px)))));
   }
 
-  /* ---- 内联预览路径（官方 styles.inlineWrapper） ---- */
+  /* ---- 内联预览路径（官方 layerTextReset + layerStructureReset + styles.inlineWrapper） ---- */
   .astryx-dialog__inline {
+    /* 官方内联路径同样先组合 layerTextReset / layerStructureReset（Dialog.tsx inline rendering path） */
+    font-family: var(--font-family-body);
+    font-size: var(--text-body-size);
+    font-weight: var(--text-body-weight);
+    line-height: var(--text-body-leading);
+    font-style: normal;
+    text-align: start;
+    text-align-last: auto;
+    text-indent: 0;
+    text-transform: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-shadow: none;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: manual;
+    --step-connector-gap: initial;
+    --_astryx-text-overflow-wrap: initial;
     padding: 0;
     background-color: var(--color-background-surface);
     --_dialog-radius: var(--radius-container);

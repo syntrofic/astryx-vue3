@@ -191,9 +191,9 @@ defineExpose({el: rootEl});
     /* prettier-ignore */
     padding-inline-end: calc(var(--container-padding-inline-end) - var(--border-width));
     /* prettier-ignore */
-    padding-block-start: calc(var(--container-padding-block-start) - var(--border-width));
+    padding-top: calc(var(--container-padding-block-start) - var(--border-width));
     /* prettier-ignore */
-    padding-block-end: calc(var(--container-padding-block-end) - var(--border-width));
+    padding-bottom: calc(var(--container-padding-block-end) - var(--border-width));
   }
 
   /* 官方 scrollable：固定高度时内容滚动（overflow: auto 同时裁到圆角）。 */

@@ -44,7 +44,9 @@ describe('Collapsible — SSR 结构与主题契约', () => {
   it('默认非受控、默认展开：aria-expanded / aria-controls / data-open', async () => {
     const html = await renderSsr({trigger: 'Details'}, {default: () => ['Body content']});
     expect(html).toContain('class="astryx-collapsible"');
-    expect(html).toContain('class="astryx-collapsible-trigger"');
+    expect(html).toContain(
+      'class="astryx-collapsible-trigger astryx-interaction-overlay--pressed-background-color"',
+    );
     expect(html).toContain('type="button"');
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('data-chevron-position="end"');
@@ -75,6 +77,8 @@ describe('Collapsible — SSR 结构与主题契约', () => {
     expect(html).toContain('tabindex="-1"');
     expect(html).toContain('data-disabled="disabled"');
     expect(html).not.toContain('data-astryx-pressable');
+    // 官方 `!isDisabled && interactionOverlayStyles.pressedBackgroundColor`。
+    expect(html).not.toContain('astryx-interaction-overlay--');
   });
 
   it.each(['start', 'end'] as const)(
@@ -116,8 +120,9 @@ describe('Collapsible — 交互', () => {
     const onOpenChange = vi.fn();
     const wrapper = mountCollapsible({trigger: 'Details', onOpenChange}, {default: () => ['Body']});
     await wrapper.get('button').trigger('click');
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
     expect(onOpenChange).toHaveBeenCalledWith(false);
-    expect(wrapper.emitted('openChange')?.[0]).toEqual([false]);
+    expect(wrapper.emitted('openChange')).toEqual([[false]]);
   });
 
   it('受控 isOpen：点击只通知、不改自身状态', async () => {

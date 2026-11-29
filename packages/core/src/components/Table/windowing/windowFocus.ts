@@ -22,10 +22,28 @@ function findLayerAnchor(container: HTMLElement, target: Element): Element | und
   return undefined;
 }
 
+/** 焦点解析结果：保持当前岛不变（不更新也不清除）。 */
+export const PRESERVE_WINDOW_FOCUS: unique symbol = Symbol('table-window-focus-preserve');
+
+export interface WindowFocusLocation {
+  /** 焦点目标在容器内（flat tree）。 */
+  inside: boolean;
+  /** 焦点在容器外的 Layer 里时，容器内打开该 Layer 的元素（可解析时）。 */
+  owner: Element | undefined;
+  /** 焦点目标在容器外的某个 Layer root 里（不管所有权是否可解析）。 */
+  inLayer: boolean;
+}
+
+export type WindowFocusResolver<Key> = (
+  target: Element,
+  container: HTMLElement,
+  location: WindowFocusLocation,
+) => Key | undefined | typeof PRESERVE_WINDOW_FOCUS;
+
 /** Native focus events across a Vue Teleport need explicit Layer anchor ownership. */
 function subscribeWindowFocus<Key>(
   container: HTMLElement,
-  getKey: (target: Element) => Key | undefined,
+  resolve: WindowFocusResolver<Key>,
   update: (key: Key | undefined, target?: Element) => void,
 ): () => void {
   const doc = container.ownerDocument;
@@ -36,8 +54,14 @@ function subscribeWindowFocus<Key>(
       update(undefined);
       return;
     }
-    const owner = containsAlongFlatTree(container, target) ? target : findLayerAnchor(container, target);
-    update(owner ? getKey(owner) : undefined, target);
+    const inside = containsAlongFlatTree(container, target);
+    const owner = inside ? undefined : findLayerAnchor(container, target);
+    const inLayer =
+      !inside && owner == null &&
+      isHTMLElement(closestAlongFlatTree(target, '[data-astryx-layer-root]'));
+    const key = resolve(target, container, {inside, owner, inLayer});
+    if (key === PRESERVE_WINDOW_FOCUS) return;
+    update(key, target);
   };
   const onFocusIn = (event: Event) => updateFromTarget(event.composedPath()[0] ?? event.target);
   const onFocusOut = (event: Event) => {
@@ -67,11 +91,11 @@ interface WindowFocusOptions<Key> {
   keys: Readonly<Ref<readonly Key[]>>;
   container: Readonly<Ref<HTMLElement | null>>;
   viewport: Readonly<Ref<HTMLElement | null>>;
-  getKey: (target: Element, container: HTMLElement) => Key | undefined;
+  resolve: WindowFocusResolver<Key>;
 }
 
 /** Keep the focused row or column mounted and hand off focus when its key is removed. */
-export function useWindowFocusIsland<Key>({active, keys, container, viewport, getKey}: WindowFocusOptions<Key>) {
+export function useWindowFocusIsland<Key>({active, keys, container, viewport, resolve}: WindowFocusOptions<Key>) {
   const focused = shallowRef<Key>();
   const indices = computed(() => new Map<Key, number>(active.value ? keys.value.map((key, index) => [key, index]) : []));
   const focusedIndex = computed(() => focused.value === undefined ? undefined : indices.value.get(focused.value));
@@ -93,7 +117,7 @@ export function useWindowFocusIsland<Key>({active, keys, container, viewport, ge
     focused.value = undefined;
     note = null;
     if (!element || !enabled) return;
-    onCleanup(subscribeWindowFocus(element, target => getKey(target, element), (key, target) => {
+    onCleanup(subscribeWindowFocus(element, resolve, (key, target) => {
       focused.value = key;
       note = key === undefined ? null : noteFocusWithin(isHTMLElement(target) ? target : element) ?? note;
     }));

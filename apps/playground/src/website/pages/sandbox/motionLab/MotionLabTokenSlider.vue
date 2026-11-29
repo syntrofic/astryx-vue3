@@ -13,6 +13,6 @@ const {rawToken, setToken} = useMotionLab();
   <div style="width: 100%; max-width: 540px">
     <Slider :label="label ?? token.replace(/^--(duration|stagger)-/, '')"
       :value="parseMs(rawToken(token))" :min="min" :max="max" :step="step" value-display="text"
-      :format-value="value => `${value}ms`" :on-change="value => setToken(token, `${value}ms`)" />
+      :format-value="value => `${value}ms`" :onChange="value => setToken(token, `${value}ms`)" />
   </div>
 </template>

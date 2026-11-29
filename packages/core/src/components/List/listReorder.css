@@ -1,7 +1,6 @@
 /* Copyright (c) Meta Platforms, Inc. and affiliates. */
 @layer astryx-base {
   .astryx-list__reorder-scope {
-    overflow-inline: clip;
     overflow-x: clip;
   }
 
@@ -40,7 +39,7 @@
   }
 
   .astryx-list__reorder-line {
-    block-size: 2px;
+    height: 2px;
     background-color: var(--color-accent);
   }
 

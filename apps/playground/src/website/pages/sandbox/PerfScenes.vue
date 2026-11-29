@@ -52,8 +52,8 @@ onBeforeUnmount(() => {
       </HStack>
     </VStack>
     <HStack :gap="2">
-      <Button label="Mount scene" variant="primary" :is-disabled="mounted" :on-click="() => { mounted = true; }" />
-      <Button label="Unmount scene" variant="secondary" :is-disabled="!mounted" :on-click="() => { mounted = false; }" />
+      <Button label="Mount scene" variant="primary" :is-disabled="mounted" :onClick="() => { mounted = true; }" />
+      <Button label="Unmount scene" variant="secondary" :is-disabled="!mounted" :onClick="() => { mounted = false; }" />
     </HStack>
     <component :is="currentView" v-if="mounted" :key="scene" v-bind="sceneProps"
       @vue:mounted="markReady" @vue:before-unmount="clearReady" />

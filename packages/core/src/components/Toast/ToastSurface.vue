@@ -408,8 +408,10 @@ onBeforeUnmount(() => {
     box-shadow: var(--shadow-med);
     opacity: var(--_toast-swipe-opacity, 1);
     font-family: var(--font-family-body);
-    font-size: var(--font-size-base);
-    line-height: 1.4286;
+    /* 官方 typeScaleDefaults['--text-body-size' / '--text-body-leading']，编译产物
+       astryx.css 为 var(--text-body-size) / var(--text-body-leading)。 */
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
     transform: translateY(var(--_toast-swipe-y, 0px)) scale(var(--_toast-swipe-scale, 1));
     transition-property: opacity, transform;
     transition-duration: var(--duration-fast);
@@ -456,7 +458,9 @@ onBeforeUnmount(() => {
 
   /* The close button draws in the card's text color, the color the card's
      body text inherits. */
-  .astryx-toast-close {
+  /* 官方 close 样式在 Button 的 xstyle 末位（last-wins 盖过 ghost 的 color）；
+     双类特异性才能赢过 `.astryx-button[data-variant='ghost']`。 */
+  .astryx-button.astryx-toast-close {
     color: inherit;
   }
 
@@ -465,7 +469,7 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    block-size: calc(var(--font-size-base) * 1.4286);
+    height: calc(var(--text-body-size) * var(--text-body-leading));
     margin-inline-end: calc(var(--spacing-1) * -1);
   }
 }

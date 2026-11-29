@@ -79,6 +79,7 @@ export {
   inputStatusFocusWithinStyles,
   inputStatusFocusStyles,
   inputDisabledFocusStyles,
+  inputPointerRestoredFocusClass,
   inputWrapperClasses,
 } from './inputStyles';
 export type {InputWrapperClassState} from './inputStyles';

@@ -84,12 +84,12 @@ function changeQuantity(delta: number): void {
               <Text type="label">Quantity</Text>
               <HStack :gap="1" v-align="center">
                 <Button label="Decrease quantity" variant="ghost" is-icon-only :is-disabled="(quantity ?? 1) <= 1"
-                  :on-click="() => changeQuantity(-1)"><template #icon><Icon :icon="MinusIcon" size="sm" /></template></Button>
+                  :onClick="() => changeQuantity(-1)"><template #icon><Icon :icon="MinusIcon" size="sm" /></template></Button>
                 <Center :width="100">
                   <NumberInput v-model:value="quantity" label="Quantity" is-label-hidden :min="1" :max="10" is-integer-only />
                 </Center>
                 <Button label="Increase quantity" variant="ghost" is-icon-only :is-disabled="(quantity ?? 1) >= 10"
-                  :on-click="() => changeQuantity(1)"><template #icon><Icon :icon="PlusIcon" size="sm" /></template></Button>
+                  :onClick="() => changeQuantity(1)"><template #icon><Icon :icon="PlusIcon" size="sm" /></template></Button>
               </HStack>
             </VStack>
             <VStack :gap="2">

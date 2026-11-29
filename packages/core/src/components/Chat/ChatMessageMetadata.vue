@@ -100,7 +100,7 @@ const hasContent = computed(
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    margin-block-start: var(--spacing-1);
+    margin-top: var(--spacing-1);
     font-size: var(--text-supporting-size);
     font-weight: var(--font-weight-normal);
     line-height: var(--text-supporting-leading);

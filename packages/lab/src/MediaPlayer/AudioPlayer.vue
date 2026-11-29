@@ -21,13 +21,13 @@ defineExpose({el: computed(() => root.value?.el ?? null)});
 <template>
   <Section :xstyle="xstyle" :class="[className, $attrs.class]" :style="style">
     <MediaPlayer ref="root" v-bind="playerAttrs()" class="astryx-audio-player" :label="label ?? title"
-      :on-play="onPlay" :on-pause="onPause" :on-ended="onEnded" :on-error="onError"
-      :on-key-down="onKeyDown" :on-pointer-move="onPointerMove" :on-pointer-down="onPointerDown"
-      :on-pointer-leave="onPointerLeave" :on-focus="onFocus" :on-blur="onBlur">
+      :onPlay="onPlay" :onPause="onPause" :onEnded="onEnded" :onError="onError"
+      :onKeyDown="onKeyDown" :onPointerMove="onPointerMove" :onPointerDown="onPointerDown"
+      :onPointerLeave="onPointerLeave" :onFocus="onFocus" :onBlur="onBlur">
       <MediaPlayerElement kind="audio" :src="src" :preload="preload" :cross-origin="crossOrigin" />
       <AudioPlayerControls :title="title" :subtitle="subtitle" :artwork-src="artworkSrc" :artwork="artwork"
         :artwork-aspect-ratio="artworkAspectRatio" :skip-back-seconds="skipBackSeconds" :skip-forward-seconds="skipForwardSeconds"
-        :on-previous-track="onPreviousTrack" :on-next-track="onNextTrack" :chapters="chapters" :markers="markers" />
+        :onPreviousTrack="onPreviousTrack" :onNextTrack="onNextTrack" :chapters="chapters" :markers="markers" />
     </MediaPlayer>
   </Section>
 </template>

@@ -10,7 +10,7 @@
  * InputGroupTextProps / useInputGroup / InputGroupContextValue。
  *
  * Vue 增补：InputGroupContext / InputGroupInternalContext / useInputGroupContext /
- * useInputGroupInternal / useSize（官方是独立 SizeContext 模块）、groupStyles
+ * useInputGroupInternal / groupStyles
  * （官方 groupStyles.ts 内部导出）、inputGroupItemProps（官方内部常量）。
  */
 
@@ -26,7 +26,6 @@ export {
   useInputGroup,
   useInputGroupContext,
   useInputGroupInternal,
-  useSize,
 } from './InputGroupContext';
 export type {
   InputGroupContextValue,

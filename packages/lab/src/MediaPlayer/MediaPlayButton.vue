@@ -40,5 +40,5 @@ function handleClick(event: MouseEvent) {
     :icon="mediaIcon(iconName)"
     :variant="props.variant"
     :size="props.size"
-    :on-click="handleClick" />
+    :onClick="handleClick" />
 </template>

@@ -4,7 +4,7 @@
   `popoverSurfaceFrame.ts` / `popoverSurfaceMotion.ts` / `PopoverTouch.ts` /
   `lazyPopoverBottomSheet.ts` / `popoverAnchor.ts`
 - Vue 实现：`packages/core/src/components/Popover/`（`Popover.vue` + 内部
-  `PopoverSurface.vue` + `popoverFocusStyles.ts`）
+  `PopoverSurface.vue` + `PopoverSurfaceBox.vue`）
 
 ## API 映射
 

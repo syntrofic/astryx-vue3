@@ -20,8 +20,8 @@ function setSelected(id: string, checked: boolean) {
 
 <template>
   <CheckboxList label="Include in export" has-dividers>
-    <CheckboxListItem label="Select all" :is-checked="selectAllState" :on-check="checked => selected = checked ? [...allIds] : []" />
+    <CheckboxListItem label="Select all" :is-checked="selectAllState" :onCheck="checked => selected = checked ? [...allIds] : []" />
     <CheckboxListItem v-for="{id, label} in documents" :key="id" :label="label" :is-checked="selected.includes(id)"
-      :on-check="checked => setSelected(id, checked)" />
+      :onCheck="checked => setSelected(id, checked)" />
   </CheckboxList>
 </template>

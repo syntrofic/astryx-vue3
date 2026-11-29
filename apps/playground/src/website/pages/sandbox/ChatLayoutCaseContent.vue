@@ -55,7 +55,7 @@ function send(text: string): void {
 <template>
   <ChatLayout v-bind="info.scroll === 'document' ? documentScroll : {}">
     <template #composer>
-      <ChatComposer :on-submit="send">
+      <ChatComposer :onSubmit="send">
         <template #input><ChatComposerInput placeholder="Message" /></template>
         <template v-if="chatCase === 'composer'" #header-actions>
           <Button label="Mention" variant="ghost" size="sm" is-icon-only>

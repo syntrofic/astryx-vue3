@@ -32,7 +32,12 @@ export interface SearchableItem<TAuxData = unknown> {
   label: string;
   /** Pre-rendered content used by the default result row. */
   element?: TypeaheadContent;
-  /** Secondary control for grid hosts. The Typeahead listbox omits it and warns in development. */
+  /**
+   * The item's secondary control as one node the caller renders and names;
+   * the same key with the same type as `SelectorOptionData.action`
+   * (`spec:AST-058`). 固定官方 0.7.17 的 typeahead 面板与 Tokenizer
+   * bottom-sheet 行都暂不渲染它，只在开发期警告；缺省与 `null` 同义。
+   */
   action?: TypeaheadContent;
   /** 分组名（BaseTypeahead 按它渲染组标题）。 */
   auxiliaryData?: TAuxData;

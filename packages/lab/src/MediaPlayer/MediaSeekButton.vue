@@ -43,5 +43,5 @@ function handleClick(event: MouseEvent) {
     variant="ghost"
     :size="props.size"
     :is-disabled="isDisabled"
-    :on-click="handleClick" />
+    :onClick="handleClick" />
 </template>

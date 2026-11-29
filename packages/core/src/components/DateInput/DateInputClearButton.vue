@@ -1,7 +1,7 @@
 <template>
   <InputClearButton
     :label="label"
-    :on-click="onClick"
+    :onClick="onClick"
     :icon-class-name="iconClassName" />
 </template>
 

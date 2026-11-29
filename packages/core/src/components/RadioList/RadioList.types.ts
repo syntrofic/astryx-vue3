@@ -27,7 +27,7 @@ export interface RadioListStatus {
 export type RadioListItemAlign = 'start' | 'center' | 'first-line';
 
 /** 简单内容（string / number / 组件 / VNode）的可渲染类型。 */
-export type RadioListItemContent = unknown;
+export type RadioListItemContent = VNodeChild;
 
 /**
  * RadioList 的公共 props（官方 RadioListProps 的 Vue 映射）。

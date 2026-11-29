@@ -92,6 +92,17 @@ export const inputDisabledFocusStyles = {
   inputFocusRing: 'astryx-field-input__ring--input-focus',
 } as const;
 
+/**
+ * 官方 `selectorPresentationStyles.pointerRestoredFocus`
+ * （src/Selector/selectorPresentation.stylex.ts，Selector / MultiSelector 共用）
+ * 的共享输入盒类：指针输入下关闭面板、焦点返回 trigger 时合成，
+ * 整对象替换 base 的 borderColor / boxShadow / outline，抑制仅由指针
+ * 恢复的焦点环。base 的 `:focus-within` / `:hover` 规则已在 inputStyles.css
+ * 用 `:where(:not(…))` 排除本类，复刻 StyleX 的整对象替换语义。
+ */
+export const inputPointerRestoredFocusClass =
+  'astryx-field-input__box--pointer-restored-focus';
+
 /** `inputWrapperClasses` 的输入状态。 */
 export interface InputWrapperClassState {
   size?: InputSize;

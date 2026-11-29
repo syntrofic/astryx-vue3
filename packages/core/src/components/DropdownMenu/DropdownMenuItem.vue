@@ -14,7 +14,7 @@
     :size="menuSize"
     :variant="variant"
     :xstyle="xstyle"
-    :on-select="handleSelect">
+    :onSelect="handleSelect">
     <template v-if="icon != null" #start-content>
       <MenuIcon :icon="icon" :color="isDestructive ? 'error' : 'secondary'" />
     </template>
@@ -108,8 +108,10 @@ defineExpose({el: computed<HTMLElement | null>(() => rowRef.value?.el ?? null)})
     border-end-start-radius: max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
     border-end-end-radius: max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
   }
-  /* 官方 menuRowCornerStyles.root 的 RTL 值：逻辑角落到相反的物理角变量。 */
-  [dir='rtl'] .astryx-dropdown-menu-item {
+  /* 官方 menuRowCornerStyles.root 的 `:dir(rtl)` 条件值：逻辑角落到相反的
+     物理角变量。官方 StyleX 把 `':dir(rtl)'` 键编译为同一元素上的
+     `.x:dir(rtl)` 伪类选择器，不是祖先 `[dir=rtl]` 后代选择器。 */
+  .astryx-dropdown-menu-item:dir(rtl) {
     border-start-start-radius: max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
     border-start-end-radius: max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
     border-end-start-radius: max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
@@ -132,6 +134,11 @@ defineExpose({el: computed<HTMLElement | null>(() => rowRef.value?.el ?? null)})
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);
   }
+  /* 官方行 xstyle 的 focusVisible / outlineOffset 在 StyleX 合并中整条替换 Item 的
+     focusWithinOwner（含其 `:has(... :focus-visible)` 条件），菜单行没有「子控件聚焦」
+     环；Vue 侧由 Item.vue 的 owner 环规则 `:not(.astryx-dropdown-menu-item)` 类否定
+     静态复刻同一定案（菜单行是 hasParentRole 模式，内容纯 span、没有 owner 标记
+     控件，运行时也本来不可能命中该环），这里不再需要反向覆盖规则。 */
   @media (hover: hover) {
     .astryx-dropdown-menu-item:active:where(:not(:disabled, [aria-disabled='true'])) {
       background-color: var(--_menu-row-active-paint, var(--color-overlay-pressed));

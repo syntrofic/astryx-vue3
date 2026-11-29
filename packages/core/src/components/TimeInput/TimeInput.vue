@@ -85,7 +85,7 @@
       <TimeInputClearButton
         v-if="hasClear && shownValue && !(surface === 'sheet' ? isPickerDisabled : isDisabled)"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <TimeStatusIcon />
       <TouchTimeField
         v-if="surface === 'sheet'"
@@ -144,7 +144,7 @@ import {Icon} from '../Icon';
 import {Tooltip} from '../Tooltip';
 import {Spinner} from '../Spinner';
 import {VisuallyHidden} from '../VisuallyHidden';
-import {useFieldInputStyling, useResolvedRequired, type FieldProps} from '../Field';
+import {inputDisabledFocusStyles, useFieldInputStyling, useResolvedRequired, type FieldProps} from '../Field';
 import NativeTimeSegment from '../DateTimeInput/NativeTimeSegment.vue';
 import {groupStyles, inputGroupItemProps, InputGroupInternalContext, useInputGroupContext} from '../InputGroup';
 import {TOUCH_QUERY, useAnnounce, useBusyAnnouncement, useDevWarning, useMediaQuery} from '../../composables';
@@ -265,11 +265,18 @@ const nativeAttrs = computed(() => {
 const controlProps = computed(() =>
   withholdCallerHandlers(nativeAttrs.value.rest, isDisabled.value),
 );
+
+/** 官方 chainEventHandlers(preventDisabledEnter, onKeyDownProp)。 */
+function handleNativeSegmentKeyDown(event: KeyboardEvent): void {
+  if (isDisabled.value && event.key === 'Enter') event.preventDefault();
+  nativeAttrs.value.onKeyDown?.(event);
+}
+
 const nativeSegmentProps = computed(() => ({
   ...controlProps.value,
   onFocus: nativeAttrs.value.onFocus,
   onBlur: nativeAttrs.value.onBlur,
-  onKeydown: nativeAttrs.value.onKeyDown,
+  onKeydown: handleNativeSegmentKeyDown,
   onClick: isDisabled.value ? undefined : nativeAttrs.value.onClick,
 }));
 const nameAttr = computed(() => nativeAttrs.value.rest.name as string | undefined);
@@ -493,7 +500,7 @@ const wrapperClass = computed(() =>
     'astryx-field-input__box--text-field',
     `astryx-field-input__box--size-${size.value}`,
     isDisabled.value && 'astryx-field-input__box--disabled',
-    isDisabled.value && 'astryx-field-input__ring',
+    isDisabled.value && inputDisabledFocusStyles.withinRing,
     fieldStatus.value && `astryx-field-input__box--status-${fieldStatus.value.type}`,
     fieldStatus.value &&
       !isDisabled.value &&
@@ -780,24 +787,24 @@ onMounted(() => {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    inline-size: 100%;
-    min-inline-size: 0;
+    width: 100%;
+    min-width: 0;
     gap: var(--spacing-2);
     padding-inline: var(--spacing-4);
-    padding-block-start: 0;
-    padding-block-end: var(--spacing-4);
+    padding-top: 0;
+    padding-bottom: var(--spacing-4);
   }
   .astryx-time-input__wheels {
     display: flex;
-    inline-size: 100%;
-    min-inline-size: 0;
-    block-size: calc(6 * 44px);
+    width: 100%;
+    min-width: 0;
+    height: calc(6 * 44px);
     gap: var(--spacing-2);
   }
   .astryx-time-input__sheet-footer {
     display: flex;
-    margin-block-start: auto;
-    padding-block-start: var(--spacing-1);
+    margin-top: auto;
+    padding-top: var(--spacing-1);
   }
 
   /* 官方 TimeInput sizeStyles */

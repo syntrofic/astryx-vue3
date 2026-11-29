@@ -94,7 +94,7 @@ function commitOpacity() {
 
 <template>
   <VStack :gap="3" class="theme-token-editor">
-    <TabList :value="tab" :on-change="value => tab = value" layout="fill" size="sm" has-divider>
+    <TabList :value="tab" :onChange="value => tab = value" layout="fill" size="sm" has-divider>
       <Tab value="custom" label="Custom" /><Tab value="palette" label="Palette" />
     </TabList>
     <div class="theme-token-editor__preview" :style="{background: previewColor}" :aria-label="`Preview: ${previewColor}`" />
@@ -103,7 +103,7 @@ function commitOpacity() {
         <Text type="supporting" color="secondary" class="theme-token-editor__label">Hex</Text>
         <div class="theme-token-editor__input">
           <TextInput :label="`Hex value for ${token} (${mode})`" is-label-hidden size="sm" :value="custom"
-            :on-change="setCustom" :on-enter="chooseCustom" :start-icon="picker" placeholder="#000000 100%" />
+            :onChange="setCustom" :onEnter="chooseCustom" :start-icon="picker" placeholder="#000000 100%" />
           <input ref="nativeColor" class="theme-token-editor__native" type="color" :value="normalizeHex(customParsed.hex)"
             tabindex="-1" aria-hidden="true"
             @change="event => {

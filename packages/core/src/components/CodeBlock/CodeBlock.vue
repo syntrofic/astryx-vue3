@@ -736,7 +736,7 @@ function CodeCornerNodes(): VNode | null {
     margin: 0;
     background-color: var(--color-syntax-background);
     overflow: hidden;
-    width: var(--astryx-code-block-width, fit-content);
+    width: var(--astryx-code-block-width);
     min-width: var(--astryx-code-block-min-width, auto);
     max-width: var(--astryx-code-block-max-width, none);
   }
@@ -903,7 +903,7 @@ function CodeCornerNodes(): VNode | null {
   }
 
   .astryx-code-block__content--compact {
-    margin-block-start: calc(-1 * var(--spacing-2));
+    margin-top: calc(-1 * var(--spacing-2));
   }
 
   /* ---- code ---- */
@@ -957,12 +957,6 @@ function CodeCornerNodes(): VNode | null {
   /* ---- lines ---- */
   .astryx-code-block__line {
     line-height: var(--text-code-leading);
-  }
-
-  .astryx-code-block__line--highlighted {
-    background-color: var(--color-accent-muted);
-    margin-inline: calc(-1 * var(--spacing-4));
-    padding-inline: var(--spacing-4);
   }
 
   /* 官方 span 只有 display:block + min-width:0（官方 DOM: x1lliihq xeuugli）。
@@ -1019,7 +1013,12 @@ function CodeCornerNodes(): VNode | null {
     margin-inline-end: var(--spacing-2);
   }
 
-  .astryx-code-block__line--diff:has(.astryx-code-block__diff-marker:first-child) {
+  /* 官方 lineAdded / lineRemoved / lineDiffHeader（CodeBlock.tsx L382-407）：
+     只有变更行 / hunk 头行承载负外边距出血 + 补偿 padding —— tint 满幅跑到
+     gutter 下面、文本位置不变；context 行（无 data-diff）不出血。三种行编译成
+     同一份原子规则，这里用属性存在选择器镜像同一形状（data-diff 只可能取
+     added/removed/header，context 行根本不带该属性）。 */
+  .astryx-code-block__line[data-diff] {
     margin-inline: calc(-1 * var(--spacing-4));
     padding-inline: var(--spacing-4);
   }
@@ -1038,6 +1037,17 @@ function CodeCornerNodes(): VNode | null {
   .astryx-code-block__line[data-diff='header'] {
     background-color: var(--color-syntax-diff-header);
     color: var(--color-syntax-punctuation);
+  }
+
+  /* 官方 stylex.props 把 lineHighlighted 放在最后合并：高亮替换 diff tint 而
+     不是叠加（CodeBlock.tsx L531-534「Last on purpose」）。静态 CSS 里用同等
+     特异性（0,2,0）+ 更靠后的位置复刻同一赢家。margin/padding 出血与
+     [data-diff] 行一致（官方 lineHighlighted L367-372 同样是
+     calc(-1 * --spacing-4) + padding --spacing-4）。 */
+  .astryx-code-block__line.astryx-code-block__line--highlighted {
+    background-color: var(--color-accent-muted);
+    margin-inline: calc(-1 * var(--spacing-4));
+    padding-inline: var(--spacing-4);
   }
 
   .astryx-code-block__line[data-diff='added']::before {
@@ -1073,11 +1083,11 @@ function CodeCornerNodes(): VNode | null {
   }
 
   .astryx-code-block__corner-cluster--md {
-    block-size: calc(2 * var(--spacing-3) + var(--text-code-size) * var(--text-code-leading));
+    height: calc(2 * var(--spacing-3) + var(--text-code-size) * var(--text-code-leading));
   }
 
   .astryx-code-block__corner-cluster--sm {
-    block-size: calc(2 * var(--spacing-3) + var(--text-supporting-size) * var(--text-code-leading));
+    height: calc(2 * var(--spacing-3) + var(--text-supporting-size) * var(--text-code-leading));
   }
 }
 </style>

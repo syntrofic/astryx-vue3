@@ -158,9 +158,10 @@
     :trap-focus="false"
     :autofocus="false"
     :scroll-lock="false"
-    role="none"
+    :has-entrance-animation="false"
     @dismiss="panel.handleLayerDismiss"
     @update:open="panel.handleLayerOpenChange">
+      <PopoverSurfaceBox :open="panel.isOpen.value" role="none" :has-close-button="false" @close="panel.close()">
     <div
       :ref="panel.setPanelEl"
       :class="popoverContentClass"
@@ -186,7 +187,8 @@
         </NavHeadingMenuHost>
       </div>
     </div>
-  </Layer>
+      </PopoverSurfaceBox>
+    </Layer>
 </template>
 
 <script setup lang="ts">
@@ -228,6 +230,7 @@ import {themeProps, toStyle} from '../../utils';
 import {Icon} from '../Icon';
 import {Link, useLinkComponent} from '../Link';
 import {Layer} from '../Layer';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/TopNav/TopNavHeading.generated';
 import RenderNode, {isRenderableValue} from './renderNode';
@@ -323,22 +326,22 @@ const rootColumnsClass = computed<string | null>(() => {
     : 'astryx-top-nav-heading__columns-text';
 });
 const simpleRootClasses = computed(() =>
-  [rootBaseClass, rootColumnsClass.value, props.headingHref && menuTriggerClass, focusClass]
+  [rootBaseClass, rootColumnsClass.value, props.headingHref && menuTriggerClass]
     .filter(Boolean)
     .join(' '),
 );
 const wholeHeadingLinkClasses = computed(() =>
-  [rootBaseClass, rootColumnsClass.value, menuTriggerClass, focusClass]
+  [rootBaseClass, rootColumnsClass.value, menuTriggerClass]
     .filter(Boolean)
     .join(' '),
 );
 const wholeHeadingTriggerClasses = computed(() =>
-  [rootBaseClass, rootColumnsClass.value, menuTriggerClass, focusClass]
+  [rootBaseClass, rootColumnsClass.value, menuTriggerClass]
     .filter(Boolean)
     .join(' '),
 );
 const mixedRootClasses = computed(() =>
-  [rootBaseClass, rootColumnsClass.value, focusClass].filter(Boolean).join(' '),
+  [rootBaseClass, rootColumnsClass.value].filter(Boolean).join(' '),
 );
 const staticRootClasses = computed(() => {
   const columns =
@@ -347,7 +350,7 @@ const staticRootClasses = computed(() => {
         ? 'astryx-top-nav-heading__columns-with-logo-and-links'
         : 'astryx-top-nav-heading__columns-with-links'
       : rootColumnsClass.value;
-  return [rootBaseClass, columns, focusClass].filter(Boolean).join(' ');
+  return [rootBaseClass, columns].filter(Boolean).join(' ');
 });
 
 const simpleRoot = computed<string | Component>(() =>
@@ -694,8 +697,8 @@ defineExpose({el: panel.anchorEl, close: closeMenu});
     padding-inline-start: var(--spacing-2);
     padding-inline-end: var(--spacing-2);
     padding-block: 0;
-    margin-block-start: var(--spacing-1);
-    margin-block-end: var(--spacing-2);
+    margin-top: var(--spacing-1);
+    margin-bottom: var(--spacing-2);
     margin-inline: var(--spacing-1);
     cursor: pointer;
   }

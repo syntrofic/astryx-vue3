@@ -42,6 +42,12 @@ const smokeProps = {
   core__Badge: {label: 'Active'},
   core__Button: {label: 'Continue'},
   core__Citation: {source: {title: 'Design source', url: 'https://example.com/design'}, number: 1},
+  // Mirrors the doc's playground defaults, which is what the pinned proof
+  // renders: `code` is required and plaintext would skip the tokenizer path.
+  core__CodeBlock: {
+    code: 'import {Button} from \'@astryxdesign/core/Button\';\n\nexport function App() {\n  return <Button label="Hello" variant="primary" />;\n}',
+    language: 'tsx',
+  },
   core__Heading: {level: 2},
   core__Kbd: {keys: 'mod+k'},
   core__Link: {href: '#proof'},
@@ -50,13 +56,19 @@ const smokeProps = {
   core__DateInput: {label: 'Start date'},
   core__DateRangeInput: {label: 'Trip dates', value: null},
   core__DateTimeInput: {label: 'Meeting'},
-  core__ProgressBar: {value: 25},
+  // `label` is a required prop (it is the progressbar's accessible name); the
+  // doc's playground defaults pair it with the value.
+  core__ProgressBar: {label: 'Uploading files', value: 25},
   core__SelectableCard: {label: 'Standard shipping', isSelected: false},
   core__Toast: {body: 'Changes saved'},
   charts__ChartAxis: {position: 'bottom'},
   charts__ChartGrid: {horizontal: true},
   charts__ChartLegend: {items: [{label: 'Revenue', color: '#2468b8', type: 'bar'}]},
   charts__ChartSwatch: {color: '#2468b8'},
+  // lab__TabBarMoreList is the upstream `needsNoSample` case: the rows require
+  // the copy's private TabBarItem implementation, and the proof consumer props
+  // serialize through JSON, which cannot carry the required `onChange` handler.
+  // With no rows the proof exercises mount/SSR only, so no entry is needed here.
   richtext__RichTextEditor: {label: 'Notes'},
   vega__VegaChart: {spec: {
     $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
@@ -139,7 +151,7 @@ function linkProjectDependencies(project, packages, owner, names) {
     }
     if (links.has(name)) return;
     const source = packages.get(name) ??
-      [packages.get(owner), root].filter(Boolean)
+      [packages.get(owner), root, ...packages.values()].filter(Boolean)
         .map(path => join(path, 'node_modules', name)).find(existing);
     if (!source) throw new Error(`Local proof dependency is unavailable: ${name}`);
     const destination = join(project, 'node_modules', name);
@@ -152,7 +164,7 @@ function linkProjectDependencies(project, packages, owner, names) {
     link(name);
     if (name.startsWith('@types/') || name.startsWith('@syntrofic/')) continue;
     const types = `@types/${name.replace(/^@([^/]+)\//, '$1__')}`;
-    if ([packages.get(owner), root].filter(Boolean)
+    if ([packages.get(owner), root, ...packages.values()].filter(Boolean)
       .some(path => existing(join(path, 'node_modules', types)))) link(types);
   }
   writeFileSync(join(project, 'package.json'), JSON.stringify({
@@ -177,6 +189,14 @@ function verifyCopy(project, target, plan) {
   }
   for (const [file, bytes] of plan.files) {
     if (!readFileSync(join(expected, file)).equals(bytes)) throw new Error(`Unexpected copy bytes: ${file}`);
+    // Exported `.stylex` internals are the one allowed exception: their module
+    // path is the style identity shared with the owner package. Every internal
+    // import in the copy is checked, not just the first one in the file.
+    for (const match of bytes.toString('utf8').matchAll(/@syntrofic\/[a-z-]+\/internal\/[a-z0-9/.-]+/giu)) {
+      if (!match[0].endsWith('.stylex') && match[0] !== '@syntrofic/core/internal/reorder') {
+        throw new Error(`Swizzle copy imports non-public internal module ${match[0]} from ${file}`);
+      }
+    }
   }
   return expected;
 }

@@ -29,6 +29,7 @@ const editor = useRichTextEditor();
 const slots = useSlots();
 const toolbar = useTemplateRef<InstanceType<typeof Toolbar>>('toolbar');
 const anchor = useTemplateRef<HTMLSpanElement>('anchor');
+const linkButton = useTemplateRef<{el?: HTMLElement | null}>('linkButton');
 const form = useTemplateRef<HTMLDivElement>('linkForm');
 const t = useTranslator();
 const icon = useToolbarIcon();
@@ -93,7 +94,8 @@ function openLink() {
   address.value = linkContext.url || (linkContext.text.startsWith('http') ? linkContext.text : '');
   linkEditing.value = linkContext.linked;
   error.value = '';
-  anchor.value?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+  // 官方滚动目标是 Link 按钮本身（linkButtonRef），不是外层锚点 span。
+  linkButton.value?.el?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
   linkOpen.value = true;
 }
 
@@ -187,8 +189,10 @@ onScopeDispose(mergeRegister(
   editor.registerCommand(CAN_UNDO_COMMAND, value => { canUndo.value = value; return false; }, COMMAND_PRIORITY_CRITICAL),
   editor.registerCommand(CAN_REDO_COMMAND, value => { canRedo.value = value; return false; }, COMMAND_PRIORITY_CRITICAL),
   editor.registerEditableListener(value => { editable.value = value; }),
+  // 官方行为：hasLink 时命中精确快捷键即消费事件（preventDefault + return true），
+  // 只读编辑器也不例外——只读判定在 openLink/toggle 内部，不在此处。
   editor.registerCommand(KEY_DOWN_COMMAND, event => {
-    if (!props.hasLink || !editable.value || !isExactShortcutMatch(event, 'k', {ctrlKey: !IS_APPLE, metaKey: IS_APPLE})) return false;
+    if (!props.hasLink || !isExactShortcutMatch(event, 'k', {ctrlKey: !IS_APPLE, metaKey: IS_APPLE})) return false;
     event.preventDefault();
     openLink();
     return true;
@@ -263,9 +267,9 @@ function preventUrlEnterDefault(event: KeyboardEvent) {
           :is-pressed="formats.has(action.format)" :is-disabled="!editable"
           @pressed-change="formatSelection(editor, action.format)" />
         <span v-if="hasLink" ref="anchor" class="astryx-rich-text-editor-toolbar__fixed">
-          <ToggleButton :label="t('@astryx.richTextEditor.toolbar.link')" :icon="icon('link')" :size="size" is-icon-only
+          <ToggleButton ref="linkButton" :label="t('@astryx.richTextEditor.toolbar.link')" :icon="icon('link')" :size="size" is-icon-only
             :is-pressed="inLink || linkOpen" :is-disabled="!editable" @mousedown.prevent
-            :on-pressed-change="promptForUrl ? openLink : undefined" />
+            :onPressedChange="promptForUrl ? openLink : undefined" />
         </span>
         <template v-if="endContent != null || slots.end">
           <Divider orientation="vertical" />

@@ -43,7 +43,7 @@ onScopeDispose(() => {
     <div class="scroll-edge-refresh__viewport" role="region" aria-label="Items" tabindex="0">
       <div :ref="attachContent" class="scroll-edge-refresh__content" :aria-busy="isRefreshing || undefined">
         <List has-dividers>
-          <ListItem v-for="row in rows" :key="row" :label="row" :on-click="() => { lastTapped = row; }" />
+          <ListItem v-for="row in rows" :key="row" :label="row" :onClick="() => { lastTapped = row; }" />
         </List>
         <div class="scroll-edge-refresh__band" aria-hidden="true">
           <div :ref="attachIndicator" class="scroll-edge-refresh__indicator">

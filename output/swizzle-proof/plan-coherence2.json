@@ -1,0 +1,125 @@
+{
+  "renderer": "vue",
+  "mode": "affected",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": [
+        {
+          "name": "MediaPlayerElement",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlayerElement",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "2/8",
+      "targets": [
+        {
+          "name": "Breadcrumbs",
+          "pkg": "@syntrofic/core",
+          "key": "core__Breadcrumbs",
+          "sourceImport": "@syntrofic/core/Breadcrumbs"
+        },
+        {
+          "name": "VideoPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__VideoPlayer",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "3/8",
+      "targets": []
+    },
+    {
+      "slice": "4/8",
+      "targets": [
+        {
+          "name": "DateInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__DateInput",
+          "sourceImport": "@syntrofic/core/DateInput"
+        },
+        {
+          "name": "Layer",
+          "pkg": "@syntrofic/core",
+          "key": "core__Layer",
+          "sourceImport": "@syntrofic/core/Layer"
+        },
+        {
+          "name": "Table",
+          "pkg": "@syntrofic/core",
+          "key": "core__Table",
+          "sourceImport": "@syntrofic/core/Table"
+        },
+        {
+          "name": "MediaTimeSlider",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaTimeSlider",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "5/8",
+      "targets": [
+        {
+          "name": "MultiSelector",
+          "pkg": "@syntrofic/core",
+          "key": "core__MultiSelector",
+          "sourceImport": "@syntrofic/core/MultiSelector"
+        },
+        {
+          "name": "CommentThread",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CommentThread",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "6/8",
+      "targets": [
+        {
+          "name": "MediaPlaybackRate",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaPlaybackRate",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "7/8",
+      "targets": [
+        {
+          "name": "PowerSearch",
+          "pkg": "@syntrofic/core",
+          "key": "core__PowerSearch",
+          "sourceImport": "@syntrofic/core/PowerSearch"
+        },
+        {
+          "name": "AudioPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__AudioPlayer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "CircleCheckIndicator",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CircleCheckIndicator",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "8/8",
+      "targets": []
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

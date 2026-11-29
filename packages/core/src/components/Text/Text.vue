@@ -148,7 +148,7 @@ const rootClass = computed(() =>
     props.maxLines === 0 && `astryx-text--display-${resolvedDisplay.value}`,
     props.maxLines > 0 && `astryx-text--${resolvedWordBreak.value}`,
     props.textWrap && `astryx-text--text-wrap-${props.textWrap}`,
-    `astryx-text--justify-${props.justify}`,
+    props.justify !== 'start' && `astryx-text--justify-${props.justify}`,
     props.weight && `astryx-text--weight-${props.weight}`,
     props.hasCapsize && 'astryx-text--capsize',
     props.hasStrikethrough && 'astryx-text--strikethrough',
@@ -447,8 +447,9 @@ defineExpose({el: rootEl});
     font-variant-numeric: tabular-nums;
   }
 
-  /* 官方 justifyStyles.start（默认值）：Text 始终输出 justify 修饰类，
-   * 显式声明以满足 L3「每个 style key 一一对应」；视觉与浏览器默认一致。 */
+  /* 官方 justifyStyles.start：声明保留以满足 L3「每个 style key 一一对应」；
+   * 官方 `justify !== 'start' && justifyStyles[justify]`，start 不加类（text-align
+   * 继承父级），因此 Text 只在非 start 时输出 justify 修饰类，本规则不命中。 */
   .astryx-text.astryx-text--justify-start {
     text-align: start;
   }

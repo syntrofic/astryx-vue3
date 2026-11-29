@@ -354,8 +354,8 @@ defineExpose({
   /* ---- content：内边距 --------------------------------------------------- */
   .astryx-hover-card__content {
     display: block;
-    padding-block-start: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
+    padding-top: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
     padding-inline-start: var(--spacing-3);
     padding-inline-end: var(--spacing-3);
   }

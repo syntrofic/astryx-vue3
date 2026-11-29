@@ -57,7 +57,7 @@
     mode="context"
     :anchor="triggerEl"
     :restore-focus-to="restoreFocusTo"
-    class="astryx-dropdown-menu__popover-viewport"
+    :class="popoverViewportClass"
     keeps-mount-after-show
     :placement="placement"
     :alignment="alignment"
@@ -65,61 +65,67 @@
     :light-dismiss="true"
     :dismiss-on-escape="true"
     :dismiss-on-outside-press="true"
-    :role="hasRegions ? 'dialog' : 'none'"
-    :aria-label="hasRegions ? menuLabel : undefined"
+    :has-entrance-animation="false"
     :xstyle="popoverViewportStyle"
     @presented="holdMenuEntrance"
     @update:open="handleLayerOpenChange">
-    <MenuSurfaceProvider :context="menuContext" :root-open="rootOpen" :surface="surfaceContext" :descendant-tab="handleDescendantTab">
-    <div v-if="hasRegions" class="astryx-dropdown-menu__regions-frame">
-      <div
-        v-if="hasHeaderRegion"
-        ref="headerEl"
-        class="astryx-dropdown-menu__region astryx-dropdown-menu__regions-step-aside"
-        @keydown="handleRegionKeyDown">
-        <slot name="header"><HeaderContent /></slot>
+    <PopoverSurfaceBox
+      :open="isOpen"
+      :role="hasRegions ? 'dialog' : 'none'"
+      :label="hasRegions ? menuLabel : undefined"
+      :has-close-button="false"
+      :xstyle="surfaceEntranceStyle">
+      <MenuSurfaceProvider :context="menuContext" :root-open="rootOpen" :surface="surfaceContext" :descendant-tab="handleDescendantTab">
+      <div v-if="hasRegions" :class="regionsFrameClass" :style="regionsFrameStyle">
+        <div
+          v-if="hasHeaderRegion"
+          ref="headerEl"
+          class="astryx-dropdown-menu__region astryx-dropdown-menu__regions-step-aside"
+          @keydown="handleRegionKeyDown">
+          <slot name="header"><HeaderContent /></slot>
+        </div>
+        <div
+          v-bind="{...menuAttrs, ...menuPress.menuProps}"
+          :id="menuId"
+          ref="menuEl"
+          role="menu"
+          :tabindex="hasOverflow || hasRegions ? 0 : -1"
+          :aria-label="resolvedAriaLabel"
+          :aria-labelledby="resolvedAriaLabelledBy"
+          :class="menuClass"
+          :style="menuStyle"
+          @keydown="handleMenuKeyDown"
+          @focus="handleMenuFocus">
+          <MenuDrillTree :stack="drillIn" :set-host="setDrillHost"><component :is="menuContent" /></MenuDrillTree>
+        </div>
+        <div
+          v-if="hasFooterRegion"
+          ref="footerEl"
+          class="astryx-dropdown-menu__region astryx-dropdown-menu__regions-step-aside"
+          @keydown="handleRegionKeyDown">
+          <slot name="footer"><FooterContent /></slot>
+        </div>
+        <div ref="surfaceHostEl" data-astryx-submenu-host class="astryx-dropdown-menu__surface-host" />
       </div>
-      <div
-        v-bind="{...menuAttrs, ...menuPress.menuProps}"
-        :id="menuId"
-        ref="menuEl"
-        role="menu"
-        :tabindex="hasOverflow || hasRegions ? 0 : -1"
-        :aria-label="resolvedAriaLabel"
-        :aria-labelledby="resolvedAriaLabelledBy"
-        :class="menuClass"
-        :style="menuStyle"
-        @keydown="handleMenuKeyDown"
-        @focus="handleMenuFocus">
-        <MenuDrillTree :stack="drillIn" :set-host="setDrillHost"><component :is="menuContent" /></MenuDrillTree>
-      </div>
-      <div
-        v-if="hasFooterRegion"
-        ref="footerEl"
-        class="astryx-dropdown-menu__region astryx-dropdown-menu__regions-step-aside"
-        @keydown="handleRegionKeyDown">
-        <slot name="footer"><FooterContent /></slot>
-      </div>
-      <div ref="surfaceHostEl" data-astryx-submenu-host class="astryx-dropdown-menu__surface-host" />
-    </div>
-    <div v-else class="astryx-dropdown-menu__surface-frame">
-      <div
-        v-bind="{...menuAttrs, ...menuPress.menuProps}"
-        :id="menuId"
-        ref="menuEl"
-        role="menu"
-        :tabindex="hasOverflow ? 0 : -1"
-        :aria-label="resolvedAriaLabel"
-        :aria-labelledby="resolvedAriaLabelledBy"
-        :class="menuClass"
-        :style="menuStyle"
-        @keydown="handleMenuKeyDown"
-        @focus="handleMenuFocus">
-        <MenuDrillTree :stack="drillIn" :set-host="setDrillHost"><component :is="menuContent" /></MenuDrillTree>
-      </div>
-      <div ref="surfaceHostEl" data-astryx-submenu-host class="astryx-dropdown-menu__surface-host" />
-    </div>
-    </MenuSurfaceProvider>
+      <template v-else>
+        <div
+          v-bind="{...menuAttrs, ...menuPress.menuProps}"
+          :id="menuId"
+          ref="menuEl"
+          role="menu"
+          :tabindex="hasOverflow ? 0 : -1"
+          :aria-label="resolvedAriaLabel"
+          :aria-labelledby="resolvedAriaLabelledBy"
+          :class="menuClass"
+          :style="menuStyle"
+          @keydown="handleMenuKeyDown"
+          @focus="handleMenuFocus">
+          <MenuDrillTree :stack="drillIn" :set-host="setDrillHost"><component :is="menuContent" /></MenuDrillTree>
+        </div>
+        <div ref="surfaceHostEl" data-astryx-submenu-host class="astryx-dropdown-menu__surface-host" />
+      </template>
+      </MenuSurfaceProvider>
+    </PopoverSurfaceBox>
   </Layer>
 </template>
 
@@ -177,6 +183,8 @@ import MenuDrillTree from './MenuDrillTree.vue';
 import {useMenuDrillIn} from './useMenuDrillIn';
 import {Icon} from '../Icon';
 import {Layer, resolveAnchor, useLayerId} from '../Layer';
+import {layerAnimations} from '../Layer/layerAnimations.stylex';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {cx, focusOutlineStyles, themeProps, toStyle} from '../../utils';
 import {focusForLastInput, returnFocusForLastInput} from '../../utils/focusReturn';
 import {getInteractionModality, useInteractionModalityTracking} from '../../utils/interactionModality';
@@ -634,6 +642,7 @@ const menuClass = computed(() =>
   cx(
     // themeProps 已输出稳定契约类 `astryx-dropdown-menu`，不再手拼（契约：禁止重复）。
     themeProps('dropdown-menu', {presentation: 'popover'}).class,
+    maxHeightExpression.value != null && 'astryx-dropdown-menu__max-height',
     hasOverflow.value && 'astryx-dropdown-menu__scrollable',
     hasRegions.value && 'astryx-dropdown-menu__in-frame',
     hasRegions.value && isMenuKeyboardFocused.value && focusOutlineStyles.focusVisible,
@@ -660,39 +669,58 @@ const maxHeightExpression = computed<string | null>(() =>
 );
 
 /**
- * 官方 popoverViewport xstyle：菜单自身的 300px 上限也挂在层盒子上，
- * 让层的翻转决策看到与菜单一致的高度。
+ * 官方 usePopover 的 hook 级 xstyle：入场动画落在内层 .astryx-popover 表面，
+ * 外层定位 Layer 永不播放（anchored layer 每帧随定位重排）。
  */
-const popoverViewportStyle = computed<CSSProperties>(() => {
-  const style: CSSProperties = {
-    maxBlockSize: `min(300px, ${LAYER_VIEWPORT_INSET.maxBlockSize})`,
-    // 未给 menuWidth 时菜单偏好 trigger 的最小宽度（官方 popoverMatchTrigger）。
-  };
+const surfaceEntranceStyle = computed(() => layerAnimations[props.placement] as CSSProperties);
+
+/** 官方 dynamicStyles.menuMaxHeight：变量值写在菜单/regions frame，消费类读取。 */
+const menuMaxHeightStyle = computed<CSSProperties | undefined>(() =>
+  maxHeightExpression.value == null
+    ? undefined
+    : ({'--astryx-dropdown-menu-max-height': String(maxHeightExpression.value)} as CSSProperties),
+);
+
+/**
+ * 官方 dynamicStyles.popoverViewportMaxBlockSize 与 popoverCustomWidth/
+ * popoverCustomIntrinsicWidth：外层 Layer 只带私有 CSS 变量，尺寸声明留在类规则。
+ */
+const popoverViewportStyle = computed<CSSProperties | undefined>(() => {
+  const style: Record<string, string> = {};
   if (maxHeightExpression.value != null) {
-    (style as Record<string, string>)['--astryx-dropdown-menu-max-height'] =
-      maxHeightExpression.value;
-    style.maxBlockSize = 'var(--astryx-dropdown-menu-max-height)';
+    style['--astryx-dropdown-menu-viewport-max-block-size'] = String(maxHeightExpression.value);
   }
   const width = resolvedMenuWidth.value;
   if (width != null) {
-    if (width.property === 'inlineSize') style.inlineSize = width.value;
-    else style.minWidth = width.value;
-  } else {
-    style.minWidth = `min(anchor-size(width), ${LAYER_VIEWPORT_INSET.maxInlineSizeFallback})`;
+    const variable = width.property === 'inlineSize'
+      ? '--astryx-dropdown-menu-custom-intrinsic-width'
+      : '--astryx-dropdown-menu-custom-width';
+    style[variable] = String(width.value);
   }
-  return style;
+  return Object.keys(style).length > 0 ? (style as CSSProperties) : undefined;
 });
+
+const popoverViewportClass = computed(() =>
+  cx(
+    'astryx-dropdown-menu__popover-viewport',
+    maxHeightExpression.value != null && 'astryx-dropdown-menu__viewport-max-block-size',
+    resolvedMenuWidth.value == null && 'astryx-dropdown-menu__match-trigger',
+    resolvedMenuWidth.value?.property === 'minWidth' && 'astryx-dropdown-menu__custom-width',
+    resolvedMenuWidth.value?.property === 'inlineSize' && 'astryx-dropdown-menu__custom-intrinsic-width',
+  ),
+);
+
+const regionsFrameClass = computed(() =>
+  cx(
+    'astryx-dropdown-menu__regions-frame',
+    maxHeightExpression.value != null && 'astryx-dropdown-menu__max-height',
+  ),
+);
+const regionsFrameStyle = computed(() => menuMaxHeightStyle.value);
 
 const menuStyle = computed(() =>
   toStyle(
-    maxHeightExpression.value != null
-      ? {maxHeight: 'var(--astryx-dropdown-menu-max-height)'}
-      : undefined,
-    resolvedMenuWidth.value != null
-      ? resolvedMenuWidth.value.property === 'inlineSize'
-        ? {inlineSize: resolvedMenuWidth.value.value}
-        : {minWidth: resolvedMenuWidth.value.value}
-      : undefined,
+    menuMaxHeightStyle.value,
     props.xstyle,
     (attrs.style as CSSProperties | undefined) ?? undefined,
   ),
@@ -850,8 +878,8 @@ defineExpose({
     outline: none;
     -webkit-touch-callout: none;
     user-select: none;
-    max-inline-size: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
-    max-inline-size: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
+    max-width: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
+    max-width: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     --_dropdown-menu-radius: var(--radius-container);
@@ -866,14 +894,17 @@ defineExpose({
     --_dropdown-menu-padding: var(--spacing-1);
     padding: var(--spacing-1);
     border-radius: var(--_dropdown-menu-radius);
-    /* 表面绘制：官方由 Popover 的 surface 层绘制（background/radius/shadow），
-       Vue 版没有独立 popover 表面，由菜单元素自身绘制同一组声明。 */
-    background-color: var(--color-background-popover);
-    box-shadow: var(--shadow-low);
     opacity: 1;
     transition-property: opacity;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
+  }
+  /* 官方 census 把菜单表面漆记在 dropdown-menu 上；MoreMenu 共享同一菜单
+     元素但 oracle 不记这层漆。scope 只排除 more-menu：内层 PopoverSurfaceBox
+     仍是真正的视觉表面，因此这只是声明所有权对齐，不改变绘制。 */
+  .astryx-dropdown-menu:not(.astryx-more-menu) {
+    background-color: var(--color-background-popover);
+    box-shadow: var(--shadow-low);
   }
   /* 强制色模式下 box-shadow 会被移除，用边框作为表面唯一边界（官方同）。 */
   @media (forced-colors: active) {
@@ -904,19 +935,10 @@ defineExpose({
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
   }
-  /* 有 header/footer 时表面（背景/圆角/阴影）由区域框绘制（官方由 popover
-     surface 层绘制，区域框与菜单都在表面内）；菜单自身透明，圆角仍由行的
-     行角变量表达。否则 footer 区域没有表面阴影、底部圆角/阴影缺失
-     （L5 交互态 header/footer fixtures 的软差异）。 */
-  .astryx-dropdown-menu__regions-frame {
-    background-color: var(--color-background-popover);
-    border-radius: var(--radius-container);
-    box-shadow: var(--shadow-low);
-  }
   .astryx-dropdown-menu__in-frame {
     flex-grow: 1;
     flex-shrink: 1;
-    min-block-size: 0;
+    min-height: 0;
     background-color: transparent;
     box-shadow: none;
   }
@@ -945,31 +967,31 @@ defineExpose({
   /* ---- 锚定层盒子（官方 popoverViewport / popoverMatchTrigger） ------------- */
   .astryx-layer__root.astryx-dropdown-menu__popover-viewport {
     box-sizing: border-box;
-    max-block-size: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
-    max-block-size: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
   }
   .astryx-dropdown-menu__match-trigger {
+    min-width: anchor-size(width);
     min-width: min(anchor-size(width), calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
     min-width: min(anchor-size(width), calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
-    min-width: anchor-size(width);
   }
   .astryx-dropdown-menu__custom-width {
     min-width: var(--astryx-dropdown-menu-custom-width);
   }
   .astryx-dropdown-menu__custom-intrinsic-width {
-    inline-size: var(--astryx-dropdown-menu-custom-intrinsic-width);
+    width: var(--astryx-dropdown-menu-custom-intrinsic-width);
   }
   .astryx-dropdown-menu__max-height {
     max-height: var(--astryx-dropdown-menu-max-height);
   }
-  .astryx-dropdown-menu__viewport-max-block-size {
-    max-block-size: var(--astryx-dropdown-menu-max-height);
+  .astryx-layer__root.astryx-dropdown-menu__viewport-max-block-size {
+    max-height: var(--astryx-dropdown-menu-viewport-max-block-size);
   }
 
   /* ---- bottom-sheet 呈现（官方 MenuBottomSheet） -------------------------- */
   .astryx-dropdown-menu.astryx-dropdown-menu--bottom-sheet {
     display: block;
-    max-inline-size: none;
+    max-width: none;
     max-height: none;
     background-color: transparent;
     box-shadow: none;
@@ -979,8 +1001,8 @@ defineExpose({
     touch-action: auto;
     width: 100%;
     box-sizing: border-box;
-    padding-block-start: 0;
-    padding-block-end: 0;
+    padding-top: 0;
+    padding-bottom: 0;
     padding-inline: var(--spacing-1);
     --container-padding-inline-start: var(--spacing-1);
     --container-padding-inline-end: var(--spacing-1);
@@ -1044,7 +1066,7 @@ defineExpose({
     flex-direction: column;
     flex-grow: 1;
     flex-shrink: 1;
-    min-block-size: 0;
+    min-height: 0;
   }
   .astryx-dropdown-menu-item__label,
   .astryx-dropdown-menu-item__description {
@@ -1092,18 +1114,26 @@ defineExpose({
     min-width: min(160px, calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
   }
   .astryx-layer__root.astryx-dropdown-menu-submenu__viewport {
-    max-block-size: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
-    max-block-size: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
   }
   .astryx-dropdown-menu__flyout {
-    max-inline-size: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
-    max-inline-size: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
+    max-width: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
+    max-width: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
     background-color: var(--color-background-popover);
     box-shadow: var(--shadow-low);
     opacity: 1;
     transition-property: opacity;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
+    /* 官方 `layerAnimations.end` 落在 flyout 菜单元素自身（flyout 没有独立
+       popover 表面层）：inline-end 侧入场，RTL/减动效经 layerAnimationPreferences
+       的私有变量改写 keyframe/时长。 */
+    animation-duration: var(--_astryx-layer-reduced-duration, var(--duration-fast-max));
+    animation-timing-function: var(--ease-standard);
+    animation-fill-mode: backwards;
+    transform-origin: var(--_astryx-layer-enter-origin, 50% 50%);
+    animation-name: var(--_astryx-layer-reduced-animation, var(--_astryx-layer-animation-end, astryx-layer-enter-end));
   }
   .astryx-dropdown-menu-submenu__frame {
     box-sizing: border-box;
@@ -1111,8 +1141,8 @@ defineExpose({
     flex-direction: column;
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
-    max-inline-size: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
-    max-inline-size: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
+    max-width: calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)));
+    max-width: calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))));
     --_dropdown-menu-radius: var(--radius-container);
     border-radius: var(--_dropdown-menu-radius);
     background-color: var(--color-background-popover);
@@ -1122,14 +1152,29 @@ defineExpose({
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
+  /* 上游 frame 只携带 themeProps 的稳定类，不组合 styles.dropdown：Vue 的
+     稳定类带有根菜单基础样式，因此在区域 flyout 框架上撤销其中的根列表
+     间距/ padding / 触摸与选择限制。菜单自身的 regionStyles.menu 负责这些
+     行为；header/footer 中的输入控件不应继承根菜单的 press surface 限制。 */
+  .astryx-dropdown-menu.astryx-dropdown-menu-submenu__frame {
+    gap: 0;
+    padding: 0;
+    touch-action: auto;
+    -webkit-touch-callout: default;
+    user-select: auto;
+  }
+  @media (forced-colors: active) {
+    .astryx-dropdown-menu.astryx-dropdown-menu-submenu__frame {
+      border-width: 0;
+    }
+  }
   .astryx-dropdown-menu-submenu__region {
     flex-shrink: 0;
     padding: var(--spacing-1);
   }
-  .astryx-dropdown-menu-submenu__hidden {
-    display: none;
-  }
-  .astryx-dropdown-menu-submenu__view-max-height {
+  /* 官方 dynamicRegionStyles.viewMaxHeight 组合在 regionStyles.frame 之后；
+     复合选择器显式压过钻入框架的基础 300px 块轴上限，不依赖 SFC 样式拼接顺序。 */
+  .astryx-dropdown-menu-submenu__drill-view.astryx-dropdown-menu-submenu__view-max-height {
     max-height: var(--astryx-dropdown-menu-menu-max-height);
   }
 }

@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, nextTick, onMounted, onScopeDispose, onUpdated, shallowRef, watch,
+import {computed, nextTick, onMounted, onScopeDispose, onUpdated, shallowRef, toRaw, watch,
   type ComputedRef, type Ref, type ShallowRef} from 'vue';
 import {useAnnounce} from '../../composables/useAnnounce';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n/useComponentTranslator';
@@ -9,8 +9,16 @@ import {reorder} from '../../motion/uikit/reorder';
 import {lockSelection, locksSelectionFor} from '../../composables/gestures/selectionLock';
 import {isHTMLElement, isShownAsPopover} from '../../composables/nodeType';
 import {armClickGuard} from '../../utils/clickGuard';
+import {devWarn} from '../../composables/devWarning';
 import {edgeAutoscroll} from '../../utils/edgeAutoscroll';
-import {attachReorderable, optionsForReorderable, type Reorderable, type ReorderKey} from '../../reorderable/createReorderable';
+import type {Reorderable, ReorderKey} from '../../reorderable/createReorderable';
+import {
+  REORDER_ENGINE,
+  type ListReorderBinding,
+  type ListReorderEngine,
+  type ListReorderOptions,
+  type ReorderableInternals,
+} from './listReorderContext';
 import {autoscrollStep, clampTop, dropPosition, movableRange} from './reorderModel';
 
 registerEnglishFallback(english);
@@ -54,6 +62,66 @@ interface Drag {
   destination: number;
 }
 
+/**
+ * The sessions each reorderable object (by its options) is mounted on, in the
+ * order they mounted: `start` uses the last. This map intentionally remains
+ * inside the engine's own module copy, as upstream's does. Cross-copy identity
+ * comes from travelling through the engine carried on the reorderable object,
+ * never from looking the object up in a second copy's map.
+ */
+const sessionsByOptions = new WeakMap<ListReorderOptions, ListReorderBinding[]>();
+
+/** Records `binding` as mounted with `options`; returns the removal. */
+function mountSession(
+  options: ListReorderOptions,
+  binding: ListReorderBinding,
+): () => void {
+  const sessions = sessionsByOptions.get(options) ?? [];
+  sessionsByOptions.set(options, [
+    ...sessions.filter(session => session !== binding),
+    binding,
+  ]);
+  return () => {
+    const rest = (sessionsByOptions.get(options) ?? []).filter(session => session !== binding);
+    if (rest.length > 0) sessionsByOptions.set(options, rest);
+    else sessionsByOptions.delete(options);
+  };
+}
+
+/**
+ * The machinery a reorderable object carries. Vue session construction stays in
+ * the consuming component's composable lifecycle, but registration and start go
+ * through this object-carried engine, so a cross-copy object and collection use
+ * the creator copy's single registry.
+ */
+export const listReorderEngine: ListReorderEngine = {
+  attach: (options, binding) => mountSession(options.startedBy ?? options, binding),
+  start: (options, key) => {
+    const sessions = sessionsByOptions.get(options) ?? [];
+    if (sessions.length > 1) {
+      devWarn(
+        'createReorderable',
+        '`start` was called on an object passed to more than one ' +
+          'collection: it starts reorder mode in the one mounted last.',
+      );
+    }
+    const session = sessions.at(-1);
+    if (session == null || !session.start(key)) {
+      devWarn(
+        'createReorderable',
+        `\`start(${String(key)})\` found no mounted item with ` +
+          'that key that can be reordered, so it did nothing.',
+      );
+    }
+  },
+};
+
+function internalsOf(reorderable: Reorderable | undefined): ReorderableInternals | undefined {
+  if (reorderable == null) return undefined;
+  const internals = toRaw(reorderable) as unknown as ReorderableInternals | undefined;
+  return internals?.options != null && internals?.[REORDER_ENGINE] != null ? internals : undefined;
+}
+
 export function useListReorder(
   list: Readonly<Ref<HTMLElement | null>>,
   getReorderable: () => Reorderable | undefined,
@@ -66,7 +134,7 @@ export function useListReorder(
   let cancelPress: (() => void) | undefined;
   let committing = false;
   const order = shallowRef<HTMLElement[]>([]);
-  const options = computed(() => optionsForReorderable(getReorderable()));
+  const options = computed(() => internalsOf(getReorderable())?.options);
   const t = useComponentTranslator();
   const announce = useAnnounce({hasReplace: true});
   const selector = 'button[data-astryx-list-reorder]';
@@ -397,7 +465,10 @@ export function useListReorder(
   watch(getReorderable, (value, _previous, onCleanup) => {
     cancelPress?.();
     finish();
-    if (value) onCleanup(attachReorderable(value, {start}));
+    const internals = internalsOf(value);
+    if (internals) {
+      onCleanup(internals[REORDER_ENGINE]!.attach(internals.options, {start}));
+    }
   }, {immediate: true});
   onScopeDispose(() => cancelPress?.());
 

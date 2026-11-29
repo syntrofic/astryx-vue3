@@ -12,7 +12,9 @@
  */
 
 @layer astryx-base {
-  .astryx-tab:focus-visible,
+  /* Tab 本身的焦点环由 Tab.vue 组合共享类 focusOutlineStyles.focusVisible 提供
+     （官方 focusOutlineProps.focusVisible 同源）；官方 TabList 家族没有触屏
+     命中外扩（无 touchHitAreaStyles 组合），tab 不写 ::after。 */
   .astryx-tab-menu:focus-visible,
   .astryx-tab-scroll-button:focus-visible {
     outline-width: var(--focus-outline-width);
@@ -21,21 +23,8 @@
     outline-offset: var(--focus-outline-offset);
   }
 
-  .astryx-tab:focus:not(:focus-visible),
   .astryx-tab-menu:focus:not(:focus-visible),
   .astryx-tab-scroll-button:focus:not(:focus-visible) {
     outline: none;
-  }
-
-  @media (pointer: coarse) {
-    .astryx-tab::after,
-    .astryx-tab-menu::after {
-      content: '';
-      position: absolute;
-      inset-block: calc(-1 * var(--astryx-touch-hit-inset-block, 0px));
-      inset-inline: calc(-1 * var(--astryx-touch-hit-inset-inline, 0px));
-      border-radius: inherit;
-      pointer-events: none;
-    }
   }
 }

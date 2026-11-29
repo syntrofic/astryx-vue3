@@ -22,8 +22,8 @@
      `middle` 的相邻 header/footer 折叠变量：用 `:has()` 表达官方
      `stylex.when.siblingBefore/After` 与嵌套条件选择器（语义等价，选择器形态不同）。
 3. context layer-scoped 语义：**TEMP-PENDING（G12：Layer 已移植，`createLayerScopedContext` 边界复位未移植）**；当前为普通 InjectionKey（AppShell 根重置）。
-  4. `useScrollRegionProps` 的共享观察器 + i18n：逐实例 ResizeObserver；默认 group
-     名 "Content" 硬编码（= 官方英文 fallback）。
+  4. `useScrollRegionProps` 已接入 LayoutContent/LayoutPanel：共享 `observeMainOverflow`
+     观察器 + i18n 译文；SSR 初始不输出自动命名，客户端仅在溢出时命名 group。
 5. `LayoutPanel.resizable`：**已接线（2026-11-25）**——`components/Resizable/` 落地后，
    面板宽度取 `resizable._size`（忽略 `width`），折叠时宽度 0、下一帧置
    `inert` + `aria-hidden`（官方 focus-leaving 序列的时序等价物；把焦点移到
@@ -31,7 +31,7 @@
   6. 动态 sizing（height/width）与 contentWidth 的内联变量名可读化（官方
      `--x-*` → `--astryx-layout-*`）；parity 归一化只比较变量个数与值（ADR-4）。
 - 未覆盖/后续：`container()` 等工具函数、Resizable 的 pane 滑动/reveal 动画、`edgeCompSlot`；
-  分层 Layer 边界重置在 Layer scoped-context 工具落地后补齐。
+  分层 Layer 边界重置在 Layer scoped-context 工具落地后补齐；滚动区域命名已由共享 composable 对齐。
 ---
 
 ## LayoutContent L5 视觉回归（Wave 10，2026-11-24）

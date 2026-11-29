@@ -140,7 +140,7 @@ const collapsedVariant = computed(
 const isHorizontal = computed(() => props.orientation === 'horizontal');
 
 /**
- * 官方 `onStepClick` 回调 + Vue 习惯的 `stepClick` 事件同时派发；
+ * 官方 `onStepClick` 回调由 `stepClick` emit 经 vnode props 调用；
  * 上下文里发布包装函数，使内置 Step 的点击与紧凑控件导航走同一条路径。
  */
 const onStepClick = computed<((index: number) => void) | null>(() =>
@@ -331,7 +331,6 @@ function activate(delta: -1 | 1): void {
 }
 
 function emitStepClick(index: number): void {
-  props.onStepClick?.(index);
   emit('stepClick', index);
 }
 

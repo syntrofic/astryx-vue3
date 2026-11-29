@@ -9,6 +9,7 @@
 
 /** HTML ARIA role（官方 `React.AriaRole`；Vue 无对应导出，用 string 收窄到官方常用值）。 */
 type AriaRole = string;
+import type {VNodeChild} from 'vue';
 import type {SpacingStep, XStyle} from '../../utils';
 
 /** 官方 `LayoutContentProps` 的 Vue 映射（BaseProps 走 attrs 透传）。 */
@@ -17,7 +18,7 @@ export interface LayoutContentProps {
   className?: string;
 
   /** 内容（默认插槽）。 */
-  children?: unknown;
+  children?: VNodeChild;
   /** 内容区内边距（spacing step），覆盖容器默认内边距。 */
   padding?: SpacingStep;
   /** 是否允许内容区滚动；默认 true。 */

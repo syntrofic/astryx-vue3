@@ -24,7 +24,7 @@
       :size="size"
       :is-icon-only="true"
       :is-disabled="!dictation.isSupported"
-      :on-click="dictation.toggle">
+      :onClick="dictation.toggle">
       <template v-if="!dictation.isListening" #icon>
         <Icon icon="microphone" :size="size" />
       </template>

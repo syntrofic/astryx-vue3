@@ -47,10 +47,10 @@ watch([slot, () => props.viewport], ([element, viewport], _, onCleanup) => {
 
 <template>
   <DiffViewer v-if="mount === 'all'" :file="file" :view-mode="viewMode" :language="language" :is-collapsed="isCollapsed"
-    :on-collapsed-change="changed" />
+    :onCollapsedChange="changed" />
   <div v-else ref="slot" class="diffviewer-perf-file">
     <DiffViewer v-if="isNear" :file="file" :view-mode="viewMode" :language="language" :is-collapsed="isCollapsed"
-      :on-collapsed-change="changed" />
+      :onCollapsedChange="changed" />
     <div v-else aria-hidden="true" data-placeholder :style="{height: `${placeholderHeight}px`}" />
   </div>
 </template>

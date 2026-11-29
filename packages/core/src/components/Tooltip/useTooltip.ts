@@ -394,6 +394,12 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     returnFocus: false,
     keepsAnchorClear: true,
     scrollsOnOverflow: true,
+    // 官方 useTooltip 不传 lazyMount（默认 false）：tooltip 层从挂载起就渲染进
+    // DOM，关闭态由 Popover API 的 display:none 承担。常驻是 aria 契约的一部分——
+    // 触发器的 aria-describedby 在挂载时即指向层 id（官方 Tooltip.tsx 的 layout
+    // effect 无条件写入），Chromium 只对解析到真实元素的 idref 暴露
+    // describedby；层随关闭卸载时引用悬空，AX 树里整个属性消失。
+    keepsMounted: true,
     dismissOnOutsidePress: true,
     shouldDismissOutsidePress,
     'onUpdate:open': (open: boolean) => { if (!open) hide(); },

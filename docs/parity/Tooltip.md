@@ -77,3 +77,17 @@ Layer 的 `id`（`TooltipProps.id` → `Layer` 的 `id`，运行时同源，悬�
 - **`id` 保留（Vue 适配）**：官方层 id 留在内部；Vue 版父组件（InfoTip /
   disabled·status Tooltip / UndescribedTooltip）需管理 `aria-describedby` 引用，
   故暴露层容器 id 覆盖，已在 prop 注释标明无官方同义 prop。
+## keepsMounted 常驻层修正（2026-11-28，exact port）
+
+官方 `useLayer.tsx:1368`：`lazyMount` 默认 **false**，`useTooltip` 不传该选项——
+tooltip 层从挂载起就渲染进 DOM，关闭态由 Popover API 的 `display:none` 承担。
+常驻是 aria 契约的一部分：触发器的 `aria-describedby` 在挂载时即指向层 id
+（官方 `Tooltip.tsx` 的 layout effect 无条件写入），Chromium 只对解析到真实元素的
+idref 暴露 describedby；层随关闭卸载时引用悬空，AX 树里整个属性消失。
+
+Vue 版此前关闭即卸载层。现 `useTooltip.ts` 传 `keepsMounted: true`：关闭后元素
+仍在 DOM（`display:none` / popover 关闭态），`aria-describedby` 全程可解析。
+消费方测试同步改为「存在但隐藏」断言：jsdom 无 Popover API，可见性 ↔
+`style.display !== 'none'`（有 API 的引擎 ↔ `:popover-open`），涉及
+InfoTip / Button / Avatar / Slider / DateInput 共 12 例断言（2026-11-28 全绿：
+五组件 + Tooltip 合计 275/275）。

@@ -41,7 +41,9 @@ import type {TableCellProps} from './TableCell.types';
 
 defineOptions({name: 'TableCell', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TableCellProps>(), {});
+const props = withDefaults(defineProps<TableCellProps>(), {  // VNodeChild prop 缺省会被 Vue 布尔转型为 false；显式 undefined 保持 != null 判空语义。
+  children: undefined,
+});
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLTableCellElement>('rootEl');
 const ctx = useTableContextRef();
@@ -80,11 +82,11 @@ defineExpose({el: rootEl});
   .astryx-table-cell--context-menu > .astryx-context-menu__trigger {
     display: block;
     box-sizing: border-box;
-    block-size: 100%;
-    inline-size: 100%;
+    height: 100%;
+    width: 100%;
   }
   .astryx-table-cell--context-menu[data-density] {
-    block-size: 100%;
+    height: 100%;
   }
   .astryx-table-cell--context-menu[data-density='compact'] > .astryx-context-menu__trigger {
     padding-block: var(--spacing-1);

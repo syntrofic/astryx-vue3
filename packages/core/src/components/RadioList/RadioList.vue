@@ -353,13 +353,16 @@ onBeforeUnmount(() => {
     gap: var(--spacing-5);
   }
   /* ---- RadioListItem.tsx styles ---- */
-  .astryx-radio-list-item {
+  .astryx-item.astryx-radio-list-item.astryx-radio-list-item {
     /* 官方 rowStyles.root：中和 Item 的交互行外观（theme 可在 astryx-theme 层覆写） */
     padding-block: 0;
     padding-inline: 0;
     border-radius: 0;
     min-width: 0;
     background-color: transparent;
+    /* rowStyles.cellWithoutLayer：官方组合同时移除 Item 的 image 变体与整层
+       触摸按压层；行自己的按压由圆圈 wrapper 的覆盖层绘制。 */
+    background-image: none;
   }
   .astryx-radio-list-item__wrapper {
     position: relative;
@@ -404,8 +407,8 @@ onBeforeUnmount(() => {
   }
   @media (pointer: coarse) {
     .astryx-radio-list-item__input {
-      min-inline-size: 24px;
-      min-block-size: 24px;
+      min-width: 24px;
+      min-height: 24px;
     }
     /* ---- touchHitAreaStyles.layer（官方 internal/touchHitArea.stylex.ts） ----
      * 粗指针下行的 `::after` 是不可见命中带；insets 由 useTouchHitArea 测量写
@@ -419,6 +422,79 @@ onBeforeUnmount(() => {
   }
   .astryx-radio-list-item__indicator-slot {
     display: contents;
+  }
+
+  /* StyleX composition removes Item's conditional row paint wholesale; in the
+     semantic CSS port the same row needs explicit later, higher-specificity
+     neutralizations so those conditional rules do not win the cascade. */
+  @media (hover: hover) {
+    .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):hover {
+      background-color: transparent;
+    }
+  }
+  .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item:where(:not(:disabled, [aria-disabled='true'])):not(.astryx-item--highlighted):not(.astryx-item--selected):active,
+  .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item:where(:not(:disabled, [aria-disabled='true'])):is(.astryx-item--highlighted, .astryx-item--selected):active {
+    background-color: transparent;
+  }
+  .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item:is([data-astryx-press='on'], [data-astryx-press='fading']) {
+    background-image: none;
+  }
+
+  /* rowPressLayerStyles.cellWithoutLayer 的层关闭臂：合成层不存在时行也
+     不建立它的隔离上下文；按压控制器作画期间 `::before` 明确为空。官方同一
+     合成同时“keeps the strength's own release”——radio 行自己没有 ::before
+     层，圆圈的 image 仍靠行上的 --astryx-press-alpha 主线程释放，所以 coarse
+     下把 Item cell 关掉的 pressRelease 恢复回来。 */
+  @media (pointer: coarse) {
+    .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item:is([data-astryx-press='on'], [data-astryx-press='fading']) {
+      isolation: auto;
+    }
+    .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item[data-astryx-press='fading'] {
+      animation-name: astryx-item-press-release;
+    }
+    .astryx-item.astryx-radio-list-item.astryx-radio-list-item.astryx-radio-list-item:where(:not(:disabled, [aria-disabled='true'])):is([data-astryx-press='on'], [data-astryx-press='fading'])::before {
+      content: none;
+    }
+  }
+
+  /* rowPressPaintStyles.radioRow：只有控制器不代画的 `:active` 才落到圆圈
+     的填充变量；嵌套控件自己的 active 不算行的按压。列表与官方
+     NESTED_CONTROL_ACTIVE 相同（radio input 除外，因为它是本行动作）。 */
+  .astryx-item.astryx-radio-list-item:active:not([data-astryx-press='on'], [data-astryx-press='fading']):not(:has(
+    button:not([aria-readonly='true']):active,
+    a:not([aria-readonly='true']):active,
+    input:not([type='radio'], [aria-readonly='true']):active,
+    select:not([aria-readonly='true']):active,
+    textarea:not([aria-readonly='true']):active,
+    [role='button']:not([aria-readonly='true']):active,
+    [role='link']:not([aria-readonly='true']):active,
+    [role='checkbox']:not([aria-readonly='true']):active,
+    [role='radio']:not([aria-readonly='true']):active,
+    [role='switch']:not([aria-readonly='true']):active,
+    [role='tab']:not([aria-readonly='true']):active,
+    [role='menuitem']:not([aria-readonly='true']):active,
+    [role='option']:not([aria-readonly='true']):active,
+    [role='combobox']:not([aria-readonly='true']):active,
+    [role='listbox']:not([aria-readonly='true']):active,
+    [role='slider']:not([aria-readonly='true']):active,
+    [role='spinbutton']:not([aria-readonly='true']):active,
+    [data-pressable-container]:not([aria-readonly='true']):active
+  )) {
+    --_radio-row-press: var(--color-overlay-pressed);
+  }
+  @media (pointer: coarse) {
+    .astryx-item.astryx-radio-list-item:active:not([data-astryx-press='on'], [data-astryx-press='fading']) {
+      --_radio-row-press: transparent;
+    }
+  }
+
+  /* indicatorPressPaintStyles.image：控制器作画期间圆圈覆盖层画行继承来的
+     strength-aware press image；scope 只在启用行上（官方 marker 同款）。 */
+  .astryx-item.astryx-radio-list-item.astryx-indicator__scope[data-astryx-press='on'] .astryx-radio-list-item__wrapper--press-overlay::after,
+  .astryx-item.astryx-radio-list-item.astryx-indicator__scope[data-astryx-press='fading'] .astryx-radio-list-item__wrapper--press-overlay::after,
+  .astryx-item.astryx-radio-list-item[data-astryx-indicator-scope][data-astryx-press='on'] .astryx-radio-list-item__wrapper--press-overlay::after,
+  .astryx-item.astryx-radio-list-item[data-astryx-indicator-scope][data-astryx-press='fading'] .astryx-radio-list-item__wrapper--press-overlay::after {
+    background-image: var(--_press-paint-image);
   }
 }
 </style>

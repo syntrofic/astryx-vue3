@@ -19,7 +19,7 @@ import {
   isCalendarSystem,
   isCalendarSystemAvailable,
 } from './calendarSystem';
-import {warnOnce} from '../composables';
+import {warnOnce} from '../composables/devWarning';
 import {injectInternationalizationContext} from './InternationalizationContext';
 
 /**

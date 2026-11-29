@@ -22,7 +22,7 @@ const TOTAL_MEMBERS = 18;
       </Text>
       <AvatarGroup size="lg" aria-label="Reviewers">
         <Avatar v-for="m in MEMBERS" :key="m.key" :name="m.name" :href="m.href" />
-        <AvatarGroupOverflow :count="TOTAL_MEMBERS - MEMBERS.length" :on-click="() => {}" />
+        <AvatarGroupOverflow :count="TOTAL_MEMBERS - MEMBERS.length" :onClick="() => {}" />
       </AvatarGroup>
     </Stack>
     <Stack direction="vertical" :gap="3">

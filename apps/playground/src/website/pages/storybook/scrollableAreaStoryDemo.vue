@@ -38,7 +38,7 @@ function scrollToInlineEnd() {
 
   <VStack v-else-if="scene === 'ConditionalKeyboardAccess'" :gap="3" class="scroll-story-canvas">
     <HStack :gap="2" h-align="start">
-      <Button :label="hasOverflow ? 'Make content fit' : 'Make content overflow'" :on-click="() => hasOverflow = !hasOverflow" />
+      <Button :label="hasOverflow ? 'Make content fit' : 'Make content overflow'" :onClick="() => hasOverflow = !hasOverflow" />
       <Text type="supporting" color="secondary">
         Tab after toggling. The viewport is skipped when content fits and joins the tab order when content overflows.
       </Text>
@@ -145,7 +145,7 @@ function scrollToInlineEnd() {
   </VStack>
 
   <VStack v-else-if="scene === 'RTLBehaviorProbe'" :gap="3" class="scroll-story-canvas">
-    <Button label="Scroll inline end" data-rtl-scroll-button="true" :on-click="scrollToInlineEnd" />
+    <Button label="Scroll inline end" data-rtl-scroll-button="true" :onClick="scrollToInlineEnd" />
     <ScrollableArea ref="rtlArea" axis="inline" label="Logical direction probe" data-rtl-scroll-probe="true" class="scroll-story-viewport">
       <StoryItems :count="6" rail="horizontal" />
     </ScrollableArea>
@@ -158,7 +158,7 @@ function scrollToInlineEnd() {
         <ScrollableArea axis="block" label="Transformed clipped activity" data-evidence="transformed-clipped"
           class="scroll-story-viewport scroll-story-viewport--compact">
           <VStack :gap="2" class="scroll-story-padding">
-            <Button label="Activate clipped target" data-transform-hit-target="true" :on-click="() => activations++" />
+            <Button label="Activate clipped target" data-transform-hit-target="true" :onClick="() => activations++" />
             <Text data-transform-hit-count="true">Activations: {{ activations }}</Text>
             <StoryItems :count="5" rail="vertical" />
           </VStack>

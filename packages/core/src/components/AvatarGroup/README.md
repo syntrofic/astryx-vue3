@@ -66,7 +66,7 @@ import {Avatar} from '@syntrofic/core/Avatar';
   <AvatarGroup size="lg" shape="rounded">
     <Avatar src="/u/a.jpg" name="Alice" href="/u/a" />
     <Avatar src="/u/b.jpg" name="Bob" href="/u/b" />
-    <AvatarGroupOverflow :count="users.length - 2" :on-click="showAll" />
+    <AvatarGroupOverflow :count="users.length - 2" :onClick="showAll" />
   </AvatarGroup>
 
   <!-- 复合挂载写法（等价） -->

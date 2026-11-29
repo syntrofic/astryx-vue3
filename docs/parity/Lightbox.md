@@ -24,14 +24,14 @@
 
 - `node scripts/parity/parity-dom.mjs Lightbox`：**fixtures ✅ 20 / ❌ 0 · 组件 1/1**
 - `node scripts/parity/parity-css.mjs Lightbox`：
-  **keys 43 · ✅ 39 · ⚠️ 4 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**
+  **keys 43 · ✅ 40 · ⚠️ 3 · ❌ 0 · 多余属性 0 · @layer astryx-base ✅**（2026-11-27 复跑）
   - ⚠️（ADR-4 已批准模式，4 个均为官方动态样式 → 类规则 + 内联变量）：
     `captionTogglePlaceShown`（`-webkit-line-clamp` / `inline-size`）、
     `captionTextBesideToggle`（`padding-inline-end`）、`position`（`inset-inline-start`）。
     官方编译产物同为「类 + 内联 CSS 变量」：Vue 版页面元素内联
     `--astryx-lightbox-page-offset: calc(i * (100% + 40px))`，L2 归一化后变量数量/值一致。
-- `node_modules/.bin/vitest run packages/core/src/components/Lightbox`：**59/59 ✅**
-  （`Lightbox.test.ts` 29 + `Lightbox.zoom.test.ts` 18：zoomStage 纯几何 12 + jsdom 手势 6
+- `node_modules/.bin/vitest run packages/core/src/components/Lightbox`：**61/61 ✅**
+  （`Lightbox.test.ts` 30 + `Lightbox.zoom.test.ts` 19：zoomStage 纯几何 12 + jsdom 手势 7
   + `Lightbox.pager.test.ts` 12：分页纯函数 7 + jsdom 拖拽翻页/受控滑动/Reduce Motion
   交叉淡化/单张无 pager 5）
 - `node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json`：本目录严格模式错误
@@ -142,10 +142,37 @@
 - **`Lightbox`（SFC，2 个导出位）**：`unresolved` 属解析器限制（SFC 比对适配器未登记）。
   本轮修复严格模式 TS 错误：图注布局 `flow.firstElementChild` 的 `Element` 类型
   按官方语义断言为 `HTMLElement`（该元素是组件自渲染的浮动占位）。
-- **遗留（非本轮范围）**：`Lightbox.pager.test.ts`「触摸向左拖过半页」用例失败——
-  拖拽跟手正常（轨道到 -250px），但释放后分页 settle 不启动、不上报 index。
-  证据：① 基线（本轮改动前）即失败；② 用 HEAD 版手势文件复跑仍失败，
-  非其他代理在途改动所致；③ 上报依赖「settle 到达合成器」（官方同语义，
-  `hooks/usePager.ts` L553-L555），指向共享 `composables/pagerController.ts` 的
-  释放-settle 链路或其速度/时间输入（`composables/gestures/useGestureHost.ts`），
-  **两处均在本代理写入范围之外**，已上报 Lead。
+- **遗留已消解**：`Lightbox.pager.test.ts`「触摸向左拖过半页」此前因共享
+  `composables/pagerController.ts` 释放-settle 链路失败（写入范围外，已上报 Lead）；
+  2026-11-27 复跑 **已通过**（共享手势/分页文件的并行修复生效），全目录 61/61 ✅。
+
+## 缩放/惯性/拖拽关闭对齐修正（2026-11-27 本轮）
+
+逐函数对照官方 `useZoomStage.ts`（752 行）后修正的接线语义，全部可单测：
+
+| 修正 | 官方证据 | 影响 |
+| --- | --- | --- |
+| 拖拽关闭 recognizer 的 `isEnabled` 曾被缩放开关门控 | 官方 `useZoomStage.ts:722` 只读 `dismiss.isEnabled` | **hasZoom=false 的触摸查看器此前无法下滑关闭**（真 bug）；已修并加回归用例 |
+| 照片元素绑定（`refreshElements`）曾随缩放开关门控，`measure()` 返回 null | 官方 `contentRef` 始终挂在当前页 img（`Lightbox.tsx:2354`） | 无缩放时拖拽关闭 photos 不跟手/不启动；已修 |
+| 惯性 coast 曾用本地副本 + `animator.play` | 官方 `animator.decay(coast(animator, …))`（`useZoomStage.ts:259`） | 改用共享 `motion/coast` + `animator.decay`：Reduce Motion 下动量保持运动、越界弹回带 `isTransition` 走交叉淡化、边缘 spring 过主题 tempo、每属性 `SETTLE_THRESHOLD` |
+| pinch 越界求导步进 `max(raw·1e-4, 1e-6)` | 官方恰为 `raw * 1e-4`（`:441`） | 极小 raw 下的 give 换算微差；已逐字对齐 |
+| pinch `allowedPointerTypes` 曾含 mouse | 官方 `PINCH_POINTERS=['touch']`（`:153`）；滚动输入不受指针类型过滤 | ctrl+wheel 仍工作（共享 recognizer 对 scroll 接触只看 scrollTypes）；已对齐 |
+| itemKey 换页曾取消全部识别器 + 全量 reset | 官方 itemKey effect 仅清 dismiss 会话/leaving/属性（`:727`） | 已对齐；core 的 itemKey watch 负责照片复位 |
+| 舞台 `reset()` 曾无条件清会话 | 官方 reset 仅在 leaving 时操作（`:738`） | 已对齐 |
+| 遮罩模糊恢复无计数守卫 | 官方 `backdropMovesRef`：落定只在之后未再移动时恢复模糊（`Lightbox.tsx:1312,1984`） | 已移植计数守卫 |
+| `dismissCommits` 本地重实现 | 官方 `resolveSnapPoint`（`zoomStage.ts:443`） | 改用共享 `motion/resolveSnapPoint` 逐字调用；删除本地 `coastCurves`/`solveDecay`/`decayRestDistance`/`projectDistance`/`nearestSnapIndex` 副本（数值已验证等价，避免漂移） |
+
+spring 连续性审计结论（无需修正）：键盘缩放/平移均读 `targetRef`（模型值，
+UIKit 式连续）；`settleTo` 的 scale 速度按位移比例分配 x/y/scale；itemKey/resize
+retarget 路径与官方一致。pager 的 catch（85ms `catchStopMs`）/trackpad 单次一页/
+静止释放窗口均在共享 `pagerController.ts` 内实现并经 `usePager.ts` 接线生效。
+## Pre-blur 按压落焦快照（2026-11-28，跨引擎偏差修复）
+
+与 BottomSheet 同一机理（详见 `docs/parity/BottomSheet.md` 同名小节）：WebKit 从不用
+鼠标聚焦 button，按压瞬间已聚焦的触发器先被 blur 到 body，打开 Lightbox 时官方
+opener 捕获点（`document.activeElement`）拿到的已是 body，关闭时焦点归还无处落地
+——官方 React 在 WebKit 同样失守。本移植经 `capturePressFocus(doc)`（`Lightbox.vue`
+打开路径与挂载时安装，捕获期 pointerdown/mousedown 快照按压时真实焦点）+
+`prePressOpener(doc)` 在 show 时 activeElement 搁浅于页面根的情形下回补快照。
+Chromium/Firefox 无此模糊化，快照永不启用，行为与官方逐字一致。
+**这是 parity-plus 跨引擎修复，非官方分歧。**

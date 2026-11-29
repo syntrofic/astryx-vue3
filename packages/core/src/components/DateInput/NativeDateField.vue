@@ -32,7 +32,6 @@
           v-bind="inputAttrs"
           :id="id"
           type="date"
-          :value="initialNativeValue"
           :min="min"
           :max="max"
           :aria-disabled="isEffectivelyDisabled ? 'true' : undefined"
@@ -61,7 +60,7 @@
       <DateInputClearButton
         v-if="showClear"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       <DateInputStatusIcon
         :status="fieldStatus"
@@ -104,7 +103,7 @@
  * 已登记偏差（TEMP-PENDING，见 docs/parity/DateInput.md）：
  */
 
-import {computed, nextTick, onMounted, ref, useId, watch} from 'vue';
+import {computed, inject, nextTick, onMounted, ref, ssrContextKey, useId, watch} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {Icon} from '../Icon';
 import {Tooltip} from '../Tooltip';
@@ -125,8 +124,8 @@ import {
   inputGroupItemProps,
   useInputGroup,
   useInputGroupInternal,
-  useSize,
 } from '../InputGroup';
+import {useSize} from '../SizeContext';
 import {hasEditableDateSegments} from './nativeDateSegments';
 import {TOUCH_QUERY, useMediaQuery} from '../../composables';
 import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
@@ -172,6 +171,10 @@ const props = withDefaults(defineProps<DateInputProps>(), {
 
 const strings = useDateInputStrings();
 const {rest: restProps, container} = useDateInputAttrs(props);
+// ssrContextKey 只在 renderToString 的 setup 中有提供；jsdom 里跑 SSR 测试时
+// window 仍存在，不能拿 typeof window 判断。直接 inject 避免 useSSRContext 在
+// 客户端对缺失上下文打开发期警告。
+const isSSR = inject(ssrContextKey, null) != null;
 
 // ---------------------------------------------------------------------------
 // 尺寸 / 组 / 禁用
@@ -320,16 +323,15 @@ const nativeValue = computed(() =>
     : '',
 );
 
-/** 挂载时的值只写一次（见文件头：iOS picker 打开时写值会失联）。 */
-const initialNativeValue = ref(nativeValue.value);
-
 const lastCommit = ref<{text: string; epoch: number} | null>(null);
 const commitEpoch = ref(0);
 const prevValue = ref(currentValue.value);
 watch(currentValue, next => {
   if (next !== prevValue.value) {
     prevValue.value = next;
-    if (!isFocused.value) commitEpoch.value += 1;
+    // 官方在每次外部值变化时推进 commit epoch，与焦点无关；焦点只阻止
+    // 物理写回，不应让旧 input/change 去重记录跨值代际存活。
+    commitEpoch.value += 1;
   }
 });
 
@@ -417,7 +419,6 @@ watch(nativeValue, () => {
 });
 
 onMounted(() => {
-  initialNativeValue.value = nativeValue.value;
   syncNativeValue();
 });
 
@@ -584,9 +585,10 @@ const showClear = computed(
 const clearLabel = computed(() => strings.clear(props.label));
 
 function handleClear(): void {
-  // 官方：不清除后聚焦（聚焦会立刻拉起 OS picker）。
+  // 官方：不清除后聚焦（聚焦会立刻拉起 OS picker）。拒绝态也不在这里
+  // 直接清：只有值替换（或控件之后报告空值/有效值）才结束它；受控调用方
+  // 拒绝这次 clear 时，已展示的拒绝必须保留。
   fireChange(undefined);
-  clearRejection();
 }
 
 // ---------------------------------------------------------------------------
@@ -605,6 +607,11 @@ const inputAttrs = computed<Record<string, unknown>>(() => {
     if (skip.has(key) || (key === 'onClick' && isEffectivelyDisabled.value)) continue;
     out[key] = value;
   }
+  // SSR markup 需要初始 value；客户端 vnode 永远不能携带 `value`。
+  // Vue runtime 对名为 value 的 dynamic prop 每次 patch 都会写 DOM（即使前后
+  // vnode 值相同），正中官方注释的 iOS picker 断连问题。CSR/hydration 的
+  // 初始值由 mounted 后的 syncNativeValue() 写入一次。
+  if (isSSR) out.value = nativeValue.value;
   return out;
 });
 

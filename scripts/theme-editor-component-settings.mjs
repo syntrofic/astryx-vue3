@@ -1,7 +1,10 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // Parts whose public token reads and variant attributes are shared by Astryx
 // 0.7.17 and the Vue controls. Keep special editor rewrites outside this subset.
+import {readFileSync} from 'node:fs';
+import {THEME_EDITOR_HOW, THEME_EDITOR_PREFIX} from './theme-editor-command.mjs';
 import {isColorValue, readColor, splitEditorColorModes, splitTop} from './theme-editor-css-color.mjs';
+import {editorPropertyNoEffect, editorPropertyChecksInput, positionalCornerToken, variantsReading as censusVariantsReading, variantValues as censusVariantValues, partsOf as enginePartsOf, allReads as censusAllReads} from './theme-editor-property-checks.mjs';
 import {componentCornerValue} from './theme-editor-corners-dial.mjs';
 import {
   backgroundGradient,
@@ -28,6 +31,10 @@ const textColors = {
 const textWeights = ['normal', 'medium', 'semibold', 'bold'];
 const typeProperties = ['color', 'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'];
 const codeLanguageScope = {language: /^[^+\u0000-\u001f\u007f]+$/};
+// A visual prop whose doc type the fixed editor cannot enumerate is accepted
+// with an open-ended value. It still cannot hold the condition separator, a
+// colon, or a control character.
+const openVisualValue = /^[^+\u0000-\u001f\u007f:]+$/;
 const panelPaintProperties = [
   'background-color', 'border-style', 'border-width', 'border-color', 'border-radius',
   'box-shadow', 'backdrop-filter',
@@ -92,40 +99,26 @@ const carouselSpacingSteps = ['0', '0.5', '1', '1.5', '2', '3', '4', '5', '6', '
 const carouselSpacingTokens = carouselSpacingSteps.map(step => `--spacing-${step.replace('.', '-')}`);
 const reflectedPartStates = {
   'calendar-nav': ['disabled'],
-  'calendar-day': ['selected', 'today', 'disabled', 'in-range'],
   collapsible: ['divided'],
   'collapsible-trigger': ['open', 'disabled'],
   'collapsible-content': ['open'],
-  'side-nav-item': ['disabled', 'selected'],
   'table-row': ['striped', 'selected'],
   step: ['selected'],
-  'step-label': ['disabled', 'selected'],
-  'step-indicator': ['disabled', 'selected'],
-  item: ['disabled', 'highlighted', 'selected'],
   'tree-list-item': ['disabled', 'selected'],
   'tree-list-item-label': ['selected'],
   'selector-option-row': ['disabled', 'highlighted', 'selected'],
   'multi-selector-option': ['disabled', 'highlighted', 'selected', 'select-all'],
   'typeahead-option': ['highlighted', 'selected'],
-  switch: ['checked', 'disabled'],
-  'switch-thumb': ['checked'],
   'command-palette-item': ['disabled', 'highlighted', 'selected'],
-  'clickable-card': [],
-  'selectable-card': ['selected'],
   'date-time-input': ['disabled'],
-  'dropdown-menu-item': ['disabled'],
-  'top-nav-item': ['selected'],
   'dropdown-menu-radio': ['checked', 'disabled'],
   'radio-list-item': ['disabled', 'selected'],
-  'toggle-button': [],
-  'segmented-control-item': ['disabled', 'selected'],
   'pagination-item': ['selected', 'first', 'last'],
   'pagination-dot': ['active'],
   slider: ['disabled'],
   'slider-control': ['disabled'],
   'slider-thumb': ['disabled'],
   'tab-bar-item': ['selected'],
-  'chat-composer-drawer': ['collapsed'],
   token: ['disabled'],
 };
 const topNavParts = [
@@ -143,16 +136,6 @@ function writeTextColorTokens(style, tokens, value) {
   }
 }
 
-// These parts draw their own heading and supporting text on inner elements.
-const innerNavTextTokens = {
-  'top-nav-heading': navTextTokens,
-  'top-nav-menu': navTextTokens,
-  'top-nav-mega-menu': navTextTokens,
-  'top-nav-mega-menu-item': navTextTokens,
-  'top-nav-mega-menu-featured-card': navTextTokens,
-  'side-nav-heading': navTextTokens,
-  'side-nav-section': ['--color-text-secondary'],
-};
 const mediaControlButtons = [
   'media-play-button', 'media-seek-button', 'media-volume-button', 'media-captions-button',
   'media-fullscreen-button',
@@ -266,6 +249,14 @@ const inputFamily = [
 const containerFamily = [
   'card', 'dialog', 'drawer', 'popover', 'hover-card', 'bottom-sheet', 'selectable-card', 'clickable-card',
 ];
+
+/** The direct parts an exact control-size row's named group writes, for spacing inference. */
+export function editorControlSizeTargets(on) {
+  if (on === 'inputs') return [...inputFamily];
+  if (on === 'menus') return [...menuFamily];
+  if (on === 'containers') return [...containerFamily];
+  return [on];
+}
 const containerPaintProperties = ['background-color', 'border-color', 'border-style', 'border-width', 'box-shadow'];
 // Astryx Button.tsx reads different tokens for the four resting variants.
 const buttonVariantPaint = {
@@ -324,7 +315,141 @@ function colorHalf(value, mode) {
   return splitEditorColorModes(text)?.[mode] ?? text;
 }
 
+// Astryx 0.7.17 palette/generate/mapping LIFT_PARTS: secondary text is
+// lifted inside the nested controls and tinted card variants that sit on
+// these grounds. The compile-time contrast fallback belongs with the
+// component rules, not with the palette's token ownership.
+const liftedSecondaryTextParts = [
+  ['item', 'selected', '--color-accent-muted'],
+  ['tree-list-item', 'selected', '--color-accent-muted'],
+  ['file-input', 'mode:dropzone', '--color-accent-muted'],
+  ['citation', 'variant:number', '--color-accent-muted'],
+  ['segmented-control-item', 'base', '--color-neutral'],
+  ...hues.map(color => ['card', `variant:${color}`, `--color-background-${color}`]),
+];
+
+function fixedColor(value) {
+  return typeof value === 'string' ? readColor(value.trim()) : null;
+}
+
+function compositeOver(top, alpha, under) {
+  return top.map((channel, index) => channel * alpha + under[index] * (1 - alpha));
+}
+
+function contrastRatio(first, second) {
+  const luminance = rgb => {
+    const channels = rgb.map(channel => Math.round(Math.max(0, Math.min(255, channel)))).map(channel => {
+      const c = channel / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  const [high, low] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (high + 0.05) / (low + 0.05);
+}
+
+function tokenSide(value, mode) {
+  if (Array.isArray(value)) return value[mode === 'dark' ? 1 : 0];
+  return colorHalf(value, mode);
+}
+
+function drawnToken(tokens, base, token, mode) {
+  let value = tokenSide(tokens?.[token], mode) ?? base?.[mode]?.[token];
+  for (let index = 0; index < 6; index++) {
+    const reference = /^var\(\s*(--[\w-]+)\s*\)$/.exec(String(value ?? '').trim())?.[1];
+    if (!reference) break;
+    value = tokenSide(tokens?.[reference], mode) ?? base?.[mode]?.[reference];
+  }
+  return typeof value === 'string' ? value : undefined;
+}
+
+function baseLiftedText(base, target, key, mode) {
+  const block = base?.components?.[target]?.[key];
+  const own = block?.['--color-text-secondary'] ?? block?.[`@${mode}`]?.['--color-text-secondary'];
+  return colorHalf(own, mode) ?? base?.[mode]?.['--color-text-secondary'];
+}
+
+function rowReachesLiftedPart(row, target) {
+  if (row?.on === target) return true;
+  if (row?.on === 'containers' && containerFamily.includes(target)) return true;
+  if (row?.on === 'inputs' && inputFamily.includes(target)) return true;
+  if (row?.on === 'checks' && checkFamily.includes(target)) return true;
+  return false;
+}
+
+function rowWritesLiftedBlock(row, target, key, mode) {
+  if (row?.source !== 'token' || row.thing !== '--color-text-secondary' || row.on == null || row.state) return false;
+  if (row.mode && row.mode !== mode) return false;
+  return rowReachesLiftedPart(row, target) && (row.when ?? 'base') === key;
+}
+
+// Apply the fixed editor's nested-control secondary-text adjustment. A
+// palette lift is already contrast-checked by the palette mapper. Without a
+// palette, an exact whole-theme secondary color still reaches these nested
+// blocks only where it reads at 4.5:1 on the tinted ground over its surface;
+// otherwise the base lift is kept for that mode. Exact part settings then
+// win in the lifted block, as they do upstream.
+function reconnectLiftedSecondaryText(components, base, rows, tokens) {
+  const exactText = {};
+  for (const row of rows ?? []) {
+    if (row?.source === 'token' && row.thing === '--color-text-secondary' && row.on == null && row.when == null && row.state == null) {
+      for (const mode of ['light', 'dark']) if (!row.mode || row.mode === mode) exactText[mode] = row.value;
+    }
+  }
+  for (const [target, key, ground] of liftedSecondaryTextParts) {
+    if (!Object.hasOwn(parts, target)) continue;
+    const existingBlock = components[target]?.[key];
+    const generatedLight = existingBlock?.['@light']?.['--color-text-secondary'];
+    const generatedDark = existingBlock?.['@dark']?.['--color-text-secondary'];
+    let lift = generatedLight && generatedDark
+      ? {light: {color: generatedLight}, dark: {color: generatedDark}}
+      : null;
+    if (!lift && Object.keys(exactText).length) {
+      const at = mode => {
+        const exact = exactText[mode];
+        if (exact == null) return baseLiftedText(base, target, key, mode);
+        const fill = fixedColor(drawnToken(tokens, base, ground, mode));
+        const under = fixedColor(drawnToken(tokens, base, '--color-background-surface', mode));
+        const text = fixedColor(colorHalf(exact, mode));
+        if (!fill || !under || !text) return exact;
+        const seen = compositeOver(fill.rgb, fill.alpha, under.rgb);
+        const fallback = baseLiftedText(base, target, key, mode);
+        const back = fixedColor(fallback);
+        const exactRatio = contrastRatio(text.rgb, seen);
+        return exactRatio >= 4.5 || !back || contrastRatio(back.rgb, seen) <= exactRatio
+          ? exact
+          : fallback;
+      };
+      lift = {light: {color: at('light')}, dark: {color: at('dark')}};
+    }
+    if (!lift) continue;
+    const value = {...lift};
+    for (const row of rows ?? []) {
+      if (row?.source !== 'token' || row.thing !== '--color-text-secondary' || row.on == null || row.when != null || row.state != null) continue;
+      if (!rowReachesLiftedPart(row, target)) continue;
+      for (const mode of ['light', 'dark']) if (!row.mode || row.mode === mode) value[mode] = {color: row.value};
+    }
+    if (!value.light?.color || !value.dark?.color) continue;
+    const block = (components[target] ??= {})[key] ??= {};
+    if (block['--color-text-secondary'] == null) {
+      block['--color-text-secondary'] = `light-dark(${value.light.color}, ${value.dark.color})`;
+    }
+    // The settings compiler's intermediate mode blocks are folded into the
+    // fixed light-dark() form. Mode rows written directly on this same block
+    // stay nested and still win in their mode.
+    for (const mode of ['light', 'dark']) {
+      const modeBlock = block[`@${mode}`];
+      if (modeBlock?.['--color-text-secondary'] === value[mode].color &&
+          !(rows ?? []).some(row => rowWritesLiftedBlock(row, target, key, mode))) {
+        delete modeBlock['--color-text-secondary'];
+      }
+      if (modeBlock && !Object.keys(modeBlock).length) delete block[`@${mode}`];
+    }
+  }
+}
+
 export function reconnectEditorColorRoles(components, base, roles, modes, rows, tokens) {
+  reconnectLiftedSecondaryText(components, base, rows, tokens);
   if (!roles.size) return;
   const accentTokens = ['--color-accent', '--color-text-accent', '--color-icon-accent'];
   const literal = (value, mode) => readColor(colorHalf(value, mode) ?? '');
@@ -445,6 +570,102 @@ export function collectEditorAuthoredBackgrounds(layers) {
     }
   }
   return captured;
+}
+
+// One half of a light-dark() pair (1 light, 2 dark), or the value itself
+// (the fixed halfOf).
+function halfOfPair(value, side) {
+  const inner = /^light-dark\((.*)\)$/s.exec(String(value).trim())?.[1];
+  const halves = inner == null ? [] : splitTop(inner, ',');
+  return halves.length === 2 ? halves[side - 1].trim() : String(value).trim();
+}
+
+// The value a variant of a part shows for a color property where the theme
+// sets none of its own (the fixed exactVariantValue): the base theme's rule
+// for that variant (in the state, else at rest), else Core's census, else
+// transparent for a background Core never paints; null for a text color
+// Core never sets.
+function exactVariantValue(input, baseComponents, target, css, name, state, stateOnly = false) {
+  const kebabs = css === 'background-color' ? ['background-color', 'background'] : [css];
+  const props = kebabs.map(camel);
+  const steps = state ? (stateOnly ? [state] : [state, undefined]) : [undefined];
+  const scopes = baseComponents?.[target];
+  for (const st of steps) {
+    for (const prop of props) {
+      const key = `variant:${name}`;
+      const block = scopes?.[key];
+      const found = st
+        ? block?.[`:${st}`]?.[prop] ?? scopes?.[`${key}+${st}`]?.[prop]
+        : block?.[prop];
+      if (typeof found === 'string') return found;
+    }
+  }
+  for (const st of steps) {
+    for (const prop of kebabs) {
+      const at = input.map[target]?.at?.[prop];
+      for (const [key, val] of Object.entries(at ?? {})) {
+        const [attrs, cond = ''] = key.split(' ');
+        if (!attrs.split(',').includes(`variant=${name}`)) continue;
+        if (st ? cond.includes(`:${st}`) : cond === '') return val;
+      }
+    }
+  }
+  if (stateOnly) return null;
+  return css === 'background-color' ? 'transparent' : css === 'color' ? null : 'currentcolor';
+}
+
+// A color for one mode on a part whose variants each have their own (the
+// fixed putComp variant split): each variant's rule (in the state, for a
+// state setting) gets the color in its block for that mode, so no variant
+// takes another's and the other mode stays as it was. The part's own rule
+// is left alone.
+function writeVariantModeSplit({
+  components, baseComponents, compileNotes, rows = [], property, mode, value,
+  interaction, target, state, rowOn, rowThing,
+}) {
+  const input = editorPropertyChecksInput();
+  const cssKebab = kebab(property) === 'background' ? 'background-color' : kebab(property);
+  const css = camel(cssKebab);
+  const family = [css, ...(css === 'backgroundColor' ? ['background'] : [])];
+  const keyed = interaction?.keyed ? [...interaction.keyed] : [];
+  const selector = interaction?.selector;
+  const names = [...new Set([
+    ...(censusVariantValues(input, target).variant ?? []),
+    ...(input.map[target]?.attrs?.variant ?? []),
+  ])];
+  const scopes = components[target] ??= {};
+  for (const name of names) {
+    const x = exactVariantValue(input, baseComponents, target, cssKebab, name, state);
+    const variantKey = [`variant:${name}`, ...keyed].join('+');
+    const variantBlock = scopes[variantKey] ??= {};
+    // A variant whose own background is an image (a gradient) keeps it: one
+    // mode's color is not written there, and the result says so.
+    const image = family.map(prop => variantBlock[prop])
+      .find(v => typeof v === 'string' && /gradient\(|url\(/i.test(v));
+    if (image) {
+      compileNotes?.add(`${target} variant:${name} keeps its own background image (${image}), so the ${mode} color is not written there`);
+      continue;
+    }
+    const modeStyles = variantBlock[`@${mode}`] ??= {};
+    const targetStyle = selector ? (modeStyles[selector] ??= {}) : modeStyles;
+    for (const prop of family) delete targetStyle[prop];
+    targetStyle[css] = value;
+    // A resting color on the variant's rule in this mode would also hide
+    // the hover the variant shows unset in this mode: that hover is written
+    // back there as it was, unless a hover setting of the theme's own gives
+    // it one.
+    if (!state && !(rows ?? []).some(y =>
+      y?.on === rowOn && y.state === 'hover' &&
+      (kebab(String(y.thing ?? '')) === 'background' ? 'background-color' : kebab(String(y.thing ?? ''))) === cssKebab &&
+      y.source === 'property'
+    )) {
+      const hover = exactVariantValue(input, baseComponents, target, cssKebab, name, 'hover', true);
+      if (hover != null && hover !== x) {
+        const hoverStyle = (variantBlock[`@${mode}`] ??= {})[':hover'] ??= {};
+        hoverStyle[css] ??= halfOfPair(hover, mode === 'light' ? 1 : 2);
+      }
+    }
+  }
 }
 
 function writeVariantModePaint({
@@ -828,19 +1049,390 @@ function writeDirectionalPadding({
   }
 }
 
+// ---------------------------------------------------------------------------
+// The fixed editor's padding model (Astryx 0.7.17 compileTheme's padQueue and
+// emitPadding): every padding setting on a part whose padding Core writes to
+// one variable per side (the derived registry's container expansion, and the
+// card a clickable or selectable card is drawn by) is queued as the rows are
+// written and resolved once, after every setting. Each scope's settings, in
+// the order they were made, resolve to the four logical sides for each
+// direction (a physical left is the inline-start in a left-to-right box and
+// the inline-end in a right-to-left one; the padding shorthand is physical
+// too). A side the same in both directions is written in the scope's own
+// block, one that differs in a rule for each direction. On the part's own
+// plain rule the sides go as logical longhands, which Core lowers to the
+// variables together with the base theme's padding; anywhere narrower they
+// go to the side variables themselves, and a plain one of the part inside
+// the narrower selector is reset to its own fallback.
+// ---------------------------------------------------------------------------
+
+// A side as CSS reads it inside calc(): a bare 0 is no length (the fixed
+// emitPadding's length()).
+function paddingSideLength(value) {
+  const text = String(value).trim();
+  return /^[+-]?(?:\d*\.\d+|\d+)(?:[eE][+-]?\d+)?$/.test(text) && Number(text) === 0 ? '0px' : text;
+}
+
+// The padding sides one queued row resolves to in each direction, with each
+// side's value (the fixed emitPadding row resolution).
+function paddingQueueRowSides(property, value, direction) {
+  const prop = kebab(property);
+  const raw = String(value).trim();
+  // initial and unset leave the variable without a value, so the part takes
+  // Core's own default for it.
+  const css = /^(?:initial|unset|inherit|revert(?:-layer)?)$/i.test(raw) ? 'initial' : raw;
+  const words = splitTop(css, ' ').map(paddingSideLength);
+  const one = paddingSideLength(css);
+  const left = direction === 'ltr' ? 'inline-start' : 'inline-end';
+  const right = direction === 'ltr' ? 'inline-end' : 'inline-start';
+  const out = {};
+  if (prop === 'padding') {
+    const [top, r = top, bottom = top, l = r] = words;
+    out['block-start'] = top;
+    out[right] = r;
+    out['block-end'] = bottom;
+    out[left] = l;
+  } else if (prop === 'padding-block') {
+    out['block-start'] = words[0];
+    out['block-end'] = words[1] ?? words[0];
+  } else if (prop === 'padding-inline') {
+    out['inline-start'] = words[0];
+    out['inline-end'] = words[1] ?? words[0];
+  } else if (prop === 'padding-top') out['block-start'] = one;
+  else if (prop === 'padding-bottom') out['block-end'] = one;
+  else if (prop === 'padding-left') out[left] = one;
+  else if (prop === 'padding-right') out[right] = one;
+  else {
+    const side = prop.slice('padding-'.length);
+    if (/^(?:block|inline)-(?:start|end)$/.test(side)) out[side] = one;
+  }
+  return out;
+}
+
+// The variables Core writes on a part's plain rule for the padding it
+// holds, as Core lowers the padding properties there (the fixed
+// basePaddingVars): the whole padding when the four sides are equal, else
+// each side given (an inline pair as one).
+function basePaddingVars(owner, block, inherited, authoredPadding) {
+  const prefix = `--astryx-${owner}-padding`;
+  const keys = [];
+  for (const layer of [inherited ?? {}, block ?? {}]) {
+    for (const [key, value] of Object.entries(layer)) {
+      if (typeof value === 'string') keys.push([key, value]);
+    }
+  }
+  const resolved = {};
+  for (const [key, value] of keys) {
+    const words = splitTop(value.trim(), ' ');
+    if (key === 'padding') {
+      resolved.bs = words[0];
+      resolved.in = words[1] ?? words[0];
+      resolved.be = words[2] ?? words[0];
+      delete resolved.is;
+      delete resolved.ie;
+    } else if (key === 'paddingBlock') {
+      resolved.bs = words[0];
+      resolved.be = words[1] ?? words[0];
+    } else if (key === 'paddingInline') {
+      if (words.length > 1) [resolved.is, resolved.ie] = words;
+      else resolved.in = words[0];
+    } else if (key === 'paddingTop' || key === 'paddingBlockStart') resolved.bs = value;
+    else if (key === 'paddingBottom' || key === 'paddingBlockEnd') resolved.be = value;
+    else if (key === 'paddingInlineStart') resolved.is = value;
+    else if (key === 'paddingInlineEnd') resolved.ie = value;
+  }
+  const out = new Set(Object.keys(block ?? {}).filter(key => key.startsWith(prefix)));
+  const is = resolved.is ?? resolved.in;
+  const ie = resolved.ie ?? resolved.in;
+  if (is != null && is === ie && resolved.bs === is && resolved.be === is) out.add(prefix);
+  else {
+    if (resolved.is != null || resolved.ie != null) {
+      if (is != null) out.add(`${prefix}-inline-start`);
+      if (ie != null) out.add(`${prefix}-inline-end`);
+    } else if (resolved.in != null) out.add(`${prefix}-inline`);
+    if (resolved.bs != null) out.add(`${prefix}-block-start`);
+    if (resolved.be != null) out.add(`${prefix}-block-end`);
+  }
+  for (const direction of ['ltr', 'rtl']) {
+    for (const side of authorPaddingAt(authoredPadding, owner, 'base', undefined, direction)) {
+      out.add(`${prefix}-${side}`);
+    }
+  }
+  return out;
+}
+
+/**
+ * The fixed emitPadding: resolve each scope's queued padding rows to the
+ * four logical sides per direction and write the variables the part's box
+ * reads, lowered to logical longhands on the part's own plain rule, with a
+ * plain part inside a narrower selector reset to its own fallback.
+ */
+export function emitEditorPaddingQueue(components, queue, {baseComponents, authoredPadding, compileNotes} = {}) {
+  if (!queue?.length) return;
+  const groups = new Map();
+  for (const entry of queue) {
+    const id = `${entry.target}\0${entry.key}\0${entry.selector ?? ''}`;
+    let group = groups.get(id);
+    if (!group) {
+      group = {target: entry.target, owner: entry.owner, key: entry.key, selector: entry.selector, keyed: entry.keyed ?? [], entries: []};
+      groups.set(id, group);
+    }
+    group.entries.push(entry);
+  }
+  // The side variables written on a narrower selector, by owner, with that
+  // selector: they inherit, so a plain one of the part inside is reset to
+  // its own fallback below.
+  const narrow = new Map();
+  for (const group of groups.values()) {
+    const {target, owner, key, selector, keyed} = group;
+    const prefix = `--astryx-${owner}-padding`;
+    const scoped = target !== owner || key !== 'base' || selector != null;
+    const side = {ltr: {}, rtl: {}};
+    for (const entry of group.entries) {
+      for (const direction of ['ltr', 'rtl']) {
+        Object.assign(side[direction], paddingQueueRowSides(entry.property, entry.value, direction));
+      }
+    }
+    // The own source's padding on the same rule wins on the sides it sets;
+    // the editor's other sides still apply.
+    const ownedByDirection = {};
+    for (const direction of ['ltr', 'rtl']) {
+      ownedByDirection[direction] = authorPaddingAt(authoredPadding, target, key, selector, direction);
+    }
+    if (!(ownedByDirection.ltr.size === 4 && ownedByDirection.rtl.size === 4)) {
+      for (const direction of ['ltr', 'rtl']) {
+        const owned = ownedByDirection[direction];
+        for (const name of Object.keys(side[direction])) {
+          if (owned.has(name)) {
+            compileNotes?.add(`${target}${key === 'base' ? '' : ' ' + key} keeps the padding set in its theme source (${name} in ${direction.toUpperCase()}).`);
+            delete side[direction][name];
+          }
+        }
+      }
+    } else {
+      continue;
+    }
+    let plain = {};
+    const ltr = {};
+    const rtl = {};
+    for (const name of paddingEdges) {
+      const [a, b] = [side.ltr[name], side.rtl[name]];
+      if (a != null && a === b) plain[`${prefix}-${name}`] = a;
+      else {
+        if (a != null) ltr[`${prefix}-${name}`] = a;
+        if (b != null) rtl[`${prefix}-${name}`] = b;
+      }
+    }
+    // On the part's own plain rule a side the same in both directions is
+    // written as its logical padding property, which Core lowers to the
+    // variables together with the base theme's and the own source's padding
+    // in the same block. Only the plain rule: a variant's or a state's rule
+    // written that way would come out as the whole padding alone, which the
+    // base's own side variables out-rank.
+    const lowered = target === owner && key === 'base' && selector == null;
+    if (lowered) {
+      plain = Object.fromEntries(Object.entries(plain).map(([name, value]) => [
+        camel(`padding-${name.slice(prefix.length + 1)}`), value,
+      ]));
+    }
+    // A part drawn by another (a clickable card) writes its sides for each
+    // direction too, so a direction rule the card's own base has never
+    // out-ranks it.
+    if (target !== owner) {
+      for (const [name, value] of Object.entries(plain)) {
+        ltr[name] ??= value;
+        rtl[name] ??= value;
+      }
+    }
+    if (scoped) {
+      // The selector a narrower padding scope is written with, or null for a
+      // state Core writes as a block of its own (a keyed state).
+      const narrowSel = keyed.length ? null : `.astryx-${target}${
+        key === 'base' ? '' : key.split('+').map(condition => {
+          const [axis, setting = axis] = condition.split(':');
+          return `[data-${kebab(axis)}="${setting}"]`;
+        }).join('')
+      }${selector ?? ''}`;
+      if (narrowSel) {
+        const bySel = narrow.get(owner) ?? new Map();
+        const names = bySel.get(narrowSel) ?? new Set();
+        for (const name of [...Object.keys(plain), ...Object.keys(ltr), ...Object.keys(rtl)]) {
+          if (name.startsWith(prefix)) names.add(name);
+        }
+        bySel.set(narrowSel, names);
+        narrow.set(owner, bySel);
+      }
+    }
+    const block = (components[target] ??= {})[key] ??= {};
+    const targetStyle = selector ? (block[selector] ??= {}) : block;
+    for (const [name, value] of Object.entries(plain)) targetStyle[name] = value;
+    for (const [direction, rule] of [['ltr', ltr], ['rtl', rtl]]) {
+      if (!Object.keys(rule).length) continue;
+      const ruleKey = editorPaddingDirection(key, selector, direction);
+      block[ruleKey] = {...(block[ruleKey] ?? {}), ...rule};
+    }
+  }
+  // A plain part inside a narrower one: each side the narrower selector
+  // writes is reset (left without a value, so Core's own fallback holds), on
+  // the part's own class at its own weight, before any base setting a theme
+  // gives it.
+  for (const [owner, bySel] of narrow) {
+    const block = ((components[owner] ??= {}).base ??= {});
+    const own = basePaddingVars(owner, block, baseComponents?.[owner]?.base, authoredPadding);
+    for (const [sel, names] of bySel) {
+      const reset = {};
+      for (const name of names) {
+        if (!(name in block) && !own.has(name)) reset[name] = 'initial';
+      }
+      if (Object.keys(reset).length) {
+        const resetKey = `:where(${sel} *)`;
+        block[resetKey] = {...(block[resetKey] ?? {}), ...reset};
+      }
+    }
+  }
+}
+
 const shadowCardParts = ['card', ...interactiveCardParts];
 const cardFocusTokens = ['--focus-outline-width', '--focus-outline-style', '--focus-outline-color', '--focus-outline-offset'];
 const cardRingToken = '--selectable-card-ring-color';
 
-function composeCardShadow(value) {
-  const shadow = value.trim();
-  if (/^(?:inherit|initial|unset|revert(?:-layer)?)$/i.test(shadow)) return value;
-  const ring = 'var(--_card-ring, 0 0 transparent)';
-  const elevation = 'var(--_card-elevation, 0 0 transparent)';
-  if (/^none$/i.test(shadow)) return ring;
-  const layers = [ring, elevation].filter(layer => !shadow.includes(layer));
-  return layers.length ? [...layers, shadow].join(', ') : value;
+// The fixed census's resting box-shadow layers Core composes from private
+// variables on each part (withCoreShadowLayers reads the first rule with no
+// state and no selected mark). A selectable card's every census rule is a
+// selected one, so it keeps a theme shadow as written.
+const coreShadowLayers = {
+  card: ['var(--_card-ring,0 0 transparent)', 'var(--_card-elevation,0 0 transparent)'],
+  'clickable-card': ['var(--_card-ring,0 0 transparent)', 'var(--_card-elevation,0 0 transparent)'],
+};
+const elevationLayer = /^var\(\s*--_card-elevation\b/;
+
+// A theme shadow on a part whose shadow Core composes from layers of its own
+// (a card's selection ring and elevation) keeps those layers before it; no
+// shadow takes the elevation out but keeps the ring. Exactly the fixed
+// editor's withCoreShadowLayers.
+function composeCardShadow(on, value) {
+  const shadow = String(value).trim();
+  const layers = (coreShadowLayers[on] ?? [])
+    .filter(layer => !(/^none$/i.test(shadow) && elevationLayer.test(layer)));
+  if (!layers.length || layers.every(layer => shadow.includes(layer))) return value;
+  return /^none$/i.test(shadow) ? layers.join(', ') : `${layers.join(', ')}, ${shadow}`;
 }
+
+// A part's shadow with the layers Core composes its own shadow from (the
+// private variables in its resting declaration), over the theme's; a shadow
+// of none keeps Core's marks alone (a selection ring), never its elevation,
+// which is a shadow too. Any other part's is as given. Exactly the fixed
+// editor's withCoreShadowLayers, census-driven.
+function withCoreShadowLayers(input, target, value) {
+  const at = input.map[target]?.at?.['box-shadow'] ?? {};
+  const rest = Object.entries(at).find(([key]) => !/:|selected=/.test(key))?.[1];
+  const isElevation = layer => {
+    const name = /^var\(\s*(--_[a-z0-9-]+)/.exec(layer)?.[1];
+    const values = name ? (input.shadowVarValues?.[name] ?? []) : [];
+    return values.length > 0 &&
+      values.every(x => /^(?:var\(\s*--shadow-[a-z0-9-]+\s*\)|0 0 transparent|none)$/.test(x));
+  };
+  const shadow = String(value).trim();
+  const layers = splitTop(String(rest ?? ''), ',')
+    .map(x => x.trim())
+    .filter(x => /^var\(\s*--_/.test(x) && !(/^none$/i.test(shadow) && isElevation(x)));
+  if (!layers.length || layers.every(layer => shadow.includes(layer))) return value;
+  return /^none$/i.test(shadow) ? layers.join(', ') : `${layers.join(', ')}, ${shadow}`;
+}
+// A resting shadow on a part that draws rings in its box-shadow in some
+// states (an input's hover and focus rings), ported from the fixed editor's
+// withRingStates: for each set of the part's renders Core styles apart (a
+// variant, each status), in each state Core rings any of them in, the
+// theme's shadow with what Core draws for that set in that state after it
+// (`<shadow>, <ring>`), so every ring still shows and a set that draws none
+// there gets the shadow alone. A shadow of none puts the rings back in
+// their states and keeps a set's own none where the ring of the set it
+// refines would reach it. A write for one set (--when status:error)
+// composes that set only. States are written hover first, so a focus rule
+// after it wins while both hold, as Core's own order does. A state the
+// theme sets a shadow of its own keeps that. With no shadow (null), each
+// set's focus look as Core draws it, alone: what a hover setting must not
+// hide.
+function writeRingStates({components, rows, target, when, value}) {
+  const input = editorPropertyChecksInput();
+  const none = /^\s*none\s*$/i.test(String(value));
+  const focusOnly = value == null;
+  const props = input.target[target]?.props ?? [];
+  const at = input.map[target]?.at?.['box-shadow'] ?? {};
+  const ORDER = ['hover', 'active', 'focus', 'focus-visible', 'focus-within'];
+  const keyed = Object.keys(at).map(key =>
+    key.split(' ')[0].split(',').filter(Boolean).map(attr => attr.split('=')));
+  const tells = key => {
+    const values = keyed.map(list => list.find(([name]) => name === key)?.[1]);
+    return new Set(values).size > 1;
+  };
+  const sets = new Map();
+  const ringed = new Set();
+  for (const [key, val] of Object.entries(at)) {
+    const [attrs, ...restPieces] = key.split(' ');
+    const cond = restPieces.join(' ');
+    const pairs = attrs.split(',').filter(Boolean).map(attr => attr.split('='))
+      .filter(([name]) => tells(name));
+    // A rule under an attribute set cannot name (disabled, read-only) is
+    // left as Core draws it.
+    if (pairs.some(([name]) => !props.includes(name))) continue;
+    const names = pairs.map(([name, val2]) => `${name}:${val2}`).sort();
+    const id = names.join('+');
+    const set = sets.get(id) ?? {pairs: names, rest: null, states: new Map()};
+    sets.set(id, set);
+    if (!cond) {
+      set.rest = String(val);
+      continue;
+    }
+    const state = ORDER.find(x => new RegExp(`^:${x}(?![\\w-])`).test(cond));
+    if (!state) continue;
+    set.states.set(state, String(val));
+    if (!/^\s*none\s*$/i.test(String(val))) ringed.add(state);
+  }
+  if (!ringed.size) return;
+  const parentOf = set =>
+    [...sets.values()]
+      .filter(x => x !== set && x.pairs.length < set.pairs.length && x.pairs.every(p => set.pairs.includes(p)))
+      .sort((a, b) => b.pairs.length - a.pairs.length)[0] ?? null;
+  const coreOf = (set, state) => {
+    const own = set.states.get(state);
+    if (own != null) return own;
+    return parentOf(set) ? set.rest : null;
+  };
+  const asked = String(when ?? '').split('+').filter(Boolean);
+  const ownState = (state, pairs) =>
+    (rows ?? []).some(y =>
+      y?.source === 'property' && kebab(String(y.thing ?? '')) === 'box-shadow' &&
+      y.state === state &&
+      (y.when == null || String(y.when).split('+').every(p => pairs.includes(p))) &&
+      enginePartsOf(input, y).includes(target));
+  const scopes = components[target] ??= {};
+  for (const set of sets.values()) {
+    if (!asked.every(p => set.pairs.includes(p))) continue;
+    const parent = parentOf(set);
+    for (const state of ORDER.filter(x => ringed.has(x))) {
+      if (focusOnly && !/^focus/.test(state)) continue;
+      if (ownState(state, set.pairs)) continue;
+      const core = coreOf(set, state);
+      if (core == null) continue;
+      const scopeKey = set.pairs.join('+') || 'base';
+      const block = scopes[scopeKey] ??= {};
+      const pseudo = `:${state}`;
+      if (focusOnly) {
+        (block[pseudo] ??= {}).boxShadow = core;
+        continue;
+      }
+      const coreNone = /^\s*none\s*$/i.test(core);
+      if (none && coreNone) {
+        const above = parent ? coreOf(parent, state) : null;
+        if (!above || /^\s*none\s*$/i.test(above)) continue;
+        if (!asked.every(p => (parent?.pairs ?? []).includes(p))) continue;
+      }
+      (block[pseudo] ??= {}).boxShadow = none ? core : coreNone ? value : `${value}, ${core}`;
+    }
+  }
+}
+
 const cardVariantTokens = {
   default: ['--color-background-card', '--color-border'],
   transparent: [],
@@ -873,7 +1465,6 @@ const containerGroupTokens = [
   '--color-background-muted', ...[...hues, 'gray'].map(color => `--color-background-${color}`),
   '--shadow-low', '--shadow-med', '--shadow-high',
 ];
-const menuGroupTokens = [...menuPaintTokens, '--spacing-0-5', '--spacing-1', '--spacing-4'];
 const groupedInputProperties = ['background-color', 'border-color', 'border-style', 'border-width'];
 const groupedInputTokens = ['--border-width', '--color-border-emphasized', '--color-background-surface', '--radius-element'];
 const inputPaintOnly = {
@@ -883,6 +1474,9 @@ const inputPaintOnly = {
 };
 const dateTimeSegments = ['date-time-input-date-segment', 'date-time-input-time-segment'];
 const selectorsWithAlternatePaint = new Set(['selector', 'multi-selector', 'complex-selector']);
+// Selector and multi-selector have variant-driven rest fill/edge differences;
+// complex-selector uses the same control paint but its rest box matches the
+// plain inputs in the fixed census, so it spreads with them.
 const sizeAwareTextInputs = new Set(['typeahead', 'tokenizer']);
 const chooserPaint = {
   tokens: [
@@ -898,17 +1492,6 @@ const selectorPaint = {
   scopes: {...chooserPaint.scopes, 'variant:input': [], 'variant:ghost': [], 'variant:secondary': []},
 };
 
-function inputPaintMatches(origin, member, property) {
-  // The DateTimeInput row has no own reference paint. Astryx treats an
-  // unknown rest value as alike and routes its group paint to the segments.
-  if (origin === 'date-time-input' || member === 'date-time-input') return true;
-  // The three selector controls keep the same color/style border defaults,
-  // but ghost and secondary change the fill and set the border width to zero.
-  if (property === 'background-color' || property === 'border-width') {
-    return selectorsWithAlternatePaint.has(origin) === selectorsWithAlternatePaint.has(member);
-  }
-  return true;
-}
 const headingScopes = {
   ...Object.fromEntries([1, 2, 3, 4, 5, 6].map(level =>
     [`level:${level}`, textScaleTokens(`heading-${level}`)],
@@ -990,6 +1573,7 @@ const chatParts = {
     tokens: ['--color-background-muted', '--color-background-surface', '--color-icon-primary', '--color-icon-secondary',
       ...navTextTokens, '--text-body-size', '--radius-chat', '--radius-full', '--spacing-0-5', '--spacing-1',
       '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-5', '--duration-fast', '--duration-medium', '--ease-standard'],
+    scopes: {'collapsed:collapsed': []},
     properties: [...panelPaintProperties, 'gap', 'padding'],
   },
   'chat-layout-scroll-button': {
@@ -1244,6 +1828,7 @@ const parts = {
   'button-group': {
     tokens: ['--radius-element', '--shadow-low', '--shadow-med', '--shadow-high'],
     scopes: {
+      'presentation:adaptive': [],
       ...selectorOptionScopes, ...sliderOrientationScopes,
       'elevation:none': [], 'elevation:low': [], 'elevation:med': [], 'elevation:high': [],
     },
@@ -1357,6 +1942,7 @@ const parts = {
   },
   'resize-handle': {
     tokens: resizeHandleTokens,
+    scopeValues: {direction: openVisualValue},
     properties: ['background-color', 'width', 'height'],
   },
   'resize-handle-pill': {
@@ -1430,7 +2016,11 @@ const parts = {
       ...(part === 'selectable-card' ? [cardRingToken, ...[...hues, 'gray'].map(color => `--color-border-${color}`)] : []),
     ],
     localTokens: part === 'selectable-card' ? [cardRingToken] : undefined,
-    scopes: Object.fromEntries(Object.entries(cardVariantTokens).map(([variant, tokens]) => [`variant:${variant}`, tokens])),
+    scopes: {
+      'presentation:adaptive': [],
+      ...Object.fromEntries(Object.entries(cardVariantTokens).map(([variant, tokens]) => [`variant:${variant}`, tokens])),
+      ...(part === 'selectable-card' ? {'selected:true': []} : {}),
+    },
     scopeValues: {variant: new RegExp(`^(?!(?:${Object.keys(cardVariantTokens).join('|')})$)[a-z][\\w-]*$`, 'i')},
     properties: [...containerPaintProperties, 'border-radius', ...derivedContainerPaddingProperties],
   }])),
@@ -1542,7 +2132,7 @@ const parts = {
       '--color-overlay-hover', '--color-overlay-pressed', '--duration-fast', '--ease-standard',
       '--focus-outline-width', '--focus-outline-style', '--focus-outline-color', '--focus-outline-offset',
     ],
-    scopes: {'marker:today-only': [], 'marker:today-in-range': []},
+    scopes: {'marker:today-only': []},
     properties: [...typeProperties, 'min-width', 'min-height', 'border-radius', 'background-color', 'box-shadow', 'opacity'],
   },
   'calendar-range': {
@@ -1557,7 +2147,10 @@ const parts = {
   },
   grid: {
     tokens: layoutSpacingTokens,
-    scopes: {...layoutGapScopes, ...gridAlignmentScopes},
+    scopes: {
+      ...layoutGapScopes, ...gridAlignmentScopes,
+      'columns:fill': [], 'columns:fit': [],
+    },
     properties: ['gap', 'column-gap', 'row-gap', 'grid-template-columns', 'grid-auto-rows', 'align-items', 'justify-items'],
   },
   'grid-span': {
@@ -1620,10 +2213,13 @@ const parts = {
       ghost: ['--color-text-primary'],
       destructive: ['--color-error', '--color-on-error'],
     },
-    scopes: Object.fromEntries(['sm', 'md', 'lg'].map(size =>
-      [`size:${size}`, [`--size-element-${size}`]],
-    )),
-    properties: ['color', ...layoutPaintProperties],
+    scopes: {
+      ...Object.fromEntries(['sm', 'md', 'lg'].map(size =>
+        [`size:${size}`, [`--size-element-${size}`]],
+      )),
+      'elevation:none': [], 'elevation:low': [], 'elevation:med': [], 'elevation:high': [],
+    },
+    properties: ['color', ...layoutPaintProperties, 'box-shadow'],
   },
   card: {
     tokens: ['--radius-container'],
@@ -1769,6 +2365,7 @@ const parts = {
   'dropdown-menu': {
     tokens: ['--spacing-1'],
     scopes: {
+      'presentation:adaptive': [],
       'presentation:popover': ['--color-background-popover', '--radius-container', '--shadow-low', '--spacing-0-5', '--spacing-4'],
       'presentation:bottom-sheet': [],
     },
@@ -2072,7 +2669,10 @@ const parts = {
   },
   'switch-field': {
     tokens: ['--spacing-2'],
-    scopes: {'labelPosition:start': [], 'labelSpacing:spread': []},
+    scopes: {
+      'labelPosition:start': [], 'labelPosition:end': [],
+      'labelSpacing:hug': [], 'labelSpacing:spread': [],
+    },
     properties: ['width', 'gap'],
   },
   'switch-label': {
@@ -2188,6 +2788,7 @@ const parts = {
       '--radius-element', '--radius-full', '--color-accent', '--color-border', '--color-text-secondary',
     ],
     scopes: stepPaintScopes,
+    scopeValues: {status: openVisualValue},
     properties: ['gap', 'background-color'],
   },
   'step-label': {
@@ -2196,6 +2797,7 @@ const parts = {
       '--font-weight-normal', '--font-weight-semibold', '--text-body-size', '--text-body-leading',
     ],
     scopes: stepPaintScopes,
+    scopeValues: {status: openVisualValue, disabled: openVisualValue},
     properties: typeProperties,
   },
   'step-indicator': {
@@ -2209,11 +2811,13 @@ const parts = {
       '--color-icon-success', '--color-icon-warning', '--color-icon-error',
     ],
     scopes: stepPaintScopes,
+    scopeValues: {status: openVisualValue, disabled: openVisualValue},
     properties: ['width', 'height', 'border-radius', 'background-color', ...typeProperties],
   },
   'step-description': {
     tokens: ['--text-supporting-size', '--spacing-4', '--color-text-secondary'],
     scopes: stepPaintScopes,
+    scopeValues: {status: openVisualValue},
     properties: typeProperties,
   },
   'step-bar': {
@@ -2752,11 +3356,21 @@ const parts = {
     properties: typeProperties,
   },
   timestamp: {
-    tokens: ['--font-family-body', ...textScaleTokens('body'), ...navLabelTokens, ...navSupportingTokens, ...navTextTokens],
-    scopes: Object.fromEntries([
-      'relative', 'relative_short', 'date', 'date_long', 'date_weekday', 'date_time', 'time',
-      'system_date', 'system_date_time', 'system_time', 'unix_seconds',
-    ].map(format => [`format:${format}`, []])),
+    tokens: [
+      '--font-family-body', '--font-family-code', ...textScaleTokens('body'), ...textScaleTokens('large'),
+      ...textScaleTokens('code'), ...[1, 2, 3].flatMap(level => textScaleTokens(`display-${level}`)),
+      ...navLabelTokens, ...navSupportingTokens, ...navTextTokens,
+    ],
+    scopes: {
+      ...Object.fromEntries([
+        'relative', 'relative_short', 'auto', 'date', 'date_long', 'date_weekday', 'date_time', 'time',
+        'system_date', 'system_date_time', 'system_time', 'unix_seconds',
+      ].map(format => [`format:${format}`, []])),
+      ...Object.fromEntries(['body', 'large', 'label', 'supporting', 'code', 'display-1', 'display-2', 'display-3', 'inherit'].map(type =>
+        [`type:${type}`, textScopes[`type:${type}`]],
+      )),
+      ...textColors,
+    },
     properties: typeProperties,
   },
   'timestamp-copy-button': {
@@ -2797,6 +3411,21 @@ const parts = {
   },
 };
 
+/** Custom properties a component setting's own scope can read. */
+export function editorComponentVariableNames(on) {
+  const targets = on === 'inputs' ? inputFamily :
+    on === 'containers' ? containerFamily :
+    on === 'menus' ? menuFamily :
+    on === 'checks' ? checkFamily :
+    Object.hasOwn(parts, on) ? [on] : [];
+  const names = new Set();
+  for (const target of targets) {
+    for (const token of parts[target]?.tokens ?? []) names.add(token);
+    for (const token of parts[target]?.localTokens ?? []) names.add(token);
+  }
+  return names;
+}
+
 const colorProperty = /^(?:color|background-color|border-color|border-(?:top|bottom)-color|border-(?:block|inline)-(?:start|end)-color|outline-color|text-decoration-color)$/;
 const cornerTokens = {
   ...Object.fromEntries(containerFamily.map(part => [part, '--radius-container'])),
@@ -2816,6 +3445,27 @@ const cornerTokens = {
   'progress-bar-track': '--radius-full',
   'progress-bar-fill': '--radius-full',
 };
+// Radius reads the fixed census establishes for parts whose radius is fed
+// through an internal custom property rather than appearing in the static
+// token list. The whole-theme corners dial needs them when it rewrites a
+// hard-coded base-theme radius back to the public radius token.
+const censusRadiusTokens = {
+  banner: '--radius-container',
+  field: '--radius-element',
+};
+
+/** The parts the census knows, with the group names (Astryx 0.7.17 ctx.parts). */
+export function editorCensusPartNames() {
+  return [...Object.keys(parts), 'inputs', 'checks', 'containers', 'menus'];
+}
+
+/** The public radius token a part's resting corners read in the fixed census. */
+export function editorPartRadiusToken(on) {
+  if (!Object.hasOwn(parts, on)) return null;
+  const explicit = (parts[on]?.tokens ?? []).find(token => /^--radius-/.test(token));
+  return explicit ?? cornerTokens[on] ?? censusRadiusTokens[on] ??
+    (containerFamily.includes(on) || menuFamily.includes(on) ? '--radius-container' : '--radius-element');
+}
 const spacingParts = new Set([
   'chat-emoji-picker', 'chat-reaction-bar', 'chat-reasoning', 'chat-typing-indicator', 'chat-unread-divider',
   'codeeditor', 'comments', 'comment-thread', 'comment-composer', 'comment-pin', 'diff-viewer-header',
@@ -2848,54 +3498,1844 @@ const kebab = property => property.replace(/[A-Z]/g, character => `-${character.
 const camel = property => property.replace(/-([a-z])/g, (_, character) => character.toUpperCase());
 const colorToken = /^(?:--color-|--syntax-)|^--focus-outline-color$/;
 const validMode = mode => mode === 'light' || mode === 'dark';
+// Astryx 0.7.17 _tables.mjs COMMON_STATES order, followed by the ARIA
+// states partStates adds for Button. The fixed editor canonicalizes a typed
+// compound into this order before paintedTogether validation and writing.
 const buttonStates = {
   hover: ':hover',
   active: ':active',
+  focus: ':focus',
   'focus-visible': ':focus-visible',
+  'focus-within': ':focus-within',
   disabled: ':is(:disabled,[aria-disabled="true"])',
   pressed: ':is([aria-pressed="true"])',
   expanded: ':is([aria-expanded="true"])',
 };
-const rowPseudoStates = {
-  ...Object.fromEntries(interactiveCardParts.map(part => [part, {
-    hover: ':hover', active: ':active', 'focus-within': ':focus-within',
-    disabled: `:is(.astryx-${part}--disabled)`,
-  }])),
-  item: {hover: ':hover', active: ':active', 'focus-within': ':focus-within'},
+// Interaction selectors for the oracle-probed parts are generated by
+// oracleStateSlot below. This table remains for reflected parts whose state
+// axes have not yet been re-probed one by one.
+const rowPseudoStates = {};
+const rowMomentStates = new Set(['hover', 'focus', 'focus-visible', 'focus-within', 'active']);
+// The fixed editor's paintedTogether interaction pieces (COMMON_STATES
+// without disabled). Attribute/data states are the marked pieces that must
+// be painted by one Core condition when several are named together.
+const oracleCommonStates = ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'];
+const oracleInteractionStates = new Set(oracleCommonStates.slice(0, -1));
+const oracleInteractionList = [...oracleInteractionStates];
+const identityStateValues = states => Object.fromEntries(states.map(state => [state, state]));
+// The remaining Core targets whose partStates are exactly COMMON_STATES share
+// one compact axis shape. Their entries are still per-part oracle verdicts:
+// every singleton and every compound in the six-state powerset was checked
+// against the pinned editor, including the four-, five- and six-state rows.
+const commonOracleAxis = ({settable, interactions = [], disabledPainted = false, wrapsControl = false, never = {}}) => ({
+  states: oracleCommonStates,
+  settable,
+  marked: disabledPainted ? [['disabled']] : [],
+  interactions,
+  wrapsControl,
+  never,
+});
+// Fixed partStates() order is reflected target states first, then the common
+// states not already reflected, then any census-discovered ARIA states.
+// Oracle-probed state axes. `states` is the fixed partStates() order;
+// `own`/`stateValues` feed the fixed stateSlot() write shape; `marked` lists
+// maximal census co-occurrence groups for non-interaction pieces. These are
+// not census supersets: each row below is backed by the pinned CLI probe
+// matrix for singles, pairs, triples and targeted boundary compounds.
+const oraclePaintedTogetherAxes = {
+  'text-input': {
+    states: ['disabled', 'readonly', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled', 'readonly'],
+    stateValues: identityStateValues(['disabled', 'readonly']),
+    settable: ['disabled', 'readonly', 'hover', 'active', 'focus-within'],
+    marked: [['disabled'], ['readonly']],
+    wrapsControl: true,
+  },
+  'text-area': {
+    states: ['disabled', 'readonly', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled', 'readonly'],
+    stateValues: identityStateValues(['disabled', 'readonly']),
+    settable: ['disabled', 'readonly', 'hover', 'active', 'focus-within'],
+    marked: [['disabled'], ['readonly']],
+    wrapsControl: true,
+  },
+  'number-input': {
+    states: ['disabled', 'readonly', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled', 'readonly'],
+    stateValues: identityStateValues(['disabled', 'readonly']),
+    settable: ['disabled', 'readonly', 'hover', 'active', 'focus-within'],
+    marked: [['disabled'], ['readonly']],
+    wrapsControl: true,
+  },
+  'date-input': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    settable: ['disabled', 'hover', 'active', 'focus-within'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  'time-input': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    settable: ['disabled', 'hover', 'active', 'focus-within'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  'date-range-input': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    settable: ['disabled', 'hover', 'active', 'focus-within'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  'date-time-input': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    settable: ['disabled', 'hover', 'active', 'focus-within'],
+    marked: [['disabled']],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'date-time-input-date-segment': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'focus-within', 'disabled'],
+    marked: [],
+    wrapsControl: true,
+  },
+  'date-time-input-time-segment': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'focus-within', 'disabled'],
+    marked: [],
+    wrapsControl: true,
+  },
+  'file-input': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'focus-within', 'disabled'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  'selector': {
+    states: ['disabled', 'readonly', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    own: ['disabled', 'readonly'],
+    stateValues: identityStateValues(['disabled', 'readonly']),
+    settable: ['disabled', 'readonly', 'hover', 'active', 'focus-within', 'expanded'],
+    marked: [['disabled'], ['readonly'], ['expanded']],
+    wrapsControl: true,
+  },
+  'multi-selector': {
+    states: ['disabled', 'readonly', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    own: ['disabled', 'readonly'],
+    stateValues: identityStateValues(['disabled', 'readonly']),
+    settable: ['disabled', 'readonly', 'hover', 'active', 'focus-within', 'expanded'],
+    marked: [['disabled'], ['readonly'], ['expanded']],
+    wrapsControl: true,
+  },
+  'complex-selector': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'active', 'focus-within', 'disabled'],
+    marked: [],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'typeahead': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'active', 'focus-within', 'disabled'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  'tokenizer': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    settable: ['disabled', 'hover', 'active', 'focus-within'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  'checkbox-input': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'focus-within'],
+    marked: [],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'checkbox-indicator': {
+    states: ['checked', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['checked', 'disabled'],
+    stateValues: identityStateValues(['checked', 'disabled']),
+    settable: ['checked', 'disabled'],
+    marked: [['checked', 'disabled']],
+    interactive: false,
+  },
+  'radio-indicator': {
+    states: ['checked', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['checked', 'disabled'],
+    stateValues: identityStateValues(['checked', 'disabled']),
+    settable: ['checked', 'disabled'],
+    marked: [['checked', 'disabled']],
+    interactive: false,
+  },
+  'radio-list-item': {
+    states: ['selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['selected', 'disabled'],
+    stateValues: identityStateValues(['selected', 'disabled']),
+    settable: ['selected', 'disabled', 'hover', 'focus', 'focus-visible', 'focus-within'],
+    marked: [['disabled', 'selected']],
+  },
+  'selector-option-row': {
+    states: ['highlighted', 'selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['highlighted', 'selected', 'disabled'],
+    stateValues: identityStateValues(['highlighted', 'selected', 'disabled']),
+    settable: ['highlighted', 'selected', 'disabled', 'hover', 'focus-within'],
+    marked: [['disabled', 'selected']],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'multi-selector-option': {
+    states: ['select-all', 'highlighted', 'selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['select-all', 'highlighted', 'selected', 'disabled'],
+    stateValues: identityStateValues(['select-all', 'highlighted', 'selected', 'disabled']),
+    settable: ['select-all', 'highlighted', 'selected', 'disabled', 'hover', 'focus-within'],
+    marked: [['disabled', 'select-all']],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'typeahead-option': {
+    states: ['highlighted', 'selected', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['highlighted', 'selected'],
+    stateValues: identityStateValues(['highlighted', 'selected']),
+    settable: ['highlighted', 'selected', 'hover', 'focus-within', 'disabled'],
+    marked: [['disabled', 'highlighted']],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'dropdown-menu-radio': {
+    states: ['checked', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['checked', 'disabled'],
+    stateValues: identityStateValues(['checked', 'disabled']),
+    settable: ['checked', 'disabled', 'hover', 'focus-within'],
+    marked: [['checked']],
+    interactive: false,
+  },
+  'command-palette-item': {
+    states: ['highlighted', 'selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['highlighted', 'selected', 'disabled'],
+    stateValues: identityStateValues(['highlighted', 'selected', 'disabled']),
+    settable: ['highlighted', 'selected', 'disabled', 'hover', 'active', 'focus-within'],
+    marked: [['disabled', 'highlighted'], ['disabled', 'selected']],
+  },
+  'table-row': {
+    states: ['selected', 'striped', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['selected', 'striped'],
+    stateValues: identityStateValues(['selected', 'striped']),
+    settable: ['selected', 'striped', 'hover', 'focus-within'],
+    marked: [['striped']],
+  },
+  'table-cell': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'focus-within'],
+    marked: [],
+    interactive: false,
+  },
+  'table-header-cell': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    settable: ['hover', 'focus-within'],
+    marked: [],
+    interactive: false,
+  },
+  'tab': {
+    states: ['selected', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['selected'],
+    stateValues: identityStateValues(['selected']),
+    settable: ['selected', 'hover', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    marked: [['disabled', 'selected']],
+  },
+  'tab-indicator': {
+    states: ['selected', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['selected'],
+    stateValues: identityStateValues(['selected']),
+    settable: ['selected', 'hover', 'focus-within'],
+    marked: [['selected']],
+    interactive: false,
+  },
+  'pagination-item': {
+    states: ['selected', 'first', 'last', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled', 'expanded'],
+    own: ['selected', 'first', 'last'],
+    stateValues: identityStateValues(['selected', 'first', 'last']),
+    marked: [['expanded', 'first'], ['expanded', 'selected'], ['expanded', 'last'], ['disabled', 'selected'], ['disabled', 'last']],
+  },
+  'pagination-dot': {
+    states: ['active', 'hover', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['active'],
+    stateValues: identityStateValues(['active']),
+    marked: [['disabled']],
+  },
+  'calendar-nav': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    marked: [['disabled'], ['expanded']],
+  },
+  'banner-close': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled', 'expanded'],
+    settable: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    marked: [['disabled'], ['expanded']],
+  },
+  'input-clear-button': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled', 'expanded'],
+    marked: [['disabled'], ['expanded']],
+  },
+  'code-block-copy-button': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled', 'expanded'],
+    settable: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    marked: [['disabled'], ['expanded']],
+  },
+  'list-item': {
+    states: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled', 'current'],
+    marked: [['disabled'], ['current']],
+  },
+  'tree-list-item': {
+    states: ['selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['selected', 'disabled'],
+    stateValues: identityStateValues(['selected', 'disabled']),
+    marked: [['disabled']],
+  },
+  'tree-list-item-label': {
+    states: ['selected', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['selected'],
+    stateValues: identityStateValues(['selected']),
+    settable: ['selected', 'hover', 'focus-within'],
+    marked: [],
+    interactive: false,
+  },
+  'date-range-input-preset': {
+    states: ['selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['selected', 'disabled'],
+    stateValues: identityStateValues(['selected', 'disabled']),
+    settable: ['selected', 'disabled', 'hover'],
+    marked: [],
+    interactive: false,
+    wrapsControl: true,
+  },
+  'number-input-stepper': {
+    states: ['direction', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: ['direction'],
+    stateValues: identityStateValues(['direction']),
+    settable: ['direction', 'hover', 'active', 'focus-within', 'disabled'],
+    marked: [['direction', 'disabled']],
+    wrapsControl: true,
+  },
+  'collapsible-trigger': {
+    states: ['open', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['open', 'disabled'],
+    stateValues: identityStateValues(['open', 'disabled']),
+    marked: [['disabled', 'open']],
+  },
+  'slider-thumb': {
+    states: ['disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['disabled'],
+    stateValues: identityStateValues(['disabled']),
+    settable: ['disabled', 'hover'],
+    marked: [['disabled']],
+    wrapsControl: true,
+  },
+  button: {
+    states: [...oracleCommonStates, 'pressed', 'expanded'],
+    own: [],
+    stateValues: {},
+    // Rendered Button conditions co-paint disabled+pressed and
+    // pressed+expanded, but never disabled+expanded (with or without pressed).
+    marked: [['disabled', 'pressed'], ['pressed', 'expanded']],
+  },
+  'calendar-day': {
+    states: ['selected', 'today', 'disabled', 'in-range', 'marker', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['selected', 'today', 'disabled', 'in-range', 'marker'],
+    stateValues: identityStateValues(['selected', 'today', 'disabled', 'in-range', 'marker']),
+    // The rendered CalendarDay conditions collapse to these maximal marked
+    // groups: today+disabled+marker and selected+disabled+in-range. Any
+    // interaction states ride along because the day is a button.
+    marked: [['today', 'disabled', 'marker'], ['selected', 'disabled', 'in-range']],
+  },
+  'clickable-card': {
+    states: oracleCommonStates,
+    settable: ['hover', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: [],
+    stateValues: {},
+    marked: [['disabled']],
+  },
+  'selectable-card': {
+    states: oracleCommonStates,
+    settable: ['hover', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+    own: [],
+    stateValues: {},
+    marked: [['disabled']],
+  },
+  'step-label': {
+    states: ['selected', ...oracleCommonStates],
+    settable: ['selected', 'hover', 'focus-within'],
+    own: ['selected'],
+    stateValues: {selected: 'selected'},
+    marked: [],
+    compounds: false,
+  },
+  'step-indicator': {
+    states: ['selected', ...oracleCommonStates],
+    settable: ['selected', 'hover', 'focus-within'],
+    own: ['selected'],
+    stateValues: {selected: 'selected'},
+    marked: [],
+    compounds: false,
+  },
+  'chat-composer-drawer': {
+    states: oracleCommonStates,
+    settable: ['hover', 'focus-within'],
+    own: [],
+    stateValues: {},
+    marked: [],
+    compounds: false,
+  },
+  item: {
+    states: ['highlighted', 'selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'current'],
+    own: ['highlighted', 'selected', 'disabled'],
+    stateValues: identityStateValues(['highlighted', 'selected', 'disabled']),
+    // Pairwise oracle boundaries: highlighted+disabled, selected+disabled
+    // and selected+current are painted; highlighted+selected,
+    // highlighted+current and disabled+current are not. Consequently the
+    // three-way selected+disabled+current is not painted either.
+    marked: [['highlighted', 'disabled'], ['selected', 'disabled'], ['selected', 'current']],
+  },
   'dropdown-menu-item': {
-    focus: ':focus', 'focus-visible': ':focus-visible', active: ':active', expanded: buttonStates.expanded,
+    states: oracleCommonStates,
+    own: [],
+    stateValues: {},
+    marked: [['disabled']],
   },
   'toggle-button': {
-    hover: ':hover', active: ':active', 'focus-visible': ':focus-visible',
-    disabled: buttonStates.disabled, pressed: buttonStates.pressed,
+    states: ['isPressed', 'grouped', ...oracleCommonStates, 'expanded'],
+    own: ['isPressed', 'grouped'],
+    stateValues: {isPressed: 'true', grouped: 'grouped'},
+    // isPressed co-paints with disabled or expanded, but those two never
+    // co-paint with each other. grouped is a resting layout condition: the
+    // oracle accepts it alone and rejects every compound containing it.
+    marked: [['isPressed', 'disabled'], ['isPressed', 'expanded']],
+    compoundless: ['grouped'],
   },
-  'segmented-control-item': {hover: ':hover', active: ':active', 'focus-visible': ':focus-visible'},
+  'segmented-control-item': {
+    states: ['selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['selected', 'disabled'],
+    stateValues: identityStateValues(['selected', 'disabled']),
+    marked: [['selected', 'disabled']],
+  },
   switch: {
-    hover: ':is(.astryx-switch-field__row--scope:hover *)',
-    active: ':is(.astryx-switch-field__row--scope:active *)',
-    'focus-visible': ':is(.astryx-switch-field__input:focus-visible ~ *)',
+    states: ['checked', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    settable: ['checked', 'disabled'],
+    own: ['checked', 'disabled'],
+    stateValues: identityStateValues(['checked', 'disabled']),
+    marked: [['checked', 'disabled']],
+    interactive: false,
+    wrapsControl: true,
   },
-  'switch-thumb': {active: ':is(.astryx-switch-field__row--scope:active *)'},
+  'switch-thumb': {
+    states: ['checked', ...oracleCommonStates],
+    settable: ['checked', 'hover', 'focus-within', 'disabled'],
+    own: ['checked'],
+    stateValues: {checked: 'checked'},
+    marked: [],
+    compounds: false,
+    wrapsControl: true,
+  },
   'top-nav-item': {
-    hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', disabled: buttonStates.disabled,
-    current: ':is([aria-current]:not([aria-current="false"]))',
+    states: ['mode', 'selected', ...oracleCommonStates],
+    own: ['mode', 'selected'],
+    stateValues: identityStateValues(['mode', 'selected']),
+    marked: [['mode', 'selected', 'disabled']],
   },
   'side-nav-item': {
-    hover: ':hover', active: ':active', 'focus-visible': ':focus-visible', 'focus-within': ':focus-within',
-    expanded: buttonStates.expanded, current: ':is([aria-current]:not([aria-current="false"]))',
+    states: ['selected', 'disabled', 'hover', 'active', 'focus', 'focus-visible', 'focus-within'],
+    own: ['selected', 'disabled'],
+    stateValues: identityStateValues(['selected', 'disabled']),
+    marked: [['selected', 'disabled']],
+  },
+  'toast-close': {
+    states: [...oracleCommonStates, 'expanded'],
+    settable: ['hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    own: [],
+    stateValues: {},
+    // Disabled is accepted with pointer/focus pieces even though bare
+    // disabled has no effect; disabled+expanded is the one paintedTogether
+    // boundary the oracle rejects.
+    marked: [['disabled'], ['expanded']],
+  },
+  "calendar-range": {
+    states: ["start", "end", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["start", "end"],
+    stateValues: {"start":"start","end":"end"},
+    settable: ["start", "end", "hover", "disabled"],
+    marked: [["start"], ["end"]],
+    interactions: [],
+  },
+  "calendar-range-preview": {
+    states: ["start", "end", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["start", "end"],
+    stateValues: {"start":"start","end":"end"},
+    settable: ["start", "end", "hover"],
+    marked: [],
+    interactions: [],
+  },
+  collapsible: {
+    states: ["divided", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["divided"],
+    stateValues: {"divided":"divided"},
+    settable: ["divided", "hover", "focus-within", "disabled"],
+    marked: [],
+    interactions: [],
+  },
+  "collapsible-content": {
+    states: ["open", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["open"],
+    stateValues: {"open":"open"},
+    settable: ["open", "hover", "focus-within", "disabled"],
+    marked: [["open"]],
+    interactions: [],
+  },
+  "complex-selector-indicator-icon": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "focus-within"],
+    marked: [],
+    interactions: [],
+    wrapsControl: true,
+  },
+  "date-input-toggle-icon": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "disabled"],
+    marked: [["state"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  "date-range-input-toggle-icon": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "disabled"],
+    marked: [["state"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  "date-time-input-toggle-icon": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "disabled"],
+    marked: [["state"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  "multi-selector-indicator-icon": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "focus-within", "disabled"],
+    marked: [["state"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  "outline-item": {
+    states: ["active", "hover", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["active"],
+    stateValues: {"active":"active"},
+    settable: ["active", "hover", "focus", "focus-visible", "focus-within"],
+    marked: [["disabled"]],
+    interactions: ["hover", "active", "focus", "focus-visible", "focus-within"],
+  },
+  "selector-indicator-icon": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "focus-within", "disabled"],
+    marked: [["state"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  slider: {
+    states: ["disabled", "hover", "active", "focus", "focus-visible", "focus-within"],
+    own: ["disabled"],
+    stateValues: {"disabled":"disabled"},
+    settable: ["disabled", "hover"],
+    marked: [["disabled"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  "slider-control": {
+    states: ["disabled", "hover", "active", "focus", "focus-visible", "focus-within"],
+    own: ["disabled"],
+    stateValues: {"disabled":"disabled"},
+    settable: ["disabled", "hover"],
+    marked: [["disabled"]],
+    interactions: [],
+    wrapsControl: true,
+  },
+  step: {
+    states: ["selected", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["selected"],
+    stateValues: {"selected":"selected"},
+    settable: ["selected", "hover", "focus-within", "disabled"],
+    marked: [["selected"]],
+    interactions: [],
+  },
+  token: {
+    states: ["disabled", "hover", "active", "focus", "focus-visible", "focus-within"],
+    own: ["disabled"],
+    stateValues: {"disabled":"disabled"},
+    settable: ["disabled", "hover", "active", "focus", "focus-visible", "focus-within"],
+    marked: [["disabled"]],
+    interactions: ["hover", "active", "focus", "focus-visible", "focus-within"],
+  },
+  toolbar: {
+    states: ["size", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["size"],
+    stateValues: {"size":"size"},
+    settable: ["size", "hover", "focus-within"],
+    marked: [["size"]],
+    interactions: [],
+  },
+  "top-nav": {
+    states: ["mode", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["mode"],
+    stateValues: {"mode":"mode"},
+    settable: ["mode", "hover", "focus-within"],
+    marked: [["mode"]],
+    interactions: [],
+  },
+  "top-nav-heading": {
+    states: ["mode", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["mode"],
+    stateValues: {"mode":"mode"},
+    settable: ["mode", "hover", "focus-within", "disabled"],
+    marked: [["mode"]],
+    interactions: [],
+  },
+  "top-nav-mega-menu": {
+    states: ["mode", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["mode"],
+    stateValues: {"mode":"mode"},
+    settable: ["mode", "hover", "focus-within"],
+    marked: [],
+    interactions: [],
+  },
+  "top-nav-mega-menu-item": {
+    states: ["mode", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["mode"],
+    stateValues: {"mode":"mode"},
+    settable: ["mode", "hover", "focus-within"],
+    marked: [],
+    interactions: [],
+  },
+  "tree-list-chevron": {
+    states: ["state", "hover", "active", "focus", "focus-visible", "focus-within", "disabled"],
+    own: ["state"],
+    stateValues: {"state":"state"},
+    settable: ["state", "hover", "focus-within"],
+    marked: [["state", "disabled"]],
+    interactions: ["hover", "active", "focus", "focus-visible", "focus-within"],
+  },
+  // COMMON_STATES-only targets below are generated from the pinned 0.7.17
+  // oracle powerset probe (all 63 nonempty state combinations per part).
+  "alert-dialog": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "alert-dialog-description": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "alert-dialog-title": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "app-shell": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "app-shell-header": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "app-shell-sidenav": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "aspect-ratio": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  avatar: commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within"], interactions: oracleInteractionList, disabledPainted: true, never: {active: "pressed", disabled: "unmarked"}}),
+  "avatar-fallback": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "avatar-group": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "avatar-group-overflow": commonOracleAxis({settable: ["hover","active","focus","focus-visible","focus-within"], interactions: oracleInteractionList, disabledPainted: true, never: {disabled: "unmarked"}}),
+  "avatar-status-dot": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "avatar-status-dot-glyph": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  badge: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  banner: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "banner-content": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "banner-description": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "banner-frame": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "banner-icon": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "banner-message": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "banner-title": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  blockquote: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "bottom-sheet": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "bottom-sheet-handle": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "breadcrumb-item": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "breadcrumb-item-menu-trigger": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "breadcrumb-menu": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  breadcrumbs: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "button-group": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  calendar: commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  card: commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within"], interactions: oracleInteractionList, disabledPainted: true, never: {active: "pressed", disabled: "unmarked"}}),
+  carousel: commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, never: {active: "pressed"}}),
+  "carousel-scroller": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  center: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "chat-composer": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "chat-composer-input": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "chat-dictation-button": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "chat-layout": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "chat-layout-scroll-button": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "chat-message": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "chat-message-bubble": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "chat-message-list": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within"], interactions: oracleInteractionList, never: {active: "pressed", disabled: "unmarked"}}),
+  "chat-message-metadata": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "chat-send-button": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "chat-system-message": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "chat-tokenized-text": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "chat-tool-calls": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "checkbox-indicator-check": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "checkbox-indicator-dash": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "checkbox-label": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "checkbox-list": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  citation: commonOracleAxis({settable: ["hover"], interactions: oracleInteractionList, disabledPainted: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  code: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "code-block": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "code-block-header": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "code-block-title": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "collapsible-group": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "command-palette-empty": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "command-palette-footer": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "command-palette-group": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "command-palette-group-heading": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "command-palette-input": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "command-palette-list": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "complex-selector-popup": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "context-menu": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "date-range-input-presets": commonOracleAxis({settable: ["hover"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "date-time-input-clock-icon": commonOracleAxis({settable: ["hover","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "date-time-input-time-listbox": commonOracleAxis({settable: ["hover"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "date-time-input-time-option": commonOracleAxis({settable: ["hover"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  dialog: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "dialog-header": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "dialog-header-close-icon": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "dialog-header-end-content": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "dialog-header-start-content": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "dialog-header-title-block": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  divider: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  drawer: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "drawer-header": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "drawer-header-close-icon": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "drawer-header-end-content": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "drawer-header-start-content": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "drawer-header-title-block": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "dropdown-menu": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "dropdown-menu-divider": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "dropdown-menu-indicator-icon": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "dropdown-menu-section-heading": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "empty-state": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "empty-state-description": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "empty-state-title": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  field: commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "field-label": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "field-status": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "field-status-icon": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "file-input-icon": commonOracleAxis({settable: ["disabled"], wrapsControl: true, never: {hover: "underInput:file-input", active: "underInput:file-input", focus: "underInput:file-input", "focus-visible": "underInput:file-input", "focus-within": "underInput:file-input"}}),
+  "form-layout": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  grid: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "grid-span": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  heading: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "hover-card": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  icon: commonOracleAxis({settable: [], never: {hover: "underInput:file-input", active: "underInput:file-input", focus: "underInput:file-input", "focus-visible": "underInput:file-input", "focus-within": "underInput:file-input", disabled: "unmarked"}}),
+  "input-clear-icon": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "input-group": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "input-group-text": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "input-status-icon": commonOracleAxis({settable: ["disabled"], never: {hover: "underInput:file-input", active: "underInput:file-input", focus: "underInput:file-input", "focus-visible": "underInput:file-input", "focus-within": "underInput:file-input"}}),
+  "item-swipe-action": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "item-swipe-panel": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  kbd: commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "kbd-key": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  layout: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "layout-content": commonOracleAxis({settable: ["hover","focus-within"], interactions: oracleInteractionList, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "layout-footer": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "layout-header": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "layout-panel": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  lightbox: commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  link: commonOracleAxis({settable: ["hover","active","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, disabledPainted: true}),
+  list: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  markdown: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "markdown-blockquote": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "markdown-codeblock": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "markdown-heading": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "markdown-hr": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "markdown-image": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "markdown-list": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "markdown-paragraph": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "markdown-table": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "metadata-list": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "metadata-list-item": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "mobile-nav": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "mobile-nav-drawer": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "more-menu": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "multi-selector-empty-state": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "multi-selector-popup": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, wrapsControl: true, never: {active: "pressed"}}),
+  "multi-selector-search": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "multi-selector-section-heading": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "nav-heading-menu": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "nav-heading-menu-item": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, disabledPainted: true, never: {active: "pressed"}}),
+  "nav-icon": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  outline: commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "outline-indicator": commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "overflow-list": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  overlay: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "overlay-scrim": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  pagination: commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "pagination-ellipsis": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "pagination-input-label": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "pagination-input-total": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "pagination-list": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  popover: commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, never: {active: "pressed"}}),
+  "power-search": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "progress-bar": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "progress-bar-fill": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "progress-bar-mark": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "progress-bar-track": commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  "radio-indicator-dot": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "radio-list": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "resize-handle": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "resize-handle-pill": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "scrollable-area": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within"], interactions: oracleInteractionList, never: {active: "pressed", disabled: "unmarked"}}),
+  section: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "segmented-control": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "selector-check": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "selector-empty-state": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "selector-option": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, wrapsControl: true, never: {active: "pressed"}}),
+  "selector-popup": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, wrapsControl: true, never: {active: "pressed"}}),
+  "selector-search": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "selector-section-heading": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "side-nav": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "side-nav-heading": commonOracleAxis({settable: ["hover","focus-within","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "side-nav-section": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  skeleton: commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "slider-track": commonOracleAxis({settable: ["hover","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  spinner: commonOracleAxis({settable: [], never: {hover: "underInput:file-input", active: "underInput:file-input", focus: "underInput:file-input", "focus-visible": "underInput:file-input", "focus-within": "underInput:file-input", disabled: "unmarked"}}),
+  stack: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "stack-item": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "status-dot": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "step-bar": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "step-connector": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "step-description": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  stepper: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "stepper-frame": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "stepper-summary": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "switch-field": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "switch-label": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "tab-list": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "tab-menu": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "tab-menu-dropdown": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "tab-menu-item": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "tab-scroll-button": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "tab-strip": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  table: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "table-body": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "table-footer": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "table-header": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "table-scroll-wrapper": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within"], interactions: oracleInteractionList, never: {active: "pressed", disabled: "unmarked"}}),
+  text: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "text-area-control": commonOracleAxis({settable: ["hover","focus-within","disabled"], interactions: oracleInteractionList, wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "text-area-counter": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  thumbnail: commonOracleAxis({settable: ["hover","disabled"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless"}}),
+  timer: commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  timestamp: commonOracleAxis({settable: ["hover"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", "focus-within": "insideless", disabled: "unmarked"}}),
+  "timestamp-copy-button": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  toast: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "toggle-button-group": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  tooltip: commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "top-nav-mega-menu-featured-card": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "top-nav-menu": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within"], interactions: oracleInteractionList, disabledPainted: true, never: {active: "pressed", disabled: "unmarked"}}),
+  "tree-list": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "pressed", focus: "focusless", "focus-visible": "focusless", disabled: "unmarked"}}),
+  "tree-list-guide": commonOracleAxis({settable: ["hover","focus-within"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "trigger-menu": commonOracleAxis({settable: ["hover"], never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", "focus-within": "noOwn", disabled: "noOwn"}}),
+  "typeahead-dropdown": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "typeahead-empty-state": commonOracleAxis({settable: ["hover","focus-within"], wrapsControl: true, never: {active: "noOwn", focus: "noOwn", "focus-visible": "noOwn", disabled: "noOwn"}}),
+  "typeahead-item": commonOracleAxis({settable: ["hover","focus-within","disabled"], wrapsControl: true, never: {active: "pressed", focus: "focusless", "focus-visible": "focusless"}}),
+  "typeahead-popup": commonOracleAxis({settable: ["hover","focus","focus-visible","focus-within","disabled"], interactions: oracleInteractionList, wrapsControl: true, never: {active: "pressed"}}),
+
+};
+
+// Refusal metadata, as the fixed editor's refuse() attaches it to the
+// AstryxError it throws: a stable code, and suggestions that lead with the
+// lines that do what was meant ({name, reason: "do this instead"}) followed
+// by the words it reads ({name, reason: "did you mean"}). A compile refusal
+// keeps its first line unchanged and carries the same list on `suggestions`
+// (the fixed field) and the pair on `refusal` (code beside the list: the
+// error's own `code` belongs to the caller that made it).
+const editorCommand = THEME_EDITOR_PREFIX;
+const editorHow = THEME_EDITOR_HOW;
+
+function quoteEditorArgument(value) {
+  const text = String(value);
+  if (/^[A-Za-z0-9@/._-]+$/u.test(text)) return text;
+  return `'${text.replace(/'/gu, `'\\''`)}'`;
+}
+
+// The row a component refusal names, kept on the problem function a row's
+// compile hands down: the line a suggestion offers is that row changed.
+function rowProblem(problem, row, options) {
+  if (!problem || problem.row === row) return problem;
+  return Object.assign(message => problem(message), {row, options, vetting: problem.vetting});
+}
+
+// The fixed setLine(): flags in on, when, state, mode, only order; a
+// condition list in sorted order, as `set` stores --when.
+function editorSetLine(slug, row, flags = {}) {
+  const s = {on: row.on, when: editorWhenFlag(row.when), state: row.state, mode: row.mode, only: row.only, ...flags};
+  const {when} = s;
+  const value = row.value;
+  return `${editorCommand} set ${slug} ${quoteEditorArgument(row.thing)}${value ? ` ${quoteEditorArgument(value)}` : ''}` +
+    `${s.on ? ` --on ${s.on}` : ''}${when ? ` --when ${when}` : ''}${s.state ? ` --state ${s.state}` : ''}` +
+    `${s.mode ? ` --mode ${s.mode}` : ''}${s.only ? ' --only' : ''}`;
+}
+
+// A --when as set stores it: its conditions in sorted order.
+function editorWhenFlag(when) {
+  return typeof when === 'string' ? when.trim().split(/\s*\+\s*/).sort().join('+') : when;
+}
+
+function refusal(problem, message, {code = 'ERR_THEME_UNKNOWN_STATE', run, didYouMean = []} = {}) {
+  const error = problem(message);
+  const row = problem?.row;
+  const slug = /^themes\/([^/]+)\//.exec(String(error?.message ?? ''))?.[1];
+  const lines = typeof run === 'function'
+    ? (row && slug ? run({
+      set: flags => editorSetLine(slug, row, flags),
+      // The fixed inline-paint repair: the token on the painting part, in
+      // the state only when Core paints it there alone, never a condition.
+      inline: (token, part, state) => `${editorCommand} set ${slug} ${token} ${quoteEditorArgument(row.value)} --on ${part}` +
+        `${state ? ` --state ${state}` : ''}${row.mode ? ` --mode ${row.mode}` : ''}`,
+      how: on => `${editorHow} ${quoteEditorArgument(on)}`,
+      howParts: on => `${editorHow} --list parts ${String(on).split('-')[0]}`,
+      row,
+      slug,
+    }) : [])
+    : run ?? [];
+  // A line with what it is for (`<line>   # both modes`) keeps its reason.
+  const suggestions = [
+    ...lines.map(line => {
+      const [name, comment] = String(line).split(/\s{2,}#\s*/);
+      return {name: name.trim(), reason: comment ? `do this instead: ${comment.trim()}` : 'do this instead'};
+    }),
+    ...didYouMean.map(name => ({name, reason: 'did you mean'})),
+  ];
+  if (error && typeof error === 'object') {
+    error.refusal = {code, suggestions};
+    const shown = problem?.vetting || !slug ? suggestions : vetSuggestions(suggestions, problem, slug);
+    if (shown.length) error.suggestions = shown;
+  }
+  return error;
+}
+
+// A printed command read back into its arguments as a POSIX shell reads
+// them (the fixed _vet.mjs splitCommand); null when a quote does not close.
+function splitEditorCommand(line) {
+  const out = [];
+  let current = '';
+  let has = false;
+  for (let index = 0; index < line.length; index++) {
+    const character = line[index];
+    if (character === "'") {
+      const end = line.indexOf("'", index + 1);
+      if (end < 0) return null;
+      current += line.slice(index + 1, end);
+      has = true;
+      index = end;
+    } else if (character === '"') {
+      let next = index + 1;
+      for (; next < line.length && line[next] !== '"'; next++) {
+        if (line[next] === '\\' && next + 1 < line.length) next++;
+        current += line[next];
+      }
+      if (next >= line.length) return null;
+      has = true;
+      index = next;
+    } else if (character === '\\' && index + 1 < line.length) {
+      current += line[index + 1];
+      has = true;
+      index++;
+    } else if (/\s/.test(character)) {
+      if (has) out.push(current);
+      current = '';
+      has = false;
+    } else {
+      current += character;
+      has = true;
+    }
+  }
+  if (has) out.push(current);
+  return out;
+}
+
+// A suggested `set <slug> <thing> <value> [flags]` line read back, or null
+// for any other line (the fixed _vet.mjs readSetLine).
+function readEditorSetLine(name, slug) {
+  const prefix = `${editorCommand} set ${slug} `;
+  if (!name.startsWith(prefix)) return null;
+  const rest = name.slice(prefix.length);
+  if (/<[^>]*>|…/.test(rest)) return null;
+  const args = splitEditorCommand(rest);
+  if (!args || !args.length) return null;
+  const positional = [];
+  const flags = {};
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index];
+    const flag = /^--([a-z]+)(?:=(.*))?$/.exec(arg);
+    if (flag && (['on', 'when', 'state', 'mode', 'only'].includes(flag[1])) && positional.length) {
+      if (flag[1] === 'only') {
+        flags.only = true;
+        continue;
+      }
+      const value = flag[2] ?? args[(index += 1)];
+      if (value == null) return null;
+      flags[flag[1]] = value;
+    } else if (flag && positional.length) {
+      if (flag[1] === 'png') continue;
+      return null;
+    } else positional.push(arg);
+  }
+  if (positional.length > 2 || !positional.length) return null;
+  return {thing: positional[0], value: positional[1] ?? '', flags};
+}
+
+// The fixed editor's vetSuggestions: each suggested `set` line is checked as
+// the compile checks a saved row (here: the same component check, nothing
+// written); a refused line is followed through the first repair its own
+// refusal offers that passes the input gate (same command and theme, no
+// scope that was not typed, the value as typed), and a line no repair saves
+// is dropped. When every suggestion goes, the refusal points at set --help.
+function vetSuggestions(list, problem, slug) {
+  const options = problem.options;
+  if (!options || !list.length) return list;
+  const original = problem.row;
+  const base = Object.assign(message => problem(message), {vetting: true});
+  const refusalOf = name => {
+    const line = readEditorSetLine(name, slug);
+    if (!line) return null;
+    const row = {
+      // A suggested line names its setting the way set reads one: a token
+      // by its dashes, else the row's own kind.
+      source: line.thing.startsWith('--') ? 'token' : original.source, thing: line.thing, value: line.value,
+      ...(line.flags.on != null ? {on: line.flags.on} : {}),
+      ...(line.flags.when != null ? {when: line.flags.when} : {}),
+      ...(line.flags.state != null ? {state: line.flags.state} : {}),
+      ...(line.flags.mode != null ? {mode: line.flags.mode} : {}),
+      ...(line.flags.only ? {only: true} : {}),
+    };
+    try {
+      applyComponentSetting({...options, row, components: {}, compileNotes: new Set(), problem: base});
+      return null;
+    } catch (error) {
+      return {suggestions: error?.refusal?.suggestions ?? []};
+    }
+  };
+  const repairs = (was, name) => {
+    if (!name.startsWith(`${editorCommand} set ${slug} `)) return false;
+    const before = readEditorSetLine(was, slug);
+    const next = readEditorSetLine(name, slug);
+    if (!before || !next) return true;
+    if (['on', 'when', 'state', 'mode'].some(key => next.flags[key] != null && before.flags[key] == null)) return false;
+    return next.value === before.value;
+  };
+  const kept = [];
+  for (const suggestion of list) {
+    if (!readEditorSetLine(suggestion.name, slug)) {
+      kept.push(suggestion);
+      continue;
+    }
+    const tried = new Set([suggestion.name]);
+    let now = suggestion.name;
+    for (;;) {
+      const refused = refusalOf(now);
+      if (!refused) {
+        if (!kept.some(item => item.name === now)) kept.push({...suggestion, name: now});
+        break;
+      }
+      if (refused.suggestions.some(item => item.name === now)) {
+        kept.push({...suggestion, name: now});
+        break;
+      }
+      const next = refused.suggestions.find(item => !tried.has(item.name) && repairs(suggestion.name, item.name));
+      if (!next) break;
+      now = next.name;
+      tried.add(now);
+    }
+  }
+  if (kept.length === list.length && kept.every((item, index) => item.name === list[index].name)) return list;
+  return kept.length ? kept : [{name: `${editorCommand} set --help`, reason: 'see what set takes'}];
+}
+
+// The run lines and reading the fixed editor gives a no-effect state
+// refusal, by its message (the message is the family: one rule each).
+function neverAppliesRefusal(problem, position, message, on, state) {
+  const meta = {code: 'ERR_THEME_NO_EFFECT'};
+  if (/ is drawn under an invisible input | are drawn under an invisible input /.test(message)) {
+    meta.run = ({set, how, row}) => [
+      ...(String(row.thing).startsWith('--') ? [set({state: undefined})] : []),
+      how(on),
+    ];
+  } else if (/ shows focus on its box, around the field itself, /.test(message)) {
+    meta.didYouMean = ['focus-within'];
+    meta.run = ({set}) => [set({state: 'focus-within'})];
+  } else if (/ has no styles of its own /.test(message)) {
+    meta.run = ({howParts}) => [howParts(on)];
+  } else {
+    meta.run = ({how}) => [how(on)];
+  }
+  return refusal(problem, `${position}: ${message}`, meta);
+}
+
+// The fixed editor's per-part condition and drawn-alike tables
+// (theme-editor-preview/oracle-part-tables.generated.json, read from the
+// pinned theming targets and census by scripts/theme-editor-oracle-part-tables.mjs).
+let oracleTablesCache;
+function oracleTables() {
+  oracleTablesCache ??= JSON.parse(readFileSync(
+    new URL('./theme-editor-preview/oracle-part-tables.generated.json', import.meta.url), 'utf8'));
+  return oracleTablesCache;
+}
+
+// Whether a group member draws a property as the member named does, at rest
+// (the fixed drawnAlike): unknown either way counts as alike.
+function oracleDrawnAlike(on, member, thing) {
+  if (member === on || !on) return true;
+  const name = String(thing ?? '');
+  if (name.startsWith('--')) return true;
+  const property = name === 'corners' ? 'border-radius' : kebab(name);
+  const rest = oracleTables().rest;
+  const a = rest[on]?.[property] ?? null;
+  const b = rest[member]?.[property] ?? null;
+  return a == null || b == null || a === b;
+}
+
+// The fixed whenReading(): a condition written in other letters or with `=`
+// (`Variant: Primary`) and the reading a typo of a prop or value is near.
+function oracleWhenReading(when, props, variants) {
+  const conditions = Object.keys(variants);
+  const typed = /^\s*([^:=\s]+)\s*[:=]\s*([^:=]+?)\s*$/.exec(when);
+  let written = null;
+  if (typed) {
+    const prop = props.find(x => x.toLowerCase() === typed[1].toLowerCase());
+    const values = prop ? (variants[prop] ?? []) : [];
+    const value = values.length ? values.find(x => x.toLowerCase() === typed[2].toLowerCase()) : typed[2];
+    const read = prop && value ? `${prop}:${value}` : null;
+    if (read && read !== when) written = read;
+  }
+  const [prop, value, ...more] = when.split(':');
+  if (!value || more.length) return {written, meant: null};
+  const typoIn = (word, list) => {
+    const hits = list.filter(item => /^[a-z][a-z-]{3,}$/.test(String(word).trim().toLowerCase()) &&
+      /^[a-z][a-z-]{3,}$/.test(String(item).trim().toLowerCase()) && oracleTypoNear(word, item));
+    return hits.length === 1 ? hits[0] : null;
+  };
+  const propMeant = [...props, ...conditions].includes(prop) ? prop : typoIn(prop, [...new Set([...props, ...conditions])]);
+  const valuesMeant = propMeant ? (variants[propMeant] ?? []) : [];
+  const valueMeant = !valuesMeant.length || valuesMeant.includes(value) ? value : typoIn(value, valuesMeant);
+  return {written, meant: propMeant && valueMeant ? `${propMeant}:${valueMeant}` : null};
+}
+
+// The fixed --when check on a part: each condition (several, one per prop,
+// joined by +, in sorted order) in the part's own spelling, of one of its
+// props, with a value that prop takes. It runs before any state check.
+function refuseUnlessPartWhen(on, when, position, problem) {
+  const part = oracleTables().parts[on];
+  if (!part || when == null || typeof when !== 'string') return;
+  const variants = part.variants ?? {};
+  const conditions = Object.keys(variants);
+  const sorted = editorWhenFlag(when);
+  const pieces = sorted.split('+');
+  const withPiece = (index, piece) => pieces.map((item, at) => at === index ? piece : item).join('+');
+  const seen = new Set();
+  for (const [index, piece] of pieces.entries()) {
+    const reading = oracleWhenReading(piece, part.props, variants);
+    if (reading.written) {
+      throw refusal(problem, `${position}: --when "${piece}" is written ${reading.written}.`, {
+        code: 'ERR_THEME_UNKNOWN_VARIANT',
+        didYouMean: [withPiece(index, reading.written)],
+        run: ({set}) => [set({when: withPiece(index, reading.written)})],
+      });
+    }
+    const [prop, value, ...more] = piece.split(':');
+    if (!value || more.length) {
+      throw refusal(problem, `${position}: --when takes <prop>:<value>, such as variant:primary.`, {
+        code: 'ERR_THEME_BAD_VALUE', run: () => [`${editorHow} ${on}`],
+      });
+    }
+    if (seen.has(prop)) {
+      throw refusal(problem, `${position}: --when names ${prop} twice (${sorted}); a part has one ${prop} at a time.`, {
+        code: 'ERR_THEME_BAD_VALUE', run: () => [`${editorHow} ${on}`],
+      });
+    }
+    seen.add(prop);
+    const meantRun = set => reading.meant ? [set({when: withPiece(index, reading.meant)})] : [];
+    if (!part.props.includes(prop) && !conditions.includes(prop)) {
+      throw refusal(problem, `${position}: ${on} has no prop "${prop}". It has: ${part.props.join(', ') || 'none'}.`, {
+        code: 'ERR_THEME_UNKNOWN_VARIANT',
+        didYouMean: oracleNearest(prop, part.props),
+        run: ({set}) => [...meantRun(set), `${editorHow} ${on}`],
+      });
+    }
+    const values = variants[prop] ?? [];
+    if (values.length && !values.includes(value)) {
+      throw refusal(problem, `${position}: ${on} has no ${prop} "${value}". ${prop} is one of: ${values.join(', ')}.`, {
+        code: 'ERR_THEME_UNKNOWN_VARIANT',
+        didYouMean: oracleNearest(value, values),
+        run: ({set}) => [...meantRun(set), `${editorHow} ${on}`],
+      });
+    }
+  }
+}
+
+// The fixed check of a --when on a group: some member has every condition.
+function refuseUnlessGroupWhen(group, when, position, problem) {
+  const {parts: table, families} = oracleTables();
+  const members = families[group];
+  if (!members || when == null || typeof when !== 'string') return;
+  const sorted = editorWhenFlag(when);
+  const fits = members.some(member => sorted.split('+').every(piece => {
+    const [prop, value, ...more] = piece.split(':');
+    const variants = table[member]?.variants ?? {};
+    if (!value || more.length || !(table[member]?.props.includes(prop) || prop in variants)) return false;
+    const values = variants[prop] ?? [];
+    return !values.length || values.includes(value);
+  }));
+  if (fits) return;
+  const props = [...new Set(members.flatMap(member => table[member]?.props ?? []))];
+  const variants = {};
+  for (const member of members) {
+    for (const [prop, values] of Object.entries(table[member]?.variants ?? {})) {
+      variants[prop] = [...new Set([...(variants[prop] ?? []), ...values])];
+    }
+  }
+  const reading = oracleWhenReading(sorted, props, variants);
+  const meant = reading.written ?? reading.meant;
+  throw refusal(problem, `${position}: No member of the ${group} group has ${sorted}.`, {
+    code: 'ERR_THEME_UNKNOWN_VARIANT',
+    ...(meant ? {didYouMean: [meant]} : {}),
+    run: ({set}) => [...(meant ? [set({when: meant})] : []), `${editorHow} ${group}`],
+  });
+}
+
+// The fixed partsOf(): the parts a row styles. A group styles its members
+// and an auto-spread member (inputs, checks) the members drawn alike unless
+// only; a border or a fill lands where each member draws its edges or
+// paints its box.
+const oracleColorProperties = /^(color|background-color|border(-(top|right|bottom|left|block|inline))?-color|outline-color|fill|stroke|caret-color|text-decoration-color)$/;
+
+function oraclePartsOf(row) {
+  const {families, spread} = oracleTables();
+  const property = kebab(String(row.thing ?? ''));
+  const spreadOf = members => /^border(?!.*radius)(-|$)/.test(property)
+    ? [...new Set(members.flatMap(member => spread[member]?.border ?? [member]))]
+    : /^background(-color)?$/.test(property)
+      ? [...new Set(members.flatMap(member => spread[member]?.fill ?? [member]))]
+      : members;
+  if (Object.hasOwn(families, row.on)) return spreadOf(families[row.on]);
+  const family = ['inputs', 'checks'].find(group => families[group].includes(row.on));
+  if (family && !row.only) return spreadOf(families[family].filter(member => oracleDrawnAlike(row.on, member, property)));
+  return [row.on];
+}
+
+// The fixed drawsLine(): whether any of the parts draws the line (a width
+// other than 0) at rest, or in the state named.
+function oracleDrawsLine(targets, property, state) {
+  const keys = property === 'border'
+    ? ['border-width', ...['top', 'right', 'bottom', 'left'].map(side => `border-${side}-width`)]
+    : property.startsWith('border-') ? [`${property}-width`, 'border-width'] : [`${property}-width`];
+  const {lines} = oracleTables();
+  return targets.some(target => keys.some(key =>
+    (lines[target]?.[key] ?? []).some(selector => state ? selector.includes(state) : !/:/.test(selector))));
+}
+
+// --mode on a part property that is no plain color, as the fixed editor
+// refuses it: a value with no color is set for both modes; a shadow's color
+// goes in the value; a shorthand's color goes through its color longhand,
+// unless the line is one the part does not draw now.
+function refuseModeOnNonColor(row, position, problem) {
+  if (row?.source !== 'property' || (row.mode !== 'light' && row.mode !== 'dark') || typeof row.value !== 'string') return;
+  const property = kebab(String(row.thing));
+  const value = row.value;
+  if (oracleColorProperties.test(property) || property === 'background' && isColorValue(value) ||
+      /^background(-image)?$/.test(property) && /gradient\(/i.test(value) && !/url\(/i.test(value)) return;
+  const words = splitTop(value.trim(), ' ').filter(Boolean);
+  const colorWord = /gradient\(/i.test(value) ? null
+    : words.find(word => isColorValue(word) && !/^(currentcolor|inherit|initial|unset|revert)$/i.test(word)) ?? null;
+  const longhand = `${property}-color`;
+  const alt = !colorWord ? null : property === 'background' ? 'background-color'
+    : oracleTables().colorLonghands.includes(longhand) && oracleColorProperties.test(longhand) ? longhand : null;
+  const lined = /^(?:border(?:-(?:top|right|bottom|left))?|outline)$/.test(property);
+  const undrawn = lined && !oracleDrawsLine(oraclePartsOf(row), property, row.state ?? null);
+  const shapeWords = alt && property !== 'background' ? words.filter(word => word !== colorWord) : [];
+  const code = 'ERR_THEME_NO_MODE';
+  if (alt && undrawn) {
+    throw refusal(problem, `${position}: --mode takes a plain color; ${row.on} draws no ${property} now, and a line's width and style are the same in both modes, so it would show in the other mode too. Write its color in the value as light-dark(<light>, <dark>), with transparent for the mode that shows none.`, {code});
+  }
+  if (alt) {
+    throw refusal(problem, `${position}: --mode takes a plain color; ${property} mixes a color with ${words.length > 1 ? 'other words' : 'nothing else'}, so its color goes per mode through ${alt}${shapeWords.length ? `, and its ${property === 'text-decoration' ? 'line and style' : 'width and style'} for both modes` : ''}.`, {code});
+  }
+  if (colorWord && /shadow$/.test(property)) {
+    throw refusal(problem, `${position}: --mode takes a plain color; ${property} mixes a color with sizes, so --mode cannot hold it. Its color can still differ between light and dark: write it in the value as light-dark(<light>, <dark>).`, {code});
+  }
+  const scope = `${row.on ? ` --on ${row.on}` : ''}${row.when ? ` --when ${editorWhenFlag(row.when)}` : ''}` +
+    `${row.state ? ` --state ${row.state}` : ''}${row.only ? ' --only' : ''}`;
+  throw refusal(problem, `${position}: --mode works on plain colors; ${property} is not a color, so it is set for both modes.`, {
+    code,
+    run: ({row: typed, slug}) => colorWord
+      ? [`${editorHow} ${typed.on ?? ''}`.trim()]
+      : [`${editorCommand} set ${slug} ${property} ${quoteEditorArgument(value)}${scope}   # both modes`],
+  });
+}
+
+// The fixed no-effect state checks over every part a row reaches
+// (partsOf), in their order: a part drawn under an invisible input, a
+// wrapper that shows focus on its box, then a state Core never styles on
+// any of them. Null when the state applies on some part reached.
+function oracleNoEffectRefusal(row, state, position, problem) {
+  const {noEffect} = oracleTables();
+  const all = oraclePartsOf(row);
+  const facts = part => noEffect[part] ?? {dead: []};
+  if (/^(hover|active|focus|focus-visible|focus-within)$/.test(state)) {
+    const under = all.filter(part => facts(part).underInput != null);
+    if (under.length && under.length === all.length) {
+      const holders = [...new Set(under.map(part => facts(part).underInput).filter(Boolean))];
+      return neverAppliesRefusal(problem, position, `${under.join(', ')} ${under.length > 1 ? 'are' : 'is'} drawn under an invisible input that takes the pointer and the focus, so --state ${state} on ${under.length > 1 ? 'them' : 'it'} would never apply${holders.length ? `; the input is inside ${holders.join(', ')}, where ${state} lands` : ''}.`, row.on, state);
+    }
+  }
+  if (state === 'focus' || state === 'focus-visible') {
+    const focused = all.filter(part => facts(part).focusState);
+    if (focused.length && focused.every(part => facts(part).focusState === 'focus-within')) {
+      return neverAppliesRefusal(problem, position, `${row.on} shows focus on its box, around the field itself, so ${state} never applies there; focus-within does (the box while the field inside has focus).`, row.on, state);
+    }
+  }
+  if (!['disabled', 'focus', 'focus-visible', 'focus-within', 'active'].includes(state)) return null;
+  const dead = all.filter(part => facts(part).dead.includes(state));
+  if (!all.length || dead.length !== all.length) return null;
+  const first = facts(dead[0]);
+  const bare = Boolean(first.bare);
+  const within = Boolean(first.within);
+  const focus = /^focus/.test(state);
+  const inline = first.inline ?? {};
+  const ringToken = focus ? inline[kebab(String(row.thing))] ?? (Object.values(inline).includes(row.thing) ? row.thing : null) : null;
+  const message = bare
+    ? `${row.on} has no styles of its own (its looks come from the parts inside it), so --state ${state} never applies on it.`
+    : state === 'active'
+      ? `Core never styles ${row.on} while it is pressed, so --state active never applies on it.`
+      : state === 'disabled'
+        ? `${row.on} is never marked disabled (its component takes no disabled prop, and Core never styles it disabled), so --state disabled never applies on it.`
+        : state === 'focus-within'
+          ? `nothing inside ${row.on} takes focus (what takes focus sits beside it), so --state focus-within never applies on it.`
+          : `${row.on} never takes focus itself (what takes focus is inside it or beside it), so --state ${state} never applies on it.${within ? ' focus-within does: the part while something inside it has focus.' : ''}`;
+  return refusal(problem, `${position}: ${message}${ringToken ? ` Core draws ${dead[0]}'s focus ring at focus time from ${ringToken}, set on the part with no state.` : ''}`, {
+    code: 'ERR_THEME_NO_EFFECT',
+    ...(within && !bare && focus ? {didYouMean: ['focus-within']} : {}),
+    run: ({set, how, howParts, inline: line}) => [
+      ringToken ? line(ringToken, row.on)
+        : within && !bare && focus ? set({state: 'focus-within'})
+          : bare ? howParts(row.on) : how(row.on),
+    ],
+  });
+}
+
+// The fixed settings reader's stateSpelling(): each `+` piece is trimmed,
+// any leading pseudo colons are dropped, camel humps and spaces/underscores
+// become dashes, and the piece is lowercased. Direct parts then continue
+// through partState(); groups keep this piece order exactly, duplicates
+// included.
+function oracleStateSpelling(state) {
+  return String(state)
+    .split(/\s*\+\s*/)
+    .map(piece => piece
+      .trim()
+      .replace(/^:+/, '')
+      .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+      .replace(/[\s_]+/g, '-')
+      .toLowerCase())
+    .join('+');
+}
+
+function canonicalOracleStateKeys(target, state) {
+  const axis = oraclePaintedTogetherAxes[target];
+  if (!axis || typeof state !== 'string') return undefined;
+  // Mirror partState() in the fixed CLI: read each piece case/dash
+  // insensitively, including prop/ARIA spellings such as is-pressed and
+  // aria-pressed; deduplicate; then sort known pieces into the part's own
+  // state order. Unknown pieces stay only so they can be refused below.
+  state = oracleStateSpelling(state);
+  const states = axis.states;
+  const flat = value => value.replace(/[-_\s]/g, '').toLowerCase();
+  const bare = value => flat(value.replace(/^is(?=[A-Z])|^is-(?=[a-z])/, '').replace(/^aria-/i, ''));
+  const forms = value => [flat(value), `is${bare(value)}`, `aria${bare(value)}`];
+  const pieces = state.split('+').map(piece =>
+    states.find(known => flat(known) === flat(piece)) ??
+    states.find(known => flat(known) === bare(piece)) ??
+    states.find(known => forms(known).includes(flat(piece))) ??
+    piece,
+  );
+  const at = piece => states.includes(piece) ? states.indexOf(piece) : states.length;
+  return [...new Set(pieces)].sort((a, b) => at(a) - at(b));
+}
+
+function oraclePaintsTogether(target, keys) {
+  const axis = oraclePaintedTogetherAxes[target];
+  if (!axis || keys.length < 2) return true;
+  if (axis.compounds === false || keys.some(key => axis.compoundless?.includes(key))) return false;
+  const interactions = keys.filter(key => oracleInteractionStates.has(key));
+  // Census-derived axes added after the original 58-part matrix record each
+  // interaction piece's own paintedTogether verdict: a non-interactive part
+  // can still paint one state (hover) while never painting another (focus).
+  // The older probed rows predate that distinction and keep their boolean.
+  if (interactions.length && (
+    axis.interactions
+      ? interactions.some(key => !axis.interactions.includes(key))
+      : axis.interactive === false
+  )) return false;
+  const marked = keys.filter(key => !oracleInteractionStates.has(key));
+  if (!marked.length) return true;
+  return axis.marked.some(group => marked.every(key => group.includes(key)));
+}
+
+function refuseUnlessPaintedTogether(target, keys, position, problem) {
+  if (keys.length > 1 && !oraclePaintsTogether(target, keys)) {
+    throw refusal(problem, `${position}: Core never paints ${target} ${keys.join(' and ')} at once, so a change there would match nothing. Name one state at a time.`, {
+      run: ({set}) => keys.slice(0, 4).map(state => set({state})),
+    });
+  }
+}
+
+function oracleStateSelector(state, wrapsControl = false) {
+  const aria = {
+    current: '[aria-current]:not([aria-current="false"])',
+    pressed: '[aria-pressed="true"]',
+    expanded: '[aria-expanded="true"]',
+  }[state];
+  if (aria) return `:is(${aria})`;
+  if (state !== 'disabled') return `:${state}`;
+  return wrapsControl
+    ? ':is(:disabled,[aria-disabled="true"],:has(:is(input,button,select,textarea):is(:disabled,[aria-disabled="true"])))'
+    : ':is(:disabled,[aria-disabled="true"])';
+}
+
+function oracleStateSlot(axis, keys) {
+  const own = axis.own ?? [];
+  return {
+    keys: new Set(keys),
+    keyed: keys.filter(key => own.includes(key)).map(key => {
+      const value = axis.stateValues?.[key];
+      return value && value !== key ? `${key}:${value}` : key;
+    }),
+    selector: keys.filter(key => !own.includes(key)).map(key => oracleStateSelector(key, axis.wrapsControl)).join('') || undefined,
+  };
+}
+
+function oracleNeverApplies(target, state) {
+  const probed = oraclePaintedTogetherAxes[target]?.never?.[state];
+  if (probed === 'pressed') {
+    return `Core never styles ${target} while it is pressed, so --state active never applies on it.`;
+  }
+  if (probed === 'focusless') {
+    return `${target} never takes focus itself (what takes focus is inside it or beside it), so --state ${state} never applies on it.`;
+  }
+  if (probed === 'insideless') {
+    return `nothing inside ${target} takes focus (what takes focus sits beside it), so --state focus-within never applies on it.`;
+  }
+  if (probed === 'unmarked') {
+    return `${target} is never marked disabled (its component takes no disabled prop, and Core never styles it disabled), so --state disabled never applies on it.`;
+  }
+  if (probed === 'noOwn') {
+    return `${target} has no styles of its own (its looks come from the parts inside it), so --state ${state} never applies on it.`;
+  }
+  if (probed?.startsWith('underInput:')) {
+    const owner = probed.slice('underInput:'.length);
+    return `${target} is drawn under an invisible input that takes the pointer and the focus, so --state ${state} on it would never apply; the input is inside ${owner}, where ${state} lands.`;
+  }
+  // Census-added parts: these refusal families are the fixed editor's own
+  // no-effect verdicts for opacity probes. They are deliberately separate
+  // from paintedTogether: several parts reject the bare state yet accept it
+  // inside a compound because the compound path never applies these single-
+  // state no-effect checks.
+  const censusNoOwnStyleParts = [
+    'calendar-range-preview', 'complex-selector-indicator-icon',
+    'top-nav-mega-menu', 'top-nav-mega-menu-item',
+  ];
+  if (censusNoOwnStyleParts.includes(target)) {
+    return `${target} has no styles of its own (its looks come from the parts inside it), so --state ${state} never applies on it.`;
+  }
+  const censusPressedNeverParts = [
+    'calendar-range', 'collapsible', 'collapsible-content', 'date-input-toggle-icon',
+    'date-range-input-toggle-icon', 'date-time-input-toggle-icon', 'multi-selector-indicator-icon',
+    'selector-indicator-icon', 'slider', 'slider-control', 'step', 'toolbar', 'top-nav',
+    'top-nav-heading', 'tree-list-chevron',
+  ];
+  if (state === 'active' && censusPressedNeverParts.includes(target)) {
+    return `Core never styles ${target} while it is pressed, so --state active never applies on it.`;
+  }
+  const censusSelfFocuslessParts = censusPressedNeverParts;
+  if ((state === 'focus' || state === 'focus-visible') && censusSelfFocuslessParts.includes(target)) {
+    return `${target} never takes focus itself (what takes focus is inside it or beside it), so --state ${state} never applies on it.`;
+  }
+  if (state === 'focus-within' && [
+    'calendar-range', 'date-input-toggle-icon', 'date-range-input-toggle-icon',
+    'date-time-input-toggle-icon', 'slider', 'slider-control',
+  ].includes(target)) {
+    return `nothing inside ${target} takes focus (what takes focus sits beside it), so --state focus-within never applies on it.`;
+  }
+  if (state === 'disabled' && ['outline-item', 'toolbar', 'top-nav', 'tree-list-chevron'].includes(target)) {
+    return `${target} is never marked disabled (its component takes no disabled prop, and Core never styles it disabled), so --state disabled never applies on it.`;
+  }
+  const inputBoxFocusParts = [
+    'text-input', 'text-area', 'number-input', 'date-input', 'time-input', 'date-range-input',
+    'date-time-input', 'date-time-input-date-segment', 'date-time-input-time-segment', 'file-input',
+    'selector', 'multi-selector', 'complex-selector', 'typeahead', 'tokenizer',
+  ];
+  if ((state === 'focus' || state === 'focus-visible') && inputBoxFocusParts.includes(target)) {
+    return `${target} shows focus on its box, around the field itself, so ${state} never applies there; focus-within does (the box while the field inside has focus).`;
+  }
+  if (state === 'active' && [
+    'clickable-card', 'selectable-card', 'step-label', 'step-indicator', 'chat-composer-drawer', 'switch-thumb',
+    'date-time-input-date-segment', 'date-time-input-time-segment', 'file-input', 'radio-list-item',
+    'selector-option-row', 'multi-selector-option', 'typeahead-option', 'table-row', 'table-cell',
+    'table-header-cell', 'tab', 'tab-indicator', 'tree-list-item-label', 'dropdown-menu-radio', 'slider-thumb',
+  ].includes(target)) {
+    return `Core never styles ${target} while it is pressed, so --state active never applies on it.`;
+  }
+  if ((state === 'focus' || state === 'focus-visible') && [
+    'step-label', 'step-indicator', 'chat-composer-drawer', 'switch-thumb', 'selector-option-row',
+    'multi-selector-option', 'typeahead-option', 'table-row', 'table-cell', 'table-header-cell',
+    'tab-indicator', 'tree-list-item-label', 'number-input-stepper', 'dropdown-menu-radio',
+    'command-palette-item', 'slider-thumb',
+  ].includes(target)) {
+    return `${target} never takes focus itself (what takes focus is inside it or beside it), so --state ${state} never applies on it.`;
+  }
+  if (state === 'focus-within' && target === 'slider-thumb') {
+    return 'nothing inside slider-thumb takes focus (what takes focus sits beside it), so --state focus-within never applies on it.';
+  }
+  if (state === 'disabled' && [
+    'step-label', 'step-indicator', 'chat-composer-drawer', 'toast-close', 'table-row', 'table-cell',
+    'table-header-cell', 'tab-indicator', 'tree-list-item-label', 'banner-close', 'code-block-copy-button',
+  ].includes(target)) {
+    return `${target} is never marked disabled (its component takes no disabled prop, and Core never styles it disabled), so --state disabled never applies on it.`;
+  }
+  if (target === 'checkbox-input' && !['hover', 'focus-within'].includes(state)) {
+    return `checkbox-input has no styles of its own (its looks come from the parts inside it), so --state ${state} never applies on it.`;
+  }
+  if (target === 'date-range-input-preset' && !['selected', 'disabled', 'hover'].includes(state)) {
+    return `date-range-input-preset has no styles of its own (its looks come from the parts inside it), so --state ${state} never applies on it.`;
+  }
+  if ((target === 'checkbox-indicator' || target === 'radio-indicator') && oracleInteractionStates.has(state)) {
+    return `checkbox-indicator, radio-indicator are drawn under an invisible input that takes the pointer and the focus, so --state ${state} on them would never apply; the input is inside checkbox-input, item, where ${state} lands.`;
+  }
+  if (target === 'switch' && oracleInteractionStates.has(state)) {
+    return `switch is drawn under an invisible input that takes the pointer and the focus, so --state ${state} on it would never apply; the input is inside switch-field, where ${state} lands.`;
+  }
+  return null;
+}
+
+// The fixed editor's fuzzy-match machinery for state words, ported from
+// foundation/text/levenshtein.mjs and theme-edit/_settings.mjs: the unknown-
+// state refusal names inner parts that have the state, but not when the word
+// is a synonym or a typo of one of the part's own states (the CLI offers
+// that reading instead). Only the message-visible half is needed here: the
+// didYouMean/run suggestion metadata the CLI attaches is out of the compile
+// surface.
+function oracleLevenshteinWithin(a, b, max, swaps) {
+  const over = max + 1;
+  if (Math.abs(a.length - b.length) > max) return over;
+  let before = new Array(b.length + 1).fill(over);
+  let previous = new Array(b.length + 1).fill(over);
+  let current = new Array(b.length + 1).fill(over);
+  for (let j = 0; j <= Math.min(b.length, max); j++) previous[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    current.fill(over);
+    const from = Math.max(1, i - max);
+    const to = Math.min(b.length, i + max);
+    if (i <= max) current[0] = i;
+    let rowMin = current[0];
+    for (let j = from; j <= to; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let value = Math.min(
+        previous[j - 1] + cost,
+        previous[j] + 1,
+        current[j - 1] + 1,
+        over,
+      );
+      if (
+        swaps &&
+        i > 1 &&
+        j > 1 &&
+        a[i - 1] === b[j - 2] &&
+        a[i - 2] === b[j - 1]
+      ) {
+        value = Math.min(value, before[j - 2] + 1);
+      }
+      current[j] = value;
+      if (value < rowMin) rowMin = value;
+    }
+    if (rowMin >= over) return over;
+    [before, previous, current] = [previous, current, before];
+  }
+  return Math.min(previous[b.length], over);
+}
+
+function oracleTypoLimit(typed) {
+  const n = String(typed).trim().replace(/^-+/, '').length;
+  return n < 4 ? 0 : n <= 5 ? 1 : 2;
+}
+
+function oracleTypoNear(typed, word) {
+  const t = String(typed).trim().toLowerCase();
+  const limit = oracleTypoLimit(t);
+  return oracleLevenshteinWithin(t, String(word).trim().toLowerCase(), limit, true) <= limit;
+}
+
+function oracleNegates(x) {
+  return /(^|[\s-])(not|no|non|without|never|less)([\s-]|$)|anything but|^un(round|bold|rais|outlin|cap)|-none$/i.test(
+    String(x).trim(),
+  );
+}
+
+function oracleNearest(x, list, n = 3) {
+  if (
+    oracleNegates(x) &&
+    ![...list].some(c => /^(no|not)-/.test(c) && oracleTypoNear(x, c))
+  )
+    return [];
+  if (x.length > 64) return [];
+  const limit = oracleTypoLimit(x);
+  const typed = x.toLowerCase();
+  return [...list]
+    .filter(c => c.length > 2)
+    .map(c => [c, oracleLevenshteinWithin(typed, c.toLowerCase(), limit, true)])
+    .filter(([, d]) => d <= limit)
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, n)
+    .map(([c]) => c);
+}
+
+// Other words for a state, each read as the first of these there is — the
+// fixed editor's one table (theme-edit/_check.mjs STATE_SYNONYMS).
+const oracleStateSynonyms = {
+  pressed: ['isPressed', 'active'],
+  press: ['isPressed', 'active'],
+  on: ['isPressed', 'checked', 'selected'],
+  down: ['active'],
+  clicked: ['active'],
+  hovered: ['hover'],
+  focused: ['focus-visible', 'focus-within', 'focus'],
+  checked: ['checked', 'selected'],
+  selected: ['selected', 'checked'],
+  open: ['open', 'expanded'],
+  expanded: ['expanded', 'open'],
+  inactive: ['disabled'],
+};
+
+function oracleSameState(state, states) {
+  const flat = value => value.replace(/[-_\s]/g, '').toLowerCase();
+  return states.find(x => flat(x) === flat(state)) ?? null;
+}
+
+// A negated state word (`unpressed`, `not-pressed`, `non-selected`) names the
+// part when it is NOT in the state it denies: never the state itself. A word
+// the synonym table reads (inactive) keeps that reading instead.
+function oracleNegatedState(state, states) {
+  const w = state.toLowerCase();
+  if (oracleStateSynonyms[w]) return null;
+  const m = /^(?:un|non-?|not-?)([a-z][a-z-]*)$/.exec(w);
+  if (!m) return null;
+  const denied = m[1];
+  return (
+    oracleSameState(denied, states) ??
+    (oracleStateSynonyms[denied] ?? []).find(x => states.includes(x)) ??
+    null
+  );
+}
+
+function oracleStateMeant(state, states) {
+  return (
+    (oracleStateSynonyms[state.toLowerCase()] ?? []).find(x => states.includes(x)) ??
+    oracleNearest(state, states)[0] ??
+    null
+  );
+}
+
+// The fixed editor names up to three parts inside the one asked that have
+// the state (`today` is not a state of calendar; calendar-day has it). Its
+// target keys enumerate alphabetically, and a part is "inside" by the
+// naming convention: its key starts with the part's key and a dash.
+const oracleTargetKeysSorted = Object.keys(oraclePaintedTogetherAxes).sort();
+
+function oraclePartInteraction(target, state, position, problem) {
+  const axis = oraclePaintedTogetherAxes[target];
+  const keys = canonicalOracleStateKeys(target, state) ?? [];
+  const settable = axis.settable ?? axis.states;
+  const canon = keys.join('+');
+  // Several states in one --state written with separators other than +
+  // (`hover,focus-visible`, `hover focus-visible`): the fixed editor reads
+  // the raw typed text a word at a time, each lowercased word a state of the
+  // part as the part names it (case-sensitive: camelCase states match only
+  // in lowercase when the part's own name is lowercase too), and refuses
+  // them as one line per state, never a compound.
+  const typedStates = String(state ?? '')
+    .split(/\s*(?:,|\/|&|\band\b)\s*|\s+/)
+    .map(x => x.trim().toLowerCase())
+    .filter(Boolean);
+  if (
+    typedStates.length > 1 &&
+    typedStates.every(x => axis.states.includes(x)) &&
+    !axis.states.includes(canon)
+  ) {
+    throw refusal(problem, `${position}: "${String(state)}" names ${typedStates.length} states; --state takes one at a time.`, {
+      didYouMean: typedStates,
+      run: ({set}) => typedStates.slice(0, 6).map(piece => set({state: piece})),
+    });
+  }
+  if (keys.length && keys.every(key => axis.states.includes(key))) {
+    // An auto-spread member (an input, a check) reaches the members drawn
+    // alike with it for this property: the fixed no-effect checks read all
+    // of them, so a state dead on the member alone can still apply.
+    const typed = problem?.row;
+    const familyMember = ['inputs', 'checks'].some(group => oracleTables().families[group].includes(target));
+    if (keys.length === 1 && familyMember && typed?.source === 'property' && typeof typed.thing === 'string') {
+      const refused = oracleNoEffectRefusal({...typed, on: target}, keys[0], position, problem);
+      if (refused) throw refused;
+      return oracleStateSlot(axis, keys);
+    }
+    if (keys.length === 1 && !settable.includes(keys[0])) {
+      const never = oracleNeverApplies(target, keys[0]);
+      if (never) throw neverAppliesRefusal(problem, position, never, target, keys[0]);
+      const meant = oracleStateMeant(canon, axis.states);
+      throw refusal(problem, `${position}: "${canon}" is not a state of ${target}. States: ${settable.join(', ') || 'none'}.`, {
+        ...(meant ? {didYouMean: [meant]} : {}),
+        run: ({set, how}) => meant ? [set({state: meant})] : [how(target)],
+      });
+    }
+    refuseUnlessPaintedTogether(target, keys, position, problem);
+    return oracleStateSlot(axis, keys);
+  }
+  // A negated state (`unpressed`) is the part at rest: the same line with
+  // no --state, never the state it denies.
+  const denied = keys.length ? oracleNegatedState(canon, axis.states) : null;
+  if (denied) {
+    throw refusal(problem, `${position}: "${canon}" is not a state of ${target}: it names ${target} when it is not ${denied}, its rest look, which a setting with no --state gives.`, {
+      run: ({set}) => [set({state: undefined})],
+    });
+  }
+  // A part drawn inside this one that has the state (a calendar's day is
+  // today; the calendar is not) is named — unless the word reads as another
+  // of the part's own states, which the fixed editor offers instead.
+  const meant = canon ? oracleStateMeant(canon, axis.states) : null;
+  const inner = meant ? [] : oracleTargetKeysSorted
+    .filter(k => k.startsWith(`${target}-`) &&
+      canon.split('+').every(piece => (oraclePaintedTogetherAxes[k]?.states ?? []).includes(piece)))
+    .slice(0, 3);
+  throw refusal(problem, `${position}: "${canon}" is not a state of ${target}. States: ${settable.join(', ') || 'none'}.${inner.length ? ` ${inner.join(', ')} ${inner.length > 1 ? 'have' : 'has'} it.` : ''}`, {
+    ...(meant ? {didYouMean: [meant]} : {}),
+    run: ({set, how}) => meant
+      ? [set({state: meant})]
+      : [...inner.map(k => set({on: k, state: canon})), how(target)],
+  });
+}
+
+// Group states are the union of their members' partStates. The fixed editor
+// checks only that every piece occurs somewhere in the group: it does not
+// apply paintedTogether at group level, so compounds such as inputs
+// disabled+readonly are valid even though no one input paints them together.
+const oracleGroupStateAxes = {
+  inputs: {
+    states: ['disabled', 'readonly', 'hover', 'active', 'focus', 'focus-visible', 'focus-within', 'expanded'],
+    settable: ['disabled', 'readonly', 'hover', 'active', 'focus-within', 'expanded'],
+  },
+  containers: {
+    states: oracleCommonStates,
+    settable: ['hover', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+  },
+  menus: {
+    states: oracleCommonStates,
+    settable: ['hover', 'focus', 'focus-visible', 'focus-within', 'disabled'],
+  },
+  checks: {
+    states: ['checked', ...oracleCommonStates],
+    settable: ['checked', 'disabled'],
   },
 };
-const rowMomentStates = new Set(['hover', 'focus', 'focus-visible', 'focus-within', 'active']);
-const momentStates = new Set(['hover', 'active', 'focus-visible']);
+
+function oracleGroupNeverApplies(group, state) {
+  if ((state === 'focus' || state === 'focus-visible') && group === 'inputs') {
+    return `inputs shows focus on its box, around the field itself, so ${state} never applies there; focus-within does (the box while the field inside has focus).`;
+  }
+  if (state === 'active' && (group === 'containers' || group === 'menus')) {
+    return `Core never styles ${group} while it is pressed, so --state active never applies on it.`;
+  }
+  if (group === 'checks' && oracleInteractionStates.has(state)) {
+    return `checkbox-indicator, radio-indicator are drawn under an invisible input that takes the pointer and the focus, so --state ${state} on them would never apply; the input is inside checkbox-input, item, where ${state} lands.`;
+  }
+  return null;
+}
+
+function oracleGroupStatePieces(group, state, position, problem) {
+  if (state == null) return null;
+  const axis = oracleGroupStateAxes[group];
+  const spelled = oracleStateSpelling(state);
+  // Unlike a direct part, a group has no partState() canonical ordering:
+  // the fixed editor validates these spelled pieces as written and the
+  // build keeps their order and duplicates in every member's stateSlot().
+  const pieces = spelled.split('+').filter(Boolean);
+  // The fixed order: a single state that never applies is named first, then
+  // the group's --when, then a state no member has.
+  if (axis && pieces.length === 1 && axis.states.includes(pieces[0]) && !axis.settable.includes(pieces[0])) {
+    const never = oracleGroupNeverApplies(group, pieces[0]);
+    if (never) throw neverAppliesRefusal(problem, position, never, group, pieces[0]);
+  }
+  refuseUnlessGroupWhen(group, problem?.row?.when, position, problem);
+  const unknownInGroup = () => {
+    const meant = axis ? oracleStateMeant(spelled, axis.states) : null;
+    return refusal(problem, `${position}: ${JSON.stringify(spelled)} is not a state of any member of the ${group} group.`, {
+      ...(meant ? {didYouMean: [meant]} : {}),
+      run: ({set}) => [...(meant ? [set({state: meant})] : []), `${editorHow} ${group}`],
+    });
+  };
+  if (!axis || !pieces.length || pieces.some(piece => !axis.states.includes(piece))) {
+    throw unknownInGroup();
+  }
+  if (pieces.length === 1 && !axis.settable.includes(pieces[0])) {
+    const never = oracleGroupNeverApplies(group, pieces[0]);
+    if (never) throw neverAppliesRefusal(problem, position, never, group, pieces[0]);
+    throw unknownInGroup();
+  }
+  return pieces;
+}
+
+// Once a group (or an auto-spread input member) has validated its state, the
+// fixed build writes that same state row to every destination. A piece is a
+// style key only where that destination itself reflects it; everywhere else
+// it remains part of the pseudo selector in the row's original piece order.
+function oracleSpreadStateInteraction(target, pieces) {
+  const axis = oraclePaintedTogetherAxes[target];
+  const own = axis?.own ?? reflectedPartStates[target] ?? [];
+  return {
+    keys: new Set(pieces),
+    ...oracleStateSlot({
+      own,
+      stateValues: axis?.stateValues ?? identityStateValues(own),
+      wrapsControl: axis?.wrapsControl ?? false,
+    }, pieces),
+  };
+}
 
 function buttonPseudo(target, state, position, problem) {
   if (state == null) return undefined;
-  const keys = typeof state === 'string' ? state.split('+') : [];
-  if (target !== 'button' || !keys.length || new Set(keys).size !== keys.length ||
-      keys.some(key => !Object.hasOwn(buttonStates, key)) ||
-      keys.filter(key => momentStates.has(key)).length > 1) {
-    throw problem(`${position}: unsupported state ${JSON.stringify(state)} for ${target}. Use a Button interaction state (hover, active, focus-visible, disabled, pressed or expanded).`);
+  const keys = canonicalOracleStateKeys(target, state) ?? [];
+  if (target !== 'button' || !keys.length || keys.some(key => !Object.hasOwn(buttonStates, key))) {
+    throw problem(`${position}: unsupported state ${JSON.stringify(state)} for ${target}. Use a Button interaction state (hover, active, focus, focus-visible, focus-within, disabled, pressed or expanded).`);
   }
+  refuseUnlessPaintedTogether(target, keys, position, problem);
   return {keys: new Set(keys), selector: keys.map(key => buttonStates[key]).join('')};
 }
 
@@ -2925,6 +5365,7 @@ function inputWrapperState(target, state, position, problem) {
 
 function componentInteraction(target, state, position, problem) {
   if (state == null) return undefined;
+  if (Object.hasOwn(oraclePaintedTogetherAxes, target)) return oraclePartInteraction(target, state, position, problem);
   if (statefulInputParts.has(target)) return inputWrapperState(target, state, position, problem);
   if (target === 'number-input-stepper' && state === 'disabled') {
     return {keys: new Set([state]), selector: buttonStates.disabled};
@@ -2940,17 +5381,12 @@ function componentInteraction(target, state, position, problem) {
     }
     return {
       keys: new Set(keys),
-      keyed: reflected.filter(key => keys.includes(key)).map(key =>
-        target === 'selectable-card' && key === 'selected' ? 'selected:true' : key,
-      ),
+      keyed: reflected.filter(key => keys.includes(key)),
       selector: Object.keys(pseudos).filter(key => keys.includes(key)).map(key => pseudos[key]).join('') || undefined,
     };
   }
   if (['tab', 'tab-indicator'].includes(target) && state === 'selected') {
     return {keys: new Set([state]), keyed: [state]};
-  }
-  if (target === 'toast-close' && momentStates.has(state)) {
-    return {keys: new Set([state]), selector: buttonStates[state]};
   }
   if (checkFamily.includes(target)) {
     const keys = typeof state === 'string' ? state.split('+') : [];
@@ -2973,6 +5409,25 @@ function componentInteraction(target, state, position, problem) {
     return {keys: new Set(keys), keyed: supported.filter(key => keys.includes(key))};
   }
   return buttonPseudo(target, state, position, problem);
+}
+
+/**
+ * Validate a typed `--state` against the part or group it scopes and return
+ * the spelling `set` saves. The raw typed text is what the multi-state
+ * verdict reads (`hover focus-visible` names two states), while the row is
+ * saved in the part's own spelling. Saved settings do not come through here:
+ * their loader canonicalizes whitespace before the stored-row check, exactly
+ * as Astryx 0.7.17 readAsMeant/checkSetting do.
+ */
+export function editorTypedStateScope(row, position, problem) {
+  const {on, state} = row ?? {};
+  if (typeof on !== 'string' || typeof state !== 'string' || !state) return null;
+  if (Object.hasOwn(oracleTables().families, on)) {
+    const pieces = oracleGroupStatePieces(on, state, position, problem);
+    return pieces?.length ? pieces.join('+') : null;
+  }
+  const interaction = componentInteraction(on, state, position, problem);
+  return interaction ? [...interaction.keys].join('+') : null;
 }
 
 function buttonStateToken(state, token, variant) {
@@ -3009,9 +5464,11 @@ function visualScope(part, when, on, position, problem) {
     }
     const prop = condition.slice(0, separator);
     const value = condition.slice(separator + 1);
-    const numericColumns = (on === 'metadata-list' || on === 'grid') && /^columns:[1-9][0-9]*$/.test(condition);
     const openScope = part.scopeValues && Object.hasOwn(part.scopeValues, prop) && part.scopeValues[prop].test(value);
-    const tokens = numericColumns || openScope ? [] : available.get(condition);
+    // An enumerated scope keeps the tokens that value reads even when the
+    // prop's doc type is open-ended; the open reading is only the fallback
+    // for a value outside the rendered enumeration.
+    const tokens = available.get(condition) ?? (openScope ? [] : undefined);
     if (!tokens) {
       throw problem(`${position} names unsupported visual scope ${JSON.stringify(condition)} for ${on}.`);
     }
@@ -3051,6 +5508,19 @@ function visualScope(part, when, on, position, problem) {
       !(conditions.has('weight') && /^--text-.*-weight$/.test(token)) &&
       !(conditions.has('size') && /^--text-.*-size$/.test(token)),
     );
+    if (inputFamily.includes(on) && conditions.has('size')) {
+      // The input row's size styles are one dynamic style map in Core, so
+      // the fixed editor's census cannot tie the small and default control
+      // heights to the exact reflected size that reads them. It accepts
+      // either token in either size scope (unlike a button, whose size
+      // rules are statically scoped). Large keeps its own narrower census:
+      // it is not added to a small/default scope here.
+      for (const scope of ['size:sm', 'size:md']) {
+        for (const token of part.scopes?.[scope] ?? []) {
+          if (/^--size-element-/.test(token) && !reads.includes(token)) reads.push(token);
+        }
+      }
+    }
     return {key, consumed: reads};
   }
   return {key, consumed, variant: conditions.get('variant')};
@@ -3065,6 +5535,12 @@ export function componentSpacingScopes(row, position, problem) {
     on === 'checks' || check && !only ? checkFamily :
     on === 'inputs' || input && !only ? inputFamily : undefined;
   if (only && !input && !check) throw problem(`${position} spacing only applies to an individual input or check indicator.`);
+  // The fixed census reads no spacing or control-height token on either
+  // check indicator. Although checks are an AUTO_SPREAD family for paint and
+  // corners, the spacing dial itself is a no-effect change there.
+  if (on === 'checks' || check) {
+    throw problem(`${position} ${on} reads no spacing or control size, so spacing changes nothing you see there. For space around it, set margin or padding on it.`);
+  }
   if (!family && !input && !spacingParts.has(on)) {
     throw problem(`${position} cannot target ${JSON.stringify(on)} with spacing. Use inputs, containers, menus, checks or a supported direct part: ${[...spacingParts].join(', ')}.`);
   }
@@ -3075,7 +5551,8 @@ export function componentSpacingScopes(row, position, problem) {
   return targets.map(target => [target, visualScope(parts[target], when, target, position, problem).key]);
 }
 
-export function applyComponentCorners({components, row, position, base, problem}) {
+export function applyComponentCorners({components, row, position, base, problem: rowless}) {
+  const problem = rowProblem(rowless, row);
   const {on, when, state, mode, value} = row;
   const check = on === 'checks' || checkFamily.includes(on);
   const input = inputFamily.includes(on);
@@ -3086,6 +5563,15 @@ export function applyComponentCorners({components, row, position, base, problem}
     throw problem(`${position} requires a supported corners target, including containers, menus, checks or inputs, without mode or axis.`);
   }
   if (input && when != null) visualScope(parts[on], when, on, position, problem);
+  // Check corners validate a state once at the row's origin. An explicit
+  // checks row uses the group's spelled pieces; a member row uses that
+  // member's canonical partState pieces. Each destination then applies only
+  // its own stateSlot split (checked/disabled keys versus pseudo pieces).
+  const checkStatePieces = check && state != null
+    ? on === 'checks'
+      ? oracleGroupStatePieces('checks', state, position, problem)
+      : [...componentInteraction(on, state, position, problem).keys]
+    : null;
   const destinations = (family ?? [on]).flatMap(part => part === 'date-time-input' ? dateTimeSegments : [part]);
   const targets = family ? groupScope(destinations, row, position, problem) : destinations;
   for (const target of targets) {
@@ -3096,23 +5582,27 @@ export function applyComponentCorners({components, row, position, base, problem}
       throw problem(`${position} corners takes square, small, medium, large, round, pill, or a nonnegative px length.`);
     }
     if (target === 'radio-indicator') {
-      // The pinned radio mark stays circular independently of the dial.
-      if (on === target) componentInteraction(target, state, position, problem);
+      // The pinned radio mark stays circular independently of the dial. Its
+      // state was already validated at the row's origin above.
       continue;
     }
     const blocks = components[target] ??= {};
-    const interaction = check ? componentInteraction(target, state, position, problem) : undefined;
+    const interaction = checkStatePieces
+      ? oracleSpreadStateInteraction(target, checkStatePieces)
+      : undefined;
     const scoped = interaction?.keyed?.length
       ? [...(key === 'base' ? [] : key.split('+')), ...interaction.keyed].join('+')
       : key;
     // InputGroup and ButtonGroup round their exposed edges from a token
     // while keeping the adjacent (internal) corners square.
     const positional = ['button', 'button-group', 'toggle-button'].includes(target) || inputFamily.includes(target);
-    blocks[scoped] = {[positional ? token : 'borderRadius']: radius};
+    const block = blocks[scoped] ??= {};
+    const style = interaction?.selector ? (block[interaction.selector] ??= {}) : block;
+    style[positional ? token : 'borderRadius'] = radius;
   }
 }
 
-function groupScope(targets, row, position, problem) {
+function groupScope(targets, row, position, problem, spreadAll = false) {
   if (row.when == null) return targets;
   if (typeof row.when !== 'string') {
     throw problem(`${position} ${row.on} requires visual scope conditions in prop:value form.`);
@@ -3126,84 +5616,298 @@ function groupScope(targets, row, position, problem) {
   if (!destinations.length) {
     throw problem(`${position} ${row.on} has no supported part for ${JSON.stringify(row.when)}.`);
   }
-  return destinations;
+  // The fixed editor checks that the scope exists somewhere in the family,
+  // then writes the same scoped row to every member. Members without that
+  // variant keep the inert declaration and the CLI reports a warning.
+  return spreadAll ? targets : destinations;
 }
 
-function groupTokenScope(targets, row, position, problem) {
+// Contained controls in the fixed editor's rendered container census read
+// these spacing tokens through the container. The static part table records
+// only a part's own surface tokens, so these census reads are kept separate.
+const containedSpacingReads = {
+  card: ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8'],
+  dialog: ['--spacing-0', '--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8'],
+  drawer: ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8'],
+  popover: ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8'],
+  'hover-card': ['--spacing-0-5', '--spacing-1', '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-6'],
+  'bottom-sheet': ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-3', '--spacing-4', '--spacing-5', '--spacing-6', '--spacing-8'],
+  'dropdown-menu': ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-4', '--spacing-6'],
+  'selector-popup': ['--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-4', '--spacing-6'],
+  'multi-selector-popup': ['--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-4', '--spacing-6'],
+  'typeahead-dropdown': ['--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-4', '--spacing-6'],
+  'context-menu': ['--spacing-0-5', '--spacing-1', '--spacing-1-5', '--spacing-2', '--spacing-4', '--spacing-6'],
+};
+
+function baseComponentTokenReads(baseComponents, target) {
+  const reads = new Set();
+  const visit = value => {
+    if (typeof value === 'string') {
+      for (const match of value.matchAll(/var\(\s*(--[\w-]+)/g)) reads.add(match[1]);
+      return;
+    }
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item);
+      return;
+    }
+    if (value && typeof value === 'object') {
+      for (const item of Object.values(value)) visit(item);
+    }
+  };
+  visit(baseComponents?.[target]);
+  return reads;
+}
+
+function unsupportedVisualScope(error) {
+  return error instanceof Error && error.message.includes('names unsupported visual scope');
+}
+
+function safeVisualConsumed(part, when, target, position, problem) {
+  try {
+    return visualScope(part, when, target, position, problem).consumed;
+  } catch (error) {
+    if (!unsupportedVisualScope(error)) throw error;
+    // A family row is written to members that do not implement the variant.
+    // Their lack of support must not erase reads another member supplies.
+    return [];
+  }
+}
+
+/**
+ * Whether the census records the part (or a part inside it) reading the
+ * token in the scope the row names — the acceptance half of Astryx 0.7.17
+ * checkTokenOn (_compiler.mjs), word for word: an unscoped row is read
+ * wherever the token is read at all, and a --when row is read when some
+ * rule that reads the token does not exclude the condition (a rule that
+ * names the prop with another value does; one that names it not at all,
+ * an `always` rule or a state rule does not). What a line inside the part
+ * declares is recorded as the part's own already; any other part inside
+ * it that reads the token takes it (the `inside` exception, which parts
+ * drawn as one line — the dividers — do not carry). The static part table
+ * stays the first source: it records the reads the census cannot see
+ * (Core's dynamic style maps), so this only adds the reads the fixed
+ * editor's own render recorded and the table never knew — card's
+ * --border-width among them.
+ * @param {object} input the census input (editorPropertyChecksInput shape)
+ * @param {string} target
+ * @param {string} token
+ * @param {string | undefined} when the row's --when (`variant:strong`), if any
+ * @returns {boolean}
+ */
+function censusReadsToken(input, target, token, when) {
+  if (!censusAllReads(input, target).has(token)) return false;
+  const whens = String(when ?? '')
+    .split('+')
+    .map(w => w.split(':'))
+    .filter(([p, v]) => p && v);
+  if (!whens.length) return true;
+  const conds = Object.values(input.map[target]?.own ?? {}).flatMap(x => x.tokens?.[token] ?? []);
+  const inVariant = (/** @type {string} */ c) => {
+    const attrs = c.split(' ')[0].split(',');
+    return whens.every(([p, v]) => {
+      const own = attrs.find(a => a.startsWith(`${p}=`));
+      return !own || own === `${p}=${v}`;
+    });
+  };
+  const inside =
+    !input.map[target]?.line?.length &&
+    (input.map[target]?.inside?.[token] ?? []).length > 0;
+  if (inside) return true;
+  if (!conds.length) return true;
+  return conds.some(inVariant);
+}
+
+function partReadsToken(target, token, consumed, baseComponents, when) {
+  const part = parts[target];
+  return part.tokens.includes(token) || consumed.includes(token) ||
+    (containedSpacingReads[target] ?? []).includes(token) ||
+    baseComponentTokenReads(baseComponents, target).has(token) ||
+    censusReadsToken(editorPropertyChecksInput(), target, token, when);
+}
+
+function groupTokenScope(targets, row, position, problem, baseComponents) {
   const consumers = targets.filter(target => {
     const part = parts[target];
-    const {consumed} = visualScope(part, row.when, target, position, problem);
-    return part.tokens.includes(row.thing) || consumed.includes(row.thing);
+    const consumed = safeVisualConsumed(part, row.when, target, position, problem);
+    return partReadsToken(target, row.thing, consumed, baseComponents, row.when);
   });
   if (!consumers.length) {
     throw problem(`${position}: ${row.on}${row.when ? ' ' + row.when : ''} has no supported part reading ${row.thing}.`);
   }
-  return consumers;
+  // Acceptance is family-wide once one member reads the token. The fixed
+  // editor writes every member and only notes the non-readers in its result.
+  return targets;
 }
 
 export function applyComponentSetting(options) {
+  options = {...options, problem: rowProblem(options.problem, options.row, options)};
   const {row, position, problem} = options;
   const {on, source, thing, only} = row;
+  // The fixed editor reads a part's --when before any state; a group's
+  // after a state that never applies there (oracleGroupStatePieces).
+  if (typeof on === 'string' && !Object.hasOwn(oracleTables().families, on)) {
+    refuseUnlessPartWhen(on, row.when, position, problem);
+  } else if (typeof on === 'string' && row.state == null) {
+    refuseUnlessGroupWhen(on, row.when, position, problem);
+  }
   const property = source === 'property' && typeof thing === 'string' ? kebab(thing) : undefined;
   if (on === 'menus') {
-    const token = source === 'token' && menuGroupTokens.includes(thing);
-    if (only || row.state != null || row.axis != null || !token && !groupedPanelProperties.includes(property)) {
+    // Explicit menu token rows are validated by member reads, as inputs and
+    // containers are; only property spreading is limited to shared paint.
+    const token = source === 'token';
+    const spreadStatePieces = oracleGroupStatePieces('menus', row.state, position, problem);
+    refuseModeOnNonColor(row, position, problem);
+    if (only || row.axis != null) {
       throw problem(`${position} menus accepts fill, border and shadow properties or shared surface tokens without only.`);
     }
-    const scoped = groupScope(menuFamily, row, position, problem);
-    const targets = token ? groupTokenScope(scoped, row, position, problem) : scoped;
-    for (const target of targets) applyDirectComponentSetting({...options, row: {...row, on: target}});
+    const scoped = groupScope(menuFamily, row, position, problem, true);
+    const targets = token ? groupTokenScope(scoped, row, position, problem, options.baseComponents) : scoped;
+    for (const target of targets) {
+      applyDirectComponentSetting({...options, row: {...row, on: target}, groupedVisual: true, spreadStatePieces});
+    }
     return;
   }
   if (on === 'checks' || checkFamily.includes(on)) {
     if (on === 'checks' && only) throw problem(`${position} only applies to an individual check indicator.`);
+    if (on !== 'checks' && row.state != null) {
+      const stateKeys = canonicalOracleStateKeys(on, row.state);
+      if (stateKeys?.length === 1 && oracleInteractionStates.has(stateKeys[0])) {
+        // The fixed editor validates against the parts the row reaches after
+        // only and drawnAlike spreading. Checkbox and radio paint most of
+        // these properties alike, but their rest background-color and
+        // border-radius differ, so those two rows stay on the named member
+        // even without only. Interaction states never reach either indicator itself: the
+        // invisible native input inside checkbox-input/item takes them.
+        const singular = only || property === 'border-radius' || property === 'background-color';
+        const under = singular ? [on] : checkFamily;
+        const holders = under.map(target => target === 'checkbox-indicator' ? 'checkbox-input' : 'item');
+        const stateName = stateKeys[0];
+        throw neverAppliesRefusal(problem, position, `${under.join(', ')} ${under.length > 1 ? 'are' : 'is'} drawn under an invisible input that takes the pointer and the focus, so --state ${stateName} on ${under.length > 1 ? 'them' : 'it'} would never apply; the input is inside ${holders.join(', ')}, where ${stateName} lands.`, on, stateName);
+      }
+    }
+    let spreadStatePieces = on === 'checks'
+      ? oracleGroupStatePieces('checks', row.state, position, problem)
+      : null;
     const indeterminate = typeof row.state === 'string' && row.state.split('+').includes('indeterminate');
+    // A member row spreads to the members that draw the property alike at
+    // rest (the fixed AUTO_SPREAD drawnAlike): a checkbox's fill and corners
+    // differ from a radio's, so those stay on the member named.
     const spreads = !only && (source === 'token' ? checkTokens.includes(thing) || Object.values(checkFocusTokens).includes(thing) :
-      checkPaintProperties.includes(property) && property !== 'border-radius' && property !== 'color');
+      checkFamily.every(member => oracleDrawnAlike(on === 'checks' ? member : on, member, property)));
+    if (on !== 'checks' && spreads && row.state != null) {
+      // AUTO_SPREAD validates the state once on the member named in the
+      // settings row. Revalidating it on each destination would wrongly use
+      // checkbox-indicator's axis for a radio-indicator row (and vice versa)
+      // before the fixed member-specific stateSlot write happens.
+      spreadStatePieces = [...componentInteraction(on, row.state, position, problem).keys];
+    }
     let targets = on === 'checks' || spreads ? checkFamily : [on];
     if (on !== 'radio-indicator' && (indeterminate || source === 'token' && thing === '--radius-inner')) {
       targets = targets.filter(target => target === 'checkbox-indicator');
     }
     for (const target of targets) {
-      applyDirectComponentSetting({...options, row: {...row, on: target, only: false}});
+      applyDirectComponentSetting({
+        ...options,
+        // memberOnly keeps the row's own only flag past the write-time
+        // stripping: the fixed editor's validation-time family read names
+        // checkbox-indicator in the inline-paint refusal for a radio row
+        // without only, but the radio indicator itself with it.
+        row: {...row, on: target, only: false, memberOnly: only ? true : undefined, namedOn: row.namedOn ?? row.on},
+        ...(spreadStatePieces ? {spreadStatePieces} : {}),
+      });
     }
     return;
   }
   if (on === 'containers') {
-    const token = source === 'token' && containerGroupTokens.includes(thing);
-    if (only || row.state != null || row.axis != null || !token && !groupedPanelProperties.includes(property)) {
+    // A group token setting is valid when any member reads the token in the
+    // requested scope. The fixed editor then writes the group row across the
+    // family and names non-reading members in its note; the compile-side
+    // semantic that matters here is the same member selection, since writes
+    // to non-readers have no effect.
+    const token = source === 'token';
+    const spreadStatePieces = oracleGroupStatePieces('containers', row.state, position, problem);
+    refuseModeOnNonColor(row, position, problem);
+    if (only || row.axis != null) {
       throw problem(`${position} containers accepts fill, border and shadow properties or shared surface tokens without only.`);
     }
-    const scoped = groupScope(containerFamily, row, position, problem);
-    const targets = token ? groupTokenScope(scoped, row, position, problem) : scoped;
+    const scoped = groupScope(containerFamily, row, position, problem, true);
+    const targets = token ? groupTokenScope(scoped, row, position, problem, options.baseComponents) : scoped;
     for (const target of targets) {
-      applyDirectComponentSetting({...options, row: {...row, on: target}, groupedContainer: true});
+      applyDirectComponentSetting({
+        ...options,
+        row: {...row, on: target},
+        groupedContainer: true,
+        groupedVisual: true,
+        spreadStatePieces,
+      });
     }
     return;
   }
   const member = inputFamily.includes(on);
   const group = on === 'inputs';
-  const hasScope = row.when != null || row.state != null || row.axis != null;
-  const sharedToken = source === 'token' && groupedInputTokens.includes(thing);
+  // The explicit inputs group accepts any token at least one member reads in
+  // the requested scope; member-origin auto-spread still uses the shared
+  // paint tokens that draw the family alike.
+  const sharedToken = source === 'token' && (group || groupedInputTokens.includes(thing));
   const sharedPaint = groupedInputProperties.includes(property);
-  if (group && (only || row.state != null || row.axis != null || !sharedToken && !sharedPaint)) {
+  if (group) {
+    oracleGroupStatePieces('inputs', row.state, position, problem);
+    refuseModeOnNonColor(row, position, problem);
+  }
+  if (group && (only || row.axis != null || source === 'token' && !sharedToken)) {
     throw problem(`${position} inputs accepts shared surface/border properties and tokens with an optional size, status or selector variant condition.`);
   }
   if (only && !member) {
     throw problem(`${position} only is supported on an individual member of inputs.`);
   }
   // The explicit group includes all members. An individual member shares
-  // tokens with its family and paint only with members that draw it alike.
-  const spreads = group || member && !only && !hasScope && (sharedToken || sharedPaint);
+  // tokens with its family and paint only with members that draw it alike,
+  // including scoped/state rows (the fixed AUTO_SPREAD inputs behavior).
+  // A member's own property (one the member named takes) spreads to the
+  // members drawn alike as well, as the fixed AUTO_SPREAD partsOf does for
+  // any property; only the shared paint and tokens did before.
+  const memberProperty = source === 'property' && member && !only && !sharedPaint;
+  const dateTimeBoxless = on === 'date-time-input' &&
+    (/^border(?!.*radius)(-|$)|^background(-color)?$/.test(kebab(String(row.thing ?? ''))));
+  if (memberProperty && !dateTimeBoxless) {
+    // The member named is checked as itself first; the others it is drawn
+    // alike with then take the same row. A date-time row paints no box of
+    // its own: its fill and edge are the segments', so the member write
+    // itself is the segments' (the spread below).
+    applyDirectComponentSetting({...options, row: {...row, only: false, memberOnly: row.only ? true : undefined}});
+  }
+  const spreads = group || member && !only && (sharedToken || sharedPaint || memberProperty);
+  let spreadStatePieces = group
+    ? oracleGroupStatePieces('inputs', row.state, position, problem)
+    : null;
+  if (!group && spreads && row.state != null && !memberProperty) {
+    // Validate and canonicalize once against the named member. The same
+    // canonical pieces are then written to every input they spread to.
+    spreadStatePieces = [...componentInteraction(on, row.state, position, problem).keys];
+  } else if (memberProperty && row.state != null) {
+    spreadStatePieces = [...componentInteraction(on, row.state, position, problem).keys];
+  }
   const targets = spreads
-    ? inputFamily.filter(target => group || sharedToken || inputPaintMatches(on, target, property))
+    ? inputFamily.filter(target => group || sharedToken || oracleDrawnAlike(on, target, property))
     : [on];
   const destinations = targets.flatMap(target => {
     // The date-time row does not paint a box. Its children own the fill and edge.
-    return spreads && target === 'date-time-input' && sharedPaint ? dateTimeSegments : [target];
+    return spreads && target === 'date-time-input' && (sharedPaint || /^border(?!.*radius)(-|$)|^background(-color)?$/.test(property ?? ''))
+      ? dateTimeSegments : [target];
   });
-  for (const target of group ? groupScope(destinations, row, position, problem) : destinations) {
-    applyDirectComponentSetting({...options, row: {...row, on: target, only: false}});
+  const scopedDestinations = group ? groupScope(destinations, row, position, problem, true) : destinations;
+  const finalDestinations = group && source === 'token'
+    ? groupTokenScope(scopedDestinations, row, position, problem, options.baseComponents)
+    : scopedDestinations;
+  for (const target of finalDestinations) {
+    if (memberProperty && target === on) continue;
+    applyDirectComponentSetting({
+      ...options,
+      row: {...row, on: target, only: false, memberOnly: row.only ? true : undefined},
+      groupedVisual: group || memberProperty,
+      spreadDestination: memberProperty,
+      spreadStatePieces,
+    });
   }
 }
 
@@ -3251,7 +5955,8 @@ function inputHasOutline({rows = [], inherited, on, key, when, state, interactio
 
 function applyDirectComponentSetting({
   components, row, position, tokenDefaults, rootMode, problem, compileNotes, baseComponents, authoredPadding, rows,
-  groupedContainer = false, authoredBackgrounds,
+  groupedContainer = false, groupedVisual = false, authoredBackgrounds, spreadStatePieces = null, spreadDestination = false,
+  paddingQueue,
 }) {
   const {on, when, state, mode, source, thing, value} = row;
   const fixedColor = () => Boolean(readColor(value.trim()));
@@ -3259,14 +5964,55 @@ function applyDirectComponentSetting({
   if (!part || row.only || row.axis || !['token', 'property'].includes(source)) {
     throw problem(`${position} cannot target ${JSON.stringify(on)}. Direct parts without group expansion: ${Object.keys(parts).join(', ')}.`);
   }
+  const interaction = spreadStatePieces
+    ? oracleSpreadStateInteraction(on, spreadStatePieces)
+    : componentInteraction(on, state, position, problem);
   if (source === 'property' && checkFamily.includes(on) && typeof thing === 'string') {
     const property = kebab(thing);
-    if (Object.hasOwn(checkFocusTokens, property)) {
-      throw problem(`${position}: The control paints ${on}'s ${property} inline on keyboard focus. Set ${checkFocusTokens[property]} on ${on} without a focus state.`);
+    // The fixed census records the focus ring's outline color, width and
+    // style on the check indicators as inline styles reading the focus
+    // tokens, which no theme rule can replace (outline-offset is not one:
+    // the indicators draw no outline of their own, a separate no-effect
+    // surface). State validation comes first in the fixed editor, so this
+    // refusal is reached only once the state itself holds there.
+    if (['outline-color', 'outline-width', 'outline-style'].includes(property)) {
+      // Without only, the fixed editor reads the row across the checks
+      // family and names the first member the inline paint is recorded on:
+      // checkbox-indicator, even for a radio-indicator row.
+      const named = !row.memberOnly && on === 'radio-indicator' ? 'checkbox-indicator' : on;
+      throw refusal(problem, `${position}: Core paints ${named}'s ${property} as an inline style from ${checkFocusTokens[property]}, which no theme rule can replace; set ${checkFocusTokens[property]} on ${named} instead.`, {
+        code: 'ERR_THEME_NO_EFFECT',
+        run: ({inline}) => [inline(checkFocusTokens[property], named)],
+      });
+    }
+    if (property === 'outline-offset') {
+      throw problem(`${position}: ${row.namedOn ?? on} draws no outline (Core sets its outline to none), so outline-offset never shows there.`);
     }
   }
-  const interaction = componentInteraction(on, state, position, problem);
-  const {key: visualKey, consumed, variant} = visualScope(part, when, on, position, problem);
+  let visual;
+  try {
+    visual = visualScope(part, when, on, position, problem);
+  } catch (error) {
+    // A condition the fixed editor reads on this part (refuseUnlessPartWhen
+    // passed it) keeps its canonical key where the Vue tables name no token
+    // reads for it, as a group row does on a member.
+    const partCondition = when != null && unsupportedVisualScope(error) && Object.hasOwn(oracleTables().parts, on);
+    if (!(groupedVisual || partCondition) || when == null || !unsupportedVisualScope(error)) throw error;
+    // Fixed group rows keep their canonical scope on members that do not
+    // implement the prop. The declaration is inert there and the CLI warning
+    // surface, not the compiler, carries that information.
+    const conditions = new Map();
+    for (const condition of String(when).split('+')) {
+      const separator = condition.indexOf(':');
+      if (separator > 0) conditions.set(condition.slice(0, separator), condition.slice(separator + 1));
+    }
+    visual = {
+      key: [...conditions.keys()].sort().map(prop => `${prop}:${conditions.get(prop)}`).join('+'),
+      consumed: [],
+      variant: undefined,
+    };
+  }
+  const {key: visualKey, consumed, variant} = visual;
   const key = interaction?.keyed?.length
     ? [...(visualKey === 'base' ? [] : visualKey.split('+')), ...interaction.keyed].join('+')
     : visualKey;
@@ -3291,12 +6037,12 @@ function applyDirectComponentSetting({
         !(thing === '--button-focus-offset' && focusToken)) || thing.startsWith('--_')) {
       throw problem(`${position} names an unknown public token ${JSON.stringify(thing)}.`);
     }
-    if ((!part.tokens.includes(thing) && !consumed.includes(thing) && !focusToken && !selectedRowToken && !toastFillToken) ||
+    if ((!groupedVisual && !partReadsToken(on, thing, consumed, baseComponents, when) && !focusToken && !selectedRowToken && !toastFillToken) ||
         interaction && !(on === 'dropdown-menu-item' && thing === '--color-overlay-hover' && interaction.keys.has('focus')) &&
           !['side-nav-item', 'collapsible-trigger', 'table-row', 'tab-bar-item', 'pagination-item', 'slider-thumb',
           'command-palette-item', 'item', 'selector-option-row', 'multi-selector-option', 'typeahead-option', 'calendar-day', 'switch'].includes(on) &&
           !(interaction.keys.has('selected') && ['tab', 'top-nav-item', 'segmented-control-item'].includes(on)) &&
-          !(on === 'toggle-button' && thing === '--color-overlay-pressed' && interaction.keys.has('pressed')) && (thing === '--color-overlay-hover' && !interaction.keys.has('hover') ||
+          !(on === 'toggle-button' && thing === '--color-overlay-pressed' && interaction.keys.has('isPressed')) && (thing === '--color-overlay-hover' && !interaction.keys.has('hover') ||
           thing === '--color-overlay-pressed' && !interaction.keys.has('active'))) {
       throw problem(`${position}: ${on}${when ? ' ' + key : ''} does not read ${thing} in the supported scope.`);
     }
@@ -3305,48 +6051,16 @@ function applyDirectComponentSetting({
       on === 'spinner' && /^--spinner-(?:track-)?color$/.test(thing);
   } else {
     const name = typeof thing === 'string' ? kebab(thing) : '';
-    if (on === 'tooltip' && derivedContainerPaddingProperties.includes(name)) {
-      const spacing = /^padding-(?:inline|left|right)/.test(name) ? '--spacing-2'
-        : /^padding-(?:block|top|bottom)/.test(name) ? '--spacing-1' : '--spacing-1 and --spacing-2';
-      throw problem(`${position}: Tooltip pads its inner content. Set ${spacing} on tooltip to change that spacing.`);
-    }
     const inputOutline = outlineRingInputParts.has(on) && inputOutlineProperties.includes(name);
-    if (inputOutline && /^outline-(?:color|width|offset)$/.test(name)) {
-      const drawsOutline = inputHasOutline({rows, inherited: baseComponents?.[on], on, key, when, state, interaction, mode, rootMode});
-      if (!drawsOutline) {
-        const ringState = state === 'hover' ? 'hover' : 'focus-within';
-        throw problem(`${position}: ${on} draws its ${ringState} ring with box-shadow and has no outline to style. Set box-shadow in that state, or add an outline-style setting.`);
-      }
-    }
-    if (on === 'divider') {
-      const border = /^border(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?-(color|width)$/.exec(name);
-      if (border || name === 'background' || name === 'background-color') {
-        const tokens = border?.[1] === 'width' ? '--border-width'
-          : variant === 'subtle' ? '--color-border'
-          : variant === 'strong' ? '--color-border-emphasized' : '--color-border or --color-border-emphasized';
-        throw problem(`${position}: Divider draws its line inside the themed wrapper. Set ${tokens} on divider to change the line.`);
-      }
-    }
-    if (on === 'date-time-input' && /^border(?:-|$)/.test(name) && !name.includes('radius')) {
-      throw problem(`${position}: DateTimeInput draws its borders on date-time-input-date-segment and date-time-input-time-segment. Set ${name} on those targets instead.`);
-    }
-    if (on === 'table-row' && interaction?.keys.has('selected') && /^background(?:-color)?$/.test(name)) {
-      throw problem(`${position}: Table paints the selected row background from --color-accent-muted in its inline style. Set that token on table-row with state selected. If row highlight is disabled, that token has no effect.`);
-    }
-    if (derivedContainerPaddingProperties.includes(name) && !state &&
-        ['table-row', 'table-body', 'table-header', 'table-footer'].includes(on)) {
-      const cells = on === 'table-header' ? 'table-header-cell'
-        : on === 'table-row' ? 'table-cell or table-header-cell' : 'table-cell';
-      throw problem(`${position}: ${on} cannot draw padding. Set ${name} on ${cells} instead.`);
-    }
-    if (on === 'chat-composer') {
-      const wrapped = 'ChatComposer draws its rounded body inside the themed wrapper.';
-      if (/^padding(?:-|$)/.test(name)) {
-        throw problem(`${position}: ${wrapped} Set a spacing token used by the composer body, such as --spacing-2 or --spacing-3.`);
-      }
-      if (/^(?:background|border|box-shadow|outline)(?:-|$)/.test(name) && !name.includes('radius')) {
-        throw problem(`${position}: ${wrapped} Set the surface’s color, border, or shadow token to affect the body.`);
-      }
+    if (on === 'table-row' && interaction?.keys.size === 1 && interaction.keys.has('selected') && /^background(?:-color)?$/.test(name)) {
+      // The fixed census records the selected row wash as an inline style
+      // reading --color-accent-muted; compounds never reach here (they are
+      // painted-together refusals first), matching the fixed lookup of the
+      // one exact state key.
+      throw refusal(problem, `${position}: By default Core paints table-row's background-color when selected as an inline style from --color-accent-muted, which no theme rule can replace, so set --color-accent-muted on table-row when selected instead; only where the component is set not to paint it (such as a table with its row highlight off) does a selected background-color apply, and there --color-accent-muted paints nothing.`, {
+        code: 'ERR_THEME_NO_EFFECT',
+        run: ({inline}) => [inline('--color-accent-muted', 'table-row', 'selected')],
+      });
     }
     const isButton = on === 'button';
     const isLayerBackground = layerBackgroundParts.has(on) && layoutPaintProperties.includes(name);
@@ -3369,14 +6083,36 @@ function applyDirectComponentSetting({
         (name === 'opacity' && interaction?.keys.has('disabled') ||
           ['outline-color', 'outline-width', 'outline-style', 'outline-offset'].includes(name) && interaction?.keys.has('focus-visible'));
     const layerBackgroundProperty = isLayerBackground && layerBackgroundProperties.includes(name);
-    if ((!part.properties.includes(name) && !stateProperty && !layerBackgroundProperty) ||
-        !groupedContainer && !spreadsVariantModePaint && isColor && part.variants && !variant && name !== 'outline-color' ||
-        !groupedContainer && on === 'card' &&
-          (variant === 'transparent' && containerPaintProperties.includes(name) || name === 'border-color' && variant !== 'default')) {
-      throw problem(`${position}: ${JSON.stringify(thing)} is not a supported direct property for ${on}${variant ? ' ' + key : ''}. Color properties on variant-based parts require an explicit variant.`);
+    // The census-driven property checks of the fixed editor (Astryx 0.7.17
+    // checkOne's property path), in the fixed order. The curated per-part
+    // property list is gone: a property the fixed editor accepts writes here,
+    // and each no-effect refusal is worded as the fixed editor words it.
+    if (!spreadDestination) {
+      // The fixed editor checks a row against the settings already saved,
+      // never against itself: the compile's cross-row reads (an edge the
+      // theme gives the part, an outline style another row sets) exclude
+      // the row being written.
+      const self = x => x === row ||
+        (x?.source === row.source && x?.on === row.on && x?.thing === row.thing &&
+          String(x?.value) === String(row.value) && x?.when === row.when && x?.state === row.state &&
+          x?.mode === row.mode && Boolean(x?.only) === Boolean(row.only || row.memberOnly));
+      const others = (rows ?? []).filter(x => !self(x));
+      const noEffect = editorPropertyNoEffect(editorPropertyChecksInput(), {
+        on, thing: name, value, when: row.when, state: row.state,
+        only: row.only || row.memberOnly,
+      }, {settings: others});
+      if (noEffect) {
+        throw refusal(problem, `${position}: ${noEffect}`, {code: 'ERR_THEME_NO_EFFECT'});
+      }
+    }
+    void stateProperty;
+    void layerBackgroundProperty;
+    if (name === 'font') {
+      throw problem(`${position}: font --on takes body, heading, or code. For one part's font use font-family, and the other parts of the font shorthand one by one.`);
     }
     property = camel(name);
   }
+  if (source === 'property') refuseModeOnNonColor(problem.row ?? row, position, problem);
   if (mode !== undefined && (!validMode(mode) || !isColor && !isModeBackground)) {
     throw problem(`${position} cannot set mode ${JSON.stringify(mode)} for ${property} on ${on}.`);
   }
@@ -3388,11 +6124,17 @@ function applyDirectComponentSetting({
     });
     return;
   }
+  if (half && when == null && source === 'property' && !spreadsVariantModePaint &&
+      censusVariantsReading(editorPropertyChecksInput(), on, property, row.state).length) {
+    writeVariantModeSplit({
+      target: on, components, baseComponents, compileNotes, rows, interaction,
+      property: property === 'background' ? 'backgroundColor' : property, mode: half, value,
+      state: row.state ?? null, rowOn: row.on, rowThing: row.thing,
+    });
+    return;
+  }
   const isLayerGradient = layerBackgroundParts.has(on) &&
     (property === 'background' || property === 'backgroundImage') && backgroundGradient.test(value);
-  if (half && part.variants && !variant && !groupedContainer && !isButtonModeGradient && !isLayerGradient) {
-    throw problem(`${position}: set an explicit variant for a mode-specific ${on} color.`);
-  }
   if (half && isButtonFillColor) property = 'backgroundColor';
   const target = components[on] ??= {};
   if (on === 'heading' && property === 'color') {
@@ -3412,30 +6154,32 @@ function applyDirectComponentSetting({
   const styles = half ? block[`@${half}`] ??= {} : block;
   const selector = interaction?.selector;
   const targetStyle = selector ? styles[selector] ??= {} : styles;
+  // One radius for a part whose corners Core draws by position (a button
+  // squares the joins inside a button group; a button group's outer corners
+  // are its end buttons'): its corner token on the part, so every position
+  // keeps its own corner. A base rule that writes the part's own radius
+  // would win over the token: the radius is written there as before.
+  if (source === 'property' && property === 'borderRadius' && row.mode == null &&
+      splitTop(String(value).trim(), ' ').length === 1 && !String(value).includes('/')) {
+    const baseWrites = [baseComponents?.[on]?.base, when == null ? undefined : baseComponents?.[on]?.[when]]
+      .some(rule => rule && typeof rule === 'object' && 'borderRadius' in rule);
+    if (!baseWrites) {
+      const cornerToken = positionalCornerToken(editorPropertyChecksInput(), on);
+      if (cornerToken) property = cornerToken;
+    }
+  }
   if (derivedContainerPaddingProperties.includes(kebab(property))) {
     const sharedCard = interactiveCardParts.includes(on);
     if (sharedCard || derivedContainerPaddingTargets.has(on)) {
-      const words = property === 'padding' ? splitTop(value.trim(), ' ') : [];
-      const physical = property === 'paddingLeft' || property === 'paddingRight' ||
-        (words.length === 4 && words[1] !== words[3]);
-      const authoredSide = ['ltr', 'rtl'].some(direction =>
-        authorPaddingAt(authoredPadding, on, key, selector, direction).size > 0,
-      );
-      if (sharedCard || physical || authoredSide || ['ltr', 'rtl'].some(direction =>
-        Object.hasOwn(styles, editorPaddingDirection(key, selector, direction)),
-      )) {
-        // Keep earlier shorthands in order when a physical setting first
-        // splits this scope into its LTR and RTL declarations.
-        const declarations = Object.entries(targetStyle).filter(([name]) =>
-          derivedContainerPaddingProperties.includes(kebab(name)),
-        );
-        for (const [name] of declarations) delete targetStyle[name];
-        declarations.push([property, value]);
-        writeDirectionalPadding({
-          components, baseComponents, authoredPadding, compileNotes, on, owner: sharedCard ? 'card' : on, key, styles, selector, declarations,
-        });
-        return;
-      }
+      // A padding on a part whose box reads Core's padding variables is
+      // resolved with the rest of that part's padding after every setting
+      // (the fixed queuePadding/emitPadding). Without a queue the write is
+      // a throwaway probe (vetting), where nothing reads the shape.
+      paddingQueue?.push({
+        target: on, owner: sharedCard ? 'card' : on, key, selector,
+        keyed: interaction?.keyed ? [...interaction.keyed] : [], property, value,
+      });
+      if (paddingQueue) return;
     } else if (writeOwnBoxPadding({
       styles, targetStyle, authoredPadding, on, key, selector, property, value, compileNotes,
     })) {
@@ -3460,23 +6204,12 @@ function applyDirectComponentSetting({
     }
   }
   if (property === 'color') {
-    const tokens = on === 'toast' || on === 'lightbox' ? mediaSurfaceTextTokens : innerNavTextTokens[on];
-    if (tokens) writeTextColorTokens(targetStyle, tokens, value);
-  }
-  if (derivedContainerPaddingTargets.has(on) && property.startsWith('padding')) {
-    if (key === 'base' && !selector) {
-      const sides = Object.keys(paddingSides(property, value, 'ltr'));
-      for (const [pseudo, reset] of Object.entries(targetStyle)) {
-        if (!pseudo.startsWith(':where(.astryx-') || typeof reset !== 'object' || reset == null) continue;
-        for (const side of sides) delete reset[`--astryx-${on}-padding-${side}`];
-      }
-    }
-    const superseded = property === 'padding'
-      ? derivedContainerPaddingProperties.map(camel)
-      : property === 'paddingInline'
-        ? ['paddingInlineStart', 'paddingInlineEnd']
-        : [];
-    for (const name of [...superseded, property]) delete targetStyle[name];
+    // The fixed build also writes a part's color into the text tokens its
+    // inner elements read (innerTextTokens), after --color-on-dark/light on
+    // a part drawn on a media surface with no color of its own.
+    const {innerText, mediaText} = oracleTables();
+    const tokens = [...(mediaText.includes(on) ? mediaSurfaceTextTokens : []), ...(innerText[on] ?? [])];
+    if (tokens.length) writeTextColorTokens(targetStyle, tokens, value);
   }
   if (half && isModeBackground) {
     const previousImage = coveringBackground(backgroundScopes(
@@ -3489,13 +6222,84 @@ function applyDirectComponentSetting({
     }
     setModeBackground(targetStyle, property, value);
   } else {
-    targetStyle[property] = property === 'boxShadow' && shadowCardParts.includes(on)
-      ? composeCardShadow(value)
+    targetStyle[property] = property === 'boxShadow'
+      ? (shadowCardParts.includes(on) ? composeCardShadow(on, value) : withCoreShadowLayers(editorPropertyChecksInput(), on, value))
       : value;
+  }
+  if (property === 'boxShadow' && row.state == null) {
+    writeRingStates({components, rows, target: on, when, value: targetStyle[property]});
+  } else if (property === 'boxShadow' && /^(?:hover|active)$/.test(String(row.state ?? '')) &&
+      !(rows ?? []).some(y =>
+        y?.source === 'property' && kebab(String(y.thing ?? '')) === 'box-shadow' && y.state == null &&
+        enginePartsOf(editorPropertyChecksInput(), y).includes(on))) {
+    // A hover or press shadow on a ringed part: Core draws its hover ring
+    // only while the part is not focused, so a focused part keeps its focus
+    // ring under the mouse. The focus look, written after the theme's hover
+    // rule, wins while both hold.
+    writeRingStates({components, rows, target: on, when, value: null});
+  }
+  if (property === 'boxShadow' && row.state != null && when == null && typeof value === 'string') {
+    // A state shadow for the whole part that keeps Core's ring in it: each
+    // status that rings itself its own way in that state keeps its own ring
+    // there, in place of the plain one.
+    const input = editorPropertyChecksInput();
+    const at = input.map[on]?.at?.['box-shadow'] ?? {};
+    const inState = key => new RegExp(`\\s:${row.state}(?![\\w-])`).test(key);
+    const plain = Object.entries(at).find(([key, x]) =>
+      inState(key) && !/\bstatus=/.test(key) && !/^\s*none\s*$/.test(String(x)))?.[1];
+    if (plain && String(value).includes(String(plain))) {
+      for (const [key2, ring] of Object.entries(at)) {
+        const status = /\bstatus=([\w-]+)/.exec(key2)?.[1];
+        if (!status || !inState(key2) || String(ring) === String(plain)) continue;
+        if ((rows ?? []).some(y =>
+          y?.source === 'property' && kebab(String(y.thing ?? '')) === 'box-shadow' &&
+          y.state === row.state && y.when === `status:${status}` &&
+          enginePartsOf(input, y).includes(on))) continue;
+        const scopes = components[on] ??= {};
+        const scopeKey = [`status:${status}`, ...(interaction?.keyed ? [...interaction.keyed] : [])].join('+');
+        const block2 = scopes[scopeKey] ??= {};
+        const pseudo2 = interaction?.selector;
+        (pseudo2 ? (block2[pseudo2] ??= {}) : block2).boxShadow = String(value).replace(String(plain), String(ring));
+      }
+    }
   }
 }
 
 /** Mirror an AppShell page background on its navigation and reveal it through main. */
+/**
+ * A saved entry's state on a part read as the part's own spelling, as the
+ * fixed editor's savedStateRead (the census half of its state reader) reads
+ * it: each `+` piece in the part's own name for it (toggle-button's
+ * `is-pressed` is its isPressed), deduplicated and in the part's state
+ * order, or null when the part is unknown or a piece names no state of it.
+ * The settings loader uses it to persist the spelling a change saves.
+ */
+export function editorSavedStateRead(on, state) {
+  const axis = oraclePaintedTogetherAxes[on];
+  if (!axis || typeof state !== 'string') return null;
+  const keys = canonicalOracleStateKeys(on, state);
+  return keys.length && keys.every(key => axis.states.includes(key)) ? keys.join('+') : null;
+}
+
+/**
+ * The states a part reflects, as the editor's tables know them: the pinned
+ * core doc states plus the interaction states the editor compiles selectors
+ * for. Used by the source diagnostics to read bare state keys and to
+ * suggest a state a pseudo-class typo is near.
+ */
+export function editorPartStates(on) {
+  return oraclePaintedTogetherAxes[on] ? [...oraclePaintedTogetherAxes[on].states] : [
+    ...(reflectedPartStates[on] ?? []),
+    ...Object.keys(rowPseudoStates[on] ?? {}),
+  ];
+}
+
+/** The variable names a part reads (its public tokens and its own local variables). */
+export function editorPartVariableNames(on) {
+  const part = parts[on];
+  return [...(part?.tokens ?? []), ...(part?.localTokens ?? [])];
+}
+
 export function linkPageBackground(components, compileNotes) {
   const page = components['app-shell']?.base;
   if (!page) return;

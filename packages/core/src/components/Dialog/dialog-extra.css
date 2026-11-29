@@ -21,14 +21,16 @@
 
 @layer astryx-base {
   /* 官方 focusOutlineStyles.focusVisible 的默认值（非键盘焦点时清空 outline，
-   * 与 Button/ClickableCard 的等价翻译一致）。 */
-  .astryx-dialog {
+   * 与 Button/ClickableCard 的等价翻译一致）。只在模态路径：官方内联预览路径
+   * （isInline，Dialog.tsx inline rendering path）只组合 layerTextReset /
+   * layerStructureReset / styles.inlineWrapper，没有 focusOutlineProps。 */
+  .astryx-dialog:not(.astryx-dialog__inline) {
     outline-width: 0;
     outline-style: none;
     outline-offset: 0;
   }
 
-  .astryx-dialog:focus-visible {
+  .astryx-dialog:not(.astryx-dialog__inline):focus-visible {
     outline-width: var(--focus-outline-width);
     outline-style: var(--focus-outline-style);
     outline-color: var(--focus-outline-color);

@@ -3,6 +3,8 @@
 // （无选中组的 Tab 入口修正与 Tab 离开整组）/ 行点击委托 / 受控绑定。
 
 import {afterEach, describe, expect, it, vi} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {createSSRApp, defineComponent, h, nextTick, type Component} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {enableAutoUnmount, mount} from '@vue/test-utils';
@@ -193,6 +195,22 @@ describe('RadioList', () => {
 });
 
 describe('RadioListItem', () => {
+  it('keeps the upstream cellWithoutLayer press matrix explicit', () => {
+    const source = readFileSync(
+      join(process.cwd(), 'packages/core/src/components/RadioList/RadioList.vue'),
+      'utf8',
+    );
+    // RadioListItem.tsx: 行不是合成层按压表面。background-image 永远 none；
+    // ::before 不生成；但 coarse 下保留 pressRelease，因为圆圈 image 仍读强度。
+    expect(source).toContain('background-image: none;');
+    expect(source).toContain('isolation: auto;');
+    expect(source).toContain('content: none;');
+    expect(source).toContain(
+      "[data-astryx-press='fading'] {\n      animation-name: astryx-item-press-release;",
+    );
+    expect(source).toContain('--_radio-row-press: var(--color-overlay-pressed);');
+  });
+
   it('throws when used outside RadioList', () => {
     expect(() => mount(RadioListItem as Component, {props: {label: 'X', value: 'x'}})).toThrow(
       /must be used within an RadioList/,

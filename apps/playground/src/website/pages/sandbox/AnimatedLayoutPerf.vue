@@ -114,9 +114,9 @@ const comparison = {noBaseline: 'no baseline', noValue: 'baseline saved'};
               <SegmentedControlItem value="on" label="With handle" />
               <SegmentedControlItem value="off" label="No handle" />
             </SegmentedControl>
-            <Button :label="running ? 'Running…' : 'Run benchmark'" :on-click="start" :is-disabled="running" />
-            <Button label="Stop" variant="secondary" :is-disabled="!running" :on-click="stop" />
-            <Button label="Save as baseline" variant="secondary" :is-disabled="running || metrics.walkMs === null" :on-click="save" />
+            <Button :label="running ? 'Running…' : 'Run benchmark'" :onClick="start" :is-disabled="running" />
+            <Button label="Stop" variant="secondary" :is-disabled="!running" :onClick="stop" />
+            <Button label="Save as baseline" variant="secondary" :is-disabled="running || metrics.walkMs === null" :onClick="save" />
           </HStack>
         </Section>
         <Grid :columns="{minWidth: 360, max: 2}" :gap="4">

@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavMegaMenuFeaturedCard.tsx（类型部分）
 
+import type {Component, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 /** 官方 `TopNavMegaMenuFeaturedCardProps`（`BaseProps<HTMLDivElement>`）。 */
@@ -21,7 +22,7 @@ export interface TopNavMegaMenuFeaturedCardProps {
   /** CTA 链接 URL。 */
   linkHref?: string;
   /** 标准 body 下方追加的自定义内容。Vue 推荐默认插槽。 */
-  children?: unknown;
+  children?: VNodeChild | Component;
   /** 普通 CSS 属性对象（ADR-5）。 */
   xstyle?: XStyle;
   className?: string;

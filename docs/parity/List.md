@@ -69,16 +69,17 @@ itemKey/class/id。新增单测：ListItem 重渲染后编号共享列仍为两�
   （去引号形式）文本不同；涉及 `decimal` / `lowerAlpha` / `lowerRoman` / `handle` / `listStyles.list`。
 - `counterStart` ⚠️：官方 StyleX 动态 `counter-reset: astryx-list {{value}}` → Vue「类 + 内联
   `--astryx-list-counter`」变量（ADR-4 已批准模式）。
-- `overflow-inline`：spec 抽取为逻辑属性，实际行为由 `overflow-x: clip` 承担（两者都写）。
+- `overflowInline: 'clip'`：StyleX 编译期别名把它输出为 `overflow-x: clip`（astryx.css 无 `overflow-inline`），Vue 只写编译后的 `overflow-x`；parity:css 官方一侧按同一别名表比较（scripts/parity/normalize.mjs `STYLEX_PROPERTY_ALIASES`）。
 
 ## 未覆盖 / 遗留
 
 - ListItem 的触摸命中带已接线（`useHitAreaWatch` + `astryx-list-item--hit-area::after`，
-  见 `docs/parity/composables.md` §5）；`travelling` 的置顶仍未完整移植。
-- Swipe：`List` 的 `overflow-inline: clip`（官方「行滑出时裁剪」）已存在；`ListItem` 的
+  见 `docs/parity/composables.md` §5）；`travelling` 的置顶已随 `useListLayoutMotion` 移植
+  （交叉两行中较长 glide 上浮，见下节）。
+- Swipe：`List` 的 `overflow-x: clip`（官方 `overflowInline: 'clip'`，「行滑出时裁剪」）已存在；`ListItem` 的
   `swipe` 经 `swipeWithItemKey(swipe, itemKey)` 交给 `Item`，面板与手势已接线（手势/动画曲线
   为最小等价，见 `docs/parity/Swipe.md`）。`travellingStyles.raisedSwipeRow`（触摸下抬起
-  正在滑动的行）依赖布局动画子系统，未移植。
+  正在滑动的行）的 z-index 规则在 `Item/pressLayer.css`，随 travelling 标记生效。
 - 官方 `Item` 的 `layout="inline"` / `labelLines` / `interactiveRef` 完整委托语义（Vue 用 `interactiveEl`）
   未在 ListItem 对外暴露（ListItem 的 props 面不变）。
 - 依赖 Item 的其它消费方（CheckboxList / RadioList / DropdownMenu / Selector）尚未改为复用 Item；
@@ -88,7 +89,26 @@ itemKey/class/id。新增单测：ListItem 重渲染后编号共享列仍为两�
 ## 重排与动画接线
 
 - `createReorderable` 以实际 DOM 顺序为准，支持固定行边界、键盘或 hint 按钮移动、鼠标拖拽和触摸停留，应用处理提交回调。通过共享播报通道报告选取、落点、取消和模式退出。
-- Vue 在更新前后测量带键行。卸载前捕获当次列表更新已登记的滑动行及面板动画帧，以保留退场画面。共享动画句柄负责外部内容的滑动，行内补进出场及位置变化。复杂手势中断的逐帧重定位和拖放释放的合成器曲线仍有差异。
+- 布局更新（本轮，`useListLayoutMotion` = 官方 `listLayoutUpdates.ts` 611 行的逐函数移植）：
+  - `onBeforeUpdate` 测量（等价官方 `LayoutChangeSnapshot`/getSnapshotBeforeUpdate）：±1 视口内带键行的
+    位置（扣除行自己的纵向位移）、行位移（`readTranslation`）、行进顺序；报告视野内每行 + 最后一行。
+  - 退场用官方僵尸行方案：被移除的行按原序放回（`data-astryx-leaving` + inert + aria-hidden + 负
+    margin 让出空间），`holdLayoutExit` 播退场，播完移除；视野外/未被报告的行随提交立即而去。
+  - `keepPresentation` 已移植：ListItem `onBeforeUnmount`（行仍在文档、子组件清理之前）为被报告的行
+    `commitStyles` 记录行与部件的动画呈现并恢复原件；放回时 `showAsItLeft` 写回记录——退场画面即
+    离开时的画面（如 swipe 的行进位移）。
+  - swipe 位移结算（`settleTranslation`）：退场前位移挪到子元素，行在自己的盒子里、视野内退出。
+  - 进入（`playLayoutChange`）、FLIP 共享批次、交叉行较长 glide 上浮（`travelling`）、重排会话自己的
+    提交不测量（`ownsCommit`）均与官方一致。
+  - 有界偏差两条：① 官方 `landLayoutGlideSideways` 以 WAAPI `setKeyframes` 把 swipe 退场行 glide 的
+    横向分量单独拆出保留纵向滑动；本移植 motion 内核无单轴拆分接口，用 `landLayoutGlide` 整段落位——
+    仅同一次提交移除多行且下方被移除行带 swipe 位移时可观察（单行移除时纵向移动为零，完全一致）。
+    ② 官方批次「下一帧无人认领即丢弃」自清路径在 motion 内核中尚未移植；同序提交改为照常 flush
+    批次——仅同序提交本身改变行布局时可观察（官方不动画，本移植滑到位）。
 - MarkerScope、EdgeScope 和静态标记使用 Layer 上下文边界。任务标记使用只读 CheckboxInput。
 - 拖拽副本采用静态惯性克隆与视口坐标。官方以列表内副本和计数器交接保留有序编号，Vue 的拖拽副本目前独立于原列表计数器。
-- 本批未运行验收，待全仓改动完成后由 Lead 统一执行。
+- 本轮验收：`vitest run packages/core/src/components/List` 2 files / 51 tests ✅（List 33：SSR、
+  插槽、重排作用域、travelling 标记 + 布局更新 17 例——僵尸放回/让位/退场移除/FLIP/视野外即去/
+  同序不制造僵尸/keepPresentation 记录恢复/no-op/容错/未报告不记录/在飞 glide 承接连续性/
+  settleTranslation/readTranslation/进入渐显/多行移除顺序/批次不污染/swipe 结算集成；ListItem 18）；
+  `vue-tsc -p packages/core` 0 error ✅。

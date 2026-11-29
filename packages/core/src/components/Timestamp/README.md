@@ -5,6 +5,8 @@
 
 以 `Text` 包裹的语义 `<time datetime="ISO 8601">` 展示相对/绝对时间；服务端与首帧按官方规则渲染 UTC 全量 `date_time`（hydration 稳定），客户端挂载后切到真实形态。`hasTooltip`（默认开）在客户端把可复制的多时区悬停卡片挂到既有 `<time>` 上（不改 DOM）。
 
+历法与官方一致走 `InternationalizationProvider` 的 `calendar`：可见的 `date*`/`date_time`、相对格式 aria-label 的完整日期、默认/配置的 hover 卡片行中所有 date-bearing 输出都使用该历法；`time`、相对短语、`system_*` 与 `unix_seconds` 按官方保持原行为。相对/auto 的 SSR 占位仍固定为 Gregorian + UTC。
+
 ## 文件
 
 | 文件 | 内容 |
@@ -13,7 +15,7 @@
 | `TimestampHoverCard.vue` | 悬停卡片外壳：`useHoverCard()` 低层 API 把卡片锚到既有 `<time>`，上报打开卡片 id |
 | `TimestampHoverCardContent.vue` | 卡片内容：语义 `<dl>` 网格（label / value / action 列）+ 行内复制按钮 |
 | `Timestamp.types.ts` | `TimestampProps/Format/TooltipEntry/TooltipFormat/TooltipLine` |
-| `Timestamp.format.ts` | `formatInstant`/`formatZoneName`/`formatRelativeTime`/`resolveTimezoneID`/`getWallClock`/`formatTooltipLines`（官方四文件逐行复刻） |
+| `Timestamp.format.ts` | `formatInstant`/`formatZoneName`/`formatRelativeTime`/`resolveTimezoneID`/`getWallClock`/`formatTooltipLines`（官方四文件逐行复刻；历法格式化委托共享 `i18n/calendarSystem`） |
 | `Timestamp.fixtures.ts` | parity:dom 输入（27 条，SSR 关闭态） |
 | `Timestamp.test.ts` | SSR 全格式 + 客户端相对时间 + aria + live + 悬停卡片 + `formatTooltipLines` |
 | `index.ts` | 导出组件与类型 |
@@ -71,7 +73,6 @@
 ## 已登记偏差
 
 - 卡片不做官方 `React.lazy` + `Suspense` 的代码分割：`TimestampHoverCard` 静态导入，由客户端 `onMounted` 后才渲染。SSR 关闭态 DOM 与官方一致（官方 SSR 的 fallback 为 `null`）。
-- 卡片内容的历法固定走 `gregory`（与本组件既有差异一致：官方经 `useCalendarSystem` 传 calendar；Vue 版显示文本同样未接线非 gregory）。
 - Escape 关闭后不把焦点还给 `<time>`（沿用 HoverCard 的已登记裁剪）。
 
 ## 验收

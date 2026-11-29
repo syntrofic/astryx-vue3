@@ -5,12 +5,13 @@
  * @position 契约 §7。
  */
 
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount, flushPromises} from '@vue/test-utils';
 
 import NumberInput from './NumberInput.vue';
+import type {NumberInputEntryError} from './NumberInput.types';
 
 async function renderSsr(props: Record<string, unknown>): Promise<string> {
   const app = createSSRApp({render: () => h(NumberInput, props as never)});
@@ -120,14 +121,22 @@ describe('NumberInput — 交互', () => {
     wrapper.unmount();
   });
 
-  it('不可读文本在 blur 后保留并显示拒绝（aria-invalid + alert）', async () => {
-    const wrapper = mount(NumberInput, {props: {label: 'Q', value: 1}});
+  it('不可读文本在 blur 后保留并显示拒绝，entry error 恰好报告一次', async () => {
+    const onEntryErrorChange = vi.fn<(error: NumberInputEntryError | null) => void>();
+    const wrapper = mount(NumberInput, {
+      props: {label: 'Q', value: 1, onEntryErrorChange},
+    });
     const input = wrapper.find('input');
     await input.setValue('abc');
     await input.trigger('blur');
     expect((input.element as HTMLInputElement).value).toBe('abc');
     expect(input.attributes('aria-invalid')).toBe('true');
     expect(wrapper.text()).toContain('Invalid number');
+    expect(onEntryErrorChange).toHaveBeenCalledTimes(1);
+    expect(onEntryErrorChange).toHaveBeenCalledWith(
+      expect.objectContaining({kind: 'unreadable', text: 'abc'}),
+    );
+    expect(wrapper.emitted('entry-error-change')).toHaveLength(1);
     wrapper.unmount();
   });
 

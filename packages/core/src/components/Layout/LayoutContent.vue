@@ -4,15 +4,16 @@
     v-bind="theme"
     :class="[rootClasses, props.className]"
     :style="toStyle(props.xstyle)"
-    :role="region.role"
-    :aria-label="region.ariaLabel">
-    <slot />
+    :role="regionRole"
+    :aria-label="regionAriaLabel">
+    <slot><ContentFallback /></slot>
   </div>
 </template>
 
 <script setup lang="ts">
-import {computed, onBeforeUnmount, onMounted, ref, useTemplateRef} from 'vue';
+import {computed, defineComponent, type VNodeChild} from 'vue';
 import {themeProps, toStyle} from '../../utils';
+import {useScrollRegionProps} from '../../composables/useScrollRegionProps';
 import type {LayoutContentProps} from './LayoutContent.types';
 import {useLayoutContainer, useLayoutSlots} from './contexts';
 import {classes, layoutStyleKey, spacingKey} from './layoutStyles';
@@ -22,12 +23,11 @@ import {classes, layoutStyleKey, spacingKey} from './layoutStyles';
  *
  * 官方来源：`@astryxdesign/core@0.7.17 src/Layout/LayoutContent.tsx`（254 行）。
  * DOM：单根 div（`astryx-layout-content`），role/aria-label 来自
- * `useScrollRegionProps` 语义：无 caller role 且可滚动且内容溢出时，region 变成
- * 命名 group（默认 "Content"）。SSR 下不测量，因此不输出 role/aria-label。
- *
- * TEMP-PENDING 溢出测量：官方用共享 `observeMainOverflow`（ResizeObserver 单例 +
- * i18n）；Vue 版在 `onMounted` 用最小 ResizeObserver 实现同样的 `overflows` 语义，
- * 文案暂用英文 "Content"（i18n 模块尚未移植）。
+ * `useScrollRegionProps`（`composables/useScrollRegionProps.ts`，镜像官方
+ * `hooks/useScrollRegionProps.ts`）：无 caller role 且可滚动且内容溢出时，
+ * region 变成命名 group（caller `label` 优先，否则译文
+ * `@astryx.scrollRegion.label`，英文 "Content"）。SSR 下不测量（`overflows`
+ * 初始 false），因此不输出 role/aria-label，与官方初始渲染逐字符一致。
  */
 defineOptions({name: 'LayoutContent', inheritAttrs: true});
 
@@ -35,34 +35,24 @@ const props = withDefaults(defineProps<LayoutContentProps>(), {
   isScrollable: true,
 });
 
-const rootEl = useTemplateRef<HTMLDivElement>('rootEl');
+/** 默认插槽缺省时的 `children` prop 回退：渲染位直出（与 ButtonGroup 同一模式）。 */
+const ContentFallback = defineComponent({
+  setup: () => () => props.children as VNodeChild,
+});
+
 const slots = useLayoutSlots();
 const container = useLayoutContainer();
-const overflows = ref(false);
 
-let observer: ResizeObserver | null = null;
-onMounted(() => {
-  const el = rootEl.value;
-  if (el == null || !props.isScrollable || props.role != null) return;
-  if (typeof ResizeObserver === 'undefined') return;
-  const update = () => {
-    overflows.value = el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
-  };
-  observer = new ResizeObserver(update);
-  observer.observe(el);
-  update();
-});
-onBeforeUnmount(() => {
-  observer?.disconnect();
-  observer = null;
-});
-
-const hasRole = computed(() => props.role != null);
-const isGroup = computed(() => !hasRole.value && props.isScrollable && overflows.value);
-const region = computed(() => ({
-  role: props.role ?? (isGroup.value ? ('group' as const) : undefined),
-  ariaLabel: props.label ?? (isGroup.value ? 'Content' : undefined),
-}));
+/**
+ * 官方 `useScrollRegionProps({isScrollable, role, label})` + `useMergedRefs(ref, region.ref)`：
+ * Vue 版 composable 返回的 `elementRef` 直接作根模板 ref（同时 expose 为 `el`）。
+ */
+const {elementRef: rootEl, role: regionRole, ariaLabel: regionAriaLabel} =
+  useScrollRegionProps({
+    isScrollable: () => props.isScrollable,
+    role: () => props.role,
+    label: () => props.label,
+  });
 
 const isZeroPadding = computed(() => props.padding === 0);
 const theme = computed(() =>

@@ -88,7 +88,22 @@ export async function captureOpenSamples() {
 
     const before = new Set(currentLayers());
     const opened = () => currentLayers().filter(layer => !before.has(layer));
-    (opener ?? trigger)?.click();
+    if (context) {
+      // A context menu has no collapsed aria-haspopup control to press: its
+      // layer belongs to the trigger area itself. Right-click that area as a
+      // person does, rather than only toggling the sample's wrapper state.
+      const target = content.querySelector('.astryx-context-menu__trigger') ?? content.firstElementChild;
+      const rect = target?.getBoundingClientRect();
+      target?.dispatchEvent(new MouseEvent('contextmenu', {
+        button: 2,
+        clientX: (rect?.left ?? 0) + Math.min(40, Math.max(1, (rect?.width ?? 2) / 2)),
+        clientY: (rect?.top ?? 0) + Math.min(40, Math.max(1, (rect?.height ?? 2) / 2)),
+        bubbles: true,
+        cancelable: true,
+      }));
+    } else {
+      (opener ?? trigger)?.click();
+    }
     await nextFrame();
     await nextFrame();
     if (opened().length === 0 && trigger instanceof HTMLInputElement) {

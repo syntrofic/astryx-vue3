@@ -1,6 +1,10 @@
 <template>
   <div ref="flowEl" :class="flowClass">
-    <slot />
+    <!-- 官方 `{children}`：React 的 children 是 prop。Vue 默认插槽优先；
+         无插槽时回退到 children prop（目录树/factory 以 prop 形式传子节点，
+         与 ButtonGroup 的 GroupContent 同款）。 SSR 因此渲染出每个 step 的
+         hidden dialog（官方同款），而不是空宿主。 -->
+    <slot><SwitcherChildren /></slot>
   </div>
 </template>
 
@@ -21,7 +25,7 @@
  * - 与其他原生模态深层交错时的顶层重排。
  */
 
-import {computed, nextTick, onBeforeUnmount, provide, ref, shallowRef, useAttrs, watch} from 'vue';
+import {computed, defineComponent, nextTick, onBeforeUnmount, provide, ref, shallowRef, useAttrs, watch} from 'vue';
 import {returnFocusForLastInput} from '../../utils/focusReturn';
 import type {BottomSheetSwitcherPhase} from './BottomSheetSwitcher.context';
 import {isHTMLElement, useIsHydrating} from '../../composables';
@@ -42,6 +46,9 @@ const props = withDefaults(defineProps<BottomSheetSwitcherProps>(), {
 });
 
 const isHydrating = useIsHydrating();
+// 官方 `{children}` 的 Vue 投影：props.children 作为无插槽时的回退内容
+// （ButtonGroup 的 GroupContent 同款）。
+const SwitcherChildren = defineComponent({setup: () => () => props.children});
 const activeSheet = computed(() =>
   isHydrating.value ? null : (props.activeSheet ?? null),
 );

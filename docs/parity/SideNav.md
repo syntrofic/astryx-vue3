@@ -69,3 +69,46 @@
   `drawerFooter/drawerFooterIcons`）；`inheritAttrs:false` + 每个单根分支手工合并 attrs。
 - 测试：SideNav 家族 31 例（新增 resizable 5 例 + 渲染形态 3 例），AppShell 23 例
   （新增 sideNav-only topbar/drawer 各 1 例）。
+
+## 浮层结构说明（2026 浮层所有权对齐）
+
+- SideNavHeading 的浮层已迁回官方双层结构（见 SideNavHeading.md）。
+- **SideNavItem 折叠态子菜单已迁回官方 bare usePopover 结构**（2026-11-28 收口）：
+  直接 `<button>` + 受控 `<Layer>` + `<PopoverSurfaceBox>`，与上游逐属性对齐——
+  trigger 带 `aria-haspopup="dialog"`/boolean `aria-expanded`/`aria-controls` 指向
+  layer id、无 popovertarget、无 keydown；layer 承载 `astryx-side-nav__popover-gap`
+  margin 类（官方在 render xstyle）、无 match-trigger/viewport-fit/padding/入场动画；
+  表面无 id、`tabindex="-1"`、仅打开时带 `role="dialog" aria-modal aria-label`；
+  关闭时 layer 常驻（keeps-mounted，上游 `lazyMount:false`）；trap-focus 开启
+  （上游 usePopover 恒定 trap）；hover 使用 `useMenuHover` 的
+  `clickGuardMs:0, ownsFocus:false`，不挂 menuRef/triggerEl——安全三角关闭、
+  leave 为纯 200ms 延迟；禁用折叠父项仍可打开 flyout（移除额外的 `!isDisabled`
+  偏差）；click-open 自动聚焦首个内容控件、hover-open 跳过 autofocus。回归测试
+  7 个（SideNav 套件 38/38），census oracle 门禁 2/2。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 选中行补 `color: inherit`：官方 `navItemStyles.selected` 的 `color: {default: null, …}` 撤销 `navItemStyles.item` 的 text-primary（MobileNav 抽屉里选中行文字取抽屉颜色）。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。
+
+## 主题 census 对齐（2026-11-29，press-release / 焦点环 / 缩进）
+
+- **行为修正：`collapsible` 缺省即折叠**。官方 `collapsible` 析构无默认值（`undefined`），
+  `isItemCollapsible = hasChildren && collapsible !== false` —— 缺省（undefined）即可折叠；
+  Vue 布尔转型把缺省变成 false。withDefaults 显式 `collapsible: undefined` 保持官方
+  nullish 语义。影响：带 children 且未传 collapsible 的 SideNavItem 现在渲染折叠 chevron，
+  且有 href/onClick 时渲染 row-wrapper（独立 toggle）。census 样例因此出现官方同款
+  `<div>` 行容器（oracle `tags: [button, div, a]`）。
+- 行组合对齐官方 itemStyleArgs：普通行/wrapper/rail 统一组合
+  `interactionOverlayStyles.backgroundColor`（hover/active overlay、按压涂装与
+  释放动画）+ `focusOutlineStyles.focusVisible`（普通行/rail）/ `focusWithinFirstChild`
+  （actions wrapper）/ `suppressed`（actions 主控件）；独立 toggle 组合
+  overlay + focusVisible（官方 `focusOutlineProps.focusVisible(styles.expandToggle,
+  interactionOverlayStyles.backgroundColor)`）。
+- 嵌套缩进改走官方动态样式形态：类规则 `.astryx-side-nav__indent { padding-inline-start:
+  var(--x-paddingInlineStart) }` + 元素内联 `--x-paddingInlineStart: calc(…)`（原直接内联
+  paddingInlineStart）。普通行含行基础 padding（sm/md），wrapper primary 纯步进（primary）。
+- `navItemStyles.selected` 补 `:hover` 保 fill 规则（`@media (hover:hover)` 内
+  `:hover:where(:not(:disabled,[aria-disabled=true]))` → `--color-neutral`），并提权
+  （`.astryx-side-nav-item` 前缀链）使选中态覆盖共享 overlay 的 hover/active/press 涂装。

@@ -1,0 +1,118 @@
+{
+  "renderer": "vue",
+  "mode": "affected",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": [
+        {
+          "name": "Markdown",
+          "pkg": "@syntrofic/core",
+          "key": "core__Markdown",
+          "sourceImport": "@syntrofic/core/Markdown"
+        },
+        {
+          "name": "Swipe",
+          "pkg": "@syntrofic/core",
+          "key": "core__Swipe",
+          "sourceImport": "@syntrofic/core/Swipe"
+        },
+        {
+          "name": "Tooltip",
+          "pkg": "@syntrofic/core",
+          "key": "core__Tooltip",
+          "sourceImport": "@syntrofic/core/Tooltip"
+        }
+      ]
+    },
+    {
+      "slice": "2/8",
+      "targets": [
+        {
+          "name": "CommentComposer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CommentComposer",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "ListInput",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ListInput",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaSeekButton",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaSeekButton",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "SankeyChart",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__SankeyChart",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "RichTextEditor",
+          "pkg": "@syntrofic/richtext",
+          "key": "richtext__RichTextEditor",
+          "sourceImport": "@syntrofic/richtext"
+        }
+      ]
+    },
+    {
+      "slice": "3/8",
+      "targets": [
+        {
+          "name": "CheckboxList",
+          "pkg": "@syntrofic/core",
+          "key": "core__CheckboxList",
+          "sourceImport": "@syntrofic/core/CheckboxList"
+        },
+        {
+          "name": "ChartDot",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartDot",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "4/8",
+      "targets": []
+    },
+    {
+      "slice": "5/8",
+      "targets": [
+        {
+          "name": "ThreeDScatterGL",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDScatterGL",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "6/8",
+      "targets": []
+    },
+    {
+      "slice": "7/8",
+      "targets": []
+    },
+    {
+      "slice": "8/8",
+      "targets": [
+        {
+          "name": "TabBarItem",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TabBarItem",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

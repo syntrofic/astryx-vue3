@@ -141,4 +141,41 @@ describe('ContextMenu (interaction)', () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
     wrapper.unmount();
   });
+
+  it('applies menuWidth as an inline CSS variable consumed by the layer width class', async () => {
+    const wrapper = mount(ContextMenu, {
+      props: {items, menuWidth: 240},
+      slots: {default: () => 'Area'},
+      attachTo: document.body,
+    });
+    await flush();
+    document.body
+      .querySelector<HTMLElement>('.astryx-context-menu__trigger')
+      ?.dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true}));
+    await flush();
+    const layer = menuEl()?.closest<HTMLElement>('[data-astryx-layer-root]');
+    expect(layer?.classList.contains('astryx-context-menu__custom-width')).toBe(true);
+    expect(layer?.classList.contains('astryx-context-menu__popover')).toBe(false);
+    expect(layer?.style.getPropertyValue('--astryx-context-menu-custom-width')).toBe('240px');
+    expect(layer?.style.minWidth).toBe('');
+    wrapper.unmount();
+  });
+
+  it('uses the static 160px popover class without an inline width by default', async () => {
+    const wrapper = mount(ContextMenu, {
+      props: {items},
+      slots: {default: () => 'Area'},
+      attachTo: document.body,
+    });
+    await flush();
+    document.body
+      .querySelector<HTMLElement>('.astryx-context-menu__trigger')
+      ?.dispatchEvent(new MouseEvent('contextmenu', {bubbles: true, cancelable: true}));
+    await flush();
+    const layer = menuEl()?.closest<HTMLElement>('[data-astryx-layer-root]');
+    expect(layer?.classList.contains('astryx-context-menu__popover')).toBe(true);
+    expect(layer?.style.getPropertyValue('--astryx-context-menu-custom-width')).toBe('');
+    expect(layer?.style.minWidth).toBe('');
+    wrapper.unmount();
+  });
 });

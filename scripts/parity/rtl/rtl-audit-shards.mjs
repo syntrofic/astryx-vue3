@@ -16,6 +16,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import {distContentHash} from '../a11y-story-snapshot.mjs';
 
 export const RTL_SHARD_FILE_VERSION = 1;
 const PARTS = ['d1', 'stories', 'curated'];
@@ -55,26 +56,15 @@ export function planDigest(plan) {
 
 export function readStorybookSha(dist, registries) {
   const hash = crypto.createHash('sha256');
-  function addFile(name, file) {
-    const content = fs.readFileSync(file);
-    hash.update(JSON.stringify([name, content.length])).update(content);
-  }
-  function addDirectory(directory, prefix) {
-    const entries = fs.readdirSync(directory, {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name));
-    for (const entry of entries) {
-      const name = `${prefix}${entry.name}`;
-      const file = path.join(directory, entry.name);
-      if (entry.isDirectory()) addDirectory(file, `${name}/`);
-      else if (entry.isFile()) addFile(name, file);
-    }
-  }
-  for (const name of ['index.json', 'iframe.html']) addFile(name, path.join(dist, name));
-  for (const name of ['assets', 'website']) {
-    const directory = path.join(dist, name);
-    if (fs.existsSync(directory)) addDirectory(directory, `${name}/`);
-  }
+  // Pin every served byte, not only the root app assets: RTL canvases enter
+  // through storybook/iframe.html and storybook/assets, and static files
+  // beside those shells can affect the measurement. The registry files are
+  // harness inputs rather than dist bytes, so they are stamped separately.
+  hash.update(JSON.stringify(['dist', distContentHash(dist)]));
   for (const [index, file] of registries.entries()) {
-    if (fs.existsSync(file)) addFile(`registry-${index}`, file);
+    if (!fs.existsSync(file)) continue;
+    const content = fs.readFileSync(file);
+    hash.update(JSON.stringify([`registry-${index}`, content.length])).update(content);
   }
   return hash.digest('hex');
 }

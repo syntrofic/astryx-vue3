@@ -2,7 +2,7 @@
 // Adapted from Core/TreeList in Astryx Storybook v0.7.17 (MIT).
 
 import {defineComponent, h, onMounted, onUnmounted, ref, type VNodeChild} from 'vue';
-import {Badge, Button, TreeList, VStack, type TreeListItemData, type TreeListProps} from '@syntrofic/core';
+import {Badge, Button, TreeList, VStack, rtlStyles, type TreeListItemData, type TreeListProps} from '@syntrofic/core';
 import {Theme, defineTheme} from '@syntrofic/core/theme';
 import type {Fixture} from './storyCatalog';
 import {waitForStoryElement} from './storyInteractions';
@@ -11,8 +11,8 @@ const noop = () => {};
 const documentIcon = 'M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25A2.25 2.25 0 0 0 6 4.5v15a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-5.25Z M10.5 2.25h.75a8.25 8.25 0 0 1 8.25 8.25v3.75';
 const folderIcon = 'M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-19.5 0V6A2.25 2.25 0 0 1 4.5 3.75h3.879a1.5 1.5 0 0 1 1.06.44l1.372 1.37a1.5 1.5 0 0 0 1.06.44H19.5a2.25 2.25 0 0 1 2.25 2.25v4.5m-19.5 0V18A2.25 2.25 0 0 0 4.5 20.25h15A2.25 2.25 0 0 0 21.75 18v-5.25';
 const cogIcon = 'M10.7 2.7h2.6l.7 2.3 1.5.9 2.4-.6 1.8 1.8-.6 2.4.9 1.5 2.3.7v2.6l-2.3.7-.9 1.5.6 2.4-1.8 1.8-2.4-.6-1.5.9-.7 2.3h-2.6l-.7-2.3-1.5-.9-2.4.6-1.8-1.8.6-2.4-.9-1.5-2.3-.7v-2.6l2.3-.7.9-1.5-.6-2.4 1.8-1.8 2.4.6 1.5-.9.7-2.3Z M15 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z';
-function icon(path: string) {
-  return h('svg', {width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'}, [h('path', {d: path})]);
+function icon(path: string, directional = false) {
+  return h('svg', {width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: directional ? rtlStyles.mirror : undefined}, [h('path', {d: path})]);
 }
 const leaf = (id: string, label: string, props: Partial<TreeListItemData> = {}): TreeListItemData => ({id, label, onClick: noop, ...props});
 
@@ -148,7 +148,7 @@ const stories: readonly Fixture[] = [
         leaf('general', 'General', {onClick: () => window.alert('General settings')}),
         leaf('advanced', 'Advanced', {onClick: () => window.alert('Advanced settings')}),
       ]},
-    {id: 'docs', label: 'Documentation', href: '#', endContent: icon('m9 18 6-6-6-6')},
+    {id: 'docs', label: 'Documentation', href: '#', endContent: icon('m9 18 6-6-6-6', true)},
   ]}),
   args('WithEndContent', {items: [
     {id: 'inbox', label: 'Inbox', isExpanded: true, endContent: h(Badge, {label: '3'}), children: [

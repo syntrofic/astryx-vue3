@@ -5,7 +5,7 @@
     :options="hours"
     :value="columnValue(shown, 'hour', hourFormat)"
     :is-active="isActive"
-    :on-change="value => restOn('hour', Number(value))" />
+    :onChange="value => restOn('hour', Number(value))" />
   <Wheel
     ref="minuteWheel"
     :label="t('@astryx.dateTimeInput.minuteWheel')"
@@ -13,7 +13,7 @@
     :value="shown.minute"
     :is-active="isActive"
     :is-looping="isTouch"
-    :on-change="value => restOn('minute', Number(value))" />
+    :onChange="value => restOn('minute', Number(value))" />
   <Wheel
     v-if="hasSeconds"
     ref="secondWheel"
@@ -21,7 +21,7 @@
     :options="seconds"
     :value="shown.second"
     :is-active="isActive"
-    :on-change="value => restOn('second', Number(value))" />
+    :onChange="value => restOn('second', Number(value))" />
   <Wheel
     v-if="hourFormat === '12h'"
     ref="meridiemWheel"
@@ -29,7 +29,7 @@
     :options="meridiems"
     :value="meridiemOf(shown.hour)"
     :is-active="isActive"
-    :on-change="value => restOn('meridiem', Number(value))" />
+    :onChange="value => restOn('meridiem', Number(value))" />
 </template>
 
 <script setup lang="ts">

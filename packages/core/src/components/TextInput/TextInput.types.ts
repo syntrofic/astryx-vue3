@@ -15,8 +15,9 @@
  * 避免与并行代理的类型名耦合（两者结构相同，可互换）。
  */
 
-import type {CSSProperties} from 'vue';
+import type {CSSProperties, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
+import type {IconType} from '../Icon';
 
 /** Native input event delivered to change callbacks. */
 export type TextInputChangeEvent = Event & {readonly target: HTMLInputElement};
@@ -163,8 +164,11 @@ export interface TextInputProps
   isReadOnly?: boolean;
   /** 禁用原因 tooltip 文本。 */
   disabledMessage?: string;
-  /** 输入起始位置的图标。 */
-  startIcon?: unknown;
+  /**
+   * 输入起始位置的图标（官方 `ReactNode | IconType`）：
+   * 语义名字符串、图标组件或已渲染的 VNode；也可用 `start-icon` 插槽。
+   */
+  startIcon?: VNodeChild | IconType;
   /** 输入状态。 */
   status?: TextInputStatus;
   /** 状态消息的呈现位置。@default 'attached' */

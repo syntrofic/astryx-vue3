@@ -28,10 +28,10 @@ const setOpen = (value: boolean) => { open.value = value; };
       </HStack>
     </VStack>
   </BottomSheet>
-  <Dialog v-else :is-open="open" :on-open-change="setOpen" purpose="form" :width="480" max-height="75dvh"
+  <Dialog v-else :is-open="open" :onOpenChange="setOpen" purpose="form" :width="480" max-height="75dvh"
     :variant="presentation === 'fullscreen' ? 'fullscreen' : 'standard'">
     <Layout>
-      <template #header><DialogHeader title="Edit profile" :on-open-change="setOpen" /></template>
+      <template #header><DialogHeader title="Edit profile" :onOpenChange="setOpen" /></template>
       <template #content>
         <LayoutContent><DialogAdaptiveForm v-model:name="name" v-model:email="email" v-model:notes="notes" /></LayoutContent>
       </template>

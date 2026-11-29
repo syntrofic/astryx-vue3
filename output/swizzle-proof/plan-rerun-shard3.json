@@ -1,0 +1,112 @@
+{
+  "renderer": "vue",
+  "mode": "affected",
+  "offered": 182,
+  "slices": [
+    {
+      "slice": "1/8",
+      "targets": [
+        {
+          "name": "TransferList",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__TransferList",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "2/8",
+      "targets": [
+        {
+          "name": "Outline",
+          "pkg": "@syntrofic/core",
+          "key": "core__Outline",
+          "sourceImport": "@syntrofic/core/Outline"
+        },
+        {
+          "name": "ThreeDBar",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ThreeDBar",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "3/8",
+      "targets": [
+        {
+          "name": "TabList",
+          "pkg": "@syntrofic/core",
+          "key": "core__TabList",
+          "sourceImport": "@syntrofic/core/TabList"
+        },
+        {
+          "name": "CommentPin",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__CommentPin",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "LogStream",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__LogStream",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "MediaTime",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__MediaTime",
+          "sourceImport": "@syntrofic/lab"
+        },
+        {
+          "name": "Schedule",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__Schedule",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "4/8",
+      "targets": [
+        {
+          "name": "DateInput",
+          "pkg": "@syntrofic/core",
+          "key": "core__DateInput",
+          "sourceImport": "@syntrofic/core/DateInput"
+        },
+        {
+          "name": "ChartDotGL",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__ChartDotGL",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "5/8",
+      "targets": []
+    },
+    {
+      "slice": "6/8",
+      "targets": []
+    },
+    {
+      "slice": "7/8",
+      "targets": [
+        {
+          "name": "AudioPlayer",
+          "pkg": "@syntrofic/lab",
+          "key": "lab__AudioPlayer",
+          "sourceImport": "@syntrofic/lab"
+        }
+      ]
+    },
+    {
+      "slice": "8/8",
+      "targets": []
+    }
+  ],
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "sha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d"
+}

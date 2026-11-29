@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavMegaMenuItem.tsx（类型部分）
 
-import type {Component} from 'vue';
+import type {Component, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 export type LinkComponentType = string | Component;
@@ -13,7 +13,7 @@ export interface TopNavMegaMenuItemProps {
   /** 标题下方描述。 */
   description?: string;
   /** 左侧图标。 */
-  icon?: unknown;
+  icon?: VNodeChild | Component;
   /** 点击导航的 URL。 */
   href?: string;
   /** 点击回调。 */

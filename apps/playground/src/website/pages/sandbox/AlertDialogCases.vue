@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
     </nav>
     <ToastViewport v-if="active === 'dialog-closed-after-save'">
       <Button label="Open dialog" @click="open = true" />
-      <Dialog :is-open="open" :on-open-change="value => open = value" aria-label="Edit item">
+      <Dialog :is-open="open" :onOpenChange="value => open = value" aria-label="Edit item">
         <SaveToastContent v-if="open" @saved="open = false" />
       </Dialog>
     </ToastViewport>
@@ -77,10 +77,10 @@ onBeforeUnmount(() => {
         <Button label="Delete item" :variant="interrupted ? 'primary' : 'destructive'" @click="open = true" />
         <Text v-if="!interrupted">Undo taps: {{ undoCount }}</Text>
       </HStack>
-      <AlertDialog :is-open="open" :on-open-change="value => open = value" title="Delete item?"
+      <AlertDialog :is-open="open" :onOpenChange="value => open = value" title="Delete item?"
         :description="interrupted ? 'Reopen closes this alert, then opens it again while it fades out.' :
           'This action cannot be undone. The item and all its data will be permanently removed.'"
-        :action-label="interrupted ? 'Reopen' : 'Delete'" :on-action="act" />
+        :action-label="interrupted ? 'Reopen' : 'Delete'" :onAction="act" />
     </template>
     <Text v-for="row in 40" :key="row" color="secondary">Row {{ row }}</Text>
   </VStack>

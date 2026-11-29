@@ -9,7 +9,7 @@ const statuses = ['Healthy', 'Degraded', 'Down'];
 </script>
 
 <template>
-  <CheckboxList label="Status" :value="value" has-dividers :on-change="next => emit('change', next)">
+  <CheckboxList label="Status" :value="value" has-dividers :onChange="next => emit('change', next)">
     <CheckboxListItem v-for="status in statuses" :key="status" :label="status" :value="status" class="prototype-table-filter-item" />
   </CheckboxList>
 </template>

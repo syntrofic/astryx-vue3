@@ -53,8 +53,21 @@
 
 | 偏差 | 原因 | 影响 |
 | --- | --- | --- |
-| `isScrollable` + `div`/`span` 时，官方在客户端测量溢出，溢出时补 `role="group"` 与可访问名（`useScrollRegionProps` / `observeMainOverflow` / i18n 译文「Content」） | 依赖 AppShell 共享观察器、`sharedResizeObserver`/`sharedMutationObserver`/`scrollGeometry` 与 i18n 运行时，属后续 composables/AppShell 批次 | **SSR DOM 与官方完全一致**；仅客户端「内容溢出时自动命名」缺失。调用方显式传 `role`/`aria-label` 的用法不受影响。计划：`useScrollRegionProps` 移入 composables 后替换本实现 |
+| 无（滚动区命名已移植） | — | — |
 | `xstyle` 为普通 CSS 对象 | ADR-5 | 语义等价 |
+
+## 滚动区域命名（已对齐官方 `StackItemScrollRegion`）
+
+`isScrollable` 且元素为 `div`/`span` 时，`composables/useScrollRegionProps.ts`
+（镜像官方 `hooks/useScrollRegionProps.ts`，复用 AppShell `observeMainOverflow`
+共享观察器与 i18n 译文）在客户端测量溢出：
+
+- 溢出期间补 `role="group"` 与 `aria-label`（caller 的 `aria-label` attr 优先，
+  否则译文 `@astryx.scrollRegion.label`，英文 "Content"）；
+- caller 传了 `role` 时区域不被观察、不配默认名（单个 landmark 只靠 role）；
+- 非 `div`/`span` 元素或 `isScrollable=false` 时 hook 语义是恒等透传，
+  DOM 与官方不走 hook 的分支逐字符相同；
+- SSR 首帧 `overflows=false`，不输出这两个属性（与官方 `useState(false)` 一致）。
 
 ## 示例
 
@@ -68,6 +81,5 @@
 
 ## 未覆盖 / 后续
 
-- 客户端滚动区自动命名（见上表）——待 `packages/core/src/composables/useScrollRegionProps.ts` 就绪后替换。
 - `parity:dom` 工具按「组件目录」发现 fixtures，官方 StackItem 无独立目录 → 无法单独跑 L2；
   L3 已由 Stack spec 的聚合比较覆盖（`parity:css Stack` 36/36 ✅），DOM 契约由 `StackItem.test.ts` 的 SSR 断言覆盖。

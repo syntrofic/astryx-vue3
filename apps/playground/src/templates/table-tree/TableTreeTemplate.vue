@@ -266,7 +266,7 @@ function openSearch(): void {
                   v-for="(crumb, index) in displayedCrumbs" :key="crumb.label === '…' ? 'ellipsis' : crumb.id ?? ROOT_NAME"
                   :is-current="index === displayedCrumbs.length - 1"
                   :menu="crumb.label === '…' ? crumbMenu : undefined"
-                  :on-click="index < displayedCrumbs.length - 1 && crumb.label !== '…' ? () => selectedId = crumb.id : undefined">
+                  :onClick="index < displayedCrumbs.length - 1 && crumb.label !== '…' ? () => selectedId = crumb.id : undefined">
                   {{ crumb.label }}
                 </BreadcrumbItem>
               </Breadcrumbs>
@@ -332,7 +332,7 @@ function openSearch(): void {
 
             <Card v-if="readme != null" :padding="0">
               <Section variant="transparent" :padding="0" :padding-block-start="1">
-                <TabList :value="activeTab" :on-change="value => tab = value" role="tablist" size="sm" has-divider class="repo-readme-tabs">
+                <TabList :value="activeTab" :onChange="value => tab = value" role="tablist" size="sm" has-divider class="repo-readme-tabs">
                   <Tab value="readme" label="Readme" panel-id="repo-readme" />
                   <template v-if="selectedId == null">
                     <Tab value="conduct" label="Code of conduct" panel-id="repo-conduct" />

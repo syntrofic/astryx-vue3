@@ -127,6 +127,14 @@ describe('Layer (SSR)', () => {
     expect(html).toContain('top:32px');
     expect(html).toContain('left:16px');
   });
+
+  it('renders a closed fixed layer container and its content on the server', async () => {
+    const html = await renderSSR({mode: 'fixed', x: 16, y: 32, open: false}, 'Static fixed card');
+    expect(html).toContain('data-astryx-layer-root');
+    expect(html).toContain('astryx-layer__mode-fixed');
+    expect(html).toContain('Static fixed card');
+    expect(html).not.toMatch(/display\s*:\s*none/);
+  });
 });
 
 describe('Layer (client)', () => {
@@ -152,6 +160,56 @@ describe('Layer (client)', () => {
     await nextTick();
     await nextTick();
     expect(layerEl()).toBeNull();
+  });
+
+  it('keeps the no-popover fallback visible when a keeps-mounted layer opens', async () => {
+    const host = mountHost(false, {keepsMounted: true});
+    await nextTick();
+    await nextTick();
+    const el = layerEl();
+    expect(el).not.toBeNull();
+    expect(el?.style.display).toBe('none');
+
+    host.state.value = true;
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).toBe(el);
+    expect(el?.style.display).toBe('block');
+
+    host.state.value = false;
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).toBe(el);
+    expect(el?.style.display).toBe('none');
+
+    host.state.value = true;
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).toBe(el);
+    expect(el?.style.display).toBe('block');
+  });
+
+  it('keeps a fixed keeps-mounted layer resident while the no-popover fallback hides it', async () => {
+    const host = mountHost(false, {mode: 'fixed', x: 16, y: 32, keepsMounted: true});
+    await nextTick();
+    await nextTick();
+    const el = layerEl();
+    expect(el).not.toBeNull();
+    expect(el?.classList.contains('astryx-layer__mode-fixed')).toBe(true);
+    expect(el?.textContent).toContain('Tip text');
+    expect(el?.style.display).toBe('none');
+
+    host.state.value = true;
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).toBe(el);
+    expect(el?.style.display).toBe('block');
+
+    host.state.value = false;
+    await nextTick();
+    await nextTick();
+    expect(layerEl()).toBe(el);
+    expect(el?.style.display).toBe('none');
   });
 
   it('closes on Escape through the shared dismissal stack and emits update:open', async () => {

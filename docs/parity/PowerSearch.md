@@ -20,11 +20,22 @@
     （6 个 ⚠️ 均为 nested editor / status icon / sheet 触控热区等尚无消费者的声明面占位，
     非本次引入；见 README §4.3）
   - `node_modules/.bin/vitest run packages/core/src/components/PowerSearch` →
-    **39 passed**（24 主路径 + 7 呈现契约：SSR trigger / adaptive 分辨率 /
+    **70 passed**（24 主路径 + 7 呈现契约：SSR trigger / adaptive 分辨率 /
     open-close / 草稿 Done 回放 / Escape 不提交 / handoff + 7 sheet 行为契约：
     三 sheet 堆叠（Filters 上打开 Add filter / Escape 只关顶层）、字段分组标题、
     content-search（bootstrap / 键入过滤 / 选择进 value 步 / Cancel 返回）/
-    1000 行浏览上限 / Clear all 二次确认 / 脏 draft 关闭二次确认）
+    1000 行浏览上限 / Clear all 二次确认 / 脏 draft 关闭二次确认
+    + 9 `components[type].Editor` 覆盖契约：替换正文与页脚 / 操作符组仍渲染 /
+    create 保存追加 / create null 放弃 / edit 进入 / edit null 删除 / edit 原位
+    更新 / onCancel 不写改动 / 无覆盖类型走内建
+    + 7 焦点恢复契约：删中间行偏后 / 删末尾行前一行 / 删唯一行回 Add filter /
+    跨过只读行 / 连续删除不重新瞄准 / Clear all 确认回 Add filter / 受控 config
+    更新移除聚焦行后焦点留 sheet 内
+    + 11 `nearestEditableIndex` / `isSupportedOperator` 纯函数单测
+    + 4 value 步 footer/结构契约：create Apply 文案 "Add filter" 且空值禁用 /
+    edit 文案 "Apply" / readOnly solo Cancel（width 100% + sole-action +
+    touch-hit-area，无 Apply）/ 整片滚动结构 + Operator 组 RadioList 化 +
+    同值类型操作符切换保留草稿值）
 
 ## 已移植（主路径）
 
@@ -86,9 +97,24 @@
   其它进 value 步。
 - **浏览上限**：空查询字段/建议最多 1000 行（官方 `MAX_BROWSE_MENU_ITEMS`），非空
   查询按 `maxSearchResults` 截断。
-- **value 步**：复用 popover 的 `PowerSearchValueEditor`（presentation='bottom-sheet'），
-  Selector 切换操作符，Apply/Cancel 在 value sheet 页脚；one-tap（empty 操作符）
-  行点击即删除。
+- **value 步**（2026-11-27 对齐官方结构）：整片滚动（sheet 不带 fixed-footer/
+  scroll viewport，sticky header 升到顶、footer sticky 在底，`Heading maxLines=1`）；
+  复用 popover 的 `PowerSearchValueEditor`（presentation='bottom-sheet'）——选项型
+  （enum/enum_list/date_relative）为 RadioList/CheckboxList 行且无 editorInput 包裹，
+  输入型包 `editorInput`；多可见操作符时 Operator 组用 RadioList（行 label 为
+  fieldOperator 全文），组与编辑器各自包 controlSection，lone editor 直接坐在
+  sheet 表面（布局经内部 `PowerSearchSheetValueLayout.vue` 产出同款 DOM）；
+  操作符切换按官方数学保留同值类型的草稿值；empty 操作符的草稿值在创建/切换时
+  即就位 `{type:'empty'}`。footer：`isReadOnly` 时仅 solo Cancel（`width="100%"` +
+  footerSoleAction + touchHitArea），否则 Cancel/Apply 双按钮（均 `size="lg"` +
+  footerEqualAction，Apply 仅 `isDraftRenderable` 时渲染并按 `isSaveDisabled` =
+  editorDisabled || 无 operator || 无 value 禁用）；主按钮文案
+  `saveButtonLabel ?? (edit ? editor.apply : sheet.addFilter)`——宿主因此必须收到
+  未解析的 `popoverSaveButtonLabel` 原 prop。受控 config 更新移除正在编辑的
+  field/operator 时正文换 unavailable 说明、焦点按官方 `cancelButtonRef` 逻辑
+  移到 Cancel；nested 编辑器的 operatorOptions 只含当前操作符一项（picker 隐藏）。
+  one-tap（empty 操作符）行点击即删除。manage 步 solo Done 补 `width="100%"` +
+  touchHitArea。
 - **二次确认**：Clear all 与脏 draft 的关闭走共享 `SheetConfirmation`
   （`components/BottomSheet/SheetConfirmation.vue`，官方 internal 组件）；
   确认清空只改 draft，Done 才上报。
@@ -96,17 +122,37 @@
   `useAnnounce` 播报（官方「owner 的 effect 在 sheet 打开时保持安静」时序）。
 - 行删除 / Clear all 只改 draft，Done 之前不向外上报；Done 把编辑日志按顺序重放
   （`replayDraftEdits`），受控父组件期间新增/删除的 filter 不会被覆盖。
+- **`components[type].Editor` 覆盖**（2026-11-27 补齐，官方 `EditorOverride`）：
+  覆盖组件替换 value 步正文与 Apply/Cancel 页脚，操作符组（字段 label +
+  操作符 Selector）两条路径都渲染；props 按官方形状下发（`config` 为调用方
+  config、`filter` 为 PartialFilter 快照、`mode`、`onSave`、`onCancel`、
+  `saveButtonLabel`、`isReadOnly`、`timezoneID`）；`onSave(null)` 在 edit 模式
+  删除被编辑行、create 模式放弃创建；key 随草稿 generation/field/operator
+  重挂载（官方：编辑器挂载时读取 filter）。
+- **nearest-editable-row 焦点恢复**（2026-11-27 补齐）：行删除 / 受控更新
+  移除焦点行后，焦点按官方 `nearestEditableIndex` 数学落在剩余行中最近的
+  可编辑行的 remove 按钮上（距离在被删后的新数组下标空间度量，平局偏好被删
+  位置之后），没有可编辑行时回退 Add filter；Clear all 确认后焦点落 Add
+  filter（官方 `closeClearConfirmation`：Clear all 按钮随之卸载）。行为测试
+  见 `PowerSearch.sheetFocus.test.ts`、纯函数单测见
+  `powerSearchSheetUtils.test.ts`。
 
 ### 仍缺
 
-- 受控更新导致行被移除后的 nearest-editable-row 焦点恢复；
-- sheet 内 `components.*` 覆盖组件；
-- 模态内播报路由（Vue `useAnnounce` 写页面级 region）。
+- 模态内播报路由（Vue `useAnnounce` 写页面级 region）；
+- 官方 replace handoff（BottomSheet 栈的 replace 语义，属 BottomSheet 底座，
+  见 docs/parity/BottomSheet.md）。
 
 ## 已登记偏差（含原因与影响）
 
 1. **主字段**：Popover 使用 Tokenizer 的 combobox、清除按钮、加载状态和尾部预留。PowerSearch 保留受控的筛选集、词条编辑器与删除索引。清除所有保留只读筛选条件，空查询的 Backspace 遵循 Tokenizer 对最后一项的只读限制。
-2. **交互 token**：`PowerSearchTokenChip.vue` 保留动作和移除按钮的全文无障碍名称及编辑对话框状态。BottomSheet 触发器使用相同的 token 渲染与自定义组件，交互由整个触发器承接。
+2. **交互 token**（2026-11-27 回到官方组合方式）：`PowerSearchTokenChip.vue` 删除内联副本，
+   改为官方 `renderFilterToken` 同款组合——`TokenNamingContext` provide
+   `{actionName: fullText, removeName: fullText}` + 共享 `Token.vue`（`Token.vue` 经
+   `inject(TokenNamingContext)` 以内层 button 的 `aria-label=actionName`、remove 按钮
+   catalog key 的 label 参数取 `removeName` 消费；context 与官方一致不公开导出）+
+   endContent 槽位的加粗 value 文本。BottomSheet 触发器使用相同的 token 渲染与
+   自定义组件，交互由整个触发器承接。
 3. **禁用原因和状态**：Popover 走 Tokenizer，BottomSheet 触发器连到状态提示和禁用原因的浮层 ID。
 4. **`tokenOverflowBehavior`** 由 Popover 主字段透传给 Tokenizer。`unfocusedLayer` 展开覆盖字段的独立浮层，BottomSheet 触发器按官方布局忽略该属性。
 5. **闭合菜单引用**：combobox 的 `aria-controls` 现在使用 Tokenizer 分配的菜单 ID。原 PowerSearch 的 SSR 字面值及运行时样式记录是历史记录，本轮未重跑验收。
@@ -140,12 +186,13 @@
    浏览上限、Clear all / discard 二次确认、结果数在 sheet 内播报、触摸拖拽收起
    搜索键盘、value 步复用 popover 编辑器、草稿 Done 回放、呈现切换 handoff。
    仍未移植：
-   - 受控更新导致行被移除后的 nearest-editable-row 焦点恢复（官方通过 callback
-     ref 记录每行位置）；
-   - sheet 内 `components.*` 覆盖组件；
    - 模态内播报路由（Vue `useAnnounce` 写页面级 region）；
    - 官方 replace handoff（BottomSheet 栈的 replace 语义，见
      docs/parity/BottomSheet.md）。
+   已于 2026-11-27 补齐：sheet 内 `components[type].Editor` 覆盖、受控更新 /
+   行删除后的 nearest-editable-row 焦点恢复（`nearestEditableIndex` 官方数学
+   + 行为测试）。`components.Token` 覆盖此前已在 popover 与 sheet 触发器两侧
+   生效（`PowerSearchTokenChip` 的 override 分支）。
    完成度估算：按官方目录 9901 行计，bottom-sheet 约占 ~26%，当前整体约 **90%**。
 2. **status icon / `statusVariant='tooltip'`**：官方 `useInputStatusIcon` 在
    EndLane 渲染状态图标（tooltip 变体为 InfoTip button）；Vue 版只通过 `Field`

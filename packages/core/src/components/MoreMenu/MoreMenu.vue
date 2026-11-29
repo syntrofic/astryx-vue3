@@ -5,7 +5,7 @@
     :xstyle="xstyle"
     :style="style"
     :is-menu-open="isMenuOpen"
-    :on-open-change="onOpenChange"
+    :onOpenChange="onOpenChange"
     :placement="placement"
     :alignment="alignment"
     :presentation="presentation"

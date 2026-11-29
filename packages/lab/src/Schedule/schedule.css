@@ -102,8 +102,8 @@
     flex: 1 1 0;
     min-height: 0;
     min-width: 0;
-    overflow-x: var(--astryx-scroll-overflow-x, clip);
-    overflow-y: var(--astryx-scroll-overflow-y, clip);
+    overflow-x: var(--astryx-scroll-overflow-x);
+    overflow-y: var(--astryx-scroll-overflow-y);
     scrollbar-gutter: stable;
     isolation: isolate;
     outline: none;

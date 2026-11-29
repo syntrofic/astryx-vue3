@@ -107,6 +107,8 @@ export interface UseLayerOptions {
   waitsForAnchor?: MaybeRefOrGetter<boolean>;
   onOpenPendingChange?: (isPending: boolean) => void;
   writesEntranceSide?: boolean;
+  /** false 时层容器不播放内置入场动画（官方 useLayer 从不自带动画）。 @default true */
+  hasEntranceAnimation?: boolean;
   watchesOutsidePans?: (layer: HTMLElement) => () => void;
   onPlacedAfresh?: () => void;
   /** 放置方位。 @default 'above' */
@@ -625,6 +627,11 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
         presentedPopover = null;
         if (!supportsPopover(layer)) options.onBeforeNativeHide?.();
         hidePopoverElement(layer);
+      } else if (!supportsPopover(layer)) {
+        // Popover API 的关闭态本身不渲染盒；无 API 的引擎需要同一初始语义。
+        // 不能用 v-show 承担它：Vue 把指令 updated 排进 post queue，会在本
+        // watcher 写入 display:block 后又把它重置掉。
+        hidePopoverElement(layer);
       }
       finishExit(layer);
     },
@@ -661,6 +668,9 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     }
     if (options.scrollsOnOverflow === true) {
       parts.push('astryx-layer__scrolls-on-overflow');
+    }
+    if (options.hasEntranceAnimation === false) {
+      parts.push('astryx-layer__no-entrance');
     }
     return parts.join(' ');
   });

@@ -883,7 +883,7 @@ const mainClasses = computed(() => {
 
   /* src/AppShell/AppShell.tsx :: headerSafeAreaTop */
   .astryx-app-shell__header-safe-area-top {
-    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-top: env(safe-area-inset-top, 0px);
   }
 
   /* src/AppShell/AppShell.tsx :: headerSafeAreaSides */
@@ -903,7 +903,7 @@ const mainClasses = computed(() => {
 
   /* src/AppShell/AppShell.tsx :: mainSafeAreaEnd */
   .astryx-app-shell__main-safe-area-end {
-    padding-block-end: calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px));
   }
 
   /* src/AppShell/AppShell.tsx :: sideNavSticky */

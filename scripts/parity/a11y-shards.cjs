@@ -82,12 +82,20 @@ function readShardFiles(dir) {
 
 /**
  * @returns {Map<string, object[]>} story id -> axe violations, for every story
+ *
+ * The audited-artifact pin (`storybookSha`) is validated across the shard set
+ * itself: with no reference passed in, the first shard's pin is the reference
+ * every other shard must match. The pin names the artifact the scan actually
+ * read (a frozen build's tree digest or dist hash), so a merge must never
+ * compare it against the mutable checkout it happens to run in.
  */
 function mergeA11yShards(files, {storyIds, storybookSha}) {
   if (files.length === 0)
     throw new Error('No accessibility shard files to merge');
   const digest = storyListDigest(storyIds);
   const count = files[0].content?.shard?.count;
+  const referenceSha = storybookSha ?? files[0].content?.storybookSha ?? null;
+  const referenceResolutionSha = files[0].content?.resolutionSha ?? null;
   const seen = new Set();
   const merged = new Map();
   for (const {file, content} of files) {
@@ -95,6 +103,11 @@ function mergeA11yShards(files, {storyIds, storybookSha}) {
     if (content?.version !== SHARD_FILE_VERSION) {
       throw new Error(
         `${where}: unsupported shard version ${content?.version}`,
+      );
+    }
+    if (content.incomplete || content.scanErrors?.length || content.resolutionErrors?.length) {
+      throw new Error(
+        `${where}: is an incomplete diagnostic shard (${(content.scanErrors ?? []).length} scan error(s), ${(content.resolutionErrors ?? []).length} resolution error(s)); fix the scan instead of merging it`,
       );
     }
     if (content.shard?.count !== count) {
@@ -114,9 +127,14 @@ function mergeA11yShards(files, {storyIds, storybookSha}) {
     ) {
       throw new Error(`${where}: audited a different story list than this run`);
     }
-    if ((content.storybookSha ?? null) !== (storybookSha ?? null)) {
+    if ((content.storybookSha ?? null) !== referenceSha) {
       throw new Error(
-        `${where}: audited Storybook ${content.storybookSha ?? 'unstamped'}, this run reads ${storybookSha ?? 'unstamped'}`,
+        `${where}: audited Storybook ${content.storybookSha ?? 'unstamped'}, the shard set expects ${referenceSha ?? 'unstamped'}`,
+      );
+    }
+    if ((content.resolutionSha ?? null) !== referenceResolutionSha) {
+      throw new Error(
+        `${where}: resolved story metadata ${content.resolutionSha ?? 'unstamped'}, the shard set expects ${referenceResolutionSha ?? 'unstamped'}`,
       );
     }
     const expected = shardItems(storyIds, content.shard);
@@ -146,6 +164,7 @@ function mergeA11yShards(files, {storyIds, storybookSha}) {
 }
 
 module.exports = {
+  SHARD_FILE_VERSION,
   mergeA11yShards,
   parseShard,
   readShardFiles,

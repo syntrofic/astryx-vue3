@@ -13,7 +13,7 @@ import type {XStyle} from '../../utils';
 import type {ButtonSize} from '../Button';
 import type {ToggleButtonGroupOrientation} from './ToggleButtonGroupContext';
 
-interface ToggleButtonGroupBaseProps {
+export interface ToggleButtonGroupBaseProps {
   /** Members can also be provided through the default slot. */
   children?: VNodeChild;
   /** Accessible label for the group (used as aria-label). */

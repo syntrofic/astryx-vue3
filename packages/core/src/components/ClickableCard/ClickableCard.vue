@@ -339,9 +339,9 @@ defineExpose({el: computed(() => containerEl())});
     /* prettier-ignore */
     padding-inline-end: calc(var(--container-padding-inline-end) - var(--border-width));
     /* prettier-ignore */
-    padding-block-start: calc(var(--container-padding-block-start) - var(--border-width));
+    padding-top: calc(var(--container-padding-block-start) - var(--border-width));
     /* prettier-ignore */
-    padding-block-end: calc(var(--container-padding-block-end) - var(--border-width));
+    padding-bottom: calc(var(--container-padding-block-end) - var(--border-width));
     transition-property: border-color;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);

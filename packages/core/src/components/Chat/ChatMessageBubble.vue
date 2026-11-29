@@ -188,10 +188,10 @@ const sizingStyle = computed(() =>
     height: var(--spacing-5);
     display: flex;
     align-items: center;
-    margin-block-end: calc(-1 * var(--spacing-1-5));
+    margin-bottom: calc(-1 * var(--spacing-1-5));
   }
   .astryx-chat-message-bubble__metadata {
-    margin-block-start: calc(-1 * var(--spacing-1-5));
+    margin-top: calc(-1 * var(--spacing-1-5));
   }
   .astryx-chat-message-bubble__pad--compact {
     padding-inline: var(--spacing-4);

@@ -5,13 +5,13 @@
       :options="monthOptions"
       :value="month"
       :is-active="isActive"
-      :on-change="handleMonthChange" />
+      :onChange="handleMonthChange" />
     <Wheel
       :label="yearLabel"
       :options="yearOptions"
       :value="year"
       :is-active="isActive"
-      :on-change="handleYearChange" />
+      :onChange="handleYearChange" />
   </div>
 </template>
 
@@ -115,7 +115,7 @@ function handleYearChange(nextYear: number | string): void {
   /* 官方 MonthYearWheels.tsx wheels */
   .astryx-date-input__month-year-wheels {
     display: flex;
-    block-size: calc(6 * 44px);
+    height: calc(6 * 44px);
     gap: var(--spacing-2);
   }
 }

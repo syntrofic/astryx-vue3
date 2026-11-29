@@ -53,14 +53,14 @@ function togglePlugin(id: PluginId, value: boolean): void {
         <HStack :gap="3" v-align="center" justify="between" wrap="wrap">
           <VStack :gap="2">
             <Text type="supporting" color="secondary">Rows</Text>
-            <SegmentedControl :value="rowCount" :on-change="chooseSize" label="Row count">
+            <SegmentedControl :value="rowCount" :onChange="chooseSize" label="Row count">
               <SegmentedControlItem v-for="size in presets" :key="size.value" v-bind="size" />
             </SegmentedControl>
           </VStack>
           <HStack :gap="2" wrap="wrap">
             <Button variant="primary" :label="scroll.isScrolling ? 'Scrolling…' : 'Run scroll test'"
-              :on-click="() => runScrollTest(viewport)" :is-disabled="scroll.isScrolling" />
-            <Button variant="secondary" label="Reset renders" :on-click="resetRenders" />
+              :onClick="() => runScrollTest(viewport)" :is-disabled="scroll.isScrolling" />
+            <Button variant="secondary" label="Reset renders" :onClick="resetRenders" />
           </HStack>
         </HStack>
         <Divider />
@@ -72,7 +72,7 @@ function togglePlugin(id: PluginId, value: boolean): void {
           <div class="sandbox-table-lab__grid">
             <div v-for="plugin in pluginRegistry" :key="plugin.id" class="sandbox-table-lab__toggle">
               <Switch :label="plugin.label" :description="plugin.description" :value="enabled[plugin.id]"
-                :on-change="value => togglePlugin(plugin.id, value)" />
+                :onChange="value => togglePlugin(plugin.id, value)" />
             </div>
           </div>
         </VStack>

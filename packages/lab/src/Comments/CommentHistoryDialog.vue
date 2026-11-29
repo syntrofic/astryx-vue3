@@ -15,7 +15,7 @@ import CommentMarkdown from './CommentMarkdown.vue';
 import {threadLayerClass} from './threadLayer';
 import type {CommentData, CommentThreadSharedProps, CommentVersion} from './types';
 
-const layerClass = inject(threadLayerClass);
+const layerClass = inject(threadLayerClass, undefined);
 const props = defineProps<{
   comment: CommentData;
   host: CommentThreadSharedProps;
@@ -46,7 +46,7 @@ function handleOpenChange(isOpen: boolean) {
     <Layout height="auto">
       <template #header>
         <DialogHeader :title="t('@astryx.comments.historyTitle')" :subtitle="t('@astryx.comments.historySubtitle', {name: comment.author.name})"
-          has-divider :on-open-change="handleOpenChange" />
+          has-divider :onOpenChange="handleOpenChange" />
       </template>
       <template #content>
         <LayoutContent>

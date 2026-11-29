@@ -2,7 +2,7 @@
   <Button
     ref="button"
     v-bind="$attrs"
-    :on-click="handleClick"
+    :onClick="handleClick"
     :label="label"
     :variant="isStopShown ? 'secondary' : 'primary'"
     :size="size"

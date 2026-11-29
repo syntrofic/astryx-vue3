@@ -50,7 +50,9 @@ import type {TableHeaderCellProps} from './TableHeaderCell.types';
 
 defineOptions({name: 'TableHeaderCell', inheritAttrs: false});
 
-const props = withDefaults(defineProps<TableHeaderCellProps>(), {});
+const props = withDefaults(defineProps<TableHeaderCellProps>(), {  // VNodeChild prop 缺省会被 Vue 布尔转型为 false；显式 undefined 保持 != null 判空语义。
+  children: undefined,
+});
 const attrs = useAttrs();
 const ctx = useTableContextRef();
 const hasContextMenu = computed(() => hasTableContextActions(props.contextMenuActions));

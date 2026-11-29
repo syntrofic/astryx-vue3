@@ -5,16 +5,18 @@
 </template>
 
 <script setup lang="ts">
-import {computed, normalizeStyle, useAttrs, useTemplateRef} from 'vue';
+import {computed, normalizeStyle, useAttrs} from 'vue';
 import type {CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import type {ClassInput} from '../../utils';
+import {useScrollRegionProps} from '../../composables/useScrollRegionProps';
 import type {StackItemProps} from './StackItem.types';
 
 /**
  * StackItem — 控制 Stack 中单个项目的尺寸/对齐/滚动行为。
  *
- * 官方来源：`@astryxdesign/core@0.7.17 src/Stack/StackItem.tsx` + `stackItem.stylex.ts`。
+ * 官方来源：`@astryxdesign/core@0.7.17 src/Stack/StackItem.tsx` + `stackItem.stylex.ts`
+ * + `hooks/StackItemScrollRegion.tsx` + `hooks/useScrollRegionProps.ts`。
  * DOM 契约（SSR 与官方逐字符一致）：
  * - 单一元素（`as`，默认 `div`），稳定类 `astryx-stack-item`
  * - `data-size`（仅传入 `size` 时；默认行为 `static` 不反射）
@@ -23,11 +25,12 @@ import type {StackItemProps} from './StackItem.types';
  * 样式：`min-height/min-width` flex 重置总是应用；`size` 默认 `static`
  * （官方 `sizeStyles[size ?? 'static']`）；`isScrollable` → `overflow: auto`。
  *
- * **已登记偏差**：官方在 `isScrollable` 且元素为 `div`/`span` 时通过客户端
- * `StackItemScrollRegion`（`useScrollRegionProps` + `observeMainOverflow` +
- * i18n 译文）在内容溢出时补 `role="group"` / `aria-label`。该客户端测量依赖
- * AppShell 的共享观察器与 i18n，属后续 composables/AppShell 批次，本批次只
- * 保留结构 + 样式（SSR DOM 与官方一致，客户端「溢出时命名」行为待补）。
+ * 滚动区域命名（官方 `StackItemScrollRegion`）：`isScrollable` 且元素为
+ * `div`/`span` 时，`useScrollRegionProps` 在客户端测量溢出，溢出期间补
+ * `role="group"` 与 `aria-label`（caller 的 `aria-label` 优先，否则译文
+ * "Content"）。caller 传了 `role` 时区域不被观察、不配默认名。SSR 首帧
+ * `overflows=false`（官方 `useState(false)`），不输出这两个属性，与官方一致。
+ * 非 `div`/`span` 元素或不可滚动时 hook 语义是恒等透传，DOM 与官方逐字符相同。
  */
 defineOptions({name: 'StackItem', inheritAttrs: false});
 
@@ -37,7 +40,20 @@ const props = withDefaults(defineProps<StackItemProps>(), {
 });
 
 const attrs = useAttrs();
-const rootEl = useTemplateRef<Element>('rootEl');
+
+/**
+ * 官方 `StackItemScrollRegion`：只有可滚动的 `div`/`span` 走测量命名；
+ * 其它元素类型 `isScrollable` 输入恒为 false，`useScrollRegionProps` 退化为
+ * caller role/label 的恒等透传（与官方不走 hook 的分支 DOM 相同）。
+ * caller 的 `role` / `aria-label` 在 Vue 里走 attrs（官方在 `...props` 里）。
+ */
+const {elementRef: rootEl, role: regionRole, ariaLabel: regionAriaLabel} =
+  useScrollRegionProps({
+    isScrollable: () =>
+      props.isScrollable && (props.as === 'div' || props.as === 'span'),
+    role: () => attrs.role as string | undefined,
+    label: () => attrs['aria-label'] as string | undefined,
+  });
 
 /** `themeProps('stack-item', {size})`：稳定类 + `data-size`（size 未传时不输出）。 */
 const theme = computed(() => themeProps('stack-item', {size: props.size}));
@@ -58,7 +74,9 @@ function rootClass(consumerClass: ClassInput) {
 /**
  * 根元素 props：themeProps 的 data-* 先展开，调用方 attrs 后展开（官方
  * `...props` 最后）；style 按官方 `mergeProps(stylexProps(xstyle), className, style)`
- * 顺序——xstyle 先、调用方 style 后。
+ * 顺序——xstyle 先、调用方 style 后。`role` / `aria-label` 在 attrs 之后再写
+ * （官方 `{...elementProps, role: region.role, 'aria-label': region['aria-label']}`）：
+ * 无 caller 值时是溢出命名的结果，有 caller 值时是同一个值的恒等透传。
  */
 function rootProps() {
   const {class: consumerClass, style: consumerStyle, ...rest} = attrs;
@@ -71,6 +89,8 @@ function rootProps() {
     ...themeData,
     ...rest,
     class: rootClass(consumerClass as ClassInput),
+    role: regionRole.value,
+    'aria-label': regionAriaLabel.value,
     ...(mergedStyle ? {style: mergedStyle} : {}),
   };
 }

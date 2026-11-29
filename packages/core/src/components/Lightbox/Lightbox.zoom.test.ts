@@ -7,10 +7,11 @@ import {nextTick, type Component} from 'vue';
 import {mount, type VueWrapper} from '@vue/test-utils';
 import Lightbox from './Lightbox.vue';
 import type {LightboxMedia} from './Lightbox.types';
+import {coast as sharedCoast} from '../../motion/coast';
+import {createMotionEngine as createSharedAnimator} from '../../motion/animator';
 import {
   IDENTITY,
   ZOOM_MEDIA,
-  coastCurves,
   dismissBackdropAlpha,
   dismissChromeAlpha,
   dismissCommits,
@@ -189,19 +190,26 @@ describe('zoomStage (pure)', () => {
     expect(dismissExitY(g, {x: 0, y: 100, scale: 1}, 900)).toBeGreaterThan(825);
   });
 
-  it('coasts inside its bounds and bounces back past them', () => {
-    const curves = coastCurves({x: 0, y: 0}, {x: 1000, y: 0}, {
-      x: {min: -100, max: 200},
-      y: {min: -100, max: 0},
+  it('coasts inside its bounds and bounces back past them (shared coast)', () => {
+    // 惯性曲线本体在共享内核（motion/coast.ts）：animator 呈现值起算、
+    // 边界内减速、到边交接回弹、越界弹回（isTransition）。
+    const animator = createSharedAnimator(null);
+    animator.set({x: 0, y: 0});
+    const curves = sharedCoast(animator, {x: 1000, y: 0}, {
+      bounds: {x: {min: -100, max: 200}, y: {min: -100, max: 0}},
     });
     expect(curves.x).toBeDefined();
     expect(curves.x!.duration).toBeGreaterThan(0);
     // 终点不超过边界。
     expect(curves.x!.at(curves.x!.duration)).toBeLessThanOrEqual(200 + 1e-6);
-    const bounce = coastCurves({x: 500, y: 0}, {x: 0, y: 0}, {
-      x: {min: -100, max: 200},
+    animator.set({x: 500, y: 0});
+    const bounce = sharedCoast(animator, {x: 0, y: 0}, {
+      bounds: {x: {min: -100, max: 200}},
     });
+    // 越界释放弹回边界，且标记为 transition（Reduce Motion 交叉淡化）。
     expect(bounce.x!.at(bounce.x!.duration)).toBeCloseTo(200, 3);
+    expect(bounce.x!.isTransition).toBe(true);
+    animator.dispose();
     expect(ZOOM_MEDIA.dismiss.cancelTravel).toBe(10);
   });
 });
@@ -370,6 +378,25 @@ describe('Lightbox zoom gestures (jsdom)', () => {
     }
     await flush();
     expect(zoomButton()?.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('drags down to dismiss when zoom is off (hasZoom=false)', async () => {
+    // 拖拽关闭独立于缩放开关（官方 useZoomStage.ts:722 只读 dismiss.isEnabled）：
+    // 无缩放的触摸查看器同样下滑关闭。
+    const wrapper = mountLightbox({hasZoom: false});
+    await flush();
+    const track = trackEl();
+    track.dispatchEvent(pointer('pointerdown', {x: 100, y: 100}));
+    document.dispatchEvent(pointer('pointermove', {x: 100, y: 120}));
+    await flush();
+    expect(stageEl().hasAttribute('data-zoom-dismissing')).toBe(true);
+    document.dispatchEvent(pointer('pointermove', {x: 100, y: 260}));
+    await flush();
+    document.dispatchEvent(pointer('pointerup', {x: 100, y: 260}));
+    await flush();
+    await vi.waitFor(() =>
+      expect(wrapper.emitted('openChange')?.[0]).toEqual([false]),
+    );
   });
 
   it('drags down to dismiss with the dismissing layer and closes', async () => {

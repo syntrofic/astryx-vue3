@@ -785,7 +785,7 @@
     "storyId": "core-sidenav--default",
     "dims": ["D2"],
     "selectors": {
-      "prev": "a.astryx-side-nav-item[href=\"/projects\"] > svg.astryx-icon",
+      "prev": "a.astryx-side-nav-item[href=\"/projects\"] svg.astryx-icon",
       "next": "a.astryx-side-nav-item[href=\"/projects\"] .astryx-badge"
     }
   },
@@ -1048,7 +1048,7 @@
     "storyId": "core-topnavmenu--mega-menu",
     "dims": ["D4"],
     "setup": {"click": "button.astryx-top-nav-mega-menu"},
-    "selectors": {"overlay": ".astryx-popover", "overlayRoot": "body"}
+    "selectors": {"overlay": ".astryx-top-nav-mega-menu__panel-container", "overlayRoot": "body"}
   },
   {
     "component": "TopNavMegaMenuFeaturedCard",
@@ -1074,7 +1074,7 @@
     "storyId": "core-topnavmenu--default",
     "dims": ["D4"],
     "setup": {"click": "button.astryx-top-nav-menu"},
-    "selectors": {"overlay": ".astryx-popover", "overlayRoot": "body"}
+    "selectors": {"overlay": ".astryx-top-nav-menu__menu-container", "overlayRoot": "body"}
   },
   {
     "component": "TopNavMenu",
@@ -1102,8 +1102,8 @@
     "dims": ["D2"],
     "setup": {"click": "button:has-text(\"Start tour\")"},
     "selectors": {
-      "prev": "[role=\"dialog\"] span:text-is(\"1 of 3\")",
-      "next": "[role=\"dialog\"] span:text-is(\"1 of 3\") + div button"
+      "prev": ".astryx-tour-step__surface span:text-is(\"1 of 3\")",
+      "next": ".astryx-tour-step__surface button:has-text(\"Next\")"
     }
   },
   {
@@ -1155,6 +1155,31 @@
     "selectors": {
       "overlay": "#storybook-root .astryx-stack > .astryx-stack:first-child",
       "overlayRoot": "#storybook-root .astryx-stack:has(> .astryx-stack)"
+    }
+  }  ,
+  {
+    "component": "TableRow",
+    "storyId": "core-table--in-card",
+    "dims": ["D2"],
+    "selectors": {
+      "prev": "div:nth-child(2) > .astryx-card tbody tr:first-child > .astryx-table-cell:first-child",
+      "next": "div:nth-child(2) > .astryx-card tbody tr:first-child > .astryx-table-cell:last-child"
+    }
+  },
+  {
+    "component": "ToastViewport",
+    "storyId": "core-toast--logical-placement",
+    "dims": ["D4"],
+    "setup": {"click": "button:has-text(\"Show toast\")"},
+    "selectors": {"overlay": "[data-toast-id]", "overlayRoot": "body"}
+  },
+  {
+    "component": "TabBar",
+    "storyId": "lab-tabbar--five-tabs",
+    "dims": ["D2"],
+    "selectors": {
+      "prev": ".astryx-tab-bar [role=\"tab\"]:has-text(\"Home\")",
+      "next": ".astryx-tab-bar [role=\"tab\"]:has-text(\"Library\")"
     }
   }
 ]

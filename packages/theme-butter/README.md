@@ -1,7 +1,7 @@
 # @syntrofic/theme-butter
 
 官方 [`@astryxdesign/theme-butter@0.7.17`](https://www.npmjs.com/package/@astryxdesign/theme-butter) 主题资产的**逐字节 vendor**（MIT 许可）。
-由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成，**请勿手工编辑**；重建命令见文末。
+CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
 | --- | --- |
@@ -11,7 +11,7 @@
 | 来源包 | `@astryxdesign/theme-butter@0.7.17` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
-| 官方入口 | `./built`（React 主题对象，不搬运）、`./theme.css`、`./fonts.css` |
+| 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
 
 ## 文件（sha256 与官方完全一致）
 
@@ -20,7 +20,8 @@
 | `src/theme.css` | 73388 | `ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df` |
 | `src/fonts.css` | 12745 | `b83164d4ff484bc25e5096d456fcd97d900f9c880070732992d7e109f96b488e` |
 | `src/fonts/` | 37 个文件 / 305145 字节 | 见 `packages/core/src/styles/VENDORED.json` |
-| `src/index.ts` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
+| `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
+| `src/built.js` / `src/icons.mjs` | 生成 | Vue 兼容 built 主题描述符与纯数据图标注册表 |
 
 > vendor 采用**逐字节复制**（不添加任何头注释），因此上表 sha256 可直接与官方包对比；
 > 重新运行 `node scripts/vendor-theme.mjs` 会逐文件复核 sha256。
@@ -32,11 +33,22 @@
 - CSS 变量定义：523 处（去重 205 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）
 
+## built 主题用法
+
+```ts
+import {Theme} from '@syntrofic/core/theme';
+import {butterTheme} from '@syntrofic/theme-butter/built';
+import '@syntrofic/theme-butter/theme.css';
+```
+
+`<Theme :theme="butterTheme">` 可直接消费该描述符；`__built` 会跳过运行时主题 CSS 注入，
+主题视觉效果由上面的 `theme.css` 提供。
+
 ## 导入顺序
 
 ```bash
 import '@syntrofic/core/reset.css';          // @layer reset
-import '@syntrofic/core/styles.css';         // @layer astryx-base（组件样式）
+import '@syntrofic/core/astryx.css';         // @layer astryx-base（基础令牌 + 组件样式）
 import '@syntrofic/theme-butter/fonts.css';   // @font-face（需要官方字体时）
 import '@syntrofic/theme-butter/theme.css';   // @layer astryx-theme（令牌 + 主题覆盖）
 ```
@@ -49,8 +61,14 @@ import '@syntrofic/theme-butter/theme.css';   // @layer astryx-theme（令牌 + 
 - `src/theme.css`：官方 `dist/theme.css` 逐字节副本（令牌定义 + 组件主题覆盖）。
 - `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url('./fonts/...')` 指向本包字体。
 - `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。
-- `src/index.ts`：只导出主题元信息。官方 built 主题对象内嵌 React 图标注册表（lucide-react JSX）与
-  StyleX 令牌表，Vue 版不搬运；所有视觉令牌与覆盖都在 `theme.css` 中。
+- `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。
+- `src/built.js`：官方 `dist/butter.js` 的 Vue 等价物。它携带完整 `__built` 主题描述符
+  （tokens、components、onDark/onLight、adaptations、axes），并通过 `src/icons.mjs` 的纯数据
+  IconGlyph 注册表替代官方 React/lucide JSX；视觉令牌与覆盖仍由同名 `theme.css` 提供。
+- `src/built.d.ts`： built 入口类型；上游有组件 variant augmentation 的主题也在此声明
+  （例如 neutral 的 Badge `gray`、ProgressBar `disabled`）。
+- `build.mjs`：把上述运行时代码、d.ts 与 `theme.css` 复制到 `dist/`；发布包是 0.7.17、非 private，
+  `./built` 解析到 `dist/butter.js`，`./theme.css` 解析到 `dist/theme.css`。
 
 ## 幂等重建
 

@@ -353,6 +353,7 @@ describe('Stepper — 交互', () => {
     const buttons = wrapper.findAll('li.astryx-step > button');
     expect(buttons.length).toBe(3);
     await buttons[2]!.trigger('click');
+    expect(onStepClick).toHaveBeenCalledTimes(1);
     expect(onStepClick).toHaveBeenCalledWith(2);
     expect(wrapper.emitted('stepClick')).toEqual([[2]]);
   });
@@ -461,6 +462,7 @@ describe('Stepper — 紧凑水平布局', () => {
     await nextTick();
     const buttons = wrapper.findAll('.astryx-stepper__summary button');
     await buttons[1]!.trigger('click');
+    expect(onStepClick).toHaveBeenCalledTimes(1);
     expect(onStepClick).toHaveBeenCalledWith(2);
     expect(wrapper.emitted('stepClick')).toEqual([[2]]);
   });

@@ -27,7 +27,7 @@ const ActionIcon = (props: {node: VNodeChild}) => props.node;
     </div>
     <div class="prototype-sheet-menu__actions">
       <template v-for="(action, index) in actions" :key="action.label">
-        <Item :label="action.label" density="spacious" :on-click="() => run(action)">
+        <Item :label="action.label" density="spacious" :onClick="() => run(action)">
           <template v-if="action.icon != null" #startContent>
             <span :class="{'prototype-sheet-menu__destructive': action.variant === 'destructive'}"><ActionIcon :node="action.icon" /></span>
           </template>
@@ -39,7 +39,7 @@ const ActionIcon = (props: {node: VNodeChild}) => props.node;
       </template>
     </div>
     <template #footer>
-      <Button :label="cancelLabel" variant="secondary" class="prototype-sheet-menu__cancel" :on-click="() => emit('close')" />
+      <Button :label="cancelLabel" variant="secondary" class="prototype-sheet-menu__cancel" :onClick="() => emit('close')" />
     </template>
   </PrototypeSheet>
 </template>

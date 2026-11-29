@@ -184,7 +184,6 @@ function toggle(): void {
   }
   emit('expandedChange', next);
   emit('update:isExpanded', next);
-  props.onExpandedChange?.(next);
 }
 
 function handleHeaderKeyDown(event: KeyboardEvent): void {
@@ -321,7 +320,7 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
     display: flex;
     flex-direction: column;
     max-width: 100%;
-    margin-block-start: var(--spacing-2);
+    margin-top: var(--spacing-2);
   }
   .astryx-chat-tool-calls__group-header {
     display: flex;
@@ -528,7 +527,7 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
   }
   .astryx-chat-tool-calls__detail-content {
     padding-inline-start: calc(16px + var(--spacing-1-5));
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
   .astryx-chat-tool-calls__call-count {
     display: inline-flex;

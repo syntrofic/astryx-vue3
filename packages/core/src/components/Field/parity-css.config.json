@@ -1,0 +1,11 @@
+{
+  "reason": "共享输入族 CSS 归家适配：selectorPresentationStyles.pointerRestoredFocus 声明镜像在 inputStyles.css",
+  "notes": [
+    "上游 pointerRestoredFocus 定义于 src/Selector/selectorPresentation.stylex.ts（outlineWidth/outlineStyle/borderColor/boxShadow 整对象替换），由 Selector/MultiSelector trigger 组合；Vue 无法跨模块复用 StyleX atom，共享输入族 CSS 归家在 Field/inputStyles.css（.astryx-field-input__box--pointer-restored-focus）。",
+    "Field.json spec 从上游 src/Field/Field.tsx 提取，不含 selectorPresentation 模块；这两条声明因此按 extraProps 登记而非修改生成产物。"
+  ],
+  "extraProps": {
+    "outline-width": "上游 selectorPresentationStyles.pointerRestoredFocus 的 outlineWidth:0（selectorPresentation.stylex.ts:17），共享输入族归家适配（见 notes）",
+    "outline-style": "上游 selectorPresentationStyles.pointerRestoredFocus 的 outlineStyle:none（selectorPresentation.stylex.ts:18），共享输入族归家适配（见 notes）"
+  }
+}

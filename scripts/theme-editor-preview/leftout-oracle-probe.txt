@@ -1,0 +1,167 @@
+=== oracle ["set","brand","corners","square"]
+status 0
+leftOut: [
+ {
+  "note": "the parts drawn as pills stay round (avatar, avatar-group-overflow, badge, bottom-sheet-handle, calendar-day, calendar-range, checkbox-indicator-dash, citation, outline-indicator, progress-bar-track, progress-bar-fill, slider-track, slider-thumb, step-bar, step-indicator, switch, tab-indicator): they read --radius-full, which corners leaves as it is; this squares them:",
+  "run": [
+   "astryx experimental theme editor set brand --radius-full 0px"
+  ]
+ }
+]
+=== oracle ["set","brand","corners","0px"]
+status 0
+leftOut: [
+ {
+  "note": "the parts drawn as pills stay round (avatar, avatar-group-overflow, badge, bottom-sheet-handle, calendar-day, calendar-range, checkbox-indicator-dash, citation, outline-indicator, progress-bar-track, progress-bar-fill, slider-track, slider-thumb, step-bar, step-indicator, switch, tab-indicator): they read --radius-full, which corners leaves as it is; this squares them:",
+  "run": [
+   "astryx experimental theme editor set brand --radius-full 0px"
+  ]
+ }
+]
+=== oracle ["set","brand","corners","pill"]
+status 0
+leftOut: []
+=== oracle ["set","brand","--border-width","2px"]
+status 0
+leftOut: [
+ {
+  "note": "--border-width does not reach the surfaces that draw no border or a fixed line of their own (dialog, drawer, popover, hover-card, bottom-sheet, dropdown-menu, selector-popup, multi-selector-popup, context-menu, alert-dialog, button, app-shell-sidenav, avatar, avatar-group-overflow, badge, banner, section, token, kbd-key, field-status, segmented-control, toast, tooltip, typeahead-popup); these give each one:",
+  "run": [
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on dialog",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on drawer",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on popover",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on hover-card",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on bottom-sheet",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on dropdown-menu",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on selector-popup",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on multi-selector-popup",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on context-menu",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on alert-dialog",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on button --when variant:destructive",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on button --when variant:primary",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on button --when variant:secondary",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on app-shell-sidenav --when variant:surface",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on app-shell-sidenav --when variant:wash",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on app-shell-sidenav --when variant:elevated",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on avatar",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on avatar-group-overflow",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on badge",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on banner",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on section --when variant:section",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on section --when variant:muted",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on token",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on kbd-key",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on field-status",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on segmented-control",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on toast",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on tooltip",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on typeahead-popup"
+  ]
+ },
+ {
+  "note": "the dividers draw their rules at --border-width too, so they are 2px now (code-block-header, divider, number-input-stepper, tab-list, table-header-cell, table-cell, dropdown-menu-divider); these keep each at 1px:",
+  "run": [
+   "astryx experimental theme editor set brand --border-width 1px --on code-block-header",
+   "astryx experimental theme editor set brand --border-width 1px --on divider",
+   "astryx experimental theme editor set brand --border-width 1px --on number-input-stepper",
+   "astryx experimental theme editor set brand --border-width 1px --on tab-list",
+   "astryx experimental theme editor set brand --border-width 1px --on table-header-cell",
+   "astryx experimental theme editor set brand --border-width 1px --on table-cell",
+   "astryx experimental theme editor set brand --border-width 1px --on dropdown-menu-divider"
+  ]
+ },
+ {
+  "note": "the parts that draw a box only when selected draw no border (side-nav-item, calendar-day, pagination-item, segmented-control-item, top-nav-item); these give each one there:",
+  "run": [
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on side-nav-item --state selected",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on calendar-day --state selected",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on pagination-item --state selected",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on segmented-control-item --state selected",
+   "astryx experimental theme editor set brand border '2px solid var(--color-border)' --on top-nav-item --state selected"
+  ]
+ },
+ {
+  "note": "the indicator lines keep their own thickness (outline-indicator, tab-indicator); these draw each at 2px:",
+  "run": [
+   "astryx experimental theme editor set brand width 2px --on outline-indicator",
+   "astryx experimental theme editor set brand height 2px --on tab-indicator"
+  ]
+ }
+]
+=== oracle ["set","brand","--border-width","0px"]
+status 0
+leftOut: [
+ {
+  "note": "the dividers draw their rules at --border-width too, so they are 0px now (code-block-header, divider, number-input-stepper, tab-list, table-header-cell, table-cell, dropdown-menu-divider); these keep each at 1px:",
+  "run": [
+   "astryx experimental theme editor set brand --border-width 1px --on code-block-header",
+   "astryx experimental theme editor set brand --border-width 1px --on divider",
+   "astryx experimental theme editor set brand --border-width 1px --on number-input-stepper",
+   "astryx experimental theme editor set brand --border-width 1px --on tab-list",
+   "astryx experimental theme editor set brand --border-width 1px --on table-header-cell",
+   "astryx experimental theme editor set brand --border-width 1px --on table-cell",
+   "astryx experimental theme editor set brand --border-width 1px --on dropdown-menu-divider"
+  ]
+ },
+ {
+  "note": "the indicator lines keep their own thickness (outline-indicator, tab-indicator); these draw each at 0px:",
+  "run": [
+   "astryx experimental theme editor set brand width 0px --on outline-indicator",
+   "astryx experimental theme editor set brand height 0px --on tab-indicator"
+  ]
+ }
+]
+=== oracle ["set","brand","--border-width","1px"]
+status 0
+leftOut: [
+ {
+  "note": "--border-width does not reach the surfaces that draw no border or a fixed line of their own (dialog, drawer, popover, hover-card, bottom-sheet, dropdown-menu, selector-popup, multi-selector-popup, context-menu, alert-dialog, button, app-shell-sidenav, avatar, avatar-group-overflow, badge, banner, section, token, kbd-key, field-status, segmented-control, toast, tooltip, typeahead-popup); these give each one:",
+  "run": [
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on dialog",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on drawer",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on popover",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on hover-card",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on bottom-sheet",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on dropdown-menu",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on selector-popup",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on multi-selector-popup",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on context-menu",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on alert-dialog",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on button --when variant:destructive",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on button --when variant:primary",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on button --when variant:secondary",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on app-shell-sidenav --when variant:surface",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on app-shell-sidenav --when variant:wash",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on app-shell-sidenav --when variant:elevated",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on avatar",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on avatar-group-overflow",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on badge",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on banner",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on section --when variant:section",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on section --when variant:muted",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on token",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on kbd-key",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on field-status",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on segmented-control",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on toast",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on tooltip",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on typeahead-popup"
+  ]
+ },
+ {
+  "note": "the parts that draw a box only when selected draw no border (side-nav-item, calendar-day, pagination-item, segmented-control-item, top-nav-item); these give each one there:",
+  "run": [
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on side-nav-item --state selected",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on calendar-day --state selected",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on pagination-item --state selected",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on segmented-control-item --state selected",
+   "astryx experimental theme editor set brand border '1px solid var(--color-border)' --on top-nav-item --state selected"
+  ]
+ }
+]
+=== oracle ["set","brand","corners","square","--on","card"]
+status 0
+leftOut: []
+=== oracle ["set","brand","--border-width","3px","--state","hover","--on","card"]
+status 0
+leftOut: []

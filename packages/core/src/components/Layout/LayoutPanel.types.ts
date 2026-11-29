@@ -9,6 +9,7 @@
 
 /** HTML ARIA role（官方 `React.AriaRole`；Vue 无对应导出，用 string 收窄到官方常用值）。 */
 type AriaRole = string;
+import type {VNodeChild} from 'vue';
 import type {SizeValue, SpacingStep, XStyle} from '../../utils';
 import type {ResizableProps, ResizableRegion} from '../Resizable';
 
@@ -20,7 +21,7 @@ export interface LayoutPanelProps {
   className?: string;
 
   /** 面板内容（默认插槽）。 */
-  children?: unknown;
+  children?: VNodeChild;
   /** 是否画主题分隔线（start 面板画 end 边，end 面板画 start 边）。 */
   hasDivider?: boolean;
   /** 四边内边距（spacing step），替换自动 inset 与共享 gap；`0` = 全出血。 */

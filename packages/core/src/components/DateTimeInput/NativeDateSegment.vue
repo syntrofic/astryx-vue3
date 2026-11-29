@@ -18,7 +18,6 @@
       v-bind="inputProps"
       :id="id"
       type="date"
-      :value="initialNativeValue"
       :min="min"
       :max="max"
       :disabled="isEffectivelyDisabled && !isFocusableDisabled"
@@ -66,7 +65,7 @@
  *
  */
 
-import {computed, nextTick, onMounted, ref, watch} from 'vue';
+import {computed, inject, nextTick, onMounted, ref, ssrContextKey, watch} from 'vue';
 import {themeProps} from '../../utils';
 import {withholdCallerHandlers} from '../../utils/disabledInteraction';
 import {Icon} from '../Icon';
@@ -130,6 +129,10 @@ const locale = useLocale();
 const openCalendarLabel = computed(() => t('@astryx.dateInput.openCalendar'));
 
 const inputEl = ref<HTMLInputElement | null>(null);
+// SSR 才在 vnode 上输出初始 value；客户端任何 `value` dynamic prop 都会在
+// 每次 patch 写 DOM（Vue runtime 对 value 特判），破坏官方 uncontrolled/iOS
+// picker 语义。客户端初始值与后续同步都走 mounted/effect 的 imperative write。
+const isSSR = inject(ssrContextKey, null) != null;
 const isFocused = ref(false);
 const isSegmentEditable = ref(false);
 const isTouchPointer = useMediaQuery(TOUCH_QUERY, false);
@@ -154,7 +157,6 @@ const nativeValue = computed(() =>
   props.value && ISO_DATE.test(props.value) ? props.value : '',
 );
 
-const initialNativeValue = ref(nativeValue.value);
 let valueAtFocus: string | null = null;
 
 const refusedHeld = ref<string | null>(null);
@@ -283,7 +285,7 @@ function handleBlur(event: FocusEvent): void {
 function handleKeyDown(event: KeyboardEvent): void {
   if (event.key === 'Enter') commit();
   const caller = props.controlProps?.onKeyDown ?? props.controlProps?.onKeydown;
-  if (!props.isEffectivelyDisabled && typeof caller === 'function') caller(event);
+  if (typeof caller === 'function') caller(event);
 }
 
 function syncNativeValue(): void {
@@ -310,7 +312,6 @@ function openPicker(): void {
 }
 
 onMounted(() => {
-  initialNativeValue.value = nativeValue.value;
   syncNativeValue();
 });
 
@@ -359,6 +360,7 @@ const inputProps = computed(() => {
     'onKeydown',
   ]);
   for (const key of skip) delete raw[key];
+  if (isSSR) raw.value = nativeValue.value;
   return withholdCallerHandlers(raw, props.isEffectivelyDisabled);
 });
 

@@ -75,7 +75,9 @@ const staticMark = inject(ListStaticContext, null);
 const parentList = inject(ListContext, null);
 const isStatic = computed(() => staticMark != null && parentList?.staticMark !== staticMark);
 const reorder = useListReorder(listEl, () => props.reorderable, `${headerId}h`);
-useListLayoutMotion(listEl, () => props.animatedLayout, () => reorder.isDragging.value);
+// 官方 measureUnlessReordering：拖拽或重排模式移动的提交由重排自己移动行，
+// 布局更新对它们什么都不测量（List.tsx L368-L372 的 reorderSession.ownsCommit）。
+useListLayoutMotion(listEl, () => props.animatedLayout, () => reorder.ownsCommit());
 
 // ---------------------------------------------------------------------------
 // edge / 渲染标签（官方 L379-L394）
@@ -229,9 +231,7 @@ defineExpose({el: listEl});
     display: flex;
     flex-direction: column;
     gap: var(--spacing-0-5);
-    /* 官方 `overflowInline: 'clip'`。spec 抽取为逻辑属性 overflow-inline，
-       实际渲染由物理 longhand overflow-x 承担（两者都写，见 parity 文档）。 */
-    overflow-inline: clip;
+    /* 官方 `overflowInline: 'clip'`，StyleX 编译为 overflow-x。 */
     overflow-x: clip;
     /* 官方在 @media (pointer: coarse) 下隔离；此处以媒体查询表达。 */
   }
@@ -244,7 +244,6 @@ defineExpose({el: listEl});
 
   /* noInlineClip：静态列表允许焦点环和计数器越出 inline 边缘。 */
   .astryx-list--static {
-    overflow-inline: visible;
     overflow-x: visible;
   }
 

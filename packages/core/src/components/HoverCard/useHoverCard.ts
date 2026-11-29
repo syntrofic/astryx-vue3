@@ -306,7 +306,6 @@ export function useHoverCard(options: HoverCardOptions = {}): HoverCardReturn {
       className: cx(HOVER_CARD_CLASS, renderProps.className),
       xstyle: toStyle(renderProps.xstyle),
       style: renderProps.style,
-      scrollsOnOverflow: true,
       dismissOnOutsidePress: true,
       shouldDismissOutsidePress: (event: PointerEvent) =>
         !touch.isTapOpen() || (event.pointerType !== 'touch' && event.pointerType !== 'pen'),

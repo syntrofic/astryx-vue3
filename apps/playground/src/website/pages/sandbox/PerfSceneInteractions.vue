@@ -21,7 +21,7 @@ const round = ref(0);
 <template>
   <VStack v-if="scene === 'markdown'" :gap="3">
     <HStack :gap="2">
-      <Button label="Append section" variant="secondary" :on-click="() => { sections++; }" />
+      <Button label="Append section" variant="secondary" :onClick="() => { sections++; }" />
     </HStack>
     <Markdown :children="source" />
   </VStack>
@@ -31,14 +31,14 @@ const round = ref(0);
       <template #content><Text>Popover content</Text></template>
     </Popover>
     <DropdownMenu :button="{label: 'Open menu'}" :items="menu" />
-    <Button label="Open dialog" variant="secondary" :on-click="() => { dialog = true; }" />
-    <Dialog :is-open="dialog" :on-open-change="open => { dialog = open; }">
-      <DialogHeader title="Perf dialog" :on-open-change="open => { dialog = open; }" />
+    <Button label="Open dialog" variant="secondary" :onClick="() => { dialog = true; }" />
+    <Dialog :is-open="dialog" :onOpenChange="open => { dialog = open; }">
+      <DialogHeader title="Perf dialog" :onOpenChange="open => { dialog = open; }" />
       <Text>Dialog content</Text>
     </Dialog>
   </HStack>
   <VStack v-else :gap="3">
-    <Button label="Re-render buttons" variant="secondary" :on-click="() => { round++; }" />
+    <Button label="Re-render buttons" variant="secondary" :onClick="() => { round++; }" />
     <HStack :gap="1" wrap="wrap">
       <Button v-for="index in 500" :key="index" :label="`Item ${index}.${round}`" size="sm" variant="ghost"
         :tooltip="`Item ${index} details`" />

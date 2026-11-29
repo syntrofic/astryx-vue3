@@ -198,7 +198,7 @@ const toggleGoal = (goal: string) => {
                   :key="goal"
                   :label="goal"
                   :color="goals.includes(goal) ? 'blue' : 'default'"
-                  :on-click="() => toggleGoal(goal)" />
+                  :onClick="() => toggleGoal(goal)" />
               </HStack>
               <Banner v-if="errors.goals" status="error" :title="errors.goals" />
             </VStack>

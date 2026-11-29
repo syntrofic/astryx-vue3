@@ -13,73 +13,73 @@
     :xstyle="props.xstyle"
     @open-change="handleDialogOpenChange">
     <Layout :default-has-dividers="true">
-      <template #header>
-        <LayoutHeader :has-divider="true" :padding="0">
-          <slot name="input">
-            <NodeContent v-if="isRenderable(props.input)" :node="props.input" />
-            <CommandPaletteInput v-else />
-          </slot>
-        </LayoutHeader>
-      </template>
+        <template #header>
+          <LayoutHeader :has-divider="true" :padding="0">
+            <slot name="input">
+              <NodeContent v-if="isRenderable(props.input)" :node="props.input" />
+              <CommandPaletteInput v-else />
+            </slot>
+          </LayoutHeader>
+        </template>
 
-      <template #content>
-        <LayoutContent :padding="0">
-          <CommandPaletteList ref="listRef" @mouseover="handleListMouseOver">
-            <CommandPaletteEmpty
-              v-if="listMode === 'bootstrap'"
-              ref="emptyStateRef">
-              <NodeContent :node="resolvedEmptyBootstrapText" />
-            </CommandPaletteEmpty>
-            <CommandPaletteEmpty
-              v-else-if="listMode === 'search'"
-              ref="emptyStateRef">
-              <NodeContent :node="resolvedEmptySearchText" />
-            </CommandPaletteEmpty>
-            <CommandPaletteEmpty v-else-if="listMode === 'placeholder'" aria-hidden="true">
-              {{ '\u00a0' }}
-            </CommandPaletteEmpty>
-            <template v-else>
-              <template v-if="!hasGroups">
-                <CommandPaletteItem
-                  v-for="item in optimisticResults"
-                  :key="item.id"
-                  :value="item.id">
-                  <NodeContent :node="renderItemNode(item)" />
-                </CommandPaletteItem>
-              </template>
+        <template #content>
+          <LayoutContent :padding="0">
+            <CommandPaletteList ref="listRef" @mouseover="handleListMouseOver">
+              <CommandPaletteEmpty
+                v-if="listMode === 'bootstrap'"
+                ref="emptyStateRef">
+                <NodeContent :node="resolvedEmptyBootstrapText" />
+              </CommandPaletteEmpty>
+              <CommandPaletteEmpty
+                v-else-if="listMode === 'search'"
+                ref="emptyStateRef">
+                <NodeContent :node="resolvedEmptySearchText" />
+              </CommandPaletteEmpty>
+              <CommandPaletteEmpty v-else-if="listMode === 'placeholder'" aria-hidden="true">
+                {{ '\u00a0' }}
+              </CommandPaletteEmpty>
               <template v-else>
-                <CommandPaletteGroup
-                  v-for="group in groupedResults"
-                  :key="group.heading"
-                  :heading="group.heading">
+                <template v-if="!hasGroups">
                   <CommandPaletteItem
-                    v-for="item in group.items"
+                    v-for="item in optimisticResults"
                     :key="item.id"
                     :value="item.id">
                     <NodeContent :node="renderItemNode(item)" />
                   </CommandPaletteItem>
-                </CommandPaletteGroup>
-                <CommandPaletteItem
-                  v-for="item in ungroupedResults"
-                  :key="item.id"
-                  :value="item.id">
-                  <NodeContent :node="renderItemNode(item)" />
-                </CommandPaletteItem>
+                </template>
+                <template v-else>
+                  <CommandPaletteGroup
+                    v-for="group in groupedResults"
+                    :key="group.heading"
+                    :heading="group.heading">
+                    <CommandPaletteItem
+                      v-for="item in group.items"
+                      :key="item.id"
+                      :value="item.id">
+                      <NodeContent :node="renderItemNode(item)" />
+                    </CommandPaletteItem>
+                  </CommandPaletteGroup>
+                  <CommandPaletteItem
+                    v-for="item in ungroupedResults"
+                    :key="item.id"
+                    :value="item.id">
+                    <NodeContent :node="renderItemNode(item)" />
+                  </CommandPaletteItem>
+                </template>
               </template>
-            </template>
-          </CommandPaletteList>
-        </LayoutContent>
-      </template>
+            </CommandPaletteList>
+          </LayoutContent>
+        </template>
 
-      <template #footer>
-        <LayoutFooter :has-divider="true" :padding="0">
-          <slot name="footer">
-            <NodeContent v-if="isRenderable(props.footer)" :node="props.footer" />
-            <CommandPaletteFooter v-else />
-          </slot>
-        </LayoutFooter>
-      </template>
-    </Layout>
+        <template #footer>
+          <LayoutFooter :has-divider="true" :padding="0">
+            <slot name="footer">
+              <NodeContent v-if="isRenderable(props.footer)" :node="props.footer" />
+              <CommandPaletteFooter v-else />
+            </slot>
+          </LayoutFooter>
+        </template>
+      </Layout>
   </Dialog>
 </template>
 
@@ -91,7 +91,7 @@
  * @file CommandPalette.vue
  * @input isOpen / isInline / searchSource / input / footer / renderItem /
  *   emptySearchText / emptyBootstrapText / value / onValueChange / label /
- *   width / maxHeight / xstyle / className / style + 透传 attrs
+ *   width / maxHeight / xstyle / className / style + 默认插槽与透传 attrs
  * @output 命令面板外壳：Dialog（模态/内联）+ Layout（header/content/footer）+
  *   搜索输入 + 结果 listbox + 默认键盘提示 footer
  * @position 组件族根；子组件通过 context 协作（CommandPalette.context.ts）。
@@ -158,6 +158,7 @@ import english from '../../i18n/generated-english/CommandPalette/CommandPalette.
 import type {
   CommandPaletteContextValue,
   CommandPaletteProps,
+  CommandPaletteSelectableItem,
 } from './CommandPalette.types';
 
 registerEnglishFallback(english);
@@ -180,7 +181,9 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
-// slots 类型镜像官方 renderItem / 结构插槽：item 与 props.renderItem 同构。
+// slots 类型镜像官方结构插槽：item 与 props.renderItem 同构。
+// 官方 `<Dialog {...rest}>…</Dialog>` 的显式 JSX children 覆盖 rest.children，
+// 因此调用方传给 CommandPalette 的 children 不渲染；Vue 默认插槽按同一严格语义忽略。
 const slots = defineSlots<{
   input?: () => unknown;
   footer?: () => unknown;
@@ -206,11 +209,13 @@ const emptyStateRef = ref<{el?: HTMLDivElement | null} | null>(null);
 
 // ---- i18n 默认文案（官方 useComponentTranslator 的 en fallback） ----
 const resolvedLabel = computed(() => props.label ?? t('@astryx.commandPalette.label'));
+// 官方 `emptySearchText ?? t(...)`：VNodeChild prop 缺省时被 Vue 布尔转型为
+// false（而非 undefined），用 isRenderable 判空对齐官方 nullish 语义。
 const resolvedEmptySearchText = computed(
-  () => props.emptySearchText ?? t('@astryx.commandPalette.emptySearch'),
+  () => isRenderable(props.emptySearchText) ? props.emptySearchText : t('@astryx.commandPalette.emptySearch'),
 );
 const resolvedEmptyBootstrapText = computed(
-  () => props.emptyBootstrapText ?? t('@astryx.commandPalette.emptyBootstrap'),
+  () => isRenderable(props.emptyBootstrapText) ? props.emptyBootstrapText : t('@astryx.commandPalette.emptyBootstrap'),
 );
 
 /** 官方 `isRenderable`：null/undefined/boolean/'' 视为空。 */
@@ -274,12 +279,6 @@ const selectItem = (itemValue: string): void => {
 function getGroup(item: CommandPaletteResult): string | undefined {
   const aux = item.auxiliaryData as Record<string, unknown> | undefined;
   return typeof aux?.group === 'string' ? aux.group : undefined;
-}
-
-interface CommandPaletteSelectableItem {
-  value: string;
-  label?: string;
-  disabled?: boolean;
 }
 
 function buildSelectableItems(items: CommandPaletteResult[]): CommandPaletteSelectableItem[] {

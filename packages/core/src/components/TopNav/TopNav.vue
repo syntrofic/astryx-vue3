@@ -29,7 +29,7 @@
       <div v-if="hasCollapsibleContent" :class="drawerItemsClasses">
         <slot name="startContent">
           <RenderNode v-if="isRenderableValue(props.startContent)" :node="props.startContent" />
-          <slot v-else />
+          <slot v-else><RenderNode v-if="isRenderableValue(props.children)" :node="props.children" /></slot>
         </slot>
         <slot name="centerContent">
           <RenderNode v-if="isRenderableValue(props.centerContent)" :node="props.centerContent" />
@@ -61,7 +61,7 @@
         <div :class="startContentClasses">
           <slot name="startContent">
             <RenderNode v-if="isRenderableValue(props.startContent)" :node="props.startContent" />
-            <slot v-else />
+            <slot v-else><RenderNode v-if="isRenderableValue(props.children)" :node="props.children" /></slot>
           </slot>
         </div>
       </TopNavSlotProvider>

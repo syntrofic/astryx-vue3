@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavHeading.tsx（类型部分）
 
-import type {Component, CSSProperties} from 'vue';
+import type {Component, CSSProperties, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 export type LinkComponentType = string | Component;
@@ -12,7 +12,7 @@ export type LinkComponentType = string | Component;
  */
 export interface TopNavHeadingProps {
   /** 标题前的 logo（img / NavIcon / 任意节点）。Vue 推荐 `#logo` 插槽。 */
-  logo?: unknown;
+  logo?: VNodeChild | Component;
   /** logo 作为链接时的可访问名称（默认取 heading）。 */
   logoLabel?: string;
   /** 产品/应用名。 */
@@ -28,12 +28,12 @@ export interface TopNavHeadingProps {
   /** 下方文本链接。 */
   subheadingHref?: string;
   /** 标题行尾内容。Vue 推荐 `#headerEndContent` 插槽。 */
-  headerEndContent?: unknown;
+  headerEndContent?: VNodeChild | Component;
   /**
    * popover 菜单内容。提供时组件内部组合 Popover 并显示 chevron；
    * 触发边界自动判定：无 href → 整个标题是 trigger；有 href → 链接独立、chevron 区域是 trigger。
    */
-  menu?: unknown;
+  menu?: VNodeChild | Component;
   /** 渲染为自定义链接组件。 */
   as?: LinkComponentType;
   /** 普通 CSS 属性对象（ADR-5）。 */

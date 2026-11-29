@@ -9,7 +9,8 @@
  * @position MultiSelector 类型唯一来源
  */
 
-import type {CSSProperties, VNode, VNodeChild} from 'vue';
+import type {Component, CSSProperties, VNode, VNodeChild} from 'vue';
+import type {IconType} from '../Icon';
 import type {
   FieldContainerStyleProps,
   FieldControlStyleProps,
@@ -118,7 +119,11 @@ export interface MultiSelectorProps<
   statusVariant?: 'attached' | 'detached' | 'tooltip';
   width?: SizeValue;
   labelTooltip?: string;
-  startIcon?: unknown;
+  /**
+   * 起始图标（官方 `ReactNode | IconType`）：
+   * 语义名字符串、图标组件或已渲染的 VNode；也可用 `start-icon` 插槽。
+   */
+  startIcon?: VNodeChild | IconType;
   hasClear?: boolean;
   /** 关闭态展示方式：count（"N selected"）/ labels（"A, B, +N"）/ badges。 */
   triggerDisplay?: 'count' | 'labels' | 'badges';
@@ -131,11 +136,14 @@ export interface MultiSelectorProps<
   selectAllLabel?: string;
   hasSearch?: boolean;
   searchPlaceholder?: string;
-  emptyText?: unknown;
-  emptySearchText?: unknown;
+  /** 无选项时的内容（官方 `ReactNode`）；字符串、VNode 或组件。 */
+  emptyText?: VNodeChild | Component;
+  /** 搜索无结果时的内容（官方 `ReactNode`）；字符串、VNode 或组件。 */
+  emptySearchText?: VNodeChild | Component;
   /** 官方 hasCreate：搜索无精确匹配时提供 Create 行（onChange 带 change 描述）。 */
   hasCreate?: boolean;
-  renderOption?: (option: MultiSelectorOptionData) => unknown;
+  /** 自定义选项内容渲染（官方返回 `ReactNode`）；也可用 `option` 作用域插槽。 */
+  renderOption?: (option: MultiSelectorOptionData) => VNodeChild | Component;
   indicatorPosition?: 'start' | 'end';
   presentation?: MultiSelectorPresentation;
   isDefaultOpen?: boolean;

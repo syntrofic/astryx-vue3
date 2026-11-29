@@ -121,7 +121,7 @@ function handleBlur(event: FocusEvent): void {
 }
 
 function emitValue(next: string): void {
-  props.onValueChange?.(next);
+  // `emit('valueChange')` 会调用 vnode props 上的 `onValueChange`；手动再调会重复。
   emit('valueChange', next);
 }
 

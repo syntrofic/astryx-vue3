@@ -115,8 +115,8 @@ async function copySnippet() {
           {{ copied ? 'Copied to clipboard' : `${overrideCount} token${overrideCount === 1 ? '' : 's'} pending` }}
         </Text>
         <HStack :gap="2">
-          <Button label="Discard" variant="ghost" size="sm" :on-click="() => emit('edit', {type: 'reset'})" />
-          <Button :label="`Copy snippet (${overrideCount})`" variant="primary" size="sm" :on-click="copySnippet" />
+          <Button label="Discard" variant="ghost" size="sm" :onClick="() => emit('edit', {type: 'reset'})" />
+          <Button :label="`Copy snippet (${overrideCount})`" variant="primary" size="sm" :onClick="copySnippet" />
         </HStack>
       </footer>
     </aside>

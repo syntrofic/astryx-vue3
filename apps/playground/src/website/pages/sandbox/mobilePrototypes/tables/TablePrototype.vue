@@ -98,18 +98,18 @@ const basePhoneFilter = computed(() => !props.tablet && !props.alternate);
       <VStack :gap="4" height="100%" justify="between">
         <StatusFilters :value="selected" @change="selected = $event" />
         <VStack :gap="2">
-          <Button label="Reset" variant="ghost" class="prototype-table__full-button" :on-click="() => selected = []" />
-          <Button label="Done" variant="primary" class="prototype-table__full-button" :on-click="() => open = false" />
+          <Button label="Reset" variant="ghost" class="prototype-table__full-button" :onClick="() => selected = []" />
+          <Button label="Done" variant="primary" class="prototype-table__full-button" :onClick="() => open = false" />
         </VStack>
       </VStack>
     </PrototypeDrawer>
     <PrototypeSheet v-else :open="open" :scrim="false" height="hug" title="Filters" @close="open = false">
       <template #header-accessory>
-        <Button label="Reset" variant="ghost" size="sm" :on-click="() => selected = []" />
+        <Button label="Reset" variant="ghost" size="sm" :onClick="() => selected = []" />
       </template>
       <StatusFilters :value="selected" @change="selected = $event" />
       <template #footer>
-        <Button label="Done" variant="primary" class="prototype-table__full-button" :on-click="() => open = false" />
+        <Button label="Done" variant="primary" class="prototype-table__full-button" :onClick="() => open = false" />
       </template>
     </PrototypeSheet>
   </template>

@@ -231,7 +231,7 @@ defineExpose({el: rootEl});
     background-color: var(--color-neutral);
     flex-shrink: 0;
     color: var(--color-icon-secondary);
-    margin-block-start: var(--spacing-0-5);
+    margin-top: var(--spacing-0-5);
   }
 
   /* src/TopNav/TopNavMegaMenuItem.tsx :: drawerItemContent */

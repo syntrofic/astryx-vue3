@@ -18,7 +18,7 @@ const {Confirmation, runVariant} = useButtonBlockActions();
     </Text>
     <Stack direction="horizontal" :gap="3" v-align="center">
       <Button v-for="{variant, label} in variants" :key="variant" :label="label" :variant="variant" elevation="med"
-        :on-click="() => runVariant(variant)">
+        :onClick="() => runVariant(variant)">
         <template #icon>
           <Icon :icon="AddIcon" />
         </template>

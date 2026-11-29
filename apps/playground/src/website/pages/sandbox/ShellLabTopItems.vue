@@ -12,11 +12,11 @@ const items = [
 </script>
 
 <template>
-  <TopNavItem label="Home" is-selected :on-click="() => {}" />
+  <TopNavItem label="Home" is-selected :onClick="() => {}" />
   <TopNavMegaMenu v-if="mode === 'mega'" label="Products">
     <template #items>
       <TopNavMegaMenuItem v-for="item in items" :key="item.title" v-bind="item" />
-      <TopNavMegaMenuItem title="Integrations" description="Connect your tools" :on-click="() => {}" />
+      <TopNavMegaMenuItem title="Integrations" description="Connect your tools" :onClick="() => {}" />
     </template>
     <template #featured>
       <TopNavMegaMenuFeaturedCard title="New: AI Features"
@@ -25,7 +25,7 @@ const items = [
     </template>
   </TopNavMegaMenu>
   <TopNavMenu v-else-if="mode === 'menus'" label="Products" :items="items" />
-  <TopNavItem v-else label="Products" :on-click="() => {}" />
-  <TopNavItem label="Team" :on-click="() => {}" />
-  <TopNavItem v-if="mode === 'items'" label="Reports" :on-click="() => {}" />
+  <TopNavItem v-else label="Products" :onClick="() => {}" />
+  <TopNavItem label="Team" :onClick="() => {}" />
+  <TopNavItem v-if="mode === 'items'" label="Reports" :onClick="() => {}" />
 </template>

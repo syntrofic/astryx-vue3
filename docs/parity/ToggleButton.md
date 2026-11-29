@@ -31,3 +31,9 @@
   - `pressedIcon` 仅支持 prop 形态（插槽形态见 README 映射表）；
   - Tooltip（Button 透传）：✅ 已接通（`tooltip` 透传给 Button 的 Tooltip/Layer 接线）；
   - 官方 `useOptimistic` 在 Suspense 下的行为（Vue 无对应机制）。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 按下态补 `color: inherit`：官方 `pressedStyles.background` 的 `color: {default: null, …}` 在 StyleX 合并中撤销 ghost 的 `color`（官方按下态按钮无 color 原子类，文字继承父级）。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

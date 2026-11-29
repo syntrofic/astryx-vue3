@@ -170,7 +170,7 @@ function demo(text: string, id: string): void {
     </template>
   </Layout>
   <AlertDialog :is-open="refund" title="Refund this order?" description="This is a local refund demonstration."
-    action-label="Refund" :on-open-change="open => refund = open" :on-action="() => { refund = false; demo('the refund would be issued here', 'refund'); }" />
+    action-label="Refund" :onOpenChange="open => refund = open" :onAction="() => { refund = false; demo('the refund would be issued here', 'refund'); }" />
 </template>
 
 <style scoped>

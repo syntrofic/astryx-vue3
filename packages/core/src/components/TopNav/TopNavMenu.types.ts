@@ -1,13 +1,13 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavMenu.tsx（类型部分）
 
-import type {Component} from 'vue';
+import type {Component, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 export type LinkComponentType = string | Component;
 
 /** 菜单条目图标（VNode / Vue 组件 / 图标名）。 */
-export type NavMenuItemIcon = unknown;
+export type NavMenuItemIcon = VNodeChild | Component;
 
 /** 官方 `TopNavMenuItemData`：TopNav overflow 菜单的一行。 */
 export interface TopNavMenuItemData {

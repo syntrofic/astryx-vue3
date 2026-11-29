@@ -36,7 +36,7 @@
         v-if="scrollButton === undefined"
         :is-visible="scroll.isScrolledUp.value || newMsgs.hasNewMessages.value"
         :label="newMsgs.hasNewMessages.value ? newMessagesLabel : undefined"
-        :on-click="handleScrollButtonClick" />
+        :onClick="handleScrollButtonClick" />
       <template v-else-if="scrollButton !== null">
         <slot name="scroll-button"><ChatContentNode :content="scrollButton" /></slot>
       </template>
@@ -205,13 +205,13 @@ provide(KeyboardSurfaceContext, true);
     flex-grow: 1;
     flex-shrink: 0;
     flex-basis: auto;
-    padding-block-end: var(--spacing-6);
+    padding-bottom: var(--spacing-6);
     width: 100%;
     max-width: 100%;
     padding-inline: 0;
   }
   .astryx-chat-layout__message-area--end-room {
-    padding-block-end: var(--astryx-chat-layout-message-end-room);
+    padding-bottom: var(--astryx-chat-layout-message-end-room);
   }
   .astryx-chat-layout__empty {
     display: flex;
@@ -270,22 +270,22 @@ provide(KeyboardSurfaceContext, true);
     z-index: 1;
     pointer-events: auto;
     padding-inline: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-chat-layout__dock:focus-visible {
     outline-offset: calc(-1 * var(--focus-outline-width));
   }
   .astryx-chat-layout__dock--compact {
     padding-inline: var(--spacing-2);
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
   .astryx-chat-layout__dock--balanced {
     padding-inline: var(--spacing-3);
-    padding-block-end: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-chat-layout__dock--spacious {
     padding-inline: var(--spacing-4);
-    padding-block-end: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-chat-layout__dock-inner {
     margin-inline: auto;

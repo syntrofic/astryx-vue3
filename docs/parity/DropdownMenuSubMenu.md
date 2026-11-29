@@ -32,3 +32,13 @@ node scripts/parity/parity-dom.mjs DropdownMenuSubMenu    # fixtures 全绿
 ## 最新源码调整
 
 主菜单和 flyout 共用宽度规则。长度型最小宽度受视口限制，固有尺寸使用首选宽度。flyout 由内层表面限制横向尺寸，锚定层可根据实测宽度选择翻转方向。溢出菜单加入 Tab 顺序。方向与焦点读取锚点所在文档及 Shadow DOM。实际贴边位置和平台焦点待浏览器验收。
+
+flyout 菜单元素自身携带官方 `layerAnimations.end` 入场动画（inline-end 侧
+滑入+缩放，transform-origin 读层侧私有变量；RTL keyframe 与减动效 fade 经
+`layerAnimationPreferences.css` 的私有变量改写）——flyout 没有独立 popover 表面层，
+动画与表面绘制都在菜单元素上（官方 DropdownMenuSubMenu.tsx 同款 `stylex.props(
+flyoutStyles.menu, …, layerAnimations.end)`）。
+
+## drill-in 结构移植（2026-11-28 最终批次）
+
+补齐 drill-in 结构样式：plain 分支直传 `role="menu"` 列表（`drillInStyles.list` 逐字：flex column / gap 0.5 step / outline / touch-callout / user-select 抑制，非顶层 `display:none`）；regioned 分支传 `role="dialog"` frame + `regionStyles.menu`（flex growth/shrink、`min-block-size:0`、padding、gap、overflow 状态、`pan-y pinch-zoom` vs `pinch-zoom`、键盘模态焦点环类）。修正：Back chevron 作用域类、region 级 Tab/Escape 键处理（原 frame 级）、plain drill-in 不再独立 overflow 测量、hidden 强制规则、flyout frame 上 root-list-only 声明的补偿性撤销（共享 `regionStyles.menu` 的连带修正）。验证：50/50 测试、parity:css 0❌（7⚠️ 均为已批准 ADR-4 动态值替换）、parity:dom 7/7、Chromium 探针逐属性实证。

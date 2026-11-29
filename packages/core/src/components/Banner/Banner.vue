@@ -482,13 +482,13 @@ const closeIcon = computed<VNode>(() => h(Icon, {icon: 'close', size: 'sm', colo
     padding-inline: var(--spacing-4);
     border-inline-start-width: var(--border-width);
     border-inline-end-width: var(--border-width);
-    border-block-end-width: var(--border-width);
+    border-bottom-width: var(--border-width);
     border-inline-start-style: solid;
     border-inline-end-style: solid;
-    border-block-end-style: solid;
+    border-bottom-style: solid;
     border-inline-start-color: var(--color-border);
     border-inline-end-color: var(--color-border);
-    border-block-end-color: var(--color-border);
+    border-bottom-color: var(--color-border);
   }
 
   .astryx-banner__content--card {

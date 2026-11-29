@@ -147,28 +147,26 @@ function hasChildren(): boolean {
     background-color: var(--color-background-muted);
   }
 
-  /* 官方 stylex.when.ancestor(':hover', indicatorScope) 的 Vue 等价物。 */
+  /* 官方 stylex.when.ancestor(':hover', indicatorScope) 的 Vue 等价物。
+     选择器形状与 StyleX 编译输出一致：祖先条件收进元素自身复合选择器的
+     `:where()`（`.xA:where(.xMarker:hover *)`），而不是后代组合器——两者选中
+     同一批元素，但 `:where()` 零特异性，条件规则与静止规则同特异性、靠
+     源码序决胜负（官方 triple-class 的 `:not(#\\#)` hack 在扁平语义 CSS 里
+     不需要）。禁用覆盖规则各多一个 data 属性/:not()，特异性因此仍高一级。 */
   @media (hover: hover) {
-    [data-astryx-indicator-scope]:hover
-      .astryx-radio-indicator:not([data-checked]) {
+    .astryx-radio-indicator:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       border-color: color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%);
       background-color: color-mix(in srgb, var(--color-background-surface), var(--color-tint-hover) 5%);
     }
-    [data-astryx-indicator-scope]:hover
-      .astryx-radio-indicator[data-checked='checked'] {
+    .astryx-radio-indicator[data-checked='checked']:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       border-color: color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%);
       background-color: color-mix(in srgb, var(--color-accent), var(--color-tint-hover) 15%);
     }
-    [data-astryx-indicator-scope]:hover
-      .astryx-radio-indicator[data-disabled='disabled'][data-checked],
-    [data-astryx-indicator-scope]:hover
-      .astryx-radio-indicator[data-disabled='disabled']:not([data-checked]) {
+    .astryx-radio-indicator[data-disabled='disabled'][data-checked]:where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *),
+    .astryx-radio-indicator[data-disabled='disabled']:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       border-color: var(--color-border);
     }
-    [data-astryx-indicator-scope]:hover
-      .astryx-radio-indicator[data-disabled='disabled']:not(
-        [data-checked]
-      ) {
+    .astryx-radio-indicator[data-disabled='disabled']:not([data-checked]):where(:is(.astryx-indicator__scope, [data-astryx-indicator-scope]):hover *) {
       background-color: var(--color-background-muted);
     }
   }

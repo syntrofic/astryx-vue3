@@ -16,7 +16,7 @@
            `IconDefaultSizeProvider`（md 按钮 → sm 图标）。Vue 版 Button 尚未移植该
            icon-size 上下文（Button README TEMP-PENDING），这里显式传 `size="sm"`，
            保持与官方 SSR 相同的 data-size。 -->
-      <slot><Icon icon="menu" color="inherit" size="sm" /></slot>
+      <slot><ToggleChildren v-if="hasChildren" /><Icon v-else icon="menu" color="inherit" size="sm" /></slot>
     </template>
   </Button>
 </template>
@@ -38,7 +38,8 @@
 defineOptions({name: 'MobileNavToggle', inheritAttrs: true});
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, useTemplateRef} from 'vue';
+import {computed, defineComponent, useTemplateRef, type VNodeChild} from 'vue';
+import {isRenderableValue} from '../../utils/isRenderable';
 import {Button} from '../Button';
 import {Icon} from '../Icon';
 import {useAppShellMobile} from '../AppShell';
@@ -59,6 +60,14 @@ const t = useComponentTranslator();
 const resolvedLabel = computed(
   () => props.label ?? t('@astryx.mobileNav.toggle.open'),
 );
+/**
+ * 官方 `icon={children ?? <Icon menu/>}`：`children` prop 替换默认汉堡图标（插槽优先）。
+ * VNodeChild prop 缺省被 Vue 布尔转型为 false，isRenderableValue 判空对齐官方语义。
+ */
+const ToggleChildren = defineComponent({
+  setup: () => () => props.children as VNodeChild,
+});
+const hasChildren = computed(() => isRenderableValue(props.children));
 const isVisible = computed(() => mobile.isMobile && mobile.isMobileNavEnabled);
 
 function handleClick(event: MouseEvent): void {

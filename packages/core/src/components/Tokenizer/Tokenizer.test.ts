@@ -418,7 +418,7 @@ describe('Tokenizer — 输入与下拉', () => {
 
   it('hasClear：Clear all 清空所有 token 并播报', async () => {
     const wrapper = mountTokenizer({value: [design, engineering], hasClear: true});
-    const clear = wrapper.get('button.astryx-tokenizer__clear');
+    const clear = wrapper.get('button.astryx-input-clear-button');
     await clear.trigger('click');
     await nextTick();
     expect(wrapper.emitted('update:value')?.[0]).toEqual([[]]);

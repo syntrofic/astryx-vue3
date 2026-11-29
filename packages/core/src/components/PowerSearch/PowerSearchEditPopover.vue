@@ -90,8 +90,8 @@
           <PowerSearchValueEditor
             :operator-value="operatorValue"
             :filter-value="partialFilter.value"
-            :on-change="handleValueChange"
-            :on-enter="handleSave"
+            :onChange="handleValueChange"
+            :onEnter="handleSave"
             :config="config"
             :max-menu-items="maxMenuItems"
             :is-disabled="isReadOnly"

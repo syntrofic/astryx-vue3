@@ -98,7 +98,7 @@ function confirmDelete(): void {
     </AppShell>
     <AlertDialog :is-open="toDelete !== null" :title="`Delete ${toDelete ?? ''}?`"
       description="This demo won't delete anything." action-label="Delete"
-      :on-action="confirmDelete" :on-open-change="open => { if (!open) toDelete = null; }" />
+      :onAction="confirmDelete" :onOpenChange="open => { if (!open) toDelete = null; }" />
   </div>
 </template>
 

@@ -139,7 +139,6 @@ function toggle(): void {
   }
   emit('collapsedChange', next);
   emit('update:isCollapsed', next);
-  props.onCollapsedChange?.(next);
 }
 
 function handleToggleKeyDown(event: KeyboardEvent): void {
@@ -162,9 +161,9 @@ void slots;
     flex-direction: column;
     overflow: hidden;
     padding-inline: var(--spacing-4);
-    padding-block-start: var(--spacing-3);
-    padding-block-end: calc(var(--spacing-3) + var(--_chat-composer-radius, var(--radius-chat)));
-    margin-block-end: calc(-1 * var(--_chat-composer-radius, var(--radius-chat)));
+    padding-top: var(--spacing-3);
+    padding-bottom: calc(var(--spacing-3) + var(--_chat-composer-radius, var(--radius-chat)));
+    margin-bottom: calc(-1 * var(--_chat-composer-radius, var(--radius-chat)));
     background-color: var(--color-background-surface);
     background-image: linear-gradient(var(--color-background-muted), var(--color-background-muted));
     border-start-start-radius: var(--_chat-composer-radius, var(--radius-chat));

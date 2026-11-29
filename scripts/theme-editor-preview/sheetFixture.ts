@@ -19,6 +19,12 @@ export interface SheetFixture {
   onlyOpen?: boolean;
 }
 
+/** Census-only static-open wiring: extra root props and a root component ref capture. */
+export interface SheetFixtureStaticOpen {
+  props?: Record<string, unknown>;
+  ref?: (instance: unknown) => void;
+}
+
 const templates: Record<SheetTemplate, Component> = {dashboard: Dashboard, 'contact-form': ContactForm, settings: Settings};
 const components = Core as unknown as Readonly<Record<string, Component | undefined>>;
 const nativeElements = new Set(['div', 'input']);
@@ -27,6 +33,11 @@ const controlledLayers = new Set(['HoverCard', 'Overlay', 'Popover', 'Tooltip'])
 const valueControls = new Set(['TabList', 'SegmentedControl', 'RadioList', 'Switch', 'CheckboxInput', 'Selector', 'TextInput', 'TextArea', 'NumberInput']);
 const sampleSource = Core.createStaticSource(catalog.sampleItems);
 const noop = () => {};
+// The fixed catalog's element factory gives every rendered part these handler
+// props. Several components use their presence as authoring intent (a header's
+// close action exists when onOpenChange does), independent of what the handler
+// later does.
+const catalogHandlers = ['onChange', 'onClick', 'onDismiss', 'onOpenChange', 'onSelect', 'onValueChange'] as const;
 
 function isTree(value: unknown): value is Tree {
   return Boolean(value && typeof value === 'object' && '__element' in value && typeof value.__element === 'string');
@@ -48,14 +59,22 @@ function valueOf(value: unknown): unknown {
 function renderTree({__element, props, children}: Tree, overrides?: Record<string, unknown>): VNodeChild {
   const {children: propChildren, ...input} = props ?? {};
   const args = valueOf(input) as Record<string, unknown>;
-  if (valueControls.has(__element) && 'value' in args && args.onChange === undefined) args.onChange = noop;
   const content = valueOf(children ?? propChildren) as VNodeChild;
   if (nativeElements.has(__element)) return h(__element, {...args, ...overrides}, Array.isArray(content) ? content : [content]);
-  const component = components[__element];
+  // Some upstream catalog samples still use the old `XDS` prefix
+  // (`XDSVStack`); the fixed renderer resolves them to the Core module of
+  // the bare name rather than dropping the subtree.
+  const component = components[__element] ?? components[__element.replace(/^XDS(?=[A-Z])/, '')];
   if (!component) return h('span', `${__element} is unavailable in this preview.`);
   if (modalElements.has(__element) && !args.isInline && args.isOpen === true) args.isOpen = false;
   const declared = (component as {props?: Record<string, unknown> | string[]}).props;
-  const acceptsChildren = Array.isArray(declared) ? declared.includes('children') : declared && Object.hasOwn(declared, 'children');
+  // In Vue an undeclared `onX` is an emitted-event listener, not a callback
+  // prop, and forwarding it can merge with a component's own listener. Only
+  // declared callback props carry the fixed catalog's authoring intent.
+  const declares = (key: string) => Array.isArray(declared) ? declared.includes(key) : Boolean(declared && Object.hasOwn(declared, key));
+  for (const key of catalogHandlers) if (!(key in args) && declares(key)) args[key] = noop;
+  if (valueControls.has(__element) && 'value' in args && args.onChange === undefined) args.onChange = noop;
+  const acceptsChildren = declares('children');
   if (acceptsChildren && content !== undefined) args.children = content;
   return h(component, {...args, ...overrides}, acceptsChildren || content === undefined ? undefined : {default: () => content});
 }
@@ -79,6 +98,43 @@ function planPlugins(tree: Tree | undefined) {
   }));
 }
 
+/**
+ * Whether the sheet fixture treats a catalog item as openable, using the same
+ * inputs as the interactive fixture: authored open state, open-only entries and
+ * modal elements authored open. Server-side census rendering reuses this so the
+ * open variant of a sample is exactly the one the browser sheet can open.
+ */
+export function sheetFixtureOpenable(item: SheetFixture): boolean {
+  const tree = item.tree;
+  const name = tree?.__element;
+  return Boolean(name && !tree?.props?.isInline && (item.open || item.onlyOpen ||
+    modalElements.has(name) && tree?.props?.isOpen === true));
+}
+
+/**
+ * Render a catalog item's tree the way the interactive fixture does, without
+ * the interactive wrapper: no opener button, no activation wiring. `active`
+ * selects the item's open tree and open state exactly as activation does in
+ * the browser sheet. This is the static catalog-render half of the fixture,
+ * shared by the post-compile census renderer.
+ */
+export function renderSheetFixtureTree(item: SheetFixture, active: boolean, staticOpen?: SheetFixtureStaticOpen): VNodeChild {
+  if (item.template) return h(templates[item.template]);
+  const tree = item.tree;
+  const name = tree?.__element;
+  if (!tree || !name) return null;
+  const plugins = planPlugins(tree);
+  const options: Record<string, unknown> = {};
+  if (plugins) options.plugins = plugins;
+  if (sheetFixtureOpenable(item)) {
+    if (modalElements.has(name) || controlledLayers.has(name)) options.isOpen = active;
+    if (name === 'DropdownMenu') options.isMenuOpen = active;
+  }
+  if (staticOpen?.props) Object.assign(options, staticOpen.props);
+  if (staticOpen?.ref) options.ref = staticOpen.ref;
+  return renderTree(active && item.openTree ? item.openTree : tree, options);
+}
+
 export const ThemeSheetFixture = defineComponent({
   props: {
     item: {type: Object as PropType<SheetFixture>, required: true},
@@ -90,8 +146,7 @@ export const ThemeSheetFixture = defineComponent({
     const failure = ref(false);
     const tree = props.item.tree;
     const name = tree?.__element;
-    const openable = Boolean(name && !tree?.props?.isInline && (props.item.open || props.item.onlyOpen ||
-      modalElements.has(name) && tree?.props?.isOpen === true));
+    const openable = sheetFixtureOpenable(props.item);
     const plugins = planPlugins(tree);
     let submenuFrame = 0;
     onBeforeUnmount(() => cancelAnimationFrame(submenuFrame));

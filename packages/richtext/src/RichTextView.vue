@@ -67,7 +67,7 @@ onErrorCaptured(error => {
       :code-languages="codeLanguages"
       :namespace="namespace"
       :plugins="plugins"
-      :on-error="fail">
+      :onError="fail">
       <slot name="plugins"><slot /></slot>
     </RichTextViewSurface>
   </div>

@@ -234,7 +234,7 @@ cd /Users/fengyuchen/Desktop/syntrofic-ui/apps/playground
 ### 5.2 contact-form
 - `RocketIcon`、`AdjustmentsIcon` 和 `RaiseHandIcon` 使用 CLI 对应的 Heroicons 24px 轮廓字形。
 - `errors` 由「每次渲染重算的对象」改为 `computed`。
-- `Token` 的可点击语义用官方 `onClick` prop（Vue 写成 `:on-click`）。
+- `Token` 的可点击语义用官方 `onClick` prop（Vue 写成 `:onClick`）。
 
 ### 5.3 table-page
 | 官方 | Vue 版替代 | 原因 |

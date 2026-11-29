@@ -1,6 +1,9 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // AvatarGroupOverflow 测试：SSR 分支（span/button）/ count clamp / 组上下文 / ARIA。
 
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+
 import {describe, expect, it, vi} from 'vitest';
 import {
   createSSRApp,
@@ -112,5 +115,16 @@ describe('AvatarGroupOverflow', () => {
   it('客户端：ref 转发（defineExpose el）', () => {
     const wrapper = mount(AvatarGroupOverflow, {props: {count: 1}});
     expect((wrapper.vm as unknown as {el: Element}).el).toBe(wrapper.element);
+  });
+
+  it('button 分支组合共享 backgroundImageOnNeutral：触摸按压带释放动画', async () => {
+    const button = await renderSsr({count: 2, onClick: () => {}});
+    expect(button).toContain('astryx-interaction-overlay--background-image-on-neutral');
+    const span = await renderSsr({count: 2});
+    expect(span).not.toContain('astryx-interaction-overlay--');
+    const css = readFileSync(join(process.cwd(), 'packages/core/src/utils/interactionOverlay.css'), 'utf8');
+    expect(css).toMatch(
+      /\.astryx-interaction-overlay--background-image-on-neutral\[data-astryx-press="fading"\] \{[^}]*animation-name: astryx-interaction-overlay-release;/,
+    );
   });
 });

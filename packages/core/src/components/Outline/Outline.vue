@@ -267,8 +267,8 @@ defineExpose({el: rootEl});
   /* Outline.tsx :: styles.dividerLine */
   .astryx-outline__divider-line {
     position: absolute;
-    inset-block-start: 0;
-    inset-block-end: 0;
+    top: 0;
+    bottom: 0;
     inset-inline-start: 0;
     width: 2px;
     background-color: var(--color-border);
@@ -444,12 +444,12 @@ defineExpose({el: rootEl});
     .astryx-outline-item:where(:not(:disabled, [aria-disabled='true'])):hover {
       background-color: var(--color-overlay-hover);
     }
-    .astryx-outline-item:where(:not(:disabled, [aria-disabled='true'])):hover:active {
+    .astryx-outline-item:where(:not(:disabled, [aria-disabled='true'])):active {
       background-color: var(--color-overlay-pressed);
     }
   }
   @media (hover: hover) and (pointer: coarse) {
-    .astryx-outline-item:where(:not(:disabled, [aria-disabled='true'])):hover:active {
+    .astryx-outline-item:where(:not(:disabled, [aria-disabled='true'])):active {
       background-color: transparent;
     }
   }

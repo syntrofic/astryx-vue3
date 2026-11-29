@@ -79,7 +79,8 @@ describe('MobileNav', () => {
     const cancel = new Event('cancel', {bubbles: true, cancelable: true});
     dialog?.dispatchEvent(cancel);
     expect(cancel.defaultPrevented).toBe(true);
-    expect(events).toContain(false);
+    expect(events).toEqual([false]);
+    expect(wrapper.emitted('openChange')).toEqual([[false]]);
     wrapper.unmount();
   });
 });

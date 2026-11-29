@@ -107,7 +107,7 @@ function demo(body: string, id: string) {
         <ShowcaseInventory />
       </main>
     </AppShell>
-    <Dialog title="Sign in" purpose="form" :width="400" :is-open="signIn" :on-open-change="setSignIn">
+    <Dialog title="Sign in" purpose="form" :width="400" :is-open="signIn" :onOpenChange="setSignIn">
       <form @submit.prevent="setSignIn(false)">
         <VStack :gap="4">
           <TextInput v-model:value="email" label="Email" placeholder="you@studio.com" />

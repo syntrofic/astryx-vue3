@@ -84,7 +84,7 @@ const composerModes: DropdownMenuOption[] = [
                 <ConversationThread @open-artifact="openArtifact" />
                 <template #composer>
                   <ChatComposer
-                    :on-submit="() => demo('Demo: your message would send here', 'send')"
+                    :onSubmit="() => demo('Demo: your message would send here', 'send')"
                     :placeholder="composerMode === 'ask' ? 'Ask anything...' : 'Describe your edit...'">
                     <template #input><ChatComposerInput /></template>
                     <template #header-actions>
@@ -150,10 +150,10 @@ const composerModes: DropdownMenuOption[] = [
         </LayoutContent>
       </template>
     </Layout>
-    <Dialog :is-open="isArtifactDialogOpen" purpose="info" variant="fullscreen" :on-open-change="setDialogOpen">
+    <Dialog :is-open="isArtifactDialogOpen" purpose="info" variant="fullscreen" :onOpenChange="setDialogOpen">
       <Layout height="fill">
         <template #header>
-          <DialogHeader :title="ARTIFACT_TITLE" :subtitle="ARTIFACT_SUBTITLE" has-divider :on-open-change="setDialogOpen">
+          <DialogHeader :title="ARTIFACT_TITLE" :subtitle="ARTIFACT_SUBTITLE" has-divider :onOpenChange="setDialogOpen">
             <template #end-content><MoreMenu label="Document actions" size="sm" :items="documentActions" /></template>
           </DialogHeader>
         </template>

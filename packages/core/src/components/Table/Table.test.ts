@@ -23,7 +23,17 @@ import {useBaseTablePlugins} from './useBaseTablePlugins';
 import {useTableSelection} from './plugins/selection';
 import {useTableSortable} from './plugins/sortable';
 import {useTablePagination} from './plugins/pagination';
-import {useTableRowIndex} from './plugins/misc';
+import {
+  useTableRowExpansion,
+  useTableRowIndex,
+  useTableRowStatus,
+  useTableTreeData,
+} from './plugins/misc';
+import {
+  useTableColumnSettings,
+  useTableColumnSettingsState,
+} from './plugins/columnSettings';
+import {resolvePinnedKeysRuns} from './windowing/tableColumnAdmission';
 import type {TablePlugin} from './Table.types';
 
 const rows = [
@@ -278,6 +288,147 @@ describe('Table 插件管线', () => {
     expect(html).toContain('astryx-table__row-index');
     expect(html).toContain('>1<');
     expect(html).toContain('>2<');
+  });
+
+  it('rowIndex 插件：列按官方 end 对齐并带等宽数字样式钩子', async () => {
+    const data = [{name: 'Alice'}];
+    const html = await ssr(
+      h(Table, {
+        data: data as never,
+        columns: [{key: 'name', header: 'Name'}],
+        plugins: {rowIndex: useTableRowIndex({data}) as never},
+      }),
+    );
+    expect(html).toContain('astryx-table__row-index');
+    expect(html).toContain('text-align:end');
+  });
+
+  it('rowStatus 插件：可访问表头、role=img、8px 圆点与 Tooltip 触发器', async () => {
+    const html = await ssr(
+      h(Table, {
+        data: [{id: 1, name: 'Alice'}],
+        columns: [{key: 'name', header: 'Name'}],
+        plugins: {
+          rowStatus: useTableRowStatus({
+            getStatus: () => ({color: 'blue', label: 'Informational'}),
+          }),
+        },
+      }),
+    );
+    expect(html).toContain('Row status');
+    expect(html).toContain('role="img"');
+    expect(html).toContain('aria-label="Informational"');
+    expect(html).toContain('astryx-table__row-status-dot');
+    expect(html).toContain('background-color:var(--color-icon-blue)');
+    expect(html).toContain('astryx-tooltip__wrapper');
+  });
+
+  it('rowStatus 插件：语义状态优先并按状态上色，自定义图标保留命名色映射', async () => {
+    const html = await ssr(
+      h(Table, {
+        data: [{id: 1, name: 'Alice'}],
+        columns: [{key: 'name', header: 'Name'}],
+        plugins: {
+          rowStatus: useTableRowStatus({
+            getStatus: () => ({status: 'error', label: 'Error'}),
+          }),
+        },
+      }),
+    );
+    expect(html).toContain('aria-label="Error"');
+    expect(html).toContain('astryx-icon');
+    // 语义 error 使用 error 色调（不是 local 旧实现的 sm/inherit 图标）。
+    expect(html).toContain('data-color="error"');
+  });
+
+  it('columnSettings：过滤并按 activeColumnKeys 重排列；state helper 保留 always-visible', async () => {
+    const emitted: string[][] = [];
+    const state = useTableColumnSettingsState({
+      columns: [
+        {key: 'name', label: 'Name', isAlwaysVisible: true},
+        {key: 'role', label: 'Role'},
+        {key: 'id', label: 'ID'},
+      ],
+      activeColumnKeys: ['role', 'name'],
+      onChangeActiveColumnKeys: keys => emitted.push([...keys]),
+    });
+    expect(state.isColumnToggleable('name')).toBe(false);
+    state.setActiveColumnKeys(['id']);
+    expect(emitted[0]).toEqual(['id', 'name']);
+
+    const html = await ssr(
+      h(Table, {
+        data: [{id: '1', name: 'Alice', role: 'Engineer'}],
+        columns: [
+          {key: 'name', header: 'Name'},
+          {key: 'role', header: 'Role'},
+          {key: 'id', header: 'ID'},
+        ],
+        plugins: {
+          columnSettings: useTableColumnSettings({
+            columns: [],
+            activeColumnKeys: ['id', 'name'],
+            onChangeActiveColumnKeys: () => {},
+          }),
+        },
+      }),
+    );
+    const roleIndex = html.indexOf('data-column-key="role"');
+    const idIndex = html.indexOf('data-column-key="id"');
+    const nameIndex = html.indexOf('data-column-key="name"');
+    expect(roleIndex).toBe(-1);
+    expect(idIndex).toBeGreaterThanOrEqual(0);
+    expect(nameIndex).toBeGreaterThan(idIndex);
+  });
+
+  it('tree 插件即使 flat 数据也声明 tree 行模型（官方窗口化准入契约）', () => {
+    const plugin = useTableTreeData({
+      getRowMeta: () => undefined,
+      onToggleItem: () => {},
+      hasExpandableRows: false,
+    });
+    expect(plugin.rowModel).toBe('tree');
+  });
+
+  it('固定列段计数：start/end 重叠时 start 优先，列窗口化不重复保留', () => {
+    expect(resolvePinnedKeysRuns(
+      [{key: 'a'}, {key: 'b'}, {key: 'c'}, {key: 'd'}, {key: 'e'}],
+      ['c'],
+      ['b'],
+    )).toEqual({startCount: 3, endCount: 2});
+  });
+
+  it('rowExpansion 整行点击：既有处理器 preventDefault 后仍按官方切换', async () => {
+    const calls: string[] = [];
+    const expansion = useTableRowExpansion({
+      expandedKeys: new Set(),
+      onToggle: () => calls.push('toggle'),
+      getRowKey: item => String((item as {id: number}).id),
+      renderExpanded: () => 'detail',
+      hasRowClickExpansion: true,
+    });
+    const prior: TablePlugin = {
+      transformBodyRow: props => ({
+        ...props,
+        htmlProps: {
+          ...props.htmlProps,
+          onClick: (event: MouseEvent) => {
+            calls.push('prior');
+            event.preventDefault();
+          },
+        },
+      }),
+    };
+    const wrapper = mount(Table, {
+      props: {
+        data: [{id: 1, name: 'Alice'}],
+        columns: [{key: 'name', header: 'Name'}],
+        plugins: {prior, expansion},
+      },
+    });
+    await wrapper.get('tbody tr').trigger('click');
+    expect(calls).toEqual(['prior', 'toggle']);
+    wrapper.unmount();
   });
 
   it('useBaseTablePlugins：第一方插件按官方顺序排列，未知插件保序在后', () => {

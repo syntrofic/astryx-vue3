@@ -24,8 +24,8 @@ const toast = useToast();
       <template #footer>
         <LayoutFooter has-divider>
           <HStack :gap="2" h-align="end">
-            <Button label="Cancel" variant="ghost" :on-click="() => toast({body: 'Demo: your edits would be discarded here'})" />
-            <Button label="Save changes" variant="primary" :on-click="() => toast({body: 'Demo: your profile changes would be saved here'})" />
+            <Button label="Cancel" variant="ghost" :onClick="() => toast({body: 'Demo: your edits would be discarded here'})" />
+            <Button label="Save changes" variant="primary" :onClick="() => toast({body: 'Demo: your profile changes would be saved here'})" />
           </HStack>
         </LayoutFooter>
       </template>

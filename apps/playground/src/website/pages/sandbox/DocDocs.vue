@@ -62,7 +62,7 @@ const modes = menuItems(['Light', 'Dark']);
               <DropdownMenu :button="{label: 'Variant', variant: 'ghost', size: 'sm'}" has-chevron :items="variants" />
               <DropdownMenu :button="{label: 'Light', variant: 'ghost', size: 'sm'}" has-chevron :items="modes" />
               <Button label="Toggle code" :variant="showCode ? 'secondary' : 'ghost'" size="sm"
-                :icon="docDocsIcon('code')" :aria-pressed="showCode" :on-click="() => showCode = !showCode" />
+                :icon="docDocsIcon('code')" :aria-pressed="showCode" :onClick="() => showCode = !showCode" />
               <Button label="Fullscreen" variant="ghost" size="sm" :icon="docDocsIcon('fullscreen')" />
             </div>
           </header>

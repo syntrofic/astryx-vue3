@@ -115,12 +115,12 @@ function springPlot(spring: Spring) {
           <div class="lab-spring-slider">
             <Slider label="Duration" :value="card.tuned.duration" :min="0.1" :max="1.2" :step="0.05"
               value-display="text" :format-value="value => `${value.toFixed(2)}s`"
-              :on-change="value => setSpring(card.name, {duration: value, bounce: card.tuned.bounce})" />
+              :onChange="value => setSpring(card.name, {duration: value, bounce: card.tuned.bounce})" />
           </div>
           <div class="lab-spring-slider">
             <Slider label="Bounce" :value="card.tuned.bounce" :min="0" :max="0.6" :step="0.05"
               value-display="text" :format-value="value => value.toFixed(2)"
-              :on-change="value => setSpring(card.name, {duration: card.tuned.duration, bounce: value})" />
+              :onChange="value => setSpring(card.name, {duration: card.tuned.duration, bounce: value})" />
           </div>
           <MetadataList :columns="2" :label="{position: 'top'}">
             <MetadataListItem label="Duration"><Text class="lab-spring-mono">{{ card.spring.duration.toFixed(2) }}s</Text></MetadataListItem>
@@ -151,9 +151,9 @@ function springPlot(spring: Spring) {
         </Text>
         <VStack :gap="2" style="width: 100%">
           <MotionLabRunner ref="interrupt" :spring="hatch" interruptible />
-          <Button size="sm" variant="secondary" label="Send it back — press twice, fast" :on-click="() => interrupt?.toggle()" />
+          <Button size="sm" variant="secondary" label="Send it back — press twice, fast" :onClick="() => interrupt?.toggle()" />
         </VStack>
-        <SegmentedControl label="Which spring to emit" size="sm" :value="escapeHatch" :on-change="value => escapeHatch = value">
+        <SegmentedControl label="Which spring to emit" size="sm" :value="escapeHatch" :onChange="value => escapeHatch = value">
           <SegmentedControlItem v-for="spec in SPRINGS" :key="spec.name" :label="spec.name" :value="spec.name" />
         </SegmentedControl>
         <CodeBlock language="css" :title="`${escapeHatch} — CSS fallback, sampled from the spring`"

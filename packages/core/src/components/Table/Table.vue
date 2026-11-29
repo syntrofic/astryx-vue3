@@ -17,7 +17,10 @@
           <template v-if="hasData">
             <template v-for="entry in bodyEntries" :key="entry.key">
               <tr v-if="entry.type === 'gap'" aria-hidden="true">
-                <td :colspan="mountedCellCount" :style="entry.style" />
+                <td
+                  :colspan="mountedCellCount"
+                  class="astryx-table__row-spacer"
+                  :style="entry.style" />
               </tr>
               <TableDataRow v-else :index="entry.index" />
             </template>
@@ -91,8 +94,9 @@ import {
   type CSSProperties,
   type Ref,
   type VNode,
+  type VNodeChild,
 } from 'vue';
-import {cx, themeProps, toStyle} from '../../utils';
+import {cssVar, cx, themeProps, toStyle} from '../../utils';
 import type {ClassInput} from '../../utils';
 import {EmptyState} from '../EmptyState';
 import {
@@ -177,6 +181,10 @@ const props = withDefaults(defineProps<TableProps<T>>(), {
   isStriped: false,
   hasHover: false,
   verticalAlign: 'middle',
+  // VNodeChild prop 缺省会被 Vue 布尔转型为 false：emptyState 缺省变 false 会
+  // 直接禁用默认空态（`emptyState !== false` 语义），必须显式 undefined 默认。
+  children: undefined,
+  emptyState: undefined,
 });
 
 const attrs = useAttrs();
@@ -283,8 +291,8 @@ const hasData = computed(
   () => props.data != null && (props.data as unknown[]).length > 0,
 );
 
-const logicalPositionWidths = shallowRef<ReadonlyMap<string, number>>(new Map());
-const logicalPositionMetrics = new Map<string, LogicalPositionMetrics>();
+const logicalPositionWidths = shallowRef<ReadonlyMap<number, number>>(new Map());
+const logicalPositionMetrics = new Map<number, LogicalPositionMetrics>();
 const sizedColumns = computed(() =>
   withLogicalPositionWidths(resolvedColumns.value, logicalPositionWidths.value),
 );
@@ -314,14 +322,14 @@ const tableRenderProps = computed<TableRenderProps>(() =>
   ),
 );
 
-const headerCells = computed<unknown[]>(() => {
+const headerCells = computed<VNodeChild[]>(() => {
   const layout = columnLayout.value;
   const columns = resolvedColumns.value;
   if (layout == null) {
     return columns.map((column, index) => renderHeaderCell(column, index, false));
   }
   // 列窗口化：表头与每一行列布局一致（已挂载 cell + aria-hidden spacer cell）。
-  const cells: unknown[] = [];
+  const cells: VNodeChild[] = [];
   for (const segment of layout.segments) {
     if (segment.type === 'gap') {
       cells.push(renderColumnSpacer(segment.width));
@@ -657,9 +665,9 @@ function isRenderable(node: TableContent): boolean {
   return node != null && typeof node !== 'boolean' && node !== '';
 }
 
-function toNodes(content: TableContent): unknown[] {
+function toNodes(content: TableContent): VNodeChild[] {
   if (content == null) return [];
-  return Array.isArray(content) ? content : [content];
+  return (Array.isArray(content) ? content : [content]) as VNodeChild[];
 }
 
 /**
@@ -781,7 +789,7 @@ function renderHeaderCell(
     contentNode = [before, labelRow, overlay, below];
   }
 
-  const children = toNodes(contentNode);
+  const children = toNodes(contentNode as TableContent);
   const slotProps = {
     key: column.key,
     ...mergedHtmlProps,
@@ -825,30 +833,35 @@ interface RenderedBodyRow {
   afterRow: TableContent;
 }
 
-/** 未挂载列的 spacer cell 内联样式（官方 `TableColumnWindow.styles.spacer`）。 */
-function columnSpacerStyle(width: number): CSSProperties {
-  return {
-    width: `${width}px`,
-    minWidth: `${width}px`,
-    maxWidth: `${width}px`,
-    padding: '0',
-    borderWidth: '0',
-  };
-}
-
-/** 未挂载列的 spacer cell（原生 `<td aria-hidden>`，表格布局靠它保持列对齐）。 */
+/**
+ * 未挂载列的 spacer cell（原生 `<td aria-hidden>`，表格布局靠它保持列对齐）。
+ * 官方 `TableColumnWindow.styles.spacer` 是动态 StyleX：width/minWidth/maxWidth
+ * 编译为「类 + 内联 CSS 变量」（`--x-width/--x-minWidth/--x-maxWidth`），padding/borderWidth
+ * 是静态原子类；Vue 镜像同一形态（ADR-4）：尺寸只走内联变量，静态声明在
+ * `.astryx-table__column-spacer` 类规则里。
+ */
 function renderColumnSpacer(width: number): VNode {
-  return h('td', {'aria-hidden': 'true', style: columnSpacerStyle(width)});
+  const px = `${width}px`;
+  return h('td', {
+    'aria-hidden': 'true',
+    'class': 'astryx-table__column-spacer',
+    style: {
+      [cssVar('table-column-spacer-width')]: px,
+      [cssVar('table-column-spacer-min-width')]: px,
+      [cssVar('table-column-spacer-max-width')]: px,
+    } as CSSProperties,
+  });
 }
 
-/** 未挂载行的 spacer 行内联样式（官方 `BaseTable.styles.spacer`）。 */
+/**
+ * 未挂载行的 spacer cell 内联变量（官方 `BaseTable.styles.spacer` 动态 height：
+ * 编译产物是 `x16ye13r` 类 + 内联 `--x-height`；静态 padding/borderWidth/lineHeight
+ * 在 `.astryx-table__row-spacer` 类规则里，不落内联）。
+ */
 function rowSpacerStyle(height: number): CSSProperties {
   return {
-    height: `${height}px`,
-    padding: '0',
-    borderWidth: '0',
-    lineHeight: '0',
-  };
+    [cssVar('table-row-spacer-height')]: `${height}px`,
+  } as CSSProperties;
 }
 
 /** 一个 body cell（含插件 transform 管线与 truncate 默认渲染）。 */
@@ -861,6 +874,7 @@ function renderBodyCell(
   tablePlugins: TablePlugin[],
   columns: TableColumn[],
   hasColumnPosition: boolean,
+  hasRowPosition: boolean,
 ): VNode {
   const initialHtmlProps: Record<string, unknown> = {
     // 列窗口化时 cell 携带其 full-table 列位置（官方 aria-colindex）。
@@ -895,12 +909,19 @@ function renderBodyCell(
     columns,
   );
 
-  let rawContent: unknown = null;
+  let rawContent: TableContent = null;
   const cellContentOverride = (cellRenderProps as {content?: unknown}).content;
-  if (cellContentOverride !== undefined) {
+  // 官方 `hasLogicalPosition`：行窗口化时，注册过逻辑位置渲染器的列（行号列）
+  // 忽略 renderCell / data lookup，直接按 Table 逻辑行位置渲染。
+  const logicalPositionRenderer = hasRowPosition
+    ? getLogicalPositionRenderer(column)
+    : undefined;
+  if (logicalPositionRenderer != null) {
+    rawContent = normalizeContent(logicalPositionRenderer(context.logicalIndex) as TableContent);
+  } else if (cellContentOverride !== undefined) {
     // Vue 扩展：插件可通过 `content` 直接替换单元格内容（官方插件用
     // TableRowContext + registerFixedHeightColumn 等内部机制达到同一效果）。
-    rawContent = normalizeContent(cellContentOverride);
+    rawContent = normalizeContent(cellContentOverride as TableContent);
   } else if (!cellRenderProps.isContentSuppressed) {
     rawContent = normalizeContent(
       column.renderCell != null
@@ -908,7 +929,7 @@ function renderBodyCell(
         : defaultCellRenderer(item, column.key),
     );
   }
-  let content: unknown = rawContent;
+  let content: TableContent = rawContent;
   if (
     column.renderCell == null &&
     textOverflow.value === 'truncate' &&
@@ -972,6 +993,7 @@ function renderDataRow(rowIndex: number): RenderedBodyRow | null {
           tablePlugins,
           columns,
           false,
+          windowed,
         ),
       );
     });
@@ -996,6 +1018,7 @@ function renderDataRow(rowIndex: number): RenderedBodyRow | null {
             tablePlugins,
             columns,
             true,
+            windowed,
           ),
         );
       }
@@ -1036,10 +1059,17 @@ function renderDataRow(rowIndex: number): RenderedBodyRow | null {
     htmlProps['data-table-final-row'] =
       rowIndex === data.length - 1 ? 'true' : 'false';
   }
+  // 官方 `styles.fixedRow(rowHeight)` 是动态 StyleX：`height` 编译为「类 + 内联
+  // `--x-height` 变量」追加在插件 xstyle 之后；Vue 镜像为条件修饰类 +
+  // 内联 `--astryx-table-fixed-row-height`（ADR-4），`height` 声明本身在类规则里。
+  const hasFixedRowHeight = windowed && fixedRowHeight != null;
+  if (hasFixedRowHeight) {
+    htmlProps['class'] = cx(htmlProps['class'] as ClassInput, 'astryx-table-row--fixed-height');
+  }
   const rowXstyle = toStyle(
     ...((rowRenderProps.xstyle ?? []) as CSSProperties[]),
-    windowed && fixedRowHeight != null
-      ? {height: `${fixedRowHeight}px`}
+    hasFixedRowHeight
+      ? ({[cssVar('table-fixed-row-height')]: `${fixedRowHeight}px`} as CSSProperties)
       : undefined,
   );
 
@@ -1529,8 +1559,13 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   }
 
   /* --- 行：条带 / hover（官方 TableRow，行类条件已由 data-* 反射） --- */
-  .astryx-table-row[data-striped='striped'][data-parity='even'],
-  .astryx-table-row[data-striped='striped']:nth-child(even of :not([data-expansion-panel])) {
+  /* 官方 stripedRowStyles：非窗口化行用 nth-child 条件（展开面板不计数）。 */
+  .astryx-table-row[data-striped='striped']:not([data-table-logical-index]):nth-child(even of :not([data-expansion-panel])) {
+    background-color: var(--color-background-muted);
+    --table-row-overlay: var(--color-background-muted);
+  }
+  /* 官方 logicalStripedRowStyles.row：窗口化行按逻辑位置（TableRow 计算）。 */
+  .astryx-table-row--logical-striped {
     background-color: var(--color-background-muted);
     --table-row-overlay: var(--color-background-muted);
   }
@@ -1544,6 +1579,29 @@ defineExpose({el: tableEl, viewport: wrapperRef});
       background-color: var(--color-overlay-hover);
       --table-row-overlay: var(--color-overlay-hover);
     }
+  }
+
+  /* --- 窗口化（官方 BaseTable / TableColumnWindow 的动态 StyleX，ADR-4 镜像） ---
+   * 尺寸只经内联 CSS 变量下发；消费规则读 var(--x) 不带 fallback（与官方编译产物
+   * `height:var(--x-height)` / `width:var(--x-width)` 的字节形态一致）。 */
+  /* 官方 BaseTable.styles.spacer：未挂载行的占位 cell（动态 height + 静态三件套）。 */
+  .astryx-table__row-spacer {
+    height: var(--astryx-table-row-spacer-height);
+    padding: 0;
+    border-width: 0;
+    line-height: 0;
+  }
+  /* 官方 TableColumnWindow.styles.spacer：未挂载列的占位 cell（动态 width/min/max-width）。 */
+  .astryx-table__column-spacer {
+    width: var(--astryx-table-column-spacer-width);
+    min-width: var(--astryx-table-column-spacer-min-width);
+    max-width: var(--astryx-table-column-spacer-max-width);
+    padding: 0;
+    border-width: 0;
+  }
+  /* 官方 BaseTable.styles.fixedRow：窗口化行的固定高度（动态 height）。 */
+  .astryx-table-row--fixed-height {
+    height: var(--astryx-table-fixed-row-height);
   }
 
   /* --- 单元格密度（官方 TableCell / TableHeaderCell densityStyles） --- */
@@ -1721,9 +1779,31 @@ defineExpose({el: tableEl, viewport: wrapperRef});
 
   .astryx-table__expandable-row { cursor: pointer; }
 
+  /* --- 行号插件（官方 useTableRowIndex styles.index） --- */
+  .astryx-table__row-index {
+    font-family: var(--font-family-code);
+    font-size: var(--text-supporting-size);
+    line-height: var(--text-supporting-leading);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
+  }
+
+  /* --- 行状态插件（官方 useTableRowStatus styles.wrap/dot/customIcon） --- */
+  .astryx-table__row-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .astryx-table__row-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
   .astryx-table__tree-cell, .astryx-table__tree-header { display: flex; align-items: center; gap: var(--spacing-1); min-width: 0; }
   .astryx-table__tree-header { display: inline-flex; }
-  .astryx-table__tree-toggle, .astryx-table__tree-leaf-spacer { inline-size: 24px; block-size: 24px; flex-shrink: 0; }
+  .astryx-table__tree-toggle, .astryx-table__tree-leaf-spacer { width: 24px; height: 24px; flex-shrink: 0; }
   .astryx-table__tree-toggle, .astryx-table__detail-toggle {
     display: inline-flex;
     align-items: center;
@@ -1779,8 +1859,8 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   [aria-expanded='true'] > .astryx-table__disclosure-chevron:dir(rtl) { transform: scaleX(-1) rotate(90deg); }
 
   .astryx-table__detail-toggle {
-    inline-size: min(var(--spacing-6), 40px);
-    block-size: min(var(--spacing-6), 40px);
+    width: min(var(--spacing-6), 40px);
+    height: min(var(--spacing-6), 40px);
     margin-inline-start: calc((40px - min(var(--spacing-6), 40px)) / 2 - var(--spacing-3));
   }
   .astryx-table-header-cell.astryx-table__expansion-header { padding-inline: 0; }
@@ -1794,10 +1874,12 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__row--with-expansion > .astryx-table-cell[data-density] {
     border-bottom-width: 0;
   }
-  .astryx-table [data-astryx-row-gliding] {
+  /* 官方 glidingDividerStyles.row / .cell：条件挂在 TableRow / TableCell 自己的类上
+     （StyleX `[data-astryx-row-gliding]` / `[data-astryx-cell-gliding="line"]::after`）。 */
+  .astryx-table-row[data-astryx-row-gliding] {
     position: relative;
   }
-  .astryx-table [data-astryx-cell-gliding='line']::after {
+  .astryx-table-cell[data-astryx-cell-gliding='line']::after {
     content: '';
     position: absolute;
     inset-inline: 0;
@@ -1896,7 +1978,7 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__sort-button[data-align='center'] { justify-content: center; }
   .astryx-table__sort-button[data-align='end'] { justify-content: flex-end; }
   .astryx-table__sort-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .astryx-table__sort-indicator { display: inline-flex; align-items: center; block-size: 0; flex-shrink: 0; }
+  .astryx-table__sort-indicator { display: inline-flex; align-items: center; height: 0; flex-shrink: 0; }
   .astryx-table__sort-indicator:empty { display: none; }
   .astryx-table__sort-indicator[data-unsorted] { opacity: 0.35; }
   th:hover .astryx-table__sort-indicator[data-unsorted],
@@ -2014,9 +2096,9 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__vendor-77 { padding-inline: var(--spacing-4); }
   .astryx-table__vendor-78 { display: block; }
   .astryx-table__vendor-79 { box-sizing: border-box; }
-  .astryx-table__vendor-80 { block-size: 100%; }
-  .astryx-table__vendor-81 { inline-size: 100%; }
-  .astryx-table__vendor-82 { block-size: 100%; }
+  .astryx-table__vendor-80 { height: 100%; }
+  .astryx-table__vendor-81 { width: 100%; }
+  .astryx-table__vendor-82 { height: 100%; }
   .astryx-table__vendor-83 { --_table-row-divider-width: var(--border-width); }
   .astryx-table__vendor-84 { --_table-row-divider-width: 0px; }
   .astryx-table__vendor-85 { border-bottom-width: var(--border-width); }
@@ -2317,7 +2399,7 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__vendor-380 { display: inline-flex; }
   .astryx-table__vendor-381 { display: none; }
   .astryx-table__vendor-382 { align-items: center; }
-  .astryx-table__vendor-383 { block-size: 0; }
+  .astryx-table__vendor-383 { height: 0; }
   .astryx-table__vendor-384 { flex-shrink: 0; }
   .astryx-table__vendor-385 { opacity: 0.35; }
   .astryx-table__vendor-386 { opacity: 1; }

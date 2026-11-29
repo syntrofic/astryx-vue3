@@ -148,3 +148,40 @@ node scripts/parity/parity-visual-states.mjs DateInput                # ✅ 126 
   `calendarDescription`、`clear`、statusButton.*、触摸轮盘/上月/下月文案。
 - 删除 `DateInput.i18n.ts`；`DateInput.useTypedDate.ts` 与 4 个 .vue 消费方全部切换。
 - 测试：DateInput 76 例 / DateRangeInput 20 例 / DateTimeInput 36 例 = 132 例通过。
+
+## 运行时行为修复（2026-11-27，runtime parity）
+
+本轮对照官方 `TouchDateField.tsx` / `NativeDateField.tsx` / `useCalendarPresentation.ts`
+修复一批「SSR 一致但运行时才出现」的语义；既有 entry-error **恰好一次**语义未回退。
+
+1. **sheet Reset**：官方 Reset 是 `fireChange(undefined)`（清空）+ 月份平滑回当前月，
+   不是“提交今天/最近可接受日”。持久 `isDisabled` 整体拒绝 Reset；busy-only 时
+   `fireChange` 自己拦住清空但月份仍可回滚。当前月被 min/max 排除时只清空、不滚动，
+   不把边界月份冒充当月。清空本身不再经 `shownValue` watcher 触发“无值则回今天”。
+2. **触摸 clear 焦点返还**：清除按钮点击后按官方延迟到下一 task
+   `focus({preventScroll:true})`，避免按钮同帧卸载导致 iOS/touch 浏览器滚动跳顶；
+   组件卸载前清理 timer。
+3. **表面 props 路由**：`surfaceBindings()` 删除 `calendar` 与 `entryErrorBehavior`；
+   resolved calendar 只显式传给 typed/touch，`entryErrorBehavior` 只传给 typed pointer。
+   native/sheet 不再接收 typed entry-error 配置，也不会有漏到 DOM 的路径。
+4. **calendar remount**：`<TouchDateField :key="calendar">` 对齐官方——月份 index 依赖历法，
+   calendar 改变必须重建 sheet。
+5. **native + 非 Gregorian warnOnce**：显式 `presentation="native"` 被非 Gregorian 否决时，
+   按官方 key `presentation-native-calendar:DateInput:{calendar}` 开发期只警告一次。
+6. **native uncontrolled/iOS picker**：发现 Vue runtime 对名为 `value` 的 dynamic prop
+   **每次 patch 都写 DOM**（即使前后 vnode 值相同），原 `:value="initialNativeValue"`
+   会在无关重渲染时覆盖用户未提交编辑。现改为：只有 SSR vnode 输出初始 `value`；
+   客户端初始值与后续同步全部由 `syncNativeValue()` imperative 写入，且 focused
+   （picker 打开）时不写。`blur` 仍先读 DOM 提交再调和。`commitEpoch` 按官方
+   NativeDateField 在每次外部值变化时推进（与焦点无关）。
+7. **native clear 与拒绝**：clear 不再直接 `clearRejection()`。调用方接受清除、
+   值真正替换时拒绝才结束；受控调用方拒绝 clear 时，已展示的 out-of-range 拒绝保留。
+8. **porting contract**：中断工作树里的 camel 事件 props（`:onClick` / `:onChange` /
+   `:onSelect` / `:onVisibleMonthChange`）与 `useSize` 从 `SizeContext` 导入是正确修复，
+   已保留；同时补回 `TouchDateField` 缺失的 `onMounted`，消除半成品编译/运行时状态。
+
+新增/更新测试覆盖：Reset 清空+回当月、越界当月只清不滚、disabled Reset no-op、
+触摸 clear 焦点返还、calendar remount、warnOnce 去重、native SSR 初始值、
+无关重渲染不覆盖 DOM 编辑、focused 外部值不写回、受控 clear 保留拒绝。
+`DateInput.test.ts` 当前 88 例通过。验证：`parity:dom DateInput` 42/42 ✅；
+`parity:css DateInput` 85 ✅ / 3 ⚠️（均为已批准 ADR-4 动态变量）/ 0 ❌。

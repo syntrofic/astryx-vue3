@@ -122,7 +122,7 @@
         :debounce-ms="debounceMs ?? 150"
         :empty-search-text="emptySearchText"
         :initial-query="sheetInitialQuery"
-        :on-change-query="handleSheetQueryChange"
+        :onChangeQuery="handleSheetQueryChange"
         :final-focus-ref="triggerFinalFocusRef"
         @open-change="handleSheetOpenChange"
         @commit="handleSheetCommit" />
@@ -232,7 +232,7 @@
         :aria-labelled-by="inputLabelledBy"
         :aria-described-by="inputDescribedBy"
         :menu="resolvedMenu"
-        :on-key-down="handleInputKeyDown"
+        :onKeyDown="handleInputKeyDown"
         @change="handleBaseChange"
         @open-change="handleOpenChange"
         @change-query="handleChangeQuery"
@@ -299,16 +299,10 @@
           <template v-else-if="endContentText != null">{{ endContentText }}</template>
         </slot>
 
-        <Button
+        <InputClearButton
           v-if="hasClearButton"
           :label="clearLabel"
-          variant="ghost"
-          size="sm"
-          is-icon-only
-          class="astryx-tokenizer__clear"
-          @click.stop="handleClearAll">
-          <template #icon><Icon icon="close" size="sm" color="secondary" /></template>
-        </Button>
+          :on-click="handleClearAllClick" />
 
         <RenderedContent v-if="statusIcon" :content="statusIcon" />
       </div>
@@ -419,6 +413,7 @@ import {
 } from '../Typeahead';
 import {
   Field,
+  InputClearButton,
   inputDisabledFocusStyles,
   inputStatusBorderStyles,
   inputStatusFocusWithinStyles,
@@ -1046,6 +1041,13 @@ function handleRemove(item: SearchableItem, options?: {silent?: boolean}): boole
     if (token == null || token.contains(token.ownerDocument.activeElement)) el.focus();
   }
   return true;
+}
+
+// 官方：`onClick={e => { e.stopPropagation(); handleClearAll(); }}` —— 点击不
+// 穿透到字段盒（避免触发聚焦/打开行为）。
+function handleClearAllClick(event: MouseEvent): void {
+  event.stopPropagation();
+  handleClearAll();
 }
 
 function handleClearAll(): void {
@@ -1735,7 +1737,7 @@ defineExpose({
     align-self: stretch;
     flex: 1 1 0;
     min-width: 0;
-    overflow: var(--astryx-scroll-overflow-x, clip) var(--astryx-scroll-overflow-y, clip);
+    overflow: var(--astryx-scroll-overflow-x) var(--astryx-scroll-overflow-y);
     margin: calc(-1 * calc(var(--spacing-1) - 1px));
     padding: calc(var(--spacing-1) - 1px);
     scrollbar-width: none;
@@ -1889,11 +1891,11 @@ defineExpose({
     height: 100%;
     min-height: 0;
     padding-inline: var(--spacing-3);
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-3);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-3);
   }
   .astryx-tokenizer__sheet-search-row {
-    padding-block-end: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
   }
   .astryx-tokenizer__sheet-search-field {
     min-height: var(--size-element-lg);
@@ -1970,7 +1972,7 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    padding-block-start: var(--spacing-3);
+    padding-top: var(--spacing-3);
     margin-top: auto;
   }
   .astryx-tokenizer__sheet-footer-action {

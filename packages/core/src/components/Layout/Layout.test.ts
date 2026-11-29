@@ -6,9 +6,9 @@
  * @position `node_modules/.bin/vitest run packages/core/src/components/Layout`
  */
 
-import {describe, expect, it} from 'vitest';
+import {afterEach, describe, expect, it, vi} from 'vitest';
 import {mount} from '@vue/test-utils';
-import {createSSRApp, h} from 'vue';
+import {createSSRApp, h, nextTick} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import Layout from './Layout.vue';
 import LayoutHeader from './LayoutHeader.vue';
@@ -120,6 +120,113 @@ describe('LayoutContent', () => {
     expect(html).toContain('role="main"');
     expect(html).toContain('aria-label="Main"');
     expect(html).not.toContain('astryx-layout__layout-content-styles-scrollable');
+  });
+});
+
+// ===========================================================================
+// LayoutContent 滚动区域命名（官方 hooks/useScrollRegionProps.ts）：
+// 可滚动且内容溢出且无 caller role 时，region 是 caller label（或译文
+// "Content"）命名的 group。jsdom 没有布局：stub computed style + 实例级
+// 几何属性（与 ScrollableArea.test.ts 同一套路）；window resize 触发重测。
+// ===========================================================================
+describe('LayoutContent — 滚动区域命名（客户端测量）', () => {
+  function mockComputedStyle(): void {
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({
+      display: 'block',
+      writingMode: 'horizontal-tb',
+      direction: 'ltr',
+      overflowX: 'visible',
+      overflowY: 'auto',
+    } as CSSStyleDeclaration);
+  }
+
+  function mockGeometry(
+    el: HTMLElement,
+    {clientHeight = 100, scrollHeight = 400}: {clientHeight?: number; scrollHeight?: number} = {},
+  ): void {
+    Object.defineProperties(el, {
+      isConnected: {value: true, configurable: true},
+      clientWidth: {value: 200, configurable: true},
+      clientHeight: {value: clientHeight, configurable: true},
+      scrollWidth: {value: 200, configurable: true},
+      scrollHeight: {value: scrollHeight, configurable: true},
+    });
+  }
+
+  async function remeasure(): Promise<void> {
+    window.dispatchEvent(new Event('resize'));
+    await new Promise(resolve => setTimeout(resolve, 20));
+    await nextTick();
+    await nextTick();
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('默认 isScrollable：溢出时补 role="group" + aria-label 译文 "Content"', async () => {
+    mockComputedStyle();
+    const wrapper = mount(LayoutContent, {slots: {default: () => 'C'}});
+    const el = wrapper.element as HTMLElement;
+    expect(el.getAttribute('role')).toBeNull();
+    mockGeometry(el);
+    await remeasure();
+    expect(el.getAttribute('role')).toBe('group');
+    expect(el.getAttribute('aria-label')).toBe('Content');
+    wrapper.unmount();
+  });
+
+  it('内容不溢出时不补 role/aria-label', async () => {
+    mockComputedStyle();
+    const wrapper = mount(LayoutContent, {slots: {default: () => 'C'}});
+    const el = wrapper.element as HTMLElement;
+    mockGeometry(el, {scrollHeight: 100});
+    await remeasure();
+    expect(el.getAttribute('role')).toBeNull();
+    expect(el.getAttribute('aria-label')).toBeNull();
+    wrapper.unmount();
+  });
+
+  it('caller role（main）胜出：不配默认名、区域不观察', async () => {
+    mockComputedStyle();
+    const wrapper = mount(LayoutContent, {
+      props: {role: 'main'},
+      slots: {default: () => 'C'},
+    });
+    const el = wrapper.element as HTMLElement;
+    mockGeometry(el);
+    await remeasure();
+    expect(el.getAttribute('role')).toBe('main');
+    expect(el.getAttribute('aria-label')).toBeNull();
+    wrapper.unmount();
+  });
+
+  it('caller label 胜出：溢出时 group 以 caller 名称命名', async () => {
+    mockComputedStyle();
+    const wrapper = mount(LayoutContent, {
+      props: {label: 'Main body'},
+      slots: {default: () => 'C'},
+    });
+    const el = wrapper.element as HTMLElement;
+    mockGeometry(el);
+    await remeasure();
+    expect(el.getAttribute('role')).toBe('group');
+    expect(el.getAttribute('aria-label')).toBe('Main body');
+    wrapper.unmount();
+  });
+
+  it('isScrollable=false 不观察：几何溢出也不命名', async () => {
+    mockComputedStyle();
+    const wrapper = mount(LayoutContent, {
+      props: {isScrollable: false},
+      slots: {default: () => 'C'},
+    });
+    const el = wrapper.element as HTMLElement;
+    mockGeometry(el);
+    await remeasure();
+    expect(el.getAttribute('role')).toBeNull();
+    expect(el.getAttribute('aria-label')).toBeNull();
+    wrapper.unmount();
   });
 });
 

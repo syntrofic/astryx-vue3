@@ -94,7 +94,7 @@ export interface UseTableWindowResult {
   rowHeight: ComputedRef<number | undefined>;
   /** 聚焦行逻辑索引（窗口外时保留挂载）。 */
   focusedIndex: ComputedRef<number | undefined>;
-  validate: (logicalPositionColumns: ReadonlySet<number>, positionWidths: ReadonlyMap<string, number>) => void;
+  validate: (logicalPositionColumns: ReadonlySet<number>, positionWidths: ReadonlyMap<number, number>) => void;
 }
 
 export function useTableWindow({
@@ -154,8 +154,11 @@ export function useTableWindow({
     keys,
     container: body,
     viewport,
-    getKey(target, section) {
-      const row = closestAlongFlatTree(target, 'tr[data-table-logical-index]');
+    resolve(target, section, {inside, owner}) {
+      // 容器内按目标本身解析；焦点在 Layer 里时按打开它的行内元素解析。
+      const rowTarget = inside ? target : owner;
+      if (!rowTarget) return undefined;
+      const row = closestAlongFlatTree(rowTarget, 'tr[data-table-logical-index]');
       if (!row || row.parentElement !== section) return undefined;
       return keys.value[Number(row.getAttribute('data-table-logical-index'))];
     },
@@ -190,13 +193,13 @@ export function useTableWindow({
     keys: readonly (string | number)[];
     config: Readonly<UseTableRowsVirtualizationConfig>;
     columns: ReadonlySet<number>;
-    positionWidths: ReadonlyMap<string, number>;
+    positionWidths: ReadonlyMap<number, number>;
     layoutRevision: number;
     totalHeight: number;
     checkedRows: WeakSet<HTMLTableRowElement>;
   } | undefined;
 
-  function validate(logicalPositionColumns: ReadonlySet<number>, positionWidths: ReadonlyMap<string, number>): void {
+  function validate(logicalPositionColumns: ReadonlySet<number>, positionWidths: ReadonlyMap<number, number>): void {
     const current = config.value;
     const declared = declaredConfig.value;
     const currentPlan = plan.value;

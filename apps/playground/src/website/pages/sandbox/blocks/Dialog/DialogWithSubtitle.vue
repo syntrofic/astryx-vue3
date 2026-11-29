@@ -14,7 +14,7 @@ function openModal() {
 </script>
 
 <template>
-  <Dialog is-open is-inline :on-open-change="keepOpen" purpose="required">
+  <Dialog is-open is-inline :onOpenChange="keepOpen" purpose="required">
     <DialogBlockContent scene="WithSubtitle" @close="openModal" />
   </Dialog>
   <component :is="element" />

@@ -124,10 +124,11 @@
           :label="doneLabel"
           variant="primary"
           size="lg"
+          :width="showsClearAll ? undefined : '100%'"
           :class="
             showsClearAll
               ? 'astryx-power-search__bs-footer-equal-action'
-              : 'astryx-power-search__bs-footer-sole-action'
+              : 'astryx-power-search__bs-footer-sole-action astryx-power-search__sheet-touch-hit-area'
           "
           @click="handleDone" />
       </div>
@@ -292,74 +293,138 @@
     :padding="0"
     purpose="info"
     @open-change="handleValueOpenChange">
-    <div class="astryx-power-search__bs-sheet astryx-power-search__bs-sheet-with-fixed-footer">
+    <!-- 官方：value 步整片滚动（sheet 不带 with-fixed-footer，无 scroll viewport
+         包裹）；sticky header 随滚动升到 sheet 顶部，footer sticky 在底。 -->
+    <div class="astryx-power-search__bs-sheet">
       <div class="astryx-power-search__bs-header astryx-power-search__bs-header-scrolls-to-top">
         <div class="astryx-power-search__bs-header-row">
           <div class="astryx-power-search__bs-header-text">
-            <Heading :level="3">{{ editorTitle }}</Heading>
+            <Heading :level="3" :max-lines="1">{{ editorTitle }}</Heading>
           </div>
         </div>
       </div>
-      <div class="astryx-power-search__bs-scroll-viewport">
-        <div class="astryx-power-search__bs-scroll-content astryx-power-search__bs-body">
-          <div v-if="draftFilter != null && !isDraftUnavailable" class="astryx-power-search__bs-control-section">
-            <Text type="supporting" color="secondary">
-              {{ draftFieldLabel }}
-            </Text>
-            <Selector
-              v-if="draftOperators.length > 1"
-              :label="operatorLabel"
-              is-label-hidden
-              :options="draftOperatorOptions"
-              :value="draftFilter.operator"
-              @change="handleOperatorChange" />
-          </div>
-          <div class="astryx-power-search__bs-editor-input">
+      <!-- 官方 `EditorOverride` 路径：Operator 组（controlSection 包裹）+ 覆盖编辑器
+           构成整个 body；覆盖组件经 onSave/onCancel 自带动作，不渲染内建 footer。
+           key 随 generation/field/operator 变化重挂载（官方：编辑器在挂载时读取
+           filter）。 -->
+      <div v-if="isSheetEditorOverrideActive" class="astryx-power-search__bs-body">
+        <PowerSearchSheetValueLayout
+          :shows-operator-group="showsOperatorGroup"
+          :operator-group-label="operatorLabel"
+          :value="draftFilter?.operator ?? ''"
+          :is-disabled="!isInteractive"
+          :items="operatorGroupItems"
+          @operator-change="handleOperatorChange">
+          <component
+            :is="sheetEditorOverride"
+            :key="`override-${valueDraftGeneration}-${draftFilter?.field ?? ''}-${draftFilter?.operator ?? ''}`"
+            :config="sheetOverrideConfig"
+            :filter="sheetOverrideFilter"
+            :mode="draftFilter?.mode ?? 'create'"
+            :onSave="handleSheetOverrideSave"
+            :onCancel="cancelValue"
+            :save-button-label="applyLabel"
+            :is-read-only="!isInteractive"
+            :timezone-i-d="timezoneID" />
+        </PowerSearchSheetValueLayout>
+      </div>
+      <template v-else>
+        <div class="astryx-power-search__bs-body">
+          <!-- 官方 `valueEditor`：lone editor 直接坐在 sheet 表面上；有 Operator
+               组时每个 section 各自是 muted 容器（controlSection，见
+               PowerSearchSheetValueLayout）。编辑器 key 随 generation/field/
+               operator 重挂载。 -->
+          <PowerSearchSheetValueLayout
+            v-if="isDraftRenderable"
+            :shows-operator-group="showsOperatorGroup"
+            :operator-group-label="operatorLabel"
+            :value="draftFilter?.operator ?? ''"
+            :is-disabled="!isInteractive"
+            :items="operatorGroupItems"
+            @operator-change="handleOperatorChange">
             <PowerSearchNestedEditor
-              v-if="draftFilter != null && draftOperatorValue?.type === 'nested'"
-              :key="`${draftFilter.mode}-${draftFilter.index ?? ''}-${draftFilter.field}-${draftFilter.operator ?? ''}`"
+              v-if="isDraftNested"
+              :key="`${valueDraftGeneration}-${draftFilter?.field ?? ''}-${draftFilter?.operator ?? ''}`"
               :config="config"
-              :partial-filter="draftFilter"
-              :operator-options="draftOperatorOptions"
+              :partial-filter="sheetEditorPartialFilter"
+              :operator-options="nestedOperatorOptions"
               :has-root-operator-picker="false"
               :max-menu-items="maxOperatorMenuItems ?? maxMenuItems"
               :timezone-i-d="timezoneID"
               :is-read-only="!isInteractive"
-              class="astryx-power-search__nested-sheet-container"
+              class="astryx-power-search__bs-nested-editor-container"
               @partial-filter-change="handleNestedValueChange" />
+            <div
+              v-else-if="sheetInputOperatorValue != null"
+              class="astryx-power-search__bs-editor-input">
+              <PowerSearchValueEditor
+                :key="`${valueDraftGeneration}-${draftFilter?.field ?? ''}-${draftFilter?.operator ?? ''}`"
+                :operator-value="sheetInputOperatorValue"
+                :filter-value="draftFilter?.value"
+                :config="config"
+                :max-menu-items="maxOperatorMenuItems ?? maxMenuItems"
+                :is-disabled="!isInteractive"
+                :onUnstage="handleValueUnstage"
+                :timezone-i-d="timezoneID"
+                :field-label="draftFieldLabel"
+                :presentation="'bottom-sheet'"
+                @change="handleValueChange" />
+            </div>
             <PowerSearchValueEditor
               v-else-if="draftOperatorValue != null"
+              :key="`${valueDraftGeneration}-${draftFilter?.field ?? ''}-${draftFilter?.operator ?? ''}`"
               :operator-value="draftOperatorValue"
               :filter-value="draftFilter?.value"
               :config="config"
-              :max-menu-items="maxMenuItems"
+              :max-menu-items="maxOperatorMenuItems ?? maxMenuItems"
               :is-disabled="!isInteractive"
-              :on-unstage="handleValueUnstage"
+              :onUnstage="handleValueUnstage"
               :timezone-i-d="timezoneID"
               :field-label="draftFieldLabel"
               :presentation="'bottom-sheet'"
               @change="handleValueChange" />
-            <div v-else-if="isDraftUnavailable" ref="unavailableFilterEl" class="astryx-power-search__bs-empty-state">
-              <Text type="supporting" color="secondary">{{ strings.t('@astryx.powersearch.sheet.filterUnavailable') }}</Text>
-            </div>
+          </PowerSearchSheetValueLayout>
+          <!-- 受控 config 更新移除了正在编辑的 field/operator：说明（渲染文本
+               每个打开的 filter 播报一次）并保留出路。 -->
+          <div
+            v-else-if="draftFilter != null"
+            ref="unavailableFilterEl"
+            class="astryx-power-search__bs-empty-state">
+            <Text type="supporting" color="secondary">{{ strings.t('@astryx.powersearch.sheet.filterUnavailable') }}</Text>
           </div>
         </div>
-      </div>
-      <div class="astryx-power-search__bs-footer astryx-power-search__bs-fixed-footer">
-        <Button
-          :label="cancelLabel"
-          variant="secondary"
-          size="lg"
-          class="astryx-power-search__bs-footer-equal-action"
-          @click="cancelValue" />
-        <Button
-          :label="applyLabel"
-          variant="primary"
-          size="lg"
-          :is-disabled="!canApplyValue"
-          class="astryx-power-search__bs-footer-equal-action"
-          @click="applyValue" />
-      </div>
+        <!-- 官方 value 步 footer：readOnly 时只有 solo Cancel（width 100% +
+             footerSoleAction + touchHitArea）；否则 Cancel/Apply 双按钮
+             （均 size lg + footerEqualAction），Apply 仅草稿可渲染时存在且
+             按 `isSaveDisabled` 禁用。 -->
+        <div class="astryx-power-search__bs-footer">
+          <Button
+            v-if="isReadOnly"
+            ref="cancelButtonRef"
+            :label="cancelLabel"
+            variant="secondary"
+            width="100%"
+            class="astryx-power-search__bs-footer-sole-action astryx-power-search__sheet-touch-hit-area"
+            @click="cancelValue" />
+          <template v-else>
+            <Button
+              ref="cancelButtonRef"
+              :label="cancelLabel"
+              variant="secondary"
+              size="lg"
+              class="astryx-power-search__bs-footer-equal-action"
+              @click="cancelValue" />
+            <Button
+              v-if="isDraftRenderable"
+              :label="applyLabel"
+              variant="primary"
+              size="lg"
+              :is-disabled="isSaveDisabled"
+              class="astryx-power-search__bs-footer-equal-action"
+              @click="applyValue" />
+          </template>
+        </div>
+      </template>
     </div>
   </BottomSheet>
 
@@ -411,14 +476,19 @@
  * - Clear all 与脏 draft 的关闭先 `SheetConfirmation` 二次确认；
  * - sheet 打开期间 EndLane 结果数变化在 sheet 内播报（官方时序）。
  *
+ * - `components[type].Editor` 覆盖组件接入 value 步（官方 EditorOverride）：
+ *   替换内建正文与 Apply/Cancel 页脚，经 onSave/onCancel 自带动作；
+ *   onSave(null) 在 edit 模式删除、create 模式放弃；操作符组仍然渲染；
+ * - 行删除/受控更新后的 nearest-editable-row 焦点恢复用官方
+ *   `nearestEditableIndex` 数学（剩余行中最近的可编辑行，距离相同偏后）。
+ *
  * TEMP-PENDING（docs/parity/PowerSearch.md）：
- * - value 步复用 popover 的 PowerSearchValueEditor 和 NestedEditor；
- * - `components.*` 覆盖组件未接入；
- * - 模态内播报路由（Vue `useAnnounce` 写页面级 region）。
+ * - 模态内播报路由（Vue `useAnnounce` 写页面级 region）；
+ * - 官方 replace handoff（BottomSheet 栈的 replace 语义，属 BottomSheet 底座）。
  */
 
 import {useCalendarSystem} from '../../i18n';
-import {computed, nextTick, ref, useId, watch} from 'vue';
+import {computed, nextTick, ref, unref, useId, watch} from 'vue';
 import {BottomSheet} from '../BottomSheet';
 import SheetConfirmation from '../BottomSheet/SheetConfirmation.vue';
 import {Button} from '../Button';
@@ -426,7 +496,6 @@ import {EmptyState} from '../EmptyState';
 import {Heading} from '../Heading';
 import {Icon} from '../Icon';
 import {List, ListItem} from '../List';
-import {Selector} from '../Selector';
 import {Text} from '../Text';
 import {TextInput} from '../TextInput';
 import type {InternalConfig} from './internalConfig';
@@ -439,6 +508,8 @@ import type {SearchSource} from '../Typeahead';
 import type {
   FilterValue,
   PowerSearchChangeType,
+  PowerSearchComponents,
+  PowerSearchConfig,
   PowerSearchField,
   PowerSearchFilter,
   PowerSearchItem,
@@ -450,10 +521,12 @@ import {
   createFilterIdentities,
   createSheetSuggestionSource,
   fieldMatchesQuery,
+  nearestEditableIndex,
   resolveFilterIdentityIndex,
 } from './powerSearchSheetUtils';
 import PowerSearchPlusIcon from './PowerSearchPlusIcon.vue';
 import PowerSearchValueEditor from './PowerSearchValueEditor.vue';
+import PowerSearchSheetValueLayout from './PowerSearchSheetValueLayout.vue';
 import {PowerSearchNestedEditor} from './PowerSearchNestedEditor';
 
 const props = withDefaults(
@@ -461,6 +534,8 @@ const props = withDefaults(
     isOpen: boolean;
     finalFocusRef?: {current: HTMLElement | null} | null;
     config: InternalConfig;
+    /** 调用方的 config（官方 `configProp`）：原样传给 Editor 覆盖组件。 */
+    configProp?: PowerSearchConfig;
     filters: ReadonlyArray<PowerSearchFilter>;
     isReadOnly: boolean;
     isDisabled: boolean;
@@ -476,9 +551,12 @@ const props = withDefaults(
     saveButtonLabel?: string;
     /** EndLane 的结果数文本：sheet 打开期间它的变化在 dialog 内播报。 */
     resultCountText?: string | null;
+    /** 官方 `components`：按操作符值类型覆盖 token / editor 的渲染。 */
+    components?: PowerSearchComponents;
   }>(),
   {
     finalFocusRef: null,
+    configProp: undefined,
     placeholder: undefined,
     maxMenuItems: undefined,
     maxOperatorMenuItems: undefined,
@@ -486,6 +564,7 @@ const props = withDefaults(
     timezoneID: undefined,
     saveButtonLabel: undefined,
     resultCountText: undefined,
+    components: undefined,
   },
 );
 
@@ -629,8 +708,14 @@ const addFilterLabel = strings.sheet.addFilter;
 const doneLabel = strings.sheet.done;
 const clearAllLabel = strings.sheet.clearAll;
 const cancelLabel = strings.sheet.cancel;
+// 官方 `saveButtonLabel`：props 覆盖优先；否则 edit 草稿用 editor.apply
+// （"Apply"），create 草稿用 sheet.addFilter（"Add filter"）。
 const applyLabel = computed(
-  () => props.saveButtonLabel ?? strings.sheet.apply,
+  () =>
+    props.saveButtonLabel ??
+    (draftFilter.value?.mode === 'edit'
+      ? strings.editor.apply
+      : strings.sheet.addFilter),
 );
 const noFiltersLabel = strings.sheet.noFilters;
 const noFiltersInDraftLabel = strings.sheet.noFiltersInDraft;
@@ -656,10 +741,30 @@ const contentPlaceholder = computed(
   () => props.placeholder ?? strings.sheet.placeholder,
 );
 
-/** value sheet 的标题：编辑态用 filter 全文，创建态用 field+operator。 */
+/**
+ * 官方 `editorTitle`：dialog 的名字按 Filters 行的方式读 field 与 operator
+ * ——用它们的 label；config 已没有的 field/operator 用行上显示的原始 key。
+ * 标题只在 value 步不提供 Operator 组时（可见操作符只有一个，或当前操作符
+ * 已不在可见列表中）带上该操作符自己的名字。
+ */
 const editorTitle = computed(() => {
   const pending = draftFilter.value;
-  return pending == null ? titleLabel : describePending(pending).full;
+  if (pending == null) return addFilterLabel;
+  const field = draftField.value;
+  const operator = draftOperator.value;
+  const operatorLabelText = draftOperatorLabel.value;
+  if (field == null || (operator == null && pending.operator != null)) {
+    return strings.sheet
+      .fieldOperator(
+        field?.label ?? pending.field,
+        operatorLabelText !== '' ? operatorLabelText : (pending.operator ?? ''),
+      )
+      .trim();
+  }
+  if (!showsOperatorGroup.value && operatorLabelText !== '') {
+    return strings.sheet.fieldOperator(field.label, operatorLabelText);
+  }
+  return field.label;
 });
 
 // ---------------------------------------------------------------------------
@@ -800,10 +905,24 @@ function clearEditableFilters(): void {
   );
 }
 
+/**
+ * 官方 `closeClearConfirmation` 的确认分支：确认清空后 Clear all 按钮自身
+ * 随之卸载（再没有可编辑行），焦点移到 sheet 里剩下的第一个操作——
+ * 只读行没有动作，所以是 Add filter（标题栏或空态中的同一个 data-sheet-add）。
+ */
+function focusManageAddButton(): void {
+  const panel = managePanel.value;
+  const target =
+    panel?.querySelector<HTMLElement>('[data-sheet-add]') ??
+    panel?.querySelector<HTMLElement>('button') ??
+    null;
+  target?.focus({preventScroll: true});
+}
+
 function confirmClearAll(): void {
   clearEditableFilters();
   isClearConfirmationOpen.value = false;
-  void nextTick(() => clearAllButtonRef.value?.focus?.());
+  void nextTick(focusManageAddButton);
 }
 
 function handleClearConfirmationOpenChange(next: boolean): void {
@@ -936,11 +1055,17 @@ function openCreateEditor(
 ): void {
   returnTarget = null;
   valueDraftGeneration.value += 1;
+  // 官方 `openCreateEditor`：empty 操作符的草稿值立刻就位
+  // （`{type:'empty'}`），confirm 因此一开始就可点。
+  const operator = props.config.getOperator(fieldKey, operatorKey);
   draftFilter.value = {
     mode: 'create',
     field: fieldKey,
     operator: operatorKey,
-    value: undefined,
+    value:
+      operator?.value.type === 'empty'
+        ? ({type: 'empty'} as FilterValue)
+        : undefined,
     returnFocus,
   };
   step.value = 'value';
@@ -1006,6 +1131,27 @@ const draftOperator = computed<PowerSearchOperator | undefined>(() => {
   return props.config.getOperator(pending.field, pending.operator);
 });
 const draftOperatorValue = computed(() => draftOperator.value?.value);
+/** 官方 `draftField`：受控 config 更新可能已移除该 field。 */
+const draftField = computed(() => {
+  const pending = draftFilter.value;
+  if (pending == null) return undefined;
+  return props.config.getField(pending.field);
+});
+const draftOperatorLabel = computed(() =>
+  draftOperator.value == null
+    ? ''
+    : resolveOperatorLabel(draftOperator.value, strings.t),
+);
+/**
+ * 官方 `isDraftRenderable`：field 与 operator 在 config 中都还存在时
+ * value 步才有东西可编辑（受控更新可以移除任一）。
+ */
+const isDraftRenderable = computed(
+  () =>
+    draftFilter.value != null &&
+    draftField.value != null &&
+    draftOperator.value != null,
+);
 const isDraftUnavailable = computed(() => draftFilter.value != null && draftOperatorValue.value == null);
 const unavailableFilterEl = ref<HTMLDivElement | null>(null);
 useAnnounceRenderedText(
@@ -1014,18 +1160,46 @@ useAnnounceRenderedText(
   () => String(valueDraftGeneration.value),
 );
 
+/**
+ * 官方 `cancelButtonRef` 焦点接管：受控 config 更新移除正在编辑的 field 或
+ * operator 时，正文控件卸载而不触发 blur；焦点若不在 sheet 的 dialog 内
+ * （已随卸载丢失）则移到 Cancel——回到 Filters 行的出路，行的 remove 动作
+ * 就是移除路径，焦点绝不落到页面 body。
+ */
+const cancelButtonRef = ref<{
+  focus?: () => void;
+  el?: HTMLElement | null;
+} | null>(null);
+const wasDraftRenderable = ref(isDraftRenderable.value);
+watch(
+  [isDraftRenderable, () => draftFilter.value, step],
+  () => {
+    const becameUnavailable =
+      wasDraftRenderable.value &&
+      !isDraftRenderable.value &&
+      draftFilter.value != null;
+    wasDraftRenderable.value = isDraftRenderable.value;
+    if (!becameUnavailable || step.value !== 'value') return;
+    void nextTick(() => {
+      const button = cancelButtonRef.value;
+      const buttonEl = unref(button?.el) as HTMLElement | null | undefined;
+      const dialog = buttonEl?.closest?.('dialog');
+      const active = document.activeElement;
+      if (dialog != null && active != null && dialog.contains(active)) {
+        return;
+      }
+      button?.focus?.();
+    });
+  },
+  {flush: 'post'},
+);
+
 const draftOperators = computed<ReadonlyArray<PowerSearchOperator>>(() => {
   const pending = draftFilter.value;
   if (pending == null) return [];
   return props.config.getVisibleOperators(pending.field);
 });
 
-const draftOperatorOptions = computed(() =>
-  draftOperators.value.map(operator => ({
-    value: operator.key,
-    label: resolveOperatorLabel(operator, strings.t),
-  })),
-);
 
 const draftFieldLabel = computed(() => {
   const pending = draftFilter.value;
@@ -1034,14 +1208,101 @@ const draftFieldLabel = computed(() => {
   return field?.label ?? pending.field;
 });
 
-const canApplyValue = computed(() => {
+/**
+ * 官方 `showsOperatorGroup`：可见操作符多于一个、当前操作符可解析且仍在
+ * 可见列表中时，value 步提供 Operator 组（RadioList）。
+ */
+const showsOperatorGroup = computed(() => {
+  const operator = draftOperator.value;
+  return (
+    draftOperators.value.length > 1 &&
+    operator != null &&
+    draftOperators.value.some(candidate => candidate.key === operator.key)
+  );
+});
+
+/**
+ * 官方 `isSaveDisabled`：编辑器整体禁用，或草稿还没有操作符/值。
+ * empty 操作符的草稿值在草稿初始化与操作符切换时同步为 `{type:'empty'}`，
+ * 因此不需要特判。
+ */
+const isSaveDisabled = computed(() => {
   const pending = draftFilter.value;
+  return (
+    !isInteractive.value ||
+    pending == null ||
+    pending.operator == null ||
+    pending.value == null
+  );
+});
+
+/**
+ * 官方 `nestedOperatorOptions`：Operator 组拥有操作符选择，内建 nested
+ * 编辑器的根操作符 picker 隐藏，其根只显示当前选中操作符的 label——
+ * 选项列表只含当前操作符一项。
+ */
+const nestedOperatorOptions = computed(() =>
+  draftOperator.value == null
+    ? []
+    : [
+        {
+          value: draftOperator.value.key,
+          label: resolveOperatorLabel(draftOperator.value, strings.t),
+        },
+      ],
+);
+
+/**
+ * 官方 Operator 组的行 label：`fieldOperator(field.label, operatorLabel)`——
+ * 与 Filters 行的读法一致。
+ */
+const operatorGroupItems = computed(() => {
+  const field = draftField.value;
+  if (field == null) return [];
+  return draftOperators.value.map(operator => ({
+    key: operator.key,
+    label: strings.sheet.fieldOperator(
+      field.label,
+      resolveOperatorLabel(operator, strings.t),
+    ),
+  }));
+});
+
+/** 官方 `isDraftNested`：nested 操作符走 popover 的内建 NestedEditor。 */
+const isDraftNested = computed(
+  () => isDraftRenderable.value && draftOperatorValue.value?.type === 'nested',
+);
+
+/**
+ * 官方 SheetValueEditor 的 editorInput 包裹：只有输入型值编辑器（string/
+ * string_list/number/date/entity/custom）包在 `editorInput` 里；选项型
+ * （enum/enum_list/date_relative 的 RadioList/CheckboxList）与 empty（无
+ * 编辑器）不包。
+ */
+const sheetInputOperatorValue = computed(() => {
   const operatorValue = draftOperatorValue.value;
-  if (pending == null || pending.operator == null || operatorValue == null) {
-    return false;
+  const type = operatorValue?.type;
+  if (
+    operatorValue == null ||
+    type === 'enum' ||
+    type === 'enum_list' ||
+    type === 'date_relative' ||
+    type === 'empty' ||
+    type === 'nested'
+  ) {
+    return undefined;
   }
-  if (operatorValue.type === 'empty') return true;
-  return pending.value != null;
+  return operatorValue;
+});
+
+/** 官方 valueEditor 的 `partialFilter`：草稿的 field/operator/value 快照。 */
+const sheetEditorPartialFilter = computed<PartialFilter>(() => {
+  const pending = draftFilter.value;
+  return {
+    field: pending?.field ?? '',
+    operator: pending?.operator,
+    value: pending?.value,
+  };
 });
 
 function openValueStepForEdit(index: number): void {
@@ -1061,18 +1322,29 @@ function openValueStepForEdit(index: number): void {
   step.value = 'value';
 }
 
+/**
+ * 官方 `handleOperatorSelect`：Operator 组（RadioList）按 key 选出操作符。
+ * 值只有在新操作符读取同一值类型时存活；`empty` 类型立刻写入
+ * `{type:'empty'}`，否则无值可保留时清空（confirm 随之禁用）。
+ */
 function handleOperatorChange(nextOperator: string | null): void {
   const pending = draftFilter.value;
   if (pending == null || nextOperator == null) return;
-  const nextOperatorValue = props.config.getOperator(
-    pending.field,
-    nextOperator,
+  const operator = draftOperators.value.find(
+    candidate => candidate.key === nextOperator,
   );
+  if (operator == null) return;
+  const keepsValue =
+    pending.value != null && pending.value.type === operator.value.type;
   draftFilter.value = {
     ...pending,
-    operator: nextOperator,
+    operator: operator.key,
     value:
-      nextOperatorValue?.value.type === 'empty' ? {type: 'empty'} : undefined,
+      operator.value.type === 'empty'
+        ? {type: 'empty'}
+        : keepsValue
+          ? pending.value
+          : undefined,
   };
 }
 
@@ -1091,39 +1363,127 @@ function handleValueUnstage(): void {
   if (pending != null) draftFilter.value = {...pending, value: undefined};
 }
 
-function applyValue(): void {
-  const pending = draftFilter.value;
-  if (pending == null || !canApplyValue.value || pending.operator == null) {
+/**
+ * 官方 `commitSavedFilter`：保存 value 步的草稿——create 追加、edit 按身份
+ * 解析原位替换（目标被移走/歧义/变只读时不写入，焦点回到它原本位置附近
+ * 最近的可编辑行，否则 Add filter）。 Done 之前不向外上报。
+ */
+function commitSavedFilter(pending: PendingValue, filter: PowerSearchFilter): void {
+  if (!isInteractive.value) {
+    queueReturnTarget({kind: 'add'});
+    draftFilter.value = null;
+    step.value = 'manage';
     return;
   }
-  const operatorValue = draftOperatorValue.value;
-  const filter: PowerSearchFilter = {
-    field: pending.field,
-    operator: pending.operator,
-    value:
-      operatorValue?.type === 'empty'
-        ? {type: 'empty'}
-        : (pending.value as FilterValue),
-  };
   if (pending.mode === 'create') {
-    if (isInteractive.value) {
-      const next = [...draftFilters.value, filter];
-      recordEdit(next, 'add', next.length - 1);
-      announce(strings.sheet.tokenAdded(describePending(pending).full));
-    }
+    const next = [...draftFilters.value, filter];
+    recordEdit(next, 'add', next.length - 1);
+    announce(strings.sheet.tokenAdded(describePending(pending).full));
     queueReturnTarget({kind: 'add'});
   } else {
     const index = resolveDraftIndex(pending);
-    if (index !== undefined && isInteractive.value && !draftFilters.value[index]?.isReadOnly) {
-      const next = draftFilters.value.map((current, rowIndex) => rowIndex === index ? filter : current);
+    if (index !== undefined && !draftFilters.value[index]?.isReadOnly) {
+      const next = draftFilters.value.map((current, rowIndex) =>
+        rowIndex === index ? filter : current,
+      );
       recordEdit(next, 'edit', index);
-      queueFilterFocus(draftFilters.value[index]!, index);
+      queueFilterFocus(filter, index);
     } else {
       queueDraftFocus(pending);
     }
   }
   draftFilter.value = null;
   step.value = 'manage';
+}
+
+/**
+ * 官方 `handleSave`：草稿还没有值或操作符时不动作（按钮此时本就禁用）；
+ * 草稿的 value 原样提交——empty 操作符的值在草稿维护中已是 `{type:'empty'}`。
+ */
+function applyValue(): void {
+  const pending = draftFilter.value;
+  if (pending?.value == null || pending.operator == null) {
+    return;
+  }
+  commitSavedFilter(pending, {
+    field: pending.field,
+    operator: pending.operator,
+    value: pending.value,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// `components.*` Editor 覆盖（官方 EditorOverride）
+// ---------------------------------------------------------------------------
+
+/**
+ * 官方 `EditorOverride`：当前草稿操作符值类型的 `components[type].Editor`
+ * 覆盖组件；draft 的操作符在 config 中已不可解析时不存在（ unavailable 态
+ * 优先）。
+ */
+const sheetEditorOverride = computed(() => {
+  const operatorValue = draftOperatorValue.value;
+  if (operatorValue == null) return null;
+  return props.components?.[operatorValue.type]?.Editor ?? null;
+});
+
+/** 官方 `isDraftRenderable && EditorOverride != null`：覆盖替换正文与页脚。 */
+const isSheetEditorOverrideActive = computed(
+  () => sheetEditorOverride.value != null && isDraftRenderable.value,
+);
+
+/** 覆盖组件的 `config`：官方传调用方自己的 config prop（非 InternalConfig）。 */
+const sheetOverrideConfig = computed(
+  () => props.configProp ?? props.config.config,
+);
+
+/** 覆盖组件的 `filter`：草稿的 PartialFilter 快照（官方每次渲染新建字面量）。 */
+const sheetOverrideFilter = computed<PartialFilter>(() => {
+  const pending = draftFilter.value;
+  return {
+    field: pending?.field ?? '',
+    operator: pending?.operator,
+    value: pending?.value,
+  };
+});
+
+/**
+ * 官方 value 步的 `handleRemove`：覆盖编辑器在 edit 模式以 `onSave(null)`
+ * 删除被编辑的 filter；目标已不可解析或变只读时不删，焦点回 Add filter。
+ */
+function handleSheetRemove(): void {
+  const pending = draftFilter.value;
+  if (pending?.mode !== 'edit') return;
+  const index = resolveDraftIndex(pending);
+  if (index === undefined || draftFilters.value[index]?.isReadOnly === true) {
+    queueReturnTarget({kind: 'add'});
+    draftFilter.value = null;
+    step.value = 'manage';
+    return;
+  }
+  removeFilter(index);
+  draftFilter.value = null;
+  step.value = 'manage';
+}
+
+/**
+ * 官方覆盖编辑器的 `onSave`：`null` 在 edit 模式是删除、在 create 模式是
+ * 放弃（回 Filters，什么都不写）；否则按草稿模式保存。
+ */
+function handleSheetOverrideSave(saved: PowerSearchFilter | null): void {
+  const pending = draftFilter.value;
+  if (pending == null) return;
+  if (saved == null) {
+    if (pending.mode === 'edit') {
+      handleSheetRemove();
+    } else {
+      queueReturnTarget({kind: 'add'});
+      draftFilter.value = null;
+      step.value = 'manage';
+    }
+    return;
+  }
+  commitSavedFilter(pending, saved);
 }
 
 function resolveDraftIndex(pending: PendingValue): number | undefined {
@@ -1258,14 +1618,18 @@ function resolveReturnTarget(): HTMLElement | null {
   const panel = managePanel.value;
   if (!panel) return null;
   if (target.kind === 'filter') {
-    const index = resolveFilterIdentityIndex(draftFilters.value, target.filter, target.signature, target.index);
+    // 官方：先按身份解析目标行；行已被受控更新移除或歧义时，回退到它原本
+    // 位置附近最近的可编辑行（`nearestEditableIndex`），再不行回 Add filter。
+    const index =
+      resolveFilterIdentityIndex(draftFilters.value, target.filter, target.signature, target.index) ??
+      nearestEditableIndex(
+        draftFilters.value,
+        target.index,
+        filter => isInteractive.value && !filter.isReadOnly,
+      );
     const rows = sheetRowButtons(panel);
     const exact = rows.find(button => button.closest<HTMLElement>('[data-sheet-row-index]')?.dataset.sheetRowIndex === String(index));
     if (exact) return exact;
-    const nearest = rows.map(button => ({button, index: Number(button.closest<HTMLElement>('[data-sheet-row-index]')?.dataset.sheetRowIndex)}))
-      .filter(row => Number.isInteger(row.index))
-      .sort((a, b) => Math.abs(a.index - target.index) - Math.abs(b.index - target.index) || b.index - a.index);
-    if (nearest[0]) return nearest[0].button;
   }
   return panel.querySelector<HTMLElement>('[data-sheet-add]') ?? panel.querySelector<HTMLElement>('button');
 }
@@ -1293,19 +1657,23 @@ function restoreSheetFocus(): void {
   let target: HTMLElement | undefined | null;
   if (removed == null && returnTarget && namedFocusPending) return;
   if (removed != null) {
-    let nearest: HTMLElement | undefined;
-    let distance = Infinity;
-    for (const button of rowButtons) {
-      const row = button.closest<HTMLElement>('[data-sheet-row-index]');
-      if (!row) continue;
-      const index = Number(row.dataset.sheetRowIndex);
-      const difference = Math.abs(index - removed);
-      if (difference < distance || (difference === distance && index >= removed)) {
-        nearest = row.querySelector<HTMLElement>('[data-sheet-remove]') ?? button;
-        distance = difference;
-      }
+    // 官方 `nearestEditableIndex`：剩余行中最近的可编辑行（偏后），焦点落在
+    // 该行的 remove 动作上——连续删除不需要重新瞄准；没有可编辑行时回 Add filter。
+    const position = nearestEditableIndex(
+      draftFilters.value,
+      removed,
+      filter => isInteractive.value && !filter.isReadOnly,
+    );
+    if (position != null) {
+      const row = Array.from(
+        panel.querySelectorAll<HTMLElement>('[data-sheet-row-index]'),
+      ).find(candidate => candidate.dataset.sheetRowIndex === String(position));
+      target =
+        row?.querySelector<HTMLElement>('[data-sheet-remove]') ??
+        row?.querySelector<HTMLElement>('button') ??
+        null;
     }
-    target = nearest ?? panel.querySelector<HTMLElement>('[data-sheet-add]');
+    target ??= panel.querySelector<HTMLElement>('[data-sheet-add]');
   } else {
     const last = lastSheetFocus;
     const doc = panel.ownerDocument;

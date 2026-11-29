@@ -28,7 +28,7 @@ const sliderChange = (value: number | [number, number]) => {
     <MediaMuteButton :size="size" />
     <template #slider="{gap}">
       <Slider :label="label" is-label-hidden :value="state.isMuted ? 0 : Math.round(state.volume * 100)" :min="0" :max="100" :step="1"
-        value-display="tooltip" :format-value="format" :on-change="sliderChange" :width="72" :container-xstyle="gap"
+        value-display="tooltip" :format-value="format" @change="sliderChange" :width="72" :container-xstyle="gap"
         :container-class-name="themeProps('media-volume-slider').class" />
     </template>
   </MediaControlGroup>

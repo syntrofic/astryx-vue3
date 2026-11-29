@@ -34,7 +34,7 @@ const collapsible = computed(() => !props.config.isCollapsible ? false : props.c
           <Icon v-else :icon="LogoIcon" size="md" />
         </template>
         <template v-if="menu" #menu>
-          <NavHeadingMenuItem v-for="index in 3" :key="index" :label="`Sibling Product ${index}`" :on-click="() => {}" />
+          <NavHeadingMenuItem v-for="index in 3" :key="index" :label="`Sibling Product ${index}`" :onClick="() => {}" />
         </template>
         <template v-if="config.showHeaderEndContent" #headerEndContent><Badge label="Pro" variant="info" /></template>
       </SideNavHeading>
@@ -48,21 +48,21 @@ const collapsible = computed(() => !props.config.isCollapsible ? false : props.c
       <Button label="Settings" variant="ghost" is-icon-only><template #icon><Icon :icon="SettingsIcon" /></template></Button>
     </template>
     <SideNavSection title="Navigation">
-      <SideNavItem label="Dashboard" is-selected :on-click="() => {}"><template #icon><Icon :icon="DashboardIcon" /></template></SideNavItem>
-      <SideNavItem label="Projects" :on-click="() => {}">
+      <SideNavItem label="Dashboard" is-selected :onClick="() => {}"><template #icon><Icon :icon="DashboardIcon" /></template></SideNavItem>
+      <SideNavItem label="Projects" :onClick="() => {}">
         <template #icon><Icon :icon="ProjectsIcon" /></template>
         <template #endContent><Badge :label="3" /></template>
       </SideNavItem>
-      <SideNavItem label="Messages" :on-click="() => {}"><template #icon><Icon :icon="MessagesIcon" /></template></SideNavItem>
+      <SideNavItem label="Messages" :onClick="() => {}"><template #icon><Icon :icon="MessagesIcon" /></template></SideNavItem>
       <SideNavItem v-if="config.showNestedItems" label="Settings" collapsible>
         <template #icon><Icon :icon="SettingsIcon" /></template>
-        <SideNavItem v-for="label in ['General', 'Security', 'Notifications']" :key="label" :label="label" :on-click="() => {}" />
+        <SideNavItem v-for="label in ['General', 'Security', 'Notifications']" :key="label" :label="label" :onClick="() => {}" />
       </SideNavItem>
     </SideNavSection>
     <SideNavSection title="Resources">
-      <SideNavItem label="Documentation" :on-click="() => {}"><template #icon><Icon :icon="DocsIcon" /></template></SideNavItem>
-      <SideNavItem label="API Reference" :on-click="() => {}" />
-      <SideNavItem label="Support" :on-click="() => {}" />
+      <SideNavItem label="Documentation" :onClick="() => {}"><template #icon><Icon :icon="DocsIcon" /></template></SideNavItem>
+      <SideNavItem label="API Reference" :onClick="() => {}" />
+      <SideNavItem label="Support" :onClick="() => {}" />
     </SideNavSection>
   </SideNav>
 </template>

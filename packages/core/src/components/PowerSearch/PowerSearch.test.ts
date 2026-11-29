@@ -328,7 +328,7 @@ describe('PowerSearch 交互', () => {
         {...filters[1], isReadOnly: true},
       ],
     });
-    const clear = wrapper.get('.astryx-tokenizer__clear');
+    const clear = wrapper.get('button.astryx-input-clear-button');
     await clear.trigger('click');
     const emitted = wrapper.emitted('change');
     expect(emitted?.[0]?.[1]).toBe('remove');

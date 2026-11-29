@@ -214,9 +214,9 @@ defineExpose({el: rootEl});
   }
 
   .astryx-layout-header[data-divider='true'] {
-    border-block-end-width: 1px;
-    border-block-end-style: solid;
-    border-block-end-color: var(--color-border);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--color-border);
   }
 
   .astryx-dialog-header__wrapper {
@@ -225,8 +225,8 @@ defineExpose({el: rootEl});
     margin-inline: auto;
     padding-inline-start: var(--layout-padding-own-outer-x, var(--layout-padding-outer-x, var(--spacing-4)));
     padding-inline-end: var(--layout-padding-own-outer-x, var(--layout-padding-outer-x, var(--spacing-4)));
-    padding-block-start: var(--layout-padding-own-outer-y, var(--layout-padding-outer-y, var(--spacing-4)));
-    padding-block-end: var(--layout-padding-inner-y, var(--spacing-4));
+    padding-top: var(--layout-padding-own-outer-y, var(--layout-padding-outer-y, var(--spacing-4)));
+    padding-bottom: var(--layout-padding-inner-y, var(--spacing-4));
     --container-padding-inline-start: var(--layout-padding-own-outer-x, var(--layout-padding-outer-x, var(--spacing-4)));
     --container-padding-inline-end: var(--layout-padding-own-outer-x, var(--layout-padding-outer-x, var(--spacing-4)));
     --container-padding-block-start: var(--layout-padding-own-outer-y, var(--layout-padding-outer-y, var(--spacing-4)));

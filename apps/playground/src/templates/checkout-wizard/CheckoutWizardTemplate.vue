@@ -171,7 +171,7 @@ function next(): void {
                   <Text type="body" color="secondary">The completion is stored in this page's component state so the template ends in a real, reviewable outcome.</Text>
                 </VStack>
                 <template v-else>
-                  <Stepper :active-step="step" :on-step-click="goTo" label="Checkout progress" orientation="horizontal" density="balanced">
+                  <Stepper :active-step="step" :onStepClick="goTo" label="Checkout progress" orientation="horizontal" density="balanced">
                     <Step v-for="(item, index) in STEPS" :key="item.label" :step="index" :label="item.label"
                       :status="attempted.has(index) && hasErrors(index) ? 'error' : undefined">
                       <template #indicator>

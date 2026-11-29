@@ -40,7 +40,7 @@ function retry() { focusPlayer(); store.actions.reload(); }
     <div v-if="state.error" class="astryx-video-player__center">
       <div class="astryx-video-player__error">
         <Text>{{ t('@astryx.mediaPlayer.error') }}</Text>
-        <Button :label="t('@astryx.mediaPlayer.retry')" variant="secondary" :on-click="retry" />
+        <Button :label="t('@astryx.mediaPlayer.retry')" variant="secondary" :onClick="retry" />
       </div>
     </div>
     <div v-else-if="state.isWaiting && state.hasStarted" class="astryx-video-player__center">
@@ -48,7 +48,7 @@ function retry() { focusPlayer(); store.actions.reload(); }
     </div>
     <div v-else-if="!state.hasStarted || state.isEnded" class="astryx-video-player__center">
       <div class="astryx-video-player__big-play astryx-video-player__frosted">
-        <MediaPlayButton size="lg" tabindex="-1" aria-hidden="true" :on-click="focusPlayer" />
+        <MediaPlayButton size="lg" tabindex="-1" aria-hidden="true" :onClick="focusPlayer" />
       </div>
     </div>
     <div ref="bar" dir="ltr" class="astryx-video-player__bar astryx-video-player__frosted"

@@ -33,8 +33,9 @@
  *   `useHoverCard()` 挂到既有 `<time>` 上（不改 DOM），内容在
  *   TimestampHoverCardContent。
  *
- * 本地化：locale 走共享 `useLocale()`（无 Provider 时 'en'），相对/详情文案走
- * `useComponentTranslator`（`generated-english/Timestamp`），与官方一致。
+ * 本地化：locale 走共享 `useLocale()`（无 Provider 时 'en'），历法走
+ * `useCalendarSystem(undefined, 'Timestamp')`（Provider calendar；无 Provider 时 gregory），
+ * 相对/详情文案走 `useComponentTranslator`（`generated-english/Timestamp`），与官方一致。
  */
 
 import {
@@ -48,7 +49,12 @@ import {
 } from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {Text} from '../Text';
-import {registerEnglishFallback, useComponentTranslator, useLocale} from '../../i18n';
+import {
+  registerEnglishFallback,
+  useCalendarSystem,
+  useComponentTranslator,
+  useLocale,
+} from '../../i18n';
 import english from '../../i18n/generated-english/Timestamp/Timestamp.generated';
 import type {
   TimestampFormat,
@@ -80,6 +86,7 @@ const props = withDefaults(defineProps<TimestampProps>(), {
 
 // 官方 `const locale = useLocale();`（Provider 感知；无 Provider 时 'en'）。
 const locale = useLocale();
+const calendar = useCalendarSystem(undefined, 'Timestamp');
 const t = useComponentTranslator();
 
 const MINUTE = 60;
@@ -168,7 +175,11 @@ const displayText = computed(() => {
       // 水合前的占位是 Gregorian / UTC（带时区名），与官方逐字节一致。
       ...(isClockPending.value
         ? {timeZone: 'UTC', isTimezoneShown: true}
-        : {timeZone: timezoneID.value, isTimezoneShown: props.isTimezoneShown}),
+        : {
+            timeZone: timezoneID.value,
+            isTimezoneShown: props.isTimezoneShown,
+            calendar: calendar.value,
+          }),
     });
   }
   return '';
@@ -179,6 +190,7 @@ const fullAbsoluteSpokenText = computed(() =>
     ? formatInstant(date.value, 'full', locale.value, {
         timeZone: undefined,
         timeZoneNameStyle: 'long',
+        calendar: calendar.value,
       })
     : '',
 );
@@ -232,7 +244,10 @@ const cardLabel = computed(() => t('@astryx.timestamp.detailsLabel'));
 /** 卡片可见的完整绝对时间（官方 `fullAbsoluteText`：保留紧凑时区缩写）。 */
 const fullAbsoluteText = computed(() =>
   isValidDate.value
-    ? formatInstant(date.value, 'full', locale.value, {timeZone: undefined})
+    ? formatInstant(date.value, 'full', locale.value, {
+        timeZone: undefined,
+        calendar: calendar.value,
+      })
     : '',
 );
 
@@ -256,7 +271,7 @@ const lines = computed<ReadonlyArray<TimestampTooltipLine>>(() =>
         date.value,
         entries.value,
         locale.value,
-        'gregory',
+        calendar.value,
         timezoneID.value,
       ),
 );

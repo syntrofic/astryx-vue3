@@ -86,9 +86,10 @@
       :trap-focus="false"
       :autofocus="false"
       :scroll-lock="false"
-      role="none"
+      :has-entrance-animation="false"
       @dismiss="panel.handleLayerDismiss"
       @update:open="panel.handleLayerOpenChange">
+      <PopoverSurfaceBox :open="panel.isOpen.value" role="none" :has-close-button="true" @close="panel.close()">
       <div
         :ref="setPanelEl"
         role="menu"
@@ -118,6 +119,7 @@
           </div>
         </component>
       </div>
+      </PopoverSurfaceBox>
     </Layer>
   </template>
 </template>
@@ -153,6 +155,7 @@ import {themeProps, toStyle} from '../../utils';
 import {isSafeUrl} from '../../utils/safeUrl';
 import {Icon} from '../Icon';
 import {Layer} from '../Layer';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {useLinkComponent} from '../Link';
 import RenderNode, {isRenderableValue} from './renderNode';
 import {pickCloses, useTopNavSlot, useTopNavRenderMode} from './topNavContexts';

@@ -33,24 +33,24 @@ function deleteItem() {
     </Text>
     <Stack direction="horizontal" :gap="3" v-align="center">
       <Button label="New item" variant="primary"
-        :on-click="() => showToast({body: 'Demo: a new item would be created here'})">
+        :onClick="() => showToast({body: 'Demo: a new item would be created here'})">
         <template #icon>
           <Icon :icon="AddIcon" />
         </template>
       </Button>
       <Button label="Edit" variant="secondary"
-        :on-click="() => showToast({body: 'Demo: the item would open for editing here'})">
+        :onClick="() => showToast({body: 'Demo: the item would open for editing here'})">
         <template #icon>
           <Icon :icon="ComposeIcon" />
         </template>
       </Button>
       <Button label="Download" variant="ghost"
-        :on-click="() => showToast({body: 'Demo: the file would download here'})">
+        :onClick="() => showToast({body: 'Demo: the file would download here'})">
         <template #icon>
           <Icon :icon="DownloadIcon" />
         </template>
       </Button>
-      <Button label="Delete" variant="destructive" :on-click="deleteItem">
+      <Button label="Delete" variant="destructive" :onClick="deleteItem">
         <template #icon>
           <Icon :icon="DeleteIcon" />
         </template>

@@ -1,6 +1,6 @@
 <template>
   <div ref="rootEl" v-bind="rootAttrs">
-    <slot>{{ fallbackText }}</slot>
+    <slot><EmptyContent /></slot>
   </div>
 </template>
 
@@ -23,7 +23,10 @@
  * `<div class="astryx-command-palette-empty" ...>内容</div>`（无 role：官方不写）。
  */
 
-import {computed, ref, useAttrs, useSlots, type CSSProperties} from 'vue';
+import {computed, ref, useAttrs, type CSSProperties,
+  defineComponent,
+  type VNodeChild,
+} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import type {CommandPaletteEmptyProps} from './CommandPalette.types';
 
@@ -31,7 +34,6 @@ defineOptions({name: 'CommandPaletteEmpty', inheritAttrs: false});
 
 const props = defineProps<CommandPaletteEmptyProps>();
 const attrs = useAttrs();
-const slots = useSlots();
 
 const rootEl = ref<HTMLDivElement | null>(null);
 
@@ -45,14 +47,9 @@ const restAttrs = computed(() => {
   return rest;
 });
 
-/** `children` prop 的字符串/数字回退（富内容走默认插槽）。 */
-const fallbackText = computed(() => {
-  if (slots.default != null) return '';
-  const children = props.children;
-  if (typeof children === 'string' || typeof children === 'number') {
-    return String(children);
-  }
-  return '';
+/** 官方 `{children}` 的 Vue 投影：渲染位直出；字符串/数字/VNode/数组按 ReactNode 语义渲染。 */
+const EmptyContent = defineComponent({
+  setup: () => () => props.children as VNodeChild,
 });
 
 const rootAttrs = computed<Record<string, unknown>>(() => {

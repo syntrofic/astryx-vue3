@@ -71,12 +71,12 @@ Vue 版逐条移植（`@focusin` 对应 React 合成 `onFocus` 冒泡语义）�
 | --- | --- | --- |
 | `Field` | 复用（无偏差） | 使用 `components/Field` 的公开 `Field`（标签/描述/状态/宽度） |
 | Indicator 接入（已落地） | **复用（无偏差）** | 官方 `useIndicator('radio')` → Vue 版同款；默认 radio visual 与主题 `indicators` 定制面归 `components/Indicator` |
-| `indicatorScope` hover 通道 | Vue 映射（客户端补标记） | 官方 marker 是 StyleX 类；Vue data 属性写进 SSR 会破坏 parity:dom，故挂载后补。见 parity 报告 |
+| `indicatorScope` hover 通道 | Vue 映射（SSR 内部类 + 客户端镜像） | 官方 marker 是 StyleX 类；Vue 用内部类 `astryx-indicator__scope` 作 SSR 等价物，同时保留挂载后的 `data-astryx-indicator-scope` 镜像以兼容既有运行时/测试，Indicator CSS 两者都读。见 parity 报告 |
 | `Item` 行布局（RadioListItem） | **复用（无偏差）** | 官方直接组合 `Item`；Vue 版同样组合（行 DOM/委托交互与官方 SSR 一致）。`interactiveEl` 用稳定「活元素句柄」Proxy 以在首渲染即进入委托模式（Vue API 映射） |
 | `RadioListContext` 的 Layer 边界重置 | **依赖阻塞（Layer）** | 当前为普通注入（默认 null）；前置条件：Layer 提供 surface 级复位钩子 + `composables/createLayerScopedContext`（见 parity 报告） |
 | 禁用原因 Tooltip | **已清（真实 Tooltip）** | `components/Tooltip` sibling 模式（placement=above、focusTrigger=always）；reason id 同时连到组与每个 radio；fixtures `disabled-message` 覆盖 |
 | 焦点环（`useIndicatorFocusRing`） | **已清** | 新增 `composables/useIndicatorFocusRing.ts`，RadioListItem 在圆圈容器接线（`:focus-visible` 时把共享焦点环内联到指示器自身元素） |
-| 触摸命中带（`useTouchHitArea`） | **依赖阻塞（测量子系统）** | 官方粗指针 44px 命中带测量未移植；前置条件见 docs/parity/RadioListItem.md |
+| 触摸命中带（`useTouchHitArea`） | **已清** | 共享 `useHitAreaWatch` 量测 insets；行根 `--hit-area` 修饰类携带 coarse-only `::after` 带（禁用项跳过） |
 | collection 模式 | 核实不存在 | 官方 `RadioList` 无 collection 模式（与 `CheckboxList` 不同）；任务清单该条经官方源码核实无需实现 |
 | `RadioListItem` 无 parity fixtures | 工具限制 | 官方组件脱离 context 抛错，harness 无法注入 React context；见 parity 文档 |
 

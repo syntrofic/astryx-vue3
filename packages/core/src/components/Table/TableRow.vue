@@ -33,6 +33,8 @@ defineOptions({name: 'TableRow', inheritAttrs: false});
 
 const props = withDefaults(defineProps<TableRowProps>(), {
   isHeaderRow: false,
+  // VNodeChild prop 缺省会被 Vue 布尔转型为 false；显式 undefined 保持 != null 判空语义。
+  children: undefined,
 });
 const attrs = useAttrs();
 const rootEl = useTemplateRef<HTMLTableRowElement>('rootEl');
@@ -53,8 +55,16 @@ const theme = computed(() => {
   });
 });
 
+// 官方 logicalStripedRowStyles：窗口化行（带 data-table-logical-index）按逻辑位置
+// 条带（index % 2 === 1），不走 nth-child（视口外的行不在 DOM 里）。
+const isLogicalStriped = computed(() => {
+  const logicalIndex = attrs['data-table-logical-index'];
+  return ctx.value != null && !props.isHeaderRow && logicalIndex != null &&
+    ctx.value.isStriped && Number(logicalIndex) % 2 === 1;
+});
+
 const rootClass = computed(() =>
-  cx(theme.value.class),
+  cx(theme.value.class, isLogicalStriped.value && 'astryx-table-row--logical-striped'),
 );
 
 const rootAttrs = computed(() => {

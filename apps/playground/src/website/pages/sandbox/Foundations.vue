@@ -50,7 +50,7 @@ function setTopic(value: string): void {
     <div class="sandbox-foundations__bar">
       <HStack :gap="4" align="center" wrap="wrap">
         <Text type="label" color="secondary">Foundations</Text>
-        <SegmentedControl :value="topic" :on-change="setTopic" label="Doc topic" size="sm">
+        <SegmentedControl :value="topic" :onChange="setTopic" label="Doc topic" size="sm">
           <SegmentedControlItem v-for="item in topics" :key="item.value" :value="item.value" :label="item.label" />
         </SegmentedControl>
       </HStack>

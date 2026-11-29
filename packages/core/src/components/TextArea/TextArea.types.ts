@@ -9,8 +9,9 @@
  * @position TextArea 公共类型面；与官方 index.ts 导出集合一致。
  */
 
-import type {CSSProperties} from 'vue';
+import type {CSSProperties, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
+import type {IconType} from '../Icon';
 import type {
   AutoCapitalize,
   EnterKeyHint,
@@ -99,8 +100,11 @@ export interface TextAreaProps
   width?: SizeValue;
   /** label 末尾 info 图标的 tooltip 文本。 */
   labelTooltip?: string;
-  /** 起始位置的图标。 */
-  startIcon?: unknown;
+  /**
+   * 起始位置的图标（官方 `ReactNode | IconType`）：
+   * 语义名字符串、图标组件或已渲染的 VNode；也可用 `start-icon` 插槽。
+   */
+  startIcon?: VNodeChild | IconType;
   /** 是否启用浏览器拼写检查。@default true */
   hasSpellCheck?: boolean;
   /** 粘贴回调。 */

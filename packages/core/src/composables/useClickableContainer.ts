@@ -25,14 +25,11 @@ import {toValue, watch, type MaybeRefOrGetter, type Ref} from 'vue';
 import {isSafeUrl} from '../utils/safeUrl';
 import {isElement} from './nodeType';
 import {cancelPress} from './pressFeedback';
+import {ownsPressBox} from '../utils/pressBox';
 
 /** 标记容器为可点击（官方 `PRESSABLE_CONTAINER_ATTRIBUTE`，逐字符一致）。 */
 export const PRESSABLE_CONTAINER_ATTRIBUTE = 'data-pressable-container';
 
-/** 官方 `PRESSABLE_ATTRIBUTE`（触摸按压表面标记）。 */
-const PRESSABLE_ATTRIBUTE = 'data-astryx-pressable';
-/** 官方 `pressBox.stylex.ts` 的私有标记（控制盒所在元素）。 */
-const PRESS_BOX_ATTRIBUTE = 'data-astryx-press-box';
 /** 官方 `layerRoot.stylex.ts` 的私有标记（浮层内容根）。 */
 const LAYER_ROOT_ATTRIBUTE = 'data-astryx-layer-root';
 
@@ -96,13 +93,6 @@ export function hasTextSelection(node: Element): boolean {
   return node.contains(selection.anchorNode);
 }
 
-/** 容器自己拥有的控制盒（CheckboxInput / RadioListItem 标记）。 */
-function pressBoxesIn(surface: Element): Element[] {
-  return Array.from(surface.querySelectorAll(`[${PRESS_BOX_ATTRIBUTE}]`)).filter(
-    box => box.closest(`[${PRESSABLE_ATTRIBUTE}]`) === surface,
-  );
-}
-
 /**
  * 官方 `useClickableContainerProxy` 的点击主体（无 href / onClick 分支）：
  * 点击代理给容器内主交互元素，并阻止事件继续冒泡。
@@ -149,7 +139,7 @@ export function cancelNestedPress(
   const target = event.target;
   if (
     container == null ||
-    (event.pointerType !== 'touch' && pressBoxesIn(container).length === 0) ||
+    (event.pointerType !== 'touch' && !ownsPressBox(container)) ||
     !isElement(target) ||
     target === event.currentTarget ||
     !hasInteractiveAncestor(target, container) ||

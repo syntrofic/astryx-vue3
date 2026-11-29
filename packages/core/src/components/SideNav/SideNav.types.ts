@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/SideNav/SideNav.tsx（类型部分）
 
-import type {StyleValue} from 'vue';
+import type {StyleValue, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 import type {VueRef} from '../../composables/useMergedRefs';
 import type {ResizableConfig, ResizableRegion} from '../Resizable';
@@ -17,15 +17,15 @@ export interface SideNavProps {
   /** Inline styles applied after xstyle on the navigation surface. */
   style?: StyleValue;
   /** 吸顶区头部（通常放 SideNavHeading）。Vue 推荐 `#header` 插槽。 */
-  header?: unknown;
+  header?: VNodeChild;
   /** 吸顶区、header 之下的内容。Vue 推荐 `#topContent` 插槽。 */
-  topContent?: unknown;
+  topContent?: VNodeChild;
   /** 可滚动区内容（默认插槽）。 */
-  children?: unknown;
+  children?: VNodeChild;
   /** 吸底区内容。Vue 推荐 `#footer` 插槽。 */
-  footer?: unknown;
+  footer?: VNodeChild;
   /** 吸底区的图标行。Vue 推荐 `#footerIcons` 插槽。 */
-  footerIcons?: unknown;
+  footerIcons?: VNodeChild;
   /**
    * 折叠配置：`true` 启用（内置折叠按钮）、对象可配置受控/默认折叠/按钮开关。
    * @default false

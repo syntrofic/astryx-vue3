@@ -20,6 +20,11 @@
       ref="bodyEl"
       :class="bodyClass"
       v-bind="scrollable.getViewportProps({role: 'group', 'aria-label': label})"
+      @pointerdown="gestures.bodyPointerDown"
+      @pointermove="gestures.bodyPointerMove"
+      @pointerup="gestures.bodyPointerEnd"
+      @pointercancel="gestures.bodyPointerEnd"
+      @lostpointercapture="gestures.bodyPointerEnd"
       @touchstart.passive="gestures.touchStart"
       @touchmove="gestures.touchMove"
       @touchend="gestures.touchEnd"
@@ -53,20 +58,39 @@ import {
   computed,
   ref,
   useAttrs,
+  watch,
   type CSSProperties,
 } from 'vue';
-import {cx, themeProps, toStyle, type XStyle} from '../../utils';
+import {cx, focusOutlineStyles, themeProps, toStyle, type XStyle} from '../../utils';
 import {useMobileKeyboard} from '../../composables/useMobileKeyboard';
 import {useScrollableArea} from '../../composables/useScrollableArea';
 import {useSheetGestures, type ScrimFade} from './useSheetGestures';
 import type {BottomSheetSnapPoint} from './BottomSheet.types';
 
+/**
+ * 官方 BottomSheetPanelState（0.7.17）逐字投影：面板呈现状态的判别联合。
+ * - open：打开中；entering 表示仍在入场（replace 入场的 sheet 初始即 entering）。
+ * - retained：被替换保留中（covered 原地 / aligning 下移对齐 / fading 淡出）。
+ * - exiting：退出中；hidden：未呈现。
+ */
+export type BottomSheetPanelState =
+  | {readonly kind: 'hidden'}
+  | {readonly kind: 'open'; readonly entering: boolean}
+  | {
+      readonly kind: 'retained';
+      readonly motion: 'covered' | 'aligning' | 'fading';
+      readonly alignmentOffset: number;
+    }
+  | {readonly kind: 'exiting'};
+
+/** 官方 BottomSheetPanelMotion：面板向注册表报告的运动种类。 */
+export type BottomSheetPanelMotion = 'entering' | 'aligning' | 'fading' | 'exiting';
+
 defineOptions({name: 'AstryxBottomSheetPanel', inheritAttrs: false});
 
 const props = withDefaults(
   defineProps<{
-    state: 'hidden' | 'open' | 'held' | 'retained' | 'exiting';
-    isEntering?: boolean;
+    state: BottomSheetPanelState;
     isEntrySettled?: boolean;
     isSwipeDismissAllowed?: boolean;
     isDismissRequestedOpen: boolean;
@@ -98,6 +122,8 @@ const emit = defineEmits<{
   scrimFade: [fade: ScrimFade | null];
   entrySettled: [];
   swipeExitSettled: [];
+  motionStart: [motion: BottomSheetPanelMotion];
+  motionComplete: [motion: BottomSheetPanelMotion];
 }>();
 
 const attrs = useAttrs();
@@ -132,13 +158,15 @@ const bodyEl = scrollable.viewportRef;
 const contentEl = scrollable.contentRef;
 
 const stateClass = computed(() => {
-  switch (props.state) {
+  const state = props.state;
+  switch (state.kind) {
     case 'open':
-      return ['astryx-bottom-sheet--open', props.isEntering && 'astryx-bottom-sheet--entering'];
-    case 'held':
-      return ['astryx-bottom-sheet--inactive'];
+      return ['astryx-bottom-sheet--open', state.entering && 'astryx-bottom-sheet--entering'];
     case 'retained':
-      return ['astryx-bottom-sheet--fading', 'astryx-bottom-sheet--inactive'];
+      return [
+        state.motion === 'fading' && 'astryx-bottom-sheet--fading',
+        'astryx-bottom-sheet--inactive',
+      ];
     case 'exiting':
       return ['astryx-bottom-sheet--closing'];
     default:
@@ -175,7 +203,9 @@ const handleStyle: CSSProperties = {touchAction: 'pinch-zoom', cursor: 'grab'};
 
 // 官方 styles.tallKeyboardBody：tall sheet 的滚动区保留键盘建议栏间距。
 const bodyClass = computed(() => {
-  const classes = ['astryx-bottom-sheet__body'];
+  // 官方 BottomSheetPanel L1316-1317：body 元素先组合 focusOutlineStyles.focusVisible
+  // 再组合 styles.body（后者只覆写 outline-offset）。
+  const classes = [focusOutlineStyles.focusVisible, 'astryx-bottom-sheet__body'];
   if (props.height === 'tall') {
     classes.push('astryx-bottom-sheet__body--tall');
   }
@@ -185,18 +215,16 @@ const bodyClass = computed(() => {
 // ---- 软键盘（官方 useMobileKeyboard）：tall sheet 的 inset 与 reveal ----------
 // 官方把面板元素、`move: 'ride'`、`inset: true`、48px clearance 交给 hook；
 // Vue 版只接线 inset + reveal（ride 动画、document scroll 回滚等见 TEMP-PENDING）。
-const isPresented = computed(
-  () => props.state === 'open' || props.state === 'held' || props.state === 'retained',
-);
+const isPresented = computed(() => props.state.kind !== 'hidden');
 const isExpandedDetent = ref(true);
 const keyboard = useMobileKeyboard(sheetEl, {
   move: 'ride',
   inset: true,
   offset: 48,
   isEnabled: computed(() => props.height === 'tall' && isPresented.value),
-  isExpanded: computed(() => isExpandedDetent.value && !props.isEntering && props.state !== 'hidden'),
+  isExpanded: computed(() => isExpandedDetent.value && !(props.state.kind === 'open' && props.state.entering) && props.state.kind !== 'hidden'),
   isOpen: computed(
-    () => props.isOpenRequested || props.state === 'open' || props.state === 'held' || props.state === 'retained',
+    () => props.isOpenRequested || props.state.kind === 'open' || props.state.kind === 'retained',
   ),
   isPageScrollLocked: computed(() => props.isPageScrollLocked),
 });
@@ -248,8 +276,8 @@ function handleTransitionEnd(event: TransitionEvent): void {
 const gestures = useSheetGestures({
   panel: sheetEl,
   body: bodyEl,
-  isOpen: () => props.state === 'open',
-  isExiting: () => props.state === 'exiting',
+  isOpen: () => props.state.kind === 'open',
+  isExiting: () => props.state.kind === 'exiting',
   isDismissRequestedOpen: () => props.isDismissRequestedOpen,
   canDismiss: () => props.isSwipeDismissAllowed,
   snapPoints: () => props.snapPoints ?? [],
@@ -261,6 +289,188 @@ const gestures = useSheetGestures({
   onScrimOpacity: opacity => emit('scrimOpacity', opacity),
   onScrimFade: fade => emit('scrimFade', fade),
 });
+
+// ---- 运动生命周期（官方 BottomSheetPanel 的 motion report contract） -----------
+// 面板对自身每个运动向宿主报告 start / complete，宿主转发到底片栈注册表；
+// replace 交接（covered→aligning→fading 的排序、退场完成的判定）全部由注册表
+// 根据这些报告驱动。面板自已只负责：在正确的时机开始/结束等待对应的 CSS
+// 过渡。swipe 退场没有 CSS 过渡（动画器驱动），其完成信号来自手势钩。
+function transitionTimeMs(value: string): number | null {
+  const normalized = value.trim();
+  if (normalized === '') return 0;
+  const parsed = Number.parseFloat(normalized);
+  if (!Number.isFinite(parsed)) return null;
+  return normalized.endsWith('ms') ? parsed : normalized.endsWith('s') ? parsed * 1000 : null;
+}
+
+/**
+ * 等待 panel 上 channel 属性的过渡结束（transitionend / transitioncancel，
+ * 或计算时长的兜底定时器；过渡被替换时改等替换者）。无过渡时下一个微任务
+ * 即完成。返回取消函数。
+ */
+function waitForMotionEnd(
+  panel: HTMLElement,
+  channel: 'transform' | 'opacity',
+  complete: () => void,
+): () => void {
+  const view = panel.ownerDocument.defaultView;
+  if (!view) {
+    complete();
+    return () => {};
+  }
+  const reduced = view.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+  const property =
+    channel === 'transform' && reduced && view.matchMedia?.('(pointer: coarse)').matches === true
+      ? 'opacity'
+      : channel;
+  const style = view.getComputedStyle(panel);
+  const properties = style.transitionProperty.split(',').map(value => value.trim());
+  const durations = style.transitionDuration.split(',').map(transitionTimeMs);
+  const delays = style.transitionDelay.split(',').map(transitionTimeMs);
+  let unresolved = false;
+  let duration = 0;
+  properties.forEach((name, index) => {
+    if (name !== property && name !== 'all') return;
+    const time = durations[index % durations.length];
+    const delay = delays[index % delays.length];
+    if (time == null || delay == null) unresolved = true;
+    else duration = Math.max(duration, (time ?? 0) + (delay ?? 0));
+  });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let done = false;
+  const finish = (): void => {
+    if (done) return;
+    cleanup();
+    complete();
+  };
+  const handle = (event: TransitionEvent): void => {
+    if (event.target !== panel || event.propertyName !== property) return;
+    const hasReplacement = event.type === 'transitioncancel' && panel.getAnimations?.().some(animation =>
+      (animation as Animation & {transitionProperty?: string}).transitionProperty === property &&
+      (animation.playState === 'running' || animation.playState === 'paused'));
+    if (hasReplacement) {
+      clearTimeout(timer);
+      if (!unresolved) timer = setTimeout(finish, duration + 50);
+    } else {
+      finish();
+    }
+  };
+  function cleanup(): void {
+    done = true;
+    clearTimeout(timer);
+    panel.removeEventListener('transitionend', handle);
+    panel.removeEventListener('transitioncancel', handle);
+  }
+  panel.addEventListener('transitionend', handle);
+  panel.addEventListener('transitioncancel', handle);
+  if (style.transition.trim() === 'none' || panel.style.transition.trim() === 'none' ||
+      (reduced && property === 'transform') || (!unresolved && duration <= 0)) {
+    queueMicrotask(finish);
+  } else if (!unresolved) {
+    timer = setTimeout(finish, duration + 50);
+  }
+  return cleanup;
+}
+
+const isReducedMotion = (): boolean =>
+  sheetEl.value?.ownerDocument.defaultView
+    ?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+
+let cancelMotionWait: (() => void) | null = null;
+/** 上一次提交的运动种类；同种运动不重复报告 start。 */
+let activeMotion: BottomSheetPanelMotion | null = null;
+
+function clearMotionWait(): void {
+  cancelMotionWait?.();
+  cancelMotionWait = null;
+}
+
+// 对齐官方：retained 面板的下移对齐 + 手势位移合成后「命令式」写入元素
+// （不经响应式 style——拖拽期间手势直写元素，响应式系统看不到那些写入；
+// 每次提交后再写一次静止值，使回弹从实时位置起动画）。手势不活动时
+// gestureTransform 为空，对齐位移即全部。
+watch(
+  () => props.state,
+  (state, previous) => {
+    const panel = sheetEl.value;
+    if (!panel) return;
+    const kind = state.kind;
+    const prevKind = previous?.kind;
+    clearMotionWait();
+    if (kind !== 'retained') {
+      // 离开 retained：回到交互/退出姿态，对齐位移擦除（退出滑动从自身
+      // transform 过渡接管；重新打开的入场从 @starting-style 起）。
+      if (prevKind === 'retained' && panel.style.transform.startsWith('translateY')) {
+        panel.style.transform = '';
+      }
+    }
+    if (kind === 'open' && state.entering) {
+      // 入场：从 open-entering 出现的那一刻起等 transform 过渡。静默入场
+      // （服务端即打开）或 reduced motion 无过渡，waitForMotionEnd 立即完成。
+      if (activeMotion !== 'entering' || prevKind !== 'open') {
+        activeMotion = 'entering';
+        emit('motionStart', 'entering');
+      }
+      cancelMotionWait = waitForMotionEnd(panel, 'transform', () => {
+        if (activeMotion === 'entering') activeMotion = null;
+        emit('motionComplete', 'entering');
+      });
+      return;
+    }
+    if (kind === 'retained') {
+      const motion = state.motion;
+      // 对齐位移：reduced motion 下官方不对齐（alignmentOffset 取 0）。
+      const offset = isReducedMotion() ? 0 : state.alignmentOffset;
+      const gestureless = panel.style.transform === '' || panel.style.transform.startsWith('translateY');
+      if ((motion === 'aligning' || motion === 'fading') && offset > 0 && gestureless) {
+        panel.style.transform = `translateY(${offset}px)`;
+      } else if (motion === 'covered' && panel.style.transform.startsWith('translateY')) {
+        panel.style.transform = '';
+      }
+      if (motion === 'aligning' && activeMotion !== 'aligning') {
+        activeMotion = 'aligning';
+        emit('motionStart', 'aligning');
+        cancelMotionWait = waitForMotionEnd(panel, 'transform', () => {
+          if (activeMotion === 'aligning') activeMotion = null;
+          emit('motionComplete', 'aligning');
+        });
+      } else if (motion === 'fading' && activeMotion !== 'fading') {
+        activeMotion = 'fading';
+        emit('motionStart', 'fading');
+        cancelMotionWait = waitForMotionEnd(panel, 'opacity', () => {
+          if (activeMotion === 'fading') activeMotion = null;
+          emit('motionComplete', 'fading');
+        });
+      }
+      return;
+    }
+    if (kind === 'exiting') {
+      if (activeMotion !== 'exiting' || prevKind !== 'exiting') {
+        activeMotion = 'exiting';
+        emit('motionStart', 'exiting');
+      }
+      // swipe 退场由动画器驱动，无 CSS 过渡：等手势的退场落定信号。
+      if (gestures.isSwipeExiting.value) {
+        const stop = watch(gestures.isSwipeExiting, swiping => {
+          if (swiping) return;
+          stop();
+          if (activeMotion === 'exiting') activeMotion = null;
+          emit('motionComplete', 'exiting');
+        });
+        cancelMotionWait = () => stop();
+      } else {
+        cancelMotionWait = waitForMotionEnd(panel, 'transform', () => {
+          if (activeMotion === 'exiting') activeMotion = null;
+          emit('motionComplete', 'exiting');
+        });
+      }
+      return;
+    }
+    activeMotion = null;
+  },
+  {flush: 'post'},
+);
+
 defineExpose({
   el: sheetEl,
   isSwipeExiting: gestures.isSwipeExiting,
@@ -282,9 +492,9 @@ defineExpose({
     max-width: 640px;
     background-color: var(--color-background-surface);
     color: var(--color-text-primary);
-    border-block-start-width: var(--border-width);
-    border-block-start-style: solid;
-    border-block-start-color: var(--color-border);
+    border-top-width: var(--border-width);
+    border-top-style: solid;
+    border-top-color: var(--color-border);
     border-inline-start-width: var(--border-width);
     border-inline-start-style: solid;
     border-inline-start-color: var(--color-border);
@@ -296,8 +506,8 @@ defineExpose({
     box-shadow: var(--shadow-high);
     outline: none;
     overflow: hidden;
-    padding-block-end: calc(env(safe-area-inset-bottom, 0px) + var(--_sheet-reserve, 48px));
-    margin-block-end: calc(-1 * var(--_sheet-reserve, 48px));
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--_sheet-reserve, 48px));
+    margin-bottom: calc(-1 * var(--_sheet-reserve, 48px));
     transform: translateY(0);
     opacity: 1;
     transition-property: transform, opacity;
@@ -410,7 +620,7 @@ defineExpose({
   /* 官方 styles.handleBar（含 ::before 药丸） */
   .astryx-bottom-sheet-handle {
     position: absolute;
-    inset-block-start: 0;
+    top: 0;
     inset-inline-start: 0;
     inset-inline-end: 0;
     z-index: 1;
@@ -442,32 +652,40 @@ defineExpose({
     min-height: 0;
     box-sizing: border-box;
     touch-action: pan-y pinch-zoom;
-    overflow: var(--astryx-scroll-overflow-x, auto) var(--astryx-scroll-overflow-y, auto);
+    overflow: var(--astryx-scroll-overflow-x) var(--astryx-scroll-overflow-y);
     outline-offset: 0;
     background-color: var(--color-background-surface);
-    padding-block-end: 0;
+    padding-bottom: 0;
   }
 
   .astryx-bottom-sheet__body:focus-visible {
     outline-offset: calc(-1 * var(--focus-outline-width));
   }
 
-  /* 官方 styles.content */
+  /* 官方 styles.content + container() 的 baseStyles.container（container.stylex.ts L60-72）：
+     内容盒自身应用容器 padding；clears-grab-bar 的 padding-top 在同特异性下靠后写入胜出，
+     与官方 stylex.props(styles.content, ...container(...), styles.clearsGrabBar) 的顺序一致。 */
   .astryx-bottom-sheet__content {
     display: flow-root;
     box-sizing: border-box;
     height: 100%;
     min-height: fit-content;
+    padding-inline-start: var(--container-padding-inline-start);
+    padding-inline-end: var(--container-padding-inline-end);
+    padding-top: var(--container-padding-block-start);
+    padding-bottom: var(--container-padding-block-end);
+    --layout-padding-own-outer-x: initial;
+    --layout-padding-own-outer-y: initial;
   }
 
   .astryx-bottom-sheet__content--clears-grab-bar {
-    padding-block-start: calc(var(--container-padding-block-start, 0px) + var(--spacing-6));
+    padding-top: calc(var(--container-padding-block-start, 0px) + var(--spacing-6));
   }
 
   .astryx-bottom-sheet__content--theme-padding {
     --container-padding-inline-start: var(--astryx-bottom-sheet-padding-inline-start, var(--astryx-bottom-sheet-padding-inline, var(--astryx-bottom-sheet-padding, var(--spacing-4))));
     --container-padding-inline-end: var(--astryx-bottom-sheet-padding-inline-end, var(--astryx-bottom-sheet-padding-inline, var(--astryx-bottom-sheet-padding, var(--spacing-4))));
-    --container-padding-block-start: var(--astryx-bottom-sheet-padding-block-start, var(--astryx-bottom-sheet-padding, var(--spacing-4)));
+    --container-padding-block-start: max(calc(var(--astryx-bottom-sheet-padding-block-start, var(--astryx-bottom-sheet-padding, var(--spacing-4))) - var(--spacing-6)), 0px);
     --container-padding-block-end: var(--astryx-bottom-sheet-padding-block-end, var(--astryx-bottom-sheet-padding, var(--spacing-4)));
   }
 
@@ -524,12 +742,12 @@ defineExpose({
   .astryx-bottom-sheet__content--tall::after {
     content: '';
     display: block;
-    block-size: 0;
+    height: 0;
     pointer-events: none;
   }
 
   .astryx-bottom-sheet__content--keyboard-inset::after {
-    block-size: var(--astryx-bottom-sheet-keyboard-inset);
+    height: var(--astryx-bottom-sheet-keyboard-inset);
   }
 }
 </style>

@@ -1,0 +1,392 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "433d1a11d61e9cb8b173b0632c97dcb650e663e7affa0030e341540c88943b46",
+  "slice": null,
+  "chromium": true,
+  "status": "passed",
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "key": "core__BottomSheet",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "BottomSheet",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__DropdownMenu",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "DropdownMenu",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__ChatReactionBar",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatReactionBar",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__ContextMenu",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "ContextMenu",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaTime",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaTime",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__Schedule",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "Schedule",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__MoreMenu",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "MoreMenu",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__Comments",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "Comments",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaFullscreenButton",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaFullscreenButton",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Popover",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Popover",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__Tokenizer",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Tokenizer",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "core__SideNav",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "SideNav",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "key": "lab__MediaPlayer",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlayer",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

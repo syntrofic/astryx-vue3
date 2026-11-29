@@ -183,6 +183,50 @@ describe('BottomSheet (SSR)', () => {
     expect(html).toContain('astryx-bottom-sheet-switcher__flow');
     expect(html).toContain('Step');
   });
+
+  it('server-renders children-prop switcher sheets as hidden closed dialogs', async () => {
+    // Census/factory projection of the official `{children}` prop. Even when
+    // activeSheet is set on the server, hydration reads the flow as closed;
+    // every step still contributes its dialog and text to SSR markup.
+    const app = createSSRApp({
+      render: () =>
+        h(BottomSheetSwitcher as Component, {
+          activeSheet: 'details',
+          children: [
+            h(BottomSheet as Component, {sheetId: 'details', label: 'Details'}, {
+              default: () => h('p', 'Details text'),
+            }),
+            h(BottomSheet as Component, {sheetId: 'confirm', label: 'Confirm'}, {
+              default: () => h('p', 'Confirm text'),
+            }),
+          ],
+        }),
+    });
+    const html = await renderToString(app);
+    expect(html).toContain('Details text');
+    expect(html).toContain('Confirm text');
+
+    const dialogs = [...html.matchAll(/<dialog\b([^>]*)>/g)].map(match => match[1]);
+    expect(dialogs).toHaveLength(2);
+    for (const attrs of dialogs) {
+      expect(attrs).not.toContain(' open');
+      expect(attrs).not.toContain('aria-modal');
+      expect(attrs).not.toContain('aria-hidden');
+      expect(attrs).not.toContain('inert');
+    }
+
+    const positioners = [...html.matchAll(/<div\b([^>]*astryx-bottom-sheet__positioner[^>]*)>/g)]
+      .map(match => match[1]);
+    expect(positioners).toHaveLength(2);
+    for (const attrs of positioners) {
+      expect(attrs).toContain('hidden');
+      // A never-presented step is hidden by the closed dialog + hidden
+      // positioner, exactly as upstream; it is not aria-hidden/inert unless
+      // it is retained or blocked during a transition.
+      expect(attrs).not.toContain('aria-hidden');
+      expect(attrs).not.toContain('inert');
+    }
+  });
 });
 
 describe('BottomSheet (client)', () => {
@@ -315,6 +359,46 @@ describe('BottomSheet (client)', () => {
     expect(wrapper.emitted('openChange')?.at(-1)).toEqual([false]);
     wrapper.unmount();
   });
+
+  it('promotes a downward mouse pull on the body only after the drag slop', async () => {
+    const wrapper = mount(BottomSheet, {
+      attachTo: document.body,
+      props: {...BASE},
+      slots: {default: '<div>Body</div>'},
+    });
+    await flush();
+    const panel = sheetPanel()!;
+    const body = panel.querySelector<HTMLElement>('.astryx-bottom-sheet__body')!;
+    body.dispatchEvent(pointerEvent('pointerdown', 100));
+    body.dispatchEvent(pointerEvent('pointermove', 104));
+    expect(panel.style.transform).toBe('');
+    body.dispatchEvent(pointerEvent('pointermove', 180));
+    expect(panel.style.transform).toBe('translateY(80px)');
+    body.dispatchEvent(pointerEvent('pointermove', 400));
+    body.dispatchEvent(pointerEvent('pointerup', 400));
+    await flush();
+    expect(wrapper.emitted('openChange')?.at(-1)).toEqual([false]);
+    wrapper.unmount();
+  });
+
+  it('leaves an upward mouse move on the body to the scrolling content', async () => {
+    const wrapper = mount(BottomSheet, {
+      attachTo: document.body,
+      props: {...BASE},
+      slots: {default: '<div>Body</div>'},
+    });
+    await flush();
+    const panel = sheetPanel()!;
+    const body = panel.querySelector<HTMLElement>('.astryx-bottom-sheet__body')!;
+    body.dispatchEvent(pointerEvent('pointerdown', 100));
+    body.dispatchEvent(pointerEvent('pointermove', 90));
+    body.dispatchEvent(pointerEvent('pointermove', 400));
+    body.dispatchEvent(pointerEvent('pointerup', 400));
+    await flush();
+    expect(panel.style.transform).toBe('');
+    expect(wrapper.emitted('openChange')).toBeUndefined();
+    wrapper.unmount();
+  });
 });
 
 describe('BottomSheetSwitcher (client)', () => {
@@ -395,8 +479,7 @@ describe('BottomSheetPanel — software keyboard inset', () => {
     const wrapper = mount(BottomSheetPanel, {
       attachTo: document.body,
       props: {
-        state: 'open',
-        isEntering: false,
+        state: {kind: 'open', entering: false},
         isEntrySettled: true,
         isDismissRequestedOpen: false,
         height: 'tall',
@@ -496,8 +579,7 @@ describe('BottomSheetPanel — keyboard ride（Gboard slide / UIKit 弹簧）', 
     const wrapper = mount(BottomSheetPanel, {
       attachTo: document.body,
       props: {
-        state: 'open',
-        isEntering: false,
+        state: {kind: 'open', entering: false},
         isEntrySettled: true,
         isDismissRequestedOpen: false,
         height: 'tall',
@@ -562,8 +644,7 @@ describe('BottomSheetPanel — keyboard ride（Gboard slide / UIKit 弹簧）', 
     const wrapper = mount(BottomSheetPanel, {
       attachTo: document.body,
       props: {
-        state: 'open',
-        isEntering: false,
+        state: {kind: 'open', entering: false},
         isEntrySettled: true,
         isDismissRequestedOpen: false,
         height: 'tall',

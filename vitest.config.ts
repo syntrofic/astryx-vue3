@@ -16,6 +16,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['packages/{core,lab,charts,richtext,vega}/src/**/*.test.ts', 'scripts/**/*.test.mjs'],
+    exclude: ['**/node_modules/**', '**/dist/**', 'scripts/theme-editor-preview/**'],
     globals: false,
     css: false,
     server: {deps: {inline: [/@syntrofic/]}},

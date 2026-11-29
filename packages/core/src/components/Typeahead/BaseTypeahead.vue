@@ -49,8 +49,6 @@
     :open="isOpen"
     :anchor="menuAnchor"
     :get-focus-trigger="getFocusTrigger"
-    :role="isDialogMenu ? 'dialog' : undefined"
-    :aria-label="dialogLabel"
     placement="below"
     alignment="start"
     :offset="'var(--spacing-1)'"
@@ -60,14 +58,20 @@
     :trap-focus="isDialogMenu"
     :autofocus="false"
     :return-focus="false"
+    :has-entrance-animation="false"
     @presented="focusMenuDialog"
-    v-bind="themeProps('typeahead-popup')"
     class="astryx-base-typeahead__popover"
     :class="{
       'astryx-base-typeahead__popover--custom-width': props.menuWidth != null,
     }"
     :style="menuWidthStyle"
     @update:open="handleLayerOpenChange">
+    <PopoverSurfaceBox
+      :open="isOpen"
+      surface-target="typeahead-popup"
+      :role="isDialogMenu ? 'dialog' : 'none'"
+      :label="dialogLabel"
+      :has-close-button="false">
     <MenuContent>
     <div
       ref="listboxEl"
@@ -127,6 +131,7 @@
       </template>
     </div>
     </MenuContent>
+      </PopoverSurfaceBox>
   </Layer>
 </template>
 
@@ -183,6 +188,7 @@ import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Typeahead/BaseTypeahead.generated';
 import {characterCount, groupItems, themeProps, toStyle} from '../../utils';
 import {Layer} from '../Layer';
+import PopoverSurfaceBox from '../Popover/PopoverSurfaceBox.vue';
 import {Icon} from '../Icon';
 import {Spinner} from '../Spinner';
 import {useTypeaheadBusyIndicator} from './busyIndicatorLane';
@@ -1073,8 +1079,8 @@ defineExpose({
   }
   .astryx-base-typeahead__group-heading {
     padding-inline: var(--spacing-2);
-    padding-block-start: var(--spacing-2);
-    padding-block-end: var(--spacing-1);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-1);
     font-size: var(--text-supporting-size);
     line-height: var(--text-supporting-leading);
     color: var(--color-text-secondary);
@@ -1096,9 +1102,14 @@ defineExpose({
   }
   .astryx-base-typeahead__item--highlighted {
     background-color: var(--color-overlay-hover);
-    outline-color: Highlight;
-    outline-style: solid;
-    outline-width: var(--border-width);
+  }
+  /* 官方 itemHighlighted：仅 forced-colors 下的高亮描边（visible 始终 none）。 */
+  @media (forced-colors: active) {
+    .astryx-base-typeahead__item--highlighted {
+      outline-color: Highlight;
+      outline-style: solid;
+      outline-width: var(--border-width);
+    }
   }
   .astryx-base-typeahead__item--selected {
     font-weight: var(--font-weight-medium);

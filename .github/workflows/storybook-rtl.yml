@@ -108,9 +108,20 @@ jobs:
           PART: ${{ matrix.part }}
           PARTS: ${{ matrix.parts }}
         run: |
+          # rtl-audit uses 1 for measured RTL findings (the report lane turns
+          # them into warnings after validating completeness) and 2 for a fatal
+          # scan error. Do not let ordinary findings discard the shard before
+          # the report lane can judge whether the evidence is complete.
+          set +e
           pnpm rtl:audit --packages "$PACKAGE_NAME" --filter "$COMPONENT_FILTER" --concurrency 8 \
             --shard "$PART/$PARTS" --shard-output "$RUNNER_TEMP/rtl-shard-$PART.json"
+          status=$?
+          set -e
+          if [[ $status -ne 0 && $status -ne 1 ]]; then exit "$status"; fi
       - uses: actions/upload-artifact@v7
+        # Keep shard evidence even when a fatal scan makes the step nonzero;
+        # completed shards remain the normal path for measured RTL findings.
+        if: always()
         with:
           name: vue-rtl-shard-${{ matrix.packageName }}-${{ matrix.part }}
           path: ${{ runner.temp }}/rtl-shard-${{ matrix.part }}.json
@@ -135,12 +146,12 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v8
-        if: needs.build.outputs.should_scan == 'true' && needs.scan.result == 'success'
+        if: needs.build.outputs.should_scan == 'true'
         with:
           name: vue-rtl-storybook
           path: apps/playground/dist
       - uses: actions/download-artifact@v8
-        if: needs.build.outputs.should_scan == 'true' && needs.scan.result == 'success'
+        if: needs.build.outputs.should_scan == 'true'
         with:
           pattern: vue-rtl-shard-*
           path: ${{ runner.temp }}/vue-rtl-shards

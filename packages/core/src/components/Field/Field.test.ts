@@ -2,7 +2,8 @@
 /**
  * @file Field.test.ts
  * @output Field 的 SSR 结构（默认/attached/detached/tooltip/horizontal-labels）+
- *   width 动态变量 + aria/id 连线 + attrs 透传 + 样式契约断言
+ *   width 动态变量 + aria/id 连线 + attrs 透传 + 样式契约断言 +
+ *   PanelSearchInput 回调去重回归
  * @position 契约 §7：SSR 不抛错、稳定类/data-*、每个条件分支、关键交互。
  *
  * 运行：`node_modules/.bin/vitest run packages/core/src/components/Field/Field.test.ts`
@@ -18,6 +19,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import Field from './Field.vue';
+import PanelSearchInput from './PanelSearchInput.vue';
 import FormLayout from '../FormLayout/FormLayout.vue';
 import type {FieldProps} from './Field.types';
 
@@ -369,6 +371,20 @@ describe('Field — 客户端 className 合并（G31 回归）', () => {
     const root = wrapper.element as HTMLElement;
     expect(root.classList.contains('astryx-field')).toBe(true);
     expect(root.className).toContain('astryx-field--with-gap');
+    wrapper.unmount();
+  });
+});
+
+describe('PanelSearchInput — 回调去重回归', () => {
+  it('输入时 onValueChange 恰好调用一次', async () => {
+    const onValueChange = vi.fn();
+    const wrapper = mount(PanelSearchInput, {
+      props: {label: 'Search', clearLabel: 'Clear', value: '', onValueChange},
+    });
+    await wrapper.get('input').setValue('ban');
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange).toHaveBeenCalledWith('ban');
+    expect(wrapper.emitted('valueChange')).toEqual([['ban']]);
     wrapper.unmount();
   });
 });

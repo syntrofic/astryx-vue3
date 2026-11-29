@@ -285,8 +285,8 @@ useModalOutlet(dialogEl, () => isOpen.value && props.hasScrim);
     box-shadow: var(--shadow-high);
     overflow: clip;
     outline: none;
-    inset-block-start: 0;
-    inset-block-end: 0;
+    top: 0;
+    bottom: 0;
     height: 100dvh;
     display: none;
     transition-property: transform;
@@ -431,12 +431,12 @@ useModalOutlet(dialogEl, () => isOpen.value && props.hasScrim);
     box-sizing: border-box;
     padding-inline-start: var(--container-padding-inline-start);
     padding-inline-end: var(--container-padding-inline-end);
-    padding-block-start: var(--container-padding-block-start);
-    padding-block-end: var(--container-padding-block-end);
+    padding-top: var(--container-padding-block-start);
+    padding-bottom: var(--container-padding-block-end);
   }
 
   .astryx-drawer__content--safe-area {
-    padding-block-end: calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--container-padding-block-end, 0px) + env(safe-area-inset-bottom, 0px));
   }
 
   .astryx-drawer__content--theme-padding {

@@ -2,7 +2,7 @@
 import {LAYER_VIEWPORT_INSET} from '../Layer/layerPositioning';
 
 const intrinsicWidths = new Set([
-  'auto', 'available', 'contain', 'fit-content', 'inherit', 'initial',
+  'auto', 'contain', 'fit-content', 'inherit', 'initial',
   'max-content', 'min-content', 'revert', 'revert-layer', 'stretch', 'unset',
 ]);
 

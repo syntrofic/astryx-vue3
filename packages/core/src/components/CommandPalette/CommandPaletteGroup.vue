@@ -1,7 +1,7 @@
 <template>
   <div ref="rootEl" v-bind="rootAttrs">
     <div v-bind="headingTheme" aria-hidden="true">{{ heading }}</div>
-    <slot>{{ fallbackText }}</slot>
+    <slot><GroupContent /></slot>
   </div>
 </template>
 
@@ -26,7 +26,10 @@
  * 官方用独立稳定类暴露标题元素，让 `defineTheme` 能只改标题排版；Vue 版保留。
  */
 
-import {computed, ref, useAttrs, useSlots, type CSSProperties} from 'vue';
+import {computed, ref, useAttrs, type CSSProperties,
+  defineComponent,
+  type VNodeChild,
+} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import type {CommandPaletteGroupProps} from './CommandPalette.types';
 
@@ -34,7 +37,6 @@ defineOptions({name: 'CommandPaletteGroup', inheritAttrs: false});
 
 const props = defineProps<CommandPaletteGroupProps>();
 const attrs = useAttrs();
-const slots = useSlots();
 
 const rootEl = ref<HTMLDivElement | null>(null);
 defineExpose({el: rootEl});
@@ -46,13 +48,9 @@ const restAttrs = computed(() => {
   return rest;
 });
 
-const fallbackText = computed(() => {
-  if (slots.default != null) return '';
-  const children = props.children;
-  if (typeof children === 'string' || typeof children === 'number') {
-    return String(children);
-  }
-  return '';
+/** 官方 `{children}` 的 Vue 投影：渲染位直出；字符串/数字/VNode/数组按 ReactNode 语义渲染。 */
+const GroupContent = defineComponent({
+  setup: () => () => props.children as VNodeChild,
 });
 
 /** 官方 themeProps('command-palette-group')：class 由根元素承载。 */

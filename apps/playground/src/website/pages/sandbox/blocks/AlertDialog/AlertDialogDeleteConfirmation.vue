@@ -15,6 +15,6 @@ const confirmDelete = () => alert.show({...options, onAction: alert.hide});
 </script>
 
 <template>
-  <AlertDialog v-bind="options" is-open is-inline :on-open-change="keepOpen" :on-action="confirmDelete" />
+  <AlertDialog v-bind="options" is-open is-inline :onOpenChange="keepOpen" :onAction="confirmDelete" />
   <component :is="element" v-if="element" />
 </template>

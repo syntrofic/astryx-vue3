@@ -16,7 +16,7 @@ defineExpose({toggle});
 
 <template>
   <div class="animated-perf-middle">
-    <Collapsible :trigger="`Row ${index + 1}: the middle item`" :is-open="expanded" :on-open-change="toggle"
+    <Collapsible :trigger="`Row ${index + 1}: the middle item`" :is-open="expanded" :onOpenChange="toggle"
       :animated-layout="layout">
       <VStack :gap="1">
         <Text type="supporting">Expanding this item moves the rows after it that are in view.</Text>

@@ -36,3 +36,21 @@ TimeInput 和 DateTimeInput 共用原生时间段的样式、焦点、输入去�
 - 修法在共享层完成：`Field/fieldParts.ts` 的 `container` 只输出有值的键 + Field 显式接管
   `className` prop 合并（见 `docs/parity/Field.md`）。本组件的 Field 组合点无需单独改动。
 - **验证**：见 `docs/visual/report-states.md`（受影响控件全部 ✅）。
+
+## 运行时行为修复（2026-11-27，runtime parity）
+
+- **共享 NativeTimeSegment**：TimeInput 的原生表面复用 DateTimeInput 的 segment；本轮修复其
+  uncontrolled 值所有权后，TimeInput 同步受益。只有 SSR vnode 输出初始 `value`；客户端由
+  imperative sync 写初始值/外部值，focused（OS picker 打开）时不写，无关重渲染不再覆盖
+  用户尚未提交的 DOM 编辑。
+- **Enter 默认行为核验**：typed/sheet/native 的 disabled Enter 都 `preventDefault()`（防止只读但
+  可聚焦字段提交外层 form）；enabled typed Enter 只提交草稿，不 preventDefault，保留表单默认提交，
+  与官方 `TimeInput.tsx` 注释一致。native 的拦截按官方接在使用方
+  `chainEventHandlers(preventDisabledEnter, onKeyDown)`；`NativeTimeSegment` 自身只做
+  Enter→commit，不夹带 disabled 分支（DateTimeInput 复用时保持官方行为）。
+- **entry-error 单次语义**：既有「同一 unreadable draft 在 blur/Enter 只报告一次」测试保留；
+  共享 `useEntryErrorReport` 未回退。另修正共享 `isSameEntryError` 为官方 union-keys 比较，
+  避免非标准 extra-key 形状被误判相同。
+- 新增测试：native SSR 初始 value、无关重渲染不覆盖 DOM 编辑、focused 外部值不写回且 blur 后调和、
+  Enter 三类默认行为。`TimeInput.test.ts` 当前 20 例通过。验证：`parity:dom TimeInput`
+  24/24 ✅；`parity:css TimeInput` 15/15 ✅ / 0 ❌。

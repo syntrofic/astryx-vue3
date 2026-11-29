@@ -157,7 +157,10 @@
         :not([data-disabled='disabled'])
       )[data-astryx-press='fading']::before {
       opacity: 0;
-      animation: astryx-tree-list-press-layer-release var(--duration-exit) var(--ease-exit) both;
+      animation-name: astryx-tree-list-press-layer-release;
+      animation-duration: var(--duration-exit);
+      animation-timing-function: var(--ease-exit);
+      animation-fill-mode: both;
     }
   }
 

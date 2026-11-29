@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TopNav/TopNavItem.tsx（类型部分）
 
-import type {Component} from 'vue';
+import type {Component, VNodeChild} from 'vue';
 import type {XStyle} from '../../utils';
 
 /** 导航行尺寸（官方 `NavItemSize`，来自 src/NavItem/navItemStyles.stylex.ts）。 */
@@ -46,9 +46,9 @@ export interface TopNavItemProps {
    */
   isIconOnly?: boolean;
   /** 标签前图标（VNode / 组件 / 图标名）。 */
-  icon?: unknown;
+  icon?: VNodeChild | Component;
   /** 替代 label 渲染的内容。 */
-  children?: unknown;
+  children?: VNodeChild | Component;
   /**
    * 尺寸变体（只影响抽屉模式的行高/内边距）。
    * @default 'md'

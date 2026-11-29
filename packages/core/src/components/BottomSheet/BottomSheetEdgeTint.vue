@@ -8,7 +8,7 @@
   .astryx-bottom-sheet__edge-tint {
     position: fixed;
     inset-inline: 0;
-    inset-block-end: 0;
+    bottom: 0;
     height: 12px;
     background-color: var(--color-background-surface);
     z-index: 2;

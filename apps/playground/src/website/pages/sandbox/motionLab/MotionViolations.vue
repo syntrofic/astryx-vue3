@@ -219,9 +219,9 @@ const sweep = [
       <HStack :gap="2" v-align="center" wrap="wrap">
         <div class="motion-violation-search">
           <TextInput label="Filter sites" is-label-hidden placeholder="Filter by component, file or value…"
-            :value="query" :on-change="value => query = value" />
+            :value="query" :onChange="value => query = value" />
         </div>
-        <SegmentedControl label="Kind" size="sm" :value="kind" :on-change="value => kind = value">
+        <SegmentedControl label="Kind" size="sm" :value="kind" :onChange="value => kind = value">
           <SegmentedControlItem v-for="[value, label] in kinds" :key="value" :value="value" :label="label" />
         </SegmentedControl>
         <Text type="supporting" color="secondary">{{ rows.length }} of {{ HARDCODED_SITES.length }}</Text>

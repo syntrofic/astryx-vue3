@@ -17,6 +17,9 @@
  * - 官方动态值（StyleX 函数样式）与我们的 `var(--astryx-*)` 间接 → ⚠️（ADR-4 已批准模式）
  * - 完全一致 → ✅
  * 值等价归一化：camel→kebab、`8` ≡ `8px`、`0` ≡ `0px`、引号/空白差异（normalize.mjs）。
+ * 属性名：官方一侧按 StyleX 编译期别名换成 astryx.css 实际输出的名字
+ * （`paddingBlockStart` → `padding-top`，见 normalize.mjs STYLEX_PROPERTY_ALIASES）；
+ * Vue 一侧原样比较，所以 Vue 写源名（`padding-block-start`）会报缺失 + 多余。
  *
  * 退出码：0 无 ❌；1 存在 ❌；2 harness 失败。
  */
@@ -25,7 +28,12 @@ import {readdir, readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {dirname, join, relative, resolve, sep} from 'node:path';
 
-import {normalizeCssValue, normalizePropertyName, UNITLESS_PROPERTIES} from './normalize.mjs';
+import {
+  normalizeCssValue,
+  normalizePropertyName,
+  stylexCompiledPropertyName,
+  UNITLESS_PROPERTIES,
+} from './normalize.mjs';
 import {extractStylexStyles} from './stylex-spec.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -242,7 +250,7 @@ function buildOfficialEntries(groups) {
         dynamic: key.dynamic,
         file: group.file,
         declarations: key.declarations.map(declaration => ({
-          prop: normalizePropertyName(declaration.prop),
+          prop: stylexCompiledPropertyName(declaration.prop),
           rawProp: declaration.prop,
           value: declaration.unresolved
             ? null
@@ -813,6 +821,7 @@ function normalizeRegistration(raw, sourceLabel) {
     reason: typeof raw?.reason === 'string' ? raw.reason : '',
     naKeys: new Map(),
     renderClasses: new Map(),
+    extraProps: new Map(),
     notes: Array.isArray(raw?.notes) ? raw.notes.filter(note => typeof note === 'string') : [],
     errors: [],
     sourceLabel,
@@ -847,6 +856,17 @@ function normalizeRegistration(raw, sourceLabel) {
         } else {
           registration.errors.push(`renderClasses["${className}"] 的 reason 必须是非空字符串`);
         }
+      }
+    }
+  }
+  const extraProps = raw?.extraProps;
+  if (extraProps !== undefined) {
+    if (extraProps === null || typeof extraProps !== 'object' || Array.isArray(extraProps)) {
+      registration.errors.push('extraProps 必须是 {cssProperty: reason} 对象');
+    } else {
+      for (const [prop, value] of Object.entries(extraProps)) {
+        if (typeof value === 'string' && value.trim()) registration.extraProps.set(prop, value.trim());
+        else registration.errors.push(`extraProps["${prop}"] 的 reason 必须是非空字符串`);
       }
     }
   }
@@ -922,7 +942,7 @@ function normalizeSpecEntries(spec, component) {
           for (const [condition, conditionValue] of Object.entries(rawValue)) {
             if (conditionValue === null || conditionValue === undefined) continue;
             declarations.push({
-              prop: normalizePropertyName(prop),
+              prop: stylexCompiledPropertyName(prop),
               value: normalizeCssValue(prop, conditionValue),
               unresolved: false,
               expression: '',
@@ -932,7 +952,7 @@ function normalizeSpecEntries(spec, component) {
         }
       }
       declarations.push({
-        prop: normalizePropertyName(prop),
+        prop: stylexCompiledPropertyName(prop),
         value: unresolved ? null : normalizeCssValue(prop, value),
         unresolved,
         expression,
@@ -1019,7 +1039,7 @@ async function collectImportedSpecProps(rawSpec, depth = 0, seen = new Set()) {
       if (!declarations || typeof declarations !== 'object' || Array.isArray(declarations)) {
         continue;
       }
-      for (const prop of Object.keys(declarations)) props.add(normalizePropertyName(prop));
+      for (const prop of Object.keys(declarations)) props.add(stylexCompiledPropertyName(prop));
     }
     const nested = await collectImportedSpecProps(moduleSpec, depth + 1, seen);
     for (const prop of nested) props.add(prop);
@@ -1161,6 +1181,10 @@ async function compareComponent(component) {
     const importedProps = spec ? await collectImportedSpecProps(spec.raw) : new Set();
     for (const prop of oursByProp.keys()) {
       if (!allOfficialProps.has(prop) && !importedProps.has(prop)) {
+        if (registration.extraProps.has(prop)) {
+          toleratedNotes.push(`extraProps 已登记 ${prop}：${registration.extraProps.get(prop)}`);
+          continue;
+        }
         // 抽取器对 `animationName: someKeyframesIdentifier` 这类无法静态求值的值会丢弃，
         // 因此官方 spec 可能缺 animation-name；若官方该 key 有其它 animation-* 声明，
         // 说明编译产物必然含 animation-name（StyleX 会输出），按 ⚠️ 容忍而非 ❌。

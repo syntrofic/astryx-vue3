@@ -23,7 +23,7 @@ const narrow = ref(false);
 
 <template>
   <VStack :gap="3">
-    <HStack :gap="2"><Button label="Resize panel" variant="secondary" :on-click="() => { narrow = !narrow; }" /></HStack>
+    <HStack :gap="2"><Button label="Resize panel" variant="secondary" :onClick="() => { narrow = !narrow; }" /></HStack>
     <VStack :gap="3" class="perf-comments" :class="{'perf-comments--narrow': narrow}">
       <HStack v-for="comment in comments" :key="comment.id" :gap="2" v-align="start">
         <Avatar :name="comment.author" size="sm" />

@@ -20,7 +20,7 @@
       )
     "
     :xstyle="xstyle"
-    :on-select="handleRowSelect"
+    :onSelect="handleRowSelect"
     @keydown="handleRowKeyDown"
     @mouseenter="hover.triggerProps.onMouseEnter"
     @mouseleave="hover.triggerProps.onMouseLeave">
@@ -46,42 +46,73 @@
   <Teleport v-if="isDrillIn && isOpen && drillHost" :to="drillHost">
     <MenuSurfaceProvider :context="submenuContext" :root-open="nestedOpen" :surface="rootSurface" :descendant-tab="handleDescendantTab">
       <div
-        :id="hasRegions ? frameId : undefined"
-        :role="hasRegions ? 'dialog' : undefined"
-        :aria-modal="hasRegions ? 'true' : undefined"
-        :aria-label="hasRegions ? stringLabel : undefined"
-        :aria-labelledby="hasRegions ? viewLabelledBy : undefined"
-        :data-astryx-submenu-regions="hasRegions ? 'view' : undefined"
+        v-if="hasRegions"
+        :id="frameId"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="stringLabel"
+        :aria-labelledby="viewLabelledBy"
+        data-astryx-submenu-regions="view"
         :style="drillViewStyle"
-        class="astryx-dropdown-menu-submenu__drill-view"
-        @keydown="handleRegionKeyDown"
+        :class="drillViewClass"
         :hidden="!isTopView"
         :inert="!isTopView || undefined">
-        <div v-if="hasHeader" ref="headerEl" class="astryx-dropdown-menu-submenu__region">
+        <div
+          v-if="hasHeader"
+          ref="headerEl"
+          class="astryx-dropdown-menu-submenu__region"
+          @keydown="handleRegionKeyDown">
           <slot name="header"><HeaderContent /></slot>
         </div>
         <div
           :id="contentId"
           ref="menuEl"
           role="menu"
-          :tabindex="hasRegions ? 0 : -1"
+          tabindex="0"
           :aria-label="stringLabel"
           :aria-labelledby="viewLabelledBy"
           :data-testid="menuDataTestId"
           v-bind="{...menuPress.menuProps, ...surfaceOwnerAttrs}"
-          class="astryx-dropdown-menu-submenu__drill-list"
-          :class="{'astryx-dropdown-menu__scrollable': hasOverflow}"
-          @keydown="handleContentKeyDown">
-          <MenuRow :label="backLabel" :size="menuSize" :on-select="goBack">
+          class="astryx-dropdown-menu-submenu__menu astryx-dropdown-menu-submenu__region-menu"
+          :class="regionMenuStateClass"
+          @keydown="handleContentKeyDown"
+          @focus="handleMenuFocus"
+          @blur="handleMenuBlur">
+          <MenuRow :label="backLabel" :size="menuSize" :onSelect="goBack">
             <template #start-content>
-              <Icon icon="chevronLeft" size="sm" color="secondary" class="astryx-dropdown-menu__sheet-chevron" />
+              <Icon icon="chevronLeft" size="sm" color="secondary" class="astryx-dropdown-menu-submenu__back-icon" />
             </template>
           </MenuRow>
           <slot />
         </div>
-        <div v-if="hasFooter" ref="footerEl" class="astryx-dropdown-menu-submenu__region">
+        <div
+          v-if="hasFooter"
+          ref="footerEl"
+          class="astryx-dropdown-menu-submenu__region"
+          @keydown="handleRegionKeyDown">
           <slot name="footer"><FooterContent /></slot>
         </div>
+      </div>
+      <div
+        v-else
+        :id="contentId"
+        ref="menuEl"
+        role="menu"
+        tabindex="-1"
+        :aria-label="stringLabel"
+        :aria-labelledby="viewLabelledBy"
+        :hidden="!isTopView"
+        :inert="!isTopView || undefined"
+        :data-testid="menuDataTestId"
+        v-bind="menuPress.menuProps"
+        :class="drillListClass"
+        @keydown="handleContentKeyDown">
+        <MenuRow :label="backLabel" :size="menuSize" :onSelect="goBack">
+          <template #start-content>
+            <Icon icon="chevronLeft" size="sm" color="secondary" class="astryx-dropdown-menu-submenu__back-icon" />
+          </template>
+        </MenuRow>
+        <slot />
       </div>
     </MenuSurfaceProvider>
   </Teleport>
@@ -89,8 +120,7 @@
   <Layer
     :teleport-to="flyoutHost ? null : undefined"
     :open="isOpen"
-    class="astryx-dropdown-menu-submenu__viewport"
-    :class="{'astryx-dropdown-menu-submenu__viewport--default-width': !resolvedMenuWidth}"
+    :class="flyoutLayerClass"
     :xstyle="flyoutLayerStyle"
     mode="context"
     :anchor="rowEl"
@@ -113,10 +143,13 @@
       :aria-labelledby="triggerId"
       data-astryx-submenu-regions="flyout"
       class="astryx-dropdown-menu astryx-dropdown-menu-submenu__frame"
-      @keydown="handleRegionKeyDown"
       @pointerenter="pendingFocusLeave = false"
       v-bind="menuTheme">
-      <div v-if="hasHeader" ref="headerEl" class="astryx-dropdown-menu-submenu__region">
+      <div
+        v-if="hasHeader"
+        ref="headerEl"
+        class="astryx-dropdown-menu-submenu__region"
+        @keydown="handleRegionKeyDown">
         <slot name="header"><HeaderContent /></slot>
       </div>
       <div
@@ -127,12 +160,18 @@
         :tabindex="0"
         :aria-labelledby="triggerId"
         :data-testid="menuDataTestId"
-        class="astryx-dropdown-menu-submenu__menu astryx-dropdown-menu__flyout-menu"
-        :class="{'astryx-dropdown-menu__scrollable': hasOverflow}"
-        @keydown="handleContentKeyDown">
+        class="astryx-dropdown-menu-submenu__menu astryx-dropdown-menu-submenu__region-menu astryx-dropdown-menu__flyout-menu"
+        :class="regionMenuStateClass"
+        @keydown="handleContentKeyDown"
+        @focus="handleMenuFocus"
+        @blur="handleMenuBlur">
         <slot />
       </div>
-      <div v-if="hasFooter" ref="footerEl" class="astryx-dropdown-menu-submenu__region">
+      <div
+        v-if="hasFooter"
+        ref="footerEl"
+        class="astryx-dropdown-menu-submenu__region"
+        @keydown="handleRegionKeyDown">
         <slot name="footer"><FooterContent /></slot>
       </div>
     </div>
@@ -194,12 +233,12 @@ import {
   type CSSProperties,
 } from 'vue';
 import {Icon} from '../Icon';
-import {Layer, useLayerDepth, useLayerId} from '../Layer';
+import {Layer, LAYER_VIEWPORT_INSET, useLayerDepth, useLayerId} from '../Layer';
 import {useLayerDismissalStack} from '../Layer/useLayerDismissal';
 import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
 import {useDevWarning} from '../../composables/useDevWarning';
 import {Spinner} from '../Spinner';
-import {cx, isRenderable, themeProps} from '../../utils';
+import {cx, focusOutlineStyles, isRenderable, themeProps} from '../../utils';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import type {FunctionalComponent} from 'vue';
 import english from '../../i18n/generated-english/DropdownMenu/DropdownMenu.generated';
@@ -214,7 +253,8 @@ import {resolveMenuWidth} from './menuWidth';
 import {isMenuPressActivation, MENU_PRESS_SURFACE_ATTR, useMenuPress} from '../../composables/useMenuPress';
 import {visibleText} from '../../composables/useCutTextOnKeyboardFocus';
 import {closestAlongFlatTree, containsAlongFlatTree, deepActiveElementFor} from '../../composables/flatTree';
-import {isDocument, isHTMLElement, isNode, isShadowRoot} from '../../composables/nodeType';
+import {isDocument, isHTMLElement, isShadowRoot} from '../../composables/nodeType';
+import {getInteractionModality} from '../../utils/interactionModality';
 import {isImeKeyEvent} from '../../composables/platform';
 import type {DropdownMenuSubMenuProps} from './DropdownMenuSubMenu.types';
 import type {DropdownMenuContextValue} from './menuContext';
@@ -242,11 +282,25 @@ const emit = defineEmits<{
 const attrs = useAttrs();
 
 const resolvedMenuWidth = computed(() => props.menuWidth ? resolveMenuWidth(props.menuWidth) : null);
-const flyoutLayerStyle = computed<CSSProperties>(() => {
+/**
+ * 官方 flyoutStyles.popoverCustomWidth/popoverCustomIntrinsicWidth：
+ * 宽度值只作为私有 CSS 变量内联，尺寸声明由消费类读取（ADR-4）。
+ */
+const flyoutLayerClass = computed(() =>
+  cx(
+    'astryx-dropdown-menu-submenu__viewport',
+    resolvedMenuWidth.value == null && 'astryx-dropdown-menu-submenu__viewport--default-width',
+    resolvedMenuWidth.value?.property === 'minWidth' && 'astryx-dropdown-menu__custom-width',
+    resolvedMenuWidth.value?.property === 'inlineSize' && 'astryx-dropdown-menu__custom-intrinsic-width',
+  ),
+);
+const flyoutLayerStyle = computed<CSSProperties | undefined>(() => {
   const width = resolvedMenuWidth.value;
-  // The painted surface carries the inline cap. The positioning box needs
-  // its natural width so the browser can flip it to the other side.
-  return {maxInlineSize: 'none', ...(width && {[width.property]: width.value})};
+  if (width == null) return undefined;
+  const variable = width.property === 'inlineSize'
+    ? '--astryx-dropdown-menu-custom-intrinsic-width'
+    : '--astryx-dropdown-menu-custom-width';
+  return {[variable]: String(width.value)} as CSSProperties;
 });
 
 const parentCtx = useDropdownMenuContext();
@@ -283,6 +337,7 @@ const flyoutOpen = ref(false);
 const flyoutPresented = ref(false);
 const focusRequested = ref<'first' | 'container' | null>(null);
 const pendingFocusLeave = ref(false);
+const isMenuKeyboardFocused = ref(false);
 const activeDrillIn = computed(() => {
   const drillIn = parentCtx?.drillIn;
   return drillIn && (
@@ -308,8 +363,43 @@ watch(isOpen, open => emit('openChange', open), {flush: 'sync'});
 const nestedOpen = () => rootOpen() && isOpen.value;
 const flyoutHost = computed(() => hasRegions.value ? rootSurface?.getElement() ?? null : null);
 const drillHost = computed(() => flyoutHost.value ?? activeDrillIn.value?.host ?? null);
-const drillViewStyle = computed(() =>
-  hasRegions.value && rootSurface?.menuMaxHeight ? {maxHeight: rootSurface.menuMaxHeight} : undefined,
+/** 官方 dynamicRegionStyles.viewMaxHeight：钻入视图同样走类 + 内联变量。 */
+const drillViewMaxHeightExpression = computed<string | null>(() =>
+  hasRegions.value && rootSurface?.menuMaxHeight
+    ? `min(${rootSurface.menuMaxHeight}, ${LAYER_VIEWPORT_INSET.maxBlockSize})`
+    : null,
+);
+const drillViewClass = computed(() =>
+  cx(
+    'astryx-dropdown-menu-submenu__drill-view',
+    drillViewMaxHeightExpression.value != null && 'astryx-dropdown-menu-submenu__view-max-height',
+    !isTopView.value && 'astryx-dropdown-menu-submenu__hidden',
+  ),
+);
+const drillViewStyle = computed<CSSProperties | undefined>(() =>
+  drillViewMaxHeightExpression.value == null
+    ? undefined
+    : ({'--astryx-dropdown-menu-menu-max-height': String(drillViewMaxHeightExpression.value)} as CSSProperties),
+);
+/** 官方 drillInStyles.list + drillInStyles.hidden（无 header/footer 的钻入列表）。 */
+const drillListClass = computed(() =>
+  cx(
+    'astryx-dropdown-menu-submenu__drill-list',
+    !isTopView.value && 'astryx-dropdown-menu-submenu__hidden',
+  ),
+);
+/**
+ * 官方 regionStyles.menu 后的状态组合：溢出时 scrollable + pan-y（本仓库的
+ * dropdown-menu__scrollable 同时携带两者），容纳时 touchPinchZoom；键盘落到
+ * 菜单容器自身时补 focusVisible。
+ */
+const regionMenuStateClass = computed(() =>
+  cx(
+    hasOverflow.value
+      ? 'astryx-dropdown-menu__scrollable'
+      : 'astryx-dropdown-menu-submenu__touch-fit',
+    isMenuKeyboardFocused.value && focusOutlineStyles.focusVisible,
+  ),
 );
 const surfaceOwnerAttrs = computed(() =>
   hasRegions.value && rootSurface ? {[MENU_PRESS_SURFACE_ATTR]: rootSurface.ownerId} : {},
@@ -348,11 +438,26 @@ function focusRow(): void {
   rowEl.value?.focus?.({preventScroll: true});
 }
 
+/** 官方 handleMenuFocus/handleMenuBlur：区域型菜单本身是一个 Tab stop。 */
+function handleMenuFocus(event: FocusEvent): void {
+  if (hasRegions.value && event.target === event.currentTarget) {
+    isMenuKeyboardFocused.value =
+      getInteractionModality(event.currentTarget as HTMLElement) === 'keyboard';
+  }
+}
+
+function handleMenuBlur(event: FocusEvent): void {
+  if (hasRegions.value && event.target === event.currentTarget) {
+    isMenuKeyboardFocused.value = false;
+  }
+}
+
 watch(isOpen, open => {
   if (!open) {
     focusRequested.value = null;
     flyoutPresented.value = false;
     pendingFocusLeave.value = false;
+    isMenuKeyboardFocused.value = false;
   }
 }, {flush: 'sync'});
 
@@ -375,12 +480,18 @@ watch([menuEl, canFocusMenu, focusRequested], ([menu, canFocus, requested], _, o
     }
     if (!keyboard.focusFirst()) menu.focus({preventScroll: true});
   };
-  const view = menu.ownerDocument.defaultView;
-  const frame = view?.requestAnimationFrame?.(focus);
-  if (frame == null) void nextTick(focus);
+  // 官方在 open() 里同步落焦（flyout 常驻、showPopover 同步）。Vue 必须等层
+  // 渲染并 present，但整条链都是 microtask：渲染 flush → Layer post watcher
+  // showPopover → presented → 本 watcher。微任务检查点在当前输入事件 task 之后、
+  // 下一个 task 之前完全排空，因此只要不再额外延迟到下一帧，焦点一定先于任何
+  // 后续键入落下。此前用 requestAnimationFrame 多等一帧：CDP 可信键入（如
+  // 验收探针的 ArrowLeft）若在该帧渲染步骤之前到达，会先于焦点分派——命中
+  // trigger 行而非 flyout，close 键就此丢失（webkit 实测间歇复现）。
+  void nextTick(() => {
+    if (!cancelled) focus();
+  });
   onCleanup(() => {
     cancelled = true;
-    if (frame != null) view?.cancelAnimationFrame(frame);
   });
 }, {flush: 'post'});
 
@@ -543,17 +654,15 @@ watch(pendingFocusLeave, (pending, _previous, cleanup) => {
 
 function handleRegionKeyDown(event: KeyboardEvent): void {
   if (!hasRegions.value || event.defaultPrevented) return;
+  if (event.key === 'Tab') {
+    moveRegionsTab(event, menuEl.value, headerEl.value, footerEl.value);
+    return;
+  }
   if (event.key === 'Escape' && !isImeKeyEvent(event)) {
     event.preventDefault();
     event.stopPropagation();
     goBack();
-    return;
   }
-  if (event.key !== 'Tab') return;
-  const menu = menuEl.value;
-  const target = event.composedPath()[0] ?? event.target;
-  const owner = isNode(target) ? closestAlongFlatTree(target, '[role="menu"]') : null;
-  moveRegionsTab(event, menu, headerEl.value, footerEl.value, owner != null && owner !== menu);
 }
 
 const hoverSurface = computed(() => hasRegions.value ? currentFrame() : menuEl.value);
@@ -571,7 +680,13 @@ const hover = useMenuHover(() => ({
   flyoutRef: hoverSurface,
   ownsFocus: false,
 }));
-const hasOverflow = useMenuOverflow(menuEl, () => props.label, isOpen);
+// 官方：无 header/footer 的钻入列表随根菜单滚动，不作自己的溢出测量；
+// 只有 flyout 或带区域的钻入视图（行在 header/footer 之间滚动）才测量。
+const hasOverflow = useMenuOverflow(
+  menuEl,
+  () => props.label,
+  () => isOpen.value && (!isDrillIn.value || hasRegions.value),
+);
 const HeaderContent: FunctionalComponent = () => props.header;
 const FooterContent: FunctionalComponent = () => props.footer;
 const menuPress = useMenuPress(() => ({
@@ -589,3 +704,73 @@ function handleLayerOpenChange(next: boolean): void {
   if (!isDrillIn.value) flyoutOpen.value = next;
 }
 </script>
+
+<style>
+@layer astryx-base {
+  /* 官方 drillInStyles.list：无 header/footer 的钻入列表不占用自己的表面、
+     阴影或高度上限；它住进父菜单的盒子里并随父菜单滚动。 */
+  .astryx-dropdown-menu-submenu__drill-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-0-5);
+    outline: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  /* 官方 regionStyles.frame 的钻入视图分支：只提供列框、块轴上限和菜单
+     圆角变量；背景/阴影仍归根菜单表面（flyoutSurface 不组合到这里）。 */
+  .astryx-dropdown-menu-submenu__drill-view {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
+    max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
+    --_dropdown-menu-radius: var(--radius-container);
+    --_dropdown-menu-radius-top-left: initial;
+    --_dropdown-menu-radius-top-right: initial;
+    --_dropdown-menu-radius-bottom-right: initial;
+    --_dropdown-menu-radius-bottom-left: initial;
+    --_dropdown-menu-radius-start-start: initial;
+    --_dropdown-menu-radius-start-end: initial;
+    --_dropdown-menu-radius-end-start: initial;
+    --_dropdown-menu-radius-end-end: initial;
+    --_dropdown-menu-padding: var(--spacing-1);
+    border-radius: var(--_dropdown-menu-radius);
+  }
+
+  /* 官方 drillInStyles.hidden / regionStyles.hidden 的组合顺序：display:none
+     最后应用，必须压过列表/框架自己的 display:flex（docs/02 §15）。 */
+  .astryx-dropdown-menu-submenu__drill-list.astryx-dropdown-menu-submenu__hidden,
+  .astryx-dropdown-menu-submenu__drill-view.astryx-dropdown-menu-submenu__hidden {
+    display: none;
+  }
+
+  /* 官方 regionStyles.menu：header/footer 之间的菜单保持可收缩的一列，
+     自己承担 padding；溢出类另行让它成为滚动容器。 */
+  .astryx-dropdown-menu-submenu__region-menu {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-0-5);
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    padding: var(--spacing-1);
+    outline: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  /* 官方 flyoutStyles.touchPinchZoom（未溢出时）；溢出时的 pan-y pinch-zoom
+     与 overscroll-behavior 由 astryx-dropdown-menu__scrollable 携带。 */
+  .astryx-dropdown-menu-submenu__touch-fit {
+    touch-action: pinch-zoom;
+  }
+
+  /* 官方 Back 行 chevronLeft 的 rtlStyles.mirror。 */
+  .astryx-dropdown-menu-submenu__back-icon:is([dir='rtl'] *) {
+    transform: scaleX(-1);
+  }
+}
+</style>

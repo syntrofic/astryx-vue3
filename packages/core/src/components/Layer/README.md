@@ -42,19 +42,19 @@ import {
 | CSS Anchor Positioning（`position-anchor` + `anchor()` 逻辑 inset） | ✅ 已对齐 | RTL 自动镜像；`position-try-fallbacks` = flip-block/inline + slide |
 | `@position-try` slide / beside / fit 规则 | ✅ 已对齐 | 运行时注入 document.head（官方同款），`ensureSlideRules` |
 | Viewport inset / gutter（spacing-4 + safe-area + LayerProvider inset） | ✅ 已对齐 | `--astryx-layer-inset-*` 变量 + `layerViewportInset` 常量 |
-| Popover API（showPopover top-layer、`popover="auto"` light dismiss） | ✅ 已对齐 | 不支持时回退 `display:block`；`toggle` 事件同步状态 |
+| Popover API（showPopover top-layer、`popover="auto"` light dismiss） | ✅ 已对齐 | 可见性只由原生 Popover 或命令式 display fallback 拥有（不使用 `v-show`）；不支持时 show/hide 写 `display:block`/`none`，初始关闭层补 `none`；`toggle` 事件同步状态 |
 | 共享关闭栈（Escape 一次只关栈顶；`block` 吞键；IME 保护） | ✅ 已对齐（Vue 版合并 outside press） | `useLayerDismissal` |
 | 外部按下关闭（outside press） | ✅ 已对齐 | 与 Escape 同栈；栈顶唯一处理 |
 | 入场动画（placement 方向、翻转落点、RTL、Reduce Motion、coarse fade） | ✅ 已对齐 | `layerAnimations` 逐条翻译；`layerEntranceSide` 写入落点变量 |
 | 文本 / 结构 reset（layerTextReset / layerStructureReset） | ✅ 已对齐 | 在 `.astryx-layer__root` |
 | corrective portal（`<template>` marker + 最近安全宿主） | ⚠️ 简化 | 打开时解析一次；无「关闭态也保持多层收敛 / 移动宿主重解析」 |
-| SSR marker（关闭态只输出 `<template>`） | ✅ 已对齐 | fixed 模式 SSR 输出容器（与官方一致） |
+| SSR marker（context 关闭态只输出 `<template>`） | ✅ 已对齐 | fixed 模式一旦被调用即输出容器和 children（关闭态也不写内联 `display:none`，与官方一致） |
 | 焦点 trap / 返回 | ⚠️ 简化 | 复用 `composables/useFocusTrap`；无官方 return chain |
 | 滚动锁 | ⚠️ 简化 | 复用 `composables/useScrollLock`；无 iOS 手势拦截 |
 | 软键盘（useLayerKeyboardClearance） | ⚠️ 部分 | 已接线：visualViewport 监听 → anchored 层 cap/lift/inset 三变量真实生效（`useLayerKeyboardClearance` + 共享 `composables/keyboard*`）；仍缺 press 延迟与元素替换 rAF 时序 |
 | 退出动画保留（layerExitCopy / preserveAnimations） | ❌ 裁剪 | 关闭即卸载；`Popover` 退出动效未移植 |
 | 手势（gestureCounter / inputHold / presentationHold / outsidePanClaim / useTouchTrigger） | ❌ 裁剪 | 触摸 tap 由各组件简化实现 |
-| lazyMount / keepsMountAfterShow / waitsForAnchor / onPlacedAfresh | ❌ 裁剪 | Popover 关闭态表面不常驻 |
+| lazyMount / keepsMounted / keepsMountAfterShow / waitsForAnchor / onPlacedAfresh | ⚠️ 部分 | 基础语义已接线；fixed 模式按官方无条件渲染，`keepsMounted` 对它是兼容 no-op。关闭后保留、等待锚定与重定位的浏览器时序仍按 parity 文档核验 |
 | surface-scoped context 复位（LayerContentBoundary） | ❌ 裁剪 | Vue 侧尚无该类上下文 |
 | Toast（toastHost / LayerProvider toast 视口） | ❌ 未移植 | `LayerProvider` 只提供配置上下文 |
 

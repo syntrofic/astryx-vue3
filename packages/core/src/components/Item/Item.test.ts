@@ -639,8 +639,49 @@ describe('Item — 触摸按压合成层（rowPressLayerStyles.cell）', () => {
     expect(css).toContain('animation-timing-function: var(--ease-exit);');
     expect(css).toContain('min(var(--duration-exit), 200ms)');
     expect(css).toContain('@keyframes astryx-item-press-layer-release');
-    // 粗指针下行的 image 臂让位。
-    expect(css).toContain('background-image: none;');
+    // 强度变量与细指针主线程释放动画（官方 pressStrength/pressReleaseAnimation）。
+    expect(css).toContain('--astryx-press-alpha: 1;');
+    expect(css).toContain('animation-name: astryx-item-press-release;');
+    expect(css).toContain('@keyframes astryx-item-press-release');
+    // 粗指针下强度释放动画关闭（官方 x6su2wr），由 ::before 层接管。
+    expect(css).toContain('animation-name: none;');
+  });
+
+  it('pressLayer.css 复刻 travelling row / raisedSwipeRow / overDividers', () => {
+    const css = readFileSync(
+      join(process.cwd(), 'packages/core/src/components/Item/pressLayer.css'),
+      'utf8',
+    );
+    expect(css).toContain('.astryx-list-item[data-astryx-travelling]');
+    expect(css).toContain('z-index: 2;');
+    expect(css).toContain('box-shadow: inset 0 0 0 100vmax var(--color-background-surface);');
+    expect(css).toContain('--_travelling-surface: inset 0 0 0 100vmax var(--color-background-surface);');
+    expect(css).toContain('.astryx-list-item.astryx-item--interactive.astryx-item--swipe-host');
+    expect(css).toContain('box-shadow: var(--_travelling-surface, none);');
+    expect(css).toContain('0 calc(-1 * var(--border-width)) 0 0 var(--color-overlay-hover), var(--_travelling-surface, 0 0 transparent);');
+    expect(css).toContain('top: calc(-1 * var(--border-width));');
+    expect(css).toContain('bottom: calc(-1 * var(--border-width));');
+  });
+
+  it('Item.vue 的 image 臂在粗指针下让位给合成层（与臂同守卫同 specificity）', () => {
+    const vue = readFileSync(
+      join(process.cwd(), 'packages/core/src/components/Item/Item.vue'),
+      'utf8',
+    );
+    // 粗指针下按压 image 为 none（官方 cell 的覆盖），且与 image 臂同守卫，
+    // 否则细指针臂的 specificity 会压过让位规则，按压色与合成层双份叠加。
+    const coarseBlocks = [
+      ...vue.matchAll(
+        /@media \(pointer: coarse\) \{[\s\S]*?background-image: none;[\s\S]*?\}\s*\}/g,
+      ),
+    ];
+    expect(coarseBlocks.length).toBeGreaterThan(0);
+    expect(vue).toContain('background-image: none;');
+    // 官方 ENABLED 守卫不含 data-astryx-press-held（官方编译 CSS 从不引用它；
+    // 选择器里的方括号形式不得出现）。
+    expect(vue).not.toContain('[data-astryx-press-held]');
+    // 控制器作画期间颜色臂让位（官方 x13ugjdw/xl8sb5e）。
+    expect(vue).toMatch(/\[data-astryx-press='on'\], \[data-astryx-press='fading'\]\) \{\s*background-color: transparent;/);
   });
 });
 

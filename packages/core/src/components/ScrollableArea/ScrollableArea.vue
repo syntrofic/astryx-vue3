@@ -194,8 +194,8 @@ defineExpose({el: viewportRef, viewport: viewportRef, content: contentRef});
   /* 官方 styles.viewport。 */
   .astryx-scrollable-area {
     box-sizing: border-box;
-    max-inline-size: 100%;
-    max-block-size: 100%;
+    max-width: 100%;
+    max-height: 100%;
     /* 触屏保留平台自己的滚动指示（iOS 仅在滚动时显示）；自定义颜色会变成
        一条常驻的淡条，也会出现在下拉打开的缝隙里。 */
     scrollbar-color: var(--color-neutral) transparent;
@@ -221,23 +221,23 @@ defineExpose({el: viewportRef, viewport: viewportRef, content: contentRef});
   .astryx-scrollable-area__full-bleed {
     margin-inline-start: calc(-1 * var(--container-padding-inline-start, 0px));
     margin-inline-end: calc(-1 * var(--container-padding-inline-end, 0px));
-    max-inline-size: calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px));
+    max-width: calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px));
   }
   .astryx-scrollable-area__full-bleed:first-child {
-    margin-block-start: calc(-1 * var(--container-padding-block-start, 0px));
+    margin-top: calc(-1 * var(--container-padding-block-start, 0px));
   }
   .astryx-scrollable-area__full-bleed:last-child {
-    margin-block-end: calc(-1 * var(--container-padding-block-end, 0px));
+    margin-bottom: calc(-1 * var(--container-padding-block-end, 0px));
   }
 
   /* 官方 styles.content：真实布局盒（100% 最小尺寸；inline 轴滚动时 max-content）。 */
   .astryx-scrollable-area__content {
     box-sizing: border-box;
-    min-inline-size: 100%;
-    min-block-size: 100%;
+    min-width: 100%;
+    min-height: 100%;
   }
   .astryx-scrollable-area__content-inline-overflow {
-    inline-size: max-content;
+    width: max-content;
   }
 
   /* 官方 dynamicStyles.sizing：变量间接（ADR-4）。 */

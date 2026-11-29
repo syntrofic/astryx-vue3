@@ -44,7 +44,7 @@ useSiteSection('blog');
           <a :href="blogPublicPath('rss.xml')" type="application/rss+xml" class="s-text-link blog-page__feed">RSS feed</a>
         </VStack>
         <ToggleButtonGroup v-if="types.length > 1" label="Filter posts by type"
-          :value="activeType" :on-change="chooseType" class="blog-page__filters">
+          :value="activeType" :onChange="chooseType" class="blog-page__filters">
           <ToggleButton value="all" :label="`All (${BLOG_POSTS.length})`" />
           <ToggleButton v-for="type in types" :key="type.value" :value="type.value"
             :label="`${type.label} (${type.count})`" />

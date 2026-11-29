@@ -66,10 +66,10 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
       <VStack :gap="4">
         <Text type="label">Navigation &amp; Overlays</Text>
         <Text type="supporting" color="secondary">Modal — backdrop fade and content entry · duration-medium-max</Text>
-        <HStack><Button label="Open modal" :on-click="() => { modalOpen = true; }" /></HStack>
+        <HStack><Button label="Open modal" :onClick="() => { modalOpen = true; }" /></HStack>
       </VStack>
     </Card>
-    <Dialog :is-open="modalOpen" :width="420" :on-open-change="value => { modalOpen = value; }" aria-label="Confirm action">
+    <Dialog :is-open="modalOpen" :width="420" :onOpenChange="value => { modalOpen = value; }" aria-label="Confirm action">
       <Layout>
         <template #header><LayoutHeader has-divider :padding="4"><Heading :level="3">Confirm action</Heading></LayoutHeader></template>
         <template #content>
@@ -82,8 +82,8 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <template #footer>
           <LayoutFooter has-divider :padding="4">
             <HStack :gap="2">
-              <Button label="Cancel" variant="secondary" :on-click="() => { modalOpen = false; }" />
-              <Button label="Confirm" variant="primary" :on-click="() => { modalOpen = false; }" />
+              <Button label="Cancel" variant="secondary" :onClick="() => { modalOpen = false; }" />
+              <Button label="Confirm" variant="primary" :onClick="() => { modalOpen = false; }" />
             </HStack>
           </LayoutFooter>
         </template>
@@ -134,7 +134,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
           <Text type="supporting" color="secondary">Switches — thumb slide, track color · duration-fast</Text>
           <HStack :gap="4" wrap="wrap">
             <Switch v-for="item in switches" :key="item.label" :label="item.label" :value="item.value"
-              :on-change="value => { item.value = value; }" />
+              :onChange="value => { item.value = value; }" />
           </HStack>
         </VStack>
         <Divider />
@@ -142,7 +142,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
           <Text type="supporting" color="secondary">Checkboxes — check transition · duration-fast</Text>
           <HStack :gap="6" wrap="wrap">
             <CheckboxInput v-for="item in checks" :key="item.label" :label="item.label" :value="item.value"
-              :on-change="value => { item.value = value; }" />
+              :onChange="value => { item.value = value; }" />
           </HStack>
         </VStack>
         <Divider />
@@ -162,7 +162,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
                 :status="showStatus ? {type: 'success', message: 'Email verified'} : undefined" />
             </StackItem>
             <Button :label="showStatus ? 'Clear' : 'Validate'" :variant="showStatus ? 'ghost' : 'secondary'"
-              :on-click="() => { showStatus = !showStatus; }" />
+              :onClick="() => { showStatus = !showStatus; }" />
           </HStack>
         </VStack>
         <Divider />
@@ -200,7 +200,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
           <ProgressBar :value="progress" :label="`${progress}%`" />
           <HStack :gap="2" wrap="wrap">
             <Button v-for="value in [0, 25, 50, 75, 100]" :key="value" :label="`${value}%`" variant="ghost" size="sm"
-              :on-click="() => { progress = value; }" />
+              :onClick="() => { progress = value; }" />
           </HStack>
         </VStack>
         <Divider />
@@ -226,7 +226,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <VStack :gap="2">
           <Text type="supporting" color="secondary">List items — background hover · duration-fast-min</Text>
           <List density="balanced" has-dividers>
-            <ListItem v-for="row in rows" :key="row.label" v-bind="row" :on-click="() => {}" />
+            <ListItem v-for="row in rows" :key="row.label" v-bind="row" :onClick="() => {}" />
           </List>
         </VStack>
       </VStack>
@@ -242,8 +242,8 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
           <div class="sandbox-motion__ball" :class="{'is-moved': moved, 'is-reduced': reduced}" />
         </div>
         <HStack :gap="3" v-align="center" wrap="wrap">
-          <Button :label="moved ? 'Reset' : 'Move'" variant="primary" size="sm" :on-click="() => { moved = !moved; }" />
-          <Switch label="Simulate reduced motion" :value="reduced" :on-change="value => { reduced = value; }" />
+          <Button :label="moved ? 'Reset' : 'Move'" variant="primary" size="sm" :onClick="() => { moved = !moved; }" />
+          <Switch label="Simulate reduced motion" :value="reduced" :onChange="value => { reduced = value; }" />
         </HStack>
       </VStack>
     </Card>

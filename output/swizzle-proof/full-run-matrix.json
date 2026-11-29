@@ -1,0 +1,3135 @@
+{
+  "type": "syntrofic.swizzle-acceptance-matrix",
+  "summary": {
+    "total": 182,
+    "passed": 136,
+    "failed": 46,
+    "chromiumPassed": 171,
+    "byPackage": {
+      "@syntrofic/charts": {
+        "total": 6,
+        "passed": 5,
+        "failed": 1
+      },
+      "@syntrofic/core": {
+        "total": 110,
+        "passed": 97,
+        "failed": 13
+      },
+      "@syntrofic/lab": {
+        "total": 61,
+        "passed": 30,
+        "failed": 31
+      },
+      "@syntrofic/richtext": {
+        "total": 4,
+        "passed": 3,
+        "failed": 1
+      },
+      "@syntrofic/vega": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "key": "charts__Chart",
+      "slice": "4/8",
+      "packageName": "@syntrofic/charts",
+      "component": "Chart",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "charts__ChartAxis",
+      "slice": "5/8",
+      "packageName": "@syntrofic/charts",
+      "component": "ChartAxis",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "charts__ChartGrid",
+      "slice": "6/8",
+      "packageName": "@syntrofic/charts",
+      "component": "ChartGrid",
+      "status": "failed",
+      "failedStep": "vite-build",
+      "error": "Build failed with 1 error:",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "failed",
+        "ssr": "failed",
+        "chromium": "skipped:Prerequisite proof step failed"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "charts__ChartLegend",
+      "slice": "7/8",
+      "packageName": "@syntrofic/charts",
+      "component": "ChartLegend",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "charts__ChartSwatch",
+      "slice": "8/8",
+      "packageName": "@syntrofic/charts",
+      "component": "ChartSwatch",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "charts__ChartTooltip",
+      "slice": "1/8",
+      "packageName": "@syntrofic/charts",
+      "component": "ChartTooltip",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__AlertDialog",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "AlertDialog",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__AppShell",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "AppShell",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__AspectRatio",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "AspectRatio",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Avatar",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Avatar",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__AvatarGroup",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "AvatarGroup",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Badge",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Badge",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Banner",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Banner",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Blockquote",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Blockquote",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__BottomSheet",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "BottomSheet",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Breadcrumbs",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Breadcrumbs",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Button",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "Button",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ButtonGroup",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "ButtonGroup",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Calendar",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "Calendar",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Card",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Card",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Carousel",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Carousel",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Center",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Center",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Chat",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Chat",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__CheckboxInput",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "CheckboxInput",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__CheckboxList",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "CheckboxList",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Citation",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Citation",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ClickableCard",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "ClickableCard",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Code",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Code",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__CodeBlock",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "CodeBlock",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Collapsible",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Collapsible",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__CommandPalette",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "CommandPalette",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ComplexSelector",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "ComplexSelector",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ContextMenu",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "ContextMenu",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__DateInput",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "DateInput",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "components/syntrofic/DateInput/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__DateRangeInput",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "DateRangeInput",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__DateTimeInput",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "DateTimeInput",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Dialog",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Dialog",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Divider",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Divider",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Drawer",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Drawer",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__DropdownMenu",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "DropdownMenu",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__EmptyState",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "EmptyState",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Field",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Field",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__FieldStatus",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "FieldStatus",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__FileInput",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "FileInput",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__FormLayout",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "FormLayout",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Grid",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Grid",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Heading",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Heading",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__HoverCard",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "HoverCard",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__HStack",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "HStack",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Icon",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Icon",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__IconButton",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "IconButton",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Indicator",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Indicator",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__InfoTip",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "InfoTip",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__InputGroup",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "InputGroup",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__InteractiveRoleContext",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "InteractiveRoleContext",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr-import": "passed",
+        "ssr": "skipped:Context API",
+        "chromium": "skipped:Context API"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "core__Item",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Item",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Kbd",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "Kbd",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Layer",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Layer",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Layout",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "Layout",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Lightbox",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Lightbox",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Link",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Link",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__List",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "List",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Markdown",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Markdown",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__MetadataList",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "MetadataList",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__MobileNav",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "MobileNav",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__MoreMenu",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "MoreMenu",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__MultiSelector",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "MultiSelector",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__NavIcon",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "NavIcon",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__NavItem",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "NavItem",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr-import": "passed",
+        "ssr": "skipped:Style module",
+        "chromium": "skipped:Style module"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "core__NavMenu",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "NavMenu",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__NumberInput",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "NumberInput",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Outline",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Outline",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__OverflowList",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "OverflowList",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Overlay",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Overlay",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Pagination",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "Pagination",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Popover",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Popover",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__PowerSearch",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "PowerSearch",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ProgressBar",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "ProgressBar",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__RadioList",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "RadioList",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Resizable",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Resizable",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ScrollableArea",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "ScrollableArea",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Section",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Section",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__SegmentedControl",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "SegmentedControl",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__SelectableCard",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "SelectableCard",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Selector",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Selector",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__SideNav",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "SideNav",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__SizeContext",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "SizeContext",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr-import": "passed",
+        "ssr": "skipped:Context API",
+        "chromium": "skipped:Context API"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "core__Skeleton",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Skeleton",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Slider",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "Slider",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__SnapPaging",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "SnapPaging",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Spinner",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "Spinner",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Stack",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Stack",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__StatusDot",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "StatusDot",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Stepper",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Stepper",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Swipe",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Swipe",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Switch",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Switch",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Table",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Table",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__TabList",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "TabList",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Text",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "Text",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__TextArea",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "TextArea",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__TextInput",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "TextInput",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Thumbnail",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Thumbnail",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__TimeInput",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "TimeInput",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Timer",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "Timer",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Timestamp",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "Timestamp",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Toast",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Toast",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__ToggleButton",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "ToggleButton",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Token",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "Token",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Tokenizer",
+      "slice": "7/8",
+      "packageName": "@syntrofic/core",
+      "component": "Tokenizer",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Toolbar",
+      "slice": "8/8",
+      "packageName": "@syntrofic/core",
+      "component": "Toolbar",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Tooltip",
+      "slice": "1/8",
+      "packageName": "@syntrofic/core",
+      "component": "Tooltip",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__TopNav",
+      "slice": "2/8",
+      "packageName": "@syntrofic/core",
+      "component": "TopNav",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__TreeList",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "TreeList",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__Typeahead",
+      "slice": "4/8",
+      "packageName": "@syntrofic/core",
+      "component": "Typeahead",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__VisuallyHidden",
+      "slice": "6/8",
+      "packageName": "@syntrofic/core",
+      "component": "VisuallyHidden",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "core__VStack",
+      "slice": "5/8",
+      "packageName": "@syntrofic/core",
+      "component": "VStack",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__AudioPlayer",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "AudioPlayer",
+      "status": "failed",
+      "failedStep": "chromium",
+      "error": "[Vue warn]: Hydration class mismatch on JSHandle@node ",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "failed"
+      },
+      "chromiumEvidence": "failed"
+    },
+    {
+      "key": "lab__ChartArea",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartArea",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartBar",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartBar",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartCandlestick",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartCandlestick",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartDot",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartDot",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartDotGL",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartDotGL",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartDotGLInteractive",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartDotGLInteractive",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartHeatmapGL",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartHeatmapGL",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartLine",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartLine",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChartStreamGL",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChartStreamGL",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChatEmojiPicker",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatEmojiPicker",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChatReactionBar",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatReactionBar",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChatReasoning",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatReasoning",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChatTypingIndicator",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatTypingIndicator",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChatUnreadDivider",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatUnreadDivider",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(223,5): error TS2741: Property 'captureTarget' is missing in type '{ id: number; touch: boolean; start: number; base: number; baseLayout: number; origin: number; offset: number; height: number; reserve: number; tracker: VelocityTracker; naturalEndGap: number; }' but required in type 'Drag'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ChatVirtualizer",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ChatVirtualizer",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__CircleCheckIndicator",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CircleCheckIndicator",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(223,5): error TS2741: Property 'captureTarget' is missing in type '{ id: number; touch: boolean; start: number; base: number; baseLayout: number; origin: number; offset: number; height: number; reserve: number; tracker: VelocityTracker; naturalEndGap: number; }' but required in type 'Drag'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__CircularProgress",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CircularProgress",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__CodeEditor",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CodeEditor",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__CommentComposer",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CommentComposer",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__CommentPin",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CommentPin",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__Comments",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "Comments",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__CommentThread",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "CommentThread",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__DialogHeroHeader",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "DialogHeroHeader",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__DiffViewer",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "DiffViewer",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__EmojiPicker",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "EmojiPicker",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__LineClamp",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "LineClamp",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ListInput",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ListInput",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__LogStream",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "LogStream",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaCaptionsButton",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaCaptionsButton",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaFullscreenButton",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaFullscreenButton",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaPlaybackRate",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlaybackRate",
+      "status": "failed",
+      "failedStep": "chromium",
+      "error": "[Vue warn]: Hydration class mismatch on JSHandle@node ",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "failed"
+      },
+      "chromiumEvidence": "failed"
+    },
+    {
+      "key": "lab__MediaPlayButton",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlayButton",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaPlayer",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlayer",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaPlayerElement",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaPlayerElement",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaSeekButton",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaSeekButton",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaTime",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaTime",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaTimeSlider",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaTimeSlider",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__MediaVolume",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "MediaVolume",
+      "status": "failed",
+      "failedStep": "chromium",
+      "error": "[Vue warn]: Hydration class mismatch on JSHandle@node ",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "failed"
+      },
+      "chromiumEvidence": "failed"
+    },
+    {
+      "key": "lab__NavigationScreen",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "NavigationScreen",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__NavigationStack",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "NavigationStack",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__PageControl",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "PageControl",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__RadialChart",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "RadialChart",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__SankeyChart",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "SankeyChart",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__Schedule",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "Schedule",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__SelectableCardGroup",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "SelectableCardGroup",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__Stat",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "Stat",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__SVGIcon",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "SVGIcon",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__TabBar",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TabBar",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/NativeDateField.vue(429,3): error TS2304: Cannot find name 'initialNativeValue'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "failed",
+        "ssr": "passed",
+        "chromium": "skipped:Prerequisite proof step failed"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "lab__TabBarItem",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TabBarItem",
+      "status": "failed",
+      "failedStep": "vite-build",
+      "error": "Build failed with 1 error:",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "failed",
+        "ssr": "failed",
+        "chromium": "skipped:Prerequisite proof step failed"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "lab__TabBarMoreList",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TabBarMoreList",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ThreeDBar",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDBar",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ThreeDChart",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDChart",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ThreeDScatter",
+      "slice": "4/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDScatter",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(540,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__ThreeDScatterGL",
+      "slice": "5/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDScatterGL",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/NativeDateField.vue(33,19): error TS2339: Property 'serverInitialValueAttrs' does not exist on type '{ label: string; description: string | undefined; disabledMessage: string | undefined; value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined; onChange: ((value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) =",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "failed",
+        "ssr": "passed",
+        "chromium": "skipped:Prerequisite proof step failed"
+      },
+      "chromiumEvidence": "skipped"
+    },
+    {
+      "key": "lab__ThreeDSurface",
+      "slice": "6/8",
+      "packageName": "@syntrofic/lab",
+      "component": "ThreeDSurface",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__Tour",
+      "slice": "7/8",
+      "packageName": "@syntrofic/lab",
+      "component": "Tour",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__TourStep",
+      "slice": "8/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TourStep",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__TransferList",
+      "slice": "1/8",
+      "packageName": "@syntrofic/lab",
+      "component": "TransferList",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "components/syntrofic/TransferList/core/src/components/List/ListReorderScope.ts(58,54): error TS2322: Type 'import(\"/Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/reorderable/createReorderable\").Reorderable<import(\"/Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/reorderable/createReorderable\").ReorderKey, number> | undefined' is not assignable to type 'import(\"<consumer>/components/syntrofic/TransferList/core/src/reorderable/createReorderable\").Reorderable<import(",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "lab__VideoPlayer",
+      "slice": "2/8",
+      "packageName": "@syntrofic/lab",
+      "component": "VideoPlayer",
+      "status": "failed",
+      "failedStep": "chromium",
+      "error": "[Vue warn]: Hydration class mismatch on JSHandle@node ",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "failed"
+      },
+      "chromiumEvidence": "failed"
+    },
+    {
+      "key": "lab__WeightedSVGIcon",
+      "slice": "3/8",
+      "packageName": "@syntrofic/lab",
+      "component": "WeightedSVGIcon",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "richtext__RichTextEditor",
+      "slice": "2/8",
+      "packageName": "@syntrofic/richtext",
+      "component": "RichTextEditor",
+      "status": "failed",
+      "failedStep": "typecheck",
+      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "steps": {
+        "eject": "passed",
+        "typecheck": "failed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "richtext__RichTextEditorAutoLinkPlugin",
+      "slice": "3/8",
+      "packageName": "@syntrofic/richtext",
+      "component": "RichTextEditorAutoLinkPlugin",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "richtext__RichTextEditorToolbar",
+      "slice": "4/8",
+      "packageName": "@syntrofic/richtext",
+      "component": "RichTextEditorToolbar",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "richtext__RichTextView",
+      "slice": "5/8",
+      "packageName": "@syntrofic/richtext",
+      "component": "RichTextView",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    },
+    {
+      "key": "vega__VegaChart",
+      "slice": "6/8",
+      "packageName": "@syntrofic/vega",
+      "component": "VegaChart",
+      "status": "passed",
+      "failedStep": null,
+      "error": null,
+      "steps": {
+        "eject": "passed",
+        "typecheck": "passed",
+        "vite-build": "passed",
+        "ssr": "passed",
+        "chromium": "passed"
+      },
+      "chromiumEvidence": "real-browser"
+    }
+  ]
+}

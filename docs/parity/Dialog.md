@@ -61,3 +61,10 @@
   本轮修复严格模式 TS 错误：`style`/`attrs.style` 在 Vue 可为字符串，
   原 `toStyle` 调用类型不接受且运行时会把字符串错误展开为对象——两文件新增
   `mergeStyleValues`（对象合并、字符串按 Vue 数组语义保序拼接）。
+
+## 主题 census 对齐（2026-11-28，oracle PartData 门禁）
+
+- 内联预览路径（`.astryx-dialog__inline`）补上官方 inline path 的 `layerTextReset` + `layerStructureReset`（Dialog.tsx inline rendering path 组合 `layerTextReset.reset, layerStructureReset.reset, styles.inlineWrapper`）。
+- `dialog-extra.css` 的焦点环只作用于模态路径 `.astryx-dialog:not(.astryx-dialog__inline)`：官方内联路径不组合 `focusOutlineProps`。AlertDialog 内联实例随之一致。
+
+门禁：`scripts/theme-editor-preview/theme-editor-census-oracle-parity.test.mjs`（对照 `oracle-census.generated.json`）。

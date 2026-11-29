@@ -52,7 +52,7 @@
       <DateInputClearButton
         v-if="showClear"
         :label="clearLabel"
-        :on-click="handleClear" />
+        :onClick="handleClear" />
       <Spinner v-if="isBusy" size="sm" aria-hidden="true" />
       <DateInputStatusIcon
         :status="fieldStatus"
@@ -186,8 +186,8 @@
                   :today="today"
                   :is-date-disabled="isDateDisabled"
                   :week-starts-on="resolvedWeekStartsOn"
-                  :on-select="handleSelect"
-                  :on-visible-month-change="handleVisibleMonthChange" />
+                  :onSelect="handleSelect"
+                  :onVisibleMonthChange="handleVisibleMonthChange" />
               </div>
               <div
                 data-panel="wheels"
@@ -204,7 +204,7 @@
                   :month-index="monthIndex"
                   :min-month-index="firstMonthIndex"
                   :max-month-index="lastMonthIndex"
-                  :on-change="handleWheelChange"
+                  :onChange="handleWheelChange"
                   :month-label="strings.monthWheel"
                   :year-label="strings.yearWheel"
                   :is-active="isWheelOpen"
@@ -278,8 +278,10 @@
 
 import {
   computed,
+  onBeforeUnmount,
   onMounted,
   ref,
+  shallowRef,
   useId,
   watch,
 } from 'vue';
@@ -305,8 +307,8 @@ import {
   inputGroupItemProps,
   useInputGroup,
   useInputGroupInternal,
-  useSize,
 } from '../InputGroup';
+import {useSize} from '../SizeContext';
 import DateInputSurface from './DateInputSurface.vue';
 import DateInputStatusIcon from './DateInputStatusIcon.vue';
 import DateInputClearButton from './DateInputClearButton.vue';
@@ -328,12 +330,9 @@ import {useToday} from '../../composables/useToday';
 import {useBusyAnnouncement} from '../../composables/useBusyAnnouncement';
 import {
   formatSharedDate,
-  nearestAcceptedDate,
   normalizeDayOfWeek,
   plainDateFromISO,
-  plainDateIsEqual,
   plainDateToday,
-  plainDateToISO,
   type ISODateString,
   type PlainDate,
 } from './DateInput.date';
@@ -538,12 +537,20 @@ function handleSelect(value: ISODateString): void {
 }
 
 function handleReset(): void {
-  const resetTo = nearestAcceptedDate(today.value ?? plainDateToday(), {
-    min: props.min != null ? plainDateFromISO(props.min) : null,
-    max: props.max != null ? plainDateFromISO(props.max) : null,
-    isDateDisabled,
-  });
-  fireChange(plainDateToISO(resetTo));
+  // 官方 TouchDateField.handleResetInSheet：持久 disabled 拒绝整个 reset；
+  // busy-only 字段仍允许月份回滚（fireChange 自己会拦住 clear）。
+  if (isDisabled.value) return;
+  fireChange(undefined);
+
+  // Reset 是「清空 + 回到当月」。当月被 min/max 范围排除时没有诚实的
+  // 目标月份：值仍清空，但日历留在原地（不能 clamp 到边界冒充当月）。
+  const currentMonth = monthModel.value.indexOf(today.value ?? plainDateToday());
+  if (currentMonth < firstMonthIndex.value || currentMonth > lastMonthIndex.value) {
+    return;
+  }
+  if (currentMonth === monthIndex.value) return;
+  monthIndex.value = currentMonth;
+  scrollerEl.value?.scrollToMonth(currentMonth, 'smooth');
 }
 
 // ---------------------------------------------------------------------------
@@ -554,9 +561,27 @@ function fireChange(newValue: ISODateString | undefined): void {
   change(newValue);
 }
 
+const clearFocusTimer = shallowRef<number | null>(null);
+
 function handleClear(): void {
   fireChange(undefined);
+  // 官方 handleClear：焦点在下一任务返还。清除按钮会随值消失；同一任务内
+  // 焦点转移会让 iOS Safari 把页面滚到顶部。preventScroll 仍保留，覆盖普通
+  // scroll-into-view。
+  const field = inputEl.value;
+  if (field == null) return;
+  clearFocusTimer.value = window.setTimeout(() => {
+    clearFocusTimer.value = null;
+    field.focus({preventScroll: true});
+  }, 0);
 }
+
+onBeforeUnmount(() => {
+  if (clearFocusTimer.value != null) {
+    clearTimeout(clearFocusTimer.value);
+    clearFocusTimer.value = null;
+  }
+});
 
 // ---------------------------------------------------------------------------
 // BottomSheet 开关
@@ -738,7 +763,11 @@ onMounted(syncMonthIndexFromValue);
 
 watch(
   () => shownValue.value,
-  () => syncMonthIndexFromValue(),
+  () => {
+    // 清空不是导航命令：Reset 自己决定是否回到当月；clear 按钮只清空。
+    // 若在这里回退到 today，会让「当月越界只清不滚」的官方语义失效。
+    if (selectedPlainDate.value != null) syncMonthIndexFromValue();
+  },
 );
 
 watch(
@@ -800,7 +829,7 @@ defineExpose({el: inputEl});
   .astryx-date-input__touch-surface {
     display: flex;
     flex-direction: column;
-    inline-size: 100%;
+    width: 100%;
   }
 
   /* 官方 TouchDateField.tsx styles.header */
@@ -809,7 +838,7 @@ defineExpose({el: inputEl});
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-2);
-    block-size: var(--size-element-lg);
+    height: var(--size-element-lg);
   }
 
   /* 官方 TouchDateField.tsx styles.monthArrows / monthArrowsHidden */
@@ -850,8 +879,8 @@ defineExpose({el: inputEl});
 
   @media (pointer: coarse) {
     .astryx-date-input__touch-month-arrow {
-      min-block-size: 44px;
-      min-inline-size: 44px;
+      min-height: 44px;
+      min-width: 44px;
     }
   }
 
@@ -895,7 +924,7 @@ defineExpose({el: inputEl});
   /* 官方 TouchDateField.tsx styles.resetButton */
   @media (pointer: coarse) {
     .astryx-date-input__touch-reset-button {
-      min-block-size: 44px;
+      min-height: 44px;
     }
   }
 
@@ -904,7 +933,7 @@ defineExpose({el: inputEl});
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    block-size: 100%;
+    height: 100%;
     padding-inline: var(--spacing-2);
     margin-inline-start: calc(-1 * var(--spacing-2));
     border-width: 0;
@@ -917,7 +946,7 @@ defineExpose({el: inputEl});
     font-weight: var(--font-weight-semibold);
     cursor: pointer;
     white-space: nowrap;
-    min-inline-size: 0;
+    min-width: 0;
     overflow: hidden;
   }
 
@@ -930,7 +959,7 @@ defineExpose({el: inputEl});
 
   /* 官方 TouchDateField.tsx styles.titleText */
   .astryx-date-input__touch-title-text {
-    min-inline-size: 0;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -958,7 +987,7 @@ defineExpose({el: inputEl});
   .astryx-date-input__touch-weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    block-size: var(--size-element-sm);
+    height: var(--size-element-sm);
     align-items: center;
     transition-property: opacity, visibility;
     transition-duration: var(--duration-fast);
@@ -988,7 +1017,7 @@ defineExpose({el: inputEl});
   /* 官方 TouchDateField.tsx styles.body */
   .astryx-date-input__touch-body {
     display: grid;
-    block-size: calc(6 * 44px);
+    height: calc(6 * 44px);
     position: relative;
   }
 
@@ -1038,7 +1067,7 @@ defineExpose({el: inputEl});
 
   /* 官方 TouchDateField.tsx styles.footer */
   .astryx-date-input__touch-footer {
-    padding-block-start: var(--spacing-2);
+    padding-top: var(--spacing-2);
     display: grid;
     grid-template-columns: 1fr;
   }
@@ -1052,15 +1081,15 @@ defineExpose({el: inputEl});
   /* 官方 TouchDateField.tsx styles.sheetBody */
   .astryx-date-input__touch-sheet-body {
     padding-inline: var(--spacing-4);
-    padding-block-start: 0;
-    padding-block-end: var(--spacing-4);
+    padding-top: 0;
+    padding-bottom: var(--spacing-4);
   }
 
   /* 官方 TouchDateField.tsx styles.divider（保留稳定类，供 DateTimeInput 复用） */
   .astryx-date-input__touch-divider {
-    block-size: var(--border-width);
+    height: var(--border-width);
     background-color: var(--color-border);
-    margin-block-start: var(--spacing-1);
+    margin-top: var(--spacing-1);
   }
 }
 </style>

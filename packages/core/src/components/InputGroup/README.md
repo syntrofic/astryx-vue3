@@ -16,13 +16,13 @@
 | --- | --- |
 | `InputGroup.vue` | SFC：Field 外壳 + 组容器（role/aria/data-size/data-status）+ 上下文 provide + 组内几何 CSS |
 | `InputGroupText.vue` | SFC：前/后缀文本单元格（成员标记 + 方向判定 + 单元格 CSS） |
-| `InputGroupContext.ts` | `InputGroupContext` / `useInputGroup` / 内部禁用上下文 / `useSize` |
+| `InputGroupContext.ts` | `InputGroupContext` / `useInputGroup` / 内部禁用上下文 |
 | `groupStyles.ts` | `inputGroupItemProps`（运行时属性）+ `groupStyles`（组内几何类名映射） |
 | `textDirection.ts` | 官方 `textDirectionProps` / `firstStrongDirection`（hasStrongRightToLeft） |
 | `InputGroup.types.ts` | `InputGroupProps` / `InputGroupTextProps` |
 | `InputGroup.fixtures.ts`（13 条）/ `InputGroupText.fixtures.ts`（5 条） | parity:dom 输入 |
 | `InputGroup.test.ts`（20 用例）/ `InputGroupText.test.ts`（8 用例） | SSR/上下文/组合/样式契约 |
-| `index.ts` | 官方导出集合 + Vue 增补（上下文/`groupStyles`/`useSize`） |
+| `index.ts` | 官方导出集合 + Vue 增补（上下文/`groupStyles`） |
 | `README.md` | 本文件 |
 
 ## API 映射
@@ -44,7 +44,6 @@
 | --- | --- |
 | `useInputGroup()` | 子控件检测组上下文：`{isInGroup, labelID, describedByIDs, size}`（size 是 Vue 增补，官方走独立 SizeProvider） |
 | `useInputGroupContext()` | 响应式版本（computed） |
-| `useSize(sizeProp, fallback = 'md')` | 官方 `SizeContext` 的 `useSize`；组外回退 fallback |
 | `groupStyles.inGroup` | 给组内输入 wrapper 加的类（flex:1 / 负 margin / 首尾圆角 / focus 提升） |
 | `groupStyles.buttonAddon` | 给组内 Button 加号加的类（高度撑满 / 非首尾圆角归零 / focus 提升） |
 | `inputGroupItemProps` | `{'data-astryx-input-group-item': ''}`（成员标记） |

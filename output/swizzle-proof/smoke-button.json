@@ -1,0 +1,45 @@
+{
+  "type": "swizzle.vue-proof",
+  "evidenceSource": "current-workspace",
+  "mode": "affected",
+  "registrySha256": "eb704a6d68b9ec93aa83030cdfe04f045842e1f1626706f7da4a56c600286484",
+  "plannedSha": "bf04f3247f43cdb5b62803f2c4ac9158a9a7dd7d",
+  "planSha256": "e570d520d49640fb2daa826fa0269ac035dda50482c5072a678d034972acf35f",
+  "slice": "3/8",
+  "chromium": false,
+  "status": "passed",
+  "passed": 1,
+  "failed": 0,
+  "results": [
+    {
+      "key": "core__Button",
+      "slice": "3/8",
+      "packageName": "@syntrofic/core",
+      "component": "Button",
+      "status": "passed",
+      "steps": [
+        {
+          "name": "eject",
+          "status": "passed"
+        },
+        {
+          "name": "typecheck",
+          "status": "passed"
+        },
+        {
+          "name": "vite-build",
+          "status": "passed"
+        },
+        {
+          "name": "ssr",
+          "status": "passed"
+        },
+        {
+          "name": "chromium",
+          "status": "skipped",
+          "reason": "Disabled"
+        }
+      ]
+    }
+  ]
+}

@@ -84,7 +84,7 @@
           :input-id="ids.inputId"
           :input-tab-index="showToken ? -1 : undefined"
           :aria-hidden="showToken || undefined"
-          :on-key-down="handleInputKeyDown"
+          :onKeyDown="handleInputKeyDown"
           :aria-labelled-by="labelledBy()"
           :aria-described-by="describedBy()"
           :aria-invalid="status?.type === 'error' ? 'true' : callerAriaInvalid()"
@@ -475,7 +475,7 @@ defineExpose({
   }
   .astryx-typeahead__token {
     position: absolute;
-    inset-block-start: 0;
+    top: 0;
     inset-inline-start: calc(-1 * (var(--spacing-1) - 1px));
     inset-inline-end: 0;
     width: fit-content;

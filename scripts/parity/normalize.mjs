@@ -117,6 +117,79 @@ export function normalizePropertyName(name) {
     .toLowerCase();
 }
 
+/**
+ * StyleX 编译期属性别名（kebab-case）：源名 → astryx.css 里实际输出的属性名。
+ *
+ * 取自 @stylexjs/babel-plugin 0.19.2 默认 `styleResolution: 'property-specificity'`
+ * 的 `aliases` 表（`flatMapExpandedShorthands` 用它展开每个声明；官方构建未改
+ * styleResolution）。只收单目标别名：`(v) => [['height', v]]`。块轴逻辑长属性与
+ * 逻辑尺寸因此编译为物理名（`paddingBlockStart` → `padding-top`、`blockSize` →
+ * `height`、`overflowInline` → `overflow-x`），astryx.css 不含任何源名。
+ * normalize.test.mjs 逐条对照编译器源码与 astryx.css 校验本表。
+ */
+export const STYLEX_PROPERTY_ALIASES = Object.freeze({
+  'block-size': 'height',
+  'inline-size': 'width',
+  'min-block-size': 'min-height',
+  'min-inline-size': 'min-width',
+  'max-block-size': 'max-height',
+  'max-inline-size': 'max-width',
+  'border-horizontal-width': 'border-inline-width',
+  'border-horizontal-style': 'border-inline-style',
+  'border-horizontal-color': 'border-inline-color',
+  'border-vertical-width': 'border-block-width',
+  'border-vertical-style': 'border-block-style',
+  'border-vertical-color': 'border-block-color',
+  'border-block-start-color': 'border-top-color',
+  'border-block-end-color': 'border-bottom-color',
+  'border-block-start-style': 'border-top-style',
+  'border-block-end-style': 'border-bottom-style',
+  'border-block-start-width': 'border-top-width',
+  'border-block-end-width': 'border-bottom-width',
+  'border-start-color': 'border-inline-start-color',
+  'border-end-color': 'border-inline-end-color',
+  'border-start-style': 'border-inline-start-style',
+  'border-end-style': 'border-inline-end-style',
+  'border-start-width': 'border-inline-start-width',
+  'border-end-width': 'border-inline-end-width',
+  'border-top-start-radius': 'border-start-start-radius',
+  'border-top-end-radius': 'border-start-end-radius',
+  'border-bottom-start-radius': 'border-end-start-radius',
+  'border-bottom-end-radius': 'border-end-end-radius',
+  'contain-intrinsic-block-size': 'contain-intrinsic-height',
+  'contain-intrinsic-inline-size': 'contain-intrinsic-width',
+  'margin-block-start': 'margin-top',
+  'margin-block-end': 'margin-bottom',
+  'margin-start': 'margin-inline-start',
+  'margin-end': 'margin-inline-end',
+  'margin-horizontal': 'margin-inline',
+  'margin-vertical': 'margin-block',
+  'overflow-block': 'overflow-y',
+  'overflow-inline': 'overflow-x',
+  'padding-block-start': 'padding-top',
+  'padding-block-end': 'padding-bottom',
+  'padding-start': 'padding-inline-start',
+  'padding-end': 'padding-inline-end',
+  'padding-horizontal': 'padding-inline',
+  'padding-vertical': 'padding-block',
+  'scroll-margin-block-start': 'scroll-margin-top',
+  'scroll-margin-block-end': 'scroll-margin-bottom',
+  'inset-block-start': 'top',
+  'inset-block-end': 'bottom',
+  start: 'inset-inline-start',
+  end: 'inset-inline-end',
+});
+
+/**
+ * 官方声明的编译后属性名：先 camel→kebab，再套 StyleX 编译期别名。
+ * 自定义属性原样返回。parity-css 只对官方（StyleX 源）一侧调用它。
+ */
+export function stylexCompiledPropertyName(name) {
+  const prop = normalizePropertyName(name);
+  if (prop.startsWith('--')) return prop;
+  return STYLEX_PROPERTY_ALIASES[prop] ?? prop;
+}
+
 /** 去掉值两端的引号（整体或每段引号），折叠空白。 */
 function stripQuotes(value) {
   return value

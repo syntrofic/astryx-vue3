@@ -490,6 +490,24 @@ const EXPLICIT_GLYPH_PAIRS = new Map([
  * directional context. A slash in prose is ignored; a slash attached to one of
  * several repeated list items is a separator and is measured.
  *
+ * Two decoration kinds are collected:
+ * - `glyph`: the element's text is exactly one directional character (a slash
+ *   or chevron separator). Directionality is read off the character itself.
+ * - `svg`: the element is (or wraps exactly one) inline SVG with no text
+ *   content — an icon-row adornment such as a drill-in chevron. Whether the
+ *   artwork is directional at all is decided later, per LTR/RTL pair, in
+ *   `classifyDirectionalDecorationPair`: a recognized directional path shape
+ *   is evidence, and so is the mirror mechanism itself, because only artwork
+ *   an author marked as directional flips its composed transform exactly in
+ *   the mirror relationship (`rtl == scaleX(-1) . ltr`, however the flip is
+ *   implemented — the shared `astryx-rtl-mirror` class, a component-scoped
+ *   equivalent, or a role class that folds in `scaleX(-1)` under `[dir=rtl]`).
+ *   Non-directional row icons (checkmarks, badges, close crosses) show neither
+ *   evidence and stay unjudged, so collecting them costs no false positives.
+ *
+ * Both collection criteria are direction-independent, so the LTR and RTL scans
+ * collect the same elements in the same order and index pairing stays aligned.
+ *
  * This function is passed directly to Playwright's page.evaluate(), so every
  * browser-side helper intentionally lives inside its body.
  */
@@ -514,6 +532,22 @@ export function collectDirectionalDecorations({
     '«',
   ]);
   const autoBidiGlyphs = new Set(['›', '‹', '»', '«']);
+  // Directional path signatures (whitespace-normalized, lowercased). Twin of
+  // the D1 detector registry in rtl-audit.mjs — keep the two in sync. Only
+  // horizontal chevron/arrow shapes belong here; vertical and non-directional
+  // artwork must stay unknown so it is never judged by shape.
+  const LEFT_PATHS = new Set([
+    'm15 6l-6 6 6 6',        // core defaultIcons chevronLeft
+    'm15 18-6-6 6-6',        // lucide chevron-left
+    'm11 17-5-5 5-5m6 10-5-5 5-5', // lucide chevrons-left
+    'm12 19-7-7 7-7m8 14-7-7 7-7', // arrow-big style (rare)
+  ]);
+  const RIGHT_PATHS = new Set([
+    'm9 6l6 6-6 6',          // core defaultIcons chevronRight
+    'm9 18 6-6-6-6',         // lucide chevron-right
+    'm13 17 5-5-5-5m-6 10 5-5-5-5', // lucide chevrons-right
+  ]);
+  const normalizePath = d => (d || '').replace(/\s+/g, ' ').trim().toLowerCase();
   const view =
     root.defaultView ?? root.ownerDocument?.defaultView ?? globalThis;
 
@@ -582,35 +616,91 @@ export function collectDirectionalDecorations({
   }
 
   const candidates = [];
+  // Nested aria-hidden wrappers around one svg (the Icon span inside a
+  // component's own aria-hidden row-end slot) must not collect the same
+  // artwork twice; the outermost wrapper wins and the composed matrix — read
+  // upward from the svg — is identical either way.
+  const collectedSvgs = new Set();
   for (const element of root.querySelectorAll('[aria-hidden="true"]')) {
     const glyph = element.textContent?.trim() ?? '';
-    if (!candidateGlyphs.has(glyph)) {
-      continue;
-    }
     const context =
       repeatedItemContext(element) ?? betweenSiblingsContext(element);
+    if (candidateGlyphs.has(glyph)) {
+      if (!context) {
+        continue;
+      }
+      let glyphElement = element;
+      while (
+        glyphElement.children.length === 1 &&
+        glyphElement.children[0].textContent?.trim() === glyph
+      ) {
+        glyphElement = glyphElement.children[0];
+      }
+      if (requireVisible) {
+        const box = glyphElement.getBoundingClientRect();
+        if (box.width < 1 || box.height < 1) {
+          continue;
+        }
+      }
+      candidates.push({
+        index: candidates.length,
+        kind: 'glyph',
+        glyph,
+        policy: autoBidiGlyphs.has(glyph) ? 'auto-bidi' : 'explicit',
+        context,
+        matrix: composedMatrixFor(glyphElement),
+      });
+      continue;
+    }
+    // SVG decoration: no text content, and the element either is one svg or
+    // wraps exactly one. More than one svg is a composite artwork the
+    // directionality evidence below cannot reason about, so it is skipped.
+    if (glyph !== '') {
+      continue;
+    }
     if (!context) {
       continue;
     }
-    let glyphElement = element;
-    while (
-      glyphElement.children.length === 1 &&
-      glyphElement.children[0].textContent?.trim() === glyph
-    ) {
-      glyphElement = glyphElement.children[0];
+    const isSvgElement = element.tagName?.toLowerCase() === 'svg';
+    const descendantSvgs = isSvgElement ? [] : element.querySelectorAll('svg');
+    if (!isSvgElement && descendantSvgs.length !== 1) {
+      continue;
+    }
+    const svg = isSvgElement ? element : descendantSvgs[0];
+    if (collectedSvgs.has(svg)) {
+      continue;
     }
     if (requireVisible) {
-      const box = glyphElement.getBoundingClientRect();
+      const box = svg.getBoundingClientRect();
       if (box.width < 1 || box.height < 1) {
         continue;
       }
     }
+    collectedSvgs.add(svg);
+    const pathEls = Array.from(svg.querySelectorAll('path'));
+    const pathSig = pathEls
+      .map(path => normalizePath(path.getAttribute('d')))
+      .join('|');
+    let dir = null;
+    for (const path of pathEls) {
+      const normalized = normalizePath(path.getAttribute('d'));
+      if (LEFT_PATHS.has(normalized)) {
+        dir = 'left';
+        break;
+      }
+      if (RIGHT_PATHS.has(normalized)) {
+        dir = 'right';
+        break;
+      }
+    }
     candidates.push({
       index: candidates.length,
-      glyph,
-      policy: autoBidiGlyphs.has(glyph) ? 'auto-bidi' : 'explicit',
+      kind: 'svg',
+      glyph: '',
+      dir,
+      pathSig: pathSig.slice(0, 40),
       context,
-      matrix: composedMatrixFor(glyphElement),
+      matrix: composedMatrixFor(svg),
     });
   }
   return candidates;
@@ -793,6 +883,11 @@ export function classifyDirectionalDecorationPair(ltr, rtl) {
 
   const mirrored = isMirrorOf(rtl.matrix, ltr.matrix);
   const sameMatrix = matricesEqual(ltr.matrix, rtl.matrix);
+
+  if (ltr.kind === 'svg' || rtl.kind === 'svg') {
+    return classifySvgDecorationPair(ltr, rtl, {mirrored, sameMatrix});
+  }
+
   const swapped = EXPLICIT_GLYPH_PAIRS.get(ltr.glyph) === rtl.glyph;
 
   if (ltr.policy === 'auto-bidi') {
@@ -844,6 +939,87 @@ export function classifyDirectionalDecorationPair(ltr, rtl) {
   };
 }
 
+/**
+ * Classify one LTR/RTL pair of svg decorations. Unlike a text glyph, an
+ * icon's directionality is not self-evident, so a pair is judged only when
+ * the pair itself supplies evidence: the mirror mechanism demonstrably
+ * applies (the RTL composed transform is the LTR one pre-multiplied by
+ * scaleX(-1) — the behavioral signature of `astryx-rtl-mirror` and every
+ * component-scoped equivalent, whatever the class is named), the artwork
+ * swaps to a recognized opposite chevron, or a recognized directional path
+ * shape renders along the inline axis. Everything else stays unjudged: a row
+ * of checkmarks or close crosses is not directional, and judging it would be
+ * noise.
+ */
+function classifySvgDecorationPair(ltr, rtl, {mirrored, sameMatrix}) {
+  const dirL = ltr.dir ?? null;
+  const dirR = rtl.dir ?? null;
+  const swapped =
+    dirL != null && dirR != null && dirL !== dirR;
+
+  if (mirrored && swapped) {
+    return {
+      verdict: 'fail',
+      reason: 'decoration is both swapped and transformed (double handling)',
+    };
+  }
+  // The mirror relationship is self-evidencing: only artwork an author marked
+  // as directional flips exactly with the writing direction, whatever the
+  // mechanism's class is named. This holds folded into a state rotation too —
+  // an expanded disclosure's scaleX(-1) . rotate(90deg) reads as the mirror
+  // of its LTR rotate(90deg), which is correct (a down chevron mirrored
+  // horizontally renders unchanged).
+  if (mirrored) {
+    return {
+      verdict: 'pass',
+      reason: 'decoration mirrors through its transform',
+    };
+  }
+  if (swapped && sameMatrix) {
+    return {verdict: 'pass', reason: 'decoration swaps to its opposite glyph'};
+  }
+  // A horizontal glyph turned a quarter turn (an expanded disclosure) points
+  // along the block axis, which is direction-neutral — same rule as D1's
+  // INV12. Leaving it unmirrored is correct, so it is not judged; one flipped
+  // between up and down changed direction and would have been judged above.
+  if (
+    isUnchangedBlockAxisPair(
+      {dir: dirL, matrix: ltr.matrix},
+      {dir: dirR, matrix: rtl.matrix},
+    )
+  ) {
+    return {
+      verdict: 'N-A',
+      reason:
+        'glyph points along the block axis in both directions (direction-neutral)',
+    };
+  }
+  // Shape evidence without handling: a recognized directional chevron in a
+  // contextual position that neither mirrors nor swaps is the bug this
+  // dimension exists to catch.
+  if (dirL != null || dirR != null) {
+    return {
+      verdict: 'fail',
+      reason: 'contextual directional decoration neither mirrors nor swaps',
+    };
+  }
+  // No evidence of directionality. Artwork that changes shape across
+  // directions without matching a recognized directional pair is reported
+  // separately — something direction-dependent exists, but the audit cannot
+  // verify it — while unchanged artwork is plainly non-directional.
+  if (ltr.pathSig !== rtl.pathSig) {
+    return {
+      verdict: 'N-A',
+      reason:
+        'artwork changes across directions but is not a recognized directional pair',
+    };
+  }
+  return {
+    verdict: 'N-A',
+    reason: 'non-directional artwork (no directional evidence)',
+  };
+}
+
 /** Roll up all contextual decorations found in one story. */
 export function evaluateDirectionalDecorations(ltr, rtl) {
   if (ltr.length === 0 && rtl.length === 0) {
@@ -865,13 +1041,29 @@ export function evaluateDirectionalDecorations(ltr, rtl) {
     });
   }
   const failures = results.filter(result => result.verdict === 'fail');
+  if (failures.length > 0) {
+    return {
+      verdict: 'fail',
+      results,
+      notes: failures.map(failure => {
+        const label =
+          failure.glyph || `svg[${failure.index}]`;
+        return `${label}: ${failure.reason}`;
+      }),
+    };
+  }
+  const passes = results.filter(result => result.verdict === 'pass');
+  if (passes.length > 0) {
+    return {
+      verdict: 'pass',
+      results,
+      notes: ['every contextual directional decoration mirrors exactly once'],
+    };
+  }
   return {
-    verdict: failures.length > 0 ? 'fail' : 'pass',
+    verdict: 'N-A',
     results,
-    notes:
-      failures.length > 0
-        ? failures.map(failure => `${failure.glyph ?? '?'}: ${failure.reason}`)
-        : ['every contextual directional decoration mirrors exactly once'],
+    notes: ['contextual decorations carry no directional evidence'],
   };
 }
 

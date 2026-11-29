@@ -20,7 +20,7 @@
  * - 原生 DOM props（className、style、id、data 属性、aria 属性、原生事件）走 Vue attrs 透传。
  */
 
-import type {CSSProperties} from 'vue';
+import type {Component, CSSProperties, VNodeChild} from 'vue';
 import type {SizeValue, XStyle} from '../../utils';
 import type {SearchableItem, SearchSource} from '../Typeahead';
 
@@ -93,32 +93,32 @@ export interface CommandPaletteProps<T extends SearchableItem = SearchableItem> 
    * Vue 推荐 `<template #input>`；同名 prop 作为字符串/节点回退。
    * @default <CommandPaletteInput />
    */
-  input?: unknown;
+  input?: VNodeChild | Component;
 
   /**
    * 底部插槽。默认 `<CommandPaletteFooter />`（键盘提示）。
    * @default <CommandPaletteFooter />
    */
-  footer?: unknown;
+  footer?: VNodeChild | Component;
 
   /**
    * 逐项渲染函数：接收条目与是否当前选中。返回非交互的展示内容
    * （按钮/链接不能嵌在 option 里）。`auxiliaryData.group` 的自动分组保持。
    * 省略时渲染条目的 `label` 文本。
    */
-  renderItem?: (item: T, isSelected: boolean) => unknown;
+  renderItem?: (item: T, isSelected: boolean) => VNodeChild | Component;
 
   /**
    * 搜索无结果时的内容。默认 `'No results'`。
    * @default 'No results'
    */
-  emptySearchText?: unknown;
+  emptySearchText?: VNodeChild | Component;
 
   /**
    * 无搜索词且 `bootstrap()` 无结果时的内容。默认 `'Type to search'`。
    * @default 'Type to search'
    */
-  emptyBootstrapText?: unknown;
+  emptyBootstrapText?: VNodeChild | Component;
 
   /** 受控选中值（picker 模式）。 */
   value?: string;
@@ -185,7 +185,7 @@ export interface CommandPaletteInputProps {
    * 字符串/数字也可直接作为 prop 传入。忙碌时的 Spinner 出现在它前面，
    * 间距 4px。
    */
-  endContent?: unknown;
+  endContent?: VNodeChild;
 
   /** 输入框原生 change 回调（React `onChange` 语义）。 */
   onChange?: (event: Event) => void;
@@ -212,7 +212,7 @@ export interface CommandPaletteInputProps {
 /** 官方 `CommandPaletteListProps` 的 Vue 映射。 */
 export interface CommandPaletteListProps {
   /** 命令面板条目、分组、空态等。默认插槽。 */
-  children?: unknown;
+  children?: VNodeChild;
 
   /**
    * listbox 的无障碍名称。
@@ -260,7 +260,7 @@ export interface CommandPaletteItemProps {
   isDisabled?: boolean;
 
   /** 非交互条目内容：标签、图标、描述、快捷键等。默认插槽。 */
-  children?: unknown;
+  children?: VNodeChild;
 
   /** 普通 CSS 属性对象，合并进根元素内联样式（ADR-5）。 */
   xstyle?: XStyle;
@@ -281,7 +281,7 @@ export interface CommandPaletteGroupProps {
   heading: string;
 
   /** 组内条目。默认插槽。 */
-  children?: unknown;
+  children?: VNodeChild;
 
   /** 普通 CSS 属性对象，合并进根元素内联样式（ADR-5）。 */
   xstyle?: XStyle;
@@ -299,7 +299,7 @@ export interface CommandPaletteFooterProps {
    * 底部内容。提供时替换默认快捷键提示；自定义内容继承 footer 字体
    * （supporting/12px、secondary 色）。省略时渲染 Kbd 键盘提示。
    */
-  children?: unknown;
+  children?: VNodeChild;
 
   /** 普通 CSS 属性对象，合并进根元素内联样式（ADR-5）。 */
   xstyle?: XStyle;
@@ -314,7 +314,7 @@ export interface CommandPaletteFooterProps {
 /** 官方 `CommandPaletteEmptyProps` 的 Vue 映射。 */
 export interface CommandPaletteEmptyProps {
   /** 展示的消息或内容。默认插槽 / `children` prop。 */
-  children?: unknown;
+  children?: VNodeChild;
 
   /** 普通 CSS 属性对象，合并进根元素内联样式（ADR-5）。 */
   xstyle?: XStyle;
@@ -324,4 +324,11 @@ export interface CommandPaletteEmptyProps {
 
   /** 根元素内联样式。 */
   style?: CSSProperties;
+}
+
+/** 可选择条目的扁平结构（`defineExpose` 的 `selectableItems` 元素类型）。 */
+export interface CommandPaletteSelectableItem {
+  value: string;
+  label?: string;
+  disabled?: boolean;
 }

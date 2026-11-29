@@ -17,7 +17,6 @@
 | `optionShape.ts` / `selectableOptionEntries.ts` / `utils.ts` | 官方内部工具逐行移植 |
 | （无 `*.i18n.ts`） | 文案走共享 i18n：`useComponentTranslator` + `generated-english/Selector`（2026-11-25 替换） |
 | `SelectorRowLayoutContext.ts` | InputGroup 内的行布局 context |
-| `Selector.popoverStyles.ts` | 浮层表面视觉（官方 `usePopover` 的 surface）运行时注入；不在 SFC `<style>` 里，避免 parity:css 记多余属性 |
 
 ## props → 插槽 / 事件映射（ADR-5）
 

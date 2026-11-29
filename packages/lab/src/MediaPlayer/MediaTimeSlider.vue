@@ -338,8 +338,8 @@ defineExpose({
         value-display="none"
         :format-value="format"
         width="100%"
-        :on-change="change"
-        :on-change-end="() => finish(true)"
+        @change="change"
+        @change-end="() => finish(true)"
       />
     </div>
     <div
