@@ -21,6 +21,12 @@ import {Heading} from '@syntrofic/core/Text';
 import {Text} from '@syntrofic/core/Text';
 import {HOME_THEMES, HOME_THEME_INTERVAL} from '../data/homeThemes';
 import '../data/themes';
+// The pre-compiled upstream StyleX sheet must be present on the landing page:
+// the frozen themes-store embed uses upstream x-class names, and without these
+// rules every element falls back to inline/block defaults, which both breaks
+// the visual composition and collapses upstream's line structure in innerText
+// (flex items and blockified boxes render as separate lines upstream).
+import '../upstream-static.css';
 import './homeHeroCards.css';
 import {navigate} from '../router';
 import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/brandMarks';
@@ -237,6 +243,75 @@ watchEffect(() => {
       @touchstart.passive="startSwipe" @touchend.passive="finishSwipe" @touchcancel.passive="cancelSwipe">
       <div class="s-hero__backdrop" aria-hidden="true" />
 
+      <!-- The decorative desktop cards stay mounted across theme swaps.
+           DOM order mirrors upstream: the overlap cards come before the hero
+           text (tree order is the paint order there; here z-index manages it). -->
+      <div class="s-hero__floating-cards" aria-hidden="true" inert
+        :data-entering="!cardsShown ? 'waiting' : undefined">
+        <span class="s-hero-badge">Limited time</span>
+
+        <!-- Upstream ships a small radio-list card: the "Free shipping" field
+             label plus the selected "Free shipping" radio option — the visible
+             text therefore carries the phrase twice. -->
+        <div class="s-hero-shipping">
+          <span class="s-hero-shipping__label">Free shipping</span>
+          <span class="s-hero-shipping__option">
+            <span class="s-hero-shipping__radio" aria-hidden="true"><span class="s-hero-shipping__radio-dot" /></span>
+            <span class="s-hero-shipping__option-text">Free shipping</span>
+          </span>
+        </div>
+
+        <div class="s-hero-card s-hero-card--product-left">
+          <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
+          <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
+          <img
+            v-if="slide.main.image" class="s-hero-card__image"
+            :src="slide.main.image"
+            :alt="slide.main.name"
+            loading="eager" />
+          <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
+        </div>
+
+        <div class="s-hero-chat">
+          <div class="s-hero-chat__row">
+            <span>How can I help?</span>
+            <span class="s-hero-chat__typing" aria-hidden="true"><i /><i /><i /></span>
+          </div>
+          <div class="s-hero-chat__progress" aria-hidden="true"><span /></div>
+        </div>
+
+        <div class="s-hero-card s-hero-card--right">
+          <img
+            v-if="slide.feature.image" class="s-hero-card__image"
+            :src="slide.feature.image"
+            :alt="slide.feature.name"
+            loading="eager" />
+          <div v-else class="s-hero-card__image s-hero-card__name-art">{{ slide.feature.name }}</div>
+          <div class="s-hero-points">
+            <div class="s-hero-points__head">
+              <span>Points</span>
+              <span>{{ slide.points }}/{{ slide.total }}</span>
+            </div>
+            <div class="s-hero-points__bar" aria-hidden="true"><VisuallyHidden>Points</VisuallyHidden><span class="s-hero-points__fill" :style="{width: slide.points / slide.total * 100 + '%'}" /></div>
+            <div class="s-hero-points__person">
+              <img src="/website/hero/avatar-ami-pena.webp" alt="" loading="lazy" />
+              <span>Ami Pena</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-hero-mini-card">
+          <div class="s-hero-mini-card__top">
+            <img v-if="slide.mini.image" :src="slide.mini.image" alt="" loading="eager" />
+            <div>
+              <h3>{{ slide.mini.name }}</h3>
+              <p>{{ slide.mini.description }}</p>
+            </div>
+          </div>
+          <button class="s-hero-mini-card__cta" type="button">Add to cart</button>
+        </div>
+      </div>
+
       <div class="s-hero__content site-container">
         <a
           class="s-hero__wordmark"
@@ -245,9 +320,10 @@ watchEffect(() => {
           @click.prevent="go('/')"
           v-html="BRAND_WORDMARK" />
 
+        <!-- Upstream keeps the headline in one inline flow (no <br>); the
+             value-prop second half is an inline semibold span. -->
         <h1 class="s-hero__title">
-          An open source design system that's<br />
-          <strong>fully customizable and agent ready</strong>
+          An open source design system that's <strong>fully customizable and agent ready</strong>
         </h1>
 
         <div class="s-hero__actions">
@@ -275,11 +351,14 @@ watchEffect(() => {
             @click="go('/components')" />
         </div>
 
+        <!-- Upstream's astryx-link text spans are block-level inside the
+             inline-flex anchors, so the rendered text breaks around the two
+             links. The inner spans reproduce that line structure exactly. -->
         <p class="s-hero__meta">
           Currently in Beta · Built on
-          <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React 19+</a>
+          <a class="s-hero__meta-link" href="https://react.dev" target="_blank" rel="noopener noreferrer"><span class="s-hero__meta-link-text">React 19+</span></a>
           and
-          <a href="https://stylexjs.com" target="_blank" rel="noopener noreferrer">StyleX</a>
+          <a class="s-hero__meta-link" href="https://stylexjs.com" target="_blank" rel="noopener noreferrer"><span class="s-hero__meta-link-text">StyleX</span></a>
         </p>
 
       </div>
@@ -303,67 +382,6 @@ watchEffect(() => {
         <Pagination variant="dots" label="Preview Astryx themes"
           :page="current + 1" :total-pages="HOME_THEMES.length" :onChange="page => goTo(page - 1)" />
         <VisuallyHidden aria-live="polite">{{ slide.label }} theme</VisuallyHidden>
-      </div>
-
-      <!-- The decorative desktop cards stay mounted across theme swaps. -->
-      <div class="s-hero__floating-cards" aria-hidden="true" inert
-        :data-entering="!cardsShown ? 'waiting' : undefined">
-        <span class="s-hero-badge">Limited time</span>
-
-        <div class="s-hero-card s-hero-card--product-left">
-          <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
-          <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
-          <img
-            v-if="slide.main.image" class="s-hero-card__image"
-            :src="slide.main.image"
-            :alt="slide.main.name"
-            loading="eager" />
-          <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
-        </div>
-
-        <div class="s-hero-chat">
-          <div class="s-hero-chat__row">
-            <span>How can I help?</span>
-            <span class="s-hero-chat__typing" aria-hidden="true"><i /><i /><i /></span>
-          </div>
-          <div class="s-hero-chat__progress" aria-hidden="true"><span /></div>
-        </div>
-
-        <div class="s-hero-shipping">
-          <span class="s-hero-shipping__dot" aria-hidden="true">i</span>
-          <span>Free shipping</span>
-        </div>
-
-        <div class="s-hero-card s-hero-card--right">
-          <img
-            v-if="slide.feature.image" class="s-hero-card__image"
-            :src="slide.feature.image"
-            :alt="slide.feature.name"
-            loading="eager" />
-          <div v-else class="s-hero-card__image s-hero-card__name-art">{{ slide.feature.name }}</div>
-          <div class="s-hero-points">
-            <div class="s-hero-points__head">
-              <span>Points</span>
-              <span>{{ slide.points }}/{{ slide.total }}</span>
-            </div>
-            <div class="s-hero-points__bar" aria-hidden="true"><span :style="{width: slide.points / slide.total * 100 + '%'}" /></div>
-            <div class="s-hero-points__person">
-              <img src="/website/hero/avatar-ami-pena.webp" alt="" loading="lazy" />
-              <span>Ami Pena</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="s-hero-mini-card">
-          <div class="s-hero-mini-card__top">
-            <img v-if="slide.mini.image" :src="slide.mini.image" alt="" loading="eager" />
-            <div>
-              <h3>{{ slide.mini.name }}</h3>
-              <p>{{ slide.mini.description }}</p>
-            </div>
-          </div>
-          <button class="s-hero-mini-card__cta" type="button">Add to cart</button>
-        </div>
       </div>
     </section>
     </Theme>
@@ -394,10 +412,28 @@ watchEffect(() => {
                   starting from scratch.
                 </p>
                 <a class="s-text-link s-feature-card__link" href="#/themes" @click.prevent="go('/themes')">
-                  Explore <span aria-hidden="true">→</span>
+                  Explore →
                 </a>
                 <div class="s-feature-card__media">
-                  <div class="s-theme-mini s-theme-mini--frozen" v-html="themesStoreHtml" />
+                  <!-- Upstream ThemesPreview composition: the frozen store is
+                       rendered at its natural 1000px width, scaled down into a
+                       cropping window (crop sits right under the product cards),
+                       with a static Butter swatch rail + script "Aa" beside it. -->
+                  <div class="s-themes-preview">
+                    <div class="s-themes-preview__window">
+                      <div class="s-themes-preview__viewport">
+                        <div class="s-themes-preview__scale" inert>
+                          <div class="s-theme-mini--frozen" v-html="themesStoreHtml" />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="s-themes-preview__rail" data-astryx-theme="butter">
+                      <div class="s-themes-preview__swatch s-themes-preview__swatch--blue" />
+                      <div class="s-themes-preview__swatch s-themes-preview__swatch--yellow" />
+                      <div class="s-themes-preview__swatch s-themes-preview__swatch--cream" />
+                      <span class="s-themes-preview__wordmark" aria-hidden="true">Aa</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -410,7 +446,7 @@ watchEffect(() => {
                   dark mode, and flexible styling.
                 </p>
                 <a class="s-text-link s-feature-card__link" href="#/components" @click.prevent="go('/components')">
-                  Explore <span aria-hidden="true">→</span>
+                  Explore →
                 </a>
                 <div class="s-feature-card__media">
                   <div class="s-demo-badges">
@@ -453,16 +489,20 @@ watchEffect(() => {
                   class="s-text-link s-feature-card__link"
                   href="#/docs/cli"
                   @click.prevent="go('/docs/cli')">
-                  Explore <span aria-hidden="true">→</span>
+                  Explore →
                 </a>
                 <div class="s-feature-card__media">
+                  <!-- Upstream CliPreview: helper line, then one pill holding the
+                       message text and a circular send icon button. There is no
+                       separate composer input row. -->
                   <div class="s-agent-chat">
                     <span class="s-demo-row__label">How can i help you today?</span>
-                    <span class="s-agent-chat__bubble">Can you create me a table page</span>
-                    <div class="s-agent-chat__input">
-                      <span>Ask Astryx…</span>
-                      <span class="s-agent-chat__send" aria-hidden="true">↑</span>
-                    </div>
+                    <span class="s-agent-chat__bubble">
+                      <span class="s-agent-chat__message">Can you create me a table page</span>
+                      <span class="s-agent-chat__send" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                      </span>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -476,7 +516,7 @@ watchEffect(() => {
                   content.
                 </p>
                 <a class="s-text-link s-feature-card__link" href="#/templates" @click.prevent="go('/templates')">
-                  Explore <span aria-hidden="true">→</span>
+                  Explore →
                 </a>
                 <div class="s-feature-card__media">
                   <div class="s-template-collage" aria-hidden="true">
@@ -505,9 +545,9 @@ watchEffect(() => {
         <section class="s-section" aria-labelledby="powers">
           <div class="s-powers">
             <div>
+              <!-- Upstream keeps the heading as one inline flow (no <br>). -->
               <h2 id="powers" class="s-display">
-                Astryx powers over<br />
-                13,000 apps
+                Astryx powers over 13,000 apps
               </h2>
               <p class="s-lede">
                 Astryx has grown inside Meta over the last eight years, shaped by
@@ -598,6 +638,15 @@ watchEffect(() => {
                 <span aria-hidden="true" class="s-post-card__separator" />
                 <span>{{ post.read }}</span>
               </div>
+              <!-- Upstream BlogFeatureCard ends with a stretched overlay link whose
+                   only content is a visually hidden repeat of the post title. -->
+              <a
+                class="s-post-card__overlay"
+                :href="`#/blog/${post.slug}`"
+                :aria-label="post.title"
+                @click.prevent="go(`/blog/${post.slug}`)">
+                <VisuallyHidden>{{ post.title }}</VisuallyHidden>
+              </a>
             </article>
 
             <div v-if="compactPosts.length > 0" class="s-blog__side">
@@ -636,7 +685,11 @@ watchEffect(() => {
               <img src="/website/discover/card-4.webp" alt="" aria-hidden="true" loading="lazy" />
             </div>
             <div class="s-discover__content">
-              <h2 class="s-discover__title">Discover the full{{ ' ' }}<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />{{ ' ' }}design system</h2>
+              <!-- Upstream inlines the wordmark glyph with no whitespace text
+                   nodes around it ('Discover the full<svg>design system'); the
+                   visual spacing comes from the wordmark's inline margins, so
+                   the rendered text reads 'Discover the fulldesign system'. -->
+              <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />design system</h2>
               <p class="s-discover__desc">
                 Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
                 tune themes to match your brand; pick a starting point and go.
