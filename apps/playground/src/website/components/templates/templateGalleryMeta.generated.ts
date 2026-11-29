@@ -1,0 +1,475 @@
+/**
+ * 生成文件（勿手改）：上游 templateMetadataRegistry 的纯元数据投影（不含 source）。
+ * 数据来源：apps/playground/src/website/data/templateRegistry.generated.json
+ * （byte-exact upstream 0b48882df9c0bf8e49c8f7306737b6972c8dcd15）。
+ * 重新生成：node apps/playground/src/website/components/templates/gen-gallery-meta.mjs
+ */
+export interface TemplateGalleryMeta {
+  slug: string;
+  name: string;
+  description: string;
+  isReady: boolean;
+  category: string;
+  isHiddenFromOverview: boolean;
+}
+
+export const TEMPLATE_REGISTRY_REVISION = "0b48882df9c0bf8e49c8f7306737b6972c8dcd15";
+
+export const TEMPLATE_GALLERY_META: TemplateGalleryMeta[] = [
+  {
+    "slug": "ai-chat",
+    "name": "AI Chat Conversation",
+    "description": "Transcript of alternating turns carrying mixed rich content inline (markdown, code blocks, collapsible tool-call output) beside a resizable artifact panel that holds generated output while the stream keeps scrolling.",
+    "isReady": true,
+    "category": "AI Chat - Conversation",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "ai-chat-landing",
+    "name": "AI Chat Landing",
+    "description": "Zero-state entry surface centered on a single composer with suggestion chips instead of history, sized for the moment before any content exists. The empty counterpart to a transcript.",
+    "isReady": true,
+    "category": "AI Chat - Landing",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard",
+    "name": "Analytics Dashboard",
+    "description": "Three-band analytics: a row of headline tiles, then charts, then supporting tables, all re-reading from one global filter bar. Breadth over depth, a summary surface rather than a drill-down.",
+    "isReady": true,
+    "category": "Dashboard - Analytics",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "login",
+    "name": "Basic Login",
+    "description": "Minimal centered credential form on a plain ground: two fields and a submit, nothing competing for attention. The least-chrome entry surface.",
+    "isReady": true,
+    "category": "Login - Basic",
+    "isHiddenFromOverview": true
+  },
+  {
+    "slug": "canvas-editor",
+    "name": "Canvas Editor",
+    "description": "Layered artboard workspace: document tabs over a layer rail, a fixed-size frame you zoom on a muted backdrop, and an inspector of position, type, and filter fields that retargets to the selected layer. Objects hold a coordinate rather than reflowing, so moving one never moves another.",
+    "isReady": true,
+    "category": "Tools - Canvas Editor",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "library",
+    "name": "Card Grid",
+    "description": "Searchable, browsable card grid with filter tabs and a real empty state: uniform tiles organized by topic, narrowing in place, with no detail surface behind them.",
+    "isReady": true,
+    "category": "Content - Card Grid",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "centered-hero",
+    "name": "Centered Hero",
+    "description": "Symmetrical centered stack (headline, short blurb, paired call-to-action buttons) resting on one wide full-bleed picture, with nothing on either flank competing.",
+    "isReady": true,
+    "category": "Gallery - Hero",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "payment-form",
+    "name": "Checkout Form",
+    "description": "Long sectioned form running beside a summary that stays visible while the fields scroll and recalculates as they change, ending on a terminal confirm of the total. Sections run contact, address, delivery choice, then card details.",
+    "isReady": true,
+    "category": "Form - Checkout",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "checkout-wizard",
+    "name": "Checkout Wizard",
+    "description": "Multi-step checkout, cart, order, and payment wizard with a running summary that recalculates as answers change. It adapts to its host width, renders the summary first on narrow surfaces, validates every forward path, and completes locally without sending payment.",
+    "isReady": true,
+    "category": "Form - Checkout",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "classic-gallery",
+    "name": "Classic Gallery",
+    "description": "Uniform grid of equal-ratio media tiles under a centered intro, with filter tabs that narrow the set in place. Regular rhythm, unlike the variable-height masonry variant.",
+    "isReady": true,
+    "category": "Gallery - Basic",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-collapsible",
+    "name": "Collapsible Table",
+    "description": "Several tables on one page, each in a collapsible card with its own columns — for groups that do not share a schema, where one table would stand full of empty cells. One time range drives them all, and rows expand into a history chart. Accounts, integrations, sections, sort, expand, or collapse.",
+    "isReady": true,
+    "category": "Table - Grouped",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-comparison",
+    "name": "Comparison Table",
+    "description": "Transposed matrix that puts candidates in the columns and criteria in grouped rows, with a pinned label column that survives horizontal scroll, columns you can swap or add, and best-in-row marks you can toggle. Compare, comparison, matrix, spec sheet, feature grid, pricing table, benchmark, frozen column, sticky column, or side-by-side.",
+    "isReady": true,
+    "category": "Table - Comparison",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "contact-form",
+    "name": "Contact Form",
+    "description": "Flat single-column form mixing control types (text, pill toggles, dropdowns, long free-text) landing on one full-width submit. No steps, no branching, no summary rail.",
+    "isReady": true,
+    "category": "Form - Basic",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "course-detail",
+    "name": "Course Detail",
+    "description": "Long-form sales page for a single offering, in two columns — read the pitch, then enroll from a sticky rail. The main column holds a preview poster with a fact row, an about block with skill chips, a module syllabus whose sections collapse module by module, an instructor card, reviews with a scored-aspects panel, and a FAQ; the rail holds the price, a self-paced or cohort start picker, and a weekly-pace slider that computes a finish date. The shape for any offering with a curriculum and a purchase panel — a course, class, masterclass, bootcamp, workshop, or training.",
+    "isReady": true,
+    "category": "Content - Course Detail",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard-comparison",
+    "name": "Data Dashboard",
+    "description": "Comparison-heavy analytics behind a persistent filter bar: tiles that each carry an inline sparkline and several period-over-period deltas, then segmented breakdowns underneath. Every number is shown against another number.",
+    "isReady": true,
+    "category": "Dashboard - Comparison",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "form-wizard-dialog",
+    "name": "Dialog Wizard",
+    "description": "Step through a short flow in a dialog, overlay, or popup launched from the page underneath, which stays where it was. Compact step markers and a pinned action row inside a constrained width, rather than the full page a wizard usually gets. Best for two to four short steps — setup, invite, schedule, onboarding — where losing the context underneath would cost more than the flow is worth.",
+    "isReady": true,
+    "category": "Form - Wizard Dialog",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "documentation",
+    "name": "Documentation Catalog",
+    "description": "Reference landing that is pure wayfinding: a banner above a grid of category cards linking into sections, with no article content on the surface itself.",
+    "isReady": true,
+    "category": "Content - Documentation Catalog",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "documentation-design",
+    "name": "Documentation Design",
+    "description": "Reference article alternating prose with live rendered examples: an interactive preview, a property table, paired do and don't comparisons, and copyable code blocks.",
+    "isReady": true,
+    "category": "Content - Documentation Design",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "documentation-technical",
+    "name": "Documentation Technical",
+    "description": "Reference article ordered as sequential numbered steps with code at each stage, plus callout cards for prerequisites and onward links. A linear walkthrough rather than a browsable reference.",
+    "isReady": true,
+    "category": "Content - Documentation Technical",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard-scorecard",
+    "name": "Executive Summary Dashboard",
+    "description": "Report-shaped analytics with a prose rail beside the charts: a scorecard of headline numbers with period deltas and status coloring, goal-attainment bars, a trend grid, and a written commentary column that folds beneath the content when narrow.",
+    "isReady": true,
+    "category": "Dashboard - Scorecard",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "file-explorer",
+    "name": "File Explorer",
+    "description": "Hierarchical browser that drills through nested levels as adjacent columns rather than replacing the list each time, with breadcrumb history, switchable list and grid density, and a metadata pane for the selected node.",
+    "isReady": true,
+    "category": "Tools - File Explorer",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-filter",
+    "name": "Filterable Table",
+    "description": "Flat row collection built around progressive filtering: a token bar that escalates into full query syntax, saved views that persist a filter set, column and grouping options, and a resizable detail pane.",
+    "isReady": true,
+    "category": "Table - Filtering",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "form-wizard",
+    "name": "Form Wizard",
+    "description": "Linear multi-step form that moves through one panel at a time, with a horizontal progress track pinned above rather than running down a rail, so every step keeps the full content width for its fields. Only the current step renders, unlike an accordion where each section expands into one long scrolling form. Each advance is validated, and a step left broken stays flagged to jump back to.",
+    "isReady": true,
+    "category": "Form - Wizard",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard-cohort-funnel",
+    "name": "Funnel & Cohort Dashboard",
+    "description": "Analytics for sequence and retention questions, pairing two shapes a plain dashboard cannot hold: a staged funnel where each step reads as drop-off against the one before, and a two-axis cohort matrix rendered as a heatmap.",
+    "isReady": true,
+    "category": "Dashboard - Funnel & Cohort",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "gallery-hero",
+    "name": "Gallery Hero",
+    "description": "Centered stack (headline, short blurb, call-to-action buttons) resolving into a multi-image photo grid rather than one wide full-bleed picture, so the imagery reads as a set.",
+    "isReady": true,
+    "category": "Gallery - Hero",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-grouped",
+    "name": "Grouped Table",
+    "description": "Row collection bundled into collapsible sections with per-group counts, so a long list reads as a handful of blocks that expand and collapse. Query filtering and a resizable inspector for the selected row.",
+    "isReady": true,
+    "category": "Table - Grouped",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "ide",
+    "name": "IDE",
+    "description": "Dense multi-pane workspace of resizable, collapsible regions: a hierarchy tree on one flank, a single read-only code pane in the middle, a docked drawer along the bottom, an inspector opposite. Drag a divider to resize or collapse any of them.",
+    "isReady": true,
+    "category": "Tools - IDE",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-inbox",
+    "name": "Inbox Table",
+    "description": "Two-pane message queue: the table indexes a reading pane rather than being the destination, with a divider you drag to resize. Rows stack when the table narrows, not the window; threads read as collapsible messages; replying opens a composer that leaves the list live.",
+    "isReady": true,
+    "category": "Table - Split Pane",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "incident-console",
+    "name": "Incident Console",
+    "description": "Dense row queue with an inspector: severity-coded rows grouped by status, a search filter bar, a segmented status control, and a resizable detail pane for the selected row that opens as a bottom sheet on a phone. Rows, not cards, sized for scanning volume.",
+    "isReady": true,
+    "category": "Tools - Incident Console",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "form-wizard-inline",
+    "name": "Inline Wizard",
+    "description": "Accordion wizard stacking every step in one column: the active step expands in place while finished ones collapse to a single line carrying their result and a way back in. Steps that run themselves expand into a nested stepper that ticks check by check and halts the column where one fails. Best when later steps depend on what earlier ones decided.",
+    "isReady": true,
+    "category": "Form - Wizard Inline",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "kanban-board",
+    "name": "Kanban Board",
+    "description": "Horizontal lanes of draggable cards where the column itself is the status, so drag and drop between lanes is the state change. Fixed columns, variable-height cards.",
+    "isReady": true,
+    "category": "Tools - Kanban Board",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "login-card",
+    "name": "Login Card",
+    "description": "Credential form inside an elevated centered card, third-party provider buttons separated from the fields by a divider, secondary sign-up and legal links beneath.",
+    "isReady": true,
+    "category": "Login - Card",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "login-split",
+    "name": "Login Split",
+    "description": "Credential form filling one half of a two-pane split, full-bleed media holding the other. Same fields as the card variant, but the layout carries brand imagery.",
+    "isReady": true,
+    "category": "Login - Split",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "login-sso",
+    "name": "Login SSO",
+    "description": "Progressive credential flow that branches on input: the email domain resolves an identity provider and redirects, with a password path as fallback. Two-stage rather than one form.",
+    "isReady": true,
+    "category": "Login - SSO",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "messaging-shell",
+    "name": "Messaging Shell",
+    "description": "Team messaging app frame: side navigation of channels and direct messages with presence and unread counts, a message stream with a composer, and a thread panel that opens from a message's replies. Dense rows, zero cards.",
+    "isReady": false,
+    "category": "Shell - Messaging",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "mixed-gallery",
+    "name": "Mixed Gallery",
+    "description": "Masonry grid of variable-height tiles that pack against each other instead of cropping to a shared ratio, captioned per tile. Irregular rhythm, unlike the uniform gallery.",
+    "isReady": true,
+    "category": "Gallery - Mixed",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "detail-page",
+    "name": "Order Detail",
+    "description": "Single-record detail in two columns: a summary header with status and actions, a repeating line-item list, a totals block that sums it, and a chronological activity timeline in the rail. The shape for any record holding children plus a history: a customer order with shipping, an invoice, a transaction, or a job.",
+    "isReady": true,
+    "category": "Content - Order Detail",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "editor",
+    "name": "Page Editor",
+    "description": "Two-pane authoring workspace: a side panel with Blocks and Properties tabs beside a live canvas. Add blocks from the Blocks tab, select one to edit it in Properties and see it render immediately, and reorder blocks with move up and move down.",
+    "isReady": true,
+    "category": "Tools - Page Editor",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard-composition",
+    "name": "Portfolio Dashboard",
+    "description": "Analytics for a value-over-time question: balance and change tiles above a stacked area chart of composition through time, closing on a ranked table of the largest contributors.",
+    "isReady": true,
+    "category": "Dashboard - Portfolio",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "product-detail",
+    "name": "Product Detail",
+    "description": "Single-item detail pairing a media gallery with a selection column: variant swatches, a quantity stepper, primary and secondary commit actions, and collapsible specification sections below.",
+    "isReady": true,
+    "category": "Content - Product Detail",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "product-gallery",
+    "name": "Product Gallery",
+    "description": "Uniform card grid where every tile carries media, title, supporting line, and a price. Browse-to-select only, with no filtering and no detail surface.",
+    "isReady": true,
+    "category": "Gallery - Product",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard-progress",
+    "name": "Project Status Dashboard",
+    "description": "Status analytics mixing progress and time-axis shapes: a completion donut, a horizontal timeline of dated bars against a today marker, a per-owner table with progress and status, an at-risk list, and a burndown.",
+    "isReady": true,
+    "category": "Dashboard - Project Status",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-page",
+    "name": "Searchable Table",
+    "description": "Flat table of uniform rows under a block of record-level facts, narrowed three ways at once — a full-text search box, a scope toggle, and per-column popovers — with sortable and filterable columns, per-row hover detail, and totals derived from the visible rows that flag themselves as partial while a filter is on. The shape for one homogeneous list, not nested rows or groups with their own columns.",
+    "isReady": true,
+    "category": "Table - Basic",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "dashboard-alert-rail",
+    "name": "Service Monitoring Dashboard",
+    "description": "Always-on analytics with a triage rail: status-colored tiles with sparklines, multi-series time charts over a switchable window, and an independently scrolling alert column that folds into the content when narrow.",
+    "isReady": true,
+    "category": "Dashboard - Monitoring",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "settings-dialog",
+    "name": "Settings Dialog",
+    "description": "Preferences inside a modal container with searchable section navigation, so configuration happens without leaving whatever is underneath. Grouped toggles, live preview of appearance choices, rebindable shortcuts.",
+    "isReady": true,
+    "category": "Settings - Dialog",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "settings",
+    "name": "Settings Form",
+    "description": "Preferences as one continuously scrolling form, sections stacked in order with no navigation between them. The simplest settings shape: everything reachable by scrolling.",
+    "isReady": true,
+    "category": "Settings - Form",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "settings-sidebar",
+    "name": "Settings Panels",
+    "description": "Preferences split into nav-switched panels: a persistent section list swaps the pane beside it, and rows edit in place rather than opening a separate form.",
+    "isReady": true,
+    "category": "Settings - Panels",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "shell-nav",
+    "name": "Shell Nav",
+    "description": "Application frame combining both navigation axes: a top menu bar with command-palette search over a resizable hierarchy rail, wrapping placeholder content. For when one axis is not enough.",
+    "isReady": true,
+    "category": "Shell - Top Nav + Left Sidebar",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "side-gallery",
+    "name": "Side Gallery",
+    "description": "Asymmetric split section: a copy column of headline, supporting text, and links held against a clustered image collage opposite. Deliberately off-balance, unlike the centered hero.",
+    "isReady": true,
+    "category": "Gallery - Side",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "shell-side-nav",
+    "name": "Side Nav",
+    "description": "Application frame with a single collapsible, resizable left rail carrying grouped history and search, wrapping the main content. Vertical navigation only, no top bar.",
+    "isReady": true,
+    "category": "Shell - Left Sidebar",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table",
+    "name": "Simple Table",
+    "description": "Flat row collection where columns sort, rows select into a bulk-action toolbar, and each row carries an overflow menu. Sortable but ungrouped, with no detail pane, the baseline shape.",
+    "isReady": true,
+    "category": "Table - Basic",
+    "isHiddenFromOverview": true
+  },
+  {
+    "slug": "theme-showcase",
+    "name": "Theme Showcase",
+    "description": "Multi-surface comparison shell: sample product screens (a storefront with an account dialog, checkout, chat, activity and inventory) rendered in the active theme on one responsive canvas. A theme preview and design-system showcase, with an embeddable content view for an existing app shell.",
+    "isReady": true,
+    "category": "Shell - Top Nav",
+    "isHiddenFromOverview": true
+  },
+  {
+    "slug": "shell-top-nav",
+    "name": "Top Nav",
+    "description": "Application frame with horizontal navigation only: a centered bar whose items open full-width mega-menu panels, over placeholder content that keeps the entire width.",
+    "isReady": true,
+    "category": "Shell - Top Nav",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "table-tree",
+    "name": "Tree Table",
+    "description": "Hierarchical table where every parent row rolls up from its children — a code repository whose folders show the newest commit beneath them, beside a detail sidebar and a rendered README. Columns resize, siblings sort within their own level, arrow keys walk the rows, and search prunes the tree to matching branches.",
+    "isReady": true,
+    "category": "Table - Tree/Hierarchical List",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "form-two-column",
+    "name": "Two-column Form",
+    "description": "Form split into two columns beneath a hero header: inputs on one flank, a persistent context panel opposite that stays put while the fields scroll. Flat, single submit, no steps.",
+    "isReady": true,
+    "category": "Form - Two-column",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "form-wizard-vertical",
+    "name": "Vertical Wizard",
+    "description": "Multi-step wizard with the steps in a fixed left rail that stays visible while the form scrolls, plus a side panel whose guidance follows the focused field. Suits long or unequal steps carrying uploads, previews, and dense review metadata. As width tightens the guidance drops first, then the rail rotates into a horizontal stepper above the form.",
+    "isReady": true,
+    "category": "Form - Wizard Vertical",
+    "isHiddenFromOverview": false
+  },
+  {
+    "slug": "work-item-detail",
+    "name": "Work Item Detail",
+    "description": "Single work-item detail in two columns: a title with a status selector, a description, a subtask checklist with progress, an attachments block, and a comment and activity feed in the main column, plus a property rail with assignee, dates, labels, and linked items. The shape for any tracked item with children, properties, and a comment history — a task, ticket, issue, story, bug, card, request, or work item.",
+    "isReady": true,
+    "category": "Content - Work Item Detail",
+    "isHiddenFromOverview": false
+  }
+];

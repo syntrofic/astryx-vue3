@@ -1,167 +1,108 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
+import {ClickableCard} from '@syntrofic/core/ClickableCard';
 import {Divider} from '@syntrofic/core/Divider';
 import {EmptyState} from '@syntrofic/core/EmptyState';
-import {createMarkdownHeadingLinks, Markdown} from '@syntrofic/core/Markdown';
-import {HStack, VStack} from '@syntrofic/core/Stack';
+import {Markdown} from '@syntrofic/core/Markdown';
+import {Section} from '@syntrofic/core/Section';
+import {VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import {ToggleButton, ToggleButtonGroup} from '@syntrofic/core/ToggleButton';
-import {BLOG_POSTS, BLOG_TYPES, blogLink, blogMarkdown, blogPath, blogTypeLabel, blogPublicPath} from '../data/blog';
-import {useSiteSection} from '../router';
-import BlogCover from './BlogCover.vue';
-import BlogByline from './BlogByline.vue';
-import BlogArticleHeading from './BlogArticleHeading.vue';
+import {BLOG_POSTS, BLOG_TYPES, blogLink, blogPath, blogTypeLabel, type BlogPost} from '../data/blog';
+import {useRoute, useSiteSection} from '../router';
+import BlogCard from '../components/blog/BlogCard.vue';
+import AuthorByline from '../components/blog/AuthorByline.vue';
+import BlogCover from '../components/blog/BlogCover.vue';
+import ArticleHeading from '../components/blog/ArticleHeading.vue';
+import BlogCodeBlock from '../components/blog/BlogCodeBlock.vue';
+import BlogThemedImage from '../components/blog/BlogThemedImage.vue';
 
-const props = withDefaults(defineProps<{docSlug?: string; mode?: 'light' | 'dark'}>(), {mode: 'light'});
-const activeType = ref('all');
-const headingPlugins = [createMarkdownHeadingLinks()];
-const articleComponents = {heading: BlogArticleHeading};
-const post = computed(() => BLOG_POSTS.find(item => item.slug === props.docSlug));
-const types = BLOG_TYPES.map(([value, label]) => ({
-  value, label, count: BLOG_POSTS.filter(post => post.type === value).length,
-})).filter(type => type.count > 0);
-const visible = computed(() => activeType.value === 'all'
-  ? BLOG_POSTS : BLOG_POSTS.filter(item => item.type === activeType.value));
-function chooseType(type: string | string[] | null): void {
-  activeType.value = typeof type === 'string' ? type : 'all';
-}
-
-function articleText(body: string, slug: string): string {
-  return blogMarkdown(body.replace(/^(\s*```tsx) live\s*$/gm, '$1'), slug, props.mode);
-}
-
+const props = withDefaults(defineProps<{docSlug?: string; mode?: 'light'|'dark'}>(), {docSlug: '', mode: 'light'});
 useSiteSection('blog');
+useRoute();
+const activeType = ref<'all'|string>('all');
+const published = computed(() => BLOG_POSTS);
+const types = computed(() => BLOG_TYPES.map(([value]) => value).filter(type => published.value.some(post => post.type === type)));
+const counts = computed(() => Object.fromEntries([['all', published.value.length], ...types.value.map(type => [type, published.value.filter(post => post.type === type).length])]));
+const filtered = computed(() => activeType.value === 'all' ? published.value : published.value.filter(post => post.type === activeType.value));
+const feature = computed(() => activeType.value === 'all' ? filtered.value[0] : undefined);
+const rest = computed(() => feature.value ? filtered.value.slice(1) : filtered.value);
+const post = computed(() => props.docSlug ? BLOG_POSTS.find(entry => entry.slug === props.docSlug) : undefined);
+function prepareMarkdown(markdown: string, slug: string): string {
+  const segment = /(```[\s\S]*?```|`[^`]+?`)|(?<!!)\[([^\]]*?)\]\(([^\s)]+)\)/g;
+  return markdown.replace(segment, (match, code: string|undefined, _label: string, url: string) =>
+    code ? match : match.replace(url, blogLink(url, slug)));
+}
+const body = computed(() => post.value ? prepareMarkdown(post.value.body, post.value.slug) : '');
+const markdownComponents = {heading: ArticleHeading, image: BlogThemedImage, code: BlogCodeBlock};
+function relatedHref(href: string, slug: string) { return blogLink(href, slug); }
 </script>
 
 <template>
-  <div class="s-page blog-page">
-    <div class="site-container blog-page__content">
-      <VStack v-if="!docSlug" :gap="10">
-        <VStack :gap="2">
-          <Heading :level="1" type="display-1" justify="center">Blog</Heading>
-          <Text color="secondary" justify="center">Releases, guides, and stories on building Astryx for humans and agents.</Text>
-          <a :href="blogPublicPath('rss.xml')" type="application/rss+xml" class="s-text-link blog-page__feed">RSS feed</a>
-        </VStack>
-        <ToggleButtonGroup v-if="types.length > 1" label="Filter posts by type"
-          :value="activeType" :onChange="chooseType" class="blog-page__filters">
-          <ToggleButton value="all" :label="`All (${BLOG_POSTS.length})`" />
-          <ToggleButton v-for="type in types" :key="type.value" :value="type.value"
-            :label="`${type.label} (${type.count})`" />
-        </ToggleButtonGroup>
-        <div v-if="visible.length" class="blog-page__grid">
-          <article v-for="(item, index) in visible" :key="item.slug"
-            :class="{'blog-page__featured': activeType === 'all' && index === 0}">
-            <a class="blog-page__card" :href="`#${blogPath(item.slug)}`">
-              <BlogCover :post="item" :mode="mode" card :featured="activeType === 'all' && index === 0" />
-              <Text type="supporting" color="secondary">{{ blogTypeLabel(item.type) }}</Text>
-              <Heading :level="2" :type="activeType === 'all' && index === 0 ? 'display-2' : undefined">{{ item.title }}</Heading>
-              <Text color="secondary">{{ item.description }}</Text>
-              <BlogByline :post="item" />
-            </a>
-          </article>
-        </div>
-        <EmptyState v-else title="No posts yet" description="Check back soon for releases, guides, and stories." />
+  <Section v-if="!docSlug" :max-width="800" :padding="6" class="s-page blog-page blog-index">
+    <VStack :gap="10">
+      <VStack :gap="2">
+        <Heading :level="1" type="display-1" justify="center">Blog</Heading>
+        <Text weight="normal" color="secondary" justify="center">Releases, guides, and stories on building Astryx for humans and agents.</Text>
       </VStack>
+      <ToggleButtonGroup v-if="types.length > 1" label="Filter posts by type" :value="activeType" class="blog-index__filters"
+        @change="activeType = String($event ?? 'all')">
+        <ToggleButton value="all" :label="`All (${counts.all ?? 0})`" />
+        <ToggleButton v-for="type in types" :key="type" :value="type" :label="`${blogTypeLabel(type)} (${counts[type] ?? 0})`" />
+      </ToggleButtonGroup>
+      <EmptyState v-if="filtered.length === 0" title="No posts yet" description="Check back soon for releases, guides, and stories." />
+      <VStack v-else :gap="10">
+        <BlogCard v-if="feature" :post="feature" feature />
+        <div v-if="rest.length" class="blog-index__grid">
+          <BlogCard v-for="entry in rest" :key="entry.slug" :post="entry" />
+        </div>
+      </VStack>
+    </VStack>
+  </Section>
 
-      <article v-else-if="post" :key="post.slug" class="blog-page__article">
-        <VStack :gap="10">
-          <VStack :gap="4">
-            <nav aria-label="Breadcrumb" class="blog-page__breadcrumb">
-              <a href="#/blog" class="s-text-link">Blog</a>
-              <span aria-hidden="true"> / </span>
-              <span aria-current="page">{{ blogTypeLabel(post.type) }}</span>
-            </nav>
-            <Heading :level="1" type="display-1">{{ post.title }}</Heading>
-            <Markdown class="blog-page__dek" :children="blogMarkdown(post.dek ?? post.description, post.slug, mode)" />
-            <BlogByline :post="post" full />
-            <Divider />
-          </VStack>
-          <BlogCover :post="post" :mode="mode" />
-          <Markdown class="blog-page__body" :children="articleText(post.body, post.slug)"
-            :heading-level-start="2" :plugins="headingPlugins" :components="articleComponents" />
-          <HStack :gap="1" wrap="wrap">
-            <Badge v-for="tag in post.tags" :key="tag" :label="tag" variant="neutral" />
-          </HStack>
-          <VStack v-if="post.relatedDocs?.length" :gap="3">
+  <Section v-else-if="post" :max-width="800" :padding="6" class="s-page blog-page blog-article">
+    <article>
+      <VStack :gap="6">
+        <nav class="blog-article__breadcrumb" aria-label="Blog breadcrumb"><a href="#/blog">Blog</a><span aria-hidden="true"> / </span><strong>{{ blogTypeLabel(post.type) }}</strong></nav>
+        <VStack :gap="4">
+          <Heading :level="1" type="display-1">{{ post.title }}</Heading>
+          <Text type="large" color="secondary" class="blog-article__dek">{{ post.dek ?? post.description }}</Text>
+          <AuthorByline :post="post" variant="full" />
+        </VStack>
+        <Divider />
+        <BlogCover :post="post" :mode="mode" :featured="true" />
+        <Markdown :children="body" :components="markdownComponents" :heading-level-start="2" class="blog-article__body" />
+        <div v-if="post.tags.length" class="blog-article__tags"><Badge v-for="tag in post.tags" :key="tag" :label="tag" variant="neutral" /></div>
+        <template v-if="post.relatedDocs?.length">
+          <VStack :gap="6">
             <Divider />
             <Heading :level="2" type="display-3">Related</Heading>
-            <div class="blog-page__related">
-              <a v-for="related in post.relatedDocs" :key="related.href" :href="blogLink(related.href, post.slug)"
-                class="s-text-link">{{ related.title }}</a>
+            <div class="blog-article__related">
+              <ClickableCard v-for="doc in post.relatedDocs" :key="doc.href" :label="doc.title" :href="relatedHref(doc.href, post.slug)" :padding="3" variant="muted">
+                <div class="blog-article__related-row"><Text type="body" weight="medium">{{ doc.title }}</Text><span aria-hidden="true">›</span></div>
+              </ClickableCard>
             </div>
           </VStack>
-          <HStack :gap="3" wrap="wrap">
-            <a :href="blogPublicPath(`blog/${post.slug}.txt`)" type="text/plain" class="s-text-link">Plain text</a>
-            <a :href="`https://astryx.atmeta.com/blog/${post.slug}`" class="s-text-link">Read on Astryx</a>
-          </HStack>
-        </VStack>
-      </article>
-      <EmptyState v-else title="Post not found">
-        <template #actions><a href="#/blog" class="s-text-link">All posts</a></template>
-      </EmptyState>
-    </div>
-  </div>
+        </template>
+      </VStack>
+    </article>
+  </Section>
+  <Section v-else :max-width="800" :padding="6"><EmptyState title="Post not found" description="The blog post you are looking for does not exist." /></Section>
 </template>
 
 <style scoped>
-.blog-page {
-  background: var(--color-background-surface);
-}
-.blog-page .blog-page__content {
-  max-width: 848px;
-  padding-block: var(--spacing-6) var(--spacing-10);
-}
-.blog-page__article {
-  max-width: 752px;
-  margin-inline: auto;
-}
-.blog-page__filters {
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.blog-page__feed {
-  align-self: center;
-}
-.blog-page__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-  gap: var(--spacing-10) var(--spacing-5);
-}
-.blog-page__featured {
-  grid-column: 1 / -1;
-}
-.blog-page__card {
-  display: grid;
-  gap: var(--spacing-2);
-}
-.blog-page__card:hover :deep(h2) {
-  text-decoration: underline;
-}
-.blog-page__breadcrumb {
-  display: flex;
-  gap: var(--spacing-1);
-}
-.blog-page__dek {
-  --text-body-size: 1.25rem;
-  --text-body-leading: 2rem;
-}
-.blog-page__body {
-  --text-body-size: 1.0625rem;
-  --text-body-leading: 1.6470588235;
-}
-.blog-page__body :deep([id]) {
-  scroll-margin-block-start: 64px;
-}
-.blog-page__related {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: var(--spacing-2);
-}
-.blog-page__related a {
-  display: block;
-  border-radius: var(--radius-container);
-  padding: var(--spacing-3);
-  background: var(--color-background-muted);
-}
+.blog-index { margin-inline: auto; display: block; }
+.blog-index__filters { flex-wrap: wrap; justify-content: center; }
+.blog-index__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); column-gap: var(--spacing-5); row-gap: var(--spacing-10); }
+.blog-article { margin-inline: auto; display: block; --text-body-size: 1.0625rem; --text-body-leading: 1.6470588235; --text-large-size: 1.25rem; --text-large-leading: 2rem; }
+.blog-article__dek { font-size: 20px; line-height: 2rem; }
+.blog-article__body { font-size: 17px; line-height: 1.647; }
+.blog-article__body :deep(p), .blog-article__body :deep(li) { font-size: 17px; line-height: 1.647; }
+.blog-article__related { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: var(--spacing-2); }
+.blog-article__related-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); }
+.blog-article__breadcrumb { font-size: var(--text-supporting-size); color: var(--color-text-secondary); }
+.blog-article__breadcrumb a { color: inherit; text-decoration: none; }
+.blog-article__breadcrumb strong { color: var(--color-text-primary); font-weight: 600; }
+.blog-article__tags { display: flex; flex-wrap: wrap; gap: var(--spacing-2); }
 </style>

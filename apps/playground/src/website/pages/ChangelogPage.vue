@@ -37,7 +37,11 @@ watch(selection, async (current, _previous, onCleanup) => {
     const data = await load();
     if (!active) return;
     releases.value = data.map(release => ({
-      ...release, body: linkifyReleaseNotes(release.body),
+      ...release,
+      // Registry bodies byte-preserve the upstream release, including its
+      // `# x.y.z` heading. This page already renders that version as the
+      // section heading/anchor, so remove only the duplicate heading here.
+      body: linkifyReleaseNotes(release.body.replace(/^#\s+[^\n]+\n?/, '').trim()),
     }));
     await nextTick();
     if (active) revealSiteSection(resolveRoute(currentPath.value).section);

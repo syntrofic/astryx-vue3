@@ -1,0 +1,143 @@
+/* ============================================================================
+ * Docs kit 共享样式 —— 移植自上游 apps/docsite 的 proseLink.ts、DocPageLayout、
+ * AnchorHeading 与 docs 页面的几何。
+ * 数值逐条来自上游计算样式与 design-spec §4/§5。
+ * ========================================================================== */
+
+/* ---- prose 链接（上游 proseLink.ts：常显 1px accent 下划线，hover 加粗 2px） ---- */
+.docs-prose-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+  color: var(--color-text-accent);
+  border-radius: var(--radius-inner);
+}
+@media (hover: hover) {
+  .docs-prose-link:hover {
+    text-decoration-thickness: 2px;
+    color: var(--color-accent);
+  }
+}
+.docs-prose-link:focus-visible {
+  border-radius: var(--radius-inner);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* chip label：下划线避开命令文本的下延部分（上游 chipOffset） */
+.docs-prose-link--chip {
+  text-underline-offset: 0.2em;
+}
+
+/* ---- DocPageLayout 行布局（上游 styles.row / aside / mobileOutline） ---- */
+.docs-layout-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}
+
+/* 文章本体：17px/1.647 正文覆盖只作用于文章子树（上游 sectionInRow/sectionCentered） */
+.docs-article {
+  --text-body-size: 1.0625rem;
+  --text-body-leading: 1.6470588235;
+  margin-inline: 0 auto;
+  flex-shrink: 1;
+  min-width: 0;
+}
+.docs-article--centered {
+  margin-inline: auto;
+}
+
+.docs-outline-aside {
+  display: block;
+  position: sticky;
+  top: calc(var(--appshell-header-height, 48px) + 24px);
+  align-self: flex-start;
+  flex-shrink: 0;
+  width: 232px;
+}
+
+/* 移动端 On-this-page 跳跃菜单：钉在 app header 之下，不透明底 + 底边线 */
+.docs-mobile-outline {
+  display: none;
+  position: sticky;
+  top: var(--appshell-header-height, 48px);
+  z-index: 1;
+  background-color: var(--color-background-surface);
+  padding-block: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 1024px) {
+  .docs-outline-aside {
+    display: none;
+  }
+  .docs-mobile-outline {
+    display: block;
+  }
+  .docs-article {
+    margin-inline: auto;
+  }
+  /* 有 outline 时移动端选择器自带底边线，标题 Divider 隐藏避免双分隔线 */
+  .docs-title-divider--outline {
+    display: none;
+  }
+}
+
+/* ---- AnchorHeading（上游 anchorHeading row/reveal） ---- */
+.docs-anchor-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-2);
+  scroll-margin-top: calc(
+    var(--appshell-header-height, 48px) + var(--docs-anchor-offset, 0px) + 16px
+  );
+}
+.docs-anchor-heading__reveal {
+  display: inline-flex;
+  flex-shrink: 0;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+/* 粗指针设备不能 hover：常驻可见（上游 @media (hover: none)） */
+@media (hover: none) {
+  .docs-anchor-heading__reveal {
+    opacity: 1;
+  }
+}
+.docs-anchor-heading:hover .docs-anchor-heading__reveal,
+.docs-anchor-heading:focus-within .docs-anchor-heading__reveal {
+  opacity: 1;
+}
+
+/* ---- ProseBlock：p 的 UA margin 会让 VStack gap 双倍，归零（上游 styles.prose） ---- */
+.docs-prose {
+  max-width: 800px;
+  margin-block: 0;
+}
+
+/* ---- PackageStubPage README 标题节奏（上游 headingStyles） ---- */
+.docs-readme h1,
+.docs-readme h2,
+.docs-readme h3 {
+  margin-block-start: var(--spacing-6);
+  margin-block-end: var(--spacing-3);
+  scroll-margin-top: calc(
+    var(--appshell-header-height, 48px) + var(--docs-anchor-offset, 0px) + 16px
+  );
+}
+.docs-readme h4,
+.docs-readme h5,
+.docs-readme h6 {
+  margin-block-start: var(--spacing-4);
+  margin-block-end: var(--spacing-2);
+  scroll-margin-top: calc(
+    var(--appshell-header-height, 48px) + var(--docs-anchor-offset, 0px) + 16px
+  );
+}

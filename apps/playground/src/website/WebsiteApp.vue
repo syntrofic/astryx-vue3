@@ -2,7 +2,7 @@
 /**
  * 官网根组件：主题（官方 astryx 品牌主题）+ Toast 宿主 + hash 路由 + 页头/页脚。
  */
-import {computed, defineAsyncComponent, onMounted, ref, watch} from 'vue';
+import {computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch} from 'vue';
 import {Theme} from '@syntrofic/core/theme';
 import {ToastViewport} from '@syntrofic/core/Toast';
 import {useRoute} from './router';
@@ -25,6 +25,7 @@ const StorybookPage = defineAsyncComponent(() => import('./pages/storybook/Story
 const StorybookLinkPage = defineAsyncComponent(() => import('./pages/storybook/StorybookLinkPage.vue'));
 const SandboxPage = defineAsyncComponent(() => import('./pages/sandbox/SandboxPage.vue'));
 const CommunityPage = defineAsyncComponent(() => import('./pages/CommunityPage.vue'));
+const NotFoundPage = defineAsyncComponent(() => import('./pages/NotFoundPage.vue'));
 const ThemeEditorAppPreview = defineAsyncComponent(() => import('./pages/themeEditor/ThemeEditorAppPreview.vue'));
 
 const {route} = useRoute();
@@ -41,29 +42,34 @@ const PAGES = {
   storybook: StorybookPage,
   sandbox: SandboxPage,
   community: CommunityPage,
+  'not-found': NotFoundPage,
   'theme-preview': ThemeEditorAppPreview,
 } as const;
 
 const currentPage = computed(() => PAGES[route.value.page] ?? HomePage);
 const isSandbox = computed(() => route.value.page === 'sandbox');
 
-// 官方站点的明暗切换（Theme mode），默认浅色。
-const mode = ref<'light' | 'dark'>('light');
-try {
-  const stored = window.localStorage.getItem('astryx-site-mode');
-  if (stored === 'dark' || stored === 'light') mode.value = stored;
-} catch {
-  /* localStorage 不可用时保持默认 */
-}
+// Upstream providers.tsx: first paint stays `system`; after mount the concrete
+// mode follows the OS until the reader manually toggles it. No persistence.
+type ConcreteMode = 'light' | 'dark';
+type RawThemeMode = 'system' | ConcreteMode;
+const OS_DARK_SCHEME = '(prefers-color-scheme: dark)';
+const themeMode = ref<RawThemeMode>('system');
+const osMode = ref<ConcreteMode>('light');
+const isManual = ref(false);
+const mode = computed<ConcreteMode>(() => themeMode.value === 'system' ? osMode.value : themeMode.value);
+
+const readOsMode = (): ConcreteMode =>
+  typeof window !== 'undefined' && window.matchMedia(OS_DARK_SCHEME).matches ? 'dark' : 'light';
 
 const toggleTheme = () => {
-  mode.value = mode.value === 'dark' ? 'light' : 'dark';
-  try {
-    window.localStorage.setItem('astryx-site-mode', mode.value);
-  } catch {
-    /* noop */
-  }
+  const shown = themeMode.value === 'system' ? readOsMode() : themeMode.value;
+  isManual.value = true;
+  themeMode.value = shown === 'dark' ? 'light' : 'dark';
 };
+
+let schemeListener: ((event: MediaQueryListEvent) => void) | null = null;
+let schemeMedia: MediaQueryList | null = null;
 
 watch(
   () => route.value,
@@ -76,6 +82,18 @@ watch(
 
 onMounted(() => {
   document.documentElement.style.scrollBehavior = route.value.storyCanvas || isSandbox.value || route.value.page === 'theme-preview' ? 'auto' : 'smooth';
+  schemeMedia = window.matchMedia(OS_DARK_SCHEME);
+  const sync = () => {
+    osMode.value = schemeMedia?.matches ? 'dark' : 'light';
+    if (!isManual.value) themeMode.value = osMode.value;
+  };
+  schemeListener = sync;
+  sync();
+  schemeMedia.addEventListener('change', sync);
+});
+
+onUnmounted(() => {
+  if (schemeMedia && schemeListener) schemeMedia.removeEventListener('change', schemeListener);
 });
 </script>
 
@@ -87,15 +105,15 @@ onMounted(() => {
     <StorybookPage :key="`${route.docSlug}?${route.storyCanvas.settings ?? ''}`"
       :doc-slug="route.docSlug" :standalone="route.storyCanvas" />
   </ToastViewport>
-  <Theme v-else :theme="astryxTheme" :mode="mode">
+  <Theme v-else :theme="astryxTheme" :mode="themeMode">
     <ToastViewport>
       <div class="site">
-        <SiteHeader :page="route.page" :mode="mode" @toggle-theme="toggleTheme" />
+        <SiteHeader :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme" />
         <main>
           <component :is="currentPage" :doc-slug="route.docSlug"
-            v-bind="route.page === 'blog' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
+            v-bind="route.page === 'blog' || route.page === 'playground' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
         </main>
-        <SiteFooter :mode="mode" @toggle-theme="toggleTheme" />
+        <SiteFooter />
       </div>
     </ToastViewport>
   </Theme>

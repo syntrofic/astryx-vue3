@@ -1,0 +1,11 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+
+/*
+ * Base layers for the playground preview document — same imports the site
+ * shell uses (globals.css) so core components render identically inside the
+ * sandboxed iframe. No theme CSS files: themes are runtime-injected by the
+ * Theme component (see themeInjection.ts), which is how the preview can
+ * apply both seed themes and custom-authored ones uniformly.
+ */
+@import '@syntrofic/core/reset.css';
+@import '@syntrofic/core/tokens.css';

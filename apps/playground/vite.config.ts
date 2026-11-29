@@ -134,7 +134,7 @@ export default defineConfig({
   css: {lightningcss: {exclude: 4 | 1048576}},
   build: {
     rolldownOptions: {
-      input: ['index.html', 'iframe.html', 'storybook/index.html', 'storybook/iframe.html']
+      input: ['index.html', 'iframe.html', 'playground-preview.html', 'storybook/index.html', 'storybook/iframe.html']
         .map(file => fileURLToPath(new URL(file, import.meta.url))),
     },
   },

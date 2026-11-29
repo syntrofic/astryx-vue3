@@ -24,39 +24,10 @@ import '../data/themes';
 import './homeHeroCards.css';
 import {navigate} from '../router';
 import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/brandMarks';
+import homeMetadata from '../data/homeMetadata.generated.json';
+import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
 
-const POSTS = [
-  {
-    title: 'Astryx is now available in v0',
-    slug: 'astryx-is-now-available-in-v0',
-    cover: '/website/blog/v0-cover.png',
-    author: 'Astryx team',
-    avatar: '/website/blog/astryx-team.png',
-    date: 'Nov 14, 2026',
-    read: '1 min read',
-    hero: true,
-  },
-  {
-    title: 'Astryx Meetup SF: Are Design Systems Still Valuable?',
-    slug: 'astryx-meetup-are-design-systems-still-valuable',
-    cover: '/website/blog/meetup-cover.jpg',
-    author: 'Catherine',
-    avatar: '/website/blog/author-catherine.png',
-    date: 'Nov 13, 2026',
-    read: '2 min read',
-    hero: false,
-  },
-  {
-    title: 'Building for people and agents at Meta San Francisco',
-    slug: 'building-for-people-and-agents',
-    cover: '/website/blog/people-agents-cover.png',
-    author: 'Liya, Catherine',
-    avatar: '/website/blog/author-liya.png',
-    date: 'Nov 3, 2026',
-    read: '1 min read',
-    hero: false,
-  },
-];
+
 
 // 官方 Templates 卡拼贴：7 张 214×154 卡片的绝对定位（相对卡内媒体区，已扣除 padding）
 const COLLAGE_SLOTS = [
@@ -74,6 +45,35 @@ const THEME_PRODUCTS = [
   {name: 'Pancakes', image: '/website/themes/butter-headphones.webp', price: '$12'},
   {name: 'Belgian Waffle', image: '/website/themes/butter-backpack.webp', price: '$10'},
 ];
+
+const coreComponentCount = homeMetadata.coreComponentCount;
+
+const publishedPosts = computed(() => BLOG_POSTS.filter(post => !post.draft));
+const showcasePosts = computed(() => publishedPosts.value.slice(0, 3).map(post => {
+  const authors = post.authors.map(blogAuthor);
+  return {
+    slug: post.slug,
+    title: post.title,
+    cover: post.coverImage ? blogImage(post.coverImage, siteTheme.mode) : '',
+    coverAlt: post.coverAlt ?? '',
+    authors,
+    authorNames: authors.map(author => author.name).join(', '),
+    date: blogDate(post.date),
+    read: `${post.readingTimeMinutes} min read`,
+  };
+}));
+const featurePosts = computed(() => {
+  const posts = showcasePosts.value;
+  return posts.length >= 3 ? posts.slice(0, 1) : posts;
+});
+const compactPosts = computed(() => {
+  const posts = showcasePosts.value;
+  return posts.length >= 3 ? posts.slice(1, 3) : [];
+});
+const showcaseSurface = ref<HTMLElement | null>(null);
+const discoverStage = ref<HTMLElement | null>(null);
+const discoverSpread = ref(false);
+let discoverObserver: IntersectionObserver | undefined;
 
 const go = (path: string) => navigate(path);
 const siteTheme = useTheme();
@@ -164,6 +164,31 @@ onMounted(() => {
   };
   mounted.value = true;
   releaseHeroAssets = prewarmHeroPhotos();
+  const updateNavMode = () => {
+    const top = showcaseSurface.value?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+    if (top <= 48) document.body.setAttribute('data-nav-mode', 'surface');
+    else document.body.removeAttribute('data-nav-mode');
+  };
+  updateNavMode();
+  window.addEventListener('scroll', updateNavMode, {passive: true});
+  window.addEventListener('resize', updateNavMode, {passive: true});
+  const releaseNavMode = () => {
+    window.removeEventListener('scroll', updateNavMode);
+    window.removeEventListener('resize', updateNavMode);
+  };
+  releaseEnvironment = ((previous) => () => {
+    previous?.();
+    releaseNavMode();
+  })(releaseEnvironment);
+  if (discoverStage.value) {
+    discoverObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        discoverSpread.value = true;
+        discoverObserver?.disconnect();
+      }
+    }, {threshold: 0.4});
+    discoverObserver.observe(discoverStage.value);
+  }
   if (narrow.value || reduced.value) {
     cardsShown.value = true;
   } else {
@@ -176,6 +201,8 @@ onMounted(() => {
   }
 });
 onBeforeUnmount(() => {
+  discoverObserver?.disconnect();
+  document.body.removeAttribute('data-hero-dark');
   releaseEnvironment?.();
   releaseHeroAssets?.();
   if (cardsFrame !== undefined) window.cancelAnimationFrame(cardsFrame);
@@ -184,6 +211,12 @@ watchEffect(onCleanup => {
   if (!mounted.value || narrow.value || reduced.value || hidden.value || hovered.value || focused.value || touching.value) return;
   const timer = window.setInterval(() => goTo(current.value + 1), HOME_THEME_INTERVAL);
   onCleanup(() => window.clearInterval(timer));
+});
+
+watchEffect(() => {
+  if (!mounted.value) return;
+  if (slide.value.dark) document.body.setAttribute('data-hero-dark', '');
+  else document.body.removeAttribute('data-hero-dark');
 });
 </script>
 
@@ -308,7 +341,7 @@ watchEffect(onCleanup => {
             <div class="s-hero-points__bar" aria-hidden="true"><span :style="{width: slide.points / slide.total * 100 + '%'}" /></div>
             <div class="s-hero-points__person">
               <img src="/website/hero/avatar-ami-pena.webp" alt="" loading="lazy" />
-              <span>{{ slide.member }}</span>
+              <span>Ami Pena</span>
             </div>
           </div>
         </div>
@@ -328,7 +361,7 @@ watchEffect(onCleanup => {
     </Theme>
 
     <!-- ==================================================== WHITE SURFACE -->
-    <div class="s-surface">
+    <div ref="showcaseSurface" class="s-surface">
       <div class="site-container">
         <!-- Start anywhere / feature cards -->
         <section class="s-section" aria-labelledby="start-anywhere">
@@ -385,7 +418,7 @@ watchEffect(onCleanup => {
 
             <div class="s-feature-col">
               <div class="s-feature-card">
-                <h3 class="s-feature-card__title">Over 190 components</h3>
+                <h3 class="s-feature-card__title">Over {{ coreComponentCount }} components</h3>
                 <p class="s-feature-card__desc">
                   Accessible and themeable React components with built-in spacing,
                   dark mode, and flexible styling.
@@ -432,8 +465,8 @@ watchEffect(onCleanup => {
                 </p>
                 <a
                   class="s-text-link s-feature-card__link"
-                  href="#/docs/getting-started"
-                  @click.prevent="go('/docs/getting-started')">
+                  href="#/docs/cli"
+                  @click.prevent="go('/docs/cli')">
                   Explore <span aria-hidden="true">→</span>
                 </a>
                 <div class="s-feature-card__media">
@@ -522,9 +555,8 @@ watchEffect(onCleanup => {
               </p>
               <a
                 class="s-text-link s-power__link"
-                href="https://github.com/meta/astryx"
-                target="_blank"
-                rel="noopener noreferrer">
+                href="#/community"
+                @click.prevent="go('/community')">
                 Learn how to contribute <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -539,9 +571,8 @@ watchEffect(onCleanup => {
               </p>
               <a
                 class="s-text-link s-power__link"
-                href="https://astryx.atmeta.com/changelog"
-                target="_blank"
-                rel="noopener noreferrer">
+                href="#/changelog"
+                @click.prevent="go('/changelog')">
                 See what's new <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -549,54 +580,59 @@ watchEffect(onCleanup => {
         </section>
 
         <!-- Stay in the know -->
-        <section class="s-section" aria-labelledby="stay-in-the-know">
+        <section v-if="showcasePosts.length > 0" class="s-section" aria-labelledby="stay-in-the-know">
           <div class="s-section__heading-row">
             <h2 id="stay-in-the-know" class="s-display">Stay in the know</h2>
             <a
               class="s-text-link"
-              href="#/blog">
+              href="#/blog"
+              @click.prevent="go('/blog')">
               View all posts <span aria-hidden="true">→</span>
             </a>
           </div>
 
-          <div class="s-blog">
+          <div class="s-blog" :class="{'s-blog--two-up': showcasePosts.length <= 2}">
             <article
               class="s-post-card s-post-card--hero"
-              v-for="post in POSTS.filter(item => item.hero)"
-              :key="post.title">
+              v-for="post in featurePosts"
+              :key="post.slug">
               <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
-                <img :src="post.cover" :alt="post.title" loading="lazy" />
+                <img v-if="post.cover" :src="post.cover" :alt="post.coverAlt" loading="lazy" />
               </a>
               <h3 class="s-post-card__title">{{ post.title }}</h3>
               <div class="s-post-card__meta">
                 <span class="s-post-card__author">
-                  <img :src="post.avatar" alt="" loading="lazy" />
-                  {{ post.author }}
+                  <span class="s-post-card__avatars" aria-hidden="true">
+                    <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                  </span>
+                  {{ post.authorNames }}
                 </span>
-                <span>·</span>
+                <span aria-hidden="true" class="s-post-card__separator" />
                 <span>{{ post.date }}</span>
-                <span>·</span>
+                <span aria-hidden="true" class="s-post-card__separator" />
                 <span>{{ post.read }}</span>
               </div>
             </article>
 
-            <div class="s-blog__side">
+            <div v-if="compactPosts.length > 0" class="s-blog__side">
               <article
                 class="s-post-card"
-                v-for="post in POSTS.filter(item => !item.hero)"
-                :key="post.title">
+                v-for="post in compactPosts"
+                :key="post.slug">
                 <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
-                  <img :src="post.cover" :alt="post.title" loading="lazy" />
+                  <img v-if="post.cover" :src="post.cover" :alt="post.coverAlt" loading="lazy" />
                 </a>
                 <h3 class="s-post-card__title">{{ post.title }}</h3>
                 <div class="s-post-card__meta">
                   <span class="s-post-card__author">
-                    <img :src="post.avatar" alt="" loading="lazy" />
-                    {{ post.author }}
+                    <span class="s-post-card__avatars" aria-hidden="true">
+                      <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                    </span>
+                    {{ post.authorNames }}
                   </span>
-                  <span>·</span>
+                  <span aria-hidden="true" class="s-post-card__separator" />
                   <span>{{ post.date }}</span>
-                  <span>·</span>
+                  <span aria-hidden="true" class="s-post-card__separator" />
                   <span>{{ post.read }}</span>
                 </div>
               </article>
@@ -606,17 +642,17 @@ watchEffect(onCleanup => {
 
         <!-- Discover CTA -->
         <section class="s-section">
-          <div class="s-discover">
+          <div ref="discoverStage" class="s-discover" :class="{'s-discover--spread': discoverSpread}">
             <div class="s-discover__collage" aria-hidden="true">
-              <img src="/website/discover/card-1.webp" alt="" loading="lazy" />
-              <img src="/website/discover/card-2.webp" alt="" loading="lazy" />
-              <img src="/website/discover/card-3.webp" alt="" loading="lazy" />
-              <img src="/website/discover/card-4.webp" alt="" loading="lazy" />
+              <img src="/website/discover/card-1.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/website/discover/card-3.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/website/discover/card-2.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/website/discover/card-4.webp" alt="" aria-hidden="true" loading="lazy" />
             </div>
             <div class="s-discover__content">
-              <h2 class="s-discover__title">Discover the full<br />design system</h2>
+              <h2 class="s-discover__title">Discover the full{{ ' ' }}<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />{{ ' ' }}design system</h2>
               <p class="s-discover__desc">
-                Browse 190+ components, explore production-ready templates, and
+                Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
                 tune themes to match your brand; pick a starting point and go.
               </p>
               <div class="s-discover__actions">
@@ -626,7 +662,7 @@ watchEffect(onCleanup => {
                   size="lg"
                   :xstyle="{
                     height: '36px',
-                    width: '174px',
+                    width: '100%',
                     borderRadius: '9999px',
                     paddingInline: '16px',
                   }"
@@ -637,7 +673,7 @@ watchEffect(onCleanup => {
                   size="lg"
                   :xstyle="{
                     height: '36px',
-                    width: '174px',
+                    width: '100%',
                     borderRadius: '9999px',
                     paddingInline: '16px',
                   }"
