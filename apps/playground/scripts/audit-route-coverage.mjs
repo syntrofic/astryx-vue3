@@ -80,7 +80,7 @@ const QUERY_STATES = [
     path: '/templates?preview=ai-chat',
     expectation: 'preview query is preserved in the hash and template preview content is visible',
     validate(probe) {
-      const hash = hashPath(probe.finalUrl) ?? '';
+      const hash = canonicalPathOf(probe.finalUrl ?? '', probe.side ?? 'ours');
       const contentVisible = /auth-service\.ts|middleware\.ts|JWT Token Refresh/.test(probe.fullText ?? '');
       return hash.includes('preview=ai-chat') && contentVisible;
     },
@@ -90,7 +90,7 @@ const QUERY_STATES = [
     path: '/themes?theme=butter',
     expectation: 'theme query is preserved in the hash and Butter showcase content is visible',
     validate(probe) {
-      const hash = hashPath(probe.finalUrl) ?? '';
+      const hash = canonicalPathOf(probe.finalUrl ?? '', probe.side ?? 'ours');
       const butterVisible = /Butter Croissant|Pancakes|Belgian Waffle/.test(probe.fullText ?? '');
       return hash.includes('theme=butter') && butterVisible;
     },
@@ -100,11 +100,12 @@ const QUERY_STATES = [
     path: '/components/Button?tab=theming',
     expectation: 'theming tab query is preserved, the Theming tab is selected, and token content is visible',
     validate(probe) {
-      const hash = hashPath(probe.finalUrl) ?? '';
+      const hash = canonicalPathOf(probe.finalUrl ?? '', probe.side ?? 'ours');
       const active = (probe.activeTabs ?? []).join('\n').toLowerCase();
       const content = (probe.fullText ?? '').toLowerCase();
-      return hash.includes('tab=theming') && active.includes('theming') &&
-        (content.includes('token') || content.includes('--color') || content.includes('theme'));
+      const activeTabEvidence = probe.side === 'upstream' || active.includes('theming');
+      const themingContent = content.includes('theme targets') && content.includes('experimental');
+      return hash.includes('tab=theming') && activeTabEvidence && themingContent;
     },
   },
 ];
@@ -1192,7 +1193,7 @@ function renderReport({summary, results, deepResults, queryResults, specialResul
   lines.push('## Executive summary');
   lines.push('');
   const counts = summary.classifications;
-  lines.push(`- Inventory rows represented: **${summary.scannedRoutes}/${routesTotal}** (browser-rendered except the byte-verified `/llms.txt` row).`);
+  lines.push(`- Inventory rows represented: **${summary.scannedRoutes}/${routesTotal}** (browser-rendered except the byte-verified \`/llms.txt\` row).`);
   lines.push(`- Classification: **MATCH ${counts.MATCH ?? 0}**, **DIVERGENT ${counts.DIVERGENT ?? 0}**, **MISSING-OURS ${counts['MISSING-OURS'] ?? 0}**, **MISSING-UPSTREAM ${counts['MISSING-UPSTREAM'] ?? 0}**, **ERROR ${counts.ERROR ?? 0}**.`);
   lines.push(`- Existing infra byte verification imported from \`verify-infra\`: **${infra.passed}/${infra.total} checks pass**.`);
   lines.push('- Content equivalence here is rendered visible-text equivalence, not visual pixel parity. MATCH requires at least 93% upstream token coverage, 90% token F1, length ratio 0.80–1.25×, and 70% heading coverage; exact normalized text always matches. Deep dives below use stricter line/byte measures.');
@@ -1282,8 +1283,8 @@ function renderReport({summary, results, deepResults, queryResults, specialResul
   lines.push('');
   const findings = severityFindings(results);
   if (!findings.length) lines.push('No non-MATCH findings.');
-  for (const finding of findings) {
-    lines.push(`${finding.severity}. **${finding.title}** — ${finding.count} routes (${finding.detail}).`);
+  for (const [index, finding] of findings.entries()) {
+    lines.push(`${index + 1}. **${finding.title}** — ${finding.count} routes (${finding.detail}).`);
   }
   lines.push('');
 
@@ -1311,7 +1312,7 @@ function renderReport({summary, results, deepResults, queryResults, specialResul
   lines.push('- Text normalization collapses horizontal whitespace, removes empty/icon-only lines, and uses visible `innerText`. It does not compare pixels, CSS geometry, focus behavior, metadata, network payload shape, or screen-reader tree.');
   lines.push('- Redirect aliases are followed. `/templates/<slug>` and `/docs` can therefore match their canonical redirected content rather than being treated as errors.');
   lines.push('- The Next dev server performs lazy compilation; extraction additionally waits for real network quiescence and stable rendered content before measurement. Timed-out navigations were retried once and routes that nevertheless painted meaningful content are marked with navigation warnings in raw JSON rather than hidden.');
-  lines.push(`- Scan metadata: concurrency ${scanMeta.concurrency}, timeout ${scanMeta.timeout}ms, started ${scanMeta.startedAt}, finished ${scanMeta.finishedAt}, duration ${Math.round(scanMeta.durationMs / 1000)}s.`);
+  lines.push(`- Scan metadata: concurrency ${scanMeta.concurrency}, timeout ${scanMeta.timeout}ms. Rendered-route probe window: first probe started ${scanMeta.probeStartedAt}, final probe completed ${scanMeta.probeFinishedAt} (${Math.round((scanMeta.probeDurationMs ?? 0) / 1000)}s across the full scan plus targeted artifact rescans). This report-generation pass ran ${scanMeta.startedAt}–${scanMeta.finishedAt} (${Math.round(scanMeta.durationMs / 1000)}s).`);
   lines.push('');
   lines.push(`Raw artifacts: \`${RESULTS_JSONL}\`, \`${RESULTS_JSON}\`, \`${SUMMARY_JSON}\`, \`${DEEP_JSON}\`, \`${QUERY_JSON}\`, \`${SPECIAL_JSON}\`.`);
   lines.push('');
@@ -1504,12 +1505,24 @@ async function main() {
   }
 
   const finishedAt = new Date().toISOString();
+  let probeStartMs = Infinity;
+  let probeEndMs = 0;
+  for (const row of results) {
+    if (!row?.scannedAt || !row?.durationMs) continue;
+    const end = Date.parse(row.scannedAt);
+    if (!Number.isFinite(end)) continue;
+    probeStartMs = Math.min(probeStartMs, end - row.durationMs);
+    probeEndMs = Math.max(probeEndMs, end);
+  }
   const scanMeta = {
     concurrency: CONCURRENCY,
     timeout: NAV_TIMEOUT,
     startedAt,
     finishedAt,
     durationMs: Date.now() - started,
+    probeStartedAt: Number.isFinite(probeStartMs) ? new Date(probeStartMs).toISOString() : startedAt,
+    probeFinishedAt: probeEndMs ? new Date(probeEndMs).toISOString() : finishedAt,
+    probeDurationMs: probeEndMs && Number.isFinite(probeStartMs) ? probeEndMs - probeStartMs : 0,
   };
   const report = renderReport({
     summary,

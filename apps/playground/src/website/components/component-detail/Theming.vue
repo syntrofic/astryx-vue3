@@ -90,12 +90,19 @@ const variableColumns = [
     <Banner
       status="warning"
       title="Experimental"
-      description="Component theming is experimental. Theme target names and variable contracts may change before the stable release." />
+      description="The theming API is experimental and not yet guaranteed — targets, keys, and CSS variables may change while we harden the theme system." />
+    <Text type="large">
+      Restyle this component with a <Text type="code">defineTheme</Text>
+      config. Target the component through the keys below, or override the
+      CSS variables it exposes.
+    </Text>
     <VStack v-if="targets.length" :gap="3">
-      <Heading :level="3">Theme targets</Heading>
+      <Heading :level="2">Theme targets</Heading>
       <Text type="body" color="secondary">
-        These are the keys this component exposes in a theme's <code>components</code> config.
-        The class and reflected data attributes identify exactly which part and state each key styles.
+        Each target is a key in the <Text type="code">components</Text> map
+        of <Text type="code">defineTheme</Text>. Scope styles to a prop or
+        state with a <Text type="code">prop:value</Text> or state key; use
+        <Text type="code">base</Text> for all instances.
       </Text>
       <Card variant="default" :padding="0" class="cd-desktop-only">
         <Table :data="targetData" :columns="targetColumns" density="spacious" dividers="rows" vertical-align="top" />
@@ -112,13 +119,15 @@ const variableColumns = [
           </VStack>
         </template>
       </Card>
-      <VStack :gap="2">
-        <Text type="supporting" color="secondary">Example configuration</Text>
-        <CodeExampleBlock :code="buildDefineThemeExample()" language="typescript" has-copy-button is-wrapped />
-      </VStack>
+      <CodeExampleBlock :code="buildDefineThemeExample()" language="ts" width="100%" has-copy-button is-wrapped />
     </VStack>
     <VStack v-if="vars.length" :gap="3">
-      <Heading :level="3">Themeable CSS variables</Heading>
+      <Heading :level="2">Themeable CSS variables</Heading>
+      <Text type="body" color="secondary">
+        Additional custom properties this component reads. Override them in
+        a <Text type="code">base</Text> block of the component's
+        <Text type="code">defineTheme</Text> config.
+      </Text>
       <Card variant="default" :padding="0">
         <Table :data="variableData" :columns="variableColumns" density="spacious" dividers="rows" vertical-align="top" />
       </Card>

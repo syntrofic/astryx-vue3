@@ -25,7 +25,15 @@ import './homeHeroCards.css';
 import {navigate} from '../router';
 import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/brandMarks';
 import homeMetadata from '../data/homeMetadata.generated.json';
+import themesStorePreview from '../data/landing-preview-themes-store.json';
 import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
+
+// Upstream embeds the build-rendered butter-theme store page (`FrozenPreview
+// id="themes-store"`, generated/landingPreviews.ts) inside the Themes feature
+// card. The replication embeds the same static HTML, so the visible showcase
+// content — nav, hero copy, products, checkout, Studio AI chat — matches the
+// upstream landing byte-for-byte. The embedded markup is static, not interactive.
+const themesStoreHtml = (themesStorePreview as {html: string}).html;
 
 
 
@@ -389,29 +397,7 @@ watchEffect(() => {
                   Explore <span aria-hidden="true">→</span>
                 </a>
                 <div class="s-feature-card__media">
-                  <div class="s-theme-mini">
-                    <div class="s-theme-mini__top">
-                      <span>Studio</span>
-                      <span class="s-theme-mini__nav">
-                        <span>Shop</span><span>New In</span><span>Stories</span>
-                      </span>
-                    </div>
-                    <div class="s-theme-mini__title">Little joys,<br />everywhere you go</div>
-                    <div class="s-theme-mini__sub">
-                      We believe the smallest details are the ones that matter most.
-                    </div>
-                    <div class="s-theme-mini__products">
-                      <div
-                        v-for="product in THEME_PRODUCTS"
-                        :key="product.name"
-                        class="s-theme-mini__product">
-                        <img :src="product.image" :alt="product.name" loading="lazy" />
-                        <div>{{ product.name }}</div>
-                        <div>{{ product.price }}</div>
-                      </div>
-                    </div>
-                    <div class="s-theme-mini__dots" aria-hidden="true"><i /><i /><i /></div>
-                  </div>
+                  <div class="s-theme-mini s-theme-mini--frozen" v-html="themesStoreHtml" />
                 </div>
               </div>
             </div>
