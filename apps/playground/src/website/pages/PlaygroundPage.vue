@@ -402,9 +402,6 @@ function setSpacingPreset(preset: SpacingPreset) {
 
 // ———————— Misc ————————
 
-const NOTICE =
-  'Ephemeral preview: no local storage or parent-page access. Reloading or navigating the preview resets runtime state, then restores your code and theme.';
-
 function rebuild() {
   startupFailed.value = false;
   previewError.value = null;
@@ -418,11 +415,12 @@ function rebuild() {
     <!-- ———————— Left panel: editor ———————— -->
     <div class="pg-left" :style="{width: fullscreen ? '0px' : `${leftWidth}px`}" v-show="!fullscreen">
       <div class="pg-left-header">
-        <span class="pg-title">Playground</span>
+        <!-- Upstream renders the panel title as an h3 astryx-heading. -->
+        <h3 class="pg-title">Playground</h3>
         <div class="pg-left-header-actions">
-          <button type="button" class="pg-chrome-button" title="Format code" @click="formatCode">
+          <!-- Upstream's Format action is icon-only (aria-label + tooltip). -->
+          <button type="button" class="pg-chrome-button" title="Format code" aria-label="Format code" @click="formatCode">
             <WandSparklesIcon :size="16" />
-            <span>Format</span>
           </button>
 
           <div class="pg-menu-anchor">
@@ -464,24 +462,33 @@ function rebuild() {
         </div>
       </div>
 
+      <!-- Upstream switches editor views through an icon-only collapsed side
+           rail (Code2 / Palette icons, zero-size labels — no visible text).
+           This replication has no app-shell side nav, so the switcher stays a
+           tab strip above the editor, but it is icon-only with aria-labels +
+           tooltips exactly like upstream's rail. -->
       <div class="pg-tabs" role="tablist">
         <button
           type="button"
           role="tab"
-          class="pg-tab"
+          class="pg-tab pg-tab--icon"
           :class="{'pg-tab--active': activeTab === 'code'}"
           :aria-selected="activeTab === 'code'"
+          aria-label="Code Editor"
+          title="Code Editor"
           @click="activeTab = 'code'">
-          Code
+          <Code2Icon :size="16" />
         </button>
         <button
           type="button"
           role="tab"
-          class="pg-tab"
+          class="pg-tab pg-tab--icon"
           :class="{'pg-tab--active': activeTab === 'theme'}"
           :aria-selected="activeTab === 'theme'"
+          aria-label="Theme Editor"
+          title="Theme Editor"
           @click="activeTab = 'theme'">
-          Theme editor
+          <PaletteIcon :size="16" />
         </button>
       </div>
 
@@ -647,10 +654,11 @@ function rebuild() {
               'pg-status--finished': finishedVisible,
             }">
             <span class="pg-status-dot" />
+            <!-- Upstream labels: 'Building…' / 'Build finished' / error; the
+                 idle state renders no status text at all. -->
             <span v-if="buildStatus === 'building'">Building…</span>
             <span v-else-if="buildStatus === 'error'">Error</span>
-            <span v-else-if="finishedVisible">Finished</span>
-            <span v-else>Ready</span>
+            <span v-else-if="finishedVisible">Build finished</span>
           </span>
 
           <button v-if="buildStatus === 'error'" type="button" class="pg-chrome-button" @click="rebuild">
@@ -691,7 +699,10 @@ function rebuild() {
         @frame-load="handleFrameLoad"
         @frame-mounted="attachFrame" />
 
-      <p class="pg-notice">{{ NOTICE }}</p>
+      <!-- Upstream renders the ephemeral-preview notice only outside
+           development (`process.env.NODE_ENV !== 'development'`); the upstream
+           dev server this site replicates never shows it, so it is not
+           rendered here either. -->
     </div>
   </div>
 </template>
@@ -728,6 +739,7 @@ function rebuild() {
 }
 
 .pg-title {
+  margin: 0;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--astryx-color-text-primary, inherit);
@@ -766,6 +778,13 @@ function rebuild() {
 .pg-tab--small {
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
+}
+
+.pg-tab--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.5rem;
 }
 
 .pg-tab--active {
@@ -1101,15 +1120,6 @@ function rebuild() {
   font-size: 0.75rem;
   color: var(--astryx-color-error-default, #cc0000);
   white-space: pre-wrap;
-}
-
-.pg-notice {
-  margin: 0;
-  padding: 0.375rem 0.75rem;
-  font-size: 0.6875rem;
-  color: var(--astryx-color-text-tertiary, #888);
-  border-block-start: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.1));
-  background: var(--astryx-color-surface-default, #fff);
 }
 
 /* ———————— Fullscreen ———————— */

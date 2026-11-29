@@ -377,6 +377,16 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   text-underline-offset: 2px;
 }
 
+/* Upstream astryx-link is inline-flex with a block-level astryx-text child;
+   the block child is what splits the rendered text around the two links. */
+.s-hero__meta-link {
+  display: inline-flex;
+}
+
+.s-hero__meta-link-text {
+  display: block;
+}
+
 .s-hero__dots {
   position: absolute;
   inset-block-end: 30px;
@@ -593,7 +603,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   overflow: hidden;
 }
 
-.s-hero-points__bar span {
+.s-hero-points__fill {
   display: block;
   width: 78%;
   height: 100%;
@@ -674,13 +684,52 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   inset-inline-start: min(104vw, calc(50% + 648px));
   inset-inline-end: auto;
   inset-block-start: 326px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px 12px;
   border-radius: var(--radius-container);
   font-size: 14px;
   color: var(--color-text-secondary);
+}
+
+/* Upstream's floating shipping card is a radio-list field: a small field
+   label over the selected radio option. */
+.s-hero-shipping__label {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+}
+
+.s-hero-shipping__option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.s-hero-shipping__radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-accent, currentColor);
+  flex-shrink: 0;
+}
+
+.s-hero-shipping__radio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent, currentColor);
+}
+
+.s-hero-shipping__option-text {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--color-text-primary);
 }
 
 /* --------------------------------------------------------- white surface */
@@ -817,6 +866,76 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   box-shadow: var(--shadow-low);
   padding: 10px;
   transform: translateY(8px);
+}
+
+/* Upstream ThemesPreview (landing "Themes that fit your brand" card):
+   the frozen store renders at its natural 1000px width, scales down into a
+   cropping window that cuts right under the three product cards, and a static
+   rail of Butter swatches plus the script "Aa" wordmark sits beside it. */
+.s-themes-preview {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-4, 12px);
+  width: 100%;
+}
+
+.s-themes-preview__window {
+  flex-shrink: 0;
+  min-width: 0;
+  width: min(360px, calc(100cqw - 72px));
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-med, var(--shadow-low));
+  background: var(--color-background-surface);
+}
+
+.s-themes-preview__viewport {
+  width: 100%;
+  aspect-ratio: 1000 / 768;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.s-themes-preview__scale {
+  width: 1000px;
+  transform: scale(calc(min(360px, calc(100cqw - 72px)) / 1004px));
+  transform-origin: top left;
+}
+
+.s-themes-preview__rail {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2, 8px);
+}
+
+.s-themes-preview__swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid rgba(29, 28, 17, 0.12);
+}
+
+.s-themes-preview__swatch--blue {
+  background: var(--color-accent, #225bff);
+}
+
+.s-themes-preview__swatch--yellow {
+  background: var(--color-background-yellow, #f0df72);
+}
+
+.s-themes-preview__swatch--cream {
+  background: var(--color-background-body, #fdfbe4);
+}
+
+.s-themes-preview__wordmark {
+  font-family: Sarina, 'Brush Script MT', 'Snell Roundhand', cursive;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-accent, #225bff);
 }
 
 .s-theme-mini__top {
@@ -1030,41 +1149,44 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 /* agent 卡 */
 .s-agent-chat {
-  border-radius: var(--radius-inner);
-  background: var(--color-background-surface);
-  box-shadow: var(--shadow-low);
-  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
 }
 
+/* Upstream CliPreview pill: full-width, fully rounded, message text on the
+   left and the circular inverted send button on the right. */
 .s-agent-chat__bubble {
-  align-self: flex-end;
-  background: var(--color-background-muted);
-  border-radius: var(--radius-element);
-  padding: 7px 10px;
-  font-size: 12px;
-}
-
-.s-agent-chat__input {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border: 1px solid var(--color-border);
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-background-surface);
   border-radius: var(--radius-full);
-  padding: 5px 5px 5px 12px;
+  box-shadow: var(--shadow-low);
+  padding: 6px 6px 6px 16px;
   font-size: 12px;
-  color: var(--color-text-secondary);
+}
+
+.s-agent-chat__message {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .s-agent-chat__send {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-on-accent, #fff);
+  background: var(--color-background-inverted, #171717);
+  color: var(--color-background-surface, #fff);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1160,9 +1282,18 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 .s-post-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Upstream BlogFeatureCard: a stretched overlay link covers the card; its only
+   content is the visually hidden repeated title. */
+.s-post-card__overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .s-post-card__media {
@@ -1340,8 +1471,10 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   color: var(--color-brand);
 }
 
+/* inline-block, not block: upstream inlines the glyph in the heading flow,
+   and a block-level box would split the rendered text onto separate lines. */
 .s-discover__wordmark svg {
-  display: block;
+  display: inline-block;
   height: 0.75em;
   width: auto;
 }
@@ -2398,19 +2531,6 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-hero-badge {
   inset-inline-start: max(-11vw, calc(50% - 732px));
-}
-
-.s-hero-shipping__dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  font-size: 10px;
-  font-style: normal;
-  line-height: 1;
 }
 
 .s-feature-intro {
