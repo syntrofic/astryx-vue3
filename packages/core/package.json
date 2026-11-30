@@ -3,6 +3,15 @@
   "version": "0.7.17",
   "description": "Astryx-compatible design system components for Vue.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntrofic/syntrofic-ui.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/syntrofic/syntrofic-ui#readme",
+  "bugs": {
+    "url": "https://github.com/syntrofic/syntrofic-ui/issues"
+  },
   "type": "module",
   "files": [
     "src",
@@ -355,6 +364,7 @@
     "vue": "^3.5.0"
   },
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "types": "./dist-types/index.d.ts",
