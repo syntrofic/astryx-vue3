@@ -7,10 +7,10 @@ Meta 开源设计系统 [Astryx](https://astryx.atmeta.com/)（React 19 + StyleX
 
 ## 给业务项目安装 AI 指导
 
-在使用 `@syntrofic/core` 的 Vue 项目里安装同版本的 `@syntrofic/cli`。运行
-`pnpm exec syntrofic init` 将组件、模板和令牌的查询方式写入项目的 `AGENTS.md`，
-或用 `init --to skills` 安装成项目 Skill。用 `doctor` 检查接入状态，
-用 `upgrade --apply` 在升级后刷新指引。安装、打包和查询示例见 [CLI 指南](packages/cli/README.md)。
+从 GitHub 源码打包，将同版本的 `@syntrofic/core` 和 `@syntrofic/cli` tarball 安装到 Vue 项目。npm 发布暂缓。
+
+运行 `pnpm exec syntrofic init` 把 Vue 组件、模板和令牌的查询方式写入项目的 `AGENTS.md`。也可以用
+`init --to skills` 安装成项目 Skill。用 `doctor` 检查接入状态，升级后用 `upgrade --apply` 刷新指导。[打包、安装与查询命令](packages/cli/README.md)
 
 ## 当前支持范围
 

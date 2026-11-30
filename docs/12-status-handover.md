@@ -1,14 +1,20 @@
 # 状态交接（Status Handover）
 
-> 工作树交接 · 2026-11-26（北京时间）。从「接手入口」查看当前范围和验收状态。
+> 2026-11-30 更新业务项目 AI 接入。接手入口保留 2026-11-26 的移植范围和验收快照。
 > 「最新源码交接」按时间倒序保留实现记录。编号章节是 2026-11-25 的原始快照，其中的验收结果对应当时的工作树。
 
 ---
 
+## 2026-11-30 业务项目 AI 接入
+
+独立仓库 `syntrofic/syntrofic-ui` 的默认分支 `syntrofic-ui` 已收到 `c2209ba`。该提交以文档站收尾提交 `4fdaf5d8` 为基线，新增业务项目用的 `@syntrofic/cli`。当前通过 tarball 安装，npm 发布暂缓。[功能提交](https://github.com/syntrofic/syntrofic-ui/commit/c2209ba)
+
+初始化默认写入 `AGENTS.md`，也支持项目 Skill。CLI 提供 Vue 组件与组合函数查询、设计令牌、58 个模板，以及只读的 `doctor` 检查和 `upgrade --apply` 指导刷新。5 项 CLI 测试、五包类型检查和独立 Vue 项目的 tarball 安装已通过。[业务项目安装指南](../packages/cli/README.md) · [复验步骤](06-verification.md#ai-接入校验)
+
 ## 接手入口
 
 - **目标**是把桌面新版接入当前 Syntrofic 仓库，继续对齐固定版 Astryx 的 Vue 实现。范围包括 Core、Lab、Charts、Rich Text、Vega、主题及官网工具、Storybook、CLI 和模板。旧 UI 与 Native 移植已退出本次范围。
-- **工作树**源码进度快照已推送到 `origin/syntrofic-ui`（`bf04f32`）。接手时先读 `AGENTS.md`、[移植契约](02-porting-conventions.md)，再用 `git status --short` 核对本地改动。
+- **历史工作树**2026-11-26 的源码快照是 `bf04f32`。当前开发以独立 GitHub 仓库的 `syntrofic-ui` 分支为准。接手时先读 `AGENTS.md`、[移植契约](02-porting-conventions.md)，再用 `git status --short` 核对本地改动。
 - **验收**按[当前支持范围](../README.md#当前支持范围)接入。五个包及官网的构建已有通过记录。180 个声明入口的 4,048 个公开导出位通过名称和类别核对。严格签名审计以退出码 0 完成，覆盖 1,221 个调用签名，包含 384 个同形及 837 个 Vue 适配签名，差异和未解析项均为 0。
 - **组件验证**本轮全量单测 244 个文件、3,445 条通过，Badge 的水合回归和 Lightbox 手势另有定向通过记录。全量 SSR DOM 通过 2,429 条。Core 契约审计覆盖 109 个目录，阻塞为 0。CSS 全量 105/105 无错误，Layer 的四项动态 offset 已登记。
 - **浏览器**本轮全量首帧视觉直接通过 2,370 条，51 条不适用。OverflowList 的 8 条截图复跑均为零差异。代表交互态对比本轮通过 623 条，352 条不适用。58 个模板入口和 7 个主题已有浏览器通过记录。RTL 定向复测覆盖 PageControl 圆点、NavigationStack、Layer、Pagination 和表格展开箭头。ChartTooltip 的默认和弹窗场景在 LTR 与 RTL 均可交互。禁用 ClickableCard 的正式故事通过 axe。

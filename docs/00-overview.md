@@ -64,13 +64,16 @@ pnpm run setup:reference   # 在 .reference/ 中安装 @astryxdesign/core@0.7.17
   内部目录 `NavItem` / `NavMenu`（无公开导出）。页面模板（Templates）不属于 core 公共 API，
   见 [templates.md](templates.md)。
 
-**不在范围内**：`@astryxdesign/cli` 的全部功能、StyleX 构建插件、Storybook 故事、Vibe 测试。
+业务项目可通过 `@syntrofic/cli` 安装或升级 AI 指导，离线查询同版本的 Vue 组件、组合函数、设计令牌和模板，并用 `doctor` 检查接入状态。当前从源码打包安装。[CLI 安装指南](../packages/cli/README.md)
+
+Astryx CLI 的其他工作流、StyleX 构建插件和 Vibe 测试属于独立范围。
 
 ## 4. 包结构
 
 ```
 packages/
   core/            @syntrofic/core — Vue 组件 + 主题引擎 + i18n + composables + utils + styles
+  cli/             @syntrofic/cli — 业务项目 AI 指导与离线 Vue 文档查询
   theme-<slug>/    @syntrofic/theme-<slug> — 7 套官方主题逐字节 vendor
                    （neutral / butter / chocolate / gothic / matcha / stone / y2k，每套一个包）
 apps/
