@@ -5,6 +5,13 @@ Meta 开源设计系统 [Astryx](https://astryx.atmeta.com/)（React 19 + StyleX
 
 **2026-11-26 接手状态。** 五个包及官网已通过构建，五包的 **1,221 个公开调用签名**已通过严格审计。固定版来源、组件验证结果和复跑方法见[状态交接](docs/12-status-handover.md#接手入口)。
 
+## 给业务项目安装 AI 指导
+
+在使用 `@syntrofic/core` 的 Vue 项目里安装同版本的 `@syntrofic/cli`。运行
+`pnpm exec syntrofic init` 将组件、模板和令牌的查询方式写入项目的 `AGENTS.md`，
+或用 `init --to skills` 安装成项目 Skill。用 `doctor` 检查接入状态，
+用 `upgrade --apply` 在升级后刷新指引。安装、打包和查询示例见 [CLI 指南](packages/cli/README.md)。
+
 ## 当前支持范围
 
 可以通过包入口导入组件，开发中文和英文 Vue 网站。以下能力暂不支持。

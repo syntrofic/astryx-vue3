@@ -204,6 +204,8 @@ const rootHelp = () => [
   'The Syntrofic command line.',
   '',
   'Commands:',
+  '  init, upgrade, doctor                  Install, refresh, and verify project guidance',
+  '  component, hook, search, docs, template  Read the Vue design-system catalog',
   `  theme editor   Make and change a theme one checked change at a time (dials, tokens, part styles), with previews`,
   '',
   `Run \`${EDITOR} --help\` for the theme editor.`,
@@ -560,6 +562,13 @@ export async function cli(argv = process.argv.slice(2)) {
       ].join('\n'));
     }
     if (group !== 'theme') {
+      const {projectCommands, run} = await import('../packages/cli/src/cli.mjs');
+      if (projectCommands.includes(group)) {
+        const {buildCatalog} = await import('./build-cli-catalog.mjs');
+        const code = await run(argv, {loadCatalog: buildCatalog});
+        if (code) process.exitCode = code;
+        return;
+      }
       fail(`unknown command '${group}'`, [{name: `${EDITOR} --help`, reason: 'available command'}], 'ERR_UNKNOWN_COMMAND');
     }
     if (editor == null || (editor === 'editor' && command == null)) return console.log(editorHelp());

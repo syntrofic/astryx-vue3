@@ -1,0 +1,23 @@
+{
+  "name": "@syntrofic/cli",
+  "version": "0.7.17",
+  "description": "Project setup and versioned Vue documentation for Syntrofic UI.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "syntrofic": "./bin/syntrofic.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin",
+    "src",
+    "dist/catalog.json"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node ../../scripts/build-cli-catalog.mjs",
+    "prepack": "node ../../scripts/build-cli-catalog.mjs"
+  }
+}
