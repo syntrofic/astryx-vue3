@@ -3,6 +3,15 @@
   "version": "0.7.17",
   "description": "Earthy greens with a calm, organic feel. Naturalistic and grounded, great for wellness or content-first apps.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntrofic/syntrofic-ui.git",
+    "directory": "packages/theme-matcha"
+  },
+  "homepage": "https://github.com/syntrofic/syntrofic-ui#readme",
+  "bugs": {
+    "url": "https://github.com/syntrofic/syntrofic-ui/issues"
+  },
   "type": "module",
   "main": "./dist/source.cjs",
   "module": "./dist/source.mjs",
@@ -55,6 +64,7 @@
     "@syntrofic/core": "workspace:*"
   },
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "import": {

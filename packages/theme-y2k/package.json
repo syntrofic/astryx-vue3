@@ -4,6 +4,15 @@
   "displayName": "Y2K Theme",
   "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntrofic/syntrofic-ui.git",
+    "directory": "packages/theme-y2k"
+  },
+  "homepage": "https://github.com/syntrofic/syntrofic-ui#readme",
+  "bugs": {
+    "url": "https://github.com/syntrofic/syntrofic-ui/issues"
+  },
   "type": "module",
   "main": "./dist/source.cjs",
   "module": "./dist/source.mjs",
@@ -56,6 +65,7 @@
     "@syntrofic/core": "workspace:*"
   },
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "import": {

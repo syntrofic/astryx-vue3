@@ -5,12 +5,17 @@ Meta 开源设计系统 [Astryx](https://astryx.atmeta.com/)（React 19 + StyleX
 
 **2026-11-26 接手状态。** 五个包及官网已通过构建，五包的 **1,221 个公开调用签名**已通过严格审计。固定版来源、组件验证结果和复跑方法见[状态交接](docs/12-status-handover.md#接手入口)。
 
-## 给业务项目安装 AI 指导
+## 安装
 
-从 GitHub 源码打包，将同版本的 `@syntrofic/core` 和 `@syntrofic/cli` tarball 安装到 Vue 项目。npm 发布暂缓。
+```sh
+pnpm add @syntrofic/core @syntrofic/theme-neutral
+pnpm add -D @syntrofic/cli
+```
+
+`@syntrofic/*` 包统一版本发布：`core`、`lab`、`charts`、`richtext`、`vega`、`cli` 与 7 个主题包。发布流程见 [npm 发布](docs/15-npm-publish.md)。
 
 运行 `pnpm exec syntrofic init` 把 Vue 组件、模板和令牌的查询方式写入项目的 `AGENTS.md`。也可以用
-`init --to skills` 安装成项目 Skill。用 `doctor` 检查接入状态，升级后用 `upgrade --apply` 刷新指导。[打包、安装与查询命令](packages/cli/README.md)
+`init --to skills` 安装成项目 Skill。用 `doctor` 检查接入状态，升级后用 `upgrade --apply` 刷新指导。[安装与查询命令](packages/cli/README.md)
 
 ## 当前支持范围
 
