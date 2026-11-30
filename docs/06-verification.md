@@ -2,6 +2,12 @@
 
 最新验收结果和固定版审计的复跑方法见[状态交接](12-status-handover.md#接手入口)。
 
+## AI 接入校验
+
+在仓库根目录运行 `pnpm test:cli`。测试覆盖重复初始化、保留已有规则、切换 Skill、检测和刷新过期指导，以及已安装包版本不匹配时的提示。
+
+按 [CLI 安装指南](../packages/cli/README.md) 重新打包，并在独立的 Vue 3 项目里安装 Core 和 CLI 的同版本 tarball。运行 `syntrofic init`、`syntrofic doctor`，并查询一个组件和一个模板。然后用 `init --to skills` 切换位置，确认 `upgrade --apply` 使用同一位置且 `doctor` 仍通过。
+
 ## 发布校验
 
 在 GitHub Actions 手动运行 **Vue release check**。检查默认分支的发布切点时，选择该分支并填写 `release_branch` 和完整的 `expected_head`。校验期间默认分支可以继续前进，指定提交须仍在其历史上。
