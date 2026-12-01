@@ -1,6 +1,6 @@
 # npm 发布流程
 
-发布 `@syntrofic/*` 到 npm 公共仓库。工作区固定版本：`core`、`lab`、`charts`、`richtext`、`vega`、`cli`、`theme-*` 全部同版本（当前 `0.7.17`），`apps/playground` 为私有包，不发布。
+发布 `@syntrofic/*` 到 npm 公共仓库。工作区固定版本：`core`、`lab`、`charts`、`richtext`、`vega`、`cli`、`theme-*` 全部同版本（当前 `0.7.18`），`apps/playground` 为私有包，不发布。
 
 ## 1. npm 账号与组织权限
 
@@ -108,4 +108,4 @@ git push origin v0.8.0
 
 workflow 依次：校验 tag 形如 `vX.Y.Z` 且位于默认分支 → 校验每个发布包的 `version` 与 tag 一致 → `pnpm install --frozen-lockfile` → `pnpm run release:build` → `pnpm -r <包> publish --access public --no-git-checks`（npm 自动生成 provenance）。
 
-不使用 GitHub Release 事件，避免 tag 与 Release 各触发一次；Tag 推送是唯一发布入口。已存在的版本不能覆盖：发错只能 `npm unpublish`（24 小时内）或升补丁版本。
+不使用 GitHub Release 事件，避免 tag 与 Release 各触发一次；Tag 推送是唯一发布入口。npm 不允许复用已发布过的版本号（unpublish 后也不可重发），发错只能升新版本。
