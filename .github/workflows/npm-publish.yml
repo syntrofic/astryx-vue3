@@ -1,0 +1,83 @@
+name: Publish npm packages
+
+# Publishes the released packages to npmjs.com through npm trusted publishing
+# (OIDC, no long-lived token). The trusted publisher is configured per package
+# on npmjs.com for exactly this workflow file; see docs/15-npm-publish.md.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24.22.1'
+  # Packages that exist on npm with a trusted publisher for this workflow.
+  # After seeding and trusting a new package, add it here.
+  NPM_PUBLISH_PACKAGES: '@syntrofic/core @syntrofic/cli'
+
+jobs:
+  publish:
+    name: Build, verify and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Verify the tag and version
+        id: release
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PUBLISH_PACKAGES: ${{ env.NPM_PUBLISH_PACKAGES }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tags must look like vX.Y.Z, got $tag."
+            exit 1
+          fi
+          version="${tag#v}"
+          tag_sha=$(git rev-list -n1 "refs/tags/$tag")
+          git fetch --depth=1 origin "$DEFAULT_BRANCH"
+          if ! git merge-base --is-ancestor "$tag_sha" FETCH_HEAD; then
+            echo "::error::$tag is not on $DEFAULT_BRANCH."
+            exit 1
+          fi
+          for name in $PUBLISH_PACKAGES; do
+            found=$(pnpm --filter "$name" exec node -p "require('./package.json').version")
+            if [[ "$found" != "$version" ]]; then
+              echo "::error::$name is $found but the tag says $version."
+              exit 1
+            fi
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build packages and themes
+        run: pnpm run release:build
+
+      - name: Publish to npm
+        env:
+          PUBLISH_PACKAGES: ${{ env.NPM_PUBLISH_PACKAGES }}
+        run: |
+          filters=()
+          for name in $PUBLISH_PACKAGES; do
+            filters+=(--filter "$name")
+          done
+          pnpm -r "${filters[@]}" publish --access public --no-git-checks

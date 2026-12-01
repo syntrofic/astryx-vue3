@@ -80,3 +80,32 @@ pnpm exec syntrofic doctor
 - 发布中途失败：先 `npm view <包名>@<版本>` 确认哪些已成功，再对剩余包逐个 `pnpm --filter <包名> publish --access public --otp <码>`。
 - `E403`：账号不在组织或没有写权限；`E401`：未登录或令牌失效；`E404`：scope 名称或组织不匹配。
 - 发布后打 Git tag 和 GitHub Release，并把版本提交推送回默认分支 `syntrofic-ui`。
+
+## 7. GitHub Actions 自动发布
+
+`.github/workflows/npm-publish.yml` 在推送 `vX.Y.Z` tag 时发布 `NPM_PUBLISH_PACKAGES` 列出的包（当前 `@syntrofic/core`、`@syntrofic/cli`）。它使用 npm **trusted publishing**（GitHub OIDC + provenance），不需要 `NPM_TOKEN` secret。
+
+### 每个包一次性配置
+
+trusted publisher 只能配置已存在的包；新包必须先手动发布一个版本，加入 workflow 的 `NPM_PUBLISH_PACKAGES`，再执行：
+
+```sh
+npm trust github @syntrofic/core --repo syntrofic/syntrofic-ui --file npm-publish.yml --allow-publish -y
+npm trust github @syntrofic/cli --repo syntrofic/syntrofic-ui --file npm-publish.yml --allow-publish -y
+npm trust list @syntrofic/core
+```
+
+- 第一条会弹浏览器 2FA 授权；授权页提供「5 分钟内跳过 2FA」，随后几条不再验证。
+- **配置创建后必须在 2 天内完成一次成功发布**，否则自动失效，需要删除后重建。
+- 可选加固：包设置里选「Require two-factor authentication and disallow tokens」，只允许 OIDC 发布。
+
+### 发布
+
+```sh
+git tag v0.8.0
+git push origin v0.8.0
+```
+
+workflow 依次：校验 tag 形如 `vX.Y.Z` 且位于默认分支 → 校验每个发布包的 `version` 与 tag 一致 → `pnpm install --frozen-lockfile` → `pnpm run release:build` → `pnpm -r <包> publish --access public --no-git-checks`（npm 自动生成 provenance）。
+
+不使用 GitHub Release 事件，避免 tag 与 Release 各触发一次；Tag 推送是唯一发布入口。已存在的版本不能覆盖：发错只能 `npm unpublish`（24 小时内）或升补丁版本。
