@@ -5,13 +5,13 @@ Syntrofic UI's project setup and Vue documentation CLI. It ships a catalog of th
 ## Install
 
 ```sh
-pnpm add @syntrofic/core @syntrofic/theme-neutral
+pnpm add @syntrofic/core
 pnpm add -D @syntrofic/cli
 pnpm exec syntrofic init
 pnpm exec syntrofic doctor
 ```
 
-Every `@syntrofic/*` package ships at the same version, so install matching versions of Core, the theme, and the CLI. The application needs Vue 3. If you're setting up the theme for the first time, run `pnpm exec syntrofic docs theme` for the stylesheet imports and the `Theme` wrapper.
+Every `@syntrofic/*` package ships at the same version. The application needs Vue 3. Theme packages (`@syntrofic/theme-*`) are installed separately. If you're setting up a theme, run `pnpm exec syntrofic docs theme` for the stylesheet imports and the `Theme` wrapper.
 
 ## Install or refresh the project guidance
 

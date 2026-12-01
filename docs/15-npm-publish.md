@@ -52,6 +52,8 @@ pnpm run release:publish
 
 - 必须用 `pnpm` 发布：`npm publish` 不会改写 `workspace:*` 内部依赖。
 - `pnpm -r publish` 按依赖拓扑排序，`core` 先于 `lab`/`charts`/`richtext`/`vega`/主题包。
+- 默认发布全部 13 个包；只发单个包用 `pnpm --filter @syntrofic/core publish --access public --otp 123456`。
+- npm 对每次写包都要求一次 2FA 授权（浏览器确认）；新包首次发布可能出现 `0.0.0-stage` 占位版本，`latest` 指向正式版本即可，不要删除占位版本。
 - 2FA 账号：`pnpm -r publish --access public --no-git-checks --otp 123456`。
 - 首次发布带 `publishConfig.access: public`，无需额外 `--access`（脚本已带）。
 
