@@ -76,10 +76,8 @@ jobs:
         env:
           PUBLISH_PACKAGES: ${{ env.NPM_PUBLISH_PACKAGES }}
         run: |
-          # Publish with the npm CLI so trusted publishing (OIDC) and provenance
-          # use npm's native flow. pnpm still built the packages above.
+          filters=()
           for name in $PUBLISH_PACKAGES; do
-            dir=$(pnpm --filter "$name" exec node -p "require('path').resolve('.')")
-            echo "Publishing $name from $dir"
-            (cd "$dir" && npm publish --access public)
+            filters+=(--filter "$name")
           done
+          pnpm -r "${filters[@]}" publish --access public --no-git-checks
