@@ -184,6 +184,7 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 </template>
 
 <style scoped>
+.community.site-container { max-width: 1200px; }
 .community { display: flex; flex-direction: column; gap: calc(var(--spacing-12) * 2); padding-block: var(--spacing-6); }
 .community h1, .community h2, .community h3, .community p { margin: 0; }
 .community h1, .community h2, .community h3 { font-family: var(--font-family-heading); color: var(--color-text-primary); }
@@ -196,10 +197,10 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 .community__hero { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--spacing-6); }
 .community__hero-text { max-width: 480px; display: grid; gap: var(--spacing-1); }
 .community__actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
-.community__wall { position: relative; isolation: isolate; min-block-size: 280px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); }
-.community__avatars { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.community__wall { position: relative; isolation: isolate; min-block-size: 376px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); box-sizing: border-box; }
+.community__avatars { position: absolute; inset: var(--spacing-12) var(--spacing-6); min-block-size: 280px; z-index: 0; pointer-events: none; }
 .community__avatars img { position: absolute; border-radius: var(--radius-element); object-fit: cover; }
-.community__wall-content { position: relative; z-index: 1; min-height: 184px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
+.community__wall-content { position: relative; z-index: 1; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
 .community__wordmark { color: var(--color-brand); }
 .community__wordmark :deep(svg) { width: auto; height: 56px; display: block; }
 .community__wall-content p { max-width: 480px; color: var(--color-text-primary); }

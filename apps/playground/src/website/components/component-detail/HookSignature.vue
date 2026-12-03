@@ -57,4 +57,13 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
   gap: var(--spacing-3);
   width: 100%;
 }
+
+/* Official hides the Parameters/Returns tables below ~820px (headings stay).
+   Without this, overflow-wrap on fixed-width columns inflates mobile pages
+   by thousands of pixels. */
+@media (max-width: 819px) {
+  .cd-hook-signature :deep(.astryx-table) {
+    display: none;
+  }
+}
 </style>

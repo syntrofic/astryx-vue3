@@ -268,33 +268,39 @@ watchEffect(() => {
            text (tree order is the paint order there; here z-index manages it). -->
       <div class="s-hero__floating-cards" aria-hidden="true" inert
         :data-entering="!cardsShown ? 'waiting' : undefined">
-        <span class="s-hero-badge">Limited time</span>
+        <!-- Official: astryx-badge in a scale(0.85) wrapper, no rotation. -->
+        <div class="s-hero-badge-wrap">
+          <Badge variant="green" label="Limited time" :icon="sparklesBadgeIcon" />
+        </div>
 
-        <!-- Upstream ships a small radio-list card: the "Free shipping" field
-             label plus the selected "Free shipping" radio option — the visible
-             text therefore carries the phrase twice. -->
+        <!-- Official: a compact Card + RadioList (label hidden) in a scale(0.85) wrapper. -->
         <div class="s-hero-shipping">
-          <span class="s-hero-shipping__label">Free shipping</span>
-          <span class="s-hero-shipping__option">
-            <span class="s-hero-shipping__radio" aria-hidden="true"><span class="s-hero-shipping__radio-dot" /></span>
-            <span class="s-hero-shipping__option-text">Free shipping</span>
-          </span>
+          <Card :padding="0" class="s-hero-shipping__card">
+            <RadioList label="Free shipping" :is-label-hidden="true" value="selected" size="sm">
+              <RadioListItem label="Free shipping" value="selected" />
+            </RadioList>
+          </Card>
         </div>
 
         <div class="s-hero-card s-hero-card--product-left">
-          <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
-          <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
-          <img
-            v-if="slide.main.image" class="s-hero-card__image"
-            :src="slide.main.image"
-            :alt="slide.main.name"
-            loading="eager" />
-          <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
-        </div>
-
-        <div class="s-hero-chat">
-          <ChatComposer value="" placeholder="How can I help?" class="s-hero-chat__composer"
-            :on-submit="() => {}" :footer-actions="composerFooter" :send-button="composerSend" />
+          <div class="s-hero-card__heading">
+            <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
+            <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
+          </div>
+          <div class="s-hero-card__media">
+            <img
+              v-if="slide.main.image" class="s-hero-card__image"
+              :src="slide.main.image"
+              :alt="slide.main.name"
+              loading="eager" />
+            <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
+            <!-- Official overlays ChatComposer on the product image, then
+                 translates it 48px on the x-axis (before the card's 0.85 scale). -->
+            <div class="s-hero-chat">
+              <ChatComposer value="" placeholder="How can I help?" class="s-hero-chat__composer"
+                :on-submit="() => {}" :footer-actions="composerFooter" :send-button="composerSend" />
+            </div>
+          </div>
         </div>
 
         <div class="s-hero-card s-hero-card--right">

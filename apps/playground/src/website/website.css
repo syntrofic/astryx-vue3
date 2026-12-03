@@ -351,7 +351,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-hero__title {
   margin: 24px 0 0;
-  max-width: 780px;
+  max-width: 752px;
   font-family: var(--font-family-heading, var(--font-family-body));
   font-size: clamp(28px, 3.2vw, 42px);
   font-weight: 400;
@@ -479,20 +479,22 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 .s-hero-card--product-left {
-  inset-inline-start: max(-8vw, calc(50% - 696px));
+  inset-inline-start: -96px;
   inset-block-start: 340px;
-  width: 265px;
+  width: 312px;
+  height: 380px;
   padding: 15px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 16px;
+  box-sizing: border-box;
 }
 
 .s-hero-card__title {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 28px;
 }
 
 .s-hero-card__subtitle {
@@ -500,39 +502,46 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   color: var(--color-text-secondary);
 }
 
+.s-hero-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.s-hero-card__media {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+
 .s-hero-card__image {
   display: block;
   width: 100%;
+  height: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: var(--radius-inner);
-  margin-block-start: 8px;
+  margin-block-start: 0;
   background: var(--color-background-muted);
 }
 
-.s-hero-badge {
+.s-hero-badge-wrap {
   position: absolute;
   z-index: 4;
-  inset-inline-start: max(-11vw, calc(50% - 732px));
-  inset-block-start: 288px;
-  display: inline-flex;
-  align-items: center;
-  height: 19px;
-  padding-inline: 8px;
-  border-radius: var(--radius-full);
-  background: var(--color-background-green);
-  color: var(--color-text-success);
-  font-size: 12px;
-  font-weight: 500;
-  transform: rotate(-12deg);
+  inset-inline-start: -132px;
+  inset-block-start: 304px;
 }
 
 .s-hero-chat {
   position: absolute;
   z-index: 4;
-  inset-inline-start: 10px;
-  inset-block-start: 560px;
-  width: 269px;
+  inset-inline-start: 14px;
+  inset-block-start: 176px;
+  width: 316px;
+  /* Official overlay adds a 48px x-translation on top of the card scale. */
+  transform: translateX(48px);
 }
 
 .s-hero-chat__composer {
@@ -580,17 +589,20 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 .s-hero-card--right {
-  inset-inline-start: min(88vw, calc(50% + 456px));
+  inset-inline-start: 1056px;
   inset-inline-end: auto;
   inset-block-start: 380px;
-  width: 258px;
+  width: 304px;
+  height: 412px;
   padding: 0;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .s-hero-card--right .s-hero-card__image {
   margin: 0;
   border-radius: 0;
+  height: auto;
 }
 
 .s-hero-points {
@@ -646,10 +658,11 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .s-hero-mini-card {
   position: absolute;
   z-index: 4;
-  inset-inline-start: min(80vw, calc(50% + 360px));
+  inset-inline-start: 960px;
   inset-inline-end: auto;
   inset-block-start: 480px;
-  width: 211px;
+  width: 248px;
+  height: 114px;
   padding: 11px;
   border-radius: var(--radius-container);
   background: var(--color-background-surface);
@@ -657,6 +670,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  box-sizing: border-box;
 }
 
 .s-hero-mini-card__top {
@@ -686,7 +700,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-hero-mini-card__cta {
   margin-block-start: 4px;
-  height: 27px;
+  height: 32px;
   border: 0;
   border-radius: var(--radius-full);
   background: var(--color-background-muted);
@@ -699,17 +713,17 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .s-hero-shipping {
   position: absolute;
   z-index: 4;
-  inset-inline-start: min(104vw, calc(50% + 648px));
+  inset-inline-start: 1248px;
   inset-inline-end: auto;
   inset-block-start: 326px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  padding: 8px 12px;
-  border-radius: var(--radius-container);
-  font-size: 14px;
-  color: var(--color-text-secondary);
+  padding: 0;
+  display: block;
+}
+
+.s-hero-shipping__card {
+  padding: 7px;
+  white-space: nowrap;
+  box-shadow: none;
 }
 
 /* Upstream's floating shipping card is a radio-list field: a small field
@@ -831,7 +845,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   flex-direction: column;
   background: light-dark(#e6f0ff, #1b2a44);
   border-radius: var(--radius-container);
-  padding: 32px 32px 0;
+  padding: 40px 40px 0;
   overflow: hidden;
   height: 372px; /* 官方 Components 卡；带修饰类按官方几何覆盖 */
 }
@@ -902,7 +916,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .s-themes-preview__window {
   flex-shrink: 0;
   min-width: 0;
-  width: min(360px, calc(100cqw - 72px));
+  width: min(360px, calc(100cqw - 40px));
   overflow: hidden;
   border-radius: var(--radius-inner);
   box-shadow: var(--shadow-med, var(--shadow-low));
@@ -918,7 +932,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-themes-preview__scale {
   width: 1000px;
-  transform: scale(calc(min(360px, calc(100cqw - 72px)) / 1004px));
+  transform: scale(calc(min(360px, calc(100cqw - 40px)) / 1004px));
   transform-origin: top left;
 }
 
@@ -2122,12 +2136,13 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 /* -------------------------------------------------------------- responsive */
 @media (max-width: 1023px) {
+  .s-hero__floating-cards,
   .s-hero-card--product-left,
   .s-hero-chat,
   .s-hero-card--right,
   .s-hero-mini-card,
   .s-hero-shipping,
-  .s-hero-badge {
+  .s-hero-badge-wrap {
     display: none;
   }
 
@@ -2569,9 +2584,6 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   margin-block-start: 24px;
 }
 
-.s-hero-badge {
-  inset-inline-start: max(-11vw, calc(50% - 732px));
-}
 
 .s-feature-intro {
   padding-block-end: 6px;
