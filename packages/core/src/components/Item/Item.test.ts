@@ -477,6 +477,18 @@ describe('Item — 插槽与上下文接缝', () => {
     expect(wrapper.text()).toContain('slot-marker');
   });
 
+  it('accepts kebab-case start-content / end-content slots from templates', () => {
+    const wrapper = mountItem(
+      {label: 'prop-label'},
+      {
+        'start-content': () => 'kebab-start',
+        'end-content': () => 'kebab-end',
+      },
+    );
+    expect(wrapper.find('.astryx-item__start').text()).toBe('kebab-start');
+    expect(wrapper.find('.astryx-item__end').text()).toBe('kebab-end');
+  });
+
   it('富内容 label（VNode）不自动单行截断', async () => {
     const app = createSSRApp({
       render: () =>
