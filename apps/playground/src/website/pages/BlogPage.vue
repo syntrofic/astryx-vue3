@@ -79,14 +79,14 @@ function relatedHref(href: string, slug: string) { return blogLink(href, slug); 
 
   <Section v-else-if="post" :max-width="800" :padding="6" class="s-page blog-page blog-article">
     <article>
-      <VStack :gap="6">
+      <VStack :gap="10">
         <VStack :gap="4">
           <Breadcrumbs>
             <BreadcrumbItem href="#/blog">Blog</BreadcrumbItem>
             <BreadcrumbItem :is-current="true">{{ blogTypeLabel(post.type) }}</BreadcrumbItem>
           </Breadcrumbs>
           <Heading :level="1" type="display-1">{{ post.title }}</Heading>
-          <Text type="large" weight="normal" color="secondary" class="blog-article__dek"><template v-for="(part, i) in inlineMarkdown(post.dek ?? post.description)" :key="i"><Link v-if="part.href" :href="blogLink(part.href, post.slug)" type="large" weight="normal">{{ part.text }}</Link><template v-else>{{ part.text }}</template></template></Text>
+          <Text type="large" weight="normal" color="secondary" class="blog-article__dek"><template v-for="(part, i) in inlineMarkdown(post.dek ?? post.description)" :key="i"><Link v-if="part.href" :href="blogLink(part.href, post.slug)" type="large" weight="normal" :has-underline="true">{{ part.text }}</Link><template v-else>{{ part.text }}</template></template></Text>
           <AuthorByline :post="post" variant="full" />
           <Divider />
         </VStack>
@@ -123,5 +123,8 @@ function relatedHref(href: string, slug: string) { return blogLink(href, slug); 
 .blog-article__breadcrumb { font-size: var(--text-supporting-size); color: var(--color-text-secondary); }
 .blog-article__breadcrumb a { color: inherit; text-decoration: none; }
 .blog-article__breadcrumb strong { color: var(--color-text-primary); font-weight: 600; }
-.blog-article__tags { display: flex; flex-wrap: wrap; gap: var(--spacing-2); }
+.blog-article__body :deep(.astryx-markdown-paragraph + .blog-themed-image),
+.blog-article__body :deep(.blog-themed-image + .astryx-markdown-paragraph) { margin-block-start: var(--spacing-8); }
+.blog-article__body :deep(.blog-themed-image + .blog-themed-image) { margin-block-start: var(--spacing-6); }
+.blog-article__tags { display: flex; flex-wrap: wrap; gap: var(--spacing-1); }
 </style>
