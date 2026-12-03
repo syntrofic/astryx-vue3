@@ -12,7 +12,7 @@ pnpm add @syntrofic/core
 pnpm add -D @syntrofic/cli
 ```
 
-组件库是 `@syntrofic/core`（全部 174 个组件、样式与 `styles.css`/`tokens.css` 入口）。`lab`、`charts`、`richtext`、`vega` 与 7 个主题包同版本维护，按需单独安装。发布流程见 [npm 发布](docs/15-npm-publish.md)。
+组件库是 `@syntrofic/core`（全部 174 个组件、样式与 `styles.css`/`tokens.css` 入口）。`lab`、`charts`、`richtext`、`vega` 与 7 个主题包同版本维护，按需单独安装。发布流程见 [npm 发布](docs/15-npm-publish.md)。按需样式（`@syntrofic/core/css/base.css` + `@syntrofic/core/css/<Component>.css`）见 [On-demand CSS](docs/16-on-demand-css.md)；完整的 `styles.css` 仍然可用。
 
 运行 `pnpm exec syntrofic init` 把 Vue 组件、模板和令牌的查询方式写入项目的 `AGENTS.md`。也可以用
 `init --to skills` 安装成项目 Skill。用 `doctor` 检查接入状态，升级后用 `upgrade --apply` 刷新指导。[安装与查询命令](packages/cli/README.md)

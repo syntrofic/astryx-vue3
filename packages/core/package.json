@@ -263,6 +263,7 @@
       "default": "./dist/Layer/layerViewportInset.stylex.js"
     },
     "./astryx.css": "./dist/core.css",
+    "./css/*": "./dist/css/*",
     "./tailwind-theme.css": {
       "types": "./src/styles/tailwind-theme.css.d.ts",
       "default": "./src/styles/tailwind-theme.css"
@@ -351,7 +352,7 @@
     }
   },
   "scripts": {
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node ../../scripts/css/verify-per-component-css.mjs",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "test": "vitest run"
   },
@@ -555,6 +556,7 @@
         "default": "./dist/Layer/layerViewportInset.stylex.js"
       },
       "./astryx.css": "./dist/core.css",
+      "./css/*": "./dist/css/*",
       "./tailwind-theme.css": {
         "types": "./src/styles/tailwind-theme.css.d.ts",
         "default": "./src/styles/tailwind-theme.css"
