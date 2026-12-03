@@ -28,7 +28,8 @@ afterEach(() => {
 describe('DialogHeader (SSR)', () => {
   it('renders the official LayoutHeader shell and dialog-header row', async () => {
     const html = await renderSSR({title: 'Dialog title'});
-    expect(html).toContain('class="astryx-layout-header"');
+    expect(html).toContain('astryx-layout__header-marker');
+    expect(html).toContain('astryx-layout-header');
     expect(html).toContain('astryx-dialog-header');
     expect(html).toContain('astryx-dialog-header-title-block');
     expect(html).toContain('astryx-heading');

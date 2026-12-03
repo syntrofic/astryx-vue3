@@ -154,7 +154,14 @@ const callerClass = computed(() => attrs.class as string | undefined);
 const callerStyle = computed(() => attrs.style as CSSProperties | undefined);
 
 const rootClass = computed(() =>
-  cx(themeProps('layout-header', {container: container.value ?? undefined}).class, props.className, callerClass.value),
+  // Layout flush rules key off this marker (same as LayoutHeader). Without
+  // it, content keeps inner-y top padding and the dialog is 16px too tall.
+  cx(
+    'astryx-layout__header-marker',
+    themeProps('layout-header', {container: container.value ?? undefined}).class,
+    props.className,
+    callerClass.value,
+  ),
 );
 
 /**
