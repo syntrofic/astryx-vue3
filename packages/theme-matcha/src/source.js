@@ -181,6 +181,7 @@ var matchaTheme = defineTheme({
     // Softer sage borders (default + emphasized/card) in light mode.
     "--color-border": [neutral.light[85], withAlpha(neutral.dark[75], "1a")],
     "--color-border-emphasized": [neutral.light[70], neutral.dark[30]],
+    "--color-border-control": ["#7c8a54", "#657144"],
     // Effects
     "--color-skeleton": [neutral.light[75], neutral.dark[30]],
     "--color-shadow": [

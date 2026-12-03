@@ -236,6 +236,7 @@
     --color-success-muted: light-dark(#004a0533, #83bc8240);
     --color-border: light-dark(#e5e3d4, #f3f2e21a);
     --color-border-emphasized: light-dark(#c7c4b2, #939184);
+    --color-border-control: light-dark(#89877a, #79786a);
     --color-skeleton: light-dark(#e5e3d4, #49473b);
     --color-shadow: light-dark(#1d1c111a, #0000004d);
     --color-tint-hover: light-dark(#000000, #ffffff);

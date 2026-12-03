@@ -222,6 +222,7 @@ var stoneTheme = defineTheme({
     // Border
     "--color-border": [neutral.light[90], withAlpha(neutral.dark[95], "1a")],
     "--color-border-emphasized": [neutral.light[55], neutral.dark[40]],
+    "--color-border-control": ["#848489", "#77777c"],
     // Effects
     "--color-skeleton": [neutral.light[85], neutral.dark[40]],
     "--color-shadow": [

@@ -354,6 +354,7 @@ var butterTheme = defineTheme({
     // Border — softer taupe card outline (emphasized) in light mode.
     "--color-border": [neutral.light[85], withAlpha(neutral.dark[90], "1a")],
     "--color-border-emphasized": [neutral.light[75], neutral.dark[60]],
+    "--color-border-control": ["#89877a", "#79786a"],
     // Effects
     "--color-skeleton": [neutral.light[85], neutral.dark[35]],
     "--color-shadow": [

@@ -149,6 +149,7 @@ export const gothicTheme = {
     "--color-warning-muted": "#d3c490",
     "--color-border": "#e8f1f61a",
     "--color-border-emphasized": "#495056",
+    "--color-border-control": "#687279",
     "--color-skeleton": "#495056",
     "--color-shadow": "#0000004d",
     "--color-tint-hover": "#ffffff",
