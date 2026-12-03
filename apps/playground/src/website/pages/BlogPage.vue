@@ -22,7 +22,8 @@ const props = withDefaults(defineProps<{docSlug?: string; mode?: 'light'|'dark'}
 useSiteSection('blog');
 useRoute();
 const activeType = ref<'all'|string>('all');
-const published = computed(() => BLOG_POSTS);
+// Production (astryx.atmeta.com) lists published posts only; drafts stay reachable by slug.
+const published = computed(() => BLOG_POSTS.filter(entry => !entry.draft));
 const types = computed(() => BLOG_TYPES.map(([value]) => value).filter(type => published.value.some(post => post.type === type)));
 const counts = computed(() => Object.fromEntries([['all', published.value.length], ...types.value.map(type => [type, published.value.filter(post => post.type === type).length])]));
 const filtered = computed(() => activeType.value === 'all' ? published.value : published.value.filter(post => post.type === activeType.value));

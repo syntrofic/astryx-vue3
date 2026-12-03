@@ -63,7 +63,7 @@ const release = computed(() => blogRelease(props.post.title));
   align-items: center;
   gap: 1.1cqw;
 }
-.blog-cover__segment {
+.blog-cover__version :deep(.blog-cover__segment) {
   color: var(--color-brand);
   font-size: 14.7cqw !important;
   line-height: 1;
@@ -79,7 +79,7 @@ const release = computed(() => blogRelease(props.post.title));
   height: 100%;
   display: block;
 }
-.blog-cover__package {
+.blog-cover__content :deep(.blog-cover__package) {
   font-size: 2.3cqw !important;
 }
 </style>

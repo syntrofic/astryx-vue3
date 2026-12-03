@@ -325,7 +325,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-block-start: 63px;
+  padding-block-start: 111px;
 }
 
 .s-hero__wordmark {
@@ -346,7 +346,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   font-family: var(--font-family-heading, var(--font-family-body));
   font-size: clamp(28px, 3.2vw, 42px);
   font-weight: 400;
-  line-height: 1.24;
+  line-height: 1.2381;
   color: var(--color-text-primary);
 }
 
@@ -2224,6 +2224,24 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
   .s-hero__backdrop {
     height: 100%;
+  }
+
+  .s-hero__content {
+    padding-block-start: 80px;
+  }
+
+  .s-hero__wordmark {
+    width: 239px;
+  }
+
+  .s-hero__title {
+    font-size: 29px;
+  }
+
+  .s-hero__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: stretch;
   }
 
   .s-surface {
