@@ -8665,6 +8665,7 @@
             "style": "dont",
             "items": [
               "Astryx does not guarantee correct layer positioning below Tier 1 (anchor positioning). Closing that gap for a Tier 2 audience is a consumer choice; see below.",
+              "Astryx does not guarantee top-layer stacking without the `Popover` API. A layer then opens in place, and content with a higher `z-index` can cover it. A layer anchored to a trigger stays in the page flow, so an ancestor that clips overflow can clip it. A transformed ancestor can move and clip a fixed-position layer.",
               "Astryx does not ship a `light-dark()` fallback, so theme colors are not guaranteed below Tier 2."
             ]
           }
@@ -12169,7 +12170,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "No notice prints with `--json`, after a failed command, when the `CI` environment variable is set, or when `NO_UPDATE_NOTIFIER` is set; with either variable set, the CLI does not check the registry either. Unlike some CLIs, a notice prints even when standard error is not a terminal, because agents run the CLI without one."
+            "text": "No notice prints with `--json`, after a failed command, when the `CI` environment variable is set, or when `NO_UPDATE_NOTIFIER` is set; with either variable set, the CLI does not check for a newer version either. Only `CI` also stops a global install from downloading its own Core in the background when none is cached; that download never runs on Windows. Unlike some CLIs, a notice prints even when standard error is not a terminal, because agents run the CLI without one."
           },
           {
             "type": "prose",
@@ -12459,7 +12460,7 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Most CI services set `CI=true`. When `CI` is set to anything but empty, `0`, or `false`, Astryx never checks for updates and never prints a notice; `CI=false`, `CI=0`, and an empty `CI` do not count. `NO_UPDATE_NOTIFIER`, set to anything, does the same anywhere.",
+              "Most CI services set `CI=true`. When `CI` is set to anything but empty, `0`, or `false`, Astryx never checks for updates and never prints a notice; `CI=false`, `CI=0`, and an empty `CI` do not count. `NO_UPDATE_NOTIFIER`, set to anything, also turns off the check and the notice anywhere, but unlike `CI` it does not stop the background download of Core for a global install (below).",
               "Add `@astryxdesign/cli` to the project as a devDependency at the same version as `@astryxdesign/core`; then CI runs the version pinned in the repo, and nothing is fetched. A global install in a CI image also works: in a project, it runs the project's version.",
               "Use `--json` for output a script reads; it never carries the answered-by line or a notice."
             ]
@@ -15106,6 +15107,25 @@
           }
         ],
         "anchor": "animate-with-motion-tokens"
+      },
+      {
+        "id": "own-css",
+        "title": "Motion tokens in your CSS",
+        "package": "@astryxdesign/cli",
+        "category": "foundations",
+        "content": [
+          {
+            "type": "prose",
+            "text": "The motion tokens are CSS custom properties, so plain CSS reads them with `var()`; for the Web Animations API, read a token's value with `getComputedStyle` first. Time an animation with a `--duration-*` token and ease it with an `--ease-*` token, so it follows the theme's motion. Under Reduce Motion, keep the change but drop the travel: nothing moves, scales or clips. With a mouse or trackpad the change happens at once; under a finger it cross-fades, opacity only, in 200 ms or less."
+          },
+          {
+            "type": "code",
+            "lang": "css",
+            "label": "A panel that slides in, with its Reduce Motion fallback",
+            "code": ".panel {\n  transition:\n    transform var(--duration-medium) var(--ease-entrance),\n    opacity var(--duration-medium) var(--ease-entrance);\n}\n.panel[data-hidden] {\n  transform: translateY(16px);\n  opacity: 0;\n  /* Leaving eases on the exit tokens. */\n  transition:\n    transform var(--duration-exit) var(--ease-exit),\n    opacity var(--duration-exit) var(--ease-exit);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* No travel: the panel appears in its final place. */\n  .panel,\n  .panel[data-hidden] {\n    transform: none;\n    transition: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) and (pointer: coarse) {\n  /* Under a finger, a short cross-fade instead, both ways. */\n  .panel,\n  .panel[data-hidden] {\n    transition: opacity 200ms linear;\n  }\n}"
+          }
+        ],
+        "anchor": "motion-tokens-in-your-css"
       },
       {
         "id": "theme-motion",
