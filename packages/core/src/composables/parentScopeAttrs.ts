@@ -18,7 +18,8 @@ export function useParentScopeAttrs(): Readonly<Record<string, ''>> {
   while (current != null) {
     const {vnode} = current;
     if (vnode.scopeId) attrs[vnode.scopeId] = '';
-    for (const id of vnode.slotScopeIds ?? []) attrs[id] = '';
+    // Slotted content: Vue records the `-s` slot scope ids on the vnode at mount (internal field).
+    for (const id of (vnode as {slotScopeIds?: string[] | null}).slotScopeIds ?? []) attrs[id] = '';
     // A component that is its parent's root also carries the parent's caller
     // scope (Vue does the same walk for single-root components).
     const parent: ComponentInternalInstance | null = current.parent;
