@@ -41,7 +41,7 @@ import '../data/themes';
 import '../upstream-static.css';
 import './homeHeroCards.css';
 import {navigate} from '../router';
-import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/brandMarks';
+import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT, THEMES_SCRIPT_AA} from '../site/brandMarks';
 import homeMetadata from '../data/homeMetadata.generated.json';
 import themesStorePreview from '../data/landing-preview-themes-store.json';
 import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
@@ -63,15 +63,15 @@ const themesStoreHtml = (themesStorePreview as {html: string}).html;
 
 
 
-// 官方 Templates 卡拼贴：7 张 214×154 卡片的绝对定位（相对卡内媒体区，已扣除 padding）
+// Official Templates collage: empty white cards, positions relative to the feature card.
 const COLLAGE_SLOTS = [
-  {left: -66, top: 0},
-  {left: 168, top: 0},
-  {left: -178, top: 175},
-  {left: 52, top: 175},
-  {left: 283, top: 175},
-  {left: -66, top: 347},
-  {left: 168, top: 347},
+  {left: -34.63, top: 223.3, w: 214, h: 154.4},
+  {left: 199.37, top: 223.3, w: 214, h: 154.4},
+  {left: -146.63, top: 397.7, w: 210.7, h: 152},
+  {left: 83.97, top: 397.7, w: 210.7, h: 152},
+  {left: 314.67, top: 397.7, w: 210.7, h: 152},
+  {left: -34.63, top: 569.6, w: 214, h: 154.4},
+  {left: 199.37, top: 569.6, w: 214, h: 154.4},
 ];
 
 const THEME_PRODUCTS = [
@@ -462,11 +462,7 @@ watchEffect(() => {
           <div class="s-feature-grid">
             <div class="s-feature-col">
               <div class="s-feature-intro">
-                <h2 id="start-anywhere" class="s-display">
-                  Start anywhere.<br />
-                  Change anything.<br />
-                  Ship faster.
-                </h2>
+                <h2 id="start-anywhere" class="s-display">Start anywhere.<br>Change anything.<br>Ship faster.</h2>
                 <p class="s-lede">
                   A design system that adapts to your workflow, not the other way
                   around. Built for speed, clarity, and creative freedom.
@@ -499,7 +495,7 @@ watchEffect(() => {
                       <div class="s-themes-preview__swatch s-themes-preview__swatch--blue" />
                       <div class="s-themes-preview__swatch s-themes-preview__swatch--yellow" />
                       <div class="s-themes-preview__swatch s-themes-preview__swatch--cream" />
-                      <span class="s-themes-preview__wordmark" aria-hidden="true">Aa</span>
+                      <span class="s-themes-preview__wordmark" aria-hidden="true" v-html="THEMES_SCRIPT_AA" />
                     </div>
                   </div>
                 </div>
@@ -529,8 +525,8 @@ watchEffect(() => {
                       <Switch label="Sample switch" :is-label-hidden="true" :value="true" />
                     </HStack>
                     <Grid :columns="2" :gap="3">
-                      <Button variant="secondary" label="Secondary" class="s-components-preview__fill" />
-                      <Button variant="primary" label="Primary" class="s-components-preview__fill" />
+                      <Button variant="secondary" label="Secondary" class="s-components-preview__fill" :xstyle="{borderRadius: '9999px'}" />
+                      <Button variant="primary" label="Primary" class="s-components-preview__fill" :xstyle="{borderRadius: '9999px'}" />
                     </Grid>
                     <TextInput label="Search components" :is-label-hidden="true" placeholder="Search..." value="" :start-icon="searchIcon" :has-clear="true" />
                   </VStack>
@@ -554,7 +550,7 @@ watchEffect(() => {
                        message text and a circular send icon button. There is no
                        separate composer input row. -->
                   <div class="s-agent-chat">
-                    <span class="s-demo-row__label">How can i help you today?</span>
+                    <span class="s-agent-chat__help">How can i help you today?</span>
                     <span class="s-agent-chat__bubble">
                       <span class="s-agent-chat__message">Can you create me a table page</span>
                       <span class="s-agent-chat__send" aria-hidden="true">
@@ -585,13 +581,9 @@ watchEffect(() => {
                       :style="{
                         '--collage-left': `${slot.left}px`,
                         '--collage-top': `${slot.top}px`,
-                      }">
-                      <div class="s-template-collage__bar s-template-collage__bar--wide" />
-                      <div class="s-template-collage__bar" style="width: 40%" />
-                      <div class="s-template-collage__blocks">
-                        <i /><i /><i /><i /><i /><i />
-                      </div>
-                    </div>
+                        width: `${slot.w}px`,
+                        height: `${slot.h}px`,
+                      }" />
                   </div>
                 </div>
               </div>
@@ -602,7 +594,7 @@ watchEffect(() => {
         <!-- Astryx powers -->
         <section class="s-section" aria-labelledby="powers">
           <div class="s-powers">
-            <div>
+            <div class="s-powers__intro">
               <!-- Upstream keeps the heading as one inline flow (no <br>). -->
               <h2 id="powers" class="s-display">
                 Astryx powers over 13,000 apps

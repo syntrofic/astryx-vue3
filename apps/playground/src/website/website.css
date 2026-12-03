@@ -2939,3 +2939,178 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   opacity: 1;
   animation: none;
 }
+
+
+/* ============================================================================
+ * Home mid-fold parity with astryx.atmeta.com (desktop 1440).
+ * Official measurements: display 35/44, lede 17/24, card titles 20/28,
+ * body 14/20, themes store window 306.66×235.5 at margin-left:-80px
+ * (clipped by the card), pill composer 48px / 32px send, empty template cards.
+ * ========================================================================== */
+.s-display {
+  line-height: 1.257;
+  width: max-content;
+  max-width: 100%;
+}
+.s-lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 24px;
+  max-width: 470px;
+}
+.s-feature-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0 0;
+}
+.s-feature-card__title {
+  line-height: 28px;
+  width: max-content;
+  max-width: 100%;
+}
+.s-power__title {
+  line-height: 28px;
+}
+.s-power {
+  display: flex;
+  flex-direction: column;
+}
+.s-power__icon {
+  display: block;
+  margin-block-end: 12px;
+}
+.s-feature-card__desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  max-width: 300px;
+}
+.s-powers {
+  grid-template-columns: minmax(0, 1.634fr) repeat(3, minmax(0, 1fr));
+}
+.s-powers__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.s-power__icon {
+  margin-block-end: 12px;
+}
+.s-power__desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+/* Themes store: overflow 40px past the card padding so the visible crop
+   starts at the card's left edge; window is 100cqw+8px (306.66 at 1440). */
+.s-themes-preview {
+  gap: 16px;
+}
+.s-themes-preview__window {
+  width: calc(100cqw + 8px);
+  margin-inline-start: -80px;
+}
+.s-themes-preview__viewport {
+  aspect-ratio: 1000 / 768;
+}
+.s-themes-preview__scale {
+  transform: scale(calc((100cqw + 8px) / 1004px));
+}
+.s-themes-preview__wordmark {
+  display: block;
+  width: 48px;
+  height: 24px;
+  color: var(--color-accent, #225bff);
+  line-height: 0;
+}
+.s-themes-preview__wordmark svg {
+  display: block;
+  width: 48px;
+  height: 24px;
+}
+.s-feature-card--themes .s-feature-card__media {
+  margin-block-start: 28.5px;
+  padding-block-start: 40px;
+  overflow: visible;
+}
+
+/* Official CliPreview pill */
+.s-feature-card--agent .s-feature-card__media {
+  margin-block-start: 0;
+  padding-block-start: 40px;
+}
+.s-agent-chat {
+  gap: 12px;
+  max-width: none;
+  margin-inline: 0;
+}
+.s-agent-chat__help {
+  display: block;
+  padding-inline-start: 12px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+.s-agent-chat__bubble {
+  height: 48px;
+  padding: 8px 8px 8px 20px;
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: none;
+}
+.s-agent-chat__message {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+.s-agent-chat__send {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: rgb(10, 19, 23);
+}
+.s-agent-chat__send svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Empty official template thumbnails, positioned against the feature card. */
+.s-feature-card--templates {
+  overflow: hidden;
+}
+.s-feature-card--templates .s-feature-card__media {
+  position: static;
+  overflow: visible;
+  margin-block-start: 0;
+}
+.s-feature-card--templates .s-template-collage {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.s-template-collage__card {
+  padding: 0;
+  gap: 0;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px, rgba(0, 0, 0, 0.1) 0px 2px 12px 0px;
+}
+
+@media (max-width: 1080px) {
+  .s-powers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .s-powers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-themes-preview__window {
+    margin-inline-start: 0;
+    width: min(360px, 100%);
+  }
+  .s-themes-preview__scale {
+    transform: scale(calc(min(360px, 100cqw) / 1004px));
+  }
+}
