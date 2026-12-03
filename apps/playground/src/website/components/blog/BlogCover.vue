@@ -31,7 +31,10 @@ const release = computed(() => blogRelease(props.post.title));
 .blog-cover {
   display: block;
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  /* Official draws a 1px border as an overlay so the 16/9 image stays full size. */
+  border: 0;
+  outline: 1px solid var(--color-border);
+  outline-offset: -1px;
   border-radius: var(--radius-container);
   background: var(--color-background-muted);
 }
