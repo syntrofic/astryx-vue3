@@ -198,11 +198,8 @@ onBeforeUnmount(() => observer?.disconnect());
 
 <style scoped>
 .themes-page { background: var(--color-background-surface); }
-.themes-layout { display: flex; align-items: flex-start; gap: var(--spacing-6); padding-block: var(--spacing-6) var(--spacing-10); }
-@media (min-width: 901px) {
-  /* Official desktop gap from store section to site footer is 24px, not spacing-10 (40). */
-  .themes-layout { padding-block-end: var(--spacing-6); }
-}
+.themes-layout { display: flex; align-items: flex-start; gap: var(--spacing-6); padding-block: var(--spacing-6); }
+/* Official gap from the store preview to the site footer is 24px on mobile and desktop. */
 .themes-sidebar { flex: 0 0 auto; width: 260px; position: sticky; top: calc(var(--appshell-header-height, 48px) + var(--spacing-4)); max-height: calc(100dvh - var(--appshell-header-height, 48px) - var(--spacing-4) * 2); overflow-y: auto; }
 .themes-sidebar__card { padding: var(--spacing-4); }
 .themes-title-row { width: 100%; }
