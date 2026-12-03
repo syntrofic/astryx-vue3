@@ -145,7 +145,7 @@ nodeType 等）按任务约束**统一放在 `packages/core/src/composables/`**�
 ## 4. 验收记录
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/composables
 # → Test Files 11 passed (11), Tests 94 passed (94)
 

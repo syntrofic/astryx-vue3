@@ -83,7 +83,7 @@
         {
           "name": "typecheck",
           "status": "failed",
-          "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(451,55): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'.\n../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(467,60): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'."
+          "error": "<repo>/packages/core/src/components/BottomSheet/useSheetGestures.ts(451,55): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'.\n<repo>/packages/core/src/components/BottomSheet/useSheetGestures.ts(467,60): error TS2559: Type 'VelocityTracker' has no properties in common with type 'BeginOptions'."
         },
         {
           "name": "vite-build",

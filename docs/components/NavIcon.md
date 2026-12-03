@@ -61,7 +61,7 @@ NavIcon is a circular icon container with an accent-colored background. Use it i
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/NavIcon   # 2 passed
 node scripts/parity/parity-dom.mjs NavIcon                           # ✅ 2 / ❌ 0
 node scripts/parity/parity-css.mjs NavIcon                           # keys 1 · ✅ 1 · ❌ 0

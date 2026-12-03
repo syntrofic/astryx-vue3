@@ -153,7 +153,7 @@ Layer 浮层）、`VisuallyHidden`（Required 文案）。与官方复用的组�
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Slider/Slider.test.ts   # 79 cases
 node scripts/parity/parity-dom.mjs Slider    # 36 fixtures ✅
 node scripts/parity/parity-css.mjs Slider    # keys 46 · ✅46 · ⚠️0 · ❌0

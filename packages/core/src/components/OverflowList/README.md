@@ -53,7 +53,7 @@
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/OverflowList   # 3 passed
 node scripts/parity/parity-dom.mjs OverflowList                           # ✅ 8 / ❌ 0
 node scripts/parity/parity-css.mjs OverflowList                           # keys 19 · ✅ 16 · ⚠️ 3 · ❌ 0

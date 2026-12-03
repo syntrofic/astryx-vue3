@@ -110,7 +110,7 @@ Pagination lets users step through pages of content. Place it below a table, lis
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Pagination   # 9 passed
 node scripts/parity/parity-dom.mjs Pagination                           # ✅ 11 / ❌ 0
 node scripts/parity/parity-css.mjs Pagination                           # keys 20 · ✅ 20 · ❌ 0

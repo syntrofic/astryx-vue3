@@ -179,7 +179,7 @@ const id = useId();
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Field   # 34 passed（Field + FieldLabel）
 node scripts/parity/parity-dom.mjs Field FieldLabel               # 34 fixtures ✅
 node scripts/parity/parity-css.mjs Field                          # keys 47 · ✅ 46 · ⚠️ 1（ADR-4 动态 width）

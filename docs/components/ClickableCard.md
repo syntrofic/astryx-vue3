@@ -154,7 +154,7 @@ import {ClickableCard} from '@syntrofic/core/ClickableCard';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/ClickableCard   # 24 passed
 node scripts/parity/parity-dom.mjs ClickableCard                          # ✅ 28/28 fixtures
 node scripts/parity/parity-css.mjs ClickableCard                          # keys 7 · ✅ 6 · ⚠️ 1 · ❌ 0
@@ -178,7 +178,7 @@ node scripts/parity/parity-css.mjs ClickableCard                          # keys
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs ClickableCard
 #   ClickableCard（28 fixtures）→ fixtures ✅ 28 / ❌ 0

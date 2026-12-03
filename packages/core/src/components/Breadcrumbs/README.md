@@ -90,7 +90,7 @@
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Breadcrumbs   # 27 passed（2 文件）
 node scripts/parity/parity-css.mjs Breadcrumbs                          # keys 18 · ✅ 18 · ❌ 0
 node scripts/parity/parity-dom.mjs Breadcrumbs BreadcrumbItem           # fixtures ✅ 19 / ❌ 0

@@ -140,7 +140,7 @@ const channels = ref<string[]>(['email']);
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/CheckboxList   # 21 passed
 node scripts/parity/parity-dom.mjs CheckboxList CheckboxListItem         # 15/15 + 8/8 ✅
 node scripts/parity/parity-css.mjs CheckboxList                          # keys 1 · ✅ 1 · 0 ❌

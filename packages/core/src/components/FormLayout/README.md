@@ -89,7 +89,7 @@ import {Field} from '@syntrofic/core/Field';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/FormLayout   # 8 passed
 node scripts/parity/parity-dom.mjs FormLayout                          # 8 fixtures ✅
 node scripts/parity/parity-css.mjs FormLayout                          # keys 3 · ✅ 3 · ❌ 0

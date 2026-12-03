@@ -1034,7 +1034,7 @@
 ## 8. 命令与接入建议
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-visual-states.mjs                  # 10 个代表组件（默认）
 node scripts/parity/parity-visual-states.mjs Button Dialog    # 指定组件

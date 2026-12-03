@@ -148,7 +148,7 @@ import {Item} from '@syntrofic/core/Item';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Item   # 38 passed
 node scripts/parity/parity-dom.mjs Item                          # 43 fixtures ✅
 node scripts/parity/parity-css.mjs Item                          # 28 ✅ / 2 ⚠️（见 parity 文档）

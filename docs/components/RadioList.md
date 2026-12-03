@@ -144,7 +144,7 @@ const plan = ref('pro');
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/RadioList   # 19 passed
 node scripts/parity/parity-dom.mjs RadioList                          # fixtures 14/14 ✅
 node scripts/parity/parity-css.mjs RadioList                          # keys 12 · ✅ 12 · 0 ❌

@@ -449,7 +449,7 @@
       "component": "CheckboxList",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -687,7 +687,7 @@
       "component": "Drawer",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1011,7 +1011,7 @@
       "component": "Layer",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1096,7 +1096,7 @@
       "component": "Markdown",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1250,7 +1250,7 @@
       "component": "Outline",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1369,7 +1369,7 @@
       "component": "RadioList",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1557,7 +1557,7 @@
       "component": "SnapPaging",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1642,7 +1642,7 @@
       "component": "Swipe",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1676,7 +1676,7 @@
       "component": "Table",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1693,7 +1693,7 @@
       "component": "TabList",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1778,7 +1778,7 @@
       "component": "TimeInput",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -1914,7 +1914,7 @@
       "component": "Tooltip",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2050,7 +2050,7 @@
       "component": "ChartBar",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2067,7 +2067,7 @@
       "component": "ChartCandlestick",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2084,7 +2084,7 @@
       "component": "ChartDot",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2101,7 +2101,7 @@
       "component": "ChartDotGL",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2254,7 +2254,7 @@
       "component": "ChatUnreadDivider",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(223,5): error TS2741: Property 'captureTarget' is missing in type '{ id: number; touch: boolean; start: number; base: number; baseLayout: number; origin: number; offset: number; height: number; reserve: number; tracker: VelocityTracker; naturalEndGap: number; }' but required in type 'Drag'.",
+      "error": "<repo>/packages/core/src/components/BottomSheet/useSheetGestures.ts(223,5): error TS2741: Property 'captureTarget' is missing in type '{ id: number; touch: boolean; start: number; base: number; baseLayout: number; origin: number; offset: number; height: number; reserve: number; tracker: VelocityTracker; naturalEndGap: number; }' but required in type 'Drag'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2288,7 +2288,7 @@
       "component": "CircleCheckIndicator",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/BottomSheet/useSheetGestures.ts(223,5): error TS2741: Property 'captureTarget' is missing in type '{ id: number; touch: boolean; start: number; base: number; baseLayout: number; origin: number; offset: number; height: number; reserve: number; tracker: VelocityTracker; naturalEndGap: number; }' but required in type 'Drag'.",
+      "error": "<repo>/packages/core/src/components/BottomSheet/useSheetGestures.ts(223,5): error TS2741: Property 'captureTarget' is missing in type '{ id: number; touch: boolean; start: number; base: number; baseLayout: number; origin: number; offset: number; height: number; reserve: number; tracker: VelocityTracker; naturalEndGap: number; }' but required in type 'Drag'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2339,7 +2339,7 @@
       "component": "CommentComposer",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2356,7 +2356,7 @@
       "component": "CommentPin",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2373,7 +2373,7 @@
       "component": "Comments",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2458,7 +2458,7 @@
       "component": "LineClamp",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2475,7 +2475,7 @@
       "component": "ListInput",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2492,7 +2492,7 @@
       "component": "LogStream",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2509,7 +2509,7 @@
       "component": "MediaCaptionsButton",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2611,7 +2611,7 @@
       "component": "MediaSeekButton",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2628,7 +2628,7 @@
       "component": "MediaTime",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2645,7 +2645,7 @@
       "component": "MediaTimeSlider",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2747,7 +2747,7 @@
       "component": "SankeyChart",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2764,7 +2764,7 @@
       "component": "Schedule",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2781,7 +2781,7 @@
       "component": "SelectableCardGroup",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2832,7 +2832,7 @@
       "component": "TabBar",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/NativeDateField.vue(429,3): error TS2304: Cannot find name 'initialNativeValue'.",
+      "error": "<repo>/packages/core/src/components/DateInput/NativeDateField.vue(429,3): error TS2304: Cannot find name 'initialNativeValue'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2883,7 +2883,7 @@
       "component": "ThreeDBar",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2900,7 +2900,7 @@
       "component": "ThreeDChart",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2917,7 +2917,7 @@
       "component": "ThreeDScatter",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(540,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(540,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -2934,7 +2934,7 @@
       "component": "ThreeDScatterGL",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/NativeDateField.vue(33,19): error TS2339: Property 'serverInitialValueAttrs' does not exist on type '{ label: string; description: string | undefined; disabledMessage: string | undefined; value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined; onChange: ((value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) =",
+      "error": "<repo>/packages/core/src/components/DateInput/NativeDateField.vue(33,19): error TS2339: Property 'serverInitialValueAttrs' does not exist on type '{ label: string; description: string | undefined; disabledMessage: string | undefined; value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined; onChange: ((value: `${number}${number}${number}${number}-${number}${number}-${number}${number}` | undefined) =",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -3002,7 +3002,7 @@
       "component": "TransferList",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "components/syntrofic/TransferList/core/src/components/List/ListReorderScope.ts(58,54): error TS2322: Type 'import(\"/Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/reorderable/createReorderable\").Reorderable<import(\"/Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/reorderable/createReorderable\").ReorderKey, number> | undefined' is not assignable to type 'import(\"<consumer>/components/syntrofic/TransferList/core/src/reorderable/createReorderable\").Reorderable<import(",
+      "error": "components/syntrofic/TransferList/core/src/components/List/ListReorderScope.ts(58,54): error TS2322: Type 'import(\"/<repo>/packages/core/src/reorderable/createReorderable\").Reorderable<import(\"/<repo>/packages/core/src/reorderable/createReorderable\").ReorderKey, number> | undefined' is not assignable to type 'import(\"<consumer>/components/syntrofic/TransferList/core/src/reorderable/createReorderable\").Reorderable<import(",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -3036,7 +3036,7 @@
       "component": "WeightedSVGIcon",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",
@@ -3053,7 +3053,7 @@
       "component": "RichTextEditor",
       "status": "failed",
       "failedStep": "typecheck",
-      "error": "../../../../../../../Users/fengyuchen/Documents/ChatGPT/syntrofic/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
+      "error": "<repo>/packages/core/src/components/DateInput/TouchDateField.vue(539,19): error TS2304: Cannot find name 'nearestAcceptedDate'.",
       "steps": {
         "eject": "passed",
         "typecheck": "failed",

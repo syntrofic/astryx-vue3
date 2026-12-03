@@ -111,7 +111,7 @@ import {AspectRatio} from '@syntrofic/core/AspectRatio';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/AspectRatio/AspectRatio.test.ts
 node scripts/parity/parity-dom.mjs AspectRatio   # ✅ 7/7 fixtures
 node scripts/parity/parity-css.mjs AspectRatio   # ✅ 7 keys，1 ⚠️（ADR-4 动态变量，见 parity 文档）
@@ -135,7 +135,7 @@ parity 工具链说明见 [`scripts/parity/README.md`](../../../../../scripts/pa
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs AspectRatio
 #   AspectRatio（7 fixtures）✅ default / ratio-16-9 / ellipse / fit-cover /

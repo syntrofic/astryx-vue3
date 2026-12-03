@@ -131,7 +131,7 @@ import {SideNav, SideNavSection, SideNavItem} from '@syntrofic/core/SideNav';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/AppShell   # 21 passed
 node scripts/parity/parity-dom.mjs AppShell                           # fixtures ✅ 19 / ❌ 0
 node scripts/parity/parity-css.mjs AppShell                           # keys 44 · ✅ 28 · ⚠️ 16（unreadWidthPoint 声明面占位）· ❌ 0

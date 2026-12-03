@@ -18,3 +18,7 @@ coverage/
 /playwright-report/
 /test-results/
 /*.tgz
+
+# local tool caches
+/.corepack/
+/.playwright-browsers/

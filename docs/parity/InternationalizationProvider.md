@@ -182,7 +182,7 @@ t('@astryx.<component>.<key>', {count});
 ## 8. 复现命令
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/i18n packages/core/src/components/InternationalizationProvider
 # 118 passed（messageFormat 22 / resolve 12 / i18n 33 / runtime 23 / rtlWiring 12 / Provider 16）
 node scripts/parity/parity-dom.mjs InternationalizationProvider    # ✅ 6/6
@@ -318,7 +318,7 @@ Calendar / SideNav / TopNav / TabList（Provider + `<div dir>` 包裹）并与�
 ### 6. 验收结果（本任务）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/i18n packages/core/src/components/InternationalizationProvider
 # 118 passed（i18n 102：messageFormat 22 / resolve 12 / i18n composables 33 / runtime 23 / rtlWiring 12；Provider 16）
 node_modules/.bin/vitest run packages/core/src/components/Calendar packages/core/src/components/Pagination \

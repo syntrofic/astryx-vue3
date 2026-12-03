@@ -152,14 +152,14 @@ Canvas Editor 使用官方海报、图层数据和 Lucide 字形映射。海报�
 环境（仓库根）：
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 ```
 
 开发服务器（Vite，端口 5199）。**当前入口是 Astryx 官网复刻**（见 [website.md](website.md)），
 模板画廊保留在官网的 Playground 路由：
 
 ```bash
-cd /Users/fengyuchen/Desktop/syntrofic-ui
+cd $REPO_ROOT
 node $PNPM dev          # = pnpm --filter @syntrofic/playground dev
 # 或直接：
 cd apps/playground && ../../node_modules/.bin/vite
@@ -170,7 +170,7 @@ cd apps/playground && ../../node_modules/.bin/vite
 生产构建（本任务验收命令）：
 
 ```bash
-cd /Users/fengyuchen/Desktop/syntrofic-ui/apps/playground
+cd $REPO_ROOT/apps/playground
 ../../node_modules/.bin/vite build
 ```
 

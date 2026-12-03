@@ -31,7 +31,7 @@
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs Link
 #   Link（30 fixtures）→ fixtures ✅ 30 / ❌ 0

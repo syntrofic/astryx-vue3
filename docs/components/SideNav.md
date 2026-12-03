@@ -118,7 +118,7 @@ TEMP-PENDING，见 parity 文档）。
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/SideNav     # 见测试文件
 node scripts/parity/parity-dom.mjs SideNav SideNavSection SideNavItem SideNavCollapseButton SideNavHeading
 node scripts/parity/parity-css.mjs SideNav                            # keys 77 · ✅ 72 · ⚠️ 5 · ❌ 0

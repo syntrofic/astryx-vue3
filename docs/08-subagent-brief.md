@@ -13,10 +13,10 @@
 ## 0. 环境（第一步，否则 vite/vitest 起不来）
 
 ```bash
-cd /Users/fengyuchen/Desktop/syntrofic-ui
+cd $REPO_ROOT
 bash scripts/setup-node.sh            # .tools/node 缺失时才需要
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-export PNPM=/Users/fengyuchen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/pnpm/bin/pnpm.mjs
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
+export PNPM=/path/to/pnpm.mjs
 ```
 
 不要运行 `pnpm install` / `pnpm add`（Lead 统一管理）。禁止新增第三方依赖。

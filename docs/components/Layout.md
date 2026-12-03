@@ -104,7 +104,7 @@ div.astryx-layout[data-height]
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Layout          # 17 passed
 node scripts/parity/parity-dom.mjs Layout LayoutHeader LayoutContent LayoutFooter LayoutPanel  # 61 ✅ / 0 ❌
 node scripts/parity/parity-css.mjs Layout                                 # keys 381 · ✅ 376 · ⚠️ 5 · ❌ 0
