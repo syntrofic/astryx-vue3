@@ -125,3 +125,8 @@
 @media (min-width: 1024px) {
   .s-hero-collage-gap, .s-hero-collage-bleed, .s-hero-collage { display: none; }
 }
+
+/* Upstream ComponentsPreview root: 360px max, centered, decorative. */
+.s-components-preview { width: 100%; max-width: 360px; margin-inline: auto; pointer-events: none; }
+.s-components-preview__controls { row-gap: var(--spacing-3); }
+.s-components-preview__fill { width: 100%; }

@@ -20,6 +20,10 @@ import {ChatComposer, ChatSendButton} from '@syntrofic/core/Chat';
 import {ProgressBar} from '@syntrofic/core/ProgressBar';
 import {RadioList, RadioListItem} from '@syntrofic/core/RadioList';
 import {HStack, VStack} from '@syntrofic/core/Stack';
+import {CheckboxInput} from '@syntrofic/core/CheckboxInput';
+import {Grid} from '@syntrofic/core/Grid';
+import {Switch} from '@syntrofic/core/Switch';
+import {TextInput} from '@syntrofic/core/TextInput';
 import {shellIcon} from '../../templates/shared/shellIcons';
 import {Pagination} from '@syntrofic/core/Pagination';
 import {Theme, useTheme} from '@syntrofic/core/theme';
@@ -47,6 +51,7 @@ import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
 const sparklesBadgeIcon = () => h(shellIcon('SparklesIcon') as Component, {width: 12, height: 12, 'stroke-width': 2});
 const composerFooter = () => h(Button, {variant: 'secondary', size: 'md', isIconOnly: true, label: 'Add attachment',
   icon: h(shellIcon('AddIcon') as Component, {width: 16, height: 16, 'stroke-width': 2})});
+const searchIcon = shellIcon('SearchIcon') as Component;
 const composerSend = () => h(ChatSendButton, {isDisabled: false});
 
 // Upstream embeds the build-rendered butter-theme store page (`FrozenPreview
@@ -509,33 +514,23 @@ watchEffect(() => {
                   Explore →
                 </a>
                 <div class="s-feature-card__media">
-                  <div class="s-demo-badges">
-                    <span class="s-demo-badge s-demo-badge--orange">Badge</span>
-                    <span class="s-demo-badge">Badge</span>
-                  </div>
-                  <div class="s-demo-row">
-                    <span class="s-demo-row__label">Sample option</span>
-                    <span class="s-demo-checks">
-                      <span class="s-demo-check s-demo-check--on" aria-hidden="true" />
-                      <span class="s-demo-switch" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <div class="s-demo-row">
-                    <span class="s-demo-row__label">Sample checkbox</span>
-                    <span class="s-demo-row__label">Sample switch</span>
-                  </div>
-                  <div class="s-demo-buttons">
-                    <button class="s-demo-button s-demo-button--secondary" type="button">
-                      Secondary
-                    </button>
-                    <button class="s-demo-button s-demo-button--primary" type="button">
-                      Primary
-                    </button>
-                  </div>
-                  <div class="s-demo-search">
-                    <span aria-hidden="true">⌕</span>
-                    <span>Search components</span>
-                  </div>
+                  <!-- Upstream ComponentsPreview, rendered with the library's own controls. -->
+                  <VStack :gap="4" align="stretch" class="s-components-preview" inert>
+                    <HStack :gap="2" hAlign="evenly" vAlign="center" wrap="wrap" class="s-components-preview__controls">
+                      <Badge variant="orange" label="Badge" />
+                      <Badge variant="blue" label="Badge" />
+                      <RadioList label="Sample option" :is-label-hidden="true" size="md" value="">
+                        <RadioListItem label="" value="sample" />
+                      </RadioList>
+                      <CheckboxInput label="Sample checkbox" :is-label-hidden="true" size="md" :value="true" />
+                      <Switch label="Sample switch" :is-label-hidden="true" :value="true" />
+                    </HStack>
+                    <Grid :columns="2" :gap="3">
+                      <Button variant="secondary" label="Secondary" class="s-components-preview__fill" />
+                      <Button variant="primary" label="Primary" class="s-components-preview__fill" />
+                    </Grid>
+                    <TextInput label="Search components" :is-label-hidden="true" placeholder="Search..." value="" :start-icon="searchIcon" :has-clear="true" />
+                  </VStack>
                 </div>
               </div>
 
