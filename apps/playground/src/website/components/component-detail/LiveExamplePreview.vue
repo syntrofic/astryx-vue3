@@ -17,6 +17,7 @@ import SideNavNestedItems from '../../pages/sandbox/blocks/SideNav/SideNavNested
 import SideNavShowcase from '../../pages/sandbox/blocks/SideNav/SideNavShowcase.vue';
 import SideNavWithHeaderMenu from '../../pages/sandbox/blocks/SideNav/SideNavWithHeaderMenu.vue';
 import useImageModeHookUsage from '../../pages/sandbox/blocks/Hooks/useImageModeHookUsage.vue';
+import RichTextEditorShowcase from '../../pages/sandbox/blocks/RichTextEditor/RichTextEditorShowcase.vue';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
@@ -54,6 +55,7 @@ const liveByPath: Record<string, Component> = {
   'examples/dialog/form': DialogFormDialog,
   'examples/dialog/required': DialogWithSubtitle,
   'examples/dialog/scrollable': DialogScrollingContent,
+  'showcases/rich-text-editor/default': RichTextEditorShowcase,
 };
 
 const live = computed(() => {
