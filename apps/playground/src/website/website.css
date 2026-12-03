@@ -2281,10 +2281,6 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
     padding-block: 40px 24px;
   }
 
-  .s-page {
-    padding-block-start: 48px;
-  }
-
   .s-footer__nav {
     justify-content: flex-start;
   }
