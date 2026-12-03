@@ -523,7 +523,7 @@ function rebuild() {
       class="pg-left"
       :style="{width: fullscreen || isMobile ? '100%' : `${leftWidth}px`}"
       v-show="showEditorPanel && !fullscreen">
-      <div class="pg-left-header" :class="{'pg-left-header--mobile': isMobile}" v-if="!isMobile || activeTab === 'code'">
+      <div class="pg-left-header" :class="{'pg-left-header--mobile': isMobile}" :style="isMobile ? {justifyContent: 'flex-end'} : undefined" v-if="!isMobile || activeTab === 'code'">
         <!-- Official: desktop has the Playground title; mobile has format only. -->
         <h3 v-if="!isMobile" class="pg-title">Playground</h3>
         <div class="pg-left-header-actions">
@@ -715,13 +715,6 @@ function rebuild() {
             <Maximize2Icon v-else :size="16" />
           </button>
 
-          <button
-            type="button"
-            class="pg-icon-button"
-            title="Rebuild preview"
-            @click="rebuild">
-            <RotateCwIcon :size="16" />
-          </button>
         </div>
 
         <div class="pg-toolbar-group">
