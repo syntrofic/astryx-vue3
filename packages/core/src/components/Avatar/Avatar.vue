@@ -57,6 +57,7 @@
  * 「类规则 + 内联变量」，Vue 版逐项镜像。
  */
 
+import {useParentScopeAttrs} from '../../composables/parentScopeAttrs';
 import {
   computed,
   defineComponent,
@@ -268,10 +269,12 @@ const rootVars = computed<CSSProperties>(() => {
   return style as CSSProperties;
 });
 
+// The template has a sibling tooltip root, so restore the caller's scoped-style attribute by hand.
+const parentScopeAttrs = useParentScopeAttrs();
 function rootAttrs() {
   const {class: consumerClass, style: consumerStyle, ...rest} = attrs;
   const {class: themeClass, ...themeData} = avatarThemeProps.value;
-  const out: Record<string, unknown> = {};
+  const out: Record<string, unknown> = {...parentScopeAttrs};
 
   // 1. 派生 ARIA（静态根）或仅 aria-label（交互根）
   if (isInteractive.value) {

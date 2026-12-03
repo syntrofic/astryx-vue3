@@ -27,6 +27,7 @@
  * 按官方 import 图从 Text/ 目录相对引用（官方 Heading.tsx import '../Text/*'）。
  */
 
+import {useParentScopeAttrs} from '../../composables/parentScopeAttrs';
 import {computed, ref, useAttrs, type CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {composeEventHandlers, useDevWarning, useMergedRefs} from '../../composables';
@@ -189,8 +190,10 @@ const rootStyle = computed<CSSProperties | undefined>(() => {
 
 // 官方根元素属性顺序：mergeProps(...) → ariaProps → {...props}；
 // tooltip handler 与调用方 handler 用 composeEventHandlers 组合（内部在前）。
+// The template has a sibling tooltip root, so restore the caller's scoped-style attribute by hand.
+const parentScopeAttrs = useParentScopeAttrs();
 const rootProps = computed<Record<string, unknown>>(() => {
-  const composed: Record<string, unknown> = {...restAttrs.value};
+  const composed: Record<string, unknown> = {...parentScopeAttrs, ...restAttrs.value};
   composed.onPointerenter = composeEventHandlers(
     tooltipInterest.onPointerEnter,
     restAttrs.value.onPointerenter as ((event: PointerEvent) => void) | undefined,
