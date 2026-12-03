@@ -711,10 +711,11 @@ function rebuild() {
 .pg-shell {
   display: flex;
   min-height: 0;
-  /* The site header is fixed at 48px; the playground fills the viewport
-     below it (upstream's full-height app shell). */
+  /* AppShell's 48px top nav is in flow on this page (not a fixed overlay).
+     Fill the remaining viewport so the document is exactly 100dvh, matching
+     official /playground (no extra 48px spacer below the header). */
   height: calc(100dvh - 48px);
-  margin-block-start: 48px;
+  margin-block-start: 0;
   overflow: hidden;
 }
 

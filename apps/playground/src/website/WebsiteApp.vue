@@ -126,7 +126,7 @@ onUnmounted(() => {
             <component :is="currentPage" :doc-slug="route.docSlug"
               v-bind="route.page === 'blog' || route.page === 'playground' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
           </main>
-          <SiteFooter />
+          <SiteFooter v-if="route.page !== 'playground'" />
         </div>
       </SiteShell>
     </ToastViewport>

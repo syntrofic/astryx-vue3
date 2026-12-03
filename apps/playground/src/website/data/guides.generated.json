@@ -12962,7 +12962,7 @@
     "route": "icons",
     "topic": "icons",
     "title": "Icons",
-    "description": "Semantic icon names available in the design system. These adapt to the active theme's icon registry.",
+    "description": "Built-in meanings available in the design system. These adapt to the active theme's icons.",
     "keywords": [],
     "category": "foundations",
     "sections": [
@@ -12974,7 +12974,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Components that accept an icon prop use IconType: either a semantic name string or a direct SVG component. The semantic names below are resolved through the global icon registry."
+            "text": "Components that accept an icon prop use IconType: either a built-in meaning string or a direct SVG component. The built-in meanings below are resolved through the global icon registry."
           },
           {
             "type": "table",
@@ -13098,6 +13098,10 @@
               [
                 "microphone",
                 "Voice input, audio recording"
+              ],
+              [
+                "drag",
+                "Drag handles, reorder grips"
               ]
             ]
           }
@@ -13112,7 +13116,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "For icons not in the semantic list, pass an SVG component directly. Any ComponentType<SVGProps<SVGSVGElement>> works; Icon applies size and color styling automatically."
+            "text": "For icons not in the built-in list, pass an SVG component directly. Any ComponentType<SVGProps<SVGSVGElement>> works; Icon applies size and color styling automatically."
           },
           {
             "type": "code",
@@ -13131,7 +13135,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Themes can replace the default SVGs for any semantic name with the `icons` field in `defineTheme()`. This lets you swap the icon set (e.g. heroicons → lucide) without touching component code, and keeps lookup scoped to the active theme instead of mutating global defaults."
+            "text": "Themes can replace the default SVGs for any built-in meaning with the `icons` field in `defineTheme()`. This lets you swap the icon set (e.g. heroicons → lucide) without touching component code, and keeps lookup scoped to the active theme instead of mutating global defaults."
           },
           {
             "type": "code",
@@ -13207,7 +13211,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "A glyph that belongs to one component or library gets a namespaced key (`numberInput:stepperDown`, `richtext:bold`) instead of a new semantic name. It resolves through the same registry and a theme overrides it the same way, but the shared IconName list stays reserved for glyphs the whole system uses, so adding one does not make every downstream icon registry grow a key."
+            "text": "A glyph that belongs to one component or library gets a namespaced key (`numberInput:stepperDown`, `richtext:bold`) instead of a new built-in meaning. It resolves through the same registry and a theme overrides it the same way, but the shared IconName list stays reserved for glyphs the whole system uses, so adding one does not make every downstream icon registry grow a key."
           },
           {
             "type": "code",
@@ -16668,20 +16672,20 @@
           {
             "type": "code",
             "lang": "bash",
-            "code": "npm install @astryxdesign/theme-neutral\nnpx @astryxdesign/cli theme add neutral",
-            "label": "Install and add a theme"
+            "label": "Install and add a theme",
+            "code": "npm install @astryxdesign/theme-neutral\nnpx @astryxdesign/cli theme add neutral"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {themes, defaultThemeSlug} from './astryx-themes';\n\nfunction App() {\n  return (\n    <Theme theme={themes[defaultThemeSlug]}>\n      <YourApp />\n    </Theme>\n  );\n}",
-            "label": "Wire the generated module once"
+            "label": "Wire the generated module once",
+            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {themes, defaultThemeSlug} from './astryx-themes';\n\nfunction App() {\n  return (\n    <Theme theme={themes[defaultThemeSlug]}>\n      <YourApp />\n    </Theme>\n  );\n}"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {useState} from 'react';\nimport {Theme} from '@astryxdesign/core/theme';\nimport {themes, type ThemeSlug} from './astryx-themes';\n\nconst [slug, setSlug] = useState<ThemeSlug>('neutral');\nconst app = <Theme theme={themes[slug]}><YourApp /></Theme>;",
-            "label": "Switch among added themes"
+            "label": "Switch among added themes",
+            "code": "import {useState} from 'react';\nimport {Theme} from '@astryxdesign/core/theme';\nimport {themes, type ThemeSlug} from './astryx-themes';\n\nconst [slug, setSlug] = useState<ThemeSlug>('neutral');\nconst app = <Theme theme={themes[slug]}><YourApp /></Theme>;"
           },
           {
             "type": "prose",
@@ -16689,7 +16693,11 @@
           },
           {
             "type": "prose",
-            "text": "Customize a package theme with `defineTheme({extends: importedTheme, ...})`, then build and add that local theme. Use `theme eject` only when you want an independent source fork that no longer receives the package owner's updates. For the full authoring guide, see `npx @astryxdesign/cli docs author-a-theme`."
+            "text": "Your theme's page color, `--color-background-body`, shows inside `AppShell`; `Theme` sets the tokens but paints no page of its own. Wrap the page in `AppShell`; if you can't, add `body { background: var(--color-background-body) }` to global CSS (doctor's purity check flags any stylesheet, so prefer `AppShell`). An Astryx area embedded in a page another app owns adds no body rule: that page is not its own. A theme with one mode draws its text for its own page, so the page needs that color in every OS mode."
+          },
+          {
+            "type": "prose",
+            "text": "Customize a package theme with `defineTheme({extends: importedTheme, ...})`, then build and add that local theme. Use `theme eject` only when you want an independent source fork that no longer receives the package owner's updates. For the full authoring guide, see npx @astryxdesign/cli docs author-a-theme."
           }
         ],
         "anchor": "wrap-your-app-in-a-theme"
@@ -16948,27 +16956,23 @@
         "content": [
           {
             "type": "prose",
-            "text": "To make or change a theme (brand colors, fonts, corners), use the theme editor, which checks each change against what components read: `npx @astryxdesign/cli experimental theme editor new <name> --like neutral`, then `npx @astryxdesign/cli docs theme` for the rest. What follows is by hand."
-          },
-          {
-            "type": "prose",
             "text": "Use an installed built theme as the base for ordinary customization. Import it into your source and pass it as `extends` to `defineTheme({extends: importedTheme, ...})`. Build the result, then add the local slug. Only eject when you need to own and maintain a full source fork."
           },
           {
             "type": "prose",
-            "text": "A local theme is a folder in `src/themes/<slug>/` holding a `<name>Theme.ts` source that exports `<name>Theme`, and a same-stem `<name>Theme.doc.mjs` descriptor that `theme add` reads. The stem must be a valid export name, so a hyphenated slug drops the hyphen: `brand-dark` lives in `src/themes/brand-dark/brandDarkTheme.ts` exporting `brandDarkTheme`, beside `brandDarkTheme.doc.mjs`. The descriptor's `name` is the folder's slug, and it must declare its type or `theme add` and `theme list` refuse it. `npx @astryxdesign/cli docs authoring theme-doc` lists every field."
+            "text": "A local theme is a folder in `src/themes/<slug>/` holding a `<name>Theme.ts` source that exports `<name>Theme`, and a same-stem `<name>Theme.doc.mjs` descriptor that `theme add` reads. The stem must be a valid export name, so a hyphenated slug drops the hyphen: `brand-dark` lives in `src/themes/brand-dark/brandDarkTheme.ts` exporting `brandDarkTheme`, beside `brandDarkTheme.doc.mjs`. The descriptor's `name` is the folder's slug, and it must declare its type or `theme add` and `theme list` refuse it. npx @astryxdesign/cli docs authoring theme-doc lists every field."
           },
           {
             "type": "code",
             "lang": "js",
-            "code": "/** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */\nexport default {\n  type: 'theme',\n  name: 'brand-dark',\n  displayName: 'Brand Dark',\n  description: 'The brand accent, tuned for dark mode.',\n  maintained: false,\n};",
-            "label": "src/themes/brand-dark/brandDarkTheme.doc.mjs"
+            "label": "src/themes/brand-dark/brandDarkTheme.doc.mjs",
+            "code": "/** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */\nexport default {\n  type: 'theme',\n  name: 'brand-dark',\n  displayName: 'Brand Dark',\n  description: 'The brand accent, tuned for dark mode.',\n  maintained: false,\n};"
           },
           {
             "type": "code",
             "lang": "bash",
-            "code": "npx @astryxdesign/cli theme list\nnpx @astryxdesign/cli theme add stone\nnpx @astryxdesign/cli theme eject stone\nnpx @astryxdesign/cli theme build src/themes/stone/stoneTheme.ts\nnpx @astryxdesign/cli theme add stone",
-            "label": "Add to use, eject to fork"
+            "label": "Add to use, eject to fork",
+            "code": "npx @astryxdesign/cli theme list\nnpx @astryxdesign/cli theme add stone\nnpx @astryxdesign/cli theme eject stone\nnpx @astryxdesign/cli theme build src/themes/stone/stoneTheme.ts\nnpx @astryxdesign/cli theme add stone"
           },
           {
             "type": "prose",
@@ -16976,7 +16980,7 @@
           },
           {
             "type": "prose",
-            "text": "To apply a theme you created, see `npx @astryxdesign/cli docs use-a-theme`. To generate colors from seed values, see the Palette section below. Before you eject a package theme instead, see when that fits in `npx @astryxdesign/cli docs use-a-theme`."
+            "text": "To apply a theme you created, see npx @astryxdesign/cli docs use-a-theme. To generate colors from seed values, see the Palette section below. Before you eject a package theme instead, see when that fits in npx @astryxdesign/cli docs use-a-theme."
           }
         ],
         "anchor": "custom-themes"
@@ -16988,19 +16992,19 @@
         "content": [
           {
             "type": "prose",
-            "text": "Name a few seed colors and generate every shade a theme needs, light and dark; `npx @astryxdesign/cli docs authoring/building-blocks/themes/generate-a-palette` explains what a palette holds."
+            "text": "Name a few seed colors and generate every shade a theme needs, light and dark; npx @astryxdesign/cli docs authoring/building-blocks/themes/generate-a-palette explains what a palette holds."
           },
           {
             "type": "code",
             "lang": "json",
-            "code": "{\"families\": [{\"id\": \"ocean\", \"seed\": \"#0074e2\"}]}",
-            "label": "Minimal palette config (palette.config.json)"
+            "label": "Minimal palette config (palette.config.json)",
+            "code": "{\"families\": [{\"id\": \"ocean\", \"seed\": \"#0074e2\"}]}"
           },
           {
             "type": "code",
             "lang": "bash",
-            "code": "# Print the palette without writing files\nnpx @astryxdesign/cli theme palette generate palette.config.json\n\n# Write palette + receipt, and open a visual preview\nnpx @astryxdesign/cli theme palette generate palette.config.json \\\n  --out src/themes/ocean/tokens/ocean.palette.ts \\\n  --preview preview.html",
-            "label": "Generate and preview"
+            "label": "Generate and preview",
+            "code": "# Print the palette without writing files\nnpx @astryxdesign/cli theme palette generate palette.config.json\n\n# Write palette + receipt, and open a visual preview\nnpx @astryxdesign/cli theme palette generate palette.config.json \\\n  --out src/themes/ocean/tokens/ocean.palette.ts \\\n  --preview preview.html"
           },
           {
             "type": "prose",
@@ -17008,13 +17012,23 @@
           },
           {
             "type": "prose",
-            "text": "Or let defineTheme take its colors from seeds: `themePalette()` from `@astryxdesign/core/palette` generates the palette and maps it to the color tokens the theme editor sets for the same color settings (surfaces, text, borders, icons, the accent, and the four status colors), and lifts secondary text where the official themes do. Explicit `tokens` and `components` still win, one by one. A palette that names no `recipe` runs `astryx-oklch-v1`. With a `neutral` seed, a pinned recipe keeps the generated shades across upgrades. Without one, the surfaces are Core's defaults, so shades picked by contrast against them follow the installed Core, as does secondary text lifted on a tinted part. Only an app that imports `@astryxdesign/core/palette` ships the generator."
+            "text": "Or let defineTheme take its colors from seeds: `themePalette()` from `@astryxdesign/core/palette` generates the palette and maps it to the color tokens for surfaces, text, borders, icons, the accent, and the four status colors, and lifts secondary text where the official themes do. Explicit `tokens` and `components` still win, one by one. A palette that names no `recipe` runs `astryx-oklch-v1`. With a `neutral` seed, a pinned recipe keeps the generated shades across upgrades. Without one, the surfaces are Core's defaults, so shades picked by contrast against them follow the installed Core, as does secondary text lifted on a tinted part. Only an app that imports `@astryxdesign/core/palette` ships the generator."
+          },
+          {
+            "type": "prose",
+            "text": "An accent or status seed is pinned exactly at its nearest light shade, and in dark only when it reads there. Otherwise the dark accent is the shade picked by contrast against the dark surfaces, so an accent fill can differ between light and dark. To keep one brand fill in both modes, set both halves of the fill and of the text on it as explicit tokens, which win over the palette token by token."
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {defineTheme} from '@astryxdesign/core/theme';\nimport {themePalette} from '@astryxdesign/core/palette';\n\nexport const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({\n    accent: '#5b3cc4',\n    neutral: '#6b6b70',\n    danger: '#d1242f',\n    vibrancy: 50,\n    recipe: 'astryx-oklch-v2',\n  }),\n  // An explicit token still wins over the palette.\n  tokens: {'--color-on-accent': ['#ffffff', '#000000']},\n});",
-            "label": "defineTheme with a palette from seeds"
+            "label": "One accent fill in light and dark",
+            "code": "export const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({accent: '#5b3cc4', recipe: 'astryx-oklch-v2'}),\n  tokens: {\n    '--color-accent': ['#5b3cc4', '#5b3cc4'],\n    '--color-on-accent': ['#ffffff', '#ffffff'],\n  },\n});"
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "label": "defineTheme with a palette from seeds",
+            "code": "import {defineTheme} from '@astryxdesign/core/theme';\nimport {themePalette} from '@astryxdesign/core/palette';\n\nexport const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({\n    accent: '#5b3cc4',\n    neutral: '#6b6b70',\n    danger: '#d1242f',\n    vibrancy: 50,\n    recipe: 'astryx-oklch-v2',\n  }),\n  // An explicit token still wins over the palette.\n  tokens: {'--color-on-accent': ['#ffffff', '#000000']},\n});"
           },
           {
             "type": "prose",
@@ -17369,13 +17383,17 @@
         "content": [
           {
             "type": "prose",
-            "text": "`theme build` emits an icon import when it detects a named import used by the theme's `icons:` field. It does not compile that registry module. Move the registry to a separate module and use a named import."
+            "text": "`theme build` emits an icon import when it detects a named import used by the theme's `icons:` field. Move the registry to a separate module and use a named import. When the registry is TypeScript or JSX, the build compiles it, and the TypeScript or JSX helpers it imports, into the `<name>.modules/` folder beside the built module and imports it from there, so the built module loads in any bundler and in plain Node. A plain JavaScript helper of a compiled registry is not copied: the compiled registry imports it from its source file, so ship that file at the same relative path too, or write it in TypeScript. A plain JavaScript registry is not compiled: its import keeps the specifier relative to the theme source, with the extension written out."
+          },
+          {
+            "type": "prose",
+            "text": "`--icons-specifier` replaces that import with the specifier you give, and then the build does not compile the registry. Use it for a registry you build yourself, as below, or to point a plain JavaScript registry's import at its file from an `--out` directory elsewhere."
           },
           {
             "type": "code",
             "lang": "bash",
-            "code": "# Emit the built theme\nnpx @astryxdesign/cli theme build ./src/themes/ocean.ts -o dist/theme.css --icons-specifier ./icons.mjs\n\n# Compile the icon registry alongside it\nesbuild src/themes/icons.tsx --bundle --format=esm --outfile=dist/icons.mjs \\\n  --external:react --external:lucide-react --jsx=automatic",
-            "label": "Compiling the icon registry sidecar"
+            "label": "Compiling the icon registry sidecar",
+            "code": "# Emit the built theme\nnpx @astryxdesign/cli theme build ./src/themes/ocean.ts -o dist/theme.css --icons-specifier ./icons.mjs\n\n# Compile the icon registry alongside it\nesbuild src/themes/icons.tsx --bundle --format=esm --outfile=dist/icons.mjs \\\n  --external:react --external:lucide-react --jsx=automatic"
           },
           {
             "type": "prose",
@@ -17383,7 +17401,7 @@
           },
           {
             "type": "prose",
-            "text": "Without `--icons-specifier`, the detected source import specifier is emitted unchanged. In the default flow without `--out`, a bundler can resolve an extensionless `./icons` to the neighboring `icons.tsx` source, but Node ESM does not perform that lookup and reports `ERR_MODULE_NOT_FOUND`. Moving the output with `--out` also changes where relative imports resolve from."
+            "text": "Without `--icons-specifier`, a compiled registry sits in `<name>.modules/` beside the output wherever `--out` puts it, so it resolves as long as the folder ships with the module and any plain JavaScript file it imports ships too. A plain JavaScript registry keeps its source path, so with `--out` in another directory, make that path resolve from the output directory, or give `--icons-specifier` the registry's path from there."
           },
           {
             "type": "prose",
@@ -17399,7 +17417,7 @@
           },
           {
             "type": "prose",
-            "text": "A built theme keeps its `componentIcons`. Names, `null` values, and static requests are written into the module. A slot function stays a function: the module imports it from the module the theme source imports it from, so component slots resolve the same for the built theme as for the runtime theme. The built theme's `componentIcons` field leaves out slot functions, as the runtime theme's does. A slot function defined in the theme file fails the build: move it to its own module and import it. In `--family` output, a member supplies its own slot functions through a named import of its whole `componentIcons` map. The module keeps each slot import as the theme source spells it, and `--icons-specifier` does not change it, so with `--out` in another directory, make a module answer to that specifier from the output directory, as for the icon registry."
+            "text": "A built theme keeps its `componentIcons`. Names, `null` values, and static requests are written into the module. A slot function stays a function: the module imports it from the slot module the theme source imports (or that module's compiled copy, below), so component slots resolve the same for the built theme as for the runtime theme. The built theme's `componentIcons` field leaves out slot functions, as the runtime theme's does. A slot function defined in the theme file fails the build: move it to its own module and import it. In `--family` output, a member supplies its own slot functions through a named import of its whole `componentIcons` map. A slot module that is TypeScript or JSX is compiled into `<name>.modules/` like the icon registry, with the same rule for the plain JavaScript files it imports. A plain JavaScript slot module keeps the specifier relative to the theme source, with its extension written out, so with `--out` in another directory, make it resolve from the output directory. `--icons-specifier` does not change slot imports."
           }
         ],
         "anchor": "built-themes-with-an-icon-registry"
@@ -19335,6 +19353,22 @@
             "lang": "css",
             "code": "@font-face {\n  font-family: 'Fraunces';\n  src: url('/fonts/fraunces.woff2') format('woff2');\n  font-weight: 400 700; /* variable-font range, or one weight per file */\n  font-display: swap; /* fallback text stays visible while the font loads */\n}",
             "label": "Self-hosted: one @font-face per family and weight"
+          },
+          {
+            "type": "prose",
+            "text": "In a Next.js app, `next/font` (`next/font/google` or `next/font/local`) loads the font files itself, but under a family name of its own (such as `GeistSans`, or a generated `__Geist_…`), so a theme that names the family (`'Geist'`) never gets the loaded font. Give the font a `variable`, put its class on `<html>`, and set the theme's family to that variable. A `var()` the theme does not set itself, such as next/font's variable, names no font, so `npx @astryxdesign/cli theme build` has nothing to report for it."
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "label": "Next.js: next/font in app/layout.tsx",
+            "code": "import {Geist} from 'next/font/google';\n\nconst geist = Geist({subsets: ['latin'], variable: '--font-geist-sans'});\n\nexport default function RootLayout({children}) {\n  return (\n    <html lang=\"en\" className={geist.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}"
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "label": "Next.js: the theme names the font's variable",
+            "code": "defineTheme({\n  typography: {\n    body: {family: 'var(--font-geist-sans)', fallbacks: 'system-ui, sans-serif'},\n  },\n});"
           },
           {
             "type": "prose",
