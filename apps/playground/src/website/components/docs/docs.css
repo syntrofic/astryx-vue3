@@ -59,12 +59,12 @@
   margin-inline: auto;
 }
 
-/* Official package titles such as @astryxdesign/richtext wrap mid-word on
-   narrow viewports (overflow-wrap: anywhere), instead of clipping. */
+/* Official headings use overflow-wrap: break-word, not anywhere. Package
+   titles such as @astryxdesign/richtext still wrap at 42px; long section
+   titles such as ERR_VERSIONS_UNAVAILABLE stay on one line and overflow. */
 .docs-article h1,
 .docs-article .astryx-heading {
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .docs-outline-aside {
