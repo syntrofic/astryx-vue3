@@ -180,7 +180,7 @@ export type {CodeProps, CodeColor, CodeSize} from './Code.types';
 ### 3.7 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Code/Code.test.ts
 node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json   # 只对你的文件负责
 node scripts/parity/parity-css.mjs Code
