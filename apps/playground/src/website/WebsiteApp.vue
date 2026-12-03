@@ -120,13 +120,16 @@ onUnmounted(() => {
   </ToastViewport>
   <Theme v-else :theme="astryxTheme" :mode="themeMode">
     <ToastViewport>
-      <SiteShell :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme">
+      <!-- Official /playground is a full-bleed AppShell (no site TopNav). The
+           page owns that shell so desktop chrome can match official. -->
+      <PlaygroundPage v-if="route.page === 'playground'" :mode="mode" />
+      <SiteShell v-else :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme">
         <div class="site" :class="`site-main--${route.page}`">
           <main class="site-main" :class="`site-main--${route.page}`">
             <component :is="currentPage" :doc-slug="route.docSlug"
-              v-bind="route.page === 'blog' || route.page === 'playground' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
+              v-bind="route.page === 'blog' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
           </main>
-          <SiteFooter v-if="route.page !== 'playground'" />
+          <SiteFooter />
         </div>
       </SiteShell>
     </ToastViewport>
