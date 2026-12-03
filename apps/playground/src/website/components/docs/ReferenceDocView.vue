@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * 参考文档视图 —— 移植上游 apps/docsite/src/components/docs/ReferenceDocView.tsx。
- * sections → VStack gap 4；每节 display-3 H2 锚点标题；
+ * sections 直接作为文章 VStack 的子项（display: contents）；每节 display-3 H2 锚点标题；
  * 连续 do/dont 列表合并为一个 BestPracticesBlock；
  * 整节都是 do/dont 时整节由 BestPracticesBlock 接管（无重复标题）。
  */
@@ -110,7 +110,7 @@ function overrideFor(section: DocsSection) {
 </script>
 
 <template>
-  <VStack :gap="4" align="start" width="100%">
+  <div class="docs-reference-view">
     <template v-for="(section, sectionIndex) in linkified" :key="sectionIndex">
       <component
         v-if="overrideFor(section)"
@@ -143,5 +143,10 @@ function overrideFor(section: DocsSection) {
         </template>
       </VStack>
     </template>
-  </VStack>
+  </div>
 </template>
+
+<style scoped>
+/* Sections are direct children of the article stack, as in the official page. */
+.docs-reference-view { display: contents; }
+</style>

@@ -8,16 +8,13 @@ import {Section} from '@syntrofic/core/Section';
 import {Tab, TabList} from '@syntrofic/core/TabList';
 import {VStack} from '@syntrofic/core/Stack';
 import AccessibilityPanel from '../components/component-detail/Accessibility.vue';
-import ComponentSidebar from '../components/component-detail/ComponentSidebar.vue';
 import Deprecation from '../components/component-detail/Deprecation.vue';
 import InteractivePreview from '../components/component-detail/InteractivePreview.vue';
 import OverviewContent from '../components/component-detail/OverviewContent.vue';
 import PropsTable from '../components/component-detail/PropsTable.vue';
-import Theming from '../components/component-detail/Theming.vue';
 import {
   findComponentEntry,
   hasInteractivePlayground,
-  hasThemingContent,
   loadComponentExamples,
   type ComponentExamplePayload,
 } from '../data/componentLibrary';
@@ -27,7 +24,7 @@ import {navigate, useRoute} from '../router';
  * Component detail page — mirrors upstream
  * `apps/docsite/src/components/component-detail/ComponentDetailClient.tsx`:
  * a display-name header (NOT an h1), the package/version supporting line, an
- * optional tab row (Overview / Properties / Theming / Accessibility) whose
+ * optional tab row (Overview / Properties / Accessibility) whose
  * panels are query-driven through `?tab=`.
  */
 const props = defineProps<{docSlug?: string}>();
@@ -41,12 +38,11 @@ const isReady = computed(() => comp.value?.isReady !== false);
 
 const hasPlayground = computed(() => comp.value ? hasInteractivePlayground(comp.value) : false);
 // The replication documents the canary line, matching the pinned upstream.
-const hasThemingTab = computed(() => comp.value ? hasThemingContent(comp.value.theming) : false);
 const hasAccessibilityTab = computed(() => Boolean(comp.value && (
   (comp.value.usage?.accessibility?.length ?? 0) > 0 ||
   (comp.value.usage?.accessibilityThemeCoverage?.length ?? 0) > 0
 )));
-const hasTabs = computed(() => hasPlayground.value || hasThemingTab.value || hasAccessibilityTab.value);
+const hasTabs = computed(() => hasPlayground.value || hasAccessibilityTab.value);
 
 const STABILITY_BADGES = {
   experimental: {label: 'Experimental', variant: 'orange'},
@@ -62,7 +58,6 @@ const requestedTab = computed(() => new URLSearchParams(route.value.query ?? '')
 const activeTab = computed(() => {
   const requested = requestedTab.value;
   return ((requested === 'properties' && hasPlayground.value) ||
-    (requested === 'theming' && hasThemingTab.value) ||
     (requested === 'accessibility' && hasAccessibilityTab.value))
     ? requested
     : 'overview';
@@ -90,7 +85,6 @@ watch(comp, entry => {
 
 <template>
   <div class="cd-page-shell">
-    <ComponentSidebar />
     <div v-if="!comp" class="cd-not-found">
       <VStack :gap="3">
         <Heading :level="1" type="display-1">Component not found</Heading>
@@ -116,7 +110,6 @@ watch(comp, entry => {
             <TabList :value="activeTab" has-divider @update:value="selectTab">
               <Tab value="overview" label="Overview" />
               <Tab v-if="hasPlayground" value="properties" label="Properties" />
-              <Tab v-if="hasThemingTab" value="theming" label="Theming" />
               <Tab v-if="hasAccessibilityTab" value="accessibility" label="Accessibility" />
             </TabList>
 
@@ -139,7 +132,6 @@ watch(comp, entry => {
               </Section>
             </VStack>
 
-            <Theming v-else-if="activeTab === 'theming' && comp.theming" :comp="comp" />
             <AccessibilityPanel
               v-else-if="activeTab === 'accessibility' && hasAccessibilityTab"
               :component-name="comp.name"
@@ -162,11 +154,7 @@ watch(comp, entry => {
 
 <style scoped>
 .cd-page-shell {
-  display: flex;
-  gap: var(--spacing-8);
-  width: min(1240px, 100%);
-  margin-inline: auto;
-  padding: var(--spacing-6);
+  display: block;
 }
 .cd-detail-layout { min-width: 0; flex: 1; }
 .cd-content-section {
@@ -193,7 +181,6 @@ watch(comp, entry => {
 }
 .cd-not-found { flex: 1; padding-block: 80px; }
 @media (max-width: 900px) {
-  .cd-page-shell { flex-direction: column; padding: var(--spacing-4); }
   .cd-preview-stage { max-height: 250px; }
 }
 </style>

@@ -45,6 +45,7 @@ onMounted(() => {
   if (fragment && props.outline?.some(item => item.id === fragment)) {
     activeId.value = fragment;
   }
+  window.addEventListener('scroll', resetActiveAtTop, {passive: true});
   const row = rowRef.value;
   const wrap = selectorWrapRef.value;
   if (!row || !wrap || typeof ResizeObserver === 'undefined') return;
@@ -55,7 +56,18 @@ onMounted(() => {
   observer.observe(wrap);
   apply();
 });
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+  observer?.disconnect();
+  window.removeEventListener('scroll', resetActiveAtTop);
+});
+
+/** Above the first section heading the first outline entry stays active. */
+function resetActiveAtTop() {
+  const first = props.outline?.[0]?.id;
+  const heading = first ? document.getElementById(first) : null;
+  if (!first || !heading) return;
+  if (heading.getBoundingClientRect().top > 160) activeId.value = first;
+}
 
 /* ---- 移动端 Selector：滚动到章节并写入 fragment ---- */
 const selectorValue = computed(() => activeId.value ?? props.outline?.[0]?.id ?? '');
@@ -88,21 +100,21 @@ const selectorOptions = computed(() =>
       <VStack :gap="10" align="start">
         <VStack :gap="4" align="start" width="100%">
           <Heading :level="1" type="display-1">{{ title }}</Heading>
-          <Text v-if="description" type="large" color="secondary">{{ description }}</Text>
+          <Text v-if="description" type="large" weight="normal" color="secondary">{{ description }}</Text>
           <Divider
             width="100%"
             :class="{'docs-title-divider--outline': hasOutline}" />
-          <div ref="selectorWrap" class="docs-mobile-outline" style="width: 100%">
-            <Selector
-              v-if="hasOutline"
-              label="On this page"
-              :is-label-hidden="true"
-              width="100%"
-              :options="selectorOptions"
-              :value="selectorValue"
-              @change="handleJump" />
-          </div>
         </VStack>
+        <div ref="selectorWrap" class="docs-mobile-outline" style="width: 100%">
+          <Selector
+            v-if="hasOutline"
+            label="On this page"
+            :is-label-hidden="true"
+            width="100%"
+            :options="selectorOptions"
+            :value="selectorValue"
+            @change="handleJump" />
+        </div>
         <slot />
       </VStack>
     </Section>

@@ -54,7 +54,7 @@ const versionHref = computed(() => {
             @click.prevent="go(link.path)">
             {{ link.label }}
           </a>
-          <a :href="versionHref" target="_blank" rel="noopener noreferrer">Latest official docs</a>
+          <a :href="versionHref" target="_blank" rel="noopener noreferrer">Canary docs</a>
         </nav>
 
         <div class="s-footer__social">

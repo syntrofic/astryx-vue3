@@ -51,7 +51,7 @@
 .docs-article {
   --text-body-size: 1.0625rem;
   --text-body-leading: 1.6470588235;
-  margin-inline: 0 auto;
+  margin-inline: 0;
   flex-shrink: 1;
   min-width: 0;
 }

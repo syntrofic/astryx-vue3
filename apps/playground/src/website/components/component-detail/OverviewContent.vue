@@ -7,9 +7,6 @@ import {VStack} from '@syntrofic/core/Stack';
 import {
   exampleAnchorId,
   hasInteractivePlayground,
-  shadcnComponentItemPath,
-  shadcnInstallCommand,
-  SHADCN_REGISTRY_IS_PREVIEW,
   type ComponentEntry,
   type ComponentExamplePayload,
 } from '../../data/componentLibrary';
@@ -27,7 +24,7 @@ import PropsTable from './PropsTable.vue';
  * The Overview tab (or the whole body when a component has no tabs) —
  * mirrors `OverviewContent` in upstream ComponentDetailClient.tsx: showcase,
  * Usage section with the import statement, anatomy, best practices, hook
- * signature or props table, authored examples, and the canary shadcn section.
+ * signature or props table, authored examples.
  */
 const props = defineProps<{
   comp: ComponentEntry;
@@ -50,15 +47,6 @@ const showcaseAnchor = computed(() => {
   return basename ? exampleAnchorId(basename) : undefined;
 });
 const hasExamplesSection = computed(() => examples.value.length > 0);
-const shadcnCommand = computed(() => {
-  if (!props.pkg) return '';
-  return shadcnInstallCommand(
-    shadcnComponentItemPath(props.pkg, props.comp.name, isHook.value, props.comp.registry as never),
-  );
-});
-// The replication documents the canary line, matching the pinned upstream:
-// CURRENT_TARGET === 'canary' && pkg && pkgVersion.
-const showShadcnSection = computed(() => Boolean(props.pkg && props.pkgVersion));
 </script>
 
 <template>
@@ -105,17 +93,6 @@ const showShadcnSection = computed(() => Boolean(props.pkg && props.pkgVersion))
       </VStack>
     </template>
 
-    <template v-if="showShadcnSection">
-      <Divider />
-      <VStack :gap="2">
-        <Heading :level="2" type="display-3">Use with shadcn</Heading>
-        <MarkdownText type="body" children="Already using the shadcn registry workflow? Install the real Astryx package and a local public re-export. Component implementation source stays in Astryx." />
-        <Text v-if="SHADCN_REGISTRY_IS_PREVIEW" type="supporting" color="secondary">
-          This install URL expires with the draft preview.
-        </Text>
-        <CodeExampleBlock :code="shadcnCommand" language="bash" width="100%" has-copy-button />
-      </VStack>
-    </template>
   </VStack>
 </template>
 
@@ -125,6 +102,8 @@ const showShadcnSection = computed(() => Boolean(props.pkg && props.pkgVersion))
 .cd-overview-prose {
   font-size: 1rem;
   line-height: 1.75;
+  --text-body-size: 1rem;
+  --text-body-leading: 1.75;
 }
 /* Upstream showcase stage: 16:9 flex stage with inline gutters. */
 .cd-showcase-stage {
