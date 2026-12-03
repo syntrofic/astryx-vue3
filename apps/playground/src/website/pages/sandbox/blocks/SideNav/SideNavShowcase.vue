@@ -3,6 +3,7 @@
 <script lang="ts">
 import {defineComponent, h, type SVGAttributes} from 'vue';
 import {SideNav, SideNavHeading, SideNavItem, SideNavSection} from '@syntrofic/core';
+import {HelpIcon, SettingsIcon} from '../../../../../templates/shared/templateIcons';
 
 function HomeIcon(props: SVGAttributes) {
     return (h("svg", {
@@ -45,7 +46,13 @@ function DocumentTextIcon(props: SVGAttributes) {
 export default defineComponent({
   name: "SideNavShowcase",
   setup() {
-    return () => (h(SideNav, { header: h(SideNavHeading, { heading: "My App", headingHref: "/" }) }, { default: () => [
+    return () => (h(SideNav, {
+        header: h(SideNavHeading, { heading: "My App", headingHref: "/" }),
+        footer: h(SideNavSection, { title: "Support", isHeaderHidden: true }, { default: () => [
+            h(SideNavItem, { label: "Help & docs", icon: HelpIcon, href: "/help" }),
+            h(SideNavItem, { label: "Settings", icon: SettingsIcon, href: "/settings" }),
+        ] }),
+    }, { default: () => [
             h(SideNavSection, { title: "Main" }, { default: () => [
                     h(SideNavItem, {
                         label: "Dashboard",

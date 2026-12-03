@@ -1,12 +1,28 @@
 <script setup lang="ts">
-import {ref} from 'vue';
+import {computed, type Component, ref} from 'vue';
 import {AlertDialog} from '@syntrofic/core/AlertDialog';
+import AppShellContentOnly from '../../pages/sandbox/blocks/AppShell/AppShellContentOnly.vue';
+import AppShellMobileHookUsage from '../../pages/sandbox/blocks/AppShell/AppShellMobileHookUsage.vue';
+import AppShellShowcase from '../../pages/sandbox/blocks/AppShell/AppShellShowcase.vue';
+import AppShellSideNavOnly from '../../pages/sandbox/blocks/AppShell/AppShellSideNavOnly.vue';
+import AppShellTopNavOnly from '../../pages/sandbox/blocks/AppShell/AppShellTopNavOnly.vue';
+import AppShellTopNavWithSideNav from '../../pages/sandbox/blocks/AppShell/AppShellTopNavWithSideNav.vue';
+import AppShellWithBanner from '../../pages/sandbox/blocks/AppShell/AppShellWithBanner.vue';
+import DialogConfirmationDialog from '../../pages/sandbox/blocks/Dialog/DialogConfirmationDialog.vue';
+import DialogFormDialog from '../../pages/sandbox/blocks/Dialog/DialogFormDialog.vue';
+import DialogScrollingContent from '../../pages/sandbox/blocks/Dialog/DialogScrollingContent.vue';
+import DialogWithSubtitle from '../../pages/sandbox/blocks/Dialog/DialogWithSubtitle.vue';
+import SideNavEndContent from '../../pages/sandbox/blocks/SideNav/SideNavEndContent.vue';
+import SideNavNestedItems from '../../pages/sandbox/blocks/SideNav/SideNavNestedItems.vue';
+import SideNavShowcase from '../../pages/sandbox/blocks/SideNav/SideNavShowcase.vue';
+import SideNavWithHeaderMenu from '../../pages/sandbox/blocks/SideNav/SideNavWithHeaderMenu.vue';
+import useImageModeHookUsage from '../../pages/sandbox/blocks/Hooks/useImageModeHookUsage.vue';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
- * at desktop width. Official docs remount the React example, so things like
- * AlertDialog's 640px available-width stack actually respond to the viewport.
- * Fall back to the captured HTML when no live recipe is registered.
+ * at desktop width. Official docs remount the React example, so stacks and
+ * shells actually respond to the viewport. Fall back to the captured HTML
+ * when no live recipe is registered.
  */
 const props = defineProps<{
   registryItemPath?: string | null;
@@ -20,6 +36,30 @@ async function runRevoke(): Promise<void> {
   await new Promise(resolve => setTimeout(resolve, 2000));
   revokeLoading.value = false;
 }
+
+const liveByPath: Record<string, Component> = {
+  'showcases/app-shell/default': AppShellShowcase,
+  'examples/app-shell/content-only': AppShellContentOnly,
+  'examples/app-shell/side-nav-only': AppShellSideNavOnly,
+  'examples/app-shell/top-nav-only': AppShellTopNavOnly,
+  'examples/app-shell/top-nav-with-side-nav': AppShellTopNavWithSideNav,
+  'examples/app-shell/with-banner': AppShellWithBanner,
+  'examples/use-app-shell-mobile/custom-mobile-trigger': AppShellMobileHookUsage,
+  'showcases/side-nav/default': SideNavShowcase,
+  'examples/side-nav/end-content': SideNavEndContent,
+  'examples/side-nav/header-with-menu': SideNavWithHeaderMenu,
+  'examples/side-nav/nested-items': SideNavNestedItems,
+  'examples/use-image-mode/photo-caption': useImageModeHookUsage,
+  'examples/dialog/confirmation': DialogConfirmationDialog,
+  'examples/dialog/form': DialogFormDialog,
+  'examples/dialog/required': DialogWithSubtitle,
+  'examples/dialog/scrollable': DialogScrollingContent,
+};
+
+const live = computed(() => {
+  const path = props.registryItemPath;
+  return path ? liveByPath[path] ?? null : null;
+});
 </script>
 
 <template>
@@ -42,5 +82,6 @@ async function runRevoke(): Promise<void> {
     :is-action-loading="revokeLoading"
     :on-open-change="() => {}"
     :on-action="runRevoke" />
+  <component :is="live" v-else-if="live" />
   <div v-else v-html="html ?? ''" />
 </template>
