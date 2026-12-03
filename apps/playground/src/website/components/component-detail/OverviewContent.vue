@@ -16,6 +16,7 @@ import CodeExampleBlock from './CodeExampleBlock.vue';
 import ComponentPreviewTheme from './ComponentPreviewTheme.vue';
 import ExampleAnchor from './ExampleAnchor.vue';
 import ExampleBlock from './ExampleBlock.vue';
+import LiveExamplePreview from './LiveExamplePreview.vue';
 import HookSignature from './HookSignature.vue';
 import MarkdownText from './MarkdownText.vue';
 import PropsTable from './PropsTable.vue';
@@ -54,7 +55,9 @@ const hasExamplesSection = computed(() => examples.value.length > 0);
     <ExampleAnchor v-if="hasShowcase" :id="showcaseAnchor">
       <ComponentPreviewTheme>
         <Card variant="muted" :padding="0">
-          <div class="cd-showcase-stage" v-html="showcase?.html ?? ''" />
+          <div class="cd-showcase-stage">
+            <LiveExamplePreview :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
+          </div>
         </Card>
       </ComponentPreviewTheme>
     </ExampleAnchor>

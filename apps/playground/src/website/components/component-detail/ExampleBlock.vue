@@ -10,6 +10,7 @@ import type {PrerenderedExample} from '../../data/componentLibrary';
 import CodeExampleBlock from './CodeExampleBlock.vue';
 import ComponentPreviewTheme from './ComponentPreviewTheme.vue';
 import ExampleAnchor from './ExampleAnchor.vue';
+import LiveExamplePreview from './LiveExamplePreview.vue';
 import MarkdownText from './MarkdownText.vue';
 
 /**
@@ -42,7 +43,9 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
         <VStack :gap="3">
           <Text type="body" weight="medium">{{ entry.name }}</Text>
           <div class="cd-example-live">
-            <div class="cd-example-root" v-html="entry.html ?? ''" />
+            <div class="cd-example-root">
+              <LiveExamplePreview :registry-item-path="entry.registryItemPath" :html="entry.html ?? ''" />
+            </div>
           </div>
         </VStack>
         <Section variant="muted" :padding="1" :dividers="['top']" class="cd-example-controls">
