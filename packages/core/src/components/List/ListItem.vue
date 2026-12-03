@@ -161,8 +161,8 @@ function renderMarker(): VNode | null {
     ]);
   }
   // 官方 markerStyles.number 独立于 markerStyles.container：编号 marker **不带**
-  // 容器类（容器类的 width / marginTop 会撑高行；官方 number 自身有
-  // min-width: --spacing-4，宽度等价）。此处只保留 number 三件套。
+  // 容器类（容器类的 width / marginTop 会撑高行）。官方 number 列宽固定为
+  // --spacing-4；两位计数器向行首溢出，不把内容列挤窄。
   return markerEl(
     'span',
     cx(
@@ -422,7 +422,10 @@ defineExpose({el: rootEl});
     line-height: var(--text-body-leading);
     font-variant-numeric: tabular-nums;
     min-width: var(--spacing-4);
-    width: auto;
+    /* Official keeps the marker column at --spacing-4 (16px). Two-digit
+       counters overflow to the start (justify-content: flex-end) instead of
+       widening the column, which would shrink the label and add a wrap. */
+    width: var(--spacing-4);
     white-space: nowrap;
   }
 
