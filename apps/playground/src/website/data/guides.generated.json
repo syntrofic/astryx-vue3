@@ -16697,7 +16697,7 @@
           },
           {
             "type": "prose",
-            "text": "Customize a package theme with `defineTheme({extends: importedTheme, ...})`, then build and add that local theme. Use `theme eject` only when you want an independent source fork that no longer receives the package owner's updates. For the full authoring guide, see npx @astryxdesign/cli docs author-a-theme."
+            "text": "Customize a package theme with `defineTheme({extends: importedTheme, ...})`, then build and add that local theme. Use `theme eject` only when you want an independent source fork that no longer receives the package owner's updates. For the full authoring guide, see `npx @astryxdesign/cli docs author-a-theme`."
           }
         ],
         "anchor": "wrap-your-app-in-a-theme"
@@ -16960,7 +16960,7 @@
           },
           {
             "type": "prose",
-            "text": "A local theme is a folder in `src/themes/<slug>/` holding a `<name>Theme.ts` source that exports `<name>Theme`, and a same-stem `<name>Theme.doc.mjs` descriptor that `theme add` reads. The stem must be a valid export name, so a hyphenated slug drops the hyphen: `brand-dark` lives in `src/themes/brand-dark/brandDarkTheme.ts` exporting `brandDarkTheme`, beside `brandDarkTheme.doc.mjs`. The descriptor's `name` is the folder's slug, and it must declare its type or `theme add` and `theme list` refuse it. npx @astryxdesign/cli docs authoring theme-doc lists every field."
+            "text": "A local theme is a folder in `src/themes/<slug>/` holding a `<name>Theme.ts` source that exports `<name>Theme`, and a same-stem `<name>Theme.doc.mjs` descriptor that `theme add` reads. The stem must be a valid export name, so a hyphenated slug drops the hyphen: `brand-dark` lives in `src/themes/brand-dark/brandDarkTheme.ts` exporting `brandDarkTheme`, beside `brandDarkTheme.doc.mjs`. The descriptor's `name` is the folder's slug, and it must declare its type or `theme add` and `theme list` refuse it. `npx @astryxdesign/cli docs authoring theme-doc` lists every field."
           },
           {
             "type": "code",
@@ -16980,7 +16980,7 @@
           },
           {
             "type": "prose",
-            "text": "To apply a theme you created, see npx @astryxdesign/cli docs use-a-theme. To generate colors from seed values, see the Palette section below. Before you eject a package theme instead, see when that fits in npx @astryxdesign/cli docs use-a-theme."
+            "text": "To apply a theme you created, see `npx @astryxdesign/cli docs use-a-theme`. To generate colors from seed values, see the Palette section below. Before you eject a package theme instead, see when that fits in `npx @astryxdesign/cli docs use-a-theme`."
           }
         ],
         "anchor": "custom-themes"
@@ -16992,7 +16992,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Name a few seed colors and generate every shade a theme needs, light and dark; npx @astryxdesign/cli docs authoring/building-blocks/themes/generate-a-palette explains what a palette holds."
+            "text": "Name a few seed colors and generate every shade a theme needs, light and dark; `npx @astryxdesign/cli docs authoring/building-blocks/themes/generate-a-palette` explains what a palette holds."
           },
           {
             "type": "code",
