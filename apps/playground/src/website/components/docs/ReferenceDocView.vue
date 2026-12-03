@@ -118,7 +118,7 @@ function overrideFor(section: DocsSection) {
         v-bind="overrideFor(section)!.props ?? {}"
         :section="section"
         :section-id="sectionId(sectionIndex, section)" />
-      <VStack v-else-if="isDoDontSection(section)" :gap="4" align="start" width="100%">
+      <VStack v-else-if="isDoDontSection(section)" :gap="4" width="100%">
         <AnchorHeading
           :id="sectionId(sectionIndex, section)"
           :level="2"
@@ -126,7 +126,7 @@ function overrideFor(section: DocsSection) {
           :title="section.title" />
         <BestPracticesBlock :items="guidanceItems(section.content)" />
       </VStack>
-      <VStack v-else :gap="4" align="start" width="100%">
+      <VStack v-else :gap="4" width="100%">
         <AnchorHeading
           :id="sectionId(sectionIndex, section)"
           :level="2"

@@ -63,7 +63,7 @@ function makeTokenSection(TableComponent: unknown) {
     const prose = sectionProps.section.content.filter(
       (block: DocsContentBlock) => block.type !== 'table',
     );
-    return h(VStack, {gap: 4, align: 'start', width: '100%'}, () => [
+    return h(VStack, {gap: 4, width: '100%'}, () => [
       h(AnchorHeading, {
         id: sectionProps.sectionId,
         level: 3,

@@ -25,15 +25,15 @@
   outline-offset: 2px;
 }
 /* chip label：下划线避开命令文本的下延部分（上游 chipOffset）。
-   上游链接 chip 经 core Link 渲染，根为 inline-flex；这个盒型也影响
-   innerText 的行切分，审计按渲染文本逐行比较，因此这里同样使用 inline-flex。 */
-.docs-prose-link--chip,
+   官方站点上包裹 code chip 的链接是 display:inline，这样 “Spinner's”
+   里的 apostrophe 与 chip 同行内拼接，不会被当成 flex 项切开。 */
 .docs-markdown-link {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
 }
 .docs-prose-link--chip {
+  display: inline;
   text-underline-offset: 0.2em;
 }
 
