@@ -97,8 +97,8 @@ const selectorOptions = computed(() =>
       :padding="6"
       :class="['docs-article', {'docs-article--centered': !hasOutline}]"
       width="100%">
-      <VStack :gap="10" align="start">
-        <VStack :gap="4" align="start" width="100%">
+      <VStack :gap="10">
+        <VStack :gap="4">
           <Heading :level="1" type="display-1">{{ title }}</Heading>
           <Text v-if="description" type="large" weight="normal" color="secondary">{{ description }}</Text>
           <Divider
