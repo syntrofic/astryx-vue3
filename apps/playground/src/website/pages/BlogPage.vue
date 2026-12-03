@@ -2,6 +2,7 @@
 import {computed, ref} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
 import {BreadcrumbItem, Breadcrumbs} from '@syntrofic/core/Breadcrumbs';
+import {Icon} from '@syntrofic/core/Icon';
 import {Link} from '@syntrofic/core/Link';
 import {createMarkdownHeadingLinks} from '@syntrofic/core/Markdown/plugins';
 import {ClickableCard} from '@syntrofic/core/ClickableCard';
@@ -17,7 +18,6 @@ import {useRoute, useSiteSection} from '../router';
 import BlogCard from '../components/blog/BlogCard.vue';
 import AuthorByline from '../components/blog/AuthorByline.vue';
 import BlogCover from '../components/blog/BlogCover.vue';
-import BlogCodeBlock from '../components/blog/BlogCodeBlock.vue';
 import BlogThemedImage from '../components/blog/BlogThemedImage.vue';
 
 const props = withDefaults(defineProps<{docSlug?: string; mode?: 'light'|'dark'}>(), {docSlug: '', mode: 'light'});
@@ -38,7 +38,8 @@ function prepareMarkdown(markdown: string, slug: string): string {
     code ? match : match.replace(url, blogLink(url, slug)));
 }
 const body = computed(() => post.value ? prepareMarkdown(post.value.body, post.value.slug) : '');
-const markdownComponents = {image: BlogThemedImage, code: BlogCodeBlock};
+// Upstream BlogPostBody overrides only images; fenced code uses Markdown's own CodeBlock.
+const markdownComponents = {image: BlogThemedImage};
 const markdownPlugins = [createMarkdownHeadingLinks()];
 /** Inline `[label](url)` links in a post dek (upstream renders it with MarkdownText). */
 function inlineMarkdown(text: string): {text: string; href?: string}[] {
@@ -99,7 +100,7 @@ function relatedHref(href: string, slug: string) { return blogLink(href, slug); 
             <Heading :level="2" type="display-3">Related</Heading>
             <div class="blog-article__related">
               <ClickableCard v-for="doc in post.relatedDocs" :key="doc.href" :label="doc.title" :href="relatedHref(doc.href, post.slug)" :padding="3" variant="muted">
-                <div class="blog-article__related-row"><Text type="body" weight="medium">{{ doc.title }}</Text><span aria-hidden="true">›</span></div>
+                <div class="blog-article__related-row"><Text type="body" weight="medium">{{ doc.title }}</Text><Icon icon="chevronRight" size="sm" color="secondary" /></div>
               </ClickableCard>
             </div>
           </VStack>

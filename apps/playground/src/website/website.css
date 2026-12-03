@@ -2872,8 +2872,15 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
     align-items: center;
     gap: var(--spacing-6);
   }
-  .s-footer__nav { max-width: 320px; gap: var(--spacing-3); }
+  /* column flow: the desktop 225px flex-basis would become a 225px-tall gap */
+  .s-footer__wordmark { flex: none; width: auto; }
+  .s-footer__nav { max-width: 320px; gap: var(--spacing-3); justify-content: center; }
   .s-footer__legal { gap: var(--spacing-2); }
+  /* upstream legal Grid stacks its three cells with an 8px gap */
+  .s-footer__row--legal { gap: var(--spacing-2); line-height: 18px; height: 70px; }
+  .s-footer__row--legal > * { line-height: 18px; }
+  .s-footer__divider,
+  .s-footer__row--nav + .s-footer__divider { margin-block: var(--spacing-6); }
   .s-footer__copyright { text-align: center; }
   .s-footer__social { flex-wrap: wrap; justify-content: center; }
 }
