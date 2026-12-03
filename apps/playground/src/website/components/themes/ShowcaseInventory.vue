@@ -100,8 +100,12 @@ function amount(value: number) { return `${value < 0 ? '−' : '+'}$${Math.abs(v
               <Selector v-model:value="tag" label="Tags" is-label-hidden placeholder="Tags" size="sm" has-clear :options="tagOptions" />
             </HStack>
             <HStack :gap="1" vAlign="center">
-              <Button label="List view" tooltip="List view" variant="ghost" size="sm" is-icon-only icon="menu" @click="demo('the list view would show here', 'list-view')" />
-              <Button label="Grid view" tooltip="Grid view" variant="ghost" size="sm" is-icon-only icon="viewColumns" @click="demo('the grid view would show here', 'grid-view')" />
+              <Button label="List view" tooltip="List view" variant="ghost" size="sm" is-icon-only @click="demo('the list view would show here', 'list-view')">
+                <template #icon><Icon icon="menu" size="sm" /></template>
+              </Button>
+              <Button label="Grid view" tooltip="Grid view" variant="ghost" size="sm" is-icon-only @click="demo('the grid view would show here', 'grid-view')">
+                <template #icon><Icon icon="viewColumns" size="sm" /></template>
+              </Button>
             </HStack>
           </HStack>
         </ScrollableArea>

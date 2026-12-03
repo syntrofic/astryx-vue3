@@ -73,7 +73,7 @@ const isHome = computed(() => props.page === 'home');
       </div>
     </template>
     <template #topNav>
-      <TopNav label="Astryx navigation">
+      <TopNav label="Astryx navigation" class-name="site-chrome-nav">
         <template #heading>
           <TopNavHeading heading-href="#/" logo-label="Astryx">
             <template #logo><span class="site-logo" v-html="BRAND_MARK" /></template>

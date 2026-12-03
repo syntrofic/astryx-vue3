@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue';
 import {Button} from '@syntrofic/core/Button';
+import {Link} from '@syntrofic/core/Link';
 import {Card} from '@syntrofic/core/Card';
 import {CodeBlock} from '@syntrofic/core/CodeBlock';
 import {Divider} from '@syntrofic/core/Divider';
@@ -54,8 +55,12 @@ watch(() => path.value, value => {
   if (slug !== selectedName.value) selectedName.value = slug;
 });
 
-function label(displayName: string) { return displayName.replace(/^Theme:\s*/, '').replace(/\s*Theme$/, ''); }
-const options = EXPLORER_THEMES.map(theme => ({value: theme.name, label: label(theme.displayName) || theme.displayName}));
+function label(theme: {name: string; displayName: string}) {
+  // Official picker shows lowercase "matcha"; unpublished theme-matcha keeps "Matcha".
+  if (theme.name === 'matcha') return 'matcha';
+  return theme.displayName.replace(/^Theme:\s*/, '').replace(/\s*Theme$/, '') || theme.displayName;
+}
+const options = EXPLORER_THEMES.map(theme => ({value: theme.name, label: label(theme)}));
 const pickerImage = (slug: string) => `/images/theme-${slug}-picker.png`;
 const displayName = computed(() => selected.value.name.charAt(0).toUpperCase() + selected.value.name.slice(1));
 const command = computed(() => `npx @astryxdesign/cli theme add ${selected.value.name}`);
@@ -96,7 +101,7 @@ onBeforeUnmount(() => observer?.disconnect());
                   </HStack>
                   <VStack :gap="1">
                     <Text type="body" color="secondary">Astryx comes with a default theme built in. To make it your own, copy any theme you see here into a theme file you own.</Text>
-                    <a href="#/docs/theme" class="s-text-link themes-docs-link">Learn how theming works</a>
+                    <Link href="#/docs/theme" class-name="themes-docs-link">Learn how theming works</Link>
                   </VStack>
                 </VStack>
                 <VStack :gap="2" align="stretch">
@@ -116,12 +121,12 @@ onBeforeUnmount(() => observer?.disconnect());
               </VStack>
               <Divider />
               <div class="themes-list">
-                <SelectableCard v-for="theme in EXPLORER_THEMES" :key="theme.name" :label="`Preview ${label(theme.displayName)} theme`"
+                <SelectableCard v-for="theme in EXPLORER_THEMES" :key="theme.name" :label="`Preview ${label(theme)} theme`"
                   :is-selected="theme.name === selectedName" :padding="0" variant="transparent" class="themes-picker-card"
                   @change="selectTheme(theme.name)">
                   <Theme :theme="{name: theme.name, __built: true, tokens: {}}" mode="light">
                     <div class="themes-picker-surface" :style="{backgroundImage: `url(${pickerImage(theme.name)})`}">
-                      <Text type="display-3" weight="bold" class="themes-picker-label themes-picker-label--accent">{{ label(theme.displayName) }}</Text>
+                      <Text type="display-3" weight="bold" class="themes-picker-label themes-picker-label--accent">{{ label(theme) }}</Text>
                     </div>
                   </Theme>
                 </SelectableCard>
@@ -139,8 +144,10 @@ onBeforeUnmount(() => observer?.disconnect());
                   <template #icon><span class="themes-mode-icon" v-html="modeIcon" /></template>
                 </Button>
               </HStack>
-              <Text type="body" color="secondary" justify="center">Astryx comes with a default theme built in. To make it your own, copy any theme you see here into a theme file you own.</Text>
-              <a href="#/docs/theme" class="s-text-link themes-docs-link">Learn how theming works</a>
+              <VStack :gap="1" h-align="center">
+                <Text type="body" color="secondary" justify="center">Astryx comes with a default theme built in. To make it your own, copy any theme you see here into a theme file you own.</Text>
+                <Link href="#/docs/theme" class-name="themes-docs-link">Learn how theming works</Link>
+              </VStack>
             </VStack>
             <VStack :gap="2" align="stretch" class="themes-mobile-actions">
               <Popover label="Use this theme" :width="300">
@@ -158,11 +165,11 @@ onBeforeUnmount(() => observer?.disconnect());
 
           <div ref="carouselRef" class="themes-mobile-carousel" aria-label="Themes">
             <div v-for="theme in EXPLORER_THEMES" :key="theme.name" class="themes-mobile-carousel__item">
-              <SelectableCard :label="`Preview ${label(theme.displayName)} theme`" :is-selected="theme.name === selectedName"
+              <SelectableCard :label="`Preview ${label(theme)} theme`" :is-selected="theme.name === selectedName"
                 :padding="0" variant="transparent" class="themes-picker-card" @change="selectTheme(theme.name)">
                 <Theme :theme="{name: theme.name, __built: true, tokens: {}}" mode="light">
                   <div class="themes-picker-surface" :style="{backgroundImage: `url(${pickerImage(theme.name)})`}">
-                    <Text type="display-3" weight="bold" class="themes-picker-label themes-picker-label--mobile themes-picker-label--accent">{{ label(theme.displayName) }}</Text>
+                    <Text type="display-3" weight="bold" class="themes-picker-label themes-picker-label--mobile themes-picker-label--accent">{{ label(theme) }}</Text>
                   </div>
                 </Theme>
               </SelectableCard>
@@ -192,6 +199,10 @@ onBeforeUnmount(() => observer?.disconnect());
 <style scoped>
 .themes-page { background: var(--color-background-surface); }
 .themes-layout { display: flex; align-items: flex-start; gap: var(--spacing-6); padding-block: var(--spacing-6) var(--spacing-10); }
+@media (min-width: 901px) {
+  /* Official desktop gap from store section to site footer is 24px, not spacing-10 (40). */
+  .themes-layout { padding-block-end: var(--spacing-6); }
+}
 .themes-sidebar { flex: 0 0 auto; width: 260px; position: sticky; top: calc(var(--appshell-header-height, 48px) + var(--spacing-4)); max-height: calc(100dvh - var(--appshell-header-height, 48px) - var(--spacing-4) * 2); overflow-y: auto; }
 .themes-sidebar__card { padding: var(--spacing-4); }
 .themes-title-row { width: 100%; }
@@ -216,7 +227,7 @@ onBeforeUnmount(() => observer?.disconnect());
   .themes-layout { flex-direction: column; }
   .themes-sidebar { display: none; }
   .themes-mobile-context { display: flex; flex-direction: column; gap: var(--spacing-5); }
-  .themes-mobile-carousel { display: flex; width: 100%; gap: var(--spacing-3); overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: var(--spacing-1); }
+  .themes-mobile-carousel { display: flex; width: 100%; gap: var(--spacing-3); overflow-x: auto; scroll-snap-type: x mandatory; }
   .themes-mobile-carousel__item { flex-shrink: 0; width: 140px; scroll-snap-align: start; }
   .themes-mobile-carousel__item .themes-picker-surface { height: 120px; }
   .themes-mobile-bar { display: flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2); border-radius: var(--radius-full); border: var(--border-width) solid var(--color-border); background: var(--color-background-card); box-shadow: var(--shadow-high); position: fixed; bottom: var(--spacing-4); left: 0; right: 0; margin-inline: auto; z-index: 100; width: fit-content; max-width: calc(100vw - var(--spacing-4) * 2); opacity: 0; pointer-events: none; transition: opacity .2s ease; }

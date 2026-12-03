@@ -2958,12 +2958,14 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .site-logo { display: inline-flex; color: var(--color-brand); }
 .site-logo svg { width: 24px; height: 24px; }
 
-/* Docsite TopNav details: pill action buttons, 16px icon boxes, flat selected item. */
+/* Docsite TopNav details: pill action buttons, 16px icon boxes.
+   Flatten only the site chrome selected tab (official has no pill). Nested
+   in-page TopNav previews, like the Themes store Shop item, keep their fill. */
 .site-top-actions { display: flex; align-items: center; gap: 2px; margin-inline-end: 4px; }
 .site-top-button { --_button-radius: 9999px; }
 .site-top-icon { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
-.site-shell .astryx-top-nav .astryx-top-nav-item__selected,
-.site-shell .astryx-top-nav .astryx-top-nav-item__selected:hover { background-color: transparent; }
+.site-chrome-nav .astryx-top-nav-item__selected,
+.site-chrome-nav .astryx-top-nav-item__selected:hover { background-color: transparent; }
 
 /* Static official showcase markup carries stable astryx-* classes; core rules for
    closed native dialogs must not hide its always-open dialog surface. */
