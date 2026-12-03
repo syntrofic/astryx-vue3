@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import {computed} from 'vue';
+import {computed, h, type VNodeChild} from 'vue';
+import {Link} from '@syntrofic/core/Link';
 import {Markdown} from '@syntrofic/core/Markdown';
 import {Text} from '@syntrofic/core/Text';
+import {toSiteHref} from '../docs/linkify';
+import '../docs/docs.css';
 
 const props = withDefaults(defineProps<{
   children?: string;
@@ -12,6 +15,20 @@ const props = withDefaults(defineProps<{
   children: '',
   type: 'body',
 });
+// Upstream docsite renders prose links with the Astryx Link component
+// (external ones in a new tab), not Markdown's bare anchor.
+function MarkdownLink(linkProps: {href?: string}, {slots}: {slots: {default?: () => VNodeChild}}) {
+  const href = linkProps.href ?? '';
+  const isExternal = /^https?:\/\//.test(href);
+  return h(
+    Link,
+    {type: 'inherit', hasUnderline: true, class: 'docs-prose-link', ...(isExternal ? {href, target: '_blank', rel: 'noreferrer noopener'} : {href: toSiteHref(href)})},
+    () => slots.default?.(),
+  );
+}
+MarkdownLink.props = ['href'];
+const markdownComponents = {link: MarkdownLink};
+
 const paragraphs = computed(() => props.children.split(/\n\s*\n/g).map(part => part.trim()).filter(Boolean));
 </script>
 
@@ -25,7 +42,7 @@ const paragraphs = computed(() => props.children.split(/\n\s*\n/g).map(part => p
       :weight="weight"
       :color="color"
       display="block">
-      <Markdown :children="paragraph" display="inline" autolink="gfm" />
+      <Markdown :children="paragraph" display="inline" autolink="gfm" :components="markdownComponents" />
     </Text>
   </div>
 </template>
@@ -34,7 +51,7 @@ const paragraphs = computed(() => props.children.split(/\n\s*\n/g).map(part => p
 .cd-markdown-text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-3);
+  gap: var(--spacing-2);
   max-width: 100%;
   min-width: 0;
 }
