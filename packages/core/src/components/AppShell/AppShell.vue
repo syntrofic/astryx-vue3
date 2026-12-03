@@ -6,7 +6,7 @@
       data-testid="skip-to-content"
       @click="handleSkipLinkClick">{{ skipToContentLabel }}</a>
 
-    <Layout :height="props.height" :padding="0">
+    <Layout :height="props.height" :padding="0" :key="layoutWidth">
       <!-- 官方 header 槽始终传入 `<>{headerContent}{autoMobileTopBar}</>`；两者都为空时
            不产出 DOM。Vue 用 headerSlotVisible 保证 Layout 的 hasHeader 语义等同。 -->
       <template v-if="headerSlotVisible" #header>
