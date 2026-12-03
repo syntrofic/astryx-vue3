@@ -33,6 +33,8 @@ const TYPES = {
   '.ttf': 'font/ttf',
   '.ico': 'image/x-icon',
   '.map': 'application/json',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 function send(res, status, headers, body) {

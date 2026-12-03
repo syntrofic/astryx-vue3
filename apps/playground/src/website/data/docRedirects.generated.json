@@ -133,6 +133,7 @@
   "cli-integrations-ship-upgrading": "/docs/authoring#update-for-a-new-astryx-release",
   "cli-integrations-ship-versioning": "/docs/authoring#pick-a-version",
   "cli-writing-docs": "/docs/authoring#docs",
+  "data-colors-in-renderers": "/docs/visualization#choose-a-path",
   "global-ci-and-containers": "/docs/global#in-ci",
   "global-computer-agent-guide": "/docs/global#what-it-is",
   "global-computer-integrations": "/docs/global#install-one-globally",
@@ -183,5 +184,6 @@
   "typography-font-setup": "/docs/typography#overview-2",
   "typography-type-scale": "/docs/typography#line-height",
   "typography-typography-best-practices": "/docs/typography#best-practices",
-  "use-a-theme": "/docs/theme#wrap-your-app-in-a-theme"
+  "use-a-theme": "/docs/theme#wrap-your-app-in-a-theme",
+  "visualization-data-colors-in-renderers": "/docs/visualization#choose-a-path"
 }
