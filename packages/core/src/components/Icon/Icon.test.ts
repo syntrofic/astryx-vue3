@@ -8,7 +8,8 @@ import {existsSync, readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
 import {afterEach, describe, expect, it, vi} from 'vitest';
-import {createSSRApp, defineComponent, h, isVNode, nextTick, ref} from 'vue';
+import {createSSRApp, defineComponent, h, isVNode, nextTick, ref, type FunctionalComponent, type HTMLAttributes, type VNodeProps} from 'vue';
+import type {IconProps, IconType} from './Icon.types';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Icon from './Icon.vue';
@@ -643,5 +644,46 @@ describe('generated icon data', () => {
     });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain('图标数据与磁盘一致');
+  });
+});
+
+describe('Icon with props-less functional components (@heroicons/vue style)', () => {
+  // Same shape as @heroicons/vue: a bare render function typed
+  // FunctionalComponent<HTMLAttributes & VNodeProps>.
+  const HeroLike: FunctionalComponent<HTMLAttributes & VNodeProps> = () =>
+    h('svg', {xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', 'aria-hidden': 'true', 'data-slot': 'icon'}, [
+      h('path', {d: 'M0 0h24v24H0z'}),
+    ]);
+
+  it('forwards stable data attributes, ARIA and class onto the glyph svg', () => {
+    const wrapper = mount(Icon, {props: {icon: HeroLike, size: 'lg', color: 'accent', label: 'Beaker'}, attrs: {class: 'extra', 'data-testid': 'hero'}});
+    const svg = wrapper.find('svg');
+    expect(svg.exists()).toBe(true);
+    expect(svg.classes()).toEqual(expect.arrayContaining(['astryx-icon', 'extra']));
+    expect(svg.attributes('data-size')).toBe('lg');
+    expect(svg.attributes('data-color')).toBe('accent');
+    expect(svg.attributes('role')).toBe('img');
+    expect(svg.attributes('aria-label')).toBe('Beaker');
+    expect(svg.attributes('data-testid')).toBe('hero');
+    expect(svg.attributes('data-slot')).toBe('icon');
+  });
+
+  it('keeps the same rendered element across re-renders (bridge is cached)', async () => {
+    const size = ref<'sm' | 'lg'>('sm');
+    const wrapper = mount(defineComponent({setup: () => () => h(Icon, {icon: HeroLike, size: size.value})}));
+    const before = wrapper.find('svg').element;
+    size.value = 'lg';
+    await nextTick();
+    expect(wrapper.find('svg').element).toBe(before);
+    expect(wrapper.find('svg').attributes('data-size')).toBe('lg');
+  });
+
+  it('accepts the glyph through renderIconSlot and the IconProps type', () => {
+    // Type-level: a heroicons-typed functional component is a valid IconType / Icon prop.
+    const asType: IconType = HeroLike;
+    void h(Icon, {icon: HeroLike, size: 'sm'});
+    const props: IconProps = {icon: asType};
+    const wrapper = mount(defineComponent({setup: () => () => renderIconSlot(props.icon, {size: 'sm'})}));
+    expect(wrapper.find('svg').attributes('data-size')).toBe('sm');
   });
 });

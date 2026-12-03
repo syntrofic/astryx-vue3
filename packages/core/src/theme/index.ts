@@ -14,6 +14,7 @@
  */
 
 export {default as Theme} from './Theme.vue';
+export type {BuiltTheme, ThemeInput} from './Theme.types';
 // 注意：官方 barrel 不导出 ThemeProps（只在 Theme.tsx 内部使用）；Vue 版同理，
 // 因为 utils 的 themeProps/ThemeProps 已占用该名字（`export *` 会冲突）。
 

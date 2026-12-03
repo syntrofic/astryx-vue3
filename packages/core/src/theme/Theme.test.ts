@@ -10,6 +10,7 @@ import {createSSRApp, defineComponent, h, nextTick, ref} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 import Theme from './Theme.vue';
+import type {BuiltTheme} from './Theme.types';
 import MediaTheme from './MediaTheme.vue';
 import {defineTheme, type DefinedTheme} from './defineTheme';
 import {getRegisteredTheme, resetThemes} from './themeRegistry';
@@ -304,6 +305,22 @@ describe('Theme — client behavior', () => {
     await nextTick();
     expect(document.head.querySelectorAll('style')).toHaveLength(0);
     wrapper.unmount();
+  });
+
+  it('accepts already-built theme objects typed as JSON / as-const data', async () => {
+    // A JSON import widens `__built` to boolean and keeps mutable arrays; an
+    // `as const` literal makes every array readonly. Both are BuiltTheme.
+    const fromJson: {name: string; __built: boolean; tokens: Record<string, string>; iconVariants: string[]} =
+      JSON.parse('{"name":"json-built","__built":true,"tokens":{"--color-accent":"#f00"},"iconVariants":["filled"]}');
+    const asConst = {name: 'const-built', __built: true, tokens: {'--color-accent': '#0f0'}, __localTokenLineage: ['const-built']} as const;
+    const typed: BuiltTheme[] = [fromJson, asConst];
+    for (const theme of typed) {
+      const wrapper = mount(defineComponent({render: () => h(Theme, {theme, mode: 'light'}, {default: () => 'x'})}));
+      await nextTick();
+      expect(wrapper.find('.astryx-theme__root').attributes('data-astryx-theme')).toBe(theme.name);
+      expect(document.head.querySelectorAll('style')).toHaveLength(0);
+      wrapper.unmount();
+    }
   });
 
   it('syncs the root <html> attributes for the root Theme only', async () => {

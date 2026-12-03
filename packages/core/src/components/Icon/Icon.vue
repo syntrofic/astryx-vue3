@@ -49,6 +49,7 @@ import {
   useAttrs,
   watchPostEffect,
   type ComponentPublicInstance,
+  type FunctionalComponent,
   type CSSProperties,
   type StyleValue,
 } from 'vue';
@@ -123,9 +124,32 @@ const resolved = computed<IconNodeValue>(() => {
   });
 });
 
-const iconComponent = computed<IconType | null>(() =>
-  isStringMode.value ? null : ((glyphSource.value.icon as IconType | undefined) ?? null),
-);
+/**
+ * Vue only falls through `class`, `style` and listeners onto a functional
+ * component that declares no props (e.g. `@heroicons/vue` icons), which would
+ * drop the stable data-size/data-color/ARIA attributes. Such glyphs render
+ * through a cached bridge that declares empty props, so every attribute lands
+ * on the glyph's root `<svg>`.
+ */
+const functionalBridges = new WeakMap<FunctionalComponent, FunctionalComponent>();
+function bridgeFunctionalGlyph(glyph: IconType): IconType {
+  if (typeof glyph !== 'function' || 'props' in glyph || '__vccOpts' in glyph) return glyph;
+  const fn = glyph as FunctionalComponent;
+  let bridge = functionalBridges.get(fn);
+  if (bridge == null) {
+    bridge = (_props, ctx) => fn(ctx.attrs, ctx);
+    bridge.props = {};
+    bridge.displayName = fn.displayName ?? fn.name;
+    functionalBridges.set(fn, bridge);
+  }
+  return bridge;
+}
+
+const iconComponent = computed<IconType | null>(() => {
+  if (isStringMode.value) return null;
+  const glyph = glyphSource.value.icon as IconType | undefined;
+  return glyph == null ? null : bridgeFunctionalGlyph(glyph);
+});
 
 // ---------------------------------------------------------------------------
 // ARIA：官方 getIconA11yProps
