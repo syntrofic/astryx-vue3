@@ -148,7 +148,7 @@ const isActive = (page: string) =>
         </a>
         <a
           class="site-icon-button"
-          href="https://github.com/meta/astryx"
+          href="https://github.com/syntrofic/astryx-vue3"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"

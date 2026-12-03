@@ -1,6 +1,6 @@
-# Syntrofic UI — Astryx 的 Vue 3 迁移版
+# Astryx Vue 3 — 社区移植（原 Syntrofic UI）
 
-Meta 开源设计系统 [Astryx](https://astryx.atmeta.com/)（React 19 + StyleX，174 个公开组件）的 **Vue 3 迁移实现**。
+Meta 开源设计系统 [Astryx](https://astryx.atmeta.com/)（React 19 + StyleX，174 个公开组件）的 **社区 Vue 3 迁移实现**。与 Meta 无附属关系。仓库：[syntrofic/astryx-vue3](https://github.com/syntrofic/astryx-vue3)。
 目标：在 **API、DOM 结构、`data-*` 契约、视觉（设计令牌/主题）** 上与官方一致，同时符合 Vue 惯用写法。
 
 **2026-11-26 接手状态。** 五个包及官网已通过构建，五包的 **1,221 个公开调用签名**已通过严格审计。固定版来源、组件验证结果和复跑方法见[状态交接](docs/12-status-handover.md#接手入口)。

@@ -90,8 +90,8 @@ pnpm exec syntrofic doctor
 trusted publisher 只能配置已存在的包；新包必须先手动发布一个版本，加入 workflow 的 `NPM_PUBLISH_PACKAGES`，再执行：
 
 ```sh
-npm trust github @syntrofic/core --repo syntrofic/syntrofic-ui --file npm-publish.yml --allow-publish -y
-npm trust github @syntrofic/cli --repo syntrofic/syntrofic-ui --file npm-publish.yml --allow-publish -y
+npm trust github @syntrofic/core --repo syntrofic/astryx-vue3 --file npm-publish.yml --allow-publish -y
+npm trust github @syntrofic/cli --repo syntrofic/astryx-vue3 --file npm-publish.yml --allow-publish -y
 npm trust list @syntrofic/core
 ```
 

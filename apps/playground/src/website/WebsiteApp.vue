@@ -109,6 +109,12 @@ onUnmounted(() => {
   <Theme v-else :theme="astryxTheme" :mode="themeMode">
     <ToastViewport>
       <div class="site">
+        <div class="site-port-banner" role="note">
+          <p class="site-port-banner__inner">
+            <span class="site-port-banner__full">This is a community Vue 3 port of Meta’s open source <a href="https://astryx.atmeta.com/" target="_blank" rel="noopener noreferrer">Astryx</a> design system. It is not affiliated with Meta.</span>
+            <span class="site-port-banner__short">Community Vue 3 port of <a href="https://astryx.atmeta.com/" target="_blank" rel="noopener noreferrer">Astryx</a>. Not affiliated with Meta.</span>
+          </p>
+        </div>
         <SiteHeader :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme" />
         <main class="site-main" :class="`site-main--${route.page}`">
           <component :is="currentPage" :doc-slug="route.docSlug"

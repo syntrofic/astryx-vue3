@@ -14,6 +14,7 @@ import '../../../../../packages/theme-butter/src/theme.css';
 import '../../../../../packages/theme-butter/src/fonts.css';
 
 const repo = 'https://github.com/meta/astryx';
+const vueRepo = 'https://github.com/syntrofic/astryx-vue3';
 const wiki = `${repo}/wiki`;
 const mode = useSiteMode();
 const butterTheme = {name: 'butter', __built: true, tokens: {}};
@@ -88,6 +89,12 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 <template>
   <div class="site-container community">
     <div class="community__intro">
+      <p class="community__port-note">
+        This Vue 3 port is a community project.
+        Contribute to the Vue implementation on
+        <a :href="vueRepo" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        The links below are for upstream Astryx (React).
+      </p>
       <div class="community__hero">
         <div class="community__hero-text">
           <h1>Build with us</h1>

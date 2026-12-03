@@ -158,10 +158,8 @@ const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
   width: 100%;
 }
 .component-thumb {
+  position: relative;
   aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-container);
