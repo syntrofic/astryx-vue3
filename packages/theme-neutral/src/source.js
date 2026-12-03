@@ -192,6 +192,7 @@ var neutralTheme = defineTheme({
       withAlpha(neutral.dark[100], "1A")
     ],
     "--color-border-emphasized": [neutral.light[85], neutral.dark[35]],
+    "--color-border-control": ["#848484", "#777777"],
     // Effects
     "--color-skeleton": [neutral.light[85], neutral.dark[35]],
     "--color-shadow": [
