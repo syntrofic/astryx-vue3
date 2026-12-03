@@ -676,18 +676,20 @@ watchEffect(() => {
               <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
                 <img v-if="post.cover" :src="post.cover" :alt="post.coverAlt" loading="lazy" />
               </a>
-              <h3 class="s-post-card__title">{{ post.title }}</h3>
-              <div class="s-post-card__meta">
-                <span class="s-post-card__author">
-                  <span class="s-post-card__avatars" aria-hidden="true">
-                    <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+              <div class="s-post-card__body">
+                <h3 class="s-post-card__title">{{ post.title }}</h3>
+                <div class="s-post-card__meta">
+                  <span class="s-post-card__author">
+                    <span class="s-post-card__avatars" aria-hidden="true">
+                      <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                    </span>
+                    {{ post.authorNames }}
                   </span>
-                  {{ post.authorNames }}
-                </span>
-                <span aria-hidden="true" class="s-post-card__separator" />
-                <span>{{ post.date }}</span>
-                <span aria-hidden="true" class="s-post-card__separator" />
-                <span>{{ post.read }}</span>
+                  <span aria-hidden="true" class="s-post-card__separator" />
+                  <span>{{ post.date }}</span>
+                  <span aria-hidden="true" class="s-post-card__separator" />
+                  <span>{{ post.read }}</span>
+                </div>
               </div>
               <!-- Upstream BlogFeatureCard ends with a stretched overlay link whose
                    only content is a visually hidden repeat of the post title. -->
@@ -708,66 +710,75 @@ watchEffect(() => {
                 <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
                   <img v-if="post.cover" :src="post.cover" :alt="post.coverAlt" loading="lazy" />
                 </a>
-                <h3 class="s-post-card__title">{{ post.title }}</h3>
-                <div class="s-post-card__meta">
-                  <span class="s-post-card__author">
-                    <span class="s-post-card__avatars" aria-hidden="true">
-                      <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                <div class="s-post-card__body">
+                  <h3 class="s-post-card__title">{{ post.title }}</h3>
+                  <div class="s-post-card__meta">
+                    <span class="s-post-card__author">
+                      <span class="s-post-card__avatars" aria-hidden="true">
+                        <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                      </span>
+                      {{ post.authorNames }}
                     </span>
-                    {{ post.authorNames }}
-                  </span>
-                  <span aria-hidden="true" class="s-post-card__separator" />
-                  <span>{{ post.date }}</span>
-                  <span aria-hidden="true" class="s-post-card__separator" />
-                  <span>{{ post.read }}</span>
+                    <span aria-hidden="true" class="s-post-card__separator" />
+                    <span>{{ post.date }}</span>
+                    <span aria-hidden="true" class="s-post-card__separator" />
+                    <span>{{ post.read }}</span>
+                  </div>
                 </div>
               </article>
             </div>
           </div>
         </section>
 
-        <!-- Discover CTA -->
+        <!-- Discover CTA
+             Official: overflow-hidden stage clips the collage; cream card is a
+             sibling of the pictures. Title+desc is a stack, actions a sibling
+             of that stack (24px gap), not nested in the same column. -->
         <section class="s-section">
-          <div ref="discoverStage" class="s-discover" :class="{'s-discover--spread': discoverSpread}">
+          <div ref="discoverStage" class="s-discover-stage" :class="{'s-discover--spread': discoverSpread}">
             <div class="s-discover__collage" aria-hidden="true">
               <img src="/website/discover/card-1.webp" alt="" aria-hidden="true" loading="lazy" />
               <img src="/website/discover/card-3.webp" alt="" aria-hidden="true" loading="lazy" />
               <img src="/website/discover/card-2.webp" alt="" aria-hidden="true" loading="lazy" />
               <img src="/website/discover/card-4.webp" alt="" aria-hidden="true" loading="lazy" />
             </div>
-            <div class="s-discover__content">
-              <!-- Upstream inlines the wordmark glyph with no whitespace text
-                   nodes around it ('Discover the full<svg>design system'); the
-                   visual spacing comes from the wordmark's inline margins, so
-                   the rendered text reads 'Discover the fulldesign system'. -->
-              <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />design system</h2>
-              <p class="s-discover__desc">
-                Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
-                tune themes to match your brand; pick a starting point and go.
-              </p>
-              <div class="s-discover__actions">
-                <Button
-                  label="Get started"
-                  variant="primary"
-                  size="lg"
-                  :xstyle="{
-                    height: '36px',
-                    width: '100%',
-                    borderRadius: '9999px',
-                    paddingInline: '16px',
-                  }"
-                  @click="go('/docs/getting-started')" />
-                <Button
-                  label="Browse components"
-                  variant="secondary"
-                  size="lg"
-                  :xstyle="{
-                    height: '36px',
-                    width: '100%',
-                    borderRadius: '9999px',
-                    paddingInline: '16px',
-                  }"
-                  @click="go('/components')" />
+            <div class="s-discover">
+              <div class="s-discover__content">
+                <div class="s-discover__copy">
+                  <!-- Upstream inlines the wordmark glyph with no whitespace text
+                       nodes around it ('Discover the full<svg>design system'); the
+                       visual spacing comes from the wordmark's inline margins, so
+                       the rendered text reads 'Discover the fulldesign system'. -->
+                  <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />design system</h2>
+                  <p class="s-discover__desc">
+                    Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
+                    tune themes to match your brand; pick a starting point and go.
+                  </p>
+                </div>
+                <div class="s-discover__actions">
+                  <Button
+                    label="Get started"
+                    variant="primary"
+                    size="lg"
+                    :xstyle="{
+                      height: '36px',
+                      width: '100%',
+                      borderRadius: '9999px',
+                      paddingInline: '12px',
+                    }"
+                    @click="go('/docs/getting-started')" />
+                  <Button
+                    label="Browse components"
+                    variant="secondary"
+                    size="lg"
+                    :xstyle="{
+                      height: '36px',
+                      width: '100%',
+                      borderRadius: '9999px',
+                      paddingInline: '12px',
+                    }"
+                    @click="go('/components')" />
+                </div>
               </div>
             </div>
           </div>
