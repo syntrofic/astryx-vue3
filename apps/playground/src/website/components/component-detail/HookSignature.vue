@@ -29,11 +29,14 @@ function nameCell(item: Record<string, unknown>) {
 
 function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 'return') {
   const typeWidth = 240;
+  // Official uses 240px for Param and 220px for Field, leaving Description
+  // 20px wider on Returns so long copy does not gain an extra line.
+  const nameWidth = kind === 'param' ? 240 : 220;
   return [
     {
       key: 'name',
       header: kind === 'param' ? 'Param' : 'Field',
-      width: pixel(240),
+      width: pixel(nameWidth),
       renderCell: nameCell,
     },
     {
@@ -61,16 +64,21 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
     <Section v-if="params?.length" :padding="6">
       <VStack :gap="2">
         <Heading :level="3">Parameters</Heading>
-        <Table
-          class="cd-hook-signature__table"
-          :data="params.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
-          :columns="tableFor(params, 'param')"
-          density="spacious"
-          dividers="rows"
-          vertical-align="top" />
+        <div class="cd-hook-signature__table">
+          <Table
+            :data="params.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
+            :columns="tableFor(params, 'param')"
+            density="spacious"
+            dividers="rows"
+            vertical-align="top" />
+        </div>
+        <!-- Official: VStack gap 8px of (Divider + item) wrappers, including a
+             leading divider. Hiding only <table> left TableShell in this
+             column and ate an extra 8px gap. -->
         <div class="cd-hook-signature__stack">
-          <template v-for="(row, index) in params" :key="row.name">
-            <Divider v-if="index > 0" variant="subtle" />
+          <VStack :gap="2">
+          <div v-for="row in params" :key="row.name">
+            <Divider variant="subtle" />
             <VStack :gap="1" class="cd-hook-item">
               <HStack :gap="1" vAlign="center">
                 <Text type="code" color="primary" weight="bold">{{ row.name }}</Text>
@@ -81,23 +89,26 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
                 <MarkdownText :children="row.description || ''" />
               </Text>
             </VStack>
-          </template>
+          </div>
+          </VStack>
         </div>
       </VStack>
     </Section>
     <Section v-if="returns?.length" :padding="6">
       <VStack :gap="2">
         <Heading :level="3">Returns</Heading>
-        <Table
-          class="cd-hook-signature__table"
-          :data="returns.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
-          :columns="tableFor(returns, 'return')"
-          density="spacious"
-          dividers="rows"
-          vertical-align="top" />
+        <div class="cd-hook-signature__table">
+          <Table
+            :data="returns.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
+            :columns="tableFor(returns, 'return')"
+            density="spacious"
+            dividers="rows"
+            vertical-align="top" />
+        </div>
         <div class="cd-hook-signature__stack">
-          <template v-for="(row, index) in returns" :key="row.name">
-            <Divider v-if="index > 0" variant="subtle" />
+          <VStack :gap="2">
+          <div v-for="row in returns" :key="row.name">
+            <Divider variant="subtle" />
             <VStack :gap="1" class="cd-hook-item">
               <HStack :gap="1" vAlign="center">
                 <Text type="code" color="primary" weight="bold">{{ row.name }}</Text>
@@ -107,7 +118,8 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
                 <MarkdownText :children="row.description || ''" />
               </Text>
             </VStack>
-          </template>
+          </div>
+          </VStack>
         </div>
       </VStack>
     </Section>
@@ -126,7 +138,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
   padding-block: 8px;
 }
 @media (max-width: 819px) {
-  .cd-hook-signature :deep(.astryx-table) {
+  .cd-hook-signature__table {
     display: none;
   }
   .cd-hook-signature__stack {

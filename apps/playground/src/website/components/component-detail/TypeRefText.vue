@@ -61,19 +61,32 @@ const segments = computed(() => {
 </template>
 
 <style scoped>
+/* Official type text is 14/20 code; the wrapper must not inherit the
+   table's 16/28 body leading or stacked-list rows grow by 8px each. */
+.cd-type-ref-text {
+  display: inline;
+  font-size: var(--text-code-size, 14px);
+  line-height: var(--text-code-leading, 20px);
+  font-family: var(--font-family-code);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+/* Official type-ref control: solid 1px underline in primary, offset 0.16em. */
 .cd-type-ref-button {
   appearance: none;
   border: 0;
   padding: 0;
   margin: 0;
   background: none;
-  color: inherit;
+  color: var(--color-text-primary);
   font: inherit;
   text-align: start;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: var(--color-text-primary);
 }
 .cd-type-popover {
   display: flex;
