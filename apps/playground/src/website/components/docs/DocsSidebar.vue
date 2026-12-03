@@ -36,7 +36,7 @@ watch(() => props.currentSlug, () => {
   toggled.value = next;
 }, {immediate: true});
 
-const isCollapsed = (n: Node, topLevel: boolean) => toggled.value[keyOf(n)] ?? (topLevel ? false : !holds(n));
+const isCollapsed = (n: Node, topLevel: boolean) => toggled.value[keyOf(n)] ?? (topLevel ? false : !(holds(n) || (!!n.href && n.href === currentHref())));
 const setCollapsed = (n: Node, value: boolean) => { toggled.value = {...toggled.value, [keyOf(n)]: value}; };
 const hrefOf = (n: Node) => `#${n.href}`;
 </script>
@@ -49,12 +49,16 @@ const hrefOf = (n: Node) => `#${n.href}`;
         <SideNavItem
           v-else
           :label="n.label"
+          :href="n.href ? hrefOf(n) : undefined"
+          :is-selected="!!n.href && n.href === currentHref()"
           :collapsible="{isCollapsed: isCollapsed(n, true), onCollapsedChange: (v: boolean) => setCollapsed(n, v)}">
           <template v-for="c in n.children" :key="keyOf(c)">
             <SideNavItem v-if="!c.children" :label="c.label" :href="hrefOf(c)" :is-selected="c.href === currentHref()" />
             <SideNavItem
               v-else
               :label="c.label"
+              :href="c.href ? hrefOf(c) : undefined"
+              :is-selected="!!c.href && c.href === currentHref()"
               :collapsible="{isCollapsed: isCollapsed(c, false), onCollapsedChange: (v: boolean) => setCollapsed(c, v)}">
               <SideNavItem
                 v-for="g in c.children"

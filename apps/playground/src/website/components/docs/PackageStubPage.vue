@@ -51,10 +51,10 @@ const markdownComponents = {heading: MarkdownHeading};
 
 <template>
   <DocPageLayout :title="name" :description="description" :outline="outline">
-    <VStack :gap="4" align="start" width="100%" class="docs-readme">
+    <VStack :gap="10" align="start" width="100%" class="docs-readme">
       <PackageActions :name="name" :version="version" :canary-only="canaryOnly" />
       <Divider width="100%" />
-      <Markdown :children="body" :components="markdownComponents" />
+      <Markdown :children="body" :components="markdownComponents" :content-width="800" />
     </VStack>
   </DocPageLayout>
 </template>

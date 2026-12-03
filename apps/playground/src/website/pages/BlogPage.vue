@@ -73,7 +73,7 @@ function relatedHref(href: string, slug: string) { return blogLink(href, slug); 
         </VStack>
         <Divider />
         <BlogCover :post="post" :mode="mode" :featured="true" />
-        <Markdown :children="body" :components="markdownComponents" :heading-level-start="2" class="blog-article__body" />
+        <Markdown :children="body" :components="markdownComponents" :heading-level-start="2" content-width="100%" class="blog-article__body" />
         <div v-if="post.tags.length" class="blog-article__tags"><Badge v-for="tag in post.tags" :key="tag" :label="tag" variant="neutral" /></div>
         <template v-if="post.relatedDocs?.length">
           <VStack :gap="6">

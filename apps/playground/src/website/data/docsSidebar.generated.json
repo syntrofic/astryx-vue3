@@ -39,6 +39,7 @@
     },
     {
      "label": "Internationalization",
+     "href": "/docs/internationalization",
      "children": [
       {
        "label": "Calendars",
@@ -76,6 +77,7 @@
     },
     {
      "label": "Styling overview",
+     "href": "/docs/styling-overview",
      "children": [
       {
        "label": "Styling components",
@@ -120,6 +122,7 @@
     },
     {
      "label": "Icons",
+     "href": "/docs/icons",
      "children": [
       {
        "label": "Icon set files",

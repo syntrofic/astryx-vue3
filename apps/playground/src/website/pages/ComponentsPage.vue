@@ -53,7 +53,10 @@ const canaryGroups = computed<GalleryGroup[]>(() => {
   }));
 });
 
-const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
+// Production astryx.atmeta.com lists ready components only; canary packages
+// (lab, charts, vega) appear on the canary docs build.
+const SHOW_CANARY = false;
+const groups = computed(() => (SHOW_CANARY ? [...readyGroups.value, ...canaryGroups.value] : readyGroups.value));
 </script>
 
 <template>
