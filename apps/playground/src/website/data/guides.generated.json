@@ -9182,7 +9182,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Each warning names something that may look different from what you meant, and what to change. The most common is a component that ignores its children: `<ListItem>Save</ListItem>` renders an empty row because ListItem takes `label=\"Save\"`. An `unknown-prop-value` warning names a value a Core component’s prop does not have, with the file and line: `<Button variant=\"danger\">` draws no variant’s look, because Button’s variants are primary, secondary, ghost and destructive. Values your themes add to a prop, such as a theme’s own Button variant, count as values it has. Others flag a remote image the render could not fetch, and why (a sandboxed viewer cannot load it; save the image next to the page and import it), a `<script>`, `<link>` or `<iframe>` the page itself renders (the file promises to run and load nothing, so remove them), missing images, and output the page printed while rendering. A `screen-query` warning names each media query the page asks in JavaScript (Core's `useMediaQuery`, or `matchMedia`): the file runs no script, so readers on every screen get the answer the page got on the server. Fold such a layout with CSS instead: `Grid` with `columns={{minWidth}}`, or a StyleX `@media` or `@container` style. A `node-crash` warning names a Node build that crashes in `Intl.Segmenter` (its version and path). The page rendered without it, so the output may differ slightly: initials and character counts (such as Avatar initials) can split a joined emoji, a flag, or a letter written with a separate accent mark. Names in ordinary composed letters (`José`, `Zoë`, `李小龙`) come out the same. Render with an official Node.js build to remove the difference."
+            "text": "Each warning names something that may look different from what you meant, and what to change. The most common is a component that ignores its children: `<ListItem>Save</ListItem>` renders an empty row because ListItem takes `label=\"Save\"`. An `unknown-prop-value` warning names a value a Core component’s prop does not have, with the file and line: `<Button variant=\"danger\">` draws no variant’s look, because Button’s variants are primary, secondary, ghost and destructive. Values your themes add to a prop, such as a theme’s own Button variant, count as values it has. The same warning names a value of the wrong kind: `<VStack gap=\"md\">` passes a string where gap takes a step number (0, 0.5, 1 … 10), so the stack draws no gap. An `unknown-prop` warning names a prop a Core component does not take, as `npx @astryxdesign/cli doctor` judges it: `<AlertDialog onConfirm={…}>` passes a callback AlertDialog never calls. It offers the documented prop with the same words (`isActionLoading` for `actionLoading`), or lists the props the component takes. The check reads Core’s types with your project’s TypeScript and React types. When a prop the docs leave out cannot be checked (no Core installed, or no TypeScript or React types), a `props-not-checked` warning says why and, in a project, what to install. Others flag a remote image the render could not fetch, and why (a sandboxed viewer cannot load it; save the image next to the page and import it), a `<script>`, `<link>` or `<iframe>` the page itself renders (the file promises to run and load nothing, so remove them), missing images, and output the page printed while rendering. A `screen-query` warning names each media query the page asks in JavaScript (Core's `useMediaQuery`, or `matchMedia`): the file runs no script, so readers on every screen get the answer the page got on the server. Fold such a layout with CSS instead: `Grid` with `columns={{minWidth}}`, or a StyleX `@media` or `@container` style. A `node-crash` warning names a Node build that crashes in `Intl.Segmenter` (its version and path). The page rendered without it, so the output may differ slightly: initials and character counts (such as Avatar initials) can split a joined emoji, a flag, or a letter written with a separate accent mark. Names in ordinary composed letters (`José`, `Zoë`, `李小龙`) come out the same. Render with an official Node.js build to remove the difference."
           }
         ],
         "anchor": "read-the-warnings"
@@ -9682,7 +9682,7 @@
           },
           {
             "type": "prose",
-            "text": "Related meanings belong to a `group`, such as `notifications` for `notification`, `notificationActive` and `notificationOff`. A match in `npx @astryxdesign/cli experimental icon` lists the other meanings of its group as `relatives`, so an agent that asked for the bell sees that \"mute\" has a meaning of its own; a group never changes which icon comes first. A meaning can also declare `replaces`, naming an older meaning it takes the place of: the old name keeps answering, in an icon set's `map`, in a template's `icons` and in the search, and `integration check` names each `map` key to rename. A meaning your icon set adds may join an Astryx group or start its own, and may replace another of your own meanings, never an Astryx one."
+            "text": "Related meanings belong to a `group`, such as `notifications` for `notification`, `notificationActive` and `notificationOff`. In the JSON of `npx @astryxdesign/cli experimental icon`, every match lists the other meanings of its group as `relatives`; the text answer names them only under the first match, at most four. So an agent that asked for the bell sees that \"mute\" has a meaning of its own; a group never changes which icon comes first. A meaning can also declare `replaces`, naming an older meaning it takes the place of: the old name keeps answering, in an icon set's `map`, in a template's `icons` and in the search, and `integration check` names each `map` key to rename. A meaning your icon set adds may join an Astryx group or start its own, and may replace another of your own meanings, never an Astryx one."
           },
           {
             "type": "prose",
@@ -9975,7 +9975,7 @@
           },
           {
             "type": "prose",
-            "text": "The other Astryx definitions your set leaves unmapped are not issues: a library need not draw every definition. They are listed under \"Unmapped icon definitions (optional)\", and in the JSON as the validate result's `iconSets`: for each set, `unmappedDefinitions` (each `{name, description, words}`) and `suggestions` (each `{definition, icon}`, for any unmapped definition one of your icons fits). They are never counted and never fail a check."
+            "text": "The other Astryx definitions your set leaves unmapped are not issues: a library need not draw every definition. They are listed under \"Unmapped icon meanings (optional)\", and in the JSON as the validate result's `iconSets`: for each set, `unmappedDefinitions` (each `{name, description, words}`) and `suggestions` (each `{definition, icon}`, for any unmapped definition one of your icons fits). They are never counted and never fail a check."
           },
           {
             "type": "prose",
@@ -10067,12 +10067,12 @@
           {
             "type": "code",
             "lang": "js",
-            "code": "export default {\n  experimental: {\n    // One main set:\n    // iconSet: 'outline',\n    // A main set, then backups in order:\n    iconSet: ['outline', '@acme/brand-icons/brand', 'lines'],\n  },\n};",
-            "label": "astryx.config.mjs"
+            "label": "astryx.config.mjs",
+            "code": "export default {\n  experimental: {\n    // One main set:\n    // iconSet: 'outline',\n    // A main set, then backups in order:\n    iconSet: ['outline', '@acme/brand-icons/brand', 'lines'],\n  },\n};"
           },
           {
             "type": "prose",
-            "text": "`npx @astryxdesign/cli experimental icon --list` shows the order: the project's `order` (each set as `<package>/<set>`), and each set's `role` (`main`, `backup`, or not listed) and `rank`. Its coverage columns count the definitions each set maps: `builtIn` of the built-in names (a valid set maps them all, and `missing` lists any it lacks), and `definitions` of every Astryx definition. When two or more sets are installed and none is the main set, `--list` says so with the command to run, `npx @astryxdesign/cli experimental icon use <main> --backup <set>`. When no set is installed, `--list` and `experimental icon <words>` say so and how to get one, and the search names the icon definitions that match, built-in ones first: Core draws those by name with no set. The `use` receipt (`icon.use`) names the main set (`iconSet`, `set`) and each backup (`backups`), and lists installed sets the list leaves out (`unlisted`) with the command that adds them (`next`): `npx @astryxdesign/cli doctor` fails a project that installs more than one set and leaves one out of the list."
+            "text": "`npx @astryxdesign/cli experimental icon --list` shows the order: the project's `order` (each set as `<package>/<set>`), and each set's `role` (`main`, `backup`, or not listed) and `rank`. Its coverage columns count the definitions each set maps: `builtIn` of the built-in names (a valid set maps them all, and `missing` lists any it lacks), and `definitions` of every Astryx definition. When two or more sets are installed and none is the main set, `--list` says so with the command to run, `npx @astryxdesign/cli experimental icon use <main> --backup <set>`. When no set is installed, `--list` and `experimental icon <words>` say so and how to get one, and the search names the icon definitions that match, built-in ones first: Core draws those by name with no set. A matching definition that Core does not draw brings the built-in that draws in its place (`help` brings `info`), unless a match ranked above it has none. The `use` receipt (`icon.use`) names the main set (`iconSet`, `set`) and each backup (`backups`), and lists installed sets the list leaves out (`unlisted`) with the command that adds them (`next`): `npx @astryxdesign/cli doctor` fails a project that installs more than one set and leaves one out of the list."
           },
           {
             "type": "prose",
@@ -10098,8 +10098,8 @@
           {
             "type": "code",
             "lang": "js",
-            "code": "export default {\n  experimental: {\n    iconSet: ['brand', 'lines'],\n    iconVariant: 'filled',\n  },\n};",
-            "label": "astryx.config.mjs"
+            "label": "astryx.config.mjs",
+            "code": "export default {\n  experimental: {\n    iconSet: ['brand', 'lines'],\n    iconVariant: 'filled',\n  },\n};"
           },
           {
             "type": "prose",
@@ -10312,7 +10312,7 @@
           },
           {
             "type": "prose",
-            "text": "Read what the command prints. A warning names something that can look different from what you meant, such as a component that ignores its children or a remote image the viewer cannot load, and says what to change; fix it and render again. When the command says a package is not installed, install that package in the page’s folder and render again. Then read its Checks section: it names anything the file’s markup and stylesheets load from outside it, and whether the file gives back its source exactly. When the file stands alone, it names the one file to share. Open the file in a browser too if you have one."
+            "text": "Read what the command prints. A warning names something that can look different from what you meant, such as a component that ignores its children or a remote image the viewer cannot load, and says what to change; fix it and render again. When the command says a package is not installed, install that package in the page’s folder and render again. Then read its Checks section: it names anything the file’s markup and stylesheets load from outside it, and whether the file gives back its source exactly. When the file stands alone, it names the one file to share. To see how it looks, open the file in a browser, or add --pictures to the command: it takes a phone picture in light and dark and a desktop one with a browser on the machine, to check, not to send."
           }
         ],
         "anchor": "2-render-it-to-one-file"
