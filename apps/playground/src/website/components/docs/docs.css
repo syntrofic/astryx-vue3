@@ -59,6 +59,14 @@
   margin-inline: auto;
 }
 
+/* Official package titles such as @astryxdesign/richtext wrap mid-word on
+   narrow viewports (overflow-wrap: anywhere), instead of clipping. */
+.docs-article h1,
+.docs-article .astryx-heading {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .docs-outline-aside {
   display: block;
   position: sticky;

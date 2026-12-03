@@ -101,6 +101,13 @@ body[data-nav-mode='surface'] .site-header {
   box-shadow: inset 0 -1px 0 var(--color-border);
 }
 
+/* Official landing keeps a 48px bar of --color-background-body behind the
+   transparent top nav so the cream hero reads through the header. */
+.site-shell[data-home] .astryx-app-shell-header,
+.site-shell[data-home] .astryx-app-shell__header-sticky {
+  background: var(--color-background-body);
+}
+
 .site-header__inner {
   width: 100%;
   max-width: 1440px;
@@ -281,6 +288,8 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   margin-block-start: 0;
   padding-block-start: 0;
   overflow: visible;
+  /* Official wraps the landing hero in the astryx theme's --color-background-body (#F8F4ED). */
+  background: var(--color-background-body);
 }
 
 @media (min-width: 1024px) {
@@ -524,13 +533,11 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   inset-inline-start: 10px;
   inset-block-start: 560px;
   width: 269px;
-  border-radius: 28px;
-  background: var(--color-background-surface);
-  box-shadow: var(--shadow-high);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+}
+
+.s-hero-chat__composer {
+  width: 100%;
+  background-color: var(--color-background-surface);
 }
 
 .s-hero-chat__row {

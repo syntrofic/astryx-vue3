@@ -293,11 +293,8 @@ watchEffect(() => {
         </div>
 
         <div class="s-hero-chat">
-          <div class="s-hero-chat__row">
-            <span>How can I help?</span>
-            <span class="s-hero-chat__typing" aria-hidden="true"><i /><i /><i /></span>
-          </div>
-          <div class="s-hero-chat__progress" aria-hidden="true"><span /></div>
+          <ChatComposer value="" placeholder="How can I help?" class="s-hero-chat__composer"
+            :on-submit="() => {}" :footer-actions="composerFooter" :send-button="composerSend" />
         </div>
 
         <div class="s-hero-card s-hero-card--right">

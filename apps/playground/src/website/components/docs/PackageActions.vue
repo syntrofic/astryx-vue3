@@ -41,26 +41,14 @@ const steps = computed(() => {
   ];
 });
 
-/** 上游 CTA：包内第一个非 hidden 组件。 */
+/** 上游 CTA：包内第一个非 hidden 组件。
+ *  registry.components is keyed by package name; individual entries do not
+ *  carry a `package` field, so looking at component.package never matched. */
 const firstComponent = computed(() => {
-  for (const components of Object.values(registry.components)) {
-    for (const component of components as {name: string; package?: string; isHidden?: boolean; hidden?: boolean}[]) {
-      const pkg = (component as {package?: string}).package;
-      const hidden = (component as {isHidden?: boolean; hidden?: boolean}).isHidden
-        ?? (component as {hidden?: boolean}).hidden
-        ?? false;
-      if (!hidden && (pkg === props.name || pkg == null)) {
-        if (pkg === props.name) return component.name;
-      }
-    }
-  }
-  // 退化：按包名在 registry 包映射中查找
-  for (const components of Object.values(registry.components)) {
-    for (const component of components as {name: string; package?: string}[]) {
-      if (component.package === props.name) return component.name;
-    }
-  }
-  return null;
+  const groups = registry.components as Record<string, {name: string; isHidden?: boolean; hidden?: boolean}[]>;
+  const pack = groups[props.name] ?? [];
+  const found = pack.find(component => !(component.isHidden ?? component.hidden ?? false));
+  return found?.name ?? null;
 });
 </script>
 
