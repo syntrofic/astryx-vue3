@@ -16646,7 +16646,7 @@
     "route": "theme",
     "topic": "theme",
     "title": "Theming",
-    "description": "How Astryx themes work: wrap your app in a theme, and create or change one (also to make the app denser or roomier, or to change one kind of part) with `astryx experimental theme editor new <name> --like neutral`. The steps follow, then how to publish a theme so other teams can use it.",
+    "description": "How to use and create themes: see Use a theme for applying themes, and Author a theme for creating and customizing them.",
     "keywords": [
       "theme",
       "theming",
@@ -17067,7 +17067,7 @@
               ],
               [
                 "palette",
-                "The --color-* tokens the theme editor maps for its color settings, the focus ring, and secondary text on the accent tint, the neutral track and the colored cards",
+                "The --color-* tokens for surfaces, text, borders, icons, the accent and the status colors, the focus ring, and secondary text on the accent tint, the neutral track and the colored cards",
                 "themePalette({accent?, neutral?, success?, warning?, danger?, info?, vibrancy?, recipe?}) from @astryxdesign/core/palette"
               ],
               [
@@ -17350,8 +17350,16 @@
                 "TypeScript declarations for the theme and icon registry exports"
               ],
               [
+                "ocean.css.d.ts",
+                "TypeScript declarations so a side-effect import of ocean.css typechecks"
+              ],
+              [
                 "ocean.variants.d.ts",
                 "(Optional) Module augmentations for custom component prop values"
+              ],
+              [
+                "ocean.modules/",
+                "(Only when the icon registry or a slot module is TypeScript or JSX) Those modules and their TypeScript or JSX helpers, compiled to JavaScript. Ship this folder with ocean.js. A plain JavaScript file they import is not copied; ship it where it is."
               ]
             ]
           },
@@ -17429,7 +17437,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Use family mode when an app switches among one base theme and its selected descendants. The build writes one keyed CSS file containing every member, plus one keyed JavaScript module and one declaration file, beside the root source."
+            "text": "Use family mode when an app switches among one base theme and its selected descendants. The build writes one keyed CSS file containing every member, plus one keyed JavaScript module and one declaration file, beside the root source. When a member's registry or slot module is TypeScript or JSX, it also writes a `<family-key>.modules/` folder beside them, which ships with the module, as for a single build. A member's plain JavaScript registry is imported by its path from the family module, so ship it at that path."
           },
           {
             "type": "code",
