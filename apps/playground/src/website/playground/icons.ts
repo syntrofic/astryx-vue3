@@ -153,6 +153,10 @@ export const ExternalLinkIcon = lucide('ExternalLinkIcon', [
   path('M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'),
 ]);
 
+export const ChevronDownIcon = lucide('ChevronDownIcon', [
+  polyline('6 9 12 15 18 9'),
+]);
+
 export const AstryxGlyphIcon = defineComponent({
   name: 'AstryxGlyphIcon',
   props: {size: {type: [Number, String] as PropType<number | string>, default: 24}},

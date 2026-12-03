@@ -56,6 +56,7 @@ import {
   SunIcon,
   WandSparklesIcon,
   ExternalLinkIcon,
+  ChevronDownIcon,
 } from '../playground/icons';
 import {PORTED_TEMPLATES, getPortedTemplate} from '../data/portedTemplates';
 
@@ -536,6 +537,7 @@ function rebuild() {
             <button type="button" class="pg-chrome-button" @click.stop="toggleMenu('themes')">
               <PaletteIcon :size="16" />
               <span>Themes</span>
+              <ChevronDownIcon :size="16" />
             </button>
             <div v-if="openMenu === 'themes'" class="pg-menu" role="menu">
               <button
@@ -555,6 +557,7 @@ function rebuild() {
             <button type="button" class="pg-chrome-button" @click.stop="toggleMenu('templates')">
               <Code2Icon :size="16" />
               <span>Templates</span>
+              <ChevronDownIcon :size="16" />
             </button>
             <div v-if="openMenu === 'templates'" class="pg-menu pg-menu--scroll" role="menu">
               <button
@@ -683,8 +686,8 @@ function rebuild() {
             class="pg-icon-button"
             title="Toggle light/dark"
             @click="previewMode = previewMode === 'dark' ? 'light' : 'dark'">
-            <SunIcon v-if="previewMode === 'dark'" :size="16" />
-            <MoonIcon v-else :size="16" />
+            <SunIcon v-if="previewMode === 'dark'" :size="20" />
+            <MoonIcon v-else :size="20" />
           </button>
 
           <div class="pg-segmented" role="group" aria-label="Viewport">
@@ -694,7 +697,7 @@ function rebuild() {
               :class="{'pg-segment--active': viewport === 'desktop'}"
               title="Desktop viewport"
               @click="viewport = 'desktop'">
-              <MonitorIcon :size="16" />
+              <MonitorIcon :size="20" />
             </button>
             <button
               type="button"
@@ -702,7 +705,7 @@ function rebuild() {
               :class="{'pg-segment--active': viewport === 'phone'}"
               title="Phone viewport"
               @click="viewport = 'phone'">
-              <SmartphoneIcon :size="16" />
+              <SmartphoneIcon :size="20" />
             </button>
           </div>
 
@@ -711,8 +714,8 @@ function rebuild() {
             class="pg-icon-button"
             :title="fullscreen ? 'Exit fullscreen' : 'Fullscreen'"
             @click="fullscreen = !fullscreen">
-            <Minimize2Icon v-if="fullscreen" :size="16" />
-            <Maximize2Icon v-else :size="16" />
+            <Minimize2Icon v-if="fullscreen" :size="20" />
+            <Maximize2Icon v-else :size="20" />
           </button>
 
         </div>
