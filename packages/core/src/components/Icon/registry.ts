@@ -40,7 +40,8 @@ import {ICON_SIZES} from './Icon.types';
  * Astryx 组件内部使用的语义图标名。
  *
  * 代表图标的「功能用途」而非具体视觉；实际视觉由主题提供。
- * 官方 29 个（`numberInput:stepperDown` 是 namespaced 兜底键，不属于该联合）。
+ * 官方 30 个（`numberInput:stepperDown` 是 namespaced 兜底键，不属于该联合）。
+ * `drag` 在本发行中可从完整注册表省略，0.8.0 起将改为必填（DEP-0018）。
  */
 // SYNC: 官方 packages/cli/assets/docs/icons.doc.mjs —— 新增名称时同步 USAGE_HINTS
 export type IconName =
@@ -72,7 +73,8 @@ export type IconName =
   | 'checkDouble'
   | 'wrench'
   | 'stop'
-  | 'microphone';
+  | 'microphone'
+  | 'drag';
 
 /**
  * namespaced 扩展键：`'<namespace>:<name>'`。
@@ -92,7 +94,15 @@ export type ExtendedIconName = IconName | (string & {});
 export type IconNodeValue = IconRenderable;
 
 /** 完整的图标注册表：每个语义名映射一个可渲染值。 */
-export type IconRegistry = Record<IconName, IconNodeValue>;
+/**
+ * 完整图标注册表：每个语义名映射一个可渲染值。
+ *
+ * `drag` 是本发行中唯一可从完整注册表省略的名字。现在要求它会打断
+ * 在它加入之前写好的注册表，所以到 0.8.0 才改为必填。省略的 `drag`
+ * 解析为内置兜底图稿，因此解析后的快照始终是完整的。
+ */
+export type IconRegistry = Record<Exclude<IconName, 'drag'>, IconNodeValue> &
+  Partial<Record<'drag', IconNodeValue>>;
 
 /** 可注入图标条目的组件/库键注册表。 */
 export type ExtendedIconRegistry = Record<string, IconNodeValue>;

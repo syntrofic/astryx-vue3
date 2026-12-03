@@ -26,6 +26,7 @@ import {
   resetIcons,
   resetWarnings,
   resolveIcon,
+  type IconRegistry,
   type IconThemeSource,
 } from './registry';
 import type {IconGlyph} from '../../icons';
@@ -616,7 +617,7 @@ const CustomSvgForSlot = defineComponent({
 
 describe('generated icon data', () => {
   it('matches the official icon inventory', () => {
-    expect(Object.keys(defaultIconGlyphs)).toHaveLength(30);
+    expect(Object.keys(defaultIconGlyphs)).toHaveLength(31);
     expect(themeIconMappings).toHaveProperty('neutral');
     expect(Object.keys(themeIconMappings.neutral).sort()).toEqual([...ICON_NAMES].sort());
     expect(Object.keys(neutralIconRegistry)).toHaveLength(ICON_NAMES.length);
@@ -626,9 +627,10 @@ describe('generated icon data', () => {
   it('contains no unparsed official icon definitions', async () => {
     const {iconGeneration} = await import('../../icons');
     expect(iconGeneration.unparsed).toEqual([]);
-    expect(iconGeneration.defaultIconCount).toBe(30);
+    expect(iconGeneration.defaultIconCount).toBe(31);
     expect(iconGeneration.themes).toHaveLength(7);
-    expect(iconGeneration.themeIconCountPerTheme).toEqual([29, 29, 29, 29, 29, 29, 29]);
+    expect(iconGeneration.lucideIconCount).toBe(30);
+    expect(iconGeneration.themeIconCountPerTheme).toEqual([30, 30, 30, 30, 30, 30, 30]);
   });
 
   it('is idempotent: scripts/gen-icons.mjs --check reports no drift', () => {
@@ -644,6 +646,18 @@ describe('generated icon data', () => {
     });
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain('图标数据与磁盘一致');
+  });
+});
+
+describe('drag icon registry (DEP-0018)', () => {
+  it('lets a complete icon registry omit drag in this release', async () => {
+    const {defaultIconGlyphs} = await import('../../icons');
+    const {drag: _drag, ...withoutDrag} = defaultIconGlyphs;
+    const registry: IconRegistry = withoutDrag as IconRegistry;
+    expect(registry).toBeDefined();
+    expect(registry.drag).toBeUndefined();
+    expect(getIcon('drag')).toEqual(defaultIconGlyphs.drag);
+    expect(getIconRegistry().drag).toEqual(defaultIconGlyphs.drag);
   });
 });
 
