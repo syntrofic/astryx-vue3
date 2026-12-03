@@ -76,9 +76,11 @@ const templateRows = [
   ['product-gallery', 'ide'],
   ['payment-form', 'login-split', 'settings-sidebar'],
 ];
+/* Official wall is 1152x378 at (144, 232). Slots are avatar-center x,y in px
+   from the wall's top-left, plus the same rotations we already used. */
 const avatarSlots = [
-  [10, 8, -5], [6, 24, 3], [12, 40, -4], [8, 60, 5], [11, 76, -3], [6, 92, 6],
-  [88, 8, 4], [92, 24, -6], [86, 40, 3], [90, 60, -4], [88, 76, 5], [94, 92, -3],
+  [93, 38.6, -5], [277, 23.5, 3], [461, 46.1, -4], [691, 31.1, 5], [875, 42.3, -3], [1059, 23.6, 6],
+  [93, 331.9, 4], [277, 346.9, -6], [461, 324.3, 3], [691, 339.4, -4], [875, 331.9, 5], [1059, 354.4, -3],
 ] as const;
 const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
   key: `${contributor.login}-${index}`,
@@ -109,7 +111,7 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
         <div class="community__avatars" aria-hidden="true">
           <img v-for="(avatar, index) in avatars" :key="avatar.key"
             :src="avatar.src" :srcset="avatar.srcset" width="48" height="48" alt=""
-            :style="{top: `${avatarSlots[index][0]}%`, left: `${avatarSlots[index][1]}%`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
+            :style="{left: `${avatarSlots[index][0]}px`, top: `${avatarSlots[index][1]}px`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
         </div>
         <div class="community__wall-content">
           <span class="community__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />
@@ -192,13 +194,13 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 .community__resources > h2 { font-size: var(--text-display-2-size, 35px); line-height: var(--text-display-2-leading, 1.2); font-weight: var(--text-display-2-weight, 600); }
 .community__process h2 { font-size: var(--text-display-3-size, 29px); line-height: var(--text-display-3-leading, 1.25); font-weight: var(--text-display-3-weight, 600); }
 .community h3 { font-size: var(--text-heading-3-size, 16px); line-height: var(--text-heading-3-leading, 1.35); font-weight: var(--text-heading-3-weight, 600); }
-.community p, .community small { color: var(--color-text-secondary); line-height: var(--text-body-leading, 1.5); }
+.community p, .community small { color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
 .community__intro { display: grid; gap: var(--spacing-4); }
 .community__hero { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--spacing-6); }
 .community__hero-text { max-width: 480px; display: grid; gap: var(--spacing-1); }
 .community__actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
-.community__wall { position: relative; isolation: isolate; min-block-size: 376px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); box-sizing: border-box; }
-.community__avatars { position: absolute; inset: var(--spacing-12) var(--spacing-6); min-block-size: 280px; z-index: 0; pointer-events: none; }
+.community__wall { position: relative; isolation: isolate; min-block-size: 378px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); box-sizing: border-box; }
+.community__avatars { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .community__avatars img { position: absolute; border-radius: var(--radius-element); object-fit: cover; }
 .community__wall-content { position: relative; z-index: 1; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
 .community__wordmark { color: var(--color-brand); }
