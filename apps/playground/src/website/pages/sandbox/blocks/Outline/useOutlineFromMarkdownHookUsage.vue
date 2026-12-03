@@ -41,7 +41,7 @@ const getArticle = () => scroller.value?.el ?? null;
 </script>
 
 <template>
-  <HStack :gap="6" v-align="start" width="100%">
+  <HStack :gap="6" vAlign="start" width="100%">
     <ScrollableArea ref="scroller" label="Article" :height="320" width="100%">
       <Markdown :children="markdown" />
     </ScrollableArea>

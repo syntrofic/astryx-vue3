@@ -64,9 +64,9 @@ function declareIncident() {
   <Layout height="fill">
     <template #header>
       <LayoutHeader has-divider>
-        <HStack :gap="3" v-align="center" wrap="wrap">
+        <HStack :gap="3" vAlign="center" wrap="wrap">
           <StackItem size="fill">
-            <HStack :gap="2" v-align="center">
+            <HStack :gap="2" vAlign="center">
               <Heading :level="1">Incidents</Heading>
               <Text type="supporting" color="secondary">{{ openCount }} investigating</Text>
             </HStack>
@@ -95,7 +95,7 @@ function declareIncident() {
               <template #icon><Icon :icon="settingsIcons.NotificationIcon" size="lg" /></template>
             </EmptyState>
             <VStack v-for="group in groups" :key="group.status" :gap="0">
-              <HStack :gap="2" v-align="center" class="incident-group">
+              <HStack :gap="2" vAlign="center" class="incident-group">
                 <Text type="label" color="secondary">{{ STATUS_LABEL[group.status] }}</Text>
                 <Text type="supporting" color="secondary">{{ group.items.length }}</Text>
               </HStack>
@@ -108,7 +108,7 @@ function declareIncident() {
                       :is-pulsing="item.severity === 'sev1' && item.status === 'investigating'" />
                   </template>
                   <template #end>
-                    <HStack :gap="3" v-align="center">
+                    <HStack :gap="3" vAlign="center">
                       <Token v-if="!narrow" size="sm" :color="STATUS_TOKEN_COLOR[item.status]" :label="STATUS_LABEL[item.status]" />
                       <Timestamp :value="item.startedAt" format="date_time" color="secondary" />
                     </HStack>

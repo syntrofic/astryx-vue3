@@ -50,7 +50,7 @@ function togglePlugin(id: PluginId, value: boolean): void {
     </VStack>
     <Card>
       <VStack :gap="5" class="sandbox-table-lab__controls">
-        <HStack :gap="3" v-align="center" justify="between" wrap="wrap">
+        <HStack :gap="3" vAlign="center" justify="between" wrap="wrap">
           <VStack :gap="2">
             <Text type="supporting" color="secondary">Rows</Text>
             <SegmentedControl :value="rowCount" :onChange="chooseSize" label="Row count">
@@ -65,7 +65,7 @@ function togglePlugin(id: PluginId, value: boolean): void {
         </HStack>
         <Divider />
         <VStack :gap="3">
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <Text weight="medium">Plugins</Text>
             <Badge variant="neutral" :label="`${enabledCount} active`" />
           </HStack>

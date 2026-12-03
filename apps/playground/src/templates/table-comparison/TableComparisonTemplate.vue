@@ -132,7 +132,7 @@ const AddIcon = () => h('svg', {viewBox: '0 0 24 24', fill: 'none', 'aria-hidden
   <Layout height="auto" :content-width="1440">
     <template #header>
       <LayoutHeader :padding="4">
-        <HStack :gap="3" v-align="center" wrap="wrap">
+        <HStack :gap="3" vAlign="center" wrap="wrap">
           <StackItem size="fill"><Heading :level="1">Compare models</Heading></StackItem>
           <Switch label="Highlight best" size="sm" v-model:value="highlight" />
           <Button label="Add model" variant="secondary" :icon="AddIcon" :is-disabled="!nextModel" @click="addModel" />

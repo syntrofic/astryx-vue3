@@ -355,11 +355,13 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 .s-hero__actions {
-  display: flex;
+  /* upstream <Grid columns={2} gap={3}> capped at 420px */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  width: 100%;
+  max-width: 420px;
   margin-block-start: 28px;
-  flex-wrap: wrap;
-  justify-content: center;
 }
 
 .s-pill-button {
@@ -456,36 +458,6 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   color: var(--color-text-secondary);
   text-align: center;
   font-weight: 600;
-}
-
-.s-hero__compact-preview {
-  display: none;
-  position: absolute;
-  inset-inline: var(--spacing-4);
-  inset-block-end: 92px;
-  z-index: 2;
-  margin-inline: auto;
-  max-inline-size: 420px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-2);
-}
-.s-hero__compact-preview > div {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  min-block-size: 90px;
-  padding: var(--spacing-2);
-  border-radius: var(--radius-container);
-  background: var(--color-background-surface);
-  color: var(--color-text-primary);
-  text-align: center;
-  box-shadow: var(--shadow-high);
-}
-.s-hero__compact-preview img {
-  inline-size: clamp(32px, 10vw, 64px);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--radius-inner);
 }
 
 /* hero 浮动卡片 */
@@ -2142,9 +2114,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 /* -------------------------------------------------------------- responsive */
-@media (max-width: 1180px) {
-  .s-hero__compact-preview { display: grid; }
-
+@media (max-width: 1023px) {
   .s-hero-card--product-left,
   .s-hero-chat,
   .s-hero-card--right,
@@ -2153,6 +2123,16 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   .s-hero-badge {
     display: none;
   }
+
+  /* Narrow: the hero is in flow — text, collage, then dots (upstream heroContent VStack). */
+  .s-hero { height: auto; }
+  .s-hero__dots {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-block-start: var(--spacing-12);
+  }
+  .s-hero-collage-gap { padding-block-start: var(--spacing-6); }
 }
 
 @media (max-width: 1080px) {

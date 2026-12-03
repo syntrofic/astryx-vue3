@@ -25,14 +25,14 @@ const assignee = computed(() => ASSIGNEE_OPTIONS.find(option => option.value ===
       <Heading :level="3">Details</Heading>
       <MetadataList>
         <MetadataListItem label="Status">
-          <HStack :gap="2" v-align="center"><StatusDot :variant="status.status" :label="status.label" /><Text type="body">{{ status.label }}</Text></HStack>
+          <HStack :gap="2" vAlign="center"><StatusDot :variant="status.status" :label="status.label" /><Text type="body">{{ status.label }}</Text></HStack>
         </MetadataListItem>
         <MetadataListItem label="Priority"><Badge :variant="priority.badge" :label="priority.label" /></MetadataListItem>
         <MetadataListItem label="Assignee">
-          <HStack :gap="2" v-align="center"><Avatar :name="assignee" size="sm" /><Text type="body">{{ assignee }}</Text></HStack>
+          <HStack :gap="2" vAlign="center"><Avatar :name="assignee" size="sm" /><Text type="body">{{ assignee }}</Text></HStack>
         </MetadataListItem>
         <MetadataListItem label="Reporter">
-          <HStack :gap="2" v-align="center"><Avatar name="Sofia Alvarez" size="sm" /><Text type="body">Sofia Alvarez</Text></HStack>
+          <HStack :gap="2" vAlign="center"><Avatar name="Sofia Alvarez" size="sm" /><Text type="body">Sofia Alvarez</Text></HStack>
         </MetadataListItem>
         <MetadataListItem label="Start date"><Timestamp value="2026-03-02" format="date" type="body" color="primary" /></MetadataListItem>
         <MetadataListItem label="Due date"><Timestamp value="2026-03-18" format="date" type="body" color="primary" /></MetadataListItem>

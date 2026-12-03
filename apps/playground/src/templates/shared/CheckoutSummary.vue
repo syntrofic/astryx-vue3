@@ -27,15 +27,15 @@ defineProps<{
     <component :is="collapsible ? Collapsible : 'div'"
       v-bind="collapsible ? {trigger: `${title ?? 'Order summary'} · ${money(total)}`, defaultIsOpen: initiallyOpen} : {}">
       <VStack :gap="4" class="checkout-summary">
-        <HStack v-if="!collapsible" :gap="2" h-align="between" v-align="center">
+        <HStack v-if="!collapsible" :gap="2" h-align="between" vAlign="center">
           <Text type="label">{{ title ?? 'Order summary' }}</Text>
           <Badge v-if="itemCount !== undefined" variant="neutral" :label="`${itemCount} item${itemCount === 1 ? '' : 's'}`" />
         </HStack>
         <VStack :gap="3">
-          <HStack v-for="item in items" :key="item.id" :gap="3" v-align="start">
+          <HStack v-for="item in items" :key="item.id" :gap="3" vAlign="start">
             <Thumbnail :src="item.src" :alt="item.name" />
             <VStack :gap="0.5" class="checkout-summary__product">
-              <HStack :gap="2" h-align="between" v-align="start">
+              <HStack :gap="2" h-align="between" vAlign="start">
                 <Text type="body" weight="medium">{{ item.name }}</Text>
                 <Text type="body" weight="bold">{{ money(item.price * item.qty) }}</Text>
               </HStack>
@@ -47,12 +47,12 @@ defineProps<{
         </VStack>
         <Divider />
         <VStack :gap="2">
-          <HStack v-for="row in rows" :key="row.label" h-align="between" v-align="center">
+          <HStack v-for="row in rows" :key="row.label" h-align="between" vAlign="center">
             <Text type="body" color="secondary">{{ row.label }}</Text>
             <Text type="body">{{ row.value }}</Text>
           </HStack>
           <Divider />
-          <HStack h-align="between" v-align="center">
+          <HStack h-align="between" vAlign="center">
             <Text type="large" weight="bold">Total</Text>
             <Text type="large" weight="bold">{{ money(total) }}</Text>
           </HStack>

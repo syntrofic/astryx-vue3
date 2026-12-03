@@ -17,8 +17,8 @@ const rows = computed(() => ROLES.map(({name}) => {
 <template>
   <Card>
     <VStack :gap="3">
-      <HStack :gap="2" v-align="center" justify="between" wrap="wrap">
-        <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center" justify="between" wrap="wrap">
+        <HStack :gap="2" vAlign="center">
           <Text type="label" weight="semibold">{{ label }}</Text>
           <Text v-if="formula" type="supporting" color="secondary">{{ formula.floor }}</Text>
         </HStack>

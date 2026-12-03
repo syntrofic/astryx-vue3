@@ -167,11 +167,11 @@ function openCreate(): void {
     <template #header>
       <LayoutHeader has-divider :padding="4">
         <VStack :gap="4">
-          <HStack :gap="3" v-align="center" wrap="wrap">
+          <HStack :gap="3" vAlign="center" wrap="wrap">
             <StackItem size="fill"><Heading :level="1">All Issues</Heading></StackItem>
             <Button label="Create issue" variant="primary" size="lg" @click="openCreate" />
           </HStack>
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <StackItem size="fill">
               <PowerSearch
                 :config="powerSearchConfig"
@@ -208,7 +208,7 @@ function openCreate(): void {
         <ResizeHandle :resizable="detailPanel.props" is-reversed :is-always-visible="false" />
         <LayoutPanel has-divider :resizable="detailPanel.props" :padding="4" role="complementary" label="Task details">
           <VStack :gap="4">
-            <HStack :gap="2" v-align="center">
+            <HStack :gap="2" vAlign="center">
               <StackItem size="fill"><Text type="supporting" color="secondary">{{ selectedTask.taskId }}</Text></StackItem>
               <Button label="Close panel" variant="ghost" size="sm" icon="close" is-icon-only @click="selectedTask = null" />
             </HStack>
@@ -218,19 +218,19 @@ function openCreate(): void {
             </VStack>
             <MetadataList :label="{position: 'start'}">
               <MetadataListItem label="Status">
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <StatusDot :variant="STATUS_DOT_VARIANT[selectedTask.status]" :label="STATUS_LABEL[selectedTask.status]" />
                   <Text type="body">{{ STATUS_LABEL[selectedTask.status] }}</Text>
                 </HStack>
               </MetadataListItem>
               <MetadataListItem label="Priority">
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <Icon :icon="ChartIcon" size="sm" :color="PRIORITY_COLOR[selectedTask.priority]" />
                   <Text type="body">{{ PRIORITY_LABEL[selectedTask.priority] }}</Text>
                 </HStack>
               </MetadataListItem>
               <MetadataListItem label="Assignee">
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <Avatar :name="selectedTask.assignee" size="sm" />
                   <Text type="body">{{ selectedTask.assignee }}</Text>
                 </HStack>

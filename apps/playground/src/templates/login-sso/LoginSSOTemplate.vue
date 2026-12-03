@@ -103,7 +103,7 @@ onUnmounted(() => clearTimeout(timer));
           </VStack>
           <Card :padding="0">
             <Section variant="muted" :padding="4">
-              <HStack :gap="2" v-align="center">
+              <HStack :gap="2" vAlign="center">
                 <Icon :icon="ShieldIcon" color="secondary" />
                 <VStack :gap="0">
                   <Text type="label">{{ provider }}</Text>

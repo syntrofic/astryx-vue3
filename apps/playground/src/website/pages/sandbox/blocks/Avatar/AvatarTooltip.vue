@@ -16,7 +16,7 @@ import {Text} from '@syntrofic/core/Text';
       <Text type="supporting" color="secondary">
         Hover or focus to reveal each name
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center" wrap="wrap">
+      <Stack direction="horizontal" :gap="4" vAlign="center" wrap="wrap">
         <Avatar :src="anaThomasImage" name="Ana Thomas" size="xl" />
         <Avatar :src="drewYoungImage" name="Drew Young" size="xl" />
         <Avatar :src="jihooSongImage" name="Jihoo Song" size="xl" />

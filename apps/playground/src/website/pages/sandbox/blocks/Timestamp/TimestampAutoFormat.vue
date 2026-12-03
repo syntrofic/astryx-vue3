@@ -15,7 +15,7 @@ const now = computed(() => hydrating.value ? Date.UTC(2026, 0, 1) / 1000 : mount
       <Text type="supporting" color="secondary">
         Recent — renders as relative
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center">
+      <Stack direction="horizontal" :gap="4" vAlign="center">
         <Timestamp :value="now - 300" format="auto" color="primary" />
         <Timestamp :value="now - 7200" format="auto" color="primary" />
         <Timestamp :value="now - 86400" format="auto" color="primary" />
@@ -25,7 +25,7 @@ const now = computed(() => hydrating.value ? Date.UTC(2026, 0, 1) / 1000 : mount
       <Text type="supporting" color="secondary">
         Older than 7 days — renders as date_time
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center">
+      <Stack direction="horizontal" :gap="4" vAlign="center">
         <Timestamp
           value="2025-01-15T09:30:00Z"
           format="auto"

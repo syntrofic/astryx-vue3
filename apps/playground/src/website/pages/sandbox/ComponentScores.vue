@@ -212,7 +212,7 @@ const columns: TableColumn<ScoreRow>[] = [
     <VStack :gap="0" width="100%">
       <Section variant="transparent" :padding="4">
         <VStack :gap="5">
-          <HStack :gap="4" justify="between" v-align="start" wrap="wrap">
+          <HStack :gap="4" justify="between" vAlign="start" wrap="wrap">
             <VStack :gap="2" max-width="72ch">
               <Heading :level="1">Component Audits</Heading>
               <Text>
@@ -229,7 +229,7 @@ const columns: TableColumn<ScoreRow>[] = [
 
           <Toolbar label="Filter components" size="sm" :gap="2">
             <template #start>
-              <HStack :gap="1" v-align="center">
+              <HStack :gap="1" vAlign="center">
                 <Selector v-model:value="auditFilter" label="Audit status" is-label-hidden placeholder="Audit status" :options="auditOptions"
                   has-clear variant="ghost" size="sm" :control-xstyle="token" />
                 <Selector v-model:value="packageFilter" label="Package" is-label-hidden placeholder="Package" :options="packageOptions"

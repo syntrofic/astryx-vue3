@@ -103,7 +103,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <Divider />
         <VStack :gap="2">
           <Text type="supporting" color="secondary">Popover · HoverCard · Tooltip — fade + translate · duration-fast-max · direction-aware</Text>
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Popover v-for="placement in placements" :key="placement.value" :placement="placement.value" :has-close-button="false">
               <Button :label="placement.label" variant="secondary" size="sm" />
               <template #content>
@@ -156,7 +156,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <Divider />
         <VStack :gap="2">
           <Text type="supporting" color="secondary">Input validation — status message entry · duration-fast-max</Text>
-          <HStack :gap="3" v-align="end" wrap="wrap">
+          <HStack :gap="3" vAlign="end" wrap="wrap">
             <StackItem size="fill" class="sandbox-motion__wide">
               <TextInput v-model:value="email" label="Email" placeholder="Enter email..."
                 :status="showStatus ? {type: 'success', message: 'Email verified'} : undefined" />
@@ -180,12 +180,12 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <Text type="label">Loading &amp; Status</Text>
         <VStack :gap="2">
           <Text type="supporting" color="secondary">Spinners — continuous rotation · duration-medium-max</Text>
-          <HStack :gap="4" v-align="center"><Spinner size="sm" /><Spinner size="md" /><Spinner size="lg" /></HStack>
+          <HStack :gap="4" vAlign="center"><Spinner size="sm" /><Spinner size="md" /><Spinner size="lg" /></HStack>
         </VStack>
         <Divider />
         <VStack :gap="2">
           <Text type="supporting" color="secondary">Skeletons — pulsing opacity with stagger · duration-medium-max</Text>
-          <HStack :gap="3" v-align="center">
+          <HStack :gap="3" vAlign="center">
             <Skeleton :width="40" :height="40" radius="rounded" :index="0" />
             <StackItem size="fill"><VStack :gap="1"><Skeleton :width="160" :height="14" :index="1" />
               <Skeleton :width="100" :height="10" :index="2" /></VStack></StackItem>
@@ -206,8 +206,8 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <Divider />
         <VStack :gap="2">
           <Text type="supporting" color="secondary">Status dots — continuous pulse · 2s loop</Text>
-          <HStack :gap="4" v-align="center" wrap="wrap">
-            <HStack v-for="status in statuses" :key="status.label" :gap="2" v-align="center">
+          <HStack :gap="4" vAlign="center" wrap="wrap">
+            <HStack v-for="status in statuses" :key="status.label" :gap="2" vAlign="center">
               <StatusDot v-bind="status" is-pulsing /><Text type="body">{{ status.label }}</Text>
             </HStack>
           </HStack>
@@ -241,7 +241,7 @@ const rows = [{label: 'Dashboard', description: 'View your metrics'},
         <div class="sandbox-motion__lane">
           <div class="sandbox-motion__ball" :class="{'is-moved': moved, 'is-reduced': reduced}" />
         </div>
-        <HStack :gap="3" v-align="center" wrap="wrap">
+        <HStack :gap="3" vAlign="center" wrap="wrap">
           <Button :label="moved ? 'Reset' : 'Move'" variant="primary" size="sm" :onClick="() => { moved = !moved; }" />
           <Switch label="Simulate reduced motion" :value="reduced" :onChange="value => { reduced = value; }" />
         </HStack>

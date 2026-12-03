@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import {computed} from 'vue';
+import {Avatar} from '@syntrofic/core/Avatar';
+import {AvatarGroup} from '@syntrofic/core/AvatarGroup';
 import {Divider} from '@syntrofic/core/Divider';
+import {Link} from '@syntrofic/core/Link';
 import {HStack} from '@syntrofic/core/Stack';
 import {Text} from '@syntrofic/core/Text';
 import {blogAuthor, blogDate, type BlogPost} from '../../data/blog';
@@ -15,13 +18,13 @@ function sizedAvatar(src: string) {
 </script>
 
 <template>
-  <HStack :gap="full ? 4 : 2" v-align="center" wrap="wrap" class="author-byline">
+  <HStack :gap="full ? 4 : 2" vAlign="center" class="author-byline">
     <template v-if="authors.length">
-      <span class="author-byline__avatars">
-        <img v-for="author in authors" :key="author.name" :src="sizedAvatar(author.avatar)" :alt="author.name" :width="avatarSize" :height="avatarSize" loading="lazy" />
-      </span>
+      <AvatarGroup :size="full ? 'md' : 'xsm'">
+        <Avatar v-for="author in authors" :key="author.name" :src="sizedAvatar(author.avatar)" :name="author.name" />
+      </AvatarGroup>
       <Text :type="full ? 'body' : 'supporting'" color="secondary">
-        <template v-for="(author, index) in authors" :key="author.name">{{ index ? ', ' : '' }}<a v-if="full && author.href" :href="author.href" target="_blank" rel="noopener noreferrer" class="author-byline__link">{{ author.name }}</a><template v-else>{{ author.name }}</template></template>
+        <template v-for="(author, index) in authors" :key="author.name">{{ index ? ', ' : '' }}<Link v-if="full && author.href" :href="author.href" type="body" color="secondary" target="_blank" rel="noopener noreferrer">{{ author.name }}</Link><template v-else>{{ author.name }}</template></template>
       </Text>
       <Divider orientation="vertical" class="author-byline__divider" />
     </template>
@@ -32,10 +35,5 @@ function sizedAvatar(src: string) {
 </template>
 
 <style scoped>
-.author-byline__avatars { display: inline-flex; align-items: center; }
-.author-byline__avatars img { border-radius: 50%; display: block; border: 1px solid var(--color-background-surface); }
-.author-byline__avatars img + img { margin-inline-start: -6px; }
 .author-byline__divider { height: .75em; }
-.author-byline__link { color: inherit; text-decoration: none; }
-.author-byline__link:hover { text-decoration: underline; }
 </style>

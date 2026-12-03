@@ -68,7 +68,7 @@ function setHex(value: string): void {
 </script>
 
 <template>
-  <HStack :gap="1" v-align="center" class="canvas-color">
+  <HStack :gap="1" vAlign="center" class="canvas-color">
     <TextInput :label="label" is-label-hidden :placeholder="placeholder" size="sm"
       :value="value ?? ''" @change="next => emit('change', next)" />
     <Popover :label="label" placement="start" alignment="start" :width="248" :padding="3"

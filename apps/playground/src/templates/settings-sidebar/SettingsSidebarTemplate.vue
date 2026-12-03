@@ -128,7 +128,7 @@ function fieldValue(field: (typeof fields.value)[number]): string {
           </List>
         </VStack>
         <VStack v-else :gap="6" class="settings-sidebar__detail">
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <Button v-if="narrow" label="Back to Account settings" variant="ghost" size="sm"
               is-icon-only @click="showDetail = false">
               <template #icon><Icon icon="chevronLeft" size="sm" /></template>
@@ -150,7 +150,7 @@ function fieldValue(field: (typeof fields.value)[number]): string {
                     <Button label="Cancel" variant="ghost" @click="editing = null" />
                   </HStack>
                 </VStack>
-                <HStack v-else h-align="between" v-align="start" class="settings-sidebar__row">
+                <HStack v-else h-align="between" vAlign="start" class="settings-sidebar__row">
                   <VStack :gap="0">
                     <Text type="body" weight="semibold">{{ field.label }}</Text>
                     <Text type="supporting" color="secondary">{{ fieldValue(field) }}</Text>
@@ -196,7 +196,7 @@ function fieldValue(field: (typeof fields.value)[number]): string {
                 <Divider />
                 <HStack v-for="device in DEVICE_ROWS" :key="device.location" :gap="3" h-align="between" class="settings-sidebar__row">
                   <VStack :gap="0">
-                    <HStack :gap="2" v-align="center">
+                    <HStack :gap="2" vAlign="center">
                       <Text type="body" weight="semibold">{{ device.label }}</Text>
                       <Badge v-if="device.badge" :label="device.badge" />
                     </HStack>

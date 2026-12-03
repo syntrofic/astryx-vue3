@@ -6,7 +6,7 @@ import {HStack, Skeleton, VStack} from '@syntrofic/core';
 
 <template>
   <VStack :gap="4" :width="300">
-    <HStack :gap="4" v-align="center">
+    <HStack :gap="4" vAlign="center">
       <Skeleton :width="64" :height="64" radius="rounded" :index="0" />
       <VStack :gap="2">
         <Skeleton :width="160" :height="20" :index="1" />

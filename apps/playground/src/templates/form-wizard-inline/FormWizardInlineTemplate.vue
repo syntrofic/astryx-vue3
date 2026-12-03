@@ -152,7 +152,7 @@ function phase(index: number): 'error' | 'success' | undefined {
                   <CheckboxListItem v-for="trigger in TRIGGERS" :key="trigger.id" :value="trigger.id"
                     :label="trigger.label" :description="trigger.description" />
                 </CheckboxList>
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <Button label="Continue" variant="primary" @click="proceed" />
                   <FieldStatus v-if="repositoryError" type="error" variant="detached" message="One problem above needs fixing first." />
                 </HStack>
@@ -169,7 +169,7 @@ function phase(index: number): 'error' | 'success' | undefined {
                 </RadioList>
                 <Selector v-model:value="nodeVersion" label="Node version" :options="nodeVersions"
                   description="Used for every job unless a job overrides it." />
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <Button label="Start checks" variant="primary" @click="proceed" />
                   <Button label="Back" variant="ghost" @click="goTo(0)" />
                   <FieldStatus v-if="pipelineError" type="error" variant="detached" message="One problem above needs fixing first." />

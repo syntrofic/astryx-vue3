@@ -40,7 +40,7 @@ function move(event: KeyboardEvent, day: CalendarDay) {
 
 <template>
   <VStack :gap="3" style="width: 280px">
-    <HStack :gap="2" v-align="center" h-align="between">
+    <HStack :gap="2" vAlign="center" h-align="between">
       <Button label="Previous" aria-label="Previous month" size="sm" variant="secondary" @click="navigateMonth(-1)" />
       <Text type="body" weight="bold">{{ monthYearLabel }}</Text>
       <Button label="Next" aria-label="Next month" size="sm" variant="secondary" @click="navigateMonth(1)" />

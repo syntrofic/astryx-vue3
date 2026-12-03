@@ -126,7 +126,7 @@ function selectCommand(id: string): void {
             <VStack :gap="2">
               <template v-for="(width, index) in CODE_LINES" :key="index">
                 <Card v-if="width === '0%'" variant="muted" :padding="0" :width="1" :height="14" />
-                <HStack v-else :gap="3" v-align="center">
+                <HStack v-else :gap="3" vAlign="center">
                   <Card variant="muted" :padding="0" :width="20" :height="14" />
                   <Card variant="muted" :padding="0" :width="width" :height="14" />
                 </HStack>

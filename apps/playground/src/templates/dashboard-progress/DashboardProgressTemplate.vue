@@ -92,10 +92,10 @@ function exportStatus() {
   <Layout height="fill">
     <template #header>
       <LayoutHeader :padding="6" has-divider>
-        <HStack class="tpl-progress-column" :gap="3" h-align="between" v-align="center" wrap="wrap">
+        <HStack class="tpl-progress-column" :gap="3" h-align="between" vAlign="center" wrap="wrap">
           <VStack :gap="1">
             <Heading :level="1">Aurora Launch</Heading>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Text color="secondary">Target GA ·</Text>
               <Timestamp value="2026-06-30T00:00:00Z" format="date" type="body" color="secondary" />
               <Badge :label="RAG_LABEL[PROGRAM_STATUS]" :variant="RAG_BADGE[PROGRAM_STATUS]" />
@@ -114,7 +114,7 @@ function exportStatus() {
       <LayoutContent :padding="6" role="main">
         <VStack class="tpl-progress-column" :gap="10">
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Milestone timeline</Heading>
               <Text type="supporting" color="secondary">Project days 0–{{ TIMELINE_DAYS }} · dashed line marks today</Text>
             </HStack>
@@ -156,7 +156,7 @@ function exportStatus() {
                 </div>
               </div>
               <Tooltip v-for="segment in segments" :key="segment.key" :content="segmentDetails(segment)">
-                <HStack :gap="2" v-align="center" tabindex="0">
+                <HStack :gap="2" vAlign="center" tabindex="0">
                   <Icon :icon="StopSolidIcon" size="xsm" :style="{color: segment.color}" />
                   <Text type="supporting">{{ segment.label }}</Text>
                 </HStack>
@@ -188,7 +188,7 @@ function exportStatus() {
           </Grid>
           <Divider />
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center">
+            <HStack :gap="3" vAlign="center">
               <Heading :level="2">Workstreams</Heading>
               <Text type="supporting" color="secondary">{{ workstreams.length }} of {{ WORKSTREAMS.length }}</Text>
             </HStack>

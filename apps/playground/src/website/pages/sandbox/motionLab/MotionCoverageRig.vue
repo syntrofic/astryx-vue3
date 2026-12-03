@@ -239,7 +239,7 @@ const disclosureNotes: Record<string, string> = {
 
     <template v-else-if="rig === 'disclosure'">
       <button type="button" class="motion-coverage-disclosure-button" :aria-expanded="open" @click="open = !open">
-        <HStack :gap="1.5" v-align="center">
+        <HStack :gap="1.5" vAlign="center">
           <span :class="[styles.chevron, open && styles.chevronOpen]"><Text color="secondary">›</Text></span>
           <Text weight="semibold">{{ title }}</Text>
         </HStack>
@@ -302,7 +302,7 @@ const disclosureNotes: Record<string, string> = {
       </span>
     </div>
 
-    <HStack v-else-if="rig === 'check'" :gap="2" v-align="center">
+    <HStack v-else-if="rig === 'check'" :gap="2" vAlign="center">
       <template v-if="technique === 'hard'">
         <CheckboxInput label="Real CheckboxInput" is-label-hidden :value="checked" :onChange="value => checked = value" />
         <Text type="supporting" color="secondary">Real CheckboxInput — the tick appears instantly</Text>

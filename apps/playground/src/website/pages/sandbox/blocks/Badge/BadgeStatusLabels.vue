@@ -12,7 +12,7 @@ import {Text} from '@syntrofic/core/Text';
       <Text type="supporting" color="secondary">
         System status
       </Text>
-      <Stack direction="horizontal" :gap="2" v-align="center">
+      <Stack direction="horizontal" :gap="2" vAlign="center">
         <Badge variant="success" label="Active" />
         <Badge variant="warning" label="Pending" />
         <Badge variant="error" label="Failed" />
@@ -22,7 +22,7 @@ import {Text} from '@syntrofic/core/Text';
       <Text type="supporting" color="secondary">
         Workflow
       </Text>
-      <Stack direction="horizontal" :gap="2" v-align="center">
+      <Stack direction="horizontal" :gap="2" vAlign="center">
         <Badge variant="neutral" label="Draft" />
         <Badge variant="info" label="In Review" />
       </Stack>

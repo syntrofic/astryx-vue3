@@ -39,7 +39,7 @@ const bench = [
   <div class="motion-lab-overview">
     <VStack :gap="5" class="motion-lab-overview__page">
       <VStack :gap="2" class="motion-lab-overview__intro">
-        <HStack :gap="2" v-align="center" wrap="wrap">
+        <HStack :gap="2" vAlign="center" wrap="wrap">
           <Heading :level="1">Motion Lab</Heading>
           <Badge variant="info" :label="`core@${CORE_VERSION}`" />
         </HStack>
@@ -119,7 +119,7 @@ const bench = [
           <Link v-for="section in sections" :key="section.href" :href="href(section.href)" class="motion-lab-overview__card-link">
             <Card :padding="4" width="100%">
               <VStack :gap="1">
-                <HStack :gap="1.5" v-align="center">
+                <HStack :gap="1.5" vAlign="center">
                   <Text weight="semibold">{{ section.title }}</Text>
                   <Badge :label="section.group" />
                 </HStack>

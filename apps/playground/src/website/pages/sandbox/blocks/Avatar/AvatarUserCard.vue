@@ -32,7 +32,7 @@ const USERS = [
 
 <template>
   <Stack direction="vertical" :gap="4">
-    <Stack v-for="user in USERS" :key="user.name" direction="horizontal" :gap="3" v-align="center">
+    <Stack v-for="user in USERS" :key="user.name" direction="horizontal" :gap="3" vAlign="center">
       <Avatar :src="user.src" :name="user.name" size="lg">
         <template #status>
           <AvatarStatusDot :variant="user.variant" :label="user.variant" />

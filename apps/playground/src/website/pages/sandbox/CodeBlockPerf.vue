@@ -28,7 +28,7 @@ const modes = [{value: 'both', label: 'Side by Side'}, {value: 'ranges', label: 
           </Text>
         </VStack>
         <Section variant="muted" :padding="3" :dividers="['bottom']">
-          <HStack :gap="4" v-align="center" wrap="wrap">
+          <HStack :gap="4" vAlign="center" wrap="wrap">
             <SegmentedControl v-model:value="lineCount" label="Line count" size="sm">
               <SegmentedControlItem v-for="count in lines" :key="count" :value="count" :label="Number(count).toLocaleString()" />
             </SegmentedControl>

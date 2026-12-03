@@ -122,7 +122,7 @@ const composerModes: DropdownMenuOption[] = [
                 :style="{'--artifact-panel-width': `${artifact.size}px`}">
                 <Toolbar label="Artifact actions" :dividers="['bottom']">
                   <template #start>
-                    <HStack :gap="3" v-align="center">
+                    <HStack :gap="3" vAlign="center">
                       <Icon :icon="shellIcon('DocumentIcon')" size="sm" color="secondary" />
                       <VStack :gap="0">
                         <Text type="label" weight="semibold">{{ ARTIFACT_TITLE }}</Text>

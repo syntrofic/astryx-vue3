@@ -39,12 +39,12 @@ function exportReview() {
   <Layout height="fill" :content-width="1440">
     <template #header>
       <LayoutHeader :padding="6" has-divider>
-        <HStack :gap="3" v-align="center" h-align="between" wrap="wrap">
+        <HStack :gap="3" vAlign="center" h-align="between" wrap="wrap">
           <VStack :gap="1">
             <Heading :level="1">Weekly Business Review</Heading>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Text color="secondary">{{ PERIOD_SUBTITLE[period] }}</Text>
-              <HStack :gap="2" v-align="center">
+              <HStack :gap="2" vAlign="center">
                 <Text color="secondary">· Generated</Text>
                 <Timestamp value="2026-06-30T08:00:00Z" format="date" type="body" color="secondary" />
               </HStack>
@@ -63,7 +63,7 @@ function exportReview() {
       <LayoutContent role="main" :padding="6">
         <VStack :gap="10">
           <VStack v-if="isNarrow" :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">What changed &amp; why</Heading>
               <Text type="supporting" color="secondary">AI summary</Text>
             </HStack>
@@ -78,7 +78,7 @@ function exportReview() {
             </Card>
           </VStack>
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Scorecards</Heading>
               <Text type="supporting" color="secondary">Performance metrics</Text>
             </HStack>
@@ -86,7 +86,7 @@ function exportReview() {
               <Card v-for="kpi in KPIS" :key="kpi.key" :padding="5">
                 <VStack :gap="1">
                   <Text type="label" color="secondary">{{ kpi.label }}</Text>
-                  <HStack :gap="4" v-align="center" wrap="wrap">
+                  <HStack :gap="4" vAlign="center" wrap="wrap">
                     <Heading :level="2" :accessibility-level="3">{{ kpi.value }}</Heading>
                     <Text type="supporting" color="inherit" :data-rag="ragFor(kpi.delta[period], kpi.higherIsBetter)">
                       {{ kpi.delta[period] > 0 ? '↑ +' : kpi.delta[period] < 0 ? '↓ ' : '' }}{{ kpi.delta[period] }}%
@@ -97,20 +97,20 @@ function exportReview() {
             </div>
           </VStack>
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Goal attainment</Heading>
               <Text type="supporting" color="secondary">{{ onTrack }} of {{ OKRS.length }} on track</Text>
             </HStack>
             <VStack v-for="(okr, index) in OKRS" :key="okr.objective" :gap="2">
               <Divider v-if="index" />
-              <HStack h-align="between" v-align="center" :gap="3">
+              <HStack h-align="between" vAlign="center" :gap="3">
                 <Heading :level="4" :accessibility-level="3">{{ okr.objective }}</Heading>
                 <Text type="supporting" color="secondary">{{ attainment(okr.actual, okr.target) }}%</Text>
               </HStack>
               <ProgressBar :value="okr.actual" :max="okr.target" :variant="RAG_PROGRESS[okrRag(attainment(okr.actual, okr.target))]"
                 :label="okr.objective" is-label-hidden />
-              <HStack h-align="between" v-align="center" :gap="3">
-                <HStack :gap="2" v-align="center">
+              <HStack h-align="between" vAlign="center" :gap="3">
+                <HStack :gap="2" vAlign="center">
                   <Avatar size="sm" :name="okr.owner.split('·')[0]?.trim() || okr.owner" />
                   <Text type="supporting" color="secondary">{{ okr.owner }}</Text>
                 </HStack>
@@ -119,13 +119,13 @@ function exportReview() {
             </VStack>
           </VStack>
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Trends</Heading>
               <Text type="supporting" color="secondary">Current vs. prior period · trailing 12 weeks</Text>
             </HStack>
             <Grid :columns="{minWidth: 330, repeat: 'fit', max: TRENDS.length}" :gap="3">
               <Card v-for="trend in trends" :key="trend.key" :padding="5">
-                <HStack :gap="2" h-align="between" v-align="center" wrap="wrap">
+                <HStack :gap="2" h-align="between" vAlign="center" wrap="wrap">
                   <Heading :level="3">{{ trend.title }}</Heading>
                   <Text type="supporting" color="secondary">
                     {{ trend.latest.toLocaleString('en-US') }}{{ trend.unit }} · {{ trend.delta > 0 ? '+' : '' }}{{ trend.delta }}% vs. prior
@@ -145,7 +145,7 @@ function exportReview() {
     <template v-if="!isNarrow" #end>
       <LayoutPanel :width="400" :padding="6" has-divider role="complementary" label="What changed and why">
         <VStack :gap="6">
-          <HStack :gap="3" v-align="center" wrap="wrap">
+          <HStack :gap="3" vAlign="center" wrap="wrap">
             <Heading :level="2">What changed &amp; why</Heading>
             <Text type="supporting" color="secondary">AI summary</Text>
           </HStack>

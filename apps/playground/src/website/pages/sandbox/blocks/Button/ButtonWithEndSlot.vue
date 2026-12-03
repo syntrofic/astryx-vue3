@@ -15,7 +15,7 @@ const showToast = useToast();
     <Text type="supporting" color="secondary">
       Trailing badges for counts or status
     </Text>
-    <Stack direction="horizontal" :gap="3" v-align="center">
+    <Stack direction="horizontal" :gap="3" vAlign="center">
       <Button label="Messages" variant="primary"
         :onClick="() => showToast({body: 'Demo: your messages would open here'})">
         <template #end-content>

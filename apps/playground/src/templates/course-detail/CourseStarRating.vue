@@ -7,7 +7,7 @@ defineProps<{rating: number; count?: number}>();
 </script>
 
 <template>
-  <HStack :gap="1" v-align="center">
+  <HStack :gap="1" vAlign="center">
     <span class="tpl-course-stars" aria-hidden="true">
       <span v-for="star in 5" :key="star">{{ star <= Math.round(rating) ? '★' : '☆' }}</span>
     </span>

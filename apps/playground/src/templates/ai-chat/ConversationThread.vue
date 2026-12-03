@@ -102,7 +102,7 @@ function metadata(time: string, delivered = false) {
       <ChatMessageBubble variant="ghost"><Markdown density="compact" :children="ARTIFACT_SUMMARY" /></ChatMessageBubble>
       <ChatMessageBubble variant="ghost" width="100%" :metadata="metadata('10:18:40')">
         <ClickableCard :label="`Open ${ARTIFACT_TITLE}`" variant="muted" :padding="3" :max-width="360" @click="$emit('openArtifact')">
-          <HStack :gap="3" v-align="center" width="100%">
+          <HStack :gap="3" vAlign="center" width="100%">
             <Icon :icon="shellIcon('DocumentIcon')" size="md" color="secondary" />
             <StackItem size="fill">
               <VStack :gap="0">

@@ -175,7 +175,7 @@ ${SEMANTIC_DURATIONS.map(({name, primitive}) =>
       question="Group entrances want 30–80ms between items. Longer feels slow, and stagger must never block interaction — the last item has to be reachable before it has finished arriving.">
       <MotionLabDemoBody>
         <VStack v-for="[name, , job] in STAGGERS" :key="name" :gap="1" class="motion-token-full">
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <Text class="motion-token-mono">{{ name }}</Text>
             <Text type="supporting" color="secondary">{{ job }}</Text>
           </HStack>

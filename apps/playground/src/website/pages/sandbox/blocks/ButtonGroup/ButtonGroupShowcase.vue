@@ -13,7 +13,7 @@ const showToast = useToast();
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="6" v-align="center">
+  <Stack direction="horizontal" :gap="6" vAlign="center">
     <ButtonGroup label="Clipboard actions">
       <Button label="Copy" :onClick="() => showToast({body: 'Demo: the selection would be copied here'})">
         <template #icon>

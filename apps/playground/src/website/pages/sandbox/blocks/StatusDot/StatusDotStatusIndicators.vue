@@ -15,7 +15,7 @@ const statuses = [
 
 <template>
   <VStack :gap="2">
-    <HStack v-for="{variant, label} in statuses" :key="variant" :gap="2" v-align="center">
+    <HStack v-for="{variant, label} in statuses" :key="variant" :gap="2" vAlign="center">
       <StatusDot :variant="variant" :label="label" />
       <Text type="body">
         {{ label }}

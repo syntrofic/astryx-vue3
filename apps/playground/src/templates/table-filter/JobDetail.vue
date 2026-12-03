@@ -11,7 +11,7 @@ defineEmits<{close: []}>();
 
 <template>
       <VStack :gap="3" class="job-detail">
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <Heading :level="2" class="job-detail-heading">{{ item.summary }}</Heading>
           <Button label="Close details" size="sm" variant="ghost" @click="$emit('close')" />
         </HStack>

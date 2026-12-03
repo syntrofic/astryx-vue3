@@ -61,7 +61,7 @@ function apply(commit: (value: readonly ProjectColumnKey[]) => void, close: () =
 
 <template>
   <VStack :gap="3" width="100%">
-    <HStack :gap="3" h-align="between" v-align="center">
+    <HStack :gap="3" h-align="between" vAlign="center">
       <VStack :gap="0.5">
         <Heading :level="2">Projects</Heading>
         <Text type="supporting" color="secondary">Customize visible columns without changing the underlying data.</Text>

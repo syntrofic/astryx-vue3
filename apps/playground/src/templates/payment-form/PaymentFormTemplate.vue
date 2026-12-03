@@ -120,7 +120,7 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
                 <form ref="form" novalidate @submit.prevent="placeOrder">
                   <VStack :gap="8">
                     <VStack :gap="1">
-                      <HStack :gap="2" h-align="between" v-align="center">
+                      <HStack :gap="2" h-align="between" vAlign="center">
                         <Text type="large" weight="bold" as="h2">Sign in to check out</Text>
                         <Button label="Sign In" variant="secondary" size="sm" @click="demo('sign-in would start here', 'sign-in')" />
                       </HStack>
@@ -168,7 +168,7 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
                           <img src="/template-assets/google-pay.svg" alt="Google Pay" class="payment-form__brand" />
                         </Button>
                       </Grid>
-                      <HStack :gap="3" v-align="center">
+                      <HStack :gap="3" vAlign="center">
                         <StackItem size="fill"><Divider /></StackItem>
                         <Text type="supporting" color="secondary">OR</Text>
                         <StackItem size="fill"><Divider /></StackItem>
@@ -181,7 +181,7 @@ const policies = ['Refund policy', 'Privacy policy', 'Terms of service', 'Cancel
                     </VStack>
                     <VStack :gap="3">
                       <Text type="large" weight="bold" as="h2">Promo Code</Text>
-                      <HStack :gap="2" v-align="center">
+                      <HStack :gap="2" vAlign="center">
                         <StackItem size="fill">
                           <TextInput v-model:value="notes.promo" size="lg" label="Promo code" is-label-hidden
                             placeholder="Enter promo code" @keydown.enter.prevent="applyPromo" />

@@ -44,11 +44,11 @@ function demo(text: string, id: string): void {
     <template #header>
       <LayoutHeader has-divider :padding="4" :padding-block-end="0">
         <VStack :gap="3">
-          <HStack :gap="4" v-align="start" wrap="wrap">
+          <HStack :gap="4" vAlign="start" wrap="wrap">
             <StackItem size="fill">
               <Link href="#" color="secondary" @click.prevent>← All orders</Link>
               <Heading :level="1" :max-lines="1">#1001</Heading>
-              <HStack :gap="2" v-align="center" wrap="wrap">
+              <HStack :gap="2" vAlign="center" wrap="wrap">
                 <Text type="body">{{ PRODUCTS.length }} ordered items</Text>
                 <Text type="supporting" color="secondary">・</Text>
                 <Avatar name="Jane Doe" size="sm" /><Text type="body">Jane Doe</Text>
@@ -68,7 +68,7 @@ function demo(text: string, id: string): void {
                 @click="demo('the order editor would open here', 'edit')" />
             </HStack>
           </HStack>
-          <HStack v-align="center">
+          <HStack vAlign="center">
             <StackItem size="fill">
               <TabList v-model:value="activeTab" size="lg" is-full-bleed>
                 <Tab value="details" label="Details" /><Tab value="invoices" label="Invoices" />
@@ -89,8 +89,8 @@ function demo(text: string, id: string): void {
         <VStack :gap="4">
           <Section>
             <VStack :gap="4">
-              <HStack v-align="center" h-align="between" :gap="2" wrap="wrap">
-                <HStack :gap="2" v-align="center"><Heading :level="2">Items</Heading><Badge variant="warning" label="Unfulfilled" /></HStack>
+              <HStack vAlign="center" h-align="between" :gap="2" wrap="wrap">
+                <HStack :gap="2" vAlign="center"><Heading :level="2">Items</Heading><Badge variant="warning" label="Unfulfilled" /></HStack>
                 <HStack :gap="2">
                   <Button label="Fulfill item" variant="ghost" @click="demo(`fulfillment would start for ${PRODUCTS.length} items here`, 'fulfill')" />
                   <Button label="Create label" variant="secondary" @click="demo('a shipping label would be created for order #1001 here', 'label')" />
@@ -115,8 +115,8 @@ function demo(text: string, id: string): void {
           </Section>
           <Section>
             <VStack :gap="4">
-              <HStack v-align="center" h-align="between" :gap="2" wrap="wrap">
-                <HStack :gap="2" v-align="center"><Heading :level="2">Invoice</Heading><Badge variant="success" label="Paid" /></HStack>
+              <HStack vAlign="center" h-align="between" :gap="2" wrap="wrap">
+                <HStack :gap="2" vAlign="center"><Heading :level="2">Invoice</Heading><Badge variant="success" label="Paid" /></HStack>
                 <HStack :gap="2">
                   <Button label="Refund" variant="ghost" @click="refund = true" />
                   <Button label="Send Invoice" variant="secondary" @click="demo('the invoice would be sent to janedoe@email.com here', 'invoice')" />
@@ -135,13 +135,13 @@ function demo(text: string, id: string): void {
           </Section>
           <Section>
             <VStack :gap="4">
-              <HStack v-align="center" h-align="between">
+              <HStack vAlign="center" h-align="between">
                 <Heading :level="2">Timeline</Heading>
                 <Button label="Filters" variant="ghost" is-icon-only @click="demo('timeline filters would open here', 'timeline-filters')">
                   <template #icon><Icon icon="search" size="sm" /></template>
                 </Button>
               </HStack>
-              <HStack v-for="item in ACTIVITY" :key="item.time" :gap="3" v-align="start">
+              <HStack v-for="item in ACTIVITY" :key="item.time" :gap="3" vAlign="start">
                 <Avatar :name="item.user" size="md" />
                 <StackItem size="fill">
                   <VStack :gap="2">

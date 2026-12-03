@@ -228,7 +228,7 @@ function leaveChart(): void {
         <Card :padding="3">
           <VStack :gap="1">
             <Text type="supporting" color="secondary">{{ activePoint.label }}</Text>
-            <HStack v-for="item in series" :key="item.key" :gap="2" v-align="center">
+            <HStack v-for="item in series" :key="item.key" :gap="2" vAlign="center">
               <Icon :icon="StopSolidIcon" size="xsm" :style="{color: item.color}" />
               <Text type="supporting">{{ item.label }}: {{ activePoint[item.key] }}</Text>
             </HStack>
@@ -237,8 +237,8 @@ function leaveChart(): void {
       </div>
       <VisuallyHidden as="span" aria-live="polite">{{ keyboardActive && !hover ? announcement : '' }}</VisuallyHidden>
     </div>
-    <HStack :gap="6" v-align="center">
-      <HStack v-for="item in series" :key="item.key" :gap="2" v-align="center">
+    <HStack :gap="6" vAlign="center">
+      <HStack v-for="item in series" :key="item.key" :gap="2" vAlign="center">
         <Icon :icon="StopSolidIcon" size="xsm" :style="{color: item.color}" />
         <Text type="supporting" color="secondary">{{ item.label }}</Text>
       </HStack>

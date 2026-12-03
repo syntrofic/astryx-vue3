@@ -155,7 +155,7 @@ function next(): void {
         </template>
         <template #footer>
           <LayoutFooter>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Back" variant="secondary" :is-disabled="step === 0" @click="step -= 1" />
               <StackItem size="fill" />
               <FieldStatus v-if="errorCount" type="error" variant="detached"

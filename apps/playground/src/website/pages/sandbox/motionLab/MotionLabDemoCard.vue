@@ -11,9 +11,9 @@ defineProps<{title: string; question?: string}>();
 <template>
   <Card :padding="0" style="width: 100%">
     <VStack :gap="0">
-      <HStack :gap="2" v-align="center" justify="between" style="padding: 12px 14px">
+      <HStack :gap="2" vAlign="center" justify="between" style="padding: 12px 14px">
         <VStack :gap="0.5" style="flex-grow: 1; min-width: 0">
-          <HStack :gap="1" v-align="center">
+          <HStack :gap="1" vAlign="center">
             <Heading :level="3">{{ title }}</Heading>
             <slot name="badges" />
           </HStack>

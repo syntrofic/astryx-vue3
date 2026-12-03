@@ -31,7 +31,7 @@ function reference(value: string) {
 
 <template>
   <VStack :gap="5">
-    <HStack :gap="2" v-align="center" wrap="wrap">
+    <HStack :gap="2" vAlign="center" wrap="wrap">
       <Badge :variant="entry.grade ? gradeVariants[entry.grade] ?? 'neutral' : 'neutral'" :label="entry.grade ?? 'Unscored'" />
       <Text type="large" :xstyle="{fontVariantNumeric: 'tabular-nums'}">
         {{ typeof entry.score === 'number' ? entry.score.toFixed(1) + ' / 100' : 'Score unavailable' }}
@@ -67,7 +67,7 @@ function reference(value: string) {
       <Text v-if="blockCount === 0" color="secondary">No open BLOCKs recorded.</Text>
       <Card v-for="(block, index) in blocks" :key="block.id + '-' + index">
         <VStack :gap="2">
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Text weight="medium">{{ block.id }}</Text>
             <Text v-if="block.issue && local" type="supporting">Issue #{{ block.issue }}</Text>
             <Link v-else-if="block.issue" :href="repository + '/issues/' + block.issue" type="supporting" is-external-link>Issue #{{ block.issue }}</Link>

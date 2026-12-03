@@ -41,7 +41,7 @@ onBeforeUnmount(cancelDrag);
 
 <template>
   <VStack :gap="2" width="100%">
-    <HStack :gap="2" v-align="center" wrap="wrap">
+    <HStack :gap="2" vAlign="center" wrap="wrap">
       <span ref="target" class="motion-press-rig__control" :class="technique === 'transform' ? styles.pressTransform : technique === 'scale' ? styles.pressScale : undefined">
         <Button variant="secondary" :label="labels[technique]" />
       </span>

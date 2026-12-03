@@ -56,7 +56,7 @@ watch([selectedTheme, preferredMode, hydrated], ([nextTheme, nextMode, isHydrate
 <template>
   <Theme :theme="theme" :mode="mode">
     <div class="card-examples">
-      <HStack :gap="2" v-align="center" justify="between" wrap="wrap" class="card-examples__toolbar">
+      <HStack :gap="2" vAlign="center" justify="between" wrap="wrap" class="card-examples__toolbar">
         <Heading :level="3">{{ themeOptions.find(option => option.value === selectedTheme)?.label }}</Heading>
         <HStack :gap="2" wrap="wrap">
           <Selector label="Theme" size="sm" :options="themeOptions" :value="selectedTheme"

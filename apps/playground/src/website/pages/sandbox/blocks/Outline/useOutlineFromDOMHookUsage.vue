@@ -17,7 +17,7 @@ const extra = ref(0);
 </script>
 
 <template>
-  <HStack :gap="6" v-align="start" width="100%">
+  <HStack :gap="6" vAlign="start" width="100%">
     <ScrollableArea ref="scroller" label="Article" :height="320" width="100%">
       <VStack :gap="4" h-align="start">
         <VStack v-for="section in sections" :key="section.id" :gap="1" h-align="start">

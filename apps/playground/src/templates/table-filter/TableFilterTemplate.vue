@@ -307,7 +307,7 @@ const capturedView = computed(() => editing.value === 'rename' ? saved.value.fin
   <Layout class="job-template">
     <template #header>
       <VStack :gap="3" class="job-toolbar">
-        <HStack :gap="3" v-align="center">
+        <HStack :gap="3" vAlign="center">
           <Heading :level="1" class="job-heading">Service jobs</Heading>
           <Button label="New job" variant="primary" @click="showToast({body: 'Demo: a new job form would open here', uniqueID: 'new-job'})" />
         </HStack>
@@ -384,7 +384,7 @@ const capturedView = computed(() => editing.value === 'rename' ? saved.value.fin
     v-bind="compact ? {height: 'tall'} : {}" @open-change="open => {if (!open) editing = null;}">
     <DialogHeader v-if="!compact" :title="formTitle" :subtitle="formSubtitle" @open-change="open => {if (!open) editing = null;}" />
     <form class="job-view-form" @submit.prevent="saveView">
-      <HStack v-if="compact" :gap="2" v-align="center">
+      <HStack v-if="compact" :gap="2" vAlign="center">
         <Heading :level="2" class="job-heading">{{ formTitle }}</Heading>
         <Button label="Close" size="sm" variant="ghost" @click="editing = null" />
       </HStack>

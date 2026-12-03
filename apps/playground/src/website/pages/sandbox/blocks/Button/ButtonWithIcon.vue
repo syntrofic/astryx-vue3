@@ -31,7 +31,7 @@ function deleteItem() {
     <Text type="supporting" color="secondary">
       Icons reinforce the action
     </Text>
-    <Stack direction="horizontal" :gap="3" v-align="center">
+    <Stack direction="horizontal" :gap="3" vAlign="center">
       <Button label="New item" variant="primary"
         :onClick="() => showToast({body: 'Demo: a new item would be created here'})">
         <template #icon>

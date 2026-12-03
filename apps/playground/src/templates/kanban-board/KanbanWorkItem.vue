@@ -27,8 +27,8 @@ const actions = computed(() => [
 <template>
   <Card :padding="3">
     <VStack :gap="2">
-      <HStack h-align="between" v-align="start">
-        <HStack :gap="1" v-align="center" wrap="wrap">
+      <HStack h-align="between" vAlign="start">
+        <HStack :gap="1" vAlign="center" wrap="wrap">
           <Badge :label="item.ref" variant="neutral" />
           <Badge :label="priority.label" :variant="priority.variant" />
         </HStack>

@@ -11,7 +11,7 @@ defineProps<{title: string; intro: string; decides?: string}>();
   <Section :padding="6" width="100%">
     <VStack :gap="5">
       <VStack :gap="2" class="motion-lab-page__intro">
-        <HStack :gap="2" v-align="center" wrap="wrap"><Heading :level="1">{{ title }}</Heading><slot name="badges" /></HStack>
+        <HStack :gap="2" vAlign="center" wrap="wrap"><Heading :level="1">{{ title }}</Heading><slot name="badges" /></HStack>
         <Text color="secondary">{{ intro }}</Text>
         <Text v-if="decides" type="supporting" color="secondary"><strong>Decide here: </strong>{{ decides }}</Text>
       </VStack>

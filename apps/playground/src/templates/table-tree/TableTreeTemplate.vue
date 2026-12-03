@@ -259,7 +259,7 @@ function openSearch(): void {
     <template #header>
         <Toolbar :ref="setHeader" label="Repository" size="sm" :dividers="['bottom']" class="repo-header">
           <template #start>
-            <HStack :gap="2" v-align="center">
+            <HStack :gap="2" vAlign="center">
               <VisuallyHidden><Heading :level="1">{{ ROOT_NAME }}</Heading></VisuallyHidden>
               <Breadcrumbs label="Folder path">
                 <BreadcrumbItem
@@ -298,9 +298,9 @@ function openSearch(): void {
         </EmptyState>
         <VStack v-else :ref="setBody" :gap="6">
             <SizeProvider value="sm">
-              <HStack :gap="2" v-align="center" wrap="wrap">
+              <HStack :gap="2" vAlign="center" wrap="wrap">
                 <DropdownMenu :button="{label: 'main', size: 'sm', icon: settingsIcons.ShareIcon}" :items="branchItems" has-chevron />
-                <HStack :gap="1" v-align="center">
+                <HStack :gap="1" vAlign="center">
                   <template v-for="item in refs" :key="item.label">
                     <IconButton v-if="narrowBody && item.icon" variant="ghost" size="sm" :icon="item.icon"
                       :label="item.label" @click="demo(`Demo: the list of ${item.label.toLowerCase()} would open here`, item.label)" />
@@ -309,7 +309,7 @@ function openSearch(): void {
                   </template>
                 </HStack>
                 <StackItem size="fill">
-                  <HStack :gap="2" h-align="end" v-align="center">
+                  <HStack :gap="2" h-align="end" vAlign="center">
                     <Text v-if="searching && matchCount > 0" type="supporting" color="secondary">
                       {{ matchCount }} {{ matchCount === 1 ? 'result' : 'results' }}
                     </Text>

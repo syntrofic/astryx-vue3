@@ -19,7 +19,7 @@ function setFilters(value: string | string[] | null) {
       <Text type="supporting" color="secondary">
         Standalone with label and icon
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <ToggleButton
           label="Visible"
           :icon="h(Icon, {icon: EyeIcon})"

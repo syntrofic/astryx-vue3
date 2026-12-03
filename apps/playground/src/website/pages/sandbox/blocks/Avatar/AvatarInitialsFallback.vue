@@ -14,7 +14,7 @@ const NAMES = [
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="6" v-align="center">
+  <Stack direction="horizontal" :gap="6" vAlign="center">
     <Stack v-for="{name, note} in NAMES" :key="name" direction="vertical" :gap="2" h-align="center">
       <Avatar :name="name" size="lg" />
       <Text type="supporting" color="secondary">

@@ -216,7 +216,7 @@ const sweep = [
 
     <VStack :gap="3">
       <Heading :level="2">Every site</Heading>
-      <HStack :gap="2" v-align="center" wrap="wrap">
+      <HStack :gap="2" vAlign="center" wrap="wrap">
         <div class="motion-violation-search">
           <TextInput label="Filter sites" is-label-hidden placeholder="Filter by component, file or value…"
             :value="query" :onChange="value => query = value" />

@@ -81,7 +81,7 @@ const mobileNav = computed<MobileNavConfig | false>(() => {
       </template>
       <VStack :gap="6">
         <VStack :gap="2">
-          <HStack :gap="3" v-align="center">
+          <HStack :gap="3" vAlign="center">
             <MobileNavToggle v-if="config.mobileNavMode === 'customToggle'" label="Open navigation" />
             <Heading :level="1">Shell Lab</Heading>
           </HStack>

@@ -61,4 +61,25 @@ export const astryxTheme = defineTheme({
     "--font-size-xl": "1.25rem",
     "--color-icon-success": "light-dark(#09441F,#A5F690)",
   },
+  // Docsite theme component layer (live astryx-theme CSS): outlined 10px
+  // pagination dots whose active dot stretches into a pill.
+  components: {
+    'pagination-dot': {
+      base: {
+        width: '10px', height: '10px', backgroundColor: 'initial',
+        borderWidth: '2px', borderStyle: 'solid',
+        borderColor: 'color-mix(in srgb,var(--color-accent) 60%,transparent)',
+        boxSizing: 'border-box',
+        transitionProperty: 'width, background-color, border-color',
+        transitionDuration: 'var(--duration-fast)',
+        transitionTimingFunction: 'var(--ease-standard)',
+        ':hover': {backgroundColor: 'var(--color-accent-muted)'},
+      },
+      'active:active': {
+        width: 'var(--spacing-7)', backgroundColor: 'var(--color-accent)',
+        borderColor: 'var(--color-accent)', borderRadius: 'var(--radius-full)',
+        ':hover': {backgroundColor: 'var(--color-accent)'},
+      },
+    },
+  },
 });

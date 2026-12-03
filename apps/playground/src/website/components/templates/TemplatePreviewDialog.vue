@@ -199,7 +199,7 @@ const dialogXstyle = computed(() =>
     <Layout height="fill">
       <template #header>
         <LayoutHeader :padding-block-end="2" class="tpl-dialog-header">
-          <HStack :gap="4" v-align="start" justify="between" class="tpl-dialog-header-row">
+          <HStack :gap="4" vAlign="start" justify="between" class="tpl-dialog-header-row">
             <VStack
               :gap="0.5"
               :class="isFullscreen ? 'tpl-dialog-header-meta--mobile' : 'tpl-dialog-header-meta--desktop'">
@@ -246,7 +246,7 @@ const dialogXstyle = computed(() =>
                playground action at full width, exactly as upstream. -->
           <VStack v-if="isFullscreen" :gap="2" class="tpl-dialog-footer-row">
             <VStack :gap="1" class="tpl-dialog-command-stack">
-              <HStack :gap="2" v-align="center" class="tpl-dialog-command-group">
+              <HStack :gap="2" vAlign="center" class="tpl-dialog-command-group">
                 <Text type="supporting" color="secondary" class="tpl-dialog-command-label">
                   Astryx CLI
                 </Text>
@@ -281,9 +281,9 @@ const dialogXstyle = computed(() =>
               width="100%"
               class="tpl-dialog-no-shrink" />
           </VStack>
-          <HStack v-else :gap="4" v-align="center" justify="between" class="tpl-dialog-footer-row">
+          <HStack v-else :gap="4" vAlign="center" justify="between" class="tpl-dialog-footer-row">
             <VStack :gap="1" class="tpl-dialog-command-stack">
-              <HStack :gap="2" v-align="center" class="tpl-dialog-command-group">
+              <HStack :gap="2" vAlign="center" class="tpl-dialog-command-group">
                 <Text type="supporting" color="secondary" class="tpl-dialog-command-label">
                   Astryx CLI
                 </Text>

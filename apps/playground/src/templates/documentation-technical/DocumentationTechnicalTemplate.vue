@@ -85,9 +85,9 @@ const optionsButton = {
   <DocumentationArticle title="Getting started with Product Name" updated="Last updated March 30, 2026" :outline="outline">
     <Card>
       <VStack :gap="3">
-        <HStack wrap="wrap" :gap="2" v-align="center">
+        <HStack wrap="wrap" :gap="2" vAlign="center">
           <StackItem size="fill">
-            <HStack :gap="2" v-align="center">
+            <HStack :gap="2" vAlign="center">
               <Icon icon="info" size="sm" color="secondary" />
               <Text type="body" weight="semibold">AI Assistance</Text>
             </HStack>

@@ -64,7 +64,7 @@ function field(key: string, fallback = '') {
               <Icon :icon="blockIcon(types.find(type => type.type === block.type)?.icon ?? 'DocumentIcon')" color="secondary" />
             </template>
             <template #end>
-              <HStack :gap="1" v-align="center">
+              <HStack :gap="1" vAlign="center">
                 <Button :label="`Move ${block.label} up`" icon="arrowUp" is-icon-only variant="ghost"
                   size="sm" :is-disabled="index === 0" @click.stop="emit('move', block.id, -1)" />
                 <Button :label="`Move ${block.label} down`" icon="chevronDown" is-icon-only variant="ghost"

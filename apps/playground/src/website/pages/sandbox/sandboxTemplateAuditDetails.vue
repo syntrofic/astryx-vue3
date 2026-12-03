@@ -17,11 +17,11 @@ const screenshots = computed(() => evidence.value.filter(item => item.label.toLo
 <template>
   <VStack v-if="audit" :gap="5">
     <VStack :gap="2">
-      <HStack :gap="2" v-align="center" wrap="wrap">
+      <HStack :gap="2" vAlign="center" wrap="wrap">
         <Badge :label="row.type" :variant="row.type === 'Page' ? 'info' : 'neutral'" />
         <Badge v-if="row.isShowcase" label="Showcase" variant="info" />
       </HStack>
-      <HStack :gap="2" v-align="center" wrap="wrap">
+      <HStack :gap="2" vAlign="center" wrap="wrap">
         <Badge :variant="gradeVariant[audit.grade]" :label="audit.grade" />
         <Text type="large" has-tabular-numbers>{{ audit.score }} / 100</Text>
       </HStack>
@@ -53,7 +53,7 @@ const screenshots = computed(() => evidence.value.filter(item => item.label.toLo
       </VStack>
       <Section v-for="category in categories" :key="category.id" variant="muted" :padding="3">
         <VStack :gap="2">
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Text weight="medium">{{ category.title }}</Text>
             <Text has-tabular-numbers>{{ category.result?.score ?? '—' }} / {{ category.max }}</Text>
             <Badge :variant="category.result ? statusBadges[category.result.status][1] : 'neutral'"

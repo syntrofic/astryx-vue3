@@ -52,7 +52,7 @@ function viewMarket() {
     <template #content>
       <LayoutContent role="main" :padding="6">
         <VStack :gap="6">
-          <HStack h-align="between" v-align="center" wrap="wrap" :gap="3">
+          <HStack h-align="between" vAlign="center" wrap="wrap" :gap="3">
             <Heading :level="1">My Portfolio</Heading>
             <DropdownMenu :button="{label: timeRange, variant: 'secondary', size: 'lg'}" has-chevron :items="rangeItems" />
           </HStack>
@@ -60,7 +60,7 @@ function viewMarket() {
             <Card v-for="metric in metrics" :key="metric.label">
               <VStack :gap="1">
                 <Text type="label" color="secondary">{{ metric.label }}</Text>
-                <HStack :gap="3" v-align="center" wrap="wrap">
+                <HStack :gap="3" vAlign="center" wrap="wrap">
                   <Heading :level="2" :accessibility-level="3">{{ metric.value }}</Heading>
                   <Text type="supporting" color="inherit" class="tpl-portfolio-positive">{{ metric.change }}</Text>
                 </HStack>
@@ -71,7 +71,7 @@ function viewMarket() {
             <GridSpan :columns="3">
               <Card>
                 <VStack :gap="4">
-                  <HStack h-align="between" v-align="center">
+                  <HStack h-align="between" vAlign="center">
                     <Heading :level="3" :accessibility-level="2">Portfolio Value</Heading>
                     <Link href="#">View details</Link>
                   </HStack>
@@ -85,11 +85,11 @@ function viewMarket() {
             <GridSpan :columns="1">
               <Card>
                 <VStack :gap="4">
-                  <HStack h-align="between" v-align="center">
+                  <HStack h-align="between" vAlign="center">
                     <Heading :level="3" :accessibility-level="2">Top Assets</Heading>
                     <Link href="#">View all</Link>
                   </HStack>
-                  <HStack v-for="asset in topAssets" :key="asset.ticker" :gap="2" h-align="between" v-align="center">
+                  <HStack v-for="asset in topAssets" :key="asset.ticker" :gap="2" h-align="between" vAlign="center">
                     <VStack :gap="1">
                       <Text type="label">{{ asset.ticker }}</Text>
                       <Text type="supporting" color="secondary">{{ asset.name }}</Text>
@@ -104,7 +104,7 @@ function viewMarket() {
             </GridSpan>
           </Grid>
           <Divider />
-          <HStack h-align="between" v-align="start" wrap="wrap" :gap="3">
+          <HStack h-align="between" vAlign="start" wrap="wrap" :gap="3">
             <VStack :gap="1">
               <Heading :level="1" :accessibility-level="2">Market Today</Heading>
               <Text color="secondary">Past 24 hours</Text>
@@ -114,11 +114,11 @@ function viewMarket() {
           <Grid :columns="{minWidth: 320, max: 8, repeat: 'fit'}" :gap="4">
             <Card v-for="index in marketIndices" :key="index.ticker">
               <VStack :gap="2">
-                <HStack h-align="between" :gap="2" v-align="center">
+                <HStack h-align="between" :gap="2" vAlign="center">
                   <Text type="label">{{ index.name }}</Text>
                   <Text type="supporting" color="secondary">{{ index.ticker }}</Text>
                 </HStack>
-                <HStack :gap="3" v-align="center">
+                <HStack :gap="3" vAlign="center">
                   <Heading :level="3">{{ index.price }}</Heading>
                   <Text type="supporting" color="inherit" :style="{color: index.positive ? positive : negative}">{{ index.change }}</Text>
                 </HStack>

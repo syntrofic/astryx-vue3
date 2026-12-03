@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue';
 import {Badge} from '@syntrofic/core/Badge';
+import {BreadcrumbItem, Breadcrumbs} from '@syntrofic/core/Breadcrumbs';
+import {Link} from '@syntrofic/core/Link';
+import {createMarkdownHeadingLinks} from '@syntrofic/core/Markdown/plugins';
 import {ClickableCard} from '@syntrofic/core/ClickableCard';
 import {Divider} from '@syntrofic/core/Divider';
 import {EmptyState} from '@syntrofic/core/EmptyState';
@@ -14,7 +17,6 @@ import {useRoute, useSiteSection} from '../router';
 import BlogCard from '../components/blog/BlogCard.vue';
 import AuthorByline from '../components/blog/AuthorByline.vue';
 import BlogCover from '../components/blog/BlogCover.vue';
-import ArticleHeading from '../components/blog/ArticleHeading.vue';
 import BlogCodeBlock from '../components/blog/BlogCodeBlock.vue';
 import BlogThemedImage from '../components/blog/BlogThemedImage.vue';
 
@@ -36,7 +38,20 @@ function prepareMarkdown(markdown: string, slug: string): string {
     code ? match : match.replace(url, blogLink(url, slug)));
 }
 const body = computed(() => post.value ? prepareMarkdown(post.value.body, post.value.slug) : '');
-const markdownComponents = {heading: ArticleHeading, image: BlogThemedImage, code: BlogCodeBlock};
+const markdownComponents = {image: BlogThemedImage, code: BlogCodeBlock};
+const markdownPlugins = [createMarkdownHeadingLinks()];
+/** Inline `[label](url)` links in a post dek (upstream renders it with MarkdownText). */
+function inlineMarkdown(text: string): {text: string; href?: string}[] {
+  const parts: {text: string; href?: string}[] = [];
+  let last = 0;
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)) {
+    if (m.index! > last) parts.push({text: text.slice(last, m.index)});
+    parts.push({text: m[1], href: m[2]});
+    last = m.index! + m[0].length;
+  }
+  if (last < text.length) parts.push({text: text.slice(last)});
+  return parts;
+}
 function relatedHref(href: string, slug: string) { return blogLink(href, slug); }
 </script>
 
@@ -65,15 +80,18 @@ function relatedHref(href: string, slug: string) { return blogLink(href, slug); 
   <Section v-else-if="post" :max-width="800" :padding="6" class="s-page blog-page blog-article">
     <article>
       <VStack :gap="6">
-        <nav class="blog-article__breadcrumb" aria-label="Blog breadcrumb"><a href="#/blog">Blog</a><span aria-hidden="true"> / </span><strong>{{ blogTypeLabel(post.type) }}</strong></nav>
         <VStack :gap="4">
+          <Breadcrumbs>
+            <BreadcrumbItem href="#/blog">Blog</BreadcrumbItem>
+            <BreadcrumbItem :is-current="true">{{ blogTypeLabel(post.type) }}</BreadcrumbItem>
+          </Breadcrumbs>
           <Heading :level="1" type="display-1">{{ post.title }}</Heading>
-          <Text type="large" color="secondary" class="blog-article__dek">{{ post.dek ?? post.description }}</Text>
+          <Text type="large" weight="normal" color="secondary" class="blog-article__dek"><template v-for="(part, i) in inlineMarkdown(post.dek ?? post.description)" :key="i"><Link v-if="part.href" :href="blogLink(part.href, post.slug)" type="large" weight="normal">{{ part.text }}</Link><template v-else>{{ part.text }}</template></template></Text>
           <AuthorByline :post="post" variant="full" />
+          <Divider />
         </VStack>
-        <Divider />
         <BlogCover :post="post" :mode="mode" :featured="true" />
-        <Markdown :children="body" :components="markdownComponents" :heading-level-start="2" content-width="100%" class="blog-article__body" />
+        <Markdown :children="body" :components="markdownComponents" :plugins="markdownPlugins" :heading-level-start="2" content-width="100%" class="blog-article__body" />
         <div v-if="post.tags.length" class="blog-article__tags"><Badge v-for="tag in post.tags" :key="tag" :label="tag" variant="neutral" /></div>
         <template v-if="post.relatedDocs?.length">
           <VStack :gap="6">

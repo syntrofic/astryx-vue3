@@ -62,12 +62,12 @@ const columns: TableColumn<InventoryRow>[] = [
   <div class="showcase-inventory">
     <Card :padding="5">
       <VStack :gap="4">
-        <HStack :gap="2" v-align="center" h-align="between">
+        <HStack :gap="2" vAlign="center" h-align="between">
           <Heading :level="2">Inventory</Heading>
           <Button label="Add item" size="sm" variant="primary" @click="demo('a new item form would open here', 'add-item')" />
         </HStack>
         <Divider variant="subtle" />
-        <HStack :gap="2" v-align="center" wrap="wrap">
+        <HStack :gap="2" vAlign="center" wrap="wrap">
           <TextInput v-model:value="search" label="Search inventory" is-label-hidden placeholder="Type and hit enter…" start-icon="search" />
           <Selector v-model:value="category" has-clear label="Categories" is-label-hidden placeholder="Categories" :options="categories" />
           <Selector v-model:value="location" has-clear label="Location" is-label-hidden placeholder="Location" :options="locations" />
@@ -89,7 +89,7 @@ const columns: TableColumn<InventoryRow>[] = [
           <VStack :gap="0"><Text type="large" weight="bold">+12%</Text><Text type="supporting" color="secondary">Order growth</Text></VStack>
         </HStack>
         <Divider variant="subtle" />
-        <HStack :gap="2" h-align="between" v-align="center">
+        <HStack :gap="2" h-align="between" vAlign="center">
           <Heading :level="3">Activity</Heading>
           <Button label="See all" size="sm" variant="ghost" @click="demo('order activity would open here', 'activity')" />
         </HStack>

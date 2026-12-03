@@ -34,18 +34,18 @@ const emit = defineEmits<{
       <Collapsible trigger="Order Summary" default-is-open>
         <VStack :gap="4" :padding-block-start="2">
           <VStack v-for="item in items" :key="item.id" :gap="3">
-            <HStack :gap="3" v-align="start">
+            <HStack :gap="3" vAlign="start">
               <Thumbnail :src="item.src" :alt="item.name" />
               <VStack :gap="1" class="payment-order__product">
-                <HStack :gap="2" h-align="between" v-align="start" wrap="wrap">
-                  <HStack :gap="2" v-align="center" wrap="wrap" class="payment-order__name">
+                <HStack :gap="2" h-align="between" vAlign="start" wrap="wrap">
+                  <HStack :gap="2" vAlign="center" wrap="wrap" class="payment-order__name">
                     <Text type="body" weight="medium">{{ item.name }}</Text>
                     <Badge v-if="item.isLimited" variant="green" label="LIMITED EDITION" />
                   </HStack>
                   <Text type="body" weight="bold" class="payment-order__price">{{ money(item.price) }}</Text>
                 </HStack>
                 <Text type="supporting" color="secondary">{{ item.variant }}</Text>
-                <HStack :gap="2" v-align="center" wrap="wrap">
+                <HStack :gap="2" vAlign="center" wrap="wrap">
                   <NumberInput :label="`Quantity of ${item.name}`" is-label-hidden :value="item.qty"
                     :min="1" :max="10" is-integer-only :width="86"
                     @update:value="emit('quantity', item.id, $event ?? item.qty)" />
@@ -59,13 +59,13 @@ const emit = defineEmits<{
           <VStack :gap="3">
             <Text type="large" weight="bold">Order Total</Text>
             <VStack :gap="2">
-              <HStack v-for="row in rows" :key="row.label" h-align="between" v-align="center">
+              <HStack v-for="row in rows" :key="row.label" h-align="between" vAlign="center">
                 <Text type="body" color="secondary">{{ row.label }}</Text>
                 <Text type="body">{{ row.value }}</Text>
               </HStack>
             </VStack>
             <Divider />
-            <HStack h-align="between" v-align="center">
+            <HStack h-align="between" vAlign="center">
               <Text type="large" weight="bold">Total</Text>
               <Text type="large" weight="bold">{{ money(total) }}</Text>
             </HStack>

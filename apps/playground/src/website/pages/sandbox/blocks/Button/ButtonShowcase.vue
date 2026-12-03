@@ -9,7 +9,7 @@ const {Confirmation, runVariant} = useButtonBlockActions();
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="3" v-align="center">
+  <Stack direction="horizontal" :gap="3" vAlign="center">
     <Button v-for="{variant, label} in variants" :key="variant" :label="label" :variant="variant"
       :onClick="() => runVariant(variant)" />
     <Confirmation />

@@ -148,7 +148,7 @@ function visibleRigs(criterion: string) {
 
       <Heading :level="2">A principle the rubric drops</Heading>
       <Card :padding="4"><VStack :gap="2">
-        <HStack :gap="2" v-align="center" wrap="wrap"><Text weight="semibold">{{ MISSING_PRINCIPLE.title }}</Text><Badge variant="warning" label="Published, ungraded" /></HStack>
+        <HStack :gap="2" vAlign="center" wrap="wrap"><Text weight="semibold">{{ MISSING_PRINCIPLE.title }}</Text><Badge variant="warning" label="Published, ungraded" /></HStack>
         <Text type="supporting" color="secondary" class="rubric__verdict">“{{ MISSING_PRINCIPLE.published }}”</Text>
         <Text type="supporting">{{ MISSING_PRINCIPLE.gap }}</Text>
         <Text type="supporting" color="secondary">{{ MISSING_PRINCIPLE.measuredAgainst }}</Text>

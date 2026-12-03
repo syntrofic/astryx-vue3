@@ -57,7 +57,7 @@ function overflowItems(items: {index: number}[]) {
             <TextInput v-model:value="search" label="Search" is-label-hidden placeholder="Search..." size="lg">
               <template #start-icon><Icon icon="search" /></template>
             </TextInput>
-            <HStack v-align="center" :gap="4">
+            <HStack vAlign="center" :gap="4">
               <StackItem size="fill" class="tpl-library-filter">
                 <VStack>
                   <ToggleButtonGroup label="Filter by category" :value="activeCategory" @update:value="selectCategory">

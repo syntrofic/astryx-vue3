@@ -13,7 +13,7 @@ const {weeks, dayNames} = useCalendarDays(() => ({
 
 <template>
   <VStack :gap="3">
-    <HStack :gap="2" v-align="center">
+    <HStack :gap="2" vAlign="center">
       <Text type="body">Week starts on</Text>
       <SegmentedControl label="Week starts on" :value="String(weekStartsOn)" size="sm"
         @update:value="weekStartsOn = $event === '1' ? 1 : 0">

@@ -24,7 +24,7 @@ const rows = computed(() => [
   <Layout height="fill">
     <template #header>
       <LayoutHeader has-divider :padding="3">
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <StackItem size="fill">
             <VStack :gap="0">
               <Heading :level="4">Thread</Heading>
@@ -41,11 +41,11 @@ const rows = computed(() => [
       <LayoutContent :padding="3">
         <VStack :gap="4">
           <template v-for="(row, index) in rows" :key="row.id">
-            <HStack :gap="2" v-align="start">
+            <HStack :gap="2" vAlign="start">
               <Avatar :name="USERS[row.userId].name" size="sm" />
               <StackItem size="fill">
                 <VStack :gap="0.5">
-                  <HStack :gap="2" v-align="center" wrap="wrap">
+                  <HStack :gap="2" vAlign="center" wrap="wrap">
                     <Text type="body" weight="bold">{{ USERS[row.userId].name }}</Text>
                     <Timestamp :value="row.time" format="time" color="secondary" />
                   </HStack>

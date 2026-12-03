@@ -15,7 +15,7 @@ defineProps<{
 <template>
   <VStack :gap="5" class="comparison">
     <VStack :gap="1">
-      <HStack v-align="center" class="comparison-heading">
+      <HStack vAlign="center" class="comparison-heading">
         <Heading :level="3">{{ theme.name }} theme comparison</Heading>
         <Text type="supporting" color="secondary">
           {{ theme.referenceKind === 'stored' ? 'stored reference ramps' : 'legacy generated reference' }}

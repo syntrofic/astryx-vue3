@@ -22,7 +22,7 @@ const {lightboxProps, open} = useLightbox({
 
 <template>
   <VStack :gap="2">
-    <HStack :gap="1" v-align="center">
+    <HStack :gap="1" vAlign="center">
       <Icon :icon="inboxIcons.attach" size="sm" color="gray" />
       <Text type="supporting" color="secondary">
         {{ attachments.length }} {{ attachments.length === 1 ? 'attachment' : 'attachments' }}

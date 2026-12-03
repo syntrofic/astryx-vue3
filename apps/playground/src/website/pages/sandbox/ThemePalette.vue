@@ -185,7 +185,7 @@ const forMode = (swatch: Swatch, mode: Mode) => mode === 'dark' && swatch.dark ?
                 <Button v-for="variant in buttons" :key="variant" :variant="variant" :label="label(variant)" :is-disabled="disabled" />
               </HStack>
               <Heading :level="3">Spinners</Heading>
-              <HStack :gap="3" v-align="center" wrap="wrap"><Spinner v-for="size in spinnerSizes" :key="size" :size="size" /></HStack>
+              <HStack :gap="3" vAlign="center" wrap="wrap"><Spinner v-for="size in spinnerSizes" :key="size" :size="size" /></HStack>
               <Heading :level="3">Progress</Heading>
               <ProgressBar :value="75" label="Progress" has-value-label />
               <ProgressBar :value="40" label="Upload" variant="success" />

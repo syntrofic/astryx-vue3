@@ -63,7 +63,7 @@ function submit(value: string): void {
         <template #send-actions><ChatDictationButton :dictation="dictation" /></template>
       </ChatComposer>
       <template v-if="dictation.isListening">
-        <HStack :gap="3" v-align="center">
+        <HStack :gap="3" vAlign="center">
           <Badge label="Listening" variant="red" />
           <div class="sandbox-dictation__meter" aria-hidden="true">
             <div :style="{width: `${Math.min(dictation.volume * 200, 100)}%`,
@@ -87,7 +87,7 @@ function submit(value: string): void {
           <Text type="supporting" color="disabled">Gray = raw mic input, Blue = after noise floor subtraction</Text>
         </VStack>
       </template>
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <Text type="supporting" color="secondary">Sound bars variant:</Text>
         <span class="sandbox-dictation__alternative">
           <span v-if="dictation.isListening" class="sandbox-dictation__alternative-bars" aria-hidden="true">
@@ -107,7 +107,7 @@ function submit(value: string): void {
     <VStack :gap="3">
       <Heading :level="3">Sound Mixer</Heading>
       <Text type="supporting" color="secondary">Combine any attack style with any note pattern. All synthesized: no audio files.</Text>
-      <HStack :gap="3" v-align="center">
+      <HStack :gap="3" vAlign="center">
         <label for="sandbox-dictation-volume"><Text type="supporting">Volume</Text></label>
         <input id="sandbox-dictation-volume" v-model.number="volume" type="range" min="0.05" max="0.5" step="0.01" />
         <Text type="supporting" class="sandbox-dictation__numeric">{{ volume.toFixed(2) }}</Text>
@@ -128,7 +128,7 @@ function submit(value: string): void {
             :aria-pressed="selectedPattern === item.id" :onClick="() => { selectedPattern = item.id; }" />
         </HStack>
       </VStack>
-      <HStack :gap="3" v-align="center" wrap="wrap">
+      <HStack :gap="3" vAlign="center" wrap="wrap">
         <Text type="body" weight="medium">{{ attack?.label }} × {{ pattern?.label }}</Text>
         <Button label="Preview Start" variant="secondary" size="sm" :onClick="() => preview('startNotes')" />
         <Button label="Preview Stop" variant="ghost" size="sm" :onClick="() => preview('stopNotes')" />

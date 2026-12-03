@@ -12,7 +12,15 @@
  * 文案、图标语义、卡片结构与官方站点一致；按钮/标题/正文用已移植组件，
  * 站点级布局与装饰用本站样式类（website.css）。
  */
-import {computed, onBeforeUnmount, onMounted, ref, watchEffect} from 'vue';
+import {type Component, computed, h, onBeforeUnmount, onMounted, ref, watchEffect} from 'vue';
+import {Avatar} from '@syntrofic/core/Avatar';
+import {Badge} from '@syntrofic/core/Badge';
+import {Card} from '@syntrofic/core/Card';
+import {ChatComposer, ChatSendButton} from '@syntrofic/core/Chat';
+import {ProgressBar} from '@syntrofic/core/ProgressBar';
+import {RadioList, RadioListItem} from '@syntrofic/core/RadioList';
+import {HStack, VStack} from '@syntrofic/core/Stack';
+import {shellIcon} from '../../templates/shared/shellIcons';
 import {Pagination} from '@syntrofic/core/Pagination';
 import {Theme, useTheme} from '@syntrofic/core/theme';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
@@ -33,6 +41,13 @@ import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/bra
 import homeMetadata from '../data/homeMetadata.generated.json';
 import themesStorePreview from '../data/landing-preview-themes-store.json';
 import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
+
+// Upstream collage: lucide Sparkles (12px) in the badge, a Plus attachment
+// button and an enabled send button in the composer footer.
+const sparklesBadgeIcon = () => h(shellIcon('SparklesIcon') as Component, {width: 12, height: 12, 'stroke-width': 2});
+const composerFooter = () => h(Button, {variant: 'secondary', size: 'md', isIconOnly: true, label: 'Add attachment',
+  icon: h(shellIcon('AddIcon') as Component, {width: 16, height: 16, 'stroke-width': 2})});
+const composerSend = () => h(ChatSendButton, {isDisabled: false});
 
 // Upstream embeds the build-rendered butter-theme store page (`FrozenPreview
 // id="themes-store"`, generated/landingPreviews.ts) inside the Themes feature
@@ -333,7 +348,6 @@ watchEffect(() => {
             size="lg"
             :xstyle="{
               height: '36px',
-              width: '204px',
               borderRadius: '9999px',
               paddingInline: '28px',
             }"
@@ -344,7 +358,6 @@ watchEffect(() => {
             size="lg"
             :xstyle="{
               height: '36px',
-              width: '204px',
               borderRadius: '9999px',
               paddingInline: '28px',
             }"
@@ -363,18 +376,65 @@ watchEffect(() => {
 
       </div>
 
-      <div class="s-hero__compact-preview" :aria-label="`${slide.label} product preview`">
-        <div>
-          <img v-if="slide.main.image" :src="slide.main.image" alt="" />
-          <span>{{ slide.main.name }}</span>
-        </div>
-        <div>
-          <img v-if="slide.feature.image" :src="slide.feature.image" alt="" />
-          <span>{{ slide.feature.name }}</span>
-        </div>
-        <div>
-          <img v-if="slide.mini.image" :src="slide.mini.image" alt="" />
-          <span>{{ slide.mini.name }}</span>
+      <!-- Narrow-screen collage (upstream HeroFloatingCards layout="stack"),
+           built from the library's own Card / Stack / Chat / RadioList parts. -->
+      <div class="s-hero-collage-gap">
+        <div class="s-hero-collage-bleed" aria-hidden="true" inert>
+          <div class="s-hero-collage">
+            <div class="s-hero-collage__product">
+              <Card :padding="4" class="s-hero-collage__card">
+                <VStack :gap="4" class="s-hero-collage__product-body">
+                  <VStack :gap="1">
+                    <Heading :level="2">{{ slide.main.name }}</Heading>
+                    <Text type="body" color="secondary" class="s-hero-collage__clamp2">{{ slide.main.description }}</Text>
+                  </VStack>
+                  <div class="s-hero-collage__image-fill"><img v-if="slide.main.image" :src="slide.main.image" alt="" /></div>
+                </VStack>
+              </Card>
+            </div>
+            <div class="s-hero-collage__reward">
+              <Card :padding="0" class="s-hero-collage__card s-hero-collage__reward-card">
+                <div class="s-hero-collage__reward-image"><img v-if="slide.feature.image" :src="slide.feature.image" alt="" /></div>
+                <div class="s-hero-collage__reward-footer">
+                  <VStack :gap="2">
+                    <HStack :gap="2" hAlign="between" vAlign="center">
+                      <Text type="body" weight="semibold">Points</Text>
+                      <Text type="supporting" color="secondary">{{ slide.points }}/{{ slide.total }}</Text>
+                    </HStack>
+                    <ProgressBar label="Points" :is-label-hidden="true" :value="slide.points" :max="slide.total" variant="accent" />
+                    <HStack :gap="2" vAlign="center" class="s-hero-collage__profile">
+                      <Avatar src="/website/hero/avatar-ami-pena.webp" :name="slide.member" size="sm" />
+                      <Text type="supporting" color="secondary">{{ slide.member }}</Text>
+                    </HStack>
+                  </VStack>
+                </div>
+              </Card>
+            </div>
+            <div class="s-hero-collage__side">
+              <Card :padding="3" class="s-hero-collage__card">
+                <VStack :gap="3">
+                  <HStack :gap="3" vAlign="center">
+                    <div class="s-hero-collage__thumb"><img v-if="slide.mini.image" :src="slide.mini.image" alt="" /></div>
+                    <VStack :gap="1" class="s-hero-collage__full">
+                      <Heading :level="3">{{ slide.mini.name }}</Heading>
+                      <Text type="supporting" color="secondary" class="s-hero-collage__clamp1">{{ slide.mini.description }}</Text>
+                    </VStack>
+                  </HStack>
+                  <Button variant="secondary" size="md" label="Add to cart" class="s-hero-collage__full" />
+                </VStack>
+              </Card>
+              <ChatComposer value="" placeholder="How can I help?" class="s-hero-collage__composer"
+                :footer-actions="composerFooter" :send-button="composerSend" />
+              <div class="s-hero-collage__pills">
+                <Card :padding="2" class="s-hero-collage__radio-pill">
+                  <RadioList label="Free shipping" :is-label-hidden="true" value="selected" size="sm">
+                    <RadioListItem label="Free shipping" value="selected" />
+                  </RadioList>
+                </Card>
+                <Badge variant="green" label="Limited time" :icon="sparklesBadgeIcon" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

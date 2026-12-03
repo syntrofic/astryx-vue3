@@ -65,7 +65,7 @@ function renderAnchor(option: SelectorOptionData) {
         </VStack>
         <Divider />
         <VStack :gap="1">
-          <HStack :gap="1" v-align="center">
+          <HStack :gap="1" vAlign="center">
             <Text type="label" color="secondary">Desktop scale</Text>
             <Tooltip content="The fixed source scale you’re adapting from. Every role = round(base × ratio^step). Desktop never changes — only mobile adapts.">
               <Icon icon="info" size="sm" color="secondary" />
@@ -90,7 +90,7 @@ function renderAnchor(option: SelectorOptionData) {
           Nothing is pinned — the display tier stays large and dramatic.
         </Text>
         <VStack v-if="adapt && mode === 'pin'" :gap="1">
-          <HStack :gap="1" v-align="center">
+          <HStack :gap="1" vAlign="center">
             <Text type="label" color="secondary">Pin anchor</Text>
             <Tooltip content="When body is floored to 16px, the whole ladder shifts. The pinned role is re-derived back to its desktop size, so it keeps its character; everything else follows the scale.">
               <Icon icon="info" size="sm" color="secondary" />
@@ -99,17 +99,17 @@ function renderAnchor(option: SelectorOptionData) {
           <Selector label="Pin anchor" is-label-hidden size="sm" :control-xstyle="{width: '100%'}"
             :options="PIN_ANCHORS" :value="String(pinStep)" :render-option="renderAnchor"
             @update:value="value => { if (value !== null) pinStep = Number(value); }" />
-          <HStack v-if="pinStep !== recommended" :gap="1" v-align="center">
+          <HStack v-if="pinStep !== recommended" :gap="1" vAlign="center">
             <Text type="supporting" color="secondary">Recommended for this scale: {{ recommendedLabel }}</Text>
             <Button variant="ghost" size="sm" label="Use" :onClick="() => { pinStep = recommended; }" />
           </HStack>
         </VStack>
         <VStack v-if="adapt && mode === 'custom'" :gap="2">
-          <HStack justify="between" v-align="center">
+          <HStack justify="between" vAlign="center">
             <Text type="label" color="secondary">Mobile sizes</Text>
             <Button size="sm" variant="secondary" label="Reset" :onClick="() => { overrides = {}; }" />
           </HStack>
-          <HStack v-for="role in ROLES" :key="role.name" :gap="3" v-align="center" justify="between">
+          <HStack v-for="role in ROLES" :key="role.name" :gap="3" vAlign="center" justify="between">
             <StackItem size="fill" class="mobile-type__role"><Text :max-lines="1">{{ readableName(role.name) }}</Text></StackItem>
             <NumberInput :label="readableName(role.name)" is-label-hidden size="sm" units="px"
               :min="8" :max="200" :step="1" :value="mobile[role.name]"
@@ -118,7 +118,7 @@ function renderAnchor(option: SelectorOptionData) {
         </VStack>
         <template v-if="adapt">
           <Divider />
-          <HStack :gap="1" v-align="start">
+          <HStack :gap="1" vAlign="start">
             <Icon icon="info" size="sm" color="secondary" />
             <Text type="supporting" color="secondary">
               Astryx inputs already jump to 16px under <code>@media (pointer: coarse)</code>

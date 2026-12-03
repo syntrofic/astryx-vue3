@@ -78,7 +78,7 @@ function keySelect(event: KeyboardEvent) {
       <Button :label="field('label','Button')" :variant="field('variant','primary') as ButtonVariant" :size="field('size','md') as ButtonSize" />
     </HStack>
     <VStack v-else-if="kind === 'features'" :gap="4">
-      <HStack :gap="3" h-align="between" v-align="start">
+      <HStack :gap="3" h-align="between" vAlign="start">
         <VStack :gap="1">
           <Heading :level="3" :accessibility-level="2">{{ field('heading','Features') }}</Heading>
           <Text v-if="field('description')" type="supporting" color="secondary">{{ field('description') }}</Text>
@@ -94,7 +94,7 @@ function keySelect(event: KeyboardEvent) {
         <ListItem v-for="(card, index) in cards" :key="index" :label="card.title" :description="card.description" />
       </List>
     </VStack>
-    <HStack v-else :gap="4" v-align="start">
+    <HStack v-else :gap="4" vAlign="start">
       <span class="editor-block__notice-icon"><Icon :icon="shellIcon('LockIcon')" color="secondary" /></span>
       <VStack :gap="1">
         <Text type="label" weight="semibold">{{ field('heading','Notice') }}</Text>

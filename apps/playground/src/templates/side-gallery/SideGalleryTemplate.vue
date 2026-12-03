@@ -22,7 +22,7 @@ const stats = [
     <template #content>
       <LayoutContent role="region" aria-label="Side gallery" :padding="6">
         <Grid :columns="columns" :gap="8" align="center">
-          <VStack :gap="6" v-align="center">
+          <VStack :gap="6" vAlign="center">
             <VStack :gap="3">
               <Text type="supporting" color="secondary" weight="semibold">COLORFUL</Text>
               <Heading :level="1">Make every day a little more delightful, one small detail at a time.</Heading>
@@ -31,7 +31,7 @@ const stats = [
                 pause; that's what turns an ordinary day into something worth remembering.
               </Text>
             </VStack>
-            <HStack :gap="3" v-align="center"><Button label="Explore" variant="primary" href="#" @click.prevent /></HStack>
+            <HStack :gap="3" vAlign="center"><Button label="Explore" variant="primary" href="#" @click.prevent /></HStack>
             <VStack :gap="4">
               <Divider />
               <HStack :gap="6">

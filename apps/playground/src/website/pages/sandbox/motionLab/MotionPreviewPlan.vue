@@ -59,7 +59,7 @@ const summary = [
       </template>
     </Banner>
     <VStack :gap="3">
-      <HStack :gap="3" wrap="wrap" v-align="end">
+      <HStack :gap="3" wrap="wrap" vAlign="end">
         <SegmentedControl label="Filter by verdict" :value="verdict" size="sm" :onChange="value => verdict = String(value)">
           <SegmentedControlItem value="all" label="All" />
           <SegmentedControlItem v-for="option in ['GOOD', 'PARTIAL', 'ADD', 'NONE']" :key="option" :value="option" :label="option" />
@@ -75,12 +75,12 @@ const summary = [
       </HStack>
       <EmptyState v-if="!filtered.length" title="Nothing matches" description="No row matches that combination of verdict, status and search." />
       <VStack v-for="{group, items} in groups" :key="group" :gap="2">
-        <HStack :gap="2" v-align="center"><Heading :level="2">{{ group }}</Heading><Badge :label="String(items.length)" /></HStack>
+        <HStack :gap="2" vAlign="center"><Heading :level="2">{{ group }}</Heading><Badge :label="String(items.length)" /></HStack>
         <Grid :columns="{minWidth: 420, max: 2}" :gap="3">
           <Card v-for="{row, measurement} in items" :key="row.id" :padding="4">
             <VStack :gap="2">
               <VStack :gap="1">
-                <HStack :gap="1.5" v-align="center" wrap="wrap">
+                <HStack :gap="1.5" vAlign="center" wrap="wrap">
                   <Text weight="semibold">{{ row.component }}</Text>
                   <Badge :variant="verdictVariant[row.verdict]" :label="row.verdict" />
                   <Badge :variant="row.status === 'built' ? 'success' : 'neutral'" :label="row.status === 'built' ? `built · ${row.rig ?? ''}` : 'specified'" />

@@ -24,7 +24,7 @@ function openDocs(key: string, name: string) {
       <LayoutContent role="main" :padding="8">
         <VStack :gap="10">
           <Card variant="gray" :padding="isNarrow ? 6 : 10">
-            <HStack :gap="8" v-align="center">
+            <HStack :gap="8" vAlign="center">
               <StackItem size="fill">
                 <VStack :gap="4">
                   <Text as="h1" type="display-1">Web overview</Text>

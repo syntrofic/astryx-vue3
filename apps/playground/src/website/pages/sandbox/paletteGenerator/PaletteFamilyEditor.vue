@@ -26,7 +26,7 @@ function addAnchor(): void {
 
 <template>
   <VStack :gap="2" class="palette-family">
-    <HStack :gap="2" v-align="center">
+    <HStack :gap="2" vAlign="center">
       <div class="palette-family__input">
         <TextInput :label="`${family.name} family name`" is-label-hidden size="sm" v-model:value="family.name" />
       </div>
@@ -34,7 +34,7 @@ function addAnchor(): void {
         <template #icon><span aria-hidden="true">×</span></template>
       </IconButton>
     </HStack>
-    <HStack :gap="2" v-align="center">
+    <HStack :gap="2" vAlign="center">
       <input :aria-label="`${family.name} seed color`" type="color" :value="family.seed" class="palette-family__swatch"
         @change="event => { family.seed = (event.target as HTMLInputElement).value; }" />
       <div class="palette-family__input">
@@ -43,14 +43,14 @@ function addAnchor(): void {
       <Selector :label="`${family.name} kind`" is-label-hidden size="sm" :value="family.kind ?? 'chromatic'" :options="kinds"
         @change="value => { if (value === 'chromatic' || value === 'neutral') family.kind = value; }" />
     </HStack>
-    <HStack :gap="2" v-align="center" h-align="between">
+    <HStack :gap="2" vAlign="center" h-align="between">
       <Text type="supporting" color="secondary">Anchors ({{ family.anchors.length }})</Text>
       <IconButton :label="`Add ${family.name} anchor`" variant="ghost" size="sm" :icon="null" :onClick="addAnchor">
         <template #icon><span aria-hidden="true">+</span></template>
       </IconButton>
     </HStack>
     <VStack v-for="(anchor, index) in family.anchors" :key="anchor.id" :gap="2" class="palette-family__anchor">
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <Selector label="Anchor policy" size="sm" :value="anchor.policy" :options="policies"
           @change="value => { if (value === 'exact' || value === 'bounded' || value === 'preferred') anchor.policy = value; }" />
         <IconButton :label="`Remove ${family.name} anchor ${index + 1}`" variant="ghost" size="sm" :icon="null"
@@ -58,12 +58,12 @@ function addAnchor(): void {
           <template #icon><span aria-hidden="true">×</span></template>
         </IconButton>
       </HStack>
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <TextInput label="Anchor color" size="sm" v-model:value="anchor.color" />
         <NumberInput label="Stop" size="sm" :min="0" :max="100" :step="5" :value="anchor.stop"
           :onChange="value => { if (value !== null) anchor.stop = value; }" />
       </HStack>
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <Selector label="Anchor mode" size="sm" :value="anchor.mode" :options="modes"
           @change="value => { if (value === 'light' || value === 'dark') anchor.mode = value; }" />
         <NumberInput v-if="anchor.policy === 'bounded'" label="Max ΔE" size="sm" :min="0" :max="20" :step="0.5"

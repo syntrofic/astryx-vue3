@@ -13,7 +13,7 @@ const isMuted = ref(false);
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="3" v-align="center">
+  <Stack direction="horizontal" :gap="3" vAlign="center">
     <ToggleButton
       label="Favorite"
       :icon="h(Icon, {icon: StarOutline})"

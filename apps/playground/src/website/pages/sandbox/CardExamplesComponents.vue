@@ -43,7 +43,7 @@ const inputOption = ref('Option A');
             <Heading :level="3">Front Door</Heading>
             <Text type="supporting" color="secondary">Smart Lock Pro</Text>
           </VStack>
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <Text type="supporting">Locked</Text>
             <StatusDot variant="success" label="Locked" />
           </HStack>
@@ -68,7 +68,7 @@ const inputOption = ref('Option A');
         <Divider />
         <div v-for="(s, i) in [ { ticker: 'VOO', name: 'Vanguard S&amp;P 500 ETF', info: '112 SHARES · JAN 2021', type: 'ETF', value: '$48,230.40', }, { ticker: 'VIG', name: 'Vanguard Dividend Appreciation', info: '450 SHARES · MAR 2022', type: 'ETF', value: '$26,033.79', }, { ticker: 'AAPL', name: 'Apple Inc.', info: '85 SHARES · NOV 2020', type: 'Stock', value: '$18,488.90', }, { ticker: 'O', name: 'Realty Income Corp', info: '320 SHARES · JUN 2023', type: 'REIT', value: '$15,136.59', }, ]" :key="i">
           <div class="card-examples__row">
-            <HStack :gap="3" v-align="center">
+            <HStack :gap="3" vAlign="center">
               <Avatar :name="s.ticker" size="md" />
               <VStack :gap="0">
                 <Text type="body" weight="bold">{{ s.name }}</Text>
@@ -163,7 +163,7 @@ const inputOption = ref('Option A');
   <div class="card-examples__specimen">
     <Card>
       <VStack :gap="3">
-        <HStack :gap="3" v-align="center">
+        <HStack :gap="3" vAlign="center">
           <Spinner size="sm" />
           <VStack :gap="1">
             <Heading :level="3">Syncing your accounts</Heading>
@@ -185,7 +185,7 @@ const inputOption = ref('Option A');
         <Divider />
         <VStack :gap="3">
           <Text type="supporting" color="secondary">Badge Variants</Text>
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Badge label="Default" />
             <Badge label="Info" variant="info" />
             <Badge label="Success" variant="success" />
@@ -194,7 +194,7 @@ const inputOption = ref('Option A');
           </HStack>
           <Divider />
           <Text type="supporting" color="secondary">Tokens</Text>
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Token label="Default" />
             <Token label="Blue" color="blue" />
             <Token label="Green" color="green" />
@@ -204,7 +204,7 @@ const inputOption = ref('Option A');
             <Token label="Pink" color="pink" />
             <Token label="Gray" color="gray" />
           </HStack>
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Token v-if="showRemovable" label="Removable" :onRemove="() => { showRemovable = false; }" />
             <Token label="Clickable" :onClick="() => {}" />
             <Token label="Disabled" is-disabled />
@@ -242,7 +242,7 @@ const inputOption = ref('Option A');
           <Slider label="Volume" :default-value="65" />
           <Divider />
           <Text type="supporting" color="secondary">Toggle Controls</Text>
-          <HStack :gap="6" v-align="center" wrap="wrap">
+          <HStack :gap="6" vAlign="center" wrap="wrap">
             <Switch label="On" :default-value="true" />
             <Switch label="Off" :default-value="false" />
             <Switch label="Disabled on" :value="true" is-disabled />
@@ -277,7 +277,7 @@ const inputOption = ref('Option A');
         <VStack :gap="3">
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Primary</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" variant="primary" size="sm" />
               <Button label="Medium" variant="primary" size="md" />
               <Button label="Large" variant="primary" size="lg" />
@@ -286,7 +286,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Secondary</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" variant="secondary" size="sm" />
               <Button label="Medium" variant="secondary" size="md" />
               <Button label="Large" variant="secondary" size="lg" />
@@ -295,7 +295,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Destructive</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" variant="destructive" size="sm" />
               <Button label="Medium" variant="destructive" size="md" />
               <Button label="Large" variant="destructive" size="lg" />
@@ -304,7 +304,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Ghost</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" variant="ghost" size="sm" />
               <Button label="Medium" variant="ghost" size="md" />
               <Button label="Large" variant="ghost" size="lg" />
@@ -315,7 +315,7 @@ const inputOption = ref('Option A');
           <Text type="supporting" color="secondary">Theme-specific variants (Meta)</Text>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Primary Muted</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" :variant="'primary-muted' as never" size="sm" />
               <Button label="Medium" :variant="'primary-muted' as never" size="md" />
               <Button label="Large" :variant="'primary-muted' as never" size="lg" />
@@ -324,7 +324,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Destructive Muted</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" :variant="'destructive-muted' as never" size="sm" />
               <Button label="Medium" :variant="'destructive-muted' as never" size="md" />
               <Button label="Large" :variant="'destructive-muted' as never" size="lg" />
@@ -333,7 +333,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Primary Outline</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" :variant="'primary-outline' as never" size="sm" />
               <Button label="Medium" :variant="'primary-outline' as never" size="md" />
               <Button label="Large" :variant="'primary-outline' as never" size="lg" />
@@ -342,7 +342,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Secondary Outline</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" :variant="'secondary-outline' as never" size="sm" />
               <Button label="Medium" :variant="'secondary-outline' as never" size="md" />
               <Button label="Large" :variant="'secondary-outline' as never" size="lg" />
@@ -351,7 +351,7 @@ const inputOption = ref('Option A');
           </VStack>
           <VStack :gap="1">
             <Text type="supporting" color="secondary">Destructive Outline</Text>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Button label="Small" :variant="'destructive-outline' as never" size="sm" />
               <Button label="Medium" :variant="'destructive-outline' as never" size="md" />
               <Button label="Large" :variant="'destructive-outline' as never" size="lg" />

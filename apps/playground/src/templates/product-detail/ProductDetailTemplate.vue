@@ -73,12 +73,12 @@ function buyNow(): void {
           <VStack :gap="5" class="product-detail__info">
             <VStack :gap="2">
               <Text type="display-2" as="h1">{{ PRODUCT.name }}</Text>
-              <HStack :gap="1" v-align="center" aria-label="4.3 out of 5, 128 reviews">
+              <HStack :gap="1" vAlign="center" aria-label="4.3 out of 5, 128 reviews">
                 <Icon v-for="index in 5" :key="index" :icon="shellIcon('StarIcon')" size="sm"
                   :class="{'product-detail__star--filled': index <= 4}" />
                 <Text type="body" color="secondary">4.3 (128)</Text>
               </HStack>
-              <HStack :gap="2" v-align="center">
+              <HStack :gap="2" vAlign="center">
                 <Text type="large" weight="bold">{{ money(PRODUCT.price) }}</Text>
                 <Text type="body" color="secondary" has-strikethrough>{{ money(PRODUCT.originalPrice) }}</Text>
                 <Badge variant="error" label="Sale" />
@@ -99,7 +99,7 @@ function buyNow(): void {
             </VStack>
             <VStack :gap="2">
               <Text type="label">Quantity</Text>
-              <HStack :gap="1" v-align="center">
+              <HStack :gap="1" vAlign="center">
                 <Button label="Decrease quantity" variant="ghost" is-icon-only :is-disabled="(quantity ?? 1) <= 1" @click="adjust(-1)">
                   <template #icon><Icon :icon="RemoveIcon" size="sm" /></template>
                 </Button>

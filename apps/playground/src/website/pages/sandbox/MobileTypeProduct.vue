@@ -16,7 +16,7 @@ const features = ['Capability-based mobile adaptation', 'Readable 16px input flo
 <template>
   <Card :padding="5">
     <VStack :gap="4">
-      <HStack :gap="2" v-align="center" justify="between">
+      <HStack :gap="2" vAlign="center" justify="between">
         <Badge variant="green" label="New" />
         <Text type="supporting" color="secondary">v2.4 · Design system</Text>
       </HStack>
@@ -37,7 +37,7 @@ const features = ['Capability-based mobile adaptation', 'Readable 16px input flo
       <VStack :gap="2">
         <Heading :level="4">What's included</Heading>
         <VStack :gap="1">
-          <HStack v-for="feature in features" :key="feature" :gap="2" v-align="center">
+          <HStack v-for="feature in features" :key="feature" :gap="2" vAlign="center">
             <Icon icon="check" size="sm" color="green" />
             <Text type="body">{{ feature }}</Text>
           </HStack>
@@ -45,15 +45,15 @@ const features = ['Capability-based mobile adaptation', 'Readable 16px input flo
       </VStack>
       <Divider />
       <TextInput label="Email" placeholder="you@example.com" />
-      <HStack :gap="3" v-align="center" justify="between" wrap="wrap">
-        <HStack :gap="2" v-align="center">
+      <HStack :gap="3" vAlign="center" justify="between" wrap="wrap">
+        <HStack :gap="2" vAlign="center">
           <Avatar name="Ada Lovelace" size="sm" />
           <VStack :gap="0">
             <Text type="label">Ada Lovelace</Text>
             <Text type="supporting" color="secondary">Maintainer</Text>
           </VStack>
         </HStack>
-        <HStack :gap="2" v-align="center" wrap="wrap">
+        <HStack :gap="2" vAlign="center" wrap="wrap">
           <Button label="Docs" variant="secondary" size="sm" />
           <Button label="Get started" variant="primary" size="sm" />
         </HStack>
