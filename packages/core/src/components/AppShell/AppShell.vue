@@ -720,6 +720,31 @@ const mainClasses = computed(() => {
     flex-direction: column;
     position: relative;
     overflow: clip;
+    /* Official spreads overlayPaddingReset.reset + layoutReset.root on the
+       shell so an ancestor Card/Section --container-padding-* does not make
+       the inner Layout bleed with negative margins. */
+    --container-padding-inline-start: 0px;
+    --container-padding-inline-end: 0px;
+    --container-padding-block-start: 0px;
+    --container-padding-block-end: 0px;
+    --container-corner-start-start: 0px;
+    --container-corner-start-end: 0px;
+    --container-corner-end-start: 0px;
+    --container-corner-end-end: 0px;
+    --_container-bleed-block-start: 0px;
+    --_container-bleed-block-end: 0px;
+    --layout-padding-outer-x: initial;
+    --layout-padding-outer-y: initial;
+    --layout-padding-own-outer-x: initial;
+    --layout-padding-own-outer-y: initial;
+    --layout-padding-inner-x: initial;
+    --layout-padding-inner-y: initial;
+    --_section-padding-propagated: initial;
+    --layout-content-width: initial;
+    --layout-alignment-width: initial;
+    --_layout-flush-block-start: initial;
+    --_layout-flush-block-end: initial;
+    --container-max-height: initial;
   }
 
   /* src/AppShell/AppShell.tsx :: variantWash */
