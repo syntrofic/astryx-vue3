@@ -30,6 +30,7 @@
  *   → var(--color-text-primary) 等。
  */
 
+import {useParentScopeAttrs} from '../../composables/parentScopeAttrs';
 import {computed, inject, provide, ref, useAttrs, type CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {composeEventHandlers, useMergedRefs} from '../../composables';
@@ -172,8 +173,10 @@ const rootStyle = computed<CSSProperties | undefined>(() => {
 
 // 官方根元素属性顺序：themeProps/stylex/className/style → {...props}；
 // tooltip handler 与调用方 handler 用 composeEventHandlers 组合（官方顺序：内部在前）。
+// The template has a sibling tooltip root, so restore the caller's scoped-style attribute by hand.
+const parentScopeAttrs = useParentScopeAttrs();
 const rootProps = computed<Record<string, unknown>>(() => {
-  const composed: Record<string, unknown> = {...restAttrs.value};
+  const composed: Record<string, unknown> = {...parentScopeAttrs, ...restAttrs.value};
   // Vue 模板 @pointerenter 编译为 onPointerenter（hyphenate 后为 pointerenter），
   // 因此原生监听器 key 必须使用「首字母大写 + 事件名小写」形式。
   composed.onPointerenter = composeEventHandlers(

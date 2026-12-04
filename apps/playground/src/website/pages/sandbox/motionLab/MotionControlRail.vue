@@ -20,8 +20,8 @@ function changeComparison(value: string): void {
 </script>
 
 <template>
-  <HStack :gap="3" v-align="center" wrap="wrap" class="motion-control-rail">
-    <HStack :gap="1.5" v-align="center" wrap="wrap">
+  <HStack :gap="3" vAlign="center" wrap="wrap" class="motion-control-rail">
+    <HStack :gap="1.5" vAlign="center" wrap="wrap">
       <Text type="supporting" color="secondary">Speed</Text>
       <div class="motion-control-rail__slider">
         <Slider label="Slow motion multiplier" is-label-hidden :value="speed" :min="0.25" :max="8" :step="0.25" value-display="none"
@@ -33,7 +33,7 @@ function changeComparison(value: string): void {
           :label="`${preset}×`" :onClick="() => setSpeed(preset)" />
       </HStack>
     </HStack>
-    <HStack :gap="1.5" v-align="center">
+    <HStack :gap="1.5" vAlign="center">
       <Text type="supporting" color="secondary">Reduced motion</Text>
       <SegmentedControl label="Reduced motion policy" :value="reducedMotion" :onChange="changeReduction" size="sm">
         <SegmentedControlItem value="off" label="Off" />
@@ -41,7 +41,7 @@ function changeComparison(value: string): void {
         <SegmentedControlItem value="delete" label="Delete" />
       </SegmentedControl>
     </HStack>
-    <HStack :gap="1.5" v-align="center">
+    <HStack :gap="1.5" vAlign="center">
       <Text type="supporting" color="secondary">Show</Text>
       <SegmentedControl label="Which side of each comparison to show" :value="compare" :onChange="changeComparison" size="sm">
         <SegmentedControlItem value="both" label="Both" />
@@ -50,7 +50,7 @@ function changeComparison(value: string): void {
       </SegmentedControl>
     </HStack>
     <span class="motion-control-rail__spacer" />
-    <HStack :gap="1" v-align="center">
+    <HStack :gap="1" vAlign="center">
       <Tooltip v-if="dirtyTokens.length" :content="`${dirtyTokens.length} token(s) changed from the proposal`">
         <Text type="supporting" color="secondary">{{ dirtyTokens.length }} tuned</Text>
       </Tooltip>

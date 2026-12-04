@@ -14,7 +14,7 @@
 尺寸不同（无法逐像素配对）时只有 react/vue 两张。复现：
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node scripts/parity/parity-visual.mjs <Component>
 ```
 

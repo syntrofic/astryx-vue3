@@ -103,7 +103,7 @@ function changeCollapsed(path: string, next: boolean): void {
           </Text>
         </VStack>
         <Section variant="muted" :padding="3" :dividers="['bottom']">
-          <HStack :gap="4" v-align="center" wrap="wrap">
+          <HStack :gap="4" vAlign="center" wrap="wrap">
             <SegmentedControl label="Workload" :value="scenario" :is-disabled="controlsDisabled" size="sm"
               :onChange="value => { if (value === 'multi' || value === 'single') scenario = value; }">
               <SegmentedControlItem value="multi" label="Many files" />

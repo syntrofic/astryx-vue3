@@ -12,7 +12,7 @@ const items = [
 </script>
 
 <template>
-  <HStack :gap="4" v-align="start">
+  <HStack :gap="4" vAlign="start">
     <VStack v-for="{ratio, label, src, alt} in items" :key="label" :gap="2" h-align="center">
       <AspectRatio :ratio="ratio" fit="cover" style="height: 120px; width: auto; border-radius: var(--radius-container)">
         <img :src="src" :alt="alt" />

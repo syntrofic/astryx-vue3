@@ -10,12 +10,12 @@
 # 第一步：使用仓库内 ad-hoc 重签的 node（DSH 原版 node 的 hardened runtime 会拒绝
 # 加载 pnpm 安装的原生模块 rolldown，导致 vite/vitest 启动失败）。
 # 若 .tools/node 不存在：bash scripts/setup-node.sh
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-export PNPM=/Users/fengyuchen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/pnpm/bin/pnpm.mjs
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
+export PNPM=/path/to/pnpm.mjs
 # 运行 pnpm：node $PNPM <args>；测试：node_modules/.bin/vitest run <file>
 ```
 
-- 工作区根：`/Users/fengyuchen/Desktop/syntrofic-ui`
+- 工作区根：`$REPO_ROOT`
 - 官方参考源码：`.reference/node_modules/@astryxdesign/core/src/<Name>/`
 - 官方组件文档：同目录 `*.doc.mjs`（props 表、示例、主题面）
 - 已完成规格抽取时：`docs/specs/components/<Name>.json`（props + 源文件 + CSS 声明）

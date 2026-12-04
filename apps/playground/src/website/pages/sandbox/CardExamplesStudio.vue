@@ -40,7 +40,7 @@ const defaultCurrency = ref('USD — United States Dollar');
         <Divider />
         <div v-for="(txn, i) in [ { name: 'Blue Bottle Coffee', cat: 'Food &amp; Drink', date: 'Today, 10:24 AM', amt: '-$6.50', initials: 'BB', }, { name: 'Whole Foods Market', cat: 'Groceries', date: 'Yesterday', amt: '-$142.30', initials: 'WF', }, { name: 'Stripe Payout', cat: 'Income', date: 'Oct 12', amt: '+$4,200.00', initials: 'SP', }, { name: 'Uber Technologies', cat: 'Transport', date: 'Oct 11', amt: '-$24.10', initials: 'UT', }, { name: 'Netflix Subscription', cat: 'Entertainment', date: 'Oct 10', amt: '-$19.99', initials: 'NS', }, ]" :key="i">
           <div class="card-examples__row">
-            <HStack :gap="3" v-align="center">
+            <HStack :gap="3" vAlign="center">
               <Avatar :name="txn.initials" size="md" />
               <VStack :gap="0">
                 <Text type="body" weight="bold">{{ txn.name }}</Text>
@@ -75,7 +75,7 @@ const defaultCurrency = ref('USD — United States Dollar');
           </VStack>
         </div>
         <Text type="supporting" color="secondary">Yearly Activity</Text>
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <Text type="supporting" color="secondary">+US$0.25 Daily Cash</Text>
         </HStack>
         <div class="card-examples__chart">

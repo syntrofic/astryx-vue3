@@ -54,7 +54,7 @@ const comparableFamilies = computed(() => {
         Matching ramps share an edge so differences appear in the same visual position.
       </Text>
     </VStack>
-    <HStack v-else v-align="center" justify="between" wrap="wrap">
+    <HStack v-else vAlign="center" justify="between" wrap="wrap">
       <Heading :level="3">
         {{ result.request.algorithm === 'oklch-v1-experimental' ? 'OKLCH experiment' : 'CIELAB / HCT-like experiment' }}
       </Heading>
@@ -120,12 +120,12 @@ const comparableFamilies = computed(() => {
       </VStack>
 
       <VStack v-for="family in result.families" :key="family.id" :gap="2">
-        <HStack v-align="center" justify="between" wrap="wrap">
+        <HStack vAlign="center" justify="between" wrap="wrap">
           <Text weight="semibold">{{ family.name }}</Text>
           <Text type="supporting" color="secondary">seed {{ family.seed }}</Text>
         </HStack>
         <VStack v-for="{mode, ramp} in ramps(family)" :key="mode" :gap="1">
-          <HStack v-align="center" justify="between" wrap="wrap">
+          <HStack vAlign="center" justify="between" wrap="wrap">
             <Text type="supporting" weight="semibold">{{ mode === 'light' ? 'Light' : 'Dark' }}</Text>
             <PaletteRampDiagnostics :ramp="ramp" part="measurement" />
           </HStack>

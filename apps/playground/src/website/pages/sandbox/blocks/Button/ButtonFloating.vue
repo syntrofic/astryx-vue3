@@ -16,7 +16,7 @@ const {Confirmation, runVariant} = useButtonBlockActions();
     <Text type="supporting" color="secondary">
       Floating action buttons — raised above content with `elevation=&quot;med&quot;`
     </Text>
-    <Stack direction="horizontal" :gap="3" v-align="center">
+    <Stack direction="horizontal" :gap="3" vAlign="center">
       <Button v-for="{variant, label} in variants" :key="variant" :label="label" :variant="variant" elevation="med"
         :onClick="() => runVariant(variant)">
         <template #icon>

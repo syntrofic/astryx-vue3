@@ -18,7 +18,7 @@ function set<K extends keyof CardDetails>(key: K, value: CardDetails[K]): void {
 
 <template>
   <VStack :gap="3">
-    <HStack v-if="splitExpiry" :gap="1.5" v-align="center" class="checkout-card__brands">
+    <HStack v-if="splitExpiry" :gap="1.5" vAlign="center" class="checkout-card__brands">
       <img src="/template-assets/visa.svg" alt="Visa" />
       <img src="/template-assets/mastercard.svg" alt="Mastercard" />
       <img src="/template-assets/amex.svg" alt="Amex" />

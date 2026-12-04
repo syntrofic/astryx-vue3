@@ -31,6 +31,6 @@ const failed = computed(() => false);
 </template>
 
 <style scoped>
-.blog-themed-image { display: block; margin-block: var(--spacing-4); max-width: 100%; overflow: hidden; border-radius: var(--radius-md, 8px); outline: 1px solid var(--color-border); outline-offset: -1px; }
+.blog-themed-image { display: block; margin-block: 0; max-width: 100%; overflow: hidden; border-radius: var(--radius-md, 8px); outline: 1px solid var(--color-border); outline-offset: -1px; }
 img { display: block; width: 100%; height: auto; }
 </style>

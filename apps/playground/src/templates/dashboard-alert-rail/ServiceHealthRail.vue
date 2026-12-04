@@ -22,7 +22,7 @@ const services = computed(() => [...props.rows].sort((a, b) =>
   <VStack :gap="0">
     <section class="tpl-health-rail">
       <header :class="{'tpl-health-sticky': sticky}">
-        <HStack :gap="3" v-align="center" h-align="between">
+        <HStack :gap="3" vAlign="center" h-align="between">
           <Heading :level="3" :accessibility-level="2">Active alerts</Heading>
           <Badge :label="firing + ' firing'" :variant="firing > 0 ? 'error' : 'neutral'" />
         </HStack>
@@ -44,7 +44,7 @@ const services = computed(() => [...props.rows].sort((a, b) =>
     <Divider />
     <section class="tpl-health-rail">
       <header :class="{'tpl-health-sticky': sticky}">
-        <HStack :gap="3" v-align="center" h-align="between">
+        <HStack :gap="3" vAlign="center" h-align="between">
           <Heading :level="3" :accessibility-level="2">Service breakdown</Heading>
           <Badge :label="services.length" />
         </HStack>

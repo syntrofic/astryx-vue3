@@ -126,7 +126,7 @@ function metadata(message: StreamMessage) {
           <SideNavItem v-for="item in visibleDms" :key="item.id" :label="USERS[item.userId].name"
             :is-selected="conversationId === item.id" @click="openConversation(item.id)">
             <template #endContent>
-              <HStack :gap="2" v-align="center">
+              <HStack :gap="2" vAlign="center">
                 <StatusDot :variant="PRESENCE_VARIANT[item.presence]" :label="PRESENCE_LABEL[item.presence]" />
                 <Badge v-if="unread[item.id] > 0" :label="unread[item.id]" />
               </HStack>
@@ -145,7 +145,7 @@ function metadata(message: StreamMessage) {
     <Layout height="fill">
       <template #header>
         <LayoutHeader has-divider :padding="3">
-          <HStack :gap="3" v-align="center">
+          <HStack :gap="3" vAlign="center">
             <Icon v-if="channel" icon="viewColumns" size="sm" />
             <Avatar v-else :name="title" size="sm" />
             <StackItem size="fill">

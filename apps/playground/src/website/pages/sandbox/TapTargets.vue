@@ -53,7 +53,7 @@ const modes = ['current', 'recommended'] as const;
       <Text type="label" color="secondary">NEEDS HARDENING (UPSTREAM NOTES)</Text>
       <Card v-for="item in specimens" :key="item.id">
         <VStack :gap="3">
-          <HStack :gap="2" v-align="center" justify="between" wrap="wrap">
+          <HStack :gap="2" vAlign="center" justify="between" wrap="wrap">
             <Text type="body" weight="semibold">{{ item.title }}</Text>
             <Badge :label="item.exempt ? 'Exempt (2.5.8)' : 'Needs hardening'"
               :variant="item.exempt ? 'neutral' : 'warning'" />

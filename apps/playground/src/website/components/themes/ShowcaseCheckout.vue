@@ -13,6 +13,14 @@ import {Heading, Text} from '@syntrofic/core/Text';
 import {TextInput} from '@syntrofic/core/TextInput';
 import {shellIcon} from '../../../templates/shared/shellIcons';
 
+const isNarrow = ref(false);
+if (typeof window !== 'undefined') {
+  const query = window.matchMedia('(max-width: 899px)');
+  const sync = () => { isNarrow.value = query.matches; };
+  sync();
+  query.addEventListener('change', sync);
+}
+
 const email = ref('');
 const shipping = ref('economy');
 const payment = ref('card');
@@ -35,12 +43,12 @@ const countryOptions = [
 const methods = [
   {value: 'card', label: 'Card', aria: 'Pay with card', icon: shellIcon('CreditCardIcon')},
   {value: 'apple', label: 'Apple Pay', aria: 'Pay with Apple Pay', icon: shellIcon('MobileIcon')},
-  {value: 'google', label: 'Google Pay', aria: 'Pay with Google Pay', icon: 'wallet' as const},
+  {value: 'google', label: 'Google Pay', aria: 'Pay with Google Pay', icon: shellIcon('WalletIcon')},
 ];
 </script>
 
 <template>
-  <Card height="100%" :padding="5" class="showcase-checkout">
+  <Card height="100%" :padding="isNarrow ? 4 : 5" class="showcase-checkout">
     <VStack :gap="4">
       <Heading :level="2">Checkout</Heading>
       <VStack :gap="3">
@@ -62,9 +70,7 @@ const methods = [
             </SelectableCard>
           </div>
         </VStack>
-        <TextInput v-model:value="cardNumber" label="Card number" placeholder="1234 1234 1234 1234" size="lg">
-          <template #start-icon><Icon :icon="shellIcon('CreditCardIcon')" size="sm" /></template>
-        </TextInput>
+        <TextInput v-model:value="cardNumber" label="Card number" placeholder="1234 1234 1234 1234" size="lg" />
         <div class="showcase-checkout__split">
           <TextInput v-model:value="expiry" label="Expiry" placeholder="MM / YY" size="lg" />
           <TextInput v-model:value="cvc" label="CVC" placeholder="123" size="lg" />

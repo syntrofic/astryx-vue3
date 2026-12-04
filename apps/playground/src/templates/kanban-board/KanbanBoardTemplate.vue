@@ -140,7 +140,7 @@ onBeforeUnmount(() => cleanup?.());
             <Badge :label="items.length" />
           </template>
           <template #end>
-            <HStack :gap="2" v-align="center" wrap="wrap">
+            <HStack :gap="2" vAlign="center" wrap="wrap">
               <Selector label="Sprint" is-label-hidden :width="200" :value="sprint" :options="sprintOptions"
                 @update:value="sprint = $event ?? '003'" />
               <IconButton label="Sort" @click="demo('sort', 'sort options would open here')"><template #icon><Icon icon="arrowsUpDown" size="sm" /></template></IconButton>
@@ -159,8 +159,8 @@ onBeforeUnmount(() => cleanup?.());
             <Layout height="fill">
               <template #header>
                 <LayoutHeader has-divider :padding="3">
-                  <HStack h-align="between" v-align="center">
-                    <HStack :gap="2" v-align="center">
+                  <HStack h-align="between" vAlign="center">
+                    <HStack :gap="2" vAlign="center">
                       <StatusDot :variant="lane.variant" :label="lane.title + ' status'" />
                       <Heading :level="4" :accessibility-level="2">{{ lane.title }}</Heading>
                       <InfoTip :content="lane.tooltip" :label="'About ' + lane.title" />

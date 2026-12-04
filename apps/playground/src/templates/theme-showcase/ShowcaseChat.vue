@@ -28,7 +28,7 @@ async function submit() {
 <template>
   <Card :padding="4" height="100%">
     <VStack :gap="3" height="100%">
-      <HStack :gap="2" h-align="between" v-align="center">
+      <HStack :gap="2" h-align="between" vAlign="center">
         <Heading :level="2">Studio AI</Heading>
         <HStack :gap="1">
           <Button label="Export conversation" icon="externalLink" variant="ghost" is-icon-only size="sm"

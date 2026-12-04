@@ -54,7 +54,7 @@ const filtered = computed(() => {
             <div class="doc-discover__image"><DocImagePlaceholder /></div>
             <div class="doc-discover__card-body">
               <VStack :gap="3">
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <Text type="body" weight="bold">{{ item.name }}</Text>
                   <Badge :label="item.category" :variant="CATEGORY_BADGE_VARIANT[item.category] ?? 'neutral'" />
                 </HStack>
@@ -63,8 +63,8 @@ const filtered = computed(() => {
                   <Badge v-for="tag in item.tags" :key="tag" :label="tag" variant="neutral" />
                 </div>
                 <Divider />
-                <HStack :gap="2" v-align="center" h-align="between">
-                  <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center" h-align="between">
+                  <HStack :gap="2" vAlign="center">
                     <Avatar :name="item.author" size="sm" />
                     <Text type="supporting" color="secondary">{{ item.author }}</Text>
                   </HStack>

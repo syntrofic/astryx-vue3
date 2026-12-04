@@ -17,7 +17,7 @@ const notes = {
 
 <template>
   <VStack :gap="2" style="width: 100%">
-    <HStack :gap="4" v-align="center">
+    <HStack :gap="4" vAlign="center">
       <span :class="styles.spinner" aria-hidden="true" :style="{
         '--loop-duration': stopped ? '975ms' : '3s', animationPlayState: stopped ? 'paused' : 'running',
         animation: stopped ? 'none' : undefined,

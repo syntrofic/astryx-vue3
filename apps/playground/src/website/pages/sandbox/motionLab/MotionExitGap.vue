@@ -64,10 +64,10 @@ const dialogPanes = [
       question="Orientation is the test, not presence. Three of these are named in the published page as instant-dismissal surfaces — the rest is judgement, so argue with it.">
       <MotionLabDemoBody>
         <VStack :gap="2" style="width: 100%">
-          <HStack v-for="row in EXIT_TRIAGE" :key="row.surface" :gap="3" v-align="start">
+          <HStack v-for="row in EXIT_TRIAGE" :key="row.surface" :gap="3" vAlign="start">
             <Badge :variant="row.earns ? 'success' : 'neutral'" :label="row.earns ? 'earns one' : 'instant is fine'" />
             <VStack :gap="0.5">
-              <HStack :gap="2" v-align="center" wrap="wrap">
+              <HStack :gap="2" vAlign="center" wrap="wrap">
                 <Text weight="semibold">{{ row.surface }}</Text>
                 <Badge v-if="row.named" variant="warning" label="named in the docs" />
               </HStack>

@@ -57,8 +57,8 @@ Vue 版 `Theme` 组件需要在容器上输出 `data-astryx-theme="<slug>"`，�
 
 ```bash
 # .tools/node 缺失时先运行：bash scripts/setup-node.sh
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-export PNPM=/Users/fengyuchen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/pnpm/bin/pnpm.mjs
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
+export PNPM=/path/to/pnpm.mjs
 
 node scripts/setup-reference.mjs       # 安装官方包到 .reference（已就位则跳过）
 node scripts/vendor-theme.mjs          # vendor reset.css + 7 套主题（重复执行结果稳定）

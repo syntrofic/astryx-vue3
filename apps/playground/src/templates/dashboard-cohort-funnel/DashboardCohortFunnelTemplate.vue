@@ -72,7 +72,7 @@ function exportFunnel() {
   <Layout height="fill" :padding="4" :content-width="1440">
     <template #header>
       <LayoutHeader has-divider>
-        <HStack :gap="3" v-align="center" h-align="between" wrap="wrap">
+        <HStack :gap="3" vAlign="center" h-align="between" wrap="wrap">
           <VStack>
             <Heading :level="1">Funnel &amp; cohort analytics</Heading>
             <Text type="supporting" color="secondary">
@@ -97,7 +97,7 @@ function exportFunnel() {
               <Card v-for="kpi in KPIS[segment]" :key="kpi.key" :padding="4">
                 <VStack :gap="2">
                   <Text type="label" color="secondary">{{ kpi.label }}</Text>
-                  <HStack :gap="3" v-align="center">
+                  <HStack :gap="3" vAlign="center">
                     <Heading :level="2" :accessibility-level="3">{{ kpi.value }}</Heading>
                     <Token size="sm" :color="(kpi.delta >= 0) === kpi.higherIsBetter ? 'green' : 'red'"
                       :label="(kpi.delta > 0 ? '+' : '') + kpi.delta + '%'" />
@@ -107,7 +107,7 @@ function exportFunnel() {
             </Grid>
             <Card :padding="6">
               <VStack :gap="6">
-                <HStack :gap="3" v-align="center" wrap="wrap">
+                <HStack :gap="3" vAlign="center" wrap="wrap">
                   <Heading :level="2">Conversion funnel</Heading>
                   <Text type="supporting" color="secondary">{{ SEGMENT_OPTIONS.find(option => option.value === segment)?.label }} · {{ funnelWindow }}</Text>
                 </HStack>
@@ -127,7 +127,7 @@ function exportFunnel() {
                   <template v-for="stage in bars" :key="stage.key">
                     <VStack v-if="stage.step" :gap="1">
                       <Text type="label" color="secondary">{{ stage.step.label }}</Text>
-                      <HStack :gap="2" v-align="center">
+                      <HStack :gap="2" vAlign="center">
                         <Heading :level="3">{{ stage.step.amount.toFixed(1) }}%</Heading>
                         <Token size="sm" :color="stage.step.amount <= 45 ? 'red' : 'green'"
                           :label="'-' + (100 - stage.step.amount).toFixed(0) + '%'" />
@@ -139,7 +139,7 @@ function exportFunnel() {
             </Card>
             <Card :padding="6">
               <VStack :gap="6">
-                <HStack :gap="3" v-align="center" wrap="wrap">
+                <HStack :gap="3" vAlign="center" wrap="wrap">
                   <Heading :level="2">Conversion over time</Heading>
                   <Text type="supporting" color="secondary">Stage conversion rates · trailing {{ TREND.length }} weeks</Text>
                 </HStack>
@@ -149,14 +149,14 @@ function exportFunnel() {
           </VStack>
           <Divider />
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Weekly retention cohorts</Heading>
               <Text type="supporting" color="secondary">Signup week × weeks since signup</Text>
             </HStack>
             <Card :padding="6">
               <VStack :gap="6">
                 <Table :data="cohortRows" :columns="cohortColumns" id-key="id" density="balanced" dividers="rows" />
-                <HStack :gap="2" v-align="center" wrap="wrap">
+                <HStack :gap="2" vAlign="center" wrap="wrap">
                   <Text type="supporting" color="secondary">Retention:</Text>
                   <Token v-for="item in legend" :key="item.color" size="sm" :color="item.color" :label="item.label" />
                 </HStack>

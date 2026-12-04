@@ -4,9 +4,9 @@ import {Badge} from '@syntrofic/core/Badge';
 import {Button} from '@syntrofic/core/Button';
 import {Card} from '@syntrofic/core/Card';
 import {ChatComposer, ChatMessage, ChatMessageBubble, ChatMessageList, ChatSystemMessage} from '@syntrofic/core/Chat';
-import {Divider} from '@syntrofic/core/Divider';
 import {Icon} from '@syntrofic/core/Icon';
 import {Item} from '@syntrofic/core/Item';
+import {Layout, LayoutContent, LayoutFooter, LayoutHeader} from '@syntrofic/core/Layout';
 import {Link} from '@syntrofic/core/Link';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
@@ -31,20 +31,48 @@ async function submitMessage() {
 
 <template>
   <Card :padding="0" height="100%" class="showcase-chat-card">
-    <VStack :gap="0" height="100%">
-      <HStack :gap="3" h-align="between" vAlign="center" class="showcase-chat-card__header">
-        <Heading :level="2">Studio AI</Heading>
-        <HStack :gap="1" vAlign="center">
-          <Button label="Export conversation" tooltip="Export conversation" variant="ghost" size="sm" is-icon-only
-            @click="demo('the conversation would export here', 'export-chat')">
-            <template #icon><Icon :icon="shellIcon('DownloadIcon')" size="sm" /></template>
-          </Button>
-          <Button label="Close chat" tooltip="Close chat" variant="ghost" size="sm" is-icon-only
-            @click="demo('the chat would close here', 'close-chat')"><template #icon><Icon icon="close" size="sm" /></template></Button>
-        </HStack>
-      </HStack>
-      <Divider variant="subtle" />
-      <div ref="viewport" class="showcase-chat__viewport" aria-label="Studio AI conversation">
+    <Layout height="fill" :padding="4">
+      <template #header>
+        <LayoutHeader has-divider>
+          <HStack :gap="3" h-align="between" vAlign="center">
+            <Heading :level="2">Studio AI</Heading>
+            <HStack :gap="1" vAlign="center">
+              <Button label="Export conversation" tooltip="Export conversation" variant="ghost" size="sm" is-icon-only
+                @click="demo('the conversation would export here', 'export-chat')">
+                <template #icon><Icon :icon="shellIcon('DownloadIcon')" size="sm" /></template>
+              </Button>
+              <Button label="Close chat" tooltip="Close chat" variant="ghost" size="sm" is-icon-only
+                @click="demo('the chat would close here', 'close-chat')">
+                <template #icon><Icon icon="close" size="sm" /></template>
+              </Button>
+            </HStack>
+          </HStack>
+        </LayoutHeader>
+      </template>
+      <template #footer>
+        <LayoutFooter>
+          <VStack :gap="2">
+            <HStack :gap="1" h-align="center" wrap="wrap">
+              <Button v-for="question in questions" :key="question" :label="question" variant="secondary" size="sm" @click="draft = question" />
+            </HStack>
+            <ChatComposer v-model:value="draft" placeholder="Ask Studio AI…" :on-submit="submitMessage">
+              <template #footer-actions>
+                <Button variant="ghost" size="md" is-icon-only label="Attach" tooltip="Attach"
+                  @click="demo('a file picker would open here', 'attach')">
+                  <template #icon><Icon :icon="shellIcon('AddIcon')" size="sm" /></template>
+                </Button>
+              </template>
+              <template #send-actions>
+                <Button variant="ghost" size="md" is-icon-only label="Voice input" tooltip="Voice input"
+                  @click="demo('voice input would start here', 'voice')">
+                  <template #icon><Icon icon="microphone" size="sm" /></template>
+                </Button>
+              </template>
+            </ChatComposer>
+          </VStack>
+        </LayoutFooter>
+      </template>
+      <LayoutContent ref="viewport" :padding="0" label="Studio AI conversation" :xstyle="{maxHeight: 720}">
         <ChatMessageList>
           <ChatSystemMessage>Today</ChatSystemMessage>
           <ChatMessage sender="user"><ChatMessageBubble variant="filled">Where’s my order?</ChatMessageBubble></ChatMessage>
@@ -72,30 +100,7 @@ async function submitMessage() {
             <ChatMessageBubble variant="filled">{{ message }}</ChatMessageBubble>
           </ChatMessage>
         </ChatMessageList>
-      </div>
-      <Divider variant="subtle" />
-      <VStack :gap="2" class="showcase-chat-card__footer">
-        <HStack :gap="1" h-align="center" wrap="wrap">
-          <Button v-for="question in questions" :key="question" :label="question" variant="secondary" size="sm" @click="draft = question" />
-        </HStack>
-        <ChatComposer v-model:value="draft" placeholder="Ask Studio AI…" :on-submit="submitMessage">
-          <template #footer-actions>
-            <Button variant="ghost" size="md" is-icon-only label="Attach" tooltip="Attach" icon="upload"
-              @click="demo('a file picker would open here', 'attach')" />
-          </template>
-          <template #send-actions>
-            <Button variant="ghost" size="md" is-icon-only label="Voice input" tooltip="Voice input" icon="microphone"
-              @click="demo('voice input would start here', 'voice')" />
-          </template>
-        </ChatComposer>
-      </VStack>
-    </VStack>
+      </LayoutContent>
+    </Layout>
   </Card>
 </template>
-
-<style scoped>
-.showcase-chat-card { overflow: hidden; }
-.showcase-chat-card__header { padding: var(--spacing-4) var(--spacing-4) var(--spacing-3); }
-.showcase-chat-card__footer { padding: var(--spacing-3) var(--spacing-4) var(--spacing-4); }
-.showcase-chat__viewport { flex: 1 1 auto; min-height: 300px; max-height: 720px; overflow-y: auto; padding: var(--spacing-3) var(--spacing-4); }
-</style>

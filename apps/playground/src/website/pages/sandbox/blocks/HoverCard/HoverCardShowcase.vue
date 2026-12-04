@@ -9,7 +9,7 @@ import {Avatar, Button, Heading, HoverCard, Stack, Text} from '@syntrofic/core';
     <Button label="@janedoe" variant="ghost" />
     <template #content>
       <Stack direction="vertical" :gap="2" style="width: 240px">
-        <Stack direction="horizontal" :gap="2" v-align="center">
+        <Stack direction="horizontal" :gap="2" vAlign="center">
           <Avatar name="Jane Doe" size="lg" />
           <Stack direction="vertical" :gap="0">
             <Heading :level="5">Jane Doe</Heading>

@@ -162,7 +162,7 @@ const orderType = ref('Market Order');
         <TextInput label="Current Password" type="password" default-value="password123" />
         <Button label="Update Security" variant="primary" class="card-examples__full-width" />
         <VStack :gap="2">
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <StatusDot variant="warning" label="Warning" />
             <Text type="supporting">Danger Zone</Text>
           </HStack>
@@ -232,7 +232,7 @@ const orderType = ref('Market Order');
       <VStack :gap="4">
         <Text type="supporting" color="secondary">Clearhouse Balance</Text>
         <Heading :level="1">$0.00</Heading>
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <div class="card-examples__dot" />
           <Text type="supporting" color="secondary">Pending Setup</Text>
         </HStack>

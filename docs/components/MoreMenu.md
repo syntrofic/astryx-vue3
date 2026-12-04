@@ -92,7 +92,7 @@ DropdownMenu 按官方 `tooltip={isOpen ? undefined : button.tooltip}` 透传，
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/MoreMenu   # 4 tests
 node scripts/parity/parity-css.mjs MoreMenu   # n/a（官方无自有样式）
 node scripts/parity/parity-dom.mjs MoreMenu   # fixtures ✅ 9 / ❌ 0

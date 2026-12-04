@@ -7,7 +7,7 @@ import {HStack, VStack} from '@syntrofic/core/Layout';
 </script>
 
 <template>
-  <HStack :gap="8" v-align="start">
+  <HStack :gap="8" vAlign="start">
     <Spinner size="lg" label="Loading..." />
     <Spinner size="lg" aria-label="Fetching data">
       <template #label>

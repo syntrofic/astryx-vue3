@@ -214,7 +214,7 @@ registerIcons({info: ({size}) => (size === 'sm' ? smallGlyph : normalGlyph)});
 ### 1.1 生成方式与幂等
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node scripts/gen-icons.mjs            # 生成（内容无变化时不改写文件）
 node scripts/gen-icons.mjs --check    # 校验磁盘是否与生成结果一致（测试内已跑）
 ```
@@ -267,8 +267,8 @@ node scripts/gen-icons.mjs --check    # 校验磁盘是否与生成结果一致�
 ## 2. 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-cd /Users/fengyuchen/Desktop/syntrofic-ui
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
+cd $REPO_ROOT
 
 node scripts/parity/parity-dom.mjs Icon
 #   Icon（65 fixtures）… fixtures ✅ 65 / ❌ 0 · 组件 1/1 通过

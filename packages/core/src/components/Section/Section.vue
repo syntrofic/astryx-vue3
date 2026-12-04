@@ -175,10 +175,11 @@ defineExpose({el: rootEl});
     margin-inline-start: calc(-1 * var(--container-padding-inline-start, 0px));
     margin-inline-end: calc(-1 * var(--container-padding-inline-end, 0px));
   }
-  .astryx-section__outer:first-child {
+  /* 关闭态的层（Popover tooltip 等）常驻在兄弟位置，不算「最后一个子元素」。 */
+  .astryx-section__outer:nth-child(1 of :not([data-astryx-layer-root], template)) {
     margin-top: calc(-1 * var(--container-padding-block-start, 0px));
   }
-  .astryx-section__outer:last-child {
+  .astryx-section__outer:nth-last-child(1 of :not([data-astryx-layer-root], template)) {
     margin-bottom: calc(-1 * var(--container-padding-block-end, 0px));
   }
 

@@ -45,7 +45,7 @@ function open() {
 
 <template>
   <VStack :gap="2">
-    <HStack :gap="2" wrap="wrap" v-align="center">
+    <HStack :gap="2" wrap="wrap" vAlign="center">
       <Button variant="secondary" size="sm" label="Open native popover" :is-disabled="!hasPopover" :aria-controls="id" :onClick="open" />
       <div :id="id" ref="popover" :hidden="!hasPopover" popover="auto" :class="styles.nativePopover">
         <Text type="supporting">A native popover transitioning <code>display</code> and <code>overlay</code> with <code>allow-discrete</code>, entering from <code>@starting-style</code>. This is the proposed implementation, not a mock-up of it.</Text>

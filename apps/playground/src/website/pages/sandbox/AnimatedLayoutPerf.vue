@@ -99,7 +99,7 @@ const comparison = {noBaseline: 'no baseline', noValue: 'baseline saved'};
           </Text>
         </VStack>
         <Section variant="muted" :padding="3" :dividers="['bottom']">
-          <HStack :gap="4" v-align="center" wrap="wrap">
+          <HStack :gap="4" vAlign="center" wrap="wrap">
             <SegmentedControl v-model:value="rowCount" label="Rows" size="sm" :is-disabled="running"
               disabled-message="Stop the active run before changing the list.">
               <SegmentedControlItem v-for="value in presets" :key="value" :value="value" :label="Number(value).toLocaleString()" />
@@ -149,7 +149,7 @@ const comparison = {noBaseline: 'no baseline', noValue: 'baseline saved'};
                 <template v-for="index in rows" :key="index">
                   <AnimatedLayoutPerfMiddle v-if="index === middle" :ref="captureMiddle"
                     :index="index" :layout="glide === 'on' ? animatedLayout : undefined" />
-                  <HStack v-else v-align="center" class="sandbox-animated-perf__row">
+                  <HStack v-else vAlign="center" class="sandbox-animated-perf__row">
                     <Text type="supporting">Row {{ index + 1 }}</Text>
                   </HStack>
                 </template>

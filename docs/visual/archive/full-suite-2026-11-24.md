@@ -423,7 +423,7 @@ Typeahead / Markdown 的 `parity:dom` 全部 0 ❌，说明这些是 L5 独有�
 ## 5. 复现
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node scripts/parity/parity-visual.mjs                 # 全量（约 5 分钟，产出 report.md + report.json + artifacts/）
 node scripts/parity/parity-visual.mjs TextArea        # 单组件定位
 ```

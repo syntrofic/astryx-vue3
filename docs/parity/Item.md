@@ -24,7 +24,7 @@
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node_modules/.bin/vitest run packages/core/src/components/Item
 #   41 passed

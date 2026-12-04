@@ -9,6 +9,8 @@ import {neutralTheme} from '@syntrofic/theme-neutral/built';
 // borderDefaults 在上游 core 导出；我们的 core 若无该导出则从 tokenDefaults 已含，
 // 这里保持一致的前缀合并语义（缺失时为空对象）。
 import * as themeModule from '@syntrofic/core/theme';
+import officialColorTokenOrder from './officialColorTokenOrder.json';
+
 const borderDefaults: Record<string, TokenValue> =
   (themeModule as Record<string, unknown>).borderDefaults as Record<string, TokenValue> ?? {};
 
@@ -79,9 +81,29 @@ export function resolveTokenForMode(name: string, mode: 'light' | 'dark'): strin
 /** 上游 hasDualMode 恒为 true。 */
 export const hasDualMode = true;
 
+const COLOR_TOKEN_RANK = new Map(
+  (officialColorTokenOrder as string[]).map((name, i) => [name, i]),
+);
+
+function sortKeys(keys: string[]): string[] {
+  return keys
+    .map((key, index) => ({key, index}))
+    .sort((a, b) => {
+      const ra = COLOR_TOKEN_RANK.get(a.key);
+      const rb = COLOR_TOKEN_RANK.get(b.key);
+      if (ra != null && rb != null) return ra - rb;
+      if (ra != null) return -1;
+      if (rb != null) return 1;
+      return a.index - b.index;
+    })
+    .map(entry => entry.key);
+}
+
 /**
  * 上游 getTokensByPrefix：theme.tokens ∪ tokenDefaults ∪ borderDefaults 键集、
- * 按前缀过滤。theme.tokens 的键序优先 —— 用 neutral canonical 输入 + defaults 的键序。
+ * 按前缀过滤。官网 astryx 主题只覆盖少量品牌色，其余行序跟 colorDefaults。
+ * 我们的站点主题快照带有大量计算色覆盖，键序会打乱 Color 表，因此 Color
+ * 前缀按 2026-12-04 官方 /docs/tokens 表的行序排列。
  */
 export function getTokensByPrefix(
   themeTokens: Record<string, unknown>,
@@ -92,5 +114,6 @@ export function getTokensByPrefix(
     ...Object.keys(tokenDefaults),
     ...Object.keys(extraDefaults),
   ]);
-  return [...allKeys].filter(k => k.startsWith(prefix));
+  const keys = [...allKeys].filter(k => k.startsWith(prefix));
+  return prefix === '--color-' ? sortKeys(keys) : keys;
 }

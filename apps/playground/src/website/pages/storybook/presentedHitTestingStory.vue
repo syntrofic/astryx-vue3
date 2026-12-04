@@ -93,9 +93,9 @@ function clickDone() {
 <template>
   <div class="hit-test-page" @touchstart.capture="touchStart" @touchend.capture="touchFinish" @touchcancel.capture="touchFinish">
     <VStack :gap="1" class="hit-test-bar">
-      <HStack :gap="3" v-align="center" h-align="between" wrap="wrap">
+      <HStack :gap="3" vAlign="center" h-align="between" wrap="wrap">
         <Heading :level="1">Presented hit testing</Heading>
-        <HStack :gap="3" v-align="center">
+        <HStack :gap="3" vAlign="center">
           <label><input v-model="correction" type="checkbox" /> Correction</label>
           <Button label="Replay" variant="primary" size="sm" @click="replay" />
         </HStack>
@@ -121,7 +121,7 @@ function clickDone() {
     <div ref="scrim" class="hit-test-scrim" aria-hidden="true" />
     <section ref="sheet" class="hit-test-sheet" aria-label="Sheet">
       <VStack :gap="2">
-        <HStack :gap="2" v-align="center" h-align="between">
+        <HStack :gap="2" vAlign="center" h-align="between">
           <Heading :level="2">Sheet</Heading>
           <div ref="done"><Button label="Done" @click="clickDone" /></div>
         </HStack>

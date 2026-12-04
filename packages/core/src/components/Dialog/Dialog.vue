@@ -1,15 +1,22 @@
 <template>
   <!-- 内联预览路径（官方 isInline）：无 <dialog>、无遮罩、无模态行为 -->
   <template v-if="isInline">
+    <!-- Official styles.inlineWrapper is a 400px-wide shell; the surface inside
+         clamps with max-width. Keeping both on one flex item lets showcase
+         gutters shrink the dialog below official (313 vs 358 on a 390px phone). -->
     <div
       v-if="isOpen"
-      v-bind="inlineAttrs"
-      :class="inlineClass"
-      :style="inlineStyle">
-      <div ref="innerEl" :class="innerClass" :style="innerStyle">
-        <LayerContentBoundary>
-          <DialogLayoutBoundary><slot><DialogChildren /></slot></DialogLayoutBoundary>
-        </LayerContentBoundary>
+      class="astryx-dialog__inline-wrap"
+      :style="sizingStyle">
+      <div
+        v-bind="inlineAttrs"
+        :class="inlineClass"
+        :style="inlineStyle">
+        <div ref="innerEl" :class="innerClass" :style="innerStyle">
+          <LayerContentBoundary>
+            <DialogLayoutBoundary><slot><DialogChildren /></slot></DialogLayoutBoundary>
+          </LayerContentBoundary>
+        </div>
       </div>
     </div>
   </template>
@@ -833,8 +840,13 @@ useModalOutlet(dialogEl, () => isOpen.value && !props.isInline);
     }
   }
 
-  .astryx-dialog__inline[data-variant='standard'] {
+  .astryx-dialog__inline-wrap {
     width: var(--astryx-dialog-width);
+    flex-shrink: 0;
+  }
+
+  .astryx-dialog__inline[data-variant='standard'] {
+    width: 100%;
     max-width: var(--astryx-dialog-max-width);
     max-height: var(--astryx-dialog-max-height);
   }

@@ -103,7 +103,7 @@ import {EmptyState} from '@syntrofic/core/EmptyState';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/EmptyState   # 22 passed
 node scripts/parity/parity-dom.mjs EmptyState                          # ✅ 12/12 fixtures
 node scripts/parity/parity-css.mjs EmptyState                          # keys 9 · ✅ 9 · ❌ 0

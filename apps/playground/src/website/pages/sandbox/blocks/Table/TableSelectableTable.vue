@@ -1,7 +1,7 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 
 <script lang="ts">
-import {defineComponent, h} from 'vue';
+import {defineComponent, h, ref} from 'vue';
 import {Table, proportional, useTableSelection, useTableSelectionState, type TableColumn} from '@syntrofic/core';
 
 interface User extends Record<string, unknown> {

@@ -13,6 +13,13 @@
  *   compilation-target divergence; the shell UX mirrors upstream).
  */
 import {computed, onBeforeUnmount, onMounted, reactive, ref, watch} from 'vue';
+import {AppShell} from '@syntrofic/core/AppShell';
+import {Button} from '@syntrofic/core/Button';
+import {SideNav, SideNavHeading, SideNavItem, SideNavSection} from '@syntrofic/core/SideNav';
+import {Tab, TabList} from '@syntrofic/core/TabList';
+import {Text} from '@syntrofic/core/Text';
+import {TopNav, TopNavHeading} from '@syntrofic/core/TopNav';
+import {BRAND_MARK} from '../site/brandMarks';
 import {usePreviewFrame} from '../playground/usePreviewFrame';
 import {compressCode, decompressCode} from '../playground/compress';
 import {DEFAULT_CODE} from '../playground/defaultCode';
@@ -48,6 +55,8 @@ import {
   SmartphoneIcon,
   SunIcon,
   WandSparklesIcon,
+  ExternalLinkIcon,
+  ChevronDownIcon,
 } from '../playground/icons';
 import {PORTED_TEMPLATES, getPortedTemplate} from '../data/portedTemplates';
 
@@ -95,6 +104,31 @@ const initialTheme =
 
 const code = ref(initialCode);
 const activeTab = ref<'code' | 'theme'>('code');
+type MobileTopTab = 'preview' | 'code' | 'theme';
+const MOBILE_BREAKPOINT = '(max-width: 768px)';
+const isMobile = ref(typeof window !== 'undefined' && window.matchMedia(MOBILE_BREAKPOINT).matches);
+const mobileTab = ref<MobileTopTab>('code');
+let mobileMql: MediaQueryList | null = null;
+function syncMobile(event?: MediaQueryList | MediaQueryListEvent): void {
+  const matches = event ? event.matches : window.matchMedia(MOBILE_BREAKPOINT).matches;
+  isMobile.value = matches;
+}
+function handleMobileTabChange(tab: string): void {
+  const next = tab as MobileTopTab;
+  mobileTab.value = next;
+  if (next === 'code' || next === 'theme') activeTab.value = next;
+}
+
+function selectCodeView(): void {
+  activeTab.value = 'code';
+  if (isMobile.value) mobileTab.value = 'code';
+}
+function selectThemeView(): void {
+  activeTab.value = 'theme';
+  if (isMobile.value) mobileTab.value = 'theme';
+}
+const showEditorPanel = computed(() => !isMobile.value || mobileTab.value !== 'preview');
+const showPreviewPanel = computed(() => !isMobile.value || mobileTab.value === 'preview');
 const themeName = ref(initialTheme);
 const customTheme = reactive<CustomThemeState>({
   spacingPreset: DEFAULT_CUSTOM_THEME.spacingPreset,
@@ -276,6 +310,12 @@ onMounted(() => {
       /* keep the default example when the seed fails to load */
     });
   }
+  mobileMql = window.matchMedia(MOBILE_BREAKPOINT);
+  syncMobile(mobileMql);
+  mobileMql.addEventListener('change', syncMobile);
+});
+onBeforeUnmount(() => {
+  mobileMql?.removeEventListener('change', syncMobile);
 });
 
 let dragState: {startX: number; startWidth: number} | null = null;
@@ -411,22 +451,93 @@ function rebuild() {
 </script>
 
 <template>
+  <AppShell
+    class="pg-appshell"
+    variant="section"
+    height="fill"
+    :content-padding="0"
+    :mobile-nav="isMobile ? false : {}">
+    <!-- Out-of-flow community notice (compare hides .site-port-banner). -->
+    <div class="site-port-banner pg-port-banner" role="note">
+      <p class="site-port-banner__inner">
+        <span class="site-port-banner__full">This is a community Vue 3 port of Meta’s open source <a href="https://astryx.atmeta.com/" target="_blank" rel="noopener noreferrer">Astryx</a> design system. It is not affiliated with Meta.</span>
+        <span class="site-port-banner__short">Community Vue 3 port of <a href="https://astryx.atmeta.com/" target="_blank" rel="noopener noreferrer">Astryx</a>. Not affiliated with Meta.</span>
+      </p>
+    </div>
+    <template #sideNav>
+      <SideNav
+        class="pg-side-nav"
+        :collapsible="{isCollapsed: true, hasButton: false}">
+        <template #header>
+          <SideNavHeading heading="Home" heading-href="#/">
+            <template #icon><span class="pg-brand-mark" v-html="BRAND_MARK" /></template>
+          </SideNavHeading>
+        </template>
+        <SideNavSection title="Playground views" is-header-hidden>
+          <SideNavItem
+            label="Code Editor"
+            :is-selected="activeTab === 'code'"
+            :on-click="selectCodeView">
+            <template #icon><Code2Icon :size="16" /></template>
+          </SideNavItem>
+          <SideNavItem
+            label="Theme Editor"
+            :is-selected="activeTab === 'theme'"
+            :on-click="selectThemeView">
+            <template #icon><PaletteIcon :size="16" /></template>
+          </SideNavItem>
+        </SideNavSection>
+      </SideNav>
+    </template>
   <div class="pg-shell" :class="{'pg-shell--fullscreen': fullscreen}">
+    <!-- Official mobile chrome is AppShell topNav. We render the same TopNav
+         in-flow so desktop AppShell stays headerless (official has no topNav
+         on desktop). -->
+    <div v-if="isMobile" class="pg-mobile-top">
+      <TopNav label="Playground navigation">
+        <template #heading>
+          <TopNavHeading heading-href="#/" logo-label="Astryx">
+            <template #logo><span class="pg-brand-mark" v-html="BRAND_MARK" /></template>
+          </TopNavHeading>
+        </template>
+        <template #centerContent>
+          <TabList :value="mobileTab" size="sm" aria-label="Playground views" @update:value="handleMobileTabChange">
+            <Tab value="preview" label="Preview" is-label-hidden>
+              <template #icon><MonitorIcon :size="14" /></template>
+            </Tab>
+            <Tab value="code" label="Code" is-label-hidden>
+              <template #icon><Code2Icon :size="14" /></template>
+            </Tab>
+            <Tab value="theme" label="Theme" is-label-hidden>
+              <template #icon><PaletteIcon :size="14" /></template>
+            </Tab>
+          </TabList>
+        </template>
+        <template #endContent>
+          <Button :label="copied ? '✓ Copied' : 'Share'" variant="primary" size="md" @click="copyShareUrl" />
+        </template>
+      </TopNav>
+    </div>
+    <div class="pg-body">
     <!-- ———————— Left panel: editor ———————— -->
-    <div class="pg-left" :style="{width: fullscreen ? '0px' : `${leftWidth}px`}" v-show="!fullscreen">
-      <div class="pg-left-header">
-        <!-- Upstream renders the panel title as an h3 astryx-heading. -->
-        <h3 class="pg-title">Playground</h3>
+    <div
+      class="pg-left"
+      :style="{width: fullscreen || isMobile ? '100%' : `${leftWidth}px`}"
+      v-show="showEditorPanel && !fullscreen">
+      <div class="pg-left-header" :class="{'pg-left-header--mobile': isMobile}" :style="isMobile ? {justifyContent: 'flex-end'} : undefined" v-if="!isMobile || activeTab === 'code'">
+        <!-- Official: desktop has the Playground title; mobile has format only. -->
+        <h3 v-if="!isMobile" class="pg-title">Playground</h3>
         <div class="pg-left-header-actions">
           <!-- Upstream's Format action is icon-only (aria-label + tooltip). -->
-          <button type="button" class="pg-chrome-button" title="Format code" aria-label="Format code" @click="formatCode">
+          <button type="button" class="pg-chrome-button" title="Format code" aria-label="Format code" :disabled="activeTab !== 'code'" @click="formatCode">
             <WandSparklesIcon :size="16" />
           </button>
 
-          <div class="pg-menu-anchor">
+          <div v-if="!isMobile" class="pg-menu-anchor">
             <button type="button" class="pg-chrome-button" @click.stop="toggleMenu('themes')">
               <PaletteIcon :size="16" />
               <span>Themes</span>
+              <ChevronDownIcon :size="16" />
             </button>
             <div v-if="openMenu === 'themes'" class="pg-menu" role="menu">
               <button
@@ -442,10 +553,11 @@ function rebuild() {
             </div>
           </div>
 
-          <div class="pg-menu-anchor">
+          <div v-if="!isMobile" class="pg-menu-anchor">
             <button type="button" class="pg-chrome-button" @click.stop="toggleMenu('templates')">
               <Code2Icon :size="16" />
               <span>Templates</span>
+              <ChevronDownIcon :size="16" />
             </button>
             <div v-if="openMenu === 'templates'" class="pg-menu pg-menu--scroll" role="menu">
               <button
@@ -460,36 +572,6 @@ function rebuild() {
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Upstream switches editor views through an icon-only collapsed side
-           rail (Code2 / Palette icons, zero-size labels — no visible text).
-           This replication has no app-shell side nav, so the switcher stays a
-           tab strip above the editor, but it is icon-only with aria-labels +
-           tooltips exactly like upstream's rail. -->
-      <div class="pg-tabs" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          class="pg-tab pg-tab--icon"
-          :class="{'pg-tab--active': activeTab === 'code'}"
-          :aria-selected="activeTab === 'code'"
-          aria-label="Code Editor"
-          title="Code Editor"
-          @click="activeTab = 'code'">
-          <Code2Icon :size="16" />
-        </button>
-        <button
-          type="button"
-          role="tab"
-          class="pg-tab pg-tab--icon"
-          :class="{'pg-tab--active': activeTab === 'theme'}"
-          :aria-selected="activeTab === 'theme'"
-          aria-label="Theme Editor"
-          title="Theme Editor"
-          @click="activeTab = 'theme'">
-          <PaletteIcon :size="16" />
-        </button>
       </div>
 
       <div v-show="activeTab === 'code'" class="pg-editor-pane">
@@ -587,7 +669,7 @@ function rebuild() {
 
     <!-- ———————— Divider ———————— -->
     <div
-      v-show="!fullscreen"
+      v-show="!fullscreen && !isMobile"
       class="pg-divider"
       role="separator"
       aria-orientation="vertical"
@@ -596,16 +678,16 @@ function rebuild() {
       @pointerdown="onDividerDown" />
 
     <!-- ———————— Right panel: preview ———————— -->
-    <div class="pg-right">
-      <div class="pg-toolbar">
+    <div class="pg-right" v-show="showPreviewPanel">
+      <div v-if="!isMobile" class="pg-toolbar">
         <div class="pg-toolbar-group">
           <button
             type="button"
             class="pg-icon-button"
             title="Toggle light/dark"
             @click="previewMode = previewMode === 'dark' ? 'light' : 'dark'">
-            <SunIcon v-if="previewMode === 'dark'" :size="16" />
-            <MoonIcon v-else :size="16" />
+            <SunIcon v-if="previewMode === 'dark'" :size="20" />
+            <MoonIcon v-else :size="20" />
           </button>
 
           <div class="pg-segmented" role="group" aria-label="Viewport">
@@ -615,7 +697,7 @@ function rebuild() {
               :class="{'pg-segment--active': viewport === 'desktop'}"
               title="Desktop viewport"
               @click="viewport = 'desktop'">
-              <MonitorIcon :size="16" />
+              <MonitorIcon :size="20" />
             </button>
             <button
               type="button"
@@ -623,7 +705,7 @@ function rebuild() {
               :class="{'pg-segment--active': viewport === 'phone'}"
               title="Phone viewport"
               @click="viewport = 'phone'">
-              <SmartphoneIcon :size="16" />
+              <SmartphoneIcon :size="20" />
             </button>
           </div>
 
@@ -632,17 +714,10 @@ function rebuild() {
             class="pg-icon-button"
             :title="fullscreen ? 'Exit fullscreen' : 'Fullscreen'"
             @click="fullscreen = !fullscreen">
-            <Minimize2Icon v-if="fullscreen" :size="16" />
-            <Maximize2Icon v-else :size="16" />
+            <Minimize2Icon v-if="fullscreen" :size="20" />
+            <Maximize2Icon v-else :size="20" />
           </button>
 
-          <button
-            type="button"
-            class="pg-icon-button"
-            title="Rebuild preview"
-            @click="rebuild">
-            <RotateCwIcon :size="16" />
-          </button>
         </div>
 
         <div class="pg-toolbar-group">
@@ -666,8 +741,9 @@ function rebuild() {
           </button>
 
           <div class="pg-menu-anchor">
-            <button type="button" class="pg-chrome-button" @click.stop="toggleMenu('export')">
+            <button type="button" class="pg-export-button" @click.stop="toggleMenu('export')">
               <span>Export</span>
+              <ExternalLinkIcon :size="16" />
             </button>
             <div v-if="openMenu === 'export'" class="pg-menu pg-menu--right" role="menu">
               <button type="button" class="pg-menu-item" role="menuitem" @click="copyShareUrl">
@@ -688,34 +764,99 @@ function rebuild() {
         <pre class="pg-error-text">{{ previewError }}</pre>
       </div>
 
+      <Text type="supporting" color="secondary" class="pg-preview-notice">
+        Ephemeral preview: no local storage or parent-page access.
+        Reloading or navigating the preview resets runtime state, then
+        restores your code and theme.
+      </Text>
+
       <PreviewStage
         v-if="frame"
         :key="frame.key"
         :src="frame.src"
         :generation="frame.key"
-        :viewport="viewport"
+        :viewport="isMobile ? 'phone' : viewport"
         :fullscreen="fullscreen"
         :resizing="resizing"
         @frame-load="handleFrameLoad"
         @frame-mounted="attachFrame" />
-
-      <!-- Upstream renders the ephemeral-preview notice only outside
-           development (`process.env.NODE_ENV !== 'development'`); the upstream
-           dev server this site replicates never shows it, so it is not
-           rendered here either. -->
+    </div>
     </div>
   </div>
+  </AppShell>
 </template>
 
 <style scoped>
+.pg-appshell {
+  min-height: 100dvh;
+  height: 100dvh;
+}
+.pg-appshell :deep(.astryx-app-shell),
+.pg-appshell :deep(.astryx-app-shell-content),
+.pg-appshell :deep(.astryx-app-shell-layout-content) {
+  min-height: 100%;
+  height: 100%;
+}
+.pg-port-banner {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 20;
+}
+.pg-brand-mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  color: var(--astryx-color-brand, var(--color-brand));
+}
+.pg-brand-mark :deep(svg) {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
 .pg-shell {
   display: flex;
+  flex-direction: column;
   min-height: 0;
-  /* The site header is fixed at 48px; the playground fills the viewport
-     below it (upstream's full-height app shell). */
-  height: calc(100dvh - 48px);
-  margin-block-start: 48px;
+  /* Official playground AppShell is full-viewport; no 48px site TopNav. */
+  height: 100%;
+  margin-block-start: 0;
   overflow: hidden;
+}
+.pg-mobile-top {
+  flex-shrink: 0;
+}
+.pg-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.pg-left-header--mobile {
+  justify-content: flex-end;
+}
+.pg-preview-notice {
+  flex-shrink: 0;
+  padding-inline: var(--spacing-4, 16px);
+  padding-block-end: var(--spacing-2, 8px);
+}
+.pg-export-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 12px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--astryx-color-background-primary, #1a1a1a);
+  color: var(--astryx-color-text-on-primary, #fff);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pg-export-button:hover {
+  filter: brightness(1.08);
 }
 
 /* ———————— Left panel ———————— */
@@ -931,7 +1072,7 @@ function rebuild() {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: var(--astryx-color-surface-secondary, rgba(0, 0, 0, 0.02));
+  background: var(--astryx-color-background-muted, var(--color-background-muted, rgba(0, 0, 0, 0.02)));
 }
 
 .pg-toolbar {

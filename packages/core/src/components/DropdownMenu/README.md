@@ -153,7 +153,7 @@ Item / Indicator 已改为复用（`MenuRow` 组合 Item，`MenuIndicator` 组�
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/DropdownMenu   # 8 files / 40 tests
 node scripts/parity/parity-css.mjs DropdownMenu   # keys 72 · ✅ 54 · ⚠️ 18（14 占位 + 4 动态值）· ❌ 0
 node scripts/parity/parity-dom.mjs DropdownMenu DropdownMenuCheckboxItem \

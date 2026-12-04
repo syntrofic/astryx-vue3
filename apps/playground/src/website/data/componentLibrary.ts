@@ -445,11 +445,29 @@ export function hasExampleBlocks(name: string): boolean {
   return `./example-blocks/${name}.json` in exampleBlockLoaders;
 }
 
+/**
+ * Prerendered upstream markup points images at Next.js' optimizer
+ * (`/_next/image?url=%2Ftemplate-assets%2F…&w=…&q=…`). This static site serves
+ * the same originals from /template-assets, so point the markup there.
+ */
+const NEXT_IMAGE = /\/_next\/image\?url=([^&"\s]+)(?:&(?:amp;)?[wq]=\d+)*/g;
+export function localizeUpstreamHtml(html: string): string {
+  return html.replace(NEXT_IMAGE, (_match, encoded: string) => decodeURIComponent(encoded));
+}
+
+function localizePayload(payload: ComponentExamplePayload): ComponentExamplePayload {
+  return {
+    ...payload,
+    examples: payload.examples.map(example => (example.html ? {...example, html: localizeUpstreamHtml(example.html)} : example)),
+    showcase: payload.showcase?.html ? {...payload.showcase, html: localizeUpstreamHtml(payload.showcase.html)} : payload.showcase,
+  };
+}
+
 export function loadComponentExamples(name: string): Promise<ComponentExamplePayload | null> {
   let pending = exampleBlockCache.get(name);
   if (!pending) {
     const loader = exampleBlockLoaders[`./example-blocks/${name}.json`];
-    pending = loader ? loader().catch(() => null) : Promise.resolve(null);
+    pending = loader ? loader().then(localizePayload).catch(() => null) : Promise.resolve(null);
     exampleBlockCache.set(name, pending);
   }
   return pending;

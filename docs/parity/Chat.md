@@ -107,7 +107,7 @@ ChatLayout 使用默认插槽的渲染结果判断空态。空节点和条件关
 ## 验收命令
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Chat
 node scripts/parity/parity-css.mjs Chat
 node scripts/parity/parity-dom.mjs ChatMessage ChatMessageBubble ChatMessageList ChatMessageMetadata \

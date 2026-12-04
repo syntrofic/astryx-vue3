@@ -65,7 +65,7 @@ const visibleTints = computed(() => tints.filter(([mode]) =>
         :rows="POLICIES.map(row => [row.policy + ' — ' + row.status, row.survives, row.forIt, row.againstIt])" />
       <Card v-if="conflict" :padding="4">
         <VStack :gap="2">
-          <HStack :gap="2" v-align="center" wrap="wrap">
+          <HStack :gap="2" vAlign="center" wrap="wrap">
             <Text weight="semibold">This is a change of published policy, not a bug fix</Text>
             <Badge variant="error" label="Reversal" />
           </HStack>

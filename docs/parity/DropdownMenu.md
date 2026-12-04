@@ -139,7 +139,7 @@
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/DropdownMenu   # 8 files / 41 tests
 node scripts/parity/parity-css.mjs DropdownMenu   # keys 72 · ✅ 54 · ⚠️ 18 · ❌ 0 · 占位 14
 # 7 个组件单元（含行组件）：fixtures ✅ 47 / ❌ 0

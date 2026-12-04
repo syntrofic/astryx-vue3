@@ -6,7 +6,7 @@ import {HStack} from '@syntrofic/core/Layout';
 </script>
 
 <template>
-  <HStack :gap="4" v-align="center" wrap="wrap">
+  <HStack :gap="4" vAlign="center" wrap="wrap">
     <Avatar name="Online User" size="xl">
       <template #status>
         <AvatarStatusDot variant="success" label="Online" />

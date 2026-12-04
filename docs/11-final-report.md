@@ -54,9 +54,9 @@
 ## 5. 如何复跑验收
 
 ```bash
-cd /Users/fengyuchen/Desktop/syntrofic-ui
+cd $REPO_ROOT
 export PATH=$PWD/.tools/node/bin:$PATH
-export PNPM=/Users/fengyuchen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/pnpm/bin/pnpm.mjs
+export PNPM=/path/to/pnpm.mjs
 
 node_modules/.bin/vue-tsc --noEmit -p packages/core/tsconfig.json   # 1 类型
 node_modules/.bin/vitest run                                        # 2 单测

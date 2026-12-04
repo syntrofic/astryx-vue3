@@ -24,7 +24,7 @@ function leave(event: FocusEvent): void {
 }
 </script>
 <template>
-  <HStack v-align="center" width="100%" @mouseenter="hovered = true" @mouseleave="hovered = false"
+  <HStack vAlign="center" width="100%" @mouseenter="hovered = true" @mouseleave="hovered = false"
     @focusin="focused = true" @focusout="leave">
     <StackItem size="fill">
       <Selector :label="`Model ${index + 1}`" is-label-hidden size="lg"

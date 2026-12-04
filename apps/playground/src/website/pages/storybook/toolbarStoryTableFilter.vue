@@ -85,7 +85,7 @@ const ClauseSelect = defineComponent({
   <Section variant="transparent" :padding="2" width="100%" height="100%">
     <Toolbar label="Job filters" size="sm" :dividers="['bottom']">
       <template #start>
-        <HStack :gap="2" v-align="center" wrap="nowrap" :xstyle="toolbarRow">
+        <HStack :gap="2" vAlign="center" wrap="nowrap" :xstyle="toolbarRow">
           <StackItem :xstyle="searchSlot">
             <TextInput v-model:value="search" label="Search jobs" is-label-hidden placeholder="Search" size="sm" width="100%" :start-icon="searchIcon()" has-clear />
           </StackItem>
@@ -105,7 +105,7 @@ const ClauseSelect = defineComponent({
                 </Popover>
               </template>
             </OverflowList>
-            <HStack :gap="2" v-align="center" wrap="nowrap" :xstyle="readout">
+            <HStack :gap="2" vAlign="center" wrap="nowrap" :xstyle="readout">
               <Text type="supporting" color="secondary">{{ results.length }} of {{ jobs.length }}</Text>
               <template v-if="hasFilters">
                 <Text type="supporting" color="secondary">•</Text>

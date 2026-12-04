@@ -1,103 +1,75 @@
 <script setup lang="ts">
 /**
- * 文档侧栏 —— 移植上游 apps/docsite 的 DocsSidebarItems 行为：
- * - Documentation 平铺两项（Getting Started、What's New）
- * - Guide / Foundations / Libraries / Canary libraries 分组（默认展开）
- * - 有子项的条目可折叠；进入子页时父项自动展开，手动折叠保持到下次导航
+ * Docs side navigation. The tree (four hidden-header sections: the two
+ * top-level pages, then Guide / Foundations / Libraries as collapsible
+ * families) is data/docsSidebar.generated.json. Top-level families start
+ * expanded; nested families open when they hold the current page.
  */
-import {computed, ref, watch} from 'vue';
+import {ref, watch} from 'vue';
 import {SideNav, SideNavItem, SideNavSection} from '@syntrofic/core/SideNav';
-import {docsSidebarGroups, type DocsNavItem} from './docsNav';
-import {FlaskConical} from './lucideIcons';
+import groupsData from '../../data/docsSidebar.generated.json';
+
+interface Node { label: string; href?: string; children?: Node[] }
+const groups = groupsData as Node[][];
 
 const props = defineProps<{
-  /** 当前 docs 页 slug（canonical），或 changelog 等。 */
+  /** Current docs slug (canonical), or `changelog`. */
   currentSlug: string;
 }>();
 
-const data = computed(() => docsSidebarGroups());
+const currentHref = () => (props.currentSlug === 'changelog' ? '/changelog' : `/docs/${props.currentSlug}`);
+const keyOf = (n: Node) => `${n.label}|${n.children?.length ?? 0}`;
+const holds = (n: Node): boolean =>
+  !!n.children?.some(c => c.href === currentHref() || holds(c));
 
-/* ---- 折叠状态（上游：路径变化时若当前页是某父项的子项则强制展开父项） ---- */
-const collapsed = ref<Record<string, boolean>>({});
-
-function itemContainsSlug(item: DocsNavItem, slug: string): boolean {
-  return item.slug === slug || item.children.some(child => child.slug === slug);
-}
-
-watch(
-  () => props.currentSlug,
-  slug => {
-    for (const group of data.value.groups) {
-      for (const item of group.items) {
-        if (item.children.length > 0 && item.slug !== slug && itemContainsSlug(item, slug)) {
-          collapsed.value = {...collapsed.value, [item.slug]: false};
-        }
-      }
+/** Explicit toggles; absent keys fall back to the default for the level. */
+const toggled = ref<Record<string, boolean>>({});
+watch(() => props.currentSlug, () => {
+  const next = {...toggled.value};
+  const visit = (nodes: Node[]) => {
+    for (const n of nodes) {
+      if (n.children && holds(n)) next[keyOf(n)] = false;
+      if (n.children) visit(n.children);
     }
-  },
-  {immediate: true},
-);
+  };
+  groups.forEach(visit);
+  toggled.value = next;
+}, {immediate: true});
 
-function setCollapsed(slug: string, value: boolean) {
-  collapsed.value = {...collapsed.value, [slug]: value};
-}
-
-function isSelected(item: DocsNavItem): boolean {
-  return item.slug === props.currentSlug;
-}
+const isCollapsed = (n: Node, topLevel: boolean) => toggled.value[keyOf(n)] ?? (topLevel ? false : !(holds(n) || (!!n.href && n.href === currentHref())));
+const setCollapsed = (n: Node, value: boolean) => { toggled.value = {...toggled.value, [keyOf(n)]: value}; };
+const hrefOf = (n: Node) => `#${n.href}`;
 </script>
 
 <template>
   <SideNav width="260" class="docs-sidenav">
-    <SideNavSection label="Documentation" :collapsible="false">
-      <SideNavItem
-        v-for="item in data.documentation"
-        :key="item.slug"
-        :label="item.label"
-        :href="item.href"
-        :is-selected="item.slug === 'changelog' ? currentSlug === 'changelog' : isSelected(item)" />
-    </SideNavSection>
-    <SideNavSection
-      v-for="group in data.groups"
-      :key="group.id"
-      :label="group.label"
-      :collapsible="true"
-      :default-is-collapsed="false">
-      <template v-for="item in group.items" :key="item.slug">
-        <SideNavItem
-          v-if="item.children.length > 0"
-          :label="item.label"
-          :href="item.href"
-          :is-selected="isSelected(item)"
-          :collapsible="{
-            isCollapsed: collapsed[item.slug] ?? true,
-            onCollapsedChange: (value: boolean) => setCollapsed(item.slug, value),
-          }">
-          <SideNavItem
-            v-for="child in item.children"
-            :key="child.slug"
-            :label="child.label"
-            :href="child.href"
-            :is-selected="isSelected(child)" />
-        </SideNavItem>
+    <SideNavSection v-for="(items, gi) in groups" :key="gi" title="Documentation" is-header-hidden>
+      <template v-for="n in items" :key="keyOf(n)">
+        <SideNavItem v-if="!n.children" :label="n.label" :href="hrefOf(n)" :is-selected="n.href === currentHref()" />
         <SideNavItem
           v-else
-          :label="item.label"
-          :href="item.href"
-          :is-selected="isSelected(item)">
-          <template v-if="group.id === 'canary'" #endContent>
-            <component :is="FlaskConical" class="docs-canary-flask" />
+          :label="n.label"
+          :href="n.href ? hrefOf(n) : undefined"
+          :is-selected="!!n.href && n.href === currentHref()"
+          :collapsible="{isCollapsed: isCollapsed(n, true), onCollapsedChange: (v: boolean) => setCollapsed(n, v)}">
+          <template v-for="c in n.children" :key="keyOf(c)">
+            <SideNavItem v-if="!c.children" :label="c.label" :href="hrefOf(c)" :is-selected="c.href === currentHref()" />
+            <SideNavItem
+              v-else
+              :label="c.label"
+              :href="c.href ? hrefOf(c) : undefined"
+              :is-selected="!!c.href && c.href === currentHref()"
+              :collapsible="{isCollapsed: isCollapsed(c, false), onCollapsedChange: (v: boolean) => setCollapsed(c, v)}">
+              <SideNavItem
+                v-for="g in c.children"
+                :key="keyOf(g)"
+                :label="g.label"
+                :href="hrefOf(g)"
+                :is-selected="g.href === currentHref()" />
+            </SideNavItem>
           </template>
         </SideNavItem>
       </template>
     </SideNavSection>
   </SideNav>
 </template>
-
-<style scoped>
-.docs-canary-flask {
-  width: 14px;
-  height: 14px;
-  color: var(--color-text-secondary);
-}
-</style>

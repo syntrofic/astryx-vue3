@@ -135,7 +135,7 @@ hover overflow 菜单、全宽 mega menu、mega 条目与推荐卡；配合
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/TopNav   # 42 cases（TopNav 8）
 node scripts/parity/parity-dom.mjs TopNav TopNavHeading TopNavItem TopNavMenu \
   TopNavMegaMenu TopNavMegaMenuItem TopNavMegaMenuFeaturedCard     # 35 fixtures 全绿

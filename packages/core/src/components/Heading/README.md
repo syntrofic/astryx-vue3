@@ -83,7 +83,7 @@ import {Heading} from '@syntrofic/core/Heading';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Heading/Heading.test.ts   # 11 passed
 node scripts/parity/parity-dom.mjs Heading   # fixtures ✅ 34 / ❌ 0
 node scripts/parity/parity-css.mjs Heading   # ⚠️ 覆盖不足（共享 style 模块，见 parity 文档）

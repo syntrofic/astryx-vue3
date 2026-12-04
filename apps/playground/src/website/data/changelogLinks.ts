@@ -1,15 +1,30 @@
 // Adapted from Astryx docsite changelogLinkify.ts, © Meta Platforms, Inc. and affiliates (MIT).
-import {allComponentEntries} from './componentLibrary';
+import {allComponentEntries, componentPackages} from './componentLibrary';
 
 const repo = 'https://github.com/meta/astryx';
 const host = new URL(repo).origin;
 const RELEASE_HEADING = /^#\s+\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+// Same opaque-span regex as official changelogLinkify.ts. A CommonMark-accurate
+// matcher would avoid splicing links into later chips, but official live
+// output keeps this regex, including those splices for production components.
 const OPAQUE_SPAN = /```[\s\S]*?```|`[^`]+`|\[[^\]]*\]\([^)]*\)/g;
 
+// Official production docs (astryx.atmeta.com) 404 canary-only packages
+// (lab, charts, vega). Their changelog linkifier therefore never rewrites
+// names such as VideoPlayer; including them here turns desynchronized gaps
+// into visible `[VideoPlayer](/components/VideoPlayer)` chips.
+const productionPackages = new Set(
+  componentPackages.filter(pkg => pkg.canaryOnly !== true).map(pkg => pkg.name),
+);
+
 const nameToHref = new Map<string, string>();
-for (const {name} of allComponentEntries) {
-  nameToHref.set(name, `#/components/${name}`);
-  nameToHref.set('XDS' + name, `#/components/${name}`);
+for (const {name, packageName} of allComponentEntries) {
+  if (!productionPackages.has(packageName)) continue;
+  // Official changelogLinkify writes /components/Name (HTML paths).
+  // Hash routes are applied at render via toSiteHref.
+  nameToHref.set(name, `/components/${name}`);
+  nameToHref.set('XDS' + name, `/components/${name}`);
 }
 const sortedNames = [...nameToHref.keys()].sort((a, b) => b.length - a.length);
 const componentPattern = sortedNames.length === 0 ? null : new RegExp(
@@ -17,16 +32,21 @@ const componentPattern = sortedNames.length === 0 ? null : new RegExp(
   'g',
 );
 
+function replaceNames(text: string): string {
+  if (componentPattern == null) return text;
+  componentPattern.lastIndex = 0;
+  return text.replace(componentPattern, match => `[${match}](${nameToHref.get(match)})`);
+}
+
 function linkifyComponents(markdown: string): string {
   if (componentPattern == null) return markdown;
-  const linkify = (text: string) => text.replace(componentPattern, match => `[${match}](${nameToHref.get(match)})`);
   let out = '';
   let lastIndex = 0;
   for (const span of markdown.matchAll(OPAQUE_SPAN)) {
-    out += linkify(markdown.slice(lastIndex, span.index)) + span[0];
+    out += replaceNames(markdown.slice(lastIndex, span.index)) + span[0];
     lastIndex = span.index + span[0].length;
   }
-  return out + linkify(markdown.slice(lastIndex));
+  return out + replaceNames(markdown.slice(lastIndex));
 }
 
 function addEmptyReleasePlaceholders(markdown: string): string {

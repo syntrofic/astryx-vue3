@@ -12,7 +12,7 @@ const DATE = '2026-02-19T17:00:00Z';
       <Text type="supporting" color="secondary">
         User-facing with timezone
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center">
+      <Stack direction="horizontal" :gap="4" vAlign="center">
         <Timestamp
           :value="DATE"
           format="date_time"
@@ -31,7 +31,7 @@ const DATE = '2026-02-19T17:00:00Z';
       <Text type="supporting" color="secondary">
         System formats stay machine-readable — never suffixed with a zone
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center">
+      <Stack direction="horizontal" :gap="4" vAlign="center">
         <Timestamp
           :value="DATE"
           format="system_date_time"

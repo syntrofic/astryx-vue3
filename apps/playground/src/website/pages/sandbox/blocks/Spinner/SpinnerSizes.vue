@@ -6,7 +6,7 @@ import {HStack} from '@syntrofic/core/Layout';
 </script>
 
 <template>
-  <HStack :gap="4" v-align="center">
+  <HStack :gap="4" vAlign="center">
     <Spinner size="sm" />
     <Spinner size="md" />
     <Spinner size="lg" />

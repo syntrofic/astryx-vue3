@@ -99,7 +99,7 @@ const visibilities: Record<string, string> = {invite: 'Invite only', domain: 'Sa
   <Layout height="fill" :content-width="720" :padding="5">
     <template #header>
       <LayoutHeader>
-        <HStack h-align="between" v-align="center" :gap="3">
+        <HStack h-align="between" vAlign="center" :gap="3">
           <Heading :level="1">Create workspace</Heading>
           <Button label="Cancel" variant="ghost" @click="toast({body: 'Demo: workspace creation would be cancelled here', uniqueID: 'cancel-workspace'})" />
         </HStack>
@@ -157,7 +157,7 @@ const visibilities: Record<string, string> = {invite: 'Invite only', domain: 'Sa
               <Switch v-model:value="fields.digest" label="Weekly usage digest"
                 description="Email admins a summary of seats and activity every Monday." label-position="start" label-spacing="spread" />
               <Card variant="muted" :padding="5">
-                <HStack :gap="3" v-align="center" h-align="between">
+                <HStack :gap="3" vAlign="center" h-align="between">
                   <VStack :gap="0.5">
                     <Text type="label">Estimated monthly cost</Text>
                     <Text type="supporting" color="secondary">{{ fields.seats }} seats × {{ money(pricePerSeat) }}</Text>
@@ -193,7 +193,7 @@ const visibilities: Record<string, string> = {invite: 'Invite only', domain: 'Sa
     </template>
     <template #footer>
       <LayoutFooter>
-        <HStack :gap="3" v-align="center">
+        <HStack :gap="3" vAlign="center">
           <Button v-if="step === 1" label="Skip" variant="ghost" @click="skip" />
           <StackItem size="fill" />
           <Button label="Back" variant="secondary" :is-disabled="step === 0" @click="goTo(step - 1)" />

@@ -420,6 +420,71 @@ export const stoneIconRegistry = {
       }
     ]
   },
+  "drag": {
+    "viewBox": "0 0 24 24",
+    "attrs": {
+      "xmlns": "http://www.w3.org/2000/svg",
+      "width": "1em",
+      "height": "1em",
+      "fill": "none",
+      "stroke": "currentColor",
+      "stroke-width": "2",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "class": "lucide lucide-grip-vertical",
+      "aria-hidden": "true"
+    },
+    "nodes": [
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "12",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "5",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "19",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "12",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "5",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "19",
+          "r": "1"
+        }
+      }
+    ]
+  },
   "error": {
     "viewBox": "0 0 24 24",
     "attrs": {

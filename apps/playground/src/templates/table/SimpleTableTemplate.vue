@@ -203,7 +203,7 @@ const columns: TableColumn<MemberRow>[] = [
     <template #header>
       <LayoutHeader has-divider :padding="4">
         <VStack :gap="4">
-          <HStack wrap="wrap" :gap="3" v-align="center">
+          <HStack wrap="wrap" :gap="3" vAlign="center">
             <StackItem size="fill">
               <Heading :level="1">Members</Heading>
             </StackItem>

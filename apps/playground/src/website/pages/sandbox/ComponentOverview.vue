@@ -22,12 +22,12 @@ const updates = ref(false);
     <Divider />
     <VStack :gap="3">
       <Heading :level="2">Buttons</Heading>
-      <HStack :gap="3" v-align="center" wrap="wrap">
+      <HStack :gap="3" vAlign="center" wrap="wrap">
         <Button label="Primary" variant="primary" />
         <Button label="Secondary" variant="secondary" />
         <Button label="Ghost" variant="ghost" />
       </HStack>
-      <HStack :gap="3" v-align="center" wrap="wrap">
+      <HStack :gap="3" vAlign="center" wrap="wrap">
         <Button label="Small" size="sm" />
         <Button label="Medium" size="md" />
         <Button label="Large" size="lg" />
@@ -36,7 +36,7 @@ const updates = ref(false);
     <Divider />
     <VStack :gap="3">
       <Heading :level="2">Badges</Heading>
-      <HStack :gap="3" v-align="center" wrap="wrap">
+      <HStack :gap="3" vAlign="center" wrap="wrap">
         <Badge variant="info" label="Info" />
         <Badge variant="success" label="Success" />
         <Badge variant="warning" label="Warning" />

@@ -159,7 +159,7 @@ import RouterLink from 'vue-router'; // 示例：自定义 router 组件
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Link/Link.test.ts   # 20 passed
 node scripts/parity/parity-dom.mjs Link   # fixtures ✅ 30 / ❌ 0
 node scripts/parity/parity-css.mjs Link   # keys 15 · ✅ 15 · ❌ 0
@@ -200,7 +200,7 @@ node scripts/parity/parity-css.mjs Link   # keys 15 · ✅ 15 · ❌ 0
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs Link
 #   Link（30 fixtures）→ fixtures ✅ 30 / ❌ 0

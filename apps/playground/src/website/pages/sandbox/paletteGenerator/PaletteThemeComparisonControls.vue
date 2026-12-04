@@ -36,7 +36,7 @@ function changeTheme(id: string | undefined | null) {
     <Text type="supporting" color="secondary">
       Theme comparisons use the full 21-stop reference and each theme's supported mode. Matcha and Chocolate do not yet publish complete tonal ramps.
     </Text>
-    <HStack :gap="2" v-align="center" class="best-fit">
+    <HStack :gap="2" vAlign="center" class="best-fit">
       <Text type="supporting" color="secondary">Best-fit starting point: {{ suggestedVibrancy }}%</Text>
       <Button
         v-if="vibrancy !== suggestedVibrancy"

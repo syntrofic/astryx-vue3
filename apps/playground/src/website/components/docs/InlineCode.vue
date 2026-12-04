@@ -6,6 +6,7 @@
  */
 import {computed} from 'vue';
 import {Code} from '@syntrofic/core/CodeBlock';
+import {Text} from '@syntrofic/core/Text';
 import {linkifyCode, toSiteHref} from './linkify';
 
 const props = defineProps<{children: string}>();
@@ -17,7 +18,7 @@ const href = computed(() => {
 
 <template>
   <a v-if="href" :href="href" class="docs-prose-link docs-prose-link--chip docs-inline-code-link">
-    <Code>{{ children }}</Code>
+    <Text as="span" type="body" display="block"><Code>{{ children }}</Code></Text>
   </a>
   <Code v-else>{{ children }}</Code>
 </template>

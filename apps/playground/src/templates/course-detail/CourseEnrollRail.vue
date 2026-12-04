@@ -32,7 +32,7 @@ function playLesson() {
   <Card :padding="5">
     <VStack :gap="4">
       <VStack :gap="1">
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <Text type="display-3">{{ fmt(COURSE.price) }}</Text>
           <Text type="body" color="secondary" has-strikethrough>{{ fmt(COURSE.compareAt) }}</Text>
           <Badge variant="error" label="Sale" />
@@ -64,7 +64,7 @@ function playLesson() {
       <Divider />
       <VStack :gap="2">
         <Text type="label">This course includes</Text>
-        <HStack v-for="item in INCLUDES" :key="item" :gap="2" v-align="start">
+        <HStack v-for="item in INCLUDES" :key="item" :gap="2" vAlign="start">
           <Icon icon="check" size="sm" />
           <Text type="body" color="secondary">{{ item }}</Text>
         </HStack>

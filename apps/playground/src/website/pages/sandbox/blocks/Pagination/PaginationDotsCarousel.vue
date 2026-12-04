@@ -48,7 +48,7 @@ const review = computed(() => REVIEWS[page.value - 1] ?? REVIEWS[0]!);
           <Icon v-for="star in review.stars" :key="star" :icon="StarIcon" size="sm" color="warning" />
         </Stack>
         <Text type="body">{{ review.quote }}</Text>
-        <Stack direction="horizontal" :gap="3" v-align="center" h-align="start">
+        <Stack direction="horizontal" :gap="3" vAlign="center" h-align="start">
           <Avatar :name="review.name" size="md" />
           <Stack direction="vertical" :gap="0">
             <Text type="supporting" weight="bold">{{ review.name }}</Text>

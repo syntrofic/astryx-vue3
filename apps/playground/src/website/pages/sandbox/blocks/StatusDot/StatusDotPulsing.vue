@@ -6,7 +6,7 @@ import {HStack} from '@syntrofic/core/Layout';
 </script>
 
 <template>
-  <HStack :gap="2" v-align="center">
+  <HStack :gap="2" vAlign="center">
     <StatusDot variant="success" label="Live" is-pulsing />
     <StatusDot variant="warning" label="Processing" is-pulsing />
     <StatusDot variant="error" label="Error" is-pulsing />

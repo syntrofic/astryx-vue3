@@ -148,6 +148,7 @@ export const stoneTheme = {
     "--color-warning-muted": "light-dark(#f4e1b7, #d9c794)",
     "--color-border": "light-dark(#e2e2e8, #f0f0f91a)",
     "--color-border-emphasized": "light-dark(#848489, #5e5e64)",
+    "--color-border-control": "light-dark(#848489, #77777c)",
     "--color-skeleton": "light-dark(#d4d3dd, #5e5e64)",
     "--color-shadow": "light-dark(#25252a1a, #0000004d)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",

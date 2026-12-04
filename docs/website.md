@@ -28,13 +28,13 @@
 环境（与仓库其它验收一致）：
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 ```
 
 开发预览（端口 5199）：
 
 ```bash
-cd /Users/fengyuchen/Desktop/syntrofic-ui
+cd $REPO_ROOT
 node $PNPM dev        # 等价于 pnpm --filter @syntrofic/playground dev
 # 打开 http://localhost:5199/
 ```

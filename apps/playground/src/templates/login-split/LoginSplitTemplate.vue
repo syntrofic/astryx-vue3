@@ -60,7 +60,7 @@ onUnmounted(() => clearTimeout(timer));
           <Grid :columns="columns" :gap="8" align="stretch" class="tpl-login-split__grid">
             <Section variant="transparent" :padding="0" height="100%">
               <VStack :gap="4" height="100%">
-                <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center">
                   <Icon :icon="AppsIcon" />
                   <Text type="body" weight="bold">Product Inc.</Text>
                 </HStack>

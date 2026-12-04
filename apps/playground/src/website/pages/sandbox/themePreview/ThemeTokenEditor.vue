@@ -99,7 +99,7 @@ function commitOpacity() {
     </TabList>
     <div class="theme-token-editor__preview" :style="{background: previewColor}" :aria-label="`Preview: ${previewColor}`" />
     <VStack :gap="2">
-      <HStack v-if="tab === 'custom'" :gap="2" v-align="center">
+      <HStack v-if="tab === 'custom'" :gap="2" vAlign="center">
         <Text type="supporting" color="secondary" class="theme-token-editor__label">Hex</Text>
         <div class="theme-token-editor__input">
           <TextInput :label="`Hex value for ${token} (${mode})`" is-label-hidden size="sm" :value="custom"
@@ -113,20 +113,20 @@ function commitOpacity() {
         </div>
       </HStack>
       <template v-else>
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <Text type="supporting" color="secondary" class="theme-token-editor__label">Ramp</Text>
           <select v-model="rampName" :aria-label="`Ramp for ${token} (${mode})`" @change="choosePalette">
             <option v-for="candidate in rampSeeds" :key="candidate.name" :value="candidate.name">{{ candidate.name }}</option>
           </select>
         </HStack>
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <Text type="supporting" color="secondary" class="theme-token-editor__label">Tone</Text>
           <select v-model="tone" :aria-label="`Tone for ${token} (${mode})`" @change="choosePalette">
             <option v-for="stop in TONE_STEPS" :key="stop" :value="stop">T{{ stop }}</option>
           </select>
         </HStack>
       </template>
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <Text type="supporting" color="secondary" class="theme-token-editor__label">Opacity</Text>
         <div class="theme-token-editor__input">
           <input :value="opacityDraft" type="number" min="0" max="100" step="1" class="theme-token-editor__opacity"

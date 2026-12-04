@@ -21,7 +21,7 @@ const href = '#/sandbox/pages/navigation';
       <Heading :level="1">Navigation Alignment</Heading>
       <Text type="body" color="secondary">Explore how nav items can be positioned left, center, or right using TopNav's slot-based API.</Text>
     </VStack>
-    <HStack :gap="3" v-align="center" wrap="wrap">
+    <HStack :gap="3" vAlign="center" wrap="wrap">
       <Text weight="bold">Alignment:</Text>
       <Button v-for="option in options" :key="option.value" :label="option.label" size="sm"
         :variant="alignment === option.value ? 'primary' : 'secondary'" :aria-pressed="alignment === option.value"

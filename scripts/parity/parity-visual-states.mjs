@@ -2301,7 +2301,7 @@ function buildReport({results, runMeta, thresholds, options}) {
   lines.push('## 8. 命令与接入建议');
   lines.push('');
   lines.push('```bash');
-  lines.push('export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH');
+  lines.push('export PATH=$REPO_ROOT/.tools/node/bin:$PATH');
   lines.push('');
   lines.push('node scripts/parity/parity-visual-states.mjs                  # 10 个代表组件（默认）');
   lines.push('node scripts/parity/parity-visual-states.mjs Button Dialog    # 指定组件');

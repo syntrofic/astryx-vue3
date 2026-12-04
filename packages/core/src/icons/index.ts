@@ -8,9 +8,9 @@
  * @position 图标数据层：与组件层（components/Icon）解耦，数据由脚本从官方源码生成，勿手改。
  *
  * 官方两套图标来源：
- * - `@astryxdesign/core` 的 `defaultIcons`：30 个内联 SVG 兜底图标（其中 1 个 namespaced 键
+ * - `@astryxdesign/core` 的 `defaultIcons`：31 个内联 SVG 兜底图标（其中 1 个 namespaced 键
  *   `numberInput:stepperDown`），24x24 viewBox、stroke 1.5、currentColor。
- * - 7 套官方主题的 `<theme>IconRegistry`：29 个语义名 → lucide-react 组件；SVG 由
+ * - 7 套官方主题的 `<theme>IconRegistry`：30 个语义名 → lucide-react 组件；SVG 由
  *   lucide-react@1.78 的图标数据按其默认属性渲染（2px stroke、24 viewBox、class="lucide …"）。
  *
  * 数据形状 `IconGlyph = {viewBox, attrs, nodes}` 是官方「图标条目 = React 元素」的 Vue 等价物：
@@ -67,10 +67,10 @@ export function isIconGlyph(value: unknown): value is IconGlyph {
 /** 图标条目可渲染的 Vue 值。 */
 export type IconRenderable = IconGlyph | VNodeChild;
 
-/** 官方内置兜底图标注册表（30 个，含 namespaced 键）。 */
+/** 官方内置兜底图标注册表（31 个，含 namespaced 键）。 */
 export const defaultIconRegistry: IconGlyphTable = defaultIconGlyphs;
 
-/** 主题图标用到的 lucide 图形表（29 个，按 lucide 图形名索引）。 */
+/** 主题图标用到的 lucide 图形表（30 个，按 lucide 图形名索引）。 */
 export const lucideIconRegistry: IconGlyphTable = lucideIconGlyphs;
 
 /** 官方主题 slug 列表。 */

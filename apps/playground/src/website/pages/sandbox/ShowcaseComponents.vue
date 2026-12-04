@@ -42,7 +42,7 @@ const compact = ref(false);
           <Heading :level="3">Components</Heading>
           <div class="showcase-components__count">48</div>
           <Text type="supporting" color="secondary">+12 this quarter</Text>
-          <HStack :gap="1" v-align="end">
+          <HStack :gap="1" vAlign="end">
             <div v-for="(height, index) in barHeights" :key="index" class="showcase-components__bar" :style="{height: `${height}px`}" />
           </HStack>
           <Text type="supporting" color="secondary">Coverage → 87%</Text>

@@ -134,12 +134,12 @@ onBeforeUnmount(() => {
         <div class="color-studio__controls">
           <VStack :gap="5">
             <Text v-if="copyStatus === 'Clipboard unavailable'" type="supporting" role="status">{{ copyStatus }}</Text>
-            <HStack v-align="center" h-align="between">
+            <HStack vAlign="center" h-align="between">
               <Text type="supporting" color="secondary">Steps</Text>
               <NumberInput label="Steps" is-label-hidden :value="stepCount" :min="2" :max="41" :step="1" size="sm"
                 :onChange="changeStepCount" />
             </HStack>
-            <HStack v-align="center" h-align="between" :gap="3">
+            <HStack vAlign="center" h-align="between" :gap="3">
               <Text type="supporting" color="secondary" class="color-studio__fixed">Vibrancy</Text>
               <div class="color-studio__grow">
                 <Slider label="Vibrancy" is-label-hidden :min="50" :max="200" :step="10" :value="vibrancy * 100"
@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
                   @change="value => { if (typeof value === 'number') vibrancy = value / 100; }" />
               </div>
             </HStack>
-            <HStack v-align="center" h-align="between">
+            <HStack vAlign="center" h-align="between">
               <Text type="supporting" color="secondary">Gray</Text>
               <SegmentedControl label="Gray tone" :value="grayTone" :onChange="changeGrayTone" size="sm">
                 <SegmentedControlItem value="warm" label="Warm" />
@@ -156,13 +156,13 @@ onBeforeUnmount(() => {
               </SegmentedControl>
             </HStack>
             <VStack :gap="2">
-              <HStack v-align="center" h-align="between">
+              <HStack vAlign="center" h-align="between">
                 <Text type="label" weight="semibold">Brand Colors</Text>
                 <IconButton label="Add color" variant="ghost" size="sm" :icon="null" :onClick="addColor">
                   <template #icon><span class="color-studio__add" aria-hidden="true">+</span></template>
                 </IconButton>
               </HStack>
-              <HStack v-for="color in palette" :key="color.id" v-align="center" :gap="2" class="color-studio__brand-color">
+              <HStack v-for="color in palette" :key="color.id" vAlign="center" :gap="2" class="color-studio__brand-color">
                 <div class="color-studio__swatch" :style="{background: color.hex}">
                   <input type="color" :aria-label="`${color.name} color`" :value="color.hex"
                     @change="event => changeHex(color, (event.target as HTMLInputElement).value)" />
@@ -179,14 +179,14 @@ onBeforeUnmount(() => {
               </HStack>
             </VStack>
             <VStack :gap="2">
-              <HStack v-align="center" h-align="between">
+              <HStack vAlign="center" h-align="between">
                 <Text type="label" weight="semibold">Color Sets</Text>
                 <IconButton label="Add custom color" variant="ghost" size="sm" :icon="null" :onClick="addCustomColor">
                   <template #icon><span class="color-studio__add" aria-hidden="true">+</span></template>
                 </IconButton>
               </HStack>
               <Text v-if="!customChannels.length" type="supporting" color="secondary">Add colors to generate extra ramps</Text>
-              <HStack v-for="color in customChannels" :key="color.id" v-align="center" :gap="2" class="color-studio__custom-color">
+              <HStack v-for="color in customChannels" :key="color.id" vAlign="center" :gap="2" class="color-studio__custom-color">
                 <div class="color-studio__swatch" :style="{background: color.hex}">
                   <input type="color" :aria-label="`${color.name} color`" :value="color.hex"
                     @change="event => changeHex(color, (event.target as HTMLInputElement).value)" />

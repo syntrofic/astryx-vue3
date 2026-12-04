@@ -1913,7 +1913,7 @@
             "items": [
               "Use one supported icon set consistently inside a template.",
               "Give an icon-only control its required visible or assistive label through the Astryx control API.",
-              "Do not paste raw `svg` and `path` markup when an existing icon definition fits.",
+              "Do not paste raw `svg` and `path` markup when an existing icon fits.",
               "Do not render a library icon directly when `Icon` or the receiving Astryx component can render it.",
               "Declare an icon library other than Astryx as a dependency (`npx @astryxdesign/cli docs authoring/building-blocks/templates/build-the-template/package-and-test/export-template-assets`)."
             ]
@@ -1927,7 +1927,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "A product mark or missing domain symbol can stay package-owned. Export a compatible icon definition from a public package path, then import that path from the template."
+            "text": "A product mark or missing domain symbol can stay package-owned. Export a compatible icon component from a public package path, then import that path from the template."
           },
           {
             "type": "code",
@@ -5767,7 +5767,7 @@
                 "installGuidance",
                 "string",
                 "no",
-                "How an app that uses your package adds a dependency, when its package manager's add command (`pnpm add`, `yarn add`, `npm install`) is the wrong step there, for example because your apps share one lockfile that a script rebuilds. One line; `{packages}` stands for the packages to add. The CLI prints it in place of the package-manager command wherever it prints a step that adds packages the app lacks: template readiness, the theme step of `npx @astryxdesign/cli init`, `npx @astryxdesign/cli doctor` fixes, theme hints and errors, `npx @astryxdesign/cli theme eject`, the theme editor's notes, and `npx @astryxdesign/cli discover` add commands; a receipt with an `installCommand` gives it beside that as `installGuidance`. A step that moves Astryx's own packages to another release, or adds `@astryxdesign/cli` at the release of the project's Core, is not an add and keeps the package-manager command. If two loaded packages give different guidance, neither is used and `npx @astryxdesign/cli doctor` warns. An invalid value is ignored with an `invalid_install_guidance` warning, and the rest of the manifest still loads. Example: 'Add {packages} to package.json, commit, then run the repository relock script'."
+                "How an app that uses your package adds a dependency, when its package manager's add command (`pnpm add`, `yarn add`, `npm install`) is the wrong step there, for example because your apps share one lockfile that a script rebuilds. One line; `{packages}` stands for the packages to add. The CLI prints it in place of the package-manager command wherever it prints a step that adds packages the app lacks: template readiness, the theme step of `npx @astryxdesign/cli init`, `npx @astryxdesign/cli doctor` fixes, theme hints and errors, `npx @astryxdesign/cli theme eject`, and `npx @astryxdesign/cli discover` add commands; a receipt with an `installCommand` gives it beside that as `installGuidance`. A step that moves Astryx's own packages to another release, or adds `@astryxdesign/cli` at the release of the project's Core, is not an add and keeps the package-manager command. If two loaded packages give different guidance, neither is used and `npx @astryxdesign/cli doctor` warns. An invalid value is ignored with an `invalid_install_guidance` warning, and the rest of the manifest still loads. Example: 'Add {packages} to package.json, commit, then run the repository relock script'."
               ],
               [
                 "base",
@@ -6874,7 +6874,7 @@
                 "playground",
                 "ComponentPlaygroundConfig",
                 "no",
-                "Interactive-preview config: initial prop `defaults`, `overlay` for modal-only components, `appShellMobile` for components gated on AppShell mobile context, `mobile` (props merged over `defaults` for a second render at a phone viewport, which the theme editor part census renders too) for a component whose layout changes at phone width, and a `wrapper` for context-dependent sub-components."
+                "Interactive-preview config: initial prop `defaults`, `overlay` for modal-only components, `appShellMobile` for components gated on AppShell mobile context, `mobile` (props merged over `defaults` for a second render at a phone viewport) for a component whose layout changes at phone width, and a `wrapper` for context-dependent sub-components."
               ],
               [
                 "props",
@@ -8665,6 +8665,7 @@
             "style": "dont",
             "items": [
               "Astryx does not guarantee correct layer positioning below Tier 1 (anchor positioning). Closing that gap for a Tier 2 audience is a consumer choice; see below.",
+              "Astryx does not guarantee top-layer stacking without the `Popover` API. A layer then opens in place, and content with a higher `z-index` can cover it. A layer anchored to a trigger stays in the page flow, so an ancestor that clips overflow can clip it. A transformed ancestor can move and clip a fixed-position layer.",
               "Astryx does not ship a `light-dark()` fallback, so theme colors are not guaranteed below Tier 2."
             ]
           }
@@ -9182,7 +9183,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Each warning names something that may look different from what you meant, and what to change. The most common is a component that ignores its children: `<ListItem>Save</ListItem>` renders an empty row because ListItem takes `label=\"Save\"`. An `unknown-prop-value` warning names a value a Core component’s prop does not have, with the file and line: `<Button variant=\"danger\">` draws no variant’s look, because Button’s variants are primary, secondary, ghost and destructive. Values your themes add to a prop, such as a theme’s own Button variant, count as values it has. Others flag a remote image the render could not fetch, and why (a sandboxed viewer cannot load it; save the image next to the page and import it), a `<script>`, `<link>` or `<iframe>` the page itself renders (the file promises to run and load nothing, so remove them), missing images, and output the page printed while rendering. A `screen-query` warning names each media query the page asks in JavaScript (Core's `useMediaQuery`, or `matchMedia`): the file runs no script, so readers on every screen get the answer the page got on the server. Fold such a layout with CSS instead: `Grid` with `columns={{minWidth}}`, or a StyleX `@media` or `@container` style. A `node-crash` warning names a Node build that crashes in `Intl.Segmenter` (its version and path). The page rendered without it, so the output may differ slightly: initials and character counts (such as Avatar initials) can split a joined emoji, a flag, or a letter written with a separate accent mark. Names in ordinary composed letters (`José`, `Zoë`, `李小龙`) come out the same. Render with an official Node.js build to remove the difference."
+            "text": "Each warning names something that may look different from what you meant, and what to change. The most common is a component that ignores its children: `<ListItem>Save</ListItem>` renders an empty row because ListItem takes `label=\"Save\"`. An `unknown-prop-value` warning names a value a Core component’s prop does not have, with the file and line: `<Button variant=\"danger\">` draws no variant’s look, because Button’s variants are primary, secondary, ghost and destructive. Values your themes add to a prop, such as a theme’s own Button variant, count as values it has. The same warning names a value of the wrong kind: `<VStack gap=\"md\">` passes a string where gap takes a step number (0, 0.5, 1 … 10), so the stack draws no gap. An `unknown-prop` warning names a prop a Core component does not take, as `npx @astryxdesign/cli doctor` judges it: `<AlertDialog onConfirm={…}>` passes a callback AlertDialog never calls. It offers the documented prop with the same words (`isActionLoading` for `actionLoading`), or lists the props the component takes. The check reads Core’s types with your project’s TypeScript and React types. When a prop the docs leave out cannot be checked (no Core installed, or no TypeScript or React types), a `props-not-checked` warning says why and, in a project, what to install. Others flag a remote image the render could not fetch, and why (a sandboxed viewer cannot load it; save the image next to the page and import it), a `<script>`, `<link>` or `<iframe>` the page itself renders (the file promises to run and load nothing, so remove them), missing images, and output the page printed while rendering. A `screen-query` warning names each media query the page asks in JavaScript (Core's `useMediaQuery`, or `matchMedia`): the file runs no script, so readers on every screen get the answer the page got on the server. Fold such a layout with CSS instead: `Grid` with `columns={{minWidth}}`, or a StyleX `@media` or `@container` style. A `node-crash` warning names a Node build that crashes in `Intl.Segmenter` (its version and path). The page rendered without it, so the output may differ slightly: initials and character counts (such as Avatar initials) can split a joined emoji, a flag, or a letter written with a separate accent mark. Names in ordinary composed letters (`José`, `Zoë`, `李小龙`) come out the same. Render with an official Node.js build to remove the difference."
           }
         ],
         "anchor": "read-the-warnings"
@@ -9682,7 +9683,7 @@
           },
           {
             "type": "prose",
-            "text": "Related meanings belong to a `group`, such as `notifications` for `notification`, `notificationActive` and `notificationOff`. A match in `npx @astryxdesign/cli experimental icon` lists the other meanings of its group as `relatives`, so an agent that asked for the bell sees that \"mute\" has a meaning of its own; a group never changes which icon comes first. A meaning can also declare `replaces`, naming an older meaning it takes the place of: the old name keeps answering, in an icon set's `map`, in a template's `icons` and in the search, and `integration check` names each `map` key to rename. A meaning your icon set adds may join an Astryx group or start its own, and may replace another of your own meanings, never an Astryx one."
+            "text": "Related meanings belong to a `group`, such as `notifications` for `notification`, `notificationActive` and `notificationOff`. In the JSON of `npx @astryxdesign/cli experimental icon`, every match lists the other meanings of its group as `relatives`; the text answer names them only under the first match, at most four. So an agent that asked for the bell sees that \"mute\" has a meaning of its own; a group never changes which icon comes first. A meaning can also declare `replaces`, naming an older meaning it takes the place of: the old name keeps answering, in an icon set's `map`, in a template's `icons` and in the search, and `integration check` names each `map` key to rename. A meaning your icon set adds may join an Astryx group or start its own, and may replace another of your own meanings, never an Astryx one."
           },
           {
             "type": "prose",
@@ -9975,7 +9976,7 @@
           },
           {
             "type": "prose",
-            "text": "The other Astryx definitions your set leaves unmapped are not issues: a library need not draw every definition. They are listed under \"Unmapped icon definitions (optional)\", and in the JSON as the validate result's `iconSets`: for each set, `unmappedDefinitions` (each `{name, description, words}`) and `suggestions` (each `{definition, icon}`, for any unmapped definition one of your icons fits). They are never counted and never fail a check."
+            "text": "The other Astryx definitions your set leaves unmapped are not issues: a library need not draw every definition. They are listed under \"Unmapped icon meanings (optional)\", and in the JSON as the validate result's `iconSets`: for each set, `unmappedDefinitions` (each `{name, description, words}`) and `suggestions` (each `{definition, icon}`, for any unmapped definition one of your icons fits). They are never counted and never fail a check."
           },
           {
             "type": "prose",
@@ -10067,12 +10068,12 @@
           {
             "type": "code",
             "lang": "js",
-            "code": "export default {\n  experimental: {\n    // One main set:\n    // iconSet: 'outline',\n    // A main set, then backups in order:\n    iconSet: ['outline', '@acme/brand-icons/brand', 'lines'],\n  },\n};",
-            "label": "astryx.config.mjs"
+            "label": "astryx.config.mjs",
+            "code": "export default {\n  experimental: {\n    // One main set:\n    // iconSet: 'outline',\n    // A main set, then backups in order:\n    iconSet: ['outline', '@acme/brand-icons/brand', 'lines'],\n  },\n};"
           },
           {
             "type": "prose",
-            "text": "`npx @astryxdesign/cli experimental icon --list` shows the order: the project's `order` (each set as `<package>/<set>`), and each set's `role` (`main`, `backup`, or not listed) and `rank`. Its coverage columns count the definitions each set maps: `builtIn` of the built-in names (a valid set maps them all, and `missing` lists any it lacks), and `definitions` of every Astryx definition. When two or more sets are installed and none is the main set, `--list` says so with the command to run, `npx @astryxdesign/cli experimental icon use <main> --backup <set>`. When no set is installed, `--list` and `experimental icon <words>` say so and how to get one, and the search names the icon definitions that match, built-in ones first: Core draws those by name with no set. The `use` receipt (`icon.use`) names the main set (`iconSet`, `set`) and each backup (`backups`), and lists installed sets the list leaves out (`unlisted`) with the command that adds them (`next`): `npx @astryxdesign/cli doctor` fails a project that installs more than one set and leaves one out of the list."
+            "text": "`npx @astryxdesign/cli experimental icon --list` shows the order: the project's `order` (each set as `<package>/<set>`), and each set's `role` (`main`, `backup`, or not listed) and `rank`. Its coverage columns count the definitions each set maps: `builtIn` of the built-in names (a valid set maps them all, and `missing` lists any it lacks), and `definitions` of every Astryx definition. When two or more sets are installed and none is the main set, `--list` says so with the command to run, `npx @astryxdesign/cli experimental icon use <main> --backup <set>`. When no set is installed, `--list` and `experimental icon <words>` say so and how to get one, and the search names the icon definitions that match, built-in ones first: Core draws those by name with no set. A matching definition that Core does not draw brings the built-in that draws in its place (`help` brings `info`), unless a match ranked above it has none. The `use` receipt (`icon.use`) names the main set (`iconSet`, `set`) and each backup (`backups`), and lists installed sets the list leaves out (`unlisted`) with the command that adds them (`next`): `npx @astryxdesign/cli doctor` fails a project that installs more than one set and leaves one out of the list."
           },
           {
             "type": "prose",
@@ -10098,8 +10099,8 @@
           {
             "type": "code",
             "lang": "js",
-            "code": "export default {\n  experimental: {\n    iconSet: ['brand', 'lines'],\n    iconVariant: 'filled',\n  },\n};",
-            "label": "astryx.config.mjs"
+            "label": "astryx.config.mjs",
+            "code": "export default {\n  experimental: {\n    iconSet: ['brand', 'lines'],\n    iconVariant: 'filled',\n  },\n};"
           },
           {
             "type": "prose",
@@ -10312,7 +10313,7 @@
           },
           {
             "type": "prose",
-            "text": "Read what the command prints. A warning names something that can look different from what you meant, such as a component that ignores its children or a remote image the viewer cannot load, and says what to change; fix it and render again. When the command says a package is not installed, install that package in the page’s folder and render again. Then read its Checks section: it names anything the file’s markup and stylesheets load from outside it, and whether the file gives back its source exactly. When the file stands alone, it names the one file to share. Open the file in a browser too if you have one."
+            "text": "Read what the command prints. A warning names something that can look different from what you meant, such as a component that ignores its children or a remote image the viewer cannot load, and says what to change; fix it and render again. When the command says a package is not installed, install that package in the page’s folder and render again. Then read its Checks section: it names anything the file’s markup and stylesheets load from outside it, and whether the file gives back its source exactly. When the file stands alone, it names the one file to share. To see how it looks, open the file in a browser, or add --pictures to the command: it takes a phone picture in light and dark and a desktop one with a browser on the machine, to check, not to send."
           }
         ],
         "anchor": "2-render-it-to-one-file"
@@ -12169,7 +12170,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "No notice prints with `--json`, after a failed command, when the `CI` environment variable is set, or when `NO_UPDATE_NOTIFIER` is set; with either variable set, the CLI does not check the registry either. Unlike some CLIs, a notice prints even when standard error is not a terminal, because agents run the CLI without one."
+            "text": "No notice prints with `--json`, after a failed command, when the `CI` environment variable is set, or when `NO_UPDATE_NOTIFIER` is set; with either variable set, the CLI does not check for a newer version either. Only `CI` also stops a global install from downloading its own Core in the background when none is cached; that download never runs on Windows. Unlike some CLIs, a notice prints even when standard error is not a terminal, because agents run the CLI without one."
           },
           {
             "type": "prose",
@@ -12459,7 +12460,7 @@
             "type": "list",
             "style": "unordered",
             "items": [
-              "Most CI services set `CI=true`. When `CI` is set to anything but empty, `0`, or `false`, Astryx never checks for updates and never prints a notice; `CI=false`, `CI=0`, and an empty `CI` do not count. `NO_UPDATE_NOTIFIER`, set to anything, does the same anywhere.",
+              "Most CI services set `CI=true`. When `CI` is set to anything but empty, `0`, or `false`, Astryx never checks for updates and never prints a notice; `CI=false`, `CI=0`, and an empty `CI` do not count. `NO_UPDATE_NOTIFIER`, set to anything, also turns off the check and the notice anywhere, but unlike `CI` it does not stop the background download of Core for a global install (below).",
               "Add `@astryxdesign/cli` to the project as a devDependency at the same version as `@astryxdesign/core`; then CI runs the version pinned in the repo, and nothing is fetched. A global install in a CI image also works: in a project, it runs the project's version.",
               "Use `--json` for output a script reads; it never carries the answered-by line or a notice."
             ]
@@ -12962,7 +12963,7 @@
     "route": "icons",
     "topic": "icons",
     "title": "Icons",
-    "description": "Semantic icon names available in the design system. These adapt to the active theme's icon registry.",
+    "description": "Built-in meanings available in the design system. These adapt to the active theme's icons.",
     "keywords": [],
     "category": "foundations",
     "sections": [
@@ -12974,7 +12975,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Components that accept an icon prop use IconType: either a semantic name string or a direct SVG component. The semantic names below are resolved through the global icon registry."
+            "text": "Components that accept an icon prop use IconType: either a built-in meaning string or a direct SVG component. The built-in meanings below are resolved through the global icon registry."
           },
           {
             "type": "table",
@@ -13098,6 +13099,10 @@
               [
                 "microphone",
                 "Voice input, audio recording"
+              ],
+              [
+                "drag",
+                "Drag handles, reorder grips"
               ]
             ]
           }
@@ -13112,7 +13117,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "For icons not in the semantic list, pass an SVG component directly. Any ComponentType<SVGProps<SVGSVGElement>> works; Icon applies size and color styling automatically."
+            "text": "For icons not in the built-in list, pass an SVG component directly. Any ComponentType<SVGProps<SVGSVGElement>> works; Icon applies size and color styling automatically."
           },
           {
             "type": "code",
@@ -13131,7 +13136,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Themes can replace the default SVGs for any semantic name with the `icons` field in `defineTheme()`. This lets you swap the icon set (e.g. heroicons → lucide) without touching component code, and keeps lookup scoped to the active theme instead of mutating global defaults."
+            "text": "Themes can replace the default SVGs for any built-in meaning with the `icons` field in `defineTheme()`. This lets you swap the icon set (e.g. heroicons → lucide) without touching component code, and keeps lookup scoped to the active theme instead of mutating global defaults."
           },
           {
             "type": "code",
@@ -13207,7 +13212,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "A glyph that belongs to one component or library gets a namespaced key (`numberInput:stepperDown`, `richtext:bold`) instead of a new semantic name. It resolves through the same registry and a theme overrides it the same way, but the shared IconName list stays reserved for glyphs the whole system uses, so adding one does not make every downstream icon registry grow a key."
+            "text": "A glyph that belongs to one component or library gets a namespaced key (`numberInput:stepperDown`, `richtext:bold`) instead of a new built-in meaning. It resolves through the same registry and a theme overrides it the same way, but the shared IconName list stays reserved for glyphs the whole system uses, so adding one does not make every downstream icon registry grow a key."
           },
           {
             "type": "code",
@@ -15104,6 +15109,25 @@
         "anchor": "animate-with-motion-tokens"
       },
       {
+        "id": "own-css",
+        "title": "Motion tokens in your CSS",
+        "package": "@astryxdesign/cli",
+        "category": "foundations",
+        "content": [
+          {
+            "type": "prose",
+            "text": "The motion tokens are CSS custom properties, so plain CSS reads them with `var()`; for the Web Animations API, read a token's value with `getComputedStyle` first. Time an animation with a `--duration-*` token and ease it with an `--ease-*` token, so it follows the theme's motion. Under Reduce Motion, keep the change but drop the travel: nothing moves, scales or clips. With a mouse or trackpad the change happens at once; under a finger it cross-fades, opacity only, in 200 ms or less."
+          },
+          {
+            "type": "code",
+            "lang": "css",
+            "label": "A panel that slides in, with its Reduce Motion fallback",
+            "code": ".panel {\n  transition:\n    transform var(--duration-medium) var(--ease-entrance),\n    opacity var(--duration-medium) var(--ease-entrance);\n}\n.panel[data-hidden] {\n  transform: translateY(16px);\n  opacity: 0;\n  /* Leaving eases on the exit tokens. */\n  transition:\n    transform var(--duration-exit) var(--ease-exit),\n    opacity var(--duration-exit) var(--ease-exit);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* No travel: the panel appears in its final place. */\n  .panel,\n  .panel[data-hidden] {\n    transform: none;\n    transition: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) and (pointer: coarse) {\n  /* Under a finger, a short cross-fade instead, both ways. */\n  .panel,\n  .panel[data-hidden] {\n    transition: opacity 200ms linear;\n  }\n}"
+          }
+        ],
+        "anchor": "motion-tokens-in-your-css"
+      },
+      {
         "id": "theme-motion",
         "title": "Tune motion from the theme",
         "package": "@astryxdesign/cli",
@@ -16642,7 +16666,7 @@
     "route": "theme",
     "topic": "theme",
     "title": "Theming",
-    "description": "How Astryx themes work: wrap your app in a theme, and create or change one (also to make the app denser or roomier, or to change one kind of part) with `astryx experimental theme editor new <name> --like neutral`. The steps follow, then how to publish a theme so other teams can use it.",
+    "description": "How to use and create themes: see Use a theme for applying themes, and Author a theme for creating and customizing them.",
     "keywords": [
       "theme",
       "theming",
@@ -16668,24 +16692,28 @@
           {
             "type": "code",
             "lang": "bash",
-            "code": "npm install @astryxdesign/theme-neutral\nnpx @astryxdesign/cli theme add neutral",
-            "label": "Install and add a theme"
+            "label": "Install and add a theme",
+            "code": "npm install @astryxdesign/theme-neutral\nnpx @astryxdesign/cli theme add neutral"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {themes, defaultThemeSlug} from './astryx-themes';\n\nfunction App() {\n  return (\n    <Theme theme={themes[defaultThemeSlug]}>\n      <YourApp />\n    </Theme>\n  );\n}",
-            "label": "Wire the generated module once"
+            "label": "Wire the generated module once",
+            "code": "import {Theme} from '@astryxdesign/core/theme';\nimport {themes, defaultThemeSlug} from './astryx-themes';\n\nfunction App() {\n  return (\n    <Theme theme={themes[defaultThemeSlug]}>\n      <YourApp />\n    </Theme>\n  );\n}"
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {useState} from 'react';\nimport {Theme} from '@astryxdesign/core/theme';\nimport {themes, type ThemeSlug} from './astryx-themes';\n\nconst [slug, setSlug] = useState<ThemeSlug>('neutral');\nconst app = <Theme theme={themes[slug]}><YourApp /></Theme>;",
-            "label": "Switch among added themes"
+            "label": "Switch among added themes",
+            "code": "import {useState} from 'react';\nimport {Theme} from '@astryxdesign/core/theme';\nimport {themes, type ThemeSlug} from './astryx-themes';\n\nconst [slug, setSlug] = useState<ThemeSlug>('neutral');\nconst app = <Theme theme={themes[slug]}><YourApp /></Theme>;"
           },
           {
             "type": "prose",
             "text": "`theme add` records an installed package theme and regenerates `src/astryx-themes.ts` or `.js` with its built module, production CSS, and optional font CSS. In a project without `src`, the module is at the project root. The first imported theme becomes the default. `theme use <slug>` changes that default, and `theme remove <slug>` removes a theme other than the default. Removing the only added theme removes the module file and prints the lines the app root must drop."
+          },
+          {
+            "type": "prose",
+            "text": "Your theme's page color, `--color-background-body`, shows inside `AppShell`; `Theme` sets the tokens but paints no page of its own. Wrap the page in `AppShell`; if you can't, add `body { background: var(--color-background-body) }` to global CSS (doctor's purity check flags any stylesheet, so prefer `AppShell`). An Astryx area embedded in a page another app owns adds no body rule: that page is not its own. A theme with one mode draws its text for its own page, so the page needs that color in every OS mode."
           },
           {
             "type": "prose",
@@ -16948,10 +16976,6 @@
         "content": [
           {
             "type": "prose",
-            "text": "To make or change a theme (brand colors, fonts, corners), use the theme editor, which checks each change against what components read: `npx @astryxdesign/cli experimental theme editor new <name> --like neutral`, then `npx @astryxdesign/cli docs theme` for the rest. What follows is by hand."
-          },
-          {
-            "type": "prose",
             "text": "Use an installed built theme as the base for ordinary customization. Import it into your source and pass it as `extends` to `defineTheme({extends: importedTheme, ...})`. Build the result, then add the local slug. Only eject when you need to own and maintain a full source fork."
           },
           {
@@ -16961,14 +16985,14 @@
           {
             "type": "code",
             "lang": "js",
-            "code": "/** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */\nexport default {\n  type: 'theme',\n  name: 'brand-dark',\n  displayName: 'Brand Dark',\n  description: 'The brand accent, tuned for dark mode.',\n  maintained: false,\n};",
-            "label": "src/themes/brand-dark/brandDarkTheme.doc.mjs"
+            "label": "src/themes/brand-dark/brandDarkTheme.doc.mjs",
+            "code": "/** @type {import('@astryxdesign/cli/authoring').ThemeDoc} */\nexport default {\n  type: 'theme',\n  name: 'brand-dark',\n  displayName: 'Brand Dark',\n  description: 'The brand accent, tuned for dark mode.',\n  maintained: false,\n};"
           },
           {
             "type": "code",
             "lang": "bash",
-            "code": "npx @astryxdesign/cli theme list\nnpx @astryxdesign/cli theme add stone\nnpx @astryxdesign/cli theme eject stone\nnpx @astryxdesign/cli theme build src/themes/stone/stoneTheme.ts\nnpx @astryxdesign/cli theme add stone",
-            "label": "Add to use, eject to fork"
+            "label": "Add to use, eject to fork",
+            "code": "npx @astryxdesign/cli theme list\nnpx @astryxdesign/cli theme add stone\nnpx @astryxdesign/cli theme eject stone\nnpx @astryxdesign/cli theme build src/themes/stone/stoneTheme.ts\nnpx @astryxdesign/cli theme add stone"
           },
           {
             "type": "prose",
@@ -16993,14 +17017,14 @@
           {
             "type": "code",
             "lang": "json",
-            "code": "{\"families\": [{\"id\": \"ocean\", \"seed\": \"#0074e2\"}]}",
-            "label": "Minimal palette config (palette.config.json)"
+            "label": "Minimal palette config (palette.config.json)",
+            "code": "{\"families\": [{\"id\": \"ocean\", \"seed\": \"#0074e2\"}]}"
           },
           {
             "type": "code",
             "lang": "bash",
-            "code": "# Print the palette without writing files\nnpx @astryxdesign/cli theme palette generate palette.config.json\n\n# Write palette + receipt, and open a visual preview\nnpx @astryxdesign/cli theme palette generate palette.config.json \\\n  --out src/themes/ocean/tokens/ocean.palette.ts \\\n  --preview preview.html",
-            "label": "Generate and preview"
+            "label": "Generate and preview",
+            "code": "# Print the palette without writing files\nnpx @astryxdesign/cli theme palette generate palette.config.json\n\n# Write palette + receipt, and open a visual preview\nnpx @astryxdesign/cli theme palette generate palette.config.json \\\n  --out src/themes/ocean/tokens/ocean.palette.ts \\\n  --preview preview.html"
           },
           {
             "type": "prose",
@@ -17008,13 +17032,23 @@
           },
           {
             "type": "prose",
-            "text": "Or let defineTheme take its colors from seeds: `themePalette()` from `@astryxdesign/core/palette` generates the palette and maps it to the color tokens the theme editor sets for the same color settings (surfaces, text, borders, icons, the accent, and the four status colors), and lifts secondary text where the official themes do. Explicit `tokens` and `components` still win, one by one. A palette that names no `recipe` runs `astryx-oklch-v1`. With a `neutral` seed, a pinned recipe keeps the generated shades across upgrades. Without one, the surfaces are Core's defaults, so shades picked by contrast against them follow the installed Core, as does secondary text lifted on a tinted part. Only an app that imports `@astryxdesign/core/palette` ships the generator."
+            "text": "Or let defineTheme take its colors from seeds: `themePalette()` from `@astryxdesign/core/palette` generates the palette and maps it to the color tokens for surfaces, text, borders, icons, the accent, and the four status colors, and lifts secondary text where the official themes do. Explicit `tokens` and `components` still win, one by one. A palette that names no `recipe` runs `astryx-oklch-v1`. With a `neutral` seed, a pinned recipe keeps the generated shades across upgrades. Without one, the surfaces are Core's defaults, so shades picked by contrast against them follow the installed Core, as does secondary text lifted on a tinted part. Only an app that imports `@astryxdesign/core/palette` ships the generator."
+          },
+          {
+            "type": "prose",
+            "text": "An accent or status seed is pinned exactly at its nearest light shade, and in dark only when it reads there. Otherwise the dark accent is the shade picked by contrast against the dark surfaces, so an accent fill can differ between light and dark. To keep one brand fill in both modes, set both halves of the fill and of the text on it as explicit tokens, which win over the palette token by token."
           },
           {
             "type": "code",
             "lang": "tsx",
-            "code": "import {defineTheme} from '@astryxdesign/core/theme';\nimport {themePalette} from '@astryxdesign/core/palette';\n\nexport const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({\n    accent: '#5b3cc4',\n    neutral: '#6b6b70',\n    danger: '#d1242f',\n    vibrancy: 50,\n    recipe: 'astryx-oklch-v2',\n  }),\n  // An explicit token still wins over the palette.\n  tokens: {'--color-on-accent': ['#ffffff', '#000000']},\n});",
-            "label": "defineTheme with a palette from seeds"
+            "label": "One accent fill in light and dark",
+            "code": "export const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({accent: '#5b3cc4', recipe: 'astryx-oklch-v2'}),\n  tokens: {\n    '--color-accent': ['#5b3cc4', '#5b3cc4'],\n    '--color-on-accent': ['#ffffff', '#ffffff'],\n  },\n});"
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "label": "defineTheme with a palette from seeds",
+            "code": "import {defineTheme} from '@astryxdesign/core/theme';\nimport {themePalette} from '@astryxdesign/core/palette';\n\nexport const acme = defineTheme({\n  name: 'acme',\n  palette: themePalette({\n    accent: '#5b3cc4',\n    neutral: '#6b6b70',\n    danger: '#d1242f',\n    vibrancy: 50,\n    recipe: 'astryx-oklch-v2',\n  }),\n  // An explicit token still wins over the palette.\n  tokens: {'--color-on-accent': ['#ffffff', '#000000']},\n});"
           },
           {
             "type": "prose",
@@ -17053,7 +17087,7 @@
               ],
               [
                 "palette",
-                "The --color-* tokens the theme editor maps for its color settings, the focus ring, and secondary text on the accent tint, the neutral track and the colored cards",
+                "The --color-* tokens for surfaces, text, borders, icons, the accent and the status colors, the focus ring, and secondary text on the accent tint, the neutral track and the colored cards",
                 "themePalette({accent?, neutral?, success?, warning?, danger?, info?, vibrancy?, recipe?}) from @astryxdesign/core/palette"
               ],
               [
@@ -17336,8 +17370,16 @@
                 "TypeScript declarations for the theme and icon registry exports"
               ],
               [
+                "ocean.css.d.ts",
+                "TypeScript declarations so a side-effect import of ocean.css typechecks"
+              ],
+              [
                 "ocean.variants.d.ts",
                 "(Optional) Module augmentations for custom component prop values"
+              ],
+              [
+                "ocean.modules/",
+                "(Only when the icon registry or a slot module is TypeScript or JSX) Those modules and their TypeScript or JSX helpers, compiled to JavaScript. Ship this folder with ocean.js. A plain JavaScript file they import is not copied; ship it where it is."
               ]
             ]
           },
@@ -17369,13 +17411,17 @@
         "content": [
           {
             "type": "prose",
-            "text": "`theme build` emits an icon import when it detects a named import used by the theme's `icons:` field. It does not compile that registry module. Move the registry to a separate module and use a named import."
+            "text": "`theme build` emits an icon import when it detects a named import used by the theme's `icons:` field. Move the registry to a separate module and use a named import. When the registry is TypeScript or JSX, the build compiles it, and the TypeScript or JSX helpers it imports, into the `<name>.modules/` folder beside the built module and imports it from there, so the built module loads in any bundler and in plain Node. A plain JavaScript helper of a compiled registry is not copied: the compiled registry imports it from its source file, so ship that file at the same relative path too, or write it in TypeScript. A plain JavaScript registry is not compiled: its import keeps the specifier relative to the theme source, with the extension written out."
+          },
+          {
+            "type": "prose",
+            "text": "`--icons-specifier` replaces that import with the specifier you give, and then the build does not compile the registry. Use it for a registry you build yourself, as below, or to point a plain JavaScript registry's import at its file from an `--out` directory elsewhere."
           },
           {
             "type": "code",
             "lang": "bash",
-            "code": "# Emit the built theme\nnpx @astryxdesign/cli theme build ./src/themes/ocean.ts -o dist/theme.css --icons-specifier ./icons.mjs\n\n# Compile the icon registry alongside it\nesbuild src/themes/icons.tsx --bundle --format=esm --outfile=dist/icons.mjs \\\n  --external:react --external:lucide-react --jsx=automatic",
-            "label": "Compiling the icon registry sidecar"
+            "label": "Compiling the icon registry sidecar",
+            "code": "# Emit the built theme\nnpx @astryxdesign/cli theme build ./src/themes/ocean.ts -o dist/theme.css --icons-specifier ./icons.mjs\n\n# Compile the icon registry alongside it\nesbuild src/themes/icons.tsx --bundle --format=esm --outfile=dist/icons.mjs \\\n  --external:react --external:lucide-react --jsx=automatic"
           },
           {
             "type": "prose",
@@ -17383,7 +17429,7 @@
           },
           {
             "type": "prose",
-            "text": "Without `--icons-specifier`, the detected source import specifier is emitted unchanged. In the default flow without `--out`, a bundler can resolve an extensionless `./icons` to the neighboring `icons.tsx` source, but Node ESM does not perform that lookup and reports `ERR_MODULE_NOT_FOUND`. Moving the output with `--out` also changes where relative imports resolve from."
+            "text": "Without `--icons-specifier`, a compiled registry sits in `<name>.modules/` beside the output wherever `--out` puts it, so it resolves as long as the folder ships with the module and any plain JavaScript file it imports ships too. A plain JavaScript registry keeps its source path, so with `--out` in another directory, make that path resolve from the output directory, or give `--icons-specifier` the registry's path from there."
           },
           {
             "type": "prose",
@@ -17399,7 +17445,7 @@
           },
           {
             "type": "prose",
-            "text": "A built theme keeps its `componentIcons`. Names, `null` values, and static requests are written into the module. A slot function stays a function: the module imports it from the module the theme source imports it from, so component slots resolve the same for the built theme as for the runtime theme. The built theme's `componentIcons` field leaves out slot functions, as the runtime theme's does. A slot function defined in the theme file fails the build: move it to its own module and import it. In `--family` output, a member supplies its own slot functions through a named import of its whole `componentIcons` map. The module keeps each slot import as the theme source spells it, and `--icons-specifier` does not change it, so with `--out` in another directory, make a module answer to that specifier from the output directory, as for the icon registry."
+            "text": "A built theme keeps its `componentIcons`. Names, `null` values, and static requests are written into the module. A slot function stays a function: the module imports it from the slot module the theme source imports (or that module's compiled copy, below), so component slots resolve the same for the built theme as for the runtime theme. The built theme's `componentIcons` field leaves out slot functions, as the runtime theme's does. A slot function defined in the theme file fails the build: move it to its own module and import it. In `--family` output, a member supplies its own slot functions through a named import of its whole `componentIcons` map. A slot module that is TypeScript or JSX is compiled into `<name>.modules/` like the icon registry, with the same rule for the plain JavaScript files it imports. A plain JavaScript slot module keeps the specifier relative to the theme source, with its extension written out, so with `--out` in another directory, make it resolve from the output directory. `--icons-specifier` does not change slot imports."
           }
         ],
         "anchor": "built-themes-with-an-icon-registry"
@@ -17411,7 +17457,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "Use family mode when an app switches among one base theme and its selected descendants. The build writes one keyed CSS file containing every member, plus one keyed JavaScript module and one declaration file, beside the root source."
+            "text": "Use family mode when an app switches among one base theme and its selected descendants. The build writes one keyed CSS file containing every member, plus one keyed JavaScript module and one declaration file, beside the root source. When a member's registry or slot module is TypeScript or JSX, it also writes a `<family-key>.modules/` folder beside them, which ships with the module, as for a single build. A member's plain JavaScript registry is imported by its path from the family module, so ship it at that path."
           },
           {
             "type": "code",
@@ -17515,13 +17561,14 @@
               "Spacing: --spacing-0 to --spacing-12, plus --spacing-0-5 and --spacing-1-5",
               "Text color: --color-text-primary, --color-text-secondary, --color-text-accent; status text --color-text-<status>",
               "Surfaces: --color-background-body, --color-background-surface, --color-background-card, --color-background-muted",
-              "Borders: --color-border, --color-border-emphasized, --border-width",
+              "Borders: --color-border, --color-border-emphasized, --color-border-control (the edge of fields and checkbox and radio boxes), --border-width",
               "Accent and status fills: --color-accent with --color-on-accent; --color-<status> with --color-on-<status>, where <status> is info, success, warning, or error",
               "Radius: --radius-inner, --radius-element, --radius-container, --radius-page, --radius-full",
               "Control heights: --size-element-sm, --size-element-md, --size-element-lg",
               "Shadow: --shadow-low, --shadow-med, --shadow-high",
               "Type: --text-heading-1-size to --text-heading-6-size, --text-body-size, --font-weight-semibold",
-              "Charts: --color-data-categorical-<color> for each series, where <color> is blue, orange, purple, green, pink, cyan, red, teal, brown, or indigo, from dataVars in @astryxdesign/core/theme/dataTokens.stylex"
+              "Charts: --color-data-categorical-<color> for each series, where <color> is blue, orange, purple, green, pink, cyan, red, teal, brown, or indigo, from dataVars in @astryxdesign/core/theme/dataTokens.stylex; --color-data-neutral for labels and reference lines",
+              "Ordered scales and heatmaps: --color-data-<ramp>-1 (lightest) to --color-data-<ramp>-5 (darkest), where <ramp> is blue, shamrock, orange, pink, purple, red, teal, yellow, or gray"
             ]
           },
           {
@@ -19338,6 +19385,22 @@
           },
           {
             "type": "prose",
+            "text": "In a Next.js app, `next/font` (`next/font/google` or `next/font/local`) loads the font files itself, but under a family name of its own (such as `GeistSans`, or a generated `__Geist_…`), so a theme that names the family (`'Geist'`) never gets the loaded font. Give the font a `variable`, put its class on `<html>`, and set the theme's family to that variable. A `var()` the theme does not set itself, such as next/font's variable, names no font, so `npx @astryxdesign/cli theme build` has nothing to report for it."
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "label": "Next.js: next/font in app/layout.tsx",
+            "code": "import {Geist} from 'next/font/google';\n\nconst geist = Geist({subsets: ['latin'], variable: '--font-geist-sans'});\n\nexport default function RootLayout({children}) {\n  return (\n    <html lang=\"en\" className={geist.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}"
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "label": "Next.js: the theme names the font's variable",
+            "code": "defineTheme({\n  typography: {\n    body: {family: 'var(--font-geist-sans)', fallbacks: 'system-ui, sans-serif'},\n  },\n});"
+          },
+          {
+            "type": "prose",
             "text": "Always pair a webfont with a real fallback stack (metric-similar system fonts plus a generic) so text stays readable before the font loads and wherever it never does: defineTheme({typography: {heading: {family: 'Fraunces', fallbacks: 'Georgia, serif'}}})."
           }
         ],
@@ -19891,6 +19954,234 @@
           }
         ],
         "anchor": "check-for-problems"
+      }
+    ]
+  },
+  {
+    "slug": "visualization",
+    "route": "visualization",
+    "topic": "visualization",
+    "title": "Data visualization",
+    "description": "Build theme-aware charts across SVG, Canvas, and configuration-driven renderers, like Recharts, D3, and Vega-Lite.",
+    "keywords": [
+      "charts",
+      "charting",
+      "graph",
+      "data viz",
+      "dataviz",
+      "Recharts",
+      "D3",
+      "Vega-Lite",
+      "Vega"
+    ],
+    "category": "guide",
+    "sections": [
+      {
+        "id": "choose-a-path",
+        "title": "Choose how your chart renderer reads data colors",
+        "content": [
+          {
+            "type": "prose",
+            "text": "SVG and DOM renderers, such as Recharts and D3, read CSS variables: `dataVars`, or raw `var(--color-data-*)` with prebuilt `astryx.css`. Canvas and configuration-driven renderers, such as Vega-Lite, need concrete colors from `useTheme().token()`."
+          },
+          {
+            "type": "prose",
+            "text": "Astryx has three groups of data colors: 10 categorical colors, 1 neutral, and 9 sequential ramps with 5 steps each. `npx @astryxdesign/cli docs tokens/tokens-data` lists every name and its current value."
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Rendering model",
+              "Read data colors with",
+              "Section"
+            ],
+            "rows": [
+              [
+                "SVG and DOM renderers (for example Recharts and D3), in an app that compiles StyleX from source",
+                "`dataVars`",
+                "`use-datavars`"
+              ],
+              [
+                "SVG and DOM renderers, in an app that loads prebuilt `@astryxdesign/core/astryx.css`",
+                "`dataVars`, or raw `var(--color-data-*)` in CSS",
+                "`use-raw-css-variables`"
+              ],
+              [
+                "Canvas (the Canvas 2D API)",
+                "`useTheme().token()` in React, `resolveThemeTokens()` outside React",
+                "`draw-canvas-with-resolved-colors`"
+              ],
+              [
+                "Configuration-driven renderers: libraries that take colors in a config or spec object (for example Vega-Lite)",
+                "`useTheme().token()` in React, `resolveThemeTokens()` outside React",
+                "`configure-vega-lite`"
+              ],
+              [
+                "WebGL or another GPU color input",
+                "Not covered yet",
+                ""
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "text": "The browser resolves a CSS variable only where it applies CSS to an element. A string that you give to the [Canvas 2D API](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/fillStyle), put in a config object, or pass to code that computes with colors in JavaScript stays the text `var(...)`, which is not a color."
+          },
+          {
+            "type": "prose",
+            "text": "The examples in this guide pick tokens only to show how a value reaches the renderer. Which token suits which part of a chart is not covered yet. Axes, grid lines, and tick and axis labels (the chart chrome) are not covered yet either, so the examples keep each library's default chrome."
+          },
+          {
+            "type": "list",
+            "style": "dont",
+            "items": [
+              "Give a `dataVars` value or a `var()` string to an API that needs a concrete color. It does not paint the token color.",
+              "Expect a theme stylesheet to define the data-color defaults. A theme emits only the data colors it sets, and every other data color comes from Core."
+            ]
+          }
+        ],
+        "anchor": "choose-a-path"
+      },
+      {
+        "id": "use-datavars",
+        "title": "Color SVG charts with dataVars",
+        "content": [
+          {
+            "type": "prose",
+            "text": "Import `dataVars` from `@astryxdesign/core/theme/dataTokens.stylex` and pass a key to the prop or attribute that sets an SVG or DOM color, such as `fill` on a Recharts `Bar`. Each value is the `var(--color-data-*)` reference for that token."
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "code": "import {Bar, BarChart, XAxis, YAxis} from 'recharts';\nimport {dataVars} from '@astryxdesign/core/theme/dataTokens.stylex';\n\nconst quarters = [\n  {quarter: 'Q1', revenue: 128, costs: 82, other: 40},\n  {quarter: 'Q2', revenue: 156, costs: 94, other: 52},\n  {quarter: 'Q3', revenue: 143, costs: 101, other: 47},\n  {quarter: 'Q4', revenue: 184, costs: 112, other: 61},\n];\n\nexport function QuarterlyRechartsChart() {\n  return (\n    <BarChart width={480} height={240} data={quarters}>\n      <XAxis dataKey=\"quarter\" />\n      <YAxis />\n      <Bar dataKey=\"revenue\" fill={dataVars['--color-data-categorical-blue']} />\n      <Bar dataKey=\"costs\" fill={dataVars['--color-data-categorical-orange']} />\n      <Bar dataKey=\"other\" fill={dataVars['--color-data-categorical-purple']} />\n    </BarChart>\n  );\n}",
+            "label": "Recharts bars that use dataVars"
+          },
+          {
+            "type": "prose",
+            "text": "Where the data-color definitions come from depends on how your app builds Astryx:"
+          },
+          {
+            "type": "list",
+            "style": "unordered",
+            "items": [
+              "Prebuilt `astryx.css` defines all 56 data colors. This is also the setup when StyleX compiles only your own code.",
+              "Next.js with `withAstryx()` from `@astryxdesign/build`, under webpack or Turbopack, and the `@astryxdesign/build` PostCSS plugin always define all 56, inside `@layer astryx-base`, below theme overrides.",
+              "A graph-based source build, such as the `@astryxdesign/build` Vite plugin or a bare StyleX transform, gets the data colors only from a `dataVars` import. StyleX keeps them as one group: when your code imports any `dataVars` key, the build includes all 56, and when it imports none, the build includes none. It does not keep only the keys you use. The Vite plugin puts the group in `@layer astryx-base`.",
+              "A bare StyleX transform with no layer wrapper emits the group with no layer. On the document root, that unlayered default beats a theme's data-color override, so content that inherits from the root, such as a portal, shows the default color instead of the theme's."
+            ]
+          },
+          {
+            "type": "prose",
+            "text": "For a source build, use the supported setup in `npx @astryxdesign/cli docs styling-overview` and the [`@astryxdesign/build` README](https://github.com/meta/astryx/tree/main/packages/build#readme)."
+          },
+          {
+            "type": "prose",
+            "text": "The browser resolves each reference for the current theme and color mode, so the chart follows a theme or mode change with no update code."
+          },
+          {
+            "type": "list",
+            "style": "dont",
+            "items": [
+              "Write a `var(--color-data-*)` string by hand in a graph-based source build. Without a `dataVars` import, that build does not define the variable."
+            ]
+          }
+        ],
+        "anchor": "use-datavars"
+      },
+      {
+        "id": "use-raw-css-variables",
+        "title": "Color SVG charts with raw CSS variables and prebuilt CSS",
+        "content": [
+          {
+            "type": "prose",
+            "text": "When the app loads prebuilt `@astryxdesign/core/astryx.css`, CSS can read `var(--color-data-*)` with no fallback, because that stylesheet defines all 56 data colors. In any other setup, give each reference an explicit fallback."
+          },
+          {
+            "type": "code",
+            "lang": "css",
+            "code": "/* The app loads @astryxdesign/core/astryx.css. */\n.bar-revenue {\n  fill: var(--color-data-categorical-blue);\n}\n.bar-costs {\n  fill: var(--color-data-categorical-orange);\n}\n.bar-other {\n  fill: var(--color-data-categorical-purple);\n}",
+            "label": "chart.css: series colors for D3 bars"
+          },
+          {
+            "type": "code",
+            "lang": "css",
+            "code": ".bar-revenue {\n  fill: var(--color-data-categorical-blue, <your fallback color>);\n}",
+            "label": "A reference with a fallback, for apps without astryx.css"
+          },
+          {
+            "type": "prose",
+            "text": "Replace the placeholder with a color of your own, or with the current default from `npx @astryxdesign/cli docs tokens/tokens-data`."
+          },
+          {
+            "type": "code",
+            "lang": "ts",
+            "code": "import {select} from 'd3-selection';\nimport {scaleBand, scaleLinear} from 'd3-scale';\n\ntype Row = {\n  quarter: string;\n  series: 'revenue' | 'costs' | 'other';\n  value: number;\n};\n\nexport function drawQuarterlyBars(svg: SVGSVGElement, rows: Row[]) {\n  const width = 480;\n  const height = 240;\n  const x = scaleBand()\n    .domain(['Q1', 'Q2', 'Q3', 'Q4'])\n    .range([0, width])\n    .padding(0.2);\n  const series = scaleBand()\n    .domain(['revenue', 'costs', 'other'])\n    .range([0, x.bandwidth()]);\n  const y = scaleLinear().domain([0, 200]).range([height, 0]);\n\n  select(svg)\n    .attr('viewBox', `0 0 ${width} ${height}`)\n    .attr('role', 'img')\n    .attr('aria-label', 'Revenue, costs, and other spending by quarter')\n    .selectAll('rect')\n    .data(rows)\n    .join('rect')\n    .attr('class', row => `bar-${row.series}`)\n    .attr('x', row => (x(row.quarter) ?? 0) + (series(row.series) ?? 0))\n    .attr('width', series.bandwidth())\n    .attr('y', row => y(row.value))\n    .attr('height', row => height - y(row.value));\n}",
+            "label": "D3 bars that use the CSS classes"
+          },
+          {
+            "type": "prose",
+            "text": "Like `dataVars`, these references follow theme and mode changes in the browser. When D3 must compute with a color, for example with `d3-interpolate` or `color()` from `d3-color`, it needs a color string that `d3-color` can parse."
+          },
+          {
+            "type": "prose",
+            "text": "[`d3-color`](https://d3js.org/d3-color) reads CSS Color Module Level 3 strings, such as hex, comma-separated `rgb(r, g, b)`, and named colors. It returns `null` for `var(...)` and for newer syntax, such as `oklch(...)` or `rgb(0 90 78)`. A resolved value from `useTheme().token()` keeps the syntax the theme wrote, so check that `color()` does not return `null` before D3 computes with it."
+          }
+        ],
+        "anchor": "use-raw-css-variables"
+      },
+      {
+        "id": "draw-canvas-with-resolved-colors",
+        "title": "Color Canvas charts in light and dark mode",
+        "content": [
+          {
+            "type": "prose",
+            "text": "In a React component, call `useTheme()` and read each data color with `token()`. It returns the concrete value for the nearest [`Theme`](/components/Theme) and its color mode. Draw again when that value changes."
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "code": "'use client';\n\nimport {useEffect, useRef} from 'react';\nimport {useTheme} from '@astryxdesign/core/theme';\n\nconst revenue = [128, 156, 143, 184];\nconst target = 150;\n\nexport function QuarterlyCanvasChart() {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const {token} = useTheme();\n  const barColor = token('--color-data-categorical-blue');\n  const targetColor = token('--color-data-categorical-purple');\n\n  // Synchronize the canvas bitmap with the resolved colors.\n  useEffect(() => {\n    const context = canvasRef.current?.getContext('2d');\n    if (!context) {\n      return;\n    }\n    context.clearRect(0, 0, 480, 240);\n    context.fillStyle = barColor;\n    revenue.forEach((value, index) => {\n      context.fillRect(40 + index * 110, 240 - value, 60, value);\n    });\n    context.fillStyle = targetColor;\n    context.fillRect(0, 240 - target, 480, 2);\n  }, [barColor, targetColor]);\n\n  return (\n    <canvas\n      ref={canvasRef}\n      width={480}\n      height={240}\n      role=\"img\"\n      aria-label=\"Revenue by quarter: Q1 128, Q2 156, Q3 143, Q4 184. Target 150.\"\n    />\n  );\n}",
+            "label": "Canvas bars that use resolved colors"
+          },
+          {
+            "type": "prose",
+            "text": "A resolved value is a copy for one theme and one mode. `useTheme()` returns a new `token` function and `tokens` object when the theme or mode changes, so an effect that depends on the colors runs again. A canvas keeps its old pixels until you draw again ([Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API))."
+          },
+          {
+            "type": "prose",
+            "text": "Resolved values are the theme's root values: the theme's `adaptations` (rules for viewport width, pointer, contrast, or motion) do not change them. Outside React, call `resolveThemeTokens()` with the theme and the mode, and call it again when the mode changes. `npx @astryxdesign/cli docs styling-libraries/non-css-processing` shows both resolvers."
+          }
+        ],
+        "anchor": "draw-canvas-with-resolved-colors"
+      },
+      {
+        "id": "configure-vega-lite",
+        "title": "Give configuration-driven renderers resolved colors",
+        "content": [
+          {
+            "type": "prose",
+            "text": "A configuration-driven renderer takes colors as strings in a config or spec object, where the browser does not resolve CSS variables. Give it resolved values from `useTheme().token()`, as this Vega-Lite example does in `config.range.category`."
+          },
+          {
+            "type": "prose",
+            "text": "How a renderer applies changed colors depends on the library. Vega-Lite reads `config` when it compiles a spec, so the example compiles again and creates a new Vega `View` when the colors change."
+          },
+          {
+            "type": "code",
+            "lang": "tsx",
+            "code": "'use client';\n\nimport {useEffect, useMemo, useRef} from 'react';\nimport {parse, View} from 'vega';\nimport {compile, type TopLevelSpec} from 'vega-lite';\nimport {useTheme} from '@astryxdesign/core/theme';\n\nconst spec: TopLevelSpec = {\n  $schema: 'https://vega.github.io/schema/vega-lite/v6.json',\n  description: 'Revenue, costs, and other spending for Q1 and Q2',\n  width: 400,\n  height: 200,\n  data: {\n    values: [\n      {quarter: 'Q1', series: 'revenue', value: 128},\n      {quarter: 'Q1', series: 'costs', value: 82},\n      {quarter: 'Q1', series: 'other', value: 40},\n      {quarter: 'Q2', series: 'revenue', value: 156},\n      {quarter: 'Q2', series: 'costs', value: 94},\n      {quarter: 'Q2', series: 'other', value: 52},\n    ],\n  },\n  mark: 'bar',\n  encoding: {\n    x: {field: 'quarter', type: 'nominal'},\n    xOffset: {field: 'series', sort: ['revenue', 'costs', 'other']},\n    y: {field: 'value', type: 'quantitative'},\n    color: {\n      field: 'series',\n      type: 'nominal',\n      sort: ['revenue', 'costs', 'other'],\n    },\n  },\n};\n\nexport function QuarterlyVegaChart() {\n  const containerRef = useRef<HTMLDivElement>(null);\n  const {token} = useTheme();\n  const config = useMemo(\n    () => ({\n      range: {\n        category: [\n          token('--color-data-categorical-blue'),\n          token('--color-data-categorical-orange'),\n          token('--color-data-categorical-purple'),\n        ],\n      },\n    }),\n    [token],\n  );\n\n  // Synchronize the Vega view with the compiled spec and its colors.\n  useEffect(() => {\n    if (!containerRef.current) {\n      return;\n    }\n    const view = new View(parse(compile(spec, {config}).spec), {\n      container: containerRef.current,\n      renderer: 'canvas',\n    });\n    view.runAsync();\n    return () => {\n      view.finalize();\n    };\n  }, [config]);\n\n  return <div ref={containerRef} />;\n}",
+            "label": "Vega-Lite bars that use resolved colors"
+          },
+          {
+            "type": "prose",
+            "text": "Vega-Lite merges `config` into the Vega spec that [`compile()`](https://vega.github.io/vega-lite/usage/compile.html) returns, and a running `View` has no call to replace it. Call [`view.finalize()`](https://vega.github.io/vega/docs/api/view/#view_finalize) on the old view. A new view starts with new signal values, so restore any zoom or selection your product keeps in Vega signals. As with Canvas, the colors are the theme's root values."
+          },
+          {
+            "type": "prose",
+            "text": "The spec's top-level `description` gives the chart its accessible name: Vega sets it as the `aria-label` of the view's container element ([Vega specification](https://vega.github.io/vega/docs/specification/))."
+          }
+        ],
+        "anchor": "configure-vega-lite"
       }
     ]
   },

@@ -147,6 +147,7 @@ export const neutralTheme = {
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
     "--color-border": "light-dark(#00000014, #ffffff1A)",
     "--color-border-emphasized": "light-dark(#d4d4d4, #525252)",
+    "--color-border-control": "light-dark(#848484, #777777)",
     "--color-skeleton": "light-dark(#d4d4d4, #525252)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",

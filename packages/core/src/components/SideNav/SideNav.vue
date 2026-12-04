@@ -1249,8 +1249,10 @@ defineExpose({el: navEl});
 
   /* src/SideNav/SideNavItem.tsx :: indentStyles（sm / md / primary）——三个动态
      样式函数编译为同一条原子规则 `padding-inline-start: var(--x-paddingInlineStart)`；
-     各元素内联自己的 `--x-paddingInlineStart` 计算式（depth>0 时才组合该类）。 */
-  .astryx-side-nav__indent {
+     各元素内联自己的 `--x-paddingInlineStart` 计算式（depth>0 时才组合该类）。
+     官方原子类带 `:not(#\#)` 提权，压过行的 padding-inline 基础类；这里同样提权，
+     否则 sideNavItemStyles.css 中后声明的 `__item` / `__item-md` 会把缩进覆盖成 8px。 */
+  .astryx-side-nav__indent:not(#\#) {
     padding-inline-start: var(--x-paddingInlineStart);
   }
 

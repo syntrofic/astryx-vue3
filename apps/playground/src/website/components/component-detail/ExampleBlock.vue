@@ -6,19 +6,16 @@ import {Section} from '@syntrofic/core/Section';
 import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Tab, TabList} from '@syntrofic/core/TabList';
 import {Text} from '@syntrofic/core/Text';
-import {
-  shadcnInstallCommand,
-  SHADCN_REGISTRY_IS_PREVIEW,
-  type PrerenderedExample,
-} from '../../data/componentLibrary';
+import type {PrerenderedExample} from '../../data/componentLibrary';
 import CodeExampleBlock from './CodeExampleBlock.vue';
 import ComponentPreviewTheme from './ComponentPreviewTheme.vue';
 import ExampleAnchor from './ExampleAnchor.vue';
+import LiveExamplePreview from './LiveExamplePreview.vue';
 import MarkdownText from './MarkdownText.vue';
 
 /**
  * One authored upstream example: a deep-linkable card with the example name,
- * its prerendered live preview, and Description/Code/Install tabs. Mirrors
+ * its prerendered live preview, and Description/Code tabs. Mirrors
  * upstream `component-detail/ExampleBlock.tsx`. The preview HTML is the
  * upstream React block's server-rendered initial output (see
  * scripts/generate-example-previews.mjs); it is static, not interactive.
@@ -28,14 +25,11 @@ const props = defineProps<{
   componentName: string;
 }>();
 
-const tab = ref<'description' | 'code' | 'install'>('description');
+const tab = ref<'description' | 'code'>('description');
 
 // Upstream buildPlaygroundHref compresses the source into the playground URL;
 // the replication links the playground root.
 const playgroundHref = '#/playground';
-const installCommand = computed(() =>
-  props.entry.registryItemPath ? shadcnInstallCommand(props.entry.registryItemPath) : '',
-);
 const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
 </script>
 
@@ -49,7 +43,9 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
         <VStack :gap="3">
           <Text type="body" weight="medium">{{ entry.name }}</Text>
           <div class="cd-example-live">
-            <div class="cd-example-root" v-html="entry.html ?? ''" />
+            <div class="cd-example-root">
+              <LiveExamplePreview :registry-item-path="entry.registryItemPath" :html="entry.html ?? ''" />
+            </div>
           </div>
         </VStack>
         <Section variant="muted" :padding="1" :dividers="['top']" class="cd-example-controls">
@@ -57,7 +53,6 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
             <TabList v-model:value="tab" size="sm">
               <Tab value="description" label="Description" />
               <Tab value="code" label="Code" />
-              <Tab v-if="entry.registryItemPath" value="install" label="Install" />
             </TabList>
             <Button
               v-if="entry.source"
@@ -76,17 +71,6 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
             has-copy-button
             container="section"
             width="100%" />
-          <VStack v-else-if="entry.registryItemPath" :gap="2">
-            <Text v-if="SHADCN_REGISTRY_IS_PREVIEW" type="supporting" color="secondary">
-              This install URL expires with the draft preview.
-            </Text>
-            <CodeExampleBlock
-              :code="installCommand"
-              language="bash"
-              has-copy-button
-              container="section"
-              width="100%" />
-          </VStack>
         </Section>
       </Card>
     </ComponentPreviewTheme>
@@ -111,7 +95,10 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
 }
 .cd-example-root {
   min-width: fit-content;
-  width: 100%;
+  /* Official example root zeros container padding so Table does not
+     full-bleed 12px past the 318px stage (Name 138px, first-cell pl 8). */
+  --container-padding-inline-start: 0px;
+  --container-padding-inline-end: 0px;
 }
 .cd-example-controls-row {
   justify-content: space-between;

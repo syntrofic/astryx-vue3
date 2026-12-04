@@ -92,13 +92,13 @@ onUnmounted(() => {
 
 <template>
   <VStack v-if="ready" :gap="3" class="codeblock-perf-panel">
-    <HStack :gap="2" v-align="center"><Text type="label">{{ label }}</Text><Badge :label="mode" /></HStack>
+    <HStack :gap="2" vAlign="center"><Text type="label">{{ label }}</Text><Badge :label="mode" /></HStack>
     <Text v-if="mode === 'ranges' && !supportsRanges" type="supporting" role="status">
       CSS Highlight API is unavailable in this browser.
     </Text>
     <Card :padding="3">
-      <HStack :gap="3" v-align="center" wrap="wrap">
-        <HStack v-for="metric in metrics" :key="metric.label" :gap="1" v-align="center">
+      <HStack :gap="3" vAlign="center" wrap="wrap">
+        <HStack v-for="metric in metrics" :key="metric.label" :gap="1" vAlign="center">
           <Badge :variant="metric.tone" :label="metric.label" /><Text type="code">{{ metric.text }}</Text>
         </HStack>
         <Button size="sm" variant="secondary" label="Scroll test" :is-disabled="scrolling" :onClick="runScroll" />

@@ -12,7 +12,19 @@
  * 文案、图标语义、卡片结构与官方站点一致；按钮/标题/正文用已移植组件，
  * 站点级布局与装饰用本站样式类（website.css）。
  */
-import {computed, onBeforeUnmount, onMounted, ref, watchEffect} from 'vue';
+import {type Component, computed, h, onBeforeUnmount, onMounted, ref, watchEffect} from 'vue';
+import {Avatar} from '@syntrofic/core/Avatar';
+import {Badge} from '@syntrofic/core/Badge';
+import {Card} from '@syntrofic/core/Card';
+import {ChatComposer, ChatSendButton} from '@syntrofic/core/Chat';
+import {ProgressBar} from '@syntrofic/core/ProgressBar';
+import {RadioList, RadioListItem} from '@syntrofic/core/RadioList';
+import {HStack, VStack} from '@syntrofic/core/Stack';
+import {CheckboxInput} from '@syntrofic/core/CheckboxInput';
+import {Grid} from '@syntrofic/core/Grid';
+import {Switch} from '@syntrofic/core/Switch';
+import {TextInput} from '@syntrofic/core/TextInput';
+import {shellIcon} from '../../templates/shared/shellIcons';
 import {Pagination} from '@syntrofic/core/Pagination';
 import {Theme, useTheme} from '@syntrofic/core/theme';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
@@ -29,10 +41,18 @@ import '../data/themes';
 import '../upstream-static.css';
 import './homeHeroCards.css';
 import {navigate} from '../router';
-import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT} from '../site/brandMarks';
+import {BRAND_WORDMARK, DECOR_BUILT, DECOR_DESIGN, DECOR_NEXT, THEMES_SCRIPT_AA} from '../site/brandMarks';
 import homeMetadata from '../data/homeMetadata.generated.json';
 import themesStorePreview from '../data/landing-preview-themes-store.json';
 import {BLOG_POSTS, blogAuthor, blogDate, blogImage} from '../data/blog';
+
+// Upstream collage: lucide Sparkles (12px) in the badge, a Plus attachment
+// button and an enabled send button in the composer footer.
+const sparklesBadgeIcon = () => h(shellIcon('SparklesIcon') as Component, {width: 12, height: 12, 'stroke-width': 2});
+const composerFooter = () => h(Button, {variant: 'secondary', size: 'md', isIconOnly: true, label: 'Add attachment',
+  icon: h(shellIcon('AddIcon') as Component, {width: 16, height: 16, 'stroke-width': 2})});
+const searchIcon = shellIcon('SearchIcon') as Component;
+const composerSend = () => h(ChatSendButton, {isDisabled: false});
 
 // Upstream embeds the build-rendered butter-theme store page (`FrozenPreview
 // id="themes-store"`, generated/landingPreviews.ts) inside the Themes feature
@@ -43,15 +63,15 @@ const themesStoreHtml = (themesStorePreview as {html: string}).html;
 
 
 
-// 官方 Templates 卡拼贴：7 张 214×154 卡片的绝对定位（相对卡内媒体区，已扣除 padding）
+// Official Templates collage: empty white cards, positions relative to the feature card.
 const COLLAGE_SLOTS = [
-  {left: -66, top: 0},
-  {left: 168, top: 0},
-  {left: -178, top: 175},
-  {left: 52, top: 175},
-  {left: 283, top: 175},
-  {left: -66, top: 347},
-  {left: 168, top: 347},
+  {left: -34.63, top: 223.3, w: 214, h: 154.4},
+  {left: 199.37, top: 223.3, w: 214, h: 154.4},
+  {left: -146.63, top: 397.7, w: 210.7, h: 152},
+  {left: 83.97, top: 397.7, w: 210.7, h: 152},
+  {left: 314.67, top: 397.7, w: 210.7, h: 152},
+  {left: -34.63, top: 569.6, w: 214, h: 154.4},
+  {left: 199.37, top: 569.6, w: 214, h: 154.4},
 ];
 
 const THEME_PRODUCTS = [
@@ -248,36 +268,39 @@ watchEffect(() => {
            text (tree order is the paint order there; here z-index manages it). -->
       <div class="s-hero__floating-cards" aria-hidden="true" inert
         :data-entering="!cardsShown ? 'waiting' : undefined">
-        <span class="s-hero-badge">Limited time</span>
+        <!-- Official: astryx-badge in a scale(0.85) wrapper, no rotation. -->
+        <div class="s-hero-badge-wrap">
+          <Badge variant="green" label="Limited time" :icon="sparklesBadgeIcon" />
+        </div>
 
-        <!-- Upstream ships a small radio-list card: the "Free shipping" field
-             label plus the selected "Free shipping" radio option — the visible
-             text therefore carries the phrase twice. -->
+        <!-- Official: a compact Card + RadioList (label hidden) in a scale(0.85) wrapper. -->
         <div class="s-hero-shipping">
-          <span class="s-hero-shipping__label">Free shipping</span>
-          <span class="s-hero-shipping__option">
-            <span class="s-hero-shipping__radio" aria-hidden="true"><span class="s-hero-shipping__radio-dot" /></span>
-            <span class="s-hero-shipping__option-text">Free shipping</span>
-          </span>
+          <Card :padding="0" class="s-hero-shipping__card">
+            <RadioList label="Free shipping" :is-label-hidden="true" value="selected" size="sm">
+              <RadioListItem label="Free shipping" value="selected" />
+            </RadioList>
+          </Card>
         </div>
 
         <div class="s-hero-card s-hero-card--product-left">
-          <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
-          <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
-          <img
-            v-if="slide.main.image" class="s-hero-card__image"
-            :src="slide.main.image"
-            :alt="slide.main.name"
-            loading="eager" />
-          <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
-        </div>
-
-        <div class="s-hero-chat">
-          <div class="s-hero-chat__row">
-            <span>How can I help?</span>
-            <span class="s-hero-chat__typing" aria-hidden="true"><i /><i /><i /></span>
+          <div class="s-hero-card__heading">
+            <h2 class="s-hero-card__title">{{ slide.main.name }}</h2>
+            <span class="s-hero-card__subtitle">{{ slide.main.description }}</span>
           </div>
-          <div class="s-hero-chat__progress" aria-hidden="true"><span /></div>
+          <div class="s-hero-card__media">
+            <img
+              v-if="slide.main.image" class="s-hero-card__image"
+              :src="slide.main.image"
+              :alt="slide.main.name"
+              loading="eager" />
+            <div v-else class="s-hero-card__image s-hero-card__name-art" aria-hidden="true">{{ slide.main.name }}</div>
+            <!-- Official overlays ChatComposer on the product image, then
+                 translates it 48px on the x-axis (before the card's 0.85 scale). -->
+            <div class="s-hero-chat">
+              <ChatComposer value="" placeholder="How can I help?" class="s-hero-chat__composer"
+                :on-submit="() => {}" :footer-actions="composerFooter" :send-button="composerSend" />
+            </div>
+          </div>
         </div>
 
         <div class="s-hero-card s-hero-card--right">
@@ -333,7 +356,6 @@ watchEffect(() => {
             size="lg"
             :xstyle="{
               height: '36px',
-              width: '204px',
               borderRadius: '9999px',
               paddingInline: '28px',
             }"
@@ -344,7 +366,6 @@ watchEffect(() => {
             size="lg"
             :xstyle="{
               height: '36px',
-              width: '204px',
               borderRadius: '9999px',
               paddingInline: '28px',
             }"
@@ -363,18 +384,65 @@ watchEffect(() => {
 
       </div>
 
-      <div class="s-hero__compact-preview" :aria-label="`${slide.label} product preview`">
-        <div>
-          <img v-if="slide.main.image" :src="slide.main.image" alt="" />
-          <span>{{ slide.main.name }}</span>
-        </div>
-        <div>
-          <img v-if="slide.feature.image" :src="slide.feature.image" alt="" />
-          <span>{{ slide.feature.name }}</span>
-        </div>
-        <div>
-          <img v-if="slide.mini.image" :src="slide.mini.image" alt="" />
-          <span>{{ slide.mini.name }}</span>
+      <!-- Narrow-screen collage (upstream HeroFloatingCards layout="stack"),
+           built from the library's own Card / Stack / Chat / RadioList parts. -->
+      <div class="s-hero-collage-gap">
+        <div class="s-hero-collage-bleed" aria-hidden="true" inert>
+          <div class="s-hero-collage">
+            <div class="s-hero-collage__product">
+              <Card :padding="4" class="s-hero-collage__card">
+                <VStack :gap="4" class="s-hero-collage__product-body">
+                  <VStack :gap="1">
+                    <Heading :level="2">{{ slide.main.name }}</Heading>
+                    <Text type="body" color="secondary" class="s-hero-collage__clamp2">{{ slide.main.description }}</Text>
+                  </VStack>
+                  <div class="s-hero-collage__image-fill"><img v-if="slide.main.image" :src="slide.main.image" alt="" /></div>
+                </VStack>
+              </Card>
+            </div>
+            <div class="s-hero-collage__reward">
+              <Card :padding="0" class="s-hero-collage__card s-hero-collage__reward-card">
+                <div class="s-hero-collage__reward-image"><img v-if="slide.feature.image" :src="slide.feature.image" alt="" /></div>
+                <div class="s-hero-collage__reward-footer">
+                  <VStack :gap="2">
+                    <HStack :gap="2" hAlign="between" vAlign="center">
+                      <Text type="body" weight="semibold">Points</Text>
+                      <Text type="supporting" color="secondary">{{ slide.points }}/{{ slide.total }}</Text>
+                    </HStack>
+                    <ProgressBar label="Points" :is-label-hidden="true" :value="slide.points" :max="slide.total" variant="accent" />
+                    <HStack :gap="2" vAlign="center" class="s-hero-collage__profile">
+                      <Avatar src="/website/hero/avatar-ami-pena.webp" :name="slide.member" size="sm" />
+                      <Text type="supporting" color="secondary">{{ slide.member }}</Text>
+                    </HStack>
+                  </VStack>
+                </div>
+              </Card>
+            </div>
+            <div class="s-hero-collage__side">
+              <Card :padding="3" class="s-hero-collage__card">
+                <VStack :gap="3">
+                  <HStack :gap="3" vAlign="center">
+                    <div class="s-hero-collage__thumb"><img v-if="slide.mini.image" :src="slide.mini.image" alt="" /></div>
+                    <VStack :gap="1" class="s-hero-collage__full">
+                      <Heading :level="3">{{ slide.mini.name }}</Heading>
+                      <Text type="supporting" color="secondary" class="s-hero-collage__clamp1">{{ slide.mini.description }}</Text>
+                    </VStack>
+                  </HStack>
+                  <Button variant="secondary" size="md" label="Add to cart" class="s-hero-collage__full" />
+                </VStack>
+              </Card>
+              <ChatComposer value="" placeholder="How can I help?" class="s-hero-collage__composer"
+                :footer-actions="composerFooter" :send-button="composerSend" />
+              <div class="s-hero-collage__pills">
+                <Card :padding="2" class="s-hero-collage__radio-pill">
+                  <RadioList label="Free shipping" :is-label-hidden="true" value="selected" size="sm">
+                    <RadioListItem label="Free shipping" value="selected" />
+                  </RadioList>
+                </Card>
+                <Badge variant="green" label="Limited time" :icon="sparklesBadgeIcon" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -394,11 +462,7 @@ watchEffect(() => {
           <div class="s-feature-grid">
             <div class="s-feature-col">
               <div class="s-feature-intro">
-                <h2 id="start-anywhere" class="s-display">
-                  Start anywhere.<br />
-                  Change anything.<br />
-                  Ship faster.
-                </h2>
+                <h2 id="start-anywhere" class="s-display">Start anywhere.<br>Change anything.<br>Ship faster.</h2>
                 <p class="s-lede">
                   A design system that adapts to your workflow, not the other way
                   around. Built for speed, clarity, and creative freedom.
@@ -431,7 +495,7 @@ watchEffect(() => {
                       <div class="s-themes-preview__swatch s-themes-preview__swatch--blue" />
                       <div class="s-themes-preview__swatch s-themes-preview__swatch--yellow" />
                       <div class="s-themes-preview__swatch s-themes-preview__swatch--cream" />
-                      <span class="s-themes-preview__wordmark" aria-hidden="true">Aa</span>
+                      <span class="s-themes-preview__wordmark" aria-hidden="true" v-html="THEMES_SCRIPT_AA" />
                     </div>
                   </div>
                 </div>
@@ -449,33 +513,23 @@ watchEffect(() => {
                   Explore →
                 </a>
                 <div class="s-feature-card__media">
-                  <div class="s-demo-badges">
-                    <span class="s-demo-badge s-demo-badge--orange">Badge</span>
-                    <span class="s-demo-badge">Badge</span>
-                  </div>
-                  <div class="s-demo-row">
-                    <span class="s-demo-row__label">Sample option</span>
-                    <span class="s-demo-checks">
-                      <span class="s-demo-check s-demo-check--on" aria-hidden="true" />
-                      <span class="s-demo-switch" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <div class="s-demo-row">
-                    <span class="s-demo-row__label">Sample checkbox</span>
-                    <span class="s-demo-row__label">Sample switch</span>
-                  </div>
-                  <div class="s-demo-buttons">
-                    <button class="s-demo-button s-demo-button--secondary" type="button">
-                      Secondary
-                    </button>
-                    <button class="s-demo-button s-demo-button--primary" type="button">
-                      Primary
-                    </button>
-                  </div>
-                  <div class="s-demo-search">
-                    <span aria-hidden="true">⌕</span>
-                    <span>Search components</span>
-                  </div>
+                  <!-- Upstream ComponentsPreview, rendered with the library's own controls. -->
+                  <VStack :gap="4" align="stretch" class="s-components-preview" inert>
+                    <HStack :gap="2" hAlign="evenly" vAlign="center" wrap="wrap" class="s-components-preview__controls">
+                      <Badge variant="orange" label="Badge" />
+                      <Badge variant="blue" label="Badge" />
+                      <RadioList label="Sample option" :is-label-hidden="true" size="md" value="">
+                        <RadioListItem label="" value="sample" />
+                      </RadioList>
+                      <CheckboxInput label="Sample checkbox" :is-label-hidden="true" size="md" :value="true" />
+                      <Switch label="Sample switch" :is-label-hidden="true" :value="true" />
+                    </HStack>
+                    <Grid :columns="2" :gap="3">
+                      <Button variant="secondary" label="Secondary" class="s-components-preview__fill" :xstyle="{borderRadius: '9999px'}" />
+                      <Button variant="primary" label="Primary" class="s-components-preview__fill" :xstyle="{borderRadius: '9999px'}" />
+                    </Grid>
+                    <TextInput label="Search components" :is-label-hidden="true" placeholder="Search..." value="" :start-icon="searchIcon" :has-clear="true" />
+                  </VStack>
                 </div>
               </div>
 
@@ -496,7 +550,7 @@ watchEffect(() => {
                        message text and a circular send icon button. There is no
                        separate composer input row. -->
                   <div class="s-agent-chat">
-                    <span class="s-demo-row__label">How can i help you today?</span>
+                    <span class="s-agent-chat__help">How can i help you today?</span>
                     <span class="s-agent-chat__bubble">
                       <span class="s-agent-chat__message">Can you create me a table page</span>
                       <span class="s-agent-chat__send" aria-hidden="true">
@@ -527,13 +581,9 @@ watchEffect(() => {
                       :style="{
                         '--collage-left': `${slot.left}px`,
                         '--collage-top': `${slot.top}px`,
-                      }">
-                      <div class="s-template-collage__bar s-template-collage__bar--wide" />
-                      <div class="s-template-collage__bar" style="width: 40%" />
-                      <div class="s-template-collage__blocks">
-                        <i /><i /><i /><i /><i /><i />
-                      </div>
-                    </div>
+                        width: `${slot.w}px`,
+                        height: `${slot.h}px`,
+                      }" />
                   </div>
                 </div>
               </div>
@@ -544,7 +594,7 @@ watchEffect(() => {
         <!-- Astryx powers -->
         <section class="s-section" aria-labelledby="powers">
           <div class="s-powers">
-            <div>
+            <div class="s-powers__intro">
               <!-- Upstream keeps the heading as one inline flow (no <br>). -->
               <h2 id="powers" class="s-display">
                 Astryx powers over 13,000 apps
@@ -613,7 +663,8 @@ watchEffect(() => {
               class="s-text-link"
               href="#/blog"
               @click.prevent="go('/blog')">
-              View all posts <span aria-hidden="true">→</span>
+              View all posts
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </a>
           </div>
 
@@ -625,18 +676,20 @@ watchEffect(() => {
               <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
                 <img v-if="post.cover" :src="post.cover" :alt="post.coverAlt" loading="lazy" />
               </a>
-              <h3 class="s-post-card__title">{{ post.title }}</h3>
-              <div class="s-post-card__meta">
-                <span class="s-post-card__author">
-                  <span class="s-post-card__avatars" aria-hidden="true">
-                    <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+              <div class="s-post-card__body">
+                <h3 class="s-post-card__title">{{ post.title }}</h3>
+                <div class="s-post-card__meta">
+                  <span class="s-post-card__author">
+                    <span class="s-post-card__avatars" aria-hidden="true">
+                      <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                    </span>
+                    {{ post.authorNames }}
                   </span>
-                  {{ post.authorNames }}
-                </span>
-                <span aria-hidden="true" class="s-post-card__separator" />
-                <span>{{ post.date }}</span>
-                <span aria-hidden="true" class="s-post-card__separator" />
-                <span>{{ post.read }}</span>
+                  <span aria-hidden="true" class="s-post-card__separator" />
+                  <span>{{ post.date }}</span>
+                  <span aria-hidden="true" class="s-post-card__separator" />
+                  <span>{{ post.read }}</span>
+                </div>
               </div>
               <!-- Upstream BlogFeatureCard ends with a stretched overlay link whose
                    only content is a visually hidden repeat of the post title. -->
@@ -657,66 +710,75 @@ watchEffect(() => {
                 <a class="s-post-card__media" :href="`#/blog/${post.slug}`">
                   <img v-if="post.cover" :src="post.cover" :alt="post.coverAlt" loading="lazy" />
                 </a>
-                <h3 class="s-post-card__title">{{ post.title }}</h3>
-                <div class="s-post-card__meta">
-                  <span class="s-post-card__author">
-                    <span class="s-post-card__avatars" aria-hidden="true">
-                      <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                <div class="s-post-card__body">
+                  <h3 class="s-post-card__title">{{ post.title }}</h3>
+                  <div class="s-post-card__meta">
+                    <span class="s-post-card__author">
+                      <span class="s-post-card__avatars" aria-hidden="true">
+                        <img v-for="author in post.authors" :key="author.name" :src="author.avatar" alt="" loading="lazy" />
+                      </span>
+                      {{ post.authorNames }}
                     </span>
-                    {{ post.authorNames }}
-                  </span>
-                  <span aria-hidden="true" class="s-post-card__separator" />
-                  <span>{{ post.date }}</span>
-                  <span aria-hidden="true" class="s-post-card__separator" />
-                  <span>{{ post.read }}</span>
+                    <span aria-hidden="true" class="s-post-card__separator" />
+                    <span>{{ post.date }}</span>
+                    <span aria-hidden="true" class="s-post-card__separator" />
+                    <span>{{ post.read }}</span>
+                  </div>
                 </div>
               </article>
             </div>
           </div>
         </section>
 
-        <!-- Discover CTA -->
+        <!-- Discover CTA
+             Official: overflow-hidden stage clips the collage; cream card is a
+             sibling of the pictures. Title+desc is a stack, actions a sibling
+             of that stack (24px gap), not nested in the same column. -->
         <section class="s-section">
-          <div ref="discoverStage" class="s-discover" :class="{'s-discover--spread': discoverSpread}">
+          <div ref="discoverStage" class="s-discover-stage" :class="{'s-discover--spread': discoverSpread}">
             <div class="s-discover__collage" aria-hidden="true">
               <img src="/website/discover/card-1.webp" alt="" aria-hidden="true" loading="lazy" />
               <img src="/website/discover/card-3.webp" alt="" aria-hidden="true" loading="lazy" />
               <img src="/website/discover/card-2.webp" alt="" aria-hidden="true" loading="lazy" />
               <img src="/website/discover/card-4.webp" alt="" aria-hidden="true" loading="lazy" />
             </div>
-            <div class="s-discover__content">
-              <!-- Upstream inlines the wordmark glyph with no whitespace text
-                   nodes around it ('Discover the full<svg>design system'); the
-                   visual spacing comes from the wordmark's inline margins, so
-                   the rendered text reads 'Discover the fulldesign system'. -->
-              <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />design system</h2>
-              <p class="s-discover__desc">
-                Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
-                tune themes to match your brand; pick a starting point and go.
-              </p>
-              <div class="s-discover__actions">
-                <Button
-                  label="Get started"
-                  variant="primary"
-                  size="lg"
-                  :xstyle="{
-                    height: '36px',
-                    width: '100%',
-                    borderRadius: '9999px',
-                    paddingInline: '16px',
-                  }"
-                  @click="go('/docs/getting-started')" />
-                <Button
-                  label="Browse components"
-                  variant="secondary"
-                  size="lg"
-                  :xstyle="{
-                    height: '36px',
-                    width: '100%',
-                    borderRadius: '9999px',
-                    paddingInline: '16px',
-                  }"
-                  @click="go('/components')" />
+            <div class="s-discover">
+              <div class="s-discover__content">
+                <div class="s-discover__copy">
+                  <!-- Upstream inlines the wordmark glyph with no whitespace text
+                       nodes around it ('Discover the full<svg>design system'); the
+                       visual spacing comes from the wordmark's inline margins, so
+                       the rendered text reads 'Discover the fulldesign system'. -->
+                  <h2 class="s-discover__title">Discover the full<span class="s-discover__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />design system</h2>
+                  <p class="s-discover__desc">
+                    Browse {{ coreComponentCount }}+ components, explore production-ready templates, and
+                    tune themes to match your brand; pick a starting point and go.
+                  </p>
+                </div>
+                <div class="s-discover__actions">
+                  <Button
+                    label="Get started"
+                    variant="primary"
+                    size="lg"
+                    :xstyle="{
+                      height: '36px',
+                      width: '100%',
+                      borderRadius: '9999px',
+                      paddingInline: '12px',
+                    }"
+                    @click="go('/docs/getting-started')" />
+                  <Button
+                    label="Browse components"
+                    variant="secondary"
+                    size="lg"
+                    :xstyle="{
+                      height: '36px',
+                      width: '100%',
+                      borderRadius: '9999px',
+                      paddingInline: '12px',
+                    }"
+                    @click="go('/components')" />
+                </div>
               </div>
             </div>
           </div>

@@ -162,7 +162,7 @@ const selected = ref(false);
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/SelectableCard   # 24 passed
 node scripts/parity/parity-dom.mjs SelectableCard                          # ✅ 39/39 fixtures
 node scripts/parity/parity-css.mjs SelectableCard                          # keys 16 · ✅ 15 · ⚠️ 1 · ❌ 0
@@ -187,7 +187,7 @@ node scripts/parity/parity-css.mjs SelectableCard                          # key
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs SelectableCard
 #   SelectableCard（39 fixtures）→ fixtures ✅ 39 / ❌ 0

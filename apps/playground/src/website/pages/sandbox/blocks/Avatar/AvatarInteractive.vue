@@ -12,7 +12,7 @@ const showToast = useToast();
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="6" v-align="start">
+  <Stack direction="horizontal" :gap="6" vAlign="start">
     <Stack direction="vertical" :gap="2" h-align="center">
       <Avatar :src="itaiJordaanImage" name="Itai Jordaan" size="xl"
         href="https://example.com/people/itai-jordaan" />

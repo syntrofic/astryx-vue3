@@ -1,0 +1,179 @@
+[
+ [
+  {
+   "label": "Getting Started",
+   "href": "/docs/getting-started"
+  },
+  {
+   "label": "What's New",
+   "href": "/changelog"
+  }
+ ],
+ [
+  {
+   "label": "Guide",
+   "children": [
+    {
+     "label": "Authoring",
+     "href": "/docs/authoring"
+    },
+    {
+     "label": "Browser support",
+     "href": "/docs/browser-support"
+    },
+    {
+     "label": "Component lookups",
+     "href": "/docs/cli-component-lookups"
+    },
+    {
+     "label": "Data visualization",
+     "href": "/docs/visualization"
+    },
+    {
+     "label": "Global mode",
+     "href": "/docs/global"
+    },
+    {
+     "label": "Host entry",
+     "href": "/docs/cli-host-entry"
+    },
+    {
+     "label": "Internationalization",
+     "href": "/docs/internationalization",
+     "children": [
+      {
+       "label": "Calendars",
+       "href": "/docs/calendars"
+      }
+     ]
+    },
+    {
+     "label": "Is my Astryx code good?",
+     "href": "/docs/is-my-code-good"
+    },
+    {
+     "label": "Layout",
+     "href": "/docs/layout"
+    },
+    {
+     "label": "Make a shareable page",
+     "href": "/docs/cli-experimental-share-a-page"
+    },
+    {
+     "label": "Migration",
+     "href": "/docs/migration"
+    },
+    {
+     "label": "Other styling libraries",
+     "href": "/docs/styling-libraries"
+    },
+    {
+     "label": "Pages as one HTML file",
+     "href": "/docs/cli-experimental-export-pages"
+    },
+    {
+     "label": "Principles",
+     "href": "/docs/principles"
+    },
+    {
+     "label": "Styling overview",
+     "href": "/docs/styling-overview",
+     "children": [
+      {
+       "label": "Styling components",
+       "href": "/docs/styling"
+      }
+     ]
+    },
+    {
+     "label": "Theming",
+     "href": "/docs/theme"
+    },
+    {
+     "label": "Use integrations",
+     "href": "/docs/use-integrations"
+    },
+    {
+     "label": "Where agents read Astryx",
+     "href": "/docs/cli-skill-places"
+    },
+    {
+     "label": "Working with AI",
+     "href": "/docs/working-with-ai"
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "label": "Foundations",
+   "children": [
+    {
+     "label": "All Tokens",
+     "href": "/docs/tokens"
+    },
+    {
+     "label": "Color",
+     "href": "/docs/color"
+    },
+    {
+     "label": "Elevation",
+     "href": "/docs/elevation"
+    },
+    {
+     "label": "Icons",
+     "href": "/docs/icons",
+     "children": [
+      {
+       "label": "Icon set files",
+       "href": "/docs/cli-experimental-icon-set-files"
+      },
+      {
+       "label": "Icon sets",
+       "href": "/docs/cli-experimental-icon-sets"
+      }
+     ]
+    },
+    {
+     "label": "Illustrations",
+     "href": "/docs/illustrations"
+    },
+    {
+     "label": "Motion",
+     "href": "/docs/motion"
+    },
+    {
+     "label": "Shape",
+     "href": "/docs/shape"
+    },
+    {
+     "label": "Spacing",
+     "href": "/docs/spacing"
+    },
+    {
+     "label": "Typography",
+     "href": "/docs/typography"
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "label": "Libraries",
+   "children": [
+    {
+     "label": "@astryxdesign/cli",
+     "href": "/docs/cli"
+    },
+    {
+     "label": "@astryxdesign/core",
+     "href": "/docs/core"
+    },
+    {
+     "label": "@astryxdesign/richtext",
+     "href": "/docs/richtext"
+    }
+   ]
+  }
+ ]
+]

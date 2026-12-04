@@ -1891,8 +1891,12 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     pointer-events: none;
   }
 
+  /* Official default panel padding: 16px block, 20px inline-end,
+     52px inline-start (40px expander column + spacing-3). spacing-3
+     all-around was 8px short on block and 8px short on inline-end. */
   .astryx-table__expansion-panel-cell {
-    padding: var(--spacing-3);
+    padding-block: var(--spacing-4);
+    padding-inline-end: var(--spacing-5);
     padding-inline-start: calc(40px + var(--spacing-3));
   }
   tr:has(> [data-density='compact']) + tr > .astryx-table__expansion-panel-cell {

@@ -35,7 +35,7 @@ const items: DropdownMenuOption[] = [
 </script>
 
 <template>
-  <HStack :gap="4" v-align="center" h-align="between"
+  <HStack :gap="4" vAlign="center" h-align="between"
     style="width: min(100%, 360px); padding: 16px; border: 1px solid var(--color-border-emphasized); border-radius: 12px">
     <VStack :gap="1">
       <strong>Quarterly plan</strong>

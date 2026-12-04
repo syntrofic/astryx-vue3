@@ -42,13 +42,13 @@ const stats = [
           @click="toast({body: `Demo: repositories tagged ${topic} would open here`, uniqueID: `topic-${topic}`})" />
       </HStack>
       <VStack :gap="2">
-        <HStack v-for="item in aboutLinks" :key="item.label" :gap="2" v-align="center">
+        <HStack v-for="item in aboutLinks" :key="item.label" :gap="2" vAlign="center">
           <Icon v-if="item.icon" :icon="item.icon" size="sm" color="secondary" />
           <Link href="#">{{ item.label }}</Link>
         </HStack>
       </VStack>
       <VStack :gap="2">
-        <HStack v-for="item in stats" :key="item.label" :gap="2" v-align="center">
+        <HStack v-for="item in stats" :key="item.label" :gap="2" vAlign="center">
           <Icon v-if="item.icon" :icon="item.icon" size="sm" color="secondary" />
           <Link href="#">{{ item.label }}</Link>
         </HStack>
@@ -57,7 +57,7 @@ const stats = [
     <Divider />
     <VStack :gap="3">
       <Heading :level="3" :accessibility-level="2">Releases</Heading>
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <Icon v-if="settingsIcons.TagIcon" :icon="settingsIcons.TagIcon" size="sm" color="success" />
         <Text weight="bold">v2.4.0</Text>
         <Badge label="Latest" variant="success" />

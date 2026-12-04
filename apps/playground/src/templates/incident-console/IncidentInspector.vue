@@ -17,7 +17,7 @@ defineEmits<{advance: [id: string]; escalate: [incident: Incident]}>();
 <template>
   <VStack :gap="4">
     <VStack :gap="2">
-      <HStack :gap="2" v-align="center">
+      <HStack :gap="2" vAlign="center">
         <StatusDot :variant="SEVERITY_DOT[incident.severity]" :label="incident.severity.toUpperCase()" />
         <Text type="supporting" color="secondary">{{ incident.id }}</Text>
         <Token size="sm" :color="STATUS_TOKEN_COLOR[incident.status]" :label="STATUS_LABEL[incident.status]" />

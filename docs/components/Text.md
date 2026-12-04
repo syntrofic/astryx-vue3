@@ -148,7 +148,7 @@ import {Text, Heading} from '@syntrofic/core/Text';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Text/Text.test.ts   # 13 passed
 node scripts/parity/parity-dom.mjs Text    # fixtures ✅ 57 / ❌ 0
 node scripts/parity/parity-css.mjs Text    # keys 62 · ✅ 62 · ❌ 0（含 Heading 共享 style keys）
@@ -181,7 +181,7 @@ node scripts/parity/parity-css.mjs Text    # keys 62 · ✅ 62 · ❌ 0（含 He
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs Text
 #   Text（57 fixtures）→ fixtures ✅ 57 / ❌ 0

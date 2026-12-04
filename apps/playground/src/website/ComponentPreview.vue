@@ -50,9 +50,10 @@ const html = showcaseHtmlByName[props.name] ?? null;
 
 <style scoped>
 .component-preview-stage {
+  position: absolute;
+  inset: 0 auto auto 0;
   width: 200%;
   height: 200%;
-  aspect-ratio: 16 / 10;
   transform: scale(0.5);
   transform-origin: top left;
   overflow: hidden;

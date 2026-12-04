@@ -25,7 +25,7 @@ const renderDetails = () => card.renderHoverCard(() =>
 
 <template>
   <li :ref="setRow" tabindex="0" :aria-describedby="describedBy" class="tpl-progress-risk-row">
-    <HStack :gap="2" v-align="center" h-align="between">
+    <HStack :gap="2" vAlign="center" h-align="between">
       <VStack :gap="1">
         <Text type="body">{{ risk.title }}</Text>
         <Text type="supporting" color="secondary">{{ risk.workstream }} · {{ PHASE_LABEL[risk.phase] }} · {{ risk.owner }}</Text>

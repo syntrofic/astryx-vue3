@@ -45,7 +45,7 @@ const outsideStatus = (id: string) => inside(id) || id === 'footer-split';
     <Card>
       <VStack :gap="3">
         <Text type="label" display="block">Controls</Text>
-        <HStack :gap="2" wrap="wrap" v-align="center">
+        <HStack :gap="2" wrap="wrap" vAlign="center">
           <Text type="supporting" color="secondary">Max length</Text>
           <Button v-for="max in [50, 100, 200]" :key="max" :label="String(max)" size="sm" :aria-pressed="max === limit"
             :variant="max === limit ? 'primary' : 'ghost'" @click="limit = max" />
@@ -55,7 +55,7 @@ const outsideStatus = (id: string) => inside(id) || id === 'footer-split';
           <Button label="Near limit" size="sm" variant="secondary" @click="value = makeText(Math.round(limit * 0.9))" />
           <Button label="Over limit" size="sm" variant="secondary" @click="value = makeText(limit + 18)" />
         </HStack>
-        <HStack :gap="2" wrap="wrap" v-align="center">
+        <HStack :gap="2" wrap="wrap" vAlign="center">
           <Text type="supporting" color="secondary">Status message</Text>
           <Button v-for="type in statuses" :key="type" :label="type[0]!.toUpperCase() + type.slice(1)"
             size="sm" :aria-pressed="type === statusType" :variant="type === statusType ? 'primary' : 'ghost'" @click="statusType = type" />

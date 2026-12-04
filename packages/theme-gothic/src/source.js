@@ -234,6 +234,7 @@ var gothicTheme = defineTheme({
     "--color-warning-muted": yellow.dark[75],
     "--color-border": withAlpha(neutral.dark[95], "1a"),
     "--color-border-emphasized": neutral.dark[40],
+    "--color-border-control": "#687279",
     "--color-skeleton": neutral.dark[40],
     "--color-shadow": withAlpha(neutral.dark[0], "4d"),
     "--color-tint-hover": neutral.dark[100],

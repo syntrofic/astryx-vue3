@@ -87,7 +87,7 @@ const buttonSites = buttonFindings().transformSites.map(site => `${site.file}:${
       <Heading :level="2">What already works</Heading>
       <Grid :columns="{minWidth: 260}" :gap="3">
         <Card v-for="item in ALREADY_RIGHT" :key="item.title" :padding="4">
-          <VStack :gap="1.5"><HStack :gap="1.5" v-align="center"><Badge variant="success" label="ok" /><Text weight="semibold">{{ item.title }}</Text></HStack>
+          <VStack :gap="1.5"><HStack :gap="1.5" vAlign="center"><Badge variant="success" label="ok" /><Text weight="semibold">{{ item.title }}</Text></HStack>
             <Text type="supporting" color="secondary">{{ item.detail }}</Text></VStack>
         </Card>
       </Grid>

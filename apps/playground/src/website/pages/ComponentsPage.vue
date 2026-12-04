@@ -11,7 +11,6 @@ import {HStack, VStack} from '@syntrofic/core/Stack';
 import {Heading, Text} from '@syntrofic/core/Text';
 import ComponentPreview from '../ComponentPreview.vue';
 import CodeExampleBlock from '../components/component-detail/CodeExampleBlock.vue';
-import ComponentSidebar from '../components/component-detail/ComponentSidebar.vue';
 import ComponentDetailPage from './ComponentDetailPage.vue';
 import {GALLERY_CATEGORIES, componentPackages, findComponentEntry, galleryItems, type GalleryItem} from '../data/componentLibrary';
 import NotFoundPage from './NotFoundPage.vue';
@@ -54,14 +53,16 @@ const canaryGroups = computed<GalleryGroup[]>(() => {
   }));
 });
 
-const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
+// Production astryx.atmeta.com lists ready components only; canary packages
+// (lab, charts, vega) appear on the canary docs build.
+const SHOW_CANARY = false;
+const groups = computed(() => (SHOW_CANARY ? [...readyGroups.value, ...canaryGroups.value] : readyGroups.value));
 </script>
 
 <template>
   <NotFoundPage v-if="isMissingDetail" />
   <ComponentDetailPage v-else-if="isDetail" :doc-slug="docSlug" />
   <div v-else class="components-shell">
-    <ComponentSidebar />
     <div class="components-main">
       <VStack :gap="4" h-align="center" class="components-hero">
         <!-- Upstream uses display Text here, not a heading element. -->
@@ -76,11 +77,11 @@ const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
               <VStack :gap="3">
                 <VStack :gap="1">
                   <Text type="supporting" weight="semibold">1. Install the package</Text>
-                  <Card variant="default" :padding="0"><CodeExampleBlock code="npm install @astryxdesign/core" language="bash" has-copy-button /></Card>
+                  <Card variant="default" :padding="0"><CodeExampleBlock code="npm install @syntrofic/core" language="bash" has-copy-button /></Card>
                 </VStack>
                 <VStack :gap="1">
                   <Text type="supporting" weight="semibold">2. Import a component</Text>
-                  <Card variant="default" :padding="0"><CodeExampleBlock code="import {Button} from '@astryxdesign/core/Button';" language="typescript" has-copy-button /></Card>
+                  <Card variant="default" :padding="0"><CodeExampleBlock code="import {Button} from '@syntrofic/core/Button';" language="typescript" has-copy-button /></Card>
                 </VStack>
               </VStack>
             </template>
@@ -117,10 +118,7 @@ const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
 
 <style scoped>
 .components-shell {
-  display: flex;
-  gap: var(--spacing-8);
-  width: min(1240px, 100%);
-  margin-inline: auto;
+  display: block;
   padding: var(--spacing-6);
 }
 .components-main { flex: 1; min-width: 0; }
@@ -158,10 +156,8 @@ const groups = computed(() => [...readyGroups.value, ...canaryGroups.value]);
   width: 100%;
 }
 .component-thumb {
+  position: relative;
   aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-container);

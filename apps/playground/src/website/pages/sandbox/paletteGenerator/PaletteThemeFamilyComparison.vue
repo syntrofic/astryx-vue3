@@ -55,7 +55,7 @@ const comparisons = computed(() => modes.flatMap(mode => {
 
 <template>
   <VStack :gap="3">
-    <HStack v-align="center" class="comparison-heading">
+    <HStack vAlign="center" class="comparison-heading">
       <Text weight="semibold">{{ reference.name }}</Text>
       <Text type="supporting" color="secondary">source {{ reference.seed }}</Text>
     </HStack>

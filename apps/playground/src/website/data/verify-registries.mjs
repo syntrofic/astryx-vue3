@@ -7,6 +7,8 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
+  CHANGELOG_REVISION,
+  CHANGELOG_ROOT,
   UPSTREAM_REVISION,
   UPSTREAM_ROOT,
   importFile,
@@ -456,31 +458,34 @@ await check('blog example asset source is byte-identical to its upstream fixture
 // -----------------------------------------------------------------------------
 // Changelog
 // -----------------------------------------------------------------------------
-await check('changelog package coverage, stable display order, hrefs, and pagination are upstream-exact', () => {
+await check('changelog package coverage, stable display order, hrefs, and pagination are official-site-exact', () => {
   const index = readJson('changelog.generated.json');
-  assert.deepStrictEqual(index.map(entry => entry.slug), ['core', 'cli', 'charts', 'lab', 'richtext']);
-  assert.deepStrictEqual(index.map(entry => entry.href), ['/changelog', '/changelog/cli', '/changelog/charts', '/changelog/lab', '/changelog/richtext']);
-  const expected = {core: [66, 14], cli: [65, 13], charts: [6, 2], lab: [13, 3], richtext: [18, 4]};
+  // Official production docs (astryx.atmeta.com) omit canary-only charts/lab tabs.
+  assert.deepStrictEqual(index.map(entry => entry.slug), ['core', 'cli', 'richtext']);
+  assert.deepStrictEqual(index.map(entry => entry.href), ['/changelog', '/changelog/cli', '/changelog/richtext']);
+  const expected = {core: [67, 14], cli: [66, 14], richtext: [19, 4]};
   for (const entry of index) {
     assert.equal(entry.name, `@astryxdesign/${entry.slug}`);
     assert.equal(entry.releaseCount, expected[entry.slug][0], `${entry.slug} release count`);
     assert.equal(entry.pageCount, expected[entry.slug][1], `${entry.slug} page count`);
-    assert.equal(entry.source, `https://github.com/meta/astryx/blob/${UPSTREAM_REVISION}/packages/${entry.slug}/CHANGELOG.md`);
+    assert.equal(entry.source, `https://github.com/meta/astryx/blob/${CHANGELOG_REVISION}/packages/${entry.slug}/CHANGELOG.md`);
     assert.equal(entry.releases.length, entry.releaseCount);
+    assert.equal(entry.releases[0].version, '0.7.18', `${entry.slug} newest release`);
   }
+  assert.equal(index.some(entry => entry.slug === 'charts' || entry.slug === 'lab'), false, 'canary-only changelogs are not listed');
   assert.equal(index.some(entry => entry.slug === 'vega'), false, 'empty vega changelog is not listed');
   assert.equal(index.some(entry => entry.slug.startsWith('theme-')), false, 'theme changelogs are filtered');
-  return 'core 66/14, cli 65/13, charts 6/2, lab 13/3, richtext 18/4 (releases/pages)';
+  return 'core 67/14, cli 66/14, richtext 19/4 (releases/pages); 0.7.18 first';
 });
 
-await check('every changelog page file exactly matches independent upstream release splitting', () => {
+await check('every changelog page file exactly matches independent official-source release splitting', () => {
   const index = readJson('changelog.generated.json');
   const changelogDir = path.join(DATA_DIR, 'changelog');
   const pageFiles = fs.readdirSync(changelogDir).filter(file => /^[a-z]+-\d+\.json$/.test(file)).sort();
-  assert.equal(pageFiles.length, 36);
+  assert.equal(pageFiles.length, 32);
   const expectedFiles = [];
   for (const entry of index) {
-    const raw = fs.readFileSync(upstreamPath('packages', entry.slug, 'CHANGELOG.md'), 'utf-8').replace(/\r\n?/g, '\n');
+    const raw = fs.readFileSync(path.join(CHANGELOG_ROOT, `${entry.slug}.md`), 'utf-8').replace(/\r\n?/g, '\n');
     const upstreamReleases = splitReleases(raw);
     assert.equal(upstreamReleases.length, entry.releaseCount, `${entry.slug} independent split count`);
     for (let page = 1; page <= entry.pageCount; page += 1) {
@@ -501,10 +506,10 @@ await check('every changelog page file exactly matches independent upstream rele
     }
   }
   assert.deepStrictEqual(pageFiles, expectedFiles.sort(), 'no stale or missing page files');
-  const labFirst = JSON.parse(fs.readFileSync(path.join(changelogDir, 'lab-1.json'), 'utf-8'))[0];
-  assert.equal(labFirst.version, '0.1.9');
-  assert.equal(labFirst.body, '# 0.1.9', 'empty lab release survives rather than being dropped');
-  return '36 page files, 168 releases, exact bodies/categories; empty lab releases preserved';
+  const cliFirst = JSON.parse(fs.readFileSync(path.join(changelogDir, 'cli-1.json'), 'utf-8'))[0];
+  assert.equal(cliFirst.version, '0.7.18');
+  assert.match(cliFirst.body, /^# 0\.7\.18\n/);
+  return '32 page files, 152 releases, exact bodies/categories; 0.7.18 at the head of each package';
 });
 
 // -----------------------------------------------------------------------------

@@ -5,11 +5,28 @@ import type {DefinedTheme} from './defineTheme';
 import type {ThemeMode} from './types';
 
 /**
+ * An already-built theme object: the output of `astryx theme build`, a
+ * `@syntrofic/theme-<name>/built` module, or the same data loaded as JSON or
+ * an `as const` literal. Such values carry `__built` as a plain boolean and
+ * readonly arrays, so they are typed structurally rather than as DefinedTheme;
+ * at runtime <Theme> treats them exactly like a defined theme.
+ */
+export type BuiltTheme = {
+  readonly name: string;
+  readonly __built: boolean;
+  readonly tokens: Readonly<Record<string, string>>;
+  readonly [key: string]: unknown;
+};
+
+/** Anything <Theme> accepts as its `theme`. */
+export type ThemeInput = DefinedTheme | BuiltTheme;
+
+/**
  * Theme provider props
  */
 export interface ThemeProps {
-  /** Theme from defineTheme() */
-  theme: DefinedTheme;
+  /** Theme from defineTheme(), or an already-built theme object */
+  theme: ThemeInput;
   /**
    * Color mode. `system` takes the page's light or dark scheme: the reader's
    * preference, unless the page or its host sets the root's scheme.
@@ -23,4 +40,4 @@ export interface ThemeProps {
  * still hold a non-theme (e.g. `theme="dark"` by mistake); Theme.vue guards
  * with `isDefinedTheme` the way the official component does.
  */
-export type ThemePropValue = DefinedTheme | string | null | undefined;
+export type ThemePropValue = ThemeInput | string | null | undefined;

@@ -13,7 +13,7 @@ import {
   DOC_REDIRECTS,
 } from '../data/docCatalog';
 import {navigate, revealSiteSection, useSiteSection} from '../router';
-import DocsSidebar from '../components/docs/DocsSidebar.vue';
+import {docsSidebarSlug} from '../site/shellState';
 import DocPageLayout from '../components/docs/DocPageLayout.vue';
 import ReferenceDocView from '../components/docs/ReferenceDocView.vue';
 import TokensDocView from '../components/docs/TokensDocView.vue';
@@ -95,16 +95,9 @@ const sidebarSlug = computed(() => {
   return canonicalSlug.value;
 });
 
-/* ---- 标题与锚点滚动 ---- */
-watch(
-  () => [doc.value?.title, packageDoc.value?.title],
-  () => {
-    const title = doc.value?.title ?? packageDoc.value?.title;
-    if (title) document.title = `${title} — Astryx`;
-  },
-  {immediate: true},
-);
+watch(sidebarSlug, slug => { docsSidebarSlug.value = slug; }, {immediate: true});
 
+/* ---- 锚点滚动 ---- */
 watch(
   () => [props.section, props.docSlug],
   () => {
@@ -116,10 +109,7 @@ watch(
 
 <template>
   <NotFoundPage v-if="!doc && !packageDoc && !DOC_REDIRECTS[docSlug]" />
-  <div v-else class="docs-page">
-    <div class="docs-page__sidebar">
-      <DocsSidebar :current-slug="sidebarSlug" />
-    </div>
+  <div v-else class="docs-page" :class="canonicalSlug ? `docs-page--${canonicalSlug}` : undefined">
     <div class="docs-page__body">
       <PackageStubPage
         v-if="packageDoc"

@@ -6,7 +6,7 @@
       data-testid="skip-to-content"
       @click="handleSkipLinkClick">{{ skipToContentLabel }}</a>
 
-    <Layout :height="props.height" :padding="0">
+    <Layout :height="props.height" :padding="0" :key="layoutWidth">
       <!-- 官方 header 槽始终传入 `<>{headerContent}{autoMobileTopBar}</>`；两者都为空时
            不产出 DOM。Vue 用 headerSlotVisible 保证 Layout 的 hasHeader 语义等同。 -->
       <template v-if="headerSlotVisible" #header>
@@ -720,6 +720,31 @@ const mainClasses = computed(() => {
     flex-direction: column;
     position: relative;
     overflow: clip;
+    /* Official spreads overlayPaddingReset.reset + layoutReset.root on the
+       shell so an ancestor Card/Section --container-padding-* does not make
+       the inner Layout bleed with negative margins. */
+    --container-padding-inline-start: 0px;
+    --container-padding-inline-end: 0px;
+    --container-padding-block-start: 0px;
+    --container-padding-block-end: 0px;
+    --container-corner-start-start: 0px;
+    --container-corner-start-end: 0px;
+    --container-corner-end-start: 0px;
+    --container-corner-end-end: 0px;
+    --_container-bleed-block-start: 0px;
+    --_container-bleed-block-end: 0px;
+    --layout-padding-outer-x: initial;
+    --layout-padding-outer-y: initial;
+    --layout-padding-own-outer-x: initial;
+    --layout-padding-own-outer-y: initial;
+    --layout-padding-inner-x: initial;
+    --layout-padding-inner-y: initial;
+    --_section-padding-propagated: initial;
+    --layout-content-width: initial;
+    --layout-alignment-width: initial;
+    --_layout-flush-block-start: initial;
+    --_layout-flush-block-end: initial;
+    --container-max-height: initial;
   }
 
   /* src/AppShell/AppShell.tsx :: variantWash */

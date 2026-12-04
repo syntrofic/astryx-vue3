@@ -7,7 +7,7 @@
 
 ## 2026-11-30 业务项目 AI 接入
 
-独立仓库 `syntrofic/syntrofic-ui` 的默认分支 `syntrofic-ui` 已收到 `c2209ba`。该提交以文档站收尾提交 `4fdaf5d8` 为基线，新增业务项目用的 `@syntrofic/cli`。当前通过 tarball 安装，npm 发布暂缓。[功能提交](https://github.com/syntrofic/syntrofic-ui/commit/c2209ba)
+独立仓库 `syntrofic/astryx-vue3`（原 `syntrofic/syntrofic-ui`） 的默认分支 `syntrofic-ui` 已收到 `c2209ba`。该提交以文档站收尾提交 `4fdaf5d8` 为基线，新增业务项目用的 `@syntrofic/cli`。当前通过 tarball 安装，npm 发布暂缓。[功能提交](https://github.com/syntrofic/astryx-vue3/commit/c2209ba)
 
 初始化默认写入 `AGENTS.md`，也支持项目 Skill。CLI 提供 Vue 组件与组合函数查询、设计令牌、58 个模板，以及只读的 `doctor` 检查和 `upgrade --apply` 指导刷新。5 项 CLI 测试、五包类型检查和独立 Vue 项目的 tarball 安装已通过。[业务项目安装指南](../packages/cli/README.md) · [复验步骤](06-verification.md#ai-接入校验)
 

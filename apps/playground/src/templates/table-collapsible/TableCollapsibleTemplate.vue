@@ -190,7 +190,7 @@ function toggleEverything(): void {
   <Layout height="auto" :content-width="1200" class="accounts">
     <template #header>
       <LayoutHeader :padding="4">
-        <HStack :gap="3" v-align="center" wrap="wrap">
+        <HStack :gap="3" vAlign="center" wrap="wrap">
           <StackItem size="fill">
             <VStack :gap="0.5">
               <Heading :level="1">Connected accounts</Heading>
@@ -210,13 +210,13 @@ function toggleEverything(): void {
           <Card v-for="category in groups" :key="category.id" :padding="2">
             <Collapsible :is-open="openGroups.has(category.id)" @open-change="toggleGroup(category.id, $event)">
               <template #trigger>
-                <HStack :gap="2" v-align="center" h-align="between" :padding-block="2" :padding-inline="2">
-                  <HStack :gap="2" v-align="center">
+                <HStack :gap="2" vAlign="center" h-align="between" :padding-block="2" :padding-inline="2">
+                  <HStack :gap="2" vAlign="center">
                     <span class="accounts__tile"><Icon v-if="category.icon" :icon="category.icon" size="sm" /></span>
                     <Text weight="semibold">{{ category.label }}</Text>
                     <Badge variant="neutral" :label="String(category.count)" />
                   </HStack>
-                  <HStack :gap="2" v-align="center">
+                  <HStack :gap="2" vAlign="center">
                     <Text color="secondary">{{ category.summary }}</Text>
                     <Text weight="semibold" has-tabular-numbers>{{ money(category.total) }}</Text>
                   </HStack>

@@ -1,13 +1,23 @@
-/* Astryx v0.7.17 HeroFloatingCards: the desktop reel enters once.
-   The resting 0.85 scale is already baked into the local card sizes. */
+/* Astryx HeroFloatingCards: a 1200px centered positioning context (the
+   official sticky stage). Each direct child is laid out at unscaled
+   coordinates and then visually scaled 0.85 from its top-left corner. */
 .s-hero__floating-cards {
-  display: contents;
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  right: 0;
+  width: 1200px;
+  height: 1050px;
+  margin-inline: auto;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
 }
 
 .s-hero__floating-cards > * {
   opacity: 1;
-  transform: translateY(0);
-  transform-origin: top left;
+  transform: scale(0.85);
+  transform-origin: 0 0;
   transition:
     transform var(--duration-slow, 600ms) var(--ease-standard, ease),
     opacity var(--duration-slow, 600ms) var(--ease-standard, ease);
@@ -15,7 +25,7 @@
 
 .s-hero__floating-cards[data-entering='waiting'] > * {
   opacity: 0;
-  transform: translateY(14px) scale(0.9647058824);
+  transform: translateY(14px) scale(0.85);
 }
 
 /* The glow is blurred behind the cards, independently of their motion. */
@@ -31,7 +41,7 @@
 
   .s-hero__floating-cards[data-entering] > * {
     opacity: 1;
-    transform: none;
+    transform: scale(0.85);
     transition: none;
   }
 
@@ -39,3 +49,94 @@
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Narrow-screen collage — upstream HeroFloatingCards layout="stack".
+   <768px: 2 cols (product | reward, side below); 768–1023px: 3 cols;
+   ≥1024px: hidden (the overlap cards take over). */
+.s-hero-collage-gap { position: relative; z-index: 2; margin-block-start: var(--spacing-10); }
+.s-hero-collage-bleed { display: block; width: 100vw; margin-inline: calc(50% - 50vw); }
+.s-hero-collage {
+  display: grid;
+  zoom: 0.8;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "product reward" "side side";
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  justify-content: center;
+  text-align: start;
+  column-gap: 16px;
+  row-gap: 16px;
+  height: 665px;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+  z-index: 0;
+  pointer-events: none;
+}
+.s-hero-collage__product, .s-hero-collage__reward { display: flex; min-width: 0; min-height: 0; text-align: start; }
+.s-hero-collage__product { grid-area: product; }
+.s-hero-collage__reward { grid-area: reward; }
+.s-hero-collage__side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  text-align: start;
+}
+.s-hero-collage__pills {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+.s-hero-collage__pills > * { align-self: center; }
+.s-hero-collage__card { position: static; width: 100%; transform: none; opacity: 1; }
+.s-hero-collage__product-body { height: 100%; }
+.s-hero-collage__image-fill,
+.s-hero-collage__reward-image { position: relative; flex-grow: 1; flex-basis: 0; min-height: 0; overflow: hidden; }
+.s-hero-collage__image-fill { border-radius: var(--radius-container); }
+.s-hero-collage__image-fill img,
+.s-hero-collage__reward-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s-hero-collage__reward-card { display: flex; flex-direction: column; height: 100%; }
+.s-hero-collage__reward-footer { padding: var(--spacing-4); }
+.s-hero-collage__profile { margin-block-start: var(--spacing-2); }
+.s-hero-collage__radio-pill { background-color: transparent; border-width: 0; box-shadow: none; white-space: nowrap; }
+.s-hero-collage__thumb { width: var(--spacing-12); height: var(--spacing-12); flex-shrink: 0; overflow: hidden; border-radius: var(--radius-container); }
+.s-hero-collage__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s-hero-collage__full { width: 100%; }
+.s-hero-collage__clamp1, .s-hero-collage__clamp2 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.s-hero-collage__clamp1 { -webkit-line-clamp: 1; }
+.s-hero-collage__clamp2 { -webkit-line-clamp: 2; }
+.s-hero-collage__composer { background-color: var(--color-background-card); }
+
+@media (min-width: 768px) {
+  .s-hero-collage-gap { margin-block-start: var(--hero-gap, var(--spacing-10)); }
+  .s-hero-collage {
+    zoom: 0.9;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "product reward side";
+    grid-template-rows: minmax(0, 1fr);
+    height: 420px;
+    max-width: 1200px;
+  }
+  .s-hero-collage__pills { display: contents; }
+  .s-hero-collage__pills > * { align-self: flex-start; }
+}
+
+@media (min-width: 1024px) {
+  .s-hero-collage-gap, .s-hero-collage-bleed, .s-hero-collage { display: none; }
+}
+
+/* Upstream ComponentsPreview root: 360px max, centered, decorative. */
+.s-components-preview { width: 100%; max-width: 360px; margin-inline: auto; pointer-events: none; }
+.s-components-preview__controls { row-gap: var(--spacing-3); }
+.s-components-preview__fill { width: 100%; }

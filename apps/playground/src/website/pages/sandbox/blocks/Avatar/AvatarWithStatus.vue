@@ -9,7 +9,7 @@ import {Stack} from '@syntrofic/core/Layout';
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="4" v-align="center" wrap="wrap">
+  <Stack direction="horizontal" :gap="4" vAlign="center" wrap="wrap">
     <Avatar :src="itaiJordaanImage" name="Itai Jordaan" size="xl">
       <template #status>
         <AvatarStatusDot variant="success" label="Online" />

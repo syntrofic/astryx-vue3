@@ -49,7 +49,7 @@ export interface IconGenerationInfo {
   readonly sources: readonly Readonly<Record<string, string | number>>[];
 }
 
-/** 官方内置兜底图标（30 个，含 1 个 namespaced 键 numberInput:stepperDown）。 */
+/** 官方内置兜底图标（31 个，含 1 个 namespaced 键 numberInput:stepperDown）。 */
 export const defaultIconGlyphs: IconGlyphTable = {
   "arrowDown": {
     "viewBox": "0 0 24 24",
@@ -385,6 +385,66 @@ export const defaultIconGlyphs: IconGlyphTable = {
         "tag": "path",
         "attrs": {
           "d": "M16 18v2a2 2 0 01-2 2H6a2 2 0 01-2-2V9a2 2 0 012-2h2"
+        }
+      }
+    ]
+  },
+  "drag": {
+    "viewBox": "0 0 24 24",
+    "attrs": {
+      "xmlns": "http://www.w3.org/2000/svg",
+      "fill": "currentColor",
+      "width": "1em",
+      "height": "1em",
+      "aria-hidden": "true"
+    },
+    "nodes": [
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "5",
+          "r": "1.5"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "5",
+          "r": "1.5"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "12",
+          "r": "1.5"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "12",
+          "r": "1.5"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "19",
+          "r": "1.5"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "19",
+          "r": "1.5"
         }
       }
     ]
@@ -781,7 +841,7 @@ export const defaultIconGlyphs: IconGlyphTable = {
   }
 };
 
-/** 主题图标用到的 lucide 图形（29 个，lucide-react@1.78.0）。 */
+/** 主题图标用到的 lucide 图形（30 个，lucide-react@1.78.0）。 */
 export const lucideIconGlyphs: IconGlyphTable = {
   "arrow-down": {
     "viewBox": "0 0 24 24",
@@ -1410,6 +1470,71 @@ export const lucideIconGlyphs: IconGlyphTable = {
       }
     ]
   },
+  "grip-vertical": {
+    "viewBox": "0 0 24 24",
+    "attrs": {
+      "xmlns": "http://www.w3.org/2000/svg",
+      "width": "1em",
+      "height": "1em",
+      "fill": "none",
+      "stroke": "currentColor",
+      "stroke-width": "2",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "class": "lucide lucide-grip-vertical",
+      "aria-hidden": "true"
+    },
+    "nodes": [
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "12",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "5",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "9",
+          "cy": "19",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "12",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "5",
+          "r": "1"
+        }
+      },
+      {
+        "tag": "circle",
+        "attrs": {
+          "cx": "15",
+          "cy": "19",
+          "r": "1"
+        }
+      }
+    ]
+  },
   "info": {
     "viewBox": "0 0 24 24",
     "attrs": {
@@ -1737,7 +1862,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   },
   "chocolate": {
     "close": "x",
@@ -1768,7 +1894,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   },
   "gothic": {
     "close": "x",
@@ -1799,7 +1926,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   },
   "matcha": {
     "close": "x",
@@ -1830,7 +1958,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   },
   "neutral": {
     "close": "x",
@@ -1861,7 +1990,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   },
   "stone": {
     "close": "x",
@@ -1892,7 +2022,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   },
   "y2k": {
     "close": "x",
@@ -1923,7 +2054,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
     "checkDouble": "check-check",
     "wrench": "wrench",
     "stop": "square",
-    "microphone": "mic"
+    "microphone": "mic",
+    "drag": "grip-vertical"
   }
 };
 
@@ -1941,16 +2073,16 @@ export const iconGeneration: IconGenerationInfo = {
     "stone",
     "y2k"
   ],
-  "defaultIconCount": 30,
-  "lucideIconCount": 29,
+  "defaultIconCount": 31,
+  "lucideIconCount": 30,
   "themeIconCountPerTheme": [
-    29,
-    29,
-    29,
-    29,
-    29,
-    29,
-    29
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
   ],
   "unparsed": [],
   "sources": [

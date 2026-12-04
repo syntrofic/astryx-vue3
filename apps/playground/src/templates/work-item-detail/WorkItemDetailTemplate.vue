@@ -100,9 +100,9 @@ function submitComment() {
     <template #header>
       <LayoutHeader :padding="6" has-divider>
         <VStack :gap="4">
-          <HStack :gap="4" v-align="start" h-align="between">
+          <HStack :gap="4" vAlign="start" h-align="between">
             <VStack :gap="2">
-              <HStack :gap="4" v-align="center" wrap="wrap">
+              <HStack :gap="4" vAlign="center" wrap="wrap">
                 <Link href="#" type="supporting" color="secondary" @click.prevent>← All Tasks</Link>
                 <Divider orientation="vertical" class="work-detail__breadcrumb-rule" />
                 <Text type="supporting" color="secondary">PLT-247</Text>
@@ -119,7 +119,7 @@ function submitComment() {
               <Button :label="detailsOpen ? 'Hide details' : 'Show details'" variant="secondary" @click="detailsOpen = !detailsOpen" />
             </HStack>
           </HStack>
-          <HStack :gap="1" v-align="center" wrap="wrap">
+          <HStack :gap="1" vAlign="center" wrap="wrap">
             <Selector v-model:value="fields.status" label="Status" is-label-hidden :options="statuses" />
             <Selector v-model:value="fields.priority" label="Priority" is-label-hidden :options="priorities"
               :render-value="renderPriority" :render-option="renderPriority" />
@@ -154,11 +154,11 @@ function submitComment() {
           <Divider />
           <Section :padding="6">
             <VStack :gap="4">
-              <HStack :gap="2" v-align="center" h-align="between" wrap="wrap">
+              <HStack :gap="2" vAlign="center" h-align="between" wrap="wrap">
                 <Heading :level="2">Subtasks</Heading>
                 <Button label="Add subtask" @click="demo('a new subtask would be added here', 'add-subtask')" />
               </HStack>
-              <HStack :gap="3" v-align="center">
+              <HStack :gap="3" vAlign="center">
                 <Text type="supporting" color="secondary">{{ doneCount }} of {{ tasks.length }} complete</Text>
                 <StackItem size="fill"><ProgressBar label="Subtask progress" is-label-hidden :value="doneCount / tasks.length * 100" variant="success" /></StackItem>
               </HStack>
@@ -168,7 +168,7 @@ function submitComment() {
                   <StackItem size="fill">
                     <CheckboxInput :value="task.isDone" :label="task.title" @update:value="task.isDone = $event === true" />
                   </StackItem>
-                  <HStack :gap="2" v-align="center">
+                  <HStack :gap="2" vAlign="center">
                     <Timestamp :value="task.due" format="date" type="supporting" color="secondary" />
                     <Avatar :name="task.assignee" size="sm" />
                   </HStack>
@@ -180,13 +180,13 @@ function submitComment() {
           <Divider />
           <Section :padding="6">
             <VStack :gap="4">
-              <HStack :gap="2" v-align="center" h-align="between" wrap="wrap">
+              <HStack :gap="2" vAlign="center" h-align="between" wrap="wrap">
                 <Heading :level="2">Attachments</Heading>
                 <Button label="Add attachment" @click="demo('a file picker would open here', 'add-attachment')" />
               </HStack>
               <VStack :gap="1">
                 <ClickableCard v-for="attachment in ATTACHMENTS" :key="attachment.id" :label="`Open ${attachment.title}`" :href="attachment.href" :padding="3" @click.prevent>
-                  <HStack :gap="4" v-align="center">
+                  <HStack :gap="4" vAlign="center">
                     <span class="work-detail__attachment-icon">
                       <Icon :icon="shellIcon(attachment.kind === 'link' ? 'LinkIcon' : 'DocumentIcon')" size="lg" color="secondary" />
                     </span>
@@ -206,16 +206,16 @@ function submitComment() {
           <Divider />
           <Section :padding="6">
             <VStack :gap="10">
-              <HStack :gap="2" v-align="center" h-align="between" wrap="wrap">
+              <HStack :gap="2" vAlign="center" h-align="between" wrap="wrap">
                 <Heading :level="2">Comments and activity</Heading>
                 <Button label="Add comment" @click="focusComment" />
               </HStack>
               <VStack :gap="6">
-                <HStack v-for="entry in ACTIVITY" :key="entry.id" :gap="3" v-align="start">
+                <HStack v-for="entry in ACTIVITY" :key="entry.id" :gap="3" vAlign="start">
                   <Avatar :name="entry.author" size="sm" />
                   <StackItem size="fill">
                     <VStack :gap="1">
-                      <HStack :gap="2" v-align="center" wrap="wrap">
+                      <HStack :gap="2" vAlign="center" wrap="wrap">
                         <Text type="body" weight="semibold">{{ entry.author }}</Text>
                         <Text v-if="entry.kind === 'event'" type="supporting" color="secondary">{{ entry.body }}</Text>
                         <StackItem size="fill" />

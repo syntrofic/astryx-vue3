@@ -12,7 +12,7 @@ const DATE = '2026-02-19T17:00:00Z';
       <Text type="supporting" color="secondary">
         User-facing formats
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center">
+      <Stack direction="horizontal" :gap="4" vAlign="center">
         <Timestamp :value="DATE" format="date" color="primary" />
         <Timestamp :value="DATE" format="date_long" color="primary" />
         <Timestamp :value="DATE" format="date_weekday" color="primary" />
@@ -24,7 +24,7 @@ const DATE = '2026-02-19T17:00:00Z';
       <Text type="supporting" color="secondary">
         System formats (logs and dev tools)
       </Text>
-      <Stack direction="horizontal" :gap="4" v-align="center">
+      <Stack direction="horizontal" :gap="4" vAlign="center">
         <Timestamp
           :value="DATE"
           format="system_date"

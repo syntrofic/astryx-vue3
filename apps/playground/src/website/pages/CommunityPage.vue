@@ -14,6 +14,7 @@ import '../../../../../packages/theme-butter/src/theme.css';
 import '../../../../../packages/theme-butter/src/fonts.css';
 
 const repo = 'https://github.com/meta/astryx';
+const vueRepo = 'https://github.com/syntrofic/astryx-vue3';
 const wiki = `${repo}/wiki`;
 const mode = useSiteMode();
 const butterTheme = {name: 'butter', __built: true, tokens: {}};
@@ -75,9 +76,12 @@ const templateRows = [
   ['product-gallery', 'ide'],
   ['payment-form', 'login-split', 'settings-sidebar'],
 ];
+/* Official wall is 1152x378 at (144, 232) on desktop and 342x378 on mobile.
+   Slots are avatar-center x,y in px on the 1152-wide wall; x is scaled as a
+   percentage so mobile keeps the same layout. Rotations are unchanged. */
 const avatarSlots = [
-  [10, 8, -5], [6, 24, 3], [12, 40, -4], [8, 60, 5], [11, 76, -3], [6, 92, 6],
-  [88, 8, 4], [92, 24, -6], [86, 40, 3], [90, 60, -4], [88, 76, 5], [94, 92, -3],
+  [93, 38.6, -5], [277, 23.5, 3], [461, 46.1, -4], [691, 31.1, 5], [875, 42.3, -3], [1059, 23.6, 6],
+  [93, 331.9, 4], [277, 346.9, -6], [461, 324.3, 3], [691, 339.4, -4], [875, 331.9, 5], [1059, 354.4, -3],
 ] as const;
 const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
   key: `${contributor.login}-${index}`,
@@ -88,6 +92,12 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 <template>
   <div class="site-container community">
     <div class="community__intro">
+      <p class="community__port-note">
+        This Vue 3 port is a community project.
+        Contribute to the Vue implementation on
+        <a :href="vueRepo" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        The links below are for upstream Astryx (React).
+      </p>
       <div class="community__hero">
         <div class="community__hero-text">
           <h1>Build with us</h1>
@@ -102,7 +112,7 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
         <div class="community__avatars" aria-hidden="true">
           <img v-for="(avatar, index) in avatars" :key="avatar.key"
             :src="avatar.src" :srcset="avatar.srcset" width="48" height="48" alt=""
-            :style="{top: `${avatarSlots[index][0]}%`, left: `${avatarSlots[index][1]}%`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
+            :style="{left: `calc(${avatarSlots[index][0]} / 1152 * 100%)`, top: `${avatarSlots[index][1]}px`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
         </div>
         <div class="community__wall-content">
           <span class="community__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />
@@ -128,7 +138,9 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
           <h3>{{ path.title }}</h3>
           <p>{{ path.description }}</p>
           <small>{{ path.effort }}</small>
-          <img v-if="path.image" :src="path.image" :alt="path.alt" loading="lazy" />
+          <div v-if="path.image" class="community__path-media">
+            <img :src="path.image" :alt="path.alt" loading="lazy" />
+          </div>
           <div v-else-if="path.key === 'template'" class="community__template-preview" inert>
             <div v-for="(row, rowIndex) in templateRows" :key="rowIndex" class="community__template-row" :class="row.length === 3 ? 'community__template-row--three' : 'community__template-row--two'">
               <div v-for="slug in row" :key="slug" class="community__template-tile">
@@ -137,23 +149,25 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
             </div>
           </div>
           <div v-else class="community__theme-preview" inert>
-            <div class="community__theme-store-frame">
-              <Theme :theme="butterTheme" :mode="mode">
-                <div class="community__theme-store-viewport">
-                  <div class="community__theme-store-scale">
-                    <ThemeShowcaseStore v-bind="butterShowcase ?? {}" />
+            <div class="community__theme-preview-inner">
+              <div class="community__theme-store-frame">
+                <Theme :theme="butterTheme" :mode="mode">
+                  <div class="community__theme-store-viewport">
+                    <div class="community__theme-store-scale">
+                      <ThemeShowcaseStore v-bind="butterShowcase ?? {}" />
+                    </div>
                   </div>
+                </Theme>
+              </div>
+              <Theme :theme="butterTheme" :mode="mode">
+                <div class="community__theme-rail" aria-hidden="true">
+                  <i class="community__swatch community__swatch--blue" />
+                  <i class="community__swatch community__swatch--yellow" />
+                  <i class="community__swatch community__swatch--cream" />
+                  <b>Aa</b>
                 </div>
               </Theme>
             </div>
-            <Theme :theme="butterTheme" :mode="mode">
-              <div class="community__theme-rail" aria-hidden="true">
-                <i class="community__swatch community__swatch--blue" />
-                <i class="community__swatch community__swatch--yellow" />
-                <i class="community__swatch community__swatch--cream" />
-                <b>Aa</b>
-              </div>
-            </Theme>
           </div>
         </a>
       </div>
@@ -167,7 +181,7 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
           <li v-for="resource in category.items" :key="resource.title">
             <a :href="resource.href" :target="resource.href.startsWith('https:') ? '_blank' : undefined" :rel="resource.href.startsWith('https:') ? 'noopener noreferrer' : undefined">
               <span class="community__resource-icon" v-html="resource.icon" />
-              <span><strong>{{ resource.title }}</strong><span>{{ resource.description }}</span></span>
+              <span class="community__resource-copy"><span class="community__resource-title">{{ resource.title }}</span><span class="community__resource-desc">{{ resource.description }}</span></span>
             </a>
           </li>
         </ul>
@@ -177,26 +191,27 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 </template>
 
 <style scoped>
+.community.site-container { max-width: 1200px; }
 .community { display: flex; flex-direction: column; gap: calc(var(--spacing-12) * 2); padding-block: var(--spacing-6); }
 .community h1, .community h2, .community h3, .community p { margin: 0; }
 .community h1, .community h2, .community h3 { font-family: var(--font-family-heading); color: var(--color-text-primary); }
 .community h1 { font-size: var(--text-display-1-size, 42px); line-height: var(--text-display-1-leading, 1.24); font-weight: var(--text-display-1-weight, 600); }
-.community__resources > h2 { font-size: var(--text-display-2-size, 35px); line-height: var(--text-display-2-leading, 1.2); font-weight: var(--text-display-2-weight, 600); }
+.community__resources > h2 { font-size: var(--text-display-2-size, 35px); line-height: var(--text-display-2-leading, 1.2); font-weight: var(--text-display-2-weight, 600); max-width: 680px; }
 .community__process h2 { font-size: var(--text-display-3-size, 29px); line-height: var(--text-display-3-leading, 1.25); font-weight: var(--text-display-3-weight, 600); }
 .community h3 { font-size: var(--text-heading-3-size, 16px); line-height: var(--text-heading-3-leading, 1.35); font-weight: var(--text-heading-3-weight, 600); }
-.community p, .community small { color: var(--color-text-secondary); line-height: var(--text-body-leading, 1.5); }
+.community p, .community small { color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
 .community__intro { display: grid; gap: var(--spacing-4); }
 .community__hero { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--spacing-6); }
 .community__hero-text { max-width: 480px; display: grid; gap: var(--spacing-1); }
 .community__actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
-.community__wall { position: relative; isolation: isolate; min-block-size: 280px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); }
+.community__wall { position: relative; isolation: isolate; min-block-size: 378px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); box-sizing: border-box; }
 .community__avatars { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .community__avatars img { position: absolute; border-radius: var(--radius-element); object-fit: cover; }
-.community__wall-content { position: relative; z-index: 1; min-height: 184px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
+.community__wall-content { position: relative; z-index: 1; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
 .community__wordmark { color: var(--color-brand); }
 .community__wordmark :deep(svg) { width: auto; height: 56px; display: block; }
 .community__wall-content p { max-width: 480px; color: var(--color-text-primary); }
-.community__wall-content a { color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+.community__wall-content a { color: var(--color-text-secondary); font-size: 14px; line-height: 20px; text-decoration: underline; text-underline-offset: auto; display: inline-flex; align-items: center; gap: 2px; }
 .community__contributions { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: var(--spacing-6); }
 .community__process { display: flex; flex-direction: column; gap: var(--spacing-5); min-width: 0; }
 .community__process > div:first-child { display: grid; gap: var(--spacing-1); }
@@ -208,18 +223,18 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 .community__path { display: flex; flex-direction: column; gap: var(--spacing-1); min-height: 100%; padding: var(--spacing-5); border-radius: var(--radius-container); color: var(--color-text-primary); background: var(--astryx-marketing-feature-card-bg, var(--color-background-muted)); text-decoration: none; overflow: hidden; }
 .community__path:hover h3 { text-decoration: underline; }
 .community__path > p { color: var(--color-text-primary); }
-.community__path > img, .community__template-preview, .community__theme-preview { margin-block: auto calc(-1 * var(--spacing-5)); margin-inline: calc(-1 * var(--spacing-5)); padding-block-start: var(--spacing-4); }
-.community__path > img { display: block; width: calc(100% + 2 * var(--spacing-5)); height: auto; }
-.community__template-preview { container-type: inline-size; container-name: templatesPreview; pointer-events: none; width: calc(100% + 2 * var(--spacing-5)); }
-.community__template-row { display: grid; gap: var(--spacing-5); margin-block-end: var(--spacing-5); }
+.community__path-media { margin-block: auto calc(-1 * var(--spacing-5)); margin-inline: calc(-1 * var(--spacing-5)); padding-block-start: var(--spacing-4); width: calc(100% + 2 * var(--spacing-5)); overflow: hidden; }
+.community__path-media img { display: block; width: 100%; height: auto; max-width: none; }
+.community__template-preview { container-type: inline-size; container-name: templatesPreview; pointer-events: none; width: 100%; padding-block-start: var(--spacing-4); display: flex; flex-direction: column; gap: var(--spacing-5); }
+.community__template-row { display: grid; gap: var(--spacing-5); }
 .community__template-row--two { grid-template-columns: 1fr 1fr; width: 150%; margin-inline: -25%; }
 .community__template-row--three { grid-template-columns: repeat(3, 1fr); width: 225%; margin-inline: -62.5%; }
 .community__template-tile { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-inner); background: var(--color-background-surface); box-shadow: var(--shadow-med); }
-.community__theme-preview { display: flex; align-items: flex-start; justify-content: center; gap: var(--spacing-4); pointer-events: none; width: calc(100% + 2 * var(--spacing-5)); }
-.community__theme-store-frame { width: min(364px, calc(100% - 68px)); flex: none; overflow: hidden; border-radius: var(--radius-inner); box-shadow: var(--shadow-med); background: var(--color-background-body); }
+.community__theme-preview { pointer-events: none; width: 100%; padding-block-start: var(--spacing-4); margin-block-start: auto; container-type: inline-size; }
+.community__theme-preview-inner { display: flex; align-items: flex-start; gap: var(--spacing-4); width: calc(100% + 80px); margin-inline: -40px; }
+.community__theme-store-frame { width: calc(100% - 72px); flex: none; overflow: hidden; border-radius: var(--radius-inner); box-shadow: var(--shadow-med); background: var(--color-background-body); }
 .community__theme-store-viewport { width: 100%; aspect-ratio: 1000 / 768; overflow: hidden; }
-.community__theme-store-scale { width: 1000px; transform-origin: top left; transform: scale(calc(min(364px, 100cqw - 68px) / 1004px)); }
-.community__theme-preview { container-type: inline-size; }
+.community__theme-store-scale { width: 1000px; transform-origin: top left; transform: scale(calc((100cqw + 8px) / 1000px)); }
 .community__theme-rail { display: flex; flex-direction: column; gap: var(--spacing-2); align-items: flex-start; padding-block-start: 2px; }
 .community__swatch { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(29, 28, 17, .12); }
 .community__swatch--blue { background: var(--color-accent); }
@@ -227,12 +242,13 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 .community__swatch--cream { background: var(--color-background-body); }
 .community__theme-rail b { font-family: Sarina, 'Brush Script MT', 'Snell Roundhand', cursive; font-size: 24px; line-height: 1; font-weight: 400; color: var(--color-accent); }
 .community__resources { display: grid; gap: var(--spacing-8); }
-.community__resource-category { display: grid; gap: var(--spacing-3); }
+.community__resource-category { display: grid; gap: var(--spacing-2); }
 .community__resources ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2) var(--spacing-6); padding: 0; margin: 0 0 0 calc(-1 * var(--spacing-3)); width: calc(100% + var(--spacing-3)); list-style: none; }
-.community__resources li a { display: flex; align-items: center; gap: var(--spacing-3); color: var(--color-text-primary); text-decoration: none; border-radius: var(--radius-element); padding: var(--spacing-2); }
+.community__resources li a { display: flex; align-items: center; gap: var(--spacing-2); color: var(--color-text-primary); text-decoration: none; border-radius: var(--radius-element); padding: var(--spacing-2); }
 .community__resources li a:hover { background: var(--color-background-muted); }
-.community__resources li a > span:last-child { display: grid; gap: var(--spacing-1); min-width: 0; }
-.community__resources li a > span:last-child span { color: var(--color-text-secondary); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.community__resource-copy { display: grid; gap: 0; min-width: 0; }
+.community__resource-title { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--color-text-primary); }
+.community__resource-desc { color: var(--color-text-secondary); font-size: 12px; line-height: 20px; font-weight: 400; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .community__resource-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--radius-element); background: var(--color-background-muted); }
 @media (max-width: 900px) {
   .community__contributions { grid-template-columns: 1fr; }

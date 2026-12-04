@@ -23,14 +23,14 @@ const settingsTab = ref('general');
       <HStack :gap="6">
         <VStack :gap="3" style="flex: 1">
           <Text type="label" weight="bold" color="secondary">Overview</Text>
-          <HStack v-for="item in [ {name: 'Dashboard', color: 'accent' as const}, {name: 'Transactions', color: 'accent' as const}, {name: 'Investments', color: 'success' as const}, {name: 'Goals', color: 'success' as const}, {name: 'Budget', color: 'warning' as const}, {name: 'Reports', color: 'warning' as const}, {name: 'Documents', color: 'accent' as const}, ]" :key="item.name" :gap="2" v-align="center">
+          <HStack v-for="item in [ {name: 'Dashboard', color: 'accent' as const}, {name: 'Transactions', color: 'accent' as const}, {name: 'Investments', color: 'success' as const}, {name: 'Goals', color: 'success' as const}, {name: 'Budget', color: 'warning' as const}, {name: 'Reports', color: 'warning' as const}, {name: 'Documents', color: 'accent' as const}, ]" :key="item.name" :gap="2" vAlign="center">
             <StatusDot :variant="item.color" :label="item.name" />
             <Text type="body">{{ item.name }}</Text>
           </HStack>
         </VStack>
         <VStack :gap="3" style="flex: 1">
           <Text type="label" weight="bold" color="secondary">Account</Text>
-          <HStack v-for="item in [ {name: 'Profile', color: 'accent' as const}, {name: 'Billing', color: 'accent' as const}, {name: 'Notifications', color: 'success' as const}, {name: 'Security', color: 'warning' as const}, {name: 'Help Center', color: 'success' as const}, {name: 'Contact Us', color: 'accent' as const}, {name: 'Status', color: 'success' as const}, ]" :key="item.name" :gap="2" v-align="center">
+          <HStack v-for="item in [ {name: 'Profile', color: 'accent' as const}, {name: 'Billing', color: 'accent' as const}, {name: 'Notifications', color: 'success' as const}, {name: 'Security', color: 'warning' as const}, {name: 'Help Center', color: 'success' as const}, {name: 'Contact Us', color: 'accent' as const}, {name: 'Status', color: 'success' as const}, ]" :key="item.name" :gap="2" vAlign="center">
             <StatusDot :variant="item.color" :label="item.name" />
             <Text type="body">{{ item.name }}</Text>
           </HStack>
@@ -43,7 +43,7 @@ const settingsTab = ref('general');
   <div class="card-examples__specimen">
     <Card>
       <VStack :gap="4">
-        <HStack :gap="2" v-align="center">
+        <HStack :gap="2" vAlign="center">
           <Text type="supporting" color="secondary">Home</Text>
           <Icon icon="chevronRight" size="xsm" color="secondary" />
           <Text type="supporting" color="secondary">...</Text>
@@ -142,7 +142,7 @@ const settingsTab = ref('general');
             <Text type="body" weight="bold">{{ d.name }}</Text>
             <Text type="supporting" color="secondary">{{ d.shares }}</Text>
           </VStack>
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <Sparkline :values="[8, 12, 6, 15, 10, 18]" />
             <Text type="body" weight="bold">{{ d.amt }}</Text>
           </HStack>

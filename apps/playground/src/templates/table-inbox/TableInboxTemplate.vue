@@ -237,7 +237,7 @@ const plugins = computed(() => (compactRows.value ? {rowStatus, rows} : {
     <template #header>
       <LayoutHeader :padding="0" :has-divider="paneFull">
         <VStack :gap="0">
-          <HStack :gap="3" v-align="center" wrap="wrap" :padding="4">
+          <HStack :gap="3" vAlign="center" wrap="wrap" :padding="4">
             <StackItem size="fill"><VStack :gap="0.5">
               <Heading :level="1">Inbox</Heading>
               <Text type="supporting">{{ unread.inbox }} unread of {{ CONVERSATIONS.length }} conversations</Text>
@@ -250,18 +250,18 @@ const plugins = computed(() => (compactRows.value ? {rowStatus, rows} : {
             </Button>
           </HStack>
           <template v-if="!paneFull">
-            <VStack v-if="selectedCount > 0 && !compactRows" :height="37" v-align="end" :padding-block-end="0.5">
+            <VStack v-if="selectedCount > 0 && !compactRows" :height="37" vAlign="end" :padding-block-end="0.5">
               <Section variant="muted" :padding-inline="3" :padding-block="2" class="inbox-bulk">
-                <HStack :gap="3" :min-height="28" v-align="center">
+                <HStack :gap="3" :min-height="28" vAlign="center">
                   <StackItem size="fill">
-                    <HStack :gap="1" v-align="center">
+                    <HStack :gap="1" vAlign="center">
                       <Button v-for="action in THREAD_ACTIONS" :key="action.id" :label="action.label"
                         size="sm" variant="ghost" @click="runAction(action.id)">
                         <template #icon><Icon :icon="action.icon" size="sm" /></template>
                       </Button>
                     </HStack>
                   </StackItem>
-                  <HStack :gap="3" v-align="center">
+                  <HStack :gap="3" vAlign="center">
                     <Text type="body">{{ selectedCount }} {{ selectedCount === 1 ? 'conversation' : 'conversations' }} selected</Text>
                     <Text type="supporting" color="secondary">•</Text>
                     <Button label="Unselect All" size="sm" variant="ghost" @click="selected = new Set()" />

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-/** Footer parity with upstream SiteFooter.tsx: five-column nav row, divider,
- * then Meta Open Source / legal / dynamic copyright row. */
+/** Footer nav plus a community-port attribution row. Meta brand marks are
+ * not used; this site is a community Vue 3 port, not an official Meta site. */
 import {computed} from 'vue';
 import {currentPath, navigate} from '../router';
-import {BRAND_WORDMARK, META_OPEN_SOURCE} from './brandMarks';
+import {BRAND_WORDMARK} from './brandMarks';
 import {SOCIAL_ICONS} from './icons';
+
+const VUE_REPO = 'https://github.com/syntrofic/astryx-vue3';
 
 const FOOTER_LINKS = [
   {label: 'Docs', path: '/docs/getting-started'},
@@ -20,15 +22,13 @@ const FOOTER_LINKS = [
 ] as const;
 
 const LEGAL_LINKS = [
-  {label: 'Terms of use', href: 'https://opensource.fb.com/legal/terms'},
-  {label: 'Privacy policy', href: 'https://opensource.fb.com/legal/privacy'},
+  {label: 'Vue 3 repo', href: VUE_REPO},
+  {label: 'Official Astryx docs', href: 'https://astryx.atmeta.com/'},
 ] as const;
 
 const go = (path: string) => navigate(path.replace(/\/$/, '') || '/');
-const year = new Date().getFullYear();
-const copyright = `©${year} Meta Platforms, Inc.`;
+const copyright = 'Community Vue 3 port by Syntrofic. Not affiliated with Meta.';
 
-// The pinned upstream docsite is its canary line, so the sibling is Latest.
 const versionHref = computed(() => {
   const [path = '/'] = currentPath.value.split('#', 2);
   return `https://astryx.atmeta.com${path.startsWith('/') ? path : `/${path}`}`;
@@ -54,7 +54,7 @@ const versionHref = computed(() => {
             @click.prevent="go(link.path)">
             {{ link.label }}
           </a>
-          <a :href="versionHref" target="_blank" rel="noopener noreferrer">Latest docs</a>
+          <a :href="versionHref" target="_blank" rel="noopener noreferrer">Canary docs</a>
         </nav>
 
         <div class="s-footer__social">
@@ -74,13 +74,7 @@ const versionHref = computed(() => {
       <div class="s-footer__divider" aria-hidden="true" />
 
       <div class="s-footer__row s-footer__row--legal">
-        <a
-          class="s-footer__open-source"
-          href="https://opensource.fb.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Meta Open Source"
-          v-html="META_OPEN_SOURCE" />
+        <span class="s-footer__port-label">Vue 3 community port</span>
         <div class="s-footer__legal">
           <a
             v-for="link in LEGAL_LINKS"

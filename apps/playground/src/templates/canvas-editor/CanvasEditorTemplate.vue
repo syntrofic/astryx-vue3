@@ -197,8 +197,8 @@ function letters(layer: Layer): CSSProperties {
       <Layout height="fill" :padding="0">
         <template #header>
           <LayoutHeader has-divider :padding="1">
-            <HStack :gap="1" v-align="center" h-align="between" class="canvas-editor__header">
-              <HStack :gap="0.5" v-align="center" class="canvas-editor__lead">
+            <HStack :gap="1" vAlign="center" h-align="between" class="canvas-editor__header">
+              <HStack :gap="0.5" vAlign="center" class="canvas-editor__lead">
                 <DropdownMenu :button="{label: 'Menu', tooltip: 'Menu', variant: 'ghost', size: 'sm', isIconOnly: true, icon: MenuIcon}"
                   :has-chevron="false" :menu-width="280">
                   <DropdownMenuSubMenu label="File">
@@ -280,7 +280,7 @@ function letters(layer: Layer): CSSProperties {
                   <template #icon><Icon :icon="AddIcon" size="sm" /></template>
                 </Button>
               </HStack>
-              <HStack :gap="3" v-align="center">
+              <HStack :gap="3" vAlign="center">
                 <Text type="supporting" color="secondary" class="canvas-editor__saved">Saved · 2 min ago</Text>
                 <DropdownMenu :button="{label: 'Export', variant: 'ghost', size: 'sm', icon: DownloadIcon}"
                   alignment="end" :items="exports" />

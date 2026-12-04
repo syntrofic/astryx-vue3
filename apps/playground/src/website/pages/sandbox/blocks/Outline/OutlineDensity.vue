@@ -13,7 +13,7 @@ const items: OutlineItem[] = [
 </script>
 
 <template>
-  <HStack :gap="10" v-align="start">
+  <HStack :gap="10" vAlign="start">
     <VStack :gap="3" style="width: 200px">
       <Text type="supporting" color="secondary" weight="medium">
         Default

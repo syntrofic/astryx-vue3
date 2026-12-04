@@ -87,9 +87,9 @@ function previewAction(action: keyof typeof actionText) {
     <VStack :gap="8">
       <Card v-for="example in examples" :key="example.key" :padding="0">
         <Section :padding="3" variant="transparent">
-          <HStack :gap="3" v-align="center" wrap="wrap">
+          <HStack :gap="3" vAlign="center" wrap="wrap">
             <StackItem size="fill"><Text type="body" weight="medium">{{ example.title }}</Text></StackItem>
-            <HStack :gap="1" v-align="center" wrap="wrap">
+            <HStack :gap="1" vAlign="center" wrap="wrap">
               <Button label="Open in Craft" variant="ghost" size="sm" @click="previewAction('craft')">
                 <template #icon><Icon icon="externalLink" /></template>
               </Button>
@@ -99,7 +99,7 @@ function previewAction(action: keyof typeof actionText) {
           </HStack>
         </Section>
         <Center :height="280">
-          <HStack v-if="example.key === 'semantics'" :gap="3" v-align="center" h-align="center" wrap="wrap">
+          <HStack v-if="example.key === 'semantics'" :gap="3" vAlign="center" h-align="center" wrap="wrap">
             <Button v-for="button in variants" :key="button.variant" :label="button.label" :variant="button.variant" />
           </HStack>
           <Button v-else label="Button" variant="secondary">

@@ -75,7 +75,7 @@ const bursts = ['64', '256', '1024'];
           </Text>
         </VStack>
         <Section variant="muted" :padding="3" :dividers="['bottom']">
-          <HStack :gap="4" v-align="center" wrap="wrap">
+          <HStack :gap="4" vAlign="center" wrap="wrap">
             <SegmentedControl :value="profileId" label="Plugin profile" :is-disabled="running"
               disabled-message="Stop the active run before changing profiles." size="sm"
               :onChange="value => { if (value === 'soft-breaks') profileId = value; }">

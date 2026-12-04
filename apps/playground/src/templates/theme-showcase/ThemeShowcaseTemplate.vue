@@ -89,7 +89,7 @@ function demo(body: string, id: string) {
                   <Badge :label="product.badge" :variant="product.badgeVariant" />
                   <Heading :level="2" justify="center">{{ product.name }}</Heading>
                   <Text type="supporting" color="secondary" justify="center">{{ product.description }}</Text>
-                  <HStack :gap="2" h-align="center" v-align="center" wrap="wrap">
+                  <HStack :gap="2" h-align="center" vAlign="center" wrap="wrap">
                     <NumberInput label="Quantity" is-label-hidden :value="product.quantity" :min="1" :max="99" size="sm" :width="72"
                       @update:value="product.quantity = $event; product.added = false" />
                     <Button :label="product.added ? 'Added to cart' : 'Add to cart'" :is-disabled="!product.quantity"

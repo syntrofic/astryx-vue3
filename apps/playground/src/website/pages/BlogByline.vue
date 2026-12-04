@@ -9,7 +9,7 @@ const authors = computed(() => props.post.authors.map(blogAuthor));
 
 <template>
   <VStack v-if="full" :gap="2">
-    <HStack :gap="3" wrap="wrap" v-align="center">
+    <HStack :gap="3" wrap="wrap" vAlign="center">
       <a v-for="author in authors" :key="author.name" :href="author.href" class="blog-byline__author">
         <img :src="author.avatar" alt="" loading="lazy" />
         <VStack :gap="0">
@@ -23,7 +23,7 @@ const authors = computed(() => props.post.authors.map(blogAuthor));
       <template v-if="post.updatedAt"> · Updated <time :datetime="post.updatedAt">{{ blogDate(post.updatedAt) }}</time></template>
     </Text>
   </VStack>
-  <HStack v-else :gap="1" wrap="wrap" v-align="center">
+  <HStack v-else :gap="1" wrap="wrap" vAlign="center">
     <img v-if="authors[0]" :src="authors[0].avatar" alt="" loading="lazy" />
     <Text type="supporting" color="secondary">
       {{ authors.map(author => author.name).join(', ') }} · <time :datetime="post.date">{{ blogDate(post.date) }}</time>

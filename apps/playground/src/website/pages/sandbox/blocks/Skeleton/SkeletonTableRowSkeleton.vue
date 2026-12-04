@@ -6,7 +6,7 @@ import {HStack, Skeleton, VStack} from '@syntrofic/core';
 
 <template>
   <VStack :gap="2">
-    <HStack v-for="rowIndex in [0, 1, 2, 3]" :key="rowIndex" :gap="4" v-align="center">
+    <HStack v-for="rowIndex in [0, 1, 2, 3]" :key="rowIndex" :gap="4" vAlign="center">
       <Skeleton :width="50" :height="16" :index="rowIndex * 4" />
       <Skeleton :width="180" :height="16" :index="rowIndex * 4 + 1" />
       <Skeleton :width="100" :height="16" :index="rowIndex * 4 + 2" />

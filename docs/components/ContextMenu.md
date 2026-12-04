@@ -100,7 +100,7 @@ bottom-sheet/adaptive 未移植；触摸长按用本地计时器；溢出测量�
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/ContextMenu   # 7 tests
 node scripts/parity/parity-css.mjs ContextMenu   # keys 12 · ✅ 11 · ⚠️ 1 · ❌ 0
 node scripts/parity/parity-dom.mjs ContextMenu   # fixtures ✅ 8 / ❌ 0

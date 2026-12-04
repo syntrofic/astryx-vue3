@@ -15,7 +15,7 @@
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs SelectableCard
 #   SelectableCard（39 fixtures）→ fixtures ✅ 39 / ❌ 0

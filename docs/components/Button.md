@@ -228,7 +228,7 @@ async function save() {
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Button/Button.test.ts
 node scripts/parity/parity-dom.mjs Button
 node scripts/parity/parity-css.mjs Button

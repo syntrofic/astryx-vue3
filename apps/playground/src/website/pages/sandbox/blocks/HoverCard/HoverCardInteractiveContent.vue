@@ -12,7 +12,7 @@ import {LinkIcon} from '../../../../../templates/shared/templateIcons';
       <Link href="#" has-underline>Getting Started Guide</Link>
       <template #content>
         <VStack :gap="2" style="max-width: 280px">
-          <HStack :gap="2" v-align="start">
+          <HStack :gap="2" vAlign="start">
             <Icon :icon="LinkIcon" size="sm" color="secondary" />
             <VStack :gap="1">
               <Text type="label">Getting Started Guide</Text>

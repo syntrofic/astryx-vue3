@@ -35,7 +35,7 @@ const committed = COMMITMENTS.filter(item => item.level === 'committed').length;
       <Text color="secondary">Each stage lists what blocks it. A stage whose gate is still open does not start early; it starts twice.</Text>
       <Card v-for="stage in STAGES" :key="stage.id" :padding="4">
         <VStack :gap="3">
-          <HStack :gap="2" wrap="wrap" v-align="center">
+          <HStack :gap="2" wrap="wrap" vAlign="center">
             <Heading :level="3">{{ stage.index }}. {{ stage.name }}</Heading><Badge :label="stage.size" />
           </HStack>
           <Text color="secondary">{{ stage.goal }}</Text>
@@ -43,11 +43,11 @@ const committed = COMMITMENTS.filter(item => item.level === 'committed').length;
             <Text v-for="(item, index) in stage.work" :key="item" color="secondary">{{ index + 1 }}. {{ item }}</Text>
           </VStack>
           <VStack v-if="stage.blockedBy.length" :gap="1.5">
-            <HStack v-for="gate in stage.blockedBy" :key="gate" :gap="2" v-align="center" wrap="wrap">
+            <HStack v-for="gate in stage.blockedBy" :key="gate" :gap="2" vAlign="center" wrap="wrap">
               <Badge variant="error" label="gate" /><Text type="supporting" color="secondary">{{ gate }}</Text>
             </HStack>
           </VStack>
-          <HStack v-else :gap="2" v-align="center">
+          <HStack v-else :gap="2" vAlign="center">
             <Badge variant="success" label="unblocked" /><Text type="supporting" color="secondary">Nothing blocks this. It is the only stage that can start today.</Text>
           </HStack>
         </VStack>
@@ -64,7 +64,7 @@ const committed = COMMITMENTS.filter(item => item.level === 'committed').length;
       <Text color="secondary">Each one names what it needs, what it blocks, and where in the lab you can look at it instead of arguing about it.</Text>
       <Card v-for="question in OPEN_QUESTIONS" :key="question.id" :padding="4">
         <VStack :gap="2">
-          <HStack :gap="2" v-align="center" wrap="wrap" justify="between">
+          <HStack :gap="2" vAlign="center" wrap="wrap" justify="between">
             <Text weight="semibold">{{ question.question }}</Text><Badge :variant="urgencyVariant[question.urgency]" :label="question.urgency" />
           </HStack>
           <Grid :columns="{minWidth: 260}" :gap="3">

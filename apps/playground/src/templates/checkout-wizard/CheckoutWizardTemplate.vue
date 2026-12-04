@@ -152,9 +152,9 @@ function next(): void {
       <LayoutContent role="main">
         <div ref="host">
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center">
+            <HStack :gap="3" vAlign="center">
               <StackItem size="fill"><Heading :level="1">Checkout</Heading></StackItem>
-              <HStack :gap="1.5" v-align="center">
+              <HStack :gap="1.5" vAlign="center">
                 <Icon :icon="shellIcon('LockIcon')" size="sm" color="secondary" />
                 <Text type="supporting" color="secondary">Secure checkout</Text>
               </HStack>
@@ -188,18 +188,18 @@ function next(): void {
                         <Heading :id="cartTitleId" :level="2">Review your cart</Heading>
                         <VStack :gap="4">
                           <VStack v-for="item in items" :key="item.id" :gap="3">
-                            <HStack :gap="4" v-align="start" wrap="wrap">
+                            <HStack :gap="4" vAlign="start" wrap="wrap">
                               <Thumbnail :src="item.src" :alt="item.name" />
                               <VStack :gap="2" class="checkout-wizard__item">
                                 <HStack h-align="between" :gap="2" wrap="wrap">
-                                  <HStack :gap="2" v-align="center" wrap="wrap">
+                                  <HStack :gap="2" vAlign="center" wrap="wrap">
                                     <Text type="body" weight="medium">{{ item.name }}</Text>
                                     <Badge v-if="item.isLimited" variant="green" label="Limited" />
                                   </HStack>
                                   <Text type="body" weight="bold">{{ money(item.price * item.qty) }}</Text>
                                 </HStack>
                                 <Text type="supporting" color="secondary">{{ item.variant }} · {{ money(item.price) }} each</Text>
-                                <HStack :gap="2" v-align="center">
+                                <HStack :gap="2" vAlign="center">
                                   <NumberInput :label="`Quantity of ${item.name}`" is-label-hidden :value="item.qty"
                                     is-integer-only has-number-steppers :min="0" :max="10" :width="96"
                                     @update:value="quantities[item.id] = $event ?? item.qty" />
@@ -212,7 +212,7 @@ function next(): void {
                         </VStack>
                         <FieldStatus v-if="currentErrors.items" :id="cartErrorId" type="error" variant="detached"
                           :message="currentErrors.items" />
-                        <HStack :gap="2" v-align="end" wrap="wrap">
+                        <HStack :gap="2" vAlign="end" wrap="wrap">
                           <StackItem size="fill">
                             <TextInput label="Promo code" placeholder="WELCOME10" :value="promoInput" :status="promoStatus"
                               @update:value="editPromo" @keydown.enter.prevent="applyPromo" />
@@ -268,7 +268,7 @@ function next(): void {
                     <VStack :gap="3">
                       <FieldStatus v-if="issueCount" type="error" variant="detached"
                         :message="issueCount === 1 ? 'One problem above needs fixing first.' : `${issueCount} problems above need fixing first.`" />
-                      <HStack :gap="3" v-align="center" width="100%">
+                      <HStack :gap="3" vAlign="center" width="100%">
                         <Button :label="step === 0 ? 'Continue shopping' : 'Back'" variant="secondary" @click="goTo(Math.max(0, step - 1))" />
                         <StackItem size="fill">
                           <Button :label="step === STEPS.length - 1 ? `Pay ${money(total)}` : 'Continue'"

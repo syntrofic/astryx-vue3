@@ -6,8 +6,9 @@ import {computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch} from
 import {Theme} from '@syntrofic/core/theme';
 import {ToastViewport} from '@syntrofic/core/Toast';
 import {useRoute} from './router';
+import officialTitles from './data/officialTitles.generated.json';
 import {astryxTheme} from './theme';
-import SiteHeader from './site/SiteHeader.vue';
+import SiteShell from './site/SiteShell.vue';
 import SiteFooter from './site/SiteFooter.vue';
 import HomePage from './pages/HomePage.vue';
 import './website.css';
@@ -29,7 +30,18 @@ const CommunityPage = defineAsyncComponent(() => import('./pages/CommunityPage.v
 const NotFoundPage = defineAsyncComponent(() => import('./pages/NotFoundPage.vue'));
 const ThemeEditorAppPreview = defineAsyncComponent(() => import('./pages/themeEditor/ThemeEditorAppPreview.vue'));
 
-const {route} = useRoute();
+const {route, path: currentPath} = useRoute();
+
+// Per-route document.title, taken from the official page titles ("Button · Astryx").
+const TITLES = officialTitles as Record<string, string>;
+const pageTitle = (raw: string): string => {
+  const pathname = (raw.split('#', 1)[0] ?? '').split('?', 1)[0]?.replace(/\/+$/, '') || '/';
+  const direct = TITLES[pathname];
+  if (direct) return direct;
+  if (pathname === '/docs') return TITLES['/docs/getting-started'] ?? 'Astryx';
+  return pathname === '/' ? 'Astryx Design System' : 'Page not found · Astryx';
+};
+watch(currentPath, next => { if (typeof document !== 'undefined') document.title = pageTitle(next); }, {immediate: true});
 
 const PAGES = {
   home: HomePage,
@@ -108,14 +120,18 @@ onUnmounted(() => {
   </ToastViewport>
   <Theme v-else :theme="astryxTheme" :mode="themeMode">
     <ToastViewport>
-      <div class="site">
-        <SiteHeader :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme" />
-        <main class="site-main" :class="`site-main--${route.page}`">
-          <component :is="currentPage" :doc-slug="route.docSlug"
-            v-bind="route.page === 'blog' || route.page === 'playground' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
-        </main>
-        <SiteFooter />
-      </div>
+      <!-- Official /playground is a full-bleed AppShell (no site TopNav). The
+           page owns that shell so desktop chrome can match official. -->
+      <PlaygroundPage v-if="route.page === 'playground'" :mode="mode" />
+      <SiteShell v-else :page="route.page" :mode="mode" :theme-mode="themeMode" @toggle-theme="toggleTheme">
+        <div class="site" :class="`site-main--${route.page}`">
+          <main class="site-main" :class="`site-main--${route.page}`">
+            <component :is="currentPage" :doc-slug="route.docSlug"
+              v-bind="route.page === 'blog' ? {mode} : route.page === 'storybook' ? {initialSettings: route.storySettings} : {}" />
+          </main>
+          <SiteFooter />
+        </div>
+      </SiteShell>
     </ToastViewport>
   </Theme>
 </template>

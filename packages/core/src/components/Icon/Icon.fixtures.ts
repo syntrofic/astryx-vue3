@@ -3,7 +3,7 @@
 
 /**
  * @file Icon.fixtures.ts
- * @output 覆盖每个枚举值（29 个语义图标名、4 个 size、20 个 color）与每个条件分支
+ * @output 覆盖每个枚举值（30 个语义图标名、4 个 size、20 个 color）与每个条件分支
  * @position parity-dom 的输入；props 必须可 JSON 序列化。
  *
  * 说明：
@@ -14,7 +14,7 @@
 
 import type {IconColor, IconSize} from './Icon.types';
 
-/** 官方 29 个语义图标名（顺序与 globalIconRegistry.tsx 的 IconName 联合一致）。 */
+/** 官方 30 个语义图标名（顺序与 globalIconRegistry.tsx 的 IconName 联合一致）。 */
 export const ICON_NAMES = [
   'close',
   'chevronDown',
@@ -45,6 +45,7 @@ export const ICON_NAMES = [
   'wrench',
   'stop',
   'microphone',
+  'drag',
 ] as const;
 
 /** 官方 IconSize.stylex.ts 的 4 个尺寸。 */

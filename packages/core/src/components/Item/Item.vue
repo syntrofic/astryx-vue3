@@ -262,12 +262,25 @@ const itemLabelNeeded = useItemLabelNeeded();
 function isRenderable(value: unknown): boolean {
   return value != null && typeof value !== 'boolean' && value !== '';
 }
+/** Vue templates typically use kebab-case (`#end-content`); tests and some
+ *  call sites pass camelCase (`#endContent`). Accept both. */
+const SLOT_ALIASES: Record<string, readonly string[]> = {
+  startContent: ['startContent', 'start-content'],
+  endContent: ['endContent', 'end-content'],
+};
+function slotFn(name: string) {
+  for (const key of SLOT_ALIASES[name] ?? [name]) {
+    const slot = slots[key];
+    if (slot != null) return slot;
+  }
+  return undefined;
+}
 function hasSlot(name: string): boolean {
-  return slots[name] != null;
+  return slotFn(name) != null;
 }
 /** 内容优先取插槽，其次取同名 prop（官方 ReactNode → Vue 插槽的映射）。 */
 function content(name: string, propValue: VNodeChild): VNodeChild {
-  const slot = slots[name];
+  const slot = slotFn(name);
   return slot != null ? (slot() as VNodeChild) : propValue;
 }
 function pushContent(target: VNodeChild[], value: VNodeChild): void {

@@ -138,9 +138,9 @@ const settingsButton = {
   <Layout height="fill" :content-width="720" :padding="6">
     <template #content>
       <LayoutContent role="main">
-        <VStack :gap="8" v-align="center" style="min-height: 100%">
+        <VStack :gap="8" vAlign="center" style="min-height: 100%">
           <VStack :gap="1">
-            <HStack :gap="2" v-align="center">
+            <HStack :gap="2" vAlign="center">
               <Icon :icon="shellIcon('SparklesIcon')" size="md" color="accent" />
               <Text type="large" as="h2">Hi, Andrew</Text>
             </HStack>

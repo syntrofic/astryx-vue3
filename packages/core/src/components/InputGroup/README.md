@@ -104,7 +104,7 @@ import {TextInput} from '@syntrofic/core/TextInput';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/InputGroup   # 28 passed
 node scripts/parity/parity-dom.mjs InputGroup InputGroupText           # 18 fixtures ✅
 node scripts/parity/parity-css.mjs InputGroup                          # keys 8 · ✅ 8 · ❌ 0（含 InputGroupText 的 text 声明）

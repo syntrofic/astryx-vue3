@@ -23,7 +23,7 @@
 ## 重新生成
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node scripts/parity/parity-visual.mjs Text Button Card      # 只跑指定组件
 node scripts/parity/parity-visual.mjs Text --update         # 更新基线（只写通过项）
 node scripts/parity/parity-visual.mjs                      # 全量（约 5 分钟）

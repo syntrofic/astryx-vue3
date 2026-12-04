@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
     <aside class="palette-generator__sidebar" aria-label="Palette Generator settings">
       <div class="palette-generator__panel">
         <VStack :gap="2" class="palette-generator__header">
-          <HStack v-align="center" h-align="between">
+          <HStack vAlign="center" h-align="between">
             <Heading :level="3">Palette Generator</Heading>
             <Button :label="copyStatus === 'Copied' ? copyStatus : 'Copy JSON'" variant="ghost" size="sm" :onClick="copyResults" />
           </HStack>
@@ -163,12 +163,12 @@ onBeforeUnmount(() => {
             <PaletteThemeComparisonControls v-if="labView === 'themes'" :selected-theme-id="selectedThemeId" :vibrancy="vibrancy"
               :suggested-vibrancy="suggestedThemeVibrancy" @theme-change="selectTheme" @vibrancy-change="vibrancy = $event" />
             <template v-else>
-              <HStack v-align="center" h-align="between">
+              <HStack vAlign="center" h-align="between">
                 <Text type="supporting" color="secondary" class="palette-generator__label">Neutral</Text>
                 <Selector label="Neutral profile" is-label-hidden size="sm" :value="neutralProfile" :options="neutralProfiles"
                   @change="value => { if (value) neutralProfile = value as NeutralProfile; }" />
               </HStack>
-              <HStack v-align="center" h-align="between">
+              <HStack vAlign="center" h-align="between">
                 <Text type="supporting" color="secondary" class="palette-generator__label">Modes</Text>
                 <Selector label="Mode strategy" is-label-hidden size="sm" :value="modeStrategy" :options="strategyOptions"
                   @change="value => { if (value) modeStrategy = value as ModeStrategy; }" />
@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
                 </Text>
               </VStack>
               <VStack :gap="3">
-                <HStack v-align="center" h-align="between">
+                <HStack vAlign="center" h-align="between">
                   <Text type="label" weight="semibold">Color families</Text>
                   <IconButton label="Add family" variant="ghost" size="sm" :icon="null" :onClick="addFamily">
                     <template #icon><span class="palette-generator__add" aria-hidden="true">+</span></template>

@@ -14,7 +14,7 @@ const COUNTS = [
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="8" h-align="center" v-align="center">
+  <Stack direction="horizontal" :gap="8" h-align="center" vAlign="center">
     <Stack v-for="{variant, label, note} in COUNTS" :key="note" direction="vertical" :gap="2" h-align="center">
       <Badge :variant="variant" :label="label" />
       <Text type="supporting" color="secondary">

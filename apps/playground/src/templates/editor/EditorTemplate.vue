@@ -88,9 +88,9 @@ function setCustomize(open: boolean): void {
   <Layout height="fill" class="page-editor">
     <template v-if="mobile" #header>
       <LayoutHeader has-divider :padding="4">
-        <HStack :gap="3" v-align="center" h-align="between">
+        <HStack :gap="3" vAlign="center" h-align="between">
           <Heading :level="2" :accessibility-level="1">{{ title }}</Heading>
-          <HStack :gap="2" v-align="center">
+          <HStack :gap="2" vAlign="center">
             <Button label="Edit" icon="wrench" variant="ghost" is-icon-only @click="customize = true" />
             <Button label="Publish" variant="primary" @click="publish" />
           </HStack>
@@ -104,7 +104,7 @@ function setCustomize(open: boolean): void {
             <VStack :gap="4">
               <TextInput v-if="editingTitle" v-model:value="title" label="Page title" is-label-hidden has-auto-focus
                 @keydown.enter="finishTitleEdit" @keydown.esc="finishTitleEdit" @blur="editingTitle = false" />
-              <HStack v-else :gap="1" v-align="center">
+              <HStack v-else :gap="1" vAlign="center">
                 <Heading :level="2" :accessibility-level="1">{{ title }}</Heading>
                 <Button ref="titleButton" label="Edit page title" :icon="shellIcon('ComposeIcon')"
                   size="sm" variant="ghost" is-icon-only @click="beginTitleEdit" />

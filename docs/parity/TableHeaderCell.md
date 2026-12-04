@@ -22,7 +22,7 @@
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node scripts/parity/parity-dom.mjs TableHeaderCell   # ✅
 node_modules/.bin/vitest run packages/core/src/components/Table/TableHeaderCell.test.ts   # ✅
 ```

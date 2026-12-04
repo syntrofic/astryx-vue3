@@ -10,7 +10,7 @@ import {Stack} from '@syntrofic/core/Layout';
 </script>
 
 <template>
-  <Stack direction="horizontal" :gap="4" v-align="center">
+  <Stack direction="horizontal" :gap="4" vAlign="center">
     <Avatar :src="amiPenaImage" name="Ami Pena" size="xsm" />
     <Avatar :src="anaThomasImage" name="Ana Thomas" size="md" />
     <Avatar :src="danielaGimenezImage" name="Daniela Gimenez" size="lg" />

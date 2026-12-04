@@ -149,7 +149,7 @@ const review = computed(() => [
     <template #header>
       <LayoutHeader has-divider>
         <VStack :gap="4">
-          <HStack :gap="3" wrap="wrap" v-align="center">
+          <HStack :gap="3" wrap="wrap" vAlign="center">
             <Text type="label" class="vertical-wizard__title">Publish audiobook</Text>
             <Button label="Cancel" variant="ghost" @click="demo('leaving the audiobook flow would return you to the app here', 'cancel-audiobook')" />
             <Button label="Save &amp; exit" variant="secondary" @click="demo('the draft would be saved here', 'save-exit')" />
@@ -198,7 +198,7 @@ const review = computed(() => [
               <VStack :gap="2" data-wizard-field="cover">
                 <Text type="label">Cover image</Text>
                 <Text type="supporting" color="secondary">1200 × 1800 px or larger, JPG or PNG, under 5 MB.</Text>
-                <HStack :gap="4" v-align="start" wrap="wrap">
+                <HStack :gap="4" vAlign="start" wrap="wrap">
                   <div v-if="fields.hasCover" class="vertical-wizard__cover">
                     <GalleryPhoto :ratio="2 / 3" src="/template-assets/illustrative-vertical-1.jpg"
                       :alt="`Current cover art for ${fields.title.trim() || 'this book'}`" />
@@ -252,9 +252,9 @@ const review = computed(() => [
             </FormLayout>
             <FormLayout v-else-if="step === 3" default-optionality="optional">
               <Card :padding="4" data-wizard-field="stripe">
-                <HStack :gap="3" v-align="center" wrap="wrap">
+                <HStack :gap="3" vAlign="center" wrap="wrap">
                   <VStack :gap="1" class="vertical-wizard__title">
-                    <HStack :gap="2" v-align="center">
+                    <HStack :gap="2" vAlign="center">
                       <Text type="label">Stripe account</Text>
                       <StatusDot :variant="fields.isStripeLinked ? 'success' : 'warning'" :label="fields.isStripeLinked ? 'Linked' : 'Not linked'" />
                     </HStack>

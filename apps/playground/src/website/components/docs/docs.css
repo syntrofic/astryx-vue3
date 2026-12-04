@@ -36,6 +36,21 @@
 .docs-prose-link--chip {
   text-underline-offset: 0.2em;
 }
+/* Official table-cell chips in inline text are display:inline, so a
+   trailing period after a wrapped ChatComposer stays on the last
+   fragment. Scoped to Elevation, Migration, and the Authoring HookDoc, FunctionDoc,
+   and TemplateDoc tables: the same rule on Authoring's earlier 50+
+   tables adds height and opens diffs that already match with
+   inline-flex. */
+.docs-page--elevation .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip,
+.docs-page--migration .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip,
+.docs-section--hookdoc .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip,
+.docs-section--functiondoc .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip,
+.docs-section--templatedoc .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip {
+  display: inline;
+  max-width: none;
+  align-items: unset;
+}
 
 /* ---- DocPageLayout 行布局（上游 styles.row / aside / mobileOutline） ---- */
 .docs-layout-row {
@@ -51,12 +66,20 @@
 .docs-article {
   --text-body-size: 1.0625rem;
   --text-body-leading: 1.6470588235;
-  margin-inline: 0 auto;
+  margin-inline: 0;
   flex-shrink: 1;
   min-width: 0;
 }
 .docs-article--centered {
   margin-inline: auto;
+}
+
+/* Official headings use overflow-wrap: break-word, not anywhere. Package
+   titles such as @astryxdesign/richtext still wrap at 42px; long section
+   titles such as ERR_VERSIONS_UNAVAILABLE stay on one line and overflow. */
+.docs-article h1,
+.docs-article .astryx-heading {
+  overflow-wrap: break-word;
 }
 
 .docs-outline-aside {

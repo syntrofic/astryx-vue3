@@ -57,7 +57,7 @@ const {runAction, Confirmation} = useInboxActions();
     <StackItem size="fill" class="inbox-thread__body">
       <VStack :gap="4" height="100%" is-scrollable :padding-inline="fullWidth ? 0 : 6"
         :padding-block-start="0" :padding-block-end="fullWidth ? 0 : 6">
-        <HStack :gap="2" v-align="center" wrap="wrap">
+        <HStack :gap="2" vAlign="center" wrap="wrap">
           <Token v-if="item.priority !== 'normal'" size="sm" :color="PRIORITY_COLOR[item.priority]"
             :label="PRIORITY_LABEL[item.priority]" />
           <Token v-for="tag in item.tags" :key="tag" :label="tag" size="sm" />
@@ -67,7 +67,7 @@ const {runAction, Confirmation} = useInboxActions();
           <CollapsibleGroup :key="item.id" type="multiple" density="spacious" :default-value="[item.id]">
             <Collapsible v-for="message in messages" :key="message.id" :value="message.id">
               <template #trigger>
-                <HStack :gap="3" :padding-inline-end="2" v-align="center">
+                <HStack :gap="3" :padding-inline-end="2" vAlign="center">
                   <Avatar :name="message.sender" :tooltip="false" />
                   <StackItem size="fill">
                     <VStack :gap="0.5">

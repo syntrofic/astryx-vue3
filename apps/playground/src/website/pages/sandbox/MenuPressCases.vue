@@ -19,7 +19,7 @@ const more = items('More');
 
 <template>
   <VStack :gap="6" :padding="4" :xstyle="{paddingBlockStart: 'var(--spacing-12)'}">
-    <HStack h-align="between" v-align="center" class="sandbox-menu__bar">
+    <HStack h-align="between" vAlign="center" class="sandbox-menu__bar">
       <DropdownMenu :button="{label: 'Actions'}" :items="actions" />
       <Text color="secondary" aria-live="polite">{{ last ? `Ran ${last} (${count}×)` : 'Nothing ran yet' }}</Text>
     </HStack>

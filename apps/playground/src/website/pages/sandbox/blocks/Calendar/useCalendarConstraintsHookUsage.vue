@@ -42,7 +42,7 @@ function isSelected(day: CalendarDay) {
       <Text type="body" weight="bold">Hotel Booking — June 2026</Text>
       <Text type="supporting" color="secondary">Season: Jun 5 – Jun 25 · Max stay: 7 nights · Closed Mondays</Text>
     </VStack>
-    <HStack :gap="2" v-align="center">
+    <HStack :gap="2" vAlign="center">
       <Text type="supporting">{{ booking }}</Text>
       <Button v-if="checkIn" label="Reset" size="sm" variant="secondary" @click="reset" />
     </HStack>

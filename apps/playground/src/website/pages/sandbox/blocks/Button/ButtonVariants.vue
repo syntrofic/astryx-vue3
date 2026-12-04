@@ -15,7 +15,7 @@ const {Confirmation, runVariant} = useButtonBlockActions();
       <Text type="supporting" color="secondary">
         Default
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <Button v-for="{variant, label} in variants" :key="variant" :label="label" :variant="variant"
           :onClick="() => runVariant(variant)" />
       </Stack>
@@ -24,7 +24,7 @@ const {Confirmation, runVariant} = useButtonBlockActions();
       <Text type="supporting" color="secondary">
         Disabled
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <Button v-for="{variant, label} in variants" :key="variant" :label="label" :variant="variant" is-disabled />
       </Stack>
     </Stack>
@@ -32,7 +32,7 @@ const {Confirmation, runVariant} = useButtonBlockActions();
       <Text type="supporting" color="secondary">
         Loading
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <Button v-for="{variant, label} in variants" :key="variant" :label="label" :variant="variant" is-loading />
       </Stack>
     </Stack>

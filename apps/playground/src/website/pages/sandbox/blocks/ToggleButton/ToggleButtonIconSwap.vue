@@ -17,7 +17,7 @@ const isMuted = ref(false);
     <Text type="supporting" color="secondary">
       Outline → solid icon swap on press
     </Text>
-    <Stack direction="horizontal" :gap="3" v-align="center">
+    <Stack direction="horizontal" :gap="3" vAlign="center">
       <ToggleButton
         label="Favorite"
         :icon="h(Icon, {icon: StarOutline})"

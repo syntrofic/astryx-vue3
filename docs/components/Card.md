@@ -147,7 +147,7 @@ import {Text} from '@syntrofic/core/Text';
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Card        # 36 passed
 node scripts/parity/parity-dom.mjs Card                                # ✅ 38/38 fixtures
 node scripts/parity/parity-css.mjs Card                                # keys 22 · ✅ 21 · ⚠️ 1 · ❌ 0
@@ -174,7 +174,7 @@ parity 工具链说明见 [`scripts/parity/README.md`](../../../../../scripts/pa
 ## 验收记录（可复现）
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 
 node scripts/parity/parity-dom.mjs Card
 #   Card（38 fixtures）→ fixtures ✅ 38 / ❌ 0

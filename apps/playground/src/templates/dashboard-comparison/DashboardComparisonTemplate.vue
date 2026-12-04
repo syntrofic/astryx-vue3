@@ -65,7 +65,7 @@ function exportDashboard() {
   <Layout height="fill" :content-width="1440">
     <template #header>
       <LayoutHeader has-divider>
-        <HStack :gap="3" v-align="center" h-align="between" wrap="wrap">
+        <HStack :gap="3" vAlign="center" h-align="between" wrap="wrap">
           <VStack>
             <Heading :level="1">Data Dashboard</Heading>
             <Text type="supporting" color="secondary">User analytics overview · {{ summary }}</Text>
@@ -83,7 +83,7 @@ function exportDashboard() {
       <LayoutContent role="main" :padding="6">
         <VStack :gap="10">
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Key metrics</Heading>
               <Text type="supporting" color="secondary">Change vs. prior day, week, month, and year</Text>
             </HStack>
@@ -91,7 +91,7 @@ function exportDashboard() {
               <Card v-for="metric in OVERVIEW_METRICS" :key="metric.key" :padding="4">
                 <VStack :gap="2">
                   <Text type="label" color="secondary">{{ metric.label }}</Text>
-                  <HStack :gap="3" h-align="between" v-align="center">
+                  <HStack :gap="3" h-align="between" vAlign="center">
                     <Heading :level="2" :accessibility-level="3">{{ metric.value }}</Heading>
                     <Badge :variant="(metric.deltas.dd >= 0) === metric.higherIsBetter ? 'green' : 'red'"
                       :label="metric.deltas.dd >= 0 ? '↑' : '↓'" />
@@ -110,7 +110,7 @@ function exportDashboard() {
             </div>
           </VStack>
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Devices</Heading>
               <Text type="supporting" color="secondary">Daily active users (thousands)</Text>
             </HStack>
@@ -123,7 +123,7 @@ function exportDashboard() {
           </VStack>
           <Divider />
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Audience demographics</Heading>
               <Text type="supporting" color="secondary">Share of active users</Text>
             </HStack>
@@ -136,7 +136,7 @@ function exportDashboard() {
                       :style="{background: item.color, width: item.value + '%'}" :title="item.label + ' · ' + item.value + '%'" />
                   </div>
                   <HStack v-for="item in group.data" :key="item.label" :gap="3" h-align="between">
-                    <HStack :gap="2" v-align="center">
+                    <HStack :gap="2" vAlign="center">
                       <Icon :icon="StopSolidIcon" size="xsm" :style="{color: item.color}" />
                       <Text type="supporting">{{ item.label }}</Text>
                     </HStack>
@@ -147,7 +147,7 @@ function exportDashboard() {
             </Grid>
           </VStack>
           <VStack :gap="6">
-            <HStack :gap="3" v-align="center" wrap="wrap">
+            <HStack :gap="3" vAlign="center" wrap="wrap">
               <Heading :level="2">Acquisition channels</Heading>
               <Text type="supporting" color="secondary">How users find the product</Text>
             </HStack>

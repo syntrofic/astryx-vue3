@@ -157,7 +157,7 @@ const members = ref<SearchableItem[]>([]);
 ## 验收
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
 node_modules/.bin/vitest run packages/core/src/components/Tokenizer     # 45/45 ✅
 node scripts/parity/parity-css.mjs Tokenizer                          # keys 57 · ✅52 · ⚠️5 占位 · ❌0
 node scripts/parity/parity-dom.mjs Tokenizer                          # fixtures 20 / ❌ 0

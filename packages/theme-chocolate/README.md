@@ -74,8 +74,8 @@ import '@syntrofic/theme-chocolate/theme.css';   // @layer astryx-theme（令牌
 
 ```bash
 # .tools/node 缺失时先运行：bash scripts/setup-node.sh
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-export PNPM=/Users/fengyuchen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/pnpm/bin/pnpm.mjs
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
+export PNPM=/path/to/pnpm.mjs
 
 node scripts/setup-reference.mjs    # 安装/复核 .reference 官方包（已就位则跳过）
 node scripts/vendor-theme.mjs       # 重新 vendor（幂等，未变化的文件不重写）

@@ -14,7 +14,7 @@ const keepState = () => {};
       <Text type="supporting" color="secondary">
         Default
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
@@ -36,7 +36,7 @@ const keepState = () => {};
       <Text type="supporting" color="secondary">
         Pressed
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
@@ -58,7 +58,7 @@ const keepState = () => {};
       <Text type="supporting" color="secondary">
         Disabled
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"
@@ -80,7 +80,7 @@ const keepState = () => {};
       <Text type="supporting" color="secondary">
         Loading
       </Text>
-      <Stack direction="horizontal" :gap="3" v-align="center">
+      <Stack direction="horizontal" :gap="3" vAlign="center">
         <ToggleButton
           label="Favorite"
           :icon="h(Icon, {icon: StarOutline})"

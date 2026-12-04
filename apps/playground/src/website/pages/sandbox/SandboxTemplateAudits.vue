@@ -153,7 +153,7 @@ const sortable = useTableSortable<AuditRow>({
   <VStack :gap="0" width="100%">
     <Section variant="transparent" :padding="4">
       <VStack :gap="5">
-        <HStack :gap="4" h-align="between" v-align="start" wrap="wrap">
+        <HStack :gap="4" h-align="between" vAlign="start" wrap="wrap">
           <VStack :gap="2" max-width="76ch">
             <Heading :level="1">Template Audits</Heading>
             <Text>Choose Actions → Copy audit prompt, then run it against the template in the repository. Record the completed audit in the local template ledger. The score, date, and details appear here when the ledger is loaded. Templates awaiting an audit show TBD.</Text>

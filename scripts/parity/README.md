@@ -29,8 +29,8 @@ DSH 自带的 node 是 Developer ID + hardened runtime 签名的，macOS 的 lib
 因此**必须**使用仓库内 ad-hoc 重签过的 node（`.tools/node/bin/node`，见 `scripts/setup-node.sh`）：
 
 ```bash
-export PATH=/Users/fengyuchen/Desktop/syntrofic-ui/.tools/node/bin:$PATH
-export PNPM=/Users/fengyuchen/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/pnpm/bin/pnpm.mjs
+export PATH=$REPO_ROOT/.tools/node/bin:$PATH
+export PNPM=/path/to/pnpm.mjs
 node -v   # v24.x（来自 .tools）
 
 node scripts/parity/parity-dom.mjs AspectRatio

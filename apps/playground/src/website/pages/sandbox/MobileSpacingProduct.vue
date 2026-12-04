@@ -57,11 +57,11 @@ function changeQuantity(delta: number): void {
           <div class="spacing-product__info">
             <VStack :gap="2">
               <Text type="display-2" as="h1">{{ PRODUCT.name }}</Text>
-              <HStack :gap="1" v-align="center">
+              <HStack :gap="1" vAlign="center">
                 <Icon v-for="index in 5" :key="index" :icon="index <= 4 ? StarIconSolid : StarIcon" size="sm" />
                 <Text type="body" color="secondary">4.3 (128)</Text>
               </HStack>
-              <HStack :gap="2" v-align="center">
+              <HStack :gap="2" vAlign="center">
                 <Text type="large" weight="bold">{{ fmt(PRODUCT.price) }}</Text>
                 <Text type="body" color="secondary" has-strikethrough>{{ fmt(PRODUCT.originalPrice) }}</Text>
                 <Badge variant="error" label="Sale" />
@@ -82,7 +82,7 @@ function changeQuantity(delta: number): void {
             </VStack>
             <VStack :gap="2">
               <Text type="label">Quantity</Text>
-              <HStack :gap="1" v-align="center">
+              <HStack :gap="1" vAlign="center">
                 <Button label="Decrease quantity" variant="ghost" is-icon-only :is-disabled="(quantity ?? 1) <= 1"
                   :onClick="() => changeQuantity(-1)"><template #icon><Icon :icon="MinusIcon" size="sm" /></template></Button>
                 <Center :width="100">
