@@ -20,6 +20,7 @@ import useImageModeHookUsage from '../../pages/sandbox/blocks/Hooks/useImageMode
 import RichTextEditorShowcase from '../../pages/sandbox/blocks/RichTextEditor/RichTextEditorShowcase.vue';
 import TableTreeTable from '../../pages/sandbox/blocks/Table/TableTreeTable.vue';
 import TableCustomRowTable from '../../pages/sandbox/blocks/Table/TableCustomRowTable.vue';
+import TableLeadingMarkSelection from '../../pages/sandbox/blocks/Table/TableLeadingMarkSelection.vue';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
@@ -60,6 +61,7 @@ const liveByPath: Record<string, Component> = {
   'showcases/rich-text-editor/default': RichTextEditorShowcase,
   'examples/use-table-tree-data/tree-table': TableTreeTable,
   'examples/table/custom-row': TableCustomRowTable,
+  'examples/use-table-selection-state/table-selection-in-the-leading-mark': TableLeadingMarkSelection,
 };
 
 const live = computed(() => {
