@@ -1,13 +1,26 @@
 // Adapted from Astryx docsite changelogLinkify.ts, © Meta Platforms, Inc. and affiliates (MIT).
-import {allComponentEntries} from './componentLibrary';
+import {allComponentEntries, componentPackages} from './componentLibrary';
 
 const repo = 'https://github.com/meta/astryx';
 const host = new URL(repo).origin;
 const RELEASE_HEADING = /^#\s+\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+// Same opaque-span regex as official changelogLinkify.ts. A CommonMark-accurate
+// matcher would avoid splicing links into later chips, but official live
+// output keeps this regex, including those splices for production components.
 const OPAQUE_SPAN = /```[\s\S]*?```|`[^`]+`|\[[^\]]*\]\([^)]*\)/g;
 
+// Official production docs (astryx.atmeta.com) 404 canary-only packages
+// (lab, charts, vega). Their changelog linkifier therefore never rewrites
+// names such as VideoPlayer; including them here turns desynchronized gaps
+// into visible `[VideoPlayer](/components/VideoPlayer)` chips.
+const productionPackages = new Set(
+  componentPackages.filter(pkg => pkg.canaryOnly !== true).map(pkg => pkg.name),
+);
+
 const nameToHref = new Map<string, string>();
-for (const {name} of allComponentEntries) {
+for (const {name, packageName} of allComponentEntries) {
+  if (!productionPackages.has(packageName)) continue;
   // Official changelogLinkify writes /components/Name (HTML paths).
   // Hash routes are applied at render via toSiteHref.
   nameToHref.set(name, `/components/${name}`);
