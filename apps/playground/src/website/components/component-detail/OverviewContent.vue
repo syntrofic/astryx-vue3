@@ -56,7 +56,12 @@ const hasExamplesSection = computed(() => examples.value.length > 0);
       <ComponentPreviewTheme>
         <Card variant="muted" :padding="0">
           <div class="cd-showcase-stage">
-            <LiveExamplePreview :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
+            <!-- Official stage child is flex 0 1000 auto / min-width min-content
+                 so the 16px ::before/::after gutters are not crushed by width:100%
+                 tables (tree "components" wrap point). -->
+            <div class="cd-showcase-stage__item">
+              <LiveExamplePreview :registry-item-path="showcase?.registryItemPath" :html="showcase?.html ?? ''" />
+            </div>
           </div>
         </Card>
       </ComponentPreviewTheme>
@@ -124,6 +129,10 @@ const hasExamplesSection = computed(() => examples.value.length > 0);
   flex-shrink: 0.5;
   flex-basis: var(--spacing-4);
   min-width: 0;
+}
+.cd-showcase-stage__item {
+  flex: 0 1000 auto;
+  min-width: min-content;
 }
 @media (max-width: 768px) {
   .cd-showcase-stage {

@@ -95,6 +95,10 @@ const panelPadding = computed(() => (tab.value === 'code' ? 0 : 4));
 }
 .cd-example-root {
   min-width: fit-content;
+  /* Official example root zeros container padding so Table does not
+     full-bleed 12px past the 318px stage (Name 138px, first-cell pl 8). */
+  --container-padding-inline-start: 0px;
+  --container-padding-inline-end: 0px;
 }
 .cd-example-controls-row {
   justify-content: space-between;

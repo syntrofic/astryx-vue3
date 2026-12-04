@@ -21,8 +21,10 @@ function formatType(type: string, defaultValue?: string) {
 }
 
 function nameCell(item: Record<string, unknown>) {
-  return h(HStack, {gap: 1, vAlign: 'center'}, () => [
-    h(Text, {type: 'code', color: 'primary', weight: 'bold'}, () => String(item.name)),
+  // Official hook Param/Field names are nowrap so long identifiers stay on
+  // one line (e.g. hasExpandableRows) and the required badge truncates.
+  return h(HStack, {gap: 1, vAlign: 'center', class: 'cd-hook-name'}, () => [
+    h(Text, {type: 'code', color: 'primary', weight: 'bold', textWrap: 'nowrap'}, () => String(item.name)),
     item.required ? h(Badge, {label: 'required', variant: 'info'}) : null,
   ]);
 }
@@ -80,8 +82,8 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
           <div v-for="row in params" :key="row.name">
             <Divider variant="subtle" />
             <VStack :gap="1" class="cd-hook-item">
-              <HStack :gap="1" vAlign="center">
-                <Text type="code" color="primary" weight="bold">{{ row.name }}</Text>
+              <HStack :gap="1" vAlign="center" class="cd-hook-name">
+                <Text type="code" color="primary" weight="bold" text-wrap="nowrap">{{ row.name }}</Text>
                 <Badge v-if="row.required" label="required" variant="info" />
               </HStack>
               <TypeRefText :text="formatType(row.type, row.default)" :type-refs="row.typeRefs" :type-defs="typeDefs" />
@@ -110,8 +112,8 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
           <div v-for="row in returns" :key="row.name">
             <Divider variant="subtle" />
             <VStack :gap="1" class="cd-hook-item">
-              <HStack :gap="1" vAlign="center">
-                <Text type="code" color="primary" weight="bold">{{ row.name }}</Text>
+              <HStack :gap="1" vAlign="center" class="cd-hook-name">
+                <Text type="code" color="primary" weight="bold" text-wrap="nowrap">{{ row.name }}</Text>
               </HStack>
               <TypeRefText :text="formatType(row.type, row.default)" :type-refs="row.typeRefs" :type-defs="typeDefs" />
               <Text type="body" color="secondary">
@@ -136,6 +138,16 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
 }
 .cd-hook-item {
   padding-block: 8px;
+}
+/* Official HookSignature name + badge row: white-space and text-wrap nowrap.
+   Without this, overflow-wrap: break-word on the code Text splits names like
+   hasExpandableRows one character early. */
+.cd-hook-name,
+.cd-hook-signature :deep(.cd-hook-name),
+.cd-hook-signature__table :deep(.astryx-table-cell:first-child .astryx-stack),
+.cd-hook-signature__table :deep(.astryx-table-cell:first-child .astryx-text) {
+  white-space: nowrap;
+  text-wrap: nowrap;
 }
 @media (max-width: 819px) {
   .cd-hook-signature__table {
