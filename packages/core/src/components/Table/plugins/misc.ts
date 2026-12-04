@@ -449,9 +449,9 @@ export function useTableInfiniteScroll<
     isLoading: config.hasMore && (config.isLoading || pending.value),
   });
 
-  async function load(isAutomatic: boolean): Promise<void> {
+  async function load(isAutomatic: boolean): Promise<boolean> {
     if (!config.hasMore || config.isLoading || pending.value || (isAutomatic && autoPaused.value)) {
-      return;
+      return false;
     }
     pending.value = true;
     try {
@@ -459,13 +459,15 @@ export function useTableInfiniteScroll<
       if (result == null || typeof result.then !== 'function') {
         autoPaused.value = true;
         diagnose('onLoadMore must return a Promise<void>; automatic loading is paused.');
-        return;
+        return false;
       }
       await result;
       autoPaused.value = false;
+      return true;
     } catch {
       // Leave the manual command available for a deliberate retry.
       autoPaused.value = true;
+      return false;
     } finally {
       await nextTick();
       pending.value = false;
@@ -497,6 +499,22 @@ export function useTableInfiniteScroll<
         });
       });
 
+      // Keep the observer attached during an in-flight load. Tearing it
+      // down when pending/isLoading flipped left later batches unfired:
+      // official remounts drain to all 20 rows once the sentinel is
+      // visible, while a recreated observer often missed the next batch
+      // after the table grew or the capture scroll moved on.
+      async function drain(isAutomatic: boolean): Promise<void> {
+        // Once the sentinel has been seen, keep loading remaining batches
+        // even if a later scroll (or a capture pass that jumps back to
+        // top) reports the sentinel out of view. Official remounts settle
+        // at the full 20-row table; breaking on !wasVisible mid-drain
+        // left the preview stuck at the initial 4 rows.
+        while (isAttachedDrain && await load(isAutomatic)) {
+          /* keep going */
+        }
+      }
+      let isAttachedDrain = true;
       watchPostEffect(onCleanup => {
         const node = sentinel.value;
         const context = readContext();
@@ -504,31 +522,29 @@ export function useTableInfiniteScroll<
         if (node !== observedNode || root !== observedRoot) wasVisible = false;
         observedNode = node;
         observedRoot = root;
+        // Do not track pending/isLoading here — those would disconnect
+        // the observer in the middle of a drain.
         if (!node || (context.hasBlockViewport && !root) ||
-            !config.hasMore || config.isLoading || pending.value || autoPaused.value) return;
+            !config.hasMore || autoPaused.value) return;
         if (typeof IntersectionObserver === 'undefined') {
           diagnose('IntersectionObserver is unavailable; use the manual Load more command.');
           return;
         }
-        const rearming = wasVisible;
-        let nextBatch: ReturnType<typeof setTimeout> | undefined;
         let isAttached = true;
+        isAttachedDrain = true;
         const observer = new IntersectionObserver(entries => {
           if (!isAttached) return;
           for (const entry of entries) {
             if (entry.target !== node) continue;
             wasVisible = entry.isIntersecting;
-            clearTimeout(nextBatch);
-            nextBatch = undefined;
             if (!wasVisible) continue;
-            if (rearming) nextBatch = setTimeout(() => { void load(true); }, 0);
-            else void load(true);
+            void drain(true);
           }
         }, {root, threshold: 0});
         observer.observe(node);
         onCleanup(() => {
           isAttached = false;
-          clearTimeout(nextBatch);
+          isAttachedDrain = false;
           observer.disconnect();
         });
       });

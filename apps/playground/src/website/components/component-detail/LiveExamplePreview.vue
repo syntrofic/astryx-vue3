@@ -31,6 +31,13 @@ import useLongPressHookUsage from '../../pages/sandbox/blocks/Hooks/useLongPress
 import SideNavCollapseButtonShowcase from '../../pages/sandbox/blocks/SideNavCollapseButton/SideNavCollapseButtonShowcase.vue';
 import SideNavCollapseButtonBasic from '../../pages/sandbox/blocks/SideNavCollapseButton/SideNavCollapseButtonBasic.vue';
 import NavHeadingMenuShowcase from '../../pages/sandbox/blocks/NavHeadingMenu/NavHeadingMenuShowcase.vue';
+import InfiniteScrollHookUsage from '../../pages/sandbox/blocks/Table/InfiniteScrollHookUsage.vue';
+import LayerHookUsage from '../../pages/sandbox/blocks/Layer/LayerHookUsage.vue';
+import useMultiComboboxHookUsage from '../../pages/sandbox/blocks/MultiSelector/useMultiComboboxHookUsage.vue';
+import InternationalizationProvider01ShippedLocale from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider01ShippedLocale.vue';
+import InternationalizationProvider02Overrides from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider02Overrides.vue';
+import InternationalizationProvider03RtlDirection from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider03RtlDirection.vue';
+import InternationalizationProvider04Calendar from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider04Calendar.vue';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
@@ -82,6 +89,13 @@ const liveByPath: Record<string, Component> = {
   'showcases/side-nav-collapse-button/default': SideNavCollapseButtonShowcase,
   'examples/side-nav-collapse-button/basic': SideNavCollapseButtonBasic,
   'showcases/nav-heading-menu/default': NavHeadingMenuShowcase,
+  'examples/use-table-infinite-scroll/load-more-products': InfiniteScrollHookUsage,
+  'examples/use-layer/anchored-layer': LayerHookUsage,
+  'examples/use-multi-combobox/issue-labels': useMultiComboboxHookUsage,
+  'examples/internationalization-provider/shipped-locale': InternationalizationProvider01ShippedLocale,
+  'examples/internationalization-provider/rtl-direction': InternationalizationProvider03RtlDirection,
+  'examples/internationalization-provider/overrides': InternationalizationProvider02Overrides,
+  'examples/internationalization-provider/calendar': InternationalizationProvider04Calendar,
 };
 
 const live = computed(() => {
