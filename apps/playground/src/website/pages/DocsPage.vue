@@ -109,7 +109,7 @@ watch(
 
 <template>
   <NotFoundPage v-if="!doc && !packageDoc && !DOC_REDIRECTS[docSlug]" />
-  <div v-else class="docs-page">
+  <div v-else class="docs-page" :class="canonicalSlug ? `docs-page--${canonicalSlug}` : undefined">
     <div class="docs-page__body">
       <PackageStubPage
         v-if="packageDoc"

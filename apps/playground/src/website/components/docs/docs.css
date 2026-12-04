@@ -36,6 +36,16 @@
 .docs-prose-link--chip {
   text-underline-offset: 0.2em;
 }
+/* Official table-cell chips in inline text are display:inline, so a
+   trailing period after a wrapped ChatComposer stays on the last
+   fragment. Scoped to Elevation and Migration: the same rule on
+   Authoring's 50+ tables adds height and opens earlier diffs. */
+.docs-page--elevation .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip,
+.docs-page--migration .astryx-table-cell .astryx-text--display-inline > .docs-prose-link--chip {
+  display: inline;
+  max-width: none;
+  align-items: unset;
+}
 
 /* ---- DocPageLayout 行布局（上游 styles.row / aside / mobileOutline） ---- */
 .docs-layout-row {
