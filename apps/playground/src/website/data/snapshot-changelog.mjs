@@ -4,8 +4,8 @@ import {mkdir, readFile, readdir, unlink, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
-  UPSTREAM_REVISION,
-  UPSTREAM_ROOT,
+  CHANGELOG_REVISION,
+  CHANGELOG_ROOT,
   writeGeneratedJson,
 } from './snapshot-upstream.mjs';
 
@@ -17,10 +17,11 @@ const CLI_PACKAGE = '@astryxdesign/cli';
 const RELEASE_SEPARATOR = '\n\n---\n\n';
 const RELEASE_HEADING = /^#\s+\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
-// Canary changelog packages. Themes are deliberately excluded by upstream.
-// Input order is the upstream packageText order (alphabetical); upstream then
-// pins core first and cli second with a stable sort.
-const PACKAGE_SLUGS = ['charts', 'cli', 'core', 'lab', 'richtext'];
+// Official production docs (astryx.atmeta.com) list only non-canary, non-theme
+// packages that have a changelog. charts and lab are canaryOnly and 404 on the
+// official changelog tabs. Input order is the upstream packageText order
+// (alphabetical); upstream then pins core first and cli second with a stable sort.
+const PACKAGE_SLUGS = ['cli', 'core', 'richtext'];
 
 function stripTitle(markdown) {
   return markdown.replace(/^#\s+.+\n+/, '');
@@ -63,7 +64,7 @@ function changelogPagePath(slug, page, defaultSlug) {
 const entries = [];
 for (const slug of PACKAGE_SLUGS) {
   const packagePath = `packages/${slug}`;
-  const changelogPath = join(UPSTREAM_ROOT, packagePath, 'CHANGELOG.md');
+  const changelogPath = join(CHANGELOG_ROOT, `${slug}.md`);
   const content = (await readFile(changelogPath, 'utf-8')).replace(/\r\n?/g, '\n');
   entries.push({
     slug,
@@ -115,7 +116,7 @@ for (const entry of displayed) {
     href: changelogPagePath(slug, 1, defaultSlug),
     pageCount,
     releaseCount: releases.length,
-    source: `${repository}/blob/${UPSTREAM_REVISION}/${entry.packagePath}/CHANGELOG.md`,
+    source: `${repository}/blob/${CHANGELOG_REVISION}/${entry.packagePath}/CHANGELOG.md`,
     releases: releases.map(({version, page, categories}) => ({version, page, categories})),
   });
 }
