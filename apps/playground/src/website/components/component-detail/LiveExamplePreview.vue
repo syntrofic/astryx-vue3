@@ -21,6 +21,16 @@ import RichTextEditorShowcase from '../../pages/sandbox/blocks/RichTextEditor/Ri
 import TableTreeTable from '../../pages/sandbox/blocks/Table/TableTreeTable.vue';
 import TableCustomRowTable from '../../pages/sandbox/blocks/Table/TableCustomRowTable.vue';
 import TableLeadingMarkSelection from '../../pages/sandbox/blocks/Table/TableLeadingMarkSelection.vue';
+import TableSelectableTable from '../../pages/sandbox/blocks/Table/TableSelectableTable.vue';
+import TableBulkActionsTable from '../../pages/sandbox/blocks/Table/TableBulkActionsTable.vue';
+import TableFloatingBulkActionsTable from '../../pages/sandbox/blocks/Table/TableFloatingBulkActionsTable.vue';
+import TableRowExpansionTable from '../../pages/sandbox/blocks/Table/TableRowExpansionTable.vue';
+import useScrollableAreaHookUsage from '../../pages/sandbox/blocks/Hooks/useScrollableAreaHookUsage.vue';
+import usePressFeedbackHookUsage from '../../pages/sandbox/blocks/Hooks/usePressFeedbackHookUsage.vue';
+import useLongPressHookUsage from '../../pages/sandbox/blocks/Hooks/useLongPressHookUsage.vue';
+import SideNavCollapseButtonShowcase from '../../pages/sandbox/blocks/SideNavCollapseButton/SideNavCollapseButtonShowcase.vue';
+import SideNavCollapseButtonBasic from '../../pages/sandbox/blocks/SideNavCollapseButton/SideNavCollapseButtonBasic.vue';
+import NavHeadingMenuShowcase from '../../pages/sandbox/blocks/NavHeadingMenu/NavHeadingMenuShowcase.vue';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
@@ -62,6 +72,16 @@ const liveByPath: Record<string, Component> = {
   'examples/use-table-tree-data/tree-table': TableTreeTable,
   'examples/table/custom-row': TableCustomRowTable,
   'examples/use-table-selection-state/table-selection-in-the-leading-mark': TableLeadingMarkSelection,
+  'examples/table/row-selection': TableSelectableTable,
+  'examples/use-table-selection/table-bulk-actions': TableBulkActionsTable,
+  'examples/use-table-selection/table-floating-bulk-actions': TableFloatingBulkActionsTable,
+  'examples/use-table-row-expansion/tree-table': TableRowExpansionTable,
+  'examples/use-scrollable-area/activity-log-panel': useScrollableAreaHookUsage,
+  'examples/use-press-feedback/pressable-card': usePressFeedbackHookUsage,
+  'examples/use-long-press/touch-and-right-click-context-actions': useLongPressHookUsage,
+  'showcases/side-nav-collapse-button/default': SideNavCollapseButtonShowcase,
+  'examples/side-nav-collapse-button/basic': SideNavCollapseButtonBasic,
+  'showcases/nav-heading-menu/default': NavHeadingMenuShowcase,
 };
 
 const live = computed(() => {
