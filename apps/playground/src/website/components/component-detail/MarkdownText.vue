@@ -42,7 +42,11 @@ const paragraphs = computed(() => props.children.split(/\n\s*\n/g).map(part => p
       :weight="weight"
       :color="color"
       display="block">
-      <Markdown :children="paragraph" display="inline" autolink="gfm" :components="markdownComponents" />
+      <!-- Official Best practices leave bare URLs as plain text (no GFM
+           autolink). Autolinking them through Link (inline-flex) inserted
+           a break after '(' and added a 28px mobile cascade. Explicit
+           markdown links still render through MarkdownLink. -->
+      <Markdown :children="paragraph" display="inline" :components="markdownComponents" />
     </Text>
   </div>
 </template>

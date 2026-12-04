@@ -110,4 +110,14 @@ useSiteSection('changelog');
 .changelog-frame__pages {
   align-self: center;
 }
+/* Official changelog markdown links (component names, PR numbers, authors)
+   are body-colored underlines (stylex xjse4m1). The core reset inherits
+   text-decoration: none from the surrounding prose. Scope to markdown so
+   Tab and Pagination links stay unchanged. */
+.changelog-frame :deep(.astryx-markdown a) {
+  text-decoration-line: underline;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  color: inherit;
+}
 </style>
