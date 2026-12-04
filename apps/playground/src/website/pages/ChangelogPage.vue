@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, nextTick, shallowRef, watch} from 'vue';
+import {computed, h, nextTick, shallowRef, watch, type VNodeChild} from 'vue';
 import {Markdown} from '@syntrofic/core/Markdown';
 import {Pagination} from '@syntrofic/core/Pagination';
 import {Section} from '@syntrofic/core/Section';
@@ -9,7 +9,20 @@ import {Tab, TabList} from '@syntrofic/core/TabList';
 import {Carousel} from '@syntrofic/core/Carousel';
 import {CHANGELOG_PACKAGES, DEFAULT_CHANGELOG, changelogPath} from '../data/changelog';
 import {linkifyReleaseNotes} from '../data/changelogLinks';
+import {toSiteHref} from '../components/docs/linkify';
 import {currentPath, resolveRoute, revealSiteSection, useSiteSection} from '../router';
+
+function ChangelogLink(linkProps: {href?: string}, {slots}: {slots: {default?: () => VNodeChild}}) {
+  const href = linkProps.href ?? '';
+  const isExternal = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href);
+  return h('a', {
+    href: isExternal ? href : toSiteHref(href),
+    target: isExternal ? '_blank' : undefined,
+    rel: isExternal ? 'noreferrer' : undefined,
+  }, slots.default?.());
+}
+ChangelogLink.props = ['href'];
+const markdownComponents = {link: ChangelogLink};
 
 interface Release {
   version: string;
@@ -74,7 +87,7 @@ useSiteSection('changelog');
         </TabList>
 
         <VStack v-if="releases" :gap="8">
-          <Markdown :heading-level-start="2" :children="markdown" />
+          <Markdown :heading-level-start="2" :children="markdown" :components="markdownComponents" />
           <Pagination v-if="selection.pkg.pageCount > 1" :page="selection.page"
             :total-pages="selection.pkg.pageCount" :get-page-href="pageHref"
             :on-change="ignoreChange" label="Older and newer releases" class="changelog-frame__pages" />

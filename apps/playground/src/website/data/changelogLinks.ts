@@ -8,8 +8,10 @@ const OPAQUE_SPAN = /```[\s\S]*?```|`[^`]+`|\[[^\]]*\]\([^)]*\)/g;
 
 const nameToHref = new Map<string, string>();
 for (const {name} of allComponentEntries) {
-  nameToHref.set(name, `#/components/${name}`);
-  nameToHref.set('XDS' + name, `#/components/${name}`);
+  // Official changelogLinkify writes /components/Name (HTML paths).
+  // Hash routes are applied at render via toSiteHref.
+  nameToHref.set(name, `/components/${name}`);
+  nameToHref.set('XDS' + name, `/components/${name}`);
 }
 const sortedNames = [...nameToHref.keys()].sort((a, b) => b.length - a.length);
 const componentPattern = sortedNames.length === 0 ? null : new RegExp(
@@ -17,16 +19,21 @@ const componentPattern = sortedNames.length === 0 ? null : new RegExp(
   'g',
 );
 
+function replaceNames(text: string): string {
+  if (componentPattern == null) return text;
+  componentPattern.lastIndex = 0;
+  return text.replace(componentPattern, match => `[${match}](${nameToHref.get(match)})`);
+}
+
 function linkifyComponents(markdown: string): string {
   if (componentPattern == null) return markdown;
-  const linkify = (text: string) => text.replace(componentPattern, match => `[${match}](${nameToHref.get(match)})`);
   let out = '';
   let lastIndex = 0;
   for (const span of markdown.matchAll(OPAQUE_SPAN)) {
-    out += linkify(markdown.slice(lastIndex, span.index)) + span[0];
+    out += replaceNames(markdown.slice(lastIndex, span.index)) + span[0];
     lastIndex = span.index + span[0].length;
   }
-  return out + linkify(markdown.slice(lastIndex));
+  return out + replaceNames(markdown.slice(lastIndex));
 }
 
 function addEmptyReleasePlaceholders(markdown: string): string {
