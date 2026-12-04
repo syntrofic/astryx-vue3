@@ -1913,7 +1913,7 @@
             "items": [
               "Use one supported icon set consistently inside a template.",
               "Give an icon-only control its required visible or assistive label through the Astryx control API.",
-              "Do not paste raw `svg` and `path` markup when an existing icon definition fits.",
+              "Do not paste raw `svg` and `path` markup when an existing icon fits.",
               "Do not render a library icon directly when `Icon` or the receiving Astryx component can render it.",
               "Declare an icon library other than Astryx as a dependency (`npx @astryxdesign/cli docs authoring/building-blocks/templates/build-the-template/package-and-test/export-template-assets`)."
             ]
@@ -1927,7 +1927,7 @@
         "content": [
           {
             "type": "prose",
-            "text": "A product mark or missing domain symbol can stay package-owned. Export a compatible icon definition from a public package path, then import that path from the template."
+            "text": "A product mark or missing domain symbol can stay package-owned. Export a compatible icon component from a public package path, then import that path from the template."
           },
           {
             "type": "code",
@@ -5767,7 +5767,7 @@
                 "installGuidance",
                 "string",
                 "no",
-                "How an app that uses your package adds a dependency, when its package manager's add command (`pnpm add`, `yarn add`, `npm install`) is the wrong step there, for example because your apps share one lockfile that a script rebuilds. One line; `{packages}` stands for the packages to add. The CLI prints it in place of the package-manager command wherever it prints a step that adds packages the app lacks: template readiness, the theme step of `npx @astryxdesign/cli init`, `npx @astryxdesign/cli doctor` fixes, theme hints and errors, `npx @astryxdesign/cli theme eject`, the theme editor's notes, and `npx @astryxdesign/cli discover` add commands; a receipt with an `installCommand` gives it beside that as `installGuidance`. A step that moves Astryx's own packages to another release, or adds `@astryxdesign/cli` at the release of the project's Core, is not an add and keeps the package-manager command. If two loaded packages give different guidance, neither is used and `npx @astryxdesign/cli doctor` warns. An invalid value is ignored with an `invalid_install_guidance` warning, and the rest of the manifest still loads. Example: 'Add {packages} to package.json, commit, then run the repository relock script'."
+                "How an app that uses your package adds a dependency, when its package manager's add command (`pnpm add`, `yarn add`, `npm install`) is the wrong step there, for example because your apps share one lockfile that a script rebuilds. One line; `{packages}` stands for the packages to add. The CLI prints it in place of the package-manager command wherever it prints a step that adds packages the app lacks: template readiness, the theme step of `npx @astryxdesign/cli init`, `npx @astryxdesign/cli doctor` fixes, theme hints and errors, `npx @astryxdesign/cli theme eject`, and `npx @astryxdesign/cli discover` add commands; a receipt with an `installCommand` gives it beside that as `installGuidance`. A step that moves Astryx's own packages to another release, or adds `@astryxdesign/cli` at the release of the project's Core, is not an add and keeps the package-manager command. If two loaded packages give different guidance, neither is used and `npx @astryxdesign/cli doctor` warns. An invalid value is ignored with an `invalid_install_guidance` warning, and the rest of the manifest still loads. Example: 'Add {packages} to package.json, commit, then run the repository relock script'."
               ],
               [
                 "base",
@@ -6874,7 +6874,7 @@
                 "playground",
                 "ComponentPlaygroundConfig",
                 "no",
-                "Interactive-preview config: initial prop `defaults`, `overlay` for modal-only components, `appShellMobile` for components gated on AppShell mobile context, `mobile` (props merged over `defaults` for a second render at a phone viewport, which the theme editor part census renders too) for a component whose layout changes at phone width, and a `wrapper` for context-dependent sub-components."
+                "Interactive-preview config: initial prop `defaults`, `overlay` for modal-only components, `appShellMobile` for components gated on AppShell mobile context, `mobile` (props merged over `defaults` for a second render at a phone viewport) for a component whose layout changes at phone width, and a `wrapper` for context-dependent sub-components."
               ],
               [
                 "props",
