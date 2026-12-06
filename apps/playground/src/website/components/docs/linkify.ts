@@ -27,10 +27,12 @@ const KNOWN_TOPICS = new Set(
 /**
  * 代码 span → 站内上游路径（`/docs/x`、`/components/Y`），不认识返回 null。
  * 逐条移植上游 codeLinkifiers.ts 的 docTopic 与 componentName。
+ * Vue 端口的文档命令写作 `npx @syntrofic/cli docs …`，同样要链接（否则失去上游的
+ * inline-flex 链接包装，移动端换行与高度都会偏离官方）。
  */
 function docTopicLinkifier(code: string): string | null {
   const match =
-    /^(?:npx (?:@astryxdesign\/cli(?:@\S+)?|astryx)|astryx) docs(?:\s+([a-z][\w-]*(?:\/[a-z][\w-]*)*))?(?:\s.*)?$/.exec(
+    /^(?:npx (?:@(?:astryxdesign|syntrofic)\/cli(?:@\S+)?|astryx)|astryx) docs(?:\s+([a-z][\w-]*(?:\/[a-z][\w-]*)*))?(?:\s.*)?$/.exec(
       code,
     );
   if (!match) {

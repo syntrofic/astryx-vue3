@@ -13,7 +13,7 @@ import {pathToFileURL} from 'node:url';
 
 const upstreamRoot = process.env.ASTRYX_UPSTREAM_ROOT
   ? resolve(process.env.ASTRYX_UPSTREAM_ROOT)
-  : '/tmp/astryx-pinned-0b48882';
+  : '/tmp/astryx-src-cb7f398'; // UPSTREAM_ROOT in snapshot-upstream.mjs (cb7f398 = v0.7.19)
 const packageRoot = join(upstreamRoot, 'packages/cli');
 const docsSource = join(packageRoot, 'assets/docs');
 

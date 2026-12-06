@@ -8,6 +8,10 @@ import {computed} from 'vue';
 import {Code} from '@syntrofic/core/CodeBlock';
 import {Text} from '@syntrofic/core/Text';
 import {linkifyCode, toSiteHref} from './linkify';
+import {withPortStems} from './portStem';
+
+const PortText = (props: {text: string}) => withPortStems(props.text);
+PortText.props = ['text'];
 
 const props = defineProps<{children: string}>();
 const href = computed(() => {
@@ -18,9 +22,9 @@ const href = computed(() => {
 
 <template>
   <a v-if="href" :href="href" class="docs-prose-link docs-prose-link--chip docs-inline-code-link">
-    <Text as="span" type="body" display="block"><Code>{{ children }}</Code></Text>
+    <Text as="span" type="body" display="block"><Code><PortText :text="children" /></Code></Text>
   </a>
-  <Code v-else>{{ children }}</Code>
+  <Code v-else><PortText :text="children" /></Code>
 </template>
 
 <style scoped>
