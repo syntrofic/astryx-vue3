@@ -13,6 +13,8 @@
  * `allow-same-origin` in dev so vite dev assets resolve inside the frame.
  */
 import {computed, onMounted, ref} from 'vue';
+import {Card} from '@syntrofic/core/Card';
+import {Center} from '@syntrofic/core/Center';
 
 const props = defineProps<{
   src: string;
@@ -20,6 +22,8 @@ const props = defineProps<{
   viewport: 'desktop' | 'phone';
   fullscreen: boolean;
   resizing: boolean;
+  /** Mobile: the card fills the panel edge to edge (upstream isFullBleed). */
+  fullBleed?: boolean;
 }>();
 const emit = defineEmits<{
   (e: 'frame-load'): void;
@@ -41,70 +45,97 @@ onMounted(() => {
   }
 });
 
+// Upstream PreviewStage: phone frame is 402×874; full-bleed / fullscreen never
+// use the phone frame.
+const PHONE_WIDTH = 402;
+const PHONE_HEIGHT = 874;
+const isPhone = computed(() => !props.fullscreen && !props.fullBleed && props.viewport === 'phone');
+const cardSize = computed(() => ({
+  width: isPhone.value ? `${PHONE_WIDTH}px` : '100%',
+  height: isPhone.value ? `${PHONE_HEIGHT}px` : '100%',
+}));
+
 const sandbox = computed(() =>
   import.meta.env.DEV ? 'allow-scripts allow-same-origin' : 'allow-scripts',
 );
 </script>
 
 <template>
-  <div
-    class="pg-preview-stage"
+  <Center
+    :axis="isPhone ? 'both' : 'horizontal'"
+    class="pg-preview-area"
     :class="{
-      'pg-preview-stage--fullscreen': props.fullscreen,
-      'pg-preview-stage--phone': props.viewport === 'phone' && !props.fullscreen,
+      'pg-preview-area--full-bleed': props.fullBleed && !props.fullscreen,
+      'pg-preview-area--fullscreen': props.fullscreen,
     }">
-    <div
-      class="pg-preview-viewport"
-      :class="{'pg-preview-viewport--phone': props.viewport === 'phone' && !props.fullscreen}">
+    <Card
+      :padding="0"
+      class="pg-preview-card"
+      :class="{
+        'pg-preview-card--flat': props.fullscreen || props.fullBleed,
+        'pg-preview-card--full-bleed': props.fullBleed && !props.fullscreen,
+      }"
+      :style="cardSize">
       <iframe
         :ref="setRef"
         :key="generation"
         :src="src"
         :sandbox="sandbox"
-        title="Playground preview"
+        title="Preview"
         class="pg-preview-iframe"
-        :style="{pointerEvents: resizing ? 'none' : 'auto'}"
+        :class="{'pg-preview-iframe--inert': resizing}"
         @load="emit('frame-load')" />
-    </div>
-  </div>
+    </Card>
+  </Center>
 </template>
 
 <style scoped>
-.pg-preview-stage {
+/* Upstream PreviewStage stylex: area / areaFullBleed / fullscreen / card /
+ * cardFullscreen / cardFullBleed / iframe / iframeInert. */
+.pg-preview-area {
   flex: 1;
   min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--astryx-spacing-4, 1rem);
   overflow: hidden;
+  padding-inline: var(--spacing-4);
+  padding-block-end: var(--spacing-4);
+  padding-block-start: 0;
 }
-
-.pg-preview-stage--fullscreen {
-  padding: 0;
+.pg-preview-area--full-bleed {
+  padding-inline: 0;
+  padding-block-end: 0;
+  padding-block-start: 0;
 }
-
-.pg-preview-viewport {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+.pg-preview-area--fullscreen {
+  padding-inline: 0;
+  padding-block-end: 0;
 }
-
-.pg-preview-viewport--phone {
-  width: 402px;
-  height: 874px;
+.pg-preview-card {
+  max-width: 100%;
   max-height: 100%;
-  margin-inline: auto;
-  border-radius: var(--astryx-corner-radius-lg, 0.5rem);
   overflow: hidden;
-  box-shadow: 0 0 0 1px var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.1));
+  transition-property: width, height;
+  transition-duration: var(--duration-medium, 410ms);
+  transition-timing-function: var(--ease-standard, cubic-bezier(0.24, 1, 0.4, 1));
 }
-
-.pg-preview-iframe {
+.pg-preview-card--flat {
+  border-radius: 0;
+  border-width: 0;
+  box-shadow: none;
+}
+.pg-preview-card--full-bleed {
+  flex: 1;
+  min-height: 0;
   width: 100%;
   height: 100%;
-  border: 0;
+}
+.pg-preview-iframe {
+  border: none;
+  width: 100%;
+  height: 100%;
   display: block;
-  background: var(--astryx-color-surface-default, #fff);
+  background-color: transparent;
+}
+.pg-preview-iframe--inert {
+  pointer-events: none;
 }
 </style>
