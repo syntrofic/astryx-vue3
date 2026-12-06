@@ -19,16 +19,18 @@
  * 让父组件的 props 变化仍然生效。传普通值（官方形态）行为完全一致。
  */
 
-import {computed, inject, ref, toValue} from 'vue';
+import {computed, inject, ref, toValue, useId} from 'vue';
 import type {Ref} from 'vue';
 import type {
   CollapsibleConfig,
+  CollapsibleRegionProps,
+  CollapsibleTriggerProps,
   UseCollapsibleOptions,
   UseCollapsibleReturn,
 } from './Collapsible.types';
 import {CollapsibleGroupContext} from './CollapsibleGroupContext';
 
-export type {CollapsibleConfig, UseCollapsibleOptions, UseCollapsibleReturn};
+export type {CollapsibleConfig, CollapsibleRegionProps, CollapsibleTriggerProps, UseCollapsibleOptions, UseCollapsibleReturn};
 
 /** `isCollapsible` 的 Vue 输入形态：官方值，或 ref / getter（保持响应式）。 */
 export type CollapsibleInput =
@@ -46,6 +48,11 @@ export type CollapsibleInput =
  *   isCollapsible: true,
  *   value: 'section-1',
  * });
+ *
+ * // A separate button that opens a region:
+ * const details = useCollapsible({isCollapsible: {defaultIsOpen: false}});
+ * h(Button, {...details.triggerProps, label: 'Details'});
+ * h('div', {...details.regionProps, hidden: !details.isOpen.value}, …);
  * ```
  */
 export function useCollapsible(options: UseCollapsibleOptions): UseCollapsibleReturn {
@@ -90,13 +97,14 @@ export function useCollapsible(options: UseCollapsibleOptions): UseCollapsibleRe
   // `isOpen` is derived above. `onOpenChange` is a notification callback, not a
   // signal of control: an uncontrolled component may still want to observe
   // changes, so it fires in both modes.
-  const toggle = (): void => {
+  const setIsOpen = (next: boolean): void => {
     const value = groupValue();
     if (group != null && value != null) {
-      group.toggle(value);
+      if (next !== isOpen.value) {
+        group.toggle(value);
+      }
       return;
     }
-    const next = !isOpen.value;
     // Uncontrolled: internal state is the source of truth, so update it.
     if (config.value?.isOpen === undefined) {
       internalIsOpen.value = next;
@@ -104,6 +112,26 @@ export function useCollapsible(options: UseCollapsibleOptions): UseCollapsibleRe
     // Always notify — for both controlled and uncontrolled usage.
     config.value?.onOpenChange?.(next);
   };
+  const toggle = (): void => setIsOpen(!isOpen.value);
 
-  return {get isEnabled() { return config.value != null; }, isOpen, toggle};
+  // The id stays the same for the hook's life, so `aria-controls` names the
+  // region whether or not the region is rendered.
+  const regionId = useId() ?? `astryx-collapsible-${++fallbackIdCounter}`;
+  const regionProps: CollapsibleRegionProps = {id: regionId};
+
+  return {
+    get isEnabled() { return config.value != null; },
+    isOpen,
+    toggle,
+    setIsOpen,
+    get triggerProps(): CollapsibleTriggerProps {
+      return config.value != null
+        ? {onClick: toggle, 'aria-expanded': isOpen.value, 'aria-controls': regionId}
+        : {'aria-controls': regionId};
+    },
+    regionProps,
+  };
 }
+
+// useId() returns undefined outside a component instance (e.g. effectScope).
+let fallbackIdCounter = 0;

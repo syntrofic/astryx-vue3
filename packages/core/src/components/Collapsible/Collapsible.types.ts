@@ -67,6 +67,41 @@ export interface UseCollapsibleReturn {
   isOpen: ComputedRef<boolean>;
   /** Toggle the open/closed state. */
   toggle: () => void;
+  /**
+   * Set the open state, for a region whose own close control reports
+   * `false`, such as a Drawer's `onOpenChange`.
+   */
+  setIsOpen: (next: boolean) => void;
+  /**
+   * Spread on a separate button that opens the region, so it says whether
+   * the region is open and points at it（Vue：getter，渲染时读取即响应）。
+   */
+  readonly triggerProps: CollapsibleTriggerProps;
+  /**
+   * Spread on the element the trigger opens. The hook writes no hiding: that
+   * element decides how it hides.
+   */
+  readonly regionProps: CollapsibleRegionProps;
+}
+
+/**
+ * Props for a separate button that opens and closes the region. While the
+ * hook isn't collapsible, they carry only the pointer: the button gives no
+ * open state and no click.
+ */
+export interface CollapsibleTriggerProps {
+  /** Toggles the region. Absent while the hook isn't collapsible. */
+  onClick?: () => void;
+  /** Whether the region is open. Absent while the hook isn't collapsible. */
+  'aria-expanded'?: boolean;
+  /** The region's id, from `regionProps`. */
+  'aria-controls': string;
+}
+
+/** Props for the element the trigger opens. */
+export interface CollapsibleRegionProps {
+  /** The id the trigger's `aria-controls` names. */
+  id: string;
 }
 
 /**

@@ -20,6 +20,8 @@ export type {
   CollapsibleGroupDensity,
   CollapsibleGroupProps,
   CollapsibleProps,
+  CollapsibleRegionProps,
+  CollapsibleTriggerProps,
   UseCollapsibleOptions,
   UseCollapsibleReturn,
 } from './Collapsible.types';
