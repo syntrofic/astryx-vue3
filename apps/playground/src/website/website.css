@@ -454,7 +454,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-hero__dots {
   position: absolute;
-  inset-block-end: 30px;
+  inset-block-end: 32px; /* official dots top = hero top + 718 (760 - 32 - 10) */
   inset-inline-start: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -680,14 +680,22 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   box-shadow: var(--shadow-high);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  /* official: VStack gap 12 (top row → button), HStack gap 12, text VStack gap 4 */
+  gap: 12px;
   box-sizing: border-box;
 }
 
 .s-hero-mini-card__top {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 12px;
+}
+
+.s-hero-mini-card__top > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .s-hero-mini-card__top img {
@@ -707,11 +715,11 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .s-hero-mini-card p {
   margin: 0;
   font-size: 12px;
+  line-height: 20px;
   color: var(--color-text-secondary);
 }
 
 .s-hero-mini-card__cta {
-  margin-block-start: 4px;
   height: 32px;
   border: 0;
   border-radius: var(--radius-full);
@@ -893,6 +901,9 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .s-feature-card__link {
   margin-block-start: 16px;
   align-self: flex-start;
+  /* official Link body2: 14px × 1.4286 = 20.0004px line box (ours was 21px,
+     which pushed the whole mobile home 1px down from the themes card on). */
+  line-height: 1.4286;
 }
 
 .s-feature-card__media {
@@ -1314,7 +1325,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-power__link {
   display: inline-block;
-  margin-block-start: 18px;
+  margin-block-start: 20px;
 }
 
 /* blog */
@@ -1602,7 +1613,13 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 
 .s-footer__row--nav {
   gap: 0;
+  /* official footer: 5 equal columns (278.4 at 1440) — wordmark | nav ×3 | social */
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
+.s-footer__row--nav > .s-footer__wordmark { grid-column: 1; width: auto; }
+.s-footer__row--nav > .s-footer__nav { grid-column: 2 / span 3; }
+.s-footer__row--nav > .s-footer__social { grid-column: 5; }
 
 .s-footer__row--legal {
   justify-content: space-between;
@@ -2280,7 +2297,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   }
 
   .s-hero__wordmark {
-    width: 239px;
+    width: 239.390625px; /* official 239.3906 → 45.1563 tall; 239px lost 1/16px and rounded the page 1px short */
   }
 
   .s-hero__title {
@@ -2944,7 +2961,9 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   .s-footer__legal { gap: var(--spacing-2); }
   /* upstream legal Grid stacks its three cells with an 8px gap */
   .s-footer__row--legal { gap: var(--spacing-2); line-height: 18px; height: 70px; }
-  .s-footer__row--legal > * { line-height: 18px; }
+  /* official mobile legal stack: 14px OSS mark, 20px links, 20px copyright (= 70px) */
+  .s-footer__row--legal > * { line-height: 20px; }
+  .s-footer__row--legal > .s-footer__port-label { line-height: 14px; height: 14px; }
   .s-footer__divider,
   .s-footer__row--nav + .s-footer__divider { margin-block: var(--spacing-6); }
   .s-footer__copyright { text-align: center; }
@@ -2978,6 +2997,11 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .site-top-actions { display: flex; align-items: center; gap: 2px; margin-inline-end: 4px; }
 .site-top-button { --_button-radius: 9999px; }
 .site-top-icon { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
+/* Official docsite renders its own Menu button inside its 8px-gap end stack;
+   ours is TopNav's built-in mobile button after the 4px bar gap. */
+.site-chrome-nav .astryx-top-nav__mobile-bar-end > :last-child {
+  margin-inline-start: 4px;
+}
 .site-chrome-nav .astryx-top-nav-item__selected,
 .site-chrome-nav .astryx-top-nav-item__selected:hover { background-color: transparent; }
 
@@ -3025,6 +3049,11 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 .s-power {
   display: flex;
   flex-direction: column;
+}
+/* Official link hugs its label (157px), not the 342px column; body2 line box. */
+.s-power__link {
+  align-self: flex-start;
+  line-height: 1.4286;
 }
 .s-power__icon {
   display: block;
@@ -3156,12 +3185,11 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   .s-powers {
     grid-template-columns: minmax(0, 1fr);
   }
-  .s-themes-preview__window {
-    margin-inline-start: 0;
-    width: min(360px, 100%);
-  }
-  .s-themes-preview__scale {
-    transform: scale(calc(min(360px, 100cqw) / 1004px));
+  /* Official keeps the desktop bleed on mobile too: window = 100cqw + 8px at
+     -80px (270px at x=-16 for a 390 viewport), cropped by the card. Media
+     sits 3.95px under the link (desktop's auto margin collapses to 0). */
+  .s-feature-card--themes .s-feature-card__media {
+    margin-block-start: 3.95px;
   }
 }
 
@@ -3220,7 +3248,7 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
   line-height: 52px;
 }
 .s-feature-card:not(.s-feature-card--themes):not(.s-feature-card--agent):not(.s-feature-card--templates) .s-feature-card__media {
-  margin-block-start: 43px; /* official ComponentsPreview is 23px lower than a 20px media margin */
+  margin-block-start: 44px; /* official ComponentsPreview top = link bottom + 44 (link line box 20px) */
 }
 .s-discover__desc {
   margin: 0;
