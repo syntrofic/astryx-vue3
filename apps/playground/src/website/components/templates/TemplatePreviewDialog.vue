@@ -68,7 +68,7 @@ let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 const astryxCommand = computed(() =>
   current.value
-    ? `npx @astryxdesign/cli template ${current.value.slug} ./src/app/${current.value.slug}`
+    ? `npx @syntrofic/cli template ${current.value.slug} ./src/app/${current.value.slug}`
     : '',
 );
 
@@ -250,7 +250,7 @@ const dialogXstyle = computed(() =>
                 <Text type="supporting" color="secondary" class="tpl-dialog-command-label">
                   Astryx CLI
                 </Text>
-                <Code class="tpl-dialog-command-code">{{ `npx @astryxdesign/cli template ${current.slug}` }}</Code>
+                <Code class="tpl-dialog-command-code">npx <span class="tpl-dialog-port-stem">@syntrofic/cli</span> template {{ current.slug }}</Code>
                 <Button
                   variant="ghost"
                   is-icon-only
@@ -287,7 +287,7 @@ const dialogXstyle = computed(() =>
                 <Text type="supporting" color="secondary" class="tpl-dialog-command-label">
                   Astryx CLI
                 </Text>
-                <Code class="tpl-dialog-command-code">{{ `npx @astryxdesign/cli template ${current.slug}` }}</Code>
+                <Code class="tpl-dialog-command-code">npx <span class="tpl-dialog-port-stem">@syntrofic/cli</span> template {{ current.slug }}</Code>
                 <Button
                   variant="ghost"
                   is-icon-only
@@ -413,6 +413,12 @@ const dialogXstyle = computed(() =>
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* @syntrofic/cli is 3 monospace chars shorter than upstream's @astryxdesign/cli;
+ * hidden glyphs keep the chip width (and ellipsis point) identical. */
+.tpl-dialog-port-stem::after {
+  content: 'xxx' / '';
+  visibility: hidden;
 }
 .tpl-dialog-no-shrink {
   flex-shrink: 0;
