@@ -71,8 +71,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
             :data="params.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
             :columns="tableFor(params, 'param')"
             density="spacious"
-            dividers="rows"
-            vertical-align="top" />
+            dividers="rows" />
         </div>
         <!-- Official: VStack gap 8px of (Divider + item) wrappers, including a
              leading divider. Hiding only <table> left TableShell in this
@@ -102,8 +101,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
             :data="returns.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
             :columns="tableFor(returns, 'return')"
             density="spacious"
-            dividers="rows"
-            vertical-align="top" />
+            dividers="rows" />
         </div>
         <div class="cd-hook-signature__stack">
           <VStack :gap="2">
