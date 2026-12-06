@@ -87,9 +87,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
                 <Badge v-if="row.required" label="required" variant="info" />
               </HStack>
               <TypeRefText :text="formatType(row.type, row.default)" :type-refs="row.typeRefs" :type-defs="typeDefs" />
-              <Text type="body" color="secondary">
-                <MarkdownText :children="row.description || ''" />
-              </Text>
+              <MarkdownText v-if="row.description" type="body" color="secondary" :children="row.description" />
             </VStack>
           </div>
           </VStack>
@@ -116,9 +114,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
                 <Text type="code" color="primary" weight="bold" text-wrap="nowrap">{{ row.name }}</Text>
               </HStack>
               <TypeRefText :text="formatType(row.type, row.default)" :type-refs="row.typeRefs" :type-defs="typeDefs" />
-              <Text type="body" color="secondary">
-                <MarkdownText :children="row.description || ''" />
-              </Text>
+              <MarkdownText v-if="row.description" type="body" color="secondary" :children="row.description" />
             </VStack>
           </div>
           </VStack>
