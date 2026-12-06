@@ -1399,14 +1399,16 @@ body[data-hero-dark] .s-hero__dots .astryx-pagination-dot:focus-visible {
 }
 
 .s-post-card__author img {
-  width: 20px;
-  height: 20px;
+  /* Official Avatar chip measures ~20px photo inside a 24px box with a 2px
+     white ring (box-sizing border-box). Matching the 24px line box keeps the
+     blog section height at 679 / page 3588. */
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--color-background-muted);
-  /* Official Avatar is 24px with a 2px white ring; next avatar is offset 19px. */
   border: 2px solid #fff;
-  box-sizing: content-box;
+  box-sizing: border-box;
 }
 
 .s-blog__side {

@@ -106,8 +106,9 @@ const compactPosts = computed(() => {
 });
 const showcaseSurface = ref<HTMLElement | null>(null);
 const discoverStage = ref<HTMLElement | null>(null);
-const discoverSpread = ref(false);
+const discoverSpread = ref(true);
 let discoverObserver: IntersectionObserver | undefined;
+let discoverScrollHandler: (() => void) | undefined;
 
 const go = (path: string) => navigate(path);
 const siteTheme = useTheme();
@@ -215,13 +216,33 @@ onMounted(() => {
     releaseNavMode();
   })(releaseEnvironment);
   if (discoverStage.value) {
+    const markSpread = () => {
+      if (discoverSpread.value) return;
+      discoverSpread.value = true;
+      discoverObserver?.disconnect();
+      if (discoverScrollHandler) window.removeEventListener('scroll', discoverScrollHandler);
+    };
+    discoverScrollHandler = () => {
+      const rect = discoverStage.value?.getBoundingClientRect();
+      if (!rect) return;
+      // Any overlap with the viewport is enough — threshold 0.4 skipped the
+      // stage during compare.mjs's fast scroll prep, leaving the collage clumped.
+      if (rect.top < window.innerHeight && rect.bottom > 0) markSpread();
+    };
     discoverObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        discoverSpread.value = true;
-        discoverObserver?.disconnect();
-      }
-    }, {threshold: 0.4});
+      if (entries.some(entry => entry.isIntersecting)) markSpread();
+    }, {threshold: 0, rootMargin: '0px'});
     discoverObserver.observe(discoverStage.value);
+    window.addEventListener('scroll', discoverScrollHandler, {passive: true});
+    discoverScrollHandler();
+    // compare.mjs scrolls inside one page.evaluate turn; IO callbacks can miss
+    // coalesced scrollTo frames. Poll briefly so full-page shots still land spread.
+    let polls = 0;
+    const poll = window.setInterval(() => {
+      polls += 1;
+      discoverScrollHandler?.();
+      if (discoverSpread.value || polls > 40) window.clearInterval(poll);
+    }, 50);
   }
   if (narrow.value || reduced.value) {
     cardsShown.value = true;
@@ -236,6 +257,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   discoverObserver?.disconnect();
+  if (discoverScrollHandler) window.removeEventListener('scroll', discoverScrollHandler);
   document.body.removeAttribute('data-hero-dark');
   releaseEnvironment?.();
   releaseHeroAssets?.();
@@ -737,10 +759,10 @@ watchEffect(() => {
         <section class="s-section">
           <div ref="discoverStage" class="s-discover-stage" :class="{'s-discover--spread': discoverSpread}">
             <div class="s-discover__collage" aria-hidden="true">
-              <img src="/website/discover/card-1.webp" alt="" aria-hidden="true" loading="lazy" />
-              <img src="/website/discover/card-3.webp" alt="" aria-hidden="true" loading="lazy" />
-              <img src="/website/discover/card-2.webp" alt="" aria-hidden="true" loading="lazy" />
-              <img src="/website/discover/card-4.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/landing/discover-card-1.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/landing/discover-card-3.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/landing/discover-card-2.webp" alt="" aria-hidden="true" loading="lazy" />
+              <img src="/landing/discover-card-4.webp" alt="" aria-hidden="true" loading="lazy" />
             </div>
             <div class="s-discover">
               <div class="s-discover__content">

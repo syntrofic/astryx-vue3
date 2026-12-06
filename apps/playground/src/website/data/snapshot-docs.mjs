@@ -58,7 +58,7 @@ const MERGED_TOPICS = new Map([
 ]);
 const DATA_ONLY_TOPICS = new Map([['token-tables', 'tokens']]);
 const GLOBAL_PAGE = 'global';
-const DOCSITE_CLI_STEM = 'npx @astryxdesign/cli';
+const DOCSITE_CLI_STEM = 'npx @syntrofic/cli';
 const GLOBAL_PAGE_CLI_STEM = 'astryx';
 
 async function importDoc(file) {
