@@ -14,6 +14,12 @@
         height: 100%;
         margin: 0;
       }
+      /* Vue's mount node has no upstream counterpart (React renders the
+         Theme root straight under body); keep it out of layout so the
+         stage's min-height: 100% resolves against body. */
+      #app {
+        display: contents;
+      }
     </style>
   </head>
   <body>

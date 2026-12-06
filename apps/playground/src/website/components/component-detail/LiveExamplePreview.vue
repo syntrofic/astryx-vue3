@@ -38,6 +38,11 @@ import InternationalizationProvider01ShippedLocale from '../../pages/sandbox/blo
 import InternationalizationProvider02Overrides from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider02Overrides.vue';
 import InternationalizationProvider03RtlDirection from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider03RtlDirection.vue';
 import InternationalizationProvider04Calendar from '../../pages/sandbox/blocks/InternationalizationProvider/InternationalizationProvider04Calendar.vue';
+import ThumbnailShowcase from '../../pages/sandbox/blocks/Thumbnail/ThumbnailShowcase.vue';
+import ThumbnailDisabled from '../../pages/sandbox/blocks/Thumbnail/ThumbnailDisabled.vue';
+import ThumbnailGallery from '../../pages/sandbox/blocks/Thumbnail/ThumbnailGallery.vue';
+import ThumbnailRemovable from '../../pages/sandbox/blocks/Thumbnail/ThumbnailRemovable.vue';
+import ThumbnailStates from '../../pages/sandbox/blocks/Thumbnail/ThumbnailStates.vue';
 
 /**
  * Live Vue stand-in for upstream example/showcase HTML that was prerendered
@@ -96,6 +101,11 @@ const liveByPath: Record<string, Component> = {
   'examples/internationalization-provider/rtl-direction': InternationalizationProvider03RtlDirection,
   'examples/internationalization-provider/overrides': InternationalizationProvider02Overrides,
   'examples/internationalization-provider/calendar': InternationalizationProvider04Calendar,
+  'showcases/thumbnail/default': ThumbnailShowcase,
+  'examples/thumbnail/disabled': ThumbnailDisabled,
+  'examples/thumbnail/gallery': ThumbnailGallery,
+  'examples/thumbnail/removable': ThumbnailRemovable,
+  'examples/thumbnail/states': ThumbnailStates,
 };
 
 const live = computed(() => {

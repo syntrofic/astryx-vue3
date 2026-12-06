@@ -12,12 +12,18 @@
  *   compiling Vue SFC code against @syntrofic/core (the documented
  *   compilation-target divergence; the shell UX mirrors upstream).
  */
-import {computed, onBeforeUnmount, onMounted, reactive, ref, watch} from 'vue';
+import {computed, h, onBeforeUnmount, onMounted, reactive, ref, watch} from 'vue';
 import {AppShell} from '@syntrofic/core/AppShell';
 import {Button} from '@syntrofic/core/Button';
 import {SideNav, SideNavHeading, SideNavItem, SideNavSection} from '@syntrofic/core/SideNav';
 import {Tab, TabList} from '@syntrofic/core/TabList';
 import {Text} from '@syntrofic/core/Text';
+import {ResizeHandle, useResizable} from '@syntrofic/core/Resizable';
+import {Toolbar} from '@syntrofic/core/Toolbar';
+import {ToggleButton} from '@syntrofic/core/ToggleButton';
+import {SegmentedControl, SegmentedControlItem} from '@syntrofic/core/SegmentedControl';
+import {StatusDot} from '@syntrofic/core/StatusDot';
+import {HStack} from '@syntrofic/core/Stack';
 import {TopNav, TopNavHeading} from '@syntrofic/core/TopNav';
 import {BRAND_MARK} from '../site/brandMarks';
 import {usePreviewFrame} from '../playground/usePreviewFrame';
@@ -143,6 +149,22 @@ type BuildStatus = 'building' | 'finished' | 'error' | 'idle';
 const buildStatus = ref<BuildStatus>('idle');
 const previewError = ref<string | null>(null);
 const finishedVisible = ref(false);
+// Upstream BUILD_STATUS_META (PlaygroundClient.tsx).
+const BUILD_STATUS_META = {
+  building: {variant: 'warning', label: 'Building…'},
+  finished: {variant: 'success', label: 'Build finished'},
+  error: {variant: 'error', label: 'Build error'},
+  idle: {variant: 'neutral', label: ''},
+} as const;
+const crosshairIcon = h(CrosshairIcon, {size: 20});
+const moonIcon = h(MoonIcon, {size: 20});
+const sunIcon = h(SunIcon, {size: 20});
+const monitorIcon = h(MonitorIcon, {size: 20});
+const smartphoneIcon = h(SmartphoneIcon, {size: 20});
+const maximizeIcon = h(Maximize2Icon, {size: 20});
+const minimizeIcon = h(Minimize2Icon, {size: 20});
+const rotateIcon = h(RotateCwIcon, {size: 16});
+const externalLinkIcon = h(ExternalLinkIcon, {size: 16});
 let finishedFadeTimer: ReturnType<typeof setTimeout> | undefined;
 let startupTimer: ReturnType<typeof setTimeout> | undefined;
 let hasEverRendered = false;
@@ -173,11 +195,13 @@ function markFinished() {
   buildStatus.value = 'finished';
   finishedVisible.value = true;
   if (finishedFadeTimer) clearTimeout(finishedFadeTimer);
-  // Upstream: the finished status fades after 5s (+ 0.5s transition).
+  // Upstream: "Build finished" lingers 5s, fades out (0.5s), then disappears.
   finishedFadeTimer = setTimeout(() => {
     finishedVisible.value = false;
-    buildStatus.value = 'idle';
-  }, 5500);
+    finishedFadeTimer = setTimeout(() => {
+      buildStatus.value = 'idle';
+    }, 500);
+  }, 5000);
 }
 
 function markError(message: string) {
@@ -279,29 +303,37 @@ const fullscreen = ref(false);
 
 // ———————— Resizable left panel ————————
 
-const AUTOSAVE_KEY = 'astryx-playground-left-width';
-const MIN_WIDTH = 340;
-const MAX_WIDTH = 760;
-const DEFAULT_WIDTH = 440;
-
-function readWidth(): number {
-  try {
-    const stored = window.localStorage.getItem(AUTOSAVE_KEY);
-    if (stored) {
-      const px = Number(stored);
-      if (Number.isFinite(px)) return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, px));
-    }
-  } catch {
-    /* storage may be unavailable */
-  }
-  return DEFAULT_WIDTH;
-}
-
-const leftWidth = ref(DEFAULT_WIDTH);
+// Upstream: useResizable({defaultSize: 440, minSize: 340, maxSize: 760,
+// autoSaveId}) + <ResizeHandle pillPlacement="center" hasDivider>.
+const editorPanel = useResizable({
+  defaultSize: 440,
+  minSize: 340,
+  maxSize: 760,
+  autoSaveId: 'astryx-playground-left-width',
+});
+// Upstream isResizing: set by a pointerdown capture on the separator, cleared
+// on the next window pointerup/pointercancel. Keeps the iframe inert mid-drag.
 const resizing = ref(false);
+function handleResizeProbe(event: PointerEvent): void {
+  const el = event.target as HTMLElement | null;
+  if (el?.closest('[role="separator"]')) {
+    resizing.value = true;
+  }
+}
+function stopResizing(): void {
+  resizing.value = false;
+}
+watch(resizing, active => {
+  if (active) {
+    window.addEventListener('pointerup', stopResizing);
+    window.addEventListener('pointercancel', stopResizing);
+  } else {
+    window.removeEventListener('pointerup', stopResizing);
+    window.removeEventListener('pointercancel', stopResizing);
+  }
+});
 
 onMounted(() => {
-  leftWidth.value = readWidth();
   armStartupTimeout();
   if (!sharedCode && seededTemplate) {
     seededTemplate.loadSource().then(source => {
@@ -317,30 +349,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   mobileMql?.removeEventListener('change', syncMobile);
 });
-
-let dragState: {startX: number; startWidth: number} | null = null;
-function onDividerDown(event: PointerEvent) {
-  dragState = {startX: event.clientX, startWidth: leftWidth.value};
-  resizing.value = true;
-  (event.target as HTMLElement).setPointerCapture(event.pointerId);
-  window.addEventListener('pointermove', onDividerMove);
-  window.addEventListener('pointerup', onDividerUp, {once: true});
-}
-function onDividerMove(event: PointerEvent) {
-  if (!dragState) return;
-  const next = dragState.startWidth + (event.clientX - dragState.startX);
-  leftWidth.value = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, next));
-}
-function onDividerUp() {
-  dragState = null;
-  resizing.value = false;
-  window.removeEventListener('pointermove', onDividerMove);
-  try {
-    window.localStorage.setItem(AUTOSAVE_KEY, String(leftWidth.value));
-  } catch {
-    /* ignore */
-  }
-}
 
 // ———————— Dropdowns / popover (lightweight, token-styled) ————————
 
@@ -466,10 +474,10 @@ function rebuild() {
     </div>
     <template #sideNav>
       <SideNav
-        class="pg-side-nav"
+        class-name="pg-side-nav"
         :collapsible="{isCollapsed: true, hasButton: false}">
         <template #header>
-          <SideNavHeading heading="Home" heading-href="#/">
+          <SideNavHeading heading="Home" heading-href="#/" class="pg-side-nav-heading">
             <template #icon><span class="pg-brand-mark" v-html="BRAND_MARK" /></template>
           </SideNavHeading>
         </template>
@@ -518,11 +526,11 @@ function rebuild() {
         </template>
       </TopNav>
     </div>
-    <div class="pg-body">
+    <div class="pg-body" @pointerdown.capture="handleResizeProbe">
     <!-- ———————— Left panel: editor ———————— -->
     <div
       class="pg-left"
-      :style="{width: fullscreen || isMobile ? '100%' : `${leftWidth}px`}"
+      :style="{width: fullscreen || isMobile ? '100%' : `${editorPanel.size || 440}px`}"
       v-show="showEditorPanel && !fullscreen">
       <div class="pg-left-header" :class="{'pg-left-header--mobile': isMobile}" :style="isMobile ? {justifyContent: 'flex-end'} : undefined" v-if="!isMobile || activeTab === 'code'">
         <!-- Official: desktop has the Playground title; mobile has format only. -->
@@ -668,97 +676,104 @@ function rebuild() {
     </div>
 
     <!-- ———————— Divider ———————— -->
-    <div
-      v-show="!fullscreen && !isMobile"
-      class="pg-divider"
-      role="separator"
-      aria-orientation="vertical"
-      aria-label="Resize editor panel"
-      :class="{'pg-divider--active': resizing}"
-      @pointerdown="onDividerDown" />
+    <ResizeHandle
+      v-if="!isMobile"
+      v-show="!fullscreen"
+      label="Resize editor panel"
+      :resizable="editorPanel.props"
+      pill-placement="center"
+      has-divider />
 
     <!-- ———————— Right panel: preview ———————— -->
     <div class="pg-right" v-show="showPreviewPanel">
-      <div v-if="!isMobile" class="pg-toolbar">
-        <div class="pg-toolbar-group">
-          <button
-            type="button"
-            class="pg-icon-button"
-            title="Toggle light/dark"
-            @click="previewMode = previewMode === 'dark' ? 'light' : 'dark'">
-            <SunIcon v-if="previewMode === 'dark'" :size="20" />
-            <MoonIcon v-else :size="20" />
-          </button>
-
-          <div class="pg-segmented" role="group" aria-label="Viewport">
-            <button
-              type="button"
-              class="pg-segment"
-              :class="{'pg-segment--active': viewport === 'desktop'}"
-              title="Desktop viewport"
-              @click="viewport = 'desktop'">
-              <MonitorIcon :size="20" />
-            </button>
-            <button
-              type="button"
-              class="pg-segment"
-              :class="{'pg-segment--active': viewport === 'phone'}"
-              title="Phone viewport"
-              @click="viewport = 'phone'">
-              <SmartphoneIcon :size="20" />
-            </button>
-          </div>
-
-          <button
-            type="button"
-            class="pg-icon-button"
-            :title="fullscreen ? 'Exit fullscreen' : 'Fullscreen'"
-            @click="fullscreen = !fullscreen">
-            <Minimize2Icon v-if="fullscreen" :size="20" />
-            <Maximize2Icon v-else :size="20" />
-          </button>
-
-        </div>
-
-        <div class="pg-toolbar-group">
-          <span
-            class="pg-status"
-            :class="{
-              'pg-status--building': buildStatus === 'building',
-              'pg-status--error': buildStatus === 'error',
-              'pg-status--finished': finishedVisible,
-            }">
-            <span class="pg-status-dot" />
-            <!-- Upstream labels: 'Building…' / 'Build finished' / error; the
-                 idle state renders no status text at all. -->
-            <span v-if="buildStatus === 'building'">Building…</span>
-            <span v-else-if="buildStatus === 'error'">Error</span>
-            <span v-else-if="finishedVisible">Build finished</span>
-          </span>
-
-          <button v-if="buildStatus === 'error'" type="button" class="pg-chrome-button" @click="rebuild">
-            Rebuild
-          </button>
-
-          <div class="pg-menu-anchor">
-            <button type="button" class="pg-export-button" @click.stop="toggleMenu('export')">
-              <span>Export</span>
-              <ExternalLinkIcon :size="16" />
-            </button>
-            <div v-if="openMenu === 'export'" class="pg-menu pg-menu--right" role="menu">
-              <button type="button" class="pg-menu-item" role="menuitem" @click="copyShareUrl">
-                <CopyIcon v-if="!copied" :size="14" />
-                <CheckIcon v-else :size="14" />
-                <span>{{ copied ? 'Copied!' : 'Copy share URL' }}</span>
-              </button>
-              <button type="button" class="pg-menu-item" role="menuitem" @click="downloadTheme">
-                <DownloadIcon :size="14" />
-                <span>Download theme</span>
-              </button>
+      <!-- Upstream PlaygroundClient: Toolbar with start (target element) /
+           center (mode · viewport · expand) / end (build status · Export). -->
+      <Toolbar v-if="!isMobile" label="Preview controls">
+        <template #start>
+          <!-- Element targeting (crosshair + in-preview property editor) is not
+               ported yet; the control keeps upstream's place but is disabled. -->
+          <ToggleButton
+            label="Target element"
+            tooltip="Element targeting is not available in the Vue port yet"
+            :is-pressed="false"
+            size="md"
+            is-icon-only
+            is-disabled
+            :icon="crosshairIcon" />
+        </template>
+        <template #center>
+          <HStack :gap="2" v-align="center">
+            <Button
+              :label="previewMode === 'light' ? 'Switch to dark' : 'Switch to light'"
+              :tooltip="previewMode === 'light' ? 'Dark mode' : 'Light mode'"
+              variant="ghost"
+              size="md"
+              is-icon-only
+              :icon="previewMode === 'light' ? moonIcon : sunIcon"
+              @click="previewMode = previewMode === 'dark' ? 'light' : 'dark'" />
+            <SegmentedControl
+              label="Viewport size"
+              size="md"
+              :value="viewport"
+              @change="(v: string) => (viewport = v as 'desktop' | 'phone')">
+              <SegmentedControlItem value="desktop" label="Desktop" is-label-hidden :icon="monitorIcon" />
+              <SegmentedControlItem value="phone" label="Phone" is-label-hidden :icon="smartphoneIcon" />
+            </SegmentedControl>
+            <Button
+              :label="fullscreen ? 'Exit fullscreen' : 'Expand'"
+              :tooltip="fullscreen ? 'Exit fullscreen' : 'Fullscreen preview'"
+              variant="ghost"
+              size="md"
+              is-icon-only
+              :icon="fullscreen ? minimizeIcon : maximizeIcon"
+              @click="fullscreen = !fullscreen" />
+          </HStack>
+        </template>
+        <template #end>
+          <HStack :gap="4" v-align="center">
+            <HStack
+              v-if="buildStatus !== 'idle'"
+              :gap="2"
+              v-align="center"
+              class="pg-build-status"
+              :class="{'pg-build-status--faded': buildStatus === 'finished' && !finishedVisible}">
+              <StatusDot
+                :variant="BUILD_STATUS_META[buildStatus].variant"
+                :label="BUILD_STATUS_META[buildStatus].label"
+                :is-pulsing="buildStatus === 'building'" />
+              <Text type="supporting" color="secondary">{{ BUILD_STATUS_META[buildStatus].label }}</Text>
+              <Button
+                v-if="buildStatus === 'error'"
+                label="Rebuild"
+                tooltip="Rebuild"
+                variant="ghost"
+                size="sm"
+                is-icon-only
+                :icon="rotateIcon"
+                @click="rebuild" />
+            </HStack>
+            <div class="pg-menu-anchor">
+              <Button
+                label="Export"
+                variant="primary"
+                size="md"
+                :end-content="externalLinkIcon"
+                @click.stop="toggleMenu('export')" />
+              <div v-if="openMenu === 'export'" class="pg-menu pg-menu--right" role="menu">
+                <button type="button" class="pg-menu-item" role="menuitem" @click="copyShareUrl">
+                  <CopyIcon v-if="!copied" :size="14" />
+                  <CheckIcon v-else :size="14" />
+                  <span>{{ copied ? 'Copied!' : 'Copy share URL' }}</span>
+                </button>
+                <button type="button" class="pg-menu-item" role="menuitem" @click="downloadTheme">
+                  <DownloadIcon :size="14" />
+                  <span>Download theme</span>
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </HStack>
+        </template>
+      </Toolbar>
 
       <div v-if="previewError" class="pg-error-banner">
         <pre class="pg-error-text">{{ previewError }}</pre>
@@ -777,6 +792,7 @@ function rebuild() {
         :generation="frame.key"
         :viewport="isMobile ? 'phone' : viewport"
         :fullscreen="fullscreen"
+        :full-bleed="isMobile"
         :resizing="resizing"
         @frame-load="handleFrameLoad"
         @frame-mounted="attachFrame" />
@@ -803,6 +819,16 @@ function rebuild() {
   inset-block-start: 0;
   z-index: 20;
 }
+/* Upstream s.desktopCollapsedSideNav / s.sideNavHeading. */
+@media (min-width: 769px) {
+  :global(.pg-side-nav) {
+    width: calc(var(--spacing-12) + var(--spacing-2));
+  }
+  .pg-side-nav-heading {
+    padding-inline: var(--spacing-1);
+  }
+}
+
 .pg-brand-mark {
   display: block;
   width: 24px;
@@ -839,24 +865,6 @@ function rebuild() {
   flex-shrink: 0;
   padding-inline: var(--spacing-4, 16px);
   padding-block-end: var(--spacing-2, 8px);
-}
-.pg-export-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding-inline: 12px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--astryx-color-background-primary, #1a1a1a);
-  color: var(--astryx-color-text-on-primary, #fff);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.pg-export-button:hover {
-  filter: brightness(1.08);
 }
 
 /* ———————— Left panel ———————— */
@@ -1051,90 +1059,33 @@ function rebuild() {
 
 /* ———————— Divider ———————— */
 
-.pg-divider {
-  width: 5px;
-  cursor: col-resize;
-  flex-shrink: 0;
-  background: transparent;
-  transition: background 120ms;
-  touch-action: none;
-}
-
-.pg-divider:hover,
-.pg-divider--active {
-  background: var(--astryx-color-accent-default, #6e56cf);
-}
-
 /* ———————— Right panel ———————— */
+
+/* Upstream s.buildStatus / s.buildStatusFaded. */
+.pg-build-status {
+  transition: opacity 0.5s ease;
+}
+.pg-build-status--faded {
+  opacity: 0;
+}
 
 .pg-right {
   flex: 1;
   min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: var(--astryx-color-background-muted, var(--color-background-muted, rgba(0, 0, 0, 0.02)));
+  background-color: var(--color-background-muted);
 }
 
-.pg-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.375rem 0.75rem;
-  border-block-end: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.1));
-  background: var(--astryx-color-surface-default, #fff);
-}
 
-.pg-toolbar-group {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-}
 
-.pg-icon-button {
-  appearance: none;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: var(--astryx-corner-radius-md, 0.375rem);
-  cursor: pointer;
-}
 
-.pg-icon-button:hover {
-  background: var(--astryx-color-surface-secondary, rgba(0, 0, 0, 0.05));
-}
 
-.pg-segmented {
-  display: inline-flex;
-  border: 1px solid var(--astryx-color-border-secondary, rgba(0, 0, 0, 0.12));
-  border-radius: var(--astryx-corner-radius-md, 0.375rem);
-  overflow: hidden;
-}
 
-.pg-segment {
-  appearance: none;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.5rem;
-  cursor: pointer;
-}
 
-.pg-segment--active {
-  background: var(--astryx-color-accent-default, #6e56cf);
-  color: var(--astryx-color-accent-contrast, #fff);
-}
 
 .pg-chrome-button {
   appearance: none;
@@ -1155,39 +1106,11 @@ function rebuild() {
   background: var(--astryx-color-surface-secondary, rgba(0, 0, 0, 0.05));
 }
 
-.pg-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.75rem;
-  color: var(--astryx-color-text-secondary, #555);
-  padding-inline-end: 0.25rem;
-}
 
-.pg-status-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--astryx-color-text-tertiary, #999);
-}
 
-.pg-status--building .pg-status-dot {
-  background: var(--astryx-color-info-default, #0077cc);
-  animation: pg-pulse 1s ease-in-out infinite;
-}
 
-.pg-status--finished .pg-status-dot {
-  background: var(--astryx-color-success-default, #1a7f37);
-}
 
-.pg-status--error .pg-status-dot {
-  background: var(--astryx-color-error-default, #cc0000);
-}
 
-@keyframes pg-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
 
 /* ———————— Menus ———————— */
 

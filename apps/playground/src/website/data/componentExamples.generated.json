@@ -1,9 +1,11 @@
 {
   "target": "canary",
-  "upstreamRevision": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "upstreamRevision": "cb7f3988b6e1b49e2b9aa4baad81bf7626568099",
   "exampleOrder": {
     "Chart": [
       "Bar and trend line",
+      "Mixed units",
+      "Empty values",
       "Stable numeric window"
     ],
     "ChartAxis": [
@@ -119,6 +121,7 @@
       "Roomier surface for a form"
     ],
     "PowerSearch": [
+      "Suggest complete filters from a typed value",
       "Keep the popover on every device"
     ],
     "useResizable": [
@@ -197,6 +200,7 @@
       "Grouped threads",
       "Unread threads with participant overflow",
       "Sizes",
+      "Resolved threads leave the content",
       "Host-owned placement"
     ],
     "CommentComposer": [
@@ -244,6 +248,12 @@
       "Inline voice note",
       "Custom layout"
     ],
+    "Tour": [
+      "Steps as data, with a conditional step",
+      "An intro dialog before the first step",
+      "A step that opens the panel its anchor is in",
+      "Moving from TourStep children"
+    ],
     "TransferListSelector": [
       "Default immediate selector",
       "Staged commit",
@@ -260,6 +270,14 @@
         "code": "import {Chart, ChartAxis, ChartGrid, bar, line} from '@astryxdesign/charts';\n\nconst series = [\n  bar('revenue', {label: 'Revenue'}),\n  line('trend', {label: 'Trend'}),\n];\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={series}\n  title=\"Monthly revenue\"\n  grid={<ChartGrid horizontal />}\n  axes={\n    <>\n      <ChartAxis position=\"bottom\" />\n      <ChartAxis position=\"left\" />\n    </>\n  }\n  legend\n  tooltip\n/>;"
       },
       {
+        "label": "Mixed units",
+        "code": "import {\n  Chart,\n  ChartAxis,\n  bar,\n  compactNumber,\n  currency,\n  line,\n  monthYear,\n} from '@astryxdesign/charts';\n\n// Average order value in dollars and orders per day, each with its own\n// unit. The tooltip and the hidden data table read \"$48\" and \"52\". The\n// legend names each series, because the shared y axis shows no unit.\n<Chart\n  data={monthlyOrders}\n  xKey=\"month\"\n  formatXValue={monthYear}\n  series={[\n    bar('averageOrderValue', {\n      label: 'Average order value',\n      formatValue: currency('$'),\n    }),\n    line('ordersPerDay', {label: 'Orders per day', formatValue: compactNumber}),\n  ]}\n  axes={<ChartAxis position=\"bottom\" formatTick={monthYear} />}\n  legend\n  tooltip\n/>;"
+      },
+      {
+        "label": "Empty values",
+        "code": "import {Chart, line, percent, type ChartValueFormat} from '@astryxdesign/charts';\n\n// A format receives null and undefined too. Return text to choose what a gap\n// reads; return null or undefined, as the built-in formatters do, for the\n// translated \"No data\".\nconst marginOrDash: ChartValueFormat = (value, locale) =>\n  value == null ? '—' : percent(value, locale);\n\n<Chart\n  data={[\n    {month: 'Jan', margin: 0.25},\n    {month: 'Feb', margin: null},\n  ]}\n  xKey=\"month\"\n  series={[line('margin', {label: 'Margin', formatValue: marginOrDash})]}\n  tooltip\n/>;"
+      },
+      {
         "label": "Stable numeric window",
         "code": "<Chart\n  data={streamedValues}\n  xKey=\"timestamp\"\n  series={[line('value')]}\n  xDomain={[windowStart, windowEnd]}\n  yDomain={[0, 100]}\n  title=\"Live utilization\"\n/>;"
       }
@@ -267,7 +285,7 @@
     "ChartAxis": [
       {
         "label": "Bottom and left axes",
-        "code": "import {Chart, ChartAxis, ChartGrid, bar} from '@astryxdesign/charts';\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[bar('revenue')]}\n  grid={<ChartGrid horizontal />}\n  axes={\n    <>\n      <ChartAxis position=\"bottom\" />\n      <ChartAxis position=\"left\" tickFormat={value => String(value)} />\n    </>\n  }\n/>;"
+        "code": "import {\n  Chart,\n  ChartAxis,\n  ChartGrid,\n  bar,\n  compactNumber,\n} from '@astryxdesign/charts';\n\n<Chart\n  data={monthlyRevenue}\n  xKey=\"month\"\n  series={[bar('revenue')]}\n  grid={<ChartGrid horizontal />}\n  axes={\n    <>\n      <ChartAxis position=\"bottom\" />\n      <ChartAxis position=\"left\" formatTick={compactNumber} />\n    </>\n  }\n/>;"
       },
       {
         "label": "Dense category labels",
@@ -481,7 +499,7 @@
       },
       {
         "label": "Replace an indicator with your own component",
-        "code": "// When the shape itself is wrong, hand the theme a component. It receives\n// {state, size, isDisabled, children} and nothing else.\n//\n// Use theme tokens, never raw values — run `astryx docs tokens` for the\n// full set. Color: --color-accent, --color-on-accent, --color-border,\n// --color-border-emphasized, --color-background-surface,\n// --color-background-muted. Radius: --radius-inner, --radius-full.\n// Border width: --border-width.\nimport {isRenderable} from '@astryxdesign/core/utils';\n\nfunction BrandCheckbox({state, size = 'md', isDisabled, children}) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      style={{\n        width: size === 'sm' ? 20 : 24,\n        height: size === 'sm' ? 20 : 24,\n        borderRadius: 'var(--radius-inner)',\n        border: 'var(--border-width) solid var(--color-border-emphasized)',\n        color: 'var(--color-accent)',\n        opacity: isDisabled ? 0.5 : 1,\n      }}>\n      {/* children first: the owner passes a loading Spinner through it.\n          isRenderable, NOT `children ??` — a host writes\n          children={isBusy && <Spinner/>}, and `false` is neither null nor\n          caught by ??, so a nullish check takes the children branch, renders\n          nothing in it, and deletes your mark on every chosen row. */}\n      {isRenderable(children)\n        ? children\n        : state === 'checked' && <StarGlyph />}\n    </span>\n  );\n}\n\ndefineTheme({name: 'brand', indicators: {checkbox: BrandCheckbox}});"
+        "code": "// When the shape itself is wrong, hand the theme a component. It receives\n// {state, size, isDisabled, children} and nothing else.\n//\n// Use theme tokens, never raw values — run `astryx docs tokens` for the\n// full set. Color: --color-accent, --color-on-accent, --color-border,\n// --color-border-control, --color-background-surface,\n// --color-background-muted. Radius: --radius-inner, --radius-full.\n// Border width: --border-width.\nimport {isRenderable} from '@astryxdesign/core/utils';\n\nfunction BrandCheckbox({state, size = 'md', isDisabled, children}) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      style={{\n        width: size === 'sm' ? 20 : 24,\n        height: size === 'sm' ? 20 : 24,\n        borderRadius: 'var(--radius-inner)',\n        border: 'var(--border-width) solid var(--color-border-control)',\n        color: 'var(--color-accent)',\n        opacity: isDisabled ? 0.5 : 1,\n      }}>\n      {/* children first: the owner passes a loading Spinner through it.\n          isRenderable, NOT `children ??` — a host writes\n          children={isBusy && <Spinner/>}, and `false` is neither null nor\n          caught by ??, so a nullish check takes the children branch, renders\n          nothing in it, and deletes your mark on every chosen row. */}\n      {isRenderable(children)\n        ? children\n        : state === 'checked' && <StarGlyph />}\n    </span>\n  );\n}\n\ndefineTheme({name: 'brand', indicators: {checkbox: BrandCheckbox}});"
       },
       {
         "label": "Use radio visuals for single selection",
@@ -581,6 +599,10 @@
       }
     ],
     "PowerSearch": [
+      {
+        "label": "Suggest complete filters from a typed value",
+        "code": "// isValueOnlyMatchAllowed: typing \"fiction\" with no field label offers\n// \"Genre is Fiction\", and typing \"jane\" asks the owner source and offers\n// \"Owner is any of Jane Doe\". A field shows at most three such rows. A field\n// with more ends with \"More Genre matching 'fiction'\", which opens Genre's\n// editor. An editor that searches, such as the owner's, opens on the text.\nconst config = {\n  name: 'Books',\n  fields: [\n    {\n      key: 'genre',\n      label: 'Genre',\n      operators: [\n        {\n          key: 'is',\n          label: 'is',\n          value: {type: 'enum', values: genres},\n          isValueOnlyMatchAllowed: true,\n        },\n      ],\n    },\n    {\n      key: 'owner',\n      label: 'Owner',\n      operators: [\n        {\n          key: 'is_any_of',\n          label: 'is any of',\n          value: {type: 'entity_list', searchSource: peopleSource},\n          isValueOnlyMatchAllowed: true,\n        },\n      ],\n    },\n  ],\n};\n<PowerSearch config={config} filters={filters} onChange={setFilters} />"
+      },
       {
         "label": "Keep the popover on every device",
         "code": "const [filters, setFilters] = useState([]);\n<PowerSearch\n  config={config}\n  filters={filters}\n  onChange={next => setFilters(next)}\n  presentation=\"popover\"\n/>"
@@ -777,23 +799,27 @@
     "CommentPin": [
       {
         "label": "Single thread",
-        "code": "<CommentPin\n  label=\"Open annotation from Ada\"\n  participants={[{id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.jpg'}]}\n  onClick={() => openThread('thread-1')}\n/>"
+        "code": "<CommentPin\n  label=\"Open annotation from Ada\"\n  participants={[{id: 'ada', name: 'Ada Lovelace', src: '/ada.jpg'}]}\n  isSelected={openThreadId === 'thread-1'}\n  onSelectedChange={isSelected => setOpenThreadId(isSelected ? 'thread-1' : null)}\n/>"
       },
       {
         "label": "Grouped threads",
-        "code": "<CommentPin\n  label=\"Open 4 grouped annotations from Ada and Lin\"\n  participants={[\n    {id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.jpg'},\n    {id: 'lin', name: 'Lin Chen', avatarSrc: '/lin.jpg'},\n  ]}\n  threadCount={4}\n  isSelected={selectedCluster === 'cluster-1'}\n  onClick={() => setSelectedCluster('cluster-1')}\n/>"
+        "code": "<CommentPin\n  label=\"Open 4 grouped annotations from Ada and Lin\"\n  participants={[\n    {id: 'ada', name: 'Ada Lovelace', src: '/ada.jpg'},\n    {id: 'lin', name: 'Lin Chen', src: '/lin.jpg'},\n  ]}\n  threadCount={4}\n  isSelected={selectedCluster === 'cluster-1'}\n  onSelectedChange={isSelected =>\n    setSelectedCluster(isSelected ? 'cluster-1' : null)\n  }\n/>"
       },
       {
         "label": "Unread threads with participant overflow",
-        "code": "// Five distinct people: two Avatars plus an ellipsis circle.\n// Two unread threads: an accent dot after the total.\n<CommentPin\n  label=\"Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread\"\n  participants={[ada, lin, mira, noah, sam]}\n  threadCount={6}\n  unreadCount={2}\n  onClick={() => setSelectedCluster('cluster-2')}\n/>"
+        "code": "// Five distinct people: two Avatars plus an ellipsis circle.\n// Two unread threads: an accent dot after the total.\n<CommentPin\n  label=\"Open 6 grouped annotations from Ada, Lin, and 3 others, 2 unread\"\n  participants={[ada, lin, mira, noah, sam]}\n  threadCount={6}\n  unreadCount={2}\n  isSelected={selectedCluster === 'cluster-2'}\n  onSelectedChange={isSelected =>\n    setSelectedCluster(isSelected ? 'cluster-2' : null)\n  }\n/>"
       },
       {
         "label": "Sizes",
         "code": "<HStack gap={3}>\n  <CommentPin size=\"sm\" label=\"Open annotation from Ada\" participants={[ada]} />\n  <CommentPin size=\"md\" label=\"Open annotation from Ada\" participants={[ada]} />\n  <CommentPin size=\"lg\" label=\"Open annotation from Ada\" participants={[ada]} />\n</HStack>"
       },
       {
+        "label": "Resolved threads leave the content",
+        "code": "// Before a resolve removes the focused pin, move focus where the\n// reader continues (\"Focus when a pin goes away\" in Accessibility).\n{threads\n  .filter(thread => !thread.isResolved)\n  .map(thread => (\n    <CommentPin\n      key={thread.id}\n      label={`Open annotation from ${thread.author.name}`}\n      participants={[thread.author]}\n      isSelected={selectedId === thread.id}\n      onSelectedChange={isSelected =>\n        setSelectedId(isSelected ? thread.id : null)\n      }\n    />\n  ))}"
+      },
+      {
         "label": "Host-owned placement",
-        "code": "const positions = stylex.create({\n  marker: {\n    position: 'absolute',\n    insetInlineStart: '42%',\n    insetBlockStart: '28%',\n    transform: 'translateY(-100%)',\n  },\n});\n\n<div className=\"annotated-content\">\n  <img src=\"/diagram.png\" alt=\"System diagram\" />\n  <CommentPin\n    label=\"Open annotation from Mira\"\n    participants={[{id: 'mira', name: 'Mira Patel'}]}\n    xstyle={positions.marker}\n    onClick={openAnnotation}\n  />\n</div>"
+        "code": "const positions = stylex.create({\n  marker: {\n    position: 'absolute',\n    insetInlineStart: '42%',\n    insetBlockStart: '28%',\n    transform: 'translateY(-100%)',\n  },\n});\n\n<div className=\"annotated-content\">\n  <img src=\"/diagram.png\" alt=\"System diagram\" />\n  <CommentPin\n    label=\"Open annotation from Mira\"\n    participants={[{id: 'mira', name: 'Mira Patel'}]}\n    xstyle={positions.marker}\n    isSelected={openAnnotationId === 'mira-1'}\n    onSelectedChange={isSelected =>\n      setOpenAnnotationId(isSelected ? 'mira-1' : null)\n    }\n  />\n</div>"
       }
     ],
     "CommentComposer": [
@@ -926,6 +952,24 @@
       {
         "label": "Custom layout",
         "code": "function CompactPlayer({src}: {src: string}) {\n  return (\n    <MediaPlayer label=\"Voice memo\">\n      <MediaPlayerElement kind=\"audio\" src={src} />\n      <HStack gap={2} vAlign=\"center\">\n        <MediaPlayButton />\n        <MediaTimeSlider />\n        <MediaTime display=\"remaining\" />\n        <ElapsedPercent />\n        <MediaPlaybackRate variant=\"menu\" />\n        <MediaVolume />\n      </HStack>\n    </MediaPlayer>\n  );\n}\n\nfunction ElapsedPercent() {\n  const {state} = useMediaPlayer();\n  const percent = state.duration > 0 ? state.currentTime / state.duration : 0;\n  return <Text type=\"supporting\">{Math.round(percent * 100)}%</Text>;\n}"
+      }
+    ],
+    "Tour": [
+      {
+        "label": "Steps as data, with a conditional step",
+        "code": "const [activeId, setActiveId] = useState(null);\nconst saveRef = useRef(null);\nconst shareRef = useRef(null);\n\nconst steps = [\n  {id: 'save', anchorRef: saveRef, title: 'Save your work', body: 'Changes save to the cloud.'},\n  // Leave a step out when its control is not on the page.\n  ...(canShare\n    ? [{id: 'share', anchorRef: shareRef, title: 'Share it', body: 'Invite people from here.'}]\n    : []),\n  {id: 'done', title: 'You are set'},\n];\n\n<Button label=\"Take the tour\" onClick={() => setActiveId(steps[0].id)} />\n<Button ref={saveRef} label=\"Save\" />\n{canShare && <Button ref={shareRef} label=\"Share\" />}\n<Tour\n  steps={steps}\n  activeId={activeId}\n  onActiveIdChange={setActiveId}\n  onEnd={() => setActiveId(null)}\n  hasStepCount\n/>"
+      },
+      {
+        "label": "An intro dialog before the first step",
+        "code": "const [isIntroOpen, setIsIntroOpen] = useState(true);\nconst [activeId, setActiveId] = useState(null);\n\n<Dialog isOpen={isIntroOpen} onOpenChange={setIsIntroOpen}>\n  <Layout\n    header={<DialogHeader title=\"What is new\" onOpenChange={setIsIntroOpen} />}\n    content={<LayoutContent>Three controls moved. Take a short tour?</LayoutContent>}\n    footer={\n      <LayoutFooter>\n        <Button\n          label=\"Start\"\n          variant=\"primary\"\n          onClick={() => {\n            setIsIntroOpen(false);\n            setActiveId('save');\n          }}\n        />\n      </LayoutFooter>\n    }\n  />\n</Dialog>\n<Tour steps={steps} activeId={activeId} onActiveIdChange={setActiveId} onEnd={() => setActiveId(null)} />"
+      },
+      {
+        "label": "A step that opens the panel its anchor is in",
+        "code": "const steps = [\n  {\n    id: 'filters',\n    anchorRef: filterRef,\n    title: 'Filter the list',\n    // Open the panel, and settle when its content is on the page. The\n    // step waits for the promise, then reads the anchor.\n    showAction: async () => {\n      setIsPanelOpen(true);\n      // Two frames: the panel renders, then it is on the page.\n      await new Promise(resolve =>\n        requestAnimationFrame(() => requestAnimationFrame(resolve)),\n      );\n    },\n  },\n];"
+      },
+      {
+        "label": "Moving from TourStep children",
+        "code": "// Before\n<Tour isActive={isActive} onDismiss={() => setIsActive(false)} isStepCountShown>\n  <TourStep targetRef={saveRef} heading=\"Save your work\">Changes save to the cloud.</TourStep>\n  <TourStep targetRef={shareRef} heading=\"Share it\">Invite people from here.</TourStep>\n</Tour>\n\n// After\n<Tour\n  steps={[\n    {id: 'save', anchorRef: saveRef, title: 'Save your work', body: 'Changes save to the cloud.'},\n    {id: 'share', anchorRef: shareRef, title: 'Share it', body: 'Invite people from here.'},\n  ]}\n  activeId={activeId}\n  onActiveIdChange={setActiveId}\n  onEnd={() => setActiveId(null)}\n  hasStepCount\n/>"
       }
     ],
     "TransferListSelector": [

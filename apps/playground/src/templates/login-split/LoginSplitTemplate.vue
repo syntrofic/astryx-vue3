@@ -140,9 +140,12 @@ onUnmounted(() => clearTimeout(timer));
   inline-size: 100%;
   max-inline-size: 1000px;
   margin-inline: auto;
-  container: tpl-login-split / inline-size;
 }
+/* Like upstream, the grid is its own query container: the inset rule below
+ * targets the container itself, which a container query cannot match, so the
+ * grid keeps its spacing-8 inset when stacked; only the image reorders. */
 .tpl-login-split__grid {
+  container: tpl-login-split / inline-size;
   padding: var(--spacing-8);
 }
 .tpl-login-split__image {
@@ -154,7 +157,7 @@ onUnmounted(() => clearTimeout(timer));
   block-size: 100%;
   object-fit: cover;
 }
-@container tpl-login-split (max-width: 575px) {
+@container tpl-login-split (max-width: 511px) {
   .tpl-login-split__grid { padding: var(--spacing-4); }
   .tpl-login-split__image { order: -1; }
 }

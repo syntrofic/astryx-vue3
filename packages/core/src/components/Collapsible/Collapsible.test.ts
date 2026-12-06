@@ -16,6 +16,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import Collapsible from './Collapsible.vue';
+import CollapsibleGroup from './CollapsibleGroup.vue';
 import {useCollapsible} from './useCollapsible';
 import type {CollapsibleChevronPosition} from './Collapsible.types';
 
@@ -200,5 +201,58 @@ describe('useCollapsible — hook 行为', () => {
     await wrapper.get('button').trigger('click');
     expect(wrapper.text()).toBe('false');
     expect(onOpenChange).toHaveBeenCalledWith(true);
+  });
+});
+
+describe('useCollapsible — separate trigger (triggerProps / regionProps / setIsOpen)', () => {
+  function hostWith(options: Parameters<typeof useCollapsible>[0]) {
+    return defineComponent({
+      setup() {
+        const hook = useCollapsible(options);
+        return () => h('div', [
+          h('button', {...hook.triggerProps, type: 'button'}, 'Filters'),
+          h('div', {...hook.regionProps, class: 'region', hidden: !hook.isOpen.value}, 'panel'),
+          h('span', {class: 'close', onClick: () => hook.setIsOpen(false)}, 'x'),
+        ]);
+      },
+    });
+  }
+
+  it('points the button at the region and reports its open state', async () => {
+    const onOpenChange = vi.fn();
+    const wrapper = mount(hostWith({isCollapsible: {defaultIsOpen: false, onOpenChange}}) as Component);
+    const button = wrapper.get('button');
+    const region = wrapper.get('.region');
+    expect(region.attributes('id')).toBeTruthy();
+    expect(button.attributes('aria-controls')).toBe(region.attributes('id'));
+    expect(button.attributes('aria-expanded')).toBe('false');
+    expect(region.attributes('hidden')).toBeDefined();
+    await button.trigger('click');
+    expect(button.attributes('aria-expanded')).toBe('true');
+    expect(region.attributes('hidden')).toBeUndefined();
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    await wrapper.get('.close').trigger('click');
+    expect(button.attributes('aria-expanded')).toBe('false');
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('carries only aria-controls while the hook is not collapsible', async () => {
+    const wrapper = mount(hostWith({isCollapsible: false}) as Component);
+    const button = wrapper.get('button');
+    expect(button.attributes('aria-controls')).toBe(wrapper.get('.region').attributes('id'));
+    expect(button.attributes('aria-expanded')).toBeUndefined();
+  });
+
+  it('setIsOpen inside a group only toggles when the state changes', async () => {
+    const Item = hostWith({isCollapsible: true, value: 'a'});
+    const wrapper = mount(defineComponent({
+      setup: () => () => h(CollapsibleGroup as Component, {defaultValue: ['a']}, {default: () => h(Item as Component)}),
+    }) as Component);
+    const button = wrapper.get('button');
+    expect(button.attributes('aria-expanded')).toBe('true');
+    await wrapper.get('.close').trigger('click');
+    expect(button.attributes('aria-expanded')).toBe('false');
+    await wrapper.get('.close').trigger('click');
+    expect(button.attributes('aria-expanded')).toBe('false');
   });
 });

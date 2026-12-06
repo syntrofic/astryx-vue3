@@ -11,6 +11,7 @@ import {Markdown} from '@syntrofic/core/Markdown';
 import {parseOutlineFromMarkdown} from '@syntrofic/core/Outline';
 import DocPageLayout from './DocPageLayout.vue';
 import PackageActions from './PackageActions.vue';
+import {vPortStems} from './portStem';
 
 const props = defineProps<{
   name: string;
@@ -51,10 +52,11 @@ const markdownComponents = {heading: MarkdownHeading};
 
 <template>
   <DocPageLayout :title="name" :description="description" :outline="outline">
-    <VStack :gap="10" align="start" width="100%" class="docs-readme">
+    <VStack v-port-stems :gap="10" align="start" width="100%" class="docs-readme">
       <PackageActions :name="name" :version="version" :canary-only="canaryOnly" />
       <Divider width="100%" />
-      <Markdown :children="body" :components="markdownComponents" :content-width="800" />
+      <!-- key: v-port-stems splits text nodes; remount on a new package body. -->
+      <Markdown :key="body" :children="body" :components="markdownComponents" :content-width="800" />
     </VStack>
   </DocPageLayout>
 </template>

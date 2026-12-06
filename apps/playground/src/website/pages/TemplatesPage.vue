@@ -164,6 +164,10 @@ const indexBySlug = computed(() => {
 // like upstream's router.replace — preview state never stacks history entries.
 
 const openSlug = ref<string | null>(null);
+// Upstream lazy-loads the dialog after hydration, so a deep-linked preview
+// still plays the Dialog entry animation (not the hydration "settled" path).
+// Mount closed, then open, to take the same path.
+const previewDialogMounted = ref(false);
 const hasLoadedPreview = ref(false);
 
 const previewParam = computed<string | null>(() => {
@@ -260,6 +264,7 @@ const CARD_STYLE = {
 
       <!-- Body -->
       <Grid
+        :class="{'tpl-grid--covered': previewDialogMounted && openIndex !== null}"
         :columns="{minWidth: isMobile ? 280 : 360, max: 3}"
         :gap="6"
         width="100%">
@@ -321,14 +326,24 @@ const CARD_STYLE = {
       v-if="hasLoadedPreview"
       :items="flatItems"
       :index="openIndex ?? 0"
-      :is-open="openIndex !== null"
+      :is-open="previewDialogMounted && openIndex !== null"
       :variant="isMobile ? 'fullscreen' : undefined"
       @open-change="handleOpenChange"
-      @index-change="setOpenIndex" />
+      @index-change="setOpenIndex"
+      @vue:mounted="previewDialogMounted = true" />
   </Section>
 </template>
 
 <style>
+/* The open preview dialog covers the whole viewport (16px inset, overlay
+ * backdrop), so the live thumbnails behind it are never visible. Skip
+ * rendering them while it is open: dozens of live template trees otherwise
+ * compete with the dialog for paint (headless full-page captures dropped the
+ * dialog entirely). Upstream's grid likewise paints blank under the dialog. */
+.tpl-grid--covered .tpl-thumbnail {
+  content-visibility: hidden;
+}
+
 /* Upstream stylex `styles.categoryFilter` + the overlay click layer. */
 .tpl-gallery-filter {
   flex-wrap: wrap;

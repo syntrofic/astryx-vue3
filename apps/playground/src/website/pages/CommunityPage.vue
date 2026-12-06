@@ -79,9 +79,10 @@ const templateRows = [
 /* Official wall is 1152x378 at (144, 232) on desktop and 342x378 on mobile.
    Slots are avatar-center x,y in px on the 1152-wide wall; x is scaled as a
    percentage so mobile keeps the same layout. Rotations are unchanged. */
+// Official AvatarWall slots: [left %, top %, rotate deg] inside the 1px-bordered wall.
 const avatarSlots = [
-  [93, 38.6, -5], [277, 23.5, 3], [461, 46.1, -4], [691, 31.1, 5], [875, 42.3, -3], [1059, 23.6, 6],
-  [93, 331.9, 4], [277, 346.9, -6], [461, 324.3, 3], [691, 339.4, -4], [875, 331.9, 5], [1059, 354.4, -3],
+  [8, 10, -5], [24, 6, 3], [40, 12, -4], [60, 8, 5], [76, 11, -3], [92, 6, 6],
+  [8, 88, 4], [24, 92, -6], [40, 86, 3], [60, 90, -4], [76, 88, 5], [92, 94, -3],
 ] as const;
 const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
   key: `${contributor.login}-${index}`,
@@ -112,7 +113,7 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
         <div class="community__avatars" aria-hidden="true">
           <img v-for="(avatar, index) in avatars" :key="avatar.key"
             :src="avatar.src" :srcset="avatar.srcset" width="48" height="48" alt=""
-            :style="{left: `calc(${avatarSlots[index][0]} / 1152 * 100%)`, top: `${avatarSlots[index][1]}px`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
+            :style="{left: `${avatarSlots[index][0]}%`, top: `${avatarSlots[index][1]}%`, transform: `translate(-50%, -50%) rotate(${avatarSlots[index][2]}deg)`}" />
         </div>
         <div class="community__wall-content">
           <span class="community__wordmark" role="img" aria-label="Astryx" v-html="BRAND_WORDMARK" />
@@ -204,14 +205,14 @@ const avatars = COMMUNITY_CONTRIBUTORS.map((contributor, index) => ({
 .community__hero { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--spacing-6); }
 .community__hero-text { max-width: 480px; display: grid; gap: var(--spacing-1); }
 .community__actions { display: flex; gap: var(--spacing-2); flex-wrap: wrap; }
-.community__wall { position: relative; isolation: isolate; min-block-size: 378px; overflow: hidden; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); box-sizing: border-box; }
+.community__wall { position: relative; isolation: isolate; min-block-size: 378px; overflow: hidden; border: 1px solid transparent; border-radius: var(--radius-container); background: var(--color-background-body); padding: var(--spacing-12) var(--spacing-6); box-sizing: border-box; }
 .community__avatars { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.community__avatars img { position: absolute; border-radius: var(--radius-element); object-fit: cover; }
+.community__avatars img { position: absolute; width: 48px; height: 48px; border-radius: var(--radius-element); object-fit: cover; } /* official forces 48×48 (some GitHub sources are 48×47) */
 .community__wall-content { position: relative; z-index: 1; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-3); text-align: center; }
 .community__wordmark { color: var(--color-brand); }
 .community__wordmark :deep(svg) { width: auto; height: 56px; display: block; }
 .community__wall-content p { max-width: 480px; color: var(--color-text-primary); }
-.community__wall-content a { color: var(--color-text-secondary); font-size: 14px; line-height: 20px; text-decoration: underline; text-underline-offset: auto; display: inline-flex; align-items: center; gap: 2px; }
+.community__wall-content a { color: var(--color-text-secondary); font-size: 12px; line-height: 20px; text-decoration: underline; text-underline-offset: auto; display: inline-flex; align-items: center; gap: 2px; }
 .community__contributions { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: var(--spacing-6); }
 .community__process { display: flex; flex-direction: column; gap: var(--spacing-5); min-width: 0; }
 .community__process > div:first-child { display: grid; gap: var(--spacing-1); }

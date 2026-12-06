@@ -1,6 +1,6 @@
 {
   "target": "canary",
-  "upstreamRevision": "0b48882df9c0bf8e49c8f7306737b6972c8dcd15",
+  "upstreamRevision": "cb7f3988b6e1b49e2b9aa4baad81bf7626568099",
   "packages": [
     {
       "name": "@astryxdesign/charts",
@@ -11,7 +11,7 @@
       "canaryOnly": true,
       "peerDependencies": {
         "@stylexjs/stylex": ">=0.10.0",
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19.0.0",
         "react-dom": ">=19.0.0"
       },
@@ -21,7 +21,7 @@
     {
       "name": "@astryxdesign/cli",
       "displayName": "CLI",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "The Astryx CLI: scaffold projects, browse templates, generate themes, and get agent-ready docs from the command line.",
       "packagePath": "packages/cli",
       "canaryOnly": false,
@@ -34,7 +34,7 @@
     {
       "name": "@astryxdesign/core",
       "displayName": "Astryx Core",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "The Astryx component library: accessible, themeable React components with built-in spacing, dark mode, and StyleX styling.",
       "packagePath": "packages/core",
       "canaryOnly": false,
@@ -55,7 +55,7 @@
       "canaryOnly": true,
       "peerDependencies": {
         "@stylexjs/stylex": ">=0.10.0",
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19.0.0",
         "react-dom": ">=19.0.0"
       },
@@ -65,13 +65,13 @@
     {
       "name": "@astryxdesign/richtext",
       "displayName": "Rich Text",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Astryx rich text — a Lexical-based rich text editor and viewer, styled with Astryx design tokens.",
       "packagePath": "packages/richtext",
       "canaryOnly": false,
       "peerDependencies": {
         "@stylexjs/stylex": ">=0.10.0",
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19.0.0",
         "react-dom": ">=19.0.0",
         "lexical": "^0.52.0",
@@ -94,12 +94,12 @@
     {
       "name": "@astryxdesign/theme-butter",
       "displayName": "Butter Theme",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Warm, creamy yellows with a friendly blue accent. Playful enough for consumer surfaces, soft enough to stay readable.",
       "packagePath": "packages/themes/butter",
       "canaryOnly": false,
       "peerDependencies": {
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19"
       },
       "hasReadme": true,
@@ -108,12 +108,12 @@
     {
       "name": "@astryxdesign/theme-gothic",
       "displayName": "Gothic Theme",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered.",
       "packagePath": "packages/themes/gothic",
       "canaryOnly": false,
       "peerDependencies": {
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19"
       },
       "hasReadme": true,
@@ -122,12 +122,12 @@
     {
       "name": "@astryxdesign/theme-matcha",
       "displayName": "Theme: matcha",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Earthy greens with a calm, organic feel. Naturalistic and grounded, great for wellness or content-first apps.",
       "packagePath": "packages/themes/matcha",
       "canaryOnly": false,
       "peerDependencies": {
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19"
       },
       "hasReadme": true,
@@ -136,12 +136,12 @@
     {
       "name": "@astryxdesign/theme-neutral",
       "displayName": "Neutral Theme",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Restrained warm grays. Minimal and quiet, so the content stays the focus.",
       "packagePath": "packages/themes/neutral",
       "canaryOnly": false,
       "peerDependencies": {
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19"
       },
       "hasReadme": true,
@@ -150,12 +150,12 @@
     {
       "name": "@astryxdesign/theme-stone",
       "displayName": "Stone Theme",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Warm stone and slate, earthy and understated, with just enough character to feel handcrafted.",
       "packagePath": "packages/themes/stone",
       "canaryOnly": false,
       "peerDependencies": {
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19"
       },
       "hasReadme": true,
@@ -164,12 +164,12 @@
     {
       "name": "@astryxdesign/theme-y2k",
       "displayName": "Y2K Theme",
-      "version": "0.7.17",
+      "version": "0.7.19",
       "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
       "packagePath": "packages/themes/y2k",
       "canaryOnly": false,
       "peerDependencies": {
-        "@astryxdesign/core": "0.7.17",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19"
       },
       "hasReadme": true,
@@ -183,6 +183,8 @@
       "packagePath": "packages/vega",
       "canaryOnly": true,
       "peerDependencies": {
+        "@astryxdesign/charts": "0.1.9",
+        "@astryxdesign/core": "0.7.19",
         "react": ">=19.2.0",
         "react-dom": ">=19.2.0",
         "vega": ">=6.0.0",

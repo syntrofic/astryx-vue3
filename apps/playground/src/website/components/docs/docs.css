@@ -172,3 +172,30 @@
     var(--appshell-header-height, 48px) + var(--docs-anchor-offset, 0px) + 16px
   );
 }
+
+/* portStem.ts: `@syntrofic/<pkg>` in inline code keeps `@astryxdesign/<pkg>`'s
+   column width so inline-code wraps (and page heights) match the official site. */
+/* Three hidden monospace glyphs (not padding) so the stem stays one 17-char
+   word: overflow-wrap:break-word then splits it exactly where official splits
+   `@astryxdesign/cli` in narrow table cells. Not copied, not announced. */
+.docs-port-stem::after {
+  content: 'xxx' / '';
+  visibility: hidden;
+}
+
+/* portStem.ts withPortNames: prose `@syntrofic/<pkg>` takes the official word width. */
+.docs-port-name {
+  display: inline-grid;
+}
+.docs-port-name > span,
+.docs-port-name::after {
+  grid-area: 1 / 1;
+}
+.docs-port-name::after {
+  content: attr(data-upstream) / '';
+  visibility: hidden;
+}
+.docs-port-pad::after {
+  content: 'xxx' / '';
+  visibility: hidden;
+}

@@ -8,6 +8,7 @@ import {Code} from '@syntrofic/core/CodeBlock';
 import InlineCode from './InlineCode.vue';
 import {tokenizeInline, type InlineToken} from './inlineTokens';
 import {toSiteHref} from './linkify';
+import {withPortNames, withPortStems} from './portStem';
 
 function renderLink(token: Extract<InlineToken, {type: 'link'}>): VNodeChild {
   const isExternal = /^https?:\/\//.test(token.href);
@@ -26,7 +27,7 @@ function renderLink(token: Extract<InlineToken, {type: 'link'}>): VNodeChild {
     // color="inherit" 让 code span 继承链接的 accent 色；
     // Code 默认 primary 会在 anchor 里读成正文色（上游注释同义）。
     token.isCodeLabel
-      ? [h(Code, {color: 'inherit'}, () => token.label)]
+      ? [h(Code, {color: 'inherit'}, () => withPortStems(token.label))]
       : token.label,
   );
 }
@@ -39,7 +40,7 @@ export function renderInlineMarkdown(text: string): VNodeChild {
         ? h(InlineCode, {children: token.value})
         : token.type === 'link'
           ? renderLink(token)
-          : token.value,
+          : withPortNames(token.value),
     ]),
   );
 }

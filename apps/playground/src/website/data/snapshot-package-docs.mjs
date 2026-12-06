@@ -48,6 +48,24 @@ function displayNameFor(manifest) {
   );
 }
 
+
+/** Rewrite upstream React install/API notes for the Vue port package names. */
+function rewriteForVuePort(text, packageName) {
+  let out = text;
+  out = out.replaceAll('@astryxdesign/core', '@syntrofic/core');
+  out = out.replaceAll('@astryxdesign/cli', '@syntrofic/cli');
+  out = out.replaceAll('@astryxdesign/richtext', '@syntrofic/richtext');
+  out = out.replaceAll('@astryxdesign/lab', '@syntrofic/lab');
+  out = out.replaceAll('@astryxdesign/charts', '@syntrofic/charts');
+  out = out.replaceAll('@astryxdesign/vega', '@syntrofic/vega');
+  // Keep display titles that still refer to the upstream product name.
+  if (packageName === '@astryxdesign/core') {
+    out = out.replace(/\bReact components\b/g, 'Vue 3 components');
+    out = out.replace(/\breact\b(?=\s+>=)/gi, 'vue');
+  }
+  return out;
+}
+
 function stripHtmlComments(text) {
   return text.replace(/<!--[\s\S]*?-->[ \t]*\n?/g, '');
 }
@@ -151,10 +169,10 @@ const documented = DOCUMENTED_PACKAGES.map(slug => {
   const {manifest, packagePath, readme, changelog} = record;
   if (readme == null) throw new Error(`Missing README for ${manifest.name}`);
   const isCore = manifest.name === '@astryxdesign/core';
-  const body = packagePageBody(readme, {
+  const body = rewriteForVuePort(packagePageBody(readme, {
     stripIntro: isCore,
     stripSections: isCore ? ['Quick Start', 'Resources', 'Astryx CLI'] : [],
-  });
+  }), manifest.name);
   const sections = splitReadmeSections(body).map(([heading, sectionBody]) => {
     const id = heading
       .toLowerCase()

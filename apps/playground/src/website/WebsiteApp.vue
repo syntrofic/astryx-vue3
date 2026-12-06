@@ -13,6 +13,7 @@ import SiteFooter from './site/SiteFooter.vue';
 import HomePage from './pages/HomePage.vue';
 import './website.css';
 import './upstream-static.css';
+import './upstream-block-static.css';
 
 // 非首页按路由懒加载：7 套主题 CSS 与 174 个组件预览只在对应页面加载，
 // 避免首屏 bundle 过大（官方站点同样是按路由分包）。

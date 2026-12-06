@@ -1,0 +1,231 @@
+/* Upstream live-docsite rules for classes that only appear in captured
+ * example-block HTML (data/example-blocks/*.json) and are absent from
+ * upstream-static.css — e.g. per-block StyleX classes such as the Toolbar
+ * Table Filter search slot. Extracted verbatim from astryx.atmeta.com
+ * /_next/static/css by tools in astryx-vue3-engineer-tmp/r3/missing.mjs.
+ * Every selector here matches only those captured-HTML classes. */
+@layer astryx-base{.xrjygrn{--_richtext-document-direction:ltr}}
+@layer astryx-base{.x1qgjean{--astryx-section-padding-inline-end:var(--spacing-1)}}
+@layer astryx-base{.xcfn0br{--astryx-section-padding-inline-start:var(--spacing-1)}}
+@layer astryx-base{.xss4jc1:dir(rtl){--_richtext-document-direction:rtl}}
+@layer astryx-base{.x1k4tb9n:not(#\#):not(#\#):not(#\#){font-style:italic}}
+@layer astryx-base{.x1597r2g:not(#\#):not(#\#):not(#\#){scrollbar-width:thin}}
+@layer astryx-base{.x2dh0mw:is([dir=auto]):not(#\#):not(#\#):not(#\#),.xz38kqs:not([dir]):not(#\#):not(#\#):not(#\#){direction:var(--_richtext-document-direction,inherit)}}
+@layer astryx-base{.x199tud:not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:calc(-1 * var(--spacing-1))}}
+@layer astryx-base{.x18pneqc:not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:calc(var(--spacing-3))}}
+@layer astryx-base{.x1uy92hs:not(#\#):not(#\#):not(#\#):not(#\#){margin-top:calc(-1 * var(--spacing-1))}}
+@layer astryx-base{.x1ftnraw:not(#\#):not(#\#):not(#\#):not(#\#){margin-top:calc(var(--spacing-3))}}
+@layer astryx-base{.x7ep2pv:not(#\#):not(#\#):not(#\#):not(#\#){max-width:680px}}
+@layer astryx-base{.x65nank:not(#\#):not(#\#):not(#\#):not(#\#){min-height:auto}}
+@layer astryx-base{.x4xegtk:not(#\#):not(#\#):not(#\#):not(#\#){top:var(--spacing-0)}}
+@layer astryx-base{.xe66n16:is([data-lexical-decorator-boundary]:first-child+:where(.xe66n16)):not(#\#):not(#\#):not(#\#):not(#\#){margin-top:var(--spacing-0)}}
+@layer astryx-base{.x1vugyqv:has(+[data-lexical-decorator-boundary]:last-child):not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:var(--spacing-0)}}
+@layer astryx-base{.xnhvf09:first-child:not(#\#):not(#\#):not(#\#):not(#\#){margin-top:var(--spacing-0)}}
+@layer astryx-base{.xfo59cc:last-child:not(#\#):not(#\#):not(#\#):not(#\#){margin-bottom:var(--spacing-0)}}
+.pt8hc1d{--_layout-flush-block-end:initial}
+.pu9n9za{--_layout-flush-block-start:initial}
+.p52i7cl{--container-max-height:initial}
+.p479rhq{--layout-alignment-width:initial}
+.p1vpwbdg{--layout-content-width:initial}
+.p1hpo1yp{--table-bulk-actions-space:calc(var(--size-element-sm) + var(--spacing-2) + var(--spacing-2) + var(--spacing-4))}
+@layer priority2{.pln7xf2{font:inherit}}
+@layer priority2{.p15r89dc{grid-area:1/1}}
+@layer priority2{.p1ghz6dp{margin:0}}
+@layer priority2{.p1lzef3d{margin:calc(-1 * var(--spacing-1))}}
+@layer priority2{.p1shk3sm{padding:var(--spacing-4)}}
+@layer priority3{.p1r7ld26{border-color:currentColor}}
+@layer priority3{.pad5do{border-color:var(--color-accent)}}
+@layer priority3{.pvy26l8{border-color:var(--color-border-emphasized)}}
+@layer priority3{.p14i3s5s{border-color:var(--color-border)}}
+@layer priority3{.p16rqkct{border-radius:50%}}
+@layer priority3{.p1hviunn{border-radius:var(--radius-container)}}
+@layer priority3{.ph6dtrn{border-radius:var(--radius-element)}}
+@layer priority3{.px3sua9{border-radius:var(--radius-inner)}}
+@layer priority3{.png3xce{border-style:none}}
+@layer priority3{.p1y0btm7{border-style:solid}}
+@layer priority3{.pc342km{border-width:0}}
+@layer priority3{.pmkeg23{border-width:1px}}
+@layer priority3{.p1litavf{border-width:var(--border-width)}}
+@layer priority3{.pmrne29{gap:1cqi}}
+@layer priority3{.p1jnr06f{gap:4px}}
+@layer priority3{.pzye2dw{gap:var(--spacing-1)}}
+@layer priority3{.p1txdalj{gap:var(--spacing-2)}}
+@layer priority3{.pjcht0a{gap:var(--spacing-3)}}
+@layer priority3{.p1a2a7pz{outline:none}}
+@layer priority3{.pb3r6kr{overflow:hidden}}
+@layer priority3{.pt970qd{padding-block:0}}
+@layer priority3{.p1vofgu7{padding-block:var(--spacing-1-5)}}
+@layer priority3{.pu0wf1k{padding-block:var(--spacing-1)}}
+@layer priority3{.pce4md1{padding-block:var(--spacing-2)}}
+@layer priority3{.paope02{padding-inline:12px}}
+@layer priority3{.pf314gf{padding-inline:var(--spacing-2)}}
+@layer priority3{.prrkdod{padding-inline:var(--spacing-3)}}
+@layer priority3{.p1ku5rj1{place-items:center}}
+@layer priority3{.p1im9xz6{transition:translate var(--duration-medium) var(--ease-move)}}
+@layer priority3{@media (prefers-reduced-motion:reduce){.p9kvfbb.p9kvfbb{transition:none}}}
+@layer priority3{@media (hover:hover){.p1ww4t2b.p1ww4t2b:hover{border-color:var(--color-border-emphasized)}}}
+@layer priority4{.p1pha0wt{align-items:baseline}}
+@layer priority4{.p6s0dn4{align-items:center}}
+@layer priority4{.p1hz03ct{aspect-ratio:5/7}}
+@layer priority4{.pjbqb8w{background-color:initial}}
+@layer priority4{.p1ewilqj{background-color:var(--color-accent)}}
+@layer priority4{.p1de1mus{background-color:var(--color-background-card)}}
+@layer priority4{.pwmxj5m{background-color:var(--color-background-muted)}}
+@layer priority4{.p1cibrc5{background-color:var(--color-background-red)}}
+@layer priority4{.p10xzikg{background-color:var(--color-background-surface)}}
+@layer priority4{.p17x4s8c{background-color:var(--color-neutral)}}
+@layer priority4{.p1heor9g{color:inherit}}
+@layer priority4{.p17wrial{color:var(--color-on-accent)}}
+@layer priority4{.p1tgivj0{color:var(--color-text-primary)}}
+@layer priority4{.p1joocv1{color:var(--color-text-red)}}
+@layer priority4{.pv1l7n4{color:var(--color-text-secondary)}}
+@layer priority4{.p1lfs0n9{column-gap:var(--spacing-1)}}
+@layer priority4{.p12h1iku{container-type:inline-size}}
+@layer priority4{.p1jm3nie{cursor:grab}}
+@layer priority4{.p1ypdohk{cursor:pointer}}
+@layer priority4{.p1ed109x{cursor:text}}
+@layer priority4{.p1lliihq{display:block}}
+@layer priority4{.p78zum5{display:flex}}
+@layer priority4{.prvj5dj{display:grid}}
+@layer priority4{.pdt5ytf{flex-direction:column}}
+@layer priority4{.p1c4vz4f{flex-grow:0}}
+@layer priority4{.p1iyjqo2{flex-grow:1}}
+@layer priority4{.p2lah0s{flex-shrink:0}}
+@layer priority4{.ps83m0k{flex-shrink:1}}
+@layer priority4{.pjb2p0i{font-family:inherit}}
+@layer priority4{.p1g81bgm{font-family:var(--font-family-heading)}}
+@layer priority4{.p10t0vyq{font-size:12cqi}}
+@layer priority4{.p19ydiq5{font-size:14cqi}}
+@layer priority4{.posj86m{font-size:18px}}
+@layer priority4{.pspbpu{font-size:22cqi}}
+@layer priority4{.p1qlqyl8{font-size:inherit}}
+@layer priority4{.p2mo6ok{font-weight:var(--font-weight-semibold)}}
+@layer priority4{.pzdfhi{grid-template-columns:minmax(150px,1fr) repeat(4,44px)}}
+@layer priority4{.p185a7wo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@layer priority4{.p6ec99f{grid-template-rows:1fr 1fr}}
+@layer priority4{.pc8icb0{isolation:isolate}}
+@layer priority4{.pl56j7k{justify-content:center}}
+@layer priority4{.p1clpfr8{letter-spacing:-.05em}}
+@layer priority4{.po5v014{line-height:1}}
+@layer priority4{.p15bjb6t{line-height:inherit}}
+@layer priority4{.p1p6z8al{margin-inline-end:-116px}}
+@layer priority4{.p13fj5qh{margin-inline-start:8px}}
+@layer priority4{.p1uczgqu{outline-color:transparent}}
+@layer priority4{.p1wfwxd8{outline-offset:0}}
+@layer priority4{.p1eqjuhu{outline-offset:var(--focus-outline-offset)}}
+@layer priority4{.p1t137rt{outline-style:none}}
+@layer priority4{.paatb59{outline-style:solid}}
+@layer priority4{.p1k57tk5{outline-width:0}}
+@layer priority4{.pc3y57i{padding-inline-end:116px}}
+@layer priority4{.p1vsv5vr{padding-inline-start:var(--spacing-1)}}
+@layer priority4{.p47corl{pointer-events:none}}
+@layer priority4{.p10l6tqk{position:absolute}}
+@layer priority4{.p1n2onr6{position:relative}}
+@layer priority4{.p7wzq59{position:sticky}}
+@layer priority4{.pqt23wl{resize:horizontal}}
+@layer priority4{.p1qul50q{rotate:180deg}}
+@layer priority4{.p185mbhu{scrollbar-gutter:stable}}
+@layer priority4{.p1rohswg{scrollbar-width:none}}
+@layer priority4{.p2b8uid{text-align:center}}
+@layer priority4{.p1yc453h{text-align:start}}
+@layer priority4{.p1w2vvpw{text-wrap:balance}}
+@layer priority4{.p19jd1h0{transform:rotate(180deg)}}
+@layer priority4{.p13b0p5u{transition-property:none}}
+@layer priority4{.pv8yd0l{translate:var(--x-translate)}}
+@layer priority4{.p87ps6o{user-select:none}}
+@layer priority4{.plshs6z{visibility:hidden}}
+@layer priority4{.puxw1ft{white-space:nowrap}}
+@layer priority4{.p1vjfegm{z-index:1}}
+@layer priority4{.p6bitvs:has(input:focus-visible),.pjc0agd:has(>input:focus-visible){outline-color:var(--focus-outline-color)}}
+@layer priority4{.p1y3100z:has(>input:focus-visible){outline-offset:var(--focus-outline-offset)}}
+@layer priority4{.pu7f8k0:has(>input:focus-visible){outline-style:var(--focus-outline-style)}}
+@layer priority4{.p19h5306:has(>input:focus-visible),.p1wtjzjv:has(input:focus-visible){outline-width:var(--focus-outline-width)}}
+@layer priority4{@media (hover:hover){.p140uwzg.p140uwzg:hover{color:var(--color-text-primary)}}}
+@layer priority5{.pib2hle{border-bottom-color:var(--color-border-emphasized)}}
+@layer priority5{.p92x3c3{border-bottom-width:var(--border-width)}}
+@layer priority5{.p1dzgtdc{bottom:13%}}
+@layer priority5{.p1vri90f{bottom:3cqi}}
+@layer priority5{.pqtp20y{height:0}}
+@layer priority5{.p5yr21d{height:100%}}
+@layer priority5{.p1ymw6g{height:160px}}
+@layer priority5{.plup9mm{height:16px}}
+@layer priority5{.pc9qbxq{height:36px}}
+@layer priority5{.pt7dq6l{height:auto}}
+@layer priority5{.pspwwzx{left:17%}}
+@layer priority5{.p1jwc8kl{left:3cqi}}
+@layer priority5{.p4d5cxa{margin-bottom:var(--spacing-6)}}
+@layer priority5{.pcsaf9d{margin-top:var(--spacing-1)}}
+@layer priority5{.p159tps6{max-height:640px}}
+@layer priority5{.p7ab17h{max-height:none}}
+@layer priority5{.p193iq5w{max-width:100%}}
+@layer priority5{.pxc7z9f{max-width:360px}}
+@layer priority5{.p1oc4otl{max-width:40ch}}
+@layer priority5{.p1lr1uin{max-width:420px}}
+@layer priority5{.p1x1rfll{max-width:none}}
+@layer priority5{.p1ba4aug{min-height:40px}}
+@layer priority5{.peuugli{min-width:0}}
+@layer priority5{.p1i9suas{min-width:120px}}
+@layer priority5{.pbp2bmv{min-width:12cqi}}
+@layer priority5{.p1u2d2a2{min-width:280px}}
+@layer priority5{.p17y4j5z{min-width:96px}}
+@layer priority5{.p1pshirs{min-width:fit-content}}
+@layer priority5{.pw2csxc{overflow-x:auto}}
+@layer priority5{.p1odjw0f{overflow-y:auto}}
+@layer priority5{.pwib8y2{padding-bottom:8px}}
+@layer priority5{.pj6n6fc{padding-top:2cqi}}
+@layer priority5{.pzdgnf2{padding-top:var(--table-bulk-actions-space)}}
+@layer priority5{.pen93vm{right:17%}}
+@layer priority5{.p1de7je1{right:3cqi}}
+@layer priority5{.p13vifvy{top:0}}
+@layer priority5{.pqglv4n{top:13%}}
+@layer priority5{.p1r9eegd{top:3cqi}}
+@layer priority5{.ph8yej3{width:100%}}
+@layer priority5{.pygnafs{width:120px}}
+@layer priority5{.pl0us3e{width:164px}}
+@layer priority5{.p1lbbhfs{width:28cqi}}
+@layer priority5{.p1m258z3{width:320px}}
+@layer priority5{.pht4xr3{width:480px}}
+@layer priority5{.pezivpi{width:max-content}}
+[data-home-page] .astryx-pagination button[aria-label="Go to next page"],[data-home-page] .astryx-pagination button[aria-label="Go to previous page"]{display:none}
+[data-theme-preview=true] .astryx-top-nav{background:var(--color-background-body);backdrop-filter:none}
+[data-themes-card-preview] .astryx-top-nav{background:var(--color-background-body)!important;backdrop-filter:none!important}
+@layer astryx-base{.x3hmg27{--_astryx-press-scale:initial}}
+@layer astryx-base{.xpw4547{--_container-corner-end-end:var(--_container-radius-end-end,var(--_container-radius-bottom-right,var(--_container-radius)))}}
+@layer astryx-base{.xq4anu0{--_container-corner-end-start:var(--_container-radius-end-start,var(--_container-radius-bottom-left,var(--_container-radius)))}}
+@layer astryx-base{.x11dm7pc{--_container-corner-start-end:var(--_container-radius-start-end,var(--_container-radius-top-right,var(--_container-radius)))}}
+@layer astryx-base{.xfarsq0{--_container-corner-start-start:var(--_container-radius-start-start,var(--_container-radius-top-left,var(--_container-radius)))}}
+@layer astryx-base{.xd4m54m{--_container-radius:var(--_card-radius)}}
+@layer astryx-base{.x16nkayv{--_container-radius-bottom-left:initial}}
+@layer astryx-base{.x1hyysxr{--_container-radius-bottom-right:initial}}
+@layer astryx-base{.xoeycjn{--_container-radius-end-end:initial}}
+@layer astryx-base{.x4q77x8{--_container-radius-end-start:initial}}
+@layer astryx-base{.xzrbcu0{--_container-radius-start-end:initial}}
+@layer astryx-base{.x2iuq4j{--_container-radius-start-start:initial}}
+@layer astryx-base{.x1uknvjc{--_container-radius-top-left:initial}}
+@layer astryx-base{.xfkmyfw{--_container-radius-top-right:initial}}
+@layer astryx-base{.x1inm0ov{--_nested-press-paint:initial}}
+@layer astryx-base{.x393ysl{--_nested-press-rest:transparent}}
+@layer astryx-base{.x1ifqpnq:dir(rtl){--_container-corner-end-end:var(--_container-radius-end-end,var(--_container-radius-bottom-left,var(--_container-radius)))}}
+@layer astryx-base{.xqswtue:dir(rtl){--_container-corner-end-start:var(--_container-radius-end-start,var(--_container-radius-bottom-right,var(--_container-radius)))}}
+@layer astryx-base{.x62e3mr:dir(rtl){--_container-corner-start-end:var(--_container-radius-start-end,var(--_container-radius-top-left,var(--_container-radius)))}}
+@layer astryx-base{.x1b3j5y1:dir(rtl){--_container-corner-start-start:var(--_container-radius-start-start,var(--_container-radius-top-right,var(--_container-radius)))}}
+@layer astryx-base{@media (hover:hover){.x11b6s13.x11b6s13.x11b6s13:hover:where(:not(:disabled,[aria-disabled=true])){--_nested-press-rest:var(--color-overlay-hover)}}}
+@layer astryx-base{@media (forced-colors:active){.x1n2ykn.x1n2ykn:not(#\#):not(#\#){border-color:Highlight}}}
+@layer astryx-base{.xjc3rfe:not(#\#):not(#\#):not(#\#){border-end-end-radius:calc(var(--size-element-sm) / 2)}}
+@layer astryx-base{.x6en5u8:not(#\#):not(#\#):not(#\#){border-end-start-radius:2px}}
+@layer astryx-base{.x1096wwc:not(#\#):not(#\#):not(#\#){border-start-end-radius:calc(var(--size-element-sm) / 2)}}
+@layer astryx-base{.x404ayl:not(#\#):not(#\#):not(#\#){border-start-start-radius:calc(var(--size-element-sm) / 2)}}
+@layer astryx-base{.xcydmya:not(#\#):not(#\#):not(#\#){box-shadow:0 0 0 2px var(--color-accent),var(--shadow-med)}}
+@layer astryx-base{.x16pb8o4:not(#\#):not(#\#):not(#\#){text-align:-webkit-match-parent;text-align:match-parent}}
+@layer astryx-base{.x1bd091l:not(#\#):not(#\#):not(#\#){transform-origin:left bottom}}
+@layer astryx-base{.x1e8gyo7:not(#\#):not(#\#):not(#\#){transition-duration:calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))}}
+@layer astryx-base{.x1cfhozu:not(#\#):not(#\#):not(#\#){transition-duration:calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + .01s * var(--_astryx-reduced-motion, 0))}}
+@layer astryx-base{.x42ix7q.x42ix7q:active:where(:not(:disabled,[aria-disabled=true],[aria-expanded=true][aria-haspopup]:not([aria-haspopup=false]))):not(#\#):not(#\#):not(#\#){transform:scale(var(--_astryx-press-scale,.98))}}
+@layer astryx-base{.x173emx3:is([dir=rtl] :where(.x173emx3)):not(#\#):not(#\#):not(#\#){transform-origin:right bottom}}
+@layer astryx-base{@media (forced-colors:active){.x438xzl.x438xzl:not(#\#):not(#\#):not(#\#){background-color:currentColor}}}
+@layer astryx-base{@media (forced-colors:active){.xwaqzdf.xwaqzdf:not(#\#):not(#\#):not(#\#){box-shadow:none}}}
+@layer astryx-base{@media (forced-colors:active){.x1q73b31.x1q73b31:not(#\#):not(#\#):not(#\#){color:inherit}}}
+@layer astryx-base{.xhvz8ur.xhvz8ur:active:where(:not(:disabled,[aria-disabled=true])):not(#\#):not(#\#):not(#\#){background-color:var(--_nested-press-paint,var(--color-overlay-pressed))}}
+@layer astryx-base{.x1f78atu.x1f78atu:active:where(:not(:disabled,[aria-disabled=true])):not(#\#):not(#\#):not(#\#){background-image:linear-gradient(var(--_nested-press-paint,var(--color-overlay-pressed)),var(--_nested-press-paint,var(--color-overlay-pressed)))}}
+@layer astryx-base{@media (hover:hover){.x10lwrn7.x10lwrn7.x10lwrn7:active:where(:not(:disabled,[aria-disabled=true])):not(#\#):not(#\#):not(#\#){background-image:linear-gradient(var(--_nested-press-paint,var(--color-overlay-pressed)),var(--_nested-press-paint,var(--color-overlay-pressed)))}}}
+@layer astryx-base{.x14l7nz5:first-child:not(#\#):not(#\#):not(#\#):not(#\#){margin-top:0}}

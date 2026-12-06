@@ -71,8 +71,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
             :data="params.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
             :columns="tableFor(params, 'param')"
             density="spacious"
-            dividers="rows"
-            vertical-align="top" />
+            dividers="rows" />
         </div>
         <!-- Official: VStack gap 8px of (Divider + item) wrappers, including a
              leading divider. Hiding only <table> left TableShell in this
@@ -87,9 +86,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
                 <Badge v-if="row.required" label="required" variant="info" />
               </HStack>
               <TypeRefText :text="formatType(row.type, row.default)" :type-refs="row.typeRefs" :type-defs="typeDefs" />
-              <Text type="body" color="secondary">
-                <MarkdownText :children="row.description || ''" />
-              </Text>
+              <MarkdownText v-if="row.description" type="body" color="secondary" :children="row.description" />
             </VStack>
           </div>
           </VStack>
@@ -104,8 +101,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
             :data="returns.map(row => ({...row, formattedType: formatType(row.type, row.default)})) as Record<string, unknown>[]"
             :columns="tableFor(returns, 'return')"
             density="spacious"
-            dividers="rows"
-            vertical-align="top" />
+            dividers="rows" />
         </div>
         <div class="cd-hook-signature__stack">
           <VStack :gap="2">
@@ -116,9 +112,7 @@ function tableFor(rows: Array<HookParamDoc | HookReturnDoc>, kind: 'param' | 're
                 <Text type="code" color="primary" weight="bold" text-wrap="nowrap">{{ row.name }}</Text>
               </HStack>
               <TypeRefText :text="formatType(row.type, row.default)" :type-refs="row.typeRefs" :type-defs="typeDefs" />
-              <Text type="body" color="secondary">
-                <MarkdownText :children="row.description || ''" />
-              </Text>
+              <MarkdownText v-if="row.description" type="body" color="secondary" :children="row.description" />
             </VStack>
           </div>
           </VStack>

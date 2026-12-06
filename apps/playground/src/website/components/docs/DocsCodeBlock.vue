@@ -7,6 +7,7 @@ import {computed} from 'vue';
 import {VStack} from '@syntrofic/core/Layout';
 import {Text} from '@syntrofic/core/Text';
 import {CodeBlock} from '@syntrofic/core/CodeBlock';
+import {vPortStems} from './portStem';
 
 const META_COPYRIGHT_HEADER_RE =
   /^(\uFEFF?(?:#![^\r\n]*(?:\r?\n))?)\/\/ Copyright \(c\) Meta Platforms, Inc\. and affiliates\.\r?\n(?:\r?\n)*/;
@@ -21,9 +22,11 @@ const stripped = computed(() => props.code.replace(META_COPYRIGHT_HEADER_RE, '$1
 </script>
 
 <template>
-  <VStack :gap="1" class="docs-code-block">
+  <VStack v-port-stems :gap="1" class="docs-code-block">
     <Text v-if="label" type="supporting" color="secondary">{{ label }}</Text>
+    <!-- key: v-port-stems splits line text nodes; remount instead of patching them. -->
     <CodeBlock
+      :key="stripped"
       :code="stripped"
       :language="lang"
       :has-copy-button="true"
