@@ -6,7 +6,8 @@ const navMenuEntry = fileURLToPath(
 );
 
 export function referenceComponentEntrypoints({dir, name}) {
-  // Drag and the promoted Core entries were introduced after the original baseline.
+  // These fixtures exercise the corresponding 0.7.23 Core entry points.
+  if (name === 'ChatSendButton') return ['@astryxdesign/core-next/Chat'];
   if (['Icon', 'CommentPin', 'SelectableCardGroup', 'TransferList', 'Timestamp'].includes(dir)) {
     return [`@astryxdesign/core-next/${dir}`];
   }

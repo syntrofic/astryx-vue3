@@ -70,15 +70,16 @@
   .astryx-tab-list > .astryx-tab-scroll-button--end {
     inset-inline-end: calc(-1 * var(--_tab-reach-end));
   }
-  .astryx-tab-strip > :is([data-tab-value], [data-tab-menu]) {
+  /* Custom stops use data-tab-value for navigation but own their padding. */
+  .astryx-tab-strip > :is(.astryx-tab, .astryx-tab-menu) {
     --_tab-inset-inline-start: var(--spacing-3);
     --_tab-inset-inline-end: var(--spacing-3);
     padding-inline: var(--_tab-inset-inline-start) var(--_tab-inset-inline-end);
   }
-  .astryx-tab-strip > :is([data-tab-value], [data-tab-menu]):first-child {
+  .astryx-tab-strip > :is(.astryx-tab, .astryx-tab-menu):first-child {
     margin-inline-start: calc(min(var(--_tab-list-inset-start), var(--_tab-host-inset-start)) - min(var(--_tab-inset-inline-start), var(--_tab-host-inset-start)));
   }
-  .astryx-tab-strip > :nth-last-child(1 of [data-tab-value], [data-tab-menu]) {
+  .astryx-tab-strip > :nth-last-child(1 of .astryx-tab, .astryx-tab-menu) {
     margin-inline-end: calc(min(var(--_tab-list-inset-end), var(--_tab-host-inset-end)) - min(var(--_tab-inset-inline-end), var(--_tab-host-inset-end)));
   }
   .astryx-tab-strip .astryx-tab-indicator {

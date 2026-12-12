@@ -11,7 +11,9 @@
     :class="['astryx-chat-send-button', props.className]"
     :style="[toStyle(props.xstyle), props.style]">
     <template #icon>
-      <ChatIconNode :node="currentIcon" />
+      <ChatIconNode v-if="isStopShown" :node="props.stopIcon ?? defaultStopIcon" />
+      <ChatIconNode v-else-if="props.sendIcon !== undefined" :node="props.sendIcon" />
+      <ComponentIcon v-else slot="chat-send-button-send" fallback="arrowUp" color="inherit" />
     </template>
   </Button>
 </template>
@@ -41,7 +43,7 @@
 import {computed, useTemplateRef} from 'vue';
 import {toStyle} from '../../utils';
 import {Button} from '../Button';
-import {useIcon} from '../Icon';
+import {ComponentIcon, useIcon} from '../Icon';
 import {ChatIconNode} from './ChatIconNode';
 import {useChatComposerContext} from './ChatContext';
 import {useChatTranslate} from './i18n';
@@ -71,13 +73,6 @@ const isDisabled = computed(() => props.isDisabled ?? !(context?.canSend ?? fals
 const onStop = computed(() => props.onStop ?? context?.onStop);
 
 const defaultStopIcon = useIcon('stop');
-const defaultSendIcon = useIcon('arrowUp');
-const currentIcon = computed(() =>
-  isStopShown.value
-    ? (props.stopIcon ?? defaultStopIcon.value)
-    : (props.sendIcon ?? defaultSendIcon.value),
-);
-
 const label = computed(() =>
   isStopShown.value
     ? translate('@astryx.chatSendButton.stop')

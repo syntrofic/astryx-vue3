@@ -198,8 +198,11 @@ async function walkSourceFiles(dir, out = []) {
   return out;
 }
 
+// These entries extend or replace the older cached CSS specs.
+const nextStyles = new Set(['CommentPin', 'TransferList', 'SelectableCardGroup', 'Timestamp']);
+
 async function extractOfficial(component) {
-  const useNextStyles = ['CommentPin', 'TransferList', 'SelectableCardGroup', 'Timestamp'].includes(component);
+  const useNextStyles = nextStyles.has(component);
   const dir = join(useNextStyles ? join(ROOT, '.reference/node_modules/@astryxdesign/core-next/src') : OFFICIAL_SRC_DIR, component);
   let files;
   try {
@@ -1061,7 +1064,7 @@ async function compareComponent(component) {
   const rules = parseCssDeclarations(allCss);
   const oursByProp = aggregateDeclarations(rules);
 
-  const spec = await loadSpec(component);
+  const spec = nextStyles.has(component) ? null : await loadSpec(component);
   // 正式 n/a 登记（组件目录 parity-css.config.json 或 spec 顶层字段）。
   const registration = await loadRegistration(component, spec?.raw ?? null);
 
@@ -1077,7 +1080,7 @@ async function compareComponent(component) {
   } else {
     official = await extractOfficial(component);
     entries = buildOfficialEntries(official.groups);
-    dataSource = 'spec: live-extract（docs/specs/css 缺失，直接从官方源码提取）';
+    dataSource = nextStyles.has(component) ? 'spec: live-extract (0.7.23)' : 'spec: live-extract (0.7.17)';
     specSource = official.files;
   }
 

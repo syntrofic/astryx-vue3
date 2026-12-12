@@ -45,6 +45,14 @@ describe('ChatSendButton — SSR', () => {
     expect(html).toContain('data-size="sm"');
   });
 
+  it('resolves the send slot by default and respects an explicit null without dropping the label', async () => {
+    expect(await renderSsr({})).toContain('<svg');
+    const hidden = await renderSsr({sendIcon: null});
+    expect(hidden).not.toContain('<svg');
+    expect(hidden).toContain('aria-label="Send"');
+    expect(await renderSsr({sendIcon: null, isStopShown: true})).toContain('<svg');
+  });
+
   it('自定义 sendIcon 字符串渲染为图标内容', async () => {
     const html = await renderSsr({sendIcon: 'S', isDisabled: false});
     expect(html).toContain('S');

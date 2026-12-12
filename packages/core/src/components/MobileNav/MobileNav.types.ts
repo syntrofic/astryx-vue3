@@ -11,7 +11,6 @@ import type {XStyle} from '../../utils';
 export interface MobileNavProps {
   /** Additional classes on the navigation surface. */
   className?: string;
-  xstyle?: XStyle;
   /**
    * 抽屉是否打开。在 AppShell 内由上下文管理；独立使用时可由该 prop 控制。
    */
