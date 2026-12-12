@@ -6,6 +6,10 @@ const navMenuEntry = fileURLToPath(
 );
 
 export function referenceComponentEntrypoints({dir, name}) {
+  // Drag and the promoted Core entries were introduced after the original baseline.
+  if (["Icon", "CommentPin", "SelectableCardGroup", "TransferList"].includes(dir)) {
+    return [`@astryxdesign/core-next/${dir}`];
+  }
   // NavMenu is shipped as an implementation detail of the navigation headings.
   if (dir === 'NavMenu') return [navMenuEntry];
   return [

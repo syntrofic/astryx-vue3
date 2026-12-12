@@ -21,6 +21,7 @@ import type {CardVariant} from '../Card';
  * 被官方组件消费，因此显式声明。
  */
 export interface SelectableCardProps {
+  value?: never;
   /** Additional class on the card surface. */
   className?: string;
 
@@ -83,4 +84,11 @@ export interface SelectableCardProps {
    * Vue 版接受普通 CSS 属性对象或数组，合并进根元素内联样式（ADR-5）。
    */
   xstyle?: XStyle;
+}
+
+/** A card whose selection and form value are owned by SelectableCardGroup. */
+export interface SelectableCardMemberProps extends Omit<SelectableCardProps, 'isSelected' | 'onChange' | 'value'> {
+  value: string;
+  isSelected?: never;
+  onChange?: never;
 }

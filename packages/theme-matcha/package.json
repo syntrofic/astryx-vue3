@@ -1,6 +1,7 @@
 {
   "name": "@syntrofic/theme-matcha",
-  "version": "0.7.18",
+  "version": "0.7.19",
+  "private": true,
   "description": "Earthy greens with a calm, organic feel. Naturalistic and grounded, great for wellness or content-first apps.",
   "license": "MIT",
   "repository": {
@@ -64,7 +65,6 @@
     "@syntrofic/core": "workspace:*"
   },
   "publishConfig": {
-    "access": "public",
     "exports": {
       ".": {
         "import": {

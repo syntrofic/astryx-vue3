@@ -15,6 +15,6 @@
 import SelectableCard from './SelectableCard.vue';
 import './pressOverlay.css';
 
-export type {SelectableCardProps} from './SelectableCard.types';
+export type {SelectableCardProps, SelectableCardMemberProps} from './SelectableCard.types';
 
 export {SelectableCard};

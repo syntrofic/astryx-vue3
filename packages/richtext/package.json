@@ -1,6 +1,7 @@
 {
   "name": "@syntrofic/richtext",
-  "version": "0.7.18",
+  "version": "0.7.19",
+  "private": true,
   "description": "Lexical rich text editor and viewer for Syntrofic Vue applications.",
   "license": "MIT",
   "repository": {
@@ -60,7 +61,6 @@
     "vue": "^3.5.0"
   },
   "publishConfig": {
-    "access": "public",
     "exports": {
       ".": {
         "types": "./src/index.ts",

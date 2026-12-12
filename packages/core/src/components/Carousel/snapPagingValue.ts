@@ -14,6 +14,7 @@
  * 品牌和附件注册由同页的 Vue Core 副本共享。
  */
 
+import {markRaw} from 'vue';
 import {isRtlElement} from './carouselDom';
 import {sharedWeakMap, sharedWeakSet} from '../../utils/sharedRealm';
 
@@ -72,7 +73,8 @@ const attachments = sharedWeakMap<HTMLElement, SnapPagingAttachment>('carousel/s
 
 /** A `SnapPaging` value that attaches with `attach`. */
 export function makeSnapPaging(attach: Attach): SnapPaging {
-  const value: SnapPagingValue = {attach};
+  // Keep WeakSet identity when a consumer stores the paging value in a ref.
+  const value: SnapPagingValue = markRaw({attach});
   values.add(value);
   return value as unknown as SnapPaging;
 }

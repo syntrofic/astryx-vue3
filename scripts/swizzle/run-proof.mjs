@@ -36,7 +36,12 @@ const alternateExport = {
   core__SnapPaging: 'useSnapPaging',
   core__Swipe: 'createSwipe',
 };
-const samples = {...coreSamples, ...labChartSamples, ...labSamples, ...richTextSamples};
+const samples = {
+  ...coreSamples, ...labChartSamples, ...labSamples, ...richTextSamples,
+  core__CommentPin: labSamples.lab__CommentPin,
+  core__SelectableCardGroup: labSamples.lab__SelectableCardGroup,
+  core__TransferList: labSamples.lab__TransferList,
+};
 const smokeProps = {
   core__AlertDialog: {isOpen: true, title: 'Delete file?', description: 'This cannot be undone.', actionLabel: 'Delete'},
   core__Badge: {label: 'Active'},
@@ -313,6 +318,10 @@ async function serverRender(project, packages, key) {
     if (nonVisual.has(key)) return null;
     const html = await module.renderProof();
     if (!/<main data-proof="[^"]+">/.test(html)) throw new Error('SSR did not render the proof root.');
+    if (key === 'core__CodeBlock' && (!html.includes('data-language="tsx"') ||
+        !html.includes('astryx-token-') || !html.includes('Hello'))) {
+      throw new Error('CodeBlock SSR did not render the highlighted TSX example.');
+    }
     return html;
   } finally {
     await server.close();

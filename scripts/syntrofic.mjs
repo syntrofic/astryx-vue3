@@ -206,6 +206,7 @@ const rootHelp = () => [
   'Commands:',
   '  init, upgrade, doctor                  Install, refresh, and verify project guidance',
   '  component, hook, search, docs, template  Read the Vue design-system catalog',
+  '  swizzle                                 Copy Vue source for customization',
   `  theme editor   Make and change a theme one checked change at a time (dials, tokens, part styles), with previews`,
   '',
   `Run \`${EDITOR} --help\` for the theme editor.`,
@@ -565,7 +566,9 @@ export async function cli(argv = process.argv.slice(2)) {
       const {projectCommands, run} = await import('../packages/cli/src/cli.mjs');
       if (projectCommands.includes(group)) {
         const {buildCatalog} = await import('./build-cli-catalog.mjs');
-        const code = await run(argv, {loadCatalog: buildCatalog});
+        const loadSwizzle = group === 'swizzle'
+          ? (await import('./swizzle/swizzle.mjs')).workspaceSwizzleSource : undefined;
+        const code = await run(argv, {loadCatalog: buildCatalog, loadSwizzle});
         if (code) process.exitCode = code;
         return;
       }

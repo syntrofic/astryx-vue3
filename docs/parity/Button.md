@@ -59,8 +59,8 @@
 
 官方 `Button.tsx:937-950, 1141-1161, 1232-1244`：`useTooltip({placement:'above', isEnabled: tooltip != null})`
 → `describedByProp`（与调用方 `aria-describedby` 组合）+ `renderTooltip`（context 层，SSR
-只输出惰性哨兵）。Vue 版复用 `components/Tooltip` 的 sibling 模式 + `components/Layer`
-的 `useLayerId`，把同一形状复刻出来。
+只输出惰性哨兵）。Vue 版直接绑定 `useTooltip` 的触发器，按钮自行组合 `aria-describedby`。
+这能避免提示与名称相同时，客户端再给按钮追加重复的描述，比如对话框的关闭按钮。
 
 | 分支 | 官方 React SSR | Vue SSR | 结果 |
 | --- | --- | --- | --- |
@@ -73,9 +73,8 @@
 
 实现要点：
 
-- 层 id 用 `useLayerId()`（`v-N` → `_R_N_`），同时写入 `aria-describedby` 与 Layer 的
-  `id`，所以打开态 `document.getElementById(describedBy)` 能找到 `role="tooltip"` 表面
-  （单测 locked）；关闭态是悬空引用，L2 的文档顺序归一化两侧一致。
+- `useTooltip().describedBy` 提供 Layer 的 ID。提示内容不同于名称时，按钮将该 ID
+  追加到调用方提供的描述之后。常规非空提示在客户端挂载后即可找到对应元素，关闭时保持隐藏。
 - `ButtonRoot.ts` 是内部「根形态开关」：无 tooltip 返回单根 vnode（保留单根契约，
   IconButton/ToggleButton/ClearButton 等包装组件与既有测试不受影响），有 tooltip 返回
   `[元素, 层]` Fragment（官方 React Fragment 同构）。挂载后一旦渲染过 tooltip 层就保持

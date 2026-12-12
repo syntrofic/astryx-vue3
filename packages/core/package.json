@@ -1,6 +1,7 @@
 {
   "name": "@syntrofic/core",
-  "version": "0.7.18",
+  "version": "0.7.19",
+  "private": true,
   "description": "Astryx-compatible design system components for Vue.",
   "license": "MIT",
   "repository": {
@@ -365,7 +366,6 @@
     "vue": "^3.5.0"
   },
   "publishConfig": {
-    "access": "public",
     "exports": {
       ".": {
         "types": "./dist-types/index.d.ts",

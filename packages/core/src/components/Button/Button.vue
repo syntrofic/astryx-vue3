@@ -47,18 +47,8 @@
         <CutTextTooltip :anchor="rootEl" :content="cutLabelText" @hide="cutLabel.hide" />
       </Teleport>
     </component>
-    <!--
-      官方 `{tooltip ? tooltipHook.renderTooltip(tooltip) : null}`（Button.tsx:1235）：
-      useTooltip 走 context 层，SSR 只输出一个惰性 `<template>` 哨兵（真实提示表面在
-      客户端挂载后才渲染）。这里复用 Tooltip 的 sibling 模式（无默认插槽 → 只渲染层），
-      层 id 由 Button 的 useLayerId() 提供，使 SSR 的 aria-describedby 与运行时层 id 同源。
-    -->
     <template #layer>
-      <Tooltip
-        :id="tooltipId"
-        :anchor="rootEl"
-        :content="tooltip"
-        :is-enabled="tooltip != null" />
+      <TooltipLayer />
     </template>
   </ButtonRoot>
 </template>
@@ -91,7 +81,7 @@
  *   驱动 loading；`isInterruptible` 时 loading 延迟 spinner；
  * - 初始就是 loading 时，播报区先挂载为空、下一帧才写入 "Loading"
  *   （屏幕阅读器会跳过「挂载即有内容」的 live region）；
- * - `tooltip` 走 Tooltip 的 sibling 模式复用 Tooltip/Layer 子系统：SSR 输出
+ * - `tooltip` 通过 useTooltip 复用 Tooltip/Layer 子系统：SSR 输出
  *   `aria-describedby` + 惰性 `<template>` 哨兵（与官方 useTooltip 的 context 层
  *   逐字符同形），客户端挂载后悬停/聚焦渲染真实提示表面；tooltip 与可访问名完全
  *   相同时不输出 aria-describedby（官方 isTooltipName）。
@@ -114,9 +104,8 @@ import {useButtonGroup} from '../ButtonGroup';
 import {IconDefaultSizeProvider} from '../Icon/IconDefaultSizeContext';
 import {useInputGroupContext, useInputGroupInternal} from '../InputGroup/InputGroupContext';
 import {groupStyles as inputGroupStyles, inputGroupItemProps} from '../InputGroup/groupStyles';
-import {useLayerId} from '../Layer';
 import {Spinner} from '../Spinner';
-import {Tooltip} from '../Tooltip';
+import {useTooltip} from '../Tooltip';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {useLinkComponent} from '../Link';
 import {ButtonRoot} from './ButtonRoot';
@@ -289,15 +278,14 @@ function callerAttrString(name: string): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
-/**
- * 层 id（= 官方 `useTooltip().describedBy`，内部 `useId()`）。
- *
- * 官方 useTooltip 每次渲染都调用（即使 `isEnabled` 为 false），Vue 侧同样无条件取
- * 一个 id，保持 React 的 useId 调用时机。`useLayerId()` 把 Vue 的 `v-N` 映射成
- * React 同形 `_R_N_`：SSR 关闭态层只输出 `<template>` 哨兵，`aria-describedby`
- * 是悬空引用，L2 按文档顺序归一化时两侧才能对齐（id 不透明，不影响运行时）。
- */
-const tooltipId = useLayerId();
+// As in Button.tsx, the hook handles interaction, while Button alone owns
+// aria-describedby. The Tooltip wrapper would append its id on mount even
+// when the tooltip repeats the accessible name.
+const tooltipHook = useTooltip({
+  placement: 'above',
+  get isEnabled() { return props.tooltip != null; },
+});
+const TooltipLayer = () => tooltipHook.renderTooltip(props.tooltip);
 
 function isVNodeValue(value: unknown): value is VNode {
   return (
@@ -365,7 +353,7 @@ const isTooltipName = computed(
 const describedBy = computed<string | undefined>(() => {
   if (props.tooltip == null || isTooltipName.value) return undefined;
   return (
-    [callerAttrString('aria-describedby'), tooltipId]
+    [callerAttrString('aria-describedby'), tooltipHook.describedBy]
       .filter(Boolean)
       .join(' ') || undefined
   );
@@ -537,6 +525,9 @@ const rootStyle = computed(() =>
 // ref 转发（官方 React ref → 根元素；Vue 暴露 el + focus/blur）
 // ---------------------------------------------------------------------------
 const rootEl = shallowRef<HTMLElement | null>(null);
+watch([rootEl, () => props.tooltip != null], ([element, enabled]) => {
+  tooltipHook.ref(enabled ? element : null);
+}, {flush: 'post'});
 const labelEl = shallowRef<HTMLSpanElement | null>(null);
 const canShowCutLabel = computed(() => !props.isIconOnly && props.tooltip == null);
 const cutLabel = useCutTextOnKeyboardFocus({

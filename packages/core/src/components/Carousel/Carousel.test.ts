@@ -16,6 +16,7 @@ import {
   Fragment,
   h,
   nextTick,
+  ref,
   type Component,
   type VNode,
 } from 'vue';
@@ -23,6 +24,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import Carousel from './Carousel.vue';
+import {makeSnapPaging} from './snapPagingValue';
 import {useSnapPaging} from './useSnapPaging';
 import type {CarouselHandle} from './Carousel.types';
 
@@ -114,6 +116,13 @@ describe('Carousel — SSR 结构与 APG 语义', () => {
     expect(matches.length).toBe(2);
   });
 
+  it('label 优先命名 region 和滚动区，不透传为无效 HTML 属性', async () => {
+    const html = await renderSsr({label: 'Team members', 'aria-label': 'Legacy'}, {default: twoSlides});
+    expect(html.match(/aria-label="Team members"/g)).toHaveLength(2);
+    expect(html).not.toContain('Legacy');
+    expect(html).not.toContain(' label=');
+  });
+
   it('滚动区：role=group、focus owner 标记、tabindex=-1（SSR 无溢出）', async () => {
     const html = await renderSsr({}, {default: twoSlides});
     expect(html).toContain('class="astryx-carousel-scroller');
@@ -168,6 +177,51 @@ describe('Carousel — SSR 结构与 APG 语义', () => {
 });
 
 describe('Carousel — 客户端溢出与导航按钮', () => {
+  it('父组件更新插槽时同步更新内容与读屏编号', async () => {
+    const count = ref(2);
+    const wrapper = mount({
+      render() {
+        const items = Array.from({length: count.value}, (_, i) => h('div', String(i)));
+        return h(Carousel, {hasButtons: false}, {default: () => items});
+      },
+    });
+    const slides = () => wrapper.findAll('[aria-roledescription="slide"]');
+    expect(slides()).toHaveLength(2);
+    count.value = 3;
+    await nextTick();
+    expect(slides().map(slide => slide.attributes('aria-label'))).toEqual([
+      'Slide 1 of 3', 'Slide 2 of 3', 'Slide 3 of 3',
+    ]);
+    expect(slides()[2]?.text()).toBe('2');
+    wrapper.unmount();
+  });
+
+  it('RTL 下尾端是负方向，到达边缘后焦点回到滚动区', async () => {
+    const wrapper = mount(Carousel as Component, {
+      attachTo: document.body,
+      slots: {default: twoSlides},
+    });
+    try {
+      await nextTick();
+      const scroller = scrollerOf(wrapper);
+      scroller.style.direction = 'rtl';
+      const {scrollBy} = stubScrollMethods(scroller);
+      setScrollMetrics(scroller, {scrollWidth: 300, clientWidth: 100, scrollLeft: 0});
+      await nextTick();
+      const next = navButtons(wrapper)[1]!.element as HTMLButtonElement;
+      next.focus();
+      expect(document.activeElement).toBe(next);
+      next.click();
+      expect(scrollBy).toHaveBeenCalledWith({left: -100, behavior: 'smooth'});
+      setScrollMetrics(scroller, {scrollLeft: -200});
+      await nextTick();
+      expect(next.getAttribute('aria-disabled')).toBe('true');
+      expect(document.activeElement).toBe(scroller);
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('无溢出时按钮禁用、滚动区不进 Tab 序', async () => {
     const wrapper = await mountCarousel();
     const scroller = scrollerOf(wrapper);
@@ -278,6 +332,32 @@ describe('Carousel — imperative handle (defineExpose)', () => {
 });
 
 describe('Carousel — SnapPaging 值', () => {
+  it('响应式分页值保持身份，替换实例不中断当前分页；重新启用时挂载新实例', async () => {
+    const detach = vi.fn();
+    const attach = vi.fn(() => ({detach, move: vi.fn(), moveHeld: vi.fn()}));
+    const detachReplacement = vi.fn();
+    const replacement = vi.fn(() => ({detach: detachReplacement, move: vi.fn(), moveHeld: vi.fn()}));
+    const paging = ref<ReturnType<typeof makeSnapPaging> | boolean>(makeSnapPaging(attach));
+    const wrapper = mount({
+      render: () => h(Carousel, {hasSnap: paging.value, hasButtons: false}, {default: twoSlides}),
+    });
+    await nextTick();
+    expect(attach).toHaveBeenCalledTimes(1);
+    const next = makeSnapPaging(replacement);
+    paging.value = next;
+    await nextTick();
+    expect(detach).not.toHaveBeenCalled();
+    expect(replacement).not.toHaveBeenCalled();
+    paging.value = true;
+    await nextTick();
+    expect(detach).toHaveBeenCalledTimes(1);
+    paging.value = next;
+    await nextTick();
+    expect(replacement).toHaveBeenCalledTimes(1);
+    wrapper.unmount();
+    expect(detachReplacement).toHaveBeenCalledTimes(1);
+  });
+
   it('useSnapPaging() 作为 hasSnap：data-snap=snap，按钮走分页接管并落到停止点', async () => {
     vi.useFakeTimers();
     try {

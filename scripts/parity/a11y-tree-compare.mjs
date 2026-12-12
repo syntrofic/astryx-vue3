@@ -6,16 +6,13 @@
  *
  * For each shared case the script mounts the Vue storybook fixture (through
  * the acceptance harness plugin) and the upstream React oracle renderer (the
- * pinned @astryxdesign/core 0.7.17 dist served through a dedicated Vite
+ * pinned @astryxdesign/core dist served through a dedicated Vite
  * server), drives both into an equivalent state with the same interaction
  * script, captures the Chromium accessibility tree through the CDP
  * Accessibility domain, normalizes volatile ids and re-parents structural
  * noise, then diffs the role/name/state structure recursively.
  *
- * Why the live oracle: /tmp/astryx-pinned-0b48882 has no installed
- * node_modules and its storybook requires a full workspace install plus a
- * generated i18n runtime — booting it is impractical in this environment.
- * However .reference/node_modules contains the upstream package as a built
+ * .reference/node_modules contains the upstream package as a built
  * ESM dist together with react/react-dom 19, so the upstream components run
  * client-side in a real browser through Vite. That is a stronger oracle than
  * static structural expectations: the comparison covers the actual upstream
@@ -280,7 +277,9 @@ async function captureSide(browser, url, ready, interact, settle) {
   });
   page.on('pageerror', error => pageErrors.push(String(error.message ?? error).slice(0, 400)));
   try {
-    await page.goto(url, {waitUntil: 'domcontentloaded'});
+    // The first local Vite navigation compiles the whole dependency graph.
+    // Keep the actual fixture readiness and interaction deadlines separate.
+    await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 120_000});
     await ready(page);
     await page.waitForTimeout(300);
     if (interact) {
@@ -315,6 +314,9 @@ async function main() {
     : a11yCases;
   if (!selected.length) throw new Error('no cases matched the filter');
 
+  const {version} = JSON.parse(await readFile(
+    resolve(referenceNodeModules, '@astryxdesign/core/package.json'), 'utf8',
+  ));
   const fixturePlugin = acceptanceFixturePlugin();
   const [vueServer, oracleServer] = await Promise.all([
     bootVueServer(fixturePlugin).catch(error => ({error})),
@@ -377,6 +379,9 @@ async function main() {
         result.reactConsoleErrors = reactCapture.consoleErrors.slice(0, 5);
         result.vuePageErrors = vueCapture.pageErrors.slice(0, 5);
         result.reactPageErrors = reactCapture.pageErrors.slice(0, 5);
+        if (!result.vueNodes || !result.reactNodes) {
+          throw new Error('An empty accessibility tree cannot establish parity.');
+        }
         const diffs = [];
         const count = Math.max(vueCapture.forest.length, reactCapture.forest.length);
         for (let index = 0; index < count; index += 1) {
@@ -392,6 +397,7 @@ async function main() {
         }
         if (vueCapture.pageErrors.length) {
           result.errors.push(`vue page error: ${vueCapture.pageErrors[0]}`);
+          result.status = 'error';
         }
         if (options.verbose || process.env.A11Y_TREE_DEBUG) {
           result.vueTree = vueCapture.forest;
@@ -423,7 +429,7 @@ async function main() {
     counts,
     method: {
       capture: 'Chromium CDP Accessibility.getFullAXTree (Playwright 1.65 removed page.accessibility; only Chromium exposes an accessibility-tree protocol)',
-      oracle: 'live upstream @astryxdesign/core 0.7.17 dist rendered client-side through Vite with react/react-dom 19 from .reference/node_modules',
+      oracle: `live upstream @astryxdesign/core ${version} dist rendered client-side through Vite with react/react-dom 19 from .reference/node_modules`,
       normalization: 'ignored nodes dropped; InlineTextBox/LineBreak/none/RootWebArea pruned with children folded up; unnamed generic containers pruned; id-reference properties (describedby/labelledby/controls/owns/activedescendant) normalized to presence booleans',
       comparison: 'recursive role/name/property/value comparison in document order',
     },
@@ -435,7 +441,7 @@ async function main() {
   console.log(`a11y-tree-compare: ${report.status.toUpperCase()} pass=${counts.pass} diff=${counts.diff} error=${counts.error}`);
   console.log(`json: ${jsonPath}`);
   console.log(`summary: ${markdownPath}`);
-  return counts.error ? 2 : 0;
+  return counts.error ? 2 : counts.diff ? 1 : 0;
 }
 
 function markdown(report) {

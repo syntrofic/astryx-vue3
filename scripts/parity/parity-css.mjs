@@ -199,7 +199,8 @@ async function walkSourceFiles(dir, out = []) {
 }
 
 async function extractOfficial(component) {
-  const dir = join(OFFICIAL_SRC_DIR, component);
+  const promoted = ['CommentPin', 'TransferList', 'SelectableCardGroup'].includes(component);
+  const dir = join(promoted ? join(ROOT, '.reference/node_modules/@astryxdesign/core-next/src') : OFFICIAL_SRC_DIR, component);
   let files;
   try {
     files = await walkSourceFiles(dir);
@@ -246,6 +247,7 @@ function buildOfficialEntries(groups) {
       entries.push({
         label,
         group: group.styleVar,
+        selectors: [],
         key: key.key,
         dynamic: key.dynamic,
         file: group.file,
@@ -1081,6 +1083,20 @@ async function compareComponent(component) {
 
   // 声明必须可渲染：把 CSS 规则分成「任何 .vue 模板都能渲染」与「声明面占位」两组。
   // `renderClasses` 是误报白名单（静态分析识别不到的运行时类名，需在 config 里写原因）。
+  // AppShell applies layoutReset, a composition of two external StyleX groups.
+  // Compare their values as well as their names, even when using cached specs.
+  if (component === 'AppShell') {
+    const layout = join(OFFICIAL_SRC_DIR, 'Layout');
+    const shared = [];
+    for (const name of ['overlayPaddingReset.stylex.ts', 'layoutReset.ts']) {
+      const file = join(layout, name);
+      const {groups} = extractStylexStyles(await readFile(file, 'utf8'), file);
+      if (!groups.length) throw new Error(`Missing shared layout reset: ${name}`);
+      shared.push(...groups);
+    }
+    entries = [...entries, ...buildOfficialEntries(shared)];
+  }
+
   const reachability =
     rules.length > 0
       ? await buildReachability(component, rules, new Set(registration.renderClasses.keys()))

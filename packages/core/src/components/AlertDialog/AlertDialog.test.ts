@@ -62,6 +62,18 @@ describe('AlertDialog (SSR)', () => {
     expect(html).toContain('astryx-stack');
   });
 
+  it('keeps inline labels and description on the outermost preview element', async () => {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = await renderSSR({isInline: true});
+    const root = wrapper.firstElementChild!;
+    expect(root.classList.contains('astryx-dialog')).toBe(true);
+    for (const attr of ['aria-labelledby', 'aria-describedby']) {
+      const id = root.getAttribute(attr);
+      expect(id).toBeTruthy();
+      expect(root.querySelector(`[id="${id}"]`)).not.toBeNull();
+    }
+  });
+
   it('resolves title/description id references to existing elements', async () => {
     const html = await renderSSR();
     const labelledBy = /aria-labelledby="([^"]+)"/.exec(html)?.[1];

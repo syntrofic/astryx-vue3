@@ -97,10 +97,9 @@ export interface CarouselProps {
    * @default undefined
    */
   padding?: SpacingStep;
-  /**
-   * Accessible label for the carousel region（官方 `aria-label`）。
-   * @default 'Carousel'
-   */
+  /** Name of the region and its scrollable group. Takes precedence over aria-label. */
+  label?: string;
+  /** Fallback accessible name supported by Astryx 0.7.17. */
   ariaLabel?: string;
   /**
    * Imperative handle（官方 `handleRef`）。Vue 优先用组件 ref + defineExpose；

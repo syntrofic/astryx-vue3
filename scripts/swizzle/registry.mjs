@@ -24,6 +24,9 @@ VisuallyHidden
 `.trim().split(/\s+/);
 
 const coreSubpaths = {NavItem: 'NavItem/navItemStyles.stylex'};
+// Astryx Core 0.7.23 promoted these families from Lab. Keep the Lab names
+// available, but copy the implementation rather than the compatibility barrel.
+const promoted = ['CommentPin', 'SelectableCardGroup', 'TransferList'];
 
 // Components and documented family members under the integration manifests in
 // Astryx 0b48882df9c0bf8e49c8f7306737b6972c8dcd15.
@@ -128,46 +131,56 @@ function packageSources(root, directory) {
   return {packageName, exportsMap, packageRoot, realPackageRoot};
 }
 
-function runtimeExport(entry) {
-  return typeof entry === 'string' ? entry : entry?.import ?? entry?.default;
+function sourceExport(entry) {
+  // Production exports may point to dist/*.js. Swizzling always needs the
+  // original Vue/TypeScript entry, including when the package was just built.
+  const candidates = typeof entry === 'string' ? [entry] :
+    [entry?.source, entry?.development, entry?.import, entry?.default, entry?.types];
+  return candidates.find(path => typeof path === 'string' &&
+    path.startsWith('./src/') && /\.(ts|vue)$/u.test(path) && !path.endsWith('.d.ts'));
 }
 
 /**
  * Resolve the Vue package source entries for the pinned Core and integration
  * components. Core's explicit exports override its component wildcard.
  * @param {string} root Workspace directory containing packages/core.
- * @returns {{packageName: string, component: string, exportPath: string, source: string}[]}
+ * @returns {{packageName: string, component: string, exportPath: string, source: string, sourcePackageName?: string}[]}
  */
 export function listVueSwizzleTargets(root) {
   const {packageName, exportsMap, packageRoot, realPackageRoot} = packageSources(root, 'core');
   const targets = [];
-  for (const component of pinnedCoreFamilies) {
+  for (const component of [...pinnedCoreFamilies, ...promoted]) {
     const exportName = coreSubpaths[component] ?? component;
     const subpath = `./${exportName}`;
     const direct = Object.hasOwn(exportsMap, subpath);
     const entry = direct ? exportsMap[subpath] : exportsMap['./*'];
-    const target = runtimeExport(entry);
+    const target = sourceExport(entry);
     const source = sourceFile(
       packageRoot,
       realPackageRoot,
       direct || typeof target !== 'string' ? target : target.replaceAll('*', exportName),
     );
-    if (source) {
-      targets.push({packageName, component, exportPath: `${packageName}/${exportName}`, source});
-    }
+    if (!source) throw new Error(`Missing Swizzle source for ${packageName}/${exportName}.`);
+    targets.push({packageName, component, exportPath: `${packageName}/${exportName}`, source});
   }
   for (const [directory, entries] of Object.entries(pinnedIntegrations)) {
     const manifestPath = resolve(root, 'packages', directory, 'package.json');
     if (!existsSync(manifestPath)) continue;
     const owner = packageSources(root, directory);
     const resolveSource = path => sourceFile(owner.packageRoot, owner.realPackageRoot, path);
-    if (!resolveSource(runtimeExport(owner.exportsMap['.']))) continue;
+    if (!resolveSource(sourceExport(owner.exportsMap['.']))) {
+      throw new Error(`Missing Swizzle source entry for ${owner.packageName}.`);
+    }
 
     for (const [component, path] of entries.slice().sort(([a], [b]) => a.localeCompare(b))) {
-      const source = resolveSource(path);
-      if (source) {
-        targets.push({packageName: owner.packageName, component, exportPath: owner.packageName, source});
+      if (directory === 'lab' && promoted.includes(component)) {
+        const core = targets.find(item => item.packageName === packageName && item.component === component);
+        targets.push({...core, packageName: owner.packageName, exportPath: owner.packageName, sourcePackageName: packageName});
+        continue;
       }
+      const source = resolveSource(path);
+      if (!source) throw new Error(`Missing Swizzle source for ${owner.packageName}/${component}.`);
+      targets.push({packageName: owner.packageName, component, exportPath: owner.packageName, source});
     }
   }
   return targets;

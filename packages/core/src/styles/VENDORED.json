@@ -27,11 +27,13 @@
       ],
       "path": "packages/theme-neutral",
       "themeCss": {
+        "upstreamSha256": "7b87f44cf2e3000e1aa5e94cff5ccfcee9c665e886657082508854c373dc1bf5",
+        "controlBorderFrom": "@astryxdesign/theme-neutral@0.7.23",
         "path": "packages/theme-neutral/src/theme.css",
-        "sha256": "7b87f44cf2e3000e1aa5e94cff5ccfcee9c665e886657082508854c373dc1bf5",
-        "bytes": 30284,
-        "variableDefinitions": 284,
-        "uniqueVariables": 199,
+        "sha256": "1674978848477315815801605b643936f6dc2df5cb6d9858c5739cf213953019",
+        "bytes": 30342,
+        "variableDefinitions": 285,
+        "uniqueVariables": 200,
         "layerBlocks": 4
       },
       "fontsCss": {
@@ -57,11 +59,13 @@
       ],
       "path": "packages/theme-butter",
       "themeCss": {
+        "upstreamSha256": "ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df",
+        "controlBorderFrom": "@astryxdesign/theme-butter@0.7.23",
         "path": "packages/theme-butter/src/theme.css",
-        "sha256": "ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df",
-        "bytes": 73388,
-        "variableDefinitions": 523,
-        "uniqueVariables": 205,
+        "sha256": "c58f5d61d4fd661d71511af98017e5b552b4918d4f4fe4f3f8f7a82aedc77771",
+        "bytes": 73446,
+        "variableDefinitions": 524,
+        "uniqueVariables": 206,
         "layerBlocks": 4
       },
       "fontsCss": {
@@ -87,11 +91,13 @@
       ],
       "path": "packages/theme-chocolate",
       "themeCss": {
+        "upstreamSha256": "30d22b67f8fd626f8da09c17bb138289eb234ddd1146c8e8f62d4decbdfb07cb",
+        "controlBorderFrom": "@astryxdesign/theme-chocolate@0.7.23",
         "path": "packages/theme-chocolate/src/theme.css",
-        "sha256": "30d22b67f8fd626f8da09c17bb138289eb234ddd1146c8e8f62d4decbdfb07cb",
-        "bytes": 27546,
-        "variableDefinitions": 280,
-        "uniqueVariables": 199,
+        "sha256": "a1d83973f22bd4a8bdaa73d4b35b4c06dd67c88523ea419432bba5d3f2608cbc",
+        "bytes": 27604,
+        "variableDefinitions": 281,
+        "uniqueVariables": 200,
         "layerBlocks": 4
       },
       "fontsCss": {
@@ -116,11 +122,13 @@
       ],
       "path": "packages/theme-gothic",
       "themeCss": {
+        "upstreamSha256": "2bc5e88e1e5ba7cd1788c75fe7dbfbe63fe6ec053f83fe1ccce893d4fdb64200",
+        "controlBorderFrom": "@astryxdesign/theme-gothic@0.7.23",
         "path": "packages/theme-gothic/src/theme.css",
-        "sha256": "2bc5e88e1e5ba7cd1788c75fe7dbfbe63fe6ec053f83fe1ccce893d4fdb64200",
-        "bytes": 30320,
-        "variableDefinitions": 386,
-        "uniqueVariables": 200,
+        "sha256": "09b2e1c64bd0eddc502da280941d623e1554b86cc013686c4f33c3822aa45c2e",
+        "bytes": 30357,
+        "variableDefinitions": 387,
+        "uniqueVariables": 201,
         "layerBlocks": 3
       },
       "fontsCss": {
@@ -146,11 +154,13 @@
       ],
       "path": "packages/theme-matcha",
       "themeCss": {
+        "upstreamSha256": "d903d20244c2eb08c1f3ba3623bdaa2220ef83e3086dca9a18fc4191233bd66e",
+        "controlBorderFrom": "@astryxdesign/theme-matcha@0.7.23",
         "path": "packages/theme-matcha/src/theme.css",
-        "sha256": "d903d20244c2eb08c1f3ba3623bdaa2220ef83e3086dca9a18fc4191233bd66e",
-        "bytes": 23528,
-        "variableDefinitions": 238,
-        "uniqueVariables": 214,
+        "sha256": "646ad3c2a699fea162161cfd944477afa2de0878395585e7dac31b5dbc678fde",
+        "bytes": 23586,
+        "variableDefinitions": 239,
+        "uniqueVariables": 215,
         "layerBlocks": 3
       },
       "fontsCss": {
@@ -176,11 +186,13 @@
       ],
       "path": "packages/theme-stone",
       "themeCss": {
+        "upstreamSha256": "3cc115a6e94407cfc3a05d0de4dc3fdee6259591e0a01c19815f472c7ef39e47",
+        "controlBorderFrom": "@astryxdesign/theme-stone@0.7.23",
         "path": "packages/theme-stone/src/theme.css",
-        "sha256": "3cc115a6e94407cfc3a05d0de4dc3fdee6259591e0a01c19815f472c7ef39e47",
-        "bytes": 36161,
-        "variableDefinitions": 342,
-        "uniqueVariables": 199,
+        "sha256": "8afe04e8dec74a6fcb748b4172d3300d7cc0fd1c49871653be4146f021f61ec8",
+        "bytes": 36219,
+        "variableDefinitions": 343,
+        "uniqueVariables": 200,
         "layerBlocks": 4
       },
       "fontsCss": {
@@ -206,11 +218,13 @@
       ],
       "path": "packages/theme-y2k",
       "themeCss": {
+        "upstreamSha256": "3b3f89f622cf7eb0d7f5844e9ac1f2c04e57db6bc3c02208a9d0124fc2932b37",
+        "controlBorderFrom": "@astryxdesign/theme-y2k@0.7.23",
         "path": "packages/theme-y2k/src/theme.css",
-        "sha256": "3b3f89f622cf7eb0d7f5844e9ac1f2c04e57db6bc3c02208a9d0124fc2932b37",
-        "bytes": 63180,
-        "variableDefinitions": 410,
-        "uniqueVariables": 212,
+        "sha256": "3d275b9a890b30aa61e4aebfee4669b6a5315c019d7e3cf6e7fca4aa0f5eb57a",
+        "bytes": 63238,
+        "variableDefinitions": 411,
+        "uniqueVariables": 213,
         "layerBlocks": 3
       },
       "fontsCss": {
@@ -236,8 +250,8 @@
       "path": "packages/theme-neutral/src/theme.css",
       "source": "@astryxdesign/theme-neutral/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "7b87f44cf2e3000e1aa5e94cff5ccfcee9c665e886657082508854c373dc1bf5",
-      "bytes": 30284
+      "sha256": "1674978848477315815801605b643936f6dc2df5cb6d9858c5739cf213953019",
+      "bytes": 30342
     },
     {
       "path": "packages/theme-neutral/src/fonts.css",
@@ -313,8 +327,8 @@
       "path": "packages/theme-butter/src/theme.css",
       "source": "@astryxdesign/theme-butter/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df",
-      "bytes": 73388
+      "sha256": "c58f5d61d4fd661d71511af98017e5b552b4918d4f4fe4f3f8f7a82aedc77771",
+      "bytes": 73446
     },
     {
       "path": "packages/theme-butter/src/fonts.css",
@@ -586,8 +600,8 @@
       "path": "packages/theme-chocolate/src/theme.css",
       "source": "@astryxdesign/theme-chocolate/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "30d22b67f8fd626f8da09c17bb138289eb234ddd1146c8e8f62d4decbdfb07cb",
-      "bytes": 27546
+      "sha256": "a1d83973f22bd4a8bdaa73d4b35b4c06dd67c88523ea419432bba5d3f2608cbc",
+      "bytes": 27604
     },
     {
       "path": "packages/theme-chocolate/src/fonts.css",
@@ -866,8 +880,8 @@
       "path": "packages/theme-gothic/src/theme.css",
       "source": "@astryxdesign/theme-gothic/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "2bc5e88e1e5ba7cd1788c75fe7dbfbe63fe6ec053f83fe1ccce893d4fdb64200",
-      "bytes": 30320
+      "sha256": "09b2e1c64bd0eddc502da280941d623e1554b86cc013686c4f33c3822aa45c2e",
+      "bytes": 30357
     },
     {
       "path": "packages/theme-gothic/src/fonts.css",
@@ -1181,8 +1195,8 @@
       "path": "packages/theme-matcha/src/theme.css",
       "source": "@astryxdesign/theme-matcha/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "d903d20244c2eb08c1f3ba3623bdaa2220ef83e3086dca9a18fc4191233bd66e",
-      "bytes": 23528
+      "sha256": "646ad3c2a699fea162161cfd944477afa2de0878395585e7dac31b5dbc678fde",
+      "bytes": 23586
     },
     {
       "path": "packages/theme-matcha/src/fonts.css",
@@ -1447,8 +1461,8 @@
       "path": "packages/theme-stone/src/theme.css",
       "source": "@astryxdesign/theme-stone/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "3cc115a6e94407cfc3a05d0de4dc3fdee6259591e0a01c19815f472c7ef39e47",
-      "bytes": 36161
+      "sha256": "8afe04e8dec74a6fcb748b4172d3300d7cc0fd1c49871653be4146f021f61ec8",
+      "bytes": 36219
     },
     {
       "path": "packages/theme-stone/src/fonts.css",
@@ -1846,8 +1860,8 @@
       "path": "packages/theme-y2k/src/theme.css",
       "source": "@astryxdesign/theme-y2k/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "3b3f89f622cf7eb0d7f5844e9ac1f2c04e57db6bc3c02208a9d0124fc2932b37",
-      "bytes": 63180
+      "sha256": "3d275b9a890b30aa61e4aebfee4669b6a5315c019d7e3cf6e7fca4aa0f5eb57a",
+      "bytes": 63238
     },
     {
       "path": "packages/theme-y2k/src/fonts.css",

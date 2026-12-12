@@ -6,6 +6,7 @@ interface GroupContext {
   readonly groupName: string;
   readonly submitName: string;
   readonly isDisabled: boolean;
+  readonly isClearable: boolean;
   isSelected(value: string): boolean;
   change(value: string, selected: boolean): void;
 }

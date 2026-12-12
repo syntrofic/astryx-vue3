@@ -1,6 +1,7 @@
 {
   "name": "@syntrofic/theme-y2k",
-  "version": "0.7.18",
+  "version": "0.7.19",
+  "private": true,
   "displayName": "Y2K Theme",
   "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
   "license": "MIT",
@@ -65,7 +66,6 @@
     "@syntrofic/core": "workspace:*"
   },
   "publishConfig": {
-    "access": "public",
     "exports": {
       ".": {
         "import": {

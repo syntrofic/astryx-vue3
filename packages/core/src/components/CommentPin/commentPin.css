@@ -2,7 +2,7 @@
 @layer astryx-base {
   .astryx-comment-pin {
     --_comment-pin-height: var(--size-element-sm);
-    --_comment-pin-face: 22px;
+    --_comment-pin-face: 20px;
     appearance: none;
     box-sizing: border-box;
     position: relative;
@@ -22,6 +22,7 @@
     border-end-end-radius: calc(var(--_comment-pin-height) / 2);
     border-end-start-radius: 2px;
     background-color: var(--color-background-popover);
+    background-image: none;
     box-shadow: var(--shadow-med);
     color: var(--color-text-secondary);
     font-family: var(--font-family-body);
@@ -36,13 +37,13 @@
   .astryx-comment-pin[data-size="md"] { --_comment-pin-height: var(--size-element-md); --_comment-pin-face: 24px; }
   .astryx-comment-pin[data-size="lg"] { --_comment-pin-height: var(--size-element-lg); --_comment-pin-face: 28px; }
   .astryx-comment-pin:is([data-grouped], [data-unread]) { justify-content: flex-start; gap: var(--spacing-1); }
-  .astryx-comment-pin[data-selected] {
+  .astryx-comment-pin[data-highlighted] {
     forced-color-adjust: none;
     opacity: 1;
     box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-med);
   }
-  .astryx-comment-pin[data-dimmed]:not([data-selected], [aria-disabled="true"]) { opacity: .4; }
-  .astryx-comment-pin[aria-disabled="true"] { opacity: .45; cursor: default; }
+  .astryx-comment-pin[data-dimmed]:not([data-highlighted], [aria-disabled="true"]) { opacity: .4; }
+  .astryx-comment-pin[aria-disabled="true"] { opacity: .5; cursor: default; }
   .astryx-comment-pin__avatar-rail,
   .astryx-comment-pin__trailing { display: inline-flex; align-items: center; }
   .astryx-comment-pin__avatar-rail { flex-shrink: 0; }
@@ -55,15 +56,15 @@
     background-color: var(--color-accent);
   }
   @media (forced-colors: active) {
-    .astryx-comment-pin[data-selected] {
+    .astryx-comment-pin[data-highlighted] {
       border-color: Highlight;
       background-color: Highlight;
       color: HighlightText;
       box-shadow: none;
     }
-    .astryx-comment-pin[data-dimmed]:not([data-selected], [aria-disabled="true"]),
+    .astryx-comment-pin[data-dimmed]:not([data-highlighted], [aria-disabled="true"]),
     .astryx-comment-pin[aria-disabled="true"] { opacity: 1; }
-    .astryx-comment-pin[aria-disabled="true"]:not([data-selected]) { border-color: GrayText; color: GrayText; }
+    .astryx-comment-pin[aria-disabled="true"]:not([data-highlighted]) { border-color: GrayText; color: GrayText; }
     .astryx-comment-pin .astryx-comment-pin__unread-dot { color: inherit; background-color: currentColor; }
   }
 }

@@ -50,7 +50,7 @@ Vue 版 `Theme` 组件需要在容器上输出 `data-astryx-theme="<slug>"`，�
 
 - `@astryxdesign/core@0.7.17` — MIT（`reset.css` 首行保留官方版权声明）。
 - `@astryxdesign/theme-<slug>@0.7.17` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。
-- 复制过程**不做任何改写**：逐字节 vendor，不添加头注释，sha256 与官方完全一致；来源/版本/许可记录在
+- 主题 CSS 补入 0.7.23 的 `--color-border-control`。来源、版本和许可记录在
   `packages/theme-<slug>/README.md` 与本目录 `VENDORED.json`。
 
 ## 幂等重建

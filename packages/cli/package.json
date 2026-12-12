@@ -1,6 +1,7 @@
 {
   "name": "@syntrofic/cli",
-  "version": "0.7.18",
+  "version": "0.7.19",
+  "private": true,
   "description": "Project setup and versioned Vue documentation for Syntrofic UI.",
   "license": "MIT",
   "repository": {
@@ -22,14 +23,10 @@
   "files": [
     "bin",
     "src",
-    "dist/catalog.json"
+    "dist"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "test": "node --test",
-    "build": "node ../../scripts/build-cli-catalog.mjs",
-    "prepack": "node ../../scripts/build-cli-catalog.mjs"
+    "build": "node ../../scripts/build-cli-catalog.mjs && node ../../scripts/swizzle/build-catalog.mjs"
   }
 }

@@ -16,10 +16,10 @@ wrap-around（`hasLoop`）与命令式滚动控制。实现 WAI-ARIA APG carouse
 | `Carousel.vue` | SFC + `<style>`（官方 4 组 stylex + gap/padding 查表逐条翻译） |
 | `Carousel.types.ts` | `CarouselProps` / `CarouselHandle` / `CarouselHandleRef`（+ `SnapPaging` 再导出） |
 | `Carousel.fixtures.ts` | 28 条 parity fixtures（gap 7 档、padding 11 档、snap/loop/aria-label/文本 children…） |
-| `Carousel.test.ts` | 19 个用例（APG 语义、溢出测量、按钮可用性、wheel、handle、SnapPaging） |
+| `Carousel.test.ts` | APG 语义、动态插槽、溢出测量、RTL 焦点交接、按钮可用性、wheel、handle、SnapPaging |
 | （无 `*.i18n.ts`） | 文案走共享 i18n：`useComponentTranslator` + `generated-english/Carousel`（2026-11-25 替换） |
 | `carouselDom.ts` | `isRtlElement`（re-export 共享 `composables/gestures/domUtils`）/ `prefersReducedMotion`（共享 `composables/mediaQuery` 原语）/ `clamp` |
-| `useShownScrollOverflow.ts` | 溢出测量（scroll + ResizeObserver + MutationObserver，1px tolerance）+ `followShown`（held 行显示位置 / 交还后延迟一帧重测） |
+| `../../composables/useScrollOverflow.ts` | 溢出测量（scroll + ResizeObserver + MutationObserver，1px tolerance）+ `followShown`（held 行显示位置 / 交还后延迟一帧重测） |
 | `snapPagingValue.ts` | `SnapPaging` 值品牌 / attach / move / moveHeld + 官方停止点测量（held 读、末页 skip、RTL） |
 | `useSnapPaging.ts` | 官方 `@astryxdesign/core/SnapPaging`：`useSnapPaging` + held-row 轨道 + pager（接管/速度→停止点/惯性 settle/hand-back/skip/观测） |
 | `gestures.ts` | **@internal** 运动数学/常量（projection / resolveSnapPoint / bezier / paging / rubberBand / themeTempo / UIKit 常量）**re-export 共享 `src/motion/`**；文件内只保留 Carousel 特有 DOM 接线：每元素 rAF 动画器 + 指针/触控板手势（识别/仲裁/速度滤波/wheel 分段复用共享 `composables/gestures/` 内核） |
@@ -51,7 +51,7 @@ Carousel 目录原先自建的 `projection` / `paging` / `rubberBand` / `bezier`
 | `hasLoop?: boolean`（默认 false） | `hasLoop` | 溢出时两端按钮常显、越界滚动到另一端 |
 | `hasSnap?: boolean \| SnapPaging`（默认 false） | `hasSnap` | 反射 `data-snap="snap"`；`boolean` 只用原生 scroll-snap，传 `useSnapPaging()` 则接管手势/触控板分页 |
 | `padding?: SpacingStep` | `padding` | 反射 `data-padding`；同时设置 scroll-padding-inline |
-| `'aria-label'?: string`（默认 'Carousel'） | `ariaLabel` | Vue 会把 `aria-label` 属性 camel 化到此 prop；同时落到 region 与滚动区 group |
+| `label?: string`、`'aria-label'?: string` | `label`、`ariaLabel` | 按 Astryx 0.7.23 优先使用 `label`，保留 0.7.17 的 `aria-label`。两者均未传入时使用本地化的默认名称。同时命名 region 与滚动区 group |
 | `handleRef?: Ref<CarouselHandle>` | `defineExpose`（+ 兼容 `handleRef` prop） | scrollNext/scrollPrev/scrollTo/canScrollNext/canScrollPrev |
 | `ref?: Ref<HTMLDivElement>` | `containerRef` 或模板 ref 的 `root` | 外层 carousel 容器。模板 ref 的 `el` 仍指向滚动区 |
 | `xstyle` | `xstyle` | 合并到根元素内联样式（ADR-5） |

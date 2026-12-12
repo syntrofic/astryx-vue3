@@ -75,9 +75,10 @@ const groups = computed(() => (SHOW_CANARY ? [...readyGroups.value, ...canaryGro
             <Button variant="primary" size="lg" label="Install core library" />
             <template #content>
               <VStack :gap="3">
+                <Button label="Download GitHub release" href="https://github.com/syntrofic/astryx-vue3/releases/latest" target="_blank" />
                 <VStack :gap="1">
-                  <Text type="supporting" weight="semibold">1. Install the package</Text>
-                  <Card variant="default" :padding="0"><CodeExampleBlock code="npm install @syntrofic/core" language="bash" has-copy-button /></Card>
+                  <Text type="supporting" weight="semibold">1. Extract the GitHub release into vendor/</Text>
+                  <Card variant="default" :padding="0"><CodeExampleBlock code="node vendor/astryx-vue3/link.mjs" language="bash" has-copy-button /></Card>
                 </VStack>
                 <VStack :gap="1">
                   <Text type="supporting" weight="semibold">2. Import a component</Text>

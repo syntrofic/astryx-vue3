@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, provide, useAttrs, useId, useTemplateRef} from 'vue';
-import {Field, themeProps} from '@syntrofic/core';
-import {joinAriaIDs, useFieldInputStyling} from '@syntrofic/core/internal/selectable-card';
+import {Field} from '../Field';
+import {themeProps, toStyle} from '../../utils';
+import {joinAriaIDs, useFieldInputStyling} from '../../internal/selectable-card';
 import {selectableCardGroupKey} from './groupContext';
 import type {SelectableCardGroupProps} from './types';
 
@@ -16,7 +17,8 @@ const generatedName = useId();
 const el = useTemplateRef<HTMLDivElement>('el');
 defineExpose({el});
 
-const isMultiple = computed(() => props.selectionMode === 'multiple');
+const mode = computed(() => props.type ?? props.selectionMode ?? 'single');
+const isMultiple = computed(() => mode.value === 'multiple');
 const submitName = computed(() => props.htmlName ?? generatedName);
 const {container} = useFieldInputStyling('SelectableCardGroup', attrs, props);
 function groupAttrs() {
@@ -26,8 +28,10 @@ function groupAttrs() {
     ...rest,
     ...themeProps('selectable-card-group', {
       orientation: props.orientation ?? 'horizontal',
-      selectionMode: isMultiple.value ? 'multiple' : 'single',
+      type: mode.value,
+      selectionMode: props.selectionMode,
     }),
+    style: [toStyle(props.controlXstyle), props.controlStyle],
     'aria-labelledby': joinAriaIDs(labelID, typeof labelledBy === 'string' ? labelledBy : undefined),
     'aria-describedby': joinAriaIDs(
       props.description ? descriptionID : undefined,
@@ -41,15 +45,18 @@ provide(selectableCardGroupKey, {
   get groupName() {return isMultiple.value ? submitName.value : generatedName;},
   get submitName() {return submitName.value;},
   get isDisabled() {return props.isDisabled === true;},
-  isSelected: value => props.selectionMode === 'multiple' ? props.value.includes(value) : props.value === value,
+  get isClearable() {return mode.value === 'singleClearable';},
+  isSelected: value => props.type === 'multiple' || props.selectionMode === 'multiple' ? props.value.includes(value) : props.value === value,
   change(value, selected) {
     if (props.isDisabled) return;
-    if (props.selectionMode === 'multiple') {
+    if (props.type === 'multiple' || props.selectionMode === 'multiple') {
       const next = props.value.filter(item => item !== value);
       if (selected) next.push(value);
       props.onChange(next);
     } else if (selected) {
       props.onChange(value);
+    } else if (props.type === 'singleClearable' && props.value === value) {
+      props.onChange(null);
     }
   },
 });
@@ -59,7 +66,7 @@ provide(selectableCardGroupKey, {
   <Field v-bind="container" :label="label" :is-label-hidden="isLabelHidden"
     :description="description" :inputID="inputID" :labelID="labelID" is-group-label
     :descriptionID="description ? descriptionID : undefined" :is-disabled="isDisabled">
-    <div ref="el" v-bind="groupAttrs()" :role="isMultiple ? 'group' : 'radiogroup'"
+    <div ref="el" v-bind="groupAttrs()" :class="controlClassName" :role="isMultiple ? 'group' : 'radiogroup'"
       :aria-disabled="isDisabled || undefined">
       <slot />
     </div>

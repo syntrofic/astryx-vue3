@@ -1,35 +1,61 @@
 # @syntrofic/cli
 
-Syntrofic UI's project setup and Vue documentation CLI. It ships a catalog of the Vue components, composables, design tokens, and page templates for its release.
+This CLI ships with [Astryx Vue 3 on GitHub Releases](https://github.com/syntrofic/astryx-vue3/releases). It works offline with the components, composables, design tokens, and templates in the same release.
 
-## Install
+## Set up a Vue project
+
+Use Node.js 22+ and Vue 3.5+. Download the release archive and its SHA-256 checksum, verify the archive, and extract it under `vendor/` in your application. Keep the CLI and its sibling directories together. From the project root run
 
 ```sh
-pnpm add @syntrofic/core
-pnpm add -D @syntrofic/cli
-pnpm exec syntrofic init
-pnpm exec syntrofic doctor
+node vendor/astryx-vue3/link.mjs
+node vendor/astryx-vue3/cli/bin/syntrofic.mjs init
+node vendor/astryx-vue3/cli/bin/syntrofic.mjs doctor
 ```
 
-Every `@syntrofic/*` package ships at the same version. The application needs Vue 3. Theme packages (`@syntrofic/theme-*`) are installed separately. If you're setting up a theme, run `pnpm exec syntrofic docs theme` for the stylesheet imports and the `Theme` wrapper.
+The link script makes the local `@syntrofic/*` imports and `syntrofic` command available through `node_modules`. Run it again if your package manager recreates that directory. All seven themes are included. Run `syntrofic docs theme` for CSS imports and the `Theme` wrapper.
 
-## Install or refresh the project guidance
+The examples below use `syntrofic` for `node vendor/astryx-vue3/cli/bin/syntrofic.mjs`.
 
-`init` adds a managed block to `AGENTS.md` and preserves your own instructions. It also refreshes existing Claude guidance files and adds the AGENTS.md import to an existing `GEMINI.md`. To store the guidance as a project skill, run `pnpm exec syntrofic init --to skills`. It writes the skill to `.agents/skills` and `.claude/skills`. A subsequent `init` uses the location of the installed guidance.
+## Install or refresh project guidance
 
-After upgrading Core and the CLI together, run `pnpm exec syntrofic upgrade` to preview any guidance changes or `pnpm exec syntrofic upgrade --apply` to update the files. `doctor` checks the installed versions and project guidance, returns a non-zero exit status for missing or stale setup, and accepts `--json` for use in automation.
+`init` adds a managed block to `AGENTS.md` and preserves your own instructions. It also refreshes existing Claude guidance files and adds the AGENTS.md import to an existing `GEMINI.md`. To store the guidance as a project skill, run `syntrofic init --to skills`. It writes the skill to `.agents/skills` and `.claude/skills`. A subsequent `init` uses the location of the installed guidance.
+
+After updating the full release, run `syntrofic upgrade` to preview guidance changes or `syntrofic upgrade --apply` to update the files. `doctor` checks installed versions and project guidance, returns a non-zero exit status for missing or stale setup, and accepts `--json` for use in automation.
 
 ## Look up the Vue API
 
 ```sh
-pnpm exec syntrofic search "confirmation dialog"
-pnpm exec syntrofic component Button --detail full
-pnpm exec syntrofic component --list --package core
-pnpm exec syntrofic hook useTheme
-pnpm exec syntrofic docs principles
-pnpm exec syntrofic docs tokens
-pnpm exec syntrofic template --list
-pnpm exec syntrofic template login-card
+syntrofic search "confirmation dialog"
+syntrofic component Button --detail full
+syntrofic component --list --package core
+syntrofic hook useTheme
+syntrofic docs principles
+syntrofic docs tokens
+syntrofic template --list
+syntrofic template login-card
 ```
 
-Catalog commands work offline after installation. Component results include import paths, props, events, and slots. Templates show the Vue reference entry from `apps/playground/src/templates`, including its imports for any companion files or site context.
+Component results include import paths, props, events, and slots. Templates show the Vue reference entry from `apps/playground/src/templates`, including its imports for companion files or site context.
+
+## Copy source for customization
+
+```sh
+syntrofic swizzle --list
+syntrofic swizzle --list --package @syntrofic/lab
+syntrofic swizzle CodeBlock --output ./src/local --plan
+syntrofic swizzle CodeBlock --output ./src/local
+```
+
+The plan lists every file, existing conflict, and external dependency. The copy includes the Vue entry and its private dependencies. Keep the release linked for public imports and supply any third-party dependencies listed in the plan. Use a Vue SFC and TypeScript capable build tool. Only use `--overwrite` when you intend to replace the listed files, including any local edits.
+
+For a page beside `src/local`, render the copied component with its required `code` prop.
+
+```vue
+<script setup lang="ts">
+import {CodeBlock} from './local/CodeBlock';
+</script>
+
+<template>
+  <CodeBlock code="const answer = 42;" language="ts" />
+</template>
+```

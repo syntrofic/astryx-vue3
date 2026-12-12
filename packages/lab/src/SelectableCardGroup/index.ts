@@ -1,4 +1,2 @@
-// Copyright (c) Meta Platforms, Inc. and affiliates.
-export {default as SelectableCardGroup} from './SelectableCardGroup.vue';
-export {default as SelectableCardGroupItem} from './SelectableCardGroupItem.vue';
-export type {SelectableCardGroupProps, SelectableCardGroupItemProps} from './types';
+// Keep the 0.7.17 Lab path bound to the same group context as the Core entry.
+export * from '@syntrofic/core/SelectableCardGroup';

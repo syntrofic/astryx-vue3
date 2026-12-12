@@ -15,22 +15,27 @@
       :name="groupInput?.name"
       :value="groupInput?.value"
       :form="formAttribute"
-      :checked="props.isSelected"
+      :checked="selected"
+      :tabindex="isRadio && selected ? 0 : undefined"
+      @click="handleCheckedClick"
       :aria-label="props.label"
-      :aria-disabled="props.isDisabled ? 'true' : undefined"
+      :aria-disabled="disabled ? 'true' : undefined"
       class="astryx-selectable-card__sr-only"
       @change="handleInputChange"
       @keydown="handleInputKeydown" />
+    <input v-if="member && isRadio && selected && !disabled" type="hidden"
+      :name="membership?.submitName" :value="props.value" />
     <slot />
   </Card>
 </template>
 
 <script setup lang="ts">
-import {computed, nextTick, useTemplateRef, watch} from 'vue';
+import {computed, inject, nextTick, useTemplateRef, watch} from 'vue';
 import {cx, themeProps} from '../../utils';
 import {isImeKeyEvent, pressableProps, usePressFeedback} from '../../composables';
 import {Card} from '../Card';
-import type {SelectableCardProps} from './SelectableCard.types';
+import type {SelectableCardProps, SelectableCardMemberProps} from './SelectableCard.types';
+import {selectableCardGroupKey} from '../SelectableCardGroup/groupContext';
 import {useSelectableCardInput} from './selectableCardInput';
 import {registerSelectableInput, restoreSelectableInputs} from './nativeCheckedState';
 import {
@@ -56,13 +61,13 @@ import {
  *   （零布局抖动）并同时改 `border-color`（与官方 selected 系列一致）；
  * - 卡片表面**没有** role / tabIndex：可访问角色、名称与选中状态由内部视觉隐藏的
  *   `<input type="checkbox">` 承担，Space 原生切换，Enter 额外接线；
- * - 单选的卡片组（官方 Lab）会让 input 变成 radio：只选中、不取消选中；
- *   当前包内无 provider，默认 checkbox（见 `selectableCardInput.ts`）。
+ * - 组内由 SelectableCardGroup 管理表单值、禁用状态和单选清空行为。
  */
 defineOptions({name: 'SelectableCard', inheritAttrs: true});
 
-const props = withDefaults(defineProps<SelectableCardProps>(), {
+const props = withDefaults(defineProps<SelectableCardProps | SelectableCardMemberProps>(), {
   isDisabled: false,
+  isSelected: undefined,
   padding: undefined,
   variant: 'default',
   elevation: 'none',
@@ -87,16 +92,29 @@ const pressable = usePressFeedback();
 const cardRef = useTemplateRef<{el: HTMLElement | null}>('cardRef');
 const inputEl = useTemplateRef<HTMLInputElement>('inputEl');
 watch(inputEl, (input, _, cleanup) => {
-  if (input) cleanup(registerSelectableInput(input, () => props.isSelected));
+  if (input) cleanup(registerSelectableInput(input, () => selected.value));
 }, {flush: 'post'});
 
 /** 官方 `use(SelectableCardInputContext)`：组内 radio / 组外 checkbox。 */
-const groupInput = useSelectableCardInput();
-const isRadio = computed(() => groupInput?.type === 'radio');
+const legacyInput = useSelectableCardInput();
+const membership = inject(selectableCardGroupKey, null);
+const member = computed(() => props.value != null && props.isSelected === undefined && !props.onChange);
+const groupInput = computed(() => member.value && membership
+  ? {type: membership.inputType, name: membership.groupName, value: props.value}
+  : legacyInput);
+const selected = computed(() => member.value
+  ? membership?.isSelected(props.value!) === true
+  : props.isSelected === true);
+const disabled = computed(() => props.isDisabled || (member.value && (!membership || membership.isDisabled)));
+const isRadio = computed(() => groupInput.value?.type === 'radio');
+const clearsWhenChecked = computed(() => member.value && membership?.isClearable && selected.value);
+function handleCheckedClick() {
+  if (clearsWhenChecked.value && !disabled.value) requestChange();
+}
 
 /** 官方 `form`：radio 组或禁用的 checkbox 离开表单。 */
 const formAttribute = computed(() =>
-  groupInput != null && (groupInput.type === 'radio' || props.isDisabled)
+  groupInput.value != null && (groupInput.value.type === 'radio' || disabled.value)
     ? ''
     : undefined,
 );
@@ -108,11 +126,17 @@ function containerEl(): HTMLElement | null {
 
 /** 官方 `requestChange`：radio 只选中、不取消。 */
 function requestChange(): void {
+  if (member.value) {
+    if (!isRadio.value || !selected.value || clearsWhenChecked.value) {
+      membership?.change(props.value!, !selected.value);
+    }
+    return;
+  }
   if (!isRadio.value) {
-    const next = !props.isSelected;
+    const next = !selected.value;
     emit('change', next);
     emit('update:isSelected', next);
-  } else if (!props.isSelected) {
+  } else if (!selected.value) {
     emit('change', true);
     emit('update:isSelected', true);
   }
@@ -120,7 +144,7 @@ function requestChange(): void {
 
 /** 官方 `handleClick`：禁用时不切换。 */
 function handleClick(): void {
-  if (!props.isDisabled) {
+  if (!disabled.value) {
     requestChange();
   }
 }
@@ -129,7 +153,7 @@ const containerInteraction = useSelectableContainer({
   getContainer: containerEl,
   getInteractive: () => inputEl.value,
   onClick: handleClick,
-  getDisabled: () => props.isDisabled,
+  getDisabled: () => disabled.value,
 });
 
 /** 官方 `onClickProp ? e => {onClick(e); onClickProp(e)} : onClick`。 */
@@ -152,7 +176,7 @@ const rootPointerDown = chainEventHandlers<PointerEvent>(
 
 function handleInputChange(event: Event): void {
   const input = event.currentTarget as HTMLInputElement;
-  if (!props.isDisabled) requestChange();
+  if (!disabled.value) requestChange();
   // Native activation mutates checked before Vue knows whether the owner
   // accepted the request. Reconcile against the value after the render flush.
   void nextTick(() => {
@@ -166,7 +190,7 @@ function handleInputChange(event: Event): void {
  */
 function handleInputKeydown(event: KeyboardEvent): void {
   if (isImeKeyEvent(event)) return;
-  if (props.isDisabled) {
+  if (disabled.value) {
     if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
     }
@@ -174,7 +198,10 @@ function handleInputKeydown(event: KeyboardEvent): void {
   }
   if (event.key === 'Enter') {
     event.preventDefault();
-    requestChange();
+    if (!clearsWhenChecked.value) requestChange();
+  } else if (event.key === ' ' && clearsWhenChecked.value) {
+    event.preventDefault();
+    inputEl.value?.click();
   }
 }
 
@@ -224,7 +251,7 @@ function callBeforeLayerHandlers(
  */
 const captureHandler = computed<((event: MouseEvent) => void) | undefined>(() => {
   const consumer = props.onClickCapture;
-  if (props.isDisabled || !props.onClick) return consumer;
+  if (disabled.value || !props.onClick) return consumer;
   const onClick = props.onClick;
   return (event: MouseEvent) => {
     const target = event.target;
@@ -252,15 +279,15 @@ const captureHandler = computed<((event: MouseEvent) => void) | undefined>(() =>
 const selectableAttrs = computed(() => {
   const theme = themeProps('selectable-card', {
     variant: props.variant,
-    selected: props.isSelected ? 'true' : 'false',
+    selected: selected.value ? 'true' : 'false',
   });
   const attrs: Record<string, unknown> = {
     ...theme,
     class: cx(theme.class, [
-      props.isDisabled && 'astryx-selectable-card--disabled',
+      disabled.value && 'astryx-selectable-card--disabled',
     ], props.className),
   };
-  if (props.isDisabled) {
+  if (disabled.value) {
     if (props.onPointerDown) attrs.onPointerdown = props.onPointerDown;
     if (props.onClickCapture) attrs.onClickCapture = props.onClickCapture;
     return attrs;

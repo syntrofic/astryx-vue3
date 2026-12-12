@@ -3,11 +3,12 @@ import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {applyGuidance, planGuidance} from './agents.mjs';
 import {declaredDependencies, findProject, installedVersion} from './project.mjs';
+import {releaseSwizzleSource, swizzle, swizzleOptions} from './swizzle.mjs';
 
 const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const readCatalog = () => JSON.parse(readFileSync(new URL('../dist/catalog.json', import.meta.url), 'utf8'));
 
-export const projectCommands = ['init', 'upgrade', 'doctor', 'component', 'hook', 'search', 'docs', 'template'];
+export const projectCommands = ['init', 'upgrade', 'doctor', 'component', 'hook', 'search', 'docs', 'template', 'swizzle'];
 const help = `Syntrofic UI CLI for Vue
 
   syntrofic init [--to agents-md|skills]    Install project guidance
@@ -20,6 +21,9 @@ const help = `Syntrofic UI CLI for Vue
   syntrofic search "<query>"               Find components, hooks, docs, and templates
   syntrofic docs [getting-started|principles|tokens|theme]
   syntrofic template <slug> | --list       Show ported Vue template source
+  syntrofic swizzle --list [--package @syntrofic/lab]
+  syntrofic swizzle <Name> [--package PACKAGE] [--output DIRECTORY] [--plan] [--overwrite]
+                                           Copy Vue source for customization
 
 Options: --json, --help, --version`;
 
@@ -54,8 +58,11 @@ Check the project's existing theme before adding another. Use semantic tokens su
 const topics = {
   'getting-started': `# Getting started with Syntrofic UI
 
-Install Vue 3, @syntrofic/core, and the theme your app uses. Install the matching
-@syntrofic/cli as a dev dependency. Run \`syntrofic init\` through your project-local runner.
+Use a Vue 3.5+ app and Node.js 22+. Download the matching GitHub release from
+https://github.com/syntrofic/astryx-vue3/releases/tag/v${version} and verify its SHA-256.
+Extract the archive under vendor/ and run \`node vendor/astryx-vue3/link.mjs\` from
+the project root. This links Core, the themes and the CLI without a registry.
+Run \`node vendor/astryx-vue3/cli/bin/syntrofic.mjs init\` to set up project guidance.
 
 Run \`syntrofic docs theme\` for the stylesheet imports and Theme wrapper.
 Use \`syntrofic component Button\` to check the import and prop contract.`,
@@ -74,11 +81,13 @@ Use \`syntrofic component Button\` to check the import and prop contract.`,
 };
 
 function packageRunner(project) {
+  const local = 'vendor/astryx-vue3/cli/bin/syntrofic.mjs';
+  if (existsSync(join(project.directory, local))) return `node ${local}`;
   const configured = project.manifest.packageManager?.split('@')[0];
   if (configured === 'pnpm' || existsSync(join(project.directory, 'pnpm-lock.yaml'))) return 'pnpm exec syntrofic';
   if (configured === 'yarn' || existsSync(join(project.directory, 'yarn.lock'))) return 'yarn syntrofic';
   if (configured === 'bun' || existsSync(join(project.directory, 'bun.lock'))) return 'bun run syntrofic';
-  return 'npm exec -- syntrofic';
+  return 'node node_modules/@syntrofic/cli/bin/syntrofic.mjs';
 }
 
 function diagnostics(project, catalog) {
@@ -90,15 +99,18 @@ function diagnostics(project, catalog) {
   }
   const core = installedVersion(project, '@syntrofic/core');
   const vue = installedVersion(project, 'vue');
-  add('vue', vue?.startsWith('3.') ? 'ok' : 'fail', vue ? `Vue ${vue}` : 'Vue is missing.', 'Syntrofic requires Vue 3.');
-  add('core', core ? 'ok' : 'fail', core ? `@syntrofic/core ${core}` : 'Syntrofic Core is missing.', 'Install @syntrofic/core in this project.');
+  add('vue', vue?.startsWith('3.') && Number(vue.split('.')[1]) >= 5 ? 'ok' : 'fail', vue ? `Vue ${vue}` : 'Vue is missing.', 'Syntrofic requires Vue 3.5 or newer in the Vue 3 series.');
+  add('core', core ? 'ok' : 'fail', core ? `@syntrofic/core ${core}` : 'Syntrofic Core is missing.', 'Extract the GitHub release and run node vendor/astryx-vue3/link.mjs.');
   for (const [name, info] of Object.entries(catalog.packages)) {
     const installed = name === 'core' ? core : installedVersion(project, `@syntrofic/${name}`);
     if (installed && installed !== info.version) {
       add(`version-${name}`, 'fail', `Installed @syntrofic/${name} ${installed}, CLI catalog ${info.version}.`, 'Use the matching Syntrofic packages and CLI.');
     }
   }
-  const themeNames = Object.keys(declaredDependencies(project)).filter(name => name.startsWith('@syntrofic/theme-'));
+  const themeNames = [...new Set([
+    ...Object.keys(declaredDependencies(project)).filter(name => name.startsWith('@syntrofic/theme-')),
+    ...['butter', 'chocolate', 'gothic', 'matcha', 'neutral', 'stone', 'y2k'].map(name => `@syntrofic/theme-${name}`),
+  ])];
   const themes = themeNames.filter(name => installedVersion(project, name));
   add('theme', themes.length ? 'ok' : 'warn', themes.length ? themes.join(', ') : 'No installed packaged theme declared.', themes.length ? undefined : 'See syntrofic docs theme for setup. Custom themes can supply their own CSS.');
   if (core) {
@@ -170,13 +182,13 @@ function search(catalog, query) {
   }).filter(entry => entry.score > 0).sort((a, b) => b.score - a.score).slice(0, 20);
 }
 
-export async function run(args, {cwd = process.cwd(), loadCatalog = readCatalog, stdout = console.log, stderr = console.error} = {}) {
+export async function run(args, {cwd = process.cwd(), loadCatalog = readCatalog, loadSwizzle = releaseSwizzleSource, stdout = console.log, stderr = console.error} = {}) {
   const json = args.includes('--json');
   try {
     const {positionals, values} = parseArgs({args, allowPositionals: true, options: {
       json: {type: 'boolean'}, help: {type: 'boolean', short: 'h'}, version: {type: 'boolean', short: 'v'},
-      to: {type: 'string'}, apply: {type: 'boolean'}, from: {type: 'string'}, list: {type: 'boolean'},
-      package: {type: 'string'}, detail: {type: 'string'}, dense: {type: 'boolean'},
+      to: {type: 'string'}, apply: {type: 'boolean'}, from: {type: 'string'},
+      detail: {type: 'string'}, dense: {type: 'boolean'}, ...swizzleOptions,
     }});
     const [command, ...words] = positionals;
     const output = (type, data, rendered) => stdout(json ? JSON.stringify({apiVersion: 1, type, data}) : rendered);
@@ -189,6 +201,14 @@ export async function run(args, {cwd = process.cwd(), loadCatalog = readCatalog,
       return 0;
     }
     if (!projectCommands.includes(command)) throw new Error(`Unknown command: ${command}`);
+    if (command === 'swizzle') {
+      const invalid = Object.keys(values).find(key => key !== 'json' && !Object.hasOwn(swizzleOptions, key));
+      if (invalid) throw new Error(`Unsupported swizzle option: --${invalid}`);
+      const result = swizzle({values, positionals: words}, cwd, loadSwizzle());
+      stdout(JSON.stringify({apiVersion: 1, ...result}, null, json ? 0 : 2));
+      return 0;
+    }
+    if (values.output !== undefined || values.plan || values.overwrite) throw new Error('Use --output, --plan and --overwrite with swizzle.');
     if (command !== 'search' && words.length > (['init', 'upgrade', 'doctor'].includes(command) ? 0 : 1)) throw new Error(`Unexpected argument for ${command}`);
     if (values.to !== undefined && (command !== 'init' || !['agents-md', 'skills'].includes(values.to))) {
       throw new Error('Use syntrofic init --to agents-md or --to skills.');

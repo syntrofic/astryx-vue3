@@ -2,11 +2,11 @@
   <div ref="rootEl" v-bind="rootProps">
     <div :ref="setScrollerEl" v-bind="scrollerProps">
       <div
-        v-for="(slide, index) in slides"
-        :key="slideKey(slide, index)"
+        v-for="{slide, key, label} in slides()"
+        :key="key"
         role="group"
         aria-roledescription="slide"
-        :aria-label="slideLabel(index)"
+        :aria-label="label"
         class="astryx-carousel__item">
         <SlideContent :vnode="slide" />
       </div>
@@ -74,14 +74,7 @@
  * - slide 编号来自 `Children.toArray` 语义（丢弃 null/boolean、展开 Fragment）；
  * - 溢出测量：scroll / ResizeObserver / MutationObserver + 1px tolerance；
  *   fade 与按钮可用性都由此驱动；
- * - 按钮标签 "Scroll left" / "Scroll right"、slide 标签 "Slide N of M"
- *   来自 i18n 英文回退（i18n runtime 未移植，TEMP-PENDING）。
- *
- * TEMP-PENDING（详见 docs/parity/Carousel.md + SnapPaging.md）：
- * - 官方「Layer top-layer 覆盖层 + CSS anchor positioning」简化为 root 内绝对
- *   定位覆盖层（视觉等价；不逃出祖先 overflow 裁剪，登记偏差）；
- * - SnapPaging 已移植手势/触控板分页、速度→停止点、惯性 settle 与 held-row
- *   translate（每帧 rAF 播放，非合成器；详见 SnapPaging.md）。
+ * - 按钮和 slide 的标签由 i18n 生成。区域名称按 label、aria-label、翻译回退选择。
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
@@ -121,6 +114,7 @@ import {
   moveSnapPaging,
   nearestStop,
   snapStops,
+  type SnapPaging,
 } from './snapPagingValue';
 import {useShownScrollOverflow} from '../../composables/useScrollOverflow';
 
@@ -145,7 +139,7 @@ const props = withDefaults(defineProps<CarouselProps>(), {
 const slots = useSlots();
 const attrs = useAttrs();
 
-const ariaLabel = computed(() => props.ariaLabel ?? t('@astryx.carousel.label'));
+const ariaLabel = computed(() => props.label ?? props.ariaLabel ?? t('@astryx.carousel.label'));
 
 // ---------------------------------------------------------------------------
 // children → slides（官方 Children.toArray 语义）
@@ -175,21 +169,17 @@ function collectSlides(nodes: unknown[], out: VNode[]): void {
   }
 }
 
-const slides = computed<VNode[]>(() => {
+// A parent render can replace the slot with a new closure over plain VNodes.
+// Slots aren't reactive, so caching their result would leave both the items
+// and the announced total stale. Read the slot once in each render instead.
+function slides() {
   const out: VNode[] = [];
   collectSlides(slots.default?.() ?? [], out);
-  return out;
-});
-
-function slideKey(slide: VNode, index: number): string | number | symbol {
-  return slide.key ?? index;
-}
-
-function slideLabel(index: number): string {
-  return t('@astryx.carousel.slideLabel', {
-    current: index + 1,
-    total: slides.value.length,
-  });
+  return out.map((slide, index) => ({
+    slide,
+    key: slide.key ?? index,
+    label: t('@astryx.carousel.slideLabel', {current: index + 1, total: out.length}),
+  }));
 }
 
 /** 0-DOM 的 slide 内容渲染器（把 vnode 放进 role=group 的 slide 包装里）。 */
@@ -216,7 +206,11 @@ function setScrollerEl(el: Element | ComponentPublicInstance | null): void {
   overflowScrollRef(node);
 }
 
-const snapPaging = computed(() => (isSnapPaging(props.hasSnap) ? props.hasSnap : null));
+// Keep the initial attachment through a settle, as upstream Carousel does.
+// Passing a new object while paging stays enabled must not interrupt a flick.
+const snapPaging = computed<SnapPaging | null>(previous =>
+  isSnapPaging(props.hasSnap) ? previous ?? props.hasSnap : null,
+);
 
 let detachPaging: (() => void) | null = null;
 

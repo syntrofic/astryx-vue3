@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, inject, provide, useTemplateRef} from 'vue';
-import {SelectableCard} from '@syntrofic/core';
-import {SelectableCardInputContext} from '@syntrofic/core/internal/selectable-card';
+import {SelectableCard} from '../SelectableCard';
+import {SelectableCardInputContext} from '../../internal/selectable-card';
 import {selectableCardGroupKey} from './groupContext';
 import type {SelectableCardGroupItemProps} from './types';
 

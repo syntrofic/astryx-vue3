@@ -6,11 +6,11 @@
  *   - 每套官方主题的 `dist/theme.css`（令牌 + .astryx-*[data-*] 主题覆盖）
  *   - 每套官方主题的 `fonts.css` 与 `fonts/*.woff2`（@font-face 与字体文件）
  *   - `@astryxdesign/core/src/reset.css`
- * 全部按官方包版本 0.7.17 **逐字节复制**（不加任何头注释，sha256 与官方完全一致），
+ * 以 0.7.17 为基准，另移入 0.7.23 的 --color-border-control，
  * 来源/版本/许可记录在生成的 README 与 `packages/core/src/styles/VENDORED.json` 中。
  *
  * 本脚本只拥有两类主题包文件：
- *   1. 逐字节 master：`src/theme.css`、`src/fonts.css`、`src/fonts/*`（sha256 跟踪）；
+ *   1. 资产：`src/theme.css`、`src/fonts.css`、`src/fonts/*`（sha256 跟踪）；
  *   2. 生成文件：`package.json`（0.7.17 发布包装：built/CJS/fonts 布局）、
  *      `src/index.ts`（`.` 入口 shim）、`README.md`。
  * 以下文件**不**由本脚本生成或覆盖：`src/source.js` / `src/source.d.ts`（
@@ -257,8 +257,29 @@ const entries = [];
 const stats = {created: 0, updated: 0, unchanged: 0, missing: 0, differs: 0};
 const generatedChanged = [];
 
-function vendorBytes({sourceAbs, destAbs, sourceLabel, kind}) {
-  const source = fs.readFileSync(sourceAbs);
+// One token was adopted before the rest of the 0.7.23 theme update. Pin the
+// values from each official theme's dist/theme.css so clean rebuilds preserve it.
+// Record both digests to distinguish the upstream input from the built asset.
+const controlBorders = {
+  'butter': 'light-dark(#89877a, #79786a)',
+  'chocolate': 'light-dark(#A67A50, #7C6855)',
+  'gothic': '#687279',
+  'matcha': 'light-dark(#7c8a54, #657144)',
+  'neutral': 'light-dark(#848484, #777777)',
+  'stone': 'light-dark(#848489, #77777c)',
+  'y2k': 'light-dark(#382e24, #636889)'
+};
+
+function themeSource(file, slug) {
+  const css = fs.readFileSync(file, 'utf8');
+  const anchor = /^    --color-border-emphasized: [^;]+;$/m;
+  if (!controlBorders[slug] || !anchor.test(css) || css.includes('--color-border-control:')) {
+    throw new Error(`Check control border token against ${slug} before changing the theme baseline`);
+  }
+  return css.replace(anchor, line => `${line}\n    --color-border-control: ${controlBorders[slug]};`);
+}
+
+function vendorBytes({sourceAbs, destAbs, sourceLabel, kind, source = fs.readFileSync(sourceAbs)}) {
   const expected = sha256(source);
   let state;
 
@@ -338,7 +359,7 @@ function renderThemeIndex(theme) {
 }
 
 /**
- * 主题包的发布包装（0.7.17、非 private、built/CJS/fonts 布局）。
+ * 主题包的发布包装（GitHub Releases、private、built/CJS/fonts 布局）。
  * displayName / description 逐字取自**官方主题包的 package.json**（不是 CLI 的
  * 短格式；官方 matcha 没有 displayName 字段，本生成器同样省略）。键序与磁盘上的
  * 发布包装逐字节一致——改动布局时先改生成器，再重新 vendor。
@@ -347,10 +368,18 @@ function renderThemePackageJson(theme, upstreamPackageJson) {
   const slug = theme.slug;
   const payload = {
     name: `@syntrofic/theme-${slug}`,
-    version: OFFICIAL_VERSION,
+    version: readJson(path.join(PACKAGES_DIR, 'core/package.json')).version,
+    private: true,
     ...(typeof upstreamPackageJson.displayName === 'string' ? {displayName: upstreamPackageJson.displayName} : {}),
     ...(typeof upstreamPackageJson.description === 'string' ? {description: upstreamPackageJson.description} : {}),
     license: 'MIT',
+    repository: {
+      type: 'git',
+      url: 'git+https://github.com/syntrofic/astryx-vue3.git',
+      directory: `packages/theme-${slug}`,
+    },
+    homepage: 'https://github.com/syntrofic/astryx-vue3#readme',
+    bugs: {url: 'https://github.com/syntrofic/astryx-vue3/issues'},
     type: 'module',
     main: './dist/source.cjs',
     module: './dist/source.mjs',
@@ -423,7 +452,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
   const lines = [
     `# @syntrofic/theme-${slug}`,
     '',
-    `官方 [\`${theme.ownerPackage}@${OFFICIAL_VERSION}\`](https://www.npmjs.com/package/${theme.ownerPackage}) 主题资产的**逐字节 vendor**（MIT 许可）。`,
+    `官方 [\`${theme.ownerPackage}@${OFFICIAL_VERSION}\`](https://www.npmjs.com/package/${theme.ownerPackage}) 主题资产（MIT 许可），含 0.7.23 的控件边框令牌。`,
     'CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。',
     '',
     '| 项 | 值 |',
@@ -436,7 +465,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     `| 颜色模式 | ${colorModes.map(mode => `\`${mode}\``).join(' / ')} |`,
     '| 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |',
     '',
-    '## 文件（sha256 与官方完全一致）',
+    '## 文件与 SHA-256',
     '',
     '| 文件 | 字节 | sha256 |',
     '| --- | --- | --- |',
@@ -450,7 +479,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     '| `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |',
     '| `src/built.js` / `src/icons.mjs` | 生成 | Vue 兼容 built 主题描述符与纯数据图标注册表 |',
     '',
-    '> vendor 采用**逐字节复制**（不添加任何头注释），因此上表 sha256 可直接与官方包对比；',
+    '> 字体文件直接复制。主题 CSS 的上游摘要和实际摘要都记录在 VENDORED.json。',
     '> 重新运行 `node scripts/vendor-theme.mjs` 会逐文件复核 sha256。',
     '',
     '## theme.css 概况',
@@ -485,7 +514,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     '',
     '## 结构说明',
     '',
-    '- `src/theme.css`：官方 `dist/theme.css` 逐字节副本（令牌定义 + 组件主题覆盖）。',
+    '- `src/theme.css`：官方 `dist/theme.css` 加上 0.7.23 的 `--color-border-control`。',
     '- `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url(\'./fonts/...\')` 指向本包字体。',
     '- `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。',
     '- `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。',
@@ -494,7 +523,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     '  IconGlyph 注册表替代官方 React/lucide JSX；视觉令牌与覆盖仍由同名 `theme.css` 提供。',
     '- `src/built.d.ts`： built 入口类型；上游有组件 variant augmentation 的主题也在此声明',
     '  （例如 neutral 的 Badge `gray`、ProgressBar `disabled`）。',
-    '- `build.mjs`：把上述运行时代码、d.ts 与 `theme.css` 复制到 `dist/`；发布包是 0.7.17、非 private，',
+    '- `build.mjs`：把上述运行时代码、d.ts 与 `theme.css` 复制到 `dist/`；随 GitHub Release 分发，',
     `  \`./built\` 解析到 \`dist/${slug}.js\`，\`./theme.css\` 解析到 \`dist/theme.css\`。`,
     '',
     '## 幂等重建',
@@ -567,7 +596,7 @@ function renderCoreStylesReadme(resetEntry) {
     '',
     '- `@astryxdesign/core@0.7.17` — MIT（`reset.css` 首行保留官方版权声明）。',
     '- `@astryxdesign/theme-<slug>@0.7.17` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。',
-    '- 复制过程**不做任何改写**：逐字节 vendor，不添加头注释，sha256 与官方完全一致；来源/版本/许可记录在',
+    '- 主题 CSS 补入 0.7.23 的 `--color-border-control`。来源、版本和许可记录在',
     '  `packages/theme-<slug>/README.md` 与本目录 `VENDORED.json`。',
     '',
     '## 幂等重建',
@@ -697,13 +726,15 @@ function main() {
     const colorModes = readColorModes(info.packageDir, slug);
 
     // 3.1 theme.css（同时做层顺序 / @scope / 变量统计校验）。
+    const css = themeSource(info.themeCss, slug);
     const themeCssResult = vendorBytes({
+      source: Buffer.from(css),
       sourceAbs: info.themeCss,
       destAbs: destThemeCss,
       sourceLabel: `${theme.ownerPackage}/dist/theme.css`,
       kind: 'theme.css',
     });
-    const analysis = analyzeThemeCss(fs.readFileSync(info.themeCss, 'utf8'), slug);
+    const analysis = analyzeThemeCss(css, slug);
 
     // 3.2 fonts.css + fonts/*.woff2（保证 url('./fonts/...') 可用）。
     const cssEntries = [
@@ -791,6 +822,8 @@ function main() {
       colorModes,
       path: `packages/theme-${slug}`,
       themeCss: {
+        upstreamSha256: sha256(fs.readFileSync(info.themeCss)),
+        controlBorderFrom: `@astryxdesign/theme-${slug}@0.7.23`,
         path: rel(destThemeCss),
         sha256: themeCssResult.sha256,
         bytes: themeCssResult.bytes,
@@ -840,7 +873,7 @@ function main() {
       process.exitCode = 1;
       return;
     }
-    console.log(`\nsha256 校验：${total}/${total} 与官方一致 ✅（reset.css + ${themes.length} 套主题）`);
+    console.log(`\nsha256 校验：${total}/${total} 与生成清单一致 ✅（reset.css + ${themes.length} 套主题）`);
     console.log('生成文件均与磁盘一致 ✅');
     if (generatedChanged.length > 0) {
       for (const item of generatedChanged) console.log(`  - ${item}`);

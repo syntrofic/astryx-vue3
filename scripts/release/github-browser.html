@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astryx Vue 3</title>
+  <link rel="stylesheet" href="./core/src/styles/reset.css">
+  <link rel="stylesheet" href="./core/dist/core.css">
+  <link rel="stylesheet" href="./theme-neutral/fonts.css">
+  <link rel="stylesheet" href="./theme-neutral/dist/theme.css">
+  <script type="importmap">
+    {"imports": {"vue": "./vue.runtime.esm-browser.prod.js"}}
+  </script>
+  <main id="app"></main>
+  <script type="module">
+    import {createApp, h, ref} from 'vue';
+    import {Button, Theme} from './core/dist/index.js';
+    import {neutralTheme} from './theme-neutral/dist/neutral.js';
+
+    const count = ref(0);
+    createApp({
+      render: () => h(Theme, {theme: neutralTheme, mode: 'system'}, () =>
+        h(Button, {variant: 'primary', label: `Clicks: ${count.value}`, onClick: () => count.value++})),
+    }).mount('#app');
+  </script>
+</html>

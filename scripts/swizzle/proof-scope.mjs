@@ -166,7 +166,7 @@ function sourceReader(root) {
 export function selectVueSwizzleScope(root, paths) {
   const workspace = realpathSync(root);
   const changed = normalizedPaths(paths);
-  const tool = changed.find(path => toolchain.test(path));
+  const tool = changed.find(path => toolchain.test(path) || path.startsWith('packages/cli/src/'));
   if (tool) return {mode: 'all', reason: `${tool} changes the Vue Swizzle toolchain`};
   const relevant = changed.filter(path => packageSource.test(path) && !localFixture.test(path));
   if (!relevant.length) return {mode: 'none', reason: 'No shipped workspace source changes', targets: []};
@@ -176,12 +176,13 @@ export function selectVueSwizzleScope(root, paths) {
   const changes = new Set(relevant.map(path => join(workspace, path)));
   const changedPackages = new Set(relevant.map(path => packageSource.exec(path)[1]));
   const trace = sourceReader(workspace);
+  const cache = new Map();
   const targets = [];
   const conservative = [];
   for (const entry of listVueSwizzleTargets(workspace)) {
     const key = `${entry.packageName.split('/')[1]}__${entry.component}`;
     try {
-      const {seen, unresolvedPackages} = trace(planVueSwizzle(workspace, entry));
+      const {seen, unresolvedPackages} = trace(planVueSwizzle(workspace, entry, cache));
       if ([...changes].some(file => seen.has(file))) targets.push(key);
       else if ([...changedPackages].some(name => unresolvedPackages.has(name))) {
         targets.push(key);

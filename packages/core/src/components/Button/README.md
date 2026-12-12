@@ -16,7 +16,7 @@ Button 是全库最常用的动作组件。Vue 版**逐节点复刻官方 SSR DO
 | `ButtonRoot.ts` | 内部根形态开关（无 tooltip 单根 / 有 tooltip Fragment，等价官方 React Fragment） |
 | `Button.types.ts` | `ButtonProps` / `ButtonVariantMap` / `ButtonVariant` / `ButtonSize` / `ButtonContent` |
 | `Button.fixtures.ts` | `parity:dom` fixtures（37 条，覆盖全部枚举与条件分支 + tooltip 12 条） |
-| `Button.test.ts` | vitest：SSR 结构 + 变体 + 禁用/loading + 链接 + 事件 + ref + tooltip 注入/浮层（28 cases） |
+| `Button.test.ts` | vitest：SSR 结构 + 变体 + 禁用/loading + 链接 + 事件 + ref + tooltip 注入/浮层与重复描述检查 |
 | `index.ts` | 导出集合（对应官方 `src/Button/index.ts`） |
 | `README.md` | 本文件 |
 
@@ -30,7 +30,7 @@ Button 是全库最常用的动作组件。Vue 版**逐节点复刻官方 SSR DO
 | `label` | **默认插槽 fallback** | 未提供默认插槽时渲染 `label`。 |
 | `icon` | **`icon` 插槽**（fallback：`icon` prop） | 图标前置于标签；`isIconOnly` 时唯一可见内容。两种形态都支持：插槽优先，prop 形态便于从 React 迁移与 parity fixtures。 |
 | `endContent` | **`end-content` 插槽**（fallback：`endContent` prop） | 标签后的内容（Badge/图标/chevron）。`isIconOnly` 时忽略（保持正方形）。 |
-| `tooltip`（string） | `tooltip` prop | 官方 `useTooltip` 的 context 层：SSR 输出 `aria-describedby`（指向悬空层 id）+ 惰性 `<template>` 哨兵，客户端挂载后 hover/focus 渲染真实提示表面。复用 `components/Tooltip` 的 **sibling 模式** + `components/Layer` 的 `useLayerId`（React 同形 id）；tooltip 与可访问名完全相同时按官方 `isTooltipName` 不输出 `aria-describedby`。 |
+| `tooltip`（string） | `tooltip` prop | 通过 `useTooltip` 在悬停或键盘聚焦时显示提示。若提示重复按钮名称，服务端和客户端都只保留调用方自己的 `aria-describedby`。 |
 | `clickAction` | `clickAction` prop | 异步动作：pending 期间显示 loading（`aria-busy` + spinner），同 tick 双击去重；`isInterruptible` 时不去重、不写 `aria-disabled`。 |
 | `onClick` | `onClick` prop 或 `@click` | 官方 `props.onClick` 在 `clickAction` 之前执行；被禁用拦截时不调用。 |
 
@@ -125,11 +125,7 @@ button.value?.blur();  // 失焦
 
 Vue 版按同一形状接线：
 
-- 复用 `components/Tooltip` 的 **sibling 模式**（不传默认插槽 → 只渲染层，不插入额外 DOM），
-  触发器事件、hover 桥接、Escape/外部关闭由 Tooltip/Layer 子系统承担；
-- 层 id 由 `components/Layer` 的 `useLayerId()` 生成并同时用于 `aria-describedby` 与层容器
-  （`useLayerId` 把 Vue 的 `v-N` 映射为 React 同形 `_R_N_`；关闭态是悬空引用，L2 按文档
-  顺序归一化后两侧一致）；
+- `useTooltip` 直接绑定按钮元素并提供提示层 ID，按钮自行组合 `aria-describedby`。服务端只输出占位标记，客户端挂载后提示层常驻，悬停或聚焦时可见。
 - `tooltip` 与可访问名（`isIconOnly` 时 = `label`；否则按 `aria-labelledby` / `aria-label` /
   icon·endContent 是否自带文本推导）**完全相同**时，按官方 `isTooltipName` 不输出
   `aria-describedby`，但哨兵仍然渲染；

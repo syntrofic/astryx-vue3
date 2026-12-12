@@ -2,19 +2,16 @@
 
 import {readFileSync, readdirSync, realpathSync, statSync} from 'node:fs';
 import {createRequire, isBuiltin} from 'node:module';
-import {dirname, extname, isAbsolute, join, relative, resolve, sep} from 'node:path';
+import {dirname, extname, join, relative, resolve, sep} from 'node:path';
 import ts from 'typescript';
+import {isWithin, rewriteImports} from '../../packages/cli/src/swizzle.mjs';
+export {isWithin};
 
 const {parse} = createRequire(import.meta.url)('vue/compiler-sfc');
 const codeFile = /\.[cm]?[jt]sx?$/u;
 const extensions = ['.ts', '.tsx', '.vue', '.mjs', '.js', '.json'];
 const isFile = name => statSync(name, {throwIfNoEntry: false})?.isFile() === true;
 const posix = path => path.split(sep).join('/');
-
-export function isWithin(parent, child) {
-  const rel = relative(parent, child);
-  return rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
-}
 
 function relativeSpecifier(from, to) {
   const rel = posix(relative(dirname(from), to));
@@ -32,7 +29,7 @@ function sourceTargets(definition) {
   if (typeof definition === 'string') return [definition];
   if (Array.isArray(definition)) return definition.flatMap(sourceTargets);
   if (definition == null || typeof definition !== 'object') return [];
-  return ['source', 'default', 'import', 'types'].flatMap(condition => sourceTargets(definition[condition]));
+  return ['source', 'development', 'default', 'import', 'types'].flatMap(condition => sourceTargets(definition[condition]));
 }
 
 export function workspaceExports(packageRoot, manifest) {
@@ -230,22 +227,25 @@ function packageOf(specifier) {
 const stylexFile = /\.stylex\.[cm]?[jt]sx?$/u;
 
 /** A read-only graph of the Vue family entry and the local source it needs. */
-export function planVueSwizzle(root, target) {
+export function planVueSwizzle(root, target, cache = new Map()) {
   const entry = realpathSync(target.source);
   const workspace = realpathSync(root);
-  const {folder, manifest} = findOwner(workspace, entry, target.packageName);
+  const {folder, manifest} = findOwner(workspace, entry, target.sourcePackageName ?? target.packageName);
   const sourceRoot = join(folder, 'src');
   const files = new Map();
   const dependencies = new Map();
   const publicImports = [];
+  const sources = new Map();
 
   function makeContext(packageFolder, packageManifest) {
-    return {
+    if (!cache.has(packageFolder)) cache.set(packageFolder, {
       folder: packageFolder,
       manifest: packageManifest,
       ...workspaceExports(packageFolder, packageManifest),
       aliasesByFile: null,
-    };
+      inputs: new Map(),
+    });
+    return cache.get(packageFolder);
   }
 
   const owner = makeContext(folder, manifest);
@@ -333,11 +333,14 @@ export function planVueSwizzle(root, target) {
       throw new Error(`Swizzle source escapes its package: ${file}`);
     }
     if (files.has(file)) return;
-    const bytes = readFileSync(file);
+    if (!importer.inputs.has(file)) {
+      const bytes = readFileSync(file);
+      importer.inputs.set(file, {bytes, refs: references(bytes.toString('utf8'), file)});
+    }
+    const {bytes, refs} = importer.inputs.get(file);
     files.set(file, bytes);
-    const code = bytes.toString('utf8');
     const edits = [];
-    for (const ref of references(code, file)) {
+    for (const ref of refs) {
       const [specifier] = ref.specifier.split(/[?#]/u, 1);
       const suffix = ref.specifier.slice(specifier.length);
       if (!specifier) continue;
@@ -393,13 +396,10 @@ export function planVueSwizzle(root, target) {
         edits.push({...ref, replacement: replacement + suffix});
       }
     }
-    if (edits.length > 0) {
-      let rewritten = code;
-      for (const {start, end, replacement} of edits.sort((a, b) => b.start - a.start)) {
-        rewritten = rewritten.slice(0, start) + replacement + rewritten.slice(end);
-      }
-      files.set(file, Buffer.from(rewritten));
-    }
+    const changes = edits.sort((a, b) => b.start - a.start)
+      .map(({start, end, replacement}) => ({start, end, replacement}));
+    files.set(file, rewriteImports(bytes, changes));
+    sources.set(outputPath(file), {path: posix(relative(join(workspace, 'packages'), file)), edits: changes});
   }
 
   visit(entry);
@@ -407,13 +407,13 @@ export function planVueSwizzle(root, target) {
   const barrel = entry.endsWith('.vue')
     ? `export {default as ${target.component}} from '${publicEntry}';\n`
     : `export * from '${publicEntry}';\n`;
-  const sources = new Map();
+  const output = new Map();
   for (const [file, bytes] of files) {
     const path = outputPath(file);
-    if (sources.has(path)) throw new Error(`Swizzle output path collision: ${path}`);
-    sources.set(path, bytes);
+    if (output.has(path)) throw new Error(`Swizzle output path collision: ${path}`);
+    output.set(path, bytes);
   }
-  sources.set('index.ts', Buffer.from(barrel));
-  return {files: sources, sourceFiles: [...files.keys()], publicImports,
+  output.set('index.ts', Buffer.from(barrel));
+  return {files: output, sources, sourceFiles: [...files.keys()], publicImports,
     dependencies: Object.fromEntries([...dependencies].sort(([a], [b]) => a.localeCompare(b))), version: manifest.version};
 }

@@ -119,6 +119,8 @@ function syntroficCoreSourceResolution() {
     name: 'syntrofic-core-source-resolution',
     enforce: 'pre' as const,
     resolveId(source: string) {
+      const theme = /^@syntrofic\/(theme-[a-z0-9-]+)\/(theme|fonts)\.css$/.exec(source);
+      if (theme) return join(corePackageRoot, '..', theme[1], 'src', `${theme[2]}.css`);
       if (!source.startsWith('@syntrofic/core/')) return null;
       return coreSourceFile(source.slice('@syntrofic/core/'.length));
     },

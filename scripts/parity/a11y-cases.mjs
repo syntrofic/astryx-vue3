@@ -76,13 +76,13 @@ export const a11yCases = [
   },
   {
     id: 'radio-states',
-    title: 'RadioList with SMS selected',
+    title: 'RadioList with no selection',
     vue: {component: 'RadioList', fixture: 'Default'},
     react: 'radio-states',
   },
   {
     id: 'switch-states',
-    title: 'Switch off at rest',
+    title: 'Switch on after story replay',
     vue: {component: 'Switch', fixture: 'Default'},
     react: 'switch-states',
   },

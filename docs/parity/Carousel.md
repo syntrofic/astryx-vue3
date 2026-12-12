@@ -8,7 +8,7 @@
   [composables.md](composables.md) §6 与 `packages/core/src/motion/`）；见
   [SnapPaging.md](SnapPaging.md)）
 - Vue 实现：`packages/core/src/components/Carousel/`（`Carousel.vue` + `Carousel.types.ts` +
-  `Carousel.i18n.ts` + `carouselDom.ts` + `useShownScrollOverflow.ts` + `snapPagingValue.ts` +
+  `carouselDom.ts` + `../../composables/useScrollOverflow.ts` + `snapPagingValue.ts` +
   `useSnapPaging.ts` + `gestures.ts`）
 - 结论：**DOM ✅ / 样式 ✅ / 行为 ✅（SnapPaging 手势/触控板分页、惯性 settle、held-row 与
   followShown 已移植；剩余差异见下方缺口清单与 SnapPaging.md）**
@@ -21,6 +21,13 @@
   - `node_modules/.bin/vitest run packages/core/src/components/Carousel` → 45/45 ✅
     （`Carousel.test.ts` 19 + `snapPaging.test.ts` 26；后者覆盖手势/触控板分页、
     速度→停止点、惯性 settle、held-row、followShown 与 Carousel 集成）
+
+## 动态内容、读屏名称和滚动状态
+
+- 按 Astryx 0.7.23 的 `Carousel.tsx` 同时为区域与滚动组选择名称，优先级为 `label`、`aria-label`、本地化回退。0.7.17 的 `aria-label` 调用保持兼容。
+- 父组件更换默认插槽时重新计算内容及每项的 “Slide N of M”，避免沿用旧数量。每次渲染只读取一次插槽。
+- `useSnapPaging()` 的返回值可以保存在 Vue `ref` 中。和官方相同，首次建立的分页绑定在连续启用时复用，切回原生滚动后解除，再次启用时接入新实例。
+- 测试模拟 RTL 负滚动偏移，检查尾端按钮禁用后焦点归还滚动区。实际浏览器的拖拽惯性仍需单独核对。
 
 ## DOM / 主题契约一致性
 

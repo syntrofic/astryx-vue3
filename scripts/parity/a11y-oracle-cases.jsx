@@ -22,12 +22,17 @@ import {RadioList, RadioListItem} from '@astryxdesign/core/RadioList';
 import {Switch} from '@astryxdesign/core/Switch';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {Collapsible, CollapsibleGroup} from '@astryxdesign/core/Collapsible';
-import {Table} from '@astryxdesign/core/Table';
+import {Card} from '@astryxdesign/core/Card';
+import {Table, useTableSortable, useTableSortableState} from '@astryxdesign/core/Table';
 import {Tooltip} from '@astryxdesign/core/Tooltip';
 import {BottomSheet} from '@astryxdesign/core/BottomSheet';
 import {DateInput} from '@astryxdesign/core/DateInput';
 import {Layout, LayoutContent, LayoutFooter} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
+import {Divider} from '@astryxdesign/core/Divider';
+import {Heading} from '@astryxdesign/core/Heading';
+import {Section} from '@astryxdesign/core/Section';
+import {HStack, VStack} from '@astryxdesign/core/Stack';
 
 function ButtonPrimaryCase() {
   return <Button variant="primary" label="Primary Button"/>;
@@ -43,8 +48,10 @@ function DialogOpenCase() {
           header={<DialogHeader title="Modal Title" onOpenChange={open => setIsOpen(open)}/>}
           footer={
             <LayoutFooter>
-              <Button label="Cancel" variant="secondary" onClick={() => setIsOpen(false)}/>
-              <Button label="Confirm" variant="primary" onClick={() => setIsOpen(false)}/>
+              <HStack gap={2} hAlign="end">
+                <Button label="Cancel" variant="secondary" onClick={() => setIsOpen(false)}/>
+                <Button label="Confirm" variant="primary" onClick={() => setIsOpen(false)}/>
+              </HStack>
             </LayoutFooter>
           }
         >
@@ -179,16 +186,24 @@ function TabsCase() {
 
 function CollapsibleCase() {
   return (
-    <CollapsibleGroup type="single" defaultValue="general">
-      <Collapsible trigger="General Settings" value="general">
-        <Text>Configure your general preferences including language, timezone, and display options.</Text>
-      </Collapsible>
-      <Collapsible trigger="Privacy Settings" value="privacy">
-        <Text>Manage who can see your profile, activity, and personal information.</Text>
-      </Collapsible>
-      <Collapsible trigger="Notification Settings" value="notifications">
-        <Text>Choose which notifications you receive and how they are delivered.</Text>
-      </Collapsible>
+    <CollapsibleGroup type="single" defaultValue="general" chevronPosition="start">
+      <VStack gap={2}>
+        <Card>
+          <Collapsible trigger="General Settings" value="general">
+            <p>Configure your general preferences including language, timezone, and display options.</p>
+          </Collapsible>
+        </Card>
+        <Card>
+          <Collapsible trigger="Privacy Settings" value="privacy">
+            <p>Manage who can see your profile, activity, and personal information.</p>
+          </Collapsible>
+        </Card>
+        <Card>
+          <Collapsible trigger="Notification Settings" value="notifications">
+            <p>Choose which notifications you receive and how they are delivered.</p>
+          </Collapsible>
+        </Card>
+      </VStack>
     </CollapsibleGroup>
   );
 }
@@ -209,7 +224,21 @@ const tableColumns = [
 ];
 
 function TableSortableCase() {
-  return <Table data={employees} columns={tableColumns} idKey="id"/>;
+  const {sort, sortedData, sortConfig} = useTableSortableState({
+    data: employees,
+    defaultSort: [{sortKey: 'name', direction: 'ascending'}],
+    allowUnsortedState: true,
+  });
+  const sortable = useTableSortable(sortConfig);
+  const current = sort[0] ? `${sort[0].sortKey} ${sort[0].direction}` : 'none';
+  return (
+    <div style={{maxWidth: 700}}>
+      <p style={{marginBottom: 8, fontSize: 14, color: 'var(--color-text-secondary)'}}>
+        {`Click a column header to sort. Current: ${current}`}
+      </p>
+      <Table data={sortedData} columns={tableColumns} idKey="id" plugins={{sortable}}/>
+    </div>
+  );
 }
 
 function TooltipVisibleCase() {
@@ -235,14 +264,19 @@ function BottomSheetOpenCase() {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button label="Share page" variant="secondary" onClick={() => setIsOpen(true)}/>
+      <Button label="Share page" onClick={() => setIsOpen(true)}/>
       <BottomSheet isOpen={isOpen} onOpenChange={setIsOpen} label="Share page" height="hug">
-        <Text>The sheet fits its content, up to 92% of the viewport.</Text>
-        <div style={{display: 'flex', gap: 8, marginTop: 12}}>
-          <Button label="Copy link" onClick={() => {}}/>
-          <Button label="Send in Messenger" onClick={() => {}}/>
-          <Button label="Save for later" onClick={() => {}}/>
-        </div>
+        <Section padding={4}>
+          <VStack gap={4}>
+            <Heading level={3}>Share page</Heading>
+            <Text type="supporting" color="secondary">The sheet fits its content, up to 92% of the viewport.</Text>
+            <Divider/>
+            <Button label="Copy link"/>
+            <Button label="Send in Messenger"/>
+            <Button label="Save for later"/>
+            <Button label="Done" onClick={() => setIsOpen(false)}/>
+          </VStack>
+        </Section>
       </BottomSheet>
     </>
   );
@@ -253,6 +287,8 @@ function DateInputCalendarCase() {
   return (
     <DateInput
       label="Event date"
+      placeholder="Select a date"
+      hasClear
       value={value}
       onChange={setValue}
     />

@@ -136,3 +136,18 @@ test('a mismatched installed Core version fails without modifying the project', 
   assert.equal((await invoke('doctor')).data.checks.find(check => check.id === 'version-core').status, 'fail');
   assert.throws(() => read('AGENTS.md'), {code: 'ENOENT'});
 });
+
+test('GitHub release guidance uses the vendored CLI and recognizes linked themes', async t => {
+  const {write, read, invoke} = fixture(t);
+  write('vendor/astryx-vue3/cli/bin/syntrofic.mjs', '');
+  write('node_modules/@syntrofic/theme-neutral/package.json', JSON.stringify({name: '@syntrofic/theme-neutral', version: coreVersion}));
+  assert.equal((await invoke('init')).status, 0);
+  assert.match(read('AGENTS.md'), /node vendor\/astryx-vue3\/cli\/bin\/syntrofic\.mjs doctor/);
+  const {data: {checks}} = await invoke('doctor');
+  assert.equal(checks.find(check => check.id === 'theme').status, 'ok');
+  const {data: {text}} = await invoke('docs', 'getting-started');
+  assert.match(text, /github\.com\/syntrofic\/astryx-vue3\/releases/);
+  assert.match(text, /node vendor\/astryx-vue3\/link\.mjs/);
+  write('node_modules/vue/package.json', JSON.stringify({name: 'vue', version: '3.4.0'}));
+  assert.equal((await invoke('doctor')).status, 1);
+});

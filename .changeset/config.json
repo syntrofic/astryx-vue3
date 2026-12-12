@@ -2,11 +2,29 @@
   "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
   "changelog": "./changelog.cjs",
   "commit": false,
-  "fixed": [["@syntrofic/core", "@syntrofic/lab", "@syntrofic/charts", "@syntrofic/richtext", "@syntrofic/vega", "@syntrofic/cli"]],
+  "fixed": [
+    [
+      "@syntrofic/charts",
+      "@syntrofic/cli",
+      "@syntrofic/core",
+      "@syntrofic/lab",
+      "@syntrofic/richtext",
+      "@syntrofic/theme-butter",
+      "@syntrofic/theme-chocolate",
+      "@syntrofic/theme-gothic",
+      "@syntrofic/theme-matcha",
+      "@syntrofic/theme-neutral",
+      "@syntrofic/theme-stone",
+      "@syntrofic/theme-y2k",
+      "@syntrofic/vega"
+    ]
+  ],
   "linked": [],
   "access": "public",
-  "baseBranch": "main",
+  "baseBranch": "syntrofic-ui",
   "updateInternalDependencies": "patch",
-  "ignore": ["@syntrofic/playground"],
+  "ignore": [
+    "@syntrofic/playground"
+  ],
   "bumpVersionsWithWorkspaceProtocolOnly": true
 }

@@ -280,6 +280,30 @@ describe('Button', () => {
     expect(same).toContain('<template></template>');
   });
 
+  it('keeps repeated tooltip text out of the mounted accessible description', async () => {
+    const wrapper = mount(Button as Component, {
+      props: {label: 'Close', isIconOnly: true, tooltip: 'Close'},
+      attachTo: document.body,
+    });
+    try {
+      await nextTick();
+      const button = wrapper.get('button');
+      expect(button.attributes('aria-label')).toBe('Close');
+      expect(button.attributes('aria-describedby')).toBeUndefined();
+      const surface = wrapper.get('[role="tooltip"]');
+      expect(surface.text()).toBe('Close');
+
+      await wrapper.setProps({'aria-describedby': 'caller-hint', tooltip: 'Close this dialog'});
+      await nextTick();
+      expect(button.attributes('aria-describedby')).toBe(`caller-hint ${surface.attributes('id')}`);
+      await wrapper.setProps({tooltip: ' Close '});
+      await nextTick();
+      expect(button.attributes('aria-describedby')).toBe('caller-hint');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('composes the caller aria-describedby before the tooltip layer id', async () => {
     const html = await render({
       label: 'Save',
@@ -302,7 +326,7 @@ describe('Button', () => {
         props: {label: 'Save', tooltip: 'Save your work'},
         attachTo: document.body,
       });
-      // anchor ref 挂载后经一次渲染同步给 Tooltip（sibling 模式）
+      // anchor ref 挂载后同步给 useTooltip
       await nextTick();
       const button = wrapper.find('button');
       const describedBy = button.attributes('aria-describedby');

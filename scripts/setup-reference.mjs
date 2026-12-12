@@ -38,6 +38,8 @@ const THEME_SLUGS = ['neutral', 'butter', 'chocolate', 'gothic', 'matcha', 'ston
 const DEPENDENCIES = {
   '@astryxdesign/cli': REFERENCE_VERSION,
   '@astryxdesign/core': REFERENCE_VERSION,
+  // Compare promoted components against the release that exports them in Core.
+  '@astryxdesign/core-next': 'npm:@astryxdesign/core@0.7.23',
   ...Object.fromEntries(THEME_SLUGS.map(slug => [`@astryxdesign/theme-${slug}`, REFERENCE_VERSION])),
   '@stylexjs/stylex': '^0.19.2',
   react: '^19.3.1',
@@ -136,7 +138,7 @@ function runPnpmInstall() {
 function describeState() {
   return Object.entries(DEPENDENCIES).map(([name, range]) => {
     const version = installedVersion(name);
-    const ok = version !== null && (range.startsWith('^') || version === range);
+    const ok = version !== null && (range.startsWith('^') || version === range.split('@').at(-1));
     return {name, range, version, ok};
   });
 }
