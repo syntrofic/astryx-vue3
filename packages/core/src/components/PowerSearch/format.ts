@@ -16,11 +16,13 @@
  */
 
 import {registerEnglishFallback, type Locale, type TranslatorFn} from '../../i18n';
-import {formatCalendarInstant, type CalendarSystem} from '../../i18n/calendarSystem';
+import {formatCalendarInstant, formatCalendarInstantRange, type CalendarSystem} from '../../i18n/calendarSystem';
 import formatFilterValueEnglish from '../../i18n/generated-english/PowerSearch/formatFilterValue.generated';
+import {relativeDateLabel} from './relativeDateOptions';
 import type {PowerSearchFormatStrings} from './PowerSearch.strings';
 import type {InternalConfig} from './internalConfig';
 import type {
+  DateTimeRange,
   DateTimeRangePart,
   EnumItem,
   FilterValue,
@@ -280,6 +282,25 @@ export function formatDateAbsolute(
   );
 }
 
+/** Absolute ranges are stable during SSR. Relative ranges read one shared
+ * instant for both ends, and only after hydration has finished. */
+export function formatDateRange(
+  range: DateTimeRange,
+  locale: Locale,
+  timezoneID: string | undefined,
+  calendar: CalendarSystem = 'gregory',
+  canReadClock = true,
+): string | null {
+  const readsClock = range.start.type !== 'ABSOLUTE' || range.end.type !== 'ABSOLUTE';
+  if (readsClock && !canReadClock) return null;
+  const nowSeconds = readsClock ? Date.now() / 1000 : 0;
+  const instant = (part: DateTimeRangePart) => new Date(resolveDateTimeRangePart(part, nowSeconds) * 1000);
+  return formatCalendarInstantRange(
+    calendar, instant(range.start), instant(range.end),
+    {year: 'numeric', month: 'short', day: 'numeric'}, locale, resolveDateZone(timezoneID, true),
+  );
+}
+
 /** 官方 `formatFilterValue`（tokenizer 值文本）。 */
 export function formatFilterValue(
   config: InternalConfig,
@@ -299,19 +320,21 @@ export function formatFilterValue(
   locale?: Locale,
   timezoneID?: string,
   calendar?: CalendarSystem,
+  canReadClock?: boolean,
 ): string;
 export function formatFilterValue(
   ...args: [InternalConfig, OperatorValue, FilterValue, number, TranslatorFn, Locale, string?, CalendarSystem?]
-    | [OperatorValue, FilterValue, number, PowerSearchFormatStrings, Locale?, string?, CalendarSystem?]
+    | [OperatorValue, FilterValue, number, PowerSearchFormatStrings, Locale?, string?, CalendarSystem?, boolean?]
 ): string {
   if (typeof args[2] === 'number') {
-    const [operatorValue, filterValue, maxLength, strings, locale, timezoneID, calendar] =
-      args as [OperatorValue, FilterValue, number, PowerSearchFormatStrings, Locale?, string?, CalendarSystem?];
-    return formatFilterValueText(operatorValue, filterValue, maxLength, strings, locale, timezoneID, calendar);
+    const [operatorValue, filterValue, maxLength, strings, locale, timezoneID, calendar, canReadClock] =
+      args as [OperatorValue, FilterValue, number, PowerSearchFormatStrings, Locale?, string?, CalendarSystem?, boolean?];
+    return formatFilterValueText(operatorValue, filterValue, maxLength, strings, locale, timezoneID, calendar, canReadClock);
   }
   const [, operatorValue, filterValue, maxLength, t, locale, timezoneID, calendar] =
     args as [InternalConfig, OperatorValue, FilterValue, number, TranslatorFn, Locale, string?, CalendarSystem?];
   return formatFilterValueText(operatorValue, filterValue, maxLength, {
+    t,
     itemsCount: count => t('@astryx.powersearch.valueEditor.itemsCount', {count}),
     entitiesCount: count => t('@astryx.powersearch.valueEditor.entitiesCount', {count}),
     filtersCount: count => t('@astryx.powersearch.valueEditor.filtersCount', {count}),
@@ -323,10 +346,11 @@ function formatFilterValueText(
   operatorValue: OperatorValue,
   filterValue: FilterValue,
   maxLength: number,
-  strings: Pick<PowerSearchFormatStrings, 'itemsCount' | 'entitiesCount' | 'filtersCount' | 'dateRange'>,
+  strings: Pick<PowerSearchFormatStrings, 't' | 'itemsCount' | 'entitiesCount' | 'filtersCount' | 'dateRange'>,
   locale: Locale = 'en',
   timezoneID?: string,
   calendar: CalendarSystem = 'gregory',
+  canReadClock = true,
 ): string {
   switch (filterValue.type) {
     case 'empty':
@@ -414,11 +438,17 @@ function formatFilterValueText(
         maxLength,
       );
 
-    case 'date_relative':
-      return filterValue.value;
+    case 'date_relative': {
+      const label = operatorValue.type === 'date_relative' && strings.t
+        ? relativeDateLabel(operatorValue, filterValue.value, strings.t)
+        : filterValue.value;
+      return label;
+    }
 
-    case 'date_range':
-      return strings.dateRange;
+    case 'date_range': {
+      const days = formatDateRange(filterValue.value, locale, timezoneID, calendar, canReadClock);
+      return days == null ? strings.dateRange : truncateCharacters(days, maxLength);
+    }
 
     case 'custom':
       if (operatorValue.type === 'custom') {
@@ -549,6 +579,7 @@ export function formatTokenValueText(
   locale: Locale = 'en',
   timezoneID?: string,
   calendar: CalendarSystem = 'gregory',
+  canReadClock = true,
 ): string | null {
   switch (filterValue.type) {
     case 'empty':
@@ -612,11 +643,17 @@ export function formatTokenValueText(
         maxLength,
       );
 
-    case 'date_relative':
-      return truncateString(filterValue.value, maxLength);
+    case 'date_relative': {
+      const label = operatorValue.type === 'date_relative' && strings.t
+        ? relativeDateLabel(operatorValue, filterValue.value, strings.t)
+        : filterValue.value;
+      return truncateString(label, maxLength);
+    }
 
-    case 'date_range':
-      return strings.dateRange;
+    case 'date_range': {
+      const days = formatDateRange(filterValue.value, locale, timezoneID, calendar, canReadClock);
+      return days == null ? strings.dateRange : truncateString(days, maxLength);
+    }
 
     case 'custom':
       if (operatorValue.type === 'custom') {

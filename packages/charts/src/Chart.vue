@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, defineComponent, h, ref, toRaw, useAttrs, useId, useTemplateRef, watch} from 'vue';
+import {computed, defineComponent, h, ref, shallowRef, toRaw, useAttrs, useId, useTemplateRef, watch} from 'vue';
 import {HStack} from '@syntrofic/core/HStack';
 import {Text} from '@syntrofic/core/Text';
 import {VStack} from '@syntrofic/core/VStack';
 import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
-import {useLocale, useTranslator} from '@syntrofic/core/i18n';
-import {cx, mergeRefs, toStyle, type ClassInput} from '@syntrofic/core/utils';
+import {registerEnglishFallback, useCalendarSystem, useLocale, useTranslator} from '@syntrofic/core/i18n';
+import {createDevWarnings} from '@syntrofic/core/composables';
+import {cx, mergeRefs, observeResize, toStyle, type ClassInput} from '@syntrofic/core/utils';
 import {provideChart} from './ChartContext';
 import ChartLegend from './ChartLegend.vue';
 import ChartTooltip from './ChartTooltip.vue';
@@ -15,7 +16,9 @@ import {deriveLegendItems} from './legend';
 import {computeLayout} from './layout';
 import {useChartColors} from './useChartColors';
 import {formatList} from './formatters';
-import {isUtilityMarkType, type ChartMargin, type ChartPointerEvent, type SeriesContext} from './types';
+import {isUtilityMarkType, type ChartMargin, type ChartPointerEvent, type ChartValueFormat, type SeriesContext} from './types';
+import {linkHook} from './marks/linkHook';
+import {formatValueText, type ValueTextContext} from './valueText';
 
 defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<ChartProps>(), {height: 300, legend: false, tooltip: false});
@@ -28,33 +31,52 @@ const id = useId();
 const clipId = 'plot-' + id.replaceAll(':', '');
 const descriptionId = id + '-desc';
 const locale = useLocale();
+const calendar = useCalendarSystem(undefined, 'Chart');
+registerEnglishFallback({'@astryx.chart.noData': 'No data'});
 const t = useTranslator();
+const textContext: ValueTextContext = {
+  get locale() { return locale.value; },
+  get calendar() { return calendar.value; },
+  get noDataText() { return t('@astryx.chart.noData'); },
+};
 const colors = useChartColors();
 const handlers = new Set<(event: ChartPointerEvent) => void>();
+const hasSideLegend = computed(() => typeof props.legend === 'object' &&
+  (props.legend?.position === 'start' || props.legend?.position === 'end'));
+const chartAreaRef = shallowRef<HTMLDivElement | null>(null);
+const measureTarget = computed(() => hasSideLegend.value ? chartAreaRef.value : root.value);
 const containerWidth = ref(0);
 const size = (value: number) => Number.isFinite(value) ? Math.max(0, value) : 0;
 const chartHeight = computed(() => size(props.height));
 const margin = computed(() => ({...defaults, ...props.margin}));
 const width = computed(() => size(containerWidth.value - margin.value.left - margin.value.right));
 const height = computed(() => size(chartHeight.value - margin.value.top - margin.value.bottom));
-const tableCell = (value: unknown) => value == null ? '' : String(value);
 
-watch(root, (element, _previous, cleanup) => {
-  if (!element) {
-    containerWidth.value = 0;
-    return;
-  }
+// A side legend uses part of the root width. Measure its neighbouring
+// flex item and discard stale widths before rendering a moved legend.
+watch(measureTarget, (element, _previous, cleanup) => {
+  containerWidth.value = 0;
+  if (!element) return;
   const Observer = element.ownerDocument.defaultView?.ResizeObserver ?? globalThis.ResizeObserver;
   if (!Observer) {
     containerWidth.value = size(element.clientWidth);
     return;
   }
-  const observer = new Observer(([entry]) => {
-    if (entry) containerWidth.value = size(entry.contentRect.width);
-  });
-  observer.observe(element);
-  cleanup(() => observer.disconnect());
-}, {flush: 'post'});
+  let active = true;
+  const record = (entry?: ResizeObserverEntry) => {
+    if (active && entry?.contentRect) containerWidth.value = size(entry.contentRect.width);
+  };
+  if (hasSideLegend.value) {
+    const unsubscribe = observeResize(element, record);
+    cleanup(() => { active = false; unsubscribe(); });
+  } else {
+    // A forwarded root ref may already have a shared observer. Our own
+    // subscription must still receive the first width on every move.
+    const observer = new Observer(([entry]) => record(entry));
+    observer.observe(element);
+    cleanup(() => { active = false; observer.disconnect(); });
+  }
+}, {flush: 'sync'});
 
 watch([root, () => props.containerRef], ([element, target], _previous, cleanup) => {
   if (!element || target == null) return;
@@ -64,7 +86,7 @@ watch([root, () => props.containerRef], ([element, target], _previous, cleanup) 
 
 function rootAttrs() {
   const {class: callerClass, style, ...rest} = attrs;
-  const placeholderStyle = containerWidth.value === 0 ? {height: `${chartHeight.value}px`} : undefined;
+  const placeholderStyle = containerWidth.value === 0 && !hasSideLegend.value ? {height: `${chartHeight.value}px`} : undefined;
   return {
     ...rest,
     class: cx(props.className, callerClass as ClassInput) || undefined,
@@ -77,7 +99,16 @@ const layout = computed(() => computeLayout({
   width: width.value, height: height.value, yBaseline: props.yBaseline, yDomain: props.yDomain, xDomain: props.xDomain,
 }));
 const primary = computed(() => props.series.filter(series => !isUtilityMarkType(series.type)));
-const tableKeys = computed(() => Array.from(new Set(primary.value.flatMap(series => series.dataKeys))));
+const tableFormats = computed(() => {
+  const formats = new Map<string, ChartValueFormat | undefined>();
+  for (const series of primary.value) {
+    for (const key of series.dataKeys) {
+      if (!formats.has(key)) formats.set(key, series.formatValue);
+    }
+  }
+  return formats;
+});
+const tableKeys = computed(() => Array.from(tableFormats.value.keys()));
 const showTable = computed(() => props.data.length > 0 && tableKeys.value.length > 0 &&
   props.data.length * tableKeys.value.length <= 100);
 const accessibleLabel = computed(() => props.title ?? (primary.value.length > 0
@@ -98,12 +129,14 @@ const chartLegend = computed(() => {
 const ChartLayout = defineComponent({
   setup(_props, {slots}) {
     return () => {
-      const plot = slots.default?.() ?? [];
+      const plot = containerWidth.value > 0
+        ? slots.default?.() ?? []
+        : [h('div', {style: {height: chartHeight.value + 'px'}})];
       const legend = chartLegend.value;
       if (!legend) return plot;
       const horizontal = legend.position === 'start' || legend.position === 'end';
       const before = legend.position === 'top' || legend.position === 'start';
-      const chartArea = horizontal ? [h('div', {style: {flex: 1, minWidth: 0, overflow: 'clip'}}, plot)] : plot;
+      const chartArea = horizontal ? [h('div', {ref: chartAreaRef, style: {flex: 1, minWidth: 0, overflow: 'clip'}}, plot)] : plot;
       const legendNode = h(ChartLegend, legend);
       return h(horizontal ? HStack : VStack, {gap: 4}, {
         default: () => before ? [legendNode, ...chartArea] : [...chartArea, legendNode],
@@ -117,11 +150,21 @@ const seriesContext = computed<SeriesContext>(() => ({
   data: props.data, xKey: props.xKey, xScale: layout.value.xScale, yScale: layout.value.yScale,
   yBandScale: layout.value.yBandScale, width: width.value, height: height.value,
 }));
+const warn = createDevWarnings();
 const renderSeries = () => {
   const {resolved} = layout.value;
-  return coloredSeries.value.map(series => {
+  // Resolve after assigning the palette. A reactive array wraps each mark,
+  // but follow() refers to the original definition even across proxy boundaries.
+  const definitions = coloredSeries.value.map(series => toRaw(series));
+  const links = linkHook.resolve?.(definitions, resolved);
+  links?.warnings.forEach((message, kind) => warn('Chart', message, kind));
+  return definitions.map(series => {
     const points = series._uid === undefined ? undefined : resolved.get(series._uid);
-    return points ? h('g', {key: series._uid}, [series.render(points, seriesContext.value)]) : null;
+    if (!points) return null;
+    const context = seriesContext.value;
+    return h('g', {key: series._uid}, [
+      series.render(links?.points(series) ?? points, links?.context(series, context) ?? context),
+    ]);
   });
 };
 const renderGrid = () => props.grid;
@@ -165,6 +208,7 @@ provideChart({
   get margin() { return margin.value; },
   get data() { return props.data; },
   get xKey() { return props.xKey; },
+  get formatXValue() { return props.formatXValue; },
   get xScale() { return layout.value.xScale; },
   get yScale() { return layout.value.yScale; },
   get yBandScale() { return layout.value.yBandScale; },
@@ -174,12 +218,12 @@ provideChart({
     return () => { handlers.delete(handler); };
   },
   svgRef,
-});
+}, textContext);
 </script>
 
 <template>
   <div ref="root" v-bind="rootAttrs()">
-    <template v-if="containerWidth > 0">
+    <template v-if="containerWidth > 0 || hasSideLegend">
       <div v-if="title || subtitle" style="margin-block-end: var(--spacing-4)">
         <Text v-if="title" type="body" weight="semibold" display="block">{{ title }}</Text>
         <Text v-if="subtitle" type="supporting" display="block">{{ subtitle }}</Text>
@@ -207,8 +251,8 @@ provideChart({
           <caption>{{ t('@astryx.chart.dataTableCaption', {label: accessibleLabel}) }}</caption>
           <thead><tr><th scope="col">{{ xKey }}</th><th v-for="key in tableKeys" :key="key" scope="col">{{ key }}</th></tr></thead>
           <tbody><tr v-for="(datum, index) in data" :key="index">
-            <th scope="row">{{ tableCell(datum[xKey]) }}</th>
-            <td v-for="key in tableKeys" :key="key">{{ tableCell(datum[key]) }}</td>
+            <th scope="row">{{ formatValueText(datum[xKey], formatXValue, textContext) }}</th>
+            <td v-for="key in tableKeys" :key="key">{{ formatValueText(datum[key], tableFormats.get(key), textContext) }}</td>
           </tr></tbody>
         </table>
       </VisuallyHidden>

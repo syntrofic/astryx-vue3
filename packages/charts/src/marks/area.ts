@@ -11,7 +11,7 @@
  */
 import {h as svg, useId, defineComponent, Fragment} from 'vue';
 import {areaPath, linePath, type CurveType} from './curvePath';
-import type {SeriesDef, ResolvedPoint} from '../types';
+import type {ChartValueFormat, SeriesDef, ResolvedPoint} from '../types';
 import {seriesFill} from '../markColor';
 import {xPixel} from '../utils';
 
@@ -38,6 +38,7 @@ const GradientFill = defineComponent({
 });
 
 export interface AreaOptions {
+  formatValue?: ChartValueFormat;
   color?: string;
   opacity?: number;
   /** How points join. Default `'linear'`: straight segments. */
@@ -66,6 +67,7 @@ export function area(dataKey: string, options: AreaOptions = {}): SeriesDef {
     type: 'area',
     key: dataKey,
     dataKeys: [dataKey],
+    formatValue: options.formatValue,
     color,
     label: options.label ?? dataKey,
     layout: {stack: options.stack, includeZero: true},

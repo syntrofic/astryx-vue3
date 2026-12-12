@@ -18,7 +18,8 @@ const generatedName = useId();
 const el = useTemplateRef<HTMLDivElement>('el');
 defineExpose({el});
 
-const mode = computed(() => props.type ?? props.selectionMode ?? 'single');
+const legacyMode = computed(() => attrs.selectionMode ?? attrs['selection-mode']);
+const mode = computed(() => props.type ?? legacyMode.value ?? 'single');
 const isMultiple = computed(() => mode.value === 'multiple');
 const tabs = useRadioTabStop(el, generatedName);
 let clearRequested = false;
@@ -30,13 +31,13 @@ const submitName = computed(() => props.htmlName ?? generatedName);
 const {container} = useFieldInputStyling('SelectableCardGroup', attrs, props);
 function groupAttrs() {
   const {style, class: rootClass, className, xstyle, 'aria-labelledby': labelledBy,
-    'aria-describedby': describedBy, ...rest} = attrs;
+    'aria-describedby': describedBy, selectionMode, 'selection-mode': legacySelectionMode, ...rest} = attrs;
   return {
     ...rest,
     ...themeProps('selectable-card-group', {
       orientation: props.orientation ?? 'horizontal',
       type: mode.value,
-      selectionMode: props.selectionMode,
+      selectionMode: legacyMode.value as string | undefined,
     }),
     style: [toStyle(props.controlXstyle), props.controlStyle],
     'aria-labelledby': joinAriaIDs(labelID, typeof labelledBy === 'string' ? labelledBy : undefined),
@@ -53,10 +54,14 @@ provide(selectableCardGroupKey, {
   get submitName() {return submitName.value;},
   get isDisabled() {return props.isDisabled === true;},
   get isClearable() {return mode.value === 'singleClearable';},
-  isSelected: value => props.type === 'multiple' || props.selectionMode === 'multiple' ? props.value.includes(value) : props.value === value,
+  isSelected: value => Array.isArray(props.value) ? props.value.includes(value) : props.value === value,
   change(value, selected) {
     if (props.isDisabled) return;
-    if (props.type === 'multiple' || props.selectionMode === 'multiple') {
+    if (props.type == null && legacyMode.value === 'multiple' && Array.isArray(props.value)) {
+      const next = (props.value as string[]).filter(item => item !== value);
+      if (selected) next.push(value);
+      (props.onChange as unknown as (items: string[]) => void)(next);
+    } else if (props.type === 'multiple') {
       const next = props.value.filter(item => item !== value);
       if (selected) next.push(value);
       props.onChange(next);

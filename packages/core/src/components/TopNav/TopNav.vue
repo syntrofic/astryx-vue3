@@ -11,7 +11,7 @@
     role="navigation"
     :aria-label="resolvedLabel">
     <div v-if="hasHeading" :class="mobileBarHeadingClasses">
-      <span v-if="!headingSlotProvided && isTextNode(props.heading)" :class="mobileBarHeadingTextClasses">{{ props.heading }}</span>
+      <span v-if="!headingSlotProvided && isTextNode(props.heading)" :class="mobileBarHeadingTextClasses" v-bind="cutTextProps(props.heading)">{{ props.heading }}</span>
       <slot v-else name="heading"><RenderNode :node="props.heading" /></slot>
     </div>
     <div :class="mobileBarEndClasses">
@@ -115,6 +115,7 @@
  */
 defineOptions({name: 'TopNav', inheritAttrs: true});
 
+import {cutTextProps} from '../../utils/textDirection';
 import {computed, provide, useSlots, useTemplateRef} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import {Divider} from '../Divider';

@@ -532,6 +532,7 @@ defineExpose({el: rootEl});
 
   /* src/Pagination/Pagination.tsx :: dot */
   .astryx-pagination__dot {
+    position: relative;
     cursor: pointer;
     width: var(--spacing-2);
     height: var(--spacing-2);

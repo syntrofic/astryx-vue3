@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import type {CSSProperties, VNodeChild} from 'vue';
+import type {CollapsibleConfig} from '@syntrofic/core/Collapsible';
 import type {CodeLanguage} from '@syntrofic/core/CodeBlock';
 import type {SyntaxThemeDefinition} from '@syntrofic/core/theme/syntax';
 import type {XStyle} from '@syntrofic/core/utils';
@@ -17,10 +18,8 @@ export interface DiffViewerProps {
   changeIndicator?: DiffViewerChangeIndicator;
   inlineHighlight?: DiffViewerInlineHighlight;
   hasChangeBackground?: boolean;
-  isCollapsible?: boolean;
-  isCollapsed?: boolean;
-  defaultIsCollapsed?: boolean;
-  onCollapsedChange?: (collapsed: boolean) => void;
+  /** true or omitted starts open. A config controls the open state or its initial value. */
+  collapsible?: boolean | CollapsibleConfig;
   headerEnd?: VNodeChild;
   renderLineAnnotation?: (line: DiffViewerLineRef) => VNodeChild;
   onLineNumberClick?: (line: DiffViewerLineRef, event: MouseEvent) => void;

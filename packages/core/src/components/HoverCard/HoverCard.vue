@@ -345,6 +345,7 @@ defineExpose({
   /* ---- container：主题表面（背景/圆角/阴影） ----------------------------- */
   /* 与 hoverCard.css 的 side-effect 副本逐条一致（后者供 useHoverCard 消费者）。 */
   .astryx-hover-card {
+    color: var(--color-text-primary);
     background-color: var(--color-background-surface);
     --_hovercard-radius: var(--radius-container);
     border-radius: var(--_hovercard-radius);

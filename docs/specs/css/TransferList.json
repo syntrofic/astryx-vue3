@@ -1,0 +1,1358 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "TransferList",
+  "sources": [
+    "src/TransferList/TransferList.tsx",
+    "src/TransferList/TransferListSelector.tsx",
+    "src/TransferList/index.ts",
+    "src/TransferList/moveValue.ts",
+    "src/TransferList/tokens.stylex.ts",
+    "src/TransferList/transferListBusy.ts"
+  ],
+  "source": "src/TransferList/TransferList.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/internal/reorderHandle.stylex.ts",
+      "names": [
+        "reorderHandle"
+      ],
+      "spec": "internal.json"
+    },
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "borderVars",
+        "colorVars",
+        "focusVars",
+        "sizeVars",
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Button",
+      "module": "src/Button/Button.tsx",
+      "names": [
+        "Button"
+      ],
+      "spec": "Button.json"
+    },
+    {
+      "component": "ComplexSelector",
+      "module": "src/ComplexSelector/ComplexSelector.tsx",
+      "names": [
+        "ComplexSelector"
+      ],
+      "spec": "ComplexSelector.json"
+    },
+    {
+      "component": "Field",
+      "module": "src/Field/fieldParts.ts",
+      "names": [
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    },
+    {
+      "component": "HStack",
+      "module": "src/HStack/HStack.tsx",
+      "names": [
+        "HStack"
+      ],
+      "spec": "HStack.json"
+    },
+    {
+      "component": "Icon",
+      "module": "src/Icon/Icon.tsx",
+      "names": [
+        "Icon"
+      ],
+      "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/IconButton.tsx",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
+    },
+    {
+      "component": "Item",
+      "module": "src/Item/Item.tsx",
+      "names": [
+        "Item"
+      ],
+      "spec": "Item.json"
+    },
+    {
+      "component": "Link",
+      "module": "src/Link/Link.tsx",
+      "names": [
+        "Link"
+      ],
+      "spec": "Link.json"
+    },
+    {
+      "component": "List",
+      "module": "src/List/List.tsx",
+      "names": [
+        "List",
+        "ListItem"
+      ],
+      "spec": "List.json"
+    },
+    {
+      "component": "Text",
+      "module": "src/Text/Text.tsx",
+      "names": [
+        "Text"
+      ],
+      "spec": "Text.json"
+    },
+    {
+      "component": "TextInput",
+      "module": "src/TextInput/TextInput.tsx",
+      "names": [
+        "TextInput"
+      ],
+      "spec": "TextInput.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/Tooltip.tsx",
+      "names": [
+        "Tooltip"
+      ],
+      "spec": "Tooltip.json"
+    },
+    {
+      "component": "VisuallyHidden",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
+      "names": [
+        "VisuallyHidden"
+      ],
+      "spec": "VisuallyHidden.json"
+    }
+  ],
+  "tokens": [
+    "--_item-inset-inline",
+    "--_layer-keyboard-max-block-size",
+    "--astryx-layer-inset-block-end",
+    "--astryx-layer-inset-block-start",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
+    "--border-width",
+    "--color-background-body",
+    "--color-background-surface",
+    "--color-border",
+    "--focus-outline-width",
+    "--size-element-sm",
+    "--spacing-1",
+    "--spacing-2",
+    "--spacing-3",
+    "--spacing-4",
+    "--transfer-list-panel-max-block-size",
+    "--transfer-list-panel-min-block-size"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "TransferList#styles",
+      "file": "src/TransferList/TransferList.tsx",
+      "variable": "styles",
+      "styles": {
+        "hangRoomAtStart": [
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--spacing-3) + calc(1rem + 2 * max(4px, (24px - 1rem) / 2) - var(--spacing-2)))"
+          }
+        ],
+        "hangRoomAtEnd": [
+          {
+            "prop": "padding-inline-end",
+            "value": "calc(var(--spacing-3) + calc(1rem + 2 * max(4px, (24px - 1rem) / 2) - var(--spacing-2)))"
+          }
+        ],
+        "clearsHandleAtStart": [
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "clearsShownHandleAtStart": [
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--spacing-3) + calc(max(0px, calc(max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+          }
+        ],
+        "clearsShownHandleAtEnd": [
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(1rem + max(0px, calc(max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))))"
+          }
+        ],
+        "clearsHandleAtEnd": [
+          {
+            "prop": "margin-inline-end",
+            "value": "0"
+          }
+        ],
+        "root": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "container-type",
+            "value": "inline-size"
+          },
+          {
+            "prop": "--transfer-list-panel-min-block-size",
+            "value": "12rem"
+          },
+          {
+            "prop": "--transfer-list-panel-max-block-size",
+            "value": "20rem"
+          }
+        ],
+        "heading": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "controls": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "flex-end"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "search": [
+          {
+            "prop": "flex",
+            "value": "1"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "panels": [
+          {
+            "prop": "display",
+            "value": "grid"
+          },
+          {
+            "prop": "grid-template-columns",
+            "value": "minmax(0, 1fr) minmax(0, 1fr)"
+          },
+          {
+            "prop": "gap",
+            "value": "0"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          }
+        ],
+        "panel": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ],
+        "panelDivider": [
+          {
+            "prop": "border-inline-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-inline-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-inline-start-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "border-block-start-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "panelHeader": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "space-between"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "background-color",
+            "value": "transparent"
+          },
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "border-block-end-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-end-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-end-color",
+            "value": "var(--color-border)"
+          }
+        ],
+        "headerAction": [
+          {
+            "prop": "min-block-size",
+            "value": "var(--size-element-sm)"
+          }
+        ],
+        "panelBody": [
+          {
+            "prop": "min-block-size",
+            "value": "var(--transfer-list-panel-min-block-size)"
+          },
+          {
+            "prop": "max-block-size",
+            "value": "var(--transfer-list-panel-max-block-size)"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          },
+          {
+            "prop": "scrollbar-gutter",
+            "value": "stable"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          }
+        ],
+        "groupHeading": [
+          {
+            "prop": "padding-block",
+            "value": "var(--spacing-1)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-1)"
+          }
+        ],
+        "disabledItem": [
+          {
+            "prop": "pointer-events",
+            "value": "auto"
+          }
+        ],
+        "removeInDisabledRow": [
+          {
+            "prop": "opacity",
+            "value": "1"
+          }
+        ],
+        "item": [
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "empty": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "justify-content",
+            "value": "center"
+          },
+          {
+            "prop": "min-block-size",
+            "value": "var(--transfer-list-panel-min-block-size)"
+          },
+          {
+            "prop": "padding",
+            "value": "var(--spacing-4)"
+          },
+          {
+            "prop": "text-align",
+            "value": "center"
+          }
+        ]
+      },
+      "selectors": {
+        "panel": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(-1 * var(--focus-outline-width))"
+              }
+            ]
+          }
+        ],
+        "groupHeading": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "margin-block-start",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "hangRoomAtStart": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(var(--spacing-3) + calc(max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+              }
+            ]
+          }
+        ],
+        "hangRoomAtEnd": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-end",
+                "value": "var(--spacing-3)"
+              }
+            ]
+          }
+        ],
+        "clearsHandleAtStart": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(var(--spacing-3) + calc(max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+              }
+            ]
+          }
+        ],
+        "clearsShownHandleAtStart": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "padding-inline-start",
+                "value": "calc(var(--spacing-3) + calc(max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+              }
+            ]
+          }
+        ],
+        "clearsShownHandleAtEnd": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-end",
+                "value": "calc(1rem + max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))))"
+              }
+            ]
+          }
+        ],
+        "clearsHandleAtEnd": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "margin-inline-end",
+                "value": "calc(var(--spacing-2) + 1rem + max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))))"
+              }
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "path": [
+              "@container (max-width: 40rem)"
+            ],
+            "decls": [
+              {
+                "prop": "grid-template-columns",
+                "value": "minmax(0, 1fr)"
+              }
+            ]
+          }
+        ],
+        "panel": [
+          {
+            "path": [
+              "@container (max-width: 40rem)"
+            ],
+            "decls": [
+              {
+                "prop": "overflow",
+                "value": "visible"
+              }
+            ]
+          }
+        ],
+        "panelDivider": [
+          {
+            "path": [
+              "@container (max-width: 40rem)"
+            ],
+            "decls": [
+              {
+                "prop": "border-inline-start-width",
+                "value": "0"
+              },
+              {
+                "prop": "border-block-start-width",
+                "value": "var(--border-width)"
+              }
+            ]
+          }
+        ],
+        "panelHeader": [
+          {
+            "path": [
+              "@container (max-width: 40rem)"
+            ],
+            "decls": [
+              {
+                "prop": "background-color",
+                "value": "var(--color-background-body)"
+              }
+            ]
+          }
+        ],
+        "panelBody": [
+          {
+            "path": [
+              "@container (max-width: 40rem)"
+            ],
+            "decls": [
+              {
+                "prop": "min-block-size",
+                "value": "0"
+              },
+              {
+                "prop": "max-block-size",
+                "value": "none"
+              },
+              {
+                "prop": "overflow-y",
+                "value": "visible"
+              },
+              {
+                "prop": "overscroll-behavior",
+                "value": "auto"
+              },
+              {
+                "prop": "scrollbar-gutter",
+                "value": "auto"
+              }
+            ]
+          }
+        ],
+        "empty": [
+          {
+            "path": [
+              "@container (max-width: 40rem)"
+            ],
+            "decls": [
+              {
+                "prop": "min-block-size",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "hangRoomAtStart": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 282
+        },
+        "hangRoomAtEnd": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 288
+        },
+        "clearsHandleAtStart": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 296
+        },
+        "clearsShownHandleAtStart": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 302
+        },
+        "clearsShownHandleAtEnd": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 311
+        },
+        "clearsHandleAtEnd": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 317
+        },
+        "root": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 323
+        },
+        "heading": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 332
+        },
+        "controls": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 338
+        },
+        "search": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 345
+        },
+        "panels": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 346
+        },
+        "panel": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 355
+        },
+        "panelDivider": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 373
+        },
+        "panelHeader": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 387
+        },
+        "headerAction": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 404
+        },
+        "panelBody": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 407
+        },
+        "groupHeading": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 430
+        },
+        "disabledItem": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 440
+        },
+        "removeInDisabledRow": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 445
+        },
+        "item": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 448
+        },
+        "empty": {
+          "file": "src/TransferList/TransferList.tsx",
+          "line": 452
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "TransferListSelector#styles",
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "variable": "styles",
+      "styles": {
+        "contentCap": [
+          {
+            "prop": "max-inline-size",
+            "value": "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+            ]
+          },
+          {
+            "prop": "max-block-size",
+            "value": "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+            ]
+          }
+        ],
+        "surface": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "max-height",
+            "value": "inherit"
+          }
+        ],
+        "fieldset": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "1"
+          },
+          {
+            "prop": "flex-basis",
+            "value": "auto"
+          },
+          {
+            "prop": "min-width",
+            "value": "0"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          },
+          {
+            "prop": "margin",
+            "value": "0"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "border-width",
+            "value": "0"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "overflow-y",
+            "value": "auto"
+          },
+          {
+            "prop": "overscroll-behavior",
+            "value": "contain"
+          }
+        ],
+        "fieldsetBusy": [
+          {
+            "prop": "cursor",
+            "value": "progress"
+          }
+        ],
+        "footer": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
+          {
+            "prop": "border-block-start-width",
+            "value": "var(--border-width)"
+          },
+          {
+            "prop": "border-block-start-style",
+            "value": "solid"
+          },
+          {
+            "prop": "border-block-start-color",
+            "value": "var(--color-border)"
+          },
+          {
+            "prop": "background-color",
+            "value": "var(--color-background-surface)"
+          }
+        ]
+      },
+      "selectors": {
+        "fieldsetBusy": [
+          {
+            "path": [
+              ":is(:disabled,[aria-disabled=\"true\"])"
+            ],
+            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
+            "decls": [
+              {
+                "prop": "cursor",
+                "value": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {
+        "content": {
+          "params": [
+            "width"
+          ],
+          "decls": [
+            {
+              "prop": "width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "max-width",
+              "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "padding",
+              "value": "0"
+            },
+            {
+              "prop": "overflow",
+              "value": "hidden"
+            },
+            {
+              "prop": "border-radius",
+              "value": "inherit"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
+      "styleLocations": {
+        "content": {
+          "file": "src/TransferList/TransferListSelector.tsx",
+          "line": 55
+        },
+        "contentCap": {
+          "file": "src/TransferList/TransferListSelector.tsx",
+          "line": 62
+        },
+        "surface": {
+          "file": "src/TransferList/TransferListSelector.tsx",
+          "line": 72
+        },
+        "fieldset": {
+          "file": "src/TransferList/TransferListSelector.tsx",
+          "line": 79
+        },
+        "fieldsetBusy": {
+          "file": "src/TransferList/TransferListSelector.tsx",
+          "line": 96
+        },
+        "footer": {
+          "file": "src/TransferList/TransferListSelector.tsx",
+          "line": 102
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "hangRoomAtStart": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "calc(var(--spacing-3) + calc(1rem + 2 * max(4px, (24px - 1rem) / 2) - var(--spacing-2)))",
+          "calc(var(--spacing-3) + calc(max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+        ]
+      }
+    },
+    "hangRoomAtEnd": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-end": [
+          "calc(var(--spacing-3) + calc(1rem + 2 * max(4px, (24px - 1rem) / 2) - var(--spacing-2)))",
+          "var(--spacing-3)"
+        ]
+      }
+    },
+    "clearsHandleAtStart": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "var(--spacing-3)",
+          "calc(var(--spacing-3) + calc(max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+        ]
+      }
+    },
+    "clearsShownHandleAtStart": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-inline-start": [
+          "calc(var(--spacing-3) + calc(max(0px, calc(max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))",
+          "calc(var(--spacing-3) + calc(max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))) + 1rem + var(--spacing-2)))"
+        ]
+      }
+    },
+    "clearsShownHandleAtEnd": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": [
+          "calc(1rem + max(0px, calc(max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))))",
+          "calc(1rem + max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))))"
+        ]
+      }
+    },
+    "clearsHandleAtEnd": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "margin-inline-end": [
+          "0",
+          "calc(var(--spacing-2) + 1rem + max(0px, calc(calc((44px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))))"
+        ]
+      }
+    },
+    "root": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "0",
+        "min-width": "0",
+        "container-type": "inline-size",
+        "--transfer-list-panel-min-block-size": "12rem",
+        "--transfer-list-panel-max-block-size": "20rem"
+      }
+    },
+    "heading": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-3)"
+      }
+    },
+    "controls": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "flex-end",
+        "gap": "var(--spacing-2)",
+        "min-width": "0",
+        "padding": "var(--spacing-3)"
+      }
+    },
+    "search": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex": "1",
+        "min-width": "0"
+      }
+    },
+    "panels": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "grid",
+        "grid-template-columns": [
+          "minmax(0, 1fr) minmax(0, 1fr)",
+          "minmax(0, 1fr)"
+        ],
+        "gap": "0",
+        "min-width": "0"
+      }
+    },
+    "panel": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "min-width": "0",
+        "overflow": [
+          "hidden",
+          "visible"
+        ],
+        "outline-offset": [
+          "0",
+          "calc(-1 * var(--focus-outline-width))"
+        ]
+      }
+    },
+    "panelDivider": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-inline-start-width": [
+          "var(--border-width)",
+          "0"
+        ],
+        "border-inline-start-style": "solid",
+        "border-inline-start-color": "var(--color-border)",
+        "border-block-start-width": [
+          "0",
+          "var(--border-width)"
+        ],
+        "border-block-start-style": "solid",
+        "border-block-start-color": "var(--color-border)"
+      }
+    },
+    "panelHeader": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        "gap": "var(--spacing-2)",
+        "background-color": [
+          "transparent",
+          "var(--color-background-body)"
+        ],
+        "padding-block": "var(--spacing-2)",
+        "padding-inline": "var(--spacing-3)",
+        "border-block-end-width": "var(--border-width)",
+        "border-block-end-style": "solid",
+        "border-block-end-color": "var(--color-border)"
+      }
+    },
+    "headerAction": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-block-size": "var(--size-element-sm)"
+      }
+    },
+    "panelBody": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-block-size": [
+          "var(--transfer-list-panel-min-block-size)",
+          "0"
+        ],
+        "max-block-size": [
+          "var(--transfer-list-panel-max-block-size)",
+          "none"
+        ],
+        "overflow-y": [
+          "auto",
+          "visible"
+        ],
+        "overscroll-behavior": [
+          "contain",
+          "auto"
+        ],
+        "scrollbar-gutter": [
+          "stable",
+          "auto"
+        ],
+        "padding": "0"
+      }
+    },
+    "groupHeading": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "var(--spacing-1)",
+        "padding-inline": "var(--spacing-3)",
+        "margin-block-start": [
+          "var(--spacing-1)",
+          "0"
+        ]
+      }
+    },
+    "disabledItem": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "pointer-events": "auto"
+      }
+    },
+    "removeInDisabledRow": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "opacity": "1"
+      }
+    },
+    "item": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "min-width": "0",
+        "padding-inline": "var(--spacing-3)"
+      }
+    },
+    "empty": {
+      "file": "src/TransferList/TransferList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "justify-content": "center",
+        "min-block-size": [
+          "var(--transfer-list-panel-min-block-size)",
+          "0"
+        ],
+        "padding": "var(--spacing-4)",
+        "text-align": "center"
+      }
+    },
+    "content": {
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "width"
+      ],
+      "declarations": {
+        "width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "max-width": {
+          "unresolved": true,
+          "expression": "width"
+        },
+        "padding": "0",
+        "overflow": "hidden",
+        "border-radius": "inherit"
+      }
+    },
+    "contentCap": {
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "max-inline-size": [
+          "calc(calc(100vi - calc(max(var(--spacing-4), env(safe-area-inset-left, 0px)) + var(--astryx-layer-inset-inline-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-right, 0px)) + var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(100vw - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-inline-start, 0px) - var(--astryx-layer-inset-inline-end, 0px)))"
+        ],
+        "max-block-size": [
+          "calc(min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)))",
+          "calc(min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)))"
+        ]
+      }
+    },
+    "surface": {
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column",
+        "min-width": "0",
+        "min-height": "0",
+        "max-height": "inherit"
+      }
+    },
+    "fieldset": {
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-grow": "1",
+        "flex-shrink": "1",
+        "flex-basis": "auto",
+        "min-width": "0",
+        "min-height": "0",
+        "margin": "0",
+        "padding": "0",
+        "border-width": "0",
+        "border-style": "none",
+        "overflow-y": "auto",
+        "overscroll-behavior": "contain"
+      }
+    },
+    "fieldsetBusy": {
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "cursor": [
+          "progress",
+          "default"
+        ]
+      }
+    },
+    "footer": {
+      "file": "src/TransferList/TransferListSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-shrink": "0",
+        "border-block-start-width": "var(--border-width)",
+        "border-block-start-style": "solid",
+        "border-block-start-color": "var(--color-border)",
+        "background-color": "var(--color-background-surface)"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 2,
+    "styleKeys": 27,
+    "expectedStyleKeys": 27,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 1,
+    "declarations": 118,
+    "staticDeclarations": 116,
+    "dynamicDeclarations": 2,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 18,
+    "coveragePercent": 100
+  }
+}

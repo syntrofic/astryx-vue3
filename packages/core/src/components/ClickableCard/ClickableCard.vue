@@ -12,7 +12,7 @@
     <template v-if="isLink">
       <a
         v-if="props.isDisabled"
-        :ref="setInteractiveRef"
+        :ref="setInteractiveRef" data-astryx-focus-owner=""
         role="link"
         :aria-label="props.label"
         aria-disabled="true"
@@ -23,7 +23,7 @@
       <component
         :is="linkComponent"
         v-else
-        :ref="setInteractiveRef"
+        :ref="setInteractiveRef" data-astryx-focus-owner=""
         :href="props.href"
         :target="props.target"
         :aria-label="props.label"
@@ -32,7 +32,7 @@
     </template>
     <button
       v-else
-      :ref="setInteractiveRef"
+      :ref="setInteractiveRef" data-astryx-focus-owner=""
       type="button"
       :aria-label="props.label"
       :aria-disabled="props.isDisabled || undefined"
@@ -263,11 +263,13 @@ defineExpose({el: computed(() => containerEl())});
 
   /* ---- overlay：hover/按压叠加层的颜色（写在根元素上）---- */
   .astryx-clickable-card {
+    --_nested-press-paint: initial;
+    --_nested-press-rest: transparent;
     --_press-overlay: transparent;
   }
 
   .astryx-clickable-card:where(:not(:disabled, [aria-disabled='true'])):active {
-    --_press-overlay: var(--color-overlay-pressed);
+    --_press-overlay: var(--_nested-press-paint, var(--color-overlay-pressed));
   }
 
   @media (pointer: coarse) {
@@ -282,13 +284,14 @@ defineExpose({el: computed(() => containerEl())});
     .astryx-clickable-card:where(
         :not(:disabled, [aria-disabled='true'])
       ):hover:where(:not(:disabled, [aria-disabled='true'])) {
+      --_nested-press-rest: var(--color-overlay-hover);
       --_press-overlay: var(--color-overlay-hover);
     }
 
     .astryx-clickable-card:where(
         :not(:disabled, [aria-disabled='true'])
       ):active {
-      --_press-overlay: var(--color-overlay-pressed);
+      --_press-overlay: var(--_nested-press-paint, var(--color-overlay-pressed));
     }
   }
 

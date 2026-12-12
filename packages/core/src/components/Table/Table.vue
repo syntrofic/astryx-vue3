@@ -747,7 +747,7 @@ function renderHeaderCell(
 
   const resolvedContent = normalizeContent(cellRenderProps.content ?? headerContent);
   const headerTitleProp: Record<string, unknown> =
-    typeof resolvedContent === 'string' && resolvedContent.length > 0
+    textOverflow.value !== 'truncate' && typeof resolvedContent === 'string' && resolvedContent.length > 0
       ? {title: resolvedContent}
       : {};
   const {before, after, overlay, below} = cellRenderProps;
@@ -1558,6 +1558,9 @@ defineExpose({el: tableEl, viewport: wrapperRef});
     --_table-bleed-block-end: var(--_container-bleed-block-end, 0px);
   }
 
+  /* A nested table starts with its own divider width. */
+  .astryx-table-row { --_table-open-row-divider-width: initial; }
+
   /* --- 行：条带 / hover（官方 TableRow，行类条件已由 data-* 反射） --- */
   /* Exclude expansion panels from the stripe count. StyleX gives hover
      higher specificity than the stripe, including on every even row. */
@@ -1708,13 +1711,14 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   /* --- 分隔线（官方 dividerRowStyles / dividerColumnStyles / buildDividerStyles） --- */
   .astryx-table__dividers-rows .astryx-table-cell[data-density],
   .astryx-table__dividers-grid .astryx-table-cell[data-density] {
-    border-bottom-width: var(--border-width);
+    border-bottom-width: var(--_table-open-row-divider-width, var(--border-width));
     border-bottom-style: solid;
     border-bottom-color: var(--color-border);
-    --_table-row-divider-width: var(--border-width);
+    --_table-row-divider-width: var(--_table-open-row-divider-width, var(--border-width));
   }
-  .astryx-table__dividers-rows .astryx-table-body > .astryx-table-row:last-child .astryx-table-cell,
-  .astryx-table__dividers-grid .astryx-table-body > .astryx-table-row:last-child .astryx-table-cell {
+  .astryx-table__dividers-rows .astryx-table-body > .astryx-table-row:is(:last-child:not([data-table-final-row='false']), [data-table-final-row='true']) > .astryx-table-cell,
+  .astryx-table__dividers-grid .astryx-table-body > .astryx-table-row:is(:last-child:not([data-table-final-row='false']), [data-table-final-row='true']) > .astryx-table-cell {
+    --_table-row-divider-width: 0px;
     border-bottom-width: 0;
   }
   .astryx-table__dividers-columns .astryx-table-cell[data-density],
@@ -1842,15 +1846,15 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__disclosure-chevron { display: inline-flex; transition: transform 150ms; }
   .astryx-table__detail-toggle > .astryx-table__disclosure-chevron {
     display: inline-block;
-    position: relative;
     flex-shrink: 0;
     width: 0.75rem;
     height: 0.75rem;
     font-size: 0.75rem;
   }
   .astryx-table__detail-glyph {
-    position: absolute;
-    inset: 0;
+    float: inline-start;
+    width: 100%;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1871,9 +1875,6 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   }
   [data-density='spacious'] .astryx-table__detail-toggle {
     margin-inline-start: calc((40px - min(var(--spacing-6), 40px)) / 2 - var(--spacing-4));
-  }
-  .astryx-table__row--with-expansion > .astryx-table-cell[data-density] {
-    border-bottom-width: 0;
   }
   /* 官方 glidingDividerStyles.row / .cell：条件挂在 TableRow / TableCell 自己的类上
      （StyleX `[data-astryx-row-gliding]` / `[data-astryx-cell-gliding="line"]::after`）。 */
@@ -1957,38 +1958,30 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__group-label { font-weight: var(--font-weight-semibold); color: var(--color-text-primary); }
   .astryx-table__group-count { font-weight: var(--font-weight-normal); color: var(--color-text-secondary); }
 
-  .astryx-table__sort-button {
+  .astryx-table__sort-row {
     display: flex;
     align-items: center;
     gap: var(--spacing-1);
-    background-color: transparent;
-    border-width: 0;
-    border-style: none;
-    padding: 0;
-    margin: 0;
     cursor: pointer;
-    font: inherit;
-    color: inherit;
     width: max-content;
     min-width: 100%;
     max-width: calc(100% + var(--_table-header-end-room, 0px));
-    height: 100%;
     text-align: inherit;
-    border-radius: var(--radius-inner);
   }
-  .astryx-table__sort-button:focus-visible {
-    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
-    outline-offset: var(--focus-outline-offset);
-  }
-  .astryx-table__sort-button[data-align='center'] { justify-content: center; }
-  .astryx-table__sort-button[data-align='end'] { justify-content: flex-end; }
+  .astryx-table__sort-row:is(:disabled,[aria-disabled='true']) { cursor: default; }
+  .astryx-table__sort-row[data-align='center'] { justify-content: center; }
+  .astryx-table__sort-row[data-align='end'] { justify-content: flex-end; }
   .astryx-table__sort-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .astryx-table__sort-indicator { display: inline-flex; align-items: center; height: 0; flex-shrink: 0; }
-  .astryx-table__sort-indicator:empty { display: none; }
-  .astryx-table__sort-indicator[data-unsorted] { opacity: 0.35; }
-  th:hover .astryx-table__sort-indicator[data-unsorted],
-  .astryx-table__sort-button:focus-visible .astryx-table__sort-indicator[data-unsorted] { opacity: 1; }
-  .astryx-table__sort-rank { font-size: 10px; line-height: 1; color: var(--color-text-accent); }
+  .astryx-table__sort-button.astryx-button {
+    height: 1.25rem;
+    flex-shrink: 0;
+    margin-inline-start: calc(var(--focus-outline-width) + var(--focus-outline-offset));
+    z-index: 1;
+  }
+  .astryx-table__sort-button--unsorted { opacity: 0.35; }
+  th:hover .astryx-table__sort-button--unsorted,
+  .astryx-table__sort-button--unsorted:focus-visible { opacity: 1; }
+  .astryx-table__sort-rank { flex-shrink: 0; font-size: 10px; line-height: 1; color: var(--color-text-accent); }
 
   /* --- 选择插件单元格（官方 useTableSelection selectionColumnStyles.center） --- */
   .astryx-table__selection-cell {
@@ -2388,7 +2381,6 @@ defineExpose({el: tableEl, viewport: wrapperRef});
   .astryx-table__vendor-364 { margin: 0; }
   .astryx-table__vendor-365 { cursor: pointer; }
   .astryx-table__vendor-366 { cursor: default; }
-  .astryx-table__vendor-367 { font: inherit; }
   .astryx-table__vendor-368 { color: inherit; }
   .astryx-table__vendor-369 { width: max-content; }
   .astryx-table__vendor-370 { min-width: 100%; }

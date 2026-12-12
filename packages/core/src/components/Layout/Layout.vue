@@ -1380,14 +1380,6 @@ const contentItemClasses = computed(() =>
     --_container-bleed-block-end: 0px;
   }
 
-  /* src/Layout/containerCorners.stylex.ts :: containerCornerStyles.publish */
-  .astryx-layout__container-corner-styles-publish {
-    --container-corner-start-start: 0px;
-    --container-corner-start-end: 0px;
-    --container-corner-end-start: 0px;
-    --container-corner-end-end: 0px;
-  }
-
   /* src/Layout/padding.stylex.ts :: containerPaddingInlineVarStyles.0 */
   .astryx-layout__container-padding-inline-var-styles-0 {
     --container-padding-inline-start: var(--spacing-0);
@@ -2279,13 +2271,6 @@ const contentItemClasses = computed(() =>
     padding-bottom: var(--spacing-10);
   }
 
-  /* 官方 fromHostRadius 的 :dir(rtl) 条件值（由 parity 抽取器合并为数组） */
-  .astryx-layout__from-host-radius:dir(rtl) {
-    --_container-corner-start-start: var(--_container-host-radius-start-start, var(--_container-host-radius-top-right, var(--_container-host-radius)));
-    --_container-corner-start-end: var(--_container-host-radius-start-end, var(--_container-host-radius-top-left, var(--_container-host-radius)));
-    --_container-corner-end-start: var(--_container-host-radius-end-start, var(--_container-host-radius-bottom-right, var(--_container-host-radius)));
-    --_container-corner-end-end: var(--_container-host-radius-end-end, var(--_container-host-radius-bottom-left, var(--_container-host-radius)));
-  }
   /* containerBlockBleedStyles.publish 的条件值（:has 子元素出血） */
   .astryx-layout__container-block-bleed-styles-publish:has(> [data-container-corner]:first-child) {
     --_container-bleed-block-start: var(--container-padding-block-start, 0px);
@@ -2299,22 +2284,8 @@ const contentItemClasses = computed(() =>
   .astryx-layout__container-block-bleed-styles-publish:has(> [data-container-corner]:last-child):has(> * [data-container-corner]) {
     --_container-bleed-block-end: 0px;
   }
-  /* containerCornerStyles.publish 的条件值 */
-  .astryx-layout__container-corner-styles-publish:has(> [data-container-corner]:first-child) {
-    --container-corner-start-start: var(--_container-corner-start-start, 0px);
-    --container-corner-start-end: var(--_container-corner-start-end, 0px);
-  }
-  .astryx-layout__container-corner-styles-publish:has(> [data-container-corner]:last-child) {
-    --container-corner-end-start: var(--_container-corner-end-start, 0px);
-    --container-corner-end-end: var(--_container-corner-end-end, 0px);
-  }
-  .astryx-layout__container-corner-styles-publish:has(> [data-container-corner]:first-child):has(> * [data-container-corner]) {
-    --container-corner-start-start: 0px;
-    --container-corner-start-end: 0px;
-  }
-  .astryx-layout__container-corner-styles-publish:has(> [data-container-corner]:last-child):has(> * [data-container-corner]) {
-    --container-corner-end-start: 0px;
-    --container-corner-end-end: 0px;
-  }
+
 }
 </style>
+<style src="./containerCorners.css"></style>
+<style src="./tabListEdge.css"></style>

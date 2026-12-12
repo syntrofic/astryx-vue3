@@ -6,7 +6,6 @@
 import {
   Comment,
   Fragment,
-  Text,
   cloneVNode,
   createTextVNode,
   h,
@@ -109,8 +108,8 @@ function renderIndicator(items: OverflowItem[]): VNode[] {
 function measurementCopy(child: VNode): VNode {
   const copy = cloneVNode(child);
   copy.ref = null;
-  // A text node participates in flex layout but is absent from .children.
-  return child.type === Text ? h('span', {key: child.key ?? undefined}, [copy]) : copy;
+  // Each measured item owns a box, including fragments and plain text.
+  return h('div', {key: child.key ?? undefined, class: 'astryx-overflow-list__measure-item'}, [copy]);
 }
 
 function RenderList() {
@@ -149,6 +148,7 @@ function RenderList() {
   return [
     h('div', {
       ref: setMeasurement,
+      'data-astryx-measure-copy': '',
       'aria-hidden': 'true',
       inert: true,
       class: ['astryx-overflow-list__measure-container', gapClass],
@@ -269,6 +269,11 @@ defineExpose({el: rootEl, refresh: remeasure});
   }
 
   /* src/OverflowList/OverflowList.tsx :: measureIndicator */
+  .astryx-overflow-list__measure-item {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
   .astryx-overflow-list__measure-indicator {
     display: inline-flex;
   }

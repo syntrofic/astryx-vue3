@@ -13,13 +13,17 @@
     "src/PowerSearch/index.ts",
     "src/PowerSearch/powerSearchDateZone.ts",
     "src/PowerSearch/powerSearchSheetUtils.ts",
+    "src/PowerSearch/relativeDateOptions.ts",
     "src/PowerSearch/resolveDateTimeRangePart.ts",
     "src/PowerSearch/resolveOperatorLabel.ts",
+    "src/PowerSearch/searchItemValues.ts",
     "src/PowerSearch/types.ts",
     "src/PowerSearch/useInternalConfig.ts",
     "src/PowerSearch/usePowerSearchConfig.ts",
     "src/PowerSearch/usePowerSearchSource.ts",
-    "src/PowerSearch/utils.ts"
+    "src/PowerSearch/utils.ts",
+    "src/PowerSearch/valueOnlyMatchLoader.ts",
+    "src/PowerSearch/valueOnlyMatches.ts"
   ],
   "source": "src/PowerSearch/PowerSearch.tsx",
   "importedStyleModules": [
@@ -276,7 +280,8 @@
       "component": "Tokenizer",
       "module": "src/Tokenizer/index.ts",
       "names": [
-        "Tokenizer"
+        "Tokenizer",
+        "TokenizerBottomSheet"
       ],
       "spec": "Tokenizer.json"
     },
@@ -352,7 +357,7 @@
       "styleLocations": {
         "PowerSearch.tokenValueStyles.value": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 166
+          "line": 170
         }
       },
       "keyframes": {},
@@ -385,7 +390,7 @@
       "styleLocations": {
         "layer": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 172
+          "line": 176
         }
       },
       "keyframes": {},
@@ -422,7 +427,7 @@
       "styleLocations": {
         "text": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 186
+          "line": 190
         }
       },
       "keyframes": {},
@@ -459,15 +464,15 @@
       "styleLocations": {
         "sm": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 198
+          "line": 202
         },
         "md": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 199
+          "line": 203
         },
         "lg": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 200
+          "line": 204
         }
       },
       "keyframes": {},
@@ -737,39 +742,39 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 204
+          "line": 208
         },
         "wrapperWithTokens": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 214
+          "line": 218
         },
         "contentSection": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 218
+          "line": 222
         },
         "startIconWithTokens": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 228
+          "line": 232
         },
         "trigger": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 233
+          "line": 237
         },
         "placeholder": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 261
+          "line": 265
         },
         "triggerWithTokens": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 269
+          "line": 273
         },
         "statusIconSlot": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 278
+          "line": 282
         },
         "endSection": {
           "file": "src/PowerSearch/PowerSearch.tsx",
-          "line": 281
+          "line": 285
         }
       },
       "keyframes": {},
@@ -1167,87 +1172,87 @@
       "styleLocations": {
         "touchAction": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 348
+          "line": 337
         },
         "touchHitArea": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 356
+          "line": 345
         },
         "sheet": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 377
+          "line": 366
         },
         "sheetWithFixedFooter": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 385
+          "line": 374
         },
         "header": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 389
+          "line": 378
         },
         "headerScrollsToTop": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 406
+          "line": 395
         },
         "headerRow": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 410
+          "line": 399
         },
         "headerText": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 415
+          "line": 404
         },
         "body": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 425
+          "line": 414
         },
         "scrollViewport": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 435
+          "line": 424
         },
         "scrollContent": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 441
+          "line": 430
         },
         "PowerSearchBottomSheet.styles.footer": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 449
+          "line": 438
         },
         "fixedFooter": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 461
+          "line": 450
         },
         "footerEqualAction": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 466
+          "line": 455
         },
         "footerSoleAction": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 472
+          "line": 461
         },
         "empty": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 475
+          "line": 464
         },
         "emptyState": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 479
+          "line": 468
         },
         "controlSection": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 487
+          "line": 476
         },
         "nestedEditorContainer": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 497
+          "line": 486
         },
         "rowValue": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 501
+          "line": 490
         },
         "editorInput": {
           "file": "src/PowerSearch/PowerSearchBottomSheet.tsx",
-          "line": 504
+          "line": 493
         }
       },
       "keyframes": {},
@@ -1420,59 +1425,59 @@
       "styleLocations": {
         "container": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 54
+          "line": 56
         },
         "content": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 58
+          "line": 60
         },
         "chipRow": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 61
+          "line": 63
         },
         "chipRowWrapped": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 67
+          "line": 69
         },
         "PowerSearchEditPopover.styles.footer": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 70
+          "line": 72
         },
         "fieldSelector": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 74
+          "line": 76
         },
         "operatorSelector": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 79
+          "line": 81
         },
         "valueEditor": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 86
+          "line": 88
         },
         "valueEditorFullWidth": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 90
+          "line": 92
         },
         "nestedRootLabel": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 94
+          "line": 96
         },
         "nestedFieldSelector": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 98
+          "line": 100
         },
         "nestedOperatorSelector": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 103
+          "line": 105
         },
         "nestedRow": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 108
+          "line": 110
         },
         "nestedRowValueEditor": {
           "file": "src/PowerSearch/PowerSearchEditPopover.tsx",
-          "line": 111
+          "line": 113
         }
       },
       "keyframes": {},
@@ -1497,7 +1502,7 @@
       "styleLocations": {
         "PowerSearchToken.tokenValueStyles.value": {
           "file": "src/PowerSearch/PowerSearchToken.tsx",
-          "line": 32
+          "line": 33
         }
       },
       "keyframes": {},

@@ -13,6 +13,7 @@
       "module": "src/theme/tokens.stylex.ts",
       "names": [
         "colorVars",
+        "focusVars",
         "radiusVars",
         "spacingVars",
         "typeScaleVars",
@@ -26,6 +27,13 @@
         "menuTouchActionStyles"
       ],
       "spec": "DropdownMenu.json"
+    },
+    {
+      "module": "src/utils/focusOutline.stylex.ts",
+      "names": [
+        "focusOutlineStyles"
+      ],
+      "spec": "utils.json"
     }
   ],
   "componentDependencies": [
@@ -47,7 +55,7 @@
     },
     {
       "component": "Text",
-      "module": "src/Text/index.ts",
+      "module": "src/Text/Text.tsx",
       "names": [
         "Text"
       ],
@@ -57,6 +65,7 @@
   "tokens": [
     "--color-overlay-hover",
     "--color-text-primary",
+    "--focus-outline-width",
     "--font-family-body",
     "--radius-element",
     "--spacing-0-5",
@@ -217,8 +226,8 @@
             "value": "start"
           },
           {
-            "prop": "outline",
-            "value": "none"
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
           },
           {
             "prop": "text-decoration",
@@ -300,15 +309,15 @@
       "styleLocations": {
         "NavHeadingMenuItem.styles.root": {
           "file": "src/NavMenu/NavHeadingMenuItem.tsx",
-          "line": 37
+          "line": 39
         },
         "content": {
           "file": "src/NavMenu/NavHeadingMenuItem.tsx",
-          "line": 68
+          "line": 73
         },
         "disabled": {
           "file": "src/NavMenu/NavHeadingMenuItem.tsx",
-          "line": 74
+          "line": 79
         }
       },
       "keyframes": {},
@@ -357,15 +366,15 @@
       "styleLocations": {
         "NavHeadingMenuItem.sizeStyles.sm": {
           "file": "src/NavMenu/NavHeadingMenuItem.tsx",
-          "line": 81
+          "line": 86
         },
         "NavHeadingMenuItem.sizeStyles.md": {
           "file": "src/NavMenu/NavHeadingMenuItem.tsx",
-          "line": 85
+          "line": 90
         },
         "NavHeadingMenuItem.sizeStyles.lg": {
           "file": "src/NavMenu/NavHeadingMenuItem.tsx",
-          "line": 89
+          "line": 94
         }
       },
       "keyframes": {},
@@ -430,7 +439,7 @@
           "default"
         ],
         "text-align": "start",
-        "outline": "none",
+        "outline-offset": "calc(-1 * var(--focus-outline-width))",
         "text-decoration": "none"
       }
     },
@@ -525,7 +534,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 10,
+    "tokens": 11,
     "coveragePercent": 100
   }
 }

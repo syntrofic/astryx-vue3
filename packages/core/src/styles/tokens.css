@@ -1,6 +1,6 @@
 /*
  * Astryx 基础令牌与 @property 注册（自动生成，勿手改）。
- * Source: @astryxdesign/core@0.7.17 dist/astryx.css
+ * Source: @astryxdesign/core@0.7.23 dist/astryx.css
  * Generator: scripts/extract-base-styles.mjs
  *
  * 作用：官方把令牌默认值编译在 core 的 astryx.css 的 :root 中；主题 theme.css 只覆盖
@@ -29,6 +29,7 @@
   @property --x-animationDelay { syntax: "*";inherits: false; }
   @property --x-aspectRatio { syntax: "*";inherits: false; }
   @property --x-backgroundColor { syntax: "*";inherits: false; }
+  @property --x-blockSize { syntax: "*";inherits: false; }
   @property --x-borderWidth { syntax: "*";inherits: false; }
   @property --x-bottom { syntax: "*";inherits: false; }
   @property --x-bzn8up { syntax: "*";inherits: false; }
@@ -55,11 +56,13 @@
   @property --x-maxHeight { syntax: "*";inherits: false; }
   @property --x-maxWidth { syntax: "*";inherits: false; }
   @property --x-minHeight { syntax: "*";inherits: false; }
+  @property --x-minInlineSize { syntax: "*";inherits: false; }
   @property --x-minWidth { syntax: "*";inherits: false; }
   @property --x-overflowX { syntax: "*";inherits: false; }
   @property --x-overflowY { syntax: "*";inherits: false; }
   @property --x-paddingBlock { syntax: "*";inherits: false; }
   @property --x-paddingBlockEnd { syntax: "*";inherits: false; }
+  @property --x-paddingBlockStart { syntax: "*";inherits: false; }
   @property --x-paddingInline { syntax: "*";inherits: false; }
   @property --x-paddingInlineEnd { syntax: "*";inherits: false; }
   @property --x-paddingInlineStart { syntax: "*";inherits: false; }
@@ -133,6 +136,7 @@
     --color-on-error-muted: var(--color-text-red);
     --color-border: light-dark(#05365919, #F2F4F619);
     --color-border-emphasized: light-dark(#CCD3DB, #494D53);
+    --color-border-control: light-dark(#878D95, #666A70);
     --color-skeleton: light-dark(#CCD3DB, #5A5E66);
     --color-track: light-dark(#CCD3DB, #5A5E66);
     --color-shadow: light-dark(rgba(5, 54, 89, 0.1), rgba(0, 0, 0, 0.3));
@@ -345,5 +349,7 @@
     --text-display-3-size: var(--font-size-3xl);
     --text-display-3-weight: var(--font-weight-normal);
     --text-display-3-leading: 1.2414;
+    --transfer-list-panel-min-block-size: initial;
+    --transfer-list-panel-max-block-size: initial;
   }
 }

@@ -14,7 +14,6 @@
       "names": [
         "borderVars",
         "colorVars",
-        "sizeVars",
         "spacingVars",
         "typeScaleVars",
         "typographyVars"
@@ -46,11 +45,12 @@
       "spec": "Field.json"
     },
     {
-      "module": "src/InputGroup/groupStyles.ts",
+      "module": "src/Field/inputStyles.stylex.ts",
       "names": [
-        "groupStyles"
+        "inputRowSizeStyles",
+        "inputRowStepperSizeStyles"
       ],
-      "spec": "InputGroup.json"
+      "spec": "Field.json"
     }
   ],
   "componentDependencies": [
@@ -123,9 +123,6 @@
     "--color-text-primary",
     "--color-text-secondary",
     "--font-family-body",
-    "--size-element-lg",
-    "--size-element-md",
-    "--size-element-sm",
     "--spacing-1",
     "--spacing-2",
     "--spacing-4",
@@ -474,92 +471,47 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 98
+          "line": 101
         },
         "wrapperWithNumberSteppers": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 109
+          "line": 112
         },
         "input": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 115
+          "line": 118
         },
         "inputDisabled": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 140
+          "line": 143
         },
         "inputInvalid": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 143
+          "line": 146
         },
         "units": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 146
+          "line": 149
         },
         "numberSteppers": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 153
+          "line": 156
         },
         "numberStepperButton": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 177
+          "line": 180
         },
         "numberStepperButtonDisabled": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 196
+          "line": 199
         },
         "decrementButton": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 201
+          "line": 204
         },
         "incrementIcon": {
           "file": "src/NumberInput/NumberInput.tsx",
-          "line": 206
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "NumberInput#sizeStyles",
-      "file": "src/NumberInput/NumberInput.tsx",
-      "variable": "sizeStyles",
-      "styles": {
-        "sm": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          }
-        ],
-        "md": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          }
-        ],
-        "lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "sm": {
-          "file": "src/NumberInput/NumberInput.tsx",
-          "line": 212
-        },
-        "md": {
-          "file": "src/NumberInput/NumberInput.tsx",
-          "line": 215
-        },
-        "lg": {
-          "file": "src/NumberInput/NumberInput.tsx",
-          "line": 218
+          "line": 209
         }
       },
       "keyframes": {},
@@ -707,45 +659,24 @@
       "declarations": {
         "transform": "rotate(180deg)"
       }
-    },
-    "sm": {
-      "file": "src/NumberInput/NumberInput.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-sm)"
-      }
-    },
-    "md": {
-      "file": "src/NumberInput/NumberInput.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-md)"
-      }
-    },
-    "lg": {
-      "file": "src/NumberInput/NumberInput.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-lg)"
-      }
     }
   },
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 14,
-    "expectedStyleKeys": 14,
+    "scopes": 1,
+    "styleKeys": 11,
+    "expectedStyleKeys": 11,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 67,
-    "staticDeclarations": 67,
+    "declarations": 64,
+    "staticDeclarations": 64,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 23,
+    "tokens": 20,
     "coveragePercent": 100
   }
 }

@@ -23,6 +23,10 @@ const SFC_SOURCE = readFileSync(
   join(process.cwd(), 'packages/core/src/components/Card/Card.vue'),
   'utf8',
 );
+const CORNERS_CSS = readFileSync(
+  join(process.cwd(), 'packages/core/src/components/Layout/containerCorners.css'),
+  'utf8',
+);
 const CONTAINER_CSS = readFileSync(
   join(process.cwd(), 'packages/core/src/components/Card/container.css'),
   'utf8',
@@ -228,7 +232,7 @@ describe('Card — 样式契约（SFC <style> + container.css）', () => {
     }
     // 圆角宿主变量（corners）
     expect(SFC_SOURCE).toContain(
-      '--_container-host-radius: var(--_card-radius);',
+      '--_container-radius: var(--_card-radius);',
     );
   });
 
@@ -237,12 +241,15 @@ describe('Card — 样式契约（SFC <style> + container.css）', () => {
       'box-sizing: border-box;',
       'padding-inline-start: var(--container-padding-inline-start);',
       '--layout-padding-own-outer-x: initial;',
-      '--container-corner-start-start: 0px;',
       '--_container-bleed-block-start: 0px;',
       '--_container-bleed-block-start: var(--container-padding-block-start, 0px);',
     ]) {
       expect(CONTAINER_CSS).toContain(declaration);
     }
+    expect(CORNERS_CSS).toContain('--container-corner-start-start: 0px;');
+    expect(CORNERS_CSS).toContain('--_container-radius-top-left: initial;');
+    expect(CORNERS_CSS).toContain('var(--_container-radius-start-start, var(--_container-radius-top-right, var(--_container-radius)))');
+    expect(CORNERS_CSS).toContain(':has(> [data-container-corner]:first-child):not(:has(> * [data-container-corner]))');
     // 主题默认内边距链：--astryx-card-padding 逐级回退到 --spacing-4
     expect(CONTAINER_CSS).toContain(
       'var(--astryx-card-padding, var(--spacing-4))',

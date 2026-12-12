@@ -18,7 +18,7 @@
         <RenderedIcon />
       </slot>
     </span>
-    <span v-if="!isLabelHidden" class="astryx-segmented-control-item__label" data-astryx-segment-title>
+    <span v-if="!isLabelHidden" class="astryx-segmented-control-item__label astryx-text__page-align" :dir="cutTextDirection(label)" data-astryx-segment-title>
       <slot>{{ label }}</slot>
     </span>
   </button>
@@ -48,6 +48,7 @@
  * focus.css）。触摸命中带（useTouchHitArea）已接线（粗指针下 `::after` 带）。
  */
 
+import {cutTextDirection} from '../../utils/textDirection';
 import {computed, defineComponent, h, isVNode, shallowRef, useAttrs, useSlots} from 'vue';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';

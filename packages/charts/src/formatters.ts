@@ -119,9 +119,9 @@ export function compactNumber(
  *
  * @example
  * ```
- * <ChartAxis tickFormat={currency('$', locale)} />  // $1.5K
- * <ChartAxis tickFormat={currency('€', locale)} />  // €1.5K
- * <ChartAxis tickFormat={currency('¥', locale)} />  // ¥1.5K
+ * <ChartAxis formatTick={currency('$', locale)} />  // $1.5K
+ * <ChartAxis formatTick={currency('€', locale)} />  // €1.5K
+ * <ChartAxis formatTick={currency('¥', locale)} />  // ¥1.5K
  * ```
  */
 export function currency(

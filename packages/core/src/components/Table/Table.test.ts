@@ -598,3 +598,67 @@ describe('Table 行为（jsdom mount）', () => {
     expect(cleared).toBe(1);
   });
 });
+
+describe('Table header and detail interactions', () => {
+  it('names the header and button from one directional label and describes the next action', async () => {
+    const changes: unknown[] = [];
+    const sort = useTableSortable({
+      sort: [{sortKey: 'name', direction: 'ascending'}, {sortKey: 'role', direction: 'descending'}],
+      isMultiSortEnabled: true, onSortChange: value => changes.push(value),
+    });
+    const wrapper = mount(Table, {props: {
+      data: rows, columns: [{key: 'name', header: 'Name', sortable: true}], plugins: {sort},
+    }});
+    try {
+      const th = wrapper.get('th');
+      const label = th.get('.astryx-table__sort-label');
+      const button = th.get('button.astryx-table__sort-button');
+      expect(label.attributes('dir')).toBe('ltr');
+      expect(label.text()).toBe('Name');
+      expect(button.attributes('aria-labelledby')).toBe(label.attributes('id'));
+      expect(th.attributes('aria-labelledby')).toBe(label.attributes('id'));
+      const descriptions = button.attributes('aria-describedby')!.split(' ').map(
+        id => th.get('[hidden][id="' + id + '"]').text(),
+      );
+      expect(descriptions).toEqual(['Sort descending', 'Priority 1 of 2']);
+      await button.trigger('click');
+      await label.trigger('click', {shiftKey: true});
+      expect(changes).toEqual([
+        [{sortKey: 'name', direction: 'descending'}],
+        [{sortKey: 'name', direction: 'descending'}, {sortKey: 'role', direction: 'descending'}],
+      ]);
+    } finally { wrapper.unmount(); }
+  });
+
+  it('ignores nested controls, resize drags and non-touch presses on header padding', async () => {
+    const calls: unknown[] = [];
+    const sort = useTableSortable({sort: [], onSortChange: value => calls.push(value)});
+    const wrapper = mount(Table, {props: {
+      data: rows, columns: [{key: 'name', header: h('span', [
+        h('button', {class: 'nested'}, 'Open'), h('span', {'data-resize-handle': ''}),
+      ]), sortable: true}], plugins: {sort},
+    }});
+    try {
+      const th = wrapper.get('th');
+      await th.get('.nested').trigger('click');
+      await th.get('[data-resize-handle]').trigger('pointerdown', {pointerType: 'touch'});
+      await th.trigger('click');
+      await th.trigger('pointerdown', {pointerType: 'mouse'});
+      await th.trigger('click', {clientX: -10});
+      expect(calls).toEqual([]);
+      await th.trigger('pointerdown', {pointerType: 'touch'});
+      await th.trigger('click', {clientX: -10});
+      expect(calls).toEqual([[{sortKey: 'name', direction: 'ascending'}]]);
+    } finally { wrapper.unmount(); }
+  });
+
+  it('gives an initially expanded row a zero divider width before hydration', async () => {
+    const expansion = useTableRowExpansion({
+      expandedKeys: new Set(['Alice']), getRowKey: item => String(item.name),
+      onToggle() {}, renderExpanded: () => 'detail',
+    });
+    const html = await ssr(h(Table, {data: rows, columns: [{key: 'name'}], plugins: {expansion}}));
+    expect(html).toMatch(/<tr(?=[^>]*data-expansion-key="Alice")[^>]*--_table-open-row-divider-width:\s*0px/);
+    expect(html).not.toMatch(/<tr(?=[^>]*data-expansion-key="Bob")[^>]*--_table-open-row-divider-width:/);
+  });
+});

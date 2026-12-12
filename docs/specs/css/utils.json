@@ -7,6 +7,7 @@
     "src/utils/browserClickWait.ts",
     "src/utils/calendarDateParser.ts",
     "src/utils/calendarSystem.ts",
+    "src/utils/caretAt.ts",
     "src/utils/chainEventHandlers.ts",
     "src/utils/characters.ts",
     "src/utils/clickGuard.ts",
@@ -51,6 +52,8 @@
     "src/utils/pressFeedback.ts",
     "src/utils/pressGesture.ts",
     "src/utils/primaryClick.ts",
+    "src/utils/radioGroupTabStop.ts",
+    "src/utils/revealInScrollport.ts",
     "src/utils/rowMotion.ts",
     "src/utils/rtlStyles.ts",
     "src/utils/safeUrl.ts",
@@ -105,6 +108,7 @@
   "tokens": [
     "--_focus-outline",
     "--_focus-outline-offset",
+    "--_nested-press-paint",
     "--_press-paint",
     "--_press-paint-image",
     "--astryx-press-alpha",
@@ -363,31 +367,31 @@
       "styleLocations": {
         "focusVisible": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 95
+          "line": 97
         },
         "focusWithin": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 110
+          "line": 112
         },
         "focusWithinFirstChild": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 139
+          "line": 141
         },
         "focusWithinCombobox": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 163
+          "line": 165
         },
         "suppressed": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 193
+          "line": 195
         },
         "publishFocusVisibleVars": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 198
+          "line": 200
         },
         "focusWithinOrPublished": {
           "file": "src/utils/focusOutline.stylex.ts",
-          "line": 208
+          "line": 210
         }
       },
       "keyframes": {},
@@ -409,6 +413,14 @@
             "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
           },
           {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
+          },
+          {
             "prop": "background-color",
             "value": "transparent"
           }
@@ -421,6 +433,14 @@
           {
             "prop": "--_press-paint-image",
             "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          },
+          {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
           }
         ],
         "backgroundImageOnNeutral": [
@@ -431,6 +451,14 @@
           {
             "prop": "--_press-paint-image",
             "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          },
+          {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
           },
           {
             "prop": "background-image",
@@ -445,6 +473,14 @@
           {
             "prop": "--_press-paint-image",
             "value": "linear-gradient(var(--_press-paint), var(--_press-paint))"
+          },
+          {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
           }
         ],
         "pressedAlpha": [
@@ -517,13 +553,31 @@
           {
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover"
+            ],
+            "suffix": ":hover",
+            "decls": [
+              {
+                "prop": "--_nested-press-rest",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "background-color",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "background-color",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -545,27 +599,13 @@
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               "@media (hover: hover)",
-              ":hover"
-            ],
-            "suffix": ":hover",
-            "decls": [
-              {
-                "prop": "background-color",
-                "value": "var(--color-overlay-hover)"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
-              "@media (hover: hover)",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "background-color",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -662,13 +702,31 @@
           {
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover"
+            ],
+            "suffix": ":hover",
+            "decls": [
+              {
+                "prop": "--_nested-press-rest",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+                "value": "linear-gradient(var(--_nested-press-paint, var(--color-overlay-pressed)), var(--_nested-press-paint, var(--color-overlay-pressed)))"
               }
             ]
           },
@@ -690,27 +748,13 @@
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               "@media (hover: hover)",
-              ":hover"
-            ],
-            "suffix": ":hover",
-            "decls": [
-              {
-                "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
-              "@media (hover: hover)",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))"
+                "value": "linear-gradient(var(--_nested-press-paint, var(--color-overlay-pressed)), var(--_nested-press-paint, var(--color-overlay-pressed)))"
               }
             ]
           },
@@ -799,13 +843,31 @@
           {
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover"
+            ],
+            "suffix": ":hover",
+            "decls": [
+              {
+                "prop": "--_nested-press-rest",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "background-image",
+                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover)), linear-gradient(var(--color-neutral), var(--color-neutral))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral))"
+                "value": "linear-gradient(var(--_nested-press-paint, var(--color-overlay-pressed)), var(--_nested-press-paint, var(--color-overlay-pressed))), linear-gradient(var(--color-neutral), var(--color-neutral))"
               }
             ]
           },
@@ -827,27 +889,13 @@
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               "@media (hover: hover)",
-              ":hover"
-            ],
-            "suffix": ":hover",
-            "decls": [
-              {
-                "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover)), linear-gradient(var(--color-neutral), var(--color-neutral))"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
-              "@media (hover: hover)",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "background-image",
-                "value": "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral))"
+                "value": "linear-gradient(var(--_nested-press-paint, var(--color-overlay-pressed)), var(--_nested-press-paint, var(--color-overlay-pressed))), linear-gradient(var(--color-neutral), var(--color-neutral))"
               }
             ]
           },
@@ -942,7 +990,7 @@
             "decls": [
               {
                 "prop": "background-color",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -1057,23 +1105,23 @@
       "styleLocations": {
         "backgroundColor": {
           "file": "src/utils/interactionOverlay.stylex.ts",
-          "line": 210
+          "line": 218
         },
         "backgroundImage": {
           "file": "src/utils/interactionOverlay.stylex.ts",
-          "line": 244
+          "line": 263
         },
         "backgroundImageOnNeutral": {
           "file": "src/utils/interactionOverlay.stylex.ts",
-          "line": 266
+          "line": 296
         },
         "pressedBackgroundColor": {
           "file": "src/utils/interactionOverlay.stylex.ts",
-          "line": 294
+          "line": 335
         },
         "pressedAlpha": {
           "file": "src/utils/interactionOverlay.stylex.ts",
-          "line": 330
+          "line": 373
         }
       },
       "keyframes": {
@@ -1148,6 +1196,60 @@
         "centerInline": {
           "file": "src/utils/rtlStyles.ts",
           "line": 33
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "textDirection#truncatedTextStyles",
+      "file": "src/utils/textDirection.ts",
+      "variable": "truncatedTextStyles",
+      "styles": {
+        "pageAlign": [
+          {
+            "prop": "text-align",
+            "value": "match-parent",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "-webkit-match-parent"
+            ]
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "pageAlign": {
+          "file": "src/utils/textDirection.ts",
+          "line": 75
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "textDirection#styles",
+      "file": "src/utils/textDirection.ts",
+      "variable": "styles",
+      "styles": {
+        "isolate": [
+          {
+            "prop": "unicode-bidi",
+            "value": "isolate"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "isolate": {
+          "file": "src/utils/textDirection.ts",
+          "line": 91
         }
       },
       "keyframes": {},
@@ -1275,10 +1377,15 @@
       "declarations": {
         "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
         "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
         "background-color": [
           "transparent",
-          "var(--color-overlay-pressed)",
-          "var(--color-overlay-hover)"
+          "var(--color-overlay-hover)",
+          "var(--_nested-press-paint, var(--color-overlay-pressed))"
         ],
         "--astryx-press-alpha": "1",
         "animation-duration": [
@@ -1296,6 +1403,11 @@
       "declarations": {
         "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
         "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
         "--astryx-press-alpha": "1",
         "animation-duration": [
           "var(--duration-exit)",
@@ -1304,9 +1416,9 @@
         "animation-timing-function": "var(--ease-exit)",
         "animation-fill-mode": "both",
         "background-image": [
-          "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed))",
-          "none",
           "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover))",
+          "linear-gradient(var(--_nested-press-paint, var(--color-overlay-pressed)), var(--_nested-press-paint, var(--color-overlay-pressed)))",
+          "none",
           "var(--_press-paint-image)"
         ]
       }
@@ -1317,10 +1429,15 @@
       "declarations": {
         "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
         "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
         "background-image": [
           "linear-gradient(var(--color-neutral), var(--color-neutral))",
-          "linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed)), linear-gradient(var(--color-neutral), var(--color-neutral))",
           "linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover)), linear-gradient(var(--color-neutral), var(--color-neutral))",
+          "linear-gradient(var(--_nested-press-paint, var(--color-overlay-pressed)), var(--_nested-press-paint, var(--color-overlay-pressed))), linear-gradient(var(--color-neutral), var(--color-neutral))",
           "var(--_press-paint-image), linear-gradient(var(--color-neutral), var(--color-neutral))"
         ],
         "--astryx-press-alpha": "1",
@@ -1338,6 +1455,8 @@
       "declarations": {
         "--_press-paint": "color-mix(in srgb, var(--color-overlay-pressed) calc(var(--astryx-press-alpha) * 100%), transparent)",
         "--_press-paint-image": "linear-gradient(var(--_press-paint), var(--_press-paint))",
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": "transparent",
         "--astryx-press-alpha": "1",
         "animation-duration": [
           "var(--duration-exit)",
@@ -1346,7 +1465,7 @@
         "animation-timing-function": "var(--ease-exit)",
         "animation-fill-mode": "both",
         "background-color": [
-          "var(--color-overlay-pressed)",
+          "var(--_nested-press-paint, var(--color-overlay-pressed))",
           "transparent"
         ],
         "background-image": "var(--_press-paint-image)"
@@ -1388,24 +1507,41 @@
           "expression": "translate(-50%, {{blockOffset}})"
         }
       }
+    },
+    "pageAlign": {
+      "file": "src/utils/textDirection.ts",
+      "group": "truncatedTextStyles",
+      "declarations": {
+        "text-align": [
+          "match-parent",
+          "-webkit-match-parent"
+        ]
+      }
+    },
+    "isolate": {
+      "file": "src/utils/textDirection.ts",
+      "group": "styles",
+      "declarations": {
+        "unicode-bidi": "isolate"
+      }
     }
   },
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 3,
-    "styleKeys": 14,
-    "expectedStyleKeys": 14,
+    "scopes": 5,
+    "styleKeys": 16,
+    "expectedStyleKeys": 16,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 115,
-    "staticDeclarations": 114,
+    "declarations": 128,
+    "staticDeclarations": 127,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 1,
-    "tokens": 14,
+    "tokens": 15,
     "coveragePercent": 100
   }
 }

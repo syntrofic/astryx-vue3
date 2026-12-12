@@ -10,9 +10,7 @@ export declare const neutralTheme: DefinedTheme & {
   readonly __built: true;
 };
 
-// The public augmentation is the upstream contract. The relative duplicate is
-// the same shipped core type file, so workspace-linked packages augment it even
-// when TypeScript resolves this theme through its realpath outside node_modules.
+// Also augment the real path used by workspace-linked source consumers.
 declare module '@syntrofic/core/Badge' {
   interface BadgeVariantMap {
     'gray': true;

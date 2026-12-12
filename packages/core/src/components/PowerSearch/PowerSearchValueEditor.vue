@@ -212,6 +212,7 @@
       :is="operatorValue.Editor"
       :is-disabled="isDisabled"
       :onChange="handleCustomChange"
+      :onSave="handleCustomSave"
       :placeholder="strings.valueEditor.enterValuePlaceholder"
       :value="customCurrentValue" />
   </template>
@@ -230,7 +231,10 @@
  * @position PowerSearch 弹层和 BottomSheet 的共用值编辑器。
  */
 
-import {computed, ref} from 'vue';
+import {computed, inject, ref} from 'vue';
+import {customEditorSaveKey} from './internalConfig';
+import {provideOpeningQuery} from '../Typeahead/OpeningQueryContext';
+import {buildRelativeDateOptions} from './relativeDateOptions';
 import {useLocale} from '../../i18n';
 import {Calendar} from '../Calendar';
 import {CheckboxList, CheckboxListItem} from '../CheckboxList';
@@ -278,6 +282,7 @@ const props = withDefaults(
     onUnstage?: () => void;
     presentation?: 'popover' | 'bottom-sheet';
     fieldLabel?: string;
+    openingQuery?: string;
   }>(),
   {
     onEnter: undefined,
@@ -291,59 +296,11 @@ const props = withDefaults(
 );
 
 // 共享 i18n 文案门面（Provider 感知；无 Provider 回退英文）。
+provideOpeningQuery(() => props.openingQuery);
 const strings = usePowerSearchStrings();
 const locale = useLocale();
 const editorWidth = computed(() => props.presentation === 'bottom-sheet' ? '100%' : undefined);
 const emptySource: SearchSource = {search: () => [], bootstrap: () => []};
-
-// ---------------------------------------------------------------------------
-// 官方 buildRelativeDateOptions
-// ---------------------------------------------------------------------------
-
-const RELATIVE_DATE_UNITS = [
-  {
-    unit: 'day',
-    amounts: [1, 3, 7, 14, 30],
-    ago: strings.valueEditor.relativeDaysAgo,
-    fromNow: strings.valueEditor.relativeDaysFromNow,
-  },
-  {
-    unit: 'week',
-    amounts: [1, 2, 4],
-    ago: strings.valueEditor.relativeWeeksAgo,
-    fromNow: strings.valueEditor.relativeWeeksFromNow,
-  },
-  {
-    unit: 'month',
-    amounts: [1, 3, 6, 12],
-    ago: strings.valueEditor.relativeMonthsAgo,
-    fromNow: strings.valueEditor.relativeMonthsFromNow,
-  },
-] as const;
-
-/** 官方 `buildRelativeDateOptions`：相对日期选项（过去/未来按 flags）。 */
-function buildRelativeDateOptions(
-  operatorValue: OperatorValue & {type: 'date_relative'},
-): EnumItem[] {
-  const result: {value: string; label: string}[] = [];
-  for (const {unit, amounts, ago, fromNow} of RELATIVE_DATE_UNITS) {
-    for (const amount of amounts) {
-      if (operatorValue.isPastAllowed !== false) {
-        result.push({
-          value: `${amount}${unit[0]}_ago`,
-          label: ago(amount),
-        });
-      }
-      if (operatorValue.isFutureAllowed !== false) {
-        result.push({
-          value: `${amount}${unit[0]}_from_now`,
-          label: fromNow(amount),
-        });
-      }
-    }
-  }
-  return result;
-}
 
 // ---------------------------------------------------------------------------
 // string
@@ -524,9 +481,9 @@ function handleRangeChange(value: DateRange | ISODateString | null): void {
 // date_relative
 // ---------------------------------------------------------------------------
 
-const relativeDateOptions = computed(() => {
+const relativeDateOptions = computed<EnumItem[]>(() => {
   if (props.operatorValue.type !== 'date_relative') return [];
-  return buildRelativeDateOptions(props.operatorValue);
+  return buildRelativeDateOptions(props.operatorValue, strings.t);
 });
 
 const dateRelativeCurrentValue = computed(() =>
@@ -626,6 +583,12 @@ function handleEntityChange(items: SearchableItem[]): void {
 const customCurrentValue = computed(() =>
   props.filterValue?.type === 'custom' ? props.filterValue.value : null,
 );
+
+const onEditorSave = inject<() => void | undefined>(customEditorSaveKey, () => undefined);
+function handleCustomSave(value: string | null): void {
+  onEditorSave?.();
+  if (value != null) props.onChange({type: 'custom', value}, true);
+}
 
 function handleCustomChange(value: string | null): void {
   if (value != null) {

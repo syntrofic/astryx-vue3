@@ -7,6 +7,9 @@
  *   skipped rather than drawn down to the axis.
  */
 import {h as svg} from 'vue';
+import {warnOnce} from '@syntrofic/core/utils';
+import type {FollowedSeries} from './follow';
+import {attachSeries} from './linkHook';
 import type {SeriesDef, ResolvedPoint} from '../types';
 import {xPixel} from '../utils';
 
@@ -21,6 +24,7 @@ export interface ErrorBarOptions {
   strokeWidth?: number;
   /** Width of the whisker caps in pixels */
   capWidth?: number;
+  series?: FollowedSeries;
 }
 
 export function errorBar(options: ErrorBarOptions): SeriesDef {
@@ -29,7 +33,7 @@ export function errorBar(options: ErrorBarOptions): SeriesDef {
   const strokeWidth = options.strokeWidth ?? 1.5;
   const capWidth = options.capWidth ?? 8;
 
-  return {
+  const def: SeriesDef = {
     type: 'errorBar',
     key: `errorBar-${high}-${low}`,
     dataKeys: [high, low],
@@ -95,4 +99,8 @@ export function errorBar(options: ErrorBarOptions): SeriesDef {
       ]);
     },
   };
+  attachSeries(def, 'errorBar', options.series, import.meta.env.DEV ? () => {
+    warnOnce('charts/errorBar/series-not-follow-handle', 'errorBar', 'series takes follow(bar).');
+  } : undefined);
+  return def;
 }

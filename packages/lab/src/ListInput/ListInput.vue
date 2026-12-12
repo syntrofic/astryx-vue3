@@ -1,10 +1,10 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts" generic="T">
-import {computed, defineComponent, h, nextTick, ref, useId, type PropType, type VNodeChild} from 'vue';
+import {computed, defineComponent, h, nextTick, ref, useAttrs, useId, type PropType, type VNodeChild} from 'vue';
 import {provideSize} from '@syntrofic/core';
 import {Button} from '@syntrofic/core/Button';
 import {EmptyState} from '@syntrofic/core/EmptyState';
-import {FieldLabel} from '@syntrofic/core/Field';
+import {Field, useFieldInputStyling} from '@syntrofic/core/Field';
 import {FieldStatus} from '@syntrofic/core/FieldStatus';
 import {useAnimatedLayout, useAnnounce, useContainerReveal} from '@syntrofic/core/hooks';
 import {IconButton} from '@syntrofic/core/IconButton';
@@ -14,6 +14,7 @@ import {List, ListItem} from '@syntrofic/core/List';
 import {themeProps, toStyle} from '@syntrofic/core/utils';
 import type {ListInputColumn, ListInputProps} from './types';
 
+defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<ListInputProps<T>>(), {itemName: 'item'});
 const root = ref<HTMLDivElement | null>(null);
 defineExpose({el: root});
@@ -29,12 +30,19 @@ const records = computed(() => props.value.map((item, index) => {
   const renderKey = typeof key === 'bigint' ? String(key) : key;
   return {item, index, key, renderKey, status: props.getItemStatus?.(item, index)};
 }));
-const id = useId();
-const groupId = id + '-group';
+const attrs = useAttrs();
+const {container} = useFieldInputStyling('ListInput', attrs, props);
+function groupAttrs() {
+  const {xstyle, className, style, id, ...rest} = attrs;
+  return {...rest, ...groupTheme.value};
+}
+const id = 'list-input-' + useId();
+const groupId = () => typeof attrs.id === 'string' ? attrs.id : id;
 const labelId = id + '-label';
-const descriptionId = id + '-description';
-const statusId = id + '-status';
-const describedBy = computed(() => [props.description ? descriptionId : '', props.status?.message ? statusId : ''].filter(Boolean).join(' ') || undefined);
+const descriptionId = computed(() => props.description ? id + '-description' : undefined);
+const statusId = computed(() => props.status?.message ? id + '-status' : undefined);
+const joinIds = (...ids: unknown[]) => ids.filter(Boolean).join(' ') || undefined;
+const describedBy = computed(() => joinIds(descriptionId.value, statusId.value));
 const locked = computed(() => props.isDisabled || props.isLoading);
 const groupTheme = computed(() => themeProps('list-input', {
   state: props.isLoading ? 'loading' : props.isDisabled ? 'disabled' : undefined,
@@ -121,12 +129,15 @@ async function remove(key: ItemKey) {
 </script>
 
 <template>
-  <div :id="groupId" ref="root" v-bind="groupTheme" :class="['lab-list-input', className]"
-    :style="[{'--lab-list-input-fields': tracks, '--_item-inset-inline': '0px'}, toStyle(xstyle), props.style]"
-    role="group" :aria-labelledby="labelId" :aria-describedby="describedBy" :aria-invalid="status?.type === 'error' || undefined"
-    :aria-disabled="isDisabled || undefined" :aria-busy="isLoading || undefined">
-    <FieldLabel :input-i-d="groupId" :label-i-d="labelId" :label="label" is-group-label :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired" />
-    <p v-if="description" :id="descriptionId" class="lab-list-input__description">{{ description }}</p>
+  <Field v-bind="container" :label="label" :description="description"
+    :input-i-d="groupId()" :label-i-d="labelId" :description-i-d="descriptionId"
+    is-group-label :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired"
+    :is-disabled="isDisabled" :status="status && {...status, messageID: statusId}" status-variant="detached">
+  <div v-bind="groupAttrs()" :id="groupId()" ref="root" :class="['lab-list-input', controlClassName]"
+    :style="[{'--lab-list-input-fields': tracks, '--_item-inset-inline': '0px'}, toStyle(controlXstyle), controlStyle]"
+    role="group" :aria-labelledby="joinIds(labelId, attrs['aria-labelledby'])"
+    :aria-describedby="joinIds(attrs['aria-describedby'], describedBy)"
+    :aria-disabled="isDisabled || attrs['aria-disabled']" :aria-busy="isLoading || attrs['aria-busy']">
     <List edge="flush" :animated-layout="animatedLayout" :reorderable="reorderable" :aria-labelledby="labelId" :aria-describedby="describedBy">
       <li v-if="!value.length">
         <EmptyState :title="t('@astryx.listInput.emptyTitle', {itemName})" :description="t('@astryx.listInput.emptyDescription', {itemName})" is-compact />
@@ -161,8 +172,8 @@ async function remove(key: ItemKey) {
     <div class="lab-list-input__add">
       <Button :label="t('@astryx.listInput.addItem', {itemName})" variant="secondary" width="100%" :is-disabled="isDisabled || maxReached" :is-loading="isLoading" data-list-input-add="" @click="add" />
     </div>
-    <FieldStatus v-if="status?.message" :id="statusId" :type="status.type" :message="status.message" variant="detached" />
   </div>
+  </Field>
 </template>
 
 <style>
@@ -171,10 +182,6 @@ async function remove(key: ItemKey) {
   width: 100%;
   container: lab-list-input / inline-size;
   overflow-anchor: none;
-}
-.lab-list-input__description {
-  color: var(--color-text-secondary);
-  margin: 0 0 var(--spacing-2);
 }
 .lab-list-input .astryx-list {
   display: flex;

@@ -1,5 +1,6 @@
 <template>
   <!-- context 模式的惰性哨兵：SSR 与 hydration 稳定标记，关闭时只输出它 -->
+  <slot v-if="!shouldRender" name="whileUnmounted" />
   <LayerMarker v-if="mode === 'context'" :ref="setMarkerRef" />
   <Teleport v-if="shouldRender" :key="portalGeneration" :to="teleportTarget" :disabled="teleportDisabled">
     <component
@@ -132,6 +133,7 @@ const layerOptions = {
   get escapeBehavior() { return props.escapeBehavior; },
   get dismissOnEscape() { return props.dismissOnEscape; },
   get passesEscapeThrough() { return props.passesEscapeThrough; },
+  get isEscapeInScope() { return props.isEscapeInScope; },
   get isDismissalEnabled() { return props.isDismissalEnabled; },
   dismissOnOutsidePress: props.dismissOnOutsidePress,
   hasCustomOutsidePress: () => props.shouldDismissOutsidePress != null,
@@ -150,7 +152,7 @@ const layerOptions = {
     emit('openChange', open);
   },
   onPresented: (element: HTMLElement) => emit('presented', element),
-  getNativeInvoker: getFocusTrigger,
+  getNativeInvoker: () => props.getNativeInvoker ? props.getNativeInvoker() : getFocusTrigger(),
   onBeforeNativeShow: (element: HTMLElement): void => {
     if (props.returnFocus) noteNativeLayerOpener(element, getFocusTrigger());
   },
@@ -281,6 +283,8 @@ const focusTrap = useFocusTrapInternal({
   tracksFocusWhile: isOpen,
   restoresFocus: () => props.returnFocus,
   getTrigger: getFocusTrigger,
+  getRestoreTarget: () => props.getRestoreTarget?.() ?? null,
+  getRestoreFallback: () => props.getRestoreFallback?.() ?? null,
   getAnchor: () => resolvePositionAnchor(props.anchor),
   get restoreFocusTo() { return props.restoreFocusTo; },
   layerId: layer.id,
@@ -430,6 +434,7 @@ defineExpose({
 
   /* ---- fixed 模式 --------------------------------------------------------- */
   .astryx-layer__root.astryx-layer__mode-fixed {
+    inset: auto;
     position: fixed;
   }
 

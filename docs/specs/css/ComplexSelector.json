@@ -56,6 +56,13 @@
         "layerViewportInset"
       ],
       "spec": "Layer.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -102,6 +109,8 @@
     }
   ],
   "tokens": [
+    "--_astryx-press-scale",
+    "--_astryx-reduced-motion",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -339,6 +348,10 @@
             "value": "background-image, background-color, color, opacity, transform"
           },
           {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
+          },
+          {
             "prop": "transform",
             "value": "scale(1)"
           }
@@ -363,6 +376,10 @@
           {
             "prop": "transition-property",
             "value": "background-image, background-color, color, opacity, transform"
+          },
+          {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
           },
           {
             "prop": "transform",
@@ -392,7 +409,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -542,7 +559,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -567,7 +584,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           }
@@ -618,7 +635,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -643,7 +660,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           }
@@ -708,71 +725,71 @@
       "styleLocations": {
         "statusTip": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 95
+          "line": 96
         },
         "triggerContainer": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 100
+          "line": 101
         },
         "trigger": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 126
+          "line": 127
         },
         "triggerText": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 151
+          "line": 152
         },
         "placeholder": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 159
+          "line": 160
         },
         "triggerGhost": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 162
+          "line": 163
         },
         "triggerSecondary": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 193
+          "line": 199
         },
         "triggerGhostDisabled": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 219
+          "line": 227
         },
         "triggerIcon": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 230
+          "line": 238
         },
         "triggerIconRotation": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 238
+          "line": 246
         },
         "triggerIconOpen": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 249
+          "line": 257
         },
         "popover": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 254
+          "line": 262
         },
         "content": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 261
+          "line": 269
         },
         "sm": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 274
+          "line": 282
         },
         "md": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 277
+          "line": 285
         },
         "lg": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 280
+          "line": 288
         },
         "disabled": {
           "file": "src/ComplexSelector/ComplexSelector.tsx",
-          "line": 283
+          "line": 291
         }
       },
       "keyframes": {},
@@ -876,9 +893,10 @@
           "background-image, background-color, color, opacity, transform",
           "background-image, background-color, color, opacity"
         ],
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -894,9 +912,10 @@
           "background-image, background-color, color, opacity, transform",
           "background-image, background-color, color, opacity"
         ],
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -921,7 +940,7 @@
       "declarations": {
         "transition-property": "transform",
         "transition-duration": [
-          "var(--duration-fast)",
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
           "0s"
         ],
         "transition-timing-function": "var(--ease-standard)",
@@ -996,14 +1015,14 @@
     "expectedStyleKeys": 17,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 91,
-    "staticDeclarations": 91,
+    "declarations": 93,
+    "staticDeclarations": 93,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 21,
+    "tokens": 23,
     "coveragePercent": 100
   }
 }

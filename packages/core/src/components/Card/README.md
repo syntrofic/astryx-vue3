@@ -54,7 +54,7 @@
   `padding-*: var(--container-padding-*)`，`container()` 的两种变量集（主题默认 / 显式 step）
   由内部修饰类切换（见 §容器机制）；
 - 边框画在 padding 内部：`default` 变体每边 `calc(var(--container-padding-*) - var(--border-width))`；
-- 圆角/出血变量（`--_container-host-radius*` / `--container-corner-*` / `--_container-bleed-block-*`）
+- 圆角/出血变量（`--_container-radius*` / `--container-corner-*` / `--_container-bleed-block-*`）
   按官方 `containerCornerStyles` / `containerBlockBleedStyles` 逐条复刻。
 
 ## 示例

@@ -12,17 +12,30 @@
   "source": "src/InputGroup/InputGroup.tsx",
   "importedStyleModules": [
     {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "inputRowSizeStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
         "borderVars",
         "colorVars",
         "radiusVars",
-        "sizeVars",
         "spacingVars",
         "typeScaleVars",
         "typographyVars"
       ],
       "spec": "theme.json"
+    },
+    {
+      "module": "src/privateAttributes/tooltipDescription.stylex.ts",
+      "names": [
+        "groupEndStyles"
+      ],
+      "spec": "privateAttributes.json"
     }
   ],
   "componentDependencies": [
@@ -46,13 +59,10 @@
   "tokens": [
     "--border-width",
     "--color-background-muted",
-    "--color-border-emphasized",
+    "--color-border-control",
     "--color-text-secondary",
     "--font-family-body",
     "--radius-element",
-    "--size-element-lg",
-    "--size-element-md",
-    "--size-element-sm",
     "--spacing-2",
     "--text-body-leading",
     "--text-body-size"
@@ -60,9 +70,9 @@
   "markers": {},
   "scopes": [
     {
-      "id": "groupStyles#groupStyles",
+      "id": "groupStyles#baseGroupStyles",
       "file": "src/InputGroup/groupStyles.ts",
-      "variable": "groupStyles",
+      "variable": "baseGroupStyles",
       "styles": {
         "inGroup": [
           {
@@ -88,14 +98,6 @@
           {
             "prop": "border-end-start-radius",
             "value": "0"
-          },
-          {
-            "prop": "border-start-end-radius",
-            "value": "0"
-          },
-          {
-            "prop": "border-end-end-radius",
-            "value": "0"
           }
         ]
       },
@@ -113,22 +115,6 @@
               },
               {
                 "prop": "border-end-start-radius",
-                "value": "0"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(.astryx-input-group > [data-astryx-input-group-item]):not(:nth-last-child(1 of :not([popover]):not(template):not(dialog)))"
-            ],
-            "suffix": ":where(.astryx-input-group > [data-astryx-input-group-item]):not(:nth-last-child(1 of :not([popover]):not(template):not(dialog)))",
-            "decls": [
-              {
-                "prop": "border-start-end-radius",
-                "value": "0"
-              },
-              {
-                "prop": "border-end-end-radius",
                 "value": "0"
               }
             ]
@@ -181,22 +167,6 @@
           },
           {
             "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))"
-            ],
-            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-            "decls": [
-              {
-                "prop": "border-start-end-radius",
-                "value": "var(--radius-element)"
-              },
-              {
-                "prop": "border-end-end-radius",
-                "value": "var(--radius-element)"
-              }
-            ]
-          },
-          {
-            "path": [
               ":focus-within"
             ],
             "suffix": ":focus-within",
@@ -214,11 +184,11 @@
       "styleLocations": {
         "buttonAddon": {
           "file": "src/InputGroup/groupStyles.ts",
-          "line": 48
+          "line": 38
         },
         "inGroup": {
           "file": "src/InputGroup/groupStyles.ts",
-          "line": 75
+          "line": 57
         }
       },
       "keyframes": {},
@@ -266,51 +236,6 @@
         "disabled": {
           "file": "src/InputGroup/InputGroup.tsx",
           "line": 41
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "InputGroup#sizeStyles",
-      "file": "src/InputGroup/InputGroup.tsx",
-      "variable": "sizeStyles",
-      "styles": {
-        "sm": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          }
-        ],
-        "md": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          }
-        ],
-        "lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "sm": {
-          "file": "src/InputGroup/InputGroup.tsx",
-          "line": 48
-        },
-        "md": {
-          "file": "src/InputGroup/InputGroup.tsx",
-          "line": 51
-        },
-        "lg": {
-          "file": "src/InputGroup/InputGroup.tsx",
-          "line": 54
         }
       },
       "keyframes": {},
@@ -377,7 +302,7 @@
           },
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "margin-inline-start",
@@ -472,27 +397,6 @@
         "opacity": "0.5"
       }
     },
-    "sm": {
-      "file": "src/InputGroup/InputGroup.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-sm)"
-      }
-    },
-    "md": {
-      "file": "src/InputGroup/InputGroup.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-md)"
-      }
-    },
-    "lg": {
-      "file": "src/InputGroup/InputGroup.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-lg)"
-      }
-    },
     "text": {
       "file": "src/InputGroup/InputGroupText.tsx",
       "group": "styles",
@@ -510,7 +414,7 @@
         "flex-shrink": "0",
         "border-width": "var(--border-width)",
         "border-style": "solid",
-        "border-color": "var(--color-border-emphasized)",
+        "border-color": "var(--color-border-control)",
         "margin-inline-start": [
           "calc(-1 * var(--border-width))",
           "0"
@@ -535,19 +439,17 @@
     },
     "buttonAddon": {
       "file": "src/InputGroup/groupStyles.ts",
-      "group": "groupStyles",
+      "group": "baseGroupStyles",
       "declarations": {
         "border-start-start-radius": "0",
         "border-end-start-radius": "0",
-        "border-start-end-radius": "0",
-        "border-end-end-radius": "0",
         "height": "100%",
         "z-index": "2"
       }
     },
     "inGroup": {
       "file": "src/InputGroup/groupStyles.ts",
-      "group": "groupStyles",
+      "group": "baseGroupStyles",
       "declarations": {
         "flex": "1",
         "min-width": "0",
@@ -564,14 +466,6 @@
           "0",
           "var(--radius-element)"
         ],
-        "border-start-end-radius": [
-          "0",
-          "var(--radius-element)"
-        ],
-        "border-end-end-radius": [
-          "0",
-          "var(--radius-element)"
-        ],
         "z-index": "2"
       }
     }
@@ -579,19 +473,19 @@
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 4,
-    "styleKeys": 8,
-    "expectedStyleKeys": 8,
+    "scopes": 3,
+    "styleKeys": 5,
+    "expectedStyleKeys": 5,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 52,
-    "staticDeclarations": 52,
+    "declarations": 43,
+    "staticDeclarations": 43,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 12,
+    "tokens": 9,
     "coveragePercent": 100
   }
 }

@@ -30,6 +30,7 @@
  */
 
 import {useCalendarSystem} from '../../i18n';
+import {useIsHydrating} from '../../composables/useIsHydrating';
 import {computed} from 'vue';
 import {pickDataAttributes} from '../../utils';
 import {Token} from '../Token';
@@ -53,6 +54,7 @@ if (import.meta.env.DEV && props.config == null) {
 
 // 共享 i18n 文案门面（Provider 感知；无 Provider 回退英文）。
 const strings = usePowerSearchStrings();
+const isHydrating = useIsHydrating();
 const calendar = useCalendarSystem(undefined, 'PowerSearchToken');
 
 const resolvedOperatorLabel = computed(() =>
@@ -82,6 +84,7 @@ const valueStr = computed(() => {
     strings.locale,
     props.timezoneID,
     calendar.value,
+    !isHydrating.value,
   );
 });
 

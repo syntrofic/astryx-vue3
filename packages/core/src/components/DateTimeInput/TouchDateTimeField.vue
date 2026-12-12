@@ -30,13 +30,13 @@
             color="secondary"
             v-bind="dateToggleIconTheme" />
         </button>
-        <input
+        <input :dir="(controlAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
           v-bind="controlAttrs"
           ref="dateInputEl"
           :id="dateInputId"
           type="text"
           role="combobox"
-          class="astryx-date-time-input__touch-input"
+          class="astryx-text__page-align astryx-date-time-input__touch-input"
           :value="dateDisplayValue"
           readonly
           inputmode="none"
@@ -86,11 +86,11 @@
             color="secondary"
             v-bind="clockIconTheme" />
         </button>
-        <input
+        <input :dir="getLocaleDirection(locale)"
           :id="timeInputId"
           type="text"
           role="combobox"
-          class="astryx-date-time-input__touch-input"
+          class="astryx-text__page-align astryx-date-time-input__touch-input"
           :value="timeDisplayValue"
           readonly
           inputmode="none"
@@ -332,6 +332,7 @@
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection} from '../../i18n';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateTimeInput/TouchDateTimeField.tsx（1498 行）
 
@@ -459,7 +460,7 @@ const fieldLabelID = useId();
 const timeInputId = useId();
 const descriptionID = useId();
 const statusMessageID = useId();
-const disabledMessageID = useId();
+const disabledMessageID = useId() + '-description';
 const controlEl = ref<HTMLElement | null>(null);
 
 const openCalendarLabel = computed(() => t('@astryx.dateInput.openCalendar'));

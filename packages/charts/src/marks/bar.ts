@@ -11,12 +11,13 @@
  */
 import {h as svg} from 'vue';
 import type {BandScale} from '@syntrofic/core/internal/chartScales';
-import type {SeriesDef, ResolvedPoint, ColorAccessor} from '../types';
+import type {ChartValueFormat, SeriesDef, ResolvedPoint, ColorAccessor} from '../types';
 import {pointFill} from '../markColor';
 
 export type {ColorAccessor};
 
 export interface BarOptions {
+  formatValue?: ChartValueFormat;
   color?: ColorAccessor;
   opacity?: number;
   radius?: number;
@@ -83,6 +84,7 @@ export function bar(dataKey: string, options: BarOptions = {}): SeriesDef {
     type: 'bar',
     key: dataKey,
     dataKeys: [dataKey],
+    formatValue: options.formatValue,
     color: typeof color === 'string' ? color : undefined,
     label: options.label ?? dataKey,
     layout: {

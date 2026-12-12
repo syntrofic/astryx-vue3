@@ -74,6 +74,7 @@
  * - 官方 `useInputContainer` 的按压反馈/`data-pressable-container` 时机见
  *   useInputContainer.ts。
  */
+import {withTextDirection} from '../../utils/textDirection';
 import {computed, ref, useAttrs, type ComponentPublicInstance} from 'vue';
 import {isHTMLElement} from '../../composables/nodeType';
 import {useFieldTranslator} from './i18n';
@@ -108,7 +109,7 @@ const statusText = computed<string | null>(() => {
 });
 
 const hasDescription = computed(() => Boolean(props.description));
-const descriptionContent = () => props.description;
+const descriptionContent = () => props.isLabelHidden ? props.description : withTextDirection(props.description);
 
 /** Clicking the description forwards to the associated control. */
 const forwardsDescriptionClick = computed(

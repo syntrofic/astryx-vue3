@@ -148,6 +148,11 @@ export interface LayerProps {
   anchor?: HTMLElement | SVGSVGElement | null;
   /** Focus return can use an actual trigger distinct from the visual anchor. */
   getFocusTrigger?: () => HTMLElement | null;
+  /** @internal Native page-order source, independent of focus return. */
+  getNativeInvoker?: () => HTMLElement | null;
+  getRestoreTarget?: () => HTMLElement | null;
+  getRestoreFallback?: () => HTMLElement | null;
+  isEscapeInScope?: (surface: Element | null) => boolean;
   /** 层容器的 id（不传则内部 useId；Tooltip 等需要提前引用 id 时传入）。 */
   id?: string;
   /** 使用原生 Popover light-dismiss（popover="auto"）。 @default false */

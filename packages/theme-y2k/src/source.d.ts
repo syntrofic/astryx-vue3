@@ -265,13 +265,13 @@ export declare const y2kPalettes: {
 
 export declare const themeName: "y2k";
 export declare const themeDisplayName: "Y2K";
-export declare const themeDescription: "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.";
+export declare const themeDescription: "Soft periwinkle, neon green and holographic pastels, with Poppins and a Crimson Text display serif. Bubbly, playful, and unmistakably retro.";
 export declare const themeColorModes: readonly ["light", "dark"];
 export declare const themeCssPath: '@syntrofic/theme-y2k/theme.css';
 export declare const themeFontsCssPath: '@syntrofic/theme-y2k/fonts.css';
 export declare const themeSource: {
   readonly package: '@astryxdesign/theme-y2k';
-  readonly version: '0.7.17';
+  readonly version: '0.7.23';
   readonly license: 'MIT';
 };
 export interface ThemeVendorMeta {

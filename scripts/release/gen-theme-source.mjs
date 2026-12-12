@@ -2,7 +2,7 @@
 /**
  * scripts/release/gen-theme-source.mjs — generate the Vue theme source modules
  * (`packages/theme-<slug>/src/source.js` + `src/source.d.ts`) from the pinned
- * upstream `@astryxdesign/theme-<slug>@0.7.17` `dist/source.mjs` bundles.
+ * upstream `@astryxdesign/theme-<slug>@0.7.23` `dist/source.mjs` bundles.
  *
  * The upstream `.` export is the full theme source module: the unbuilt
  * `defineTheme(...)` result, the palette data, the icon registry and the
@@ -39,7 +39,7 @@ import {spawnSync} from 'node:child_process';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const reference = path.join(root, '.reference/node_modules/@astryxdesign');
-const OFFICIAL_VERSION = '0.7.17';
+const OFFICIAL_VERSION = '0.7.23';
 
 /**
  * Display names and descriptions as `astryx theme list` reports them (the

@@ -709,6 +709,10 @@
           {
             "prop": "position",
             "value": "fixed"
+          },
+          {
+            "prop": "inset",
+            "value": "auto"
           }
         ],
         "farBelow": [
@@ -1071,111 +1075,111 @@
       "styleLocations": {
         "keyboardCap": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 106
+          "line": 111
         },
         "scrollsOnOverflow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 115
+          "line": 120
         },
         "base": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 119
+          "line": 124
         },
         "fixed": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 135
+          "line": 144
         },
         "placementBelow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 147
+          "line": 157
         },
         "placementAbove": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 151
+          "line": 161
         },
         "placementEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 155
+          "line": 165
         },
         "placementStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 159
+          "line": 169
         },
         "farBelow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 164
+          "line": 174
         },
         "farAbove": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 165
+          "line": 175
         },
         "farEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 166
+          "line": 176
         },
         "farStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 167
+          "line": 177
         },
         "viewportFit": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 177
+          "line": 187
         },
         "sideBelow": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 198
+          "line": 208
         },
         "sideAbove": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 202
+          "line": 212
         },
         "sideEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 206
+          "line": 216
         },
         "sideStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 210
+          "line": 220
         },
         "alignInlineStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 218
+          "line": 228
         },
         "alignInlineEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 229
+          "line": 239
         },
         "alignBlockStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 240
+          "line": 250
         },
         "alignBlockEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 251
+          "line": 261
         },
         "heldInlineStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 265
+          "line": 275
         },
         "heldInlineEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 268
+          "line": 278
         },
         "heldBlockStart": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 271
+          "line": 281
         },
         "heldBlockEnd": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 274
+          "line": 284
         },
         "centerInline": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 279
+          "line": 289
         },
         "centerBlock": {
           "file": "src/Layer/useLayer.tsx",
-          "line": 291
+          "line": 301
         }
       },
       "keyframes": {},
@@ -1323,7 +1327,8 @@
       "file": "src/Layer/useLayer.tsx",
       "group": "styles",
       "declarations": {
-        "position": "fixed"
+        "position": "fixed",
+        "inset": "auto"
       }
     },
     "placementBelow": {
@@ -1599,8 +1604,8 @@
     "expectedStyleKeys": 33,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 5,
-    "declarations": 116,
-    "staticDeclarations": 109,
+    "declarations": 117,
+    "staticDeclarations": 110,
     "dynamicDeclarations": 7,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

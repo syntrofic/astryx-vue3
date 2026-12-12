@@ -36,7 +36,8 @@
     {
       "module": "src/motion/reducedMotion.stylex.ts",
       "names": [
-        "reducedMotionFadeConsts"
+        "reducedMotionFadeConsts",
+        "reducedMotionTransform"
       ],
       "spec": "motion.json"
     },
@@ -84,6 +85,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_switch-fade-fill",
     "--_switch-field-gap",
     "--_switch-thumb-height",
@@ -192,11 +194,11 @@
       "styleLocations": {
         "trackSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 128
+          "line": 131
         },
         "trackSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 133
+          "line": 136
         }
       },
       "keyframes": {},
@@ -342,11 +344,11 @@
       "styleLocations": {
         "thumbOffSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 160
+          "line": 162
         },
         "thumbOffSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 173
+          "line": 178
         }
       },
       "keyframes": {},
@@ -500,11 +502,11 @@
       "styleLocations": {
         "thumbOnSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 189
+          "line": 197
         },
         "thumbOnSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 208
+          "line": 219
         }
       },
       "keyframes": {},
@@ -573,7 +575,7 @@
       "styleLocations": {
         "pressedAlphaLayered": {
           "file": "src/Switch/Switch.tsx",
-          "line": 257
+          "line": 271
         }
       },
       "keyframes": {
@@ -631,11 +633,11 @@
       "styleLocations": {
         "labelWrapperSizeStyles.sm": {
           "file": "src/Switch/Switch.tsx",
-          "line": 271
+          "line": 285
         },
         "labelWrapperSizeStyles.md": {
           "file": "src/Switch/Switch.tsx",
-          "line": 274
+          "line": 288
         }
       },
       "keyframes": {},
@@ -871,7 +873,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -1586,87 +1588,87 @@
       "styleLocations": {
         "container": {
           "file": "src/Switch/Switch.tsx",
-          "line": 280
+          "line": 294
         },
         "containerLabelHidden": {
           "file": "src/Switch/Switch.tsx",
-          "line": 292
+          "line": 306
         },
         "containerSpread": {
           "file": "src/Switch/Switch.tsx",
-          "line": 295
+          "line": 309
         },
         "statusGap": {
           "file": "src/Switch/Switch.tsx",
-          "line": 299
+          "line": 313
         },
         "switchWrapper": {
           "file": "src/Switch/Switch.tsx",
-          "line": 305
+          "line": 319
         },
         "switchWrapperInteractive": {
           "file": "src/Switch/Switch.tsx",
-          "line": 316
+          "line": 330
         },
         "input": {
           "file": "src/Switch/Switch.tsx",
-          "line": 319
+          "line": 333
         },
         "inputCoarse": {
           "file": "src/Switch/Switch.tsx",
-          "line": 337
+          "line": 351
         },
         "inputDisabled": {
           "file": "src/Switch/Switch.tsx",
-          "line": 351
+          "line": 365
         },
         "inputBusy": {
           "file": "src/Switch/Switch.tsx",
-          "line": 354
+          "line": 368
         },
         "track": {
           "file": "src/Switch/Switch.tsx",
-          "line": 357
+          "line": 371
         },
         "trackFocus": {
           "file": "src/Switch/Switch.tsx",
-          "line": 513
+          "line": 527
         },
         "trackOff": {
           "file": "src/Switch/Switch.tsx",
-          "line": 526
+          "line": 540
         },
         "trackOn": {
           "file": "src/Switch/Switch.tsx",
-          "line": 543
+          "line": 557
         },
         "trackDisabled": {
           "file": "src/Switch/Switch.tsx",
-          "line": 554
+          "line": 568
         },
         "trackDisabledOff": {
           "file": "src/Switch/Switch.tsx",
-          "line": 563
+          "line": 577
         },
         "thumb": {
           "file": "src/Switch/Switch.tsx",
-          "line": 566
+          "line": 580
         },
         "thumbOff": {
           "file": "src/Switch/Switch.tsx",
-          "line": 698
+          "line": 712
         },
         "thumbOn": {
           "file": "src/Switch/Switch.tsx",
-          "line": 704
+          "line": 718
         },
         "labelWrapper": {
           "file": "src/Switch/Switch.tsx",
-          "line": 710
+          "line": 724
         },
         "description": {
           "file": "src/Switch/Switch.tsx",
-          "line": 715
+          "line": 729
         }
       },
       "keyframes": {
@@ -1727,7 +1729,7 @@
       "styleLocations": {
         "width": {
           "file": "src/Switch/Switch.tsx",
-          "line": 858
+          "line": 872
         }
       },
       "keyframes": {},
@@ -2077,7 +2079,7 @@
           "none"
         ],
         "transition-duration": [
-          "var(--duration-fast)",
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
           "0s"
         ],
         "transition-timing-function": "var(--ease-standard)",
@@ -2209,7 +2211,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 29,
+    "tokens": 30,
     "coveragePercent": 100
   }
 }

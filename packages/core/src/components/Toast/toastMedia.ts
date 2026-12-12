@@ -101,7 +101,7 @@ export function renderContentValue(value: ToastContent | unknown): unknown {
  */
 export function useToastMediaMode(
   isError: ComputedRef<boolean> | (() => boolean),
-): ComputedRef<{mode: MediaSide; darkPageSide: MediaSide | null}> {
+): ComputedRef<{mode: MediaSide; darkPageSide: MediaSide | null; unknownTextSide: boolean}> {
   const theme = useTheme();
   const definition = useThemeDefinition();
   const isHydrating = useIsHydrating();
@@ -133,6 +133,10 @@ export function useToastMediaMode(
     const mode = pageSide ?? (errorRef.value || theme.mode === 'light' ? 'dark' : 'light');
     const darkPageSide =
       isSchemeUnknown && sides?.dark != null && sides.dark !== mode ? sides.dark : null;
-    return {mode, darkPageSide};
+    const textSides = sides ?? (isSchemeUnknown ? {
+      light: invertedSideIn(resolveThemeTokens(null, {mode: 'light'}), surfaceToken),
+      dark: invertedSideIn(resolveThemeTokens(null, {mode: 'dark'}), surfaceToken),
+    } : null);
+    return {mode, darkPageSide, unknownTextSide: isSchemeUnknown && textSides != null && textSides.light !== textSides.dark};
   });
 }

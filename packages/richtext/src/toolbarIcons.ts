@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {cloneVNode, h} from 'vue';
-import type {ButtonContent} from '@syntrofic/core';
+import type {ButtonContent} from '@syntrofic/core/Button';
 import {getExtendedIcon, isIconGlyph, renderIconGlyph} from '@syntrofic/core/Icon';
 import {useThemeName} from '@syntrofic/core/theme';
 

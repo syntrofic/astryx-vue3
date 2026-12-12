@@ -42,6 +42,13 @@
         "rtlStyles"
       ],
       "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -64,6 +71,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_codeblock-direction",
     "--_codeblock-gutter-width",
     "--border-width",
@@ -149,11 +157,11 @@
       "styleLocations": {
         "card": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 83
+          "line": 84
         },
         "section": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 89
+          "line": 90
         }
       },
       "keyframes": {},
@@ -213,11 +221,11 @@
       "styleLocations": {
         "width": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 104
+          "line": 105
         },
         "gutterWidth": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 113
+          "line": 114
         }
       },
       "keyframes": {},
@@ -568,7 +576,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -656,11 +664,15 @@
           },
           {
             "prop": "word-break",
-            "value": "break-all"
+            "value": "normal"
           },
           {
             "prop": "overflow-wrap",
-            "value": "break-word"
+            "value": "anywhere"
+          },
+          {
+            "prop": "--_astryx-text-overflow-wrap",
+            "value": "anywhere"
           }
         ],
         "codeNumbered": [
@@ -1002,7 +1014,11 @@
             "decls": [
               {
                 "prop": "content",
-                "value": "attr(data-line)"
+                "value": "attr(data-line) / \"\"",
+                "firstThatWorks": true,
+                "fallbacks": [
+                  "attr(data-line)"
+                ]
               },
               {
                 "prop": "grid-column",
@@ -1073,177 +1089,190 @@
               }
             ]
           }
+        ],
+        "collapseChevronIcon": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
         ]
       },
       "dynamic": {},
       "styleLocations": {
         "root": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 136
+          "line": 137
         },
         "viewport": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 153
+          "line": 154
         },
         "viewportFocusRingInset": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 158
+          "line": 159
         },
         "rootCorner": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 168
+          "line": 169
         },
         "headerRow": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 173
+          "line": 174
         },
         "header": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 183
+          "line": 184
         },
         "headerWithDivider": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 197
+          "line": 198
         },
         "headerCompact": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 203
+          "line": 204
         },
         "headerTitle": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 206
+          "line": 207
         },
         "codeWrapper": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 223
+          "line": 224
         },
         "codeWrapperCompact": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 227
+          "line": 228
         },
         "collapseGrid": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 230
+          "line": 231
         },
         "collapseGridCollapsed": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 237
+          "line": 238
         },
         "collapseInner": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 240
+          "line": 241
         },
         "collapseChevron": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 244
+          "line": 245
         },
         "collapseChevronIcon": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 263
+          "line": 264
         },
         "collapseChevronExpanded": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 268
+          "line": 272
         },
         "headerCollapsible": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 274
+          "line": 278
         },
         "code": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 284
+          "line": 288
         },
         "codeWrapped": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 304
+          "line": 308
         },
         "codeNumbered": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 316
+          "line": 324
         },
         "line": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 330
+          "line": 338
         },
         "lineNumbered": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 338
+          "line": 346
         },
         "lineContent": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 358
+          "line": 369
         },
         "lineChunk": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 364
+          "line": 375
         },
         "lineHighlighted": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 367
+          "line": 378
         },
         "lineAdded": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 382
+          "line": 393
         },
         "lineRemoved": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 388
+          "line": 399
         },
         "lineDiffHeader": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 396
+          "line": 407
         },
         "lineDiff": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 409
+          "line": 420
         },
         "lineDiffNumbered": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 417
+          "line": 428
         },
         "diffMarker": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 424
+          "line": 435
         },
         "diffMarkerNumbered": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 429
+          "line": 440
         },
         "diffMarkerAdded": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 435
+          "line": 446
         },
         "diffMarkerRemoved": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 438
+          "line": 449
         },
         "sizeSm": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 441
+          "line": 452
         },
         "sizeMd": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 445
+          "line": 456
         },
         "copyButton": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 449
+          "line": 460
         },
         "cornerCluster": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 458
+          "line": 469
         },
         "headerControls": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 466
+          "line": 477
         },
         "cornerClusterMd": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 477
+          "line": 488
         },
         "cornerClusterSm": {
           "file": "src/CodeBlock/CodeBlock.tsx",
-          "line": 480
+          "line": 491
         }
       },
       "keyframes": {
@@ -1513,7 +1542,10 @@
       "group": "styles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -1560,8 +1592,9 @@
       "declarations": {
         "min-width": "auto",
         "white-space": "pre-wrap",
-        "word-break": "break-all",
-        "overflow-wrap": "break-word"
+        "word-break": "normal",
+        "overflow-wrap": "anywhere",
+        "--_astryx-text-overflow-wrap": "anywhere"
       }
     },
     "codeNumbered": {
@@ -1596,7 +1629,10 @@
         "display": "grid",
         "grid-template-columns": "var(--_codeblock-gutter-width) 1fr",
         "column-gap": "calc(var(--spacing-3) + var(--border-width) + var(--spacing-4))",
-        "content": "attr(data-line)",
+        "content": [
+          "attr(data-line) / \"\"",
+          "attr(data-line)"
+        ],
         "grid-column": "1",
         "align-self": "start",
         "text-align": "end",
@@ -1793,14 +1829,14 @@
     "expectedStyleKeys": 46,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 2,
-    "declarations": 178,
-    "staticDeclarations": 174,
+    "declarations": 180,
+    "staticDeclarations": 176,
     "dynamicDeclarations": 2,
     "runtimeExpressionDeclarations": 2,
     "unparsed": 0,
     "runtimeExpressionsLogged": 2,
     "keyframes": 1,
-    "tokens": 30,
+    "tokens": 31,
     "coveragePercent": 100
   }
 }

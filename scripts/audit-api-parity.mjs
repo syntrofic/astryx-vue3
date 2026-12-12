@@ -48,11 +48,12 @@ const MD_OUT = path.resolve(ROOT, opt('--md', 'docs/api-parity.md'));
 const JSON_ONLY = flag('--json');
 const SHOW_ALL = flag('--verbose');
 const STRICT_SIGNATURES = flag('--strict-signatures') || flag('--strict');
-const KNOWN_FLAGS = new Set(['--core-next','--json','--no-md','--verbose','--literals','--records','--signatures','--strict-signatures','--strict']);
+const KNOWN_FLAGS = new Set(['--legacy','--core-next','--json','--no-md','--verbose','--literals','--records','--signatures','--strict-signatures','--strict']);
 const KNOWN_OPTIONS = new Set(['--md','--entries','--tree']);
 const unknown = argv.filter((arg, index) => arg.startsWith('--') && !KNOWN_FLAGS.has(arg) && !KNOWN_OPTIONS.has(arg) && argv[index - 1] !== '--entries' && argv[index - 1] !== '--tree' && argv[index - 1] !== '--md');
 if (unknown.length) throw new Error(`Unknown audit-api-parity option(s): ${unknown.join(', ')}`);
 
+if (flag('--legacy') && !flag('--entries')) throw new Error('--legacy requires --entries pointing to the pinned 0.7.17 tree.');
 if (flag('--core-next') && (flag('--entries') || flag('--tree'))) {
   throw new Error('--core-next is a separate Core-only audit. Do not combine it with --entries or --tree.');
 }
@@ -66,6 +67,7 @@ if (flag('--entries') || flag('--core-next')) {
   const {auditApiEntrypoints} = await import('./audit-api-entrypoints.mjs');
   const report = auditApiEntrypoints(ROOT, path.resolve(reference), opt('--tree'), {
     nextCore: flag('--core-next'),
+    legacy: flag('--legacy'),
     literals: flag('--literals'),
     records: flag('--records'),
     signatures: flag('--signatures'),

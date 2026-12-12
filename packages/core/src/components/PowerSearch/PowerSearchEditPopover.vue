@@ -2,6 +2,7 @@
   <div
     v-if="isNestedType"
     class="astryx-power-search__edit-popover"
+    @keydown.capture="resetEditorSave"
     @keydown="handleKeyDown">
     <div class="astryx-power-search__edit-content">
       <VStack :gap="2">
@@ -58,6 +59,7 @@
   <div
     v-else
     class="astryx-power-search__edit-popover"
+    @keydown.capture="resetEditorSave"
     @keydown="handleKeyDown">
     <div class="astryx-power-search__edit-content">
       <HStack :gap="2" class="astryx-power-search__edit-row">
@@ -90,6 +92,7 @@
           <PowerSearchValueEditor
             :operator-value="operatorValue"
             :filter-value="partialFilter.value"
+            :opening-query="partialFilter.field === filter.field && partialFilter.operator === filter.operator ? openingQuery : undefined"
             :onChange="handleValueChange"
             :onEnter="handleSave"
             :config="config"
@@ -142,7 +145,9 @@
  * TEMP-PENDING（依赖未移植子系统）：
  */
 
-import {computed, nextTick, onMounted, ref, watch} from 'vue';
+import {computed, nextTick, onMounted, provide, ref, watch} from 'vue';
+import {isImeKeyEvent} from '../../composables/platform';
+import {customEditorSaveKey} from './internalConfig';
 import {Button} from '../Button';
 import {HStack, VStack} from '../Stack';
 import {Selector} from '../Selector';
@@ -165,6 +170,7 @@ const props = withDefaults(
   defineProps<{
     config: InternalConfig;
     filter: PartialFilter;
+    openingQuery?: string;
     mode: 'create' | 'edit';
     onSave: (filter: PowerSearchFilter | null) => void;
     onCancel: () => void;
@@ -331,14 +337,24 @@ function handleDelete(): void {
   props.onSave(null);
 }
 
+let editorSavedDuringKey = false;
+function resetEditorSave(): void {
+  editorSavedDuringKey = false;
+}
+provide(customEditorSaveKey, () => { editorSavedDuringKey = true; });
+
 function handleKeyDown(event: KeyboardEvent): void {
   // IME 合成中的 Enter 不当作保存。
-  if (event.isComposing) return;
+  if (isImeKeyEvent(event)) return;
   // 聚焦按钮自己拥有 Enter（Cancel/Delete）。
   if (
     event.key === 'Enter' &&
     event.target instanceof HTMLButtonElement
   ) {
+    return;
+  }
+  if (event.key === 'Enter' && editorSavedDuringKey) {
+    event.preventDefault();
     return;
   }
   if (event.key === 'Enter' && !isSaveDisabled.value && !event.defaultPrevented) {

@@ -172,6 +172,7 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
+    'astryx-tab-list__edge-stop',
     hasSelectedOption.value && 'astryx-tab-menu--selected',
     `astryx-tab-menu--size-${ctx.size}`,
   ),
@@ -239,7 +240,11 @@ defineExpose({el: rootEl});
     align-items: center;
     justify-content: center;
     gap: var(--spacing-1);
-    padding-inline: var(--spacing-3);
+    isolation: isolate;
+    --_tab-inset-inline-start: var(--spacing-3);
+    --_tab-inset-inline-end: var(--spacing-3);
+    padding-inline: var(--_tab-inset-inline-start) var(--_tab-inset-inline-end);
+    outline-offset: 0;
     background-color: transparent;
     border-width: 0;
     border-style: none;
@@ -266,7 +271,11 @@ defineExpose({el: rootEl});
   }
 
   /* ---- hoverBg ---- */
+  .astryx-tab-menu.astryx-tab-list__edge-stop:focus-visible {
+    outline-offset: calc(0px - var(--focus-outline-width) - 2px);
+  }
   .astryx-tab-menu__hover {
+    z-index: -1;
     position: absolute;
     inset: 0;
     margin: auto;

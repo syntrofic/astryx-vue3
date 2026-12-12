@@ -65,10 +65,8 @@ export interface UseTableFilteringConfig {
    * PowerSearch configuration that defines the available filter fields.
    * Columns reference fields by key; the plugin resolves the operator's
    * value type and renders the matching control.
-   * （官方类型为必填的 `PowerSearchConfig`；此处放宽为 `PowerSearchConfigLike`，
-   *   完整 config 依然满足。）
    */
-  searchConfig: PowerSearchConfigLike;
+  searchConfig: PowerSearchConfig;
   /** Display variant for the filter UI. @default 'popover' */
   variant?: TableFilterVariant;
 }
@@ -94,17 +92,16 @@ function resolveColumnFilter(
 }
 
 export function useTableFiltering<
-  T extends Record<string, unknown> = Record<string, unknown>,
+  T extends Record<string, unknown>,
 >(config: UseTableFilteringConfig): TablePlugin<T> {
   return {
-    transformColumns(columns) {
-      if ((config.variant ?? 'popover') === 'popover') return columns;
-      return columns.map(column =>
-        column.filter != null && column.width == null
-          ? {...column, width: proportional(1)}
-          : column,
-      );
-    },
+    transformColumns: config.variant === 'inline' || config.variant === 'inline-compact'
+      ? columns => columns.map(column =>
+          column.filter != null && column.width == null
+            ? {...column, width: proportional(1)}
+            : column,
+        )
+      : undefined,
     transformHeaderCell(props, column) {
       const variant = config.variant ?? 'popover';
       const resolved = resolveColumnFilter(column.filter, config.searchConfig);
@@ -118,7 +115,11 @@ export function useTableFiltering<
         onCommit: (value: TableFilterValue | null) => config.onFilterChange(column.key, value),
         header: typeof column.header === 'string' ? column.header : column.key,
       });
-      if (variant === 'popover') return {...props, after: [props.after, filter]};
+      if (variant === 'popover') {
+        // The label truncates independently. Keep the IconButton touch target
+        // reachable where it extends beyond a narrow column's header.
+        return {...props, xstyle: [...props.xstyle, {overflow: 'visible'}], after: [props.after, filter]};
+      }
       return {...props, below: [props.below, filter]};
     },
   };

@@ -1,25 +1,25 @@
 {
   "generatedBy": "scripts/vendor-theme.mjs",
   "generatedByComment": "由 scripts/vendor-theme.mjs 生成，请勿手工编辑；重建：node scripts/vendor-theme.mjs",
-  "officialVersion": "0.7.17",
+  "officialVersion": "0.7.23",
   "core": {
     "package": "@astryxdesign/core",
-    "version": "0.7.17",
+    "version": "0.7.23",
     "license": "MIT",
     "resetCss": {
       "path": "packages/core/src/styles/reset.css",
       "sha256": "67b522022e4d8cb144f8541b65f900db22712ff63fedf9b127861bcf1bbae232",
       "bytes": 11928
     },
-    "note": "官方 @astryxdesign/core@0.7.17 不提供 fonts.css；字体由各主题包的 fonts.css 提供。"
+    "note": "官方 @astryxdesign/core@0.7.23 不提供 fonts.css；字体由各主题包的 fonts.css 提供。"
   },
   "themes": [
     {
       "slug": "neutral",
       "displayName": "Neutral",
-      "description": "Restrained warm grays. Minimal and quiet, so the content stays the focus.",
+      "description": "Restrained, true-neutral grays. Minimal and quiet, so the content stays the focus.",
       "package": "@astryxdesign/theme-neutral",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "light",
@@ -27,12 +27,11 @@
       ],
       "path": "packages/theme-neutral",
       "themeCss": {
-        "upstreamSha256": "7b87f44cf2e3000e1aa5e94cff5ccfcee9c665e886657082508854c373dc1bf5",
-        "controlBorderFrom": "@astryxdesign/theme-neutral@0.7.23",
+        "upstreamSha256": "d13fc891ae2fa0aa7362e6c6c99c6e67527aabfc4ade417b547f721b4c61eca1",
         "path": "packages/theme-neutral/src/theme.css",
-        "sha256": "1674978848477315815801605b643936f6dc2df5cb6d9858c5739cf213953019",
-        "bytes": 30342,
-        "variableDefinitions": 285,
+        "sha256": "d13fc891ae2fa0aa7362e6c6c99c6e67527aabfc4ade417b547f721b4c61eca1",
+        "bytes": 37234,
+        "variableDefinitions": 396,
         "uniqueVariables": 200,
         "layerBlocks": 4
       },
@@ -51,7 +50,7 @@
       "displayName": "Butter",
       "description": "Warm, creamy yellows with a friendly blue accent. Playful enough for consumer surfaces, soft enough to stay readable.",
       "package": "@astryxdesign/theme-butter",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "light",
@@ -59,12 +58,11 @@
       ],
       "path": "packages/theme-butter",
       "themeCss": {
-        "upstreamSha256": "ea69e6103e9b056ff1d0f5c6ac47edd6f7d23e3b37ff437d1277f1afec7cd7df",
-        "controlBorderFrom": "@astryxdesign/theme-butter@0.7.23",
+        "upstreamSha256": "08815e181e44d2c526453a9294f8180589c7342650e9ebee3f616aaa91e50dbc",
         "path": "packages/theme-butter/src/theme.css",
-        "sha256": "c58f5d61d4fd661d71511af98017e5b552b4918d4f4fe4f3f8f7a82aedc77771",
-        "bytes": 73446,
-        "variableDefinitions": 524,
+        "sha256": "08815e181e44d2c526453a9294f8180589c7342650e9ebee3f616aaa91e50dbc",
+        "bytes": 79895,
+        "variableDefinitions": 634,
         "uniqueVariables": 206,
         "layerBlocks": 4
       },
@@ -83,7 +81,7 @@
       "displayName": "Chocolate",
       "description": "Warm chocolate theme for Astryx - rich brown palette with Fraunces headings, Albert Sans body, and Lucide icons",
       "package": "@astryxdesign/theme-chocolate",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "light",
@@ -91,12 +89,11 @@
       ],
       "path": "packages/theme-chocolate",
       "themeCss": {
-        "upstreamSha256": "30d22b67f8fd626f8da09c17bb138289eb234ddd1146c8e8f62d4decbdfb07cb",
-        "controlBorderFrom": "@astryxdesign/theme-chocolate@0.7.23",
+        "upstreamSha256": "0f5ff0461d87c2c9207b5a625f309b7596e047753876c79d2750821d05757f52",
         "path": "packages/theme-chocolate/src/theme.css",
-        "sha256": "a1d83973f22bd4a8bdaa73d4b35b4c06dd67c88523ea419432bba5d3f2608cbc",
-        "bytes": 27604,
-        "variableDefinitions": 281,
+        "sha256": "0f5ff0461d87c2c9207b5a625f309b7596e047753876c79d2750821d05757f52",
+        "bytes": 33877,
+        "variableDefinitions": 389,
         "uniqueVariables": 200,
         "layerBlocks": 4
       },
@@ -113,20 +110,19 @@
     {
       "slug": "gothic",
       "displayName": "Gothic",
-      "description": "Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered.",
+      "description": "Dark-only deep blue-grays with a blackletter display face. Dramatic and editorial, for surfaces that want to be remembered.",
       "package": "@astryxdesign/theme-gothic",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "dark"
       ],
       "path": "packages/theme-gothic",
       "themeCss": {
-        "upstreamSha256": "2bc5e88e1e5ba7cd1788c75fe7dbfbe63fe6ec053f83fe1ccce893d4fdb64200",
-        "controlBorderFrom": "@astryxdesign/theme-gothic@0.7.23",
+        "upstreamSha256": "17e48ac2cc58ba248b604d8c1f696bcba99a1b88aa5afca7d3be49f538aec3bc",
         "path": "packages/theme-gothic/src/theme.css",
-        "sha256": "09b2e1c64bd0eddc502da280941d623e1554b86cc013686c4f33c3822aa45c2e",
-        "bytes": 30357,
+        "sha256": "17e48ac2cc58ba248b604d8c1f696bcba99a1b88aa5afca7d3be49f538aec3bc",
+        "bytes": 30397,
         "variableDefinitions": 387,
         "uniqueVariables": 201,
         "layerBlocks": 3
@@ -146,7 +142,7 @@
       "displayName": "Matcha",
       "description": "Earthy greens with a calm, organic feel. Naturalistic and grounded, great for wellness or content-first apps.",
       "package": "@astryxdesign/theme-matcha",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "light",
@@ -154,12 +150,11 @@
       ],
       "path": "packages/theme-matcha",
       "themeCss": {
-        "upstreamSha256": "d903d20244c2eb08c1f3ba3623bdaa2220ef83e3086dca9a18fc4191233bd66e",
-        "controlBorderFrom": "@astryxdesign/theme-matcha@0.7.23",
+        "upstreamSha256": "f7f6243dc7a22f0c316f0a305323fb0c013521b2349dd845dabc5f62a212a94c",
         "path": "packages/theme-matcha/src/theme.css",
-        "sha256": "646ad3c2a699fea162161cfd944477afa2de0878395585e7dac31b5dbc678fde",
-        "bytes": 23586,
-        "variableDefinitions": 239,
+        "sha256": "f7f6243dc7a22f0c316f0a305323fb0c013521b2349dd845dabc5f62a212a94c",
+        "bytes": 29876,
+        "variableDefinitions": 347,
         "uniqueVariables": 215,
         "layerBlocks": 3
       },
@@ -178,7 +173,7 @@
       "displayName": "Stone",
       "description": "Warm stone and slate, earthy and understated, with just enough character to feel handcrafted.",
       "package": "@astryxdesign/theme-stone",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "light",
@@ -186,12 +181,11 @@
       ],
       "path": "packages/theme-stone",
       "themeCss": {
-        "upstreamSha256": "3cc115a6e94407cfc3a05d0de4dc3fdee6259591e0a01c19815f472c7ef39e47",
-        "controlBorderFrom": "@astryxdesign/theme-stone@0.7.23",
+        "upstreamSha256": "81b59b478afebfca063e0228c8d7bf179ac7f50757c5d8d077d6ddecfbb8637a",
         "path": "packages/theme-stone/src/theme.css",
-        "sha256": "8afe04e8dec74a6fcb748b4172d3300d7cc0fd1c49871653be4146f021f61ec8",
-        "bytes": 36219,
-        "variableDefinitions": 343,
+        "sha256": "81b59b478afebfca063e0228c8d7bf179ac7f50757c5d8d077d6ddecfbb8637a",
+        "bytes": 42536,
+        "variableDefinitions": 454,
         "uniqueVariables": 200,
         "layerBlocks": 4
       },
@@ -208,9 +202,9 @@
     {
       "slug": "y2k",
       "displayName": "Y2K",
-      "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
+      "description": "Soft periwinkle, neon green and holographic pastels, with Poppins and a Crimson Text display serif. Bubbly, playful, and unmistakably retro.",
       "package": "@astryxdesign/theme-y2k",
-      "version": "0.7.17",
+      "version": "0.7.23",
       "license": "MIT",
       "colorModes": [
         "light",
@@ -218,12 +212,11 @@
       ],
       "path": "packages/theme-y2k",
       "themeCss": {
-        "upstreamSha256": "3b3f89f622cf7eb0d7f5844e9ac1f2c04e57db6bc3c02208a9d0124fc2932b37",
-        "controlBorderFrom": "@astryxdesign/theme-y2k@0.7.23",
+        "upstreamSha256": "7375fb31f13a2e821a384bdb6a18b645c09b9375d14f514707acd2ee8acca635",
         "path": "packages/theme-y2k/src/theme.css",
-        "sha256": "3d275b9a890b30aa61e4aebfee4669b6a5315c019d7e3cf6e7fca4aa0f5eb57a",
-        "bytes": 63238,
-        "variableDefinitions": 411,
+        "sha256": "7375fb31f13a2e821a384bdb6a18b645c09b9375d14f514707acd2ee8acca635",
+        "bytes": 69494,
+        "variableDefinitions": 521,
         "uniqueVariables": 213,
         "layerBlocks": 3
       },
@@ -250,8 +243,8 @@
       "path": "packages/theme-neutral/src/theme.css",
       "source": "@astryxdesign/theme-neutral/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "1674978848477315815801605b643936f6dc2df5cb6d9858c5739cf213953019",
-      "bytes": 30342
+      "sha256": "d13fc891ae2fa0aa7362e6c6c99c6e67527aabfc4ade417b547f721b4c61eca1",
+      "bytes": 37234
     },
     {
       "path": "packages/theme-neutral/src/fonts.css",
@@ -327,8 +320,8 @@
       "path": "packages/theme-butter/src/theme.css",
       "source": "@astryxdesign/theme-butter/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "c58f5d61d4fd661d71511af98017e5b552b4918d4f4fe4f3f8f7a82aedc77771",
-      "bytes": 73446
+      "sha256": "08815e181e44d2c526453a9294f8180589c7342650e9ebee3f616aaa91e50dbc",
+      "bytes": 79895
     },
     {
       "path": "packages/theme-butter/src/fonts.css",
@@ -600,8 +593,8 @@
       "path": "packages/theme-chocolate/src/theme.css",
       "source": "@astryxdesign/theme-chocolate/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "a1d83973f22bd4a8bdaa73d4b35b4c06dd67c88523ea419432bba5d3f2608cbc",
-      "bytes": 27604
+      "sha256": "0f5ff0461d87c2c9207b5a625f309b7596e047753876c79d2750821d05757f52",
+      "bytes": 33877
     },
     {
       "path": "packages/theme-chocolate/src/fonts.css",
@@ -880,8 +873,8 @@
       "path": "packages/theme-gothic/src/theme.css",
       "source": "@astryxdesign/theme-gothic/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "09b2e1c64bd0eddc502da280941d623e1554b86cc013686c4f33c3822aa45c2e",
-      "bytes": 30357
+      "sha256": "17e48ac2cc58ba248b604d8c1f696bcba99a1b88aa5afca7d3be49f538aec3bc",
+      "bytes": 30397
     },
     {
       "path": "packages/theme-gothic/src/fonts.css",
@@ -1195,8 +1188,8 @@
       "path": "packages/theme-matcha/src/theme.css",
       "source": "@astryxdesign/theme-matcha/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "646ad3c2a699fea162161cfd944477afa2de0878395585e7dac31b5dbc678fde",
-      "bytes": 23586
+      "sha256": "f7f6243dc7a22f0c316f0a305323fb0c013521b2349dd845dabc5f62a212a94c",
+      "bytes": 29876
     },
     {
       "path": "packages/theme-matcha/src/fonts.css",
@@ -1461,8 +1454,8 @@
       "path": "packages/theme-stone/src/theme.css",
       "source": "@astryxdesign/theme-stone/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "8afe04e8dec74a6fcb748b4172d3300d7cc0fd1c49871653be4146f021f61ec8",
-      "bytes": 36219
+      "sha256": "81b59b478afebfca063e0228c8d7bf179ac7f50757c5d8d077d6ddecfbb8637a",
+      "bytes": 42536
     },
     {
       "path": "packages/theme-stone/src/fonts.css",
@@ -1860,8 +1853,8 @@
       "path": "packages/theme-y2k/src/theme.css",
       "source": "@astryxdesign/theme-y2k/dist/theme.css",
       "kind": "theme.css",
-      "sha256": "3d275b9a890b30aa61e4aebfee4669b6a5315c019d7e3cf6e7fca4aa0f5eb57a",
-      "bytes": 63238
+      "sha256": "7375fb31f13a2e821a384bdb6a18b645c09b9375d14f514707acd2ee8acca635",
+      "bytes": 69494
     },
     {
       "path": "packages/theme-y2k/src/fonts.css",

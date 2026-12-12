@@ -1,14 +1,14 @@
 # @syntrofic/theme-gothic
 
-官方 [`@astryxdesign/theme-gothic@0.7.17`](https://www.npmjs.com/package/@astryxdesign/theme-gothic) 主题资产（MIT 许可），含 0.7.23 的控件边框令牌。
+官方 [`@astryxdesign/theme-gothic@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-gothic) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
 | --- | --- |
 | 主题名 | `gothic` |
 | 显示名 | Gothic |
-| 官方描述 | Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered. |
-| 来源包 | `@astryxdesign/theme-gothic@0.7.17` |
+| 官方描述 | Dark-only deep blue-grays with a blackletter display face. Dramatic and editorial, for surfaces that want to be remembered. |
+| 来源包 | `@astryxdesign/theme-gothic@0.7.23` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 30357 | `09b2e1c64bd0eddc502da280941d623e1554b86cc013686c4f33c3822aa45c2e` |
+| `src/theme.css` | 30397 | `17e48ac2cc58ba248b604d8c1f696bcba99a1b88aa5afca7d3be49f538aec3bc` |
 | `src/fonts.css` | 16676 | `20e31dad5f522ac3b1e49e18c02e59b9438f84646b7aed46c7df8233b5a9ee2b` |
 | `src/fonts/` | 43 个文件 / 395820 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -58,7 +58,7 @@ import '@syntrofic/theme-gothic/theme.css';   // @layer astryx-theme（令牌 + 
 
 ## 结构说明
 
-- `src/theme.css`：官方 `dist/theme.css` 加上 0.7.23 的 `--color-border-control`。
+- `src/theme.css`：官方 `dist/theme.css` 原样复制。
 - `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url('./fonts/...')` 指向本包字体。
 - `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。
 - `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。

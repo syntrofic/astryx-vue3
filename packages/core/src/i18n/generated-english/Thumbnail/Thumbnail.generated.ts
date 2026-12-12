@@ -9,6 +9,7 @@
 const english: Readonly<Record<string, string>> = {
   "@astryx.spinner.loading": "Loading",
   "@astryx.thumbnail.fallbackName": "Thumbnail",
+  "@astryx.thumbnail.nameWithAlt": "{label} — {alt}",
   "@astryx.thumbnail.open": "Open {accessibleName}",
   "@astryx.thumbnail.remove": "Remove {accessibleName}"
 };

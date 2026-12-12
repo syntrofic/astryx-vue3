@@ -431,6 +431,7 @@ defineExpose({scrollToMonth});
 
   /* 官方 MonthScroller.tsx styles.pane + dynamic.pane */
   .astryx-date-input__month-pane {
+    will-change: transform;
     position: absolute;
     inset-block: 0;
     height: calc(6 * 44px);

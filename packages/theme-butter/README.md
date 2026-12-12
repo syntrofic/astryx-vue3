@@ -1,6 +1,6 @@
 # @syntrofic/theme-butter
 
-官方 [`@astryxdesign/theme-butter@0.7.17`](https://www.npmjs.com/package/@astryxdesign/theme-butter) 主题资产（MIT 许可），含 0.7.23 的控件边框令牌。
+官方 [`@astryxdesign/theme-butter@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-butter) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
@@ -8,7 +8,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 | 主题名 | `butter` |
 | 显示名 | Butter |
 | 官方描述 | Warm, creamy yellows with a friendly blue accent. Playful enough for consumer surfaces, soft enough to stay readable. |
-| 来源包 | `@astryxdesign/theme-butter@0.7.17` |
+| 来源包 | `@astryxdesign/theme-butter@0.7.23` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 73446 | `c58f5d61d4fd661d71511af98017e5b552b4918d4f4fe4f3f8f7a82aedc77771` |
+| `src/theme.css` | 79895 | `08815e181e44d2c526453a9294f8180589c7342650e9ebee3f616aaa91e50dbc` |
 | `src/fonts.css` | 12745 | `b83164d4ff484bc25e5096d456fcd97d900f9c880070732992d7e109f96b488e` |
 | `src/fonts/` | 37 个文件 / 305145 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -30,7 +30,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 - 层顺序：`@layer reset, astryx-base, astryx-theme;`（4 个 layer 块，与官方一致）
 - 主题作用域：`@scope ([data-astryx-theme="butter"])` → 容器需输出 `data-astryx-theme="butter"`
-- CSS 变量定义：524 处（去重 206 个）
+- CSS 变量定义：634 处（去重 206 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）
 
 ## built 主题用法
@@ -58,7 +58,7 @@ import '@syntrofic/theme-butter/theme.css';   // @layer astryx-theme（令牌 + 
 
 ## 结构说明
 
-- `src/theme.css`：官方 `dist/theme.css` 加上 0.7.23 的 `--color-border-control`。
+- `src/theme.css`：官方 `dist/theme.css` 原样复制。
 - `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url('./fonts/...')` 指向本包字体。
 - `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。
 - `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。

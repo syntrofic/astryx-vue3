@@ -17,6 +17,8 @@ export type {
   AnimatedLayout,
   CollapsibleChevronPosition,
   CollapsibleConfig,
+  CollapsibleTriggerProps,
+  CollapsibleRegionProps,
   CollapsibleGroupDensity,
   CollapsibleGroupProps,
   CollapsibleProps,

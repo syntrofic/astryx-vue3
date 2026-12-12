@@ -4,7 +4,7 @@ import {afterAll, beforeAll, describe, expect, it, vi} from 'vitest';
 import {defineComponent, h, nextTick, ref} from 'vue';
 import {mount} from '@vue/test-utils';
 import {$isCodeNode, type CodeNode} from '@lexical/code';
-import {$isAutoLinkNode} from '@lexical/link';
+import {$isAutoLinkNode, createLinkMatcherWithRegExp} from '@lexical/link';
 import {
   $getRoot,
   $getSelection,
@@ -108,6 +108,25 @@ describe('DEFAULT_LINK_MATCHERS', () => {
 });
 
 describe('RichTextEditorAutoLinkPlugin', () => {
+  it.each([
+    ['/tickets/T123', true], ['#T123', true], ['https://example.com/T123', true],
+    ['mailto:tickets@example.com', true], ['tel:123', true],
+    ['data:text/plain,ticket', false], ['file:///ticket', false], ['custom:T123', false],
+  ] as const)('checks the destination from a custom matcher (%s)', async (url, valid) => {
+    const onChange = vi.fn();
+    const matcher = createLinkMatcherWithRegExp(/\bT123\b/, () => url);
+    const {editor, unmount} = await mountEditor('See T123 and www.example.com today.\n', {matchers: [matcher], onChange});
+    try {
+      transform(editor);
+      expect(editor.read(() => $autoLinks($getRoot()))).toBe(valid ? 1 : 0);
+      if (valid) expect(onChange).toHaveBeenCalledWith(url, null);
+      else expect(onChange).not.toHaveBeenCalled();
+      expect(editor.read(() => $getRoot().getTextContent())).toContain('T123 and www.example.com');
+    } finally {
+      unmount();
+    }
+  });
+
   it('leaves a URL in an imported fence as code', async () => {
     const {editor, unmount} = await mountEditor(
       '```sh\ncurl https://example.com/api\n```\n',

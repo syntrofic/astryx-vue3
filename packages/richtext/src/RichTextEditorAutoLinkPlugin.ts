@@ -46,7 +46,9 @@ export const DEFAULT_LINK_MATCHERS: LinkMatcher[] = [
 export interface RichTextEditorAutoLinkPluginProps {
   /**
    * Link matchers to use. Defaults to {@link DEFAULT_LINK_MATCHERS} (URLs +
-   * emails, opening in a new tab). In Vue these matchers come from
+   * emails, opening in a new tab). A custom list replaces the defaults.
+   * Its targets may be relative or use http, https, mailto or tel.
+   * In Vue these matchers come from
    * `@lexical/link`; this is the same `LinkMatcher` contract that the official
    * React plugin imports through `@lexical/react/LexicalAutoLinkPlugin`.
    */

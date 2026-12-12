@@ -291,6 +291,18 @@
             "value": "none"
           }
         ],
+        "buttonPillUnfaded": [
+          {
+            "prop": "transition-property",
+            "value": "none"
+          }
+        ],
+        "buttonUnfaded": [
+          {
+            "prop": "transition-property",
+            "value": "background-image, background-color, color, transform"
+          }
+        ],
         "buttonRadiusOverride": [
           {
             "prop": "--_button-radius",
@@ -347,55 +359,63 @@
       "styleLocations": {
         "root": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 183
+          "line": 185
         },
         "scroller": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 192
+          "line": 194
         },
         "fadeStart": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 209
+          "line": 211
         },
         "fadeEnd": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 215
+          "line": 217
         },
         "fadeBoth": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 221
+          "line": 223
         },
         "snap": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 224
+          "line": 226
         },
         "item": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 227
+          "line": 229
         },
         "buttonOverlay": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 233
+          "line": 235
         },
         "buttonPill": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 239
+          "line": 241
         },
         "buttonPillStart": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 254
+          "line": 256
         },
         "buttonPillEnd": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 257
+          "line": 259
         },
         "buttonHidden": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 260
+          "line": 262
+        },
+        "buttonPillUnfaded": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 268
+        },
+        "buttonUnfaded": {
+          "file": "src/Carousel/Carousel.tsx",
+          "line": 273
         },
         "buttonRadiusOverride": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 265
+          "line": 277
         }
       },
       "keyframes": {},
@@ -456,31 +476,31 @@
       "styleLocations": {
         "gapStyles.0": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 271
+          "line": 283
         },
         "gapStyles.0.5": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 272
+          "line": 284
         },
         "gapStyles.1": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 273
+          "line": 285
         },
         "gapStyles.1.5": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 274
+          "line": 286
         },
         "gapStyles.2": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 275
+          "line": 287
         },
         "gapStyles.3": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 276
+          "line": 288
         },
         "gapStyles.4": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 277
+          "line": 289
         }
       },
       "keyframes": {},
@@ -609,47 +629,47 @@
       "styleLocations": {
         "5": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 309
+          "line": 321
         },
         "6": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 313
+          "line": 325
         },
         "8": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 317
+          "line": 329
         },
         "10": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 321
+          "line": 333
         },
         "paddingStyles.0": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 281
+          "line": 293
         },
         "paddingStyles.0.5": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 285
+          "line": 297
         },
         "paddingStyles.1": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 289
+          "line": 301
         },
         "paddingStyles.1.5": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 293
+          "line": 305
         },
         "paddingStyles.2": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 297
+          "line": 309
         },
         "paddingStyles.3": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 301
+          "line": 313
         },
         "paddingStyles.4": {
           "file": "src/Carousel/Carousel.tsx",
-          "line": 305
+          "line": 317
         }
       },
       "keyframes": {},
@@ -812,6 +832,20 @@
       "declarations": {
         "opacity": "0",
         "pointer-events": "none"
+      }
+    },
+    "buttonPillUnfaded": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "none"
+      }
+    },
+    "buttonUnfaded": {
+      "file": "src/Carousel/Carousel.tsx",
+      "group": "styles",
+      "declarations": {
+        "transition-property": "background-image, background-color, color, transform"
       }
     },
     "buttonRadiusOverride": {
@@ -988,12 +1022,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 3,
-    "styleKeys": 31,
-    "expectedStyleKeys": 31,
+    "styleKeys": 33,
+    "expectedStyleKeys": 33,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 76,
-    "staticDeclarations": 76,
+    "declarations": 78,
+    "staticDeclarations": 78,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

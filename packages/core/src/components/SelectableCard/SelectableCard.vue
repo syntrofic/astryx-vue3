@@ -10,7 +10,7 @@
     :max-width="props.maxWidth"
     :xstyle="props.xstyle">
     <input
-      ref="inputEl"
+      ref="inputEl" data-astryx-focus-owner=""
       :type="isRadio ? 'radio' : 'checkbox'"
       :name="groupInput?.name"
       :value="groupInput?.value"
@@ -280,9 +280,11 @@ const selectableAttrs = computed(() => {
   const theme = themeProps('selectable-card', {
     variant: props.variant,
     selected: selected.value ? 'true' : 'false',
+    disabled: disabled.value ? 'disabled' : null,
   });
   const attrs: Record<string, unknown> = {
     ...theme,
+    'data-pressable-container': 'true',
     class: cx(theme.class, [
       disabled.value && 'astryx-selectable-card--disabled',
     ], props.className),
@@ -358,13 +360,15 @@ defineExpose({el: computed(() => containerEl())});
 
   /* ---- overlay：hover/按压叠加层（根元素上的 --_press-overlay + ::after）---- */
   .astryx-selectable-card {
+    --_nested-press-paint: initial;
+    --_nested-press-rest: transparent;
     --_press-overlay: transparent;
   }
 
   .astryx-selectable-card:where(
       :not(:disabled, [aria-disabled='true'])
     ):active {
-    --_press-overlay: var(--color-overlay-pressed);
+    --_press-overlay: var(--_nested-press-paint, var(--color-overlay-pressed));
   }
 
   @media (pointer: coarse) {
@@ -379,13 +383,14 @@ defineExpose({el: computed(() => containerEl())});
     .astryx-selectable-card:where(
         :not(:disabled, [aria-disabled='true'])
       ):hover:where(:not(:disabled, [aria-disabled='true'])) {
+      --_nested-press-rest: var(--color-overlay-hover);
       --_press-overlay: var(--color-overlay-hover);
     }
 
     .astryx-selectable-card:where(
         :not(:disabled, [aria-disabled='true'])
       ):active {
-      --_press-overlay: var(--color-overlay-pressed);
+      --_press-overlay: var(--_nested-press-paint, var(--color-overlay-pressed));
     }
   }
 
@@ -500,6 +505,20 @@ defineExpose({el: computed(() => containerEl())});
     --_card-ring: inset 0 0 0 2px var(--color-border-yellow);
   }
 
+  @media (forced-colors: active) {
+    .astryx-selectable-card[data-selected='true']::after {
+      border-width: 2px;
+      border-style: solid;
+      border-color: Highlight;
+    }
+    .astryx-selectable-card[data-selected='true'][data-disabled='disabled']::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
   /* ---- selectedUnknown：主题追加的变体，环色由提供填充色的主题决定 ---- */
   .astryx-card.astryx-selectable-card[data-selected='true'] {
     --_card-ring: inset 0 0 0 2px var(--selectable-card-ring-color);

@@ -90,6 +90,8 @@ export interface MotionCurve {
   velocity(t: number): number;
   /** 松手发起的过渡曲线（coast 的回弹）：Reduce Motion 下走交叉淡化。 */
   readonly isTransition?: boolean;
+  /** Replan a bounded coast at its shifted value, retaining its velocity. */
+  rebased?(from: number, velocity: number): MotionCurve;
 }
 
 /** `set` 的选项。 */
@@ -144,6 +146,8 @@ export interface AnimatorOptions {
 }
 
 export interface ConfiguredAnimatorOptions extends AnimatorOptions {
+  /** 0.7.23 shift keeps the spring's target. Existing Core gestures translate the whole path. */
+  readonly keepsSpringTarget?: boolean;
   /** 伪元素：值写到宿主上的 CSS 自定义属性供回退规则使用。 */
   readonly cssProperties?: Partial<Record<MotionProperty | 'scale', string>>;
   /** 取消帧调度；默认 cancelAnimationFrame。 */
@@ -279,6 +283,8 @@ export function defaultIsCoarsePointer(): boolean {
 }
 
 interface Segment {
+  spring?: SpringDescription | null;
+  curve?: MotionCurve | null;
   /** document timeline 上的起始时刻，ms。 */
   start: number;
   awaitingCommit?: boolean;
@@ -671,6 +677,8 @@ export function createMotionEngine(
       segments.set(entry.property, {
         start,
         awaitingCommit,
+        spring: entry.spring,
+        curve: entry.curve,
         duration,
         target: entry.to,
         at: t => entry.at(t),
@@ -1683,24 +1691,52 @@ export function createMotionEngine(
       if (call.pending === 0) call.resolve(true);
       return makeHandle(call, finished, started);
     },
-    rebase(deltas) {
+    rebase(deltas, rebaseOptions = {}) {
       flushPendingStarts();
       const expanded = expand(deltas);
-      const at = clock();
+      const towards = expand(rebaseOptions.towards ?? {});
+      const at = rebaseOptions.at ?? clock();
       for (const [property, delta] of Object.entries(expanded) as [
         MotionProperty,
         number | undefined,
       ][]) {
-        if (delta == null) {
+        if (delta == null || delta === 0) {
           continue;
         }
         current[property] += delta;
+        if (property === 'opacity') current[property] = Math.max(0, Math.min(1, current[property]));
         const segment = segments.get(property);
         if (segment != null) {
           const elapsed = Math.max(0, at - segment.start);
           const base = segment.at;
           const baseSpeed = segment.speed;
           const valueNow = base(elapsed) + delta;
+          const heading = towards[property];
+          // Keep the segment's call and pending count. A layout shift must
+          // neither interrupt the handle nor resolve the current animation.
+          if (segment.spring != null && (options.keepsSpringTarget || heading != null) &&
+              (heading == null || Math.abs(segment.target + delta - heading) > SAME_VALUE)) {
+            const spring = solveSpring(toSpring(resolveMotion(target, segment.spring)), {
+              from: valueNow, to: segment.target, velocity: baseSpeed(elapsed),
+            });
+            segment.start = at;
+            segment.duration = Math.min(MAX_DURATION_MS, spring.settleTime(SETTLE_THRESHOLD[property]) * 1000);
+            segment.at = time => spring.value(time / 1000);
+            segment.speed = time => spring.velocity(time / 1000);
+            current[property] = valueNow;
+            continue;
+          }
+          if (segment.curve?.rebased) {
+            const curve = segment.curve.rebased(valueNow, baseSpeed(elapsed));
+            segment.curve = curve;
+            segment.target = curve.at(curve.duration);
+            segment.start = at;
+            segment.duration = Math.min(MAX_DURATION_MS, curve.duration * 1000);
+            segment.at = time => curve.at(time / 1000);
+            segment.speed = time => curve.velocity(time / 1000);
+            current[property] = curve.at(0);
+            continue;
+          }
           // 保持原曲线的形状：新起点从「已走过的点」继续，目标整体平移。
           segment.at = t => base(elapsed + t) + delta;
           segment.speed = t => baseSpeed(elapsed + t);

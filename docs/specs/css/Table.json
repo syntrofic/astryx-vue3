@@ -57,10 +57,12 @@
     "src/Table/plugins/virtualization/useTableRowsVirtualization.ts",
     "src/Table/plugins/virtualization/useTableWindow.ts",
     "src/Table/rowDivider.ts",
+    "src/Table/rowPaint.ts",
     "src/Table/table.stylex.ts",
     "src/Table/tableColumnAdmission.ts",
     "src/Table/tableColumnWindowing.ts",
     "src/Table/tableContextMenu.tsx",
+    "src/Table/tableHeaderControl.stylex.ts",
     "src/Table/tableIdentity.ts",
     "src/Table/tablePinnedColumnRuns.ts",
     "src/Table/tableRowContextUsage.ts",
@@ -72,6 +74,13 @@
   ],
   "source": "src/Table/BaseTable.tsx",
   "importedStyleModules": [
+    {
+      "module": "src/utils/textDirection.ts",
+      "names": [
+        "truncatedTextStyles"
+      ],
+      "spec": "utils.json"
+    },
     {
       "module": "src/theme/tokens.stylex.ts",
       "names": [
@@ -93,6 +102,13 @@
         "focusOutlineStyles"
       ],
       "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     },
     {
       "module": "src/Icon/IconSize.stylex.ts",
@@ -165,6 +181,14 @@
         "Icon"
       ],
       "spec": "Icon.json"
+    },
+    {
+      "component": "IconButton",
+      "module": "src/IconButton/IconButton.tsx",
+      "names": [
+        "IconButton"
+      ],
+      "spec": "IconButton.json"
     },
     {
       "component": "MultiSelector",
@@ -265,6 +289,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_container-bleed-block-end",
     "--_container-bleed-block-start",
     "--_table-bleed-block-end",
@@ -274,6 +299,7 @@
     "--_table-header-end-room",
     "--_table-header-inline",
     "--_table-header-white-space",
+    "--_table-open-row-divider-width",
     "--_table-panel-divider-color",
     "--_table-panel-divider-style",
     "--_table-panel-divider-width",
@@ -305,13 +331,13 @@
     "--container-padding-inline-start",
     "--duration-fast",
     "--ease-standard",
+    "--focus-outline-offset",
     "--focus-outline-width",
     "--font-family-code",
     "--font-weight-normal",
     "--font-weight-semibold",
     "--indicator-color",
     "--indicator-width",
-    "--radius-element",
     "--radius-inner",
     "--resize-hint",
     "--resize-hint-gate",
@@ -480,27 +506,27 @@
       "styleLocations": {
         "BaseTable.styles.spacer": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 107
+          "line": 112
         },
         "fixedRow": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 113
+          "line": 118
         },
         "table": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 114
+          "line": 119
         },
         "tableAutoLayout": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 127
+          "line": 132
         },
         "headerLabelRow": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 142
+          "line": 147
         },
         "headerLabel": {
           "file": "src/Table/BaseTable.tsx",
-          "line": 154
+          "line": 159
         }
       },
       "keyframes": {},
@@ -793,11 +819,11 @@
       "styleLocations": {
         "handleStyles.base": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 228
+          "line": 229
         },
         "indicator": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 304
+          "line": 305
         }
       },
       "keyframes": {},
@@ -857,7 +883,7 @@
       "styleLocations": {
         "headerRowStyles.base": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 337
+          "line": 338
         }
       },
       "keyframes": {},
@@ -891,7 +917,7 @@
       "styleLocations": {
         "headerCellRelative.base": {
           "file": "src/Table/plugins/columnResize/useTableColumnResize.tsx",
-          "line": 349
+          "line": 350
         }
       },
       "keyframes": {},
@@ -920,6 +946,20 @@
           {
             "prop": "flex-shrink",
             "value": "0"
+          },
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "z-index",
+            "value": "1"
+          }
+        ],
+        "headerCellUnclipped": [
+          {
+            "prop": "overflow",
+            "value": "visible"
           }
         ],
         "afterInline": [
@@ -944,58 +984,10 @@
             "value": "0"
           }
         ],
-        "triggerButton": [
-          {
-            "prop": "background-color",
-            "value": "transparent"
-          },
-          {
-            "prop": "border-width",
-            "value": "0"
-          },
-          {
-            "prop": "border-style",
-            "value": "none"
-          },
-          {
-            "prop": "cursor",
-            "value": "pointer"
-          },
-          {
-            "prop": "display",
-            "value": "inline-flex"
-          },
-          {
-            "prop": "align-items",
-            "value": "center"
-          },
-          {
-            "prop": "justify-content",
-            "value": "center"
-          },
-          {
-            "prop": "padding",
-            "value": "0"
-          },
-          {
-            "prop": "border-radius",
-            "value": "var(--radius-element)"
-          },
-          {
-            "prop": "flex-shrink",
-            "value": "0"
-          }
-        ],
         "triggerInactive": [
           {
             "prop": "opacity",
             "value": "0.35"
-          }
-        ],
-        "triggerActive": [
-          {
-            "prop": "opacity",
-            "value": "1"
           }
         ],
         "popoverContent": [
@@ -1038,20 +1030,6 @@
         ]
       },
       "selectors": {
-        "triggerButton": [
-          {
-            "path": [
-              ":is(:disabled,[aria-disabled=\"true\"])"
-            ],
-            "suffix": ":is(:disabled,[aria-disabled=\"true\"])",
-            "decls": [
-              {
-                "prop": "cursor",
-                "value": "default"
-              }
-            ]
-          }
-        ],
         "triggerInactive": [
           {
             "path": [
@@ -1079,66 +1057,44 @@
           }
         ]
       },
-      "media": {
-        "triggerButton": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "min-width",
-                "value": "44px"
-              },
-              {
-                "prop": "min-height",
-                "value": "44px"
-              }
-            ]
-          }
-        ]
-      },
+      "media": {},
       "dynamic": {},
       "styleLocations": {
         "afterPopover": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 372
+          "line": 374
+        },
+        "headerCellUnclipped": {
+          "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
+          "line": 390
         },
         "afterInline": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 377
-        },
-        "triggerButton": {
-          "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 384
+          "line": 393
         },
         "triggerInactive": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 404
-        },
-        "triggerActive": {
-          "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 411
+          "line": 400
         },
         "popoverContent": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 414
+          "line": 407
         },
         "popoverActions": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 417
+          "line": 410
         },
         "popoverActionsSpacer": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 422
+          "line": 415
         },
         "placeholder": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 425
+          "line": 418
         },
         "placeholderCompact": {
           "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-          "line": 428
+          "line": 421
         }
       },
       "keyframes": {},
@@ -1294,7 +1250,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "150ms"
+            "value": "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))"
           }
         ],
         "useTableGroupedRows.styles.chevronIconCollapsed": [
@@ -1400,52 +1356,66 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "useTableGroupedRows.styles.chevronIcon": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "headerRow": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 121
+          "line": 122
         },
         "useTableGroupedRows.styles.headerCell": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 133
+          "line": 134
         },
         "headerInner": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 143
+          "line": 144
         },
         "headerInnerPinned": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 152
+          "line": 153
         },
         "customHeaderChevronPinned": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 159
+          "line": 160
         },
         "useTableGroupedRows.styles.chevron": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 167
+          "line": 168
         },
         "useTableGroupedRows.styles.chevronIcon": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 187
+          "line": 188
         },
         "useTableGroupedRows.styles.chevronIconCollapsed": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 196
+          "line": 200
         },
         "useTableGroupedRows.styles.chevronIconExpanded": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 202
+          "line": 206
         },
         "useTableGroupedRows.styles.label": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 209
+          "line": 213
         },
         "count": {
           "file": "src/Table/plugins/groupedRows/useTableGroupedRows.tsx",
-          "line": 213
+          "line": 217
         }
       },
       "keyframes": {},
@@ -1702,22 +1672,14 @@
             "value": "inline-block"
           },
           {
-            "prop": "position",
-            "value": "relative"
-          },
-          {
             "prop": "flex-shrink",
             "value": "0"
           }
         ],
         "glyphCenter": [
           {
-            "prop": "position",
-            "value": "absolute"
-          },
-          {
-            "prop": "inset",
-            "value": "0"
+            "prop": "float",
+            "value": "inline-start"
           },
           {
             "prop": "display",
@@ -1730,6 +1692,14 @@
           {
             "prop": "justify-content",
             "value": "center"
+          },
+          {
+            "prop": "width",
+            "value": "100%"
+          },
+          {
+            "prop": "height",
+            "value": "100%"
           }
         ],
         "expansionStyles.chevron": [
@@ -1739,7 +1709,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -1755,7 +1725,7 @@
         "chevronCollapsed": [
           {
             "prop": "transform",
-            "value": "rotate(0deg)"
+            "value": "none"
           }
         ],
         "mutedPanel": [
@@ -1864,44 +1834,58 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "expansionStyles.chevron": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "chevronButton": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 190
+          "line": 194
         },
         "glyphBox": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 226
+          "line": 234
         },
         "glyphCenter": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 231
+          "line": 238
         },
         "expansionStyles.chevron": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 238
+          "line": 246
         },
         "chevronExpanded": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 246
+          "line": 257
         },
         "chevronCollapsed": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 252
+          "line": 265
         },
         "mutedPanel": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 262
+          "line": 275
         },
         "expandedCell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 265
+          "line": 278
         },
         "expansionStyles.clickableRow": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 270
+          "line": 283
         }
       },
       "keyframes": {},
@@ -1918,16 +1902,6 @@
       "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
       "variable": "dividerStyles",
       "styles": {
-        "expandedRowCell": [
-          {
-            "prop": "--_table-row-divider-width",
-            "value": "0px"
-          },
-          {
-            "prop": "border-bottom-width",
-            "value": "0"
-          }
-        ],
         "dividerStyles.panelCell": [
           {
             "prop": "--_table-row-divider-width",
@@ -1970,13 +1944,9 @@
       "media": {},
       "dynamic": {},
       "styleLocations": {
-        "expandedRowCell": {
-          "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 289
-        },
         "dividerStyles.panelCell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 296
+          "line": 308
         }
       },
       "keyframes": {},
@@ -2018,15 +1988,15 @@
       "styleLocations": {
         "panelIndentStyles.compact": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 327
+          "line": 339
         },
         "panelIndentStyles.balanced": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 330
+          "line": 342
         },
         "panelIndentStyles.spacious": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 333
+          "line": 345
         }
       },
       "keyframes": {},
@@ -2060,7 +2030,7 @@
       "styleLocations": {
         "chevronHeaderCellStyles.cell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 353
+          "line": 365
         }
       },
       "keyframes": {},
@@ -2090,7 +2060,7 @@
       "styleLocations": {
         "chevronCellStyles.cell": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 360
+          "line": 372
         }
       },
       "keyframes": {},
@@ -2132,15 +2102,15 @@
       "styleLocations": {
         "chevronOffsetStyles.compact": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 366
+          "line": 378
         },
         "chevronOffsetStyles.balanced": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 369
+          "line": 381
         },
         "chevronOffsetStyles.spacious": {
           "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-          "line": 372
+          "line": 384
         }
       },
       "keyframes": {},
@@ -2186,7 +2156,7 @@
       "styleLocations": {
         "index": {
           "file": "src/Table/plugins/rowIndex/useTableRowIndex.tsx",
-          "line": 51
+          "line": 54
         }
       },
       "keyframes": {},
@@ -2269,15 +2239,15 @@
       "styleLocations": {
         "wrap": {
           "file": "src/Table/plugins/rowStatus/useTableRowStatus.tsx",
-          "line": 180
+          "line": 181
         },
         "customIcon": {
           "file": "src/Table/plugins/rowStatus/useTableRowStatus.tsx",
-          "line": 185
+          "line": 186
         },
         "dot": {
           "file": "src/Table/plugins/rowStatus/useTableRowStatus.tsx",
-          "line": 186
+          "line": 187
         }
       },
       "keyframes": {},
@@ -2315,7 +2285,7 @@
       "styleLocations": {
         "center": {
           "file": "src/Table/plugins/selection/useTableSelection.tsx",
-          "line": 361
+          "line": 340
         }
       },
       "keyframes": {},
@@ -2332,7 +2302,17 @@
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "variable": "sortStyles",
       "styles": {
-        "button": [
+        "sortStyles.cell": [
+          {
+            "prop": "overflow",
+            "value": "visible"
+          }
+        ],
+        "sortStyles.row": [
+          {
+            "prop": "cursor",
+            "value": "pointer"
+          },
           {
             "prop": "display",
             "value": "flex"
@@ -2344,38 +2324,6 @@
           {
             "prop": "gap",
             "value": "var(--spacing-1)"
-          },
-          {
-            "prop": "background-color",
-            "value": "transparent"
-          },
-          {
-            "prop": "border-width",
-            "value": "0"
-          },
-          {
-            "prop": "border-style",
-            "value": "none"
-          },
-          {
-            "prop": "padding",
-            "value": "0"
-          },
-          {
-            "prop": "margin",
-            "value": "0"
-          },
-          {
-            "prop": "cursor",
-            "value": "pointer"
-          },
-          {
-            "prop": "font",
-            "value": "inherit"
-          },
-          {
-            "prop": "color",
-            "value": "inherit"
           },
           {
             "prop": "width",
@@ -2390,16 +2338,8 @@
             "value": "calc(100% + var(--_table-header-end-room, 0px))"
           },
           {
-            "prop": "height",
-            "value": "100%"
-          },
-          {
             "prop": "text-align",
             "value": "inherit"
-          },
-          {
-            "prop": "border-radius",
-            "value": "var(--radius-inner)"
           }
         ],
         "sortStyles.label": [
@@ -2416,43 +2356,39 @@
             "value": "ellipsis"
           }
         ],
-        "buttonAlignCenter": [
+        "rowAlignCenter": [
           {
             "prop": "justify-content",
             "value": "center"
           }
         ],
-        "buttonAlignEnd": [
+        "rowAlignEnd": [
           {
             "prop": "justify-content",
             "value": "flex-end"
           }
         ],
-        "iconWrapper": [
+        "button": [
           {
-            "prop": "display",
-            "value": "inline-flex"
+            "prop": "margin-inline-start",
+            "value": "calc(var(--focus-outline-width) + var(--focus-outline-offset))"
           },
           {
-            "prop": "align-items",
-            "value": "center"
-          },
-          {
-            "prop": "block-size",
-            "value": "0"
-          },
-          {
-            "prop": "flex-shrink",
-            "value": "0"
+            "prop": "z-index",
+            "value": "1"
           }
         ],
-        "iconWrapperUnsorted": [
+        "buttonUnsorted": [
           {
             "prop": "opacity",
             "value": "0.35"
           }
         ],
         "rank": [
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          },
           {
             "prop": "font-size",
             "value": "10px"
@@ -2468,7 +2404,7 @@
         ]
       },
       "selectors": {
-        "button": [
+        "sortStyles.row": [
           {
             "path": [
               ":is(:disabled,[aria-disabled=\"true\"])"
@@ -2482,21 +2418,7 @@
             ]
           }
         ],
-        "iconWrapper": [
-          {
-            "path": [
-              ":empty"
-            ],
-            "suffix": ":empty",
-            "decls": [
-              {
-                "prop": "display",
-                "value": "none"
-              }
-            ]
-          }
-        ],
-        "iconWrapperUnsorted": [
+        "buttonUnsorted": [
           {
             "path": [
               ":is(th:hover *)"
@@ -2526,33 +2448,37 @@
       "media": {},
       "dynamic": {},
       "styleLocations": {
-        "button": {
+        "sortStyles.cell": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 128
+          "line": 135
+        },
+        "sortStyles.row": {
+          "file": "src/Table/plugins/sortable/useTableSortable.tsx",
+          "line": 141
         },
         "sortStyles.label": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 155
+          "line": 158
         },
-        "buttonAlignCenter": {
-          "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 164
-        },
-        "buttonAlignEnd": {
+        "rowAlignCenter": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
           "line": 167
         },
-        "iconWrapper": {
+        "rowAlignEnd": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 174
+          "line": 170
         },
-        "iconWrapperUnsorted": {
+        "button": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 180
+          "line": 175
+        },
+        "buttonUnsorted": {
+          "file": "src/Table/plugins/sortable/useTableSortable.tsx",
+          "line": 183
         },
         "rank": {
           "file": "src/Table/plugins/sortable/useTableSortable.tsx",
-          "line": 187
+          "line": 190
         }
       },
       "keyframes": {},
@@ -2739,15 +2665,15 @@
       "styleLocations": {
         "stickyStyles.cell": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 261
+          "line": 289
         },
         "stickyStyles.headerCell": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 315
+          "line": 343
         },
         "bodyCell": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 319
+          "line": 347
         }
       },
       "keyframes": {},
@@ -2913,11 +2839,11 @@
       "styleLocations": {
         "start": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 337
+          "line": 365
         },
         "end": {
           "file": "src/Table/plugins/stickyColumns/useTableStickyColumns.tsx",
-          "line": 363
+          "line": 391
         }
       },
       "keyframes": {},
@@ -3017,7 +2943,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "150ms"
+            "value": "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))"
           }
         ],
         "treeStyles.chevronIconCollapsed": [
@@ -3172,7 +3098,21 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "treeStyles.chevronIcon": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {
         "indent": {
           "params": [
@@ -3193,43 +3133,43 @@
       "styleLocations": {
         "treeStyles.cell": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 323
+          "line": 324
         },
         "indent": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 328
+          "line": 329
         },
         "expanderFocusInset": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 333
+          "line": 334
         },
         "expanderButton": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 339
+          "line": 340
         },
         "treeStyles.chevronIcon": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 369
+          "line": 370
         },
         "treeStyles.chevronIconCollapsed": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 378
+          "line": 382
         },
         "treeStyles.chevronIconExpanded": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 384
+          "line": 388
         },
         "leafSpacer": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 391
+          "line": 395
         },
         "treeStyles.headerCell": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 398
+          "line": 402
         },
         "treeStyles.clickableRow": {
           "file": "src/Table/plugins/tree/useTableTreeData.tsx",
-          "line": 405
+          "line": 409
         }
       },
       "keyframes": {},
@@ -3330,7 +3270,7 @@
       "styleLocations": {
         "overflowStyles.cell": {
           "file": "src/Table/table.stylex.ts",
-          "line": 37
+          "line": 39
         }
       },
       "keyframes": {},
@@ -3368,7 +3308,7 @@
       "styleLocations": {
         "wrapStyles.cell": {
           "file": "src/Table/table.stylex.ts",
-          "line": 52
+          "line": 54
         }
       },
       "keyframes": {},
@@ -3414,7 +3354,49 @@
       "styleLocations": {
         "headerOverflowStyles.cell": {
           "file": "src/Table/table.stylex.ts",
-          "line": 73
+          "line": 75
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "tableRowMarker": {
+          "name": "tableRowMarker",
+          "module": "src/Table/table.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "table#cutHeadingStyles",
+      "file": "src/Table/table.stylex.ts",
+      "variable": "cutHeadingStyles",
+      "styles": {
+        "cutHeadingStyles.label": [
+          {
+            "prop": "display",
+            "value": "block"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "text-overflow",
+            "value": "ellipsis"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "cutHeadingStyles.label": {
+          "file": "src/Table/table.stylex.ts",
+          "line": 91
         }
       },
       "keyframes": {},
@@ -3547,15 +3529,15 @@
       "styleLocations": {
         "containerEdgeStyles.compact": {
           "file": "src/Table/table.stylex.ts",
-          "line": 101
+          "line": 118
         },
         "containerEdgeStyles.balanced": {
           "file": "src/Table/table.stylex.ts",
-          "line": 115
+          "line": 132
         },
         "containerEdgeStyles.spacious": {
           "file": "src/Table/table.stylex.ts",
-          "line": 129
+          "line": 146
         }
       },
       "keyframes": {},
@@ -3589,7 +3571,7 @@
       "styleLocations": {
         "tableStyles.base": {
           "file": "src/Table/Table.tsx",
-          "line": 143
+          "line": 144
         }
       },
       "keyframes": {},
@@ -3754,19 +3736,19 @@
       "styleLocations": {
         "blockViewport": {
           "file": "src/Table/Table.tsx",
-          "line": 162
+          "line": 163
         },
         "scrollWrapperStyles.base": {
           "file": "src/Table/Table.tsx",
-          "line": 175
+          "line": 176
         },
         "containerBleed": {
           "file": "src/Table/Table.tsx",
-          "line": 179
+          "line": 180
         },
         "focusRingInset": {
           "file": "src/Table/Table.tsx",
-          "line": 217
+          "line": 218
         }
       },
       "keyframes": {},
@@ -4092,11 +4074,11 @@
         "dividerRowStyles.cell": [
           {
             "prop": "--_table-row-divider-width",
-            "value": "var(--border-width)"
+            "value": "var(--_table-open-row-divider-width, var(--border-width))"
           },
           {
             "prop": "border-bottom-width",
-            "value": "var(--border-width)"
+            "value": "var(--_table-open-row-divider-width, var(--border-width))"
           },
           {
             "prop": "border-bottom-style",
@@ -4206,7 +4188,7 @@
       "styleLocations": {
         "TableCell.dividerColumnStyles.cell": {
           "file": "src/Table/TableCell.tsx",
-          "line": 184
+          "line": 187
         }
       },
       "keyframes": {},
@@ -4248,15 +4230,15 @@
       "styleLocations": {
         "middle": {
           "file": "src/Table/TableCell.tsx",
-          "line": 195
+          "line": 198
         },
         "top": {
           "file": "src/Table/TableCell.tsx",
-          "line": 198
+          "line": 201
         },
         "bottom": {
           "file": "src/Table/TableCell.tsx",
-          "line": 201
+          "line": 204
         }
       },
       "keyframes": {},
@@ -4370,15 +4352,15 @@
       "styleLocations": {
         "TableHeaderCell.densityStyles.compact": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 69
+          "line": 71
         },
         "TableHeaderCell.densityStyles.balanced": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 79
+          "line": 81
         },
         "TableHeaderCell.densityStyles.spacious": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 89
+          "line": 91
         }
       },
       "keyframes": {},
@@ -4416,7 +4398,7 @@
       "styleLocations": {
         "headerStyles.cell": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 102
+          "line": 104
         }
       },
       "keyframes": {},
@@ -4458,7 +4440,7 @@
       "styleLocations": {
         "headerDividerStyles.cell": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 110
+          "line": 112
         }
       },
       "keyframes": {},
@@ -4488,7 +4470,7 @@
       "styleLocations": {
         "unpositioned": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 120
+          "line": 122
         }
       },
       "keyframes": {},
@@ -4518,7 +4500,7 @@
       "styleLocations": {
         "headerMenuCellStyles.cell": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 129
+          "line": 131
         }
       },
       "keyframes": {},
@@ -4571,7 +4553,41 @@
       "styleLocations": {
         "TableHeaderCell.dividerColumnStyles.cell": {
           "file": "src/Table/TableHeaderCell.tsx",
-          "line": 135
+          "line": 137
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "tableRowMarker": {
+          "name": "tableRowMarker",
+          "module": "src/Table/table.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "tableHeaderControl#tableHeaderControlStyles",
+      "file": "src/Table/tableHeaderControl.stylex.ts",
+      "variable": "tableHeaderControlStyles",
+      "styles": {
+        "tiny": [
+          {
+            "prop": "height",
+            "value": "1.25rem"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "tiny": {
+          "file": "src/Table/tableHeaderControl.stylex.ts",
+          "line": 20
         }
       },
       "keyframes": {},
@@ -4706,6 +4722,36 @@
       "unparsed": []
     },
     {
+      "id": "TableRow#openRowDividerStyles",
+      "file": "src/Table/TableRow.tsx",
+      "variable": "openRowDividerStyles",
+      "styles": {
+        "openRowDividerStyles.row": [
+          {
+            "prop": "--_table-open-row-divider-width",
+            "value": "initial"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "openRowDividerStyles.row": {
+          "file": "src/Table/TableRow.tsx",
+          "line": 99
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "tableRowMarker": {
+          "name": "tableRowMarker",
+          "module": "src/Table/table.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
       "id": "TableRow#hoverRowStyles",
       "file": "src/Table/TableRow.tsx",
       "variable": "hoverRowStyles",
@@ -4751,7 +4797,7 @@
       "styleLocations": {
         "hoverRowStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 99
+          "line": 106
         }
       },
       "keyframes": {},
@@ -4825,7 +4871,7 @@
       "styleLocations": {
         "stripedHoverRowStyles.row": {
           "file": "src/Table/TableRow.tsx",
-          "line": 119
+          "line": 126
         }
       },
       "keyframes": {},
@@ -5085,11 +5131,11 @@
       "group": "dividerRowStyles",
       "declarations": {
         "--_table-row-divider-width": [
-          "var(--border-width)",
+          "var(--_table-open-row-divider-width, var(--border-width))",
           "0px"
         ],
         "border-bottom-width": [
-          "var(--border-width)",
+          "var(--_table-open-row-divider-width, var(--border-width))",
           "0"
         ],
         "border-bottom-style": "solid",
@@ -5246,6 +5292,13 @@
         "--table-row-overlay": "var(--color-background-muted)"
       }
     },
+    "openRowDividerStyles.row": {
+      "file": "src/Table/TableRow.tsx",
+      "group": "openRowDividerStyles",
+      "declarations": {
+        "--_table-open-row-divider-width": "initial"
+      }
+    },
     "hoverRowStyles.row": {
       "file": "src/Table/TableRow.tsx",
       "group": "hoverRowStyles",
@@ -5372,7 +5425,16 @@
       "declarations": {
         "display": "flex",
         "align-items": "center",
-        "flex-shrink": "0"
+        "flex-shrink": "0",
+        "position": "relative",
+        "z-index": "1"
+      }
+    },
+    "headerCellUnclipped": {
+      "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
+      "group": "filterStyles",
+      "declarations": {
+        "overflow": "visible"
       }
     },
     "afterInline": {
@@ -5386,27 +5448,6 @@
         "min-width": "0"
       }
     },
-    "triggerButton": {
-      "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-      "group": "filterStyles",
-      "declarations": {
-        "background-color": "transparent",
-        "border-width": "0",
-        "border-style": "none",
-        "cursor": [
-          "pointer",
-          "default"
-        ],
-        "display": "inline-flex",
-        "align-items": "center",
-        "justify-content": "center",
-        "padding": "0",
-        "border-radius": "var(--radius-element)",
-        "flex-shrink": "0",
-        "min-width": "44px",
-        "min-height": "44px"
-      }
-    },
     "triggerInactive": {
       "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
       "group": "filterStyles",
@@ -5415,13 +5456,6 @@
           "0.35",
           "1"
         ]
-      }
-    },
-    "triggerActive": {
-      "file": "src/Table/plugins/filtering/useTableFiltering.tsx",
-      "group": "filterStyles",
-      "declarations": {
-        "opacity": "1"
       }
     },
     "popoverContent": {
@@ -5541,7 +5575,10 @@
       "group": "styles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "150ms"
+        "transition-duration": [
+          "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ]
       }
     },
     "useTableGroupedRows.styles.chevronIconCollapsed": {
@@ -5691,7 +5728,6 @@
       "group": "expansionStyles",
       "declarations": {
         "display": "inline-block",
-        "position": "relative",
         "flex-shrink": "0"
       }
     },
@@ -5699,11 +5735,12 @@
       "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
       "group": "expansionStyles",
       "declarations": {
-        "position": "absolute",
-        "inset": "0",
+        "float": "inline-start",
         "display": "flex",
         "align-items": "center",
-        "justify-content": "center"
+        "justify-content": "center",
+        "width": "100%",
+        "height": "100%"
       }
     },
     "expansionStyles.chevron": {
@@ -5711,7 +5748,10 @@
       "group": "expansionStyles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -5730,7 +5770,7 @@
       "group": "expansionStyles",
       "declarations": {
         "transform": [
-          "rotate(0deg)",
+          "none",
           "scaleX(-1) rotate(0deg)"
         ]
       }
@@ -5758,14 +5798,6 @@
           "pointer",
           "default"
         ]
-      }
-    },
-    "expandedRowCell": {
-      "file": "src/Table/plugins/rowExpansion/useTableRowExpansion.tsx",
-      "group": "dividerStyles",
-      "declarations": {
-        "--_table-row-divider-width": "0px",
-        "border-bottom-width": "0"
       }
     },
     "dividerStyles.panelCell": {
@@ -5902,30 +5934,28 @@
         "justify-content": "center"
       }
     },
-    "button": {
+    "sortStyles.cell": {
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "group": "sortStyles",
       "declarations": {
-        "display": "flex",
-        "align-items": "center",
-        "gap": "var(--spacing-1)",
-        "background-color": "transparent",
-        "border-width": "0",
-        "border-style": "none",
-        "padding": "0",
-        "margin": "0",
+        "overflow": "visible"
+      }
+    },
+    "sortStyles.row": {
+      "file": "src/Table/plugins/sortable/useTableSortable.tsx",
+      "group": "sortStyles",
+      "declarations": {
         "cursor": [
           "pointer",
           "default"
         ],
-        "font": "inherit",
-        "color": "inherit",
+        "display": "flex",
+        "align-items": "center",
+        "gap": "var(--spacing-1)",
         "width": "max-content",
         "min-width": "100%",
         "max-width": "calc(100% + var(--_table-header-end-room, 0px))",
-        "height": "100%",
-        "text-align": "inherit",
-        "border-radius": "var(--radius-inner)"
+        "text-align": "inherit"
       }
     },
     "sortStyles.label": {
@@ -5937,34 +5967,29 @@
         "text-overflow": "ellipsis"
       }
     },
-    "buttonAlignCenter": {
+    "rowAlignCenter": {
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "group": "sortStyles",
       "declarations": {
         "justify-content": "center"
       }
     },
-    "buttonAlignEnd": {
+    "rowAlignEnd": {
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "group": "sortStyles",
       "declarations": {
         "justify-content": "flex-end"
       }
     },
-    "iconWrapper": {
+    "button": {
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "group": "sortStyles",
       "declarations": {
-        "display": [
-          "inline-flex",
-          "none"
-        ],
-        "align-items": "center",
-        "block-size": "0",
-        "flex-shrink": "0"
+        "margin-inline-start": "calc(var(--focus-outline-width) + var(--focus-outline-offset))",
+        "z-index": "1"
       }
     },
-    "iconWrapperUnsorted": {
+    "buttonUnsorted": {
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "group": "sortStyles",
       "declarations": {
@@ -5978,6 +6003,7 @@
       "file": "src/Table/plugins/sortable/useTableSortable.tsx",
       "group": "sortStyles",
       "declarations": {
+        "flex-shrink": "0",
         "font-size": "10px",
         "line-height": "1",
         "color": "var(--color-text-accent)"
@@ -6158,7 +6184,10 @@
       "group": "treeStyles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "150ms"
+        "transition-duration": [
+          "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ]
       }
     },
     "treeStyles.chevronIconCollapsed": {
@@ -6265,6 +6294,16 @@
         "word-break": "var(--_table-cell-word-break, normal)"
       }
     },
+    "cutHeadingStyles.label": {
+      "file": "src/Table/table.stylex.ts",
+      "group": "cutHeadingStyles",
+      "declarations": {
+        "display": "block",
+        "overflow": "hidden",
+        "text-overflow": "ellipsis",
+        "white-space": "nowrap"
+      }
+    },
     "containerEdgeStyles.compact": {
       "file": "src/Table/table.stylex.ts",
       "group": "containerEdgeStyles",
@@ -6299,6 +6338,14 @@
         ],
         "padding-inline-start": "max(var(--container-padding-inline-start, var(--spacing-4)), var(--spacing-2))",
         "padding-inline-end": "var(--_table-edge-inline-end)"
+      }
+    },
+    "tiny": {
+      "file": "src/Table/tableHeaderControl.stylex.ts",
+      "group": "tableHeaderControlStyles",
+      "declarations": {
+        "height": "1.25rem",
+        "flex-shrink": "0"
       }
     }
   },
@@ -6397,6 +6444,10 @@
     },
     "stripedRowStyles.row": {
       "scope": "TableRow#stripedRowStyles",
+      "key": "row"
+    },
+    "openRowDividerStyles.row": {
+      "scope": "TableRow#openRowDividerStyles",
       "key": "row"
     },
     "hoverRowStyles.row": {
@@ -6499,6 +6550,14 @@
       "scope": "useTableRowExpansion#chevronOffsetStyles",
       "key": "spacious"
     },
+    "sortStyles.cell": {
+      "scope": "useTableSortable#sortStyles",
+      "key": "cell"
+    },
+    "sortStyles.row": {
+      "scope": "useTableSortable#sortStyles",
+      "key": "row"
+    },
     "sortStyles.label": {
       "scope": "useTableSortable#sortStyles",
       "key": "label"
@@ -6551,6 +6610,10 @@
       "scope": "table#headerOverflowStyles",
       "key": "cell"
     },
+    "cutHeadingStyles.label": {
+      "scope": "table#cutHeadingStyles",
+      "key": "label"
+    },
     "containerEdgeStyles.compact": {
       "scope": "table#containerEdgeStyles",
       "key": "compact"
@@ -6566,19 +6629,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 47,
-    "styleKeys": 131,
-    "expectedStyleKeys": 131,
+    "scopes": 50,
+    "styleKeys": 133,
+    "expectedStyleKeys": 133,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 6,
-    "declarations": 520,
-    "staticDeclarations": 512,
+    "declarations": 507,
+    "staticDeclarations": 499,
     "dynamicDeclarations": 8,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 68,
+    "tokens": 70,
     "coveragePercent": 100
   }
 }

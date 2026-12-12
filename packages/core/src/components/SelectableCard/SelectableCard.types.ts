@@ -21,7 +21,7 @@ import type {CardVariant} from '../Card';
  * 被官方组件消费，因此显式声明。
  */
 export interface SelectableCardProps {
-  value?: never;
+  value?: undefined;
   /** Additional class on the card surface. */
   className?: string;
 

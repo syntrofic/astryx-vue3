@@ -13,10 +13,7 @@ const english: Readonly<Record<string, string>> = {
   "@astryx.calendar.dayRangeStartAndEnd": "{date}, range start and range end",
   "@astryx.calendar.daySelected": "{date}, selected",
   "@astryx.calendar.nextMonth": "Next month",
-  "@astryx.calendar.previousMonth": "Previous month",
-  "@astryx.calendar.rangeClearedAnnounce": "Cleared start date {date}. Select a start date.",
-  "@astryx.calendar.rangeCompleteAnnounce": "Selected range: {start} to {end}.",
-  "@astryx.calendar.rangeStartAnnounce": "Start date {date}. Select an end date."
+  "@astryx.calendar.previousMonth": "Previous month"
 };
 
 export default english;

@@ -14,7 +14,7 @@
  * jsdom 证明的仅限真实浏览器布局、Layer 焦点迁移与动画过程帧。
  */
 
-import {computed, defineComponent, getCurrentInstance, h, nextTick, shallowRef, useId, watch, watchPostEffect, withDirectives, type ComputedRef, type ObjectDirective, type Ref, type VNodeChild} from 'vue';
+import {computed, defineComponent, getCurrentInstance, h, nextTick, shallowRef, useId, watch, watchPostEffect, type ComputedRef, type VNode, type Ref, type VNodeChild} from 'vue';
 import {createDevWarnings} from '../../../composables/devWarning';
 import {Button} from '../../Button';
 import {ComponentIcon, Icon} from '../../Icon';
@@ -747,7 +747,9 @@ export function useTableRowExpansion<
       if (!isExpandable(item)) return props;
       const key = config.getRowKey(item);
       const keyed = {...props, htmlProps: {...props.htmlProps, 'data-expansion-key': key,
-        class: [props.htmlProps.class, isExpanded(item) && 'astryx-table__row--with-expansion']}};
+        ...(isExpanded(item) ? {
+          style: {...(props.htmlProps.style as object), '--_table-open-row-divider-width': '0px'},
+        } : {})}};
       const row = config.hasRowClickExpansion
         ? withRowExpansionClick(keyed, () => config.onToggle(key))
         : keyed;
@@ -849,10 +851,13 @@ function observeTreeControls(button: HTMLButtonElement): void {
   }));
 }
 
-const treeControls: ObjectDirective<HTMLButtonElement> = {
-  mounted: observeTreeControls,
-  updated: observeTreeControls,
-  beforeUnmount(button) {
+// The plugin computes cells outside the render function. VNode hooks attach
+// the observer when Vue mounts the expander and clean it up on removal.
+const treeControls = {
+  onVnodeMounted(node: VNode) { observeTreeControls(node.el as HTMLButtonElement); },
+  onVnodeUpdated(node: VNode) { observeTreeControls(node.el as HTMLButtonElement); },
+  onVnodeBeforeUnmount(node: VNode) {
+    const button = node.el as HTMLButtonElement;
     treeControlSubscriptions.get(button)?.();
     treeControlSubscriptions.delete(button);
   },
@@ -874,13 +879,14 @@ export function useTableTreeData<
   const expander = (label: string, expanded: boolean, toggle: () => void, hasChildren = false) => {
     const button = h('button', {
       type: 'button', class: 'astryx-table__tree-toggle',
+      ...(hasChildren && treeControls),
       'aria-label': label, 'aria-expanded': expanded,
       onClick(event: MouseEvent) {
         event.stopPropagation();
         toggle();
       },
     }, [h(Icon, {icon: 'chevronRight', size: 'xsm', color: 'inherit', class: 'astryx-table__disclosure-chevron', 'aria-hidden': true})]);
-    return hasChildren ? withDirectives(button, [[treeControls]]) : button;
+    return button;
   };
 
   return {

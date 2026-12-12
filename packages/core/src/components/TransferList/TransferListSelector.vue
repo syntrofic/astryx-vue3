@@ -6,12 +6,22 @@ import {ComplexSelector} from '../ComplexSelector';
 import {HStack} from '../HStack';
 import {LAYER_VIEWPORT_INSET} from '../Layer';
 import {useTranslator} from '../../i18n/useTranslator';
-import {computed, provide, shallowRef, toRaw, useTemplateRef, watch, type VNodeChild} from 'vue';
+import {computed, useAttrs, provide, shallowRef, toRaw, useTemplateRef, watch, type VNodeChild} from 'vue';
 import {adaptReorderable, reorderableOptions} from '../../internal/reorder';
 import TransferList from './TransferList.vue';
 import {transferListBusy} from './transferListBusy';
 import type {TransferListOption, TransferListSelectorProps} from './TransferList.types';
 
+defineOptions({inheritAttrs: false});
+const attrs = useAttrs();
+function selectorAttrs() {
+  const {noResultsText, 'no-results-text': legacy, ...rest} = attrs;
+  return rest;
+}
+function searchFallback() {
+  const legacy = attrs.noResultsText ?? attrs['no-results-text'];
+  return props.emptySearchText ?? (typeof legacy === 'string' ? legacy : undefined);
+}
 const props = withDefaults(defineProps<TransferListSelectorProps<T>>(), {
   commitBehavior: 'immediate', emptySearchText: undefined, triggerLabel: undefined,
 });
@@ -104,7 +114,7 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
 
 <template>
   <!-- @vue-generic {readonly T[]} -->
-  <ComplexSelector ref="selector" :label="label" :description="description" :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired"
+  <ComplexSelector ref="selector" v-bind="selectorAttrs()" :label="label" :description="description" :is-label-hidden="isLabelHidden" :is-optional="isOptional" :is-required="isRequired"
     :status="status" :status-variant="statusVariant" :label-tooltip="labelTooltip" :size="size" :width="resolvedWidth"
     :placement="placement" :container-xstyle="containerXstyle" :container-class-name="containerClassName" :container-style="containerStyle"
     :control-xstyle="controlXstyle" :control-class-name="controlClassName" :control-style="controlStyle"
@@ -119,7 +129,7 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
             :selected-label="selectedLabel" :available-label="availableLabel" :has-search="hasSearch" :search-label="searchLabel"
             :search-placeholder="searchPlaceholder" :reorderable="reorderable" :has-select-all="hasSelectAll" :has-clear="hasClear"
             :render-option="renderOption" :selected-empty-text="selectedEmptyText" :available-empty-text="availableEmptyText"
-            :empty-search-text="emptySearchText" :no-results-text="noResultsText" @change="next => edit(next, onChange, state.isBusy)">
+            :empty-search-text="searchFallback()" @change="next => edit(next, onChange, state.isBusy)">
             <template v-if="$slots.option" #option="slotProps"><slot name="option" v-bind="slotProps" /></template>
           </TransferList>
         </fieldset>

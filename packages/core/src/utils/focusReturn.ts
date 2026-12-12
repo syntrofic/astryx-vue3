@@ -25,9 +25,60 @@ import {
   type InteractionModality,
 } from './interactionModality';
 import {isFocusDetached} from './isFocusDetached';
-import {activeElementFor, isElement, isHTMLElement, isModalDialog} from '../composables/nodeType';
+import {activeElementFor, isElement, isHTMLElement, isModalDialog, isShadowRoot} from '../composables/nodeType';
 import {containsAlongFlatTree, deepActiveElement, deepActiveElementFor, parentAcrossShadow} from '../composables/flatTree';
 import {devWarn} from '../composables/devWarning';
+
+function focusRoot(node: Node): Document | ShadowRoot | null {
+  const root = node.getRootNode();
+  if (!('activeElement' in root)) {
+    return null;
+  }
+  return root as Document | ShadowRoot;
+}
+
+/** Whether the element owns focus through its shadow hosts and frames. Internal. */
+export function ownsFocus(element: Element): boolean {
+  // An iframe can retain activeElement after focus leaves its document.
+  const root = focusRoot(element);
+  if (!root || root.activeElement !== element) {
+    return false;
+  }
+  const owner = isShadowRoot(root) ? root.host : root.defaultView?.frameElement;
+  return owner == null || ownsFocus(owner);
+}
+
+/** Whether a replacement can take focus without displacing another owner. Internal. */
+export function isFocusUnclaimed(node: Node): boolean {
+  let root = focusRoot(node);
+  let surface: Element | null = null;
+  while (root) {
+    if (isShadowRoot(root)) {
+      if (root.activeElement != null) {
+        return (
+          surface != null &&
+          surface.contains(root.activeElement) &&
+          ownsFocus(root.host)
+        );
+      }
+      // A host fallback can be a caller's chosen focus target.
+      // Do not restore focus when that ownership is ambiguous.
+      surface = null;
+      root = focusRoot(root.host);
+    } else {
+      if (!isFocusLost(surface, root)) {
+        return false;
+      }
+      const frame = root.defaultView?.frameElement;
+      if (frame == null) {
+        return true;
+      }
+      surface = frame;
+      root = focusRoot(frame);
+    }
+  }
+  return false;
+}
 
 /**
  * True when focus would be lost if `surface` hid now: nothing is focused (see
@@ -237,6 +288,7 @@ export function prepareFocusRepairOnRemoval(
      * commit's first removal: the removal did not lose that focus.
      */
     keepRestingFocus?: boolean;
+    isStranded?: () => boolean;
   },
 ): (repair: () => void) => void {
   const host = surface.ownerDocument.defaultView?.frameElement ?? null;
@@ -251,7 +303,7 @@ export function prepareFocusRepairOnRemoval(
       if (surface.isConnected) {
         return;
       }
-      if (isFocusLost(surface) && (host == null || isFocusLost(host))) {
+      if (options?.isStranded?.() ?? (isFocusLost(surface) && (host == null || isFocusLost(host)))) {
         repair();
       }
     });
@@ -282,8 +334,9 @@ function wasFocusDetachedBeforeRemoval(doc: Document): boolean {
  */
 export function prepareFocusReturnOnRemoval(
   surface: Element,
+  options?: {isStranded?: () => boolean},
 ): (opener: Element | null) => void {
-  const repairOnRemoval = prepareFocusRepairOnRemoval(surface);
+  const repairOnRemoval = prepareFocusRepairOnRemoval(surface, options);
   return opener => {
     repairOnRemoval(() => {
       if (opener != null && opener.isConnected) {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-// Adapted from Astryx Lab DiffViewer v0.7.17 (MIT), © Meta Platforms, Inc. and affiliates.
+// Adapted from Astryx Lab DiffViewer v0.7.23 (MIT), © Meta Platforms, Inc. and affiliates.
 import {computed, Fragment, h, mergeProps, onBeforeMount, ref, shallowRef, useAttrs, useId, useSlots, watch,
   type ComponentPublicInstance, type VNodeChild} from 'vue';
+import {useCollapsible} from '@syntrofic/core/Collapsible';
 import {Button} from '@syntrofic/core/Button';
 import {ensureHighlightStyles} from '@syntrofic/core/CodeBlock';
 import {Icon} from '@syntrofic/core/Icon';
@@ -22,7 +23,7 @@ import {
 
 defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<DiffViewerProps>(), {viewMode: 'unified', hasLineNumbers: true, changeIndicator: 'classic', inlineHighlight: 'word',
-  hasChangeBackground: true, isCollapsible: true, isCollapsed: undefined});
+  hasChangeBackground: true, collapsible: true});
 const attrs = useAttrs();
 const slots = useSlots();
 const translate = useTranslator();
@@ -38,14 +39,10 @@ const displayedPath = computed(() => {
     ? translate('@astryx.diffViewer.renamedPath', {oldPath, newPath}) : path.value;
 });
 const language = computed(() => props.language ?? inferLanguage(path.value, props.codeLanguages));
-const internalCollapsed = ref(props.defaultIsCollapsed);
-const canCollapse = computed(() => props.isCollapsible && displayedPath.value != null);
-const collapsed = computed(() => canCollapse.value && (props.isCollapsed ?? internalCollapsed.value));
-function toggleCollapsed(): void {
-  const next = !collapsed.value;
-  if (props.isCollapsed === undefined) internalCollapsed.value = next;
-  props.onCollapsedChange?.(next);
-}
+const disclosure = useCollapsible({isCollapsible: () => props.collapsible});
+const canCollapse = computed(() => disclosure.isEnabled && displayedPath.value != null);
+const collapsed = computed(() => canCollapse.value && !disclosure.isOpen.value);
+const toggleCollapsed = disclosure.toggle;
 
 const totals = computed(() => {
   let added = 0, removed = 0, unlocked = 0, maxLine = 1, replaced = false;

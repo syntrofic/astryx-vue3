@@ -15,6 +15,7 @@
     "src/Layout/container.stylex.ts",
     "src/Layout/containerBlockBleed.stylex.ts",
     "src/Layout/containerCorners.stylex.ts",
+    "src/Layout/edgeCompensation.internal.stylex.ts",
     "src/Layout/edgeCompensation.stylex.ts",
     "src/Layout/index.ts",
     "src/Layout/layoutEdges.stylex.ts",
@@ -40,18 +41,27 @@
     "--_container-corner-end-start",
     "--_container-corner-start-end",
     "--_container-corner-start-start",
-    "--_container-host-radius",
-    "--_container-host-radius-bottom-left",
-    "--_container-host-radius-bottom-right",
-    "--_container-host-radius-end-end",
-    "--_container-host-radius-end-start",
-    "--_container-host-radius-start-end",
-    "--_container-host-radius-start-start",
-    "--_container-host-radius-top-left",
-    "--_container-host-radius-top-right",
+    "--_container-radius",
+    "--_container-radius-bottom-left",
+    "--_container-radius-bottom-right",
+    "--_container-radius-end-end",
+    "--_container-radius-end-start",
+    "--_container-radius-start-end",
+    "--_container-radius-start-start",
+    "--_container-radius-top-left",
+    "--_container-radius-top-right",
     "--_layout-flush-block-end",
     "--_layout-flush-block-start",
     "--_section-padding-propagated",
+    "--_tab-host-inset-end",
+    "--_tab-host-inset-start",
+    "--_tab-inset-inline-end",
+    "--_tab-inset-inline-start",
+    "--_tab-list-inset-end",
+    "--_tab-list-inset-start",
+    "--_tab-reach-end",
+    "--_tab-reach-start",
+    "--_tab-strip-bleed",
     "--astryx-bottom-sheet-padding",
     "--astryx-bottom-sheet-padding-block-end",
     "--astryx-bottom-sheet-padding-block-start",
@@ -2231,22 +2241,56 @@
       "file": "src/Layout/containerCorners.stylex.ts",
       "variable": "containerCornerStyles",
       "styles": {
+        "ownRadius": [
+          {
+            "prop": "--_container-radius-top-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-top-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-bottom-right",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-bottom-left",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-start-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-start-end",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-end-start",
+            "value": "initial"
+          },
+          {
+            "prop": "--_container-radius-end-end",
+            "value": "initial"
+          }
+        ],
         "fromHostRadius": [
           {
             "prop": "--_container-corner-start-start",
-            "value": "var(--_container-host-radius-start-start, var(--_container-host-radius-top-left, var(--_container-host-radius)))"
+            "value": "var(--_container-radius-start-start, var(--_container-radius-top-left, var(--_container-radius)))"
           },
           {
             "prop": "--_container-corner-start-end",
-            "value": "var(--_container-host-radius-start-end, var(--_container-host-radius-top-right, var(--_container-host-radius)))"
+            "value": "var(--_container-radius-start-end, var(--_container-radius-top-right, var(--_container-radius)))"
           },
           {
             "prop": "--_container-corner-end-start",
-            "value": "var(--_container-host-radius-end-start, var(--_container-host-radius-bottom-left, var(--_container-host-radius)))"
+            "value": "var(--_container-radius-end-start, var(--_container-radius-bottom-left, var(--_container-radius)))"
           },
           {
             "prop": "--_container-corner-end-end",
-            "value": "var(--_container-host-radius-end-end, var(--_container-host-radius-bottom-right, var(--_container-host-radius)))"
+            "value": "var(--_container-radius-end-end, var(--_container-radius-bottom-right, var(--_container-radius)))"
           }
         ],
         "containerCornerStyles.publish": [
@@ -2278,19 +2322,19 @@
             "decls": [
               {
                 "prop": "--_container-corner-start-start",
-                "value": "var(--_container-host-radius-start-start, var(--_container-host-radius-top-right, var(--_container-host-radius)))"
+                "value": "var(--_container-radius-start-start, var(--_container-radius-top-right, var(--_container-radius)))"
               },
               {
                 "prop": "--_container-corner-start-end",
-                "value": "var(--_container-host-radius-start-end, var(--_container-host-radius-top-left, var(--_container-host-radius)))"
+                "value": "var(--_container-radius-start-end, var(--_container-radius-top-left, var(--_container-radius)))"
               },
               {
                 "prop": "--_container-corner-end-start",
-                "value": "var(--_container-host-radius-end-start, var(--_container-host-radius-bottom-right, var(--_container-host-radius)))"
+                "value": "var(--_container-radius-end-start, var(--_container-radius-bottom-right, var(--_container-radius)))"
               },
               {
                 "prop": "--_container-corner-end-end",
-                "value": "var(--_container-host-radius-end-end, var(--_container-host-radius-bottom-left, var(--_container-host-radius)))"
+                "value": "var(--_container-radius-end-end, var(--_container-radius-bottom-left, var(--_container-radius)))"
               }
             ]
           }
@@ -2367,13 +2411,234 @@
       "media": {},
       "dynamic": {},
       "styleLocations": {
+        "ownRadius": {
+          "file": "src/Layout/containerCorners.stylex.ts",
+          "line": 35
+        },
         "fromHostRadius": {
           "file": "src/Layout/containerCorners.stylex.ts",
-          "line": 37
+          "line": 51
         },
         "containerCornerStyles.publish": {
           "file": "src/Layout/containerCorners.stylex.ts",
-          "line": 63
+          "line": 77
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "layoutFooterMarker": {
+          "name": "layoutFooterMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        },
+        "layoutHeaderMarker": {
+          "name": "layoutHeaderMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "edgeCompensation_internal#tabListEdge",
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "variable": "tabListEdge",
+      "styles": {
+        "tabListEdge.root": [
+          {
+            "prop": "--_tab-host-inset-start",
+            "value": "0px"
+          },
+          {
+            "prop": "--_tab-host-inset-end",
+            "value": "0px"
+          },
+          {
+            "prop": "--_tab-reach-start",
+            "value": "0px"
+          },
+          {
+            "prop": "--_tab-reach-end",
+            "value": "0px"
+          },
+          {
+            "prop": "--_tab-list-inset-start",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "--_tab-list-inset-end",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "bleed": [
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * var(--container-padding-inline-start, 0px))"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * var(--container-padding-inline-end, 0px))"
+          },
+          {
+            "prop": "max-width",
+            "value": "none"
+          },
+          {
+            "prop": "width",
+            "value": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))"
+          },
+          {
+            "prop": "--_tab-host-inset-start",
+            "value": "var(--container-padding-inline-start, 0px)"
+          },
+          {
+            "prop": "--_tab-host-inset-end",
+            "value": "var(--container-padding-inline-end, 0px)"
+          }
+        ],
+        "outsetStart": [
+          {
+            "prop": "--_tab-host-inset-start",
+            "value": "min(var(--_tab-list-inset-start), var(--container-padding-inline-start, 0px))"
+          },
+          {
+            "prop": "--_tab-reach-start",
+            "value": "var(--_tab-host-inset-start)"
+          }
+        ],
+        "outsetEnd": [
+          {
+            "prop": "--_tab-host-inset-end",
+            "value": "min(var(--_tab-list-inset-end), var(--container-padding-inline-end, 0px))"
+          },
+          {
+            "prop": "--_tab-reach-end",
+            "value": "var(--_tab-host-inset-end)"
+          }
+        ],
+        "strip": [
+          {
+            "prop": "padding-inline-start",
+            "value": "calc(var(--_tab-strip-bleed, 0px) + max(var(--_tab-host-inset-start) - var(--_tab-list-inset-start), 0px))"
+          },
+          {
+            "prop": "padding-inline-end",
+            "value": "calc(var(--_tab-strip-bleed, 0px) + max(var(--_tab-host-inset-end) - var(--_tab-list-inset-end), 0px))"
+          },
+          {
+            "prop": "margin-inline-start",
+            "value": "calc(-1 * (var(--_tab-strip-bleed, 0px) + var(--_tab-reach-start)))"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(-1 * (var(--_tab-strip-bleed, 0px) + var(--_tab-reach-end)))"
+          }
+        ]
+      },
+      "selectors": {
+        "outsetStart": [
+          {
+            "path": [
+              ":is([role=\"toolbar\"] *, .astryx-banner *):not(:is([role=\"toolbar\"], .astryx-banner) :is(dialog, [popover]) *)"
+            ],
+            "suffix": ":is([role=\"toolbar\"] *, .astryx-banner *):not(:is([role=\"toolbar\"], .astryx-banner) :is(dialog, [popover]) *)",
+            "decls": [
+              {
+                "prop": "--_tab-host-inset-start",
+                "value": "0px"
+              }
+            ]
+          }
+        ],
+        "outsetEnd": [
+          {
+            "path": [
+              ":is([role=\"toolbar\"] *, .astryx-banner *):not(:is([role=\"toolbar\"], .astryx-banner) :is(dialog, [popover]) *)"
+            ],
+            "suffix": ":is([role=\"toolbar\"] *, .astryx-banner *):not(:is([role=\"toolbar\"], .astryx-banner) :is(dialog, [popover]) *)",
+            "decls": [
+              {
+                "prop": "--_tab-host-inset-end",
+                "value": "0px"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "tabListEdge.root": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 50
+        },
+        "bleed": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 60
+        },
+        "outsetStart": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 74
+        },
+        "outsetEnd": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 83
+        },
+        "strip": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 94
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "layoutFooterMarker": {
+          "name": "layoutFooterMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        },
+        "layoutHeaderMarker": {
+          "name": "layoutHeaderMarker",
+          "module": "src/Layout/layoutEdges.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "edgeCompensation_internal#tabEdgeStop",
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "variable": "tabEdgeStop",
+      "styles": {},
+      "selectors": {
+        "stop": [
+          {
+            "path": [
+              ":first-child"
+            ],
+            "suffix": ":first-child",
+            "decls": [
+              {
+                "prop": "margin-inline-start",
+                "value": "calc(min(var(--_tab-list-inset-start), var(--_tab-host-inset-start)) - min(var(--_tab-inset-inline-start), var(--_tab-host-inset-start)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":nth-last-child(1 of [data-tab-value], [data-tab-menu])"
+            ],
+            "suffix": ":nth-last-child(1 of [data-tab-value], [data-tab-menu])",
+            "decls": [
+              {
+                "prop": "margin-inline-end",
+                "value": "calc(min(var(--_tab-list-inset-end), var(--_tab-host-inset-end)) - min(var(--_tab-inset-inline-end), var(--_tab-host-inset-end)))"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "stop": {
+          "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+          "line": 107
         }
       },
       "keyframes": {},
@@ -2438,7 +2703,7 @@
       "styleLocations": {
         "inset": {
           "file": "src/Layout/edgeCompensation.stylex.ts",
-          "line": 56
+          "line": 59
         }
       },
       "keyframes": {},
@@ -3760,7 +4025,7 @@
       "file": "src/Layout/layoutReset.ts",
       "variable": "resetBeyondOverlays",
       "styles": {
-        "root": [
+        "resetBeyondOverlays.root": [
           {
             "prop": "--layout-content-width",
             "value": "initial"
@@ -3787,7 +4052,7 @@
       "media": {},
       "dynamic": {},
       "styleLocations": {
-        "root": {
+        "resetBeyondOverlays.root": {
           "file": "src/Layout/layoutReset.ts",
           "line": 24
         }
@@ -7839,25 +8104,39 @@
         ]
       }
     },
+    "ownRadius": {
+      "file": "src/Layout/containerCorners.stylex.ts",
+      "group": "containerCornerStyles",
+      "declarations": {
+        "--_container-radius-top-left": "initial",
+        "--_container-radius-top-right": "initial",
+        "--_container-radius-bottom-right": "initial",
+        "--_container-radius-bottom-left": "initial",
+        "--_container-radius-start-start": "initial",
+        "--_container-radius-start-end": "initial",
+        "--_container-radius-end-start": "initial",
+        "--_container-radius-end-end": "initial"
+      }
+    },
     "fromHostRadius": {
       "file": "src/Layout/containerCorners.stylex.ts",
       "group": "containerCornerStyles",
       "declarations": {
         "--_container-corner-start-start": [
-          "var(--_container-host-radius-start-start, var(--_container-host-radius-top-left, var(--_container-host-radius)))",
-          "var(--_container-host-radius-start-start, var(--_container-host-radius-top-right, var(--_container-host-radius)))"
+          "var(--_container-radius-start-start, var(--_container-radius-top-left, var(--_container-radius)))",
+          "var(--_container-radius-start-start, var(--_container-radius-top-right, var(--_container-radius)))"
         ],
         "--_container-corner-start-end": [
-          "var(--_container-host-radius-start-end, var(--_container-host-radius-top-right, var(--_container-host-radius)))",
-          "var(--_container-host-radius-start-end, var(--_container-host-radius-top-left, var(--_container-host-radius)))"
+          "var(--_container-radius-start-end, var(--_container-radius-top-right, var(--_container-radius)))",
+          "var(--_container-radius-start-end, var(--_container-radius-top-left, var(--_container-radius)))"
         ],
         "--_container-corner-end-start": [
-          "var(--_container-host-radius-end-start, var(--_container-host-radius-bottom-left, var(--_container-host-radius)))",
-          "var(--_container-host-radius-end-start, var(--_container-host-radius-bottom-right, var(--_container-host-radius)))"
+          "var(--_container-radius-end-start, var(--_container-radius-bottom-left, var(--_container-radius)))",
+          "var(--_container-radius-end-start, var(--_container-radius-bottom-right, var(--_container-radius)))"
         ],
         "--_container-corner-end-end": [
-          "var(--_container-host-radius-end-end, var(--_container-host-radius-bottom-right, var(--_container-host-radius)))",
-          "var(--_container-host-radius-end-end, var(--_container-host-radius-bottom-left, var(--_container-host-radius)))"
+          "var(--_container-radius-end-end, var(--_container-radius-bottom-right, var(--_container-radius)))",
+          "var(--_container-radius-end-end, var(--_container-radius-bottom-left, var(--_container-radius)))"
         ]
       }
     },
@@ -7883,6 +8162,70 @@
         ]
       }
     },
+    "tabListEdge.root": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "tabListEdge",
+      "declarations": {
+        "--_tab-host-inset-start": "0px",
+        "--_tab-host-inset-end": "0px",
+        "--_tab-reach-start": "0px",
+        "--_tab-reach-end": "0px",
+        "--_tab-list-inset-start": "var(--spacing-3)",
+        "--_tab-list-inset-end": "var(--spacing-3)"
+      }
+    },
+    "bleed": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "tabListEdge",
+      "declarations": {
+        "margin-inline-start": "calc(-1 * var(--container-padding-inline-start, 0px))",
+        "margin-inline-end": "calc(-1 * var(--container-padding-inline-end, 0px))",
+        "max-width": "none",
+        "width": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))",
+        "--_tab-host-inset-start": "var(--container-padding-inline-start, 0px)",
+        "--_tab-host-inset-end": "var(--container-padding-inline-end, 0px)"
+      }
+    },
+    "outsetStart": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "tabListEdge",
+      "declarations": {
+        "--_tab-host-inset-start": [
+          "min(var(--_tab-list-inset-start), var(--container-padding-inline-start, 0px))",
+          "0px"
+        ],
+        "--_tab-reach-start": "var(--_tab-host-inset-start)"
+      }
+    },
+    "outsetEnd": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "tabListEdge",
+      "declarations": {
+        "--_tab-host-inset-end": [
+          "min(var(--_tab-list-inset-end), var(--container-padding-inline-end, 0px))",
+          "0px"
+        ],
+        "--_tab-reach-end": "var(--_tab-host-inset-end)"
+      }
+    },
+    "strip": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "tabListEdge",
+      "declarations": {
+        "padding-inline-start": "calc(var(--_tab-strip-bleed, 0px) + max(var(--_tab-host-inset-start) - var(--_tab-list-inset-start), 0px))",
+        "padding-inline-end": "calc(var(--_tab-strip-bleed, 0px) + max(var(--_tab-host-inset-end) - var(--_tab-list-inset-end), 0px))",
+        "margin-inline-start": "calc(-1 * (var(--_tab-strip-bleed, 0px) + var(--_tab-reach-start)))",
+        "margin-inline-end": "calc(-1 * (var(--_tab-strip-bleed, 0px) + var(--_tab-reach-end)))"
+      }
+    },
+    "stop": {
+      "file": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "group": "tabEdgeStop",
+      "declarations": {
+        "margin-inline-start": "calc(min(var(--_tab-list-inset-start), var(--_tab-host-inset-start)) - min(var(--_tab-inset-inline-start), var(--_tab-host-inset-start)))",
+        "margin-inline-end": "calc(min(var(--_tab-list-inset-end), var(--_tab-host-inset-end)) - min(var(--_tab-inset-inline-end), var(--_tab-host-inset-end)))"
+      }
+    },
     "inset": {
       "file": "src/Layout/edgeCompensation.stylex.ts",
       "group": "edgeCompSlot",
@@ -7901,7 +8244,7 @@
         }
       }
     },
-    "root": {
+    "resetBeyondOverlays.root": {
       "file": "src/Layout/layoutReset.ts",
       "group": "resetBeyondOverlays",
       "declarations": {
@@ -9878,6 +10221,14 @@
       "scope": "containerCorners#containerCornerStyles",
       "key": "publish"
     },
+    "tabListEdge.root": {
+      "scope": "edgeCompensation_internal#tabListEdge",
+      "key": "root"
+    },
+    "resetBeyondOverlays.root": {
+      "scope": "layoutReset#resetBeyondOverlays",
+      "key": "root"
+    },
     "containerPaddingInlineVarStyles.0": {
       "scope": "padding#containerPaddingInlineVarStyles",
       "key": "0"
@@ -10569,19 +10920,19 @@
     }
   ],
   "stats": {
-    "scopes": 44,
-    "styleKeys": 381,
-    "expectedStyleKeys": 381,
+    "scopes": 46,
+    "styleKeys": 388,
+    "expectedStyleKeys": 388,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 8,
-    "declarations": 612,
-    "staticDeclarations": 603,
+    "declarations": 644,
+    "staticDeclarations": 635,
     "dynamicDeclarations": 6,
     "runtimeExpressionDeclarations": 3,
     "unparsed": 0,
     "runtimeExpressionsLogged": 3,
     "keyframes": 0,
-    "tokens": 75,
+    "tokens": 84,
     "coveragePercent": 100
   }
 }

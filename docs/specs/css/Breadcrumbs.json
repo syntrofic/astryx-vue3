@@ -467,38 +467,6 @@
             "value": "var(--radius-container)"
           },
           {
-            "prop": "--_dropdown-menu-radius-top-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-top-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-bottom-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-bottom-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-start-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-start-end",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-end-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-end-end",
-            "value": "initial"
-          },
-          {
             "prop": "--_dropdown-menu-padding",
             "value": "var(--spacing-1)"
           },
@@ -532,7 +500,7 @@
         },
         "popover": {
           "file": "src/Breadcrumbs/BreadcrumbItem.tsx",
-          "line": 286
+          "line": 276
         }
       },
       "keyframes": {},
@@ -766,14 +734,6 @@
         ],
         "overflow-y": "auto",
         "--_dropdown-menu-radius": "var(--radius-container)",
-        "--_dropdown-menu-radius-top-left": "initial",
-        "--_dropdown-menu-radius-top-right": "initial",
-        "--_dropdown-menu-radius-bottom-right": "initial",
-        "--_dropdown-menu-radius-bottom-left": "initial",
-        "--_dropdown-menu-radius-start-start": "initial",
-        "--_dropdown-menu-radius-start-end": "initial",
-        "--_dropdown-menu-radius-end-start": "initial",
-        "--_dropdown-menu-radius-end-end": "initial",
         "--_dropdown-menu-padding": "var(--spacing-1)",
         "padding": "var(--spacing-1)",
         "border-radius": "var(--_dropdown-menu-radius)",
@@ -829,8 +789,8 @@
     "expectedStyleKeys": 18,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 75,
-    "staticDeclarations": 75,
+    "declarations": 67,
+    "staticDeclarations": 67,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

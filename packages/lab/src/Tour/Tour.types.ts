@@ -1,10 +1,45 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import type {Ref, VNodeChild} from 'vue';
+import type {CSSProperties, Ref, VNodeChild} from 'vue';
+import type {BaseProps} from '@syntrofic/core';
+import type {XStyle} from '@syntrofic/core/utils';
 import type {LayerAlignment, LayerPlacement} from '@syntrofic/core/Layer';
 
-export type TourDismissSource = 'backdrop' | 'escape' | 'close' | 'skip' | 'complete';
+export type TourEndReason = 'backdrop' | 'escape' | 'close' | 'skip' | 'complete';
 
-export interface TourProps {
+export type TourMissingAnchorBehavior = 'center' | 'skipStep' | 'endTour';
+
+export interface TourStep {
+  id: string;
+  title: VNodeChild;
+  body?: VNodeChild;
+  anchorRef?: Readonly<Ref<Element | null>> | {readonly current: Element | null};
+  placement?: LayerPlacement;
+  alignment?: LayerAlignment;
+  showAction?: () => void | Promise<void>;
+}
+
+export interface TourProps extends /* @vue-ignore */ BaseProps<HTMLDivElement> {
+  steps: ReadonlyArray<TourStep>;
+  activeId: string | null;
+  onActiveIdChange: (id: string) => void;
+  onEnd: (reason: TourEndReason) => void;
+  missingAnchorBehavior?: TourMissingAnchorBehavior;
+  onMissingAnchor?: (id: string) => void;
+  hasScrollIntoView?: boolean;
+  hasStepCount?: boolean;
+  hasSkipButton?: boolean;
+  hasBackdrop?: boolean;
+  nextLabel?: string;
+  doneLabel?: string;
+  skipLabel?: string;
+  className?: string;
+  xstyle?: XStyle;
+  style?: CSSProperties;
+}
+
+/** Slot-based 0.7.17 tours can still use the original controller. */
+export type TourDismissSource = TourEndReason;
+export interface LegacyTourProps {
   isActive: boolean;
   onDismiss: (source: TourDismissSource) => void;
   hasBackdrop?: boolean;

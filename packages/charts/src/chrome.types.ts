@@ -2,17 +2,22 @@
 import type {VNodeChild} from 'vue';
 import type {LegendItem} from './legend';
 import type {TooltipSeriesValue} from './tooltip';
-import type {SeriesDef} from './types';
+import type {ChartValueFormat, SeriesDef} from './types';
 
 export interface ChartAxisProps {
   position: 'top' | 'right' | 'bottom' | 'left';
   tickCount?: number;
   maxTicks?: number;
-  tickFormat?: (value: unknown) => string | null | undefined;
+  formatTick?: ChartValueFormat;
   truncate?: number;
   animated?: boolean;
   showAxisLine?: boolean;
   showTicks?: boolean;
+}
+
+export interface LegacyChartAxisProps extends ChartAxisProps {
+  /** @deprecated Use formatTick. Takes effect only when formatTick is omitted. */
+  tickFormat?: (value: unknown) => string | null | undefined;
 }
 
 export interface ChartGridProps {

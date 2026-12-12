@@ -68,6 +68,7 @@
  * - 复用共享键盘提示和滚动边缘观测。
  */
 
+import '../Layout/tabListEdge.css';
 import {useSize} from '../SizeContext';
 import {computed, onMounted, onUpdated, provide, reactive, shallowRef, useAttrs, watch} from 'vue';
 import {cx, observeResize, themeProps, toStyle, type XStyle} from '../../utils';
@@ -295,11 +296,12 @@ const rootAttrs = computed(() => {
 const rootClass = computed(() =>
   cx(
     themedData.value.class,
+    'astryx-tab-list__edge',
     layout.value === 'fill' && 'astryx-tab-list--fill',
     props.hasDivider && 'astryx-tab-list--divider',
-    edge.value === 'bleed' && 'astryx-tab-list--full-bleed',
-    isOutset.value && edge.value !== 'outsetEnd' && 'astryx-tab-list--outset-start',
-    isOutset.value && edge.value !== 'outsetStart' && 'astryx-tab-list--outset-end',
+    edge.value === 'bleed' && 'astryx-tab-list--full-bleed astryx-tab-list__edge--bleed',
+    isOutset.value && edge.value !== 'outsetEnd' && 'astryx-tab-list--outset-start astryx-tab-list__edge--outset-start',
+    isOutset.value && edge.value !== 'outsetStart' && 'astryx-tab-list--outset-end astryx-tab-list__edge--outset-end',
     props.className,
   ),
 );
@@ -319,6 +321,7 @@ const stripAttrs = computed(() => {
 const stripClass = computed(() =>
   cx(
     'astryx-tab-strip',
+    'astryx-tab-list__edge-strip',
     hasScroll.value && 'astryx-tab-strip--scroll',
     edge.value === 'bleed' && 'astryx-tab-strip--full-bleed',
     hasScroll.value && overflowStart.value && overflowEnd.value && 'astryx-tab-strip--fade-both',
@@ -382,13 +385,6 @@ defineExpose({el: wrapperEl});
     --_tab-indicator-bottom: calc(-1 * (var(--spacing-1) + var(--border-width)));
   }
 
-  /* fullBleed */
-  .astryx-tab-list--full-bleed {
-    margin-inline-start: calc(-1 * var(--container-padding-inline-start, 0px));
-    margin-inline-end: calc(-1 * var(--container-padding-inline-end, 0px));
-    max-width: none;
-    width: calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px));
-  }
 
   /* ---- strip ---- */
   .astryx-tab-strip {
@@ -433,11 +429,6 @@ defineExpose({el: wrapperEl});
     }
   }
 
-  /* fullBleedStrip */
-  .astryx-tab-strip--full-bleed {
-    padding-inline-start: calc(var(--_tab-strip-bleed, 0px) + max(var(--container-padding-inline-start, 0px) - var(--spacing-3), 0px));
-    padding-inline-end: calc(var(--_tab-strip-bleed, 0px) + max(var(--container-padding-inline-end, 0px) - var(--spacing-3), 0px));
-  }
 
   /* ---- 边缘 fade ---- */
   .astryx-tab-strip--fade-start {
@@ -497,11 +488,11 @@ defineExpose({el: wrapperEl});
   }
 
   .astryx-tab-scroll-button--start {
-    inset-inline-start: 0;
+    inset-inline-start: calc(-1 * var(--_tab-reach-start));
   }
 
   .astryx-tab-scroll-button--end {
-    inset-inline-end: 0;
+    inset-inline-end: calc(-1 * var(--_tab-reach-end));
   }
 
   .astryx-tab-scroll-button--size-sm {

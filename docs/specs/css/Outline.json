@@ -428,43 +428,43 @@
       "styleLocations": {
         "root": {
           "file": "src/Outline/Outline.tsx",
-          "line": 148
+          "line": 149
         },
         "track": {
           "file": "src/Outline/Outline.tsx",
-          "line": 155
+          "line": 156
         },
         "dividerLine": {
           "file": "src/Outline/Outline.tsx",
-          "line": 161
+          "line": 162
         },
         "indicator": {
           "file": "src/Outline/Outline.tsx",
-          "line": 171
+          "line": 172
         },
         "activeAnchor": {
           "file": "src/Outline/Outline.tsx",
-          "line": 192
+          "line": 193
         },
         "list": {
           "file": "src/Outline/Outline.tsx",
-          "line": 195
+          "line": 196
         },
         "item": {
           "file": "src/Outline/Outline.tsx",
-          "line": 205
+          "line": 206
         },
         "link": {
           "file": "src/Outline/Outline.tsx",
-          "line": 210
+          "line": 211
         },
         "activeLink": {
           "file": "src/Outline/Outline.tsx",
-          "line": 243
+          "line": 244
         },
         "label": {
           "file": "src/Outline/Outline.tsx",
-          "line": 247
+          "line": 248
         }
       },
       "keyframes": {},
@@ -503,11 +503,11 @@
       "styleLocations": {
         "compact": {
           "file": "src/Outline/Outline.tsx",
-          "line": 255
+          "line": 256
         },
         "default": {
           "file": "src/Outline/Outline.tsx",
-          "line": 259
+          "line": 260
         }
       },
       "keyframes": {},
@@ -550,19 +550,19 @@
       "styleLocations": {
         "level1": {
           "file": "src/Outline/Outline.tsx",
-          "line": 266
+          "line": 267
         },
         "level2": {
           "file": "src/Outline/Outline.tsx",
-          "line": 267
+          "line": 268
         },
         "level3": {
           "file": "src/Outline/Outline.tsx",
-          "line": 268
+          "line": 269
         },
         "level4": {
           "file": "src/Outline/Outline.tsx",
-          "line": 269
+          "line": 270
         }
       },
       "keyframes": {},

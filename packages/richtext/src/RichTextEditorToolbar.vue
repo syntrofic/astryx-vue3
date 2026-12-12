@@ -11,7 +11,15 @@ import {$isListNode, INSERT_ORDERED_LIST_COMMAND, INSERT_UNORDERED_LIST_COMMAND,
 import {$createHeadingNode, $createQuoteNode, $isHeadingNode, $isQuoteNode} from '@lexical/rich-text';
 import {$setBlocksType} from '@lexical/selection';
 import {$getNearestNodeOfType, mergeRegister} from '@lexical/utils';
-import {Divider, HStack, Icon, IconButton, Popover, Selector, StackItem, TextInput, ToggleButton, Toolbar} from '@syntrofic/core';
+import {Divider} from '@syntrofic/core/Divider';
+import {HStack, StackItem} from '@syntrofic/core/Stack';
+import {Icon} from '@syntrofic/core/Icon';
+import {IconButton} from '@syntrofic/core/IconButton';
+import {Popover} from '@syntrofic/core/Layer';
+import {Selector} from '@syntrofic/core/Selector';
+import {TextInput} from '@syntrofic/core/TextInput';
+import {ToggleButton} from '@syntrofic/core/ToggleButton';
+import {Toolbar} from '@syntrofic/core/Toolbar';
 import {useDirection, useTranslator} from '@syntrofic/core/i18n';
 import {isImeKeyEvent} from '@syntrofic/core/utils';
 import {useRichTextEditor} from './editorContext';
@@ -25,6 +33,7 @@ defineOptions({name: 'RichTextEditorToolbar', inheritAttrs: false});
 const props = withDefaults(defineProps<RichTextEditorToolbarProps>(), {
   size: 'sm', headingLevels: () => ['h1', 'h2', 'h3'], hasLink: true, hasNewTabLinks: true,
 });
+const dividerStyle = {alignSelf: 'stretch', height: 'auto'} as const;
 const editor = useRichTextEditor();
 const slots = useSlots();
 const toolbar = useTemplateRef<InstanceType<typeof Toolbar>>('toolbar');
@@ -256,12 +265,12 @@ function preventUrlEnterDefault(event: KeyboardEvent) {
           :is-disabled="!editable || !canUndo" @click="editor.dispatchCommand(UNDO_COMMAND, undefined)" />
         <IconButton :label="redoLabel" :tooltip="redoLabel" :icon="directional('redo')" variant="ghost"
           :is-disabled="!editable || !canRedo" @click="editor.dispatchCommand(REDO_COMMAND, undefined)" />
-        <Divider orientation="vertical" :aria-label="t('@astryx.richTextEditor.toolbar.historyDivider')" />
+        <Divider orientation="vertical" :xstyle="dividerStyle" :aria-label="t('@astryx.richTextEditor.toolbar.historyDivider')" />
         <div class="astryx-rich-text-editor-toolbar__fixed">
           <Selector :label="t('@astryx.richTextEditor.toolbar.blockFormat')" is-label-hidden variant="ghost" :size="size"
             :value="block" :options="blockOptions" :start-icon="icon(block)" :is-disabled="!editable" @change="pickBlock" />
         </div>
-        <Divider orientation="vertical" :aria-label="t('@astryx.richTextEditor.toolbar.formatDivider')" />
+        <Divider orientation="vertical" :xstyle="dividerStyle" :aria-label="t('@astryx.richTextEditor.toolbar.formatDivider')" />
         <ToggleButton v-for="action in INLINE_FORMAT_ACTIONS" :key="action.format"
           :label="formatLabels[action.format]" :icon="icon(action.icon)" :size="size" is-icon-only
           :is-pressed="formats.has(action.format)" :is-disabled="!editable"
@@ -272,7 +281,7 @@ function preventUrlEnterDefault(event: KeyboardEvent) {
             :onPressedChange="promptForUrl ? openLink : undefined" />
         </span>
         <template v-if="endContent != null || slots.end">
-          <Divider orientation="vertical" />
+          <Divider orientation="vertical" :xstyle="dividerStyle" />
           <slot name="end"><component :is="renderEnd" /></slot>
         </template>
       </HStack>

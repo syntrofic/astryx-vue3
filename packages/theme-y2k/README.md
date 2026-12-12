@@ -1,14 +1,14 @@
 # @syntrofic/theme-y2k
 
-官方 [`@astryxdesign/theme-y2k@0.7.17`](https://www.npmjs.com/package/@astryxdesign/theme-y2k) 主题资产（MIT 许可），含 0.7.23 的控件边框令牌。
+官方 [`@astryxdesign/theme-y2k@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-y2k) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
 | --- | --- |
 | 主题名 | `y2k` |
 | 显示名 | Y2K |
-| 官方描述 | Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro. |
-| 来源包 | `@astryxdesign/theme-y2k@0.7.17` |
+| 官方描述 | Soft periwinkle, neon green and holographic pastels, with Poppins and a Crimson Text display serif. Bubbly, playful, and unmistakably retro. |
+| 来源包 | `@astryxdesign/theme-y2k@0.7.23` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 63238 | `3d275b9a890b30aa61e4aebfee4669b6a5315c019d7e3cf6e7fca4aa0f5eb57a` |
+| `src/theme.css` | 69494 | `7375fb31f13a2e821a384bdb6a18b645c09b9375d14f514707acd2ee8acca635` |
 | `src/fonts.css` | 16827 | `a7ecf1bbb569e7d11fe479c0e50295a16894d354c3575de6f89b5342f1f3b4de` |
 | `src/fonts/` | 48 个文件 / 567571 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -30,7 +30,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 - 层顺序：`@layer reset, astryx-base, astryx-theme;`（3 个 layer 块，与官方一致）
 - 主题作用域：`@scope ([data-astryx-theme="y2k"])` → 容器需输出 `data-astryx-theme="y2k"`
-- CSS 变量定义：411 处（去重 213 个）
+- CSS 变量定义：521 处（去重 213 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）
 
 ## built 主题用法
@@ -58,7 +58,7 @@ import '@syntrofic/theme-y2k/theme.css';   // @layer astryx-theme（令牌 + 主
 
 ## 结构说明
 
-- `src/theme.css`：官方 `dist/theme.css` 加上 0.7.23 的 `--color-border-control`。
+- `src/theme.css`：官方 `dist/theme.css` 原样复制。
 - `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url('./fonts/...')` 指向本包字体。
 - `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。
 - `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。

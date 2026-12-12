@@ -12,6 +12,13 @@
   "source": "src/DateTimeInput/DateTimeInput.tsx",
   "importedStyleModules": [
     {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "inputRowSizeStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
       "module": "src/Field/inputDisabledFocus.ts",
       "names": [
         "inputDisabledFocusStyles"
@@ -214,7 +221,6 @@
     "--font-weight-semibold",
     "--radius-element",
     "--size-element-lg",
-    "--size-element-md",
     "--size-element-sm",
     "--spacing-0-5",
     "--spacing-1",
@@ -569,59 +575,59 @@
       "styleLocations": {
         "row": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 171
+          "line": 174
         },
         "nativeRow": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 176
+          "line": 179
         },
         "DateTimeInput.styles.iconButton": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 181
+          "line": 184
         },
         "DateTimeInput.styles.iconButtonDisabled": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 196
+          "line": 199
         },
         "icon": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 199
+          "line": 202
         },
         "DateTimeInput.styles.input": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 205
+          "line": 208
         },
         "DateTimeInput.styles.inputDisabled": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 230
+          "line": 233
         },
         "DateTimeInput.styles.inputInvalid": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 233
+          "line": 236
         },
         "dateWrapper": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 236
+          "line": 239
         },
         "timeWrapper": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 241
+          "line": 244
         },
         "timeListbox": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 248
+          "line": 251
         },
         "timeOption": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 255
+          "line": 258
         },
         "timeOptionHighlighted": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 274
+          "line": 277
         },
         "timeOptionSelected": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 277
+          "line": 280
         }
       },
       "keyframes": {},
@@ -633,7 +639,7 @@
       "file": "src/DateTimeInput/DateTimeInput.tsx",
       "variable": "timeOptionSizeStyles",
       "styles": {
-        "timeOptionSizeStyles.sm": [
+        "sm": [
           {
             "prop": "padding-block",
             "value": "var(--spacing-1)"
@@ -643,13 +649,13 @@
             "value": "var(--spacing-2)"
           }
         ],
-        "timeOptionSizeStyles.md": [
+        "md": [
           {
             "prop": "padding-block",
             "value": "var(--spacing-1-5)"
           }
         ],
-        "timeOptionSizeStyles.lg": [
+        "lg": [
           {
             "prop": "padding-block",
             "value": "var(--spacing-2)"
@@ -660,62 +666,17 @@
       "media": {},
       "dynamic": {},
       "styleLocations": {
-        "timeOptionSizeStyles.sm": {
+        "sm": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 287
+          "line": 290
         },
-        "timeOptionSizeStyles.md": {
-          "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 291
-        },
-        "timeOptionSizeStyles.lg": {
+        "md": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
           "line": 294
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "DateTimeInput#sizeStyles",
-      "file": "src/DateTimeInput/DateTimeInput.tsx",
-      "variable": "sizeStyles",
-      "styles": {
-        "DateTimeInput.sizeStyles.sm": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          }
-        ],
-        "DateTimeInput.sizeStyles.md": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          }
-        ],
-        "DateTimeInput.sizeStyles.lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "DateTimeInput.sizeStyles.sm": {
-          "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 302
         },
-        "DateTimeInput.sizeStyles.md": {
+        "lg": {
           "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 305
-        },
-        "DateTimeInput.sizeStyles.lg": {
-          "file": "src/DateTimeInput/DateTimeInput.tsx",
-          "line": 308
+          "line": 297
         }
       },
       "keyframes": {},
@@ -980,7 +941,7 @@
             "decls": [
               {
                 "prop": "text-align",
-                "value": "start"
+                "value": "inherit"
               },
               {
                 "prop": "margin-block",
@@ -1084,76 +1045,31 @@
         },
         "nativePickerSegmentStyles.inputDisabled": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 94
+          "line": 96
         },
         "nativePickerSegmentStyles.inputInvalid": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 97
+          "line": 99
         },
         "inputTextHidden": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 100
+          "line": 102
         },
         "slot": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 104
+          "line": 106
         },
         "overlay": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 111
+          "line": 113
         },
         "overlayValue": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 130
+          "line": 132
         },
         "overlayPlaceholder": {
           "file": "src/DateTimeInput/nativePickerSegmentStyles.ts",
-          "line": 133
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "TouchDateTimeField#sizeStyles",
-      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-      "variable": "sizeStyles",
-      "styles": {
-        "TouchDateTimeField.sizeStyles.sm": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          }
-        ],
-        "TouchDateTimeField.sizeStyles.md": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          }
-        ],
-        "TouchDateTimeField.sizeStyles.lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "TouchDateTimeField.sizeStyles.sm": {
-          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 176
-        },
-        "TouchDateTimeField.sizeStyles.md": {
-          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 179
-        },
-        "TouchDateTimeField.sizeStyles.lg": {
-          "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 182
+          "line": 135
         }
       },
       "keyframes": {},
@@ -1822,123 +1738,123 @@
       "styleLocations": {
         "TouchDateTimeField.styles.iconButton": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 190
+          "line": 184
         },
         "TouchDateTimeField.styles.iconButtonDisabled": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 205
+          "line": 199
         },
         "TouchDateTimeField.styles.input": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 208
+          "line": 202
         },
         "TouchDateTimeField.styles.inputDisabled": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 233
+          "line": 227
         },
         "touchRow": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 236
+          "line": 230
         },
         "touchDateWrapper": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 243
+          "line": 237
         },
         "touchTimeWrapper": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 248
+          "line": 242
         },
         "touchInput": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 253
+          "line": 247
         },
         "touchSheetBody": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 261
+          "line": 255
         },
         "touchSurface": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 270
+          "line": 264
         },
         "touchPanelStack": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 277
+          "line": 271
         },
         "touchPanel": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 282
+          "line": 276
         },
         "touchPanelHidden": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 290
+          "line": 284
         },
         "touchHeader": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 295
+          "line": 289
         },
         "touchTitle": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 301
+          "line": 295
         },
         "touchTitleText": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 321
+          "line": 315
         },
         "touchHeaderActions": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 327
+          "line": 321
         },
         "touchHeaderActionsHidden": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 333
+          "line": 327
         },
         "touchArrow": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 338
+          "line": 332
         },
         "touchArrowUnavailable": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 348
+          "line": 342
         },
         "touchArrowIcon": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 351
+          "line": 345
         },
         "touchResetButton": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 354
+          "line": 348
         },
         "touchDateSurfaceStack": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 360
+          "line": 354
         },
         "touchDateSurface": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 365
+          "line": 359
         },
         "touchDateSurfaceHidden": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 373
+          "line": 367
         },
         "touchWeekdays": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 378
+          "line": 372
         },
         "touchWeekday": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 384
+          "line": 378
         },
         "touchWheelSpacer": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 391
+          "line": 385
         },
         "touchTimeWheels": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 394
+          "line": 388
         },
         "touchFooter": {
           "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-          "line": 401
+          "line": 395
         }
       },
       "keyframes": {},
@@ -2103,7 +2019,7 @@
         "font-weight": "var(--font-weight-medium)"
       }
     },
-    "timeOptionSizeStyles.sm": {
+    "sm": {
       "file": "src/DateTimeInput/DateTimeInput.tsx",
       "group": "timeOptionSizeStyles",
       "declarations": {
@@ -2111,60 +2027,18 @@
         "padding-inline": "var(--spacing-2)"
       }
     },
-    "timeOptionSizeStyles.md": {
+    "md": {
       "file": "src/DateTimeInput/DateTimeInput.tsx",
       "group": "timeOptionSizeStyles",
       "declarations": {
         "padding-block": "var(--spacing-1-5)"
       }
     },
-    "timeOptionSizeStyles.lg": {
+    "lg": {
       "file": "src/DateTimeInput/DateTimeInput.tsx",
       "group": "timeOptionSizeStyles",
       "declarations": {
         "padding-block": "var(--spacing-2)"
-      }
-    },
-    "DateTimeInput.sizeStyles.sm": {
-      "file": "src/DateTimeInput/DateTimeInput.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-sm)"
-      }
-    },
-    "DateTimeInput.sizeStyles.md": {
-      "file": "src/DateTimeInput/DateTimeInput.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-md)"
-      }
-    },
-    "DateTimeInput.sizeStyles.lg": {
-      "file": "src/DateTimeInput/DateTimeInput.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-lg)"
-      }
-    },
-    "TouchDateTimeField.sizeStyles.sm": {
-      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-sm)"
-      }
-    },
-    "TouchDateTimeField.sizeStyles.md": {
-      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-md)"
-      }
-    },
-    "TouchDateTimeField.sizeStyles.lg": {
-      "file": "src/DateTimeInput/TouchDateTimeField.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-lg)"
       }
     },
     "TouchDateTimeField.styles.iconButton": {
@@ -2546,7 +2420,7 @@
         ],
         "-webkit-appearance": "none",
         "appearance": "none",
-        "text-align": "start",
+        "text-align": "inherit",
         "margin-block": "0",
         "margin-inline": "0",
         "padding-block": "0",
@@ -2643,42 +2517,6 @@
       "scope": "DateTimeInput#styles",
       "key": "inputInvalid"
     },
-    "timeOptionSizeStyles.sm": {
-      "scope": "DateTimeInput#timeOptionSizeStyles",
-      "key": "sm"
-    },
-    "timeOptionSizeStyles.md": {
-      "scope": "DateTimeInput#timeOptionSizeStyles",
-      "key": "md"
-    },
-    "timeOptionSizeStyles.lg": {
-      "scope": "DateTimeInput#timeOptionSizeStyles",
-      "key": "lg"
-    },
-    "DateTimeInput.sizeStyles.sm": {
-      "scope": "DateTimeInput#sizeStyles",
-      "key": "sm"
-    },
-    "DateTimeInput.sizeStyles.md": {
-      "scope": "DateTimeInput#sizeStyles",
-      "key": "md"
-    },
-    "DateTimeInput.sizeStyles.lg": {
-      "scope": "DateTimeInput#sizeStyles",
-      "key": "lg"
-    },
-    "TouchDateTimeField.sizeStyles.sm": {
-      "scope": "TouchDateTimeField#sizeStyles",
-      "key": "sm"
-    },
-    "TouchDateTimeField.sizeStyles.md": {
-      "scope": "TouchDateTimeField#sizeStyles",
-      "key": "md"
-    },
-    "TouchDateTimeField.sizeStyles.lg": {
-      "scope": "TouchDateTimeField#sizeStyles",
-      "key": "lg"
-    },
     "TouchDateTimeField.styles.iconButton": {
       "scope": "TouchDateTimeField#styles",
       "key": "iconButton"
@@ -2718,19 +2556,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 6,
-    "styleKeys": 63,
-    "expectedStyleKeys": 63,
+    "scopes": 4,
+    "styleKeys": 57,
+    "expectedStyleKeys": 57,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 268,
-    "staticDeclarations": 268,
+    "declarations": 262,
+    "staticDeclarations": 262,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 23,
+    "tokens": 22,
     "coveragePercent": 100
   }
 }

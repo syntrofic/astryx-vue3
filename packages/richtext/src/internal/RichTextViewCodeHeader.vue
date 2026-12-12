@@ -2,7 +2,9 @@
 <script setup lang="ts">
 import {shallowRef, watch} from 'vue';
 import {$getNodeByKey, type NodeKey} from 'lexical';
-import {Icon, IconButton, useClipboard} from '@syntrofic/core';
+import {Icon} from '@syntrofic/core/Icon';
+import {IconButton} from '@syntrofic/core/IconButton';
+import {useClipboard} from '@syntrofic/core/composables';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {observeResize} from '@syntrofic/core/utils';
 import {useRichTextEditor} from '../editorContext';

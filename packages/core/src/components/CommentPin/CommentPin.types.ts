@@ -10,24 +10,18 @@ export interface CommentUser {
   kind?: 'person' | 'agent';
   href?: string;
   src?: string;
-  /** @deprecated Lab alias for src. */
-  avatarSrc?: string;
 }
 
-export type CommentPinParticipant = CommentUser;
+export type CommentPinParticipant = CommentUser & {/** @deprecated Use src. */ avatarSrc?: string};
 
 export interface CommentPinProps {
   label: string;
-  participants: readonly [CommentPinParticipant, ...CommentPinParticipant[]];
+  participants: readonly [CommentUser, ...CommentUser[]];
   size?: CommentPinSize;
   threadCount?: number;
   unreadCount?: number;
   /** Marks the current annotation visually, without changing ARIA state. */
   isHighlighted?: boolean;
-  /** @deprecated Lab selection state. Use isHighlighted for the visual ring. */
-  isSelected?: boolean;
-  isDimmed?: boolean;
-  isResolved?: boolean;
   isDisabled?: boolean;
   onClick?: (event: MouseEvent) => void;
   onKeyDown?: (event: KeyboardEvent) => void;

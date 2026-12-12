@@ -25,7 +25,7 @@
       ref="tooltipRef"
       :id="tooltipId"
       :anchor="buttonRef"
-      :content="status?.message"
+      :content="withTextDirection(status?.message)"
       placement="above"
       :is-enabled="hasTooltip"
       @update:open="handleTooltipOpenChange" />
@@ -33,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import {withTextDirection} from '../../utils/textDirection';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/hooks/useInputStatusIcon.tsx（200 行）
 

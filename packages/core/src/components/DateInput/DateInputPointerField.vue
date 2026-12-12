@@ -30,7 +30,7 @@
           color="secondary"
           v-bind="toggleIconTheme" />
       </button>
-      <input
+      <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
         ref="inputEl"
         v-bind="inputAttrs"
         :id="id"
@@ -81,13 +81,6 @@
         :status-variant="statusVariant"
         :is-in-group="inputGroup != null"
         :tooltip-id="statusTooltipId" />
-      <Tooltip
-        v-if="showsDisabledMessage"
-        :id="disabledMessageTooltipId"
-        :anchor="fieldEl"
-        :content="disabledMessage"
-        placement="above"
-        :focus-trigger="'always'" />
       <Layer
         ref="layerEl"
         :id="popoverId"
@@ -134,11 +127,20 @@
           </div>
         </div>
       </Layer>
+      <Tooltip
+        v-if="showsDisabledMessage"
+        :id="disabledMessageTooltipId"
+        :anchor="fieldEl"
+        :content="disabledMessage"
+        placement="above"
+        :focus-trigger="'always'" />
     </div>
   </DateInputSurface>
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection, useLocale} from '../../i18n';
+const locale = useLocale();
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateInput/DateInput.tsx（1251 行，
 // PointerDateField 主路径）+ useTypedDate.ts。native / touch 表面在
@@ -460,9 +462,9 @@ const toggleIconTheme = computed(() =>
 // 状态图标（官方 useInputStatusIcon 的 attached/detached 子集）
 // ---------------------------------------------------------------------------
 /** 状态 tooltip 的表面 id（官方 `useInputStatusIcon().describedBy`）。 */
-const statusTooltipId = useLayerId();
+const statusTooltipId = useLayerId() + '-description';
 /** 禁用原因 tooltip 的表面 id（官方 `disabledMessageTooltip.describedBy`）。 */
-const disabledMessageTooltipId = useLayerId();
+const disabledMessageTooltipId = useLayerId() + '-description';
 const showsDisabledMessage = computed(
   () => isDisabled.value && !!props.disabledMessage,
 );

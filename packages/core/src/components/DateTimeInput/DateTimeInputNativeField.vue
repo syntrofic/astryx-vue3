@@ -190,7 +190,7 @@ const fieldLabelID = useId();
 const timeInputId = useId();
 const descriptionID = useId();
 const statusMessageID = useId();
-const disabledMessageID = useId();
+const disabledMessageID = useId() + '-description';
 const controlEl = ref<HTMLElement | null>(null);
 
 const resolvedPlaceholder = computed(

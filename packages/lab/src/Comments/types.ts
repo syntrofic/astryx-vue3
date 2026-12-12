@@ -39,23 +39,10 @@ export type CommentStatus = Extract<
   'sending' | 'sent' | 'error'
 >;
 
-/** A person or agent who writes comments, reacts, or acts on the item. */
-export interface CommentUser {
-  /** Stable host-owned id, used for equality ("is this my comment?"). */
-  id: string;
-  /** Full display name. Never a viewer-relative label such as "You". */
-  name: string;
-  /**
-   * An agent shows its logo (`avatarUrl`), or square-cornered initials
-   * without one, and an Agent badge beside its name.
-   * @default 'person'
-   */
-  kind?: 'person' | 'agent';
-  /** Where the author's name links, such as their profile. */
-  href?: string;
-  /** Profile picture, or an agent's square logo. Initials without one. */
-  avatarUrl?: string;
-}
+import type {CommentUser} from '@syntrofic/core/CommentPin';
+export type {CommentUser};
+/** @deprecated Migration alias retained for saved comments made with Lab 0.7.17. */
+export type LegacyCommentUser = CommentUser & {avatarUrl?: string};
 
 /** A selectable reaction. */
 export interface CommentReactionOption {

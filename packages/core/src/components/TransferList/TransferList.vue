@@ -67,7 +67,14 @@ const available = computed(() => options.value.filter(option => !selectedKeys.va
 const groups = computed(() => groupItems(available.value.map(option => ({
   id: option.value, label: option.label, auxiliaryData: {group: option.group || undefined}, option,
 })), {ungroupedFirst: true}));
-const emptySearch = computed(() => props.emptySearchText ?? props.noResultsText ?? t('@astryx.transferList.noResults'));
+function listAttrs() {
+  const {noResultsText, 'no-results-text': legacy, ...rest} = attrs;
+  return rest;
+}
+function emptySearch() {
+  const legacy = attrs.noResultsText ?? attrs['no-results-text'];
+  return props.emptySearchText ?? (typeof legacy === 'string' ? legacy : t('@astryx.transferList.noResults'));
+}
 useAnnounceRenderedText(emptySearchRoot,
   () => !!normalized.value && selected.value.length === 0 && available.value.length === 0, normalized);
 
@@ -228,7 +235,7 @@ function optionAction(option: TransferListOption<T>, side: Side) {
 </script>
 
 <template>
-  <div ref="root" v-bind="attrs" :class="[themeProps('transfer-list').class, className]"
+  <div ref="root" v-bind="listAttrs()" :class="[themeProps('transfer-list').class, className]"
     :style="[toStyle(xstyle), style]" :role="String(attrs.role ?? 'group')"
     :aria-labelledby="joinAriaIDs(labelId, attrs['aria-labelledby'] as string | undefined)" :aria-describedby="descriptionIds()">
     <div class="astryx-transfer-list__heading">
@@ -265,7 +272,7 @@ function optionAction(option: TransferListOption<T>, side: Side) {
             </ListItem>
           </List>
           <div v-else ref="emptySearchRoot" class="astryx-transfer-list__empty">
-            <Text type="supporting" color="secondary"><OptionContent :render="() => normalized ? emptySearch : selectedEmptyText ?? t('@astryx.transferList.selectedEmpty')" /></Text>
+            <Text type="supporting" color="secondary"><OptionContent :render="() => normalized ? emptySearch() : selectedEmptyText ?? t('@astryx.transferList.selectedEmpty')" /></Text>
           </div>
         </div>
       </div>
@@ -287,7 +294,7 @@ function optionAction(option: TransferListOption<T>, side: Side) {
             </template>
           </List>
           <div v-else class="astryx-transfer-list__empty">
-            <Text type="supporting" color="secondary"><OptionContent :render="() => normalized ? emptySearch : availableEmptyText ?? t('@astryx.transferList.availableEmpty')" /></Text>
+            <Text type="supporting" color="secondary"><OptionContent :render="() => normalized ? emptySearch() : availableEmptyText ?? t('@astryx.transferList.availableEmpty')" /></Text>
           </div>
         </div>
       </div>

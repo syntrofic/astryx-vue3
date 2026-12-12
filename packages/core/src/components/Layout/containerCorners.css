@@ -1,0 +1,43 @@
+/* Copyright (c) Meta Platforms, Inc. and affiliates. */
+/* Astryx 0.7.23 Layout/containerCorners.stylex.ts. A nested host starts
+   with independent corners. Theme declarations override these resets. */
+@layer astryx-base {
+  :is(.astryx-card, .astryx-dialog) {
+    --_container-radius-top-left: initial;
+    --_container-radius-top-right: initial;
+    --_container-radius-bottom-right: initial;
+    --_container-radius-bottom-left: initial;
+    --_container-radius-start-start: initial;
+    --_container-radius-start-end: initial;
+    --_container-radius-end-start: initial;
+    --_container-radius-end-end: initial;
+  }
+
+  :is(.astryx-card, .astryx-dialog__inner) {
+    --_container-corner-start-start: var(--_container-radius-start-start, var(--_container-radius-top-left, var(--_container-radius)));
+    --_container-corner-start-end: var(--_container-radius-start-end, var(--_container-radius-top-right, var(--_container-radius)));
+    --_container-corner-end-start: var(--_container-radius-end-start, var(--_container-radius-bottom-left, var(--_container-radius)));
+    --_container-corner-end-end: var(--_container-radius-end-end, var(--_container-radius-bottom-right, var(--_container-radius)));
+    --container-corner-start-start: 0px;
+    --container-corner-start-end: 0px;
+    --container-corner-end-start: 0px;
+    --container-corner-end-end: 0px;
+  }
+  :is(.astryx-card, .astryx-dialog__inner):dir(rtl) {
+    --_container-corner-start-start: var(--_container-radius-start-start, var(--_container-radius-top-right, var(--_container-radius)));
+    --_container-corner-start-end: var(--_container-radius-start-end, var(--_container-radius-top-left, var(--_container-radius)));
+    --_container-corner-end-start: var(--_container-radius-end-start, var(--_container-radius-bottom-right, var(--_container-radius)));
+    --_container-corner-end-end: var(--_container-radius-end-end, var(--_container-radius-bottom-left, var(--_container-radius)));
+  }
+
+  /* Only the direct first or last child can use the host's corner. Do not
+     leak a radius through an intervening publisher. */
+  :is(.astryx-card, .astryx-dialog__inner):has(> [data-container-corner]:first-child):not(:has(> * [data-container-corner])) {
+    --container-corner-start-start: var(--_container-corner-start-start, 0px);
+    --container-corner-start-end: var(--_container-corner-start-end, 0px);
+  }
+  :is(.astryx-card, .astryx-dialog__inner):has(> [data-container-corner]:last-child):not(:has(> * [data-container-corner])) {
+    --container-corner-end-start: var(--_container-corner-end-start, 0px);
+    --container-corner-end-end: var(--_container-corner-end-end, 0px);
+  }
+}

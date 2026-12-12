@@ -130,7 +130,7 @@ const statusMessageId = useId();
  * 禁用原因 tooltip 的表面 id（官方 `disabledMessageTooltip.describedBy`）。
  * 组与每个 radio 都在 `aria-describedby` 里引用它（FR1/FR5）。
  */
-const disabledMessageTooltipId = useLayerId();
+const disabledMessageTooltipId = useLayerId() + '-description';
 const showsDisabledMessage = computed(
   () => props.isDisabled && !!props.disabledMessage,
 );

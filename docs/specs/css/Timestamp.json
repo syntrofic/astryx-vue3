@@ -48,6 +48,14 @@
       "spec": "IconButton.json"
     },
     {
+      "component": "Link",
+      "module": "src/Link/useLinkComponent.ts",
+      "names": [
+        "useLinkComponent"
+      ],
+      "spec": "Link.json"
+    },
+    {
       "component": "Text",
       "module": "src/Text/index.ts",
       "names": [
@@ -111,15 +119,45 @@
             "prop": "font-weight",
             "value": "inherit"
           }
+        ],
+        "link": [
+          {
+            "prop": "color",
+            "value": "inherit"
+          },
+          {
+            "prop": "text-decoration",
+            "value": "none"
+          }
         ]
       },
-      "selectors": {},
+      "selectors": {
+        "link": [
+          {
+            "path": [
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)"
+            ],
+            "suffix": "@media (hover: hover)",
+            "decls": [
+              {
+                "prop": "text-decoration",
+                "value": "underline"
+              }
+            ]
+          }
+        ]
+      },
       "media": {},
       "dynamic": {},
       "styleLocations": {
         "time": {
           "file": "src/Timestamp/Timestamp.tsx",
-          "line": 205
+          "line": 237
+        },
+        "link": {
+          "file": "src/Timestamp/Timestamp.tsx",
+          "line": 247
         }
       },
       "keyframes": {},
@@ -280,27 +318,27 @@
       "styleLocations": {
         "dl": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 58
+          "line": 59
         },
         "row": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 68
+          "line": 69
         },
         "label": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 75
+          "line": 76
         },
         "TimestampHoverCard.styles.value": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 85
+          "line": 86
         },
         "valueCells": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 97
+          "line": 98
         },
         "action": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 109
+          "line": 110
         }
       },
       "keyframes": {},
@@ -343,19 +381,19 @@
       "styleLocations": {
         "labelValueAction": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 122
+          "line": 123
         },
         "labelValue": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 123
+          "line": 124
         },
         "valueAction": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 124
+          "line": 125
         },
         "gridTemplates.value": {
           "file": "src/Timestamp/TimestampHoverCard.tsx",
-          "line": 125
+          "line": 126
         }
       },
       "keyframes": {},
@@ -375,6 +413,17 @@
         "line-height": "inherit",
         "color": "inherit",
         "font-weight": "inherit"
+      }
+    },
+    "link": {
+      "file": "src/Timestamp/Timestamp.tsx",
+      "group": "styles",
+      "declarations": {
+        "color": "inherit",
+        "text-decoration": [
+          "none",
+          "underline"
+        ]
       }
     },
     "dl": {
@@ -487,12 +536,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 3,
-    "styleKeys": 11,
-    "expectedStyleKeys": 11,
+    "styleKeys": 12,
+    "expectedStyleKeys": 12,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 41,
-    "staticDeclarations": 41,
+    "declarations": 44,
+    "staticDeclarations": 44,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

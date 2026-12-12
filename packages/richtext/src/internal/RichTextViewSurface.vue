@@ -9,7 +9,7 @@ import {configExtension, defineExtension} from 'lexical';
 import {DEFAULT_NODES} from '../editorNodes';
 import {RichTextEditorContextKey} from '../editorContext';
 import {sharedEditorTheme} from '../editorTheme';
-import {pluginsOf} from '../markdownExtensions';
+import type {MarkdownPluginEntry} from '@syntrofic/core/Markdown/plugins';
 import type {RichTextViewProps} from '../RichTextView.types';
 import {TextSemanticsExtension} from '../textSemantics';
 import {registerBlockDirection} from './blockDirection';
@@ -19,7 +19,8 @@ import RichTextViewAdornments from './RichTextViewAdornments.vue';
 import {attachRichTextDecorators} from './richTextDecorators';
 import {registerTableColumnFloors, registerViewTableRegions} from './viewTableRegions';
 
-const props = defineProps<Pick<RichTextViewProps, 'value' | 'nodes' | 'markdownExtensions' | 'codeLanguages' | 'namespace' | 'plugins'> & {
+const props = defineProps<Pick<RichTextViewProps, 'value' | 'nodes' | 'codeLanguages' | 'namespace' | 'plugins'> & {
+  adoptedPlugins: ReadonlyArray<MarkdownPluginEntry>;
   onError: (error: Error) => void;
 }>();
 const editable = shallowRef<HTMLDivElement>();
@@ -28,7 +29,6 @@ const translate = useTranslator();
 const languageList = computed<RichTextViewProps['codeLanguages']>(previous =>
   sameLanguages(previous, props.codeLanguages) ? previous : props.codeLanguages,
 );
-const adoptedPlugins = computed(() => pluginsOf(props.markdownExtensions ?? [], []));
 const report = (error: unknown) => props.onError(error instanceof Error ? error : new Error(String(error)));
 
 const editor = buildEditorFromExtensions(defineExtension({
@@ -68,9 +68,8 @@ const releases: (() => void)[] = [];
 onMounted(() => {
   try {
     // Decorators must be registered before Lexical reconciles the stored nodes.
-    void adoptedPlugins.value;
     releases.push(
-      attachRichTextDecorators(editor, () => adoptedPlugins.value, next => { portals.value = next; }),
+      attachRichTextDecorators(editor, () => props.adoptedPlugins, next => { portals.value = next; }),
       registerRichText(editor),
       registerBlockDirection(editor),
     );

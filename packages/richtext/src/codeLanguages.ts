@@ -9,7 +9,7 @@
  *   resolves a fence as Markdown does (component:Markdown FR30)
  */
 
-import type {CodeLanguage} from '@syntrofic/core';
+import type {CodeLanguage} from '@syntrofic/core/CodeBlock';
 
 /** The listed value whose identifiers include `word`; a later entry wins. */
 export function listedLanguage(

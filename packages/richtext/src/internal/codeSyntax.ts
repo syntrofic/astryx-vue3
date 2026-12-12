@@ -36,7 +36,7 @@ import {
   ensureHighlightStyles,
   TOKEN_TYPES,
   type CodeLanguage,
-} from '@syntrofic/core';
+} from '@syntrofic/core/CodeBlock';
 import {listedLanguage} from '../codeLanguages';
 import {CodeLineTokens} from '../codeLineTokens';
 

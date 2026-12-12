@@ -29,7 +29,8 @@
             </slot>
           </IconDefaultSizeProvider>
         </span>
-        <span v-if="!isIconOnly" ref="labelEl" class="astryx-button__label">
+        <span v-if="!isIconOnly" ref="labelEl" class="astryx-button__label astryx-text__page-align"
+          :dir="cutTextDirection(plainSlotText(slots.default?.(), label))">
           <slot>{{ label }}</slot>
         </span>
         <span v-if="!isIconOnly && hasEndContent" class="astryx-button__end-content">
@@ -89,6 +90,7 @@
  * 组内按钮由共享 tracker 处理触摸，菜单触发器继续独立处理。
  */
 
+import {cutTextDirection, plainSlotText} from '../../utils/textDirection';
 import {useSize} from '../SizeContext';
 import {computed, inject, onBeforeUnmount, onMounted, ref, shallowRef, useAttrs, useSlots, watch, type CSSProperties, type Component, type VNode} from 'vue';
 import {cx, toStyle, themeProps, type XStyle} from '../../utils';
@@ -105,7 +107,9 @@ import {IconDefaultSizeProvider} from '../Icon/IconDefaultSizeContext';
 import {useInputGroupContext, useInputGroupInternal} from '../InputGroup/InputGroupContext';
 import {groupStyles as inputGroupStyles, inputGroupItemProps} from '../InputGroup/groupStyles';
 import {Spinner} from '../Spinner';
-import {useTooltip} from '../Tooltip';
+import {inject as injectContext} from 'vue';
+import {buttonTooltipInName} from './buttonTooltipInName';
+import {useTooltipInternal} from '../Tooltip/useTooltip';
 import {VisuallyHidden} from '../VisuallyHidden';
 import {useLinkComponent} from '../Link';
 import {ButtonRoot} from './ButtonRoot';
@@ -281,7 +285,9 @@ function callerAttrString(name: string): string | undefined {
 // As in Button.tsx, the hook handles interaction, while Button alone owns
 // aria-describedby. The Tooltip wrapper would append its id on mount even
 // when the tooltip repeats the accessible name.
-const tooltipHook = useTooltip({
+const inName = injectContext(buttonTooltipInName, false);
+const tooltipHook = useTooltipInternal({
+  describes: () => !isTooltipName.value,
   placement: 'above',
   get isEnabled() { return props.tooltip != null; },
 });
@@ -346,7 +352,8 @@ const isTooltipName = computed(
   () =>
     props.tooltip != null &&
     accessibleName.value != null &&
-    props.tooltip.trim() === accessibleName.value.trim(),
+    (inName ? accessibleName.value.includes(props.tooltip.trim())
+      : props.tooltip.trim() === accessibleName.value.trim()),
 );
 
 /** 官方 `describedByProp`：调用方 aria-describedby 在前，tooltip 层 id 在后。 */
@@ -640,11 +647,12 @@ defineExpose({
    * styles.pressable / trackedOverlay / pressableTracked
    * ======================================================================== */
   .astryx-button--pressable {
+    --_astryx-press-scale: initial;
     transform: scale(1);
   }
   /* 鼠标按压交给 :active（coarse pointer 下由控制器写 data-astryx-press）。 */
   .astryx-button--pressable:active:where(:not(:disabled, [aria-disabled='true'], [aria-expanded='true'][aria-haspopup]:not([aria-haspopup='false']))) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (pointer: coarse) {
     .astryx-button--pressable:active:where(:not(:disabled, [aria-disabled='true'], [aria-expanded='true'][aria-haspopup]:not([aria-haspopup='false']))) {
@@ -662,7 +670,7 @@ defineExpose({
     }
   }
   .astryx-button--pressable[data-astryx-press='on']:not([aria-expanded='true'][aria-haspopup]:not([aria-haspopup='false'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
     .astryx-button--pressable[data-astryx-press='on']:not([aria-expanded='true'][aria-haspopup]:not([aria-haspopup='false'])) {
@@ -685,7 +693,7 @@ defineExpose({
     background-size: 0 0;
   }
   .astryx-button--group-tracked[data-astryx-press='on']:not([aria-expanded='true'][aria-haspopup]:not([aria-haspopup='false'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
     .astryx-button--group-tracked[data-astryx-press='on'] {

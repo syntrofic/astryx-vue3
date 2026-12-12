@@ -24,8 +24,7 @@
 import {toValue, watch, type MaybeRefOrGetter, type Ref} from 'vue';
 import {isSafeUrl} from '../utils/safeUrl';
 import {isElement} from './nodeType';
-import {cancelPress} from './pressFeedback';
-import {ownsPressBox} from '../utils/pressBox';
+import {cancelContainerPress} from './nestedPress';
 
 /** 标记容器为可点击（官方 `PRESSABLE_CONTAINER_ATTRIBUTE`，逐字符一致）。 */
 export const PRESSABLE_CONTAINER_ATTRIBUTE = 'data-pressable-container';
@@ -136,18 +135,7 @@ export function cancelNestedPress(
   container: Element | null,
   ownAction: Element | null,
 ): void {
-  const target = event.target;
-  if (
-    container == null ||
-    (event.pointerType !== 'touch' && !ownsPressBox(container)) ||
-    !isElement(target) ||
-    target === event.currentTarget ||
-    !hasInteractiveAncestor(target, container) ||
-    ownAction?.contains(target) === true
-  ) {
-    return;
-  }
-  cancelPress(container as HTMLElement);
+  cancelContainerPress(event, container, ownAction, innermostInteractive);
 }
 
 /** 依次调用所有 handler（官方 `chainEventHandlers`：前者的 preventDefault 不跳过后者）。 */

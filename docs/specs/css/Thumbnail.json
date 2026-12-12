@@ -598,51 +598,51 @@
       "styleLocations": {
         "root": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 143
+          "line": 144
         },
         "imageContainer": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 151
+          "line": 152
         },
         "image": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 159
+          "line": 160
         },
         "insetBorder": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 165
+          "line": 166
         },
         "placeholder": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 172
+          "line": 173
         },
         "interactive": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 180
+          "line": 181
         },
         "overlay": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 190
+          "line": 191
         },
         "interactiveButton": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 272
+          "line": 273
         },
         "removeSlot": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 284
+          "line": 285
         },
         "removeButtonOverrides": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 291
+          "line": 292
         },
         "disabled": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 311
+          "line": 312
         },
         "uploadOverlay": {
           "file": "src/Thumbnail/Thumbnail.tsx",
-          "line": 315
+          "line": 316
         }
       },
       "keyframes": {},

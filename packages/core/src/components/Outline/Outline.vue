@@ -18,7 +18,7 @@
           v-bind="itemTheme(item)"
           @click="handleClick(item.id, $event)"
           @keydown="handleKeyDown(item.id, $event)">
-          <span class="astryx-outline__label">{{ item.label }}</span>
+          <span class="astryx-outline__label" v-bind="cutTextProps(item.label)">{{ item.label }}</span>
         </component>
       </li>
     </ul>
@@ -34,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import {cutTextProps} from '../../utils/textDirection';
 import {getDataTestId} from '../../utils/getDataTestId';
 import {computed, toValue, useTemplateRef} from 'vue';
 import {themeProps, toStyle} from '../../utils';

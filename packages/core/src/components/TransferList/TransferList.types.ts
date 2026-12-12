@@ -26,8 +26,6 @@ export interface TransferListContentProps<T extends string = string> {
   selectedEmptyText?: string;
   availableEmptyText?: string;
   emptySearchText?: VNodeChild;
-  /** @deprecated Lab alias for emptySearchText. */
-  noResultsText?: string;
 }
 export interface TransferListProps<T extends string = string> extends TransferListContentProps<T> {
   label: string;

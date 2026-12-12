@@ -10,13 +10,14 @@
  */
 import {h as svg} from 'vue';
 import {linePath, type CurveType} from './curvePath';
-import type {SeriesDef, ResolvedPoint} from '../types';
+import type {ChartValueFormat, SeriesDef, ResolvedPoint, SeriesContext} from '../types';
 import {seriesFill} from '../markColor';
 import {xPixel} from '../utils';
 
 export type {CurveType} from './curvePath';
 
 export interface LineOptions {
+  formatValue?: ChartValueFormat;
   color?: string;
   /** How points join. Default `'linear'`: straight segments. */
   curve?: CurveType;
@@ -25,7 +26,24 @@ export interface LineOptions {
   label?: string;
 }
 
-function isFinitePoint(p: ResolvedPoint): boolean {
+export function resolveLinePoints(ctx: SeriesContext, dataKey: string): ResolvedPoint[] {
+  const {data, xKey, xScale, yScale} = ctx;
+  const points: ResolvedPoint[] = [];
+  for (let i = 0; i < data.length; i++) {
+    const d = data[i];
+    const raw = d![dataKey];
+    const v = typeof raw === 'number' && Number.isFinite(raw) ? raw : NaN;
+    points.push({
+      px: xPixel(d!, xKey, xScale),
+      py: yScale(v),
+      py0: yScale(0),
+      dataIndex: i,
+    });
+  }
+  return points;
+}
+
+export function isFinitePoint(p: ResolvedPoint): boolean {
   return Number.isFinite(p.px) && Number.isFinite(p.py);
 }
 
@@ -43,25 +61,13 @@ export function line(dataKey: string, options: LineOptions = {}): SeriesDef {
     type: 'line',
     key: dataKey,
     dataKeys: [dataKey],
+    formatValue: options.formatValue,
     color,
     label: options.label ?? dataKey,
     layout: dots ? {xOverhang: dotRadius} : {},
 
     resolve(ctx) {
-      const {data, xKey, xScale, yScale} = ctx;
-      const points: ResolvedPoint[] = [];
-      for (let i = 0; i < data.length; i++) {
-        const d = data[i];
-        const raw = d![dataKey];
-        const v = typeof raw === 'number' && Number.isFinite(raw) ? raw : NaN;
-        points.push({
-          px: xPixel(d!, xKey, xScale),
-          py: yScale(v),
-          py0: yScale(0),
-          dataIndex: i,
-        });
-      }
-      return points;
+      return resolveLinePoints(ctx, dataKey);
     },
 
     render(resolved) {

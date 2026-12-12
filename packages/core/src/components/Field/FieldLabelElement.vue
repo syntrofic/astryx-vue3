@@ -12,7 +12,7 @@
     ]"
     :style="rootStyle">
     <component v-if="labelIcon != null" :is="renderLabelIcon" />
-    {{ label }}
+    <component :is="renderDirectedLabel" />
     <span v-if="statusText" class="astryx-field-label__optional">
       <span aria-hidden="true"> ∙ </span>{{ statusText }}
     </span>
@@ -41,6 +41,7 @@
  * - Required/Optional 标记：`<span><span aria-hidden="true"> ∙ </span>Required</span>`，
  *   字面量中的空格与 U+2219 与官方一致。
  */
+import {withTextDirection} from '../../utils/textDirection';
 import {computed, ref} from 'vue';
 import type {Component, CSSProperties, VNode} from 'vue';
 import {themeProps, toStyle, type XStyle} from '../../utils';
@@ -49,6 +50,7 @@ import {renderIconSlot} from '../Icon';
 
 defineOptions({name: 'AstryxFieldLabelElement', inheritAttrs: true});
 
+const renderDirectedLabel = () => props.isLabelHidden ? props.label : withTextDirection(props.label);
 const props = withDefaults(
   defineProps<{
     label: string;

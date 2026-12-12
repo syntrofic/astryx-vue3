@@ -4,6 +4,7 @@
   "sources": [
     "src/Drawer/Drawer.tsx",
     "src/Drawer/DrawerHeader.tsx",
+    "src/Drawer/drawerFrameFocus.ts",
     "src/Drawer/index.ts",
     "src/Drawer/useDrawerDialogPresence.ts"
   ],
@@ -53,6 +54,13 @@
         "paddingStyles"
       ],
       "spec": "Layout.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -110,6 +118,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_drawer-header-end-offset",
     "--_drawer-header-title-offset",
     "--border-width",
@@ -218,7 +227,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-medium)"
+            "value": "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))"
           },
           {
             "prop": "transition-timing-function",
@@ -535,47 +544,47 @@
       "styleLocations": {
         "dialog": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 117
+          "line": 118
         },
         "rendered": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 174
+          "line": 175
         },
         "end": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 180
+          "line": 181
         },
         "endOpen": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 191
+          "line": 192
         },
         "start": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 200
+          "line": 201
         },
         "startOpen": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 211
+          "line": 212
         },
         "openSettled": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 222
+          "line": 223
         },
         "scrim": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 229
+          "line": 230
         },
         "scrimOpen": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 244
+          "line": 245
         },
         "content": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 258
+          "line": 259
         },
         "contentSafeArea": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 284
+          "line": 285
         }
       },
       "keyframes": {},
@@ -628,7 +637,7 @@
       "styleLocations": {
         "inlineSize": {
           "file": "src/Drawer/Drawer.tsx",
-          "line": 294
+          "line": 295
         }
       },
       "keyframes": {},
@@ -803,7 +812,7 @@
         "display": "none",
         "transition-property": "transform",
         "transition-duration": [
-          "var(--duration-medium)",
+          "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))",
           "0.01s"
         ],
         "transition-timing-function": "var(--ease-standard)"
@@ -1022,7 +1031,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 17,
+    "tokens": 18,
     "coveragePercent": 100
   }
 }

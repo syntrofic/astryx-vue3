@@ -103,19 +103,7 @@ defineExpose({el: computed<HTMLElement | null>(() => rowRef.value?.el ?? null)})
     text-align: start;
     outline-offset: calc(-1 * var(--focus-outline-width));
     /* 官方 menuRowCornerStyles.root：菜单圆角减去菜单内边距，行首尾贴合圆角。 */
-    border-start-start-radius: max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-    border-start-end-radius: max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-    border-end-start-radius: max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-    border-end-end-radius: max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-  }
-  /* 官方 menuRowCornerStyles.root 的 `:dir(rtl)` 条件值：逻辑角落到相反的
-     物理角变量。官方 StyleX 把 `':dir(rtl)'` 键编译为同一元素上的
-     `.x:dir(rtl)` 伪类选择器，不是祖先 `[dir=rtl]` 后代选择器。 */
-  .astryx-dropdown-menu-item:dir(rtl) {
-    border-start-start-radius: max(0px, calc(var(--_dropdown-menu-radius-start-start, var(--_dropdown-menu-radius-top-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-    border-start-end-radius: max(0px, calc(var(--_dropdown-menu-radius-start-end, var(--_dropdown-menu-radius-top-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-    border-end-start-radius: max(0px, calc(var(--_dropdown-menu-radius-end-start, var(--_dropdown-menu-radius-bottom-right, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
-    border-end-end-radius: max(0px, calc(var(--_dropdown-menu-radius-end-end, var(--_dropdown-menu-radius-bottom-left, var(--_dropdown-menu-radius, var(--spacing-2)))) - var(--_dropdown-menu-padding, var(--spacing-1))));
+    border-radius: max(0px, calc(var(--_dropdown-menu-radius, var(--spacing-2)) - var(--_dropdown-menu-padding, var(--spacing-1))));
   }
   .astryx-dropdown-menu-item:focus {
     background-color: var(--_menu-row-focus-paint, var(--color-overlay-hover));

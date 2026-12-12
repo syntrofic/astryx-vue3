@@ -42,8 +42,8 @@
               color="inherit" />
             <VisuallyHidden>{{ latestStatusAnnouncement }}</VisuallyHidden>
           </span>
-          <span class="astryx-chat-tool-calls__call-name">{{ latestCall.name }}</span>
-          <span v-if="latestCall.target != null" class="astryx-chat-tool-calls__call-label">
+          <span class="astryx-chat-tool-calls__call-name" v-bind="cutTextProps(latestCall.name)">{{ latestCall.name }}</span>
+          <span v-if="latestCall.target != null" class="astryx-chat-tool-calls__call-label" v-bind="cutTextProps(latestCall.target)">
             {{ latestCall.target }}
           </span>
         </template>
@@ -115,6 +115,7 @@
  * - 受控/非受控展开语义 + `expandedChange` 事件。
  */
 
+import {cutTextProps} from '../../utils/textDirection';
 import {computed, defineComponent, h, ref, useId, useTemplateRef, type PropType} from 'vue';
 import {themeProps, toStyle} from '../../utils';
 import {useMergedRootProps} from './chatInternals';
@@ -274,7 +275,7 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
         h(VisuallyHidden, null, {default: () => announcement}),
       ],
     ),
-    h('span', {class: 'astryx-chat-tool-calls__call-name'}, call.name),
+    h('span', {class: ['astryx-chat-tool-calls__call-name', cutTextProps(call.name).class], dir: cutTextProps(call.name).dir}, call.name),
     call.node != null
       ? h(Badge, {
           label: call.node,
@@ -283,7 +284,7 @@ function renderCallRow(call: ChatToolCallItem): unknown[] {
         })
       : null,
     call.target != null
-      ? h('span', {class: 'astryx-chat-tool-calls__call-label'}, call.target)
+      ? h('span', {class: ['astryx-chat-tool-calls__call-label', cutTextProps(call.target).class], dir: cutTextProps(call.target).dir}, call.target)
       : null,
     call.additions != null || call.deletions != null || call.stats != null
       ? h('span', {class: 'astryx-chat-tool-calls__stats'}, [

@@ -7,7 +7,8 @@
     :role="dialogShown ? 'dialog' : undefined"
     :aria-modal="dialogShown && isModal ? 'true' : undefined"
     :aria-label="dialogShown ? label : undefined"
-    :tabindex="role === 'dialog' ? -1 : undefined">
+    :tabindex="role === 'dialog' ? -1 : undefined"
+    v-bind="surfaceProps">
     <slot />
     <div
       v-if="hasCloseButton"
@@ -69,6 +70,7 @@ const props = withDefaults(
     open: boolean;
     /** 组件自有的主题目标名（不带 `astryx-` 前缀），如 `'selector-popup'`。 */
     surfaceTarget?: string;
+    surfaceProps?: Record<string, unknown>;
     /** 是否绘制默认表面（背景/圆角/阴影）。 @default true */
     hasSurface?: boolean;
     /** 表面内边距（spacing 刻度）。 */
@@ -161,6 +163,7 @@ defineExpose({
    * 追加），由 `--viewport-fit` / `--scrollable` / `--match-trigger` /
    * `--custom-width` opt-in 修饰类承载。 */
   .astryx-popover {
+    color: var(--color-text-primary);
     position: relative;
     background-color: var(--color-background-popover);
     --_popover-radius: var(--radius-container);
@@ -205,7 +208,6 @@ defineExpose({
     .astryx-popover:where(:not(.astryx-popover--bare)) {
       border-width: 1px;
       border-style: solid;
-      border-color: CanvasText;
     }
   }
   .astryx-popover--bare {

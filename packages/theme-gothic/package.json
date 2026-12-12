@@ -1,9 +1,9 @@
 {
   "name": "@syntrofic/theme-gothic",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "displayName": "Gothic Theme",
-  "description": "Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered.",
+  "description": "Dark-only deep blue-grays with a blackletter display face. Dramatic and editorial, for surfaces that want to be remembered.",
   "license": "MIT",
   "repository": {
     "type": "git",

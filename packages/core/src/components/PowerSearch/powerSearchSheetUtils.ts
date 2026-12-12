@@ -5,7 +5,7 @@
 /**
  * @file powerSearchSheetUtils.ts
  * @input InternalConfig + 字段 typeahead 的 SearchSource
- * @output bottom-sheet 呈现的纯查询辅助：字段搜索匹配、content-search 的同步
+ * @output bottom-sheet 呈现的纯查询辅助：字段搜索匹配、content-search 的同步和异步
  *   建议源（把 popover 的字段建议作为内容搜索行）
  * @position PowerSearch bottom-sheet 呈现的纯逻辑；与 React 渲染无关。
  *
@@ -13,7 +13,7 @@
  */
 
 import {filterSignature} from './powerSearchSheetDraft';
-import type {SearchSource} from '../Typeahead';
+import type {SearchContext, SearchSource} from '../Typeahead';
 import type {InternalConfig} from './internalConfig';
 import type {
   PowerSearchField,
@@ -50,34 +50,58 @@ export function fieldMatchesQuery(
   );
 }
 
-/** 同步建议源；sheet 就地渲染结果（官方同名接口）。 */
 export interface SheetSuggestionSource {
-  search(query: string): PowerSearchItem[];
+  /**
+   * Answers as the typeahead's source does: a list, or a promise for the
+   * final list with partial lists through `context.update` meanwhile.
+   */
+  search(
+    query: string,
+    context?: SearchContext<PowerSearchItem>,
+  ): PowerSearchItem[] | Promise<PowerSearchItem[]>;
   bootstrap(): PowerSearchItem[];
+  /** Cancels the query still waiting on a source, if any. */
+  cancel(): void;
 }
 
 /**
- * 官方 `createSheetSuggestionSource`：把字段 typeahead 源当作 content-search
- * 的建议行，去掉 config 已经不认识的字段；源同步返回，Promise（目前没有）
- * 视为无结果而不是旧列表。
+ * The field typeahead source as the content search's rows: the popover
+ * presentation's own suggestions, minus any whose field the config no longer
+ * knows, in every partial and final list.
  */
 export function createSheetSuggestionSource(
   config: InternalConfig,
   source: SearchSource<PowerSearchItem>,
 ): SheetSuggestionSource {
+  // Every suggestion whose field the config knows is offered: the value step
+  // edits every operator, `nested` included.
   const isEditable = (item: PowerSearchItem): boolean => {
     const aux = item.auxiliaryData;
     return aux != null && config.getField(aux.fieldKey) != null;
   };
-  const settle = (
-    results: PowerSearchItem[] | Promise<PowerSearchItem[]>,
-  ): PowerSearchItem[] => (Array.isArray(results) ? results.filter(isEditable) : []);
+  const editable = (items: PowerSearchItem[]): PowerSearchItem[] =>
+    items.filter(isEditable);
   return {
-    search: query => settle(source.search(query)),
-    bootstrap: () => settle(source.bootstrap()),
+    search(query, context): PowerSearchItem[] | Promise<PowerSearchItem[]> {
+      const results = source.search(
+        query,
+        context == null
+          ? undefined
+          : {update: items => context.update(editable(items))},
+      );
+      return Array.isArray(results)
+        ? editable(results)
+        : results.then(editable);
+    },
+    bootstrap() {
+      const results = source.bootstrap();
+      return Array.isArray(results) ? editable(results) : [];
+    },
+    cancel() {
+      source.cancel?.();
+    },
   };
 }
-
 
 /** Carry stable row keys through moves, removals, and structurally equal clones. */
 export function createFilterIdentities() {

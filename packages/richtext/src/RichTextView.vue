@@ -1,12 +1,23 @@
 <!-- Copyright (c) Meta Platforms, Inc. and affiliates. -->
 <script setup lang="ts">
-import {defineComponent, nextTick, onBeforeUnmount, onErrorCaptured, onMounted, shallowRef, watch, type VNodeChild} from 'vue';
-import {toStyle} from '@syntrofic/core/utils';
+import {defineComponent, nextTick, onBeforeUnmount, onErrorCaptured, onMounted, shallowRef, useTemplateRef, watch, watchEffect, type VNodeChild} from 'vue';
+import {mergeRefs, toStyle} from '@syntrofic/core/utils';
+import {pluginsOf} from './markdownExtensions';
 import type {RichTextViewProps} from './RichTextView.types';
 import RichTextViewSurface from './internal/RichTextViewSurface.vue';
 
 defineOptions({name: 'RichTextView', inheritAttrs: false});
 const props = defineProps<RichTextViewProps>();
+const root = useTemplateRef<HTMLDivElement>('root');
+defineExpose({el: root});
+watch([root, () => props.containerRef], ([element, target], _previous, cleanup) => {
+  if (!element || !target) return;
+  const detach = mergeRefs(target)(element);
+  if (detach) cleanup(detach);
+}, {flush: 'post'});
+// Reject unsupported configuration separately from stored state errors.
+const adoptedPlugins = shallowRef<ReturnType<typeof pluginsOf>>([]);
+watchEffect(() => { adoptedPlugins.value = pluginsOf(props.markdownExtensions ?? [], []); });
 const failure = shallowRef<Error>();
 const RenderNode = defineComponent((nodeProps: {node?: VNodeChild}) => () => nodeProps.node, {props: ['node']});
 
@@ -52,6 +63,7 @@ onErrorCaptured(error => {
 
 <template>
   <div
+    ref="root"
     v-bind="$attrs"
     class="astryx-richtext-view"
     :class="className"
@@ -63,7 +75,7 @@ onErrorCaptured(error => {
       v-else
       :value="value"
       :nodes="nodes"
-      :markdown-extensions="markdownExtensions"
+      :adopted-plugins="adoptedPlugins"
       :code-languages="codeLanguages"
       :namespace="namespace"
       :plugins="plugins"

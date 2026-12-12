@@ -11,10 +11,10 @@
       :style="controlStyle"
       @click="handleWrapperClick"
       @mouseup="handleWrapperMouseUp">
-      <span v-if="hasStartIcon" class="astryx-text-input__start-icon">
+      <template v-if="hasStartIcon">
         <StartIcon v-if="hasPropIcon" />
         <slot v-else name="start-icon" />
-      </span>
+      </template>
       <VisuallyHidden v-if="inputGroup" :id="inputLabelID">{{ label }}</VisuallyHidden>
       <input
         ref="inputEl"
@@ -587,10 +587,6 @@ onMounted(() => {
     cursor: default;
   }
 
-  /* 官方 startIcon 槽 */
-  .astryx-text-input__start-icon {
-    display: inline-flex;
-    align-items: center;
-  }
+
 }
 </style>

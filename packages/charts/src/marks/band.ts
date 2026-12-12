@@ -7,22 +7,24 @@
  *   false zero baseline.
  */
 import {h as svg} from 'vue';
+import {warnOnce} from '@syntrofic/core/utils';
+import type {FollowedSeries} from './follow';
+import {attachSeries, linkedColorOf} from './linkHook';
 import {areaPath} from './curvePath';
 import {DEFAULT_SERIES_COLOR, type SeriesDef, type ResolvedPoint} from '../types';
 import {xPixel} from '../utils';
 
-export interface BandOptions {
+export type BandOptions = {
   upper: string;
   lower: string;
-  color?: string;
   opacity?: number;
-}
+} & ({color?: string; series?: never} | {series: FollowedSeries; color?: never});
 
 export function band(options: BandOptions): SeriesDef {
-  const color = options.color ?? DEFAULT_SERIES_COLOR;
+  const standaloneColor = (options.series === undefined ? options.color : undefined) ?? DEFAULT_SERIES_COLOR;
   const opacity = options.opacity ?? 0.15;
 
-  return {
+  const def: SeriesDef = {
     type: 'band',
     key: `band-${options.upper}-${options.lower}`,
     dataKeys: [options.upper, options.lower],
@@ -49,7 +51,7 @@ export function band(options: BandOptions): SeriesDef {
       return points;
     },
 
-    render(resolved) {
+    render(resolved, ctx) {
       if (resolved.length === 0) {
         return null;
       }
@@ -57,7 +59,12 @@ export function band(options: BandOptions): SeriesDef {
       if (!pathD) {
         return null;
       }
+      const color = linkedColorOf(ctx) ?? standaloneColor;
       return svg('path', {d: pathD, fill: color, 'fill-opacity': opacity, stroke: 'none'});
     },
   };
+  attachSeries(def, 'band', options.series, import.meta.env.DEV ? () => {
+    warnOnce('charts/band/series-not-follow-handle', 'band', 'series takes follow(line).');
+  } : undefined);
+  return def;
 }

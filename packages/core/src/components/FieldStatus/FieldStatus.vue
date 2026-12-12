@@ -8,9 +8,9 @@
           color="inherit"
           v-bind="iconThemeProps" />
       </span>
-      <span>{{ message }}</span>
+      <span><component :is="renderMessage" /></span>
     </span>
-    <template v-else>{{ message }}</template>
+    <template v-else><component :is="renderMessage" /></template>
   </div>
 </template>
 
@@ -40,6 +40,7 @@
  *
  * `id`、ARIA、data 与原生事件透传根元素。
  */
+import {withTextDirection} from '../../utils/textDirection';
 import {computed, normalizeStyle, useAttrs, useTemplateRef, type CSSProperties} from 'vue';
 import {cx, themeProps, toStyle, type ClassInput} from '../../utils';
 import {Icon} from '../Icon';
@@ -51,6 +52,7 @@ import type {InputStatusType} from '../Field/types';
 
 defineOptions({name: 'AstryxFieldStatus', inheritAttrs: false});
 
+const renderMessage = () => withTextDirection(props.message);
 const props = withDefaults(defineProps<FieldStatusProps>(), {
   variant: 'attached',
 });

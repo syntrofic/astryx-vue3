@@ -14,9 +14,7 @@
  *   不可见命中带，向相邻部件最多外扩 `PART_REACH = 2px`（`clampedHitInsets`）。
  *   Vue 版经 `provideButtonHitArea` 提供到 Button；测量由已移植的
  *   `composables/hitArea.ts` + `composables/useTouchHitArea.ts` 在 Button 内完成。
- * - `tooltip`：官方 Button 内部 `useTooltip`；Vue 版 Button 的 tooltip 尚未接线，
- *   因此本组件用已落地的 `components/Tooltip`（sibling 模式）实现真实 tooltip：
- *   hover/focus 打开、Escape/外部按下关闭、`aria-describedby` 指向 tooltip 层。
+ * - Button owns tooltip interaction and accessible name deduplication.
  * - `onPointerDown`：非触摸指针 preventDefault（WebKit 触摸丢弃被取消指针的
  *   click，故触摸交给 mousedown 的 preventDefault 保持输入框焦点）；
  *   浮层变体在按压开始时记录原生 invoker，并在点击捕获阶段清除关联。
@@ -25,7 +23,6 @@
 
 <template>
   <Button
-    ref="buttonRef"
     v-bind="dataAttrs"
     variant="ghost"
     size="sm"
@@ -33,7 +30,7 @@
     :class="[buttonTargetClass, $attrs.class]"
     :xstyle="props.xstyle"
     :style="props.style"
-    :aria-describedby="describedBy"
+    :tooltip="tooltip"
     is-icon-only
     :onClickCapture="internalClickCapture"
     @pointerdown="handlePointerDown"
@@ -47,31 +44,24 @@
         :class="iconClass" />
     </template>
   </Button>
-  <Tooltip
-    :id="tooltipId"
-    :anchor="buttonEl"
-    :content="tooltip"
-    placement="above"
-    :has-hover-indication="false" />
 </template>
 
 <script setup lang="ts">
-import {computed, onMounted, ref, useAttrs} from 'vue';
+import {computed, provide, useAttrs} from 'vue';
 import {cx} from '../../utils';
 import {themeProps} from '../../utils';
-import {useLayerId} from '../Layer';
-import {Tooltip} from '../Tooltip';
+import {buttonTooltipInName} from '../Button/buttonTooltipInName';
 import {Button} from '../Button';
 import {Icon} from '../Icon';
 import {useFieldTranslator} from './i18n';
 import {provideButtonHitArea} from '../../composables/buttonHitArea';
 import {CLEAR_BUTTON_HIT_AREA} from '../../composables/clearButtonHitArea';
-import {isHTMLElement} from '../../composables/nodeType';
 import type {InputClearButtonProps} from './InputClearButton.types';
 
 // 官方 `<ButtonHitAreaContext value={CLEAR_BUTTON_HIT_AREA}>`：Button 子树里
 // 的 Button 读取这组 options（共享定义在 `composables/clearButtonHitArea.ts`）。
 provideButtonHitArea(CLEAR_BUTTON_HIT_AREA);
+provide(buttonTooltipInName, true);
 
 defineOptions({name: 'AstryxInputClearButton', inheritAttrs: false});
 
@@ -104,18 +94,6 @@ const iconClass = computed(() =>
 /** 可见 tooltip 恒为本地化 "Clear"（官方 `@astryx.inputClearButton.tooltip`）。 */
 const tooltip = computed(() => t('@astryx.inputClearButton.tooltip'));
 
-/**
- * 官方 Button：当 tooltip 文案与可访问名相同时不再往 `aria-describedby`
- * 追加（重复的描述不增加信息）。清除按钮的可见 tooltip 是通用 "Clear"，
- * 上下文名常为 "Clear X"，二者通常不同；裸 label "Clear" 时省略。
- */
-const describedBy = computed(() =>
-  tooltip.value.trim() === props.label.trim() ? undefined : tooltipId,
-);
-
-/** 层 id：与官方 `useLayerId` 同形的 `_R_N_`，供 aria-describedby 引用。 */
-const tooltipId = useLayerId();
-
 /** 官方 `pickDataAttributes(rest)`：只把 `data-*` 透传进按钮。 */
 const dataAttrs = computed<Record<string, unknown>>(() => {
   const out: Record<string, unknown> = {};
@@ -124,16 +102,6 @@ const dataAttrs = computed<Record<string, unknown>>(() => {
   }
   return out;
 });
-
-const buttonRef = ref<{el?: HTMLElement | null} | null>(null);
-const buttonEl = ref<HTMLElement | null>(null);
-
-function setButtonEl(): void {
-  const el = buttonRef.value?.el;
-  buttonEl.value = isHTMLElement(el) ? el : null;
-}
-
-onMounted(setButtonEl);
 
 function handlePointerDown(event: PointerEvent): void {
   // 官方：WebKit 会丢弃 pointerdown 被取消的触摸的 click；触摸交给
@@ -159,6 +127,23 @@ function handleClick(event: MouseEvent): void {
   .astryx-button.astryx-input-clear-button[data-size] {
     height: 20px;
     flex-shrink: 0;
+    --_input-clear-target-hole: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 calc((24px - 20px) / 2), calc(100% - calc(24px - 20px)) calc((24px - 20px) / 2), calc(100% - calc(24px - 20px)) calc(100% - calc((24px - 20px) / 2)), 0 calc(100% - calc((24px - 20px) / 2)), 0 calc((24px - 20px) / 2));
+  }
+  .astryx-button.astryx-input-clear-button:dir(rtl) {
+    --_input-clear-target-hole: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(24px - 20px) calc((24px - 20px) / 2), 100% calc((24px - 20px) / 2), 100% calc(100% - calc((24px - 20px) / 2)), calc(24px - 20px) calc(100% - calc((24px - 20px) / 2)), calc(24px - 20px) calc((24px - 20px) / 2));
+  }
+  @media (pointer: fine) {
+    .astryx-button.astryx-input-clear-button {
+      --_input-clear-target: "";
+    }
+  }
+  .astryx-button.astryx-input-clear-button::after {
+    content: var(--_input-clear-target);
+    position: absolute;
+    inset-block: calc(calc((24px - 20px) / 2) * -1);
+    inset-inline-start: 0;
+    inset-inline-end: calc(calc(24px - 20px) * -1);
+    clip-path: var(--_input-clear-target-hole);
   }
 }
 </style>

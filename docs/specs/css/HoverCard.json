@@ -44,6 +44,7 @@
     "--_hovercard-radius",
     "--color-background-surface",
     "--color-border-emphasized",
+    "--color-text-primary",
     "--radius-container",
     "--shadow-med",
     "--spacing-0-5",
@@ -119,6 +120,10 @@
             "value": "var(--color-background-surface)"
           },
           {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
+          },
+          {
             "prop": "--_hovercard-radius",
             "value": "var(--radius-container)"
           },
@@ -164,7 +169,7 @@
         },
         "content": {
           "file": "src/HoverCard/useHoverCard.tsx",
-          "line": 55
+          "line": 58
         }
       },
       "keyframes": {},
@@ -202,6 +207,7 @@
       "group": "styles",
       "declarations": {
         "background-color": "var(--color-background-surface)",
+        "color": "var(--color-text-primary)",
         "--_hovercard-radius": "var(--radius-container)",
         "border-radius": "var(--_hovercard-radius)",
         "box-shadow": "var(--shadow-med)"
@@ -227,14 +233,14 @@
     "expectedStyleKeys": 5,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 15,
-    "staticDeclarations": 15,
+    "declarations": 16,
+    "staticDeclarations": 16,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 7,
+    "tokens": 8,
     "coveragePercent": 100
   }
 }

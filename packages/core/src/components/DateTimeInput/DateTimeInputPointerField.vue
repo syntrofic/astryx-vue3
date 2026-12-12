@@ -44,14 +44,14 @@
               color="secondary"
               v-bind="toggleIconTheme" />
           </button>
-          <input
+          <input :dir="(controlAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
             v-bind="controlAttrs"
             :ref="setDateInputEl"
             :id="dateInputId"
             :name="typedDateField.hiddenFormValue === null ? formName : undefined"
             type="text"
             role="combobox"
-            class="astryx-date-time-input__input"
+            class="astryx-date-time-input__input astryx-text__page-align"
             :class="dateInputClasses"
             :value="dateDisplayValue"
             :placeholder="dateFormatHint ?? placeholder"
@@ -103,11 +103,11 @@
             color="secondary"
             v-bind="clockIconTheme" />
         </div>
-        <input
+        <input :dir="getLocaleDirection(locale)"
           :ref="setTimeInputEl"
           :id="timeInputId"
           type="text"
-          class="astryx-date-time-input__input"
+          class="astryx-date-time-input__input astryx-text__page-align"
           :class="timeInputClasses"
           :value="timeDisplayValue"
           :placeholder="resolvedTimePlaceholder"
@@ -212,6 +212,7 @@
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection} from '../../i18n';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateTimeInput/DateTimeInput.tsx（2235 行，
 // PointerDateTimeField 主路径）。native / touch 表面在
@@ -345,7 +346,7 @@ const descriptionID = useId();
 const statusMessageID = useId();
 const calendarDescriptionID = useId();
 const controlEl = ref<HTMLElement | null>(null);
-const disabledMessageID = useId();
+const disabledMessageID = useId() + '-description';
 const timeListboxId = useId();
 const timeListboxLayerId = useId();
 

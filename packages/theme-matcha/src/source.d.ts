@@ -19,7 +19,7 @@ export declare const themeCssPath: '@syntrofic/theme-matcha/theme.css';
 export declare const themeFontsCssPath: '@syntrofic/theme-matcha/fonts.css';
 export declare const themeSource: {
   readonly package: '@astryxdesign/theme-matcha';
-  readonly version: '0.7.17';
+  readonly version: '0.7.23';
   readonly license: 'MIT';
 };
 export interface ThemeVendorMeta {

@@ -5,6 +5,7 @@
 </template>
 
 <script setup lang="ts">
+import '../Layout/containerCorners.css';
 import {computed, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
 import {cssVar, cx, themeProps, toStyle} from '../../utils';
@@ -132,14 +133,6 @@ defineExpose({el: rootEl});
   .astryx-card {
     --_card-radius: var(--radius-container);
     /* 主题圆角变量会继承；重置它们，让主题未样式化的嵌套表面拿到自己的圆角。 */
-    --_card-radius-top-left: initial;
-    --_card-radius-top-right: initial;
-    --_card-radius-bottom-right: initial;
-    --_card-radius-bottom-left: initial;
-    --_card-radius-start-start: initial;
-    --_card-radius-start-end: initial;
-    --_card-radius-end-start: initial;
-    --_card-radius-end-end: initial;
     border-radius: var(--_card-radius);
     /* flex 行 / grid 轨道里的卡片让位给轨道，而不是把轨道撑到 min-content 宽度。 */
     min-width: 0;
@@ -151,15 +144,7 @@ defineExpose({el: rootEl});
        回退为透明的空阴影。 */
     box-shadow: var(--_card-ring, 0 0 transparent), var(--_card-elevation, 0 0 transparent);
     /* 官方 corners（containerCornerStyles 的宿主圆角拷贝）。 */
-    --_container-host-radius: var(--_card-radius);
-    --_container-host-radius-top-left: var(--_card-radius-top-left);
-    --_container-host-radius-top-right: var(--_card-radius-top-right);
-    --_container-host-radius-bottom-right: var(--_card-radius-bottom-right);
-    --_container-host-radius-bottom-left: var(--_card-radius-bottom-left);
-    --_container-host-radius-start-start: var(--_card-radius-start-start);
-    --_container-host-radius-start-end: var(--_card-radius-start-end);
-    --_container-host-radius-end-start: var(--_card-radius-end-start);
-    --_container-host-radius-end-end: var(--_card-radius-end-end);
+    --_container-radius: var(--_card-radius);
   }
 
   /* 官方 dynamicStyles.sizing：类规则 + 元素内联变量（ADR-4）。

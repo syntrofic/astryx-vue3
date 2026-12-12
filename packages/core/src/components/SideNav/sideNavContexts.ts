@@ -71,6 +71,7 @@ export interface SideNavImperativeCollapseHandle {
 }
 
 export interface SideNavFocusTargets {
+  readonly railId?: string;
   registerRow: (element: HTMLElement, isKeptInRail: boolean) => () => void;
   registerToggle: (element: HTMLElement) => () => void;
 }

@@ -4,6 +4,8 @@
   "sources": [
     "src/Text/Text.tsx",
     "src/Text/TruncationTooltip.tsx",
+    "src/Text/cutText.tsx",
+    "src/Text/cutTextOnKeyboardFocus.tsx",
     "src/Text/index.ts",
     "src/Text/text.stylex.ts",
     "src/Text/textClampContext.ts",
@@ -31,6 +33,14 @@
         "useTapRecognizer"
       ],
       "spec": "Layer.json"
+    },
+    {
+      "component": "Tooltip",
+      "module": "src/Tooltip/Tooltip.tsx",
+      "names": [
+        "UndescribedTooltip"
+      ],
+      "spec": "Tooltip.json"
     }
   ],
   "tokens": [

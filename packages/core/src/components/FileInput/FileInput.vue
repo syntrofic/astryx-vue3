@@ -846,6 +846,7 @@ defineExpose({
 
   /* 官方 styles.compact */
   .astryx-file-input__compact {
+    min-height: var(--size-element-md);
     box-sizing: border-box;
     position: relative;
     z-index: 1;
@@ -973,6 +974,7 @@ defineExpose({
 
   /* 官方 styles.placeholderCompact */
   .astryx-file-input__placeholder-compact {
+    overflow-wrap: break-word;
     text-align: start;
     flex: 1;
     min-width: 0;

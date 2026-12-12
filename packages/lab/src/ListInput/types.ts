@@ -51,7 +51,10 @@ export interface ListInputProps<T> {
   isOptional?: boolean;
   isRequired?: boolean;
   maxItems?: number;
-  xstyle?: XStyle;
-  className?: string;
-  style?: CSSProperties;
+  containerXstyle?: XStyle;
+  containerClassName?: string;
+  containerStyle?: CSSProperties;
+  controlXstyle?: XStyle;
+  controlClassName?: string;
+  controlStyle?: CSSProperties;
 }

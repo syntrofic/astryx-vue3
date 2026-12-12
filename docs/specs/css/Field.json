@@ -109,11 +109,13 @@
   ],
   "tokens": [
     "--_field-radius",
+    "--_input-clear-target",
+    "--_input-clear-target-hole",
     "--border-width",
     "--color-accent",
     "--color-accent-muted",
     "--color-background-surface",
-    "--color-border-emphasized",
+    "--color-border-control",
     "--color-border-error",
     "--color-border-success",
     "--color-border-warning",
@@ -123,8 +125,8 @@
     "--duration-fast",
     "--ease-standard",
     "--font-family-body",
+    "--font-weight-medium",
     "--font-weight-normal",
-    "--font-weight-semibold",
     "--radius-element",
     "--shadow-inset-error",
     "--shadow-inset-success",
@@ -135,6 +137,7 @@
     "--spacing-1",
     "--spacing-1-5",
     "--spacing-2",
+    "--spacing-5",
     "--text-body-leading",
     "--text-body-size",
     "--text-label-leading",
@@ -247,27 +250,27 @@
       "styleLocations": {
         "container": {
           "file": "src/Field/Field.tsx",
-          "line": 37
+          "line": 38
         },
         "containerGap": {
           "file": "src/Field/Field.tsx",
-          "line": 52
+          "line": 53
         },
         "horizontalLabels": {
           "file": "src/Field/Field.tsx",
-          "line": 55
+          "line": 56
         },
         "horizontalLabelAlign": {
           "file": "src/Field/Field.tsx",
-          "line": 58
+          "line": 59
         },
         "inputStatusWrapper": {
           "file": "src/Field/Field.tsx",
-          "line": 64
+          "line": 65
         },
         "attachedStatusLayer": {
           "file": "src/Field/Field.tsx",
-          "line": 77
+          "line": 78
         }
       },
       "keyframes": {},
@@ -301,7 +304,7 @@
       "styleLocations": {
         "width": {
           "file": "src/Field/Field.tsx",
-          "line": 88
+          "line": 89
         }
       },
       "keyframes": {},
@@ -356,7 +359,7 @@
           },
           {
             "prop": "font-weight",
-            "value": "var(--font-weight-semibold)"
+            "value": "var(--font-weight-medium)"
           },
           {
             "prop": "color",
@@ -581,47 +584,47 @@
       "styleLocations": {
         "labelGroup": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 51
+          "line": 52
         },
         "labelGroupHidden": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 59
+          "line": 60
         },
         "label": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 62
+          "line": 63
         },
         "labelDisabled": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 83
+          "line": 80
         },
         "labelRow": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 89
+          "line": 86
         },
         "labelRowHidden": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 98
+          "line": 95
         },
         "infoTipHidden": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 105
+          "line": 102
         },
         "srOnly": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 112
+          "line": 109
         },
         "optionalRequired": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 127
+          "line": 124
         },
         "description": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 133
+          "line": 130
         },
         "descriptionClickable": {
           "file": "src/Field/FieldLabel.tsx",
-          "line": 142
+          "line": 139
         }
       },
       "keyframes": {},
@@ -641,16 +644,81 @@
           {
             "prop": "flex-shrink",
             "value": "0"
+          },
+          {
+            "prop": "--_input-clear-target-hole",
+            "value": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 calc((24px - 20px) / 2), calc(100% - calc(24px - 20px)) calc((24px - 20px) / 2), calc(100% - calc(24px - 20px)) calc(100% - calc((24px - 20px) / 2)), 0 calc(100% - calc((24px - 20px) / 2)), 0 calc((24px - 20px) / 2))"
           }
         ]
       },
-      "selectors": {},
-      "media": {},
+      "selectors": {
+        "button": [
+          {
+            "path": [
+              ":dir(rtl)"
+            ],
+            "suffix": ":dir(rtl)",
+            "decls": [
+              {
+                "prop": "--_input-clear-target-hole",
+                "value": "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(24px - 20px) calc((24px - 20px) / 2), 100% calc((24px - 20px) / 2), 100% calc(100% - calc((24px - 20px) / 2)), calc(24px - 20px) calc(100% - calc((24px - 20px) / 2)), calc(24px - 20px) calc((24px - 20px) / 2))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "::after"
+            ],
+            "suffix": "::after",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "var(--_input-clear-target)"
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset-block",
+                "value": "calc(calc((24px - 20px) / 2) * -1)"
+              },
+              {
+                "prop": "inset-inline-start",
+                "value": "0"
+              },
+              {
+                "prop": "inset-inline-end",
+                "value": "calc(calc(24px - 20px) * -1)"
+              },
+              {
+                "prop": "clip-path",
+                "value": "var(--_input-clear-target-hole)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "button": [
+          {
+            "path": [
+              "@media (pointer: fine)"
+            ],
+            "decls": [
+              {
+                "prop": "--_input-clear-target",
+                "value": "\"\""
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "button": {
           "file": "src/Field/InputClearButton.tsx",
-          "line": 87
+          "line": 102
         }
       },
       "keyframes": {},
@@ -665,7 +733,7 @@
         "ring": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -675,7 +743,7 @@
         "nestedRing": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -685,7 +753,7 @@
         "selfRing": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -695,7 +763,7 @@
         "withinRing": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -705,7 +773,7 @@
         "inputFocusRing": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -903,7 +971,7 @@
       "file": "src/Field/inputStyles.stylex.ts",
       "variable": "inputWrapperStyles",
       "styles": {
-        "base": [
+        "inputWrapperStyles.base": [
           {
             "prop": "box-sizing",
             "value": "border-box"
@@ -946,7 +1014,7 @@
           },
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "--_field-radius",
@@ -992,7 +1060,7 @@
           },
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -1007,7 +1075,7 @@
         ]
       },
       "selectors": {
-        "base": [
+        "inputWrapperStyles.base": [
           {
             "path": [
               ":focus-within"
@@ -1046,14 +1114,14 @@
             "decls": [
               {
                 "prop": "box-shadow",
-                "value": "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent)"
+                "value": "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control) 30%, transparent)"
               }
             ]
           }
         ]
       },
       "media": {
-        "base": [
+        "inputWrapperStyles.base": [
           {
             "path": [
               "@media (prefers-reduced-motion: reduce)"
@@ -1093,17 +1161,17 @@
       },
       "dynamic": {},
       "styleLocations": {
-        "base": {
+        "inputWrapperStyles.base": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 36
+          "line": 37
         },
         "disabled": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 77
+          "line": 78
         },
         "textField": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 86
+          "line": 87
         }
       },
       "keyframes": {},
@@ -1115,19 +1183,19 @@
       "file": "src/Field/inputStyles.stylex.ts",
       "variable": "inputRowSizeStyles",
       "styles": {
-        "sm": [
+        "inputRowSizeStyles.sm": [
           {
             "prop": "height",
             "value": "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
           }
         ],
-        "md": [
+        "inputRowSizeStyles.md": [
           {
             "prop": "height",
             "value": "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
           }
         ],
-        "lg": [
+        "inputRowSizeStyles.lg": [
           {
             "prop": "height",
             "value": "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
@@ -1136,7 +1204,7 @@
       },
       "selectors": {},
       "media": {
-        "sm": [
+        "inputRowSizeStyles.sm": [
           {
             "path": [
               "@media (pointer: coarse)",
@@ -1150,7 +1218,7 @@
             ]
           }
         ],
-        "md": [
+        "inputRowSizeStyles.md": [
           {
             "path": [
               "@media (pointer: coarse)",
@@ -1164,7 +1232,7 @@
             ]
           }
         ],
-        "lg": [
+        "inputRowSizeStyles.lg": [
           {
             "path": [
               "@media (pointer: coarse)",
@@ -1181,17 +1249,138 @@
       },
       "dynamic": {},
       "styleLocations": {
-        "sm": {
+        "inputRowSizeStyles.sm": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 105
+          "line": 118
         },
-        "md": {
+        "inputRowSizeStyles.md": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 113
+          "line": 126
         },
-        "lg": {
+        "inputRowSizeStyles.lg": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 121
+          "line": 134
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#inputRowStepperSizeStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "inputRowStepperSizeStyles",
+      "styles": {
+        "inputRowStepperSizeStyles.sm": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)))"
+          }
+        ],
+        "inputRowStepperSizeStyles.md": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)))"
+          }
+        ],
+        "inputRowStepperSizeStyles.lg": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {
+        "inputRowStepperSizeStyles.sm": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-sm), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          }
+        ],
+        "inputRowStepperSizeStyles.md": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-md), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          }
+        ],
+        "inputRowStepperSizeStyles.lg": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (pointer: coarse)",
+              "@supports (-webkit-touch-callout: none)"
+            ],
+            "decls": [
+              {
+                "prop": "height",
+                "value": "max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "inputRowStepperSizeStyles.sm": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 150
+        },
+        "inputRowStepperSizeStyles.md": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 159
+        },
+        "inputRowStepperSizeStyles.lg": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 168
         }
       },
       "keyframes": {},
@@ -1310,15 +1499,15 @@
       "styleLocations": {
         "inputStatusBorderStyles.warning": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 138
+          "line": 186
         },
         "inputStatusBorderStyles.error": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 147
+          "line": 195
         },
         "inputStatusBorderStyles.success": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 156
+          "line": 204
         }
       },
       "keyframes": {},
@@ -1437,15 +1626,15 @@
       "styleLocations": {
         "inputStatusHoverShadowStyles.warning": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 173
+          "line": 221
         },
         "inputStatusHoverShadowStyles.error": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 186
+          "line": 234
         },
         "inputStatusHoverShadowStyles.success": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 199
+          "line": 247
         }
       },
       "keyframes": {},
@@ -1564,15 +1753,15 @@
       "styleLocations": {
         "inputStatusFocusWithinStyles.warning": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 221
+          "line": 269
         },
         "inputStatusFocusWithinStyles.error": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 230
+          "line": 278
         },
         "inputStatusFocusWithinStyles.success": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 239
+          "line": 287
         }
       },
       "keyframes": {},
@@ -1652,15 +1841,142 @@
       "styleLocations": {
         "inputStatusFocusStyles.warning": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 256
+          "line": 304
         },
         "inputStatusFocusStyles.error": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 262
+          "line": 310
         },
         "inputStatusFocusStyles.success": {
           "file": "src/Field/inputStyles.stylex.ts",
-          "line": 268
+          "line": 316
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#selectorTriggerLineBoxStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "selectorTriggerLineBoxStyles",
+      "styles": {
+        "selectorTriggerLineBoxStyles.sm": [
+          {
+            "prop": "line-height",
+            "value": "max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+          }
+        ],
+        "selectorTriggerLineBoxStyles.md": [
+          {
+            "prop": "line-height",
+            "value": "max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+          }
+        ],
+        "selectorTriggerLineBoxStyles.lg": [
+          {
+            "prop": "line-height",
+            "value": "max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
+          },
+          {
+            "prop": "padding-block",
+            "value": "calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "selectorTriggerLineBoxStyles.sm": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 336
+        },
+        "selectorTriggerLineBoxStyles.md": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 340
+        },
+        "selectorTriggerLineBoxStyles.lg": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 344
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#selectorTriggerUncappedLineBoxStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "selectorTriggerUncappedLineBoxStyles",
+      "styles": {
+        "selectorTriggerUncappedLineBoxStyles.base": [
+          {
+            "prop": "line-height",
+            "value": "max(var(--spacing-5), 20px, 1rem)"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "selectorTriggerUncappedLineBoxStyles.base": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 353
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "inputStyles#selectorTriggerRowStyles",
+      "file": "src/Field/inputStyles.stylex.ts",
+      "variable": "selectorTriggerRowStyles",
+      "styles": {
+        "selectorTriggerRowStyles.sm": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-sm), max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width))"
+          }
+        ],
+        "selectorTriggerRowStyles.md": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-md), max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width))"
+          }
+        ],
+        "selectorTriggerRowStyles.lg": [
+          {
+            "prop": "height",
+            "value": "max(var(--size-element-lg), max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width))"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "selectorTriggerRowStyles.sm": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 364
+        },
+        "selectorTriggerRowStyles.md": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 367
+        },
+        "selectorTriggerRowStyles.lg": {
+          "file": "src/Field/inputStyles.stylex.ts",
+          "line": 370
         }
       },
       "keyframes": {},
@@ -1983,7 +2299,7 @@
         "font-family": "var(--font-family-body)",
         "font-size": "var(--text-label-size)",
         "line-height": "var(--text-label-leading)",
-        "font-weight": "var(--font-weight-semibold)",
+        "font-weight": "var(--font-weight-medium)",
         "color": "var(--color-text-primary)",
         "cursor": [
           "pointer",
@@ -2091,7 +2407,18 @@
       "group": "styles",
       "declarations": {
         "height": "20px",
-        "flex-shrink": "0"
+        "flex-shrink": "0",
+        "--_input-clear-target-hole": [
+          "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 calc((24px - 20px) / 2), calc(100% - calc(24px - 20px)) calc((24px - 20px) / 2), calc(100% - calc(24px - 20px)) calc(100% - calc((24px - 20px) / 2)), 0 calc(100% - calc((24px - 20px) / 2)), 0 calc((24px - 20px) / 2))",
+          "polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(24px - 20px) calc((24px - 20px) / 2), 100% calc((24px - 20px) / 2), 100% calc(100% - calc((24px - 20px) / 2)), calc(24px - 20px) calc(100% - calc((24px - 20px) / 2)), calc(24px - 20px) calc((24px - 20px) / 2))"
+        ],
+        "--_input-clear-target": "\"\"",
+        "content": "var(--_input-clear-target)",
+        "position": "absolute",
+        "inset-block": "calc(calc((24px - 20px) / 2) * -1)",
+        "inset-inline-start": "0",
+        "inset-inline-end": "calc(calc(24px - 20px) * -1)",
+        "clip-path": "var(--_input-clear-target-hole)"
       }
     },
     "wrapper": {
@@ -2171,7 +2498,7 @@
       "group": "inputDisabledFocusStyles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "var(--color-accent)",
           "Highlight"
         ],
@@ -2186,7 +2513,7 @@
       "group": "inputDisabledFocusStyles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "var(--color-accent)",
           "Highlight"
         ],
@@ -2201,7 +2528,7 @@
       "group": "inputDisabledFocusStyles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "var(--color-accent)",
           "Highlight"
         ],
@@ -2216,7 +2543,7 @@
       "group": "inputDisabledFocusStyles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "var(--color-accent)",
           "Highlight"
         ],
@@ -2231,7 +2558,7 @@
       "group": "inputDisabledFocusStyles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "var(--color-accent)",
           "Highlight"
         ],
@@ -2241,7 +2568,7 @@
         ]
       }
     },
-    "base": {
+    "inputWrapperStyles.base": {
       "file": "src/Field/inputStyles.stylex.ts",
       "group": "inputWrapperStyles",
       "declarations": {
@@ -2256,7 +2583,7 @@
         "border-width": "var(--border-width)",
         "border-style": "solid",
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "var(--color-accent)",
           "Highlight"
         ],
@@ -2272,7 +2599,7 @@
         "box-shadow": [
           "none",
           "inset 0px 0px 0px 2px var(--color-accent-muted)",
-          "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent)"
+          "inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control) 30%, transparent)"
         ],
         "outline": "none"
       }
@@ -2283,7 +2610,7 @@
       "declarations": {
         "cursor": "default",
         "opacity": "0.5",
-        "border-color": "var(--color-border-emphasized)",
+        "border-color": "var(--color-border-control)",
         "box-shadow": "none"
       }
     },
@@ -2297,7 +2624,7 @@
         ]
       }
     },
-    "sm": {
+    "inputRowSizeStyles.sm": {
       "file": "src/Field/inputStyles.stylex.ts",
       "group": "inputRowSizeStyles",
       "declarations": {
@@ -2307,7 +2634,7 @@
         ]
       }
     },
-    "md": {
+    "inputRowSizeStyles.md": {
       "file": "src/Field/inputStyles.stylex.ts",
       "group": "inputRowSizeStyles",
       "declarations": {
@@ -2317,11 +2644,44 @@
         ]
       }
     },
-    "lg": {
+    "inputRowSizeStyles.lg": {
       "file": "src/Field/inputStyles.stylex.ts",
       "group": "inputRowSizeStyles",
       "declarations": {
         "height": [
+          "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
+          "max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+        ]
+      }
+    },
+    "inputRowStepperSizeStyles.sm": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputRowStepperSizeStyles",
+      "declarations": {
+        "height": [
+          "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)))",
+          "max(var(--size-element-sm), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
+          "max(var(--size-element-sm), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+        ]
+      }
+    },
+    "inputRowStepperSizeStyles.md": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputRowStepperSizeStyles",
+      "declarations": {
+        "height": [
+          "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)))",
+          "max(var(--size-element-md), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
+          "max(var(--size-element-md), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
+        ]
+      }
+    },
+    "inputRowStepperSizeStyles.lg": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "inputRowStepperSizeStyles",
+      "declarations": {
+        "height": [
+          "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)), calc(2 * 0.75rem + var(--border-width) + 2 * var(--border-width)))",
           "max(var(--size-element-lg), calc(var(--text-body-size) * var(--text-body-leading) + 2 * var(--border-width)))",
           "max(var(--size-element-lg), calc(max(1rem, var(--text-body-size)) * var(--text-body-leading) + 2 * var(--border-width)))"
         ]
@@ -2440,9 +2800,89 @@
       "declarations": {
         "border-color": "var(--color-border-success)"
       }
+    },
+    "selectorTriggerLineBoxStyles.sm": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerLineBoxStyles",
+      "declarations": {
+        "line-height": "max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
+        "padding-block": "calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+      }
+    },
+    "selectorTriggerLineBoxStyles.md": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerLineBoxStyles",
+      "declarations": {
+        "line-height": "max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
+        "padding-block": "calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+      }
+    },
+    "selectorTriggerLineBoxStyles.lg": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerLineBoxStyles",
+      "declarations": {
+        "line-height": "max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
+        "padding-block": "calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+      }
+    },
+    "selectorTriggerUncappedLineBoxStyles.base": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerUncappedLineBoxStyles",
+      "declarations": {
+        "line-height": "max(var(--spacing-5), 20px, 1rem)"
+      }
+    },
+    "selectorTriggerRowStyles.sm": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerRowStyles",
+      "declarations": {
+        "height": "max(var(--size-element-sm), max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width))"
+      }
+    },
+    "selectorTriggerRowStyles.md": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerRowStyles",
+      "declarations": {
+        "height": "max(var(--size-element-md), max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width))"
+      }
+    },
+    "selectorTriggerRowStyles.lg": {
+      "file": "src/Field/inputStyles.stylex.ts",
+      "group": "selectorTriggerRowStyles",
+      "declarations": {
+        "height": "max(var(--size-element-lg), max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) + 2 * var(--border-width))"
+      }
     }
   },
   "keyAliases": {
+    "inputWrapperStyles.base": {
+      "scope": "inputStyles#inputWrapperStyles",
+      "key": "base"
+    },
+    "inputRowSizeStyles.sm": {
+      "scope": "inputStyles#inputRowSizeStyles",
+      "key": "sm"
+    },
+    "inputRowSizeStyles.md": {
+      "scope": "inputStyles#inputRowSizeStyles",
+      "key": "md"
+    },
+    "inputRowSizeStyles.lg": {
+      "scope": "inputStyles#inputRowSizeStyles",
+      "key": "lg"
+    },
+    "inputRowStepperSizeStyles.sm": {
+      "scope": "inputStyles#inputRowStepperSizeStyles",
+      "key": "sm"
+    },
+    "inputRowStepperSizeStyles.md": {
+      "scope": "inputStyles#inputRowStepperSizeStyles",
+      "key": "md"
+    },
+    "inputRowStepperSizeStyles.lg": {
+      "scope": "inputStyles#inputRowStepperSizeStyles",
+      "key": "lg"
+    },
     "inputStatusBorderStyles.warning": {
       "scope": "inputStyles#inputStatusBorderStyles",
       "key": "warning"
@@ -2490,23 +2930,51 @@
     "inputStatusFocusStyles.success": {
       "scope": "inputStyles#inputStatusFocusStyles",
       "key": "success"
+    },
+    "selectorTriggerLineBoxStyles.sm": {
+      "scope": "inputStyles#selectorTriggerLineBoxStyles",
+      "key": "sm"
+    },
+    "selectorTriggerLineBoxStyles.md": {
+      "scope": "inputStyles#selectorTriggerLineBoxStyles",
+      "key": "md"
+    },
+    "selectorTriggerLineBoxStyles.lg": {
+      "scope": "inputStyles#selectorTriggerLineBoxStyles",
+      "key": "lg"
+    },
+    "selectorTriggerUncappedLineBoxStyles.base": {
+      "scope": "inputStyles#selectorTriggerUncappedLineBoxStyles",
+      "key": "base"
+    },
+    "selectorTriggerRowStyles.sm": {
+      "scope": "inputStyles#selectorTriggerRowStyles",
+      "key": "sm"
+    },
+    "selectorTriggerRowStyles.md": {
+      "scope": "inputStyles#selectorTriggerRowStyles",
+      "key": "md"
+    },
+    "selectorTriggerRowStyles.lg": {
+      "scope": "inputStyles#selectorTriggerRowStyles",
+      "key": "lg"
     }
   },
   "unparsed": [],
   "stats": {
-    "scopes": 12,
-    "styleKeys": 47,
-    "expectedStyleKeys": 47,
+    "scopes": 16,
+    "styleKeys": 57,
+    "expectedStyleKeys": 57,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 199,
-    "staticDeclarations": 198,
+    "declarations": 227,
+    "staticDeclarations": 226,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 33,
+    "tokens": 36,
     "coveragePercent": 100
   }
 }

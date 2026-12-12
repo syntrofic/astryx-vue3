@@ -21,6 +21,13 @@
       "spec": "theme.json"
     },
     {
+      "module": "src/internal/touchHitArea.stylex.ts",
+      "names": [
+        "touchHitAreaStyles"
+      ],
+      "spec": "internal.json"
+    },
+    {
       "module": "src/utils/index.ts",
       "names": [
         "rtlStyles"
@@ -237,6 +244,10 @@
         ],
         "dot": [
           {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
             "prop": "width",
             "value": "var(--spacing-2)"
           },
@@ -432,88 +443,102 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "dot": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "root": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 207
+          "line": 210
         },
         "controls": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 214
+          "line": 217
         },
         "compactFirst": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 223
+          "line": 226
         },
         "compactLast": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 226
+          "line": 229
         },
         "ellipsis": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 229
+          "line": 232
         },
         "ellipsisSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 240
+          "line": 243
         },
         "infoText": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 246
+          "line": 249
         },
         "dotsContainer": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 251
+          "line": 254
         },
         "dot": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 256
+          "line": 259
         },
         "dotSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 272
+          "line": 279
         },
         "dotActive": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 276
+          "line": 283
         },
         "dotDisabled": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 279
+          "line": 286
         },
         "activePage": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 283
+          "line": 290
         },
         "inputGroup": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 287
+          "line": 294
         },
         "inputLabel": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 293
+          "line": 300
         },
         "inputLabelSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 299
+          "line": 306
         },
         "inputTotal": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 303
+          "line": 310
         },
         "inputTotalSm": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 309
+          "line": 316
         },
         "pageSizeSelector": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 313
+          "line": 320
         },
         "disabled": {
           "file": "src/Pagination/Pagination.tsx",
-          "line": 318
+          "line": 325
         }
       },
       "keyframes": {},
@@ -605,6 +630,7 @@
       "file": "src/Pagination/Pagination.tsx",
       "group": "styles",
       "declarations": {
+        "position": "relative",
         "width": "var(--spacing-2)",
         "height": "var(--spacing-2)",
         "border-width": "0",
@@ -617,7 +643,10 @@
           "default"
         ],
         "transition-property": "background-color",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "var(--duration-fast)",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -724,8 +753,8 @@
     "expectedStyleKeys": 20,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 71,
-    "staticDeclarations": 71,
+    "declarations": 73,
+    "staticDeclarations": 73,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

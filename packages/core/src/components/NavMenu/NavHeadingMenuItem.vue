@@ -70,6 +70,7 @@ defineExpose({el: element});
 <style>
 @layer astryx-base {
   .astryx-nav-heading-menu-item {
+    outline-offset: calc(-1 * var(--focus-outline-width));
     box-sizing: border-box;
     user-select: none;
     display: flex;

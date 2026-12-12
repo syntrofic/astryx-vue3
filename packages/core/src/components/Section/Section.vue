@@ -83,6 +83,7 @@ const sizingClasses = computed<string[]>(() => {
  */
 const innerClasses = computed<string[]>(() => {
   const classes = ['astryx-section__inner', 'astryx-section__container'];
+  if (props.minHeight != null) classes.push('astryx-section__min-height-fill');
   if (useThemeDefault.value) {
     classes.push('astryx-section__container-theme-default');
   } else {
@@ -205,6 +206,14 @@ defineExpose({el: rootEl});
   }
   .astryx-section__min-height {
     min-height: var(--astryx-section-min-height);
+    display: flex;
+    flex-direction: column;
+  }
+  /* A percentage height cannot fill a minimum on its own. Keep the inner
+     box shrinkable if a caller also caps the wrapper with max-height. */
+  .astryx-section__min-height-fill {
+    flex-grow: 1;
+    min-height: 0;
   }
 
   /* 官方 dividerStyles：1px solid border 令牌。 */

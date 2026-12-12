@@ -48,6 +48,7 @@
       "component": "MobileNav",
       "module": "src/MobileNav/MobileNavToggle.tsx",
       "names": [
+        "MobileNavDrawerLoad",
         "MobileNavToggle"
       ],
       "spec": "MobileNav.json"
@@ -547,119 +548,119 @@
       "styleLocations": {
         "root": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 326
+          "line": 334
         },
         "variantWash": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 332
+          "line": 340
         },
         "variantSurface": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 335
+          "line": 343
         },
         "variantSection": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 338
+          "line": 346
         },
         "variantElevated": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 341
+          "line": 349
         },
         "rootFill": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 344
+          "line": 352
         },
         "rootAuto": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 347
+          "line": 355
         },
         "skipLink": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 350
+          "line": 358
         },
         "mainFocusTarget": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 409
+          "line": 417
         },
         "mainElevatedCorner": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 418
+          "line": 426
         },
         "mainScrollRegionInset": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 427
+          "line": 435
         },
         "elevatedBackdrop": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 434
+          "line": 442
         },
         "contentWrapper": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 441
+          "line": 449
         },
         "elevatedContentWrapper": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 444
+          "line": 452
         },
         "contentBgSurface": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 451
+          "line": 459
         },
         "contentBgWash": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 454
+          "line": 462
         },
         "contentBgTransparent": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 457
+          "line": 465
         },
         "navAreaWash": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 461
+          "line": 469
         },
         "navAreaSurface": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 464
+          "line": 472
         },
         "banner": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 467
+          "line": 475
         },
         "hidden": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 470
+          "line": 478
         },
         "autoMobileTopBar": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 473
+          "line": 481
         },
         "headerSticky": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 483
+          "line": 491
         },
         "headerSafeAreaTop": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 491
+          "line": 499
         },
         "headerSafeAreaSides": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 496
+          "line": 504
         },
         "headerStickyBelowTopInset": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 509
+          "line": 517
         },
         "mainSafeAreaEnd": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 516
+          "line": 524
         },
         "sideNavSticky": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 526
+          "line": 534
         },
         "panelAutoFill": {
           "file": "src/AppShell/AppShell.tsx",
-          "line": 538
+          "line": 546
         }
       },
       "keyframes": {},

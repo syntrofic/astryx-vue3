@@ -18,6 +18,7 @@ const english: Readonly<Record<string, string>> = {
   "@astryx.multiSelector.empty": "No options",
   "@astryx.multiSelector.emptySearchResults": "No results found",
   "@astryx.multiSelector.optionCreated": "{label} created",
+  "@astryx.multiSelector.overflowCount": "+{count, number}",
   "@astryx.multiSelector.resultCount": "{count, number} {count, plural, one {result} other {results}}",
   "@astryx.multiSelector.searchOptions": "Search options",
   "@astryx.multiSelector.searchPlaceholder": "Search…",

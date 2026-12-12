@@ -210,3 +210,15 @@ describe('Section', () => {
     expect(wrapper.element.className).toContain('astryx-section__outer');
   });
 });
+
+it('fills the painted container only when a minimum height is supplied, including zero', async () => {
+  const wrapper = mount(Section);
+  const inner = wrapper.get('.astryx-section');
+  expect(inner.classes()).not.toContain('astryx-section__min-height-fill');
+  await wrapper.setProps({minHeight: 0});
+  expect(wrapper.classes()).toContain('astryx-section__min-height');
+  expect(inner.classes()).toContain('astryx-section__min-height-fill');
+  await wrapper.setProps({minHeight: undefined});
+  expect(inner.classes()).not.toContain('astryx-section__min-height-fill');
+  wrapper.unmount();
+});

@@ -90,6 +90,8 @@ export interface AnimatorHandle {
    * the per-frame write of a drag.
    */
   set(values: AnimatorValues): void;
+  /** Compensate a layout move without interrupting the channels in flight. */
+  shift(offsets: AnimatorValues): void;
   /** Every channel's value on screen now. */
   get(): AnimatorSnapshot;
   /** Every channel's velocity on screen now, in units per second. */
@@ -150,6 +152,10 @@ function momentum(
     duration,
     at: t => (t >= duration ? end : glide.value(t)),
     velocity: t => (t >= duration ? 0 : glide.velocity(t)),
+    ...(isUnit ? {
+      rebased: (shifted: number, speed: number) =>
+        momentum(Math.min(1, Math.max(0, shifted)), speed, threshold, true),
+    } : {}),
   };
 }
 
@@ -199,7 +205,7 @@ export function createAttachableAnimator(): {
   readonly animator: Animator;
   readonly attach: (element: HTMLElement | null) => void;
 } {
-  const motion: MotionEngine = createMotionEngine(null);
+  const motion: MotionEngine = createMotionEngine(null, {keepsSpringTarget: true});
   // Calls do nothing while no element is attached, before the ref attaches
   // or after it lets go. They also do nothing after destroy, and animate and
   // decay then resolve at once.
@@ -255,6 +261,9 @@ export function createAttachableAnimator(): {
       if (!inactive()) {
         motion.set(motionValues(values));
       }
+    },
+    shift(offsets) {
+      if (!inactive()) motion.rebase(motionValues(offsets));
     },
     get() {
       return snapshot(channel => motion.get(channel));

@@ -231,3 +231,17 @@ describe('TabList', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 });
+
+it('applies Layout edge compensation to the strip and both built-in stop types', () => {
+  const wrapper = mountTabs({value: 'home', edge: 'outsetEnd'}, true);
+  try {
+    expect(wrapper.classes()).toContain('astryx-tab-list__edge');
+    expect(wrapper.classes()).toContain('astryx-tab-list__edge--outset-end');
+    expect(wrapper.classes()).not.toContain('astryx-tab-list__edge--outset-start');
+    const strip = wrapper.get('.astryx-tab-list__edge-strip');
+    expect(strip.findAll('.astryx-tab-list__edge-stop[data-tab-value]')).toHaveLength(3);
+    expect(strip.get('[data-tab-menu]').classes()).toContain('astryx-tab-list__edge-stop');
+  } finally {
+    wrapper.unmount();
+  }
+});

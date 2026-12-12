@@ -14,6 +14,10 @@
 
 import type {TranslatorFn} from '../../i18n';
 import type {SearchSource} from '../Typeahead';
+import {
+  getLoadedValueOnlyMatches, hasValueOnlyOptIn, loadValueOnlyMatches,
+  startValueOnlyMatchesLoad, type ValueOnlyMatchModule, type ValueOnlyPending,
+} from './valueOnlyMatchLoader';
 import type {
   FilterValue,
   PowerSearchConfig,
@@ -142,6 +146,7 @@ export function createPowerSearchSource(
   config: InternalConfig,
   maxTypedResults: number,
   translator: TranslatorFn,
+  valueOnly?: {maxSourceItems: number; presentation?: 'popover' | 'sheet'},
 ): PowerSearchSource {
   const byId = new Map<string, PowerSearchItem>();
   const remember = (items: ReadonlyArray<PowerSearchItem>): PowerSearchItem[] => {
@@ -155,8 +160,18 @@ export function createPowerSearchSource(
   const opLabel = (operator: PowerSearchOperator): string =>
     resolveOperatorLabel(operator, translator);
 
+  const pending: ValueOnlyPending = {query: null, loading: null};
+  const hasOptIn = hasValueOnlyOptIn(config);
+  const cancel = () => {
+    const request = pending.query;
+    pending.query = null;
+    pending.loading = null;
+    request?.cancel();
+  };
   const source: SearchSource<PowerSearchItem> = {
-    search(query: string): PowerSearchItem[] {
+    cancel,
+    search(query, context) {
+      cancel();
       const lower = query.toLowerCase().trim();
       if (lower === '') {
         return remember(allItems);
@@ -304,10 +319,12 @@ export function createPowerSearchSource(
                 `${field.label} ${opLabel(operator)}`.toLowerCase() === lower,
             ),
         );
+      let hasContentSearchRow = false;
       if (contentFieldKey && !hasExactMatch) {
         const contentField = config.getField(contentFieldKey);
         const contentOp = config.getDefaultOperator(contentFieldKey);
         if (contentField && contentOp) {
+          hasContentSearchRow = true;
           results.unshift({
             id: `__content_search__:${query}`,
             label: `"${query}"`,
@@ -320,10 +337,32 @@ export function createPowerSearchSource(
         }
       }
 
-      return remember(results.slice(0, maxTypedResults));
+      const typedRows = remember(results.slice(0, maxTypedResults));
+      if (!hasOptIn || !valueOnly) return typedRows;
+      const answer = (module: ValueOnlyMatchModule) => {
+        const rows = module.withValueOnlyMatches({
+          config, query, t: translator, typedRows, hasContentSearchRow,
+          maxSourceItems: valueOnly.maxSourceItems, pending,
+          context: context && {update: items => context.update(remember(items))},
+        });
+        return Array.isArray(rows) ? remember(rows) : rows.then(remember);
+      };
+      const ready = getLoadedValueOnlyMatches();
+      if (ready) return answer(ready);
+      const token = {};
+      pending.loading = token;
+      context?.update(typedRows);
+      return loadValueOnlyMatches().then(module => {
+        if (pending.loading !== token) throw new Error('The value-only query was superseded.');
+        pending.loading = null;
+        return answer(module);
+      }, () => typedRows);
     },
 
     bootstrap(): PowerSearchItem[] {
+      if (valueOnly && hasOptIn && valueOnly.presentation !== 'sheet') {
+        startValueOnlyMatchesLoad();
+      }
       return remember(allItems);
     },
   };
@@ -341,5 +380,6 @@ export function buildSourceFromConfig(
     createInternalConfig(config),
     maxTypedResults,
     translator,
+    {maxSourceItems: 10},
   );
 }

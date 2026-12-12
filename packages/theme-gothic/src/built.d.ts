@@ -9,3 +9,4 @@ export declare const gothicTheme: DefinedTheme & {
   readonly name: 'gothic';
   readonly __built: true;
 };
+export declare const colorModes: readonly ["dark"];

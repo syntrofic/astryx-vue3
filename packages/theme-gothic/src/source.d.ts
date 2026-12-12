@@ -265,13 +265,13 @@ export declare const gothicPalettes: {
 
 export declare const themeName: "gothic";
 export declare const themeDisplayName: "Gothic";
-export declare const themeDescription: "Deep blue-grays and a signature display serif. Dramatic and editorial, for surfaces that want to be remembered.";
+export declare const themeDescription: "Dark-only deep blue-grays with a blackletter display face. Dramatic and editorial, for surfaces that want to be remembered.";
 export declare const themeColorModes: readonly ["dark"];
 export declare const themeCssPath: '@syntrofic/theme-gothic/theme.css';
 export declare const themeFontsCssPath: '@syntrofic/theme-gothic/fonts.css';
 export declare const themeSource: {
   readonly package: '@astryxdesign/theme-gothic';
-  readonly version: '0.7.17';
+  readonly version: '0.7.23';
   readonly license: 'MIT';
 };
 export interface ThemeVendorMeta {

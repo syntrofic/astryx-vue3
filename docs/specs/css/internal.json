@@ -9,8 +9,10 @@
     "src/internal/dialog-context.ts",
     "src/internal/indicatorPress.stylex.ts",
     "src/internal/line-clamp.ts",
+    "src/internal/module-loader.ts",
     "src/internal/page-scroller.ts",
     "src/internal/reorder.ts",
+    "src/internal/reorderHandle.stylex.ts",
     "src/internal/scroll-anchoring.ts",
     "src/internal/selectable-card.ts",
     "src/internal/shared-context.ts",
@@ -18,6 +20,7 @@
     "src/internal/spinner-rotor.ts",
     "src/internal/touch.ts",
     "src/internal/touchHitArea.stylex.ts",
+    "src/internal/tour.ts",
     "src/internal/useDismissSearchOnTouchDrag.ts",
     "src/internal/virtualization.ts"
   ],
@@ -188,11 +191,11 @@
       "styleLocations": {
         "layer": {
           "file": "src/internal/touchHitArea.stylex.ts",
-          "line": 64
+          "line": 65
         },
         "layerBelowChildren": {
           "file": "src/internal/touchHitArea.stylex.ts",
-          "line": 67
+          "line": 68
         }
       },
       "keyframes": {},

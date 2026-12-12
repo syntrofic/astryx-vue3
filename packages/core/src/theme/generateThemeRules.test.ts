@@ -13,6 +13,7 @@ import {
   generateThemeCSS,
   generateThemeRules,
   generateThemeRulesSplit,
+  inlinePaddingSides,
   radiusCorners,
   THEME_LAYER_ORDER,
 } from './generateThemeRules';
@@ -241,8 +242,40 @@ describe('component overrides', () => {
     const {component} = generateThemeCSS(theme);
     expect(component).toContain('--astryx-card-padding: 20px;');
     expect(component).toContain('--_card-radius: 8px;');
-    expect(component).toContain('--_card-radius-top-left: 8px;');
-    expect(component).toContain('--_card-radius-start-start: initial;');
+    expect(component).toContain('--_container-radius-top-left: 8px;');
+    expect(component).toContain('--_container-radius-start-start: initial;');
+  });
+
+  it('publishes only Card and Dialog corners, with later logical longhands taking precedence', () => {
+    const {component} = generateThemeCSS(defineTheme({
+      name: 'corners', tokens: {}, components: {
+        dialog: {base: {borderRadius: '2px 3px 4px 5px', borderEndEndRadius: '6px'}},
+        'dropdown-menu': {base: {borderRadius: '9px'}},
+      },
+    }));
+    expect(component).toContain('--_container-radius-bottom-left: 5px;');
+    expect(component).toContain('--_container-radius-end-end: 6px;');
+    expect(component).not.toContain('--_container-radius-end-end: initial;');
+    expect(component).toContain('--_dropdown-menu-radius: 9px;');
+    expect(component).not.toContain('--_dropdown-menu-radius-top-left');
+    expect(component).not.toContain('--_container-radius-top-left: 9px;');
+  });
+
+  it('projects each tab padding side independently into the tab and its list edge', () => {
+    const {component} = generateThemeCSS(defineTheme({
+      name: 'tabs', tokens: {}, components: {
+        tab: {base: {paddingInline: '0 1rem', paddingInlineEnd: '14px'}},
+        'tab-menu': {base: {paddingInlineStart: '4px'}},
+      },
+    }));
+    expect(component).toContain('--_tab-inset-inline-start: 0px;');
+    expect(component).toContain('--_tab-inset-inline-end: 14px;');
+    expect(component).toContain('--_tab-list-inset-start: 0px;');
+    expect(component).toContain('--_tab-list-inset-end: 14px;');
+    expect(component).toContain('--_tab-inset-inline-start: 4px;');
+    expect(component).not.toContain('--_tab-list-inset-start: 4px;');
+    expect(inlinePaddingSides('paddingInline', 'calc(1rem + 2px) 0')).toEqual({start: 'calc(1rem + 2px)', end: '0px'});
+    expect(inlinePaddingSides('paddingInline', '1px 2px 3px')).toBeNull();
   });
 
   it('expands per-corner radii from the border-radius shorthand', () => {

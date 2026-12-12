@@ -18,6 +18,13 @@
       "spec": "theme.json"
     },
     {
+      "module": "src/privateAttributes/focusOwner.stylex.ts",
+      "names": [
+        "focusWithinOwner"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
       "module": "src/utils/interactionOverlay.stylex.ts",
       "names": [
         "interactionOverlayStyles"
@@ -44,6 +51,7 @@
     }
   ],
   "tokens": [
+    "--_nested-press-paint",
     "--_press-overlay",
     "--_press-paint-image",
     "--border-width",
@@ -86,6 +94,14 @@
           }
         ],
         "overlay": [
+          {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
+          },
           {
             "prop": "--_press-overlay",
             "value": "transparent"
@@ -199,13 +215,31 @@
           {
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "--_nested-press-rest",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "--_press-overlay",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -227,27 +261,13 @@
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               "@media (hover: hover)",
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
-            ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
-            "decls": [
-              {
-                "prop": "--_press-overlay",
-                "value": "var(--color-overlay-hover)"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
-              "@media (hover: hover)",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "--_press-overlay",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -422,31 +442,31 @@
       "styleLocations": {
         "interactive": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 77
+          "line": 80
         },
         "overlay": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 89
+          "line": 92
         },
         "borderless": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 175
+          "line": 193
         },
         "bordered": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 183
+          "line": 201
         },
         "borderedHoverOnPointer": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 212
+          "line": 230
         },
         "disabled": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 219
+          "line": 237
         },
         "srOnly": {
           "file": "src/ClickableCard/ClickableCard.tsx",
-          "line": 223
+          "line": 241
         }
       },
       "keyframes": {},
@@ -472,10 +492,15 @@
       "file": "src/ClickableCard/ClickableCard.tsx",
       "group": "styles",
       "declarations": {
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
         "--_press-overlay": [
           "transparent",
-          "var(--color-overlay-pressed)",
-          "var(--color-overlay-hover)"
+          "var(--color-overlay-hover)",
+          "var(--_nested-press-paint, var(--color-overlay-pressed))"
         ],
         "content": "\"\"",
         "position": "absolute",
@@ -572,14 +597,14 @@
     "expectedStyleKeys": 7,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 53,
-    "staticDeclarations": 53,
+    "declarations": 56,
+    "staticDeclarations": 56,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 15,
+    "tokens": 16,
     "coveragePercent": 100
   }
 }

@@ -406,8 +406,9 @@
   margin-block-start: calc(var(--spacing-4));
   margin-block-end: calc(var(--spacing-4));
   white-space: pre-wrap;
-  word-break: break-all;
-  overflow-wrap: break-word;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  --_astryx-text-overflow-wrap: anywhere;
 }
 
 .astryx-richtext__code:is([data-language]:not([data-language="plaintext"])) {

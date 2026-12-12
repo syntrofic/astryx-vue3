@@ -9,10 +9,20 @@ import List from './List.vue';
 import ListItem from './ListItem.vue';
 import {createReorderable, type Reorderable} from '../../reorderable';
 import {createAnimatedLayout} from '../../motion/animatedLayout';
+import {reorderHandleGrowth} from './reorderHandleGrowth';
 import {ListReorderScope, useListReorderScope} from './ListReorderScope';
 import {__testListLayoutMotion, keepPresentation} from './useListLayoutMotion';
 
 describe('List reorder handle placement', () => {
+  it('clips coarse touch expansion to the list on both block edges', () => {
+    const list = document.createElement('ul');
+    const handle = document.createElement('button');
+    list.append(handle);
+    list.getBoundingClientRect = () => new DOMRect(0, 3, 100, 28);
+    expect(reorderHandleGrowth({top: 10, bottom: 26, left: 8, right: 24}, rect => rect, handle))
+      .toEqual({top: 7, bottom: 5, left: 14, right: 14});
+  });
+
   it('places adaptive grips before start content and keeps the keyboard session working', async () => {
     const onReorder = vi.fn();
     const reorderable = createReorderable({
@@ -52,6 +62,8 @@ describe('List reorder handle placement', () => {
     });
     try {
       expect(wrapper.get('.astryx-item__end').find('[data-astryx-list-reorder]').exists()).toBe(true);
+      expect(wrapper.get('[data-astryx-list-reorder]').find('svg').exists()).toBe(true);
+      expect(wrapper.get('ul').classes()).toContain('astryx-list--grips');
       await wrapper.setProps({edge: 'bleed', reorderable: createReorderable({
         onReorder: vi.fn(), handle: {revealBehavior: 'adaptive'},
       })});

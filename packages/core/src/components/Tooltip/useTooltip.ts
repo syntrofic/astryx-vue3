@@ -1,9 +1,9 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// Vue port of @astryxdesign/core@0.7.17 Tooltip/useTooltip.tsx.
+// Vue port of @astryxdesign/core@0.7.23 Tooltip/useTooltip.tsx.
 
 import {
-  computed, h, inject, onScopeDispose, ref, shallowRef, toValue, watch,
-  type ComputedRef, type MaybeRefOrGetter,
+  Comment, Fragment, Text, computed, defineComponent, h, inject, isVNode, onMounted, onScopeDispose, ref, shallowRef, toValue, watch,
+  type ComputedRef, type MaybeRefOrGetter, type VNodeChild,
 } from 'vue';
 import {isHTMLElement, isNode} from '../../composables/nodeType';
 import {NON_TEXT_INPUT_TYPES} from '../../composables/keyboardHeight';
@@ -15,18 +15,44 @@ import {resolveAnchor} from '../Layer/resolveAnchor';
 import type {MergedRefValue} from '../../composables/useMergedRefs';
 import {useTouchTriggerInternal} from '../Layer/useTouchTrigger';
 import {noteOutsideDismissal} from '../Layer/outsidePress';
-import {TooltipPresentInterestContext} from './tooltipPresentInterest';
+import {getNodeText} from '../../utils/getNodeText';
+import {TooltipDescribesContext, TooltipPresentInterestContext} from './tooltipPresentInterest';
 import {isFocusOnTrigger} from './triggerFocus';
 import type {
   LayerAlignment, LayerPlacement, TooltipFocusTrigger, TooltipOptions,
   TooltipReturn, TooltipTouchTrigger,
 } from './Tooltip.types';
 
+function hasComponent(node: VNodeChild): boolean {
+  if (Array.isArray(node)) return node.some(hasComponent);
+  if (!isVNode(node) || node.type === Text || node.type === Comment) return false;
+  return typeof node.type !== 'string' && node.type !== Fragment
+    ? true : hasComponent(node.children as VNodeChild);
+}
+
+// Keep component content out of the server span. A nested block could otherwise
+// close an enclosing paragraph during HTML parsing and break hydration.
+const TooltipDescription = defineComponent({
+  name: 'TooltipDescription',
+  props: {content: {type: null}, id: String},
+  setup(props) {
+    const mounted = ref(false);
+    onMounted(() => { mounted.value = true; });
+    return () => {
+      const content = props.content as VNodeChild;
+      const body = hasComponent(content)
+        ? (mounted.value ? [content] : []) : getNodeText(content);
+      return h('span', {id: props.id, hidden: true, 'data-astryx-tooltip-description': ''}, body);
+    };
+  },
+});
+
 export const HOVER_BRIDGE_DELAY = 100;
 
 export interface UseTooltipInternalOptions extends TooltipOptions {
   open?: MaybeRefOrGetter<boolean | undefined>;
   id?: MaybeRefOrGetter<string | undefined>;
+  describes?: MaybeRefOrGetter<boolean>;
 }
 
 export interface UseTooltipInternalReturn extends TooltipReturn {
@@ -69,7 +95,10 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
   const touchTrigger = computed(() => options.touchTrigger ?? 'auto');
   const isEnabled = computed(() => options.isEnabled !== false);
   const generatedId = useLayerId();
-  const describedBy = computed(() => toValue(options.id) ?? generatedId);
+  const inheritedDescribes = inject(TooltipDescribesContext, true);
+  const describes = computed(() => toValue(options.describes) ?? inheritedDescribes);
+  const describedBy = computed(() => describes.value
+    ? (toValue(options.id) ?? generatedId + '-description') : '');
   const control = computed(() => toValue(options.open) ?? options.isOpen);
   const internalOpen = ref(control.value ?? (options.isDefaultOpen === true));
   const isOpen = computed(() => control.value ?? internalOpen.value);
@@ -92,7 +121,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
   const surfaceElement = () =>
-    (positionEl.value ?? triggerEl.value)?.ownerDocument.getElementById(describedBy.value) ?? null;
+    (positionEl.value ?? triggerEl.value)?.ownerDocument.getElementById(generatedId) ?? null;
 
   function clearTimeouts(): void {
     clearTimeout(showTimer);
@@ -126,7 +155,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     isEnabled: isEnabled.value,
     isControlled: control.value !== undefined,
     isOpen: isOpen.value,
-    layerId: describedBy.value,
+    layerId: generatedId,
     triggerRef: triggerEl,
     show: showPreview,
     hide,
@@ -377,7 +406,7 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
   const toggle = () => { if (isOpen.value) hide(); else show(); };
 
   const renderTooltip: TooltipReturn['renderTooltip'] = (content, props) => h(Layer, {
-    id: describedBy.value,
+    id: generatedId,
     open: isOpen.value,
     anchor: positionEl.value,
     positioning: 'anchor',
@@ -394,24 +423,27 @@ export function useTooltipInternal(options: UseTooltipInternalOptions = {}): Use
     returnFocus: false,
     keepsAnchorClear: true,
     scrollsOnOverflow: true,
-    // 官方 useTooltip 不传 lazyMount（默认 false）：tooltip 层从挂载起就渲染进
-    // DOM，关闭态由 Popover API 的 display:none 承担。常驻是 aria 契约的一部分——
-    // 触发器的 aria-describedby 在挂载时即指向层 id（官方 Tooltip.tsx 的 layout
-    // effect 无条件写入），Chromium 只对解析到真实元素的 idref 暴露
-    // describedby；层随关闭卸载时引用悬空，AX 树里整个属性消失。
-    keepsMounted: true,
+    keepsMountAfterShow: true,
     dismissOnOutsidePress: true,
     shouldDismissOutsidePress,
     'onUpdate:open': (open: boolean) => { if (!open) hide(); },
     onMouseenter: cancelHide,
     onMouseleave: scheduleHide,
     onFocusout: onSurfaceFocusOut,
-  }, {default: () => h('div', {class: 'astryx-tooltip__content', ref: setContent}, [content])});
+  }, {
+    default: () => h('div', {
+      class: 'astryx-tooltip__content', ref: setContent,
+      id: describedBy.value || undefined,
+      'aria-hidden': describes.value || held.value ? undefined : true,
+    }, [content]),
+    whileUnmounted: () => describes.value
+      ? h(TooltipDescription, {id: describedBy.value, content}) : null,
+  });
 
   return {
     get isOpen() { return isOpen.value; },
     get describedBy() { return describedBy.value; },
-    get anchorId() { return `--astryx-layer-${describedBy.value.replace(/:/g, '')}`; },
+    get anchorId() { return `--astryx-layer-${generatedId.replace(/:/g, '')}`; },
     ref: element => {
       const releasePosition = positionRef(element);
       const releaseInteraction = interactionRef(element);

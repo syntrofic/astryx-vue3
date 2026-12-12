@@ -30,6 +30,7 @@ import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 
 import {diffTrees, formatDiff, formatTree, normalizeHtml} from './normalize.mjs';
+import {prepareChildren} from './component-children.mjs';
 import {referenceComponentEntrypoints} from './reference-component-entrypoints.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -231,13 +232,13 @@ async function runFixture({fixture, ReactComponent, VueComponent}) {
     );
   }
 
-  const slotFns = buildSlotFns(fixture?.slots, renderVueNode);
+  const slotFns = fixture.renderMembers ? {default: () => fixture.renderMembers('vue', h)} : buildSlotFns(fixture?.slots, renderVueNode);
   const vueApp = createSSRApp({
     render: () => (slotFns ? h(VueComponent, propsForVue(props), slotFns) : h(VueComponent, propsForVue(props))),
   });
   const vueHtml = await renderToString(vueApp);
 
-  const reactChildren = toNodeList(fixture?.slots?.default).map(renderReactNode);
+  const reactChildren = fixture.renderMembers ? fixture.renderMembers('react', reactCreateElement) : toNodeList(fixture?.slots?.default).map(renderReactNode);
   const reactHtml =
     reactChildren.length === 0
       ? renderToStaticMarkup(reactCreateElement(ReactComponent, props))
@@ -300,7 +301,7 @@ async function main() {
       try {
         ReactComponent = await loadReactComponent(require, descriptor);
         VueComponent = await loadVueComponent(vite, descriptor);
-        fixtures = await loadFixtures(vite, descriptor);
+        fixtures = await prepareChildren(await loadFixtures(vite, descriptor), vite, require);
       } catch (error) {
         // 官方没有对应 React 组件导出（如 Layer 只有 hook + provider）时，
         // L2 不适用：记为 n/a 并跳过，不计入失败。

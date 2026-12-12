@@ -1,0 +1,119 @@
+{
+  "format": "syntrofic/css-spec@1",
+  "component": "SelectableCardGroup",
+  "sources": [
+    "src/SelectableCardGroup/SelectableCardGroup.tsx",
+    "src/SelectableCardGroup/index.ts"
+  ],
+  "source": "src/SelectableCardGroup/SelectableCardGroup.tsx",
+  "importedStyleModules": [
+    {
+      "module": "src/theme/tokens.stylex.ts",
+      "names": [
+        "spacingVars"
+      ],
+      "spec": "theme.json"
+    }
+  ],
+  "componentDependencies": [
+    {
+      "component": "Field",
+      "module": "src/Field/Field.tsx",
+      "names": [
+        "Field",
+        "useFieldInputStyling"
+      ],
+      "spec": "Field.json"
+    }
+  ],
+  "tokens": [
+    "--spacing-3"
+  ],
+  "markers": {},
+  "scopes": [
+    {
+      "id": "SelectableCardGroup#styles",
+      "file": "src/SelectableCardGroup/SelectableCardGroup.tsx",
+      "variable": "styles",
+      "styles": {
+        "group": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "wrap"
+          },
+          {
+            "prop": "gap",
+            "value": "var(--spacing-3)"
+          }
+        ],
+        "vertical": [
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          },
+          {
+            "prop": "flex-wrap",
+            "value": "nowrap"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "group": {
+          "file": "src/SelectableCardGroup/SelectableCardGroup.tsx",
+          "line": 51
+        },
+        "vertical": {
+          "file": "src/SelectableCardGroup/SelectableCardGroup.tsx",
+          "line": 56
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    }
+  ],
+  "styleKeys": {
+    "group": {
+      "file": "src/SelectableCardGroup/SelectableCardGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "gap": "var(--spacing-3)"
+      }
+    },
+    "vertical": {
+      "file": "src/SelectableCardGroup/SelectableCardGroup.tsx",
+      "group": "styles",
+      "declarations": {
+        "flex-direction": "column",
+        "flex-wrap": "nowrap"
+      }
+    }
+  },
+  "keyAliases": {},
+  "unparsed": [],
+  "stats": {
+    "scopes": 1,
+    "styleKeys": 2,
+    "expectedStyleKeys": 2,
+    "styleKeyCoveragePercent": 100,
+    "dynamicStyleKeys": 0,
+    "declarations": 5,
+    "staticDeclarations": 5,
+    "dynamicDeclarations": 0,
+    "runtimeExpressionDeclarations": 0,
+    "unparsed": 0,
+    "runtimeExpressionsLogged": 0,
+    "keyframes": 0,
+    "tokens": 1,
+    "coveragePercent": 100
+  }
+}

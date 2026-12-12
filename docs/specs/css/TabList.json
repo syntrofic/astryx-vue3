@@ -7,7 +7,8 @@
     "src/TabList/TabListContext.ts",
     "src/TabList/TabMenu.tsx",
     "src/TabList/index.ts",
-    "src/TabList/tab.markers.stylex.ts"
+    "src/TabList/tab.markers.stylex.ts",
+    "src/TabList/tabFocusRing.stylex.ts"
   ],
   "source": "src/TabList/Tab.tsx",
   "importedStyleModules": [
@@ -29,6 +30,14 @@
       "spec": "theme.json"
     },
     {
+      "module": "src/Layout/edgeCompensation.internal.stylex.ts",
+      "names": [
+        "tabEdgeStop",
+        "tabListEdge"
+      ],
+      "spec": "Layout.json"
+    },
+    {
       "module": "src/utils/interactionOverlay.stylex.ts",
       "names": [
         "interactionOverlayStyles"
@@ -48,6 +57,13 @@
         "menuTouchActionStyles"
       ],
       "spec": "DropdownMenu.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -93,8 +109,13 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_press-paint-image",
     "--_tab-indicator-bottom",
+    "--_tab-inset-inline-end",
+    "--_tab-inset-inline-start",
+    "--_tab-reach-end",
+    "--_tab-reach-start",
     "--_tab-strip-bleed",
     "--border-width",
     "--color-accent",
@@ -105,8 +126,6 @@
     "--color-overlay-pressed",
     "--color-text-primary",
     "--color-text-secondary",
-    "--container-padding-inline-end",
-    "--container-padding-inline-start",
     "--duration-fast",
     "--duration-medium",
     "--ease-standard",
@@ -150,6 +169,10 @@
             "value": "relative"
           },
           {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
             "prop": "display",
             "value": "inline-flex"
           },
@@ -166,8 +189,16 @@
             "value": "var(--spacing-1)"
           },
           {
-            "prop": "padding-inline",
+            "prop": "--_tab-inset-inline-start",
             "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "--_tab-inset-inline-end",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--_tab-inset-inline-start) var(--_tab-inset-inline-end)"
           },
           {
             "prop": "background-color",
@@ -236,6 +267,10 @@
             "value": "absolute"
           },
           {
+            "prop": "z-index",
+            "value": "-1"
+          },
+          {
             "prop": "inset",
             "value": "0"
           },
@@ -293,11 +328,11 @@
           },
           {
             "prop": "inset-inline-start",
-            "value": "var(--spacing-3)"
+            "value": "var(--_tab-inset-inline-start)"
           },
           {
             "prop": "inset-inline-end",
-            "value": "var(--spacing-3)"
+            "value": "var(--_tab-inset-inline-end)"
           },
           {
             "prop": "height",
@@ -527,47 +562,47 @@
       "styleLocations": {
         "base": {
           "file": "src/TabList/Tab.tsx",
-          "line": 112
+          "line": 114
         },
         "Tab.styles.hoverBg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 138
+          "line": 150
         },
         "selected": {
           "file": "src/TabList/Tab.tsx",
-          "line": 183
+          "line": 196
         },
         "Tab.styles.indicator": {
           "file": "src/TabList/Tab.tsx",
-          "line": 187
+          "line": 200
         },
         "Tab.styles.indicatorSelected": {
           "file": "src/TabList/Tab.tsx",
-          "line": 203
+          "line": 218
         },
         "indicatorUnselected": {
           "file": "src/TabList/Tab.tsx",
-          "line": 207
+          "line": 222
         },
         "icon": {
           "file": "src/TabList/Tab.tsx",
-          "line": 211
+          "line": 226
         },
         "labelContainer": {
           "file": "src/TabList/Tab.tsx",
-          "line": 220
+          "line": 235
         },
         "labelText": {
           "file": "src/TabList/Tab.tsx",
-          "line": 224
+          "line": 239
         },
         "labelSizer": {
           "file": "src/TabList/Tab.tsx",
-          "line": 229
+          "line": 244
         },
         "endContentWrapper": {
           "file": "src/TabList/Tab.tsx",
-          "line": 237
+          "line": 252
         }
       },
       "keyframes": {},
@@ -609,15 +644,15 @@
       "styleLocations": {
         "Tab.sizeStyles.sm": {
           "file": "src/TabList/Tab.tsx",
-          "line": 247
+          "line": 262
         },
         "Tab.sizeStyles.md": {
           "file": "src/TabList/Tab.tsx",
-          "line": 248
+          "line": 263
         },
         "Tab.sizeStyles.lg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 249
+          "line": 264
         }
       },
       "keyframes": {},
@@ -659,15 +694,15 @@
       "styleLocations": {
         "Tab.hoverSizeStyles.sm": {
           "file": "src/TabList/Tab.tsx",
-          "line": 255
+          "line": 270
         },
         "Tab.hoverSizeStyles.md": {
           "file": "src/TabList/Tab.tsx",
-          "line": 256
+          "line": 271
         },
         "Tab.hoverSizeStyles.lg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 257
+          "line": 272
         }
       },
       "keyframes": {},
@@ -707,11 +742,11 @@
       "styleLocations": {
         "hug": {
           "file": "src/TabList/Tab.tsx",
-          "line": 264
+          "line": 279
         },
         "layoutStyles.fill": {
           "file": "src/TabList/Tab.tsx",
-          "line": 267
+          "line": 282
         }
       },
       "keyframes": {},
@@ -765,15 +800,60 @@
       "styleLocations": {
         "iconSizeStyles.sm": {
           "file": "src/TabList/Tab.tsx",
-          "line": 274
+          "line": 289
         },
         "iconSizeStyles.md": {
           "file": "src/TabList/Tab.tsx",
-          "line": 275
+          "line": 290
         },
         "iconSizeStyles.lg": {
           "file": "src/TabList/Tab.tsx",
-          "line": 276
+          "line": 291
+        }
+      },
+      "keyframes": {},
+      "markers": {
+        "tabScope": {
+          "name": "tabScope",
+          "module": "src/TabList/tab.markers.stylex.ts"
+        }
+      },
+      "unparsed": []
+    },
+    {
+      "id": "tabFocusRing#tabFocusRing",
+      "file": "src/TabList/tabFocusRing.stylex.ts",
+      "variable": "tabFocusRing",
+      "styles": {
+        "inside": [
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "inside": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-offset",
+                "value": "calc(0px - var(--focus-outline-width) - 2px)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "inside": {
+          "file": "src/TabList/tabFocusRing.stylex.ts",
+          "line": 21
         }
       },
       "keyframes": {},
@@ -920,14 +1000,6 @@
             "value": "calc(-1 * (max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)))))"
           },
           {
-            "prop": "padding-inline",
-            "value": "var(--_tab-strip-bleed)"
-          },
-          {
-            "prop": "margin-inline",
-            "value": "calc(-1 * (var(--_tab-strip-bleed)))"
-          },
-          {
             "prop": "mask-image",
             "value": "none"
           },
@@ -942,16 +1014,6 @@
           {
             "prop": "transition-timing-function",
             "value": "var(--ease-standard)"
-          }
-        ],
-        "fullBleedStrip": [
-          {
-            "prop": "padding-inline-start",
-            "value": "calc(var(--_tab-strip-bleed, 0px) + max(var(--container-padding-inline-start, 0px) - var(--spacing-3), 0px))"
-          },
-          {
-            "prop": "padding-inline-end",
-            "value": "calc(var(--_tab-strip-bleed, 0px) + max(var(--container-padding-inline-end, 0px) - var(--spacing-3), 0px))"
           }
         ],
         "fadeStart": [
@@ -1029,31 +1091,13 @@
         "arrowStart": [
           {
             "prop": "inset-inline-start",
-            "value": "0"
+            "value": "calc(-1 * var(--_tab-reach-start))"
           }
         ],
         "arrowEnd": [
           {
             "prop": "inset-inline-end",
-            "value": "0"
-          }
-        ],
-        "fullBleed": [
-          {
-            "prop": "margin-inline-start",
-            "value": "calc(-1 * var(--container-padding-inline-start, 0px))"
-          },
-          {
-            "prop": "margin-inline-end",
-            "value": "calc(-1 * var(--container-padding-inline-end, 0px))"
-          },
-          {
-            "prop": "max-width",
-            "value": "none"
-          },
-          {
-            "prop": "width",
-            "value": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))"
+            "value": "calc(-1 * var(--_tab-reach-end))"
           }
         ]
       },
@@ -1061,9 +1105,9 @@
         "stripScroll": [
           {
             "path": [
-              ":has(:focus-visible)"
+              ":has(:focus-visible:not([data-tab-value], [data-tab-menu]))"
             ],
-            "suffix": ":has(:focus-visible)",
+            "suffix": ":has(:focus-visible:not([data-tab-value], [data-tab-menu]))",
             "decls": [
               {
                 "prop": "--_tab-strip-bleed",
@@ -1163,55 +1207,47 @@
       "styleLocations": {
         "nav": {
           "file": "src/TabList/TabList.tsx",
-          "line": 235
+          "line": 283
         },
         "TabList.styles.fill": {
           "file": "src/TabList/TabList.tsx",
-          "line": 243
+          "line": 291
         },
         "divider": {
           "file": "src/TabList/TabList.tsx",
-          "line": 246
+          "line": 294
         },
         "strip": {
           "file": "src/TabList/TabList.tsx",
-          "line": 259
+          "line": 307
         },
         "stripScroll": {
           "file": "src/TabList/TabList.tsx",
-          "line": 273
-        },
-        "fullBleedStrip": {
-          "file": "src/TabList/TabList.tsx",
-          "line": 306
+          "line": 321
         },
         "fadeStart": {
           "file": "src/TabList/TabList.tsx",
-          "line": 310
+          "line": 347
         },
         "fadeEnd": {
           "file": "src/TabList/TabList.tsx",
-          "line": 316
+          "line": 353
         },
         "fadeBoth": {
           "file": "src/TabList/TabList.tsx",
-          "line": 322
+          "line": 359
         },
         "arrow": {
           "file": "src/TabList/TabList.tsx",
-          "line": 325
+          "line": 362
         },
         "arrowStart": {
           "file": "src/TabList/TabList.tsx",
-          "line": 355
+          "line": 393
         },
         "arrowEnd": {
           "file": "src/TabList/TabList.tsx",
-          "line": 358
-        },
-        "fullBleed": {
-          "file": "src/TabList/TabList.tsx",
-          "line": 361
+          "line": 396
         }
       },
       "keyframes": {},
@@ -1265,15 +1301,15 @@
       "styleLocations": {
         "arrowSizeStyles.sm": {
           "file": "src/TabList/TabList.tsx",
-          "line": 374
+          "line": 402
         },
         "arrowSizeStyles.md": {
           "file": "src/TabList/TabList.tsx",
-          "line": 378
+          "line": 406
         },
         "arrowSizeStyles.lg": {
           "file": "src/TabList/TabList.tsx",
-          "line": 382
+          "line": 410
         }
       },
       "keyframes": {},
@@ -1296,6 +1332,10 @@
             "value": "relative"
           },
           {
+            "prop": "isolation",
+            "value": "isolate"
+          },
+          {
             "prop": "flex-shrink",
             "value": "0"
           },
@@ -1316,8 +1356,16 @@
             "value": "var(--spacing-1)"
           },
           {
-            "prop": "padding-inline",
+            "prop": "--_tab-inset-inline-start",
             "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "--_tab-inset-inline-end",
+            "value": "var(--spacing-3)"
+          },
+          {
+            "prop": "padding-inline",
+            "value": "var(--_tab-inset-inline-start) var(--_tab-inset-inline-end)"
           },
           {
             "prop": "background-color",
@@ -1447,11 +1495,11 @@
           },
           {
             "prop": "inset-inline-start",
-            "value": "var(--spacing-3)"
+            "value": "var(--_tab-inset-inline-start)"
           },
           {
             "prop": "inset-inline-end",
-            "value": "var(--spacing-3)"
+            "value": "var(--_tab-inset-inline-end)"
           },
           {
             "prop": "height",
@@ -1492,6 +1540,10 @@
           {
             "prop": "position",
             "value": "absolute"
+          },
+          {
+            "prop": "z-index",
+            "value": "-1"
           },
           {
             "prop": "inset",
@@ -1551,7 +1603,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -1783,76 +1835,90 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "chevronIcon": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "trigger": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 78
+          "line": 81
         },
         "triggerSelected": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 105
+          "line": 118
         },
         "triggerLabel": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 109
+          "line": 122
         },
         "triggerLabelText": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 115
+          "line": 128
         },
         "triggerLabelSizer": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 119
+          "line": 132
         },
         "TabMenu.styles.indicator": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 126
+          "line": 139
         },
         "TabMenu.styles.indicatorSelected": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 141
+          "line": 155
         },
         "TabMenu.styles.hoverBg": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 145
+          "line": 159
         },
         "chevron": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 162
+          "line": 177
         },
         "chevronIcon": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 169
+          "line": 184
         },
         "chevronOpen": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 174
+          "line": 192
         },
         "dropdown": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 177
+          "line": 195
         },
         "menuItem": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 186
+          "line": 204
         },
         "menuItemSelected": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 213
+          "line": 231
         },
         "menuItemContent": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 216
+          "line": 234
         },
         "itemCheckmark": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 221
+          "line": 239
         },
         "menuHeading": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 227
+          "line": 245
         }
       },
       "keyframes": {},
@@ -1894,15 +1960,15 @@
       "styleLocations": {
         "TabMenu.sizeStyles.sm": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 240
+          "line": 258
         },
         "TabMenu.sizeStyles.md": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 241
+          "line": 259
         },
         "TabMenu.sizeStyles.lg": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 242
+          "line": 260
         }
       },
       "keyframes": {},
@@ -1944,15 +2010,15 @@
       "styleLocations": {
         "TabMenu.hoverSizeStyles.sm": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 248
+          "line": 266
         },
         "TabMenu.hoverSizeStyles.md": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 249
+          "line": 267
         },
         "TabMenu.hoverSizeStyles.lg": {
           "file": "src/TabList/TabMenu.tsx",
-          "line": 250
+          "line": 268
         }
       },
       "keyframes": {},
@@ -1971,11 +2037,14 @@
       "group": "styles",
       "declarations": {
         "position": "relative",
+        "isolation": "isolate",
         "display": "inline-flex",
         "align-items": "center",
         "justify-content": "center",
         "gap": "var(--spacing-1)",
-        "padding-inline": "var(--spacing-3)",
+        "--_tab-inset-inline-start": "var(--spacing-3)",
+        "--_tab-inset-inline-end": "var(--spacing-3)",
+        "padding-inline": "var(--_tab-inset-inline-start) var(--_tab-inset-inline-end)",
         "background-color": "transparent",
         "border-width": "0",
         "border-style": "none",
@@ -2001,6 +2070,7 @@
       "group": "styles",
       "declarations": {
         "position": "absolute",
+        "z-index": "-1",
         "inset": "0",
         "margin": "auto",
         "width": "100%",
@@ -2031,8 +2101,8 @@
       "declarations": {
         "position": "absolute",
         "bottom": "var(--_tab-indicator-bottom, -1px)",
-        "inset-inline-start": "var(--spacing-3)",
-        "inset-inline-end": "var(--spacing-3)",
+        "inset-inline-start": "var(--_tab-inset-inline-start)",
+        "inset-inline-end": "var(--_tab-inset-inline-end)",
         "height": "2px",
         "border-radius": "var(--radius-full)",
         "pointer-events": "none",
@@ -2250,8 +2320,6 @@
         "margin-block-start": "calc(-1 * (var(--_tab-strip-bleed)))",
         "padding-block-end": "max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)))",
         "margin-block-end": "calc(-1 * (max(var(--_tab-strip-bleed), calc(-1 * var(--_tab-indicator-bottom, -1px)))))",
-        "padding-inline": "var(--_tab-strip-bleed)",
-        "margin-inline": "calc(-1 * (var(--_tab-strip-bleed)))",
         "mask-image": "none",
         "transition-property": "mask-image",
         "transition-duration": [
@@ -2259,14 +2327,6 @@
           "0ms"
         ],
         "transition-timing-function": "var(--ease-standard)"
-      }
-    },
-    "fullBleedStrip": {
-      "file": "src/TabList/TabList.tsx",
-      "group": "styles",
-      "declarations": {
-        "padding-inline-start": "calc(var(--_tab-strip-bleed, 0px) + max(var(--container-padding-inline-start, 0px) - var(--spacing-3), 0px))",
-        "padding-inline-end": "calc(var(--_tab-strip-bleed, 0px) + max(var(--container-padding-inline-end, 0px) - var(--spacing-3), 0px))"
       }
     },
     "fadeStart": {
@@ -2328,24 +2388,14 @@
       "file": "src/TabList/TabList.tsx",
       "group": "styles",
       "declarations": {
-        "inset-inline-start": "0"
+        "inset-inline-start": "calc(-1 * var(--_tab-reach-start))"
       }
     },
     "arrowEnd": {
       "file": "src/TabList/TabList.tsx",
       "group": "styles",
       "declarations": {
-        "inset-inline-end": "0"
-      }
-    },
-    "fullBleed": {
-      "file": "src/TabList/TabList.tsx",
-      "group": "styles",
-      "declarations": {
-        "margin-inline-start": "calc(-1 * var(--container-padding-inline-start, 0px))",
-        "margin-inline-end": "calc(-1 * var(--container-padding-inline-end, 0px))",
-        "max-width": "none",
-        "width": "calc(100% + var(--container-padding-inline-start, 0px) + var(--container-padding-inline-end, 0px))"
+        "inset-inline-end": "calc(-1 * var(--_tab-reach-end))"
       }
     },
     "arrowSizeStyles.sm": {
@@ -2377,12 +2427,15 @@
       "group": "styles",
       "declarations": {
         "position": "relative",
+        "isolation": "isolate",
         "flex-shrink": "0",
         "display": "inline-flex",
         "align-items": "center",
         "justify-content": "center",
         "gap": "var(--spacing-1)",
-        "padding-inline": "var(--spacing-3)",
+        "--_tab-inset-inline-start": "var(--spacing-3)",
+        "--_tab-inset-inline-end": "var(--spacing-3)",
+        "padding-inline": "var(--_tab-inset-inline-start) var(--_tab-inset-inline-end)",
         "background-color": "transparent",
         "border-width": "0",
         "border-style": "none",
@@ -2445,8 +2498,8 @@
       "declarations": {
         "position": "absolute",
         "bottom": "var(--_tab-indicator-bottom, -1px)",
-        "inset-inline-start": "var(--spacing-3)",
-        "inset-inline-end": "var(--spacing-3)",
+        "inset-inline-start": "var(--_tab-inset-inline-start)",
+        "inset-inline-end": "var(--_tab-inset-inline-end)",
         "height": "2px",
         "border-radius": "var(--radius-full)",
         "pointer-events": "none",
@@ -2468,6 +2521,7 @@
       "group": "styles",
       "declarations": {
         "position": "absolute",
+        "z-index": "-1",
         "inset": "0",
         "margin": "auto",
         "width": "100%",
@@ -2496,7 +2550,10 @@
       "group": "styles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -2627,6 +2684,16 @@
       "declarations": {
         "min-height": "var(--size-element-lg)"
       }
+    },
+    "inside": {
+      "file": "src/TabList/tabFocusRing.stylex.ts",
+      "group": "tabFocusRing",
+      "declarations": {
+        "outline-offset": [
+          "0",
+          "calc(0px - var(--focus-outline-width) - 2px)"
+        ]
+      }
     }
   },
   "keyAliases": {
@@ -2737,19 +2804,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 10,
-    "styleKeys": 61,
-    "expectedStyleKeys": 61,
+    "scopes": 11,
+    "styleKeys": 60,
+    "expectedStyleKeys": 60,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 271,
-    "staticDeclarations": 271,
+    "declarations": 274,
+    "staticDeclarations": 274,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 38,
+    "tokens": 41,
     "coveragePercent": 100
   }
 }

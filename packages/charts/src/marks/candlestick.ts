@@ -6,10 +6,11 @@
  *   scales; candles missing any OHLC field are skipped rather than drawn to 0.
  */
 import {h as svg} from 'vue';
-import type {SeriesDef, ResolvedPoint, SeriesContext} from '../types';
+import type {ChartValueFormat, SeriesDef, ResolvedPoint, SeriesContext} from '../types';
 import {xPixel, isBandScale} from '../utils';
 
 export interface CandlestickOptions {
+  formatValue?: ChartValueFormat;
   open: string;
   high: string;
   low: string;
@@ -53,6 +54,7 @@ export function candlestick(options: CandlestickOptions): SeriesDef {
     type: 'candlestick',
     key: `ohlc-${options.close}`,
     dataKeys: [options.open, options.high, options.low, options.close],
+    formatValue: options.formatValue,
     layout: {},
 
     resolve(ctx) {

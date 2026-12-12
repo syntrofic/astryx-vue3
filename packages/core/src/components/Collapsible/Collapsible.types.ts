@@ -60,6 +60,16 @@ export interface UseCollapsibleOptions {
 }
 
 /** `useCollapsible` 的返回值（官方 `UseCollapsibleReturn`）。 */
+export interface CollapsibleTriggerProps {
+  onClick?: () => void;
+  'aria-expanded'?: boolean;
+  'aria-controls': string;
+}
+
+export interface CollapsibleRegionProps {
+  id: string;
+}
+
 export interface UseCollapsibleReturn {
   /** Whether collapsible behavior is enabled. */
   isEnabled: boolean;
@@ -67,6 +77,9 @@ export interface UseCollapsibleReturn {
   isOpen: ComputedRef<boolean>;
   /** Toggle the open/closed state. */
   toggle: () => void;
+  setIsOpen: (next: boolean) => void;
+  triggerProps: CollapsibleTriggerProps;
+  regionProps: CollapsibleRegionProps;
 }
 
 /**

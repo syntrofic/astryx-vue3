@@ -45,9 +45,9 @@ export interface StreamGLOptions {
   lineWidth?: number;
   opacity?: number;
   /**
-   * Receives the push/clear handle. This is the documented Vue form of the
-   * official React `MutableRefObject`: a writable Vue ref, a function ref, or
-   * a mutable object with a `current` field are all accepted.
+   * Receives the push/clear handle through a writable Vue ref, a callback,
+   * or a mutable object with a `current` field. On detach, the callback's
+   * cleanup runs, or the callback receives null if it supplied no cleanup.
    */
   handleRef?: VueRef<StreamGLHandle>;
 }

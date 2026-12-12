@@ -139,7 +139,7 @@ import {Spinner} from '../Spinner';
 import {FieldStatus} from '../FieldStatus';
 import {FieldLabel} from '../Field';
 import {VisuallyHidden} from '../VisuallyHidden';
-import {useTooltip} from '../Tooltip';
+import {useTooltipInternal} from '../Tooltip/useTooltip';
 import {textChangeEvent} from '../TextInput';
 import {CheckboxRowPressContext} from './CheckboxRowPressContext';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
@@ -523,7 +523,8 @@ const DisabledMessageTooltip = defineComponent({
     inputEl: {type: Object as PropType<HTMLElement | null>, default: null},
   },
   setup(dp) {
-    const tooltip = useTooltip({
+    const tooltip = useTooltipInternal({
+      id: () => dp.messageId,
       placement: 'above',
       // The container row is not naturally focusable; focusin bubbles up
       // from the native checkbox, so always attach focus listeners.
@@ -543,7 +544,7 @@ const DisabledMessageTooltip = defineComponent({
       tooltip.interactionRef(null);
       tooltip.positionRef(null);
     });
-    return () => tooltip.renderTooltip(h('span', {id: dp.messageId}, dp.message));
+    return () => tooltip.renderTooltip(dp.message);
   },
 });
 </script>

@@ -548,6 +548,14 @@
         ],
         "textValue": [
           {
+            "prop": "display",
+            "value": "inline-block"
+          },
+          {
+            "prop": "text-align",
+            "value": "end"
+          },
+          {
             "prop": "font-family",
             "value": "var(--font-family-body)"
           },
@@ -951,191 +959,211 @@
           }
         ]
       },
-      "dynamic": {},
+      "dynamic": {
+        "textValueReserve": {
+          "params": [
+            "minInlineSize"
+          ],
+          "decls": [
+            {
+              "prop": "min-inline-size",
+              "value": "minInlineSize",
+              "dynamic": true,
+              "numericUnit": "px"
+            }
+          ],
+          "selectors": [],
+          "media": []
+        }
+      },
       "styleLocations": {
         "sliderRow": {
           "file": "src/Slider/Slider.tsx",
-          "line": 233
+          "line": 252
         },
         "trackContainer": {
           "file": "src/Slider/Slider.tsx",
-          "line": 238
+          "line": 257
         },
         "travelBox": {
           "file": "src/Slider/Slider.tsx",
-          "line": 265
+          "line": 284
         },
         "valueAnchor": {
           "file": "src/Slider/Slider.tsx",
-          "line": 276
+          "line": 295
         },
         "valueAnchorHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 282
+          "line": 301
         },
         "valueAnchorVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 286
+          "line": 305
         },
         "trackContainerHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 290
+          "line": 309
         },
         "trackContainerVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 307
+          "line": 326
         },
         "trackContainerDisabled": {
           "file": "src/Slider/Slider.tsx",
-          "line": 327
+          "line": 346
         },
         "track": {
           "file": "src/Slider/Slider.tsx",
-          "line": 331
+          "line": 350
         },
         "trackHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 336
+          "line": 355
         },
         "trackVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 343
+          "line": 362
         },
         "fillClip": {
           "file": "src/Slider/Slider.tsx",
-          "line": 353
+          "line": 372
         },
         "fillClipHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 359
+          "line": 378
         },
         "fillClipVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 366
+          "line": 385
         },
         "fillMover": {
           "file": "src/Slider/Slider.tsx",
-          "line": 371
+          "line": 390
         },
         "fillMoverRangeStartHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 379
+          "line": 398
         },
         "fillMoverRangeStartVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 383
+          "line": 402
         },
         "fillMoverRangeHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 387
+          "line": 406
         },
         "fillMoverRangeVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 393
+          "line": 412
         },
         "filledTrack": {
           "file": "src/Slider/Slider.tsx",
-          "line": 396
+          "line": 415
         },
         "filledTrackHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 402
+          "line": 421
         },
         "filledTrackVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 406
+          "line": 425
         },
         "filledTrackSingleHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 411
+          "line": 430
         },
         "filledTrackSingleVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 417
+          "line": 436
         },
         "filledTrackRangeHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 422
+          "line": 441
         },
         "filledTrackRangeVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 428
+          "line": 447
         },
         "thumb": {
           "file": "src/Slider/Slider.tsx",
-          "line": 431
+          "line": 450
         },
         "thumbHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 450
+          "line": 469
         },
         "thumbHit": {
           "file": "src/Slider/Slider.tsx",
-          "line": 470
+          "line": 489
         },
         "thumbVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 480
+          "line": 499
         },
         "thumbHover": {
           "file": "src/Slider/Slider.tsx",
-          "line": 487
+          "line": 506
         },
         "thumbPressed": {
           "file": "src/Slider/Slider.tsx",
-          "line": 501
+          "line": 520
         },
         "thumbDisabled": {
           "file": "src/Slider/Slider.tsx",
-          "line": 504
+          "line": 523
         },
         "textValue": {
           "file": "src/Slider/Slider.tsx",
-          "line": 508
+          "line": 527
+        },
+        "textValueReserve": {
+          "file": "src/Slider/Slider.tsx",
+          "line": 538
         },
         "marksContainer": {
           "file": "src/Slider/Slider.tsx",
-          "line": 516
+          "line": 539
         },
         "marksContainerHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 519
+          "line": 542
         },
         "marksContainerVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 524
+          "line": 547
         },
         "mark": {
           "file": "src/Slider/Slider.tsx",
-          "line": 529
+          "line": 552
         },
         "markFilled": {
           "file": "src/Slider/Slider.tsx",
-          "line": 537
+          "line": 560
         },
         "markHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 540
+          "line": 563
         },
         "markVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 548
+          "line": 571
         },
         "markLabel": {
           "file": "src/Slider/Slider.tsx",
-          "line": 553
+          "line": 576
         },
         "markLabelHorizontal": {
           "file": "src/Slider/Slider.tsx",
-          "line": 561
+          "line": 584
         },
         "markLabelVertical": {
           "file": "src/Slider/Slider.tsx",
-          "line": 568
+          "line": 591
         },
         "sliderRowMarkLabels": {
           "file": "src/Slider/Slider.tsx",
-          "line": 576
+          "line": 599
         }
       },
       "keyframes": {},
@@ -1486,12 +1514,28 @@
       "file": "src/Slider/Slider.tsx",
       "group": "styles",
       "declarations": {
+        "display": "inline-block",
+        "text-align": "end",
         "font-family": "var(--font-family-body)",
         "font-size": "var(--text-label-size)",
         "line-height": "var(--text-label-leading)",
         "color": "var(--color-text-primary)",
         "white-space": "nowrap",
         "flex-shrink": "0"
+      }
+    },
+    "textValueReserve": {
+      "file": "src/Slider/Slider.tsx",
+      "group": "styles",
+      "dynamic": true,
+      "params": [
+        "minInlineSize"
+      ],
+      "declarations": {
+        "min-inline-size": {
+          "unresolved": true,
+          "expression": "minInlineSize"
+        }
       }
     },
     "marksContainer": {
@@ -1602,13 +1646,13 @@
   "unparsed": [],
   "stats": {
     "scopes": 1,
-    "styleKeys": 46,
-    "expectedStyleKeys": 46,
+    "styleKeys": 47,
+    "expectedStyleKeys": 47,
     "styleKeyCoveragePercent": 100,
-    "dynamicStyleKeys": 0,
-    "declarations": 151,
-    "staticDeclarations": 151,
-    "dynamicDeclarations": 0,
+    "dynamicStyleKeys": 1,
+    "declarations": 154,
+    "staticDeclarations": 153,
+    "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,

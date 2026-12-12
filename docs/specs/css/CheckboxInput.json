@@ -103,14 +103,6 @@
         "useTooltip"
       ],
       "spec": "Tooltip.json"
-    },
-    {
-      "component": "VisuallyHidden",
-      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
-      "names": [
-        "VisuallyHidden"
-      ],
-      "spec": "VisuallyHidden.json"
     }
   ],
   "tokens": [
@@ -384,55 +376,55 @@
       "styleLocations": {
         "container": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 86
+          "line": 85
         },
         "containerLabelHidden": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 95
+          "line": 94
         },
         "hitAreaHost": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 99
+          "line": 98
         },
         "indicatorRowPressImage": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 105
+          "line": 104
         },
         "checkboxWrapper": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 114
+          "line": 113
         },
         "indicatorPressOverlay": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 132
+          "line": 131
         },
         "indicatorRowPressOverlay": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 150
+          "line": 149
         },
         "indicatorSlot": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 159
+          "line": 158
         },
         "input": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 162
+          "line": 161
         },
         "inputCoarse": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 174
+          "line": 173
         },
         "inputDisabled": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 180
+          "line": 179
         },
         "labelWrapper": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 183
+          "line": 182
         },
         "description": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 187
+          "line": 186
         }
       },
       "keyframes": {},
@@ -480,11 +472,11 @@
       "styleLocations": {
         "sm": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 197
+          "line": 196
         },
         "md": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 201
+          "line": 200
         }
       },
       "keyframes": {},
@@ -527,7 +519,7 @@
       "styleLocations": {
         "width": {
           "file": "src/CheckboxInput/CheckboxInput.tsx",
-          "line": 328
+          "line": 327
         }
       },
       "keyframes": {},

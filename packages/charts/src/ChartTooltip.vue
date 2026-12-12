@@ -1,14 +1,17 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, onScopeDispose, shallowRef, useTemplateRef, watch} from 'vue';
-import {HStack, Text, VStack} from '@syntrofic/core';
+import {HStack} from '@syntrofic/core/HStack';
+import {Text} from '@syntrofic/core/Text';
+import {VStack} from '@syntrofic/core/VStack';
 import {Layer} from '@syntrofic/core/Layer';
 import {observeResize} from '@syntrofic/core/utils';
 import type {ChartTooltipProps} from './chrome.types';
 import ChartSwatch from './ChartSwatch.vue';
-import {useChart} from './ChartContext';
+import {useChart, useChartValueText} from './ChartContext';
 import {swatchVariantForType} from './swatch';
-import {deriveTooltipSeriesValues, shouldRenderHoverDot} from './tooltip';
+import {deriveTooltipSeriesValues, hasMultiplePrimarySeries, shouldRenderHoverDot} from './tooltip';
+import {formatValueText} from './valueText';
 import type {ChartPointerEvent} from './types';
 import {isBandScale, xPixel} from './utils';
 
@@ -16,6 +19,7 @@ const props = withDefaults(defineProps<ChartTooltipProps>(), {
   series: () => [], hoverIndicator: true, showHoverDots: true, placement: 'auto',
 });
 const chart = useChart();
+const textContext = useChartValueText();
 const hoveredIndex = shallowRef<number | null>(null);
 let nearest: ChartPointerEvent['nearest'] = null;
 const coordinates = shallowRef({x: 0, y: 0});
@@ -24,7 +28,11 @@ const portal = computed(() => chart.svgRef.value?.parentElement ?? null);
 const datum = computed(() => hoveredIndex.value == null ? undefined : chart.data[hoveredIndex.value]);
 const xValue = computed(() => datum.value?.[chart.xKey]);
 const keys = computed(() => new Set(chart.resolved.keys()));
-const rows = computed(() => deriveTooltipSeriesValues(props.series, datum.value, keys.value));
+const rows = computed(() => deriveTooltipSeriesValues(props.series, datum.value, keys.value, textContext));
+const labelRows = computed(() => hasMultiplePrimarySeries(props.series));
+const xText = computed(() => datum.value && !props.render
+  ? formatValueText(xValue.value, chart.formatXValue, textContext)
+  : '');
 const content = computed(() => datum.value && props.render ? props.render(xValue.value, rows.value) : null);
 const showCard = computed(() => datum.value != null && (!props.render || content.value != null));
 // 官方 cardContent 条件：仅有悬停 datum 时填充内容；render 返回 null 时内容为空（与官方一致）。
@@ -109,13 +117,13 @@ const dots = computed(() => {
         <template v-if="hasContent">
           <component :is="renderContent" v-if="render" />
           <VStack v-else :gap="1">
-            <Text type="body" weight="semibold">{{ String(xValue) }}</Text>
-            <Text v-if="rows.length === 1" type="supporting">{{ String(rows[0]?.value) }}</Text>
+            <Text type="body" weight="semibold">{{ xText }}</Text>
+            <Text v-if="rows.length === 1 && !labelRows" type="supporting">{{ rows[0]?.formattedValue }}</Text>
             <VStack v-else :gap="1">
               <HStack v-for="(row, index) in rows" :key="row.key + '-' + index" :gap="2" :vAlign="'center'">
                 <ChartSwatch :color="row.color" :variant="swatchVariantForType(row.type)" />
                 <Text type="supporting">{{ row.label }}</Text>
-                <Text type="supporting" weight="semibold">{{ String(row.value) }}</Text>
+                <Text type="supporting" weight="semibold">{{ row.formattedValue }}</Text>
               </HStack>
             </VStack>
           </VStack>

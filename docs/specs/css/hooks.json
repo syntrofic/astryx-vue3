@@ -43,6 +43,7 @@
     "src/hooks/useCommittedRef.ts",
     "src/hooks/useContainerReveal.ts",
     "src/hooks/useDevWarning.ts",
+    "src/hooks/useDraftState.ts",
     "src/hooks/useDragToSnapPoints.ts",
     "src/hooks/useEntryAnimation.ts",
     "src/hooks/useFocusReturnVisibility.ts",
@@ -98,6 +99,20 @@
       "spec": "theme.json"
     },
     {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
+    },
+    {
+      "module": "src/Layer/layerViewportInset.stylex.ts",
+      "names": [
+        "layerViewportInset"
+      ],
+      "spec": "Layer.json"
+    },
+    {
       "module": "src/utils/focusOutline.stylex.ts",
       "names": [
         "focusOutlineStyles"
@@ -134,8 +149,8 @@
       "component": "Layer",
       "module": "src/Layer/useLayerDismissal.ts",
       "names": [
-        "useLayer",
-        "useLayerDismissal"
+        "useLayerDismissal",
+        "useLayerInternal"
       ],
       "spec": "Layer.json"
     },
@@ -149,6 +164,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_conceal-opacity",
     "--_fade-delay",
     "--_hover-delay",
@@ -162,6 +178,8 @@
     "--_scroll-fade-length",
     "--_scroll-fade-start-0",
     "--_scroll-fade-start-1",
+    "--astryx-layer-inset-inline-end",
+    "--astryx-layer-inset-inline-start",
     "--color-background-popover",
     "--color-text-secondary",
     "--duration-fast",
@@ -172,6 +190,7 @@
     "--shadow-low",
     "--spacing-1",
     "--spacing-2",
+    "--spacing-4",
     "--spacing-8",
     "--text-supporting-leading",
     "--text-supporting-size"
@@ -254,11 +273,49 @@
           },
           {
             "prop": "transition-duration",
-            "value": "150ms"
+            "value": "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-behavior",
             "value": "allow-discrete"
+          }
+        ],
+        "anchored": [
+          {
+            "prop": "inset-block-start",
+            "value": "anchor(end)"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+            ]
+          },
+          {
+            "prop": "inset-inline-end",
+            "value": "0"
+          },
+          {
+            "prop": "justify-self",
+            "value": "self-start"
+          },
+          {
+            "prop": "width",
+            "value": "max-content"
+          },
+          {
+            "prop": "margin-block-start",
+            "value": "var(--spacing-2)"
+          },
+          {
+            "prop": "margin-inline-end",
+            "value": "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+            "firstThatWorks": true,
+            "fallbacks": [
+              "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+            ]
           }
         ],
         "passive": [
@@ -304,24 +361,53 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "hint": [
+          {
+            "path": [
+              "@media (pointer: coarse)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "150ms"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "hint": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 34
+          "line": 38
+        },
+        "anchored": {
+          "file": "src/hooks/anchoredHint.tsx",
+          "line": 78
         },
         "passive": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 67
+          "line": 95
         },
         "keys": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 70
+          "line": 98
         },
         "label": {
           "file": "src/hooks/anchoredHint.tsx",
-          "line": 75
+          "line": 103
         }
       },
       "keyframes": {},
@@ -2019,11 +2105,11 @@
       "styleLocations": {
         "iconAnchor": {
           "file": "src/hooks/useInputStatusIcon.tsx",
-          "line": 56
+          "line": 57
         },
         "statusButton": {
           "file": "src/hooks/useInputStatusIcon.tsx",
-          "line": 62
+          "line": 63
         }
       },
       "keyframes": {},
@@ -2062,7 +2148,7 @@
       "styleLocations": {
         "overflow": {
           "file": "src/hooks/useScrollableArea.ts",
-          "line": 130
+          "line": 133
         }
       },
       "keyframes": {},
@@ -2095,8 +2181,31 @@
           "1"
         ],
         "transition-property": "opacity, display, overlay",
-        "transition-duration": "150ms",
+        "transition-duration": [
+          "calc(150ms * (1 - var(--_astryx-reduced-motion, 0)))",
+          "150ms",
+          "0s"
+        ],
         "transition-behavior": "allow-discrete"
+      }
+    },
+    "anchored": {
+      "file": "src/hooks/anchoredHint.tsx",
+      "group": "styles",
+      "declarations": {
+        "inset-block-start": "anchor(end)",
+        "inset-inline-start": [
+          "max(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))",
+          "max(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))), anchor(inside))"
+        ],
+        "inset-inline-end": "0",
+        "justify-self": "self-start",
+        "width": "max-content",
+        "margin-block-start": "var(--spacing-2)",
+        "margin-inline-end": [
+          "calc(calc(max(var(--spacing-4), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))",
+          "calc(calc(var(--spacing-4) + max(var(--astryx-layer-inset-inline-start, 0px), var(--astryx-layer-inset-inline-end, 0px))))"
+        ]
       }
     },
     "passive": {
@@ -2536,18 +2645,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 8,
-    "styleKeys": 30,
-    "expectedStyleKeys": 30,
+    "styleKeys": 31,
+    "expectedStyleKeys": 31,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 2,
-    "declarations": 239,
-    "staticDeclarations": 236,
+    "declarations": 248,
+    "staticDeclarations": 245,
     "dynamicDeclarations": 3,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 4,
-    "tokens": 26,
+    "tokens": 30,
     "coveragePercent": 100
   }
 }

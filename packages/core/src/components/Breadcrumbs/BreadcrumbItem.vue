@@ -600,14 +600,6 @@ function handleMenuKeydown(event: KeyboardEvent): void {
     overflow-y: auto;
     touch-action: pinch-zoom;
     --_dropdown-menu-radius: var(--radius-container);
-    --_dropdown-menu-radius-top-left: initial;
-    --_dropdown-menu-radius-top-right: initial;
-    --_dropdown-menu-radius-bottom-right: initial;
-    --_dropdown-menu-radius-bottom-left: initial;
-    --_dropdown-menu-radius-start-start: initial;
-    --_dropdown-menu-radius-start-end: initial;
-    --_dropdown-menu-radius-end-start: initial;
-    --_dropdown-menu-radius-end-end: initial;
     --_dropdown-menu-padding: var(--spacing-1);
     padding: var(--spacing-1);
     border-radius: var(--_dropdown-menu-radius);

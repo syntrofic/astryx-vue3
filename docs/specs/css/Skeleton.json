@@ -309,31 +309,31 @@
       "styleLocations": {
         "0": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 120
+          "line": 119
         },
         "1": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 123
+          "line": 122
         },
         "2": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 126
+          "line": 125
         },
         "3": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 129
+          "line": 128
         },
         "4": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 132
+          "line": 131
         },
         "none": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 117
+          "line": 116
         },
         "rounded": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 135
+          "line": 134
         }
       },
       "keyframes": {},
@@ -388,11 +388,11 @@
       "styleLocations": {
         "animationDelay": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 141
+          "line": 140
         },
         "dimensions": {
           "file": "src/Skeleton/Skeleton.tsx",
-          "line": 144
+          "line": 143
         }
       },
       "keyframes": {},

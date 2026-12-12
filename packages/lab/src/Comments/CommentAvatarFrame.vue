@@ -8,7 +8,9 @@ import type {CommentUser} from './types';
 
 const props = defineProps<{user?: CommentUser}>();
 const t = useTranslator();
-const avatarUrl = computed(() => props.user?.avatarUrl?.trim() || undefined);
+const avatarUrl = computed(() => (props.user?.src ??
+  (props.user && 'avatarUrl' in props.user && typeof props.user.avatarUrl === 'string'
+    ? props.user.avatarUrl : undefined))?.trim() || undefined);
 const avatarStyle = {
   width: 'var(--comment-avatar-size)',
   minWidth: 'var(--comment-avatar-size)',

@@ -28,6 +28,13 @@
         "edgeCompSlot"
       ],
       "spec": "Layout.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -57,6 +64,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_banner-radius",
     "--border-width",
     "--color-background-card",
@@ -405,7 +413,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -439,75 +447,75 @@
       "styleLocations": {
         "root": {
           "file": "src/Banner/Banner.tsx",
-          "line": 231
+          "line": 233
         },
         "rootElevatedCard": {
           "file": "src/Banner/Banner.tsx",
-          "line": 238
+          "line": 240
         },
         "header": {
           "file": "src/Banner/Banner.tsx",
-          "line": 243
+          "line": 245
         },
         "headerCardStandalone": {
           "file": "src/Banner/Banner.tsx",
-          "line": 255
+          "line": 257
         },
         "headerCardWithContent": {
           "file": "src/Banner/Banner.tsx",
-          "line": 258
+          "line": 260
         },
         "headerCentered": {
           "file": "src/Banner/Banner.tsx",
-          "line": 265
+          "line": 267
         },
         "headerContent": {
           "file": "src/Banner/Banner.tsx",
-          "line": 269
+          "line": 271
         },
         "headerContentWithEndContent": {
           "file": "src/Banner/Banner.tsx",
-          "line": 282
+          "line": 284
         },
         "title": {
           "file": "src/Banner/Banner.tsx",
-          "line": 285
+          "line": 287
         },
         "description": {
           "file": "src/Banner/Banner.tsx",
-          "line": 299
+          "line": 301
         },
         "statusForeground": {
           "file": "src/Banner/Banner.tsx",
-          "line": 313
+          "line": 315
         },
         "iconWrapper": {
           "file": "src/Banner/Banner.tsx",
-          "line": 316
+          "line": 318
         },
         "icon": {
           "file": "src/Banner/Banner.tsx",
-          "line": 321
+          "line": 323
         },
         "endArea": {
           "file": "src/Banner/Banner.tsx",
-          "line": 324
+          "line": 326
         },
         "contentArea": {
           "file": "src/Banner/Banner.tsx",
-          "line": 342
+          "line": 344
         },
         "contentAreaCard": {
           "file": "src/Banner/Banner.tsx",
-          "line": 356
+          "line": 358
         },
         "chevron": {
           "file": "src/Banner/Banner.tsx",
-          "line": 362
+          "line": 364
         },
         "chevronExpanded": {
           "file": "src/Banner/Banner.tsx",
-          "line": 370
+          "line": 372
         }
       },
       "keyframes": {},
@@ -667,19 +675,19 @@
       "styleLocations": {
         "statusStyles.info": {
           "file": "src/Banner/Banner.tsx",
-          "line": 376
+          "line": 378
         },
         "statusStyles.warning": {
           "file": "src/Banner/Banner.tsx",
-          "line": 389
+          "line": 391
         },
         "statusStyles.error": {
           "file": "src/Banner/Banner.tsx",
-          "line": 402
+          "line": 404
         },
         "statusStyles.success": {
           "file": "src/Banner/Banner.tsx",
-          "line": 415
+          "line": 417
         }
       },
       "keyframes": {},
@@ -722,19 +730,19 @@
       "styleLocations": {
         "statusControlStyles.info": {
           "file": "src/Banner/Banner.tsx",
-          "line": 433
+          "line": 435
         },
         "statusControlStyles.warning": {
           "file": "src/Banner/Banner.tsx",
-          "line": 436
+          "line": 438
         },
         "statusControlStyles.error": {
           "file": "src/Banner/Banner.tsx",
-          "line": 439
+          "line": 441
         },
         "statusControlStyles.success": {
           "file": "src/Banner/Banner.tsx",
-          "line": 442
+          "line": 444
         }
       },
       "keyframes": {},
@@ -777,19 +785,19 @@
       "styleLocations": {
         "none": {
           "file": "src/Banner/Banner.tsx",
-          "line": 464
+          "line": 466
         },
         "low": {
           "file": "src/Banner/Banner.tsx",
-          "line": 465
+          "line": 467
         },
         "med": {
           "file": "src/Banner/Banner.tsx",
-          "line": 466
+          "line": 468
         },
         "high": {
           "file": "src/Banner/Banner.tsx",
-          "line": 467
+          "line": 469
         }
       },
       "keyframes": {},
@@ -968,7 +976,7 @@
       "declarations": {
         "transition-property": "transform",
         "transition-duration": [
-          "var(--duration-fast)",
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
           "0s"
         ],
         "transition-timing-function": "var(--ease-standard)"
@@ -1134,7 +1142,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 29,
+    "tokens": 30,
     "coveragePercent": 100
   }
 }

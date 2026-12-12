@@ -1,15 +1,15 @@
 # packages/core/src/styles — 基础 CSS（官方逐字节 vendor）
 
-本目录存放从官方 `@astryxdesign/core@0.7.17` vendor 的基础样式，由
+本目录存放从官方 `@astryxdesign/core@0.7.23` vendor 的基础样式，由
 [`scripts/vendor-theme.mjs`](../../../scripts/vendor-theme.mjs) 生成，**请勿手工编辑**。
 
 | 文件 | 来源 | 版本 | 字节 | sha256 |
 | --- | --- | --- | --- | --- |
-| `reset.css` | `@astryxdesign/core/src/reset.css` | 0.7.17 | 11928 | `67b522022e4d8cb144f8541b65f900db22712ff63fedf9b127861bcf1bbae232` |
+| `reset.css` | `@astryxdesign/core/src/reset.css` | 0.7.23 | 11928 | `67b522022e4d8cb144f8541b65f900db22712ff63fedf9b127861bcf1bbae232` |
 | `README.md` | 本文件（生成） | — | — | — |
 | `VENDORED.json` | 全部 vendor 文件清单（含每套主题与字体） | — | — | — |
 
-> 官方 `@astryxdesign/core@0.7.17` **不提供** `fonts.css`：字体定义由各主题包提供，
+> 官方 `@astryxdesign/core@0.7.23` **不提供** `fonts.css`：字体定义由各主题包提供，
 > 已 vendor 到 `packages/theme-<slug>/src/fonts.css`（字体文件在其同目录 `fonts/`）。
 
 ## 级联层顺序（与官方一致，ADR-3）
@@ -48,9 +48,9 @@ Vue 版 `Theme` 组件需要在容器上输出 `data-astryx-theme="<slug>"`，�
 
 ## 来源与许可
 
-- `@astryxdesign/core@0.7.17` — MIT（`reset.css` 首行保留官方版权声明）。
-- `@astryxdesign/theme-<slug>@0.7.17` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。
-- 主题 CSS 补入 0.7.23 的 `--color-border-control`。来源、版本和许可记录在
+- `@astryxdesign/core@0.7.23` — MIT（`reset.css` 首行保留官方版权声明）。
+- `@astryxdesign/theme-<slug>@0.7.23` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。
+- 主题 CSS 保留上游原始内容。来源、版本和许可记录在
   `packages/theme-<slug>/README.md` 与本目录 `VENDORED.json`。
 
 ## 幂等重建

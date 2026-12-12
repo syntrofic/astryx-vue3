@@ -95,15 +95,15 @@
       "styleLocations": {
         "wrapperContents": {
           "file": "src/Tooltip/Tooltip.tsx",
-          "line": 38
+          "line": 40
         },
         "wrapperInline": {
           "file": "src/Tooltip/Tooltip.tsx",
-          "line": 41
+          "line": 43
         },
         "hoverIndication": {
           "file": "src/Tooltip/Tooltip.tsx",
-          "line": 44
+          "line": 46
         }
       },
       "keyframes": {},
@@ -174,11 +174,11 @@
       "styleLocations": {
         "container": {
           "file": "src/Tooltip/useTooltip.tsx",
-          "line": 82
+          "line": 96
         },
         "content": {
           "file": "src/Tooltip/useTooltip.tsx",
-          "line": 93
+          "line": 107
         }
       },
       "keyframes": {},

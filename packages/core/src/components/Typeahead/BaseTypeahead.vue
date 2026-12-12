@@ -193,6 +193,7 @@ import {Icon} from '../Icon';
 import {Spinner} from '../Spinner';
 import {useTypeaheadBusyIndicator} from './busyIndicatorLane';
 import {useCommittedChoices} from './committedChoicesKey';
+import {useOpeningQuery} from './OpeningQueryContext';
 import {resetBaseTypeaheadFocusForChildren, useBaseTypeaheadFocus} from './BaseTypeaheadFocusContext';
 import {useTrailingKeyDown} from './trailingKeyDown';
 import TypeaheadItem from './TypeaheadItem.vue';
@@ -297,7 +298,9 @@ const highlightedIndex = ref(-1);
 function valueLabel(value: TypeaheadValue<T> | undefined): string {
   return typeof value === 'string' ? value : value?.label ?? '';
 }
-const query = ref(committed?.value.initialQuery?.() ?? valueLabel(props.value));
+const openingQuery = useOpeningQuery();
+const query = ref(committed?.value.initialQuery?.() ??
+  (props.value == null ? openingQuery ?? '' : valueLabel(props.value)));
 const isEmptySearch = computed(() =>
   hasSearched.value && !isLoading.value && query.value === settled.value?.query && results.value.length === 0,
 );
@@ -344,7 +347,9 @@ function inputAttrs() {
 
 let searchToken = 0;
 let dismissed = false;
-let droppedQuery: string | undefined;
+// The first open searches the initial text, even when focus does not
+// normally show the empty-query list.
+let droppedQuery: string | undefined = props.value == null ? openingQuery || undefined : undefined;
 let selectingItem = false;
 let wasAlreadyFocused = false;
 const keptFocusPicks = new Set<string>();

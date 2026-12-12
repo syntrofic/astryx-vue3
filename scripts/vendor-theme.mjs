@@ -6,12 +6,12 @@
  *   - 每套官方主题的 `dist/theme.css`（令牌 + .astryx-*[data-*] 主题覆盖）
  *   - 每套官方主题的 `fonts.css` 与 `fonts/*.woff2`（@font-face 与字体文件）
  *   - `@astryxdesign/core/src/reset.css`
- * 以 0.7.17 为基准，另移入 0.7.23 的 --color-border-control，
+ * 以 0.7.23 的原始字节为基准，
  * 来源/版本/许可记录在生成的 README 与 `packages/core/src/styles/VENDORED.json` 中。
  *
  * 本脚本只拥有两类主题包文件：
  *   1. 资产：`src/theme.css`、`src/fonts.css`、`src/fonts/*`（sha256 跟踪）；
- *   2. 生成文件：`package.json`（0.7.17 发布包装：built/CJS/fonts 布局）、
+ *   2. 生成文件：`package.json`（0.7.23 发布包装：built/CJS/fonts 布局）、
  *      `src/index.ts`（`.` 入口 shim）、`README.md`。
  * 以下文件**不**由本脚本生成或覆盖：`src/source.js` / `src/source.d.ts`（
  * scripts/release/gen-theme-source.mjs 从官方 dist/source.mjs 机械生成）、
@@ -42,7 +42,7 @@ const CLI_BIN = path.join(
   '@astryxdesign/cli/clients/cli/bin/astryx.mjs',
 );
 const CORE_PACKAGE = '@astryxdesign/core';
-const OFFICIAL_VERSION = '0.7.17';
+const OFFICIAL_VERSION = '0.7.23';
 const THEME_PACKAGE_PREFIX = '@astryxdesign/theme-';
 
 const PACKAGES_DIR = path.join(ROOT, 'packages');
@@ -257,28 +257,6 @@ const entries = [];
 const stats = {created: 0, updated: 0, unchanged: 0, missing: 0, differs: 0};
 const generatedChanged = [];
 
-// One token was adopted before the rest of the 0.7.23 theme update. Pin the
-// values from each official theme's dist/theme.css so clean rebuilds preserve it.
-// Record both digests to distinguish the upstream input from the built asset.
-const controlBorders = {
-  'butter': 'light-dark(#89877a, #79786a)',
-  'chocolate': 'light-dark(#A67A50, #7C6855)',
-  'gothic': '#687279',
-  'matcha': 'light-dark(#7c8a54, #657144)',
-  'neutral': 'light-dark(#848484, #777777)',
-  'stone': 'light-dark(#848489, #77777c)',
-  'y2k': 'light-dark(#382e24, #636889)'
-};
-
-function themeSource(file, slug) {
-  const css = fs.readFileSync(file, 'utf8');
-  const anchor = /^    --color-border-emphasized: [^;]+;$/m;
-  if (!controlBorders[slug] || !anchor.test(css) || css.includes('--color-border-control:')) {
-    throw new Error(`Check control border token against ${slug} before changing the theme baseline`);
-  }
-  return css.replace(anchor, line => `${line}\n    --color-border-control: ${controlBorders[slug]};`);
-}
-
 function vendorBytes({sourceAbs, destAbs, sourceLabel, kind, source = fs.readFileSync(sourceAbs)}) {
   const expected = sha256(source);
   let state;
@@ -452,7 +430,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
   const lines = [
     `# @syntrofic/theme-${slug}`,
     '',
-    `官方 [\`${theme.ownerPackage}@${OFFICIAL_VERSION}\`](https://www.npmjs.com/package/${theme.ownerPackage}) 主题资产（MIT 许可），含 0.7.23 的控件边框令牌。`,
+    `官方 [\`${theme.ownerPackage}@${OFFICIAL_VERSION}\`](https://www.npmjs.com/package/${theme.ownerPackage}) 主题资产（MIT 许可）。`,
     'CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。',
     '',
     '| 项 | 值 |',
@@ -514,7 +492,7 @@ function renderThemeReadme(theme, colorModes, analysis, cssEntries, fontEntries)
     '',
     '## 结构说明',
     '',
-    '- `src/theme.css`：官方 `dist/theme.css` 加上 0.7.23 的 `--color-border-control`。',
+    '- `src/theme.css`：官方 `dist/theme.css` 原样复制。',
     '- `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url(\'./fonts/...\')` 指向本包字体。',
     '- `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。',
     '- `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。',
@@ -546,16 +524,16 @@ function renderCoreStylesReadme(resetEntry) {
   return [
     '# packages/core/src/styles — 基础 CSS（官方逐字节 vendor）',
     '',
-    '本目录存放从官方 `@astryxdesign/core@0.7.17` vendor 的基础样式，由',
+    '本目录存放从官方 `@astryxdesign/core@0.7.23` vendor 的基础样式，由',
     '[`scripts/vendor-theme.mjs`](../../../scripts/vendor-theme.mjs) 生成，**请勿手工编辑**。',
     '',
     '| 文件 | 来源 | 版本 | 字节 | sha256 |',
     '| --- | --- | --- | --- | --- |',
-    `| \`reset.css\` | \`@astryxdesign/core/src/reset.css\` | 0.7.17 | ${resetEntry.bytes} | \`${resetEntry.sha256}\` |`,
+    `| \`reset.css\` | \`@astryxdesign/core/src/reset.css\` | 0.7.23 | ${resetEntry.bytes} | \`${resetEntry.sha256}\` |`,
     '| `README.md` | 本文件（生成） | — | — | — |',
     '| `VENDORED.json` | 全部 vendor 文件清单（含每套主题与字体） | — | — | — |',
     '',
-    '> 官方 `@astryxdesign/core@0.7.17` **不提供** `fonts.css`：字体定义由各主题包提供，',
+    '> 官方 `@astryxdesign/core@0.7.23` **不提供** `fonts.css`：字体定义由各主题包提供，',
     '> 已 vendor 到 `packages/theme-<slug>/src/fonts.css`（字体文件在其同目录 `fonts/`）。',
     '',
     '## 级联层顺序（与官方一致，ADR-3）',
@@ -594,9 +572,9 @@ function renderCoreStylesReadme(resetEntry) {
     '',
     '## 来源与许可',
     '',
-    '- `@astryxdesign/core@0.7.17` — MIT（`reset.css` 首行保留官方版权声明）。',
-    '- `@astryxdesign/theme-<slug>@0.7.17` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。',
-    '- 主题 CSS 补入 0.7.23 的 `--color-border-control`。来源、版本和许可记录在',
+    '- `@astryxdesign/core@0.7.23` — MIT（`reset.css` 首行保留官方版权声明）。',
+    '- `@astryxdesign/theme-<slug>@0.7.23` — MIT（每套主题的字体文件随包自带许可，见 `src/fonts/*.LICENSE.txt`）。',
+    '- 主题 CSS 保留上游原始内容。来源、版本和许可记录在',
     '  `packages/theme-<slug>/README.md` 与本目录 `VENDORED.json`。',
     '',
     '## 幂等重建',
@@ -631,7 +609,7 @@ function renderManifest(themeMetas) {
         sha256: entries.find(entry => entry.path === rel(CORE_RESET_DEST))?.sha256,
         bytes: entries.find(entry => entry.path === rel(CORE_RESET_DEST))?.bytes,
       },
-      note: '官方 @astryxdesign/core@0.7.17 不提供 fonts.css；字体由各主题包的 fonts.css 提供。',
+      note: '官方 @astryxdesign/core@0.7.23 不提供 fonts.css；字体由各主题包的 fonts.css 提供。',
     },
     themes: themeMetas,
     files: entries.map(entry => ({
@@ -726,7 +704,7 @@ function main() {
     const colorModes = readColorModes(info.packageDir, slug);
 
     // 3.1 theme.css（同时做层顺序 / @scope / 变量统计校验）。
-    const css = themeSource(info.themeCss, slug);
+    const css = fs.readFileSync(info.themeCss, 'utf8');
     const themeCssResult = vendorBytes({
       source: Buffer.from(css),
       sourceAbs: info.themeCss,
@@ -823,7 +801,6 @@ function main() {
       path: `packages/theme-${slug}`,
       themeCss: {
         upstreamSha256: sha256(fs.readFileSync(info.themeCss)),
-        controlBorderFrom: `@astryxdesign/theme-${slug}@0.7.23`,
         path: rel(destThemeCss),
         sha256: themeCssResult.sha256,
         bytes: themeCssResult.bytes,

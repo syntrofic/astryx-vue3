@@ -188,23 +188,23 @@
       "styleLocations": {
         "base": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 53
+          "line": 54
         },
         "attached": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 73
+          "line": 74
         },
         "detached": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 84
+          "line": 85
         },
         "detachedContent": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 90
+          "line": 91
         },
         "detachedIcon": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 95
+          "line": 96
         }
       },
       "keyframes": {},
@@ -253,15 +253,15 @@
       "styleLocations": {
         "warning": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 107
+          "line": 108
         },
         "error": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 111
+          "line": 112
         },
         "success": {
           "file": "src/FieldStatus/FieldStatus.tsx",
-          "line": 115
+          "line": 116
         }
       },
       "keyframes": {},

@@ -1020,7 +1020,8 @@
         "captionTogglePlaceShown": {
           "params": [
             "width",
-            "lines"
+            "lines",
+            "drop"
           ],
           "decls": [
             {
@@ -1039,6 +1040,12 @@
             {
               "prop": "inline-size",
               "value": "width",
+              "dynamic": true,
+              "numericUnit": "px"
+            },
+            {
+              "prop": "padding-block-start",
+              "value": "drop",
               "dynamic": true,
               "numericUnit": "px"
             },
@@ -1069,171 +1076,171 @@
       "styleLocations": {
         "dialog": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 633
+          "line": 643
         },
         "container": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 659
+          "line": 669
         },
         "mediaGroup": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 670
+          "line": 680
         },
         "zoomButtonFocusInset": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 684
+          "line": 694
         },
         "imageWrapper": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 690
+          "line": 700
         },
         "imageWrapperDismissTarget": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 708
+          "line": 718
         },
         "trackZoomTarget": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 716
+          "line": 726
         },
         "pageMediaZoomTarget": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 721
+          "line": 731
         },
         "track": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 732
+          "line": 742
         },
         "page": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 744
+          "line": 754
         },
         "pageMedia": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 757
+          "line": 767
         },
         "captionBand": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 774
+          "line": 784
         },
         "captionBandUnderOpen": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 791
+          "line": 801
         },
         "captionBandBare": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 796
+          "line": 806
         },
         "captionInBand": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 799
+          "line": 809
         },
         "captionBody": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 806
+          "line": 816
         },
         "captionClamped": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 814
+          "line": 824
         },
         "captionFlow": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 820
+          "line": 830
         },
         "captionTogglePlace": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 828
+          "line": 838
         },
         "captionTogglePlaceShown": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 855
+          "line": 867
         },
         "captionToggle": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 866
+          "line": 879
         },
         "captionTextToggleOwnLine": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 874
+          "line": 887
         },
         "captionToggleHidden": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 878
+          "line": 891
         },
         "captionTextBesideToggle": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 883
+          "line": 896
         },
         "captionOpen": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 889
+          "line": 902
         },
         "captionTextOpen": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 901
+          "line": 914
         },
         "imageWrapperZoomable": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 908
+          "line": 921
         },
         "imageWrapperZoomed": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 915
+          "line": 928
         },
         "image": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 923
+          "line": 936
         },
         "video": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 932
+          "line": 945
         },
         "caption": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 940
+          "line": 953
         },
         "closeButton": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 947
+          "line": 960
         },
         "navButton": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 953
+          "line": 966
         },
         "navPrev": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 963
+          "line": 976
         },
         "navNext": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 966
+          "line": 979
         },
         "counter": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 971
+          "line": 984
         },
         "controlButton": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 978
+          "line": 991
         },
         "chromeLayer": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 988
+          "line": 1001
         },
         "controlBacking": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 997
+          "line": 1010
         },
         "counterBacking": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1002
+          "line": 1015
         },
         "controlIcon": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1009
+          "line": 1022
         },
         "counterOnDark": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1012
+          "line": 1025
         }
       },
       "keyframes": {},
@@ -1267,7 +1274,7 @@
       "styleLocations": {
         "position": {
           "file": "src/Lightbox/Lightbox.tsx",
-          "line": 1018
+          "line": 1031
         }
       },
       "keyframes": {},
@@ -1521,7 +1528,8 @@
       "dynamic": true,
       "params": [
         "width",
-        "lines"
+        "lines",
+        "drop"
       ],
       "declarations": {
         "display": "-webkit-box",
@@ -1533,6 +1541,10 @@
         "inline-size": {
           "unresolved": true,
           "expression": "width"
+        },
+        "padding-block-start": {
+          "unresolved": true,
+          "expression": "drop"
         },
         "shape-outside": "inset(calc(100% - 1lh + 0.5px) 0 0 0)"
       }
@@ -1766,9 +1778,9 @@
     "expectedStyleKeys": 43,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 3,
-    "declarations": 178,
+    "declarations": 179,
     "staticDeclarations": 174,
-    "dynamicDeclarations": 4,
+    "dynamicDeclarations": 5,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,

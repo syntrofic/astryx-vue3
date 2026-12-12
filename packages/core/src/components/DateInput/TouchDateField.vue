@@ -26,7 +26,7 @@
           color="secondary"
           v-bind="toggleIconTheme" />
       </button>
-      <input
+      <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
         ref="inputEl"
         v-bind="inputAttrs"
         :id="id"
@@ -251,6 +251,7 @@
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection} from '../../i18n';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateInput/TouchDateField.tsx（1487 行）
 
@@ -727,9 +728,9 @@ const showClear = computed(
 const clearLabel = computed(() => strings.clear(props.label));
 
 /** 状态 tooltip 的表面 id（官方 `useInputStatusIcon().describedBy`）。 */
-const statusTooltipId = useLayerId();
+const statusTooltipId = useLayerId() + '-description';
 /** 禁用原因 tooltip 的表面 id（官方 `disabledMessageTooltip.describedBy`）。 */
-const disabledMessageTooltipId = useLayerId();
+const disabledMessageTooltipId = useLayerId() + '-description';
 const showsDisabledMessage = computed(
   () => isDisabled.value && !!props.disabledMessage,
 );

@@ -31,10 +31,18 @@
         "rtlStyles"
       ],
       "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--color-border",
     "--color-border-emphasized",
     "--duration-fast",
@@ -333,7 +341,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -661,136 +669,150 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "pill": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "handle": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 82
+          "line": 84
         },
         "overlay": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 100
+          "line": 102
         },
         "overlayHorizontal": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 105
+          "line": 107
         },
         "overlayVertical": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 111
+          "line": 113
         },
         "overlayHorizontalOnShortPane": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 117
+          "line": 119
         },
         "overlayVerticalOnShortPane": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 120
+          "line": 122
         },
         "horizontal": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 123
+          "line": 125
         },
         "vertical": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 131
+          "line": 133
         },
         "noDividerHorizontal": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 139
+          "line": 141
         },
         "noDividerVertical": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 143
+          "line": 145
         },
         "handleHover": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 147
+          "line": 149
         },
         "handleActive": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 150
+          "line": 152
         },
         "disabled": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 153
+          "line": 155
         },
         "hitArea": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 158
+          "line": 160
         },
         "hitAreaHorizontal": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 164
+          "line": 166
         },
         "hitAreaVertical": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 173
+          "line": 175
         },
         "hitAreaCenteredY": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 186
+          "line": 188
         },
         "hitAreaWithinHandleX": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 190
+          "line": 192
         },
         "hitAreaWithinHandleY": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 193
+          "line": 195
         },
         "pill": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 198
+          "line": 200
         },
         "pillGrabHorizontal": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 210
+          "line": 215
         },
         "pillGrabVertical": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 216
+          "line": 221
         },
         "pillHorizontal": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 222
+          "line": 227
         },
         "pillVertical": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 226
+          "line": 231
         },
         "pillHidden": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 231
+          "line": 236
         },
         "pillVisible": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 232
+          "line": 237
         },
         "pillHover": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 233
+          "line": 238
         },
         "pillActive": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 238
+          "line": 243
         },
         "pillBridgeRight": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 248
+          "line": 253
         },
         "pillBridgeLeft": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 263
+          "line": 268
         },
         "pillBridgeDown": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 278
+          "line": 283
         },
         "pillBridgeUp": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 287
+          "line": 292
         }
       },
       "keyframes": {},
@@ -875,19 +897,19 @@
       "styleLocations": {
         "hitAreaLengthX": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 303
+          "line": 308
         },
         "hitAreaLengthY": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 306
+          "line": 311
         },
         "pillOffsetX": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 309
+          "line": 314
         },
         "pillOffsetY": {
           "file": "src/Resizable/ResizeHandle.tsx",
-          "line": 316
+          "line": 321
         }
       },
       "keyframes": {},
@@ -1086,7 +1108,10 @@
         "border-radius": "var(--radius-full)",
         "background-color": "var(--color-border)",
         "transition-property": "opacity, background-color, transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "top": "50%"
       }
@@ -1283,14 +1308,14 @@
     "expectedStyleKeys": 36,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 4,
-    "declarations": 114,
-    "staticDeclarations": 110,
+    "declarations": 115,
+    "staticDeclarations": 111,
     "dynamicDeclarations": 4,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 9,
+    "tokens": 10,
     "coveragePercent": 100
   }
 }

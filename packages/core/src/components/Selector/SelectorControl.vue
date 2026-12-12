@@ -1144,6 +1144,7 @@ defineExpose({
 
   /* ---- triggerGhost / triggerSecondary ----------------------------------- */
   .astryx-selector[data-variant='ghost'] {
+    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     line-height: max(var(--spacing-5), 20px, 1rem);
@@ -1160,7 +1161,7 @@ defineExpose({
     box-shadow: none;
   }
   .astryx-selector[data-variant='ghost']:active:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (pointer: coarse) {
     .astryx-selector[data-variant='ghost']:active:not(:has([aria-expanded='true'])) {
@@ -1168,13 +1169,14 @@ defineExpose({
     }
   }
   .astryx-selector[data-variant='ghost'][data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-selector[data-variant='ghost']:has([aria-expanded='true']) {
     transition-property: background-image, background-color, color, opacity;
   }
 
   .astryx-selector[data-variant='secondary'] {
+    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     line-height: max(var(--spacing-5), 20px, 1rem);
@@ -1191,7 +1193,7 @@ defineExpose({
     box-shadow: none;
   }
   .astryx-selector[data-variant='secondary']:active:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (pointer: coarse) {
     .astryx-selector[data-variant='secondary']:active:not(:has([aria-expanded='true'])) {
@@ -1199,7 +1201,7 @@ defineExpose({
     }
   }
   .astryx-selector[data-variant='secondary'][data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-selector[data-variant='secondary']:has([aria-expanded='true']) {
     transition-property: background-image, background-color, color, opacity;

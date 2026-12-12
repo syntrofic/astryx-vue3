@@ -1,6 +1,6 @@
 # @syntrofic/theme-chocolate
 
-官方 [`@astryxdesign/theme-chocolate@0.7.17`](https://www.npmjs.com/package/@astryxdesign/theme-chocolate) 主题资产（MIT 许可），含 0.7.23 的控件边框令牌。
+官方 [`@astryxdesign/theme-chocolate@0.7.23`](https://www.npmjs.com/package/@astryxdesign/theme-chocolate) 主题资产（MIT 许可）。
 CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs) 生成；`built`/dist 包装入口是 Vue 迁移版新增的发布层。
 
 | 项 | 值 |
@@ -8,7 +8,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 | 主题名 | `chocolate` |
 | 显示名 | Chocolate |
 | 官方描述 | Warm chocolate theme for Astryx - rich brown palette with Fraunces headings, Albert Sans body, and Lucide icons |
-| 来源包 | `@astryxdesign/theme-chocolate@0.7.17` |
+| 来源包 | `@astryxdesign/theme-chocolate@0.7.23` |
 | 许可 | MIT（字体文件自带许可，随 `src/fonts/` vendor） |
 | 颜色模式 | `light` / `dark` |
 | 官方入口 | `./built`（Vue 数据主题对象 + 图标注册表）、`./theme.css`、`./fonts.css` |
@@ -17,7 +17,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 | 文件 | 字节 | sha256 |
 | --- | --- | --- |
-| `src/theme.css` | 27604 | `a1d83973f22bd4a8bdaa73d4b35b4c06dd67c88523ea419432bba5d3f2608cbc` |
+| `src/theme.css` | 33877 | `0f5ff0461d87c2c9207b5a625f309b7596e047753876c79d2750821d05757f52` |
 | `src/fonts.css` | 13218 | `1d1ce45766b9067aeaf392a2f96ac805be4169161175f073eb44ea2180fd6b42` |
 | `src/fonts/` | 38 个文件 / 407055 字节 | 见 `packages/core/src/styles/VENDORED.json` |
 | `src/index.ts` / `src/source.js` | 生成 | 主题元信息（name / displayName / colorModes / CSS 入口） |
@@ -30,7 +30,7 @@ CSS/字体资产由 [`scripts/vendor-theme.mjs`](../../scripts/vendor-theme.mjs)
 
 - 层顺序：`@layer reset, astryx-base, astryx-theme;`（4 个 layer 块，与官方一致）
 - 主题作用域：`@scope ([data-astryx-theme="chocolate"])` → 容器需输出 `data-astryx-theme="chocolate"`
-- CSS 变量定义：281 处（去重 200 个）
+- CSS 变量定义：389 处（去重 200 个）
 - 颜色模式：`html[data-theme="light|dark"]` + `prefers-color-scheme` 兜底（与官方一致）
 
 ## built 主题用法
@@ -58,7 +58,7 @@ import '@syntrofic/theme-chocolate/theme.css';   // @layer astryx-theme（令牌
 
 ## 结构说明
 
-- `src/theme.css`：官方 `dist/theme.css` 加上 0.7.23 的 `--color-border-control`。
+- `src/theme.css`：官方 `dist/theme.css` 原样复制。
 - `src/fonts.css`：官方 `fonts.css` 逐字节副本，`url('./fonts/...')` 指向本包字体。
 - `src/fonts/*`：官方 `fonts/` 目录逐字节副本（woff2 与许可文件），保证 `fonts.css` 可直接使用。
 - `src/index.ts` / `src/source.js`：导出主题元信息；发布包 `.` 入口解析到 `dist/source.mjs`。

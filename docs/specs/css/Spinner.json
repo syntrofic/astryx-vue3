@@ -224,35 +224,35 @@
       "styleLocations": {
         "themeSpinner": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 166
+          "line": 164
         },
         "wrapper": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 172
+          "line": 170
         },
         "spinner": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 178
+          "line": 176
         },
         "ring": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 217
+          "line": 199
         },
         "rotor": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 240
+          "line": 219
         },
         "circle": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 246
+          "line": 225
         },
         "arc": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 281
+          "line": 260
         },
         "track": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 286
+          "line": 265
         }
       },
       "keyframes": {},
@@ -327,19 +327,19 @@
       "styleLocations": {
         "sm": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 312
+          "line": 282
         },
         "md": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 317
+          "line": 287
         },
         "lg": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 322
+          "line": 292
         },
         "xl": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 327
+          "line": 297
         }
       },
       "keyframes": {},
@@ -398,19 +398,19 @@
       "styleLocations": {
         "shadeStyles.default": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 335
+          "line": 305
         },
         "shadeStyles.subtle": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 339
+          "line": 309
         },
         "shadeStyles.onMedia": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 343
+          "line": 313
         },
         "shadeStyles.inherit": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 347
+          "line": 317
         }
       },
       "keyframes": {},
@@ -453,19 +453,19 @@
       "styleLocations": {
         "trackOpacityStyles.default": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 357
+          "line": 326
         },
         "trackOpacityStyles.subtle": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 358
+          "line": 327
         },
         "trackOpacityStyles.onMedia": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 359
+          "line": 328
         },
         "trackOpacityStyles.inherit": {
           "file": "src/Spinner/Spinner.tsx",
-          "line": 360
+          "line": 329
         }
       },
       "keyframes": {},

@@ -5,9 +5,12 @@ import {
   type AnimatorOptions,
 } from '../motion/animator';
 
-export const createMotionEngine: (element: HTMLElement | null, options?: AnimatorOptions) => Animator =
-  createConfiguredMotionEngine;
-export const animatorFor: (element: HTMLElement, options?: AnimatorOptions) => Animator = sharedAnimatorFor;
+export function createMotionEngine(element: HTMLElement | null, options?: AnimatorOptions): Animator {
+  return createConfiguredMotionEngine(element, {...options, keepsSpringTarget: true});
+}
+export function animatorFor(element: HTMLElement, options?: AnimatorOptions): Animator {
+  return sharedAnimatorFor(element, {...options, keepsSpringTarget: true});
+}
 
 export {browserClock, GestureArena} from '../composables/gestures/GestureArena';
 export {ALL_NATIVE_TOUCH, GestureRecognizer, isActive, isTerminal, isTransitionAllowed, MANIPULATION} from '../composables/gestures/GestureRecognizer';
@@ -44,3 +47,5 @@ export {useActionGroupTracking, type ActionGroupTrackingOptions} from '../compos
 export {measureLogicalScrollAxis} from '../composables/scrollGeometry';
 export {useGroupPressTracking, GROUP_PRESS_POINTERS} from '../composables/useGroupPressTracking';
 export {pressGroupItemProps} from '../utils/pressGroupItem';
+export {playReducedMotionCrossFade, type ReducedMotionCrossFade} from '../motion/reducedMotionCrossFade';
+export {useFocusAcrossSwap} from '../utils/useFocusAcrossSwap';

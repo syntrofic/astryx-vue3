@@ -94,7 +94,7 @@ function intersects(a: HitRect, b: HitRect): boolean {
 }
 
 /** `rect` 各轴向 `minSize` 居中扩张多少（未裁剪）。 */
-function growth(rect: HitRect, minSize: number): HitInsets {
+export function centeredGrowth(rect: HitRect, minSize: number): HitInsets {
   const x = Math.max(0, (minSize - (rect.right - rect.left)) / 2);
   const y = Math.max(0, (minSize - (rect.bottom - rect.top)) / 2);
   return {top: y, right: x, bottom: y, left: x};
@@ -120,7 +120,7 @@ export function groupGrowth(
     left: -Infinity,
   };
   for (const member of members) {
-    const own = growth(member, minSize);
+    const own = centeredGrowth(member, minSize);
     insets.top = Math.max(insets.top, own.top - (member.top - group.top));
     insets.right = Math.max(
       insets.right,
@@ -147,7 +147,7 @@ export function clampedHitInsets(
   target: HitRect,
   neighbours: ReadonlyArray<HitRect>,
   minSize: number = MIN_TOUCH_TARGET,
-  full: HitInsets = growth(target, minSize),
+  full: HitInsets = centeredGrowth(target, minSize),
 ): HitInsets {
   if (
     full.top === 0 &&
@@ -173,7 +173,7 @@ export function clampedHitInsets(
     // 任一方全扩张会伸进对方的半边，或两者完整区域相接（宽目标与高目标
     // 对角相邻）。
     const reach = grown(target, full);
-    const neighbourReach = grown(rect, growth(rect, minSize));
+    const neighbourReach = grown(rect, centeredGrowth(rect, minSize));
     const crosses =
       intersects(reach, grown(rect, half)) ||
       intersects(neighbourReach, grown(target, half)) ||
@@ -240,7 +240,7 @@ export function resolveHitTarget(
   if (rect == null) {
     return -1;
   }
-  return contains(grown(rect, growth(rect, minSize)), x, y) ? nearest : -1;
+  return contains(grown(rect, centeredGrowth(rect, minSize)), x, y) ? nearest : -1;
 }
 
 /** 把 `HIT_INSET_PROPERTIES` 写到 `element` 上。 */

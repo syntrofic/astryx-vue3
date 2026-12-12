@@ -10,9 +10,9 @@
     <TableContextMenu
       v-if="contextMenuActions && hasContextMenu"
       :actions="contextMenuActions">
-      <slot />
+      <HeadingContent />
     </TableContextMenu>
-    <slot v-else />
+    <HeadingContent v-else />
     <!-- 官方 `UndescribedTooltip`（不带 aria-describedby 的同源 Tooltip）：
          键盘焦点进入被截断的表头时展示完整文本。 -->
     <CutTextTooltip
@@ -40,7 +40,8 @@
  *   tooltip（`useCutTextOnKeyboardFocus`；Tooltip 子系统已移植，sibling 模式）。
  * */
 
-import {computed, normalizeStyle, ref, useAttrs} from 'vue';
+import {cutTextDirection, plainSlotText} from '../../utils/textDirection';
+import {computed, normalizeStyle, ref, useAttrs, h, useSlots} from 'vue';
 import type {CSSProperties} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {useTableContextRef} from './table-context';
@@ -60,6 +61,13 @@ const hasContextMenu = computed(() => hasTableContextActions(props.contextMenuAc
 const cellEl = ref<HTMLTableCellElement | null>(null);
 /** 官方：只有截断模式的表头才能被裁剪。 */
 const truncates = computed(() => ctx.value?.textOverflow === 'truncate');
+const slots = useSlots();
+const HeadingContent = () => {
+  const content = slots.default?.();
+  const dir = truncates.value ? cutTextDirection(plainSlotText(content, props.children)) : undefined;
+  return dir == null ? content ?? props.children
+    : h('span', {dir, class: 'astryx-table__cut-heading astryx-text__page-align'}, [content ?? props.children]);
+};
 const cutHeading = useCutTextOnKeyboardFocus({
   anchorRef: cellEl,
   isEnabled: () => truncates.value,
@@ -134,6 +142,12 @@ defineExpose({el: cellEl});
 
 <style>
 @layer astryx-base {
+  .astryx-table__cut-heading {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .astryx-table-header-cell--context-menu > .astryx-context-menu__trigger {
     position: static;
   }

@@ -48,7 +48,7 @@ import {
   type MaybeRefOrGetter,
   type Ref,
 } from 'vue';
-import {getFocusableElements} from './focusableSelector';
+import {getFocusableElements, inTabOrder} from './focusableSelector';
 import {isHTMLElement, isModalDialog} from './nodeType';
 import {
   cancelLayerFocus,
@@ -152,7 +152,7 @@ export function collapseRadioGroups(
 }
 
 /** `a` 是否在文档顺序上位于 `b` 之前。 */
-function precedes(a: Node, b: Node): boolean {
+export function precedes(a: Node, b: Node): boolean {
   return (
     (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
   );
@@ -207,6 +207,20 @@ const activeRegionContainers = sharedState(
   1,
   () => new Set<HTMLElement>(),
 );
+
+/** Innermost active focus region holding this element. */
+export function focusRegionAround(element: Element): HTMLElement | null {
+  let innermost: HTMLElement | null = null;
+  for (const container of activeRegionContainers) {
+    if (
+      container.contains(element) &&
+      (innermost == null || innermost.contains(container))
+    ) {
+      innermost = container;
+    }
+  }
+  return innermost;
+}
 
 function hasInnerRegionHolding(
   container: HTMLElement,
@@ -322,7 +336,7 @@ export function useFocusRegionContainment(
 
     // jsdom 可能按选择器分组返回，不保证文档顺序。
     const stops = collapseRadioGroups(
-      [...focusable].sort((a, b) => (precedes(a, b) ? -1 : 1)),
+      inTabOrder([...focusable].sort((a, b) => (precedes(a, b) ? -1 : 1))),
       active,
     );
     const first = stops[0];

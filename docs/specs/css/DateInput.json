@@ -3,6 +3,7 @@
   "component": "DateInput",
   "sources": [
     "src/DateInput/DateInput.tsx",
+    "src/DateInput/MonthPager.tsx",
     "src/DateInput/MonthScroller.tsx",
     "src/DateInput/MonthYearWheels.tsx",
     "src/DateInput/NativeDateField.tsx",
@@ -26,6 +27,13 @@
   ],
   "source": "src/DateInput/DateInput.tsx",
   "importedStyleModules": [
+    {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "inputRowSizeStyles"
+      ],
+      "spec": "Field.json"
+    },
     {
       "module": "src/Field/inputDisabledFocus.ts",
       "names": [
@@ -60,13 +68,6 @@
       "spec": "Field.json"
     },
     {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
-    },
-    {
       "module": "src/utils/focusOutline.stylex.ts",
       "names": [
         "focusOutlineStyles"
@@ -87,6 +88,13 @@
         "interactionOverlayStyles"
       ],
       "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -203,6 +211,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--border-width",
     "--color-accent",
     "--color-background-surface",
@@ -223,7 +232,6 @@
     "--radius-element",
     "--radius-full",
     "--size-element-lg",
-    "--size-element-md",
     "--size-element-sm",
     "--spacing-0-5",
     "--spacing-1",
@@ -404,23 +412,23 @@
       "styleLocations": {
         "DateInput.styles.iconButton": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 90
+          "line": 94
         },
         "DateInput.styles.iconButtonDisabled": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 105
+          "line": 109
         },
         "DateInput.styles.input": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 108
+          "line": 112
         },
         "DateInput.styles.inputDisabled": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 133
+          "line": 137
         },
         "DateInput.styles.inputInvalid": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 136
+          "line": 140
         }
       },
       "keyframes": {},
@@ -434,29 +442,17 @@
       "styles": {
         "DateInput.sizeStyles.sm": [
           {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          },
-          {
             "prop": "min-width",
             "value": "180px"
           }
         ],
         "DateInput.sizeStyles.md": [
           {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          },
-          {
             "prop": "min-width",
             "value": "180px"
           }
         ],
         "DateInput.sizeStyles.lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          },
           {
             "prop": "min-width",
             "value": "180px"
@@ -469,15 +465,88 @@
       "styleLocations": {
         "DateInput.sizeStyles.sm": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 142
+          "line": 146
         },
         "DateInput.sizeStyles.md": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 146
+          "line": 149
         },
         "DateInput.sizeStyles.lg": {
           "file": "src/DateInput/DateInput.tsx",
-          "line": 150
+          "line": 152
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "MonthPager#styles",
+      "file": "src/DateInput/MonthPager.tsx",
+      "variable": "styles",
+      "styles": {
+        "viewport": [
+          {
+            "prop": "position",
+            "value": "relative"
+          },
+          {
+            "prop": "block-size",
+            "value": "calc(6 * 44px)"
+          },
+          {
+            "prop": "box-sizing",
+            "value": "border-box"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          }
+        ],
+        "track": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "inset-block",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "inline-size",
+            "value": "100%"
+          },
+          {
+            "prop": "touch-action",
+            "value": "pan-y pinch-zoom"
+          }
+        ],
+        "paneLayer": [
+          {
+            "prop": "will-change",
+            "value": "transform"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "viewport": {
+          "file": "src/DateInput/MonthPager.tsx",
+          "line": 51
+        },
+        "track": {
+          "file": "src/DateInput/MonthPager.tsx",
+          "line": 60
+        },
+        "paneLayer": {
+          "file": "src/DateInput/MonthPager.tsx",
+          "line": 74
         }
       },
       "keyframes": {},
@@ -537,6 +606,12 @@
             "value": "100%"
           }
         ],
+        "paneSnap": [
+          {
+            "prop": "scroll-snap-align",
+            "value": "start"
+          }
+        ],
         "MonthScroller.styles.pane": [
           {
             "prop": "position",
@@ -549,10 +624,6 @@
           {
             "prop": "block-size",
             "value": "calc(6 * 44px)"
-          },
-          {
-            "prop": "scroll-snap-align",
-            "value": "start"
           },
           {
             "prop": "display",
@@ -834,51 +905,55 @@
       "styleLocations": {
         "MonthScroller.styles.scroller": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 103
+          "line": 106
         },
         "MonthScroller.styles.spacer": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 126
+          "line": 129
+        },
+        "paneSnap": {
+          "file": "src/DateInput/MonthScroller.tsx",
+          "line": 134
         },
         "MonthScroller.styles.pane": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 130
+          "line": 141
         },
         "MonthScroller.styles.row": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 143
+          "line": 149
         },
         "cell": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 146
+          "line": 152
         },
         "day": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 152
+          "line": 158
         },
         "puck": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 181
+          "line": 187
         },
         "puckHoverable": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 195
+          "line": 201
         },
         "puckToday": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 217
+          "line": 221
         },
         "puckSelected": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 221
+          "line": 225
         },
         "dayOutside": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 247
+          "line": 246
         },
         "dayDisabled": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 257
+          "line": 252
         }
       },
       "keyframes": {},
@@ -934,11 +1009,11 @@
       "styleLocations": {
         "dynamic.spacer": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 273
+          "line": 262
         },
         "dynamic.pane": {
           "file": "src/DateInput/MonthScroller.tsx",
-          "line": 278
+          "line": 267
         }
       },
       "keyframes": {},
@@ -1334,47 +1409,47 @@
       "styleLocations": {
         "NativeDateField.styles.wrapper": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 95
+          "line": 98
         },
         "NativeDateField.styles.iconButton": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 98
+          "line": 101
         },
         "NativeDateField.styles.iconButtonDisabled": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 113
+          "line": 116
         },
         "NativeDateField.styles.input": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 116
+          "line": 119
         },
         "NativeDateField.styles.inputDisabled": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 178
+          "line": 181
         },
         "NativeDateField.styles.inputInvalid": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 181
+          "line": 184
         },
         "inputTextHidden": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 191
+          "line": 194
         },
         "slot": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 197
+          "line": 200
         },
         "overlay": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 207
+          "line": 210
         },
         "overlayValue": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 239
+          "line": 242
         },
         "overlayPlaceholder": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 242
+          "line": 245
         }
       },
       "keyframes": {},
@@ -1388,29 +1463,17 @@
       "styles": {
         "NativeDateField.sizeStyles.sm": [
           {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          },
-          {
             "prop": "min-width",
             "value": "180px"
           }
         ],
         "NativeDateField.sizeStyles.md": [
           {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          },
-          {
             "prop": "min-width",
             "value": "180px"
           }
         ],
         "NativeDateField.sizeStyles.lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          },
           {
             "prop": "min-width",
             "value": "180px"
@@ -1423,15 +1486,15 @@
       "styleLocations": {
         "NativeDateField.sizeStyles.sm": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 248
+          "line": 251
         },
         "NativeDateField.sizeStyles.md": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 249
+          "line": 252
         },
         "NativeDateField.sizeStyles.lg": {
           "file": "src/DateInput/NativeDateField.tsx",
-          "line": 250
+          "line": 253
         }
       },
       "keyframes": {},
@@ -1686,29 +1749,17 @@
       "styles": {
         "TouchDateField.sizeStyles.sm": [
           {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          },
-          {
             "prop": "min-width",
             "value": "180px"
           }
         ],
         "TouchDateField.sizeStyles.md": [
           {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          },
-          {
             "prop": "min-width",
             "value": "180px"
           }
         ],
         "TouchDateField.sizeStyles.lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          },
           {
             "prop": "min-width",
             "value": "180px"
@@ -1721,15 +1772,15 @@
       "styleLocations": {
         "TouchDateField.sizeStyles.sm": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 176
+          "line": 182
         },
         "TouchDateField.sizeStyles.md": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 180
+          "line": 185
         },
         "TouchDateField.sizeStyles.lg": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 184
+          "line": 188
         }
       },
       "keyframes": {},
@@ -2094,7 +2145,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))"
           },
           {
             "prop": "transition-timing-function",
@@ -2486,131 +2537,131 @@
       "styleLocations": {
         "TouchDateField.styles.wrapper": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 192
+          "line": 195
         },
         "TouchDateField.styles.iconButton": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 195
+          "line": 198
         },
         "TouchDateField.styles.iconButtonDisabled": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 210
+          "line": 213
         },
         "TouchDateField.styles.input": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 213
+          "line": 216
         },
         "TouchDateField.styles.inputDisabled": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 246
+          "line": 249
         },
         "surface": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 251
+          "line": 254
         },
         "header": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 256
+          "line": 259
         },
         "monthArrows": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 271
+          "line": 274
         },
         "monthArrowUnavailable": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 304
+          "line": 307
         },
         "monthArrowsHidden": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 307
+          "line": 310
         },
         "monthArrow": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 317
+          "line": 320
         },
         "monthArrowIcon": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 327
+          "line": 330
         },
         "headerReset": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 335
+          "line": 338
         },
         "headerResetHidden": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 345
+          "line": 348
         },
         "resetButton": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 355
+          "line": 358
         },
         "title": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 362
+          "line": 365
         },
         "titleText": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 389
+          "line": 392
         },
         "titleChevron": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 394
+          "line": 397
         },
         "titleChevronOpen": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 408
+          "line": 411
         },
         "weekdays": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 411
+          "line": 414
         },
         "weekdaysHidden": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 425
+          "line": 428
         },
         "weekday": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 431
+          "line": 434
         },
         "body": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 438
+          "line": 441
         },
         "panel": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 446
+          "line": 449
         },
         "panelBeneath": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 469
+          "line": 472
         },
         "panelBeneathHidden": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 476
+          "line": 479
         },
         "panelOverlay": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 518
+          "line": 521
         },
         "panelOverlayHidden": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 528
+          "line": 531
         },
         "footer": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 533
+          "line": 536
         },
         "footerAction": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 547
+          "line": 550
         },
         "sheetBody": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 553
+          "line": 556
         },
         "divider": {
           "file": "src/DateInput/TouchDateField.tsx",
-          "line": 560
+          "line": 563
         }
       },
       "keyframes": {},
@@ -3190,7 +3241,6 @@
       "file": "src/DateInput/DateInput.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-sm)",
         "min-width": "180px"
       }
     },
@@ -3198,7 +3248,6 @@
       "file": "src/DateInput/DateInput.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-md)",
         "min-width": "180px"
       }
     },
@@ -3206,8 +3255,35 @@
       "file": "src/DateInput/DateInput.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-lg)",
         "min-width": "180px"
+      }
+    },
+    "viewport": {
+      "file": "src/DateInput/MonthPager.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "relative",
+        "block-size": "calc(6 * 44px)",
+        "box-sizing": "border-box",
+        "overflow": "hidden"
+      }
+    },
+    "track": {
+      "file": "src/DateInput/MonthPager.tsx",
+      "group": "styles",
+      "declarations": {
+        "position": "absolute",
+        "inset-block": "0",
+        "inset-inline-start": "0",
+        "inline-size": "100%",
+        "touch-action": "pan-y pinch-zoom"
+      }
+    },
+    "paneLayer": {
+      "file": "src/DateInput/MonthPager.tsx",
+      "group": "styles",
+      "declarations": {
+        "will-change": "transform"
       }
     },
     "MonthScroller.styles.scroller": {
@@ -3233,6 +3309,13 @@
         "block-size": "100%"
       }
     },
+    "paneSnap": {
+      "file": "src/DateInput/MonthScroller.tsx",
+      "group": "styles",
+      "declarations": {
+        "scroll-snap-align": "start"
+      }
+    },
     "MonthScroller.styles.pane": {
       "file": "src/DateInput/MonthScroller.tsx",
       "group": "styles",
@@ -3240,7 +3323,6 @@
         "position": "absolute",
         "inset-block": "0",
         "block-size": "calc(6 * 44px)",
-        "scroll-snap-align": "start",
         "display": "grid",
         "grid-template-columns": "repeat(7, 1fr)",
         "grid-template-rows": "repeat(6, 1fr)"
@@ -3538,7 +3620,6 @@
       "file": "src/DateInput/NativeDateField.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-sm)",
         "min-width": "180px"
       }
     },
@@ -3546,7 +3627,6 @@
       "file": "src/DateInput/NativeDateField.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-md)",
         "min-width": "180px"
       }
     },
@@ -3554,7 +3634,6 @@
       "file": "src/DateInput/NativeDateField.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-lg)",
         "min-width": "180px"
       }
     },
@@ -3659,7 +3738,6 @@
       "file": "src/DateInput/TouchDateField.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-sm)",
         "min-width": "180px"
       }
     },
@@ -3667,7 +3745,6 @@
       "file": "src/DateInput/TouchDateField.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-md)",
         "min-width": "180px"
       }
     },
@@ -3675,7 +3752,6 @@
       "file": "src/DateInput/TouchDateField.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "var(--size-element-lg)",
         "min-width": "180px"
       }
     },
@@ -3890,7 +3966,7 @@
         "flex-shrink": "0",
         "transition-property": "transform",
         "transition-duration": [
-          "var(--duration-fast)",
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))",
           "0.01s"
         ],
         "transition-timing-function": "var(--ease-standard)"
@@ -4304,13 +4380,13 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 11,
-    "styleKeys": 89,
-    "expectedStyleKeys": 89,
+    "scopes": 12,
+    "styleKeys": 93,
+    "expectedStyleKeys": 93,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 3,
-    "declarations": 433,
-    "staticDeclarations": 429,
+    "declarations": 434,
+    "staticDeclarations": 430,
     "dynamicDeclarations": 4,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

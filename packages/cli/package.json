@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/cli",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "description": "Project setup and versioned Vue documentation for Syntrofic UI.",
   "license": "MIT",

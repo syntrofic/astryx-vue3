@@ -129,7 +129,8 @@ function raiseWithinGroup(element: HTMLDialogElement): void {
 }
 
 /** The latest open native modal, or null when none is open. */
-export function getActiveModalOutlet(ownerDocument: Document): HTMLDialogElement | null {
+export function getActiveModalOutlet(ownerDocument?: Document): HTMLDialogElement | null {
+  if (!ownerDocument) return modalState.outlets.at(-1) ?? null;
   for (let index = modalState.outlets.length - 1; index >= 0; index -= 1) {
     const dialog = modalState.outlets[index];
     if (dialog?.ownerDocument === ownerDocument && dialog.open && dialog.isConnected) {

@@ -44,9 +44,11 @@ import {
   type ResolvedThemeAdaptationRule,
 } from './themeAdaptations';
 import {
+  CONTAINER_RADIUS_VAR,
   LOGICAL_RADIUS_CORNERS,
   PHYSICAL_RADIUS_CORNERS,
   getDerivedVars,
+  inlineSideVars,
 } from './derivedVarRegistry';
 import {
   STATUS_NAMES,
@@ -464,6 +466,44 @@ export function radiusCorners(value: string): string[] | null {
   const h = sides[0] as string[];
   const v = sides[1] as string[] | undefined;
   return h.map((x, i) => (v && v[i] !== x ? `${x} ${v[i]!}` : x));
+}
+
+/**
+ * The inline sides that a padding declaration gives, for a component whose
+ * parts read each side on its own (`inlineSideVars`). A `paddingInline` of one value
+ * gives both sides, and one of two values gives each. `paddingInlineStart`
+ * and `paddingInlineEnd` give their own side. Any other declaration gives
+ * none, and so does a `paddingInline` of more than two values. A side
+ * reaches a length calculation, where a unitless zero is a number and not
+ * a length, so a zero side is written as `0px`.
+ *
+ * @example inlinePaddingSides('paddingInline', '8px 16px') -> {start: '8px', end: '16px'}
+ * @example inlinePaddingSides('paddingInline', '0 16px') -> {start: '0px', end: '16px'}
+ * @example inlinePaddingSides('paddingInlineEnd', '4px') -> {end: '4px'}
+ */
+export function inlinePaddingSides(
+  prop: string,
+  value: string,
+): {start?: string; end?: string} | null {
+  const length = (side: string) =>
+    /^[+-]?(0+(\.0*)?|\.0+)$/.test(side.trim()) ? '0px' : side;
+  if (prop === 'paddingInlineStart') {
+    return {start: length(value)};
+  }
+  if (prop === 'paddingInlineEnd') {
+    return {end: length(value)};
+  }
+  if (prop !== 'paddingInline') {
+    return null;
+  }
+  const parts = splitTopLevelWhitespace(value.trim()).map(length);
+  if (parts.length === 1) {
+    return {start: parts[0], end: parts[0]};
+  }
+  if (parts.length === 2) {
+    return {start: parts[0], end: parts[1]};
+  }
+  return null;
 }
 
 interface ParsedPadding {
@@ -1264,6 +1304,34 @@ interface ComponentRuleOptions {
 }
 
 /**
+ * The declarations that a base block's inline padding gives the root target
+ * of its component's `inlineSideVars`, such as TabList's root for a tab.
+ */
+function rootSideDeclarations(
+  component: string,
+  props: [string, string][],
+): {target: string; declarations: [string, string][]} | null {
+  const root = inlineSideVars[component]?.root;
+  if (!root) {
+    return null;
+  }
+  const [startVar, endVar] = root.vars;
+  const sides = new Map<string, string>();
+  for (const [prop, value] of props) {
+    const side = inlinePaddingSides(prop, value);
+    if (side?.start !== undefined) {
+      sides.set(startVar, side.start);
+    }
+    if (side?.end !== undefined) {
+      sides.set(endVar, side.end);
+    }
+  }
+  return sides.size > 0
+    ? {target: root.target, declarations: [...sides]}
+    : null;
+}
+
+/**
  * Generate component override rules using stable `.astryx-*` target classes
  * and reflected `data-*` selectors for prop/state keys. Handles derived var
  * expansion and container padding mapping for every theme layer.
@@ -1329,6 +1397,25 @@ function generateComponentRules(
             toKebabCase,
           );
           parts.push(wrap(`  ${selector} {\n${declarations}\n  }`));
+        }
+        // The base block's inline padding also reaches the root target whose
+        // edge math reads it.
+        const root =
+          withModes && key === 'base'
+            ? rootSideDeclarations(component, props)
+            : null;
+        if (root) {
+          const declarations = joinDeclarations(
+            root.declarations,
+            location,
+            sink,
+            toKebabCase,
+          );
+          parts.push(
+            wrap(
+              `  ${componentSelector(root.target, '', surface)} {\n${declarations}\n  }`,
+            ),
+          );
         }
         for (const [pseudo, pseudoStyles] of nested) {
           // A pseudo-class block expands like its resting rule. A hovered
@@ -1570,40 +1657,59 @@ function expandComponentDeclarations(
   let containerExpanded = false;
   const replacedProps = new Set<string>();
 
-  // A radius of each corner, written to the corner variables of a
-  // `corners` entry. A later radius in the block replaces what an earlier one
-  // gave a corner, as the cascade does on the element.
+  // A radius of each corner, written to the container's corner variables
+  // for a `corners` entry. A later
+  // radius in the block replaces what an earlier one gave a corner, as the
+  // cascade does on the element.
   const cornerProps = new Map<string, string>();
-  const cornerVarRoots = getDerivedVars(component, 'borderRadius')
-    .filter(entry => entry.corners)
-    .flatMap(entry => entry.vars ?? []);
+  const writesRadiusCorners = getDerivedVars(component, 'borderRadius').some(
+    entry => entry.corners,
+  );
+
+  // Each inline side of a padding, written to the start and end variables
+  // of the component's `inlineSideVars`. A later declaration in the block
+  // replaces what an earlier one gave a side, as the cascade does on the
+  // element.
+  const sideProps = new Map<string, string>();
+  const sideVars = inlineSideVars[component]?.vars;
+  const sideVarPairs = sideVars ? [sideVars] : [];
 
   for (const [prop, value] of props) {
-    if (cornerVarRoots.length > 0) {
+    if (writesRadiusCorners) {
       if (prop === 'borderRadius') {
         // The shorthand sets every corner: each physical one, and no
-        // logical one (a component reads a logical corner first), here or
+        // logical one (the container reads a logical corner first), here or
         // from a rule it overrides. `initial` leaves a variable without a
         // value, so the reader falls back to the physical corner.
         const corners = radiusCorners(value);
-        for (const varName of cornerVarRoots) {
-          for (const name of Object.values(RADIUS_CORNER_PROPS)) {
-            cornerProps.delete(`${varName}-${name}`);
-          }
-          if (corners) {
-            PHYSICAL_RADIUS_CORNERS.forEach((name, i) => {
-              cornerProps.set(`${varName}-${name}`, corners[i]!);
-            });
-            for (const name of LOGICAL_RADIUS_CORNERS) {
-              cornerProps.set(`${varName}-${name}`, 'initial');
-            }
+        for (const name of Object.values(RADIUS_CORNER_PROPS)) {
+          cornerProps.delete(`${CONTAINER_RADIUS_VAR}-${name}`);
+        }
+        if (corners) {
+          PHYSICAL_RADIUS_CORNERS.forEach((name, i) => {
+            cornerProps.set(`${CONTAINER_RADIUS_VAR}-${name}`, corners[i]!);
+          });
+          for (const name of LOGICAL_RADIUS_CORNERS) {
+            cornerProps.set(`${CONTAINER_RADIUS_VAR}-${name}`, 'initial');
           }
         }
       } else if (prop in RADIUS_CORNER_PROPS) {
-        for (const varName of cornerVarRoots) {
-          const name = `${varName}-${RADIUS_CORNER_PROPS[prop]}`;
-          cornerProps.delete(name);
-          cornerProps.set(name, value);
+        const name = `${CONTAINER_RADIUS_VAR}-${RADIUS_CORNER_PROPS[prop]}`;
+        cornerProps.delete(name);
+        cornerProps.set(name, value);
+      }
+    }
+    const sides =
+      sideVarPairs.length > 0 ? inlinePaddingSides(prop, value) : null;
+    if (sides) {
+      for (const [startVar, endVar] of sideVarPairs) {
+        if (sides.start !== undefined) {
+          sideProps.delete(startVar);
+          sideProps.set(startVar, sides.start);
+        }
+        if (sides.end !== undefined) {
+          sideProps.delete(endVar);
+          sideProps.set(endVar, sides.end);
         }
       }
     }
@@ -1621,8 +1727,9 @@ function expandComponentDeclarations(
       if (entry.replaces) {
         replacedProps.add(prop);
       }
-      if (entry.vars) {
-        for (const varName of entry.vars) {
+      // A side variable takes its side above, never the value as written.
+      for (const varName of entry.vars ?? []) {
+        if (!sideVars?.includes(varName)) {
           derivedProps.push([varName, value]);
         }
       }
@@ -1660,7 +1767,7 @@ function expandComponentDeclarations(
     finalProps = finalProps.filter(([p]) => !replacedProps.has(p));
   }
 
-  derivedProps.push(...cornerProps);
+  derivedProps.push(...cornerProps, ...sideProps);
   if (derivedProps.length > 0) {
     finalProps = [...finalProps, ...derivedProps];
   }

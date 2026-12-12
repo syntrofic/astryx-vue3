@@ -1,15 +1,32 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed} from 'vue';
+import {computed, onBeforeUpdate, shallowRef, useAttrs} from 'vue';
+import {useCalendarSystem, useLocale} from '@syntrofic/core/i18n';
 import {characterCount, truncateCharacters} from '@syntrofic/core/utils';
 import {scaleExtent} from '@syntrofic/core/internal/chartScales';
 import {useChart} from './ChartContext';
-import {isBandScale} from './utils';
 import {safeTickCount, scaleTicks} from './chartTicks';
-import type {ChartAxisProps} from './chrome.types';
+import type {ChartAxisProps, LegacyChartAxisProps} from './chrome.types';
+import {defaultValueText} from './valueText';
 
+defineOptions({inheritAttrs: false});
 const props = withDefaults(defineProps<ChartAxisProps>(), {tickCount: 5, animated: true, showAxisLine: undefined});
+// The 0.7.17 alias can arrive as either a bound attribute or a VNode prop.
+// Consume it here so a function never reaches the SVG as a DOM attribute.
+const attrs = useAttrs();
+function oldFormat() {
+  const value = attrs.tickFormat ?? attrs['tick-format'];
+  return typeof value === 'function' ? value as LegacyChartAxisProps['tickFormat'] : undefined;
+}
+function axisAttrs() {
+  const {tickFormat, 'tick-format': kebabTickFormat, ...rest} = attrs;
+  return rest;
+}
+const legacy = shallowRef(oldFormat());
+onBeforeUpdate(() => { legacy.value = oldFormat(); });
 const chart = useChart();
+const locale = useLocale();
+const calendar = useCalendarSystem(undefined, 'Chart');
 const horizontal = computed(() => props.position === 'top' || props.position === 'bottom');
 const axisLine = computed(() => props.showTicks || (props.showAxisLine ?? props.position === 'bottom'));
 const sign = computed(() => props.position === 'top' || props.position === 'left' ? -1 : 1);
@@ -27,10 +44,11 @@ const zero = computed(() => {
 const ticks = computed(() => {
   const scale = horizontal.value ? chart.xScale : chart.yBandScale ?? chart.yScale;
   const count = safeTickCount(props.tickCount);
-  const numberFormat = isBandScale(scale) ? null : scale.tickFormat(count);
   const extent = horizontal.value ? chart.width : chart.height;
   const marks = scaleTicks(scale, count).map(({value, offset}) => {
-    const label = props.tickFormat?.(value) ?? (typeof value === 'number' && numberFormat ? numberFormat(value) : String(value));
+    const label = (props.formatTick
+      ? props.formatTick(value, locale.value, calendar.value)
+      : legacy.value?.(value)) ?? defaultValueText(value);
     const truncated = props.truncate ? truncateCharacters(label, props.truncate, '') : label;
     return {
       value, label: truncated === label ? label : truncated + '…',
@@ -53,7 +71,7 @@ const ticks = computed(() => {
 </script>
 
 <template>
-  <g :transform="origin" role="group" :aria-label="position + ' axis'">
+  <g v-bind="axisAttrs()" :transform="origin" role="group" :aria-label="position + ' axis'">
     <line v-if="axisLine" x1="0" :x2="horizontal ? chart.width : 0" :y1="horizontal ? zero : 0"
       :y2="horizontal ? zero : chart.height" stroke="var(--color-text-primary)" stroke-width="1" />
     <g v-for="mark in ticks" :key="mark.value" :style="{transform: mark.position, opacity: mark.visible ? 1 : 0,
@@ -61,8 +79,15 @@ const ticks = computed(() => {
       <line v-if="showTicks" :x2="horizontal ? undefined : sign * 6" :y2="horizontal ? sign * 6 : undefined"
         stroke="var(--color-text-primary)" stroke-width="1" />
       <text :x="horizontal ? undefined : sign * 10" :y="horizontal ? (position === 'bottom' ? 18 : -10) : undefined"
-        :dy="horizontal ? undefined : '0.32em'" :text-anchor="horizontal ? 'middle' : (sign < 0 ? 'end' : 'start')"
+        :dy="horizontal ? undefined : '0.32em'" :text-anchor="horizontal ? 'middle' : undefined"
+        :class="horizontal ? undefined : 'astryx-charts__axis-' + position"
         fill="var(--color-text-secondary)" font-size="12">{{ mark.label }}</text>
     </g>
   </g>
 </template>
+
+<style>
+/* A vertical label stays outside its physical edge, even inside an RTL chart. */
+.astryx-charts__axis-left, .astryx-charts__axis-right:dir(rtl) { text-anchor: end; }
+.astryx-charts__axis-right, .astryx-charts__axis-left:dir(rtl) { text-anchor: start; }
+</style>

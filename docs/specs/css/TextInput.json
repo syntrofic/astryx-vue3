@@ -28,13 +28,6 @@
       "spec": "Field.json"
     },
     {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
-    },
-    {
       "module": "src/Field/inputDisabledFocus.ts",
       "names": [
         "inputDisabledFocusStyles"

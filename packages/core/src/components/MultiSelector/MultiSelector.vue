@@ -88,7 +88,7 @@
               </span>
             </span>
           </template>
-          <span v-else class="astryx-multi-selector__text">{{ summaryText }}</span>
+          <span v-else class="astryx-multi-selector__text"><SummaryText /></span>
         </span>
       </button>
       <template v-if="htmlName != null && !isDisabled">
@@ -251,7 +251,9 @@ import {useImperativeHandle} from '../../composables/useMergedRefs';
 import {useFocusReturnVisibility} from '../../composables/useFocusReturnVisibility';
 import {useInteractionModalityTracking} from '../../utils/interactionModality';
 import {returnFocusForLastInput} from '../../utils/focusReturn';
-import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
+import {registerEnglishFallback, useComponentTranslator, getLocaleDirection, useLocale} from '../../i18n';
+import {createListPartsFormatter} from '../../i18n/listFormat';
+import {isolatedText} from '../../utils/textDirection';
 import english from '../../i18n/generated-english/MultiSelector/MultiSelector.generated';
 import {Badge} from '../Badge';
 import {CheckboxInput} from '../CheckboxInput';
@@ -404,7 +406,9 @@ const overflowBadgeCount = computed(() =>
   Math.max(0, selectedItems.value.length - props.maxBadges),
 );
 
-const summaryText = computed(() => {
+const locale = useLocale();
+const listParts = computed(() => createListPartsFormatter(locale.value));
+const SummaryText = () => {
   if (selectedItems.value.length === 0) return props.placeholder ?? t('@astryx.multiSelector.selectPlaceholder');
   const formatted = props.formatValue?.(selectedItems.value);
   if (formatted != null) return formatted;
@@ -412,12 +416,14 @@ const summaryText = computed(() => {
     const labels = selectedItems.value.map(item => item.label ?? item.value);
     const displayed = labels.slice(0, 3);
     const remaining = labels.length - displayed.length;
-    return remaining > 0
-      ? `${displayed.join(', ')}, +${remaining}`
-      : displayed.join(', ');
+    const countIndex = remaining > 0 ? displayed.length : -1;
+    if (remaining > 0) displayed.push(t('@astryx.multiSelector.overflowCount', {count: remaining}));
+    let element = -1;
+    return listParts.value(displayed).map((part, index) => part.type !== 'element' ? part.value
+      : isolatedText(part.value, index, ++element === countIndex ? getLocaleDirection(locale.value) : undefined));
   }
   return t('@astryx.multiSelector.selectedCount', {count: selectedItems.value.length});
-});
+};
 
 const filteredItems = computed(() => {
   const query = searchQuery.value.toLowerCase();
@@ -1385,6 +1391,7 @@ defineExpose({el: triggerEl, ...handle});
 
   /* ---- triggerGhost / triggerSecondary / 状态变体 ----------------------- */
   .astryx-multi-selector--ghost {
+    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     background-color: transparent;
@@ -1397,9 +1404,10 @@ defineExpose({el: triggerEl, ...handle});
     transition-property: background-image, background-color, color, opacity;
   }
   .astryx-multi-selector--ghost[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-multi-selector--secondary {
+    --_astryx-press-scale: initial;
     border-width: 0;
     background-color: var(--color-neutral);
     box-shadow: none;
@@ -1411,7 +1419,7 @@ defineExpose({el: triggerEl, ...handle});
     transition-property: background-image, background-color, color, opacity;
   }
   .astryx-multi-selector--secondary[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-multi-selector--ghost[data-disabled='disabled'] {
     background-image: none;

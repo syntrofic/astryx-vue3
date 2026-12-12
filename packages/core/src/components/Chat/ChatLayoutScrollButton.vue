@@ -24,7 +24,6 @@
           {'astryx-chat-layout-scroll-button__button--with-label': label},
         ]">
         <template #icon><Icon icon="chevronDown" size="md" /></template>
-        <template v-if="label">{{ label }}</template>
       </Button>
     </div>
   </div>

@@ -12,6 +12,7 @@ import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import DateRangeInput from './DateRangeInput.vue';
+import {calendarLoader} from './DateRangeSheet';
 import type {DateRange} from './DateRangeInput.types';
 import type {DateRangeInputPresentation} from './index';
 
@@ -49,7 +50,41 @@ describe('DateRangeInput presentation', () => {
     }
   });
 
+  it.each(['focusout', 'outside', 'disabled', 'unmount'])('drops a pending popover on %s', async action => {
+    const calendar = await calendarLoader.load();
+    expect(calendar).toBeDefined();
+    let resolve!: (frame: typeof calendar) => void;
+    const pending = new Promise<typeof calendar>(done => { resolve = done; });
+    const loaded = vi.spyOn(calendarLoader, 'loaded').mockReturnValue(undefined);
+    const load = vi.spyOn(calendarLoader, 'load').mockReturnValue(pending);
+    const wrapper = mount(DateRangeInput, {
+      props: {label: 'Book', presentation: 'popover', value: RANGE},
+      attachTo: document.body,
+    });
+    try {
+      const trigger = wrapper.get('.astryx-date-range-input__trigger');
+      await trigger.trigger('click');
+      await trigger.trigger('click');
+      expect(load).toHaveBeenCalledTimes(1);
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+      if (action === 'focusout') await trigger.trigger('focusout', {relatedTarget: document.body});
+      if (action === 'outside') document.body.dispatchEvent(new Event('pointerdown', {bubbles: true}));
+      if (action === 'disabled') await wrapper.setProps({isDisabled: true});
+      if (action === 'unmount') wrapper.unmount();
+      resolve(calendar);
+      await pending;
+      await nextTick();
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+      expect(document.querySelector('[role="dialog"]')).toBeNull();
+    } finally {
+      if (action !== 'unmount') wrapper.unmount();
+      loaded.mockRestore();
+      load.mockRestore();
+    }
+  });
+
   it('defers a reversed pair of day picks until Apply, with no popover aria-controls', async () => {
+    const width = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(600);
     const wrapper = mount(DateRangeInput, {
       props: {label: 'Book', presentation: 'bottom-sheet', value: RANGE},
       attachTo: document.body,
@@ -72,6 +107,7 @@ describe('DateRangeInput presentation', () => {
       expect(wrapper.emitted('change')).toEqual([[{start: '2026-01-07', end: '2026-01-19'}]]);
       expect(trigger.attributes('aria-expanded')).toBe('false');
     } finally {
+      width.mockRestore();
       wrapper.unmount();
     }
   });
@@ -104,6 +140,7 @@ describe('DateRangeInput presentation', () => {
       expect(wrapper.emitted('change')).toEqual([[RANGE]]);
       await wrapper.setProps({presentation: 'popover'});
       await trigger.trigger('click');
+      await vi.dynamicImportSettled();
       expect(trigger.attributes('aria-controls')).toBeTruthy();
     } finally {
       wrapper.unmount();
@@ -238,7 +275,7 @@ describe('DateRangeInput — 受控 / 非受控', () => {
       attachTo: document.body,
     });
     await wrapper.find('.astryx-date-range-input__trigger').trigger('click');
-    await nextTick();
+    await vi.dynamicImportSettled();
     const dialog = document.querySelector('[role="dialog"]');
     expect(dialog).not.toBeNull();
     const preset = dialog!.querySelector(
@@ -279,7 +316,7 @@ describe('DateRangeInput — 范围校验与预设', () => {
       attachTo: document.body,
     });
     await wrapper.find('.astryx-date-range-input__trigger').trigger('click');
-    await nextTick();
+    await vi.dynamicImportSettled();
     const buttons = [
       ...document.querySelectorAll(
         '.astryx-date-range-input__preset-button',
@@ -310,7 +347,7 @@ describe('DateRangeInput — 范围校验与预设', () => {
       attachTo: document.body,
     });
     await wrapper.find('.astryx-date-range-input__trigger').trigger('click');
-    await nextTick();
+    await vi.dynamicImportSettled();
     const button = document.querySelector(
       '.astryx-date-range-input__preset-button',
     ) as HTMLButtonElement;
@@ -324,7 +361,7 @@ describe('DateRangeInput — 范围校验与预设', () => {
       attachTo: document.body,
     });
     await wrapper.find('.astryx-date-range-input__trigger').trigger('click');
-    await nextTick();
+    await vi.dynamicImportSettled();
     expect(wrapper.find('.astryx-date-range-input__trigger').attributes('aria-expanded')).toBe('true');
     const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
     expect(dialog).not.toBeNull();
@@ -349,7 +386,7 @@ describe('DateRangeInput — 日历选择', () => {
       attachTo: document.body,
     });
     await wrapper.find('.astryx-date-range-input__trigger').trigger('click');
-    await nextTick();
+    await vi.dynamicImportSettled();
     const find = (iso: string) =>
       document.querySelector(
         `.astryx-calendar-day[data-date="${iso}"]`,
@@ -380,7 +417,7 @@ describe('DateRangeInput — 日历选择', () => {
       attachTo: document.body,
     });
     await wrapper.find('.astryx-date-range-input__trigger').trigger('click');
-    await nextTick();
+    await vi.dynamicImportSettled();
     const find = (iso: string) =>
       document.querySelector(
         `.astryx-calendar-day[data-date="${iso}"]`,

@@ -18,6 +18,9 @@ import {computed, defineComponent, h, hasInjectionContext, isVNode, shallowRef, 
 import {registerEnglishFallback, useCollator} from '../../../i18n';
 import sortableEnglish from '../../../i18n/generated-english/Table/plugins/sortable/useTableSortable.generated';
 import {ComponentIcon, Icon} from '../../Icon';
+import {IconButton} from '../../IconButton';
+import {hasInteractiveAncestor, hasTextSelection} from '../../../composables/useClickableContainer';
+import {cutTextDirection} from '../../../utils/textDirection';
 import {resolveContextActions} from '../tableContextMenu';
 import {usePluginTranslator} from './i18n';
 import type {
@@ -219,6 +222,9 @@ const SortHeaderButton = defineComponent({
   name: 'TableSortHeaderButton',
   props: {
     align: String,
+    labelId: {type: String, required: true},
+    labelDir: String,
+    allowUnsorted: Boolean,
     direction: {type: String as PropType<TableSortDirection>},
     rank: Number,
     total: {type: Number, required: true},
@@ -226,35 +232,45 @@ const SortHeaderButton = defineComponent({
   },
   setup(props, {slots}) {
     const t = usePluginTranslator();
-    const id = useId();
+    const actionId = useId();
+    const priorityId = useId();
     return () => {
       const direction = props.direction ?? 'none';
-      return [
-        h('button', {
-          type: 'button',
-          class: 'astryx-table__sort-button',
-          'data-align': props.align,
-          'aria-describedby': props.rank == null ? undefined : id,
-          onClick: props.onActivate,
-        }, [
-          h('span', {class: 'astryx-table__sort-label'}, slots.default?.()),
-          h('span', {
-            class: 'astryx-table__sort-indicator',
-            'data-unsorted': direction === 'none' ? '' : undefined,
-          }, [h(ComponentIcon, {
-            slot: 'table-sort-indicator',
-            state: {direction},
-            fallback: {icon: SORT_ICON[direction], size: 'xsm'},
-            color: direction === 'none' ? 'secondary' : 'accent',
-          })]),
-          props.rank == null ? null : h('span', {class: 'astryx-table__sort-rank', 'aria-hidden': 'true'}, props.rank),
-        ]),
-        props.rank == null ? null : h('span', {id, hidden: true},
+      const action = direction === 'ascending' ? '@astryx.table.sort.descending'
+        : direction === 'descending' && props.allowUnsorted ? '@astryx.table.sort.clear'
+        : '@astryx.table.sort.ascending';
+      return h('div', {class: 'astryx-table__sort-row', 'data-align': props.align}, [
+        h('span', {id: actionId, hidden: true}, t(action)),
+        props.rank == null ? null : h('span', {id: priorityId, hidden: true},
           t('@astryx.table.sort.priority', {rank: props.rank, total: props.total})),
-      ];
+        h('span', {id: props.labelId, dir: props.labelDir,
+          class: ['astryx-table__sort-label', props.labelDir && 'astryx-text__page-align']}, slots.default?.()),
+        h(IconButton, {
+          label: '', variant: 'ghost', size: 'sm', 'aria-labelledby': props.labelId,
+          'aria-describedby': props.rank == null ? actionId : actionId + ' ' + priorityId,
+          class: ['astryx-table__sort-button', direction === 'none' && 'astryx-table__sort-button--unsorted'],
+          icon: h(ComponentIcon, {
+            slot: 'table-sort-indicator', state: {direction},
+            fallback: {icon: SORT_ICON[direction]}, color: direction === 'none' ? 'secondary' : 'accent',
+          }),
+          onClick: props.onActivate,
+        }),
+        props.rank == null ? null : h('span', {class: 'astryx-table__sort-rank', 'aria-hidden': 'true'}, props.rank),
+      ]);
     };
   },
 });
+
+function inPadding(element: HTMLElement, x: number, y: number): boolean {
+  const box = element.getBoundingClientRect();
+  const style = getComputedStyle(element);
+  const edge = (side: 'Top' | 'Right' | 'Bottom' | 'Left') =>
+    (parseFloat(style[`padding${side}`]) || 0) + (parseFloat(style[`border${side}Width`]) || 0);
+  return x < box.left + edge('Left') || x > box.right - edge('Right') ||
+    y < box.top + edge('Top') || y > box.bottom - edge('Bottom');
+}
+
+let sortPrefixSequence = 0;
 
 function sortLabel(value: unknown): VNodeChild {
   if (typeof value === 'function' ||
@@ -269,6 +285,9 @@ export function useTableSortable<
   TSortKey extends string = string,
 >(source: MaybeRefOrGetter<UseTableSortableConfig<TSortKey>>): TablePlugin<T> {
   const t = usePluginTranslator();
+  const idBase = hasInjectionContext() ? useId() : 'table-sort-' + ++sortPrefixSequence;
+  const labels = new Map<string, string>();
+  let press: {ignored: boolean; touch: boolean} | undefined;
   const nextSort = (sortKey: TSortKey, event: MouseEvent): TableSortState<TSortKey> => {
     const config = toValue(source);
     const current = config.sort;
@@ -293,12 +312,37 @@ export function useTableSortable<
       const index = config.sort.findIndex(entry => entry.sortKey === sortKey);
       const direction = config.sort[index]?.direction;
       const rank = config.isMultiSortEnabled && config.sort.length > 1 && index >= 0 ? index + 1 : undefined;
+      const labelId = labels.get(column.key) ?? idBase + '-label-' + labels.size;
+      labels.set(column.key, labelId);
+      const {htmlProps} = props;
+      const activate = (event: MouseEvent) => toValue(source).onSortChange(nextSort(sortKey, event));
       return {
         ...props,
-        htmlProps: {...props.htmlProps, ...(direction ? {'aria-sort': direction} : {})},
+        htmlProps: {
+          ...htmlProps,
+          ...(direction && {'aria-sort': direction}),
+          ...(htmlProps['aria-label'] == null && htmlProps['aria-labelledby'] == null && {'aria-labelledby': labelId}),
+          onPointerdownCapture(event: PointerEvent) {
+            if (typeof htmlProps.onPointerdownCapture === 'function') htmlProps.onPointerdownCapture(event);
+            press = {ignored: event.target instanceof Element && !!event.target.closest('[data-resize-handle]'),
+              touch: event.pointerType === 'touch'};
+          },
+          onClick(event: MouseEvent) {
+            if (typeof htmlProps.onClick === 'function') htmlProps.onClick(event);
+            const origin = press;
+            press = undefined;
+            const cell = event.currentTarget as HTMLTableCellElement;
+            if (event.defaultPrevented || origin?.ignored || !(event.target instanceof Element)) return;
+            if (event.target === cell && !origin?.touch && inPadding(cell, event.clientX, event.clientY)) return;
+            if (hasTextSelection(cell) || hasInteractiveAncestor(event.target, cell)) return;
+            activate(event);
+          },
+        },
+        xstyle: [...props.xstyle, {overflow: 'visible'}],
         content: h(SortHeaderButton, {
           align: column.align, direction, rank, total: config.sort.length,
-          onActivate: (event: MouseEvent) => toValue(source).onSortChange(nextSort(sortKey, event)),
+          labelId, labelDir: cutTextDirection(props.content), allowUnsorted: config.allowUnsortedState !== false,
+          onActivate: activate,
         }, {default: () => sortLabel(props.content)}),
         contextMenuActions: () => {
           const config = toValue(source);

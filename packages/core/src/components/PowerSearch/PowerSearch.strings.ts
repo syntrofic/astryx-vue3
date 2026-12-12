@@ -162,6 +162,7 @@ export interface PowerSearchValueEditorStrings {
  * 的 ICU 子集里求值，不在本组件内）。
  */
 export interface PowerSearchFormatStrings {
+  readonly t?: TranslatorFn;
   /** `@astryx.powersearch.valueEditor.itemsCount`。 */
   readonly itemsCount: (count: number) => string;
   /** `@astryx.powersearch.valueEditor.entitiesCount`。 */
@@ -403,6 +404,7 @@ export function createPowerSearchStrings(
         t('@astryx.powersearch.sheet.relativeMonthsFromNow', {count}),
     },
     format: {
+      t,
       itemsCount: count =>
         t('@astryx.powersearch.valueEditor.itemsCount', {count}),
       entitiesCount: count =>

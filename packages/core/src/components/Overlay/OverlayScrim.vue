@@ -132,13 +132,14 @@ const inert = computed<true | undefined>(() =>
     gap: var(--spacing-2);
     padding: var(--spacing-3);
     pointer-events: none;
-    transition-property: opacity, visibility, transform;
-    transition-duration: var(--duration-fast);
+    transition-property: opacity, visibility, transform, clip-path;
+    transition-behavior: allow-discrete;
+    transition-duration: calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), 0s;
     transition-timing-function: var(--ease-standard);
   }
   @media (prefers-reduced-motion: reduce) {
     .astryx-overlay-scrim {
-      transition-duration: 0;
+      transition-duration: 0s;
     }
   }
 
@@ -211,21 +212,31 @@ const inert = computed<true | undefined>(() =>
   /* ---- CSS 驱动：祖先 hover + focus（可访问默认） ------------------------- */
   .astryx-overlay-scrim--hover-reveal {
     opacity: 0;
-    visibility: hidden;
+    clip-path: inset(50%);
+    transition-delay: 0s, 0s, 0s, calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     pointer-events: none;
   }
   @media (hover: hover) {
     .astryx-overlay:hover .astryx-overlay-scrim--hover-reveal,
     .astryx-overlay__scope:hover .astryx-overlay-scrim--hover-reveal {
       opacity: 1;
-      visibility: visible;
+      clip-path: none;
       pointer-events: auto;
+    }
+  }
+  /* Keep hidden controls in the tab order. Clip pointer hits until the
+     first painted frame of the fade, or reveal immediately for focus. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .astryx-overlay:hover .astryx-overlay-scrim--hover-reveal,
+    .astryx-overlay__scope:hover .astryx-overlay-scrim--hover-reveal {
+      transition-delay: 0s, 0s, 0s, calc(1ms * (1 - var(--_astryx-reduced-motion, 0)));
     }
   }
   .astryx-overlay:focus-within .astryx-overlay-scrim--hover-reveal,
   .astryx-overlay__scope:focus-within .astryx-overlay-scrim--hover-reveal {
     opacity: 1;
-    visibility: visible;
+    clip-path: none;
+    transition-delay: 0s;
     pointer-events: auto;
   }
   .astryx-overlay-scrim--hover-reveal-bottom {
@@ -258,13 +269,15 @@ const inert = computed<true | undefined>(() =>
   /* ---- CSS 驱动：仅 focus-within ------------------------------------------ */
   .astryx-overlay-scrim--focus-reveal {
     opacity: 0;
-    visibility: hidden;
+    clip-path: inset(50%);
+    transition-delay: 0s, 0s, 0s, calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)));
     pointer-events: none;
   }
   .astryx-overlay:focus-within .astryx-overlay-scrim--focus-reveal,
   .astryx-overlay__scope:focus-within .astryx-overlay-scrim--focus-reveal {
     opacity: 1;
-    visibility: visible;
+    clip-path: none;
+    transition-delay: 0s;
     pointer-events: auto;
   }
   .astryx-overlay-scrim--focus-reveal-bottom {
@@ -280,6 +293,12 @@ const inert = computed<true | undefined>(() =>
   .astryx-overlay:focus-within .astryx-overlay-scrim--focus-reveal-top,
   .astryx-overlay__scope:focus-within .astryx-overlay-scrim--focus-reveal-top {
     transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-overlay-scrim--hover-reveal,
+    .astryx-overlay-scrim--focus-reveal {
+      transition-delay: 0s;
+    }
   }
 }
 </style>

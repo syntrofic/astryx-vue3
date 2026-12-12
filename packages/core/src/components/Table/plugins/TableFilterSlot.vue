@@ -6,16 +6,16 @@
       placement="below"
       alignment="start"
       @open-change="setOpen">
-      <button
-        type="button"
-        :aria-label="label"
+      <IconButton
+        :label="label"
+        :icon="h(Icon, {icon: 'funnel', color: value == null ? 'secondary' : 'accent'})"
+        variant="ghost"
+        size="sm"
         aria-haspopup="dialog"
         :class="[
           'astryx-table__filter-trigger',
           value == null && 'astryx-table__filter-trigger--inactive',
-        ]">
-        <Icon icon="funnel" size="xsm" :color="value == null ? 'secondary' : 'accent'" />
-      </button>
+        ]" />
       <template #content>
         <div class="astryx-table__filter-popover">
           <TableFilterControl
@@ -56,11 +56,12 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {computed, ref} from 'vue';
+import {computed, h, ref} from 'vue';
 import {registerEnglishFallback, useComponentTranslator} from '../../../i18n';
 import english from '../../../i18n/generated-english/Table/plugins/filtering/useTableFiltering.generated';
 import {Button} from '../../Button';
 import {Icon} from '../../Icon';
+import {IconButton} from '../../IconButton';
 import {Popover} from '../../Popover';
 import type {OperatorValue} from '../../PowerSearch/PowerSearch.types';
 import type {TableFilterValue, TableFilterVariant} from '../Table.types';
@@ -99,6 +100,8 @@ function commit(next: TableFilterValue | null) {
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    position: relative;
+    z-index: 1;
   }
   .astryx-table__filter-inline {
     display: flex;
@@ -107,16 +110,9 @@ function commit(next: TableFilterValue | null) {
     margin-top: var(--spacing-1);
     min-width: 0;
   }
-  .astryx-table__filter-trigger {
-    background-color: transparent;
-    border-width: 0;
-    border-style: none;
-    border-radius: var(--radius-element);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
+  /* tableHeaderControlStyles.tiny: Button extends the coarse hit area. */
+  .astryx-table__filter-trigger.astryx-button {
+    height: 1.25rem;
     flex-shrink: 0;
   }
   .astryx-table__filter-trigger--inactive {
@@ -142,12 +138,6 @@ function commit(next: TableFilterValue | null) {
   }
   .astryx-table__filter-placeholder--compact {
     height: 28px;
-  }
-  @media (pointer: coarse) {
-    .astryx-table__filter-trigger {
-      min-width: 44px;
-      min-height: 44px;
-    }
   }
 }
 </style>

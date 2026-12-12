@@ -1,5 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/Collapsible/useCollapsible.ts
+// 移植自 @astryxdesign/core@0.7.23 src/Collapsible/useCollapsible.ts
 
 /**
  * @file useCollapsible.ts
@@ -19,7 +19,7 @@
  * 让父组件的 props 变化仍然生效。传普通值（官方形态）行为完全一致。
  */
 
-import {computed, inject, ref, toValue} from 'vue';
+import {computed, inject, ref, toValue, useId} from 'vue';
 import type {Ref} from 'vue';
 import type {
   CollapsibleConfig,
@@ -90,20 +90,27 @@ export function useCollapsible(options: UseCollapsibleOptions): UseCollapsibleRe
   // `isOpen` is derived above. `onOpenChange` is a notification callback, not a
   // signal of control: an uncontrolled component may still want to observe
   // changes, so it fires in both modes.
-  const toggle = (): void => {
+  const setIsOpen = (next: boolean): void => {
     const value = groupValue();
     if (group != null && value != null) {
-      group.toggle(value);
+      if (next !== isOpen.value) group.toggle(value);
       return;
     }
-    const next = !isOpen.value;
-    // Uncontrolled: internal state is the source of truth, so update it.
-    if (config.value?.isOpen === undefined) {
-      internalIsOpen.value = next;
-    }
-    // Always notify — for both controlled and uncontrolled usage.
+    if (config.value?.isOpen === undefined) internalIsOpen.value = next;
     config.value?.onOpenChange?.(next);
   };
-
-  return {get isEnabled() { return config.value != null; }, isOpen, toggle};
+  const toggle = () => setIsOpen(!isOpen.value);
+  const id = useId();
+  const disabled = {'aria-controls': id};
+  const enabled = {
+    onClick: toggle,
+    get 'aria-expanded'() { return isOpen.value; },
+    'aria-controls': id,
+  };
+  return {
+    get isEnabled() { return config.value != null; },
+    isOpen, toggle, setIsOpen,
+    get triggerProps() { return config.value == null ? disabled : enabled; },
+    regionProps: {id},
+  };
 }

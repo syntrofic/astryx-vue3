@@ -145,7 +145,10 @@ describe('PowerSearch SSR', () => {
     expect(hidden).toContain('astryx-field-label--sr-only');
     const shown = await ssr({isLabelHidden: false, label: 'Filters'});
     expect(shown).not.toContain('astryx-field-label--sr-only');
-    expect(shown).toContain(' Filters ');
+    const doc = new DOMParser().parseFromString(shown, 'text/html');
+    const label = doc.querySelector('label.astryx-field-label');
+    expect(label?.textContent).toBe('Filters');
+    expect(label?.getAttribute('for')).toBe(doc.querySelector('input[role="combobox"]')?.id);
   });
 
   it('size 反射到 data-size 与 input 盒子尺寸类', async () => {
@@ -436,6 +439,9 @@ describe('createPowerSearchConfig / applyFilters', () => {
 
   it('usePowerSearchConfig 返回 computed 结果', () => {
     const result = usePowerSearchConfig(definitions);
+    const {config, applyFilters} = result;
+    expect(config).toBe(result.value.config);
+    expect(applyFilters).toBe(result.value.applyFilters);
     expect(result.value.config.name).toBe('PowerSearchConfig');
     expect(result.value.applyFilters([], [])).toEqual([]);
     expect(computed(() => result.value.config.fields.length).value).toBe(4);
@@ -529,7 +535,12 @@ describe('格式化工具', () => {
         40,
         strings.format,
       ),
-    ).toBe('date range');
+    ).toBe('Jan 1, 1970');
+    expect(formatTokenValueText(
+      {type: 'date_range'},
+      {type: 'date_range', value: {start: {type: 'NOW'}, end: {type: 'NOW'}}},
+      40, strings.format, 'en', undefined, 'gregory', false,
+    )).toBe('date range');
   });
 });
 

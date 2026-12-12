@@ -9,6 +9,7 @@
     "src/Popover/popoverAnchor.ts",
     "src/Popover/popoverSurfaceFrame.ts",
     "src/Popover/popoverSurfaceMotion.ts",
+    "src/Popover/surfaceEdge.stylex.ts",
     "src/Popover/usePopover.tsx",
     "src/Popover/usePopoverSurfaceMotion.ts"
   ],
@@ -32,6 +33,7 @@
       "module": "src/theme/tokens.stylex.ts",
       "names": [
         "colorVars",
+        "focusVars",
         "radiusVars",
         "shadowVars",
         "spacingVars"
@@ -82,6 +84,11 @@
     "--astryx-layer-inset-inline-end",
     "--astryx-layer-inset-inline-start",
     "--color-background-popover",
+    "--color-text-primary",
+    "--focus-outline-color",
+    "--focus-outline-offset",
+    "--focus-outline-style",
+    "--focus-outline-width",
     "--radius-container",
     "--shadow-low",
     "--spacing-1",
@@ -216,27 +223,194 @@
       "styleLocations": {
         "anchorWrapper": {
           "file": "src/Popover/Popover.tsx",
-          "line": 400
+          "line": 402
         },
         "sheetFallbackClose": {
           "file": "src/Popover/Popover.tsx",
-          "line": 408
+          "line": 410
         },
         "surfaceViewportFit": {
           "file": "src/Popover/Popover.tsx",
-          "line": 436
+          "line": 438
         },
         "surfaceScrollable": {
           "file": "src/Popover/Popover.tsx",
-          "line": 452
+          "line": 454
         },
         "customWidth": {
           "file": "src/Popover/Popover.tsx",
-          "line": 459
+          "line": 461
         },
         "matchTrigger": {
           "file": "src/Popover/Popover.tsx",
-          "line": 464
+          "line": 466
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "surfaceEdge#surfaceEdgeStyles",
+      "file": "src/Popover/surfaceEdge.stylex.ts",
+      "variable": "surfaceEdgeStyles",
+      "styles": {
+        "edgeWithFocusRing": [
+          {
+            "prop": "outline-width",
+            "value": "0"
+          },
+          {
+            "prop": "outline-style",
+            "value": "none"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {
+        "edgeWithFocusRing": [
+          {
+            "path": [
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          },
+          {
+            "path": [
+              "@media (forced-colors: active)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ],
+        "edgeKeepingFocus": [
+          {
+            "path": [
+              "@media (forced-colors: active)",
+              ":focus-visible"
+            ],
+            "suffix": ":focus-visible",
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "var(--focus-outline-width)"
+              },
+              {
+                "prop": "outline-style",
+                "value": "var(--focus-outline-style)"
+              },
+              {
+                "prop": "outline-color",
+                "value": "var(--focus-outline-color)"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "var(--focus-outline-offset)"
+              }
+            ]
+          }
+        ]
+      },
+      "media": {
+        "edgeWithFocusRing": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ],
+        "edgeKeepingFocus": [
+          {
+            "path": [
+              "@media (forced-colors: active)"
+            ],
+            "decls": [
+              {
+                "prop": "outline-width",
+                "value": "1px"
+              },
+              {
+                "prop": "outline-style",
+                "value": "solid"
+              },
+              {
+                "prop": "outline-color",
+                "value": "CanvasText"
+              },
+              {
+                "prop": "outline-offset",
+                "value": "-1px"
+              }
+            ]
+          }
+        ]
+      },
+      "dynamic": {},
+      "styleLocations": {
+        "edgeWithFocusRing": {
+          "file": "src/Popover/surfaceEdge.stylex.ts",
+          "line": 32
+        },
+        "edgeKeepingFocus": {
+          "file": "src/Popover/surfaceEdge.stylex.ts",
+          "line": 71
         }
       },
       "keyframes": {},
@@ -252,6 +426,10 @@
           {
             "prop": "background-color",
             "value": "var(--color-background-popover)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-text-primary)"
           },
           {
             "prop": "--_popover-radius",
@@ -353,46 +531,24 @@
           }
         ]
       },
-      "media": {
-        "surface": [
-          {
-            "path": [
-              "@media (forced-colors: active)"
-            ],
-            "decls": [
-              {
-                "prop": "border-width",
-                "value": "1px"
-              },
-              {
-                "prop": "border-style",
-                "value": "solid"
-              },
-              {
-                "prop": "border-color",
-                "value": "CanvasText"
-              }
-            ]
-          }
-        ]
-      },
+      "media": {},
       "dynamic": {},
       "styleLocations": {
         "surface": {
           "file": "src/Popover/usePopover.tsx",
-          "line": 107
+          "line": 171
         },
         "unanchored": {
           "file": "src/Popover/usePopover.tsx",
-          "line": 128
+          "line": 184
         },
         "contentWrapper": {
           "file": "src/Popover/usePopover.tsx",
-          "line": 133
+          "line": 189
         },
         "closeButtonWrapper": {
           "file": "src/Popover/usePopover.tsx",
-          "line": 140
+          "line": 196
         }
       },
       "keyframes": {},
@@ -477,17 +633,62 @@
         ]
       }
     },
+    "edgeWithFocusRing": {
+      "file": "src/Popover/surfaceEdge.stylex.ts",
+      "group": "surfaceEdgeStyles",
+      "declarations": {
+        "outline-width": [
+          "0",
+          "var(--focus-outline-width)",
+          "1px"
+        ],
+        "outline-style": [
+          "none",
+          "var(--focus-outline-style)",
+          "solid"
+        ],
+        "outline-offset": [
+          "0",
+          "var(--focus-outline-offset)",
+          "-1px"
+        ],
+        "outline-color": [
+          "var(--focus-outline-color)",
+          "CanvasText"
+        ]
+      }
+    },
+    "edgeKeepingFocus": {
+      "file": "src/Popover/surfaceEdge.stylex.ts",
+      "group": "surfaceEdgeStyles",
+      "declarations": {
+        "outline-width": [
+          "1px",
+          "var(--focus-outline-width)"
+        ],
+        "outline-style": [
+          "solid",
+          "var(--focus-outline-style)"
+        ],
+        "outline-color": [
+          "CanvasText",
+          "var(--focus-outline-color)"
+        ],
+        "outline-offset": [
+          "-1px",
+          "var(--focus-outline-offset)"
+        ]
+      }
+    },
     "surface": {
       "file": "src/Popover/usePopover.tsx",
       "group": "styles",
       "declarations": {
         "background-color": "var(--color-background-popover)",
+        "color": "var(--color-text-primary)",
         "--_popover-radius": "var(--radius-container)",
         "border-radius": "var(--_popover-radius)",
-        "box-shadow": "var(--shadow-low)",
-        "border-width": "1px",
-        "border-style": "solid",
-        "border-color": "CanvasText"
+        "box-shadow": "var(--shadow-low)"
       }
     },
     "unanchored": {
@@ -541,19 +742,19 @@
   "keyAliases": {},
   "unparsed": [],
   "stats": {
-    "scopes": 2,
-    "styleKeys": 10,
-    "expectedStyleKeys": 10,
+    "scopes": 3,
+    "styleKeys": 12,
+    "expectedStyleKeys": 12,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 41,
-    "staticDeclarations": 40,
+    "declarations": 62,
+    "staticDeclarations": 61,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 13,
+    "tokens": 18,
     "coveragePercent": 100
   }
 }

@@ -3,7 +3,7 @@
     v-if="mode() === 'text'"
     ref="textEl"
     tabindex="0"
-    :aria-describedby="describedBy"
+    :aria-describedby="describedBy || undefined"
     class="astryx-tooltip__trigger astryx-tooltip__trigger--inline"
     :class="{'astryx-tooltip__trigger--hover-indication': showHoverIndication}">
     <slot />
@@ -54,6 +54,7 @@ import {Comment, Fragment, Text} from 'vue';
 import {resolveAnchor} from '../Layer';
 import type {TooltipProps} from './Tooltip.types';
 import {ensureTooltipFocusStyles} from './tooltipFocusStyles';
+import {visibleText} from '../../composables/useCutTextOnKeyboardFocus';
 import {useTooltipInternal} from './useTooltip';
 
 defineOptions({name: 'AstryxTooltip', inheritAttrs: false});
@@ -165,7 +166,12 @@ function syncTrigger(): void {
   if (trigger !== triggerEl.value) triggerEl.value = trigger;
   tooltip.interactionRef(trigger);
   tooltip.positionRef(trigger);
-  const described = trigger !== textEl.value ? trigger : null;
+  const content = props.content;
+  const text = !slots.content && (typeof content === 'string' || typeof content === 'number')
+    ? String(content).trim() : '';
+  const repeated = trigger && text !== '' && !trigger.hasAttribute('aria-labelledby')
+    && text === (trigger.getAttribute('aria-label')?.trim() || visibleText(trigger));
+  const described = trigger !== textEl.value && describedBy.value && !repeated ? trigger : null;
   const id = describedBy.value;
   if (described !== describedTrigger || id !== describedId) {
     restoreDescription?.();

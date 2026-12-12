@@ -102,3 +102,19 @@ describe('Overlay (client)', () => {
 
 // `defineComponent` 仅用于类型检查的挂载包装。
 void defineComponent;
+
+it.each(['hover', 'focus', 'hover-or-focus'] as const)('keeps a %s action available for keyboard focus', showOn => {
+  const wrapper = mount(Overlay as Component, {
+    attachTo: document.body,
+    props: {showOn},
+    slots: {content: () => h('button', 'Quick view')},
+  });
+  try {
+    const action = wrapper.get('.astryx-overlay-scrim button').element as HTMLButtonElement;
+    expect(action.closest('[hidden],[inert],[aria-hidden="true"]')).toBeNull();
+    action.focus();
+    expect(document.activeElement).toBe(action);
+  } finally {
+    wrapper.unmount();
+  }
+});

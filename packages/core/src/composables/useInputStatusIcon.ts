@@ -1,4 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
+import {withTextDirection} from '../utils/textDirection';
 import {computed, defineComponent, Fragment, h, ref, shallowRef, toValue, useId, watch, type ComputedRef, type MaybeRefOrGetter, type VNode} from 'vue';
 import type {FieldStatusType} from '../components/Field/Field.types';
 import type {FieldStatusPlacement} from '../components/Field/fieldStatusPlacement';
@@ -57,7 +58,7 @@ export function useInputStatusIcon(
   options: MaybeRefOrGetter<UseInputStatusIconOptions>,
 ): UseInputStatusIconReturn {
   const t = useComponentTranslator();
-  const id = useId();
+  const id = useId() + '-description';
   const anchor = shallowRef<HTMLElement | null>(null);
   const status = computed(() => {
     const current = toValue(options);
@@ -94,7 +95,7 @@ export function useInputStatusIcon(
       h(Tooltip, {
         id: describedBy.value,
         anchor: anchor.value,
-        content: current.message,
+        content: withTextDirection(current.message),
         placement: 'above',
         isOpen: press.open.value,
       }),

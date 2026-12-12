@@ -99,7 +99,7 @@
         </div>
       </div>
 
-      <span v-if="valueDisplay === 'text'" class="astryx-slider__text-value">{{ textDisplay }}</span>
+      <span v-if="valueDisplay === 'text'" class="astryx-slider__text-value" :style="{'--_slider-value-reserve': reservedTextSize}">{{ textDisplay }}</span>
     </div>
 
     <VisuallyHidden v-if="conveysRequired" :id="ids.requiredID">{{ t('@astryx.slider.required') }}</VisuallyHidden>
@@ -634,13 +634,24 @@ const valueAnchorClasses = computed(() => [
   `astryx-slider__value-anchor--${props.orientation}`,
 ]);
 
-const textDisplay = computed(() =>
-  isRange.value
-    ? `${formatValueText(values.value[0] as number)} – ${formatValueText(
-        values.value[1] as number,
-      )}`
-    : formatValueText(values.value[0] as number),
-);
+const reservedTextSize = computed(() => {
+  const {min, max, step} = props;
+  const count = step > 0 ? Math.floor((max - min) / step) : 0;
+  const shown = count <= 200
+    ? Array.from({length: count + 1}, (_, i) => min + i * step)
+    : [min, min + step, max - step];
+  const length = Math.max(formatValueText(max).length, ...shown.map(value =>
+    formatValueText(clamp(snapToStep(value, min, step), min, max)).length));
+  const longest = '0'.repeat(length);
+  const reserved = isRange.value
+    ? t('@astryx.slider.rangeValue', {start: longest, end: longest}) : longest;
+  return (reserved.length + 1) + 'ch';
+});
+
+const textDisplay = computed(() => isRange.value
+  ? t('@astryx.slider.rangeValue', {
+    start: formatValueText(values.value[0] as number), end: formatValueText(values.value[1] as number),
+  }) : formatValueText(values.value[0] as number));
 
 // =============================================================================
 // 动态值（官方内联 style / CSS 变量，ADR-4 与 parity:dom 的 @style 判据）
@@ -1925,6 +1936,9 @@ defineExpose({
    * 文本值（官方 styles.textValue）
    * ========================================================================== */
   .astryx-slider__text-value {
+    min-inline-size: var(--_slider-value-reserve);
+    display: inline-block;
+    text-align: end;
     font-family: var(--font-family-body);
     font-size: var(--text-label-size);
     line-height: var(--text-label-leading);

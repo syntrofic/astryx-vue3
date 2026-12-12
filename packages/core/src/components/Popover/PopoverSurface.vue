@@ -13,28 +13,36 @@
     @mouseleave="onLayerMouseLeave"
     :anchor="anchor"
     :get-focus-trigger="getTrigger"
+    :get-native-invoker="getInvoker"
+    :get-restore-target="getRestoreTarget"
+    :get-restore-fallback="getRestoreFallback"
+    :restore-focus-to="restoreFocusTo"
+    :is-escape-in-scope="isEscapeInScope"
+    :writes-entrance-side="writesEntranceSide"
     :waits-for-anchor="waitsForAnchor"
     :placement="placement"
     :alignment="alignment"
     :offset="offset"
     :positioning="positioning"
-    :light-dismiss="hasLightDismiss"
+    :light-dismiss="hasLightDismiss && !passesTab"
     :watches-outside-pans="hasLightDismiss && !ownsOutsidePan ? watchOutsidePans : undefined"
     :dismiss-on-escape="canEscapeDismiss"
     :passes-escape-through="!canEscapeDismiss"
     :dismiss-on-outside-press="hasLightDismiss"
-    :trap-focus="!isAnchorMissing"
+    :trap-focus="!isAnchorMissing && !passesTab"
     :has-entrance-animation="false"
     keeps-mounted
     @beforetoggle="handleLayerToggle"
     @presented="handlePresented"
+    @open-pending-change="emit('openPendingChange', $event)"
     @placed-afresh="emit('placedAfresh')"
     @update:open="onLayerOpenChange">
     <PopoverSurfaceBox
-      v-bind="attrs"
+      v-bind="dataTestid != null ? {...attrs, 'data-testid': dataTestid} : attrs"
       :ref="setSurfaceEl"
       :open="open"
       :surface-target="surfaceTarget"
+      :surface-props="surfaceProps"
       :has-surface="hasSurface"
       :padding="padding"
       :role="role"
@@ -45,7 +53,6 @@
       :xstyle="boxXstyle"
       :class-name="surfaceClass"
       :style="boxStyle"
-      :data-testid="dataTestid"
       @keydown="handleKeyDown"
       @close="requestClose">
       <slot />
@@ -102,6 +109,13 @@ const props = withDefaults(
     anchor: HTMLElement | SVGSVGElement | null;
     waitsForAnchor?: boolean;
     getTrigger?: () => HTMLElement | null;
+    getInvoker?: () => HTMLElement | null;
+    getRestoreTarget?: () => HTMLElement | null;
+    getRestoreFallback?: () => HTMLElement | null;
+    restoreFocusTo?: (element: HTMLElement) => void;
+    isEscapeInScope?: (surface: Element | null) => boolean;
+    writesEntranceSide?: boolean;
+    passesTab?: boolean;
     placement: 'above' | 'below' | 'start' | 'end';
     alignment: 'start' | 'center' | 'end';
     role: 'dialog' | 'none';
@@ -128,6 +142,7 @@ const props = withDefaults(
      */
     viewportFit?: boolean;
     surfaceTarget?: string;
+    surfaceProps?: Record<string, unknown>;
     layerId?: string;
     layerAs?: LayerContextRenderProps['as'];
     layerRole?: string;
@@ -147,6 +162,7 @@ const emit = defineEmits<{
   (e: 'update:open', open: boolean): void;
   (e: 'surfaceChange', surface: HTMLDivElement | null): void;
   (e: 'presented'): void;
+  (e: 'openPendingChange', pending: boolean): void;
   (e: 'concealed'): void;
   (e: 'placedAfresh'): void;
 }>();
@@ -160,7 +176,7 @@ const layerControl = ref<{focusFirst: () => void; moveFocusOut: (trigger?: HTMLE
 const overflow = ref(false);
 const isPresented = ref(false);
 // The native auto popover still answers Escape when light dismissal is on.
-const canEscapeDismiss = computed(() => props.hasEscapeDismiss || props.hasLightDismiss);
+const canEscapeDismiss = computed(() => props.hasEscapeDismiss || (props.hasLightDismiss && !props.passesTab));
 const isAnchorMissing = computed(() => props.waitsForAnchor && !props.anchor);
 const dialogShown = computed(() => isPresented.value && props.open &&
   !isAnchorMissing.value && props.role === 'dialog');

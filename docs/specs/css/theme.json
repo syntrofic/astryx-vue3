@@ -5,6 +5,7 @@
     "src/theme/MediaDarkPage.tsx",
     "src/theme/MediaTheme.tsx",
     "src/theme/Theme.tsx",
+    "src/theme/breakpoints.ts",
     "src/theme/contrast.ts",
     "src/theme/dataTokens.stylex.ts",
     "src/theme/declarationBoundary.ts",
@@ -51,6 +52,7 @@
   "importedStyleModules": [],
   "componentDependencies": [],
   "tokens": [
+    "--color-accent",
     "--color-text-primary",
     "--font-family-body",
     "--text-body-leading",
@@ -138,6 +140,12 @@
             "value": "light dark"
           }
         ],
+        "themedFocus": [
+          {
+            "prop": "--focus-outline-color",
+            "value": "var(--color-accent)"
+          }
+        ],
         "reducedMotion": [
           {
             "prop": "--_astryx-reduced-motion",
@@ -151,23 +159,27 @@
       "styleLocations": {
         "base": {
           "file": "src/theme/Theme.tsx",
-          "line": 96
+          "line": 150
         },
         "light": {
           "file": "src/theme/Theme.tsx",
-          "line": 105
+          "line": 159
         },
         "dark": {
           "file": "src/theme/Theme.tsx",
-          "line": 108
+          "line": 162
         },
         "system": {
           "file": "src/theme/Theme.tsx",
-          "line": 111
+          "line": 165
+        },
+        "themedFocus": {
+          "file": "src/theme/Theme.tsx",
+          "line": 171
         },
         "reducedMotion": {
           "file": "src/theme/Theme.tsx",
-          "line": 116
+          "line": 176
         }
       },
       "keyframes": {},
@@ -222,6 +234,13 @@
         "color-scheme": "light dark"
       }
     },
+    "themedFocus": {
+      "file": "src/theme/Theme.tsx",
+      "group": "wrapperStyles",
+      "declarations": {
+        "--focus-outline-color": "var(--color-accent)"
+      }
+    },
     "reducedMotion": {
       "file": "src/theme/Theme.tsx",
       "group": "wrapperStyles",
@@ -234,18 +253,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 2,
-    "styleKeys": 7,
-    "expectedStyleKeys": 7,
+    "styleKeys": 8,
+    "expectedStyleKeys": 8,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 11,
-    "staticDeclarations": 11,
+    "declarations": 12,
+    "staticDeclarations": 12,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 4,
+    "tokens": 5,
     "coveragePercent": 100
   }
 }

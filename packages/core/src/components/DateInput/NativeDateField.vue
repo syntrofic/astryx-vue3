@@ -27,7 +27,7 @@
           v-bind="toggleIconTheme" />
       </button>
       <span :class="slotClass">
-        <input
+        <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
           ref="inputEl"
           v-bind="inputAttrs"
           :id="id"
@@ -50,7 +50,7 @@
         <span
           v-if="showsOverlay"
           aria-hidden="true"
-          :class="overlayClass">
+          :dir="getLocaleDirection(locale)" class="astryx-text__page-align" :class="overlayClass">
           {{ overlayText }}
         </span>
       </span>
@@ -79,6 +79,8 @@
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection, useLocale} from '../../i18n';
+const locale = useLocale();
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateInput/NativeDateField.tsx（776 行）
 
@@ -550,9 +552,9 @@ const overlayClass = computed(() =>
 // 状态 affordance / 禁用原因 tooltip（官方 useInputStatusIcon + useTooltip）
 // ---------------------------------------------------------------------------
 /** 状态 tooltip 的表面 id（官方 `useInputStatusIcon().describedBy`）。 */
-const statusTooltipId = useLayerId();
+const statusTooltipId = useLayerId() + '-description';
 /** 禁用原因 tooltip 的表面 id（官方 `disabledMessageTooltip.describedBy`）。 */
-const disabledMessageTooltipId = useLayerId();
+const disabledMessageTooltipId = useLayerId() + '-description';
 const showsDisabledMessage = computed(
   () => isDisabled.value && !!props.disabledMessage,
 );

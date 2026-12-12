@@ -72,7 +72,7 @@
           },
           {
             "prop": "height",
-            "value": "var(--spacing-5)"
+            "value": "max(var(--spacing-5), 1lh)"
           },
           {
             "prop": "font-size",
@@ -222,7 +222,7 @@
           },
           {
             "prop": "height",
-            "value": "var(--spacing-5)"
+            "value": "max(var(--spacing-5), min(1lh, 1.5em))"
           },
           {
             "prop": "padding-inline",
@@ -391,39 +391,39 @@
         },
         "labelWithIcon": {
           "file": "src/Citation/Citation.tsx",
-          "line": 107
+          "line": 109
         },
         "labelText": {
           "file": "src/Citation/Citation.tsx",
-          "line": 110
+          "line": 112
         },
         "labelInteractive": {
           "file": "src/Citation/Citation.tsx",
-          "line": 116
+          "line": 118
         },
         "labelHover": {
           "file": "src/Citation/Citation.tsx",
-          "line": 122
+          "line": 124
         },
         "number": {
           "file": "src/Citation/Citation.tsx",
-          "line": 138
+          "line": 140
         },
         "numberInteractive": {
           "file": "src/Citation/Citation.tsx",
-          "line": 157
+          "line": 163
         },
         "numberHover": {
           "file": "src/Citation/Citation.tsx",
-          "line": 163
+          "line": 169
         },
         "iconWrap": {
           "file": "src/Citation/Citation.tsx",
-          "line": 174
+          "line": 180
         },
         "icon": {
           "file": "src/Citation/Citation.tsx",
-          "line": 188
+          "line": 194
         }
       },
       "keyframes": {},
@@ -440,7 +440,7 @@
         "align-items": "center",
         "gap": "var(--spacing-1)",
         "vertical-align": "middle",
-        "height": "var(--spacing-5)",
+        "height": "max(var(--spacing-5), 1lh)",
         "font-size": "var(--text-supporting-size)",
         "font-weight": "var(--text-supporting-weight)",
         "line-height": "var(--text-supporting-leading)",
@@ -512,7 +512,7 @@
         "background-color": "var(--color-accent-muted)",
         "border-radius": "var(--radius-full)",
         "min-width": "var(--spacing-5)",
-        "height": "var(--spacing-5)",
+        "height": "max(var(--spacing-5), min(1lh, 1.5em))",
         "padding-inline": "var(--spacing-1)",
         "text-decoration": "none",
         "transition-property": "background-color",

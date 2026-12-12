@@ -1,6 +1,6 @@
 # DateRangeInput — 日期范围选择
 
-- 官方来源：`src/DateRangeInput/DateRangeInput.tsx`（992 行）+ `DateRangeInput.doc.mjs`
+- 官方来源：`src/DateRangeInput/DateRangeInput.tsx`（0.7.23）+ `DateRangeInput.doc.mjs`
 - Vue 实现：`packages/core/src/components/DateRangeInput/`
 
 ## API 映射
@@ -14,7 +14,9 @@
 
 ### 0.7.23 的展示方式
 
-`presentation` 默认取 `popover`。传 `bottom-sheet` 可用底部面板编辑草稿并确认，`adaptive-bottom-sheet` 在触摸输入时使用底部面板。首次使用时加载面板资源。面板沿用双月 Calendar，未实现新版虚拟月份列表和固定星期标题。
+`presentation` 默认使用 `adaptive-bottom-sheet`。粗指针打开底部面板，精细指针打开弹出日历。也可显式设置 `popover` 或 `bottom-sheet`。两种界面均按需加载。
+
+紧凑屏幕的底部面板在固定星期标题下纵向滚动，宽屏并列两个月并横向滚动。面板内先编辑草稿，再按 Apply 提交。关闭时丢弃草稿。弹出日历沿用原有交互，第二次点选或选择预设即提交。
 
 ### Props
 
@@ -22,7 +24,7 @@
 `disabledMessage`、`value` / `defaultValue`、`changeAction`、`isLoading`、`min`、`max`、
 `dateConstraints`、`maxRangeSpan`、`minRangeSpan`、`presets`、`hasClear`、`placeholder`、
 `size`（`sm`/`md`/`lg`）、`status`、`statusVariant`、`width`、`labelTooltip`、
-`numberOfMonths`（1/2）、`calendar`、`weekStartsOn`。
+`numberOfMonths`（弹出日历为 1 或 2）、`calendar`、`weekStartsOn`、`presentation`。
 
 ### Events
 
@@ -45,11 +47,11 @@
 
 | 项 | 原因 | 影响 |
 | --- | --- | --- |
-| 弹层与焦点 | 复用共享 `usePopover` | 官方 v0.7.17 只提供区间日历弹层 |
+| 弹层与焦点 | 使用共享 `usePopover` 和 `BottomSheet` | 未完整选定区间时，Escape 先取消起点 |
 | 非 Gregorian 对齐日历（persian/hebrew/…） | ✅ 已实现 | 显示格式化走 `i18n/calendarSystem.ts`（16 种 ECMA-402 历法，纯 TS 无 Temporal）；`calendar` prop 直接生效，Range 文本/可访问名按历法格式化 |
 | 禁用与状态提示 | 原因 Tooltip 及共享状态按钮 | 触发器引用相关提示的 ID |
 | `changeAction` 的乐观更新 | 无 React `useTransition` | 以 promise pending 近似（`isBusy` 期间控件不可交互） |
-| 官方 Calendar 的 `useCalendarConstraints` 共享 hook | Calendar **已移植**；共享 hook 未单独导出 | 弹层复用 `Calendar` 组件；约束在 `DateRangeInput.dateUtils.ts` 内实现同语义子集 |
+| 日期约束 | 共享 Calendar 的 `useCalendarConstraints` | 预设以完整区间端点和跨度进行校验 |
 
 ## 示例
 
@@ -67,6 +69,6 @@
 
 ## 验收
 
-- `vitest run packages/core/src/components/DateRangeInput`：15 passed
-- `parity:dom DateRangeInput`：22 fixtures ✅
-- `parity:css DateRangeInput`：15 style keys ✅（0 ❌ / 0 ⚠️）
+- 日期范围组件测试可运行 `vitest run packages/core/src/components/DateRangeInput`。
+- 共享日历网格请同时运行 `vitest run packages/core/src/components/Calendar`。
+- 详细覆盖范围见 `docs/parity/DateRangeInput.md`。

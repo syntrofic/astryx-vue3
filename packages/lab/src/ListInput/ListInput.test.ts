@@ -25,3 +25,33 @@ it('renders a bigint record key and removes the corresponding item', async () =>
     wrapper.unmount();
   }
 });
+
+it('separates Field and group styling and joins caller and generated label references', () => {
+  const props: ListInputProps<{id: number}> = {
+    label: 'Records', description: 'Edit one at a time', value: [], onChange: vi.fn(),
+    getItemKey: row => row.id, createItem: () => ({id: 1}), columns: [],
+    containerClassName: 'outer', containerXstyle: {opacity: 0.7}, containerStyle: {marginTop: '3px'},
+    controlClassName: 'inner', controlXstyle: {opacity: 0.4}, controlStyle: {marginTop: '9px'},
+  };
+  const wrapper = mount(ListInput as Component, {props, attrs: {
+    id: 'entries', 'aria-labelledby': 'extra-label', 'aria-describedby': 'hint',
+  }});
+  try {
+    const container = wrapper.get('.outer');
+    const group = container.get('.inner');
+    expect(container.attributes('style')).toContain('opacity: 0.7');
+    expect(container.attributes('style')).toContain('margin-top: 3px');
+    expect(group.attributes('style')).toContain('opacity: 0.4');
+    expect(group.attributes('style')).toContain('margin-top: 9px');
+    expect(group.attributes('role')).toBe('group');
+    expect(group.attributes('id')).toBe('entries');
+    const [labelId, externalLabel] = group.attributes('aria-labelledby')!.split(' ');
+    const [hint, descriptionId] = group.attributes('aria-describedby')!.split(' ');
+    expect(externalLabel).toBe('extra-label');
+    expect(hint).toBe('hint');
+    expect(container.get('[id="' + labelId + '"]').text()).toContain('Records');
+    expect(container.get('[id="' + descriptionId + '"]').text()).toContain('Edit one at a time');
+  } finally {
+    wrapper.unmount();
+  }
+});

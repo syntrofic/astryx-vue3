@@ -33,13 +33,6 @@
       "spec": "Icon.json"
     },
     {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
-    },
-    {
       "module": "src/internal/touchHitArea.stylex.ts",
       "names": [
         "touchHitAreaStyles"
@@ -60,6 +53,20 @@
         "rowPressLayerStyles"
       ],
       "spec": "privateAttributes.json"
+    },
+    {
+      "module": "src/privateAttributes/tooltipDescription.stylex.ts",
+      "names": [
+        "groupEndStyles"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
+      "module": "src/utils/textDirection.ts",
+      "names": [
+        "truncatedTextStyles"
+      ],
+      "spec": "utils.json"
     }
   ],
   "componentDependencies": [
@@ -113,7 +120,7 @@
     },
     {
       "component": "Text",
-      "module": "src/Text/TruncationTooltip.tsx",
+      "module": "src/Text/cutTextOnKeyboardFocus.tsx",
       "names": [
         "useCutTextOnKeyboardFocus"
       ],
@@ -137,6 +144,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-press-scale",
     "--_button-radius",
     "--border-width",
     "--button-focus-offset",
@@ -268,11 +276,19 @@
         ],
         "pressable": [
           {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
+          },
+          {
             "prop": "transform",
             "value": "scale(1)"
           }
         ],
         "pressableTracked": [
+          {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
+          },
           {
             "prop": "transform",
             "value": "scale(1)"
@@ -477,7 +493,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -528,7 +544,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -582,7 +598,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -685,55 +701,55 @@
       "styleLocations": {
         "base": {
           "file": "src/Button/Button.tsx",
-          "line": 118
+          "line": 128
         },
         "pressable": {
           "file": "src/Button/Button.tsx",
-          "line": 166
+          "line": 176
         },
         "trackedOverlay": {
           "file": "src/Button/Button.tsx",
-          "line": 193
+          "line": 207
         },
         "pressableTracked": {
           "file": "src/Button/Button.tsx",
-          "line": 197
+          "line": 211
         },
         "inactive": {
           "file": "src/Button/Button.tsx",
-          "line": 209
+          "line": 224
         },
         "disabled": {
           "file": "src/Button/Button.tsx",
-          "line": 218
+          "line": 233
         },
         "ariaDisabled": {
           "file": "src/Button/Button.tsx",
-          "line": 221
+          "line": 236
         },
         "iconOnly": {
           "file": "src/Button/Button.tsx",
-          "line": 231
+          "line": 246
         },
         "endContentWrapper": {
           "file": "src/Button/Button.tsx",
-          "line": 241
+          "line": 256
         },
         "iconWrapper": {
           "file": "src/Button/Button.tsx",
-          "line": 246
+          "line": 261
         },
         "contentWrapper": {
           "file": "src/Button/Button.tsx",
-          "line": 257
+          "line": 272
         },
         "labelText": {
           "file": "src/Button/Button.tsx",
-          "line": 271
+          "line": 286
         },
         "link": {
           "file": "src/Button/Button.tsx",
-          "line": 276
+          "line": 291
         }
       },
       "keyframes": {},
@@ -767,7 +783,7 @@
       "styleLocations": {
         "width": {
           "file": "src/Button/Button.tsx",
-          "line": 284
+          "line": 299
         }
       },
       "keyframes": {},
@@ -804,15 +820,15 @@
       "styleLocations": {
         "sizeStyles.sm": {
           "file": "src/Button/Button.tsx",
-          "line": 291
+          "line": 306
         },
         "sizeStyles.md": {
           "file": "src/Button/Button.tsx",
-          "line": 292
+          "line": 307
         },
         "sizeStyles.lg": {
           "file": "src/Button/Button.tsx",
-          "line": 293
+          "line": 308
         }
       },
       "keyframes": {},
@@ -849,15 +865,15 @@
       "styleLocations": {
         "iconOnlySizeStyles.sm": {
           "file": "src/Button/Button.tsx",
-          "line": 299
+          "line": 314
         },
         "iconOnlySizeStyles.md": {
           "file": "src/Button/Button.tsx",
-          "line": 300
+          "line": 315
         },
         "iconOnlySizeStyles.lg": {
           "file": "src/Button/Button.tsx",
-          "line": 301
+          "line": 316
         }
       },
       "keyframes": {},
@@ -900,19 +916,19 @@
       "styleLocations": {
         "none": {
           "file": "src/Button/Button.tsx",
-          "line": 310
+          "line": 325
         },
         "low": {
           "file": "src/Button/Button.tsx",
-          "line": 311
+          "line": 326
         },
         "med": {
           "file": "src/Button/Button.tsx",
-          "line": 312
+          "line": 327
         },
         "high": {
           "file": "src/Button/Button.tsx",
-          "line": 313
+          "line": 328
         }
       },
       "keyframes": {},
@@ -1016,19 +1032,19 @@
       "styleLocations": {
         "primary": {
           "file": "src/Button/Button.tsx",
-          "line": 325
+          "line": 340
         },
         "secondary": {
           "file": "src/Button/Button.tsx",
-          "line": 331
+          "line": 346
         },
         "ghost": {
           "file": "src/Button/Button.tsx",
-          "line": 335
+          "line": 350
         },
         "destructive": {
           "file": "src/Button/Button.tsx",
-          "line": 339
+          "line": 354
         }
       },
       "keyframes": {},
@@ -1148,19 +1164,19 @@
       "styleLocations": {
         "hiddenContent": {
           "file": "src/Button/Button.tsx",
-          "line": 519
+          "line": 548
         },
         "hiddenContentDelayed": {
           "file": "src/Button/Button.tsx",
-          "line": 524
+          "line": 553
         },
         "spinnerOverlay": {
           "file": "src/Button/Button.tsx",
-          "line": 533
+          "line": 562
         },
         "spinnerDelayed": {
           "file": "src/Button/Button.tsx",
-          "line": 542
+          "line": 571
         }
       },
       "keyframes": {
@@ -1217,14 +1233,6 @@
             "value": "0"
           },
           {
-            "prop": "border-start-end-radius",
-            "value": "0"
-          },
-          {
-            "prop": "border-end-end-radius",
-            "value": "0"
-          },
-          {
             "prop": "border-inline-start-width",
             "value": "var(--border-width)"
           },
@@ -1244,14 +1252,6 @@
           },
           {
             "prop": "border-start-end-radius",
-            "value": "0"
-          },
-          {
-            "prop": "border-end-start-radius",
-            "value": "0"
-          },
-          {
-            "prop": "border-end-end-radius",
             "value": "0"
           },
           {
@@ -1305,22 +1305,6 @@
                 "value": "none"
               }
             ]
-          },
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))"
-            ],
-            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-            "decls": [
-              {
-                "prop": "border-start-end-radius",
-                "value": "var(--radius-element)"
-              },
-              {
-                "prop": "border-end-end-radius",
-                "value": "var(--radius-element)"
-              }
-            ]
           }
         ],
         "groupStyles.vertical": [
@@ -1347,22 +1331,6 @@
                 "value": "none"
               }
             ]
-          },
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))"
-            ],
-            "suffix": ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-            "decls": [
-              {
-                "prop": "border-end-start-radius",
-                "value": "var(--radius-element)"
-              },
-              {
-                "prop": "border-end-end-radius",
-                "value": "var(--radius-element)"
-              }
-            ]
           }
         ]
       },
@@ -1371,19 +1339,19 @@
       "styleLocations": {
         "groupStyles.horizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 593
+          "line": 586
         },
         "groupStyles.vertical": {
           "file": "src/Button/Button.tsx",
-          "line": 620
+          "line": 605
         },
         "onSolidHorizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 647
+          "line": 624
         },
         "onSolidVertical": {
           "file": "src/Button/Button.tsx",
-          "line": 650
+          "line": 627
         }
       },
       "keyframes": {},
@@ -1460,23 +1428,6 @@
                 "value": "solid"
               }
             ]
-          },
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "border-inline-end-width",
-                "value": "1px"
-              },
-              {
-                "prop": "border-inline-end-style",
-                "value": "solid"
-              }
-            ]
           }
         ],
         "groupVertical": [
@@ -1509,23 +1460,6 @@
               },
               {
                 "prop": "border-block-start-style",
-                "value": "solid"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "border-block-end-width",
-                "value": "1px"
-              },
-              {
-                "prop": "border-block-end-style",
                 "value": "solid"
               }
             ]
@@ -1609,15 +1543,15 @@
       "styleLocations": {
         "standalone": {
           "file": "src/Button/Button.tsx",
-          "line": 671
+          "line": 648
         },
         "groupHorizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 677
+          "line": 654
         },
         "groupVertical": {
           "file": "src/Button/Button.tsx",
-          "line": 700
+          "line": 669
         }
       },
       "keyframes": {},
@@ -1629,68 +1563,7 @@
       "file": "src/Button/Button.tsx",
       "variable": "forcedColorsEdgeColor",
       "styles": {},
-      "selectors": {
-        "forcedColorsEdgeColor.horizontal": [
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "border-inline-end-color",
-                "value": "ButtonText"
-              }
-            ]
-          }
-        ],
-        "horizontalOnError": [
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "border-inline-end-color",
-                "value": "CanvasText"
-              }
-            ]
-          }
-        ],
-        "forcedColorsEdgeColor.vertical": [
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "border-block-end-color",
-                "value": "ButtonText"
-              }
-            ]
-          }
-        ],
-        "verticalOnError": [
-          {
-            "path": [
-              ":nth-last-child(1 of :not([popover]):not(template):not(dialog))",
-              "@media (forced-colors: active)"
-            ],
-            "suffix": "@media (forced-colors: active)",
-            "decls": [
-              {
-                "prop": "border-block-end-color",
-                "value": "CanvasText"
-              }
-            ]
-          }
-        ]
-      },
+      "selectors": {},
       "media": {
         "forcedColorsEdgeColor.horizontal": [
           {
@@ -1765,19 +1638,19 @@
       "styleLocations": {
         "forcedColorsEdgeColor.horizontal": {
           "file": "src/Button/Button.tsx",
-          "line": 730
+          "line": 691
         },
         "horizontalOnError": {
           "file": "src/Button/Button.tsx",
-          "line": 738
+          "line": 695
         },
         "forcedColorsEdgeColor.vertical": {
           "file": "src/Button/Button.tsx",
-          "line": 746
+          "line": 699
         },
         "verticalOnError": {
           "file": "src/Button/Button.tsx",
-          "line": 754
+          "line": 703
         }
       },
       "keyframes": {},
@@ -1831,9 +1704,10 @@
       "file": "src/Button/Button.tsx",
       "group": "styles",
       "declarations": {
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -1848,9 +1722,10 @@
       "file": "src/Button/Button.tsx",
       "group": "styles",
       "declarations": {
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -2119,14 +1994,6 @@
           "0",
           "var(--radius-element)"
         ],
-        "border-start-end-radius": [
-          "0",
-          "var(--radius-element)"
-        ],
-        "border-end-end-radius": [
-          "0",
-          "var(--radius-element)"
-        ],
         "border-inline-start-width": [
           "var(--border-width)",
           "0"
@@ -2147,14 +2014,6 @@
           "var(--radius-element)"
         ],
         "border-start-end-radius": [
-          "0",
-          "var(--radius-element)"
-        ],
-        "border-end-start-radius": [
-          "0",
-          "var(--radius-element)"
-        ],
-        "border-end-end-radius": [
           "0",
           "var(--radius-element)"
         ],
@@ -2214,9 +2073,7 @@
         "border-block-start-width": "1px",
         "border-block-start-style": "solid",
         "border-block-end-width": "1px",
-        "border-block-end-style": "solid",
-        "border-inline-end-width": "1px",
-        "border-inline-end-style": "solid"
+        "border-block-end-style": "solid"
       }
     },
     "groupVertical": {
@@ -2235,9 +2092,7 @@
         "border-inline-start-width": "1px",
         "border-inline-start-style": "solid",
         "border-inline-end-width": "1px",
-        "border-inline-end-style": "solid",
-        "border-block-end-width": "1px",
-        "border-block-end-style": "solid"
+        "border-inline-end-style": "solid"
       }
     },
     "forcedColorsEdgeColor.horizontal": {
@@ -2245,8 +2100,7 @@
       "group": "forcedColorsEdgeColor",
       "declarations": {
         "border-block-start-color": "ButtonText",
-        "border-block-end-color": "ButtonText",
-        "border-inline-end-color": "ButtonText"
+        "border-block-end-color": "ButtonText"
       }
     },
     "horizontalOnError": {
@@ -2254,8 +2108,7 @@
       "group": "forcedColorsEdgeColor",
       "declarations": {
         "border-block-start-color": "CanvasText",
-        "border-block-end-color": "CanvasText",
-        "border-inline-end-color": "CanvasText"
+        "border-block-end-color": "CanvasText"
       }
     },
     "forcedColorsEdgeColor.vertical": {
@@ -2263,8 +2116,7 @@
       "group": "forcedColorsEdgeColor",
       "declarations": {
         "border-inline-start-color": "ButtonText",
-        "border-inline-end-color": "ButtonText",
-        "border-block-end-color": "ButtonText"
+        "border-inline-end-color": "ButtonText"
       }
     },
     "verticalOnError": {
@@ -2272,8 +2124,7 @@
       "group": "forcedColorsEdgeColor",
       "declarations": {
         "border-inline-start-color": "CanvasText",
-        "border-inline-end-color": "CanvasText",
-        "border-block-end-color": "CanvasText"
+        "border-inline-end-color": "CanvasText"
       }
     }
   },
@@ -2326,14 +2177,14 @@
     "expectedStyleKeys": 43,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 189,
-    "staticDeclarations": 188,
+    "declarations": 175,
+    "staticDeclarations": 174,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 27,
+    "tokens": 28,
     "coveragePercent": 100
   }
 }

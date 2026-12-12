@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {computed, toValue, type MaybeRefOrGetter, type VNodeChild} from 'vue';
+import {TooltipDescribesContext} from './tooltipPresentInterest';
+import {provide, computed, toValue, type MaybeRefOrGetter, type VNodeChild} from 'vue';
 import {useLayerId} from '../Layer/layerId';
 import Tooltip from './Tooltip.vue';
 
@@ -10,6 +11,7 @@ const props = defineProps<{
   content?: VNodeChild;
 }>();
 const emit = defineEmits<{hide: []}>();
+provide(TooltipDescribesContext, false);
 const id = useLayerId();
 const anchor = computed(() => toValue(props.anchorRef));
 </script>

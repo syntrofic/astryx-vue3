@@ -9,13 +9,14 @@
  * non-finite ones so a single missing value can't collapse a whole dodge group.
  */
 import {h as svg} from 'vue';
-import type {SeriesDef, ResolvedPoint, ColorAccessor} from '../types';
+import type {ChartValueFormat, SeriesDef, ResolvedPoint, ColorAccessor} from '../types';
 import {pointFill} from '../markColor';
 import {xPixel} from '../utils';
 
 export type {ColorAccessor};
 
 export interface DotOptions {
+  formatValue?: ChartValueFormat;
   color?: ColorAccessor;
   radius?: number;
   opacity?: number;
@@ -39,6 +40,7 @@ export function dot(dataKey: string, options: DotOptions = {}): SeriesDef {
     type: 'dot',
     key: dataKey,
     dataKeys: [dataKey],
+    formatValue: options.formatValue,
     color: typeof color === 'string' ? color : undefined,
     label: options.label ?? dataKey,
     layout: {xOverhang: radius},

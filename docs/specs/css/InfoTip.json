@@ -163,7 +163,7 @@
       "styleLocations": {
         "trigger": {
           "file": "src/InfoTip/InfoTip.tsx",
-          "line": 86
+          "line": 87
         }
       },
       "keyframes": {},

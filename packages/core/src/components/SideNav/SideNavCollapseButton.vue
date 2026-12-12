@@ -3,6 +3,8 @@
     v-if="isCollapsible && !isMobile"
     ref="rootEl"
     :label="resolvedLabel"
+    :aria-controls="railId"
+    :aria-expanded="!collapse.isCollapsed"
     variant="ghost"
     :size="props.size"
     is-icon-only
@@ -76,6 +78,12 @@ function handleClick(event: MouseEvent): void {
 }
 const isInSideNav = computed(() => props.collapsible == null && props.handleRef == null);
 const focusTargets = useSideNavFocusTargets();
+const railId = computed(() => {
+  if (props.collapsible != null) return undefined;
+  if (props.handleRef == null) return focusTargets?.railId;
+  const state = externalCollapse();
+  return state && 'railId' in state && typeof state.railId === 'string' ? state.railId : undefined;
+});
 watch([rootEl, isInSideNav], ([node, inside], _previous, onCleanup) => {
   const element = resolveAnchor(node);
   if (element != null && focusTargets != null && inside) {

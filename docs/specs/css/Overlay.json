@@ -19,10 +19,18 @@
         "spacingVars"
       ],
       "spec": "theme.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--color-overlay",
     "--duration-fast",
     "--ease-standard",
@@ -102,11 +110,15 @@
           },
           {
             "prop": "transition-property",
-            "value": "opacity, visibility, transform"
+            "value": "opacity, visibility, transform, clip-path"
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), 0s"
+          },
+          {
+            "prop": "transition-behavior",
+            "value": "allow-discrete"
           },
           {
             "prop": "transition-timing-function",
@@ -223,12 +235,16 @@
         ],
         "hoverReveal": [
           {
-            "prop": "opacity",
-            "value": "0"
+            "prop": "clip-path",
+            "value": "inset(50%)"
           },
           {
-            "prop": "visibility",
-            "value": "hidden"
+            "prop": "transition-delay",
+            "value": "0s, 0s, 0s, calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
           },
           {
             "prop": "pointer-events",
@@ -249,12 +265,16 @@
         ],
         "focusReveal": [
           {
-            "prop": "opacity",
-            "value": "0"
+            "prop": "clip-path",
+            "value": "inset(50%)"
           },
           {
-            "prop": "visibility",
-            "value": "hidden"
+            "prop": "transition-delay",
+            "value": "0s, 0s, 0s, calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
+          },
+          {
+            "prop": "opacity",
+            "value": "0"
           },
           {
             "prop": "pointer-events",
@@ -284,12 +304,12 @@
             "suffix": "@media (hover: hover)",
             "decls": [
               {
-                "prop": "opacity",
-                "value": "1"
+                "prop": "clip-path",
+                "value": "none"
               },
               {
-                "prop": "visibility",
-                "value": "visible"
+                "prop": "opacity",
+                "value": "1"
               },
               {
                 "prop": "pointer-events",
@@ -304,16 +324,46 @@
             "suffix": ":where-ancestor(:focus-within, overlayScope)",
             "decls": [
               {
+                "prop": "clip-path",
+                "value": "none"
+              },
+              {
+                "prop": "transition-delay",
+                "value": "0s"
+              },
+              {
                 "prop": "opacity",
                 "value": "1"
               },
               {
-                "prop": "visibility",
-                "value": "visible"
-              },
-              {
                 "prop": "pointer-events",
                 "value": "auto"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:hover, overlayScope)",
+              "@media (hover: hover) and (prefers-reduced-motion: no-preference)"
+            ],
+            "suffix": "@media (hover: hover) and (prefers-reduced-motion: no-preference)",
+            "decls": [
+              {
+                "prop": "transition-delay",
+                "value": "0s, 0s, 0s, calc(1ms * (1 - var(--_astryx-reduced-motion, 0)))"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where-ancestor(:hover, overlayScope)",
+              "@media (hover: hover) and (prefers-reduced-motion: reduce)"
+            ],
+            "suffix": "@media (hover: hover) and (prefers-reduced-motion: reduce)",
+            "decls": [
+              {
+                "prop": "transition-delay",
+                "value": "0s"
               }
             ]
           }
@@ -380,12 +430,16 @@
             "suffix": ":where-ancestor(:focus-within, overlayScope)",
             "decls": [
               {
-                "prop": "opacity",
-                "value": "1"
+                "prop": "clip-path",
+                "value": "none"
               },
               {
-                "prop": "visibility",
-                "value": "visible"
+                "prop": "transition-delay",
+                "value": "0s"
+              },
+              {
+                "prop": "opacity",
+                "value": "1"
               },
               {
                 "prop": "pointer-events",
@@ -483,93 +537,119 @@
               }
             ]
           }
+        ],
+        "hoverReveal": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-delay",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
+        "focusReveal": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-delay",
+                "value": "0s"
+              }
+            ]
+          }
         ]
       },
       "dynamic": {},
       "styleLocations": {
         "base": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 51
+          "line": 61
         },
         "fill": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 67
+          "line": 79
         },
         "bottom": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 68
+          "line": 80
         },
         "top": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 69
+          "line": 81
         },
         "alignStart": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 72
+          "line": 84
         },
         "alignCenter": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 73
+          "line": 85
         },
         "alignEnd": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 74
+          "line": 86
         },
         "scrimDark": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 77
+          "line": 89
         },
         "scrimLight": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 79
+          "line": 91
         },
         "hidden": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 82
+          "line": 94
         },
         "hiddenBottom": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 83
+          "line": 95
         },
         "hiddenTop": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 84
+          "line": 96
         },
         "visible": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 87
+          "line": 99
         },
         "visibleFromBottom": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 98
+          "line": 110
         },
         "visibleFromTop": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 104
+          "line": 116
         },
         "hoverReveal": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 112
+          "line": 128
         },
         "hoverRevealBottom": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 137
+          "line": 165
         },
         "hoverRevealTop": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 146
+          "line": 174
         },
         "focusReveal": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 157
+          "line": 185
         },
         "focusRevealBottom": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 172
+          "line": 205
         },
         "focusRevealTop": {
           "file": "src/Overlay/OverlayScrim.tsx",
-          "line": 178
+          "line": 211
         }
       },
       "keyframes": {},
@@ -593,11 +673,12 @@
         "gap": "var(--spacing-2)",
         "padding": "var(--spacing-3)",
         "pointer-events": "none",
-        "transition-property": "opacity, visibility, transform",
+        "transition-property": "opacity, visibility, transform, clip-path",
         "transition-duration": [
-          "var(--duration-fast)",
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0))), 0s",
           "0s"
         ],
+        "transition-behavior": "allow-discrete",
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -717,13 +798,18 @@
       "file": "src/Overlay/OverlayScrim.tsx",
       "group": "styles",
       "declarations": {
+        "clip-path": [
+          "inset(50%)",
+          "none"
+        ],
+        "transition-delay": [
+          "0s, 0s, 0s, calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s",
+          "0s, 0s, 0s, calc(1ms * (1 - var(--_astryx-reduced-motion, 0)))"
+        ],
         "opacity": [
           "0",
           "1"
-        ],
-        "visibility": [
-          "hidden",
-          "visible"
         ],
         "pointer-events": [
           "none",
@@ -755,13 +841,17 @@
       "file": "src/Overlay/OverlayScrim.tsx",
       "group": "styles",
       "declarations": {
+        "clip-path": [
+          "inset(50%)",
+          "none"
+        ],
+        "transition-delay": [
+          "0s, 0s, 0s, calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "opacity": [
           "0",
           "1"
-        ],
-        "visibility": [
-          "hidden",
-          "visible"
         ],
         "pointer-events": [
           "none",
@@ -806,14 +896,14 @@
     "expectedStyleKeys": 22,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 63,
-    "staticDeclarations": 63,
+    "declarations": 72,
+    "staticDeclarations": 72,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 5,
+    "tokens": 6,
     "coveragePercent": 100
   }
 }

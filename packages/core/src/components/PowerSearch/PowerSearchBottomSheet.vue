@@ -367,6 +367,7 @@
                 :onUnstage="handleValueUnstage"
                 :timezone-i-d="timezoneID"
                 :field-label="draftFieldLabel"
+                :opening-query="draftFilter?.operator === draftFilter?.openingOperator ? draftFilter?.openingQuery : undefined"
                 :presentation="'bottom-sheet'"
                 @change="handleValueChange" />
             </div>
@@ -381,6 +382,7 @@
               :onUnstage="handleValueUnstage"
               :timezone-i-d="timezoneID"
               :field-label="draftFieldLabel"
+              :opening-query="draftFilter?.operator === draftFilter?.openingOperator ? draftFilter?.openingQuery : undefined"
               :presentation="'bottom-sheet'"
               @change="handleValueChange" />
           </PowerSearchSheetValueLayout>
@@ -488,7 +490,8 @@
  */
 
 import {useCalendarSystem} from '../../i18n';
-import {computed, nextTick, ref, unref, useId, watch} from 'vue';
+import {useIsHydrating} from '../../composables/useIsHydrating';
+import {computed, nextTick, ref, shallowRef, unref, useId, watch, watchEffect} from 'vue';
 import {BottomSheet} from '../BottomSheet';
 import SheetConfirmation from '../BottomSheet/SheetConfirmation.vue';
 import {Button} from '../Button';
@@ -577,6 +580,7 @@ const announce = useAnnounce();
 
 // 共享 i18n 文案门面（Provider 感知；无 Provider 回退英文）。
 const strings = usePowerSearchStrings();
+const isHydrating = useIsHydrating();
 const calendar = useCalendarSystem(undefined, 'PowerSearch');
 
 type SheetStep = 'manage' | 'fields' | 'value';
@@ -592,6 +596,8 @@ type PendingValue = {
   value?: FilterValue;
   /** create 时从 content-search 进来，Cancel 返回该搜索框。 */
   returnFocus?: 'field' | 'content-search';
+  openingQuery?: string;
+  openingOperator?: string;
 };
 
 /** 字段数低于此值时不显示字段搜索框（官方 SEARCHABLE_FIELD_COUNT）。 */
@@ -798,6 +804,7 @@ function describeFilterParts(filter: PowerSearchFilter): {
           strings.locale,
           props.timezoneID,
           calendar.value,
+          !isHydrating.value,
         );
   const full =
     value != null
@@ -958,15 +965,27 @@ const suggestionSource = computed(() =>
   createSheetSuggestionSource(props.config, props.searchSource),
 );
 
-/** 同步建议：空查询是 bootstrap 集，否则是搜索集；上限 1000 行（浏览安全上限）。 */
-const contentResults = computed<PowerSearchItem[]>(() => {
-  if (!hasContentSearch.value || !isInteractive.value) return [];
+// A source may publish partial updates before its final list. Drop stale
+// updates when the text, config or sheet step changes, including on close.
+const contentResults = shallowRef<PowerSearchItem[]>([]);
+watchEffect(onCleanup => {
+  if (!props.isOpen || step.value !== 'fields' || !hasContentSearch.value || !isInteractive.value) {
+    contentResults.value = [];
+    return;
+  }
   const source = suggestionSource.value;
-  const items =
-    contentQuery.value.trim() === ''
-      ? source.bootstrap()
-      : source.search(contentQuery.value);
-  return items.slice(0, MAX_BROWSE_MENU_ITEMS);
+  let active = true;
+  const update = (items: PowerSearchItem[]) => {
+    if (active) contentResults.value = items.slice(0, MAX_BROWSE_MENU_ITEMS);
+  };
+  onCleanup(() => {
+    active = false;
+    source.cancel();
+  });
+  const query = contentQuery.value;
+  const result = query.trim() === '' ? source.bootstrap() : source.search(query, {update});
+  if (Array.isArray(result)) update(result);
+  else void result.then(update, () => update([]));
 });
 
 /** 字段搜索的匹配集：非空 query 按 maxSearchResults 截断（官方语义）。 */
@@ -1052,20 +1071,24 @@ function openCreateEditor(
   fieldKey: string,
   operatorKey: string,
   returnFocus: 'field' | 'content-search',
+  openingQuery?: string,
 ): void {
   returnTarget = null;
   valueDraftGeneration.value += 1;
   // 官方 `openCreateEditor`：empty 操作符的草稿值立刻就位
   // （`{type:'empty'}`），confirm 因此一开始就可点。
   const operator = props.config.getOperator(fieldKey, operatorKey);
+  const isTextField = operator?.value.type === 'string' && !operator.value.searchSource;
   draftFilter.value = {
+    openingQuery: isTextField ? undefined : openingQuery,
+    openingOperator: operatorKey,
     mode: 'create',
     field: fieldKey,
     operator: operatorKey,
     value:
       operator?.value.type === 'empty'
         ? ({type: 'empty'} as FilterValue)
-        : undefined,
+        : isTextField && openingQuery != null ? {type: 'string', value: openingQuery} : undefined,
     returnFocus,
   };
   step.value = 'value';
@@ -1110,7 +1133,7 @@ function handleContentSuggestionSelect(item: PowerSearchItem): void {
     addEmptyFilter(field.key, operator.key);
     return;
   }
-  openCreateEditor(field.key, operator.key, 'content-search');
+  openCreateEditor(field.key, operator.key, 'content-search', aux.openingQuery);
 }
 
 /** content-search 搜索框的 Enter 选中第一条建议（官方同语义）。 */

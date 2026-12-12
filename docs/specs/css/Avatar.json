@@ -6,6 +6,7 @@
     "src/Avatar/AvatarSizeContext.ts",
     "src/Avatar/AvatarStatusDot.tsx",
     "src/Avatar/AvatarStatusLabelContext.ts",
+    "src/Avatar/avatarRing.stylex.ts",
     "src/Avatar/index.ts"
   ],
   "source": "src/Avatar/Avatar.tsx",
@@ -96,15 +97,15 @@
       "styleLocations": {
         "circle": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 141
+          "line": 142
         },
         "rounded": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 144
+          "line": 145
         },
         "square": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 147
+          "line": 148
         }
       },
       "keyframes": {},
@@ -318,31 +319,31 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 157
+          "line": 158
         },
         "content": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 166
+          "line": 167
         },
         "image": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 181
+          "line": 182
         },
         "fallback": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 186
+          "line": 187
         },
         "loneFallback": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 212
+          "line": 213
         },
         "status": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 218
+          "line": 219
         },
         "interactive": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 224
+          "line": 225
         }
       },
       "keyframes": {},
@@ -501,23 +502,23 @@
       "styleLocations": {
         "initials": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 253
+          "line": 254
         },
         "Avatar.dynamicStyles.size": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 261
+          "line": 262
         },
         "fontSize": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 269
+          "line": 270
         },
         "statusPositionCircle": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 272
+          "line": 273
         },
         "statusPositionCorner": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 282
+          "line": 283
         }
       },
       "keyframes": {},
@@ -564,11 +565,11 @@
       "styleLocations": {
         "ring": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 298
+          "line": 297
         },
         "groupStyles.overlap": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 309
+          "line": 308
         }
       },
       "keyframes": {},
@@ -601,7 +602,7 @@
       "styleLocations": {
         "groupDynamicStyles.overlap": {
           "file": "src/Avatar/Avatar.tsx",
-          "line": 315
+          "line": 314
         }
       },
       "keyframes": {},

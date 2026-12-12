@@ -587,13 +587,19 @@ export function createPowerSearchConfig<
 /**
  * Vue hook that memoizes the result of createPowerSearchConfig.
  * 官方 usePowerSearchConfig 的 `useMemo([definitions, configName])` →
- * Vue `computed`（调用方在 setup 中解构 `value`）。
+ * Vue `computed`，同时直接暴露官方的 config、applyFilters。
  */
 export function usePowerSearchConfig<
   const D extends ReadonlyArray<FieldDefinition>,
 >(
   definitions: MaybeRefOrGetter<D>,
   configName?: MaybeRefOrGetter<string | undefined>,
-): ComputedRef<PowerSearchConfigResult<D>> {
-  return computed(() => createPowerSearchConfig(toValue(definitions), toValue(configName)));
+): ComputedRef<PowerSearchConfigResult<D>> & PowerSearchConfigResult<D> {
+  const binding = computed(() => createPowerSearchConfig(toValue(definitions), toValue(configName)));
+  // Keep Vue's reactive .value contract while also supporting the upstream
+  // destructuring form: const {config, applyFilters} = usePowerSearchConfig(...).
+  return Object.defineProperties(binding, {
+    config: {enumerable: true, get: () => binding.value.config},
+    applyFilters: {enumerable: true, get: () => binding.value.applyFilters},
+  }) as ComputedRef<PowerSearchConfigResult<D>> & PowerSearchConfigResult<D>;
 }

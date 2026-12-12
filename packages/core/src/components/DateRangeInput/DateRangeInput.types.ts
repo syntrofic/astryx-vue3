@@ -198,7 +198,7 @@ export interface DateRangeInputProps extends FieldInputBaseProps {
    */
   numberOfMonths?: 1 | 2;
 
-  /** Select the range picker surface. Omit to preserve the original popover. */
+  /** Defaults to adaptive-bottom-sheet. A coarse primary pointer opens the sheet. */
   presentation?: DateRangeInputPresentation;
 
   /**

@@ -10,6 +10,7 @@
  * then calls each series' own resolve() method.
  */
 
+import {domainHintOf} from './domainHint';
 import {bandScale, linearScale, type BandScale, type LinearScale} from '@syntrofic/core/internal/chartScales';
 import type {
   SeriesDef,
@@ -67,9 +68,7 @@ function isFiniteDomain(domain: [number, number]): boolean {
  * hundreds of thousands of points). Empty or degenerate (all-equal) extents are
  * expanded so the resulting scale never collapses onto a single pixel.
  */
-function finiteExtent(nums: number[]): [number, number] {
-  let lo = Infinity;
-  let hi = -Infinity;
+function finiteExtent(nums: number[], lo = Infinity, hi = -Infinity): [number, number] {
   for (const v of nums) {
     if (Number.isFinite(v)) {
       if (v < lo) {
@@ -142,7 +141,16 @@ export function computeLayout({
     xScale = linearScale(xDomain, xRange);
   } else if (isNumericX) {
     // NaN passes `typeof === 'number'`, so derive the extent defensively.
-    const [lo, hi] = finiteExtent(xValues as number[]);
+    let hintLo = Infinity;
+    let hintHi = -Infinity;
+    for (const definition of series) {
+      const hint = domainHintOf(definition);
+      if (hint?.axis === 'x') {
+        hintLo = Math.min(hintLo, hint.lo);
+        hintHi = Math.max(hintHi, hint.hi);
+      }
+    }
+    const [lo, hi] = finiteExtent(xValues as number[], hintLo, hintHi);
     xScale = linearScale([lo, hi], xRange).nice();
   } else {
     xScale = bandScale(xValues.map(String), [0, width], isCategoricalGrid ? 0 : 0.2);
@@ -172,6 +180,16 @@ export function computeLayout({
 
   let yMin = Infinity,
     yMax = -Infinity;
+
+  if (!yDomain || !isFiniteDomain(yDomain)) {
+    for (const definition of series) {
+      const hint = domainHintOf(definition);
+      if (hint?.axis === 'y') {
+        yMin = Math.min(yMin, hint.lo);
+        yMax = Math.max(yMax, hint.hi);
+      }
+    }
+  }
 
   // Stacked series contribute the full extent of their running cumulative — every
   // layer boundary, not just the net total — mirroring the d3 stackOffsetNone pass

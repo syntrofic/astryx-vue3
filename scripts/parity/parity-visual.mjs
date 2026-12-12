@@ -69,6 +69,7 @@ import {createServer} from 'vite';
 import vuePlugin from '@vitejs/plugin-vue';
 import {createSSRApp, h} from 'vue';
 import {renderToString} from '@vue/server-renderer';
+import {prepareChildren} from './component-children.mjs';
 import {referenceComponentEntrypoints} from './reference-component-entrypoints.mjs';
 
 // =============================================================================
@@ -400,15 +401,9 @@ export function buildStyleSheets() {
     join(REFERENCE_CORE, 'dist/astryx.css'),
     'node $PNPM setup:reference',
   );
-  // The React renderer and StyleX class names must come from the same build.
-  const nextCore = join(ROOT, '.reference/node_modules/@astryxdesign/core-next');
-  const nextAstryx = readRequired(join(nextCore, 'dist/astryx.css'), 'node scripts/setup-reference.mjs');
-  const nextReset = readRequired(join(nextCore, 'src/reset.css'), 'node scripts/setup-reference.mjs');
-  // Use the exact theme shipped in the archive on both sides. Its only addition
-  // to the pinned theme is the 0.7.23 control border used by ChatComposer.
-  const refTheme = readRequired(join(OUR_THEME_NEUTRAL, 'theme.css'));
-  const baseTheme = readRequired(join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css'));
-  if (String(refTheme).replace(/^    --color-border-control: light-dark\(#848484, #777777\);\n/m, '') !== String(baseTheme)) {
+  const refTheme = readRequired(join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css'));
+  const shippedTheme = readRequired(join(OUR_THEME_NEUTRAL, 'theme.css'));
+  if (!Buffer.from(refTheme).equals(Buffer.from(shippedTheme))) {
     throw new Error('The neutral theme differs from the pinned upstream assets. Run pnpm check:themes.');
   }
   const ourReset = readRequired(join(ROOT, 'packages/core/src/styles/reset.css'));
@@ -434,22 +429,19 @@ export function buildStyleSheets() {
     ourReset,
     ourTokens,
     vueStyles.css,
-    // 与 React 对照使用相同的发布主题。
-    refTheme,
+    shippedTheme,
     fontsCss,
   ].join('\n\n');
 
   return {
     reactCss: Buffer.from(reactCss),
-    nextReactCss: Buffer.from([layerOrder, nextReset, nextAstryx, refTheme, fontsCss].join('\n\n')),
     vueCss: Buffer.from(vueCss),
     vueStyles,
     provenance: {
       reference: [
         {label: 'reset.css', path: join(REFERENCE_CORE, 'src/reset.css')},
         {label: 'astryx.css', path: join(REFERENCE_CORE, 'dist/astryx.css')},
-        {label: 'astryx.css (0.7.23 entries)', path: join(nextCore, 'dist/astryx.css')},
-        {label: 'theme-neutral/theme.css', path: join(OUR_THEME_NEUTRAL, 'theme.css')},
+        {label: 'theme-neutral/theme.css', path: join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css')},
         {label: 'theme-neutral/fonts.css', path: existsSync(refFontsPath) ? refFontsPath : join(OUR_THEME_NEUTRAL, 'fonts.css')},
       ],
       vue: [
@@ -687,7 +679,7 @@ function assertFixtureSupported(fixture) {
 export async function renderFixtureHtml({fixture, ReactComponent, VueComponent, react, server}) {
   assertFixtureSupported(fixture);
   const props = fixture?.props ?? {};
-  const slotFns = buildSlotFns(fixture?.slots);
+  const slotFns = fixture.renderMembers ? {default: () => fixture.renderMembers('vue', h)} : buildSlotFns(fixture?.slots);
 
   const vueApp = createSSRApp({
     render: () =>
@@ -697,7 +689,7 @@ export async function renderFixtureHtml({fixture, ReactComponent, VueComponent, 
   });
   const vueHtml = await renderToString(vueApp);
 
-  const reactChildren = toNodeList(fixture?.slots?.default).map(node =>
+  const reactChildren = fixture.renderMembers ? fixture.renderMembers('react', react.createElement) : toNodeList(fixture?.slots?.default).map(node =>
     renderReactNode(node, react.createElement),
   );
   const reactHtml =
@@ -1239,7 +1231,7 @@ async function runComponent({
   try {
     ReactComponent = await loadReactComponent(renderContext.require, descriptor, reactCache);
     const loaded = await loadVueModule(renderContext.vite, descriptor);
-    fixtures = loaded.fixtures;
+    fixtures = await prepareChildren(loaded.fixtures, renderContext.vite, renderContext.require);
     VueComponent = loaded.component;
   } catch (error) {
     const message = String(error?.message ?? error);
@@ -1261,9 +1253,7 @@ async function runComponent({
 
   const reactSide = await exposeSidePage({
     context,
-    cssBuffer: referenceComponentEntrypoints(descriptor)[0].startsWith('@astryxdesign/core-next/')
-      ? diffs.css.nextReactCss
-      : diffs.css.reactCss,
+    cssBuffer: diffs.css.reactCss,
     label: `React/${displayName}`,
   });
   const vueSide = await exposeSidePage({
@@ -1587,7 +1577,7 @@ function buildReport({
   lines.push('| 侧 | 样式表 | 字节 |');
   lines.push('| --- | --- | --- |');
   lines.push(
-    `| 官方 React | reset.css + astryx.css（按入口版本选择 StyleX）+ theme-neutral/theme.css + fonts.css | ${cssProvenance.reactBytes} / ${cssProvenance.nextReactBytes} |`,
+    `| 官方 React | reset.css + astryx.css（0.7.23 StyleX）+ theme-neutral/theme.css + fonts.css | ${cssProvenance.reactBytes} |`,
   );
   lines.push(
     `| Vue | reset.css + tokens.css（= astryx.css 的 :root/@property）+ 全部组件 SFC <style> + **同一份** theme-neutral/theme.css + fonts.css | ${cssProvenance.vueBytes} |`,
@@ -1939,7 +1929,6 @@ async function main() {
     const runtimeCss = await collectReactRuntimeCss();
     if (runtimeCss) {
       css.reactCss = Buffer.concat([css.reactCss, Buffer.from(`\n\n/* 官方运行时注入样式 */\n${runtimeCss}`, 'utf8')]);
-      css.nextReactCss = Buffer.concat([css.nextReactCss, Buffer.from('\n\n' + runtimeCss, 'utf8')]);
       css.provenance.reference.push({
         label: `runtime-injected (${REACT_RUNTIME_STYLE_MODULES.join(', ')})`,
         path: null,
@@ -2105,7 +2094,6 @@ async function main() {
   // ---- 写报告 ----
   const cssProvenance = {
     reactBytes: css.reactCss.length,
-    nextReactBytes: css.nextReactCss.length,
     vueBytes: css.vueCss.length,
     runtimeModules: (css.provenance?.reference ?? [])
       .filter(entry => typeof entry.label === 'string' && entry.label.startsWith('runtime-injected'))

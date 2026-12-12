@@ -39,6 +39,13 @@
         "touchHitAreaStyles"
       ],
       "spec": "internal.json"
+    },
+    {
+      "module": "src/utils/textDirection.ts",
+      "names": [
+        "truncatedTextStyles"
+      ],
+      "spec": "utils.json"
     }
   ],
   "componentDependencies": [
@@ -574,19 +581,19 @@
       "styleLocations": {
         "container": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 101
+          "line": 103
         },
         "SegmentedControl.styles.fill": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 130
+          "line": 132
         },
         "SegmentedControl.styles.disabled": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 137
+          "line": 139
         },
         "lens": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 147
+          "line": 149
         }
       },
       "keyframes": {},
@@ -635,15 +642,15 @@
       "styleLocations": {
         "SegmentedControl.sizeStyles.sm": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 277
+          "line": 279
         },
         "SegmentedControl.sizeStyles.md": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 281
+          "line": 283
         },
         "SegmentedControl.sizeStyles.lg": {
           "file": "src/SegmentedControl/SegmentedControl.tsx",
-          "line": 285
+          "line": 287
         }
       },
       "keyframes": {},
@@ -867,35 +874,35 @@
       "styleLocations": {
         "base": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 80
+          "line": 83
         },
         "selected": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 107
+          "line": 110
         },
         "SegmentedControlItem.styles.disabled": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 131
+          "line": 134
         },
         "SegmentedControlItem.styles.fill": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 135
+          "line": 138
         },
         "iconOnly": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 141
+          "line": 144
         },
         "icon": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 144
+          "line": 147
         },
         "labelText": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 150
+          "line": 153
         },
         "touchPresentation": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 158
+          "line": 161
         }
       },
       "keyframes": {},
@@ -910,7 +917,7 @@
         "SegmentedControlItem.sizeStyles.sm": [
           {
             "prop": "height",
-            "value": "calc(var(--size-element-sm) - 4px)"
+            "value": "max(calc(var(--size-element-sm) - 4px), 1lh)"
           },
           {
             "prop": "border-radius",
@@ -932,7 +939,7 @@
         "SegmentedControlItem.sizeStyles.md": [
           {
             "prop": "height",
-            "value": "calc(var(--size-element-md) - 4px)"
+            "value": "max(calc(var(--size-element-md) - 4px), 1lh)"
           },
           {
             "prop": "border-radius",
@@ -946,7 +953,7 @@
         "SegmentedControlItem.sizeStyles.lg": [
           {
             "prop": "height",
-            "value": "calc(var(--size-element-lg) - 4px)"
+            "value": "max(calc(var(--size-element-lg) - 4px), 1lh)"
           },
           {
             "prop": "border-radius",
@@ -964,15 +971,15 @@
       "styleLocations": {
         "SegmentedControlItem.sizeStyles.sm": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 167
+          "line": 171
         },
         "SegmentedControlItem.sizeStyles.md": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 174
+          "line": 178
         },
         "SegmentedControlItem.sizeStyles.lg": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 179
+          "line": 183
         }
       },
       "keyframes": {},
@@ -1021,15 +1028,15 @@
       "styleLocations": {
         "iconSizeStyles.sm": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 187
+          "line": 191
         },
         "iconSizeStyles.md": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 188
+          "line": 192
         },
         "iconSizeStyles.lg": {
           "file": "src/SegmentedControl/SegmentedControlItem.tsx",
-          "line": 189
+          "line": 193
         }
       },
       "keyframes": {},
@@ -1341,7 +1348,7 @@
       "file": "src/SegmentedControl/SegmentedControlItem.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "calc(var(--size-element-sm) - 4px)",
+        "height": "max(calc(var(--size-element-sm) - 4px), 1lh)",
         "border-radius": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))",
         "padding-inline": "var(--spacing-2)",
         "font-size": "var(--text-supporting-size)",
@@ -1352,7 +1359,7 @@
       "file": "src/SegmentedControl/SegmentedControlItem.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "calc(var(--size-element-md) - 4px)",
+        "height": "max(calc(var(--size-element-md) - 4px), 1lh)",
         "border-radius": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))",
         "padding-inline": "var(--spacing-3)"
       }
@@ -1361,7 +1368,7 @@
       "file": "src/SegmentedControl/SegmentedControlItem.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "height": "calc(var(--size-element-lg) - 4px)",
+        "height": "max(calc(var(--size-element-lg) - 4px), 1lh)",
         "border-radius": "max(0px, calc(var(--_segmented-control-radius) - var(--_segmented-control-padding)))",
         "padding-inline": "var(--spacing-3)"
       }

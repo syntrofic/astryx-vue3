@@ -23,6 +23,7 @@
  * 重定位、关闭期间的 DOM 保留和软键盘上方的限高。
  */
 
+import {notePopoverSource, popoverSourceOptions} from '../../composables/focusableSelector';
 import {
   computed,
   h,
@@ -142,6 +143,7 @@ export interface UseLayerOptions {
   escapeBehavior?: LayerEscapeBehavior;
   /** @internal Leave Escape to the next eligible surface. */
   passesEscapeThrough?: boolean;
+  isEscapeInScope?: (surface: Element | null) => boolean;
   /** @internal Let a passive surface stay out of the dismissal stack. */
   isDismissalEnabled?: boolean;
   /** 工具提示等「绝不压住锚点」的组合 fallback。 @default false */
@@ -220,7 +222,9 @@ function showPopoverElement(el: HTMLElement, invoker: HTMLElement | null): boole
       const source = view && invoker instanceof view.HTMLElement && invoker.ownerDocument === doc
         ? invoker
         : undefined;
-      show.call(el, {source});
+      const {options, wasRead} = popoverSourceOptions(source ?? null);
+      show.call(el, options);
+      notePopoverSource(el, wasRead() ? source ?? null : null);
     });
   } catch (error) {
     if (duringBrowserHide && (error as {name?: unknown})?.name === 'InvalidStateError') return false;
@@ -230,6 +234,7 @@ function showPopoverElement(el: HTMLElement, invoker: HTMLElement | null): boole
 }
 
 function hidePopoverElement(el: HTMLElement): void {
+  notePopoverSource(el, null);
   if (supportsPopover(el)) runPopoverOperation(el.ownerDocument, () => el.hidePopover());
   else el.style.display = 'none';
 }
@@ -437,7 +442,8 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     isEnabled: () => options.isDismissalEnabled ?? true,
     onDismiss: reason => setOpen(false, reason),
     escapeBehavior: () => options.dismissOnEscape === false ? 'block' : (options.escapeBehavior ?? 'close'),
-    passesEscapeThrough: () => options.passesEscapeThrough,
+    passesEscapeThrough: () => options.passesEscapeThrough ||
+      options.isEscapeInScope?.(layerRef.value) === false,
     getContainer: () => layerRef.value,
     getTrigger: () => positionAnchor.value,
     dismissOnOutsidePress: options.dismissOnOutsidePress === true,
@@ -599,7 +605,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
         const closedTransition = closeTransitionKeepsShown(layer);
         const closedKeyframes = animationNames(layer);
         if (!hasPresentedOpen) options.onBeforeNativeShow?.(layer);
-        if (!showPopoverElement(layer, options.getNativeInvoker?.() ?? triggerRef.value)) {
+        if (!showPopoverElement(layer, options.getNativeInvoker ? options.getNativeInvoker() : triggerRef.value)) {
           afterPopoverOperations(doc, present);
           return;
         }
@@ -751,6 +757,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
       returnFocus: false,
       escapeBehavior: options.escapeBehavior,
       passesEscapeThrough: options.passesEscapeThrough,
+      isEscapeInScope: options.isEscapeInScope,
       isDismissalEnabled: options.isDismissalEnabled,
       dismissOnEscape: options.dismissOnEscape,
       dismissOnOutsidePress: options.dismissOnOutsidePress === true,

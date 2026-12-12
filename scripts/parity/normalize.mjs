@@ -458,7 +458,14 @@ function normalizeElement(element, idMap, normalizeReference) {
   for (const name of attributeNames) {
     const attr = element.getAttributeNode(name);
     if (!attr) continue;
-    attrs[name] = normalizeAttributeValue(name, attr.value, idMap, normalizeReference);
+    // Framework-generated form group names carry the same identity relation
+    // as generated ids. Keep literals intact and retain distinct group tokens.
+    const generatedGroup = name === 'name' && element.tagName === 'INPUT' &&
+      /^(radio|checkbox|hidden)$/.test(element.type) && GENERATED_ID_FULL_RE.test(attr.value) &&
+      element.closest('.astryx-selectable-card-group') != null;
+    attrs[name] = generatedGroup
+      ? normalizeReference(name, attr.value)
+      : normalizeAttributeValue(name, attr.value, idMap, normalizeReference);
   }
   // 属性排序，使序列化结果稳定可比
   const sortedAttrs = {};

@@ -4,7 +4,6 @@
   "sources": [
     "src/ProgressBar/ProgressBar.tsx",
     "src/ProgressBar/ProgressBarMarkTooltip.tsx",
-    "src/ProgressBar/ProgressBarTouch.ts",
     "src/ProgressBar/index.ts"
   ],
   "source": "src/ProgressBar/ProgressBar.tsx",
@@ -28,6 +27,13 @@
         "focusOutlineStyles"
       ],
       "spec": "utils.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -49,12 +55,8 @@
     }
   ],
   "tokens": [
-    "--_astryx-motion-tempo",
-    "--_progress-bar-curve",
+    "--_astryx-reduced-motion",
     "--_progress-bar-fill",
-    "--_progress-bar-flip",
-    "--_progress-bar-min",
-    "--_progress-bar-move",
     "--_progress-bar-pulse",
     "--_progress-bar-pulse-curve",
     "--_progressbar-mark-height",
@@ -272,7 +274,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-medium)"
+            "value": "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -359,27 +361,14 @@
                 "value": "none"
               }
             ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              ":dir(rtl)"
-            ],
-            "suffix": ":dir(rtl)",
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "translateX(calc(min(calc(100% - var(--_progress-bar-fill, 0%)), calc(100% - var(--_progress-bar-min, 0px))) - var(--_progress-bar-flip, 0) * 0.01px))"
-              }
-            ]
           }
         ],
         "indeterminateFill": [
           {
             "path": [
-              ":is([dir=\"rtl\"] *)"
+              ":dir(rtl)"
             ],
-            "suffix": ":is([dir=\"rtl\"] *)",
+            "suffix": ":dir(rtl)",
             "decls": [
               {
                 "prop": "animation-name",
@@ -390,7 +379,7 @@
           },
           {
             "path": [
-              ":is([dir=\"rtl\"] *)",
+              ":dir(rtl)",
               "@media (prefers-reduced-motion: reduce)"
             ],
             "suffix": "@media (prefers-reduced-motion: reduce)",
@@ -406,9 +395,9 @@
         "mark": [
           {
             "path": [
-              ":is([dir=\"rtl\"] *)"
+              ":dir(rtl)"
             ],
-            "suffix": ":is([dir=\"rtl\"] *)",
+            "suffix": ":dir(rtl)",
             "decls": [
               {
                 "prop": "transform",
@@ -474,79 +463,12 @@
           },
           {
             "path": [
-              "@media (forced-colors: active)",
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "width",
-                "value": "calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) + var(--_progress-bar-flip, 0) * 0.01px)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transform",
-                "value": "translateX(calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) - 100% + var(--_progress-bar-flip, 0) * 0.01px))"
-              },
-              {
-                "prop": "transition-duration",
-                "value": "calc(var(--_progress-bar-move, 0ms) * var(--_astryx-motion-tempo, 1))"
-              },
-              {
-                "prop": "transition-timing-function",
-                "value": "var(--_progress-bar-curve, linear)"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (pointer: coarse)",
-              "@media (forced-colors: active)"
+              "@media (prefers-reduced-motion: reduce)"
             ],
             "decls": [
               {
                 "prop": "transition-duration",
                 "value": "0s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (not (pointer: coarse))"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          },
-          {
-            "path": [
-              "@media (prefers-reduced-motion: reduce) and (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "transition-duration",
-                "value": "0s"
-              }
-            ]
-          }
-        ],
-        "fillEmpty": [
-          {
-            "path": [
-              "@media (pointer: coarse)"
-            ],
-            "decls": [
-              {
-                "prop": "opacity",
-                "value": "0"
               }
             ]
           }
@@ -609,63 +531,59 @@
       "styleLocations": {
         "container": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 196
+          "line": 201
         },
         "header": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 203
+          "line": 208
         },
         "label": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 208
+          "line": 213
         },
         "labelDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 214
+          "line": 219
         },
         "valueLabel": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 217
+          "line": 222
         },
         "valueLabelDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 223
+          "line": 228
         },
         "visuallyHidden": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 226
+          "line": 231
         },
         "trackContainer": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 241
+          "line": 246
         },
         "styles.trackDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 249
+          "line": 254
         },
         "fillDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 252
+          "line": 257
         },
         "styles.track": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 262
+          "line": 267
         },
         "fill": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 295
-        },
-        "fillEmpty": {
-          "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 369
+          "line": 289
         },
         "indeterminateFill": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 375
+          "line": 328
         },
         "mark": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 436
+          "line": 390
         }
       },
       "keyframes": {
@@ -772,27 +690,27 @@
       "styleLocations": {
         "variantStyles.accent": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 449
+          "line": 403
         },
         "variantStyles.success": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 456
+          "line": 410
         },
         "variantStyles.warning": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 459
+          "line": 413
         },
         "variantStyles.error": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 462
+          "line": 416
         },
         "variantStyles.neutral": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 469
+          "line": 423
         },
         "variantStyles.disabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 472
+          "line": 426
         }
       },
       "keyframes": {},
@@ -847,27 +765,27 @@
       "styleLocations": {
         "markOnFillStyles.accent": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 481
+          "line": 435
         },
         "markOnFillStyles.success": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 484
+          "line": 438
         },
         "markOnFillStyles.warning": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 487
+          "line": 441
         },
         "markOnFillStyles.error": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 490
+          "line": 444
         },
         "markOnFillStyles.neutral": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 493
+          "line": 447
         },
         "markOnFillStyles.disabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 496
+          "line": 450
         }
       },
       "keyframes": {},
@@ -898,11 +816,11 @@
       "styleLocations": {
         "markOnTrackStyles.track": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 515
+          "line": 469
         },
         "markOnTrackStyles.trackDisabled": {
           "file": "src/ProgressBar/ProgressBar.tsx",
-          "line": 520
+          "line": 474
         }
       },
       "keyframes": {},
@@ -1019,17 +937,14 @@
       "declarations": {
         "width": [
           "100%",
-          "var(--_progress-bar-fill, 0%)",
-          "calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) + var(--_progress-bar-flip, 0) * 0.01px)"
+          "var(--_progress-bar-fill, 0%)"
         ],
         "height": "100%",
         "border-radius": "var(--radius-full)",
         "transform": [
           "translateX(calc(var(--_progress-bar-fill, 0%) - 100%))",
           "none",
-          "translateX(calc(100% - var(--_progress-bar-fill, 0%)))",
-          "translateX(calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) - 100% + var(--_progress-bar-flip, 0) * 0.01px))",
-          "translateX(calc(min(calc(100% - var(--_progress-bar-fill, 0%)), calc(100% - var(--_progress-bar-min, 0px))) - var(--_progress-bar-flip, 0) * 0.01px))"
+          "translateX(calc(100% - var(--_progress-bar-fill, 0%)))"
         ],
         "will-change": [
           "transform",
@@ -1040,25 +955,14 @@
           "width"
         ],
         "transition-duration": [
-          "var(--duration-medium)",
-          "calc(var(--_progress-bar-move, 0ms) * var(--_astryx-motion-tempo, 1))",
+          "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)))",
           "0s"
         ],
-        "transition-timing-function": [
-          "var(--ease-standard)",
-          "var(--_progress-bar-curve, linear)"
-        ],
+        "transition-timing-function": "var(--ease-standard)",
         "outline-width": "1px",
         "outline-style": "solid",
         "outline-color": "CanvasText",
         "outline-offset": "-1px"
-      }
-    },
-    "fillEmpty": {
-      "file": "src/ProgressBar/ProgressBar.tsx",
-      "group": "styles",
-      "declarations": {
-        "opacity": "0"
       }
     },
     "indeterminateFill": {
@@ -1269,18 +1173,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 4,
-    "styleKeys": 29,
-    "expectedStyleKeys": 29,
+    "styleKeys": 28,
+    "expectedStyleKeys": 28,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 101,
-    "staticDeclarations": 101,
+    "declarations": 93,
+    "staticDeclarations": 93,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 3,
-    "tokens": 28,
+    "tokens": 24,
     "coveragePercent": 100
   }
 }

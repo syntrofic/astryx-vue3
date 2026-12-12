@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/lab",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "description": "Experimental Astryx components for Vue.",
   "license": "MIT",

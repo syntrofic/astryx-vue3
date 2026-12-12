@@ -190,7 +190,7 @@ export function placeOver(
   host: Element,
   rect: DOMRect,
   beforeNode: Node | null = null,
-): void {
+): {x: number; y: number} {
   Object.assign(element.style, {
     position: 'absolute',
     boxSizing: 'border-box',
@@ -230,6 +230,7 @@ export function placeOver(
       node => carried.copyOf.get(node) ?? null,
     );
   }
+  return {x: scaleX, y: scaleY};
 }
 
 /** `element` 可见部分作为副本：内容按原滚动位置放进可见部分大小的 holder，并给出它当初显示的位置。 */

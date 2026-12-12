@@ -39,3 +39,11 @@ export type {
 
 // Re-export calendar-specific utilities for advanced usage
 export {isSameDay, isDateInRange, getWeekNumber} from './Calendar.utils';
+
+/** @internal Shared by Calendar and the DateRangeInput sheet. */
+export {default as CalendarMonthGrid} from './CalendarMonthGrid.vue';
+export {getWeekdayHeaders} from './Calendar.getWeekdayHeaderNames';
+export {getInitialFocusDate} from './Calendar.getInitialFocusDate';
+export {normalizeDayOfWeek} from './Calendar.utils';
+export {variableWeekRowCount} from './useCalendarDays';
+export * as calendarPicking from './calendarPicking';

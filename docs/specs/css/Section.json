@@ -96,7 +96,7 @@
       "file": "src/Section/Section.tsx",
       "variable": "nestedStyles",
       "styles": {
-        "outer": [
+        "nestedStyles.outer": [
           {
             "prop": "margin-inline-start",
             "value": "calc(-1 * var(--container-padding-inline-start, 0px))"
@@ -106,7 +106,7 @@
             "value": "calc(-1 * var(--container-padding-inline-end, 0px))"
           }
         ],
-        "inner": [
+        "nestedStyles.inner": [
           {
             "prop": "--container-padding-inline-start",
             "value": "0px"
@@ -130,7 +130,7 @@
         ]
       },
       "selectors": {
-        "outer": [
+        "nestedStyles.outer": [
           {
             "path": [
               ":first-child"
@@ -160,13 +160,56 @@
       "media": {},
       "dynamic": {},
       "styleLocations": {
-        "outer": {
+        "nestedStyles.outer": {
           "file": "src/Section/Section.tsx",
           "line": 64
         },
-        "inner": {
+        "nestedStyles.inner": {
           "file": "src/Section/Section.tsx",
           "line": 80
+        }
+      },
+      "keyframes": {},
+      "markers": {},
+      "unparsed": []
+    },
+    {
+      "id": "Section#minHeightFillStyles",
+      "file": "src/Section/Section.tsx",
+      "variable": "minHeightFillStyles",
+      "styles": {
+        "minHeightFillStyles.outer": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "flex-direction",
+            "value": "column"
+          }
+        ],
+        "minHeightFillStyles.inner": [
+          {
+            "prop": "flex-grow",
+            "value": "1"
+          },
+          {
+            "prop": "min-height",
+            "value": "0"
+          }
+        ]
+      },
+      "selectors": {},
+      "media": {},
+      "dynamic": {},
+      "styleLocations": {
+        "minHeightFillStyles.outer": {
+          "file": "src/Section/Section.tsx",
+          "line": 94
+        },
+        "minHeightFillStyles.inner": {
+          "file": "src/Section/Section.tsx",
+          "line": 98
         }
       },
       "keyframes": {},
@@ -241,19 +284,19 @@
       "styleLocations": {
         "top": {
           "file": "src/Section/Section.tsx",
-          "line": 91
+          "line": 110
         },
         "bottom": {
           "file": "src/Section/Section.tsx",
-          "line": 96
+          "line": 115
         },
         "start": {
           "file": "src/Section/Section.tsx",
-          "line": 101
+          "line": 120
         },
         "end": {
           "file": "src/Section/Section.tsx",
-          "line": 106
+          "line": 125
         }
       },
       "keyframes": {},
@@ -308,7 +351,7 @@
       "styleLocations": {
         "sizing": {
           "file": "src/Section/Section.tsx",
-          "line": 115
+          "line": 134
         }
       },
       "keyframes": {},
@@ -338,7 +381,7 @@
         "background-color": "var(--color-background-muted)"
       }
     },
-    "outer": {
+    "nestedStyles.outer": {
       "file": "src/Section/Section.tsx",
       "group": "nestedStyles",
       "declarations": {
@@ -348,7 +391,7 @@
         "margin-bottom": "calc(-1 * var(--container-padding-block-end, 0px))"
       }
     },
-    "inner": {
+    "nestedStyles.inner": {
       "file": "src/Section/Section.tsx",
       "group": "nestedStyles",
       "declarations": {
@@ -357,6 +400,22 @@
         "--container-padding-block-start": "0px",
         "--container-padding-block-end": "0px",
         "height": "100%"
+      }
+    },
+    "minHeightFillStyles.outer": {
+      "file": "src/Section/Section.tsx",
+      "group": "minHeightFillStyles",
+      "declarations": {
+        "display": "flex",
+        "flex-direction": "column"
+      }
+    },
+    "minHeightFillStyles.inner": {
+      "file": "src/Section/Section.tsx",
+      "group": "minHeightFillStyles",
+      "declarations": {
+        "flex-grow": "1",
+        "min-height": "0"
       }
     },
     "top": {
@@ -425,16 +484,33 @@
       }
     }
   },
-  "keyAliases": {},
+  "keyAliases": {
+    "nestedStyles.outer": {
+      "scope": "Section#nestedStyles",
+      "key": "outer"
+    },
+    "nestedStyles.inner": {
+      "scope": "Section#nestedStyles",
+      "key": "inner"
+    },
+    "minHeightFillStyles.outer": {
+      "scope": "Section#minHeightFillStyles",
+      "key": "outer"
+    },
+    "minHeightFillStyles.inner": {
+      "scope": "Section#minHeightFillStyles",
+      "key": "inner"
+    }
+  },
   "unparsed": [],
   "stats": {
-    "scopes": 4,
-    "styleKeys": 10,
-    "expectedStyleKeys": 10,
+    "scopes": 5,
+    "styleKeys": 12,
+    "expectedStyleKeys": 12,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 28,
-    "staticDeclarations": 24,
+    "declarations": 32,
+    "staticDeclarations": 28,
     "dynamicDeclarations": 4,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

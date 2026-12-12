@@ -39,6 +39,11 @@ interface MonthLayout {
   dayNumberOf: (pd: {year: number; month: number; day: number}, offset: number) => number;
 }
 
+/** @internal The sheet uses the same row count for its virtual month offsets. */
+export function variableWeekRowCount(first: MonthLayout['first'], length: number, weekStartsOn: DayOfWeek): number {
+  return Math.ceil((length + (plainDateDayOfWeek(first) - weekStartsOn + 7) % 7) / 7);
+}
+
 function layOutMonthDays(layout: MonthLayout): CalendarDay[] {
   const {first, length, weekStartsOn, hasVariableRowCount, dayNumberOf} =
     layout;
@@ -47,7 +52,7 @@ function layOutMonthDays(layout: MonthLayout): CalendarDay[] {
     startingDayOfWeek += 7;
   }
   const totalRows = hasVariableRowCount
-    ? Math.ceil((length + startingDayOfWeek) / 7)
+    ? variableWeekRowCount(first, length, weekStartsOn)
     : 6;
   const result: CalendarDay[] = [];
   for (let i = 0; i < totalRows * 7; i++) {

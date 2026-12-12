@@ -38,14 +38,6 @@
   "tokens": [
     "--_card-elevation",
     "--_card-radius",
-    "--_card-radius-bottom-left",
-    "--_card-radius-bottom-right",
-    "--_card-radius-end-end",
-    "--_card-radius-end-start",
-    "--_card-radius-start-end",
-    "--_card-radius-start-start",
-    "--_card-radius-top-left",
-    "--_card-radius-top-right",
     "--_card-ring",
     "--border-width",
     "--color-background-blue",
@@ -81,38 +73,6 @@
           {
             "prop": "--_card-radius",
             "value": "var(--radius-container)"
-          },
-          {
-            "prop": "--_card-radius-top-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-top-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-bottom-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-bottom-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-start-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-start-end",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-end-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_card-radius-end-end",
-            "value": "initial"
           },
           {
             "prop": "border-radius",
@@ -163,40 +123,8 @@
         ],
         "corners": [
           {
-            "prop": "--_container-host-radius",
+            "prop": "--_container-radius",
             "value": "var(--_card-radius)"
-          },
-          {
-            "prop": "--_container-host-radius-top-left",
-            "value": "var(--_card-radius-top-left)"
-          },
-          {
-            "prop": "--_container-host-radius-top-right",
-            "value": "var(--_card-radius-top-right)"
-          },
-          {
-            "prop": "--_container-host-radius-bottom-right",
-            "value": "var(--_card-radius-bottom-right)"
-          },
-          {
-            "prop": "--_container-host-radius-bottom-left",
-            "value": "var(--_card-radius-bottom-left)"
-          },
-          {
-            "prop": "--_container-host-radius-start-start",
-            "value": "var(--_card-radius-start-start)"
-          },
-          {
-            "prop": "--_container-host-radius-start-end",
-            "value": "var(--_card-radius-start-end)"
-          },
-          {
-            "prop": "--_container-host-radius-end-start",
-            "value": "var(--_card-radius-end-start)"
-          },
-          {
-            "prop": "--_container-host-radius-end-end",
-            "value": "var(--_card-radius-end-end)"
           }
         ],
         "scrollable": [
@@ -216,15 +144,15 @@
         },
         "withBorder": {
           "file": "src/Card/Card.tsx",
-          "line": 97
+          "line": 87
         },
         "corners": {
           "file": "src/Card/Card.tsx",
-          "line": 107
+          "line": 97
         },
         "scrollable": {
           "file": "src/Card/Card.tsx",
-          "line": 119
+          "line": 101
         }
       },
       "keyframes": {},
@@ -321,55 +249,55 @@
       "styleLocations": {
         "default": {
           "file": "src/Card/Card.tsx",
-          "line": 130
+          "line": 112
         },
         "transparent": {
           "file": "src/Card/Card.tsx",
-          "line": 133
+          "line": 115
         },
         "muted": {
           "file": "src/Card/Card.tsx",
-          "line": 136
+          "line": 118
         },
         "blue": {
           "file": "src/Card/Card.tsx",
-          "line": 139
+          "line": 121
         },
         "cyan": {
           "file": "src/Card/Card.tsx",
-          "line": 142
+          "line": 124
         },
         "gray": {
           "file": "src/Card/Card.tsx",
-          "line": 145
+          "line": 127
         },
         "green": {
           "file": "src/Card/Card.tsx",
-          "line": 148
+          "line": 130
         },
         "orange": {
           "file": "src/Card/Card.tsx",
-          "line": 151
+          "line": 133
         },
         "pink": {
           "file": "src/Card/Card.tsx",
-          "line": 154
+          "line": 136
         },
         "purple": {
           "file": "src/Card/Card.tsx",
-          "line": 157
+          "line": 139
         },
         "red": {
           "file": "src/Card/Card.tsx",
-          "line": 160
+          "line": 142
         },
         "teal": {
           "file": "src/Card/Card.tsx",
-          "line": 163
+          "line": 145
         },
         "yellow": {
           "file": "src/Card/Card.tsx",
-          "line": 166
+          "line": 148
         }
       },
       "keyframes": {},
@@ -412,19 +340,19 @@
       "styleLocations": {
         "none": {
           "file": "src/Card/Card.tsx",
-          "line": 178
+          "line": 160
         },
         "low": {
           "file": "src/Card/Card.tsx",
-          "line": 179
+          "line": 161
         },
         "med": {
           "file": "src/Card/Card.tsx",
-          "line": 180
+          "line": 162
         },
         "high": {
           "file": "src/Card/Card.tsx",
-          "line": 181
+          "line": 163
         }
       },
       "keyframes": {},
@@ -479,7 +407,7 @@
       "styleLocations": {
         "sizing": {
           "file": "src/Card/Card.tsx",
-          "line": 186
+          "line": 168
         }
       },
       "keyframes": {},
@@ -493,14 +421,6 @@
       "group": "styles",
       "declarations": {
         "--_card-radius": "var(--radius-container)",
-        "--_card-radius-top-left": "initial",
-        "--_card-radius-top-right": "initial",
-        "--_card-radius-bottom-right": "initial",
-        "--_card-radius-bottom-left": "initial",
-        "--_card-radius-start-start": "initial",
-        "--_card-radius-start-end": "initial",
-        "--_card-radius-end-start": "initial",
-        "--_card-radius-end-end": "initial",
         "border-radius": "var(--_card-radius)",
         "min-width": "0",
         "overflow": "clip",
@@ -524,15 +444,7 @@
       "file": "src/Card/Card.tsx",
       "group": "styles",
       "declarations": {
-        "--_container-host-radius": "var(--_card-radius)",
-        "--_container-host-radius-top-left": "var(--_card-radius-top-left)",
-        "--_container-host-radius-top-right": "var(--_card-radius-top-right)",
-        "--_container-host-radius-bottom-right": "var(--_card-radius-bottom-right)",
-        "--_container-host-radius-bottom-left": "var(--_card-radius-bottom-left)",
-        "--_container-host-radius-start-start": "var(--_card-radius-start-start)",
-        "--_container-host-radius-start-end": "var(--_card-radius-start-end)",
-        "--_container-host-radius-end-start": "var(--_card-radius-end-start)",
-        "--_container-host-radius-end-end": "var(--_card-radius-end-end)"
+        "--_container-radius": "var(--_card-radius)"
       }
     },
     "scrollable": {
@@ -699,14 +611,14 @@
     "expectedStyleKeys": 22,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 51,
-    "staticDeclarations": 47,
+    "declarations": 35,
+    "staticDeclarations": 31,
     "dynamicDeclarations": 4,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 33,
+    "tokens": 25,
     "coveragePercent": 100
   }
 }

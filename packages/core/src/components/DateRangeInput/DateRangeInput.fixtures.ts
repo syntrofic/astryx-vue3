@@ -7,13 +7,8 @@
  * @position 覆盖 size / status / statusVariant / optional/required / disabled /
  *   loading / width / numberOfMonths / weekStartsOn / 自定义 placeholder。
  *
- * 有意排除（见 docs/parity/DateRangeInput.md「L2 未覆盖」）：
- * - `hasClear`（默认 true）且 value 非 null：官方清除按钮内嵌 Button + Tooltip，
- *   SSR 输出悬空 tooltip id（`aria-describedby="_R_xx_"`），Vue 侧无法无损对齐；
- *   因此所有带 value 的 fixture 显式 `hasClear: false`；清除行为由单测覆盖。
- * - `presets` / `dateConstraints`：函数不可 JSON 序列化；预设行为由单测覆盖。
- * - `disabledMessage` / `statusVariant='tooltip'`：Tooltip 悬空 id，同上。
- * - `aria-label` / `aria-labelledby` 调用方覆盖：id 连线由单测覆盖。
+ * 另含 0.7.23 三种 presentation、区间清除按钮、提示状态、禁用原因、双向文本。
+ * presets 和 dateConstraints 依赖函数，在交互测试中覆盖。
  */
 
 export interface DateRangeInputFixture {
@@ -23,6 +18,33 @@ export interface DateRangeInputFixture {
 
 export const fixtures: readonly DateRangeInputFixture[] = [
   {name: 'empty', props: {label: 'Range', value: null}},
+  {name: 'presentation-popover', props: {label: 'Range', value: null, presentation: 'popover'}},
+  {name: 'presentation-adaptive', props: {label: 'Range', value: null, presentation: 'adaptive-bottom-sheet'}},
+  {name: 'presentation-sheet', props: {label: 'Range', value: null, presentation: 'bottom-sheet'}},
+  {
+    name: 'sheet-rtl-label',
+    props: {
+      label: 'نطاق التاريخ',
+      value: {start: '2025-12-30', end: '2026-01-02'},
+      hasClear: false,
+      presentation: 'bottom-sheet',
+      weekStartsOn: 'sat',
+    },
+  },
+  {
+    name: 'adaptive-cross-year',
+    props: {
+      label: 'Reporting dates',
+      value: {start: '2024-12-31', end: '2025-01-01'},
+      hasClear: false,
+      presentation: 'adaptive-bottom-sheet',
+      calendar: 'buddhist',
+    },
+  },
+  {name: 'trigger-aria-name', props: {label: 'Range', value: null, 'aria-label': 'Custom range'}},
+  {name: 'clearable-selection', props: {label: 'Range', value: {start: '2026-03-06', end: '2026-03-12'}}},
+  {name: 'disabled-reason', props: {label: 'Range', value: null, isDisabled: true, disabledMessage: 'Unavailable'}},
+  {name: 'tooltip-status', props: {label: 'Range', value: null, statusVariant: 'tooltip', status: {type: 'error', message: 'Invalid period'}}},
   {
     name: 'placeholder-custom',
     props: {label: 'Range', value: null, placeholder: 'Pick a range'},

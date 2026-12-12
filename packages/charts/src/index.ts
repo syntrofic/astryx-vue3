@@ -7,7 +7,7 @@ export {default as ChartLegend} from './ChartLegend.vue';
 export {default as ChartSwatch} from './ChartSwatch.vue';
 export {default as ChartTooltip} from './ChartTooltip.vue';
 export type {
-  ChartAxisProps, ChartGridProps, ChartLegendProps, ChartSwatchProps, ChartSwatchVariant,
+  ChartAxisProps, LegacyChartAxisProps, ChartGridProps, ChartLegendProps, ChartSwatchProps, ChartSwatchVariant,
   ChartTooltipPlacement, ChartTooltipProps, LegendAlignment, LegendPosition,
 } from './chrome.types';
 export type {LegendItem} from './legend';

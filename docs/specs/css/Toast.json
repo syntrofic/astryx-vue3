@@ -26,6 +26,13 @@
       "spec": "theme.json"
     },
     {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
+    },
+    {
       "module": "src/Layer/layerTextReset.stylex.ts",
       "names": [
         "layerTextReset"
@@ -68,6 +75,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_toast-slide-y",
     "--_toast-swipe-exit-y",
     "--_toast-swipe-opacity",
@@ -79,6 +87,8 @@
     "--astryx-layer-inset-inline-start",
     "--color-background-error-inverted",
     "--color-background-inverted",
+    "--color-on-dark",
+    "--color-on-light",
     "--duration-fast",
     "--ease-standard",
     "--font-family-body",
@@ -152,7 +162,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))"
           },
           {
             "prop": "transition-timing-function",
@@ -191,6 +201,32 @@
           {
             "prop": "background-color",
             "value": "var(--color-background-error-inverted)"
+          }
+        ],
+        "sideText": [
+          {
+            "prop": "display",
+            "value": "contents"
+          }
+        ],
+        "sideTextOnDark": [
+          {
+            "prop": "--color-text-primary",
+            "value": "var(--color-on-dark)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-dark)"
+          }
+        ],
+        "sideTextOnLight": [
+          {
+            "prop": "--color-text-primary",
+            "value": "var(--color-on-light)"
+          },
+          {
+            "prop": "color",
+            "value": "var(--color-on-light)"
           }
         ],
         "content": [
@@ -291,39 +327,51 @@
       "styleLocations": {
         "root": {
           "file": "src/Toast/Toast.tsx",
-          "line": 87
+          "line": 88
         },
         "entering": {
           "file": "src/Toast/Toast.tsx",
-          "line": 110
+          "line": 111
         },
         "variantDefault": {
           "file": "src/Toast/Toast.tsx",
-          "line": 116
+          "line": 117
         },
         "inner": {
           "file": "src/Toast/Toast.tsx",
-          "line": 120
+          "line": 121
         },
         "variantError": {
           "file": "src/Toast/Toast.tsx",
-          "line": 127
+          "line": 128
+        },
+        "sideText": {
+          "file": "src/Toast/Toast.tsx",
+          "line": 133
+        },
+        "sideTextOnDark": {
+          "file": "src/Toast/Toast.tsx",
+          "line": 136
+        },
+        "sideTextOnLight": {
+          "file": "src/Toast/Toast.tsx",
+          "line": 140
         },
         "content": {
           "file": "src/Toast/Toast.tsx",
-          "line": 130
+          "line": 144
         },
         "exiting": {
           "file": "src/Toast/Toast.tsx",
-          "line": 137
+          "line": 151
         },
         "close": {
           "file": "src/Toast/Toast.tsx",
-          "line": 143
+          "line": 157
         },
         "endContent": {
           "file": "src/Toast/Toast.tsx",
-          "line": 146
+          "line": 160
         }
       },
       "keyframes": {},
@@ -632,7 +680,7 @@
         "viewport": [
           {
             "path": [
-              "@media (pointer: coarse)"
+              "@supports (-webkit-touch-callout: none)"
             ],
             "decls": [
               {
@@ -677,71 +725,71 @@
       "styleLocations": {
         "rootOutlet": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 89
+          "line": 90
         },
         "viewport": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 92
+          "line": 93
         },
         "viewportEmpty": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 139
+          "line": 141
         },
         "viewportInlineSpan": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 145
+          "line": 147
         },
         "bottomEnd": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 149
+          "line": 151
         },
         "bottomStart": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 153
+          "line": 155
         },
         "topEnd": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 157
+          "line": 159
         },
         "topStart": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 162
+          "line": 164
         },
         "toastWrapper": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 167
+          "line": 169
         },
         "toastWrapperEntering": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 183
+          "line": 185
         },
         "toastWrapperFromBottom": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 189
+          "line": 191
         },
         "toastWrapperFromTop": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 192
+          "line": 194
         },
         "toastWrapperGap": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 198
+          "line": 200
         },
         "toastWrapperGapReversed": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 201
+          "line": 203
         },
         "toastWrapperExiting": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 204
+          "line": 206
         },
         "toastWrapperInner": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 208
+          "line": 210
         },
         "toastWrapperInnerSettled": {
           "file": "src/Toast/ToastViewport.tsx",
-          "line": 220
+          "line": 222
         }
       },
       "keyframes": {},
@@ -768,7 +816,7 @@
         "transform": "translateY(var(--_toast-swipe-y, 0px)) scale(var(--_toast-swipe-scale, 1))",
         "transition-property": "opacity, transform",
         "transition-duration": [
-          "var(--duration-fast)",
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))",
           "0.01ms"
         ],
         "transition-timing-function": "var(--ease-standard)"
@@ -805,6 +853,29 @@
       "group": "styles",
       "declarations": {
         "background-color": "var(--color-background-error-inverted)"
+      }
+    },
+    "sideText": {
+      "file": "src/Toast/Toast.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "contents"
+      }
+    },
+    "sideTextOnDark": {
+      "file": "src/Toast/Toast.tsx",
+      "group": "styles",
+      "declarations": {
+        "--color-text-primary": "var(--color-on-dark)",
+        "color": "var(--color-on-dark)"
+      }
+    },
+    "sideTextOnLight": {
+      "file": "src/Toast/Toast.tsx",
+      "group": "styles",
+      "declarations": {
+        "--color-text-primary": "var(--color-on-light)",
+        "color": "var(--color-on-light)"
       }
     },
     "content": {
@@ -1024,18 +1095,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 2,
-    "styleKeys": 26,
-    "expectedStyleKeys": 26,
+    "styleKeys": 29,
+    "expectedStyleKeys": 29,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 99,
-    "staticDeclarations": 99,
+    "declarations": 104,
+    "staticDeclarations": 104,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 21,
+    "tokens": 24,
     "coveragePercent": 100
   }
 }

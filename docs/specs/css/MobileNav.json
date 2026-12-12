@@ -39,6 +39,13 @@
         "overlayPaddingReset"
       ],
       "spec": "Layout.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -52,7 +59,7 @@
     },
     {
       "component": "Button",
-      "module": "src/Button/index.ts",
+      "module": "src/Button/Button.tsx",
       "names": [
         "Button"
       ],
@@ -68,7 +75,7 @@
     },
     {
       "component": "Icon",
-      "module": "src/Icon/index.ts",
+      "module": "src/Icon/Icon.tsx",
       "names": [
         "Icon"
       ],
@@ -87,6 +94,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--border-width",
     "--color-background-surface",
     "--color-border",
@@ -232,7 +240,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-medium)"
+            "value": "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))"
           },
           {
             "prop": "transition-timing-function",
@@ -555,55 +563,55 @@
       "styleLocations": {
         "dialog": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 100
+          "line": 107
         },
         "open": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 146
+          "line": 153
         },
         "backdrop": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 150
+          "line": 157
         },
         "backdropOpen": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 165
+          "line": 172
         },
         "drawer": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 177
+          "line": 184
         },
         "drawerStart": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 198
+          "line": 205
         },
         "drawerStartOpen": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 208
+          "line": 215
         },
         "drawerEnd": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 221
+          "line": 228
         },
         "drawerEndOpen": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 231
+          "line": 238
         },
         "header": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 241
+          "line": 248
         },
         "headerNoTitle": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 255
+          "line": 262
         },
         "headerText": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 258
+          "line": 265
         },
         "content": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 261
+          "line": 268
         }
       },
       "keyframes": {},
@@ -641,7 +649,7 @@
       "styleLocations": {
         "width": {
           "file": "src/MobileNav/MobileNav.tsx",
-          "line": 278
+          "line": 285
         }
       },
       "keyframes": {},
@@ -721,7 +729,7 @@
         "overflow": "hidden",
         "transition-property": "transform",
         "transition-duration": [
-          "var(--duration-medium)",
+          "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))",
           "0.01s"
         ],
         "transition-timing-function": "var(--ease-standard)",
@@ -851,7 +859,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 10,
+    "tokens": 11,
     "coveragePercent": 100
   }
 }

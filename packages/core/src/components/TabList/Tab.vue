@@ -190,6 +190,7 @@ const rootClass = computed(() =>
     // !isDisabled && interactionOverlayStyles.pressedAlpha)：按压强度与释放动画
     // 写在 tab 自身，hover 层继承强度变量涂装（见 tab-extra.css 与下方 hover 规则）。
     focusOutlineStyles.focusVisible,
+    'astryx-tab-list__edge-stop',
     !isDisabled.value && interactionOverlayStyles.pressedAlpha,
     isSelected.value && 'astryx-tab--selected',
     isFill.value ? 'astryx-tab--fill' : 'astryx-tab--hug',
@@ -219,7 +220,11 @@ defineExpose({el: rootEl});
     align-items: center;
     justify-content: center;
     gap: var(--spacing-1);
-    padding-inline: var(--spacing-3);
+    isolation: isolate;
+    --_tab-inset-inline-start: var(--spacing-3);
+    --_tab-inset-inline-end: var(--spacing-3);
+    padding-inline: var(--_tab-inset-inline-start) var(--_tab-inset-inline-end);
+    outline-offset: 0;
     background-color: transparent;
     border-width: 0;
     border-style: none;
@@ -248,7 +253,11 @@ defineExpose({el: rootEl});
   }
 
   /* ---- hoverBg（官方用 tabScope 祖先标记 + :hover/:active） ---- */
+  .astryx-tab.astryx-tab-list__edge-stop:focus-visible {
+    outline-offset: calc(0px - var(--focus-outline-width) - 2px);
+  }
   .astryx-tab__hover {
+    z-index: -1;
     position: absolute;
     inset: 0;
     margin: auto;
@@ -303,8 +312,8 @@ defineExpose({el: rootEl});
   .astryx-tab-indicator {
     position: absolute;
     bottom: var(--_tab-indicator-bottom, -1px);
-    inset-inline-start: var(--spacing-3);
-    inset-inline-end: var(--spacing-3);
+    inset-inline-start: var(--_tab-inset-inline-start);
+    inset-inline-end: var(--_tab-inset-inline-end);
     height: 2px;
     border-radius: var(--radius-full);
     pointer-events: none;

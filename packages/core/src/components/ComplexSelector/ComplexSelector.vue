@@ -797,6 +797,7 @@ defineExpose({el: triggerEl, ...handle});
    * 这些 style 对象在官方 `stylex.props(...)` 里排在 inputWrapperStyles.base 之后，
    * border-width / background-color / transition-property 必须压过 base，故用复合选择器。 */
   .astryx-complex-selector--ghost.astryx-field-input__box {
+    --_astryx-press-scale: initial;
     width: auto;
     border-width: 0;
     background-color: transparent;
@@ -816,10 +817,10 @@ defineExpose({el: triggerEl, ...handle});
     box-shadow: none;
   }
   .astryx-complex-selector--ghost[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-complex-selector--ghost:active:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (pointer: coarse) {
     .astryx-complex-selector--ghost:active:not(:has([aria-expanded='true'])) {
@@ -831,6 +832,7 @@ defineExpose({el: triggerEl, ...handle});
   }
 
   .astryx-complex-selector--secondary.astryx-field-input__box {
+    --_astryx-press-scale: initial;
     border-width: 0;
     background-color: var(--color-neutral);
     box-shadow: none;
@@ -849,10 +851,10 @@ defineExpose({el: triggerEl, ...handle});
     box-shadow: none;
   }
   .astryx-complex-selector--secondary[data-astryx-press='on']:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   .astryx-complex-selector--secondary:active:not(:has([aria-expanded='true'])) {
-    transform: scale(0.98);
+    transform: scale(var(--_astryx-press-scale, 0.98));
   }
   @media (pointer: coarse) {
     .astryx-complex-selector--secondary:active:not(:has([aria-expanded='true'])) {

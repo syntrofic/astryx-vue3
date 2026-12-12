@@ -11,3 +11,5 @@ export {heatmapGL, type HeatmapGLOptions} from './heatmapGL';
 export {line, type LineOptions} from './line';
 export {referenceLine, type ReferenceLineOptions} from './referenceLine';
 export {streamGL, type StreamGLHandle, type StreamGLOptions} from './streamGL';
+export {follow, type FollowedSeries} from './follow';
+export {trendLine, type TrendLineOptions} from './trendLine';

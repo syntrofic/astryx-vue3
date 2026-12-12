@@ -124,6 +124,20 @@
             "value": "none"
           }
         ],
+        "measureItem": [
+          {
+            "prop": "display",
+            "value": "flex"
+          },
+          {
+            "prop": "align-items",
+            "value": "center"
+          },
+          {
+            "prop": "flex-shrink",
+            "value": "0"
+          }
+        ],
         "measureIndicator": [
           {
             "prop": "display",
@@ -137,23 +151,27 @@
       "styleLocations": {
         "container": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 40
+          "line": 42
         },
         "containerMultiRow": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 47
+          "line": 49
         },
         "fillParent": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 55
+          "line": 57
         },
         "measureContainer": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 58
+          "line": 60
+        },
+        "measureItem": {
+          "file": "src/OverflowList/OverflowList.tsx",
+          "line": 73
         },
         "measureIndicator": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 68
+          "line": 78
         }
       },
       "keyframes": {},
@@ -210,11 +228,11 @@
       "styleLocations": {
         "floor": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 82
+          "line": 92
         },
         "preferred": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 83
+          "line": 93
         }
       },
       "keyframes": {},
@@ -250,7 +268,7 @@
       "styleLocations": {
         "height": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 94
+          "line": 104
         }
       },
       "keyframes": {},
@@ -335,47 +353,47 @@
       "styleLocations": {
         "0": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 100
+          "line": 110
         },
         "1": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 102
+          "line": 112
         },
         "2": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 104
+          "line": 114
         },
         "3": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 105
+          "line": 115
         },
         "4": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 106
+          "line": 116
         },
         "5": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 107
+          "line": 117
         },
         "6": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 108
+          "line": 118
         },
         "8": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 109
+          "line": 119
         },
         "10": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 110
+          "line": 120
         },
         "0.5": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 101
+          "line": 111
         },
         "1.5": {
           "file": "src/OverflowList/OverflowList.tsx",
-          "line": 103
+          "line": 113
         }
       },
       "keyframes": {},
@@ -491,6 +509,15 @@
         "pointer-events": "none"
       }
     },
+    "measureItem": {
+      "file": "src/OverflowList/OverflowList.tsx",
+      "group": "styles",
+      "declarations": {
+        "display": "flex",
+        "align-items": "center",
+        "flex-shrink": "0"
+      }
+    },
     "measureIndicator": {
       "file": "src/OverflowList/OverflowList.tsx",
       "group": "styles",
@@ -563,12 +590,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 4,
-    "styleKeys": 19,
-    "expectedStyleKeys": 19,
+    "styleKeys": 20,
+    "expectedStyleKeys": 20,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 3,
-    "declarations": 37,
-    "staticDeclarations": 34,
+    "declarations": 40,
+    "staticDeclarations": 37,
     "dynamicDeclarations": 3,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

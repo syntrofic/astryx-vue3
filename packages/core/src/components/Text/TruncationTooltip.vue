@@ -2,7 +2,7 @@
   <!--
     官方 `TruncationTooltip` = `<Tooltip anchorRef content placement />`（Text/TruncationTooltip.tsx）。
     sibling 模式：Text/Heading 自己渲染触发器，本组件只渲染 Tooltip/Layer 层；
-    层 id 由 Tooltip 生成并写到锚点的 `aria-describedby`。
+    默认隐藏重复的辅助说明，保留原始文本作为无障碍名称。
   -->
   <component
     v-if="tooltip"
@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-// 移植自 @astryxdesign/core@0.7.17 src/Text/TruncationTooltip.tsx
+// 移植自 @astryxdesign/core@0.7.23 src/Text/TruncationTooltip.tsx
 
 /** Hands the interaction that mounted the truncation tooltip to its trigger. */
 import {computed, provide, toValue, type MaybeRefOrGetter, type VNodeChild} from 'vue';
@@ -30,7 +30,7 @@ import type {TruncationTooltipInterest} from './useTruncationTooltipInterest';
 const props = defineProps<{
   /** 触发元素；tooltip 相对它定位。 */
   anchor?: HTMLElement | null;
-  anchorRef?: MaybeRefOrGetter<HTMLElement | null>;
+  anchorRef?: MaybeRefOrGetter<HTMLElement | null> | {current: HTMLElement | null};
   /** 完整文本（官方 `content` ReactNode）。 */
   content: VNodeChild;
   /** 放置方位。 */
@@ -39,7 +39,10 @@ const props = defineProps<{
   interest: TruncationTooltipInterest;
 }>();
 
-const resolvedAnchor = computed(() => props.anchor ?? toValue(props.anchorRef) ?? null);
+const resolvedAnchor = computed(() => {
+  const ref = props.anchorRef;
+  return props.anchor ?? (ref && typeof ref === 'object' && 'current' in ref ? ref.current : toValue(ref)) ?? null;
+});
 const tooltip = computed(() => props.interest.tooltip.value);
 const isEnabled = computed(() => props.interest.isWanted.value);
 

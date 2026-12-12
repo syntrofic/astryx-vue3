@@ -883,14 +883,6 @@ defineExpose({
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     --_dropdown-menu-radius: var(--radius-container);
-    --_dropdown-menu-radius-top-left: initial;
-    --_dropdown-menu-radius-top-right: initial;
-    --_dropdown-menu-radius-bottom-right: initial;
-    --_dropdown-menu-radius-bottom-left: initial;
-    --_dropdown-menu-radius-start-start: initial;
-    --_dropdown-menu-radius-start-end: initial;
-    --_dropdown-menu-radius-end-start: initial;
-    --_dropdown-menu-radius-end-end: initial;
     --_dropdown-menu-padding: var(--spacing-1);
     padding: var(--spacing-1);
     border-radius: var(--_dropdown-menu-radius);

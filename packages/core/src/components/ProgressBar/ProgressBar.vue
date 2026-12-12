@@ -14,7 +14,6 @@
 
     <div class="astryx-progress-bar__track-container">
       <div
-        ref="trackEl"
         v-bind="trackThemeProps"
         :class="trackClasses"
         role="progressbar"
@@ -71,15 +70,13 @@
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, shallowRef, useId, useTemplateRef, watch} from 'vue';
+import {computed, useId, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
-import {useTouchPresentation} from '../../composables/useTouchPresentation';
 import {resolveMotion} from '../../motion/resolveMotion';
 import {formatMotionRoleValue} from '../../motion/roles';
 import {progressBar} from '../../motion/uikit/progressBar';
 import {timing} from '../../motion/uikit/timing';
 import {themeProps, toStyle} from '../../utils';
-import {observeResize} from '../../utils/sharedResizeObserver';
 import {VisuallyHidden} from '../VisuallyHidden';
 import ProgressBarMarkElement from './ProgressBarMark.vue';
 import type {ProgressBarProps} from './ProgressBar.types';
@@ -90,10 +87,6 @@ defineOptions({name: 'ProgressBar', inheritAttrs: true});
 // 官方 motion 常量（`progressBar.reducedMotionPulseMs/Floor`、`timing.curves.move`）
 // ---------------------------------------------------------------------------
 
-const TRACK_HEIGHT_PX = 8;
-const TOUCH_MIN_FILL_PX = progressBar.progressView.minimumFillHeights * TRACK_HEIGHT_PX;
-const fillTrackMs = resolveMotion(null, progressBar, 'fillTrackMs');
-const fillCurve = formatMotionRoleValue('curve', resolveMotion(null, progressBar.curves.fill));
 const pulseCurve = formatMotionRoleValue('curve', resolveMotion(null, timing.curves.move));
 
 const props = withDefaults(defineProps<ProgressBarProps>(), {
@@ -107,7 +100,6 @@ const props = withDefaults(defineProps<ProgressBarProps>(), {
 });
 
 const labelId = useId();
-const trackEl = useTemplateRef<HTMLDivElement>('trackEl');
 
 /** 官方默认格式化：`Math.round((value / max) * 100)%`（max=0 视为 0%）。 */
 function defaultFormatValueLabel(value: number, max: number): string {
@@ -136,36 +128,6 @@ const showValueLabel = computed(() => props.hasValueLabel && !props.isIndetermin
 const fillVariant = computed(() => (props.isDisabled ? 'disabled' : props.variant));
 
 // ---------------------------------------------------------------------------
-// 触摸层动态变量（官方 useProgressBarTouch 的 SSR 初值 + 值变化时更新 move/flip）
-// ---------------------------------------------------------------------------
-
-const touch = useTouchPresentation();
-const watchesTrack = computed(() => touch.value.isTouch && !props.isIndeterminate && (props.marks?.length ?? 0) > 0);
-const trackWidth = shallowRef(0);
-watch([trackEl, watchesTrack], ([track, watches], _, cleanup) => {
-  trackWidth.value = 0;
-  if (!track || !watches) return;
-  cleanup(observeResize(track, entry => {
-    trackWidth.value = entry.contentRect?.width ?? track.getBoundingClientRect().width;
-  }));
-}, {flush: 'post'});
-
-const drawnPercentage = computed(() => watchesTrack.value && percentage.value > 0 && trackWidth.value > 0
-  ? Math.max(percentage.value, TOUCH_MIN_FILL_PX / trackWidth.value * 100)
-  : percentage.value);
-const move = shallowRef('0ms');
-const flip = shallowRef(0);
-
-watch(
-  percentage,
-  (next, previous) => {
-    const change = Math.abs(next - previous) / 100;
-    move.value = `${Math.round(change * fillTrackMs * 1000) / 1000}ms`;
-    flip.value = (flip.value + 1) % 3;
-  },
-  {flush: 'sync'},
-);
-
 // ---------------------------------------------------------------------------
 // 主题属性与内联变量
 // ---------------------------------------------------------------------------
@@ -205,7 +167,6 @@ const trackClasses = computed(() => [
 /** 确定模式填充类（官方 styles.fill + percentage===0 的 fillEmpty + fillDisabled）。 */
 const fillClasses = computed(() => [
   'astryx-progress-bar__fill',
-  percentage.value === 0 && 'astryx-progress-bar__fill--empty',
   props.isDisabled && 'astryx-progress-bar__fill--disabled',
 ]);
 
@@ -229,10 +190,6 @@ const indeterminateFillClasses = computed(() => [
 /** 确定模式填充的内联变量（官方 fillStyle + touch.fillVars）。 */
 const fillStyle = computed<CSSProperties>(() => ({
   '--_progress-bar-fill': `${percentage.value}%`,
-  '--_progress-bar-move': move.value,
-  '--_progress-bar-curve': fillCurve,
-  '--_progress-bar-flip': String(flip.value),
-  '--_progress-bar-min': `${TOUCH_MIN_FILL_PX}px`,
 }));
 
 /** 不确定模式填充的内联变量（官方 pulseStyle，来自 progress 表的角色）。 */
@@ -267,7 +224,7 @@ const resolvedMarks = computed<ResolvedMark[]>(() => {
         value: mark.value,
         label: mark.label,
         pct,
-        isOnFill: percentage.value > 0 && pct <= drawnPercentage.value,
+        isOnFill: percentage.value > 0 && pct <= percentage.value,
       };
     });
 });
@@ -367,7 +324,7 @@ defineExpose({el: rootEl});
     transform: translateX(calc(var(--_progress-bar-fill, 0%) - 100%));
     will-change: transform;
     transition-property: transform;
-    transition-duration: var(--duration-medium);
+    transition-duration: calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)));
     transition-timing-function: var(--ease-standard);
   }
 
@@ -375,21 +332,6 @@ defineExpose({el: rootEl});
     transform: translateX(calc(100% - var(--_progress-bar-fill, 0%)));
   }
 
-  /* 官方 pointer: coarse：触摸层（UIKit 模型）的时长/曲线 + 16px 最小长度 + flip 防抖。 */
-  @media (pointer: coarse) {
-    .astryx-progress-bar__fill {
-      width: calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) + var(--_progress-bar-flip, 0) * 0.01px);
-      transform: translateX(calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) - 100% + var(--_progress-bar-flip, 0) * 0.01px));
-      transition-duration: calc(var(--_progress-bar-move, 0ms) * var(--_astryx-motion-tempo, 1));
-      transition-timing-function: var(--_progress-bar-curve, linear);
-    }
-
-    .astryx-progress-bar__fill:dir(rtl) {
-      transform: translateX(calc(min(calc(100% - var(--_progress-bar-fill, 0%)), calc(100% - var(--_progress-bar-min, 0px))) - var(--_progress-bar-flip, 0) * 0.01px));
-    }
-  }
-
-  /* 官方 forced-colors：填充按 width 赋尺寸（滑动会被裁剪掉 CanvasText 轮廓的起始帽）。 */
   @media (forced-colors: active) {
     .astryx-progress-bar__fill {
       width: var(--_progress-bar-fill, 0%);
@@ -407,31 +349,8 @@ defineExpose({el: rootEl});
     }
   }
 
-  @media (forced-colors: active) and (pointer: coarse) {
-    .astryx-progress-bar__fill {
-      width: calc(max(var(--_progress-bar-fill, 0%), var(--_progress-bar-min, 0px)) + var(--_progress-bar-flip, 0) * 0.01px);
-      transition-duration: 0;
-    }
-  }
-
-  /* 官方 reduced motion：新值立即落位（鼠标与手指都一样）。 */
-  @media (prefers-reduced-motion: reduce) and (not (pointer: coarse)) {
-    .astryx-progress-bar__fill {
-      transition-duration: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) and (pointer: coarse) {
-    .astryx-progress-bar__fill {
-      transition-duration: 0;
-    }
-  }
-
-  /* 官方 styles.fillEmpty：触摸下 0 进度不画填充。 */
-  @media (pointer: coarse) {
-    .astryx-progress-bar__fill--empty {
-      opacity: 0;
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-progress-bar__fill { transition-duration: 0s; }
   }
 
   /* 官方 styles.indeterminateFill：40% 宽进行滑动（reduced-motion 改为原地脉冲）。 */

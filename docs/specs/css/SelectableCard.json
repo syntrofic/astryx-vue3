@@ -18,6 +18,13 @@
       "spec": "theme.json"
     },
     {
+      "module": "src/privateAttributes/focusOwner.stylex.ts",
+      "names": [
+        "focusWithinOwner"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
       "module": "src/utils/interactionOverlay.stylex.ts",
       "names": [
         "interactionOverlayStyles"
@@ -36,6 +43,7 @@
     }
   ],
   "tokens": [
+    "--_nested-press-paint",
     "--_press-overlay",
     "--_press-paint-image",
     "--color-accent",
@@ -91,6 +99,14 @@
           }
         ],
         "overlay": [
+          {
+            "prop": "--_nested-press-paint",
+            "value": "initial"
+          },
+          {
+            "prop": "--_nested-press-rest",
+            "value": "transparent"
+          },
           {
             "prop": "--_press-overlay",
             "value": "transparent"
@@ -280,13 +296,31 @@
           {
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
+              "@media (hover: hover)",
+              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
+            ],
+            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
+            "decls": [
+              {
+                "prop": "--_nested-press-rest",
+                "value": "var(--color-overlay-hover)"
+              },
+              {
+                "prop": "--_press-overlay",
+                "value": "var(--color-overlay-hover)"
+              }
+            ]
+          },
+          {
+            "path": [
+              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "--_press-overlay",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -308,27 +342,13 @@
             "path": [
               ":where(:not(:disabled,[aria-disabled=\"true\"]))",
               "@media (hover: hover)",
-              ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))"
-            ],
-            "suffix": ":hover:where(:not(:disabled,[aria-disabled=\"true\"]))",
-            "decls": [
-              {
-                "prop": "--_press-overlay",
-                "value": "var(--color-overlay-hover)"
-              }
-            ]
-          },
-          {
-            "path": [
-              ":where(:not(:disabled,[aria-disabled=\"true\"]))",
-              "@media (hover: hover)",
               ":active"
             ],
             "suffix": ":active",
             "decls": [
               {
                 "prop": "--_press-overlay",
-                "value": "var(--color-overlay-pressed)"
+                "value": "var(--_nested-press-paint, var(--color-overlay-pressed))"
               }
             ]
           },
@@ -452,6 +472,60 @@
               }
             ]
           }
+        ],
+        "selectedForcedColors": [
+          {
+            "path": [
+              "::after",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "border-width",
+                "value": "2px"
+              },
+              {
+                "prop": "border-style",
+                "value": "solid"
+              },
+              {
+                "prop": "border-color",
+                "value": "Highlight"
+              }
+            ]
+          }
+        ],
+        "selectedForcedColorsLayer": [
+          {
+            "path": [
+              "::after",
+              "@media (forced-colors: active)"
+            ],
+            "suffix": "@media (forced-colors: active)",
+            "decls": [
+              {
+                "prop": "content",
+                "value": "\"\""
+              },
+              {
+                "prop": "position",
+                "value": "absolute"
+              },
+              {
+                "prop": "inset",
+                "value": "0"
+              },
+              {
+                "prop": "border-radius",
+                "value": "inherit"
+              },
+              {
+                "prop": "pointer-events",
+                "value": "none"
+              }
+            ]
+          }
         ]
       },
       "media": {
@@ -492,67 +566,75 @@
       "styleLocations": {
         "interactive": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 75
+          "line": 95
         },
         "overlay": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 109
+          "line": 129
+        },
+        "selectedForcedColors": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 230
+        },
+        "selectedForcedColorsLayer": {
+          "file": "src/SelectableCard/SelectableCard.tsx",
+          "line": 242
         },
         "disabled": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 191
+          "line": 254
         },
         "srOnly": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 195
+          "line": 258
         },
         "selected": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 211
+          "line": 274
         },
         "selectedBlue": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 215
+          "line": 278
         },
         "selectedCyan": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 219
+          "line": 282
         },
         "selectedGray": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 223
+          "line": 286
         },
         "selectedGreen": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 227
+          "line": 290
         },
         "selectedOrange": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 231
+          "line": 294
         },
         "selectedPink": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 235
+          "line": 298
         },
         "selectedPurple": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 239
+          "line": 302
         },
         "selectedRed": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 243
+          "line": 306
         },
         "selectedTeal": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 247
+          "line": 310
         },
         "selectedYellow": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 251
+          "line": 314
         },
         "selectedUnknown": {
           "file": "src/SelectableCard/SelectableCard.tsx",
-          "line": 260
+          "line": 323
         }
       },
       "keyframes": {},
@@ -590,10 +672,15 @@
       "file": "src/SelectableCard/SelectableCard.tsx",
       "group": "styles",
       "declarations": {
+        "--_nested-press-paint": "initial",
+        "--_nested-press-rest": [
+          "transparent",
+          "var(--color-overlay-hover)"
+        ],
         "--_press-overlay": [
           "transparent",
-          "var(--color-overlay-pressed)",
-          "var(--color-overlay-hover)"
+          "var(--color-overlay-hover)",
+          "var(--_nested-press-paint, var(--color-overlay-pressed))"
         ],
         "content": "\"\"",
         "position": "absolute",
@@ -619,6 +706,26 @@
           "transparent"
         ],
         "background-image": "var(--_press-paint-image)"
+      }
+    },
+    "selectedForcedColors": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "border-width": "2px",
+        "border-style": "solid",
+        "border-color": "Highlight"
+      }
+    },
+    "selectedForcedColorsLayer": {
+      "file": "src/SelectableCard/SelectableCard.tsx",
+      "group": "styles",
+      "declarations": {
+        "content": "\"\"",
+        "position": "absolute",
+        "inset": "0",
+        "border-radius": "inherit",
+        "pointer-events": "none"
       }
     },
     "disabled": {
@@ -744,18 +851,18 @@
   "unparsed": [],
   "stats": {
     "scopes": 1,
-    "styleKeys": 16,
-    "expectedStyleKeys": 16,
+    "styleKeys": 18,
+    "expectedStyleKeys": 18,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 69,
-    "staticDeclarations": 69,
+    "declarations": 80,
+    "staticDeclarations": 80,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 20,
+    "tokens": 21,
     "coveragePercent": 100
   }
 }

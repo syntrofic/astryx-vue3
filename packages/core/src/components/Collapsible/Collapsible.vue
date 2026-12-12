@@ -61,7 +61,7 @@
  */
 
 import {getDataTestId} from '../../utils/getDataTestId';
-import {computed, defineComponent, inject, nextTick, onBeforeUnmount, provide, ref, useAttrs, useId, useTemplateRef, watch} from 'vue';
+import {computed, defineComponent, inject, nextTick, onBeforeUnmount, provide, ref, useAttrs, useTemplateRef, watch} from 'vue';
 import {cx, themeProps, toStyle} from '../../utils';
 import {interactionOverlayStyles} from '../../utils/interactionOverlay';
 import type {ClassInput, XStyle} from '../../utils';
@@ -124,7 +124,7 @@ const collapsibleConfig = computed(() =>
     : {defaultIsOpen: props.defaultIsOpen ?? true, onOpenChange: notifyOpenChange},
 );
 
-const {isOpen, toggle} = useCollapsible({
+const {isOpen, toggle, regionProps} = useCollapsible({
   isCollapsible: () => collapsibleConfig.value,
   value: () => props.value,
 });
@@ -158,7 +158,7 @@ const position = computed<CollapsibleChevronPosition>(
 );
 const isChevronAtStart = computed(() => position.value === 'start');
 
-const contentId = useId();
+const contentId = regionProps.id;
 
 // ---------------------------------------------------------------------------
 // 布局动画（官方 animatedLayout + LayoutChangeSnapshot）

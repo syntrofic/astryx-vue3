@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import type {CSSProperties, VNodeChild} from 'vue';
-import type {BaseProps} from '@syntrofic/core';
+import type {BaseProps} from '@syntrofic/core/BaseProps';
 import type {EditorState, Klass, LexicalEditor, LexicalNode} from 'lexical';
 import type {Transformer} from '@lexical/markdown';
 import type {FieldStatusVariant} from '@syntrofic/core/Field';
@@ -55,6 +55,8 @@ export interface RichTextEditorOptions {
   /** Additional Vue plugins. Vue callers may also use the plugins slot. */
   plugins?: VNodeChild;
   hasMarkdownShortcuts?: boolean;
+  /** Replaces the full default set for shortcuts and getMarkdown(), including
+   * tables, task lists and thematic breaks. Use the same set in serializers. */
   transformers?: ReadonlyArray<Transformer>;
   markdownExtensions?: ReadonlyArray<RichTextMarkdownExtension>;
   codeLanguages?: ReadonlyArray<CodeLanguage>;

@@ -143,7 +143,7 @@ export function useSliderIds(callerId: string | undefined): SliderIds {
   const make = (suffix: string) => `_R_${root}${suffix}_`;
   const valueTooltipIds = (index: number): string => {
     const suffix = index === 0 ? '69d' : 'a9d';
-    return root === '0' ? `_R_${suffix}_` : `_R_${root}${suffix}_`;
+    return `_R_${root}${suffix}_-description`;
   };
   return {
     id: callerId ?? make(''),
@@ -151,7 +151,7 @@ export function useSliderIds(callerId: string | undefined): SliderIds {
     descriptionID: make('H2'),
     statusMessageID: make('H3'),
     requiredID: make('H4'),
-    disabledMessageID: make('H5'),
+    disabledMessageID: make('H5') + '-description',
     valueTooltipIds,
   };
 }

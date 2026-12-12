@@ -29,7 +29,7 @@ const REFERENCE_DIR = path.join(ROOT, '.reference');
 const MANIFEST_PATH = path.join(REFERENCE_DIR, 'package.json');
 
 /** 官方版本锁定：vendor 结果按 sha256 校验，版本变化必须显式升级此常量。 */
-const REFERENCE_VERSION = '0.7.17';
+const REFERENCE_VERSION = '0.7.23';
 
 /** 官方 CLI `astryx theme list` 报告的 7 套主题（vendor-theme.mjs 会再次用 CLI 校验）。 */
 const THEME_SLUGS = ['neutral', 'butter', 'chocolate', 'gothic', 'matcha', 'stone', 'y2k'];
@@ -38,7 +38,8 @@ const THEME_SLUGS = ['neutral', 'butter', 'chocolate', 'gothic', 'matcha', 'ston
 const DEPENDENCIES = {
   '@astryxdesign/cli': REFERENCE_VERSION,
   '@astryxdesign/core': REFERENCE_VERSION,
-  // Compare promoted components against the release that exports them in Core.
+  // Keep the old Core declarations for the independent 0.7.17 regression audit.
+  '@astryxdesign/core-legacy': 'npm:@astryxdesign/core@0.7.17',
   '@astryxdesign/core-next': 'npm:@astryxdesign/core@0.7.23',
   ...Object.fromEntries(THEME_SLUGS.map(slug => [`@astryxdesign/theme-${slug}`, REFERENCE_VERSION])),
   'lucide-react': '1.81.0',

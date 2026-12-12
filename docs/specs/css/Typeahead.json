@@ -4,6 +4,7 @@
   "sources": [
     "src/Typeahead/BaseTypeahead.tsx",
     "src/Typeahead/BaseTypeaheadFocusContext.ts",
+    "src/Typeahead/OpeningQueryContext.ts",
     "src/Typeahead/Typeahead.tsx",
     "src/Typeahead/TypeaheadItem.tsx",
     "src/Typeahead/busyIndicatorLane.tsx",
@@ -46,13 +47,6 @@
         "inputWrapperStyles"
       ],
       "spec": "Field.json"
-    },
-    {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
     },
     {
       "module": "src/Field/inputDisabledFocus.ts",
@@ -542,59 +536,59 @@
       "styleLocations": {
         "input": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 364
+          "line": 365
         },
         "inputDisabled": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 389
+          "line": 390
         },
         "dropdown": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 392
+          "line": 393
         },
         "dropdownHeld": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 406
+          "line": 407
         },
         "popover": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 412
+          "line": 413
         },
         "popoverCustomWidth": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 420
+          "line": 421
         },
         "groupHeading": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 423
+          "line": 424
         },
         "item": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 432
+          "line": 433
         },
         "itemHighlighted": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 449
+          "line": 450
         },
         "itemSelected": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 464
+          "line": 465
         },
         "itemContent": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 467
+          "line": 468
         },
         "defaultItem": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 473
+          "line": 474
         },
         "emptyState": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 477
+          "line": 478
         },
         "loadingStatus": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 488
+          "line": 489
         }
       },
       "keyframes": {},
@@ -635,15 +629,15 @@
       "styleLocations": {
         "itemSizeStyles.sm": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 503
+          "line": 504
         },
         "itemSizeStyles.md": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 507
+          "line": 508
         },
         "itemSizeStyles.lg": {
           "file": "src/Typeahead/BaseTypeahead.tsx",
-          "line": 510
+          "line": 511
         }
       },
       "keyframes": {},

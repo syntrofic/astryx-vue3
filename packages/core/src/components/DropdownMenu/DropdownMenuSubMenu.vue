@@ -220,9 +220,11 @@
  *   键盘/ARIA/关闭行为一致，DOM 宿主位置不同（SSR 都只输出惰性 `<template>`）；
  */
 
+import {cutTextDirection, cutTextProps, isolatedText} from '../../utils/textDirection';
 import {getDataTestId} from '../../utils/getDataTestId';
 import {
   computed,
+  h,
   inject,
   nextTick,
   ref,
@@ -350,8 +352,18 @@ const isOpen = computed(() =>
   isDrillIn.value ? activeDrillIn.value?.viewStack.includes(contentId) === true : flyoutOpen.value,
 );
 const isTopView = computed(() => activeDrillIn.value?.viewStack.at(-1) === contentId);
-const backLabel = computed(() => parentCtx?.menuLabel ?
-  t('@astryx.dropdownMenu.backTo', {parent: parentCtx.menuLabel}) : t('@astryx.dropdownMenu.back'));
+const backLabel = computed(() => {
+  const parent = parentCtx?.menuLabel;
+  if (parent == null) return t('@astryx.dropdownMenu.back');
+  const slot = '\u0000';
+  const template = t('@astryx.dropdownMenu.backTo', {parent: slot});
+  if (!template.includes(slot)) return template;
+  const [before = '', after = ''] = template.split(slot);
+  const {dir, class: align} = cutTextProps(before + parent + after);
+  return h('span', {dir, class: cx('astryx-dropdown-menu-submenu__back-label', align)}, [
+    before, isolatedText(parent, undefined, cutTextDirection(parent)), after,
+  ]);
+});
 const hasHeader = computed(() => isRenderable(props.header) || slots.header != null);
 const hasFooter = computed(() => isRenderable(props.footer) || slots.footer != null);
 const wantsRegions = computed(() => hasHeader.value || hasFooter.value);
@@ -707,6 +719,14 @@ function handleLayerOpenChange(next: boolean): void {
 
 <style>
 @layer astryx-base {
+  .astryx-dropdown-menu-submenu__back-label {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   /* 官方 drillInStyles.list：无 header/footer 的钻入列表不占用自己的表面、
      阴影或高度上限；它住进父菜单的盒子里并随父菜单滚动。 */
   .astryx-dropdown-menu-submenu__drill-list {
@@ -727,14 +747,6 @@ function handleLayerOpenChange(next: boolean): void {
     max-height: min(300px, min(calc(100vh - var(--spacing-4) - var(--spacing-4) - var(--astryx-layer-inset-block-start, 0px) - var(--astryx-layer-inset-block-end, 0px)), var(--_layer-keyboard-max-block-size, 100vh)));
     max-height: min(300px, min(calc(100dvb - calc(max(var(--spacing-4), env(safe-area-inset-top, 0px)) + var(--astryx-layer-inset-block-start, 0px)) - calc(max(var(--spacing-4), env(safe-area-inset-bottom, 0px)) + var(--astryx-layer-inset-block-end, 0px))), var(--_layer-keyboard-max-block-size, 100dvb)));
     --_dropdown-menu-radius: var(--radius-container);
-    --_dropdown-menu-radius-top-left: initial;
-    --_dropdown-menu-radius-top-right: initial;
-    --_dropdown-menu-radius-bottom-right: initial;
-    --_dropdown-menu-radius-bottom-left: initial;
-    --_dropdown-menu-radius-start-start: initial;
-    --_dropdown-menu-radius-start-end: initial;
-    --_dropdown-menu-radius-end-start: initial;
-    --_dropdown-menu-radius-end-end: initial;
     --_dropdown-menu-padding: var(--spacing-1);
     border-radius: var(--_dropdown-menu-radius);
   }

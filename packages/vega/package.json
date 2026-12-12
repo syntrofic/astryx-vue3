@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/vega",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "description": "Vega and Vega-Lite charts for Syntrofic Vue applications.",
   "license": "MIT",

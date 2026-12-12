@@ -497,6 +497,7 @@ onBeforeUnmount(() => {
 const railRowRegistry = new Map<HTMLElement, boolean>();
 const collapseToggles = new Set<HTMLElement>();
 provide(SideNavFocusTargetsContext, {
+  get railId() { return navId.value; },
   registerRow(element, isKeptInRail) {
     railRowRegistry.set(element, isKeptInRail);
     return () => { railRowRegistry.delete(element); };
@@ -576,7 +577,7 @@ const collapseState = computed<SideNavCollapseState>(() => ({
   isCollapsible: isCollapsible.value,
 }));
 provide(SideNavCollapseContext, collapseState);
-const collapseHandle = {getCollapseState: () => collapseState.value};
+const collapseHandle = {getCollapseState: () => ({...collapseState.value, railId: navId.value})};
 watch(() => props.handleRef, (target, _previous, onCleanup) => {
   if (!target) return;
   const assign = (value: typeof collapseHandle | null) => {

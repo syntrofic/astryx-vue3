@@ -20,7 +20,7 @@ import {
   tokenize,
   type CodeLanguage,
   type TokenLine,
-} from '@syntrofic/core';
+} from '@syntrofic/core/CodeBlock';
 
 type Family = 'javascript' | 'python' | 'shell';
 

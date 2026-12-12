@@ -924,6 +924,7 @@ defineExpose({el: rootEl});
 @layer astryx-base {
   /* ---- styles.root ---- */
   .astryx-item {
+    --_item-marker-room: 0px;
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
@@ -1118,6 +1119,7 @@ defineExpose({el: rootEl});
 
   /* ---- 布局：marker/content 两格（官方 markerContent / markerContentFirstLine） ---- */
   .astryx-item__marker-content {
+    padding-inline-start: var(--_item-marker-room);
     display: flex;
     flex: 1;
     min-width: 0;

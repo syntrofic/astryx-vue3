@@ -4,6 +4,7 @@
   "sources": [
     "src/Selector/Selector.tsx",
     "src/Selector/SelectorBottomSheet.tsx",
+    "src/Selector/SelectorBottomSheetFrame.tsx",
     "src/Selector/SelectorOption.tsx",
     "src/Selector/SelectorRowLayoutContext.ts",
     "src/Selector/hooks.ts",
@@ -34,6 +35,14 @@
       "spec": "Field.json"
     },
     {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "selectorTriggerLineBoxStyles",
+        "selectorTriggerUncappedLineBoxStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
       "module": "src/Layer/layerAnimations.stylex.ts",
       "names": [
         "layerAnimations"
@@ -43,7 +52,8 @@
     {
       "module": "src/motion/reducedMotion.stylex.ts",
       "names": [
-        "reducedMotionFadeConsts"
+        "reducedMotionFadeConsts",
+        "reducedMotionTransform"
       ],
       "spec": "motion.json"
     },
@@ -79,21 +89,29 @@
       "spec": "utils.json"
     },
     {
+      "module": "src/privateAttributes/focusOwner.stylex.ts",
+      "names": [
+        "focusWithinOwner"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
       "module": "src/utils/interactionOverlay.stylex.ts",
       "names": [
         "interactionOverlayStyles"
       ],
       "spec": "utils.json"
-    },
-    {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
     }
   ],
   "componentDependencies": [
+    {
+      "component": "BottomSheet",
+      "module": "src/BottomSheet/BottomSheet.tsx",
+      "names": [
+        "BottomSheet"
+      ],
+      "spec": "BottomSheet.json"
+    },
     {
       "component": "Divider",
       "module": "src/Divider/index.ts",
@@ -123,7 +141,7 @@
     },
     {
       "component": "Heading",
-      "module": "src/Heading/index.ts",
+      "module": "src/Heading/Heading.tsx",
       "names": [
         "Heading"
       ],
@@ -181,7 +199,7 @@
     },
     {
       "component": "Section",
-      "module": "src/Section/index.ts",
+      "module": "src/Section/Section.tsx",
       "names": [
         "Section"
       ],
@@ -221,14 +239,15 @@
     }
   ],
   "tokens": [
+    "--_astryx-press-scale",
+    "--_astryx-reduced-motion",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
     "--astryx-layer-inset-inline-end",
     "--astryx-layer-inset-inline-start",
     "--border-width",
-    "--color-border-emphasized",
-    "--color-icon-primary",
+    "--color-border-control",
     "--color-neutral",
     "--color-overlay-hover",
     "--color-text-primary",
@@ -249,7 +268,6 @@
     "--spacing-2",
     "--spacing-3",
     "--spacing-4",
-    "--spacing-5",
     "--text-label-leading",
     "--text-label-size",
     "--text-supporting-leading",
@@ -430,10 +448,6 @@
           {
             "prop": "padding-block",
             "value": "0"
-          },
-          {
-            "prop": "line-height",
-            "value": "max(var(--spacing-5), 20px, 1rem)"
           }
         ],
         "triggerValue": [
@@ -479,7 +493,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -506,10 +520,6 @@
             "value": "0"
           },
           {
-            "prop": "line-height",
-            "value": "max(var(--spacing-5), 20px, 1rem)"
-          },
-          {
             "prop": "background-color",
             "value": "transparent"
           },
@@ -526,6 +536,10 @@
             "value": "background-image, background-color, color, opacity, transform"
           },
           {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
+          },
+          {
             "prop": "transform",
             "value": "scale(1)"
           }
@@ -538,10 +552,6 @@
           {
             "prop": "border-width",
             "value": "0"
-          },
-          {
-            "prop": "line-height",
-            "value": "max(var(--spacing-5), 20px, 1rem)"
           },
           {
             "prop": "background-color",
@@ -558,6 +568,10 @@
           {
             "prop": "transition-property",
             "value": "background-image, background-color, color, opacity, transform"
+          },
+          {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
           },
           {
             "prop": "transform",
@@ -933,24 +947,6 @@
             "value": "1rem"
           }
         ],
-        "itemCheckmark": [
-          {
-            "prop": "flex-shrink",
-            "value": "0"
-          },
-          {
-            "prop": "width",
-            "value": "16px"
-          },
-          {
-            "prop": "height",
-            "value": "16px"
-          },
-          {
-            "prop": "color",
-            "value": "var(--color-icon-primary)"
-          }
-        ],
         "itemHighlighted": [
           {
             "prop": "background-color",
@@ -1067,7 +1063,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -1092,7 +1088,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           }
@@ -1143,7 +1139,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -1168,7 +1164,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           }
@@ -1283,6 +1279,19 @@
             ]
           }
         ],
+        "triggerIconRotation": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ],
         "dropdown": [
           {
             "path": [
@@ -1316,147 +1325,143 @@
       "styleLocations": {
         "triggerContainer": {
           "file": "src/Selector/Selector.tsx",
-          "line": 149
+          "line": 157
         },
         "trigger": {
           "file": "src/Selector/Selector.tsx",
-          "line": 177
+          "line": 185
         },
         "triggerPlaceholder": {
           "file": "src/Selector/Selector.tsx",
-          "line": 205
+          "line": 213
         },
         "triggerLabel": {
           "file": "src/Selector/Selector.tsx",
-          "line": 208
+          "line": 216
         },
         "triggerInGroup": {
           "file": "src/Selector/Selector.tsx",
-          "line": 224
+          "line": 233
         },
         "triggerValue": {
           "file": "src/Selector/Selector.tsx",
-          "line": 233
+          "line": 241
         },
         "triggerButtonInGroup": {
           "file": "src/Selector/Selector.tsx",
-          "line": 250
+          "line": 258
         },
         "triggerValueInGroup": {
           "file": "src/Selector/Selector.tsx",
-          "line": 253
+          "line": 261
         },
         "triggerIcon": {
           "file": "src/Selector/Selector.tsx",
-          "line": 259
+          "line": 267
         },
         "triggerIconRotation": {
           "file": "src/Selector/Selector.tsx",
-          "line": 268
+          "line": 276
         },
         "triggerIconOpen": {
           "file": "src/Selector/Selector.tsx",
-          "line": 274
+          "line": 285
         },
         "triggerGhost": {
           "file": "src/Selector/Selector.tsx",
-          "line": 279
+          "line": 290
         },
         "triggerSecondary": {
           "file": "src/Selector/Selector.tsx",
-          "line": 315
+          "line": 330
         },
         "triggerGhostDisabled": {
           "file": "src/Selector/Selector.tsx",
-          "line": 343
+          "line": 359
         },
         "triggerReadOnly": {
           "file": "src/Selector/Selector.tsx",
-          "line": 351
+          "line": 367
         },
         "triggerGhostReadOnly": {
           "file": "src/Selector/Selector.tsx",
-          "line": 354
+          "line": 370
         },
         "statusButton": {
           "file": "src/Selector/Selector.tsx",
-          "line": 364
+          "line": 380
         },
         "searchPanel": {
           "file": "src/Selector/Selector.tsx",
-          "line": 382
+          "line": 398
         },
         "dropdown": {
           "file": "src/Selector/Selector.tsx",
-          "line": 395
+          "line": 411
         },
         "dropdownInput": {
           "file": "src/Selector/Selector.tsx",
-          "line": 427
+          "line": 443
         },
         "touchPinchZoom": {
           "file": "src/Selector/Selector.tsx",
-          "line": 437
+          "line": 453
         },
         "touchPanYPinchZoom": {
           "file": "src/Selector/Selector.tsx",
-          "line": 440
+          "line": 456
         },
         "searchRowInput": {
           "file": "src/Selector/Selector.tsx",
-          "line": 446
+          "line": 462
         },
         "dropdownHidden": {
           "file": "src/Selector/Selector.tsx",
-          "line": 449
+          "line": 465
         },
         "popover": {
           "file": "src/Selector/Selector.tsx",
-          "line": 457
+          "line": 473
         },
         "emptyState": {
           "file": "src/Selector/Selector.tsx",
-          "line": 466
+          "line": 482
         },
         "sectionHeading": {
           "file": "src/Selector/Selector.tsx",
-          "line": 480
+          "line": 496
         },
         "divider": {
           "file": "src/Selector/Selector.tsx",
-          "line": 491
+          "line": 507
         },
         "item": {
           "file": "src/Selector/Selector.tsx",
-          "line": 496
+          "line": 512
         },
         "itemContent": {
           "file": "src/Selector/Selector.tsx",
-          "line": 519
+          "line": 535
         },
         "itemMarkColumn": {
           "file": "src/Selector/Selector.tsx",
-          "line": 531
-        },
-        "itemCheckmark": {
-          "file": "src/Selector/Selector.tsx",
-          "line": 541
+          "line": 547
         },
         "itemHighlighted": {
           "file": "src/Selector/Selector.tsx",
-          "line": 547
+          "line": 557
         },
         "itemKeyboardHighlighted": {
           "file": "src/Selector/Selector.tsx",
-          "line": 553
+          "line": 563
         },
         "itemSelected": {
           "file": "src/Selector/Selector.tsx",
-          "line": 559
+          "line": 569
         },
         "itemDisabled": {
           "file": "src/Selector/Selector.tsx",
-          "line": 562
+          "line": 572
         }
       },
       "keyframes": {},
@@ -1472,42 +1477,18 @@
           {
             "prop": "min-height",
             "value": "var(--size-element-sm)"
-          },
-          {
-            "prop": "line-height",
-            "value": "max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
-          },
-          {
-            "prop": "padding-block",
-            "value": "calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
           }
         ],
         "sizeStyles.md": [
           {
             "prop": "min-height",
             "value": "var(--size-element-md)"
-          },
-          {
-            "prop": "line-height",
-            "value": "max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
-          },
-          {
-            "prop": "padding-block",
-            "value": "calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
           }
         ],
         "sizeStyles.lg": [
           {
             "prop": "min-height",
             "value": "var(--size-element-lg)"
-          },
-          {
-            "prop": "line-height",
-            "value": "max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem)"
-          },
-          {
-            "prop": "padding-block",
-            "value": "calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
           }
         ]
       },
@@ -1517,15 +1498,15 @@
       "styleLocations": {
         "sizeStyles.sm": {
           "file": "src/Selector/Selector.tsx",
-          "line": 590
+          "line": 589
         },
         "sizeStyles.md": {
           "file": "src/Selector/Selector.tsx",
-          "line": 595
+          "line": 592
         },
         "sizeStyles.lg": {
           "file": "src/Selector/Selector.tsx",
-          "line": 600
+          "line": 595
         }
       },
       "keyframes": {},
@@ -1560,15 +1541,15 @@
       "styleLocations": {
         "itemSizeStyles.sm": {
           "file": "src/Selector/Selector.tsx",
-          "line": 614
+          "line": 607
         },
         "itemSizeStyles.md": {
           "file": "src/Selector/Selector.tsx",
-          "line": 618
+          "line": 611
         },
         "itemSizeStyles.lg": {
           "file": "src/Selector/Selector.tsx",
-          "line": 621
+          "line": 614
         }
       },
       "keyframes": {},
@@ -1576,8 +1557,8 @@
       "unparsed": []
     },
     {
-      "id": "SelectorBottomSheet#styles",
-      "file": "src/Selector/SelectorBottomSheet.tsx",
+      "id": "SelectorBottomSheetFrame#styles",
+      "file": "src/Selector/SelectorBottomSheetFrame.tsx",
       "variable": "styles",
       "styles": {
         "content": [
@@ -1602,12 +1583,12 @@
       "dynamic": {},
       "styleLocations": {
         "content": {
-          "file": "src/Selector/SelectorBottomSheet.tsx",
-          "line": 25
+          "file": "src/Selector/SelectorBottomSheetFrame.tsx",
+          "line": 20
         },
         "heading": {
-          "file": "src/Selector/SelectorBottomSheet.tsx",
-          "line": 28
+          "file": "src/Selector/SelectorBottomSheetFrame.tsx",
+          "line": 23
         }
       },
       "keyframes": {},
@@ -1644,7 +1625,7 @@
       "styleLocations": {
         "root": {
           "file": "src/Selector/SelectorOption.tsx",
-          "line": 23
+          "line": 26
         }
       },
       "keyframes": {},
@@ -1659,7 +1640,7 @@
         "pointerRestoredFocus": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "box-shadow",
@@ -1766,8 +1747,7 @@
       "group": "styles",
       "declarations": {
         "min-height": "0",
-        "padding-block": "0",
-        "line-height": "max(var(--spacing-5), 20px, 1rem)"
+        "padding-block": "0"
       }
     },
     "triggerValue": {
@@ -1806,7 +1786,10 @@
       "group": "styles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "transform-origin": "center"
       }
@@ -1824,7 +1807,6 @@
       "declarations": {
         "width": "auto",
         "border-width": "0",
-        "line-height": "max(var(--spacing-5), 20px, 1rem)",
         "background-color": "transparent",
         "box-shadow": "none",
         "font-weight": "var(--font-weight-medium)",
@@ -1832,9 +1814,10 @@
           "background-image, background-color, color, opacity, transform",
           "background-image, background-color, color, opacity"
         ],
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -1844,7 +1827,6 @@
       "declarations": {
         "width": "auto",
         "border-width": "0",
-        "line-height": "max(var(--spacing-5), 20px, 1rem)",
         "background-color": "var(--color-neutral)",
         "box-shadow": "none",
         "font-weight": "var(--font-weight-medium)",
@@ -1852,9 +1834,10 @@
           "background-image, background-color, color, opacity, transform",
           "background-image, background-color, color, opacity"
         ],
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -2072,16 +2055,6 @@
         "min-width": "1rem"
       }
     },
-    "itemCheckmark": {
-      "file": "src/Selector/Selector.tsx",
-      "group": "styles",
-      "declarations": {
-        "flex-shrink": "0",
-        "width": "16px",
-        "height": "16px",
-        "color": "var(--color-icon-primary)"
-      }
-    },
     "itemHighlighted": {
       "file": "src/Selector/Selector.tsx",
       "group": "styles",
@@ -2118,27 +2091,21 @@
       "file": "src/Selector/Selector.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "min-height": "var(--size-element-sm)",
-        "line-height": "max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
-        "padding-block": "calc((var(--size-element-sm) - max(min(var(--spacing-5), max(var(--size-element-sm) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+        "min-height": "var(--size-element-sm)"
       }
     },
     "sizeStyles.md": {
       "file": "src/Selector/Selector.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "min-height": "var(--size-element-md)",
-        "line-height": "max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
-        "padding-block": "calc((var(--size-element-md) - max(min(var(--spacing-5), max(var(--size-element-md) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+        "min-height": "var(--size-element-md)"
       }
     },
     "sizeStyles.lg": {
       "file": "src/Selector/Selector.tsx",
       "group": "sizeStyles",
       "declarations": {
-        "min-height": "var(--size-element-lg)",
-        "line-height": "max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem)",
-        "padding-block": "calc((var(--size-element-lg) - max(min(var(--spacing-5), max(var(--size-element-lg) - 2 * var(--border-width), 1.5em)), 20px, 1rem) - 2 * var(--border-width)) / 2)"
+        "min-height": "var(--size-element-lg)"
       }
     },
     "itemSizeStyles.sm": {
@@ -2162,14 +2129,14 @@
       "declarations": {}
     },
     "content": {
-      "file": "src/Selector/SelectorBottomSheet.tsx",
+      "file": "src/Selector/SelectorBottomSheetFrame.tsx",
       "group": "styles",
       "declarations": {
         "width": "100%"
       }
     },
     "heading": {
-      "file": "src/Selector/SelectorBottomSheet.tsx",
+      "file": "src/Selector/SelectorBottomSheetFrame.tsx",
       "group": "styles",
       "declarations": {
         "margin-block-end": "var(--spacing-2)",
@@ -2190,7 +2157,7 @@
       "file": "src/Selector/selectorPresentation.stylex.ts",
       "group": "selectorPresentationStyles",
       "declarations": {
-        "border-color": "var(--color-border-emphasized)",
+        "border-color": "var(--color-border-control)",
         "box-shadow": "none",
         "outline-width": "0",
         "outline-style": "none"
@@ -2226,12 +2193,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 6,
-    "styleKeys": 46,
-    "expectedStyleKeys": 46,
+    "styleKeys": 45,
+    "expectedStyleKeys": 45,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 209,
-    "staticDeclarations": 209,
+    "declarations": 199,
+    "staticDeclarations": 199,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

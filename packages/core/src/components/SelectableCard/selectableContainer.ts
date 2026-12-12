@@ -15,13 +15,11 @@
  */
 
 import {onMounted} from 'vue';
-import {cancelPress} from '../../composables';
+import {cancelContainerPress} from '../../composables/nestedPress';
 
 /** 标记容器为可点击（官方 effect 写入；SSR 不输出该属性）。 */
 export const PRESSABLE_CONTAINER_ATTRIBUTE = 'data-pressable-container';
 
-const PRESSABLE_ATTRIBUTE = 'data-astryx-pressable';
-const PRESS_BOX_ATTRIBUTE = 'data-astryx-press-box';
 const LAYER_ROOT_ATTRIBUTE = 'data-astryx-layer-root';
 
 /** 与官方一致的交互元素清单。 */
@@ -92,31 +90,12 @@ export function hasTextSelection(node: Element): boolean {
   return node.contains(selection.anchorNode);
 }
 
-/** 容器自己拥有的控制盒。 */
-function pressBoxesIn(surface: Element): Element[] {
-  return Array.from(surface.querySelectorAll(`[${PRESS_BOX_ATTRIBUTE}]`)).filter(
-    box => box.closest(`[${PRESSABLE_ATTRIBUTE}]`) === surface,
-  );
-}
-
-/** 按压规则：落在嵌套交互元素上的按压不激活容器。 */
 export function cancelNestedPress(
   event: PointerEvent,
   container: Element | null,
   ownAction: Element | null,
 ): void {
-  const target = event.target;
-  if (
-    container == null ||
-    (event.pointerType !== 'touch' && pressBoxesIn(container).length === 0) ||
-    !(target instanceof Element) ||
-    target === event.currentTarget ||
-    !hasInteractiveAncestor(target, container) ||
-    ownAction?.contains(target) === true
-  ) {
-    return;
-  }
-  cancelPress(container);
+  cancelContainerPress(event, container, ownAction, innermostInteractive);
 }
 
 /** 依次调用所有 handler（前者 preventDefault 不跳过后者）。 */

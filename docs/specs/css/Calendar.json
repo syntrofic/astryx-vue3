@@ -3,6 +3,7 @@
   "component": "Calendar",
   "sources": [
     "src/Calendar/Calendar.tsx",
+    "src/Calendar/calendarPicking.ts",
     "src/Calendar/dayCellUtils.ts",
     "src/Calendar/getInitialFocusDate.ts",
     "src/Calendar/getWeekdayHeaderNames.ts",
@@ -18,7 +19,7 @@
   "source": "src/Calendar/Calendar.tsx",
   "importedStyleModules": [
     {
-      "module": "src/utils/index.ts",
+      "module": "src/utils/rtlStyles.ts",
       "names": [
         "rtlStyles"
       ],
@@ -49,7 +50,7 @@
   "componentDependencies": [
     {
       "component": "Button",
-      "module": "src/Button/index.ts",
+      "module": "src/Button/Button.tsx",
       "names": [
         "Button"
       ],
@@ -57,7 +58,7 @@
     },
     {
       "component": "Icon",
-      "module": "src/Icon/index.ts",
+      "module": "src/Icon/Icon.tsx",
       "names": [
         "Icon"
       ],
@@ -65,7 +66,7 @@
     },
     {
       "component": "VisuallyHidden",
-      "module": "src/VisuallyHidden/index.ts",
+      "module": "src/VisuallyHidden/VisuallyHidden.tsx",
       "names": [
         "VisuallyHidden"
       ],
@@ -290,6 +291,60 @@
             "value": "var(--size-element-md)"
           }
         ],
+        "dayNameHidden": [
+          {
+            "prop": "position",
+            "value": "absolute"
+          },
+          {
+            "prop": "width",
+            "value": "1px"
+          },
+          {
+            "prop": "height",
+            "value": "1px"
+          },
+          {
+            "prop": "margin",
+            "value": "-1px"
+          },
+          {
+            "prop": "padding",
+            "value": "0"
+          },
+          {
+            "prop": "overflow",
+            "value": "hidden"
+          },
+          {
+            "prop": "clip",
+            "value": "rect(0, 0, 0, 0)"
+          },
+          {
+            "prop": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "prop": "border-style",
+            "value": "none"
+          },
+          {
+            "prop": "inset-block-start",
+            "value": "0"
+          },
+          {
+            "prop": "inset-inline-start",
+            "value": "0"
+          },
+          {
+            "prop": "pointer-events",
+            "value": "none"
+          },
+          {
+            "prop": "user-select",
+            "value": "none"
+          }
+        ],
         "daysGrid": [
           {
             "prop": "display",
@@ -363,21 +418,25 @@
           "file": "src/Calendar/styles.ts",
           "line": 99
         },
+        "dayNameHidden": {
+          "file": "src/Calendar/styles.ts",
+          "line": 104
+        },
         "daysGrid": {
           "file": "src/Calendar/styles.ts",
-          "line": 105
+          "line": 122
         },
         "daysGridWithNumbers": {
           "file": "src/Calendar/styles.ts",
-          "line": 109
+          "line": 126
         },
         "weekNumber": {
           "file": "src/Calendar/styles.ts",
-          "line": 112
+          "line": 129
         },
         "weekRow": {
           "file": "src/Calendar/styles.ts",
-          "line": 122
+          "line": 139
         }
       },
       "keyframes": {},
@@ -717,71 +776,71 @@
       "styleLocations": {
         "cell": {
           "file": "src/Calendar/styles.ts",
-          "line": 144
+          "line": 161
         },
         "dayCellStyles.rangeBg": {
           "file": "src/Calendar/styles.ts",
-          "line": 159
+          "line": 176
         },
         "rangeBgRadiusStart": {
           "file": "src/Calendar/styles.ts",
-          "line": 166
+          "line": 183
         },
         "rangeBgRadiusEnd": {
           "file": "src/Calendar/styles.ts",
-          "line": 171
+          "line": 188
         },
         "rangeInsetStart": {
           "file": "src/Calendar/styles.ts",
-          "line": 176
+          "line": 193
         },
         "rangeInsetEnd": {
           "file": "src/Calendar/styles.ts",
-          "line": 179
+          "line": 196
         },
         "dayCellStyles.previewBg": {
           "file": "src/Calendar/styles.ts",
-          "line": 184
+          "line": 201
         },
         "previewBgRadiusStart": {
           "file": "src/Calendar/styles.ts",
-          "line": 191
+          "line": 208
         },
         "previewBgRadiusEnd": {
           "file": "src/Calendar/styles.ts",
-          "line": 196
+          "line": 213
         },
         "previewStart": {
           "file": "src/Calendar/styles.ts",
-          "line": 201
+          "line": 218
         },
         "previewEnd": {
           "file": "src/Calendar/styles.ts",
-          "line": 206
+          "line": 223
         },
         "dayCellStyles.day": {
           "file": "src/Calendar/styles.ts",
-          "line": 215
+          "line": 232
         },
         "dayCellStyles.dayOutside": {
           "file": "src/Calendar/styles.ts",
-          "line": 252
+          "line": 269
         },
         "dayCellStyles.dayToday": {
           "file": "src/Calendar/styles.ts",
-          "line": 255
+          "line": 272
         },
         "dayCellStyles.dayTodayInRange": {
           "file": "src/Calendar/styles.ts",
-          "line": 256
+          "line": 273
         },
         "dayCellStyles.daySelected": {
           "file": "src/Calendar/styles.ts",
-          "line": 257
+          "line": 274
         },
         "dayCellStyles.dayDisabled": {
           "file": "src/Calendar/styles.ts",
-          "line": 258
+          "line": 275
         }
       },
       "keyframes": {},
@@ -898,35 +957,35 @@
       "styleLocations": {
         "dayCellTheme.rangeBg": {
           "file": "src/Calendar/styles.ts",
-          "line": 269
+          "line": 286
         },
         "dayCellTheme.previewBg": {
           "file": "src/Calendar/styles.ts",
-          "line": 274
+          "line": 291
         },
         "dayCellTheme.day": {
           "file": "src/Calendar/styles.ts",
-          "line": 279
+          "line": 296
         },
         "dayCellTheme.dayOutside": {
           "file": "src/Calendar/styles.ts",
-          "line": 285
+          "line": 302
         },
         "dayCellTheme.dayToday": {
           "file": "src/Calendar/styles.ts",
-          "line": 290
+          "line": 307
         },
         "dayCellTheme.dayTodayInRange": {
           "file": "src/Calendar/styles.ts",
-          "line": 295
+          "line": 312
         },
         "dayCellTheme.daySelected": {
           "file": "src/Calendar/styles.ts",
-          "line": 300
+          "line": 317
         },
         "dayCellTheme.dayDisabled": {
           "file": "src/Calendar/styles.ts",
-          "line": 320
+          "line": 337
         }
       },
       "keyframes": {},
@@ -1019,6 +1078,25 @@
       "group": "monthGridStyles",
       "declarations": {
         "width": "var(--size-element-md)"
+      }
+    },
+    "dayNameHidden": {
+      "file": "src/Calendar/styles.ts",
+      "group": "monthGridStyles",
+      "declarations": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "margin": "-1px",
+        "padding": "0",
+        "overflow": "hidden",
+        "clip": "rect(0, 0, 0, 0)",
+        "white-space": "nowrap",
+        "border-style": "none",
+        "inset-block-start": "0",
+        "inset-inline-start": "0",
+        "pointer-events": "none",
+        "user-select": "none"
       }
     },
     "daysGrid": {
@@ -1364,12 +1442,12 @@
   "unparsed": [],
   "stats": {
     "scopes": 4,
-    "styleKeys": 38,
-    "expectedStyleKeys": 38,
+    "styleKeys": 39,
+    "expectedStyleKeys": 39,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 125,
-    "staticDeclarations": 125,
+    "declarations": 138,
+    "staticDeclarations": 138,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,

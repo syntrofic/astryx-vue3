@@ -15,10 +15,9 @@ interface GroupOptions extends FieldPartStyleProps {
 }
 
 export type SelectableCardGroupProps = GroupOptions & (
-  | {type?: 'single'; selectionMode?: 'single'; value: string | null; onChange: (value: string) => void}
-  | {type: 'singleClearable'; selectionMode?: never; value: string | null; onChange: (value: string | null) => void}
-  | (({type: 'multiple'; selectionMode?: never} | {type?: never; selectionMode: 'multiple'}) &
-     {value: readonly string[]; onChange: (value: string[]) => void})
+  | {type?: 'single'; value: string | null; onChange: (value: string) => void}
+  | {type: 'singleClearable'; value: string | null; onChange: (value: string | null) => void}
+  | {type: 'multiple'; value: readonly string[]; onChange: (value: string[]) => void}
 );
 
 export interface SelectableCardGroupItemProps extends Omit<SelectableCardProps, 'isSelected' | 'value'> {

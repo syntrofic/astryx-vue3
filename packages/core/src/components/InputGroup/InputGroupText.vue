@@ -21,11 +21,11 @@
  * - 稳定类 `astryx-input-group-text`（官方 themeProps('input-group-text')，无 data 属性）；
  * - 方向放在内层 span，不放在单元格本身：单元格的逻辑圆角/边框重叠跟随组的方向。
  */
-import {Text as VueText, computed, defineComponent, h, mergeProps, useAttrs, useSlots, useTemplateRef} from 'vue';
+import {withTextDirection} from '../../utils/textDirection';
+import {Text as VueText, computed, defineComponent, mergeProps, useAttrs, useSlots, useTemplateRef} from 'vue';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {themeProps, toStyle} from '../../utils';
 import {inputGroupItemProps} from './groupStyles';
-import {textDirectionProps} from './textDirection';
 import type {InputGroupTextProps} from './InputGroup.types';
 
 defineOptions({name: 'AstryxInputGroupText', inheritAttrs: false});
@@ -47,7 +47,7 @@ const DirectedContent = defineComponent({
     const node = nodes?.length === 1 ? nodes[0] : undefined;
     const plain = node?.type === VueText ? node.children : content;
     const text = typeof plain === 'string' || typeof plain === 'number' ? String(plain) : null;
-    return textDirectionProps(text).dir === 'ltr' ? h('span', {dir: 'ltr'}, [content]) : content;
+    return withTextDirection(content, text);
   },
 });
 

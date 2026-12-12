@@ -127,6 +127,8 @@ export interface EntityListOperatorValue {
 export interface PowerSearchCustomValueEditorProps {
   isDisabled?: boolean;
   onChange: (value: string | null) => void;
+  /** Commit once in a popover, or stage a value for the sheet or nested editor. */
+  onSave?: (value: string | null) => void;
   placeholder: string;
   value: string | null;
 }
@@ -305,6 +307,8 @@ export interface RelativeDateFilterPreset {
 export interface PowerSearchOperatorBase {
   readonly key: string;
   readonly value: OperatorValue;
+  /** Suggest complete filters for typed text without a field prefix. */
+  readonly isValueOnlyMatchAllowed?: boolean;
 }
 
 /**
@@ -400,6 +404,8 @@ export interface PowerSearchAuxData {
   readonly filterIndex?: number;
   /** Section heading for field-browser entries. */
   readonly group?: string;
+  /** Query that opens an overflow row in the operator editor. */
+  readonly openingQuery?: string;
 }
 
 export type PowerSearchItem = SearchableItem<PowerSearchAuxData>;

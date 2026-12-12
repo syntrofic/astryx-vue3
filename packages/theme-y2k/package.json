@@ -1,9 +1,9 @@
 {
   "name": "@syntrofic/theme-y2k",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "displayName": "Y2K Theme",
-  "description": "Hot pinks, lime greens, and Poppins. Bubbly, playful, and unmistakably retro.",
+  "description": "Soft periwinkle, neon green and holographic pastels, with Poppins and a Crimson Text display serif. Bubbly, playful, and unmistakably retro.",
   "license": "MIT",
   "repository": {
     "type": "git",

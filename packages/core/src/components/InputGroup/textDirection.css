@@ -1,0 +1,9 @@
+@layer astryx-base {
+  .astryx-text__page-align {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
+  .astryx-text__isolate {
+    unicode-bidi: isolate;
+  }
+}

@@ -4,7 +4,9 @@
     type="button"
     class="astryx-list-item__reorder-handle"
     :class="[
-      configured && 'astryx-list-item__reorder-handle--grip',
+      touchHitAreaStyles.layer,
+      !isInEndSlot && !adaptive && 'astryx-list-item__reorder-handle--shown',
+      adaptive && 'astryx-container-reveal__content astryx-container-reveal__content--preserve-layout',
       atStart && 'astryx-list-item__reorder-handle--leading',
       hangs && 'astryx-list-item__reorder-handle--hanging',
       adaptive && 'astryx-list-item__reorder-handle--adaptive',
@@ -24,7 +26,7 @@
     @pointerdown.stop="onPointerDown"
     @touchstart.stop
     @contextmenu="onContextMenu">
-    <ComponentIcon v-if="configured" slot="list-reorder-handle" :fallback="{icon: 'drag', size: 'sm'}" color="inherit" />
+    <ComponentIcon slot="list-reorder-handle" :fallback="{icon: 'drag', size: 'sm'}" color="inherit" />
   </button>
 </template>
 
@@ -38,7 +40,8 @@ import english from '../../i18n/generated-english/List/ListReorderHandle.generat
 import type {ReorderKey} from '../../reorderable/createReorderable';
 import type {ListReorder} from './useListReorder';
 import type {ItemAlign} from './ListItem.types';
-import './listReorderHandle.css';
+import {touchHitAreaStyles} from '../../internal/touchHitArea.stylex';
+import {reorderHandleGrowth} from './reorderHandleGrowth';
 
 registerEnglishFallback(english);
 
@@ -48,7 +51,7 @@ const props = defineProps<{
   label: string;
   isDisabled: boolean;
   rowAlign?: ItemAlign;
-  configured?: boolean;
+  isInEndSlot?: boolean;
   atStart?: boolean;
   adaptive?: boolean;
   hangs?: boolean;
@@ -62,7 +65,7 @@ const ariaLabel = computed(() => {
   return position > 0 ? t('@astryx.list.reorderHandleAt', {position}) : t('@astryx.list.reorderHandleVerb');
 });
 
-useHitAreaWatch(button, true);
+useHitAreaWatch(button, true, {growth: reorderHandleGrowth});
 
 function onClick() {
   if (!props.isDisabled) props.reorder.toggle(props.itemKey);
@@ -80,3 +83,5 @@ function onContextMenu(event: MouseEvent) {
   }
 }
 </script>
+
+<style src="./listReorderHandle.css"></style>

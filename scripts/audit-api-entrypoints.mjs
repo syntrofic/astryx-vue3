@@ -6,13 +6,14 @@ import {dirname, join, relative, resolve} from 'node:path';
 import ts from 'typescript';
 import {parse as parseSfc} from 'vue/compiler-sfc';
 
-const pinnedCommit = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
+const currentCommit = '3141e144832bf0e10a9ab9ffceb3b5e2dac395d1';
+const legacyCommit = '0b48882df9c0bf8e49c8f7306737b6972c8dcd15';
 const packages = ['core', 'lab', 'charts', 'richtext', 'vega'];
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const isFile = file => statSync(file, {throwIfNoEntry: false})?.isFile();
 const posixRelative = (base, file) => relative(base, file).replaceAll('\\', '/');
 
-function gitBlobs(root, treeFile) {
+function gitBlobs(root, treeFile, pinnedCommit) {
   if (treeFile) {
     const snapshot = json(treeFile);
     if (snapshot.sha !== pinnedCommit) throw new Error(`Expected Astryx Git tree ${pinnedCommit}`);
@@ -3520,16 +3521,17 @@ function packageTypeResolver(packagesByName) {
   };
 }
 
-export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literals = false, records = false, signatures = false, nextCore = false} = {}) {
+export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literals = false, records = false, signatures = false, nextCore = false, legacy = false} = {}) {
+  const pinnedCommit = legacy ? legacyCommit : currentCommit;
   // The additional Core-only comparison must never substitute a newer binary
   // for the pinned five-package check or label it with the older Git commit.
-  const pinnedRead = nextCore ? file => readFileSync(file, 'utf8') : sourceReader(referenceRoot, gitBlobs(referenceRoot, treeFile));
+  const pinnedRead = nextCore ? file => readFileSync(file, 'utf8') : sourceReader(referenceRoot, gitBlobs(referenceRoot, treeFile, pinnedCommit));
   const packagePairs = (nextCore ? ['core'] : packages).map(name => {
     const installed = name === 'core';
-    const reference = installed ? join(workspace, '.reference/node_modules/@astryxdesign', nextCore ? 'core-next' : 'core') : join(referenceRoot, 'packages', name);
+    const reference = installed ? join(workspace, '.reference/node_modules/@astryxdesign', legacy ? 'core-legacy' : 'core') : join(referenceRoot, 'packages', name);
     const local = join(workspace, 'packages', name);
     const official = JSON.parse(pinnedRead(join(reference, 'package.json')));
-    const target = nextCore ? '0.7.23' : '0.7.17';
+    const target = legacy ? '0.7.17' : '0.7.23';
     if (installed && (official.version !== target || official.name !== '@astryxdesign/core')) {
       throw new Error(`Expected installed Astryx Core ${target}`);
     }
@@ -3651,5 +3653,5 @@ export function auditApiEntrypoints(workspace, referenceRoot, treeFile, {literal
     }
     return report;
   });
-  return {commit: nextCore ? '3141e144832bf0e10a9ab9ffceb3b5e2dac395d1' : pinnedCommit, reports};
+  return {commit: pinnedCommit, reports};
 }

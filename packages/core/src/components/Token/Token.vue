@@ -20,18 +20,18 @@
       class="astryx-token__control"
       @click="handleActionClick"
       @keydown="handleActionKeyDown">
-      <span :dir="labelDir" :class="labelClass">{{ label }}</span>
+      <span :dir="labelDir" :class="[labelClass, labelDir && 'astryx-text__page-align']">{{ label }}</span>
     </component>
-    <span v-else :dir="labelDir" :class="labelClass">{{ label }}</span>
-    <slot name="end">
-      <EndContent v-if="endContent != null" />
-    </slot>
+    <span v-else :dir="labelDir" :class="[labelClass, labelDir && 'astryx-text__page-align']">{{ label }}</span>
+    <span v-if="$slots.end || (endContent != null && endContent !== '' && typeof endContent !== 'boolean')" class="astryx-token__end">
+      <slot name="end"><EndContent /></slot>
+    </span>
     <button
       v-if="onRemove != null"
       type="button"
       :aria-label="removeLabel"
       :aria-disabled="isDisabled || undefined"
-      data-astryx-token-remove=""
+      v-bind="pressable" data-astryx-token-remove=""
       class="astryx-token__remove"
       @click="handleRemove"
       @keydown="handleActionKeyDown">
@@ -59,6 +59,7 @@
  * - 移除按钮使用组件翻译器，链接通过 LinkProvider 解析组件。
  */
 
+import {cutTextDirection} from '../../utils/textDirection';
 import {computed, defineComponent, inject, useAttrs, useTemplateRef} from 'vue';
 import {cx, themeProps, toStyle, type XStyle} from '../../utils';
 import {useInteractiveRole, usePressFeedback} from '../../composables';
@@ -67,7 +68,6 @@ import {isElement} from '../../composables/nodeType';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n';
 import english from '../../i18n/generated-english/Token/Token.generated';
 import {Icon} from '../Icon';
-import {textDirectionProps} from '../InputGroup/textDirection';
 import {resolveAnchor} from '../Layer/resolveAnchor';
 import {useLinkComponent} from '../Link';
 import {TokenNamingContext} from './TokenNamingContext';
@@ -123,7 +123,7 @@ const innerTag = computed(() => hasInnerLink.value
 const removeLabel = computed(() =>
   t('@astryx.token.remove', {label: naming?.removeName ?? props.label}),
 );
-const labelDir = computed(() => textDirectionProps(props.label).dir);
+const labelDir = computed(() => cutTextDirection(props.label));
 const IconContent = defineComponent({setup: () => () => props.icon});
 const EndContent = defineComponent({setup: () => () => props.endContent});
 
@@ -292,6 +292,15 @@ defineExpose({el: rootEl});
 
 <style>
 @layer astryx-base {
+  .astryx-token__end {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+    padding: calc(var(--focus-outline-width) + var(--focus-outline-offset));
+    margin: calc(-1 * (var(--focus-outline-width) + var(--focus-outline-offset)));
+  }
+  .astryx-token__end:empty { display: none; }
   /* ---- base ---- */
   .astryx-token {
     display: inline-flex;

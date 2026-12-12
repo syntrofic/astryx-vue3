@@ -32,6 +32,13 @@
       "spec": "utils.json"
     },
     {
+      "module": "src/privateAttributes/focusOwner.stylex.ts",
+      "names": [
+        "focusWithinOwner"
+      ],
+      "spec": "privateAttributes.json"
+    },
+    {
       "module": "src/utils/interactionOverlay.stylex.ts",
       "names": [
         "interactionOverlayStyles"
@@ -67,6 +74,7 @@
     "--_item-description-color",
     "--_item-inset-inline",
     "--_item-label-color",
+    "--_item-marker-room",
     "--color-accent-muted",
     "--color-overlay-hover",
     "--color-text-primary",
@@ -111,6 +119,10 @@
             "value": "var(--_item-inset-inline)"
           },
           {
+            "prop": "--_item-marker-room",
+            "value": "0px"
+          },
+          {
             "prop": "position",
             "value": "relative"
           },
@@ -151,6 +163,10 @@
           {
             "prop": "gap",
             "value": "inherit"
+          },
+          {
+            "prop": "padding-inline-start",
+            "value": "var(--_item-marker-room)"
           }
         ],
         "markerContentFirstLine": [
@@ -549,107 +565,107 @@
       "styleLocations": {
         "root": {
           "file": "src/Item/Item.tsx",
-          "line": 408
+          "line": 410
         },
         "markerContent": {
           "file": "src/Item/Item.tsx",
-          "line": 427
+          "line": 432
         },
         "markerContentFirstLine": {
           "file": "src/Item/Item.tsx",
-          "line": 435
+          "line": 441
         },
         "alignStart": {
           "file": "src/Item/Item.tsx",
-          "line": 440
+          "line": 446
         },
         "alignFirstLine": {
           "file": "src/Item/Item.tsx",
-          "line": 449
+          "line": 455
         },
         "firstLineSlot": {
           "file": "src/Item/Item.tsx",
-          "line": 457
+          "line": 463
         },
         "interactive": {
           "file": "src/Item/Item.tsx",
-          "line": 467
+          "line": 473
         },
         "highlighted": {
           "file": "src/Item/Item.tsx",
-          "line": 476
+          "line": 482
         },
         "selected": {
           "file": "src/Item/Item.tsx",
-          "line": 479
+          "line": 485
         },
         "disabled": {
           "file": "src/Item/Item.tsx",
-          "line": 482
+          "line": 488
         },
         "linkRoot": {
           "file": "src/Item/Item.tsx",
-          "line": 487
+          "line": 493
         },
         "disabledContent": {
           "file": "src/Item/Item.tsx",
-          "line": 491
+          "line": 497
         },
         "invisibleButton": {
           "file": "src/Item/Item.tsx",
-          "line": 494
+          "line": 500
         },
         "invisibleAnchor": {
           "file": "src/Item/Item.tsx",
-          "line": 507
+          "line": 513
         },
         "content": {
           "file": "src/Item/Item.tsx",
-          "line": 521
+          "line": 527
         },
         "inlineContent": {
           "file": "src/Item/Item.tsx",
-          "line": 530
+          "line": 536
         },
         "inlineLabel": {
           "file": "src/Item/Item.tsx",
-          "line": 538
+          "line": 544
         },
         "inlineDescription": {
           "file": "src/Item/Item.tsx",
-          "line": 543
+          "line": 549
         },
         "label": {
           "file": "src/Item/Item.tsx",
-          "line": 547
+          "line": 553
         },
         "labelSingleTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 554
+          "line": 560
         },
         "labelMultiTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 559
+          "line": 565
         },
         "description": {
           "file": "src/Item/Item.tsx",
-          "line": 564
+          "line": 570
         },
         "descriptionSingleTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 570
+          "line": 576
         },
         "descriptionMultiTruncate": {
           "file": "src/Item/Item.tsx",
-          "line": 575
+          "line": 581
         },
         "startContent": {
           "file": "src/Item/Item.tsx",
-          "line": 580
+          "line": 586
         },
         "endContent": {
           "file": "src/Item/Item.tsx",
-          "line": 584
+          "line": 590
         }
       },
       "keyframes": {},
@@ -682,7 +698,7 @@
       "styleLocations": {
         "lineClamp": {
           "file": "src/Item/Item.tsx",
-          "line": 592
+          "line": 598
         }
       },
       "keyframes": {},
@@ -723,15 +739,15 @@
       "styleLocations": {
         "compact": {
           "file": "src/Item/Item.tsx",
-          "line": 598
+          "line": 604
         },
         "balanced": {
           "file": "src/Item/Item.tsx",
-          "line": 601
+          "line": 607
         },
         "spacious": {
           "file": "src/Item/Item.tsx",
-          "line": 604
+          "line": 610
         }
       },
       "keyframes": {},
@@ -749,6 +765,7 @@
         "gap": "var(--spacing-2)",
         "--_item-inset-inline": "var(--spacing-2)",
         "padding-inline": "var(--_item-inset-inline)",
+        "--_item-marker-room": "0px",
         "position": "relative",
         "box-sizing": "border-box",
         "text-align": "start",
@@ -764,7 +781,8 @@
         "min-width": "0",
         "align-items": "inherit",
         "align-self": "stretch",
-        "gap": "inherit"
+        "gap": "inherit",
+        "padding-inline-start": "var(--_item-marker-room)"
       }
     },
     "markerContentFirstLine": {
@@ -1039,14 +1057,14 @@
     "expectedStyleKeys": 30,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 94,
-    "staticDeclarations": 93,
+    "declarations": 96,
+    "staticDeclarations": 95,
     "dynamicDeclarations": 1,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 17,
+    "tokens": 18,
     "coveragePercent": 100
   }
 }

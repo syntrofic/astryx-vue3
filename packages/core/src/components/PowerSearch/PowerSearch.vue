@@ -189,6 +189,7 @@
           :onSave="handlePopoverSave"
           :onCancel="handlePopoverCancel"
           :save-button-label="popoverSaveButtonLabel"
+          :opening-query="popoverState.type === 'adding' ? popoverState.openingQuery : undefined"
           :max-menu-items="maxOperatorMenuItems"
           :is-read-only="isReadOnly"
           :timezone-i-d="timezoneID" />
@@ -267,6 +268,7 @@ import {
   type TokenizerHandle,
 } from '../Tokenizer';
 import {useCalendarSystem} from '../../i18n';
+import {useIsHydrating} from '../../composables/useIsHydrating';
 import {Tooltip} from '../Tooltip';
 import {useInputStatusIcon} from '../../composables/useInputStatusIcon';
 import type {SearchableItem} from '../Typeahead';
@@ -285,6 +287,7 @@ import {
 } from './format';
 import {resolveOperatorLabel} from './resolveOperatorLabel';
 import {createPowerSearchSource} from './powerSearchSource';
+import {hasValueOnlyOptIn, startValueOnlyMatchesLoad} from './valueOnlyMatchLoader';
 import {PowerSearchContent, renderIconSlot, toVNodeContent} from './render';
 import PowerSearchEditPopover from './PowerSearchEditPopover.vue';
 import PowerSearchTokenChip from './PowerSearchTokenChip.vue';
@@ -348,6 +351,7 @@ const attrs = useAttrs() as Record<string, unknown>;
 
 // 共享 i18n 文案门面（Provider 感知；无 Provider 回退英文）。
 const strings = usePowerSearchStrings();
+const isHydrating = useIsHydrating();
 const calendar = useCalendarSystem(undefined, 'PowerSearch');
 
 /** 官方 `MAX_BROWSE_MENU_ITEMS`：空 query 浏览的 1000 行安全上限。 */
@@ -374,6 +378,7 @@ const searchResult = computed(() =>
     internalConfig.value,
     props.maxSearchResults,
     strings.t,
+    {maxSourceItems: props.maxOperatorMenuItems ?? 10, presentation: isSheetPresentation.value ? 'sheet' : 'popover'},
   ),
 );
 const searchSource = computed(() => searchResult.value.source);
@@ -467,6 +472,7 @@ const sheetWrapperClass = computed(() =>
 
 function openSheet(): void {
   if (props.isDisabled) return;
+  if (hasValueOnlyOptIn(internalConfig.value)) startValueOnlyMatchesLoad();
   // flow 会把焦点还给最初活跃的元素：先确保它就是 trigger（点 token 也算）。
   triggerEl.value?.focus({preventScroll: true});
   isSheetPresented.value = true;
@@ -612,6 +618,7 @@ const tokenTexts = computed<TokenText[]>(() =>
           strings.locale,
           props.timezoneID,
           calendar.value,
+          !isHydrating.value,
         )
       : null;
     return {
@@ -749,6 +756,7 @@ const tokenizerItems = computed<PowerSearchItem[]>(() =>
           strings.locale,
           props.timezoneID,
           calendar.value,
+          !isHydrating.value,
         )
       : '';
     return {
@@ -871,7 +879,7 @@ type PartialFilterModel = {
 
 type PopoverState =
   | {type: 'idle'}
-  | {type: 'adding'; partialFilter: PartialFilterModel}
+  | {type: 'adding'; partialFilter: PartialFilterModel; openingQuery?: string}
   | {
       type: 'editing';
       filterIndex: number;
@@ -1014,12 +1022,14 @@ function handleTokenizerChange(items: SearchableItem[], change: TokenizerChange)
     return;
   }
 
+  const isTextField = operator?.value.type === 'string' && !operator.value.searchSource;
   setPopoverState({
     type: 'adding',
+    openingQuery: isTextField ? undefined : aux.openingQuery,
     partialFilter: {
       field: aux.fieldKey,
       operator: operator?.key,
-      value: undefined,
+      value: isTextField && aux.openingQuery != null ? {type: 'string', value: aux.openingQuery} : undefined,
     },
   });
 }

@@ -43,7 +43,7 @@
     "--color-background-muted",
     "--color-background-surface",
     "--color-border",
-    "--color-border-emphasized",
+    "--color-border-control",
     "--color-icon-disabled",
     "--color-on-accent",
     "--color-tint-hover",
@@ -117,7 +117,7 @@
           },
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "background-color",
@@ -202,7 +202,7 @@
             "decls": [
               {
                 "prop": "border-color",
-                "value": "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+                "value": "color-mix(in srgb, var(--color-border-control), var(--color-tint-hover) 20%)"
               },
               {
                 "prop": "background-color",
@@ -618,7 +618,7 @@
         "RadioIndicator.styles.unchecked": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           },
           {
             "prop": "background-color",
@@ -673,7 +673,7 @@
             "decls": [
               {
                 "prop": "border-color",
-                "value": "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+                "value": "color-mix(in srgb, var(--color-border-control), var(--color-tint-hover) 20%)"
               },
               {
                 "prop": "background-color",
@@ -911,11 +911,11 @@
       "styleLocations": {
         "dotSizeStyles.sm": {
           "file": "src/Indicator/RadioIndicator.tsx",
-          "line": 128
+          "line": 130
         },
         "dotSizeStyles.md": {
           "file": "src/Indicator/RadioIndicator.tsx",
-          "line": 138
+          "line": 140
         }
       },
       "keyframes": {},
@@ -981,8 +981,8 @@
       "declarations": {
         "color": "var(--color-accent)",
         "border-color": [
-          "var(--color-border-emphasized)",
-          "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+          "var(--color-border-control)",
+          "color-mix(in srgb, var(--color-border-control), var(--color-tint-hover) 20%)"
         ],
         "background-color": [
           "var(--color-background-surface)",
@@ -1130,8 +1130,8 @@
       "group": "styles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
-          "color-mix(in srgb, var(--color-border-emphasized), var(--color-tint-hover) 20%)"
+          "var(--color-border-control)",
+          "color-mix(in srgb, var(--color-border-control), var(--color-tint-hover) 20%)"
         ],
         "background-color": [
           "var(--color-background-surface)",

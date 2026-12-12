@@ -26,6 +26,15 @@
       "spec": "Field.json"
     },
     {
+      "module": "src/Field/inputStyles.stylex.ts",
+      "names": [
+        "selectorTriggerLineBoxStyles",
+        "selectorTriggerRowStyles",
+        "selectorTriggerUncappedLineBoxStyles"
+      ],
+      "spec": "Field.json"
+    },
+    {
       "module": "src/Layer/layerViewportInset.stylex.ts",
       "names": [
         "layerViewportInset"
@@ -41,7 +50,6 @@
         "focusVars",
         "fontWeightVars",
         "radiusVars",
-        "sizeVars",
         "spacingVars",
         "typeScaleVars",
         "typographyVars"
@@ -63,18 +71,18 @@
       "spec": "utils.json"
     },
     {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
-    },
-    {
       "module": "src/Selector/selectorPresentation.stylex.ts",
       "names": [
         "selectorPresentationStyles"
       ],
       "spec": "Selector.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -180,6 +188,8 @@
     }
   ],
   "tokens": [
+    "--_astryx-press-scale",
+    "--_astryx-reduced-motion",
     "--_layer-keyboard-max-block-size",
     "--astryx-layer-inset-block-end",
     "--astryx-layer-inset-block-start",
@@ -199,9 +209,6 @@
     "--font-family-body",
     "--font-weight-medium",
     "--radius-element",
-    "--size-element-lg",
-    "--size-element-md",
-    "--size-element-sm",
     "--spacing-0-5",
     "--spacing-1",
     "--spacing-1-5",
@@ -362,6 +369,12 @@
             "value": "var(--color-text-secondary)"
           }
         ],
+        "triggerInGroup": [
+          {
+            "prop": "padding-block",
+            "value": "0"
+          }
+        ],
         "triggerContent": [
           {
             "prop": "display",
@@ -463,7 +476,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -506,6 +519,10 @@
             "value": "background-image, background-color, color, opacity, transform"
           },
           {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
+          },
+          {
             "prop": "transform",
             "value": "scale(1)"
           }
@@ -530,6 +547,10 @@
           {
             "prop": "transition-property",
             "value": "background-image, background-color, color, opacity, transform"
+          },
+          {
+            "prop": "--_astryx-press-scale",
+            "value": "initial"
           },
           {
             "prop": "transform",
@@ -785,7 +806,7 @@
             "value": "none"
           },
           {
-            "prop": "outline",
+            "prop": "outline-style",
             "value": "none"
           }
         ],
@@ -793,6 +814,24 @@
           {
             "prop": "background-color",
             "value": "var(--color-overlay-hover)"
+          }
+        ],
+        "itemKeyboardHighlighted": [
+          {
+            "prop": "outline-width",
+            "value": "var(--focus-outline-width)"
+          },
+          {
+            "prop": "outline-style",
+            "value": "var(--focus-outline-style)"
+          },
+          {
+            "prop": "outline-color",
+            "value": "var(--focus-outline-color)"
+          },
+          {
+            "prop": "outline-offset",
+            "value": "calc(-1 * var(--focus-outline-width))"
           }
         ],
         "itemDisabled": [
@@ -1029,7 +1068,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -1054,7 +1093,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           }
@@ -1105,7 +1144,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           },
@@ -1130,7 +1169,7 @@
             "decls": [
               {
                 "prop": "transform",
-                "value": "scale(0.98)"
+                "value": "scale(var(--_astryx-press-scale, 0.98))"
               }
             ]
           }
@@ -1230,189 +1269,166 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "triggerIconRotation": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "triggerContainer": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 150
+          "line": 160
         },
         "trigger": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 169
+          "line": 179
         },
         "triggerPlaceholder": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 199
+          "line": 209
+        },
+        "triggerInGroup": {
+          "file": "src/MultiSelector/MultiSelector.tsx",
+          "line": 214
         },
         "triggerContent": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 202
+          "line": 217
         },
         "triggerText": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 212
+          "line": 227
         },
         "triggerBadges": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 217
+          "line": 232
         },
         "triggerOverflow": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 223
+          "line": 238
         },
         "triggerIcon": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 233
+          "line": 248
         },
         "triggerIconRotation": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 242
+          "line": 257
         },
         "triggerIconOpen": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 248
+          "line": 266
         },
         "triggerGhost": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 251
+          "line": 269
         },
         "triggerSecondary": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 282
+          "line": 305
         },
         "triggerGhostDisabled": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 308
+          "line": 333
         },
         "triggerReadOnly": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 316
+          "line": 341
         },
         "triggerGhostReadOnly": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 319
+          "line": 344
         },
         "statusButton": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 329
+          "line": 354
         },
         "searchPanel": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 347
+          "line": 372
         },
         "dropdown": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 360
+          "line": 385
         },
         "listbox": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 374
+          "line": 399
         },
         "popover": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 380
+          "line": 405
         },
         "selectAllWrapper": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 389
+          "line": 414
         },
         "sectionHeading": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 404
+          "line": 429
         },
         "divider": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 415
+          "line": 440
         },
         "item": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 420
+          "line": 445
         },
         "itemHighlighted": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 445
+          "line": 470
+        },
+        "itemKeyboardHighlighted": {
+          "file": "src/MultiSelector/MultiSelector.tsx",
+          "line": 476
         },
         "itemDisabled": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 448
+          "line": 482
         },
         "checkboxDecorative": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 455
+          "line": 489
         },
         "checkboxDecorativeEnd": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 465
+          "line": 499
         },
         "itemLabel": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 472
+          "line": 506
         },
         "gridRow": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 484
+          "line": 518
         },
         "optionCell": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 489
+          "line": 523
         },
         "actionCell": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 498
+          "line": 532
         },
         "actionCellActive": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 508
+          "line": 542
         },
         "emptyState": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 516
-        }
-      },
-      "keyframes": {},
-      "markers": {},
-      "unparsed": []
-    },
-    {
-      "id": "MultiSelector#sizeStyles",
-      "file": "src/MultiSelector/MultiSelector.tsx",
-      "variable": "sizeStyles",
-      "styles": {
-        "sizeStyles.sm": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-sm)"
-          }
-        ],
-        "sizeStyles.md": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-md)"
-          }
-        ],
-        "sizeStyles.lg": [
-          {
-            "prop": "height",
-            "value": "var(--size-element-lg)"
-          }
-        ]
-      },
-      "selectors": {},
-      "media": {},
-      "dynamic": {},
-      "styleLocations": {
-        "sizeStyles.sm": {
-          "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 527
-        },
-        "sizeStyles.md": {
-          "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 530
-        },
-        "sizeStyles.lg": {
-          "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 533
+          "line": 550
         }
       },
       "keyframes": {},
@@ -1453,15 +1469,15 @@
       "styleLocations": {
         "itemSizeStyles.sm": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 539
+          "line": 561
         },
         "itemSizeStyles.md": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 542
+          "line": 564
         },
         "itemSizeStyles.lg": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 546
+          "line": 568
         }
       },
       "keyframes": {},
@@ -1510,15 +1526,15 @@
       "styleLocations": {
         "selectAllSizeStyles.sm": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 552
+          "line": 574
         },
         "selectAllSizeStyles.md": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 556
+          "line": 578
         },
         "selectAllSizeStyles.lg": {
           "file": "src/MultiSelector/MultiSelector.tsx",
-          "line": 560
+          "line": 582
         }
       },
       "keyframes": {},
@@ -1585,6 +1601,13 @@
         "color": "var(--color-text-secondary)"
       }
     },
+    "triggerInGroup": {
+      "file": "src/MultiSelector/MultiSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "padding-block": "0"
+      }
+    },
     "triggerContent": {
       "file": "src/MultiSelector/MultiSelector.tsx",
       "group": "styles",
@@ -1641,7 +1664,10 @@
       "group": "styles",
       "declarations": {
         "transition-property": "transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)",
         "transform-origin": "center"
       }
@@ -1666,9 +1692,10 @@
           "background-image, background-color, color, opacity, transform",
           "background-image, background-color, color, opacity"
         ],
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -1684,9 +1711,10 @@
           "background-image, background-color, color, opacity, transform",
           "background-image, background-color, color, opacity"
         ],
+        "--_astryx-press-scale": "initial",
         "transform": [
           "scale(1)",
-          "scale(0.98)"
+          "scale(var(--_astryx-press-scale, 0.98))"
         ]
       }
     },
@@ -1832,7 +1860,7 @@
         "background-color": "transparent",
         "border-width": "0",
         "border-style": "none",
-        "outline": "none"
+        "outline-style": "none"
       }
     },
     "itemHighlighted": {
@@ -1840,6 +1868,16 @@
       "group": "styles",
       "declarations": {
         "background-color": "var(--color-overlay-hover)"
+      }
+    },
+    "itemKeyboardHighlighted": {
+      "file": "src/MultiSelector/MultiSelector.tsx",
+      "group": "styles",
+      "declarations": {
+        "outline-width": "var(--focus-outline-width)",
+        "outline-style": "var(--focus-outline-style)",
+        "outline-color": "var(--focus-outline-color)",
+        "outline-offset": "calc(-1 * var(--focus-outline-width))"
       }
     },
     "itemDisabled": {
@@ -1931,27 +1969,6 @@
         "line-height": "var(--text-label-leading)"
       }
     },
-    "sizeStyles.sm": {
-      "file": "src/MultiSelector/MultiSelector.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-sm)"
-      }
-    },
-    "sizeStyles.md": {
-      "file": "src/MultiSelector/MultiSelector.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-md)"
-      }
-    },
-    "sizeStyles.lg": {
-      "file": "src/MultiSelector/MultiSelector.tsx",
-      "group": "sizeStyles",
-      "declarations": {
-        "height": "var(--size-element-lg)"
-      }
-    },
     "itemSizeStyles.sm": {
       "file": "src/MultiSelector/MultiSelector.tsx",
       "group": "itemSizeStyles",
@@ -2000,18 +2017,6 @@
     }
   },
   "keyAliases": {
-    "sizeStyles.sm": {
-      "scope": "MultiSelector#sizeStyles",
-      "key": "sm"
-    },
-    "sizeStyles.md": {
-      "scope": "MultiSelector#sizeStyles",
-      "key": "md"
-    },
-    "sizeStyles.lg": {
-      "scope": "MultiSelector#sizeStyles",
-      "key": "lg"
-    },
     "itemSizeStyles.sm": {
       "scope": "MultiSelector#itemSizeStyles",
       "key": "sm"
@@ -2039,19 +2044,19 @@
   },
   "unparsed": [],
   "stats": {
-    "scopes": 4,
-    "styleKeys": 43,
-    "expectedStyleKeys": 43,
+    "scopes": 3,
+    "styleKeys": 42,
+    "expectedStyleKeys": 42,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 197,
-    "staticDeclarations": 197,
+    "declarations": 202,
+    "staticDeclarations": 202,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 32,
+    "tokens": 31,
     "coveragePercent": 100
   }
 }

@@ -9,6 +9,7 @@ import {
   useId,
   useSlots,
   watch,
+  watchEffect,
   type ComponentPublicInstance,
   type VNode,
 } from 'vue';
@@ -20,7 +21,9 @@ import {
   inputStatusHoverShadowStyles,
   inputWrapperStyles,
 } from '@syntrofic/core/Field';
-import {useInputStatusIcon, useSize, VisuallyHidden} from '@syntrofic/core';
+import {useInputStatusIcon} from '@syntrofic/core/composables';
+import {useSize} from '@syntrofic/core/SizeContext';
+import {VisuallyHidden} from '@syntrofic/core/VisuallyHidden';
 import {useTranslator} from '@syntrofic/core/i18n';
 import {isRenderable, themeProps, toStyle} from '@syntrofic/core/utils';
 import {RichTextEditorContextKey} from './editorContext';
@@ -66,6 +69,15 @@ const counterID = useId();
 const tabEscapeHintID = useId();
 
 const editable = computed(() => !props.isReadOnly && !props.isDisabled);
+// Check extensions even when the current document has no plugin nodes.
+// A configuration error belongs to the caller, not to a document parser.
+const markdownPlugins = shallowRef<ReturnType<typeof pluginsOf>>([]);
+watchEffect(() => {
+  markdownPlugins.value = pluginsOf(
+    props.markdownExtensions ?? [],
+    props.transformers ?? DEFAULT_TRANSFORMERS,
+  );
+});
 const editor = createRichTextEditor(props, editable.value);
 provide(RichTextEditorContextKey, editor);
 defineExpose(createEditorHandle(editor, props, () => editable.value));
@@ -75,13 +87,6 @@ const editorEditable = shallowRef(editor.isEditable());
 const showPlaceholder = shallowRef(true);
 const charCount = shallowRef(0);
 const decorators = shallowRef<VNode[]>([]);
-const markdownPlugins = computed(() =>
-  pluginsOf(
-    props.markdownExtensions ?? [],
-    props.transformers ?? DEFAULT_TRANSFORMERS,
-  ),
-);
-
 function updatePlaceholder() {
   showPlaceholder.value = editor.getEditorState().read(() => {
     const root = $getRoot();

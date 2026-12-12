@@ -1,6 +1,6 @@
 {
   "name": "@syntrofic/core",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "description": "Astryx-compatible design system components for Vue.",
   "license": "MIT",
@@ -162,6 +162,21 @@
       "types": "./src/internal/reorder.ts",
       "development": "./src/internal/reorder.ts",
       "default": "./dist/internal/reorder.js"
+    },
+    "./internal/reorderHandle.stylex": {
+      "types": "./src/internal/reorderHandle.stylex.ts",
+      "development": "./src/internal/reorderHandle.stylex.ts",
+      "default": "./dist/internal/reorderHandle.stylex.js"
+    },
+    "./internal/module-loader": {
+      "types": "./src/internal/module-loader.ts",
+      "development": "./src/internal/module-loader.ts",
+      "default": "./dist/internal/module-loader.js"
+    },
+    "./internal/tour": {
+      "types": "./src/internal/tour.ts",
+      "development": "./src/internal/tour.ts",
+      "default": "./dist/internal/tour.js"
     },
     "./internal/spinner-rotor": {
       "types": "./src/internal/spinner-rotor.ts",
@@ -474,6 +489,18 @@
       "./internal/reorder": {
         "types": "./dist-types/internal/reorder.d.ts",
         "default": "./dist/internal/reorder.js"
+      },
+      "./internal/reorderHandle.stylex": {
+        "types": "./dist-types/internal/reorderHandle.stylex.d.ts",
+        "default": "./dist/internal/reorderHandle.stylex.js"
+      },
+      "./internal/module-loader": {
+        "types": "./dist-types/internal/module-loader.d.ts",
+        "default": "./dist/internal/module-loader.js"
+      },
+      "./internal/tour": {
+        "types": "./dist-types/internal/tour.d.ts",
+        "default": "./dist/internal/tour.js"
       },
       "./internal/spinner-rotor": {
         "types": "./dist-types/internal/spinner-rotor.d.ts",

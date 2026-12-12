@@ -3,6 +3,8 @@
   "component": "palette",
   "sources": [
     "src/palette/color.ts",
+    "src/palette/derive-look.ts",
+    "src/palette/editor-look.ts",
     "src/palette/generator.ts",
     "src/palette/index.ts",
     "src/palette/mapping.ts",

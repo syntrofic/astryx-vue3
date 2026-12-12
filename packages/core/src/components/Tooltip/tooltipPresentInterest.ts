@@ -2,6 +2,9 @@
 
 import type {InjectionKey} from 'vue';
 
+export const TooltipDescribesContext: InjectionKey<boolean> =
+  Symbol.for('astryx.context.TooltipDescribesContext.v1');
+
 export type TooltipPresentInterest = 'hover' | 'tap' | 'focus' | null;
 
 export interface TooltipPresentInterestState {

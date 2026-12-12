@@ -9,6 +9,10 @@ import type {ItemAlign} from './ListItem.types';
 import ListReorderHandle from './ListReorderHandle.vue';
 import ListReorderHint from './ListReorderHint.vue';
 import {ListContext} from './ListContext';
+import {
+  reorderListLayout, reorderRowLayout,
+  type ReorderListFacts, type ReorderRowFacts, type ReorderRowLayout,
+} from './reorderLayout';
 import {type ListReorder, useListReorder} from './useListReorder';
 import './listReorder.css';
 
@@ -19,6 +23,10 @@ export interface ListReorderHandleProps {
   readonly rowLabelledBy?: string;
   readonly isDisabled?: boolean;
   readonly rowAlign?: ItemAlign;
+  readonly placement?: 'start' | 'end';
+  readonly isAlwaysVisible?: boolean;
+  readonly isInRow?: boolean;
+  readonly isInEndSlot?: boolean;
 }
 
 interface ListReorderRowNameProps {
@@ -34,6 +42,8 @@ interface ListReorderSession {
   readonly RowName: Component<ListReorderRowNameProps>;
   readonly rowStyle: {'data-astryx-reorder-scope-row': ''};
   readonly listStyle: {class: 'astryx-list__reorder-scope'};
+  rowLayout(row: ReorderRowFacts): ReorderRowLayout;
+  listLayout(list: ReorderListFacts): {class: string};
 }
 
 export interface ListReorderContextValue {
@@ -73,6 +83,10 @@ export function useListReorderScope(
       rowLabelledBy: String,
       isDisabled: Boolean,
       rowAlign: String as PropType<ItemAlign>,
+      placement: String as PropType<'start' | 'end'>,
+      isAlwaysVisible: {type: Boolean, default: true},
+      isInRow: Boolean,
+      isInEndSlot: Boolean,
     },
     setup(props) {
       if (inject(ListContext, null)?.reorder !== scope) return () => null;
@@ -104,7 +118,11 @@ export function useListReorderScope(
       }, {flush: 'post'});
       return () => h(ListReorderHandle, {
         ref: handle, reorder: scope, row: row.value, itemKey: props.itemKey, label: label.value,
-        isDisabled: props.isDisabled || !scope.canReorder(props.itemKey), rowAlign: props.rowAlign,
+        isDisabled: props.isDisabled || !scope.canReorder(props.itemKey),
+        rowAlign: props.isInEndSlot ? undefined : props.rowAlign,
+        isInEndSlot: props.isInEndSlot,
+        atStart: props.placement === 'start', adaptive: !props.isAlwaysVisible,
+        hangs: !props.isAlwaysVisible && !props.isInRow,
       });
     },
   });
@@ -132,6 +150,8 @@ export function useListReorderScope(
     Host: ReorderScopeHost, Handle, RowName,
     rowStyle: {'data-astryx-reorder-scope-row': ''},
     listStyle: {class: 'astryx-list__reorder-scope'},
+    rowLayout: reorderRowLayout,
+    listLayout: reorderListLayout,
   };
   const current = computed(() => {
     const options = optionsForReorderable(toValue(reorderable));

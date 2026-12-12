@@ -136,6 +136,8 @@ export interface SeriesDef {
   _resolvedColor?: string;
   /** Human-readable label for legend. Falls back to key if not provided. */
   readonly label?: string;
+  /** Formats every data key read by the series for the tooltip and table. */
+  readonly formatValue?: ChartValueFormat;
   /** Layout hints the chart root uses for cross-series coordination */
   readonly layout: {
     /** Stack group — series with same stack accumulate */
@@ -207,6 +209,7 @@ export interface ChartContext {
    */
   yBandScale?: BandScale;
   resolved: Map<string, ResolvedPoint[]>;
+  formatXValue?: ChartValueFormat;
   onPointer: (handler: (e: ChartPointerEvent) => void) => () => void;
   /**
    * The chart SVG element. This is the documented Vue form of the official
@@ -225,6 +228,7 @@ export const UTILITY_MARK_TYPES: ReadonlySet<string> = new Set([
   'referenceLine',
   'errorBar',
   'band',
+  'trendLine',
 ]);
 
 /** True if the series type is a utility / annotation mark. */

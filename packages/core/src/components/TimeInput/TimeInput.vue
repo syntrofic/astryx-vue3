@@ -50,7 +50,7 @@
         @update:value="fireChange"
         @rejected-change="typedTime.setSurfaceRejected"
         @commit="typedTime.commitSurface" />
-      <input
+      <input class="astryx-text__page-align" :dir="(inputAttrs.dir as string | undefined) ?? getLocaleDirection(locale)"
         v-else
         ref="inputEl"
         v-bind="{...inputAttrs, ...(surface === 'sheet' ? sheetInputAttrs : {})}"
@@ -112,6 +112,7 @@
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection} from '../../i18n';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/TimeInput/TimeInput.tsx（1085 行）
 //   + useTypedTime.ts（~380 行）+ utils/timeParser.ts + utils/timeFormat.ts
@@ -416,7 +417,7 @@ const {statusIcon, describedBy: statusTooltipID} = useInputStatusIcon(() => ({
   isInGroup: !!inputGroup.value,
 }));
 const TimeStatusIcon = () => statusIcon.value;
-const disabledTooltipId = useId();
+const disabledTooltipId = useId() + '-description';
 const showsDisabledMessage = computed(
   () => isDisabled.value && !!props.disabledMessage,
 );

@@ -12,7 +12,8 @@
     "src/BottomSheet/bottomSheetStack.ts",
     "src/BottomSheet/index.ts",
     "src/BottomSheet/snapOffsets.ts",
-    "src/BottomSheet/useSheetGestures.ts"
+    "src/BottomSheet/useSheetGestures.ts",
+    "src/BottomSheet/useSheetPresence.ts"
   ],
   "source": "src/BottomSheet/BottomSheet.tsx",
   "importedStyleModules": [
@@ -30,6 +31,13 @@
         "spacingVars"
       ],
       "spec": "theme.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     },
     {
       "module": "src/utils/focusOutline.stylex.ts",
@@ -70,6 +78,7 @@
       "names": [
         "LayerContentBoundary",
         "LayerDepthProvider",
+        "useBackdropPress",
         "useLayerDismissal",
         "useModalOutlet",
         "useModalOutletWithoutRef"
@@ -78,6 +87,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_sheet-budget",
     "--_sheet-reserve",
     "--_sheet-scrim-duration",
@@ -277,7 +287,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-medium)"
+            "value": "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))"
           },
           {
             "prop": "transition-timing-function",
@@ -406,63 +416,63 @@
       "styleLocations": {
         "dialog": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 137
+          "line": 142
         },
         "dialogOpen": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 153
+          "line": 158
         },
         "dialogPanelHost": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 165
+          "line": 170
         },
         "dialogNonModal": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 173
+          "line": 178
         },
         "dialogNonModalItem": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 178
+          "line": 183
         },
         "dialogNonModalItemTop": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 183
+          "line": 188
         },
         "scrim": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 186
+          "line": 191
         },
         "scrimSettled": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 207
+          "line": 212
         },
         "scrimClosing": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 219
+          "line": 224
         },
         "positioner": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 224
+          "line": 229
         },
         "positionerHidden": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 232
+          "line": 237
         },
         "positionerTop": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 235
+          "line": 240
         },
         "positionerStackMotion": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 242
+          "line": 247
         },
         "positionerReceded1": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 254
+          "line": 259
         },
         "positionerReceded2": {
           "file": "src/BottomSheet/BottomSheet.tsx",
-          "line": 257
+          "line": 262
         }
       },
       "keyframes": {},
@@ -604,47 +614,47 @@
       "styleLocations": {
         "0": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 287
+          "line": 289
         },
         "1": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 293
+          "line": 295
         },
         "2": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 299
+          "line": 301
         },
         "3": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 302
+          "line": 304
         },
         "4": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 305
+          "line": 307
         },
         "5": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 308
+          "line": 310
         },
         "6": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 311
+          "line": 313
         },
         "8": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 314
+          "line": 316
         },
         "10": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 317
+          "line": 319
         },
         "0.5": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 290
+          "line": 292
         },
         "1.5": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 296
+          "line": 298
         }
       },
       "keyframes": {},
@@ -775,7 +785,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-medium)"
+            "value": "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -1188,59 +1198,59 @@
         },
         "sheetSettled": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 406
+          "line": 409
         },
         "sheetClosing": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 418
+          "line": 421
         },
         "sheetClosingCrossFade": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 441
+          "line": 444
         },
         "sheetFading": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 446
+          "line": 449
         },
         "sheetInactive": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 449
+          "line": 452
         },
         "handleBar": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 452
+          "line": 455
         },
         "body": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 489
+          "line": 492
         },
         "clearsGrabBar": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 512
+          "line": 515
         },
         "content": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 515
+          "line": 518
         },
         "tallKeyboardBody": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 533
+          "line": 536
         },
         "tallKeyboardContent": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 545
+          "line": 548
         },
         "keyboardInset": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 553
+          "line": 556
         },
         "budget": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 558
+          "line": 561
         },
         "hugHeight": {
           "file": "src/BottomSheet/BottomSheetPanel.tsx",
-          "line": 561
+          "line": 564
         }
       },
       "keyframes": {},
@@ -1299,11 +1309,11 @@
       "styleLocations": {
         "flow": {
           "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
-          "line": 104
+          "line": 109
         },
         "flowNonModal": {
           "file": "src/BottomSheet/BottomSheetSwitcher.tsx",
-          "line": 113
+          "line": 118
         }
       },
       "keyframes": {},
@@ -1501,7 +1511,7 @@
         "transform-origin": "50% 0",
         "transition-property": "transform",
         "transition-duration": [
-          "var(--duration-medium)",
+          "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)) + 0.01s * var(--_astryx-reduced-motion, 0))",
           "0.01s"
         ],
         "transition-timing-function": "var(--ease-standard)"
@@ -1590,7 +1600,7 @@
         ],
         "transition-property": "transform, opacity",
         "transition-duration": [
-          "var(--duration-medium)",
+          "calc(var(--duration-medium) * (1 - var(--_astryx-reduced-motion, 0)))",
           "0.01s",
           "0.01s, 200ms"
         ],
@@ -1791,7 +1801,7 @@
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 30,
+    "tokens": 31,
     "coveragePercent": 100
   }
 }

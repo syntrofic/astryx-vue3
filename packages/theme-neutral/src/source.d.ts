@@ -507,13 +507,13 @@ export declare const neutralPalettes: {
 
 export declare const themeName: "neutral";
 export declare const themeDisplayName: "Neutral";
-export declare const themeDescription: "Restrained warm grays. Minimal and quiet, so the content stays the focus.";
+export declare const themeDescription: "Restrained, true-neutral grays. Minimal and quiet, so the content stays the focus.";
 export declare const themeColorModes: readonly ["light", "dark"];
 export declare const themeCssPath: '@syntrofic/theme-neutral/theme.css';
 export declare const themeFontsCssPath: '@syntrofic/theme-neutral/fonts.css';
 export declare const themeSource: {
   readonly package: '@astryxdesign/theme-neutral';
-  readonly version: '0.7.17';
+  readonly version: '0.7.23';
   readonly license: 'MIT';
 };
 export interface ThemeVendorMeta {

@@ -112,27 +112,21 @@ import type {
   PlainDate,
 } from './Calendar.types';
 import {
-  DATE_FORMAT_WITH_WEEKDAY,
   normalizeDayOfWeek,
-  plainDateAddDays,
-  plainDateDiffDays,
   plainDateFromISO,
   plainDateIsAfter,
   plainDateIsBefore,
-  plainDateIsEqual,
   plainDateToDate,
   plainDateToISO,
 } from './Calendar.utils';
 import {
   calendarAddMonths,
   calendarMonthOf,
-  calendarShiftMonths,
-  calendarShiftYears,
-  formatCalendarDate,
   formatCalendarMonthLabel,
   isInCalendarMonth,
   resolveShownCalendar,
 } from './Calendar.calendarSystem';
+import {cancelsRangeStart, pickRangeDay, rangePickMessage, resolveKeyTarget} from './calendarPicking';
 import {getInitialFocusDate} from './Calendar.getInitialFocusDate';
 import {useCalendarConstraints} from './useCalendarConstraints';
 import {
@@ -365,26 +359,6 @@ const {isDateDisabled: isRootDateDisabled} = useCalendarConstraints(() => ({
   rangeAnchor: rootRangeAnchor.value,
 }));
 
-function firstEnabledDayOfMonth(
-  month: ReturnType<typeof calendarMonthOf>,
-  isDisabled: (pd: PlainDate) => boolean,
-): PlainDate | null {
-  for (let offset = 0; offset < month.length; offset += 1) {
-    const pd = plainDateAddDays(month.start, offset);
-    if (!isDisabled(pd)) return pd;
-  }
-  return null;
-}
-
-function formatDateLabel(date: PlainDate): string {
-  return formatCalendarDate(
-    calendar.value,
-    date,
-    DATE_FORMAT_WITH_WEEKDAY,
-    locale.value,
-  );
-}
-
 /**
  * Month / day / year navigation. The Previous/Next buttons move the month with
  * no focused day; keyboard moves resolve their target day first and decide by
@@ -413,45 +387,17 @@ function navigateMonth(
     return;
   }
 
-  const currentPd = plainDateFromISO(focusedDate);
-  const inRange = (pd: PlainDate) =>
-    !(minDateForKeys.value && plainDateIsBefore(pd, minDateForKeys.value)) &&
-    !(maxDateForKeys.value && plainDateIsAfter(pd, maxDateForKeys.value));
-  let targetPd: PlainDate;
-  if (unit === 'months' || unit === 'years') {
-    // A page or a year step keeps the day of the calendar month and clamps it
-    // to the target month's length.
-    const candidate =
-      unit === 'years'
-        ? calendarShiftYears(calendar.value, currentPd, delta)
-        : calendarShiftMonths(calendar.value, currentPd, delta);
-    if (!inRange(candidate)) return;
-    if (isRootDateDisabled(candidate)) {
-      const firstEnabled = firstEnabledDayOfMonth(
-        calendarMonthOf(calendar.value, candidate),
-        isRootDateDisabled,
-      );
-      if (firstEnabled == null) return;
-      targetPd = firstEnabled;
-    } else {
-      targetPd = candidate;
-    }
-  } else {
-    // Walk the arrow's direction to the first enabled day, up to a year away.
-    const step = delta * (offset ?? 7);
-    let candidate = plainDateAddDays(currentPd, step);
-    let found: PlainDate | null = null;
-    while (Math.abs(plainDateDiffDays(currentPd, candidate)) <= 366) {
-      if (!inRange(candidate)) return;
-      if (!isRootDateDisabled(candidate)) {
-        found = candidate;
-        break;
-      }
-      candidate = plainDateAddDays(candidate, step);
-    }
-    if (found == null) return;
-    targetPd = found;
-  }
+  const targetPd = resolveKeyTarget({
+    from: plainDateFromISO(focusedDate),
+    delta,
+    offset,
+    unit,
+    calendar: calendar.value,
+    min: minDateForKeys.value,
+    max: maxDateForKeys.value,
+    isDateDisabled: isRootDateDisabled,
+  });
+  if (targetPd == null) return;
 
   // Focus moves to the target; the months change only when the target's month
   // is not already shown. The view shifts the least it can in the key's
@@ -484,14 +430,8 @@ function navigateMonth(
 function handleCalendarKeyDown(e: KeyboardEvent): void {
   props.onKeyDown?.(e);
   if (e.defaultPrevented) return;
-  if (
-    props.mode === 'range' &&
-    rangeSelectionStart.value !== null &&
-    e.key === 'Escape'
-  ) {
+  if (props.mode === 'range' && cancelsRangeStart(e, rangeSelectionStart.value)) {
     rangeSelectionStart.value = null;
-    e.preventDefault();
-    e.stopPropagation();
   }
 }
 
@@ -510,59 +450,13 @@ function handleDayClick(date: PlainDate): void {
     return;
   }
 
-  // Range mode
-  if (rangeSelectionStart.value === null) {
-    // First click - start the range. Speak the range progress through the same
-    // polite live region (the grid does not move, so no month announcement).
-    rangeSelectionStart.value = iso;
-    announce(
-      t('@astryx.calendar.rangeStartAnnounce', {
-        date: formatDateLabel(date),
-      }),
-    );
-    return;
+  const pick = pickRangeDay(rangeSelectionStart.value, date, props.minRangeSpan);
+  rangeSelectionStart.value = pick.kind === 'start' ? pick.start : null;
+  if (pick.kind === 'complete') {
+    setValue(pick.range);
+    emit('change', pick.range);
   }
-
-  // Second click - complete the range
-  const startPd = plainDateFromISO(rangeSelectionStart.value);
-
-  // Clicking the anchor again commits a one-day range when the minimum span
-  // allows it; longer minimums clear the in-progress start instead.
-  if (
-    plainDateIsEqual(date, startPd) &&
-    (props.minRangeSpan ?? 1) > 1
-  ) {
-    rangeSelectionStart.value = null;
-    announce(
-      t('@astryx.calendar.rangeClearedAnnounce', {
-        date: formatDateLabel(date),
-      }),
-    );
-    return;
-  }
-
-  let start: ISODateString;
-  let end: ISODateString;
-  // Ensure start <= end
-  if (plainDateIsBefore(date, startPd)) {
-    start = iso;
-    end = rangeSelectionStart.value;
-  } else {
-    start = rangeSelectionStart.value;
-    end = iso;
-  }
-
-  const range: DateRange = {start, end};
-  setValue(range);
-  rangeSelectionStart.value = null;
-  emit('change', range);
-  // Completed-range announcement, in chronological order.
-  announce(
-    t('@astryx.calendar.rangeCompleteAnnounce', {
-      start: formatDateLabel(plainDateFromISO(start)),
-      end: formatDateLabel(plainDateFromISO(end)),
-    }),
-  );
+  announce(rangePickMessage(pick, date, t, calendar.value, locale.value));
 }
 
 function handleDayHover(date: PlainDate | null): void {

@@ -17,6 +17,7 @@
     @touchcancel="gestureBindings.onTouchCancel">
     <MediaDarkPage :side="measuredMediaMode == null ? fallbackMedia.darkPageSide : null">
       <MediaTheme :mode="measuredMediaMode ?? fallbackMedia.mode">
+        <div class="astryx-toast__side" :class="textSide && 'astryx-toast__side--' + textSide">
         <ToastRender v-if="renderContent" :render="renderedCustomContent" />
         <div v-else class="astryx-toast__inner">
           <div ref="bodyRef" class="astryx-toast__content">
@@ -38,6 +39,7 @@
               :is-icon-only="true"
               @click="handleDismiss" />
           </div>
+        </div>
         </div>
       </MediaTheme>
     </MediaDarkPage>
@@ -351,6 +353,8 @@ const {rootRef, bindings: gestureBindings} = useToastGesture({
   shouldIgnoreTarget: isInteractiveTarget,
 });
 const measuredMediaMode = useSurfaceMediaMode(rootRef, () => true, pickInvertedSide);
+const textSide = computed(() => measuredMediaMode.value ??
+  (fallbackMedia.value.unknownTextSide ? null : fallbackMedia.value.mode));
 
 useAnnounceRenderedText(
   () => props.renderContent != null ? rootRef.value : bodyRef.value,
@@ -435,6 +439,10 @@ onBeforeUnmount(() => {
   .astryx-toast[data-type='error'] {
     background-color: var(--color-background-error-inverted);
   }
+
+  .astryx-toast__side { display: contents; }
+  .astryx-toast__side--dark { --color-text-primary: var(--color-on-dark); color: var(--color-on-dark); }
+  .astryx-toast__side--light { --color-text-primary: var(--color-on-light); color: var(--color-on-light); }
 
   .astryx-toast__inner {
     display: flex;

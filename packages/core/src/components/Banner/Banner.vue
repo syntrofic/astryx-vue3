@@ -44,8 +44,8 @@
             :aria-controls="content.showChildren ? contentId : undefined"
             :class="statusControlClass"
             @click="handleToggleExpand" />
+          <ButtonTooltipInName v-if="isDismissable">
           <Button
-            v-if="isDismissable"
             variant="ghost"
             size="sm"
             :label="dismissName"
@@ -54,6 +54,7 @@
             :is-icon-only="true"
             :class="['astryx-banner-close', statusControlClass]"
             @click="handleDismiss" />
+          </ButtonTooltipInName>
         </div>
       </div>
 
@@ -70,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import {ButtonTooltipInName} from '../Button/buttonTooltipInName';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/Banner/Banner.tsx（895 行）+ useCollapsible + index.ts
 

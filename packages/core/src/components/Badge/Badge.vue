@@ -1,7 +1,7 @@
 <template>
   <span ref="rootEl" v-bind="rootProps()">
     <slot name="icon"><BadgeNode :content="icon" /></slot>
-    <span class="astryx-badge__label" :dir="labelDir">
+    <span class="astryx-badge__label" :class="{'astryx-text__page-align': labelDir != null}" :dir="labelDir">
       <slot><BadgeNode :content="label" /></slot>
     </span>
   </span>
@@ -20,7 +20,7 @@
  * @position 核心实现；被业务与其它组件消费
  *
  * DOM 契约（官方 SSR 逐字符核对）：
- * `<span class="astryx-badge" data-variant="…" title="…"><icon?/><span dir="ltr?" class="astryx-badge__label">label</span></span>`
+ * `<span class="astryx-badge" data-variant="…" title="…"><icon?/><span dir="ltr?" class="astryx-badge__label" :class="{'astryx-text__page-align': labelDir != null}">label</span></span>`
  *
  * 样式契约（docs/02 §3 / ADR-1/4）：
  * - `themeProps('badge', {variant})` → class + `data-variant`（**始终输出**，
@@ -30,9 +30,9 @@
  * - 有标签时根元素加 `min-height: 1lh`（官方 `styles.grows`），用内部修饰类承载。
  */
 
+import {cutTextDirection} from '../../utils/textDirection';
 import {computed, defineComponent, h, isVNode, normalizeStyle, useAttrs, useSlots, useTemplateRef,
   type Component, type StyleValue, type VNodeChild} from 'vue';
-import {hasStrongRightToLeft} from '../../i18n';
 import {useElementRef} from '../../composables/useMergedRefs';
 import {cx, themeProps} from '../../utils';
 import {isRenderableValue} from '../../utils/isRenderable';
@@ -81,12 +81,12 @@ function resolveLabelTitle(): string | undefined {
   return undefined;
 }
 
-/** 官方 `textDirectionProps(label)` 的结果；富节点（插槽）不设置。 */
-const labelDir = computed<'ltr' | undefined>(() => {
+/** 官方 `cutTextDirection(label)` 的结果；富节点（插槽）不设置。 */
+const labelDir = computed(() => {
   if (hasLabelSlot.value) return undefined;
   const label = props.label;
   if (typeof label !== 'string' && typeof label !== 'number') return undefined;
-  return hasStrongRightToLeft(String(label)) ? undefined : 'ltr';
+  return cutTextDirection(label);
 });
 
 /**

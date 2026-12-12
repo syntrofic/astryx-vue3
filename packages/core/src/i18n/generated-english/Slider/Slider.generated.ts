@@ -9,6 +9,7 @@
 const english: Readonly<Record<string, string>> = {
   "@astryx.slider.maximumThumb": "Maximum value",
   "@astryx.slider.minimumThumb": "Minimum value",
+  "@astryx.slider.rangeValue": "{start} – {end}",
   "@astryx.slider.required": "Required"
 };
 

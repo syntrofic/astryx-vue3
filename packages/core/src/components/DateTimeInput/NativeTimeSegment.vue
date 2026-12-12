@@ -16,6 +16,8 @@
     <input
       ref="inputEl"
       v-bind="inputProps"
+      :dir="(inputProps.dir as string | undefined) ?? getLocaleDirection(locale)"
+      class="astryx-text__page-align"
       :id="id"
       type="time"
       :min="min"
@@ -43,7 +45,7 @@
     <span
       v-if="showsOverlay"
       aria-hidden="true"
-      :class="overlayClass">
+      :dir="getLocaleDirection(locale)" class="astryx-text__page-align" :class="overlayClass">
       {{ overlayText }}
     </span>
   </span>
@@ -53,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import {getLocaleDirection} from '../../i18n';
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 // 移植自 @astryxdesign/core@0.7.17 src/DateTimeInput/NativeTimeSegment.tsx（399 行）
 

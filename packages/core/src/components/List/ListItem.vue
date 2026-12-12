@@ -82,6 +82,7 @@ import {
 import type {ItemSwipeActions, ItemSwipeBehavior, Swipe} from '../Item';
 import {swipeWithItemKey} from '../Swipe';
 import {ListContext} from './ListContext';
+import {reorderRowLayout} from './reorderLayout';
 import {isReportedRow, keepPresentation} from './useListLayoutMotion';
 import CheckboxInput from '../CheckboxInput/CheckboxInput.vue';
 import {type ListMarker} from './ListContext';
@@ -160,15 +161,14 @@ function renderMarker(): VNode | null {
       markerEl('span', `astryx-list-item__marker-${kind}`),
     ]);
   }
-  // 官方 markerStyles.number 独立于 markerStyles.container：编号 marker **不带**
-  // 容器类（容器类的 width / marginTop 会撑高行）。官方 number 列宽固定为
-  // --spacing-4；两位计数器向行首溢出，不把内容列挤窄。
+  // Number columns share the widest counter; independent markers own their end spacing.
   return markerEl(
     'span',
     cx(
       'astryx-list-item__marker-number',
       `astryx-list-item__marker-number--${kind}`,
       ctx?.hasMarkerGutter && 'astryx-list-item__marker--gutter',
+      !usesNumberColumns.value && 'astryx-list-item__marker--room-after',
     ),
   );
 }
@@ -189,11 +189,13 @@ provideItemMarkerColumns(
 );
 const hasReorderHandle = computed(() => ctx?.reorder?.canReorder(props.itemKey) ?? false);
 const handleOptions = computed(() => ctx?.reorder?.handle.value);
-const atStart = computed(() => handleOptions.value?.placement === 'start');
-const adaptive = computed(() => handleOptions.value?.revealBehavior === 'adaptive');
-const hangs = computed(() => adaptive.value && edge.value !== 'outset' && edge.value !== 'bleed' &&
-  !(atStart.value && marker.value != null));
-const inEndSlot = computed(() => !atStart.value && !adaptive.value && (!!slots.end || props.endContent != null));
+const handleLayout = computed(() => reorderRowLayout({
+  handle: handleOptions.value, edge: edge.value, hasHandle: hasReorderHandle.value,
+  hasMarker: marker.value != null, hasEndContent: !!slots.end || props.endContent != null,
+}));
+const atStart = computed(() => handleLayout.value.placement === 'start');
+const adaptive = computed(() => !handleLayout.value.isAlwaysVisible);
+const inEndSlot = computed(() => handleLayout.value.isInEndSlot);
 const reorderLabel = computed(() =>
   typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : typeof props.label === 'string' ? props.label : '',
 );
@@ -205,10 +207,10 @@ const reorderHandle = computed(() => {
     label: reorderLabel.value,
     isDisabled: props.isDisabled,
     rowAlign: inEndSlot.value ? undefined : props.align ?? 'center',
-    configured: handleOptions.value != null,
+    isInEndSlot: inEndSlot.value,
     atStart: atStart.value,
     adaptive: adaptive.value,
-    hangs: hangs.value,
+    hangs: adaptive.value && !handleLayout.value.isInRow,
   });
 });
 provideItemTrailing(
@@ -241,9 +243,7 @@ const rootClass = computed(() =>
     usesNumberColumns.value && 'astryx-list-item--number-columns',
     listStyle.value !== 'none' && 'astryx-list-item--counter',
     isTouchTarget.value && 'astryx-list-item--hit-area',
-    adaptive.value && hasReorderHandle.value && 'astryx-list-item--reveal-grip',
-    atStart.value && !hasReorderHandle.value &&
-      (marker.value ? 'astryx-list-item--grip-after-marker' : 'astryx-list-item--grip-space'),
+    handleLayout.value.rowStyle.class,
     props.className,
     callerClass.value,
   ),
@@ -392,6 +392,12 @@ defineExpose({el: rootEl});
   }
 
   /* ---- markerStyles ---- */
+  .astryx-list-item__marker,
+  .astryx-list-item__marker--room-after,
+  .astryx-list-item__task-marker {
+    margin-inline-end: var(--_item-marker-room);
+  }
+
   .astryx-list-item__marker {
     align-self: baseline;
     box-sizing: border-box;
@@ -436,10 +442,7 @@ defineExpose({el: rootEl});
     line-height: var(--text-body-leading);
     font-variant-numeric: tabular-nums;
     min-width: var(--spacing-4);
-    /* Official keeps the marker column at --spacing-4 (16px). Two-digit
-       counters overflow to the start (justify-content: flex-end) instead of
-       widening the column, which would shrink the label and add a wrap. */
-    width: var(--spacing-4);
+    width: auto;
     white-space: nowrap;
   }
 

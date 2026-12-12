@@ -2087,51 +2087,44 @@ export const iconGeneration: IconGenerationInfo = {
   "unparsed": [],
   "sources": [
     {
-      "path": ".reference/node_modules/@astryxdesign/core-next/src/Icon/defaultIcons.tsx",
+      "path": ".reference/node_modules/@astryxdesign/core/src/Icon/defaultIcons.tsx",
       "sha256": "1970334b4f068310902e22fd552c843fd2f8aa15d58cab25768973969f2850b5",
       "icons": 31
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-butter/src/icons.tsx",
-      "sha256": "d7dd586dd6ca48f7f9ae0d39317f3674bffdb3dc4409ffce3fbc77e9f3ea649e",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-butter@0.7.23"
+      "sha256": "533301a6647258453c1786858f75aecd461f45507fed1d1b8ddbddb99f1b9c85",
+      "icons": 30
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-chocolate/src/icons.tsx",
-      "sha256": "9c4a51a96e31ec3a7208aeec43db872d31b1ecd4aa3b31118c40bc58fc96646f",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-chocolate@0.7.23"
+      "sha256": "cd5a892a39bf72ab6d6d4b3346e98733703a6959a219cbbbb81298e8521cc4b5",
+      "icons": 30
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-gothic/src/icons.tsx",
-      "sha256": "c157a88793860e8dbd6218ffec256359e915b05255627a0eb79be71a55d68430",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-gothic@0.7.23"
+      "sha256": "f7776f2daa259323108f39921b52ef66002c75974e89c4a4d26741ffcce465f2",
+      "icons": 30
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-matcha/src/icons.tsx",
-      "sha256": "57fd75b09e20427d223cf9e70e1c847a75c9df35e261a4195e035fa90f9a3389",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-matcha@0.7.23"
+      "sha256": "76ece1cd3bb23afda369ca2474bbf734c70f06eef6fb05e4a8ac5413659bc1fa",
+      "icons": 30
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-neutral/src/icons.tsx",
-      "sha256": "8f9f1470dcb323e88332bd5c6f26a2ae46132b0b60d116339e7c0ba198c647bd",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-neutral@0.7.23"
+      "sha256": "1bcef29c5b78db0d90aaf66f997661410fb2d50fa7bf0e5816dbbe80ad1a5dbf",
+      "icons": 30
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-stone/src/icons.tsx",
-      "sha256": "6657d6cf405f240c26a7f5ab9361c894673975eb9c50602d13ad5c22eab27c9c",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-stone@0.7.23"
+      "sha256": "4b05e54f422cd3a63d2764b20d91661c51e936f800e5b5c6b7643c65e3451209",
+      "icons": 30
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-y2k/src/icons.tsx",
-      "sha256": "e7f68d55b86d47974ea9e1de777d09fab5982daccfba295c61a73c5923762363",
-      "icons": 30,
-      "dragSource": "@astryxdesign/theme-y2k@0.7.23"
+      "sha256": "420ee42455c015efa7a98bceb5021c7d4d21cd3484135394ac3457067f1c7448",
+      "icons": 30
     },
     {
       "path": "lucide-react/package.json",

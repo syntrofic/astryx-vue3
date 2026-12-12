@@ -72,3 +72,36 @@ export * from './TabBarMoreList';
 export * from './ThreeD';
 export * from './Tour';
 export * from './TransferList';
+
+// Table data sources and viewport plugins.
+export {
+  useTableRowExpansionDataSource,
+  type UseTableRowExpansionDataSourceConfig,
+  type UseTableRowExpansionDataSourceResult,
+} from './TableRowExpansionDataSource/useTableRowExpansionDataSource';
+export {
+  useTableInfinityVirtualization,
+  type TableInfinityOptions,
+} from './TableInfinity/useTableInfinityVirtualization';
+export {
+  useTableInfinityMeasuredRows,
+  type TableInfinityMeasuredRows,
+} from './TableInfinity/useTableInfinityMeasuredRows';
+export {
+  useTableTreeDataSource,
+  type UseTableTreeDataSourceConfig,
+  type UseTableTreeDataSourceResult,
+} from './TableTreeDataSource/useTableTreeDataSource';
+export {
+  useTableServerPagination,
+  type TableServerPage,
+  type TableServerPageRequest,
+  type UseTableServerPaginationConfig,
+  type UseTableServerPaginationResult,
+} from './TableServerPagination/useTableServerPagination';
+export {
+  useTablePrefetch,
+  type TablePrefetchRequest,
+  type TablePrefetchTrigger,
+  type UseTablePrefetchOptions,
+} from './TablePrefetch/useTablePrefetch';

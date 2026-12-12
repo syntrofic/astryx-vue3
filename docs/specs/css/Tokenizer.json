@@ -38,13 +38,6 @@
         "typeScaleVars"
       ],
       "spec": "theme.json"
-    },
-    {
-      "module": "src/InputGroup/groupStyles.ts",
-      "names": [
-        "groupStyles"
-      ],
-      "spec": "InputGroup.json"
     }
   ],
   "componentDependencies": [
@@ -185,7 +178,7 @@
   "tokens": [
     "--_tokenizer-end-lane-reserve",
     "--color-border",
-    "--color-border-emphasized",
+    "--color-border-control",
     "--color-text-primary",
     "--color-text-secondary",
     "--radius-element",
@@ -659,7 +652,7 @@
         "sheetTriggerDisabled": [
           {
             "prop": "border-color",
-            "value": "var(--color-border-emphasized)"
+            "value": "var(--color-border-control)"
           }
         ],
         "sheetTriggerPlaceholder": [
@@ -841,111 +834,111 @@
       "styleLocations": {
         "wrapper": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 444
+          "line": 445
         },
         "wrapperWithTokens": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 454
+          "line": 455
         },
         "startIconWithTokens": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 468
+          "line": 469
         },
         "token": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 475
+          "line": 476
         },
         "statusIconSlot": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 486
+          "line": 487
         },
         "endSection": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 489
+          "line": 490
         },
         "idleSpinner": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 501
+          "line": 502
         },
         "inputAtMax": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 509
+          "line": 510
         },
         "inputCompact": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 517
+          "line": 518
         },
         "truncatedWrapper": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 558
+          "line": 559
         },
         "inGroupWrapper": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 562
+          "line": 563
         },
         "inGroupTrack": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 569
+          "line": 570
         },
         "inGroupTrackContent": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 599
+          "line": 600
         },
         "inGroupTrackContentTruncated": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 608
+          "line": 609
         },
         "inGroupInput": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 612
+          "line": 613
         },
         "inGroupEndSection": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 621
+          "line": 622
         },
         "inGroupEndSectionWithTokens": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 629
+          "line": 630
         },
         "layerPopover": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 634
+          "line": 635
         },
         "overflowText": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 640
+          "line": 641
         },
         "sheetField": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 652
+          "line": 653
         },
         "sheetFieldDisabled": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 662
+          "line": 663
         },
         "sheetTrigger": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 668
+          "line": 669
         },
         "sheetTriggerWithTokens": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 691
+          "line": 692
         },
         "sheetTriggerDisabled": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 698
+          "line": 699
         },
         "sheetTriggerPlaceholder": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 708
+          "line": 709
         },
         "sheetTriggerPlaceholderDisabled": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 714
+          "line": 715
         },
         "sheetTokenDisabled": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 723
+          "line": 724
         }
       },
       "keyframes": {},
@@ -982,15 +975,15 @@
       "styleLocations": {
         "sizeStyles.sm": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 732
+          "line": 733
         },
         "sizeStyles.md": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 733
+          "line": 734
         },
         "sizeStyles.lg": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 734
+          "line": 735
         }
       },
       "keyframes": {},
@@ -1039,15 +1032,15 @@
       "styleLocations": {
         "endSectionSizeStyles.sm": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 738
+          "line": 739
         },
         "endSectionSizeStyles.md": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 742
+          "line": 743
         },
         "endSectionSizeStyles.lg": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 746
+          "line": 747
         }
       },
       "keyframes": {},
@@ -1084,15 +1077,15 @@
       "styleLocations": {
         "truncatedSizeStyles.sm": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 753
+          "line": 754
         },
         "truncatedSizeStyles.md": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 754
+          "line": 755
         },
         "truncatedSizeStyles.lg": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 755
+          "line": 756
         }
       },
       "keyframes": {},
@@ -1129,15 +1122,15 @@
       "styleLocations": {
         "layerPlaceholderSizeStyles.sm": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 759
+          "line": 760
         },
         "layerPlaceholderSizeStyles.md": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 760
+          "line": 761
         },
         "layerPlaceholderSizeStyles.lg": {
           "file": "src/Tokenizer/Tokenizer.tsx",
-          "line": 761
+          "line": 762
         }
       },
       "keyframes": {},
@@ -1842,7 +1835,7 @@
       "group": "styles",
       "declarations": {
         "border-color": [
-          "var(--color-border-emphasized)",
+          "var(--color-border-control)",
           "GrayText"
         ],
         "color": "GrayText"

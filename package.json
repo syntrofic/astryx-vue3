@@ -1,6 +1,6 @@
 {
   "name": "astryx-vue3",
-  "version": "0.7.19",
+  "version": "0.7.20",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.28.5",
@@ -43,7 +43,7 @@
     "release:pack": "node scripts/release/github-pack.mjs",
     "release:verify": "node scripts/release/github-verify.mjs",
     "release:github": "pnpm release:build && pnpm release:pack && pnpm release:verify",
-    "check:themes": "node scripts/vendor-theme.mjs --check",
+    "check:themes": "node scripts/vendor-theme.mjs --check && node scripts/release/gen-theme-artifacts.mjs --check && node scripts/release/gen-theme-source.mjs --check && node scripts/release/sync-catalogs.mjs --check",
     "test:browser": "node scripts/parity/browser-acceptance.mjs --matrix"
   },
   "devDependencies": {

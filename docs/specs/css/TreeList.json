@@ -36,6 +36,13 @@
         "rowPressLayerStyles"
       ],
       "spec": "privateAttributes.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -65,6 +72,7 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_focus-outline",
     "--_focus-outline-offset",
     "--_tree-focus-z",
@@ -710,7 +718,7 @@
           },
           {
             "prop": "transition-duration",
-            "value": "var(--duration-fast)"
+            "value": "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "transition-timing-function",
@@ -858,104 +866,118 @@
           }
         ]
       },
-      "media": {},
+      "media": {
+        "chevronSvg": [
+          {
+            "path": [
+              "@media (prefers-reduced-motion: reduce)"
+            ],
+            "decls": [
+              {
+                "prop": "transition-duration",
+                "value": "0s"
+              }
+            ]
+          }
+        ]
+      },
       "dynamic": {},
       "styleLocations": {
         "wrapper": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 60
+          "line": 62
         },
         "childGroup": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 82
+          "line": 84
         },
         "treeBranches": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 87
+          "line": 89
         },
         "rowWrapper": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 90
+          "line": 92
         },
         "contentWrapper": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 104
+          "line": 106
         },
         "focusLift": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 128
+          "line": 130
         },
         "plainRowFocusRing": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 137
+          "line": 139
         },
         "publishedFocusLift": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 141
+          "line": 143
         },
         "indentedContent": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 153
+          "line": 155
         },
         "interactive": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 161
+          "line": 163
         },
         "disabled": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 170
+          "line": 172
         },
         "selected": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 175
+          "line": 177
         },
         "invisibleButton": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 178
+          "line": 180
         },
         "invisibleAnchor": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 193
+          "line": 195
         },
         "content": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 209
+          "line": 211
         },
         "label": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 216
+          "line": 218
         },
         "description": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 219
+          "line": 221
         },
         "startContent": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 222
+          "line": 224
         },
         "endContent": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 227
+          "line": 229
         },
         "chevronContainer": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 233
+          "line": 235
         },
         "chevronButton": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 252
+          "line": 254
         },
         "chevronSvg": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 266
+          "line": 268
         },
         "chevronExpanded": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 285
+          "line": 290
         },
         "chevronCollapsed": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 291
+          "line": 296
         }
       },
       "keyframes": {},
@@ -1016,15 +1038,15 @@
       "styleLocations": {
         "densityStyles.compact": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 300
+          "line": 305
         },
         "densityStyles.balanced": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 305
+          "line": 310
         },
         "densityStyles.spacious": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 310
+          "line": 315
         }
       },
       "keyframes": {},
@@ -1073,15 +1095,15 @@
       "styleLocations": {
         "descriptionSizeStyles.compact": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 318
+          "line": 323
         },
         "descriptionSizeStyles.balanced": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 322
+          "line": 327
         },
         "descriptionSizeStyles.spacious": {
           "file": "src/TreeList/TreeListItem.tsx",
-          "line": 326
+          "line": 331
         }
       },
       "keyframes": {},
@@ -1407,7 +1429,10 @@
         "height": "var(--spacing-4)",
         "font-size": "var(--spacing-4)",
         "transition-property": "transform",
-        "transition-duration": "var(--duration-fast)",
+        "transition-duration": [
+          "calc(var(--duration-fast) * (1 - var(--_astryx-reduced-motion, 0)))",
+          "0s"
+        ],
         "transition-timing-function": "var(--ease-standard)"
       }
     },
@@ -1516,14 +1541,14 @@
     "expectedStyleKeys": 37,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 0,
-    "declarations": 152,
-    "staticDeclarations": 152,
+    "declarations": 153,
+    "staticDeclarations": 153,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 0,
-    "tokens": 24,
+    "tokens": 25,
     "coveragePercent": 100
   }
 }

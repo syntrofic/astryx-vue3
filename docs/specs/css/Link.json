@@ -265,39 +265,39 @@
       "styleLocations": {
         "base": {
           "file": "src/Link/Link.tsx",
-          "line": 65
+          "line": 69
         },
         "truncating": {
           "file": "src/Link/Link.tsx",
-          "line": 94
+          "line": 98
         },
         "label": {
           "file": "src/Link/Link.tsx",
-          "line": 99
+          "line": 103
         },
         "buttonReset": {
           "file": "src/Link/Link.tsx",
-          "line": 106
+          "line": 110
         },
         "inClampedText": {
           "file": "src/Link/Link.tsx",
-          "line": 120
+          "line": 124
         },
         "externalIconInClampedText": {
           "file": "src/Link/Link.tsx",
-          "line": 124
+          "line": 128
         },
         "hasUnderline": {
           "file": "src/Link/Link.tsx",
-          "line": 128
+          "line": 132
         },
         "styles.disabled": {
           "file": "src/Link/Link.tsx",
-          "line": 131
+          "line": 135
         },
         "standalone": {
           "file": "src/Link/Link.tsx",
-          "line": 136
+          "line": 140
         }
       },
       "keyframes": {},
@@ -398,27 +398,27 @@
       "styleLocations": {
         "primary": {
           "file": "src/Link/Link.tsx",
-          "line": 147
+          "line": 151
         },
         "secondary": {
           "file": "src/Link/Link.tsx",
-          "line": 155
+          "line": 159
         },
         "linkColorStyles.disabled": {
           "file": "src/Link/Link.tsx",
-          "line": 163
+          "line": 167
         },
         "placeholder": {
           "file": "src/Link/Link.tsx",
-          "line": 166
+          "line": 170
         },
         "accent": {
           "file": "src/Link/Link.tsx",
-          "line": 169
+          "line": 173
         },
         "inherit": {
           "file": "src/Link/Link.tsx",
-          "line": 179
+          "line": 183
         }
       },
       "keyframes": {},

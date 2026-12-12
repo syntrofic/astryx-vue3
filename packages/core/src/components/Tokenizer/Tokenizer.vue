@@ -357,6 +357,7 @@
  * - 官方 BottomSheet 的 styleKeys 已按 spec 镜像进 SFC（当前无消费者，保证 L3）。
  */
 
+import {provideOpeningQuery, useOpeningQuery} from '../Typeahead/OpeningQueryContext';
 import {TokenizerClearAllMessageContext, TokenizerItemRemovableContext} from './TokenizerCompositionContext';
 import {useSize} from '../SizeContext';
 import {InputGroupInternalContext, useInputGroupContext} from '../InputGroup/InputGroupContext';
@@ -839,7 +840,10 @@ const isBusy = ref(false);
 provideTypeaheadBusyIndicator(isBusy);
 provideTrailingKeyDown(event => props.onKeyDown?.(event));
 // Mirror the inline query for its handoff to the sheet.
-const query = ref('');
+const openingQuery = useOpeningQuery();
+const query = ref(openingQuery ?? '');
+// The first inline field and the first sheet share the same starting text.
+provideOpeningQuery(() => query.value || undefined);
 
 function createEntries(query: string, results: SearchableItem[]): SearchableItem[] {
   const trimmed = query.trim();
@@ -1350,7 +1354,7 @@ const isSheetOpen = ref(false);
 // 与官方一致：关闭后 sheet 仍挂载到退出结束（焦点回到 trigger），避免
 // adaptive 在会话中解析翻转时把 sheet 与它要归还焦点的 trigger 同帧卸载。
 const isSheetPresented = ref(false);
-const sheetInitialQuery = ref('');
+const sheetInitialQuery = ref(openingQuery ?? '');
 const triggerEl = shallowRef<HTMLButtonElement | null>(null);
 const triggerTokensId = useId();
 const tokenElementId = (id: string) => `${triggerTokensId}-${encodeURIComponent(id)}`;

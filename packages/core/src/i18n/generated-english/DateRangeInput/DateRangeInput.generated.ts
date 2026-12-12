@@ -13,7 +13,8 @@ const english: Readonly<Record<string, string>> = {
   "@astryx.dateInput.toggleCalendarClose": "Close calendar",
   "@astryx.dateRangeInput.dialogLabel": "Choose date range",
   "@astryx.dateRangeInput.placeholder": "Select date range",
-  "@astryx.dateRangeInput.presetDateRanges": "Preset date ranges",
+  "@astryx.dateRangeInput.rangeValue": "{start} – {end}",
+  "@astryx.dateRangeInput.triggerLabel": "{label}: {value}",
   "@astryx.field.required": "Required",
   "@astryx.spinner.loading": "Loading"
 };

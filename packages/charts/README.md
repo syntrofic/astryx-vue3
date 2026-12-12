@@ -26,4 +26,8 @@ const series = [
 
 `grid`、`axes` 和 `interactions` 可以用命名插槽或 VNode 属性传入。`containerRef` 可直接接收 Chart 根容器。`ChartTooltip` 支持自定义内容，`streamGL` 通过 `handleRef` 提供 `push()` 和 `clear()`，支持 Vue ref、回调或带 `current` 的引用对象。
 
+`formatXValue` 控制提示框标题和隐藏数据表行标题。`bar`、`line`、`area`、`dot` 和 `candlestick` 支持 `formatValue`。自定义提示框可同时读取原始 `value` 和格式化后的 `formattedValue`。坐标轴使用 `formatTick`，旧项目可继续传入 `tickFormat`。
+
+`trendLine('forecast')` 按传入的预测值画趋势线。`referenceLine({x: 'Jan', x2: 'Feb'})` 可突出整段分类区间。用 `follow(series)` 让 `band` 沿用某条折线的颜色，或让 `errorBar` 对齐分组柱形。必须把同一个 `series` 对象放进图表的系列列表。
+
 样式随工作区 Vue 源码加载。构建包提供 `@syntrofic/charts/charts.css`。

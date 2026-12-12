@@ -40,7 +40,8 @@ const english: Readonly<Record<string, string>> = {
   "@astryx.powersearch.sheet.tryDifferentSearch": "Try a different search.",
   "@astryx.powersearch.sheet.ungroupedFields": "General",
   "@astryx.tokenizer.tokenAdded": "Added {label}",
-  "@astryx.tokenizer.tokenRemoved": "Removed {label}"
+  "@astryx.tokenizer.tokenRemoved": "Removed {label}",
+  "@astryx.typeahead.resultCount": "{count, number} {count, plural, one {result} other {results}}"
 };
 
 export default english;

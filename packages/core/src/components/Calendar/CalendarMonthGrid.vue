@@ -23,7 +23,7 @@
           v-for="header in dayNameHeaders"
           :key="header.dayOfWeek"
           role="columnheader"
-          class="astryx-calendar__day-name">{{ header.name }}</div>
+          :class="isWeekdayRowHidden ? 'astryx-calendar__day-name--hidden' : 'astryx-calendar__day-name'">{{ header.name }}</div>
       </div>
 
       <div
@@ -155,6 +155,7 @@ const props = defineProps({
   hasOutsideDays: {type: Boolean, default: true},
   hasWeekNumbers: {type: Boolean, default: false},
   hasVariableRowCount: {type: Boolean, default: false},
+  isWeekdayRowHidden: {type: Boolean, default: false},
   weekStartsOn: {type: Number as PropType<DayOfWeek>, default: 0},
   today: {type: Object as PropType<PlainDate | null>, default: null},
   pendingFocus: {
@@ -418,6 +419,24 @@ defineExpose({gridRef, days});
     line-height: var(--text-supporting-leading);
     font-weight: var(--font-weight-normal);
     color: var(--color-text-secondary);
+  }
+
+  /* A compact range sheet has one sticky weekday row. Keep each grid's
+     own column headers available to the accessibility tree. */
+  .astryx-calendar__day-name--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-style: none;
+    top: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+    user-select: none;
   }
 
   /* monthGridStyles.weekNumberHeader */

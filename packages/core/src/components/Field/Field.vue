@@ -18,7 +18,7 @@
           type="supporting"
           display="block"
           :id="resolvedDescriptionID">
-          {{ description }}
+          <component :is="renderDescription" />
         </Text>
       </template>
       <slot />
@@ -84,6 +84,7 @@
  * - width：官方动态样式编译为「类 + 内联 CSS 变量」→ 根内联
  *   `--astryx-field-width`，类规则 `width: var(...)`（ADR-4；数值补 px）。
  */
+import {withTextDirection} from '../../utils/textDirection';
 import {computed, useTemplateRef} from 'vue';
 import type {CSSProperties} from 'vue';
 import {toStyle, themeProps} from '../../utils';
@@ -99,6 +100,7 @@ import type {FieldStatusInput, FieldStatusType} from './Field.types';
 
 defineOptions({name: 'AstryxField', inheritAttrs: true});
 
+const renderDescription = () => withTextDirection(props.description);
 const props = withDefaults(defineProps<FieldProps>(), {
   isLabelHidden: false,
   isGroupLabel: false,

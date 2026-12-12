@@ -9,7 +9,7 @@ import {nextTick, ref, shallowRef} from 'vue';
 import Tooltip from '../Tooltip/Tooltip.vue';
 import Text from './Text.vue';
 import TruncationTooltip from './TruncationTooltip.vue';
-import type {TruncationTooltipInterest} from './useTruncationTooltipInterest';
+import {useTruncationTooltipInterest, type TruncationTooltipInterest} from './useTruncationTooltipInterest';
 import {useTruncationInternal, type UseTruncationInternalReturn} from './useTruncation';
 
 async function render(
@@ -119,7 +119,29 @@ describe('Text', () => {
 });
 
 describe('TruncationTooltip（Tooltip/Layer 接线）', () => {
-  it('从 hover 接续显示延迟并把 aria-describedby 接到锚点', async () => {
+  it('截断提示使用默认加载器时不会重复朗读文本', async () => {
+    const anchor = document.createElement('span');
+    anchor.textContent = 'Truncated';
+    document.body.appendChild(anchor);
+    const wrapper = mount(defineComponent({
+      setup() {
+        const interest = useTruncationTooltipInterest(true);
+        interest.onPointerEnter({pointerType: 'mouse'} as PointerEvent);
+        return () => h(TruncationTooltip, {
+          anchorRef: {current: anchor}, content: 'Truncated', placement: 'above', interest,
+        });
+      },
+    }), {attachTo: document.body});
+    try {
+      await vi.waitFor(() => expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('Truncated'));
+      expect(anchor.hasAttribute('aria-describedby')).toBe(false);
+    } finally {
+      wrapper.unmount();
+      anchor.remove();
+    }
+  });
+
+  it('显式传入普通 Tooltip 时从 hover 接续显示延迟并把描述接到锚点', async () => {
     const anchor = document.createElement('span');
     anchor.textContent = 'A very long truncated text';
     document.body.appendChild(anchor);
@@ -148,7 +170,8 @@ describe('TruncationTooltip（Tooltip/Layer 接线）', () => {
       expect(layer?.textContent).toContain('A very long truncated text');
       // 官方 truncationTooltipStyles.content 的等价类仍由内容节点承载。
       expect(layer?.querySelector('.astryx-text__truncation-tooltip-content')).not.toBeNull();
-      expect(anchor.getAttribute('aria-describedby')).toBe(layer?.getAttribute('id'));
+      expect(anchor.getAttribute('aria-describedby')).toBe(`${layer?.id}-description`);
+      expect(document.getElementById(`${layer?.id}-description`)?.textContent).toContain('A very long truncated text');
     } finally {
       unmount?.();
       vi.useRealTimers();

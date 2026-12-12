@@ -72,3 +72,6 @@ export function createInternalConfig(config: PowerSearchConfig): InternalConfig 
     },
   };
 }
+
+/** Mark a save from any nested value editor during the active keydown. */
+export const customEditorSaveKey = Symbol('PowerSearchCustomEditorSave');

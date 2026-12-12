@@ -17,6 +17,13 @@
         "typeScaleVars"
       ],
       "spec": "theme.json"
+    },
+    {
+      "module": "src/utils/textDirection.ts",
+      "names": [
+        "truncatedTextStyles"
+      ],
+      "spec": "utils.json"
     }
   ],
   "componentDependencies": [],

@@ -22,6 +22,13 @@
       "spec": "Layer.json"
     },
     {
+      "module": "src/Popover/surfaceEdge.stylex.ts",
+      "names": [
+        "surfaceEdgeStyles"
+      ],
+      "spec": "Popover.json"
+    },
+    {
       "module": "src/Layer/layerViewportInset.stylex.ts",
       "names": [
         "layerViewportInset"
@@ -41,11 +48,11 @@
       "spec": "theme.json"
     },
     {
-      "module": "src/utils/index.ts",
+      "module": "src/DropdownMenu/menuDirectionMirror.stylex.ts",
       "names": [
-        "rtlStyles"
+        "menuDirectionMirror"
       ],
-      "spec": "utils.json"
+      "spec": "DropdownMenu.json"
     }
   ],
   "componentDependencies": [
@@ -190,38 +197,6 @@
             "value": "var(--radius-container)"
           },
           {
-            "prop": "--_dropdown-menu-radius-top-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-top-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-bottom-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-bottom-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-start-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-start-end",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-end-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-end-end",
-            "value": "initial"
-          },
-          {
             "prop": "--_dropdown-menu-padding",
             "value": "var(--spacing-1)"
           },
@@ -314,38 +289,6 @@
             "value": "var(--radius-container)"
           },
           {
-            "prop": "--_dropdown-menu-radius-top-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-top-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-bottom-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-bottom-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-start-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-start-end",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-end-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dropdown-menu-radius-end-end",
-            "value": "initial"
-          },
-          {
             "prop": "--_dropdown-menu-padding",
             "value": "var(--spacing-1)"
           },
@@ -436,29 +379,7 @@
         ]
       },
       "selectors": {},
-      "media": {
-        "menu": [
-          {
-            "path": [
-              "@media (forced-colors: active)"
-            ],
-            "decls": [
-              {
-                "prop": "border-width",
-                "value": "1px"
-              },
-              {
-                "prop": "border-style",
-                "value": "solid"
-              },
-              {
-                "prop": "border-color",
-                "value": "CanvasText"
-              }
-            ]
-          }
-        ]
-      },
+      "media": {},
       "dynamic": {
         "popoverCustomWidth": {
           "params": [
@@ -479,51 +400,51 @@
       "styleLocations": {
         "trigger": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 128
+          "line": 131
         },
         "cursorAnchor": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 140
+          "line": 143
         },
         "menu": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 146
+          "line": 149
         },
         "touchPinchZoom": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 195
+          "line": 176
         },
         "touchPanYPinchZoom": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 198
+          "line": 179
         },
         "popover": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 202
+          "line": 183
         },
         "popoverCustomWidth": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 205
+          "line": 186
         },
         "sheetMenu": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 208
+          "line": 189
         },
         "sheetMenuInset": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 236
+          "line": 207
         },
         "sheetHeader": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 246
+          "line": 217
         },
         "sheetRootHeading": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 253
+          "line": 224
         },
         "sheetViewHeading": {
           "file": "src/ContextMenu/ContextMenu.tsx",
-          "line": 256
+          "line": 227
         }
       },
       "keyframes": {},
@@ -576,14 +497,6 @@
         ],
         "overflow-y": "auto",
         "--_dropdown-menu-radius": "var(--radius-container)",
-        "--_dropdown-menu-radius-top-left": "initial",
-        "--_dropdown-menu-radius-top-right": "initial",
-        "--_dropdown-menu-radius-bottom-right": "initial",
-        "--_dropdown-menu-radius-bottom-left": "initial",
-        "--_dropdown-menu-radius-start-start": "initial",
-        "--_dropdown-menu-radius-start-end": "initial",
-        "--_dropdown-menu-radius-end-start": "initial",
-        "--_dropdown-menu-radius-end-end": "initial",
         "--_dropdown-menu-padding": "var(--spacing-1)",
         "padding": "var(--spacing-1)",
         "border-radius": "var(--_dropdown-menu-radius)",
@@ -594,10 +507,7 @@
         "transition-duration": "var(--duration-fast)",
         "transition-timing-function": "var(--ease-standard)",
         "user-select": "none",
-        "-webkit-touch-callout": "none",
-        "border-width": "1px",
-        "border-style": "solid",
-        "border-color": "CanvasText"
+        "-webkit-touch-callout": "none"
       }
     },
     "touchPinchZoom": {
@@ -646,14 +556,6 @@
         "gap": "var(--spacing-0-5)",
         "width": "100%",
         "--_dropdown-menu-radius": "var(--radius-container)",
-        "--_dropdown-menu-radius-top-left": "initial",
-        "--_dropdown-menu-radius-top-right": "initial",
-        "--_dropdown-menu-radius-bottom-right": "initial",
-        "--_dropdown-menu-radius-bottom-left": "initial",
-        "--_dropdown-menu-radius-start-start": "initial",
-        "--_dropdown-menu-radius-start-end": "initial",
-        "--_dropdown-menu-radius-end-start": "initial",
-        "--_dropdown-menu-radius-end-end": "initial",
         "--_dropdown-menu-padding": "var(--spacing-1)",
         "padding": "var(--spacing-1)",
         "border-radius": "var(--_dropdown-menu-radius)",
@@ -719,8 +621,8 @@
     "expectedStyleKeys": 12,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 1,
-    "declarations": 76,
-    "staticDeclarations": 75,
+    "declarations": 57,
+    "staticDeclarations": 56,
     "dynamicDeclarations": 0,
     "runtimeExpressionDeclarations": 1,
     "unparsed": 0,

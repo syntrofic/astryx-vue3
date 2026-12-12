@@ -55,6 +55,13 @@
         "paddingStyles"
       ],
       "spec": "Layout.json"
+    },
+    {
+      "module": "src/motion/reducedMotion.stylex.ts",
+      "names": [
+        "reducedMotionTransform"
+      ],
+      "spec": "motion.json"
     }
   ],
   "componentDependencies": [
@@ -112,17 +119,10 @@
     }
   ],
   "tokens": [
+    "--_astryx-reduced-motion",
     "--_dialog-header-end-offset",
     "--_dialog-header-title-offset",
     "--_dialog-radius",
-    "--_dialog-radius-bottom-left",
-    "--_dialog-radius-bottom-right",
-    "--_dialog-radius-end-end",
-    "--_dialog-radius-end-start",
-    "--_dialog-radius-start-end",
-    "--_dialog-radius-start-start",
-    "--_dialog-radius-top-left",
-    "--_dialog-radius-top-right",
     "--astryx-dialog-padding",
     "--astryx-dialog-padding-block-end",
     "--astryx-dialog-padding-block-start",
@@ -185,38 +185,6 @@
             "value": "var(--radius-container)"
           },
           {
-            "prop": "--_dialog-radius-top-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-top-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-bottom-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-bottom-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-start-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-start-end",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-end-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-end-end",
-            "value": "initial"
-          },
-          {
             "prop": "border-radius",
             "value": "var(--_dialog-radius)"
           },
@@ -246,7 +214,7 @@
           },
           {
             "prop": "animation-duration",
-            "value": "var(--duration-medium-max)"
+            "value": "calc(var(--duration-medium-max) * (1 - var(--_astryx-reduced-motion, 0)))"
           },
           {
             "prop": "animation-timing-function",
@@ -369,40 +337,8 @@
         ],
         "innerCorners": [
           {
-            "prop": "--_container-host-radius",
+            "prop": "--_container-radius",
             "value": "var(--_dialog-radius)"
-          },
-          {
-            "prop": "--_container-host-radius-top-left",
-            "value": "var(--_dialog-radius-top-left)"
-          },
-          {
-            "prop": "--_container-host-radius-top-right",
-            "value": "var(--_dialog-radius-top-right)"
-          },
-          {
-            "prop": "--_container-host-radius-bottom-right",
-            "value": "var(--_dialog-radius-bottom-right)"
-          },
-          {
-            "prop": "--_container-host-radius-bottom-left",
-            "value": "var(--_dialog-radius-bottom-left)"
-          },
-          {
-            "prop": "--_container-host-radius-start-start",
-            "value": "var(--_dialog-radius-start-start)"
-          },
-          {
-            "prop": "--_container-host-radius-start-end",
-            "value": "var(--_dialog-radius-start-end)"
-          },
-          {
-            "prop": "--_container-host-radius-end-start",
-            "value": "var(--_dialog-radius-end-start)"
-          },
-          {
-            "prop": "--_container-host-radius-end-end",
-            "value": "var(--_dialog-radius-end-end)"
           }
         ],
         "inlineWrapper": [
@@ -417,38 +353,6 @@
           {
             "prop": "--_dialog-radius",
             "value": "var(--radius-container)"
-          },
-          {
-            "prop": "--_dialog-radius-top-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-top-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-bottom-right",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-bottom-left",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-start-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-start-end",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-end-start",
-            "value": "initial"
-          },
-          {
-            "prop": "--_dialog-radius-end-end",
-            "value": "initial"
           },
           {
             "prop": "border-radius",
@@ -631,43 +535,43 @@
       "styleLocations": {
         "dialog": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 206
+          "line": 214
         },
         "open": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 267
+          "line": 266
         },
         "openSettled": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 282
+          "line": 281
         },
         "backdrop": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 286
+          "line": 285
         },
         "fullscreen": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 291
+          "line": 290
         },
         "fullscreenOpen": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 303
+          "line": 302
         },
         "fullscreenSafeArea": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 312
+          "line": 311
         },
         "inner": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 324
+          "line": 323
         },
         "innerCorners": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 333
+          "line": 332
         },
         "inlineWrapper": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 346
+          "line": 336
         }
       },
       "keyframes": {
@@ -798,11 +702,11 @@
       "styleLocations": {
         "sizing": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 402
+          "line": 382
         },
         "position": {
           "file": "src/Dialog/Dialog.tsx",
-          "line": 407
+          "line": 387
         }
       },
       "keyframes": {},
@@ -980,14 +884,6 @@
         "background-color": "var(--color-background-surface)",
         "color": "var(--color-text-primary)",
         "--_dialog-radius": "var(--radius-container)",
-        "--_dialog-radius-top-left": "initial",
-        "--_dialog-radius-top-right": "initial",
-        "--_dialog-radius-bottom-right": "initial",
-        "--_dialog-radius-bottom-left": "initial",
-        "--_dialog-radius-start-start": "initial",
-        "--_dialog-radius-start-end": "initial",
-        "--_dialog-radius-end-start": "initial",
-        "--_dialog-radius-end-end": "initial",
         "border-radius": "var(--_dialog-radius)",
         "box-shadow": "var(--shadow-high)",
         "display": "none",
@@ -996,7 +892,7 @@
         "overscroll-behavior": "contain",
         "opacity": "0",
         "animation-duration": [
-          "var(--duration-medium-max)",
+          "calc(var(--duration-medium-max) * (1 - var(--_astryx-reduced-motion, 0)))",
           "200ms"
         ],
         "animation-timing-function": [
@@ -1084,15 +980,7 @@
       "file": "src/Dialog/Dialog.tsx",
       "group": "styles",
       "declarations": {
-        "--_container-host-radius": "var(--_dialog-radius)",
-        "--_container-host-radius-top-left": "var(--_dialog-radius-top-left)",
-        "--_container-host-radius-top-right": "var(--_dialog-radius-top-right)",
-        "--_container-host-radius-bottom-right": "var(--_dialog-radius-bottom-right)",
-        "--_container-host-radius-bottom-left": "var(--_dialog-radius-bottom-left)",
-        "--_container-host-radius-start-start": "var(--_dialog-radius-start-start)",
-        "--_container-host-radius-start-end": "var(--_dialog-radius-start-end)",
-        "--_container-host-radius-end-start": "var(--_dialog-radius-end-start)",
-        "--_container-host-radius-end-end": "var(--_dialog-radius-end-end)"
+        "--_container-radius": "var(--_dialog-radius)"
       }
     },
     "inlineWrapper": {
@@ -1102,14 +990,6 @@
         "padding": "0",
         "background-color": "var(--color-background-surface)",
         "--_dialog-radius": "var(--radius-container)",
-        "--_dialog-radius-top-left": "initial",
-        "--_dialog-radius-top-right": "initial",
-        "--_dialog-radius-bottom-right": "initial",
-        "--_dialog-radius-bottom-left": "initial",
-        "--_dialog-radius-start-start": "initial",
-        "--_dialog-radius-start-end": "initial",
-        "--_dialog-radius-end-start": "initial",
-        "--_dialog-radius-end-end": "initial",
         "border-radius": "var(--_dialog-radius)",
         "box-shadow": "var(--shadow-high)",
         "border-width": [
@@ -1260,14 +1140,14 @@
     "expectedStyleKeys": 20,
     "styleKeyCoveragePercent": 100,
     "dynamicStyleKeys": 2,
-    "declarations": 123,
-    "staticDeclarations": 116,
+    "declarations": 99,
+    "staticDeclarations": 92,
     "dynamicDeclarations": 7,
     "runtimeExpressionDeclarations": 0,
     "unparsed": 0,
     "runtimeExpressionsLogged": 0,
     "keyframes": 2,
-    "tokens": 31,
+    "tokens": 24,
     "coveragePercent": 100
   }
 }
