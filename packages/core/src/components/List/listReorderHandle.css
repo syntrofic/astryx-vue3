@@ -83,3 +83,109 @@
     margin-top: calc((var(--text-body-leading) - 28px) / 2);
   }
 }
+
+/* Astryx Core 0.7.23 ListReorderHandle. Legacy lists without handle options
+ * keep their original 28px control. A grip uses logical edges, so both the
+ * in-row targets and the adaptive gutter mirror in RTL. */
+@layer astryx-base {
+  .astryx-list--grips {
+    --_reorder-reach: max(4px, (24px - 1rem) / 2);
+    --_reorder-bleed-start: 0px;
+    --_reorder-shown: 1;
+    --_reorder-gutter: calc(1rem + 2 * var(--_reorder-reach) - var(--spacing-2));
+  }
+  .astryx-list--grips[data-density="spacious"] {
+    --_reorder-gutter: calc(1rem + 2 * var(--_reorder-reach) - var(--spacing-3));
+  }
+  .astryx-list--grips.astryx-list--grip-flush {
+    --_reorder-gutter: calc(1rem + 2 * var(--_reorder-reach));
+  }
+  .astryx-list--grip-bleed {
+    --_reorder-bleed-start: var(--container-padding-inline-start, 0px);
+  }
+  .astryx-list--grips.astryx-list--grip-start {
+    --_reorder-shown: 0;
+    margin-inline-start: calc(-1 * min(var(--_reorder-gutter), var(--container-padding-inline-start, 0px)));
+    padding-inline-start: var(--_reorder-gutter);
+  }
+  .astryx-list--grips.astryx-list--grip-end {
+    --_reorder-shown: 0;
+    margin-inline-end: calc(-1 * min(var(--_reorder-gutter), var(--container-padding-inline-end, 0px)));
+    padding-inline-end: var(--_reorder-gutter);
+  }
+  .astryx-list-item--grip-space,
+  .astryx-list-item--grip-after-marker {
+    --_reorder-room: calc(max(0px, var(--_reorder-reach) - var(--_item-inset-inline)) + 1rem + var(--spacing-2));
+  }
+  .astryx-list-item.astryx-list-item--grip-space {
+    padding-inline-start: calc(max(var(--_reorder-bleed-start), var(--_item-inset-inline)) + var(--_reorder-shown) * var(--_reorder-room));
+  }
+  .astryx-list-item--grip-after-marker > :first-child {
+    margin-inline-end: var(--_reorder-room);
+  }
+
+  .astryx-list-item__reorder-handle--grip {
+    --_grip-guard: max(0px, var(--_reorder-reach) - var(--_item-inset-inline, 0px));
+    width: 1rem;
+    height: 1rem;
+    margin-block: 0;
+    margin-inline-end: var(--_grip-guard);
+    isolation: isolate;
+  }
+  .astryx-list-item__reorder-handle--grip:focus-visible {
+    outline-offset: calc(max(4px, (24px - 1rem) / 2) - var(--focus-outline-width));
+  }
+  .astryx-list-item__reorder-handle--grip::before {
+    position: absolute;
+    inset: calc(-1 * max(4px, (24px - 1rem) / 2));
+    width: auto;
+    height: auto;
+    z-index: -1;
+    border-radius: 4px;
+    background-color: transparent;
+    box-shadow: none;
+    pointer-events: auto;
+  }
+  .astryx-list-item__reorder-handle--grip > * { pointer-events: none; }
+  .astryx-list-item__reorder-handle--grip[aria-pressed="true"] { background-color: transparent; }
+  .astryx-list-item__reorder-handle--grip[aria-pressed="true"]::before { background-color: var(--color-overlay-pressed); }
+  @media (forced-colors: active) {
+    .astryx-list-item__reorder-handle--grip[aria-pressed="true"]::before { background-color: Highlight; }
+  }
+  .astryx-list-item__reorder-handle--grip.astryx-list-item__reorder-handle--in-row-first-line {
+    margin-top: calc((var(--text-body-leading) - 1rem) / 2);
+  }
+  .astryx-list-item__reorder-handle--leading {
+    margin-inline-start: var(--_grip-guard);
+    margin-inline-end: 0;
+  }
+  .astryx-list-item__reorder-handle--adaptive {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+  .astryx-list-item__reorder-handle--grip[aria-disabled="true"]:not(.astryx-item__end *) { opacity: .5; }
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-list-item__reorder-handle--adaptive { transition-duration: 0s; }
+  }
+  @media not all and (pointer: coarse) {
+    .astryx-list-item--reveal-grip:not(:hover, :focus-within) .astryx-list-item__reorder-handle--adaptive:not([aria-pressed="true"]) { opacity: 0; }
+    .astryx-list-item__reorder-handle--hanging {
+      margin-inline-start: calc(var(--_reorder-reach) - var(--spacing-2));
+      margin-inline-end: calc(-1 * (1rem + var(--_reorder-reach)));
+    }
+    .astryx-list-item__reorder-handle--hanging.astryx-list-item__reorder-handle--leading {
+      margin-inline-start: calc(-1 * (1rem + var(--_reorder-reach)));
+      margin-inline-end: calc(var(--_reorder-reach) - var(--spacing-2));
+    }
+  }
+  @media (pointer: coarse) {
+    .astryx-list--grips { --_reorder-reach: calc((44px - 1rem) / 2); }
+    .astryx-list--grips:is(.astryx-list--grip-start, .astryx-list--grip-end) {
+      --_reorder-shown: 1;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    .astryx-list-item__reorder-handle--hanging:not(.astryx-list-item__reorder-handle--leading) {
+      margin-inline-start: auto;
+    }
+  }
+}

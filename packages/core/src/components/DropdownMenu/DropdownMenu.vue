@@ -899,16 +899,15 @@ defineExpose({
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
-  /* 官方 census 把菜单表面漆记在 dropdown-menu 上；MoreMenu 共享同一菜单
-     元素但 oracle 不记这层漆。scope 只排除 more-menu：内层 PopoverSurfaceBox
-     仍是真正的视觉表面，因此这只是声明所有权对齐，不改变绘制。 */
-  .astryx-dropdown-menu:not(.astryx-more-menu) {
+  /* PopoverSurfaceBox 已经绘制菜单表面。只为独立菜单补背景和阴影，
+     避免在同一边缘重复叠加阴影或强制色边框。 */
+  .astryx-dropdown-menu:not(.astryx-more-menu):where(:not(.astryx-popover *)) {
     background-color: var(--color-background-popover);
     box-shadow: var(--shadow-low);
   }
   /* 强制色模式下 box-shadow 会被移除，用边框作为表面唯一边界（官方同）。 */
   @media (forced-colors: active) {
-    .astryx-dropdown-menu {
+    .astryx-dropdown-menu:where(:not(.astryx-popover *)) {
       border-width: 1px;
       border-style: solid;
       border-color: CanvasText;

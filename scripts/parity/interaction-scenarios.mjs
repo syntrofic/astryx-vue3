@@ -329,13 +329,16 @@ export const scenarios = [
         await image.waitFor({state: 'visible'});
         const before = await image.boundingBox();
         await page.keyboard.press('+');
-        await page.waitForTimeout(350);
-        const zoomed = await image.boundingBox();
-        assert(before && zoomed, 'missing photo geometry around zoom');
-        assert(zoomed.width > before.width + 1 || zoomed.height > before.height + 1,
-          `photo geometry did not grow after + (${JSON.stringify({before, zoomed})})`);
+        assert(before, 'missing photo geometry before zoom');
+        await waitFor(async () => {
+          const zoomed = await image.boundingBox();
+          return zoomed && (zoomed.width > before.width + 1 || zoomed.height > before.height + 1);
+        }, 'photo geometry did not grow after +');
         await page.keyboard.press('0');
-        await page.waitForTimeout(350);
+        await waitFor(async () => {
+          const fitted = await image.boundingBox();
+          return fitted && Math.abs(fitted.width - before.width) < 1 && Math.abs(fitted.height - before.height) < 1;
+        }, 'photo geometry did not return to fitted size after 0');
       });
       await check('a zoomed pointer pan changes the photo position', async () => {
         await page.keyboard.press('+');

@@ -6,13 +6,14 @@
  * @position 契约 §7（SSR 冒烟 + 变体 + 关键交互 + v-model/update:value）。
  */
 
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, vi} from 'vitest';
 import {createSSRApp, h, nextTick} from 'vue';
 import {renderToString} from '@vue/server-renderer';
 import {mount} from '@vue/test-utils';
 
 import DateRangeInput from './DateRangeInput.vue';
 import type {DateRange} from './DateRangeInput.types';
+import type {DateRangeInputPresentation} from './index';
 
 async function renderSsr(props: Record<string, unknown>): Promise<string> {
   const app = createSSRApp({render: () => h(DateRangeInput, props as never)});
@@ -20,6 +21,78 @@ async function renderSsr(props: Record<string, unknown>): Promise<string> {
 }
 
 const RANGE: DateRange = {start: '2026-01-01', end: '2026-01-31'};
+
+describe('DateRangeInput presentation', () => {
+  it.each<DateRangeInputPresentation>(['popover', 'adaptive-bottom-sheet', 'bottom-sheet'])(
+    'keeps %s out of the DOM until activated', async presentation => {
+      const html = await renderSsr({label: 'Range', presentation});
+      expect(html).not.toContain(' presentation=');
+      expect(html).not.toContain('<dialog');
+      expect(html).toContain('aria-expanded="false"');
+    },
+  );
+
+  it('defers a reversed pair of day picks until Apply, with no popover aria-controls', async () => {
+    const wrapper = mount(DateRangeInput, {
+      props: {label: 'Book', presentation: 'bottom-sheet', value: RANGE},
+      attachTo: document.body,
+    });
+    try {
+      const trigger = wrapper.get('.astryx-date-range-input__trigger');
+      await trigger.trigger('click');
+      await nextTick();
+      expect(trigger.attributes('aria-expanded')).toBe('true');
+      expect(trigger.attributes('aria-controls')).toBeUndefined();
+      const sheet = wrapper.get('.astryx-date-range-input__sheet');
+      expect(sheet.get('h2').text()).toBe('Book');
+      const apply = sheet.get('.astryx-date-range-input__sheet-footer button');
+      expect(apply.text()).toContain('Apply');
+      await sheet.get('button[data-date="2026-01-19"]').trigger('click');
+      expect(apply.attributes('aria-disabled')).toBe('true');
+      await sheet.get('button[data-date="2026-01-07"]').trigger('click');
+      expect(wrapper.emitted('change')).toBeUndefined();
+      await apply.trigger('click');
+      expect(wrapper.emitted('change')).toEqual([[{start: '2026-01-07', end: '2026-01-19'}]]);
+      expect(trigger.attributes('aria-expanded')).toBe('false');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('chooses the adaptive sheet by primary pointer, drops a dismissed draft and applies a preset once', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query,
+      addEventListener() {}, removeEventListener() {},
+    }));
+    const wrapper = mount(DateRangeInput, {
+      props: {label: 'Period', presentation: 'adaptive-bottom-sheet', value: null,
+        presets: [{label: 'January', getRange: () => RANGE}]},
+      attachTo: document.body,
+    });
+    try {
+      await nextTick();
+      const trigger = wrapper.get('.astryx-date-range-input__trigger');
+      await trigger.trigger('click');
+      const preset = '.astryx-date-range-input__preset-row button';
+      const apply = '.astryx-date-range-input__sheet-footer button';
+      await wrapper.get(preset).trigger('click');
+      expect(wrapper.get(preset).attributes('aria-current')).toBe('true');
+      await trigger.trigger('click');
+      await trigger.trigger('click');
+      expect(wrapper.get(preset).attributes('aria-current')).toBeUndefined();
+      expect(wrapper.emitted('change')).toBeUndefined();
+      await wrapper.get(preset).trigger('click');
+      await wrapper.get(apply).trigger('click');
+      expect(wrapper.emitted('change')).toEqual([[RANGE]]);
+      await wrapper.setProps({presentation: 'popover'});
+      await trigger.trigger('click');
+      expect(trigger.attributes('aria-controls')).toBeTruthy();
+    } finally {
+      wrapper.unmount();
+      vi.unstubAllGlobals();
+    }
+  });
+});
 
 describe('DateRangeInput — SSR', () => {
   it('渲染 Field 外壳 + 控件盒 + 日历切换 + 触发器', async () => {

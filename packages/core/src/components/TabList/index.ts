@@ -20,6 +20,7 @@ import './tab-extra.css';
 export type {
   TabListProps,
   TabListOverflow,
+  TabListEdge,
 } from './TabList.types';
 export type {TabProps} from './Tab.types';
 export type {TabMenuProps, TabMenuOption} from './TabMenu.types';

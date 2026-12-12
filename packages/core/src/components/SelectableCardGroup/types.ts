@@ -1,11 +1,9 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import type {Ref, VNodeChild} from 'vue';
+import type {VNodeChild} from 'vue';
 import type {FieldPartStyleProps} from '../Field/fieldParts';
 import type {SelectableCardProps} from '../SelectableCard';
 
 interface GroupOptions extends FieldPartStyleProps {
-  /** Ref forwarded to the group element (role radiogroup or group). */
-  ref?: Ref<HTMLDivElement>;
   label: string;
   isLabelHidden?: boolean;
   description?: string;

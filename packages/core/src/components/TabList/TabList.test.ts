@@ -9,6 +9,7 @@ import {mount} from '@vue/test-utils';
 import TabList from './TabList.vue';
 import Tab from './Tab.vue';
 import TabMenu from './TabMenu.vue';
+import type {TabListEdge} from './index';
 
 async function render(
   props: Record<string, unknown> = {},
@@ -74,6 +75,27 @@ describe('TabList', () => {
   it('overflow=visible 时 strip 不带 scroll 类', async () => {
     const html = await render({value: 'home', overflow: 'visible'});
     expect(html).not.toContain('astryx-tab-strip--scroll');
+  });
+
+  it.each<[TabListEdge, boolean, boolean, boolean]>([
+    ['padded', false, false, false],
+    ['bleed', false, false, true],
+    ['outset', true, true, false],
+    ['outsetStart', true, false, false],
+    ['outsetEnd', false, true, false],
+  ])('edge=%s aligns the requested logical sides and overrides isFullBleed', async (edge, start, end, bleed) => {
+    const html = await render({value: 'a', edge, isFullBleed: !bleed});
+    expect(html.includes('astryx-tab-list--outset-start')).toBe(start);
+    expect(html.includes('astryx-tab-list--outset-end')).toBe(end);
+    expect(html.includes('astryx-tab-list--full-bleed')).toBe(bleed);
+    expect(html.includes('astryx-tab-strip--full-bleed')).toBe(bleed);
+    expect(html).not.toContain(' edge=');
+  });
+
+  it('fill ignores outset alignment while retaining the divider and explicit bleed', async () => {
+    const props = {value: 'a', layout: 'fill', hasDivider: true};
+    expect(await render({...props, edge: 'outset'})).not.toContain('astryx-tab-list--outset');
+    expect(await render({...props, edge: 'bleed'})).toContain('astryx-tab-list--full-bleed');
   });
 
   it('nav 模式 Tab 用 aria-current；tabs 模式用 role=tab + aria-selected + aria-controls', () => {

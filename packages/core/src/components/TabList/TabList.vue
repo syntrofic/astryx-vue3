@@ -89,7 +89,7 @@ const props = withDefaults(defineProps<TabListProps>(), {
   size: undefined,
   layout: 'hug',
   hasDivider: false,
-  isFullBleed: false,
+  isFullBleed: undefined,
   role: undefined,
   overflow: 'auto',
   xstyle: undefined,
@@ -104,6 +104,8 @@ const t = useComponentTranslator();
 /** 官方 useSize(sizeProp, 'md')。 */
 const size = useSize<TabListSize>(() => props.size, 'md');
 const layout = computed<TabListLayout>(() => props.layout);
+const edge = computed(() => props.edge ?? (props.isFullBleed ? 'bleed' : 'padded'));
+const isOutset = computed(() => layout.value !== 'fill' && edge.value.startsWith('outset'));
 const isTabList = computed(() => props.role === 'tablist');
 const hasScroll = computed(() => props.overflow !== 'visible');
 const wrapperTag = computed(() => (isTabList.value ? 'div' : 'nav'));
@@ -295,7 +297,9 @@ const rootClass = computed(() =>
     themedData.value.class,
     layout.value === 'fill' && 'astryx-tab-list--fill',
     props.hasDivider && 'astryx-tab-list--divider',
-    props.isFullBleed && 'astryx-tab-list--full-bleed',
+    edge.value === 'bleed' && 'astryx-tab-list--full-bleed',
+    isOutset.value && edge.value !== 'outsetEnd' && 'astryx-tab-list--outset-start',
+    isOutset.value && edge.value !== 'outsetStart' && 'astryx-tab-list--outset-end',
     props.className,
   ),
 );
@@ -316,7 +320,7 @@ const stripClass = computed(() =>
   cx(
     'astryx-tab-strip',
     hasScroll.value && 'astryx-tab-strip--scroll',
-    props.isFullBleed && 'astryx-tab-strip--full-bleed',
+    edge.value === 'bleed' && 'astryx-tab-strip--full-bleed',
     hasScroll.value && overflowStart.value && overflowEnd.value && 'astryx-tab-strip--fade-both',
     hasScroll.value && overflowStart.value && !overflowEnd.value && 'astryx-tab-strip--fade-start',
     hasScroll.value && overflowEnd.value && !overflowStart.value && 'astryx-tab-strip--fade-end',
@@ -333,7 +337,11 @@ function arrowClass(side: 'start' | 'end'): string {
 
 const warn = createDevWarnings();
 function warnInvalidTabContent(): void {
-  if (import.meta.env?.PROD || !isTabList.value || !stripEl.value) return;
+  if (import.meta.env?.PROD) return;
+  if (props.edge != null && props.isFullBleed != null) {
+    warn('TabList', 'Both edge and the deprecated isFullBleed were supplied. edge takes precedence.', 'edge');
+  }
+  if (!isTabList.value || !stripEl.value) return;
   const stranger = Array.from(stripEl.value.children).find(child => child.getAttribute('role') !== 'tab');
   if (stranger) {
     warn('TabList',

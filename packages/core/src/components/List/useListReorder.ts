@@ -11,7 +11,7 @@ import {isHTMLElement, isShownAsPopover} from '../../composables/nodeType';
 import {armClickGuard} from '../../utils/clickGuard';
 import {devWarn} from '../../composables/devWarning';
 import {edgeAutoscroll} from '../../utils/edgeAutoscroll';
-import type {Reorderable, ReorderKey} from '../../reorderable/createReorderable';
+import type {Reorderable, ReorderHandleOptions, ReorderKey} from '../../reorderable/createReorderable';
 import {
   REORDER_ENGINE,
   type ListReorderBinding,
@@ -34,6 +34,7 @@ export interface ListReorder {
   instructionsId: string;
   instructions: ComputedRef<string>;
   enabled: ComputedRef<boolean>;
+  handle: ComputedRef<ReorderHandleOptions | undefined>;
   activeKey: ShallowRef<ReorderKey | null>;
   activeHandle: ComputedRef<HTMLButtonElement | null>;
   hints: ComputedRef<{up: string; down: string; done: string}>;
@@ -497,6 +498,7 @@ export function useListReorder(
     instructionsId,
     instructions: computed(() => t('@astryx.list.reorderHint')),
     enabled: computed(() => options.value != null),
+    handle: computed(() => options.value?.handle),
     activeKey,
     activeHandle: computed(() => {
       // A Vue patch can replace the handle while keeping its item key.

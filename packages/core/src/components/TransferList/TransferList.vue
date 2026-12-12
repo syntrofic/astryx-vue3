@@ -24,7 +24,7 @@ import TransferDisabledReorderTooltip from './TransferDisabledReorderTooltip.vue
 import type {TransferListOption, TransferListProps} from './TransferList.types';
 
 defineOptions({inheritAttrs: false});
-const props = defineProps<TransferListProps<T>>();
+const props = withDefaults(defineProps<TransferListProps<T>>(), {emptySearchText: undefined});
 const emit = defineEmits<{change: [value: T[]]; 'update:value': [value: T[]]}>();
 defineSlots<{option?(args: {option: TransferListOption<T>; side: Side}): VNodeChild}>();
 const attrs = useAttrs();
@@ -164,10 +164,8 @@ function search(value: string) {
 }
 const owner = computed(() => props.reorderable ? reorderableOptions(toRaw(props.reorderable)) : undefined);
 const isOrdering = computed(() => props.reorderable != null && normalized.value === '');
-// The 0.7.23 handle settings also apply to the positions reserved while a
-// filter hides handles. Older Lab handles omit these settings.
-type Handle = {placement?: 'start' | 'end'; revealBehavior?: 'always' | 'adaptive'};
-const handle = computed(() => (owner.value as {handle?: Handle} | undefined)?.handle);
+// While search pauses reordering, keep the space reserved by the handles.
+const handle = computed(() => owner.value?.handle);
 const atStart = computed(() => handle.value?.placement === 'start');
 const alwaysShown = computed(() => handle.value?.revealBehavior !== 'adaptive');
 const hangRoom = computed(() => !props.reorderable || alwaysShown.value ? undefined :
@@ -194,7 +192,7 @@ function reorderSelected({key, to}: ReorderMove<T>) {
   owner.value?.onReorder({key, to: next.indexOf(key)});
 }
 const reorderable = computed(() => isOrdering.value && props.reorderable ? adaptReorderable(toRaw(props.reorderable), {
-  onReorder: reorderSelected, isReorderable: canMove,
+  onReorder: reorderSelected, isReorderable: canMove, handle: handle.value ?? {},
 }) : undefined);
 const OptionContent = defineComponent({
   props: {render: {type: Function as PropType<() => VNodeChild>, required: true}},

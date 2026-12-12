@@ -26,7 +26,7 @@ export type {CalendarSystem, Catalog, InternationalizationContextValue, Internat
 
 // 重排
 export {createReorderable} from './reorderable';
-export type {Reorderable, ReorderableOptions, ReorderMove} from './reorderable';
+export type {Reorderable, ReorderableOptions, ReorderHandleOptions, ReorderMove} from './reorderable';
 
 // 组件（111）
 export {AlertDialog, useImperativeAlertDialog} from './components/AlertDialog';
@@ -88,7 +88,7 @@ export type {ContextMenuCheckboxItemProps, ContextMenuDividerData, ContextMenuDi
 export {clampIndex, createMonthModel, dateInMonth, DateInput, DEFAULT_MONTH_REACH, hasEditableDateSegments, monthLabels, MonthScroller, MonthYearWheels, useTypedDateField, Wheel} from './components/DateInput';
 export type {DateInputEntryError, DateInputFormat, DateInputNativePicker, DateInputPresentation, DateInputProps, DateInputSize, DateInputStatus, DateInputStatusType, EntryErrorBehavior, PickerPresentation} from './components/DateInput';
 export {DateRangeInput} from './components/DateRangeInput';
-export type {DateRangeInputProps, DateRangeInputSize, DateRangeInputStatus, DateRangeInputStatusType, DateRangePreset} from './components/DateRangeInput';
+export type {DateRangeInputPresentation, DateRangeInputProps, DateRangeInputSize, DateRangeInputStatus, DateRangeInputStatusType, DateRangePreset} from './components/DateRangeInput';
 export {DateTimeInput} from './components/DateTimeInput';
 export type {DateTimeInputHourFormat, DateTimeInputNativePicker, DateTimeInputPresentation, DateTimeInputProps, DateTimeInputSize, DateTimeInputStatus, DateTimeInputStatusType, DateTimeInputTimeIncrement, DateTimeInputTimeOptionInterval, ISODateTimeString} from './components/DateTimeInput';
 export {Dialog, DialogHeader, useImperativeDialog} from './components/Dialog';
@@ -203,7 +203,7 @@ export type {CreateSwipeOptions, SwipeAction, SwipeAttachment, SwipeBridge, Swip
 export {Switch} from './components/Switch';
 export type {SwitchChangeEvent, SwitchFocusEvent, SwitchLabelPosition, SwitchLabelSpacing, SwitchProps, SwitchSize, SwitchStatus, SwitchStatusType} from './components/Switch';
 export {Tab, TabList, TabMenu, useTabListContext} from './components/TabList';
-export type {TabListContextValue, TabListLayout, TabListOverflow, TabListPattern, TabListProps, TabListSize, TabMenuOption, TabMenuProps, TabProps} from './components/TabList';
+export type {TabListContextValue, TabListEdge, TabListLayout, TabListOverflow, TabListPattern, TabListProps, TabListSize, TabMenuOption, TabMenuProps, TabProps} from './components/TabList';
 export {DEFAULT_MIN_COLUMN_WIDTH, generateColumns, paginateData, proportional, resolveColumnWidths, resolveContextActions, Table, TableBody, TableCell, TableContext, TableFooter, TableHeader, TableHeaderCell, TableRow, TableSelectionToolbar, toSearchFilters, useBaseTablePlugins, useTableColumnResize, useTableColumnSettings, useTableColumnSettingsState, useTableColumnsVirtualization, useTableContext, useTableFiltering, useTableFilterState, useTableGroupedRows, useTableInfiniteScroll, useTablePagination, useTableRowExpansion, useTableRowIndex, useTableRowStatus, useTableRowsVirtualization, useTableSelection, useTableSelectionState, useTableSortable, useTableSortableState, useTableStickyColumns, useTableTreeData, useTableTreeState} from './components/Table';
 export type {BaseTableProps, BodyCellRenderProps, BodyRowRenderProps, ColumnSettingsOption, ColumnWidth, HeaderCellRenderProps, HeaderRowRenderProps, ProportionalWidth, ScrollWrapperRenderProps, TableBodyProps, TableCellProps, TableColumn, TableColumnAlign, TableContextAction, TableContextActions, TableContextValue, TableDensity, TableDividers, TableFilterFieldRef, TableFilterState, TableFilterValue, TableFilterVariant, TableFooterProps, TableHeaderCellProps, TableHeaderProps, TablePlugin, TablePluginRenderState, TableProps, TableRenderContext, TableRenderProps, TableRowContext, TableRowParity, TableRowPlacement, TableRowProps, TableRowStatus, TableRowStatusColor, TableSelectionState, TableSelectionToolbarProps, TableSemanticRowStatus, TableSortableColumnConfig, TableSortComparator, TableSortDirection, TableSortEntry, TableSortState, TableTextOverflow, TableTreeRowMeta, TableVerticalAlign, TableVirtualizationCapability, UseTableColumnResizeConfig, UseTableColumnSettingsConfig, UseTableColumnSettingsStateConfig, UseTableColumnSettingsStateReturn, UseTableColumnsVirtualizationConfig, UseTableFilteringConfig, UseTableFilterStateResult, UseTableGroupedRowsConfig, UseTableGroupedRowsResult, UseTableInfiniteScrollConfig, UseTablePaginationConfig, UseTableRowExpansionConfig, UseTableRowIndexConfig, UseTableRowStatusConfig, UseTableRowsVirtualizationConfig, UseTableSelectionConfig, UseTableSelectionStateConfig, UseTableSelectionStateResult, UseTableSortableConfig, UseTableSortableStateConfig, UseTableSortableStateResult, UseTableStickyColumnsConfig, UseTableTreeDataConfig, UseTableTreeStateConfig, UseTableTreeStateResult} from './components/Table';
 export {Text, useTruncation} from './components/Text';

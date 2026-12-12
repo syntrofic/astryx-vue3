@@ -165,6 +165,14 @@ const listAttrs = computed(() => {
   return out;
 });
 
+// Only an adaptive grip that can hang outside the row needs a gutter.
+const reorderGutter = computed(() => {
+  const handle = reorder.handle.value;
+  if (handle?.revealBehavior !== 'adaptive' || edge.value === 'bleed' || edge.value === 'outset') return null;
+  if (handle.placement === 'start' && props.listStyle !== 'none') return null;
+  return handle.placement === 'start' ? 'astryx-list--grip-start' : 'astryx-list--grip-end';
+});
+
 /** 官方 stylex.props 参数顺序：list → noInlineClip/… → numberColumns → …xstyle。 */
 const listClass = computed(() =>
   cx(
@@ -176,6 +184,10 @@ const listClass = computed(() =>
     reachesContainerPadding.value && 'astryx-list--reaches-container',
     edge.value === 'bleed' && !hasHeader.value && 'astryx-list--bleed',
     props.animatedLayout != null && 'astryx-list--animated',
+    reorder.handle.value && 'astryx-list--grips',
+    reorder.handle.value && edge.value === 'bleed' && 'astryx-list--grip-bleed',
+    reorderGutter.value,
+    reorderGutter.value && edge.value === 'flush' && 'astryx-list--grip-flush',
     isStatic.value && 'astryx-list--static',
     props.className,
     callerClass.value,

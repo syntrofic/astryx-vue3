@@ -411,6 +411,8 @@ export type StoredComponentIconValue =
 
 /** 组件的可主题化图标槽，按槽位名索引。槽名表达「为什么该组件有图标」而非图稿。 */
 export interface ComponentIconSlotMap {
+  /** List row reorder grip. */
+  'list-reorder-handle': true;
   /** CodeBlock 的复制按钮。`copied` 在复制反馈显示期间为 true。 */
   'code-block-copy': {readonly copied: boolean};
   /** Timestamp hover card 行的复制按钮。`copied` 在复制反馈显示期间为 true。 */

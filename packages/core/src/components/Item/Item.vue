@@ -95,6 +95,7 @@ import {
   provideItemLabelNeeded,
   provideItemListRow,
   provideItemTrailing,
+  useItemControlEdge,
   useItemLabelNeeded,
   useItemListRow,
   useItemMarkerColumns,
@@ -254,6 +255,7 @@ useDevWarning(
 const itemListRow = useItemListRow();
 const itemMarkerColumns = useItemMarkerColumns();
 const itemTrailing = useItemTrailing();
+const itemControlEdge = useItemControlEdge();
 const itemLabelNeeded = useItemLabelNeeded();
 
 // ---------------------------------------------------------------------------
@@ -846,6 +848,9 @@ function renderInner(): VNodeChild[] {
   if (markerRendered) pushContent(out, markerNode);
 
   const nodes: VNodeChild[] = [];
+  if (itemControlEdge.value === 'start' && isRenderable(itemTrailing.value)) {
+    pushContent(nodes, itemTrailing.value);
+  }
   if (hasStartContent.value) {
     nodes.push(
       h(
@@ -876,7 +881,7 @@ function renderInner(): VNodeChild[] {
       ),
     );
   }
-  if (isRenderable(itemTrailing.value)) {
+  if (itemControlEdge.value === 'end' && isRenderable(itemTrailing.value)) {
     pushContent(nodes, itemTrailing.value);
   }
 

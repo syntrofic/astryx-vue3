@@ -19,4 +19,4 @@ const selected = ref<string[]>(['name']);
 
 Use the `option` scoped slot with `{option, side}` or pass `renderOption` to customize each row. `emptySearchText` accepts a string or Vue node. A list ref exposes the root group as `el`. The selector passes field container styles to `ComplexSelector`.
 
-Reordering uses Core List and its shared `createReorderable` handle. Filtering pauses reordering. The Lab exports and `noResultsText` alias remain available.
+Reordering uses Core List and its shared `createReorderable` handle. Pass `handle: {placement: 'start', revealBehavior: 'adaptive'}` to show a leading grip on hover or focus, or keep the default visible trailing grip. Filtering pauses reordering and preserves space for the grip. The Lab exports and `noResultsText` alias remain available.

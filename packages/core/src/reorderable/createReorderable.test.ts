@@ -76,10 +76,14 @@ describe('createReorderable cross-copy identity', () => {
   });
 
   it('a second adapter preserves the original owner in startedBy', () => {
-    const owner = createReorderable({onReorder: vi.fn()});
+    const owner = createReorderable({onReorder: vi.fn(), handle: {placement: 'start', revealBehavior: 'adaptive'}});
     const first = adaptReorderable(owner, {onReorder: vi.fn()});
     const second = adaptReorderable(first, {onReorder: vi.fn()});
 
     expect(internalsOf(second).options.startedBy).toBe(internalsOf(owner).options);
+    expect(reorderableOptions(second).handle).toBe(reorderableOptions(owner).handle);
+    const override = adaptReorderable(second, {onReorder: vi.fn(), handle: {placement: 'end'}});
+    expect(reorderableOptions(override).handle).toEqual({placement: 'end'});
+    expect(reorderableOptions(owner).handle).toEqual({placement: 'start', revealBehavior: 'adaptive'});
   });
 });

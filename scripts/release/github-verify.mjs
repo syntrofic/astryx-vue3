@@ -9,6 +9,7 @@ import {
 } from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, extname, join, resolve, sep} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {extract} from 'tar';
 import {build} from 'vite';
 import {listVueSwizzleTargets} from '../swizzle/registry.mjs';
@@ -88,7 +89,7 @@ function checkModules() {
   return [...specifiers];
 }
 
-function verifyCLI() {
+async function verifyCLI() {
   const cli = (...args) => process.platform === 'win32'
     ? execFileSync('cmd.exe', ['/d', '/c', 'node_modules\\.bin\\syntrofic.cmd', ...args], {cwd: app, encoding: 'utf8'})
     : run('node_modules/.bin/syntrofic', ...args);
@@ -97,15 +98,11 @@ function verifyCLI() {
   cli('doctor');
   assert.match(cli('component', 'Button'), /Button/);
   assert.match(cli('template', '--list'), /dashboard/);
-  const targets = listVueSwizzleTargets(root).map(({component, packageName, exportPath}) => ({component, packageName, exportPath}));
-  run('--input-type=module', '-e', `
-    import assert from 'node:assert/strict';
-    import {releaseSwizzleSource} from './vendor/astryx-vue3/cli/src/swizzle.mjs';
-    const source = releaseSwizzleSource();
-    assert.deepEqual(source.targets.map(({component, packageName, exportPath}) =>
-      ({component, packageName, exportPath})), ${JSON.stringify(targets)});
-    for (const target of source.targets) assert.equal(source.plan(target).version, ${JSON.stringify(version)});
-  `);
+  const {releaseSwizzleSource} = await import(pathToFileURL(join(vendor, 'cli/src/swizzle.mjs')));
+  const source = releaseSwizzleSource();
+  const key = ({component, packageName, exportPath}) => ({component, packageName, exportPath});
+  assert.deepEqual(source.targets.map(key), listVueSwizzleTargets(root).map(key));
+  for (const target of source.targets) assert.equal(source.plan(target).version, version);
   const result = JSON.parse(cli('swizzle', 'CodeBlock', '--output', './src/local', '--json'));
   assert(result.data.filesCopied > 0);
   for (const path of ['index.ts', 'src/components/CodeBlock/CodeBlock.vue']) {
@@ -204,7 +201,7 @@ async function verifyConsumer() {
   assert(assets.some(item => item.fileName.endsWith('.css') && String(item.source).includes('.astryx-button')));
   assert(assets.some(item => item.fileName.endsWith('.woff2')));
   console.log('TypeScript and production Vite build passed.');
-  verifyCLI();
+  await verifyCLI();
   console.log('CLI version, init, doctor, component, templates, all source plans and CodeBlock copy passed.');
 }
 

@@ -15,6 +15,10 @@ describe('SelectableCardGroup', () => {
     expect(group.get('input[type="hidden"]').attributes()).toMatchObject({name: 'plan', value: 'basic'});
     const radios = group.findAll<HTMLInputElement>('input[type="radio"]');
     expect(radios.map(radio => radio.element.checked)).toEqual([true, false]);
+    await radios[1]!.trigger('keydown', {key: 'Tab'});
+    expect(radios[0]!.element.tabIndex).toBe(-1);
+    await radios[1]!.trigger('focusout');
+    expect(radios[0]!.element.tabIndex).toBe(0);
     await radios[1]!.trigger('keydown', {key: 'Enter'});
     expect(onChange).toHaveBeenCalledWith('pro');
     await group.setProps({value: 'pro'});
@@ -29,7 +33,7 @@ describe('SelectableCardGroup', () => {
     const onChange = vi.fn();
     const group = mount(SelectableCardGroup, {
       props: {label: 'Plan', type: 'singleClearable', value: 'pro', onChange},
-      slots: {default: () => h(SelectableCard, {value: 'pro', label: 'Pro'})},
+      slots: {default: () => ['pro', 'basic'].map(value => h(SelectableCard, {value, label: value}))},
     });
     const input = group.get<HTMLInputElement>('input[type="radio"]');
     await input.trigger('keydown', {key: 'Enter'});
@@ -38,13 +42,16 @@ describe('SelectableCardGroup', () => {
     expect(onChange.mock.calls).toEqual([[null]]);
     await group.setProps({value: null});
     expect(input.element.checked).toBe(false);
+    expect(group.findAll<HTMLInputElement>('input[type="radio"]').map(r => r.element.tabIndex)).toEqual([0, -1]);
     group.unmount();
   });
 
   it('accepts multiple and the previous Lab selectionMode and item API', async () => {
     for (const mode of [{type: 'multiple'}, {selectionMode: 'multiple'}] as const) {
       const onChange = vi.fn();
+      // JSDOM dispatches change on native checkbox activation only while connected.
       const group = mount(SelectableCardGroup, {
+        attachTo: document.body,
         props: {label: 'Plan', value: ['a'], onChange, ...mode},
         slots: {default: () => h(SelectableCardGroupItem, {label: 'More', value: 'b'})},
       });

@@ -137,10 +137,20 @@ export function useItemMarkerColumns(): ComputedRef<VNodeChild> {
 export const ItemTrailingContext: InjectionKey<ComputedRef<VNodeChild>> =
   Symbol('ItemTrailingContext');
 
+// Retain the existing injection key and default trailing position. A list
+// can also place its control after the marker and before the start slot.
+const itemControlEdge: InjectionKey<ComputedRef<'start' | 'end'>> = Symbol('ItemControlEdge');
+
 export function provideItemTrailing(
   value: ItemContextValue<VNodeChild>,
+  edge: ItemContextValue<'start' | 'end'> = 'end',
 ): void {
   provide(ItemTrailingContext, asComputed(value));
+  provide(itemControlEdge, asComputed(edge));
+}
+
+export function useItemControlEdge(): ComputedRef<'start' | 'end'> {
+  return inject(itemControlEdge, defaultComputed<'start' | 'end'>('end'));
 }
 
 export function useItemTrailing(): ComputedRef<VNodeChild> {

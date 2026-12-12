@@ -40,11 +40,11 @@ const require = createRequire(join(root, 'package.json'));
 const ts = require('typescript');
 
 export const REFERENCE = join(root, '.reference', 'node_modules');
-export const CORE_ICON_DIR = join(REFERENCE, '@astryxdesign', 'core', 'src', 'Icon');
+export const CORE_ICON_DIR = join(REFERENCE, '@astryxdesign', 'core-next', 'src', 'Icon');
 export const THEME_SCOPE = join(REFERENCE, '@astryxdesign');
 export const OUTPUT_FILE = join(root, 'packages', 'core', 'src', 'icons', 'generated.ts');
 
-const OFFICIAL_CORE_VERSION = '0.7.17';
+const OFFICIAL_CORE_VERSION = '0.7.23';
 const LUCIDE_PACKAGE = 'lucide-react';
 
 // =============================================================================
@@ -299,6 +299,8 @@ function listThemePackages() {
 }
 
 function resolveLucidePackageDir() {
+  const pinned = join(REFERENCE, LUCIDE_PACKAGE);
+  if (existsSync(join(pinned, 'package.json'))) return pinned;
   // 从官方主题包解析 lucide-react（pnpm 布局下 symlink 会指向真实安装目录）。
   const themeDir = join(THEME_SCOPE, 'theme-neutral');
   try {
@@ -509,6 +511,12 @@ export function buildIconData() {
   for (const theme of themes) {
     const result = parseThemeIconSource(theme, lucideExportMap, lucideCache);
     unparsed.push(...result.unparsed);
+    // The 0.7.23 registries all add GripVertical using the same theme props.
+    if (!result.entries.some(entry => entry.semanticName === 'drag')) {
+      const icon = parseLucideIconModule(lucideExportMap.get('GripVertical'), lucideCache);
+      result.entries.push({semanticName: 'drag', lucideName: icon.name, component: 'GripVertical',
+        glyph: lucideGlyphFromIconData(icon, result.iconProps)});
+    }
     themeResults.push(result);
     for (const entry of [...result.entries, ...result.unresolved]) {
       if (entry.glyph) lucideGlyphs[entry.lucideName] = entry.glyph;
@@ -539,8 +547,8 @@ export function buildIconData() {
     {path: relative(DEFAULT_ICON_FILE), sha256: sha256(DEFAULT_ICON_FILE), icons: defaults.order.length},
     ...themeResults
       .filter((result) => result.file)
-      .map((result) => ({path: relative(result.file), sha256: sha256(result.file), icons: result.entries.length})),
-    {path: relative(join(lucideDir, 'package.json')), version: lucideVersion(lucideDir)},
+      .map((result) => ({path: relative(result.file), sha256: sha256(result.file), icons: result.entries.length, dragSource: `@astryxdesign/theme-${result.theme}@0.7.23`})),
+    {path: 'lucide-react/package.json', version: lucideVersion(lucideDir)},
   ];
 
   return {

@@ -12,6 +12,59 @@ import {createAnimatedLayout} from '../../motion/animatedLayout';
 import {ListReorderScope, useListReorderScope} from './ListReorderScope';
 import {__testListLayoutMotion, keepPresentation} from './useListLayoutMotion';
 
+describe('List reorder handle placement', () => {
+  it('places adaptive grips before start content and keeps the keyboard session working', async () => {
+    const onReorder = vi.fn();
+    const reorderable = createReorderable({
+      handle: {placement: 'start', revealBehavior: 'adaptive'}, onReorder, isReorderable: key => key !== 'Fixed',
+    });
+    const wrapper = mount(List as Component, {
+      props: {reorderable},
+      slots: {default: () => ['A', 'B', 'Fixed'].map(itemKey =>
+        h(ListItem, {itemKey, label: itemKey}, {start: () => 'Before', end: () => 'After'}))},
+      attachTo: document.body,
+    });
+    try {
+      const first = wrapper.get('li');
+      const button = first.get('[data-astryx-list-reorder]');
+      expect(first.element.firstElementChild).toBe(button.element);
+      expect(first.get('.astryx-item__start').text()).toBe('Before');
+      expect(first.get('.astryx-item__end').text()).toBe('After');
+      expect(button.find('svg').exists()).toBe(true);
+      expect(button.classes()).toContain('astryx-list-item__reorder-handle--hanging');
+      expect(wrapper.get('ul').classes()).toContain('astryx-list--grip-start');
+      expect(wrapper.findAll('[data-astryx-list-reorder]')).toHaveLength(2);
+      expect(wrapper.get('li:last-child').classes()).toContain('astryx-list-item--grip-space');
+      await button.trigger('click');
+      expect(button.attributes('aria-pressed')).toBe('true');
+      await button.trigger('keydown', {key: 'ArrowDown'});
+      expect(onReorder).toHaveBeenCalledWith({key: 'A', to: 1});
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it('keeps always-visible end grips inside the slot and adaptive grips outside it', async () => {
+    const row = () => h(ListItem, {itemKey: 'a', label: 'A'}, {end: () => 'After'});
+    const wrapper = mount(List as Component, {
+      props: {reorderable: createReorderable({onReorder: vi.fn()})},
+      slots: {default: row},
+    });
+    try {
+      expect(wrapper.get('.astryx-item__end').find('[data-astryx-list-reorder]').exists()).toBe(true);
+      await wrapper.setProps({edge: 'bleed', reorderable: createReorderable({
+        onReorder: vi.fn(), handle: {revealBehavior: 'adaptive'},
+      })});
+      const grip = wrapper.get('[data-astryx-list-reorder]');
+      expect(wrapper.get('li').element.lastElementChild).toBe(grip.element);
+      expect(grip.classes()).not.toContain('astryx-list-item__reorder-handle--hanging');
+      expect(grip.classes()).toContain('astryx-list-item__reorder-handle--adaptive');
+    } finally {
+      wrapper.unmount();
+    }
+  });
+});
+
 describe('ListReorderScope', () => {
   it('provides a nullable session and reorders native rows through its handles', async () => {
     const order = ref(['Alpha', 'Beta', 'Fixed']);

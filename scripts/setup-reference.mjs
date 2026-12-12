@@ -41,6 +41,7 @@ const DEPENDENCIES = {
   // Compare promoted components against the release that exports them in Core.
   '@astryxdesign/core-next': 'npm:@astryxdesign/core@0.7.23',
   ...Object.fromEntries(THEME_SLUGS.map(slug => [`@astryxdesign/theme-${slug}`, REFERENCE_VERSION])),
+  'lucide-react': '1.81.0',
   '@stylexjs/stylex': '^0.19.2',
   react: '^19.3.1',
   'react-dom': '^19.3.1',

@@ -90,6 +90,8 @@ function packageRunner(project) {
   return 'node node_modules/@syntrofic/cli/bin/syntrofic.mjs';
 }
 
+const linkReleaseHelp = 'Extract the matching GitHub release and run node vendor/astryx-vue3/link.mjs.';
+
 function diagnostics(project, catalog) {
   const checks = [];
   const add = (id, status, message, fix) => checks.push({id, status, message, ...(fix ? {fix} : {})});
@@ -100,11 +102,11 @@ function diagnostics(project, catalog) {
   const core = installedVersion(project, '@syntrofic/core');
   const vue = installedVersion(project, 'vue');
   add('vue', vue?.startsWith('3.') && Number(vue.split('.')[1]) >= 5 ? 'ok' : 'fail', vue ? `Vue ${vue}` : 'Vue is missing.', 'Syntrofic requires Vue 3.5 or newer in the Vue 3 series.');
-  add('core', core ? 'ok' : 'fail', core ? `@syntrofic/core ${core}` : 'Syntrofic Core is missing.', 'Extract the GitHub release and run node vendor/astryx-vue3/link.mjs.');
+  add('core', core ? 'ok' : 'fail', core ? `@syntrofic/core ${core}` : 'Syntrofic Core is missing.', core ? undefined : linkReleaseHelp);
   for (const [name, info] of Object.entries(catalog.packages)) {
     const installed = name === 'core' ? core : installedVersion(project, `@syntrofic/${name}`);
     if (installed && installed !== info.version) {
-      add(`version-${name}`, 'fail', `Installed @syntrofic/${name} ${installed}, CLI catalog ${info.version}.`, 'Use the matching Syntrofic packages and CLI.');
+      add(`version-${name}`, 'fail', `Installed @syntrofic/${name} ${installed}, CLI catalog ${info.version}.`, linkReleaseHelp);
     }
   }
   const themeNames = [...new Set([
@@ -112,7 +114,7 @@ function diagnostics(project, catalog) {
     ...['butter', 'chocolate', 'gothic', 'matcha', 'neutral', 'stone', 'y2k'].map(name => `@syntrofic/theme-${name}`),
   ])];
   const themes = themeNames.filter(name => installedVersion(project, name));
-  add('theme', themes.length ? 'ok' : 'warn', themes.length ? themes.join(', ') : 'No installed packaged theme declared.', themes.length ? undefined : 'See syntrofic docs theme for setup. Custom themes can supply their own CSS.');
+  add('theme', themes.length ? 'ok' : 'warn', themes.length ? themes.join(', ') : 'No linked Syntrofic theme found.', themes.length ? undefined : `See ${packageRunner(project)} docs theme for setup. Custom themes can supply their own CSS.`);
   if (core) {
     const guidance = planGuidance(project, core, version, packageRunner(project));
     add('agent-docs', guidance.status === 'current' ? 'ok' : 'fail', `Project guidance is ${guidance.status} (${guidance.place}).`, guidance.status === 'current' ? undefined : `Run ${packageRunner(project)} init.`);
@@ -123,7 +125,7 @@ function diagnostics(project, catalog) {
 function requireCatalogVersion(project, catalog, name) {
   const installed = installedVersion(project, `@syntrofic/${name}`);
   if (installed && installed !== catalog.packages[name].version) {
-    throw new Error(`@syntrofic/${name} ${installed} is installed. This CLI documents ${catalog.packages[name].version}. Install the matching CLI.`);
+    throw new Error(`@syntrofic/${name} ${installed} is installed. This CLI documents ${catalog.packages[name].version}. ${linkReleaseHelp}`);
   }
 }
 
@@ -225,7 +227,7 @@ export async function run(args, {cwd = process.cwd(), loadCatalog = readCatalog,
     }
     if (command === 'init' || command === 'upgrade') {
       const core = installedVersion(project, '@syntrofic/core');
-      if (!core) throw new Error('Run this in a Vue project with @syntrofic/core installed.');
+      if (!core) throw new Error(`Run this in a Vue project with @syntrofic/core linked. ${linkReleaseHelp}`);
       requireCatalogVersion(project, catalog, 'core');
       const {place, status, changes} = planGuidance(project, core, version, packageRunner(project), values.to);
       const applied = command === 'init' || values.apply === true;

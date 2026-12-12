@@ -11,6 +11,7 @@
 export {default as DateRangeInput} from './DateRangeInput.vue';
 export type {
   DateRangeInputProps,
+  DateRangeInputPresentation,
   DateRangeInputSize,
   DateRangeInputStatus,
   DateRangeInputStatusType,

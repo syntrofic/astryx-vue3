@@ -35,7 +35,9 @@
   .astryx-side-nav-item__item:is(:disabled, [aria-disabled='true']) {
     cursor: default;
   }
-  .astryx-side-nav-item__selected {
+  /* The shared interaction overlay sets a transparent background. A selected
+     row must retain its fill in both full and on-demand CSS import orders. */
+  .astryx-side-nav-item__item.astryx-side-nav-item__selected {
     background-color: var(--color-neutral);
     /* 官方 navItemStyles.selected 的 `color: {default: null, …}`：StyleX 的 null
        撤销 navItemStyles.item 的 text-primary（官方选中行没有 color 原子类，
@@ -43,19 +45,16 @@
     color: inherit;
     font-weight: var(--font-weight-medium);
   }
+  .astryx-side-nav-item__item.astryx-side-nav-item__selected:is(:hover, :active, [data-astryx-press]) {
+    background-color: var(--color-neutral);
+    background-image: none;
+  }
   @media (forced-colors: active) {
-    .astryx-side-nav-item__selected {
+    .astryx-side-nav-item__item.astryx-side-nav-item__selected,
+    .astryx-side-nav-item__item.astryx-side-nav-item__selected:is(:hover, :active, [data-astryx-press]) {
       background-color: Highlight;
       color: HighlightText;
     }
-  }
-  .astryx-side-nav-item__selected:active {
-    background-color: var(--color-neutral);
-  }
-  .astryx-side-nav-item__selected[data-astryx-press='on'],
-  .astryx-side-nav-item__selected[data-astryx-press='fading'] {
-    background-color: var(--color-neutral);
-    background-image: none;
   }
   .astryx-side-nav-item__disabled {
     color: var(--color-text-disabled);

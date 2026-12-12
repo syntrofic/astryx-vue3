@@ -48,20 +48,24 @@ const MD_OUT = path.resolve(ROOT, opt('--md', 'docs/api-parity.md'));
 const JSON_ONLY = flag('--json');
 const SHOW_ALL = flag('--verbose');
 const STRICT_SIGNATURES = flag('--strict-signatures') || flag('--strict');
-const KNOWN_FLAGS = new Set(['--json','--no-md','--verbose','--literals','--records','--signatures','--strict-signatures','--strict']);
+const KNOWN_FLAGS = new Set(['--core-next','--json','--no-md','--verbose','--literals','--records','--signatures','--strict-signatures','--strict']);
 const KNOWN_OPTIONS = new Set(['--md','--entries','--tree']);
 const unknown = argv.filter((arg, index) => arg.startsWith('--') && !KNOWN_FLAGS.has(arg) && !KNOWN_OPTIONS.has(arg) && argv[index - 1] !== '--entries' && argv[index - 1] !== '--tree' && argv[index - 1] !== '--md');
 if (unknown.length) throw new Error(`Unknown audit-api-parity option(s): ${unknown.join(', ')}`);
 
-if (STRICT_SIGNATURES && (!flag('--entries') || !flag('--signatures'))) {
-  throw new Error('--strict-signatures requires --entries and --signatures');
+if (flag('--core-next') && (flag('--entries') || flag('--tree'))) {
+  throw new Error('--core-next is a separate Core-only audit. Do not combine it with --entries or --tree.');
+}
+if (STRICT_SIGNATURES && ((!flag('--entries') && !flag('--core-next')) || !flag('--signatures'))) {
+  throw new Error('--strict-signatures requires --entries or --core-next, plus --signatures');
 }
 
-if (flag('--entries')) {
-  const reference = opt('--entries');
+if (flag('--entries') || flag('--core-next')) {
+  const reference = flag('--core-next') ? ROOT : opt('--entries');
   if (!reference || reference.startsWith('--')) throw new Error('--entries requires a pinned Astryx checkout');
   const {auditApiEntrypoints} = await import('./audit-api-entrypoints.mjs');
   const report = auditApiEntrypoints(ROOT, path.resolve(reference), opt('--tree'), {
+    nextCore: flag('--core-next'),
     literals: flag('--literals'),
     records: flag('--records'),
     signatures: flag('--signatures'),

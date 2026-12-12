@@ -7,26 +7,26 @@
   .astryx-transfer-list__panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; min-width: 0; }
   .astryx-transfer-list__panel { display: flex; flex-direction: column; min-width: 0; overflow: hidden; outline-offset: 0; }
   .astryx-transfer-list__panel:focus-visible { outline-offset: calc(-1 * var(--focus-outline-width)); }
-  .astryx-transfer-list__panel--available { border-inline-start-width: var(--border-width); border-inline-start-style: solid; border-inline-start-color: var(--color-border); border-block-start-width: 0; border-block-start-style: solid; border-block-start-color: var(--color-border); }
-  .astryx-transfer-list__panel-header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); padding-block: var(--spacing-2); padding-inline: var(--spacing-3); background-color: transparent; border-block-end-width: var(--border-width); border-block-end-style: solid; border-block-end-color: var(--color-border); }
-  .astryx-transfer-list__panel-body { min-block-size: var(--transfer-list-panel-min-block-size, 12rem); max-block-size: var(--transfer-list-panel-max-block-size, 20rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0; }
-  .astryx-transfer-list__header-action { min-block-size: var(--size-element-sm); }
-  .astryx-transfer-list__group-heading { padding-block: var(--spacing-1); padding-inline: var(--spacing-3); margin-block-start: var(--spacing-1); }
-  .astryx-transfer-list__group-heading:first-child { margin-block-start: 0; }
+  .astryx-transfer-list__panel--available { border-inline-start-width: var(--border-width); border-inline-start-style: solid; border-inline-start-color: var(--color-border); border-top-width: 0; border-top-style: solid; border-top-color: var(--color-border); }
+  .astryx-transfer-list__panel-header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); padding-block: var(--spacing-2); padding-inline: var(--spacing-3); background-color: transparent; border-bottom-width: var(--border-width); border-bottom-style: solid; border-bottom-color: var(--color-border); }
+  .astryx-transfer-list__panel-body { min-height: var(--transfer-list-panel-min-block-size, 12rem); max-height: var(--transfer-list-panel-max-block-size, 20rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0; }
+  .astryx-transfer-list__header-action { min-height: var(--size-element-sm); }
+  .astryx-transfer-list__group-heading { padding-block: var(--spacing-1); padding-inline: var(--spacing-3); margin-top: var(--spacing-1); }
+  .astryx-transfer-list__group-heading:first-child { margin-top: 0; }
   .astryx-transfer-list__item { min-width: 0; padding-inline: var(--spacing-3); }
   .astryx-transfer-list__item.astryx-transfer-list__item--disabled { pointer-events: auto; }
   .astryx-transfer-list__hang-start { padding-inline-start: calc(var(--spacing-3) + 1rem + 2 * max(4px, (24px - 1rem) / 2) - var(--spacing-2)); }
   .astryx-transfer-list__hang-end { padding-inline-end: calc(var(--spacing-3) + 1rem + 2 * max(4px, (24px - 1rem) / 2) - var(--spacing-2)); }
-  .astryx-transfer-list__clear-start { padding-inline-start: var(--spacing-3); }
-  .astryx-transfer-list__shown-start { padding-inline-start: calc(var(--spacing-3) + max(0px, max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2))) + 1rem + var(--spacing-2)); }
+  .astryx-transfer-list .astryx-transfer-list__clear-start { padding-inline-start: var(--spacing-3); }
+  .astryx-transfer-list .astryx-transfer-list__shown-start { padding-inline-start: calc(var(--spacing-3) + max(0px, max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2))) + 1rem + var(--spacing-2)); }
   .astryx-transfer-list__shown-end { margin-inline-end: calc(1rem + max(0px, max(4px, (24px - 1rem) / 2) - var(--_item-inset-inline, var(--spacing-2)))); }
   .astryx-transfer-list__clear-end { margin-inline-end: 0; }
   .astryx-transfer-list__disabled-remove { opacity: 1; }
-  .astryx-transfer-list__empty { display: flex; align-items: center; justify-content: center; min-block-size: var(--transfer-list-panel-min-block-size, 12rem); padding: var(--spacing-4); text-align: center; }
+  .astryx-transfer-list__empty { display: flex; align-items: center; justify-content: center; min-height: var(--transfer-list-panel-min-block-size, 12rem); padding: var(--spacing-4); text-align: center; }
   @media (pointer: coarse) {
     .astryx-transfer-list__hang-start,
-    .astryx-transfer-list__clear-start,
-    .astryx-transfer-list__shown-start { padding-inline-start: calc(var(--spacing-3) + max(0px, (44px - 1rem) / 2 - var(--_item-inset-inline, var(--spacing-2))) + 1rem + var(--spacing-2)); }
+    .astryx-transfer-list .astryx-transfer-list__clear-start,
+    .astryx-transfer-list .astryx-transfer-list__shown-start { padding-inline-start: calc(var(--spacing-3) + max(0px, (44px - 1rem) / 2 - var(--_item-inset-inline, var(--spacing-2))) + 1rem + var(--spacing-2)); }
     .astryx-transfer-list__hang-end { padding-inline-end: var(--spacing-3); }
     .astryx-transfer-list__clear-end { margin-inline-end: calc(var(--spacing-2) + 1rem + max(0px, (44px - 1rem) / 2 - var(--_item-inset-inline, var(--spacing-2)))); }
     .astryx-transfer-list__shown-end { margin-inline-end: calc(1rem + max(0px, (44px - 1rem) / 2 - var(--_item-inset-inline, var(--spacing-2)))); }
@@ -34,9 +34,9 @@
   @container (max-width: 40rem) {
     .astryx-transfer-list__panels { grid-template-columns: minmax(0, 1fr); }
     .astryx-transfer-list__panel { overflow: visible; }
-    .astryx-transfer-list__panel--available { border-inline-start-width: 0; border-block-start-width: var(--border-width); }
+    .astryx-transfer-list__panel--available { border-inline-start-width: 0; border-top-width: var(--border-width); }
     .astryx-transfer-list__panel-header { background-color: var(--color-background-body); }
-    .astryx-transfer-list__panel-body { min-block-size: 0; max-block-size: none; overflow-y: visible; overscroll-behavior: auto; scrollbar-gutter: auto; }
-    .astryx-transfer-list__empty { min-block-size: 0; }
+    .astryx-transfer-list__panel-body { min-height: 0; max-height: none; overflow-y: visible; overscroll-behavior: auto; scrollbar-gutter: auto; }
+    .astryx-transfer-list__empty { min-height: 0; }
   }
 }

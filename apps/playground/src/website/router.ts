@@ -173,12 +173,12 @@ export function resolveRoute(path: string): ResolvedRoute {
       return {page: 'blog', docSlug: pathname.slice('/blog/'.length).replace(/\/$/, ''), section};
     case 'storybook': {
       const docSlug = pathname.slice('/storybook/'.length).replace(/\/$/, '');
-      if (docSlug.startsWith('link?')) return {page: 'storybook', docSlug: '', storyLink: docSlug.slice(5), section};
-      const canvas = /^([^/?]+\/docs(?:\/[^/?]+)*|[^/?]+\/[^/?]+)\/canvas(?:\?(.*))?$/.exec(docSlug);
-      if (canvas) return {page: 'storybook', docSlug: canvas[1], storyCanvas: {settings: canvas[2]}, section};
-      const query = docSlug.indexOf('?');
-      return query < 0 ? {page: 'storybook', docSlug, section}
-        : {page: 'storybook', docSlug: docSlug.slice(0, query), storySettings: docSlug.slice(query + 1), section};
+      // The query was separated above. Preserve it through the iframe link
+      // redirect and the resulting canvas route, including direction and args.
+      if (docSlug === 'link' && query !== undefined) return {page: 'storybook', docSlug: '', storyLink: query, section};
+      const canvas = /^([^/?]+\/docs(?:\/[^/?]+)*|[^/?]+\/[^/?]+)\/canvas$/.exec(docSlug);
+      if (canvas) return {page: 'storybook', docSlug: canvas[1], storyCanvas: {settings: query}, section};
+      return {page: 'storybook', docSlug, storySettings: query, section};
     }
     case 'sandbox':
       return {page: 'sandbox', docSlug: pathname.slice('/sandbox/'.length).replace(/\/$/, ''), section};

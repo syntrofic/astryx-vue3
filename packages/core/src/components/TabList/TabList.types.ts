@@ -10,6 +10,9 @@ import type {TabListLayout, TabListSize} from './TabListContext';
  */
 export type TabListOverflow = 'auto' | 'scroll' | 'visible';
 
+/** Edge alignment of the first/last label relative to its container. */
+export type TabListEdge = 'padded' | 'outset' | 'outsetStart' | 'outsetEnd' | 'bleed';
+
 export interface TabListProps {
   /** Additional classes on the navigation surface. */
   className?: string;
@@ -26,8 +29,10 @@ export interface TabListProps {
   layout?: TabListLayout;
   /** 是否显示底部一条分隔线。@default false */
   hasDivider?: boolean;
-  /** 是否把 strip 溢出到容器内容边（full bleed）。@default false */
+  /** @deprecated Use edge="bleed". An explicit edge takes precedence. */
   isFullBleed?: boolean;
+  /** Logical sides where tabs can extend into the container padding. @default 'padded' */
+  edge?: TabListEdge;
   /**
    * strip 的 ARIA role：`'tablist'` 切换为 WAI-ARIA tabs 模式
    * （role=tablist/tab + aria-selected + aria-controls）；未设置时渲染 `<nav>`

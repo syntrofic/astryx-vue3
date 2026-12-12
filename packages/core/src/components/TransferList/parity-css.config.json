@@ -1,0 +1,8 @@
+{
+  "reason": "StyleX 提取器只收集静态属性名及带冒号的声明，保留官方计算属性及简写属性。",
+  "extraProps": {
+    "--transfer-list-panel-min-block-size": "TransferList.tsx styles.root 第 329 行计算属性名，默认 12rem。",
+    "--transfer-list-panel-max-block-size": "TransferList.tsx styles.root 第 330 行计算属性名，默认 20rem。",
+    "width": "TransferListSelector.tsx styles.content 第 56 行用 width 简写属性，与下一行 maxWidth 共用动态宽度。"
+  }
+}

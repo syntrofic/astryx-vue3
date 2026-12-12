@@ -4,7 +4,11 @@
     type="button"
     class="astryx-list-item__reorder-handle"
     :class="[
-      rowAlign && 'astryx-list-item__reorder-handle--in-row',
+      configured && 'astryx-list-item__reorder-handle--grip',
+      atStart && 'astryx-list-item__reorder-handle--leading',
+      hangs && 'astryx-list-item__reorder-handle--hanging',
+      adaptive && 'astryx-list-item__reorder-handle--adaptive',
+      rowAlign && !atStart && !hangs && 'astryx-list-item__reorder-handle--in-row',
       rowAlign === 'start' && 'astryx-list-item__reorder-handle--in-row-start',
       rowAlign === 'first-line' && 'astryx-list-item__reorder-handle--in-row-first-line',
     ]"
@@ -19,13 +23,16 @@
     @keydown="onKeyDown"
     @pointerdown.stop="onPointerDown"
     @touchstart.stop
-    @contextmenu="onContextMenu" />
+    @contextmenu="onContextMenu">
+    <ComponentIcon v-if="configured" slot="list-reorder-handle" :fallback="{icon: 'drag', size: 'sm'}" color="inherit" />
+  </button>
 </template>
 
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 import {computed, shallowRef} from 'vue';
 import {useHitAreaWatch} from '../../composables/useTouchHitArea';
+import {ComponentIcon} from '../Icon';
 import {registerEnglishFallback, useComponentTranslator} from '../../i18n/useComponentTranslator';
 import english from '../../i18n/generated-english/List/ListReorderHandle.generated';
 import type {ReorderKey} from '../../reorderable/createReorderable';
@@ -41,6 +48,10 @@ const props = defineProps<{
   label: string;
   isDisabled: boolean;
   rowAlign?: ItemAlign;
+  configured?: boolean;
+  atStart?: boolean;
+  adaptive?: boolean;
+  hangs?: boolean;
   row?: HTMLElement | null;
 }>();
 const button = shallowRef<HTMLButtonElement | null>(null);

@@ -1,14 +1,15 @@
 <script setup lang="ts">
 // Copyright (c) Meta Platforms, Inc. and affiliates.
-import {computed, provide, useAttrs, useId, useTemplateRef} from 'vue';
+import {computed, provide, useAttrs, useId, useTemplateRef, watch} from 'vue';
 import {Field} from '../Field';
 import {themeProps, toStyle} from '../../utils';
 import {joinAriaIDs, useFieldInputStyling} from '../../internal/selectable-card';
+import {useRadioTabStop} from './radioTabStop';
 import {selectableCardGroupKey} from './groupContext';
 import type {SelectableCardGroupProps} from './types';
 
 defineOptions({inheritAttrs: false});
-const props = withDefaults(defineProps<SelectableCardGroupProps>(), {children: undefined});
+const props = defineProps<SelectableCardGroupProps>();
 const attrs = useAttrs();
 const labelID = useId();
 const inputID = useId();
@@ -19,6 +20,12 @@ defineExpose({el});
 
 const mode = computed(() => props.type ?? props.selectionMode ?? 'single');
 const isMultiple = computed(() => mode.value === 'multiple');
+const tabs = useRadioTabStop(el, generatedName);
+let clearRequested = false;
+watch(() => [mode.value, props.value] as const, ([type, value]) => {
+  if (clearRequested && type === 'singleClearable' && value == null) tabs.afterClear();
+  clearRequested = false;
+}, {flush: 'post'});
 const submitName = computed(() => props.htmlName ?? generatedName);
 const {container} = useFieldInputStyling('SelectableCardGroup', attrs, props);
 function groupAttrs() {
@@ -56,6 +63,7 @@ provide(selectableCardGroupKey, {
     } else if (selected) {
       props.onChange(value);
     } else if (props.type === 'singleClearable' && props.value === value) {
+      clearRequested = true;
       props.onChange(null);
     }
   },
@@ -67,7 +75,8 @@ provide(selectableCardGroupKey, {
     :description="description" :inputID="inputID" :labelID="labelID" is-group-label
     :descriptionID="description ? descriptionID : undefined" :is-disabled="isDisabled">
     <div ref="el" v-bind="groupAttrs()" :class="controlClassName" :role="isMultiple ? 'group' : 'radiogroup'"
-      :aria-disabled="isDisabled || undefined">
+      :aria-disabled="isDisabled || undefined"
+      @keydown="tabs.onKeydown" @focusout="tabs.restore">
       <slot />
     </div>
   </Field>

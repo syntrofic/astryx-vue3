@@ -762,6 +762,8 @@ export async function exposeSidePage({
   });
 
   await page.goto(`${HARNESS_ORIGIN}/`, {waitUntil: 'load'});
+  // Resting-state comparisons must start with the pointer outside the fixture.
+  await page.mouse.move(-1, -1);
 
   // 样式表完整性守卫：CSS 里若出现未转义的 `</style`（HTML rawtext 会提前闭合
   // style 元素），剩余 CSS 会变成可见正文，污染布局与截图。这里在注入组件前检查

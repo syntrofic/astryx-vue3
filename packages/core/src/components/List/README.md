@@ -29,7 +29,7 @@
 ListItem(props)
 └─ provide ItemListRowContext(true)            // List 行标记（链接行表面点击代理）
    ├─ provide ItemMarkerColumnsContext(marker) // 仅编号行：marker/content 两格 subgrid
-   ├─ provide ItemTrailingContext(handle)      // 重排 handle，无 end slot 时直接追加
+   ├─ provide ItemTrailingContext(handle)      // 重排手柄可在 marker 后或内容末尾独立渲染
    ├─ provide ItemLabelNeededContext(false)
    └─ <Item as="li" … marker/startContent/label/description/endContent
              onClick/interactiveEl/href/target/rel/isDisabled/isSelected/align/density
@@ -78,7 +78,9 @@ ListItem(props)
 
 ## 重排与布局动画
 
-`createReorderable({onReorder, isReorderable})` 提供 List 的重排句柄。可重排行提供 `itemKey`。应用在 `onReorder({key, to})` 中更新列表顺序。句柄的 `start(key)` 从菜单等组件进入重排模式，方向键或浮层按钮移动一格，Escape 或 Done 退出。鼠标拖拽与触摸停留使用同一落点模型。
+`createReorderable({onReorder, isReorderable, handle})` 提供 List 的重排句柄。可重排行提供 `itemKey`。应用在 `onReorder({key, to})` 中更新列表顺序。句柄的 `start(key)` 从菜单等组件进入重排模式，方向键或浮层按钮移动一格，Escape 或 Done 退出。鼠标拖拽与触摸停留使用同一落点模型。
+
+Core 0.7.23 的 `handle` 选项控制手柄位置和显示时机。例如 `handle: {placement: 'start', revealBehavior: 'adaptive'}` 把手柄放在列表标记和行内容之间。鼠标悬停或焦点进入行时显示手柄，粗指针设备始终显示。默认位置是 `'end'`，默认显示方式是 `'always'`。省略整个 `handle` 时普通 List 保留 0.7.17 的图形和尺寸，传入 `handle: {}` 可使用新版主题的 `list-reorder-handle` 图标槽。
 
 `animatedLayout` 开启带键行的进入、退出和位置变化动画。`useListLayoutMotion` 是官方
 `listLayoutUpdates.ts`（611 行）的逐函数移植：

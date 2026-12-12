@@ -29,9 +29,9 @@
       <slot name="description" />
     </template>
     <template v-if="slots.start" #startContent><slot name="start" /></template>
-    <template v-if="slots.end || (hasReorderHandle && endContent != null)" #endContent>
+    <template v-if="slots.end || (hasReorderHandle && inEndSlot)" #endContent>
       <slot name="end"><component :is="endContent" v-if="endContent != null && typeof endContent === 'object'" /><template v-else>{{ endContent }}</template></slot>
-      <component :is="reorderHandle" v-if="reorderHandle" />
+      <component :is="reorderHandle" v-if="inEndSlot && reorderHandle" />
     </template>
   </Item>
 </template>
@@ -188,6 +188,12 @@ provideItemMarkerColumns(
   computed<VNodeChild>(() => (usesNumberColumns.value ? marker.value : null)),
 );
 const hasReorderHandle = computed(() => ctx?.reorder?.canReorder(props.itemKey) ?? false);
+const handleOptions = computed(() => ctx?.reorder?.handle.value);
+const atStart = computed(() => handleOptions.value?.placement === 'start');
+const adaptive = computed(() => handleOptions.value?.revealBehavior === 'adaptive');
+const hangs = computed(() => adaptive.value && edge.value !== 'outset' && edge.value !== 'bleed' &&
+  !(atStart.value && marker.value != null));
+const inEndSlot = computed(() => !atStart.value && !adaptive.value && (!!slots.end || props.endContent != null));
 const reorderLabel = computed(() =>
   typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : typeof props.label === 'string' ? props.label : '',
 );
@@ -198,12 +204,17 @@ const reorderHandle = computed(() => {
     itemKey: props.itemKey,
     label: reorderLabel.value,
     isDisabled: props.isDisabled,
-    rowAlign: slots.end || props.endContent != null ? undefined : props.align ?? 'center',
+    rowAlign: inEndSlot.value ? undefined : props.align ?? 'center',
+    configured: handleOptions.value != null,
+    atStart: atStart.value,
+    adaptive: adaptive.value,
+    hangs: hangs.value,
   });
 });
-provideItemTrailing(computed(() =>
-  slots.end || props.endContent != null ? null : reorderHandle.value,
-));
+provideItemTrailing(
+  computed(() => inEndSlot.value ? null : reorderHandle.value),
+  computed(() => atStart.value ? 'start' : 'end'),
+);
 provideItemLabelNeeded(ctx?.reorder?.enabled.value ?? false);
 
 // ---------------------------------------------------------------------------
@@ -230,6 +241,9 @@ const rootClass = computed(() =>
     usesNumberColumns.value && 'astryx-list-item--number-columns',
     listStyle.value !== 'none' && 'astryx-list-item--counter',
     isTouchTarget.value && 'astryx-list-item--hit-area',
+    adaptive.value && hasReorderHandle.value && 'astryx-list-item--reveal-grip',
+    atStart.value && !hasReorderHandle.value &&
+      (marker.value ? 'astryx-list-item--grip-after-marker' : 'astryx-list-item--grip-space'),
     props.className,
     callerClass.value,
   ),

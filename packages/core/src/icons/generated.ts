@@ -4,7 +4,7 @@
 // 由 `node scripts/gen-icons.mjs` 从官方源码生成（幂等）。
 //
 // 来源（sha256 见 iconGeneration.sources）：
-//   - @astryxdesign/core@0.7.17 src/Icon/defaultIcons.tsx（内置兜底图标）
+//   - @astryxdesign/core@0.7.23 src/Icon/defaultIcons.tsx（内置兜底图标）
 //   - @astryxdesign/theme-butter src/icons.tsx（主题图标注册表，lucide 组件映射）
 //   - @astryxdesign/theme-chocolate src/icons.tsx（主题图标注册表，lucide 组件映射）
 //   - @astryxdesign/theme-gothic src/icons.tsx（主题图标注册表，lucide 组件映射）
@@ -12,7 +12,7 @@
 //   - @astryxdesign/theme-neutral src/icons.tsx（主题图标注册表，lucide 组件映射）
 //   - @astryxdesign/theme-stone src/icons.tsx（主题图标注册表，lucide 组件映射）
 //   - @astryxdesign/theme-y2k src/icons.tsx（主题图标注册表，lucide 组件映射）
-//   - lucide-react@1.78.0 dist/esm（主题图标的 SVG path 数据，ISC License）
+//   - lucide-react@1.81.0 dist/esm（主题图标的 SVG path 数据，ISC License）
 //
 // 数据形状：语义名 → {viewBox, attrs, nodes}；attrs 已归一为 DOM 属性名（kebab-case），
 // nodes 为 SVG 子元素树。渲染由 packages/core/src/icons/index.ts 的 renderIconGlyph 完成。
@@ -841,7 +841,7 @@ export const defaultIconGlyphs: IconGlyphTable = {
   }
 };
 
-/** 主题图标用到的 lucide 图形（30 个，lucide-react@1.78.0）。 */
+/** 主题图标用到的 lucide 图形（30 个，lucide-react@1.81.0）。 */
 export const lucideIconGlyphs: IconGlyphTable = {
   "arrow-down": {
     "viewBox": "0 0 24 24",
@@ -2062,8 +2062,8 @@ export const themeIconMappings: Readonly<Record<IconThemeSlug, Readonly<Record<s
 /** 生成元信息。 */
 export const iconGeneration: IconGenerationInfo = {
   "generator": "scripts/gen-icons.mjs",
-  "officialCoreVersion": "0.7.17",
-  "lucideVersion": "1.78.0",
+  "officialCoreVersion": "0.7.23",
+  "lucideVersion": "1.81.0",
   "themes": [
     "butter",
     "chocolate",
@@ -2087,48 +2087,55 @@ export const iconGeneration: IconGenerationInfo = {
   "unparsed": [],
   "sources": [
     {
-      "path": ".reference/node_modules/@astryxdesign/core/src/Icon/defaultIcons.tsx",
-      "sha256": "ec00704fc18c28c4d3e31bb65891ed5439f042818aab9b3959dabd71f38698f3",
-      "icons": 30
+      "path": ".reference/node_modules/@astryxdesign/core-next/src/Icon/defaultIcons.tsx",
+      "sha256": "1970334b4f068310902e22fd552c843fd2f8aa15d58cab25768973969f2850b5",
+      "icons": 31
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-butter/src/icons.tsx",
       "sha256": "d7dd586dd6ca48f7f9ae0d39317f3674bffdb3dc4409ffce3fbc77e9f3ea649e",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-butter@0.7.23"
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-chocolate/src/icons.tsx",
       "sha256": "9c4a51a96e31ec3a7208aeec43db872d31b1ecd4aa3b31118c40bc58fc96646f",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-chocolate@0.7.23"
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-gothic/src/icons.tsx",
       "sha256": "c157a88793860e8dbd6218ffec256359e915b05255627a0eb79be71a55d68430",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-gothic@0.7.23"
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-matcha/src/icons.tsx",
       "sha256": "57fd75b09e20427d223cf9e70e1c847a75c9df35e261a4195e035fa90f9a3389",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-matcha@0.7.23"
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-neutral/src/icons.tsx",
       "sha256": "8f9f1470dcb323e88332bd5c6f26a2ae46132b0b60d116339e7c0ba198c647bd",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-neutral@0.7.23"
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-stone/src/icons.tsx",
       "sha256": "6657d6cf405f240c26a7f5ab9361c894673975eb9c50602d13ad5c22eab27c9c",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-stone@0.7.23"
     },
     {
       "path": ".reference/node_modules/@astryxdesign/theme-y2k/src/icons.tsx",
       "sha256": "e7f68d55b86d47974ea9e1de777d09fab5982daccfba295c61a73c5923762363",
-      "icons": 29
+      "icons": 30,
+      "dragSource": "@astryxdesign/theme-y2k@0.7.23"
     },
     {
-      "path": ".reference/node_modules/.pnpm/lucide-react@1.78.0_react@19.3.1/node_modules/lucide-react/package.json",
-      "version": "1.78.0"
+      "path": "lucide-react/package.json",
+      "version": "1.81.0"
     }
   ]
 };

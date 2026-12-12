@@ -14,6 +14,7 @@
  */
 
 import {sharedKey} from '../../utils/sharedRealm';
+import type {ReorderHandleOptions} from '../../reorderable/createReorderable';
 
 /**
  * reorderable 对象携带其机械的键。`sharedKey` 注册它，所以一个副本的 List 能
@@ -29,6 +30,7 @@ export interface ListReorderOptions {
   readonly onReorder: (move: {readonly key: ListReorderKey; readonly to: unknown}) => void;
   /** 该 key 的行是否可移动；缺省时每行都可移动。 */
   readonly isReorderable?: (key: ListReorderKey) => boolean;
+  readonly handle?: ReorderHandleOptions;
   /**
    * 适配对象的 owner options（internal/reorder 的 `adaptReorderable`）：owner 的
    * `start` 凭它找到这个列表，而移动仍走适配后的这些选项。

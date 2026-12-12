@@ -694,7 +694,7 @@ function unionRect(rects) {
 
 /**
  * Vue 侧有一部分样式不在 SFC 里，而是组件 mount 时向 document.head 注入
- * （`tooltipFocusStyles.ts` / `popoverFocusStyles.ts` / `layerPositioning.ts` 的
+ * （`tooltipFocusStyles.ts` / `layerPositioning.ts` 的
  * `@position-try` 规则 / `DateInput.popoverStyles.ts`）。静态态页面不执行组件 JS，
  * 若不补这些规则，focus-visible 等状态会把「Vue 实现真实的运行时样式」误判成差异。
  *
@@ -704,7 +704,6 @@ function unionRect(rects) {
  */
 const VUE_RUNTIME_STYLE_MODULES = [
   ['/packages/core/src/components/Tooltip/tooltipFocusStyles.ts', 'ensureTooltipFocusStyles'],
-  ['/packages/core/src/components/Popover/popoverFocusStyles.ts', 'ensurePopoverFocusStyles'],
   ['/packages/core/src/components/Layer/layerPositioning.ts', 'ensureSlideRules'],
   [
     '/packages/core/src/components/DateInput/DateInput.popoverStyles.ts',

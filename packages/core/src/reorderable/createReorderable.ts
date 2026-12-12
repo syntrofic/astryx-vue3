@@ -15,9 +15,16 @@ export interface ReorderMove<TKey extends ReorderKey = ReorderKey, TTo = number>
   readonly to: TTo;
 }
 
+/** Astryx 0.7.23. Adaptive grips reveal on hover or focus on fine pointers. */
+export interface ReorderHandleOptions {
+  readonly placement?: 'start' | 'end';
+  readonly revealBehavior?: 'always' | 'adaptive';
+}
+
 export interface ReorderableOptions<TKey extends ReorderKey = ReorderKey, TTo = number> {
   onReorder: (move: ReorderMove<TKey, TTo>) => void;
   isReorderable?: (key: TKey) => boolean;
+  handle?: ReorderHandleOptions;
 }
 
 declare const reorderableBrand: unique symbol;
@@ -83,6 +90,7 @@ export function adaptReorderable<TKey extends ReorderKey, TTo>(
   const adapted: ReorderableInternals = {
     options: {
       ...(options as unknown as ListReorderOptions),
+      handle: options.handle ?? source.options.handle,
       startedBy: source.options.startedBy ?? source.options,
     },
     [REORDER_ENGINE]: source[REORDER_ENGINE]!,

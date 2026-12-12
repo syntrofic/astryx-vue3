@@ -37,7 +37,7 @@
         :aria-busy="isBusy || undefined"
         :aria-expanded="isOpen"
         aria-haspopup="dialog"
-        :aria-controls="isOpen ? popoverId : undefined"
+        :aria-controls="popover.isOpen ? popoverId : undefined"
         @click="handleTriggerClick">
         {{ displayValue || placeholder }}
       </button>
@@ -85,7 +85,7 @@
             </button>
           </div>
           <Calendar
-            v-if="isOpen"
+            v-if="popover.isOpen"
             :class="presets != null && presets.length > 0 ? 'astryx-date-range-input__calendar-pane' : null"
             mode="range"
             :value="optimisticValue"
@@ -101,6 +101,75 @@
         </div>
       </div>
     </DateRangePopover>
+    <BottomSheet
+      v-if="sheetMounted"
+      ref="sheet"
+      :is-open="sheetOpen"
+      :label="label"
+      :height="isCompact ? 'tall' : 'hug'"
+      :snap-points="isCompact ? ['448px'] : undefined"
+      :padding="0"
+      :final-focus-ref="triggerRef"
+      @open-change="setSheetOpen">
+      <div class="astryx-date-range-input__sheet" @keydown.capture="cancelIncompleteRange">
+        <div class="astryx-date-range-input__sheet-header">
+          <h2 class="astryx-date-range-input__sheet-title">{{ label }}</h2>
+          <div v-if="presets?.length" class="astryx-date-range-input__preset-scroll">
+            <div
+              role="group"
+              v-bind="themeProps('date-range-input-presets')"
+              class="astryx-date-range-input__preset-row"
+              :aria-label="presetDateRangesLabel">
+              <button
+                v-for="preset in resolvePresets(shownDraft)"
+                :key="preset.label"
+                v-bind="themeProps('date-range-input-preset', {
+                  selected: preset.isActive ? 'selected' : null,
+                  disabled: preset.isDisabled ? 'disabled' : null,
+                })"
+                type="button"
+                class="astryx-date-range-input__preset-button"
+                :class="[
+                  focusOutlineStyles.focusVisible,
+                  preset.isActive && 'astryx-date-range-input__preset-button--active',
+                  preset.isDisabled && 'astryx-date-range-input__preset-button--disabled',
+                ]"
+                :aria-current="preset.isActive ? 'true' : undefined"
+                :aria-disabled="preset.isDisabled || undefined"
+                :aria-describedby="showsDisabledMessage ? disabledMessageID : undefined"
+                @click="chooseSheetPreset(preset)">
+                {{ preset.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <Calendar
+          :key="calendarKey"
+          mode="range"
+          :value="shownDraft"
+          :min="calendarMin"
+          :max="calendarMax"
+          :date-constraints="dateConstraints"
+          :max-range-span="maxRangeSpan"
+          :min-range-span="minRangeSpan"
+          :number-of-months="2"
+          :has-variable-row-count="isCompact"
+          :has-outside-days="false"
+          :week-starts-on="weekStartsOn"
+          :calendar="resolvedCalendar"
+          @click.capture="trackRangePick"
+          @change="completeSheetRange" />
+        <div class="astryx-date-range-input__sheet-footer">
+          <Button
+            variant="primary"
+            size="md"
+            width="100%"
+            :label="t('@astryx.dateRangeInput.apply')"
+            :is-disabled="!shownDraft || isEffectivelyDisabled"
+            @click="applySheet" />
+        </div>
+      </div>
+    </BottomSheet>
     <DisabledMessageTooltip v-if="showsDisabledMessage" />
   </Field>
 </template>
@@ -126,6 +195,11 @@
  */
 
 import {useTooltip} from '../Tooltip';
+import {BottomSheet} from '../BottomSheet';
+import {Button} from '../Button';
+import {useMediaQuery} from '../../composables/useMediaQuery';
+import {useCompactDefinition} from '../../theme/useTheme';
+import './dateRangeSheet.css';
 import {devPropError} from '../../composables/devWarning';
 import {useSize} from '../SizeContext';
 import {
@@ -182,6 +256,7 @@ import type {
 } from './DateRangeInput.types';
 
 registerEnglishFallback(english);
+registerEnglishFallback({'@astryx.dateRangeInput.apply': 'Apply'});
 
 defineOptions({name: 'AstryxDateRangeInput', inheritAttrs: false});
 
@@ -368,7 +443,85 @@ const popover = usePopover(() => ({
   dialogLabel: dialogLabel.value,
   closeButtonLabel: t('@astryx.dateInput.closeCalendar'),
 }));
-const isOpen = computed(() => popover.isOpen);
+const isTouch = useMediaQuery('(pointer: coarse)');
+const sheetSurface = computed(() => props.presentation === 'bottom-sheet' ||
+  (props.presentation === 'adaptive-bottom-sheet' && isTouch.value));
+const compact = useCompactDefinition(sheetSurface);
+const isCompact = useMediaQuery(() => compact.value.query);
+const sheet = shallowRef<{dialogEl: HTMLDialogElement | null} | null>(null);
+const sheetOpen = ref(false);
+const sheetMounted = ref(false);
+const isOpen = computed(() => popover.isOpen || sheetOpen.value);
+const draft = shallowRef<DateRange>();
+const picking = ref(false);
+const calendarKey = ref(0);
+const shownDraft = computed(() => picking.value ? null : draft.value ?? optimisticValue.value);
+
+function setSheetOpen(open: boolean): void {
+  if (open) {
+    if (isEffectivelyDisabled.value) return;
+    sheetMounted.value = true;
+    draft.value = undefined;
+    picking.value = false;
+    calendarKey.value++;
+  }
+  sheetOpen.value = open;
+}
+
+watch(sheetSurface, useSheet => {
+  if (useSheet) popover.hide();
+  else setSheetOpen(false);
+});
+// Keep the native dialog alive for its exit motion and focus restoration.
+watch(() => sheet.value?.dialogEl, (dialog, _old, cleanup) => {
+  if (!dialog) return;
+  const onClose = () => { if (!sheetOpen.value) sheetMounted.value = false; };
+  dialog.addEventListener('close', onClose);
+  cleanup(() => dialog.removeEventListener('close', onClose));
+}, {flush: 'post'});
+
+// Calendar owns picking, range order, constraints and announcements. Its
+// change event fires only on completion. Hide Apply during the first pick.
+function trackRangePick(event: MouseEvent): void {
+  const button = (event.target as HTMLElement).closest('button[data-date]:not([aria-disabled="true"])');
+  if (!button) return;
+  if (isEffectivelyDisabled.value) {
+    event.stopPropagation();
+    return;
+  }
+  picking.value = !picking.value;
+}
+
+function cancelIncompleteRange(event: KeyboardEvent): void {
+  if (event.key !== 'Escape' || !picking.value) return;
+  picking.value = false;
+  // Calendar handles Escape itself when it has focus. Outside the grid,
+  // remount it to discard the partial range without dismissing the sheet.
+  if (!(event.target as HTMLElement).closest('.astryx-calendar')) {
+    event.preventDefault();
+    event.stopPropagation();
+    calendarKey.value++;
+  }
+}
+
+function completeSheetRange(value: DateRange | ISODateString | null): void {
+  if (value && typeof value !== 'string' && !isEffectivelyDisabled.value) {
+    draft.value = value;
+    picking.value = false;
+  }
+}
+
+function chooseSheetPreset(preset: ResolvedPreset): void {
+  if (preset.isDisabled || isEffectivelyDisabled.value) return;
+  if (picking.value) calendarKey.value++;
+  completeSheetRange(preset.range);
+}
+
+function applySheet(): void {
+  if (!sheetOpen.value || !shownDraft.value || isEffectivelyDisabled.value) return;
+  if (!isRangeEqual(shownDraft.value, optimisticValue.value)) fireChange(shownDraft.value);
+  setSheetOpen(false);
+}
 const popoverId = popover.id;
 watch(triggerRef, element => popover.triggerRef(element), {flush: 'post'});
 useBusyAnnouncement(() => isBusy.value, () => t('@astryx.spinner.loading'), triggerRef);
@@ -383,7 +536,9 @@ const DateRangePopover = defineComponent({
 });
 
 function handleToggle(): void {
-  if (!isEffectivelyDisabled.value) popover.toggle();
+  if (isEffectivelyDisabled.value) return;
+  if (sheetSurface.value) setSheetOpen(!sheetOpen.value);
+  else popover.toggle();
 }
 
 function handleTriggerClick(event: MouseEvent): void {
@@ -500,7 +655,7 @@ interface ResolvedPreset {
   isDisabled: boolean;
 }
 
-function resolvePresets(): ResolvedPreset[] {
+function resolvePresets(value = currentValue.value): ResolvedPreset[] {
   const presets = props.presets;
   if (!presets) {
     return [];
@@ -510,7 +665,7 @@ function resolvePresets(): ResolvedPreset[] {
     return {
       label: preset.label,
       range,
-      isActive: isRangeEqual(currentValue.value, range),
+      isActive: isRangeEqual(value, range),
       isDisabled:
         props.isDisabled ||
         !isRangeWithinSpan(range, props.maxRangeSpan, props.minRangeSpan) ||

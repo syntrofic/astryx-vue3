@@ -28,3 +28,61 @@
     outline: none;
   }
 }
+
+/* Astryx 0.7.23 Layout/edgeCompensation.internal.stylex.ts. Reset both sides
+   on each list so a nested padded strip never inherits a parent's outset. */
+@layer astryx-base {
+  .astryx-tab-list {
+    --_tab-host-inset-start: 0px;
+    --_tab-host-inset-end: 0px;
+    --_tab-reach-start: 0px;
+    --_tab-reach-end: 0px;
+    --_tab-list-inset-start: var(--spacing-3);
+    --_tab-list-inset-end: var(--spacing-3);
+  }
+  .astryx-tab-list--full-bleed {
+    --_tab-host-inset-start: var(--container-padding-inline-start, 0px);
+    --_tab-host-inset-end: var(--container-padding-inline-end, 0px);
+  }
+  .astryx-tab-list--outset-start {
+    --_tab-host-inset-start: min(var(--_tab-list-inset-start), var(--container-padding-inline-start, 0px));
+    --_tab-reach-start: var(--_tab-host-inset-start);
+  }
+  .astryx-tab-list--outset-end {
+    --_tab-host-inset-end: min(var(--_tab-list-inset-end), var(--container-padding-inline-end, 0px));
+    --_tab-reach-end: var(--_tab-host-inset-end);
+  }
+  .astryx-tab-list--outset-start:is([role="toolbar"] *, .astryx-banner *):not(:is([role="toolbar"], .astryx-banner) :is(dialog, [popover]) *) {
+    --_tab-host-inset-start: 0px;
+  }
+  .astryx-tab-list--outset-end:is([role="toolbar"] *, .astryx-banner *):not(:is([role="toolbar"], .astryx-banner) :is(dialog, [popover]) *) {
+    --_tab-host-inset-end: 0px;
+  }
+  .astryx-tab-list > .astryx-tab-strip {
+    padding-inline-start: calc(var(--_tab-strip-bleed, 0px) + max(var(--_tab-host-inset-start) - var(--_tab-list-inset-start), 0px));
+    padding-inline-end: calc(var(--_tab-strip-bleed, 0px) + max(var(--_tab-host-inset-end) - var(--_tab-list-inset-end), 0px));
+    margin-inline-start: calc(-1 * (var(--_tab-strip-bleed, 0px) + var(--_tab-reach-start)));
+    margin-inline-end: calc(-1 * (var(--_tab-strip-bleed, 0px) + var(--_tab-reach-end)));
+  }
+  .astryx-tab-list > .astryx-tab-scroll-button--start {
+    inset-inline-start: calc(-1 * var(--_tab-reach-start));
+  }
+  .astryx-tab-list > .astryx-tab-scroll-button--end {
+    inset-inline-end: calc(-1 * var(--_tab-reach-end));
+  }
+  .astryx-tab-strip > :is([data-tab-value], [data-tab-menu]) {
+    --_tab-inset-inline-start: var(--spacing-3);
+    --_tab-inset-inline-end: var(--spacing-3);
+    padding-inline: var(--_tab-inset-inline-start) var(--_tab-inset-inline-end);
+  }
+  .astryx-tab-strip > :is([data-tab-value], [data-tab-menu]):first-child {
+    margin-inline-start: calc(min(var(--_tab-list-inset-start), var(--_tab-host-inset-start)) - min(var(--_tab-inset-inline-start), var(--_tab-host-inset-start)));
+  }
+  .astryx-tab-strip > :nth-last-child(1 of [data-tab-value], [data-tab-menu]) {
+    margin-inline-end: calc(min(var(--_tab-list-inset-end), var(--_tab-host-inset-end)) - min(var(--_tab-inset-inline-end), var(--_tab-host-inset-end)));
+  }
+  .astryx-tab-strip .astryx-tab-indicator {
+    inset-inline-start: var(--_tab-inset-inline-start);
+    inset-inline-end: var(--_tab-inset-inline-end);
+  }
+}

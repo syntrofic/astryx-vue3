@@ -12,9 +12,11 @@ import TransferList from './TransferList.vue';
 import {transferListBusy} from './transferListBusy';
 import type {TransferListOption, TransferListSelectorProps} from './TransferList.types';
 
+const props = withDefaults(defineProps<TransferListSelectorProps<T>>(), {
+  commitBehavior: 'immediate', emptySearchText: undefined, triggerLabel: undefined,
+});
 // Vue camelizes the declared data-testid prop.
 const testId = computed(() => (props as {dataTestid?: string}).dataTestid);
-const props = withDefaults(defineProps<TransferListSelectorProps<T>>(), {commitBehavior: 'immediate'});
 const emit = defineEmits<{
   change: [value: T[]];
   'update:value': [value: T[]];
@@ -142,6 +144,6 @@ function apply(commit: (value: readonly T[]) => void, close: () => void, isBusy:
 .astryx-transfer-list-selector__fieldset { flex-grow: 1; flex-shrink: 1; flex-basis: auto; min-width: 0; min-height: 0; margin: 0; padding: 0; border-width: 0; border-style: none; overflow-y: auto; overscroll-behavior: contain; }
 .astryx-transfer-list-selector__surface[aria-busy="true"] .astryx-transfer-list-selector__fieldset { cursor: progress; }
 .astryx-transfer-list-selector__surface[aria-busy="true"] .astryx-transfer-list-selector__fieldset :is(:disabled, [aria-disabled="true"]) { cursor: default; }
-.astryx-transfer-list-selector__footer { flex-shrink: 0; border-block-start-width: var(--border-width); border-block-start-style: solid; border-block-start-color: var(--color-border); background-color: var(--color-background-surface); }
+.astryx-transfer-list-selector__footer { flex-shrink: 0; border-top-width: var(--border-width); border-top-style: solid; border-top-color: var(--color-border); background-color: var(--color-background-surface); }
 }
 </style>

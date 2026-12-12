@@ -84,6 +84,8 @@ jobs:
           exit "$result"
 
   browser:
+    env:
+      PARITY_VISUAL_OUTPUT_DIR: test-results/visual
     if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -110,14 +112,12 @@ jobs:
       - if: matrix.suite == 'interactions'
         run: |
           pnpm exec playwright install --with-deps firefox webkit
-          pnpm test:browser
+          pnpm test:browser --output test-results/matrix
       - uses: actions/upload-artifact@v7
         if: always() && !cancelled()
         with:
           name: browser-${{ matrix.suite }}
-          path: |
-            docs/visual/report*.json
-            test-results/
+          path: test-results/
           retention-days: 7
 
   publish:

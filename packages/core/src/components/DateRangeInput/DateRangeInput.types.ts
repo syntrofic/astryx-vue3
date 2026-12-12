@@ -42,6 +42,9 @@ export interface DateRangePreset {
 /** 触发器尺寸（官方 `DateRangeInputSize`）。 */
 export type DateRangeInputSize = 'sm' | 'md' | 'lg';
 
+/** Adaptive mode follows the primary pointer, independently of viewport width. */
+export type DateRangeInputPresentation = 'popover' | 'bottom-sheet' | 'adaptive-bottom-sheet';
+
 /** 官方 `DateRangeInputStatus` = Field 的 `InputStatus`。 */
 export type DateRangeInputStatus = InputStatus;
 /** 官方 `DateRangeInputStatusType` = Field 的 `InputStatusType`。 */
@@ -194,6 +197,9 @@ export interface DateRangeInputProps extends FieldInputBaseProps {
    * @default 2
    */
   numberOfMonths?: 1 | 2;
+
+  /** Select the range picker surface. Omit to preserve the original popover. */
+  presentation?: DateRangeInputPresentation;
 
   /**
    * The calendar the trigger text and the popover calendar show.
