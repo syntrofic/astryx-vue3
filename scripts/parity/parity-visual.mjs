@@ -400,10 +400,17 @@ export function buildStyleSheets() {
     join(REFERENCE_CORE, 'dist/astryx.css'),
     'node $PNPM setup:reference',
   );
-  const refTheme = readRequired(
-    join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css'),
-    'node $PNPM setup:reference',
-  );
+  // The React renderer and StyleX class names must come from the same build.
+  const nextCore = join(ROOT, '.reference/node_modules/@astryxdesign/core-next');
+  const nextAstryx = readRequired(join(nextCore, 'dist/astryx.css'), 'node scripts/setup-reference.mjs');
+  const nextReset = readRequired(join(nextCore, 'src/reset.css'), 'node scripts/setup-reference.mjs');
+  // Use the exact theme shipped in the archive on both sides. Its only addition
+  // to the pinned theme is the 0.7.23 control border used by ChatComposer.
+  const refTheme = readRequired(join(OUR_THEME_NEUTRAL, 'theme.css'));
+  const baseTheme = readRequired(join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css'));
+  if (String(refTheme).replace(/^    --color-border-control: light-dark\(#848484, #777777\);\n/m, '') !== String(baseTheme)) {
+    throw new Error('The neutral theme differs from the pinned upstream assets. Run pnpm check:themes.');
+  }
   const ourReset = readRequired(join(ROOT, 'packages/core/src/styles/reset.css'));
   const ourTokens = readRequired(join(ROOT, 'packages/core/src/styles/tokens.css'));
   const ourFonts = readRequired(join(OUR_THEME_NEUTRAL, 'fonts.css'));
@@ -427,20 +434,22 @@ export function buildStyleSheets() {
     ourReset,
     ourTokens,
     vueStyles.css,
-    // 同一份主题 CSS（官方 dist 文件），保证两侧主题逐字节相同。
+    // 与 React 对照使用相同的发布主题。
     refTheme,
     fontsCss,
   ].join('\n\n');
 
   return {
     reactCss: Buffer.from(reactCss),
+    nextReactCss: Buffer.from([layerOrder, nextReset, nextAstryx, refTheme, fontsCss].join('\n\n')),
     vueCss: Buffer.from(vueCss),
     vueStyles,
     provenance: {
       reference: [
         {label: 'reset.css', path: join(REFERENCE_CORE, 'src/reset.css')},
         {label: 'astryx.css', path: join(REFERENCE_CORE, 'dist/astryx.css')},
-        {label: 'theme-neutral/theme.css', path: join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css')},
+        {label: 'astryx.css (0.7.23 entries)', path: join(nextCore, 'dist/astryx.css')},
+        {label: 'theme-neutral/theme.css', path: join(OUR_THEME_NEUTRAL, 'theme.css')},
         {label: 'theme-neutral/fonts.css', path: existsSync(refFontsPath) ? refFontsPath : join(OUR_THEME_NEUTRAL, 'fonts.css')},
       ],
       vue: [
@@ -451,7 +460,7 @@ export function buildStyleSheets() {
           path: null,
           bytes: Buffer.byteLength(vueStyles.css),
         },
-        {label: 'theme-neutral/theme.css (与官方同一份)', path: join(REFERENCE_THEME_NEUTRAL, 'dist/theme.css')},
+        {label: 'theme-neutral/theme.css (与官方同一份)', path: join(OUR_THEME_NEUTRAL, 'theme.css')},
         {label: 'theme-neutral/fonts.css', path: existsSync(refFontsPath) ? refFontsPath : join(OUR_THEME_NEUTRAL, 'fonts.css')},
       ],
     },
@@ -1252,7 +1261,9 @@ async function runComponent({
 
   const reactSide = await exposeSidePage({
     context,
-    cssBuffer: diffs.css.reactCss,
+    cssBuffer: referenceComponentEntrypoints(descriptor)[0].startsWith('@astryxdesign/core-next/')
+      ? diffs.css.nextReactCss
+      : diffs.css.reactCss,
     label: `React/${displayName}`,
   });
   const vueSide = await exposeSidePage({
@@ -1576,7 +1587,7 @@ function buildReport({
   lines.push('| 侧 | 样式表 | 字节 |');
   lines.push('| --- | --- | --- |');
   lines.push(
-    `| 官方 React | reset.css + astryx.css（全部编译后 StyleX）+ theme-neutral/theme.css + fonts.css | ${cssProvenance.reactBytes} |`,
+    `| 官方 React | reset.css + astryx.css（按入口版本选择 StyleX）+ theme-neutral/theme.css + fonts.css | ${cssProvenance.reactBytes} / ${cssProvenance.nextReactBytes} |`,
   );
   lines.push(
     `| Vue | reset.css + tokens.css（= astryx.css 的 :root/@property）+ 全部组件 SFC <style> + **同一份** theme-neutral/theme.css + fonts.css | ${cssProvenance.vueBytes} |`,
@@ -1928,6 +1939,7 @@ async function main() {
     const runtimeCss = await collectReactRuntimeCss();
     if (runtimeCss) {
       css.reactCss = Buffer.concat([css.reactCss, Buffer.from(`\n\n/* 官方运行时注入样式 */\n${runtimeCss}`, 'utf8')]);
+      css.nextReactCss = Buffer.concat([css.nextReactCss, Buffer.from('\n\n' + runtimeCss, 'utf8')]);
       css.provenance.reference.push({
         label: `runtime-injected (${REACT_RUNTIME_STYLE_MODULES.join(', ')})`,
         path: null,
@@ -2040,7 +2052,7 @@ async function main() {
   };
   // 运行时选项 = 判定阈值 + 基线模式（runComponent 要据此读写基线）。
   const runOptions = {...diffOptions, update: options.update, force: options.force};
-  const diffs = {css: {reactCss: css.reactCss, vueCss: css.vueCss}};
+  const diffs = {css};
   const reactCache = new Map();
   const results = [];
 
@@ -2093,6 +2105,7 @@ async function main() {
   // ---- 写报告 ----
   const cssProvenance = {
     reactBytes: css.reactCss.length,
+    nextReactBytes: css.nextReactCss.length,
     vueBytes: css.vueCss.length,
     runtimeModules: (css.provenance?.reference ?? [])
       .filter(entry => typeof entry.label === 'string' && entry.label.startsWith('runtime-injected'))

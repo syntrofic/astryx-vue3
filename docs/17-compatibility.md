@@ -30,7 +30,18 @@
 
 [发布工作流](../.github/workflows/github-release.yml) 检查类型、生成文件、单元测试、CLI、主题、CSS 声明、SSR DOM、静态及交互态截图、跨引擎交互。发布前还从归档新建项目验证导入、源码复制、类型、Vite、SSR、离线 Chromium 交互与校验和。查看[各次执行](https://github.com/syntrofic/astryx-vue3/actions/workflows/github-release.yml)的日志与浏览器报告可区分失败和不适用的场景。
 
-本轮另抽查 Chromium 无障碍树，16 组场景、每侧 353 个归一化节点均一致。Carousel 滚动方向和 Lightbox 排序通过定向 RTL 验证。这些抽查与全站 axe 扫描分开统计。
+本轮在候选版本上执行了以下复核。标签对应的发布日志记录最终执行结果。
+
+| 复核 | 范围及注意事项 |
+| --- | --- |
+| 组件及脚本 | 3,811 条 Vitest 测试、9 条 CLI 测试。 |
+| 样式及渲染 | 281 项主题清单校验、108 组 CSS 声明和 2,430 条 SSR DOM 对照。CSS 检查提示一组覆盖不足、六组可能的占位规则以及六组已登记的不适用样式。 |
+| Chromium 像素 | 2,379 条可比较的静态截图和 623 条交互态截图。另有 51 条静态、352 条交互态不可比。CommentPin、SelectableCardGroup、TransferList 家族尚无独立的静态对照样例，使用组件测试和 CSS 检查。 |
+| 跨浏览器 | Chromium、Firefox、WebKit 桌面与两种模拟移动触屏环境，115 项通过，25 项因场景或设备能力跳过。 |
+| GitHub 归档 | 独立项目验证 261 个原生 ESM 导入与 185 个源码复制计划。七套主题的浅色、深色共 14 种组合均能在无外网的 Chromium 中加载并响应点击。 |
+| 无障碍及 RTL | Chromium 无障碍树对照 16 组场景，每侧 353 个归一化节点均一致。Carousel 滚动方向和 Lightbox 排序通过定向 RTL 验证。 |
+
+[全站 axe 扫描](https://github.com/syntrofic/astryx-vue3/actions/runs/48950318183) 基于候选提交 `eee6c33`，完成 3,029 个场景、202 个组件。对照仓库既有基线，新增 0 项，仍检出 62 项已知问题。该次扫描早于选择器模板引用和聊天输入边框的最终调整。
 
 ## 复现
 

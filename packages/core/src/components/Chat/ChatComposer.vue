@@ -384,7 +384,7 @@ void emit;
   .astryx-chat-composer__body--none {
     border-width: var(--border-width);
     border-style: solid;
-    border-color: var(--color-border-emphasized);
+    border-color: var(--color-border-control, var(--color-border-emphasized));
     padding: calc(var(--_chat-composer-padding) - var(--border-width));
     box-shadow: none;
   }
@@ -394,7 +394,7 @@ void emit;
   }
   @media (hover: hover) {
     .astryx-chat-composer__body--none:hover:not(:focus-within):where(:not(:disabled, [aria-disabled='true'])) {
-      box-shadow: inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-emphasized) 30%, transparent);
+      box-shadow: inset 0px 0px 0px 2px color-mix(in srgb, var(--color-border-control, var(--color-border-emphasized)) 30%, transparent);
     }
   }
   .astryx-chat-composer__body--keyboard-focus:focus-within {
